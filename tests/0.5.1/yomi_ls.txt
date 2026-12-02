@@ -1,0 +1,149 @@
+total 23680
+drwxrwx--x  8 root sdcard_rw   131072 2026-09-24 21:04 .
+drwxrwx--x  5 root sdcard_rw   131072 2026-09-24 20:28 ..
+-rwxrwx--x  1 root sdcard_rw       49 2026-09-24 20:30 .nomedia
+-rwxrwx--x  1 root sdcard_rw   156233 2026-09-04 09:16 9679_01.vi.vtt
+-rwxrwx--x  1 root sdcard_rw    30710 2026-09-04 09:16 Ruri No Houseki Ep 01.vi.vtt
+-rwxrwx--x  1 root sdcard_rw    32072 2026-09-04 09:16 Ruri No Houseki Ep 02.vi.vtt
+-rwxrwx--x  1 root sdcard_rw    32979 2026-09-04 09:16 Ruri No Houseki Ep 03.vi.vtt
+-rwxrwx--x  1 root sdcard_rw    31475 2026-09-04 09:16 Ruri No Houseki Ep 04.vi.vtt
+-rwxrwx--x  1 root sdcard_rw    31295 2026-09-04 09:16 Ruri No Houseki Ep 05.vi.vtt
+-rwxrwx--x  1 root sdcard_rw    27992 2026-09-04 09:16 Ruri No Houseki Ep 06.vi.vtt
+-rwxrwx--x  1 root sdcard_rw    29281 2026-09-04 09:16 Ruri No Houseki Ep 07.vi.vtt
+-rwxrwx--x  1 root sdcard_rw    25673 2026-09-04 09:16 Ruri No Houseki Ep 08.vi.vtt
+drwxrwx--x  2 root sdcard_rw   131072 2026-10-03 05:55 autobackup
+drwxrwx--x 31 root sdcard_rw   131072 2026-10-02 20:45 downloads
+-rwxrwx--x  1 root sdcard_rw  1809586 2026-09-04 09:16 kotatsu_20260822-2100.bk.zip
+-rwxrwx--x  1 root sdcard_rw  1809703 2026-09-04 09:16 kotatsu_20260825-2007.bk.zip
+-rwxrwx--x  1 root sdcard_rw  1809463 2026-09-04 09:16 kotatsu_20260826-2300.bk.zip
+-rwxrwx--x  1 root sdcard_rw  1809592 2026-09-04 09:16 kotatsu_20260828-1149.bk.zip
+-rwxrwx--x  1 root sdcard_rw  1809294 2026-09-04 09:16 kotatsu_20260830-1229.bk.zip
+drwxrwx--x  3 root sdcard_rw   131072 2026-09-24 20:56 local
+drwxrwx--x  2 root sdcard_rw   131072 2026-09-04 08:42 localanime
+drwxrwx--x  5 root sdcard_rw   131072 2026-09-08 21:16 localnovel
+drwxrwx--x  6 root sdcard_rw   131072 2026-09-04 09:16 mpv-config
+-rwxrwx--x  1 root sdcard_rw     6796 2026-09-04 09:16 xyz.jmir.tachiyomi.mi_2025-10-23_09-37.tachibk
+-rwxrwx--x  1 root sdcard_rw     7559 2026-09-04 09:16 xyz.jmir.tachiyomi.mi_2025-10-23_09-38.tachibk
+-rwxrwx--x  1 root sdcard_rw 12299139 2026-09-04 09:16 xyz.jmir.tachiyomi.mi_2026-08-21_20-44.tachibk
+== autobackup/
+app.nekoyomi_2026-09-08_22-30.tachibk
+app.nekoyomi_2026-09-13_19-57.tachibk
+app.nekoyomi_2026-09-14_13-59.tachibk
+app.nekoyomi_2026-10-03_00-44.tachibk
+mangayomi_2026-08-14_23_45_50.506969.backup
+mangayomi_2026-08-21_13_47_53.268637.backup
+mangayomi_2026-08-21_20_08_09.924978.backup
+mangayomi_2026-08-22_20_57_13.184643.backup
+== downloads/
+3Hentai (VI)
+Anime
+AnimeOnsen (ALL)
+CBHentai (VI)
+DamCoNuong (VI)
+DocTruyen3Q (VI)
+FoxTruyen (VI)
+Google Drive (ALL)
+== local/
+Truyß╗çn, S├ích (Book) .EPUB
+== localanime/
+== localnovel/
+Durarara!!
+Truyß╗çn, S├ích (Book) .EPUB
+localnovel
+== mpv-config/
+fonts
+script-opts
+scripts
+shaders
+
+.
+./autobackup
+./local
+./localanime
+./downloads
+./downloads/Truyß╗çn Hentai 18+ (VI)
+./downloads/Truyß╗çn Hentai 18+ (VI)/Neteru Aida Karada O Jiyuu Ni Tsukawasetekureru Classmate No Morita-san
+./downloads/Truyß╗çn Hentai 18+ (VI)/Kyuu Kousha Ura Bunkasai
+./downloads/Truyß╗çn Hentai 18+ (VI)/Kyuu Kousha Ura Bunkasai/Chapter 2_tmp
+./downloads/Truyß╗çn Hentai 18+ (VI)/Iemoto No Hyakuya Taetara Soku Kaihou! Jikkyou Tanetsuke Namahaishin
+./downloads/Truyß╗çn Hentai 18+ (VI)/─Éiß╗üu Trß╗ï Bß║▒ng Thuß╗æc G├óy M├¬
+./downloads/Truyß╗çn Hentai 18+ (VI)/─Éiß╗üu Trß╗ï Bß║▒ng Thuß╗æc G├óy M├¬/7.0_tmp
+./downloads/Truyß╗çn Hentai 18+ (VI)/─Éiß╗üu Trß╗ï Bß║▒ng Thuß╗æc G├óy M├¬/8.0_tmp
+./downloads/Truyß╗çn Hentai 18+ (VI)/─Éiß╗üu Trß╗ï Bß║▒ng Thuß╗æc G├óy M├¬/9.0_tmp
+./downloads/Truyß╗çn Hentai 18+ (VI)/ß╗¿ng Dß╗Ñng Thao T├║ng T├óm Tr├¡
+./downloads/Truyß╗çn Hentai 18+ (VI)/How To Seal The Deal
+./downloads/Truyß╗çn Hentai 18+ (VI)/─Éiß╗üu D╞░ß╗íng Vui Vß║╗ Vß╗¢i Shirasaki
+./downloads/Truyß╗çn Hentai 18+ (VI)/Oushun Jogakuen No Danyuu 4
+./downloads/Truyß╗çn Hentai 18+ (VI)/Ahecolle
+./downloads/Truyß╗çn Hentai 18+ (VI)/Working You Hard
+./downloads/Truyß╗çn Hentai 18+ (VI)/M├╣a H├¿ Tß║íi Miß╗ün Qu├¬ C├╣ng Cß║¡u Hß╗ìc Tr├▓ Con Cu To Lß╗¢n
+./downloads/Truyß╗çn Hentai 18+ (VI)/M├╣a H├¿ Tß║íi Miß╗ün Qu├¬ C├╣ng Cß║¡u Hß╗ìc Tr├▓ Con Cu To Lß╗¢n/One Shot_tmp
+./downloads/Truyß╗çn Hentai 18+ (VI)/N─âng Lß╗▒c Ng╞░ng ─Éß╗ìng Thß╗¥i Gian
+./downloads/Truyß╗çn Hentai 18+ (VI)/Shoshika Taisaku De Kyonyuu Jk Wa Hatsujouyaku De Seikyouiku ShimasuΓÖ¬
+./downloads/Truyß╗çn Hentai 18+ (VI)/Summer Friends And Summer Flings 1
+./downloads/Truyß╗çn Hentai 18+ (VI)/Guigui Kuru Gibo To Av Kanshou
+./downloads/Truyß╗çn Hentai 18+ (VI)/M├╣a H├¿ ─É├ú Kß║┐t Th├║c Rß╗ôi ─Éß║Ñy
+./downloads/Truyß╗çn Hentai 18+ (VI)/Tß║íi Sao Vß╗ú T├┤i Lß║íi ─Éß╗â T├│c ─Éu├┤i Ngß╗▒a
+./downloads/Truyß╗çn Hentai 18+ (VI)/Vß╗ú T├┤i ─É├ú Bß║»t ─Éß║ºu Thß╗¡ Nghiß╗çm
+./downloads/Truyß╗çn Hentai 18+ (VI)/Cß║╖p Song Sinh Bß╗ï Th├┤i Mi├¬n C├╣ng Mß╗Öt L├║c
+./downloads/Truyß╗çn Hentai 18+ (VI)/After School Slave Club Second Lesson
+./downloads/Truyß╗çn Hentai 18+ (VI)/Tr╞░ß╗¥ng Hß╗ìc Kiß╗âm So├ít Bß╗ƒi ─É├án ├öng ─Éß╗Öc Th├ón
+./downloads/Truyß╗çn Hentai 18+ (VI)/Dß╗ïch Vß╗Ñ G├íi Gß╗ìi Loli Qua App
+./downloads/Truyß╗çn Hentai 18+ (VI)/Fuuki No Midare Ni Sennou Ga Kikutte Hontou
+./downloads/Truyß╗çn Hentai 18+ (VI)/T├┤i Trß╗ƒ N├¬n H╞░ Hß╗Ång ß╗₧ Thß║┐ Giß╗¢i Kh├íc
+./downloads/Truyß╗çn Hentai 18+ (VI)/T├┤i Trß╗ƒ N├¬n H╞░ Hß╗Ång ß╗₧ Thß║┐ Giß╗¢i Kh├íc/One Shot_tmp
+./downloads/Truyß╗çn Hentai 18+ (VI)/Enticing Twins
+./downloads/Truyß╗çn Hentai 18+ (VI)/Okkikunaru Made Orusuban
+./downloads/Truyß╗çn Hentai 18+ (VI)/Battle Shrine Maiden Of Humiliation
+./downloads/Truyß╗çn Hentai 18+ (VI)/Battle Shrine Maiden Of Humiliation/One Shot_tmp
+./downloads/Truyß╗çn Hentai 18+ (VI)/Ame Ga Yamu Made No
+./downloads/Truyß╗çn Hentai 18+ (VI)/These Housewives Are Too Lewd I Can't Help It!
+./downloads/Truyß╗çn Hentai 18+ (VI)/Make A Wish On These Breasts
+./downloads/Truyß╗çn Hentai 18+ (VI)/Gal Ga Boku No Dorei Ni Naru Hanashi
+./downloads/Truyß╗çn Hentai 18+ (VI)/Gesu Mama Futei Nikki 4
+./downloads/Truyß╗çn Hentai 18+ (VI)/Nhiß╗çt ─Éß╗Ö C╞í Thß╗â N├│ng Bß╗Ång Cß╗ºa Shiranui
+./downloads/Truyß╗çn Hentai 18+ (VI)/T├┤i Bß╗ï Noa H╞░ Hß╗Ång Dß╗Ñ Dß╗ù V├á C├íi Kß║┐t Kh├┤ng Thß╗â C╞░ß╗íng Lß║áI!
+./downloads/Truyß╗çn Hentai 18+ (VI)/T├┤i Bß╗ï Noa H╞░ Hß╗Ång Dß╗Ñ Dß╗ù V├á C├íi Kß║┐t Kh├┤ng Thß╗â C╞░ß╗íng Lß║áI!/Noa Nß╗ò D├íi Aaa_tmp
+./downloads/Truyß╗çn Hentai 18+ (VI)/[18+] Tuyß╗ân Tß║¡p Manga Khi├¬u D├óm
+./downloads/Truyß╗çn Hentai 18+ (VI)/Thß╗Åa M├ún C╞ín Nß╗⌐ng Vß╗¢i ß╗¿ng Dß╗Ñng Th├┤i Mi├¬n
+./downloads/Truyß╗çn Hentai 18+ (VI)/C├í Ch├á Bß║╖c Cß╗ºa Mß║Ñy Con Thß╗Å-Nhß║¡t K├¡ Hoß║ít ─Éß╗Öng Th╞░ß╗¥ng Ng├áy Cß╗ºa Tiß╗âu ─Éß╗Öi Srt
+./downloads/Truyß╗çn Hentai 18+ (VI)/Ore No Tokui Mahou Wa Ero Mahou Deshita
+./downloads/Truyß╗çn Hentai 18+ (VI)/Sono Bisque Doll Wa Ayatsuri Ningyou Ni Naru
+./downloads/Truyß╗çn Hentai 18+ (VI)/Sono Bisque Doll Wa Ayatsuri Ningyou Ni Naru/One Shot_tmp
+./downloads/Truyß╗çn Hentai 18+ (VI)/Majime Na Kimi Ni Hamaru Karada
+./downloads/Truyß╗çn Hentai 18+ (VI)/Majime Na Kimi Ni Hamaru Karada/Chapter 2 END_tmp
+./downloads/CBHentai (VI)
+./downloads/CBHentai (VI)/Bß║ín c├╣ng lß╗¢p Morita cho ph├⌐p t├┤i tß╗▒ do sß╗¡ dß╗Ñng c╞í thß╗â khi c├┤ ß║Ñy ngß╗º
+./downloads/CBHentai (VI)/Mß║╖t nß║í ch├║ng t├┤i ─æeo
+./downloads/CBHentai (VI)/Mß║╣ kß║┐ v├á kß║┐ hoß║ích thß╗Ñ thai cß╗ºa t├┤i
+./downloads/CBHentai (VI)/Thß║¡t dß╗à d├áng ─æß╗â bß╗ï tß║⌐y n├úo
+./downloads/CBHentai (VI)/Yareru Appli
+./downloads/CBHentai (VI)/Hanazono no Mesudorei
+./downloads/CBHentai (VI)/─Éß╗ïa ngß╗Ñc n╞íi tr╞░ß╗¥ng nß╗»
+./downloads/CBHentai (VI)/Kangoku Senkan ΓÇô Hidou no Sennou Kaizou Koukai
+./downloads/CBHentai (VI)/Khß║ú n─âng thß║Ñy g├íi thß╗º d├óm khi chuyß╗ân sinh ─æß║┐n thß║┐ giß╗¢i kh├íc
+./downloads/CBHentai (VI)/Gh├⌐ th─âm nh├á kß║╗ th├┤i mi├¬n
+./downloads/CBHentai (VI)/App Th├┤i Mi├¬n ΓÇô L├ám g├íi ngoan ra kh├┤ng ngß╗½ng
+./downloads/CBHentai (VI)/Nhß║½n ma thuß║¡t biß║┐n nhß╗»ng c├┤ n├áng c├╣ng nh├á th├ánh d├án harem cß╗ºa t├┤i!
+./downloads/CBHentai (VI)/Gakuen Saimin Harem ~Saimin Megane de Netori Hame Houdai
+./downloads/CBHentai (VI)/Gakuen Saimin Harem ~Saimin Megane de Netori Hame Houdai/Oneshot_tmp
+./downloads/CBHentai (VI)/Hypno Blink
+./downloads/CBHentai (VI)/Hypno Blink/Chap 03_tmp
+./downloads/CBHentai (VI)/Kanojo Saimin Revenge
+./downloads/CBHentai (VI)/Th├┤i mi├¬n mß╗Öt gia ─æ├¼nh
+./downloads/CBHentai (VI)/Huß║Ñn luyß╗çn hß╗Öi tr╞░ß╗ƒng bß║▒ng App th├┤i mi├¬n
+./downloads/CBHentai (VI)/JK Chuutai Tsuyogari Shachou ga Buka no Fusei ni Make Midara ni Koshi o Furi Netoru made
+./downloads/CBHentai (VI)/Chuyß╗çn t├¼nh vß╗¢i chß╗ï g├íi v├á nhß╗Å bß║ín th├ón
+./downloads/CBHentai (VI)/Naomi Kaede d├óm ─æ├úng thß║¡t sß╗▒
+./downloads/CBHentai (VI)/Vß╗ï anh h├╣ng bß╗ï bß║»t giß╗»
+
+   3203 jpg
+   1828 cbz
+    193 epub
+     60 nomedia
+     56 mkv
+     26 webp
+     19 tmp
+      9 vtt
+      8 json
+      5 zip
