@@ -1,0 +1,4 @@
+patched lib/arm64-v8a/libflutter.so in D:\yh\tools\flutter\bin\cache\artifacts\engine\android-arm64-release\flutter.jar (YHP1, 122380 runs, sha b25a4fa8653a472a)
+patched lib/arm64-v8a/libflutter.so in D:\yh\gradle-home\caches\modules-2\files-2.1\io.flutter\arm64_v8a_release\1.0.0-692136cb6582dbfc5af3fb33c2515a069f2f66d0\725e3af7b88798c893f9762f48b2c31726f41d4\arm64_v8a_release-1.0.0-692136cb6582dbfc5af3fb33c2515a069f2f66d0.jar (YHP1, 122380 runs, sha b25a4fa8653a472a)
+patched lib/x86_64/libflutter.so in D:\yh\tools\flutter\bin\cache\artifacts\engine\android-x64-release\flutter.jar (YHP1, 44581 runs, sha 07119144b67030e0)
+patched lib/x86_64/libflutter.so in D:\yh\gradle-home\caches\modules-2\files-2.1\io.flutter\x86_64_release\1.0.0-692136cb6582dbfc5af3fb33c2515a069f2f66d0\cbfebbd396c99e4eb514429c826ff24910a6879d\x86_64_release-1.0.0-692136cb6582dbfc5af3fb33c2515a069f2f66d0.jar (YHP1, 44581 runs, sha 07119144b67030e0)

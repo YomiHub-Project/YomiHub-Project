@@ -1,0 +1,15 @@
+
+
+[28/10/2026 11:39:28][INFO] [Hiệu năng] Khung hình chậm: dựng 704ms, vẽ 80ms
+[28/10/2026 11:41:05][ERROR] fetchStore failed for https://raw.githubusercontent.com/keiyoushi/extensions/repo/index.min.json: TimeoutException after 0:00:25.000000: Future not completed
+[28/10/2026 11:41:05][ERROR] fetchStore failed for https://raw.githubusercontent.com/yuzono/anime-repo/repo/index.min.json: TimeoutException after 0:00:25.000000: Future not completed
+[28/10/2026 11:41:05][ERROR] fetchStore failed for https://raw.githubusercontent.com/kodjodevf/mangayomi-extensions/refs/heads/main/novel_index.json: TimeoutException after 0:00:25.000000: Future not completed
+[28/10/2026 11:41:11][INFO] [Hiệu năng] Khung hình chậm: dựng 6ms, vẽ 1835ms
+[28/10/2026 11:41:30][WARNING] [Hiệu năng] Giao diện bị treo 2.6 giây (luồng UI bị chặn)
+[28/10/2026 11:41:30][ERROR] fetchStore failed for https://codeberg.org/hollow/aniyomi-extensions-fr/media/branch/repo/index.min.json: TimeoutException after 0:00:25.000000: Future not completed
+[28/10/2026 11:41:31][ERROR] fetchStore failed for https://kohiden.xyz/Kohi-den/extensions/raw/branch/main/index.min.json: TimeoutException after 0:00:25.000000: Future not completed
+[28/10/2026 11:41:32][WARNING] fetchSourcesList: https://kohiden.xyz/Kohi-den/extensions/raw/branch/main/index.min.json unreachable: ClientException: Connection closed before full header was received, uri=https://kohiden.xyz/Kohi-den/extensions/raw/branch/main/index.min.json
+[28/10/2026 11:41:33][ERROR] fetchStore failed for https://kohiden.xyz/Kohi-den/extensions/raw/branch/main/index.min.json: ClientException: Connection closed before full header was received, uri=https://kohiden.xyz/Kohi-den/extensions/raw/branch/main/index.min.json
+[28/10/2026 11:41:38][ERROR] fetchStore failed for https://m2k3a.github.io/mangayomi-extensions/index.json: TimeoutException after 0:00:25.000000: Future not completed
+[28/10/2026 11:41:38][ERROR] fetchStore failed for https://kohiden.xyz/Kohi-den/extensions/raw/branch/main/index.min.json: ClientException: Connection closed before full header was received, uri=https://kohiden.xyz/Kohi-den/extensions/raw/branch/main/index.min.json
+[28/10/2026 11:43:16][INFO] [Hợp nhất] Đã hợp nhất tự chọn 2 tiện ích: 920260010, 920260004

@@ -1,0 +1,10 @@
+44fd9a84c47a6e88f9d52efc57a7da4f4c38fb96c398fc4620f9b790ceb8f0a7  YomiHub-0.4.1-arm64-v8a.apk
+931e1c234e611a43c30c01d73bdfbea40697cefc0ce9a3ad2a96dc42703b1331  YomiHub-0.4.1-armeabi-v7a.apk
+58193abe2d5fddc7265e040cbb446bc2db7f10e18284a1fe7c7b16608727a403  YomiHub-0.4.1-x86_64.apk
+c5760737ee040a38f46076e28fc95858b6170086c1f2ce07a1ab3b9d0434caae  YumiHub-Android-TV-0.4.1-arm64-v8a.apk
+8673395954af2c2c64b210dc7a1b97d89374d4f97eb3baac1a791a37bbfe8c1b  YumiHub-Android-TV-0.4.1-armeabi-v7a.apk
+eec127d2acd4b9fdabc187be8ddccfe81ee7de6fe697679b7f3d708611c2e4f6  YumiHub-Android-TV-0.4.1-x86_64.apk
+4c15bd2ef7507130708e09c69b5f8238f32a102d92cea0fc4ba84e333fe777f2  YomiHub-0.4.1-windows-x64.zip
+5cc05240762834765e3744c3f382dfb48d0e9822f15cc327aadb21d4ddef6d6d  YomiHub-0.4.1-windows-x64-full.zip
+b33abcc767b4105dd115a273c0efccbee52d3eaae14fc62467416d55d394f51e  YomiHub-0.4.1-windows-x64-Setup.exe
+8510b406cfe3a7afc58f19b53a4a47e6f8478705282da38de4515ace04bf1179  YomiHub-0.4.1-windows-x64.appxbundle

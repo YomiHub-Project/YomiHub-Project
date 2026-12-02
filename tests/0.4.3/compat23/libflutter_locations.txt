@@ -1,0 +1,14 @@
+
+FullName                                                                                                                                                                                         Length
+--------                                                                                                                                                                                         ------
+D:\yh\gradle-home\caches\9.3.1\transforms\07ec72bc44892a271b7b895aa39d8a80\workspace\transformed\armeabi_v7a_release-1.0.0-692136cb6582dbfc5af3fb33c2515a069f2f66d0\armeabi-v7a\libflutter.so 151593280
+D:\yh\gradle-home\caches\9.3.1\transforms\238f2d3b561cc4455fa68308e1d02c88\workspace\transformed\arm64_v8a_release-1.0.0-692136cb6582dbfc5af3fb33c2515a069f2f66d0\arm64-v8a\libflutter.so     165164528
+D:\yh\gradle-home\caches\9.3.1\transforms\7e5d49eca1433a6ebc5f3c838efef2e2\workspace\transformed\x86_64_release-1.0.0-692136cb6582dbfc5af3fb33c2515a069f2f66d0\x86_64\libflutter.so           165996904
+D:\yh\gradle-home\caches\transforms-3\2186bdf7ea2462c0c5b1864838bb4fd1\transformed\armeabi_v7a_release-1.0.0-cf56914b326edb0ccb123ffdc60f00060bd513fa\armeabi-v7a\libflutter.so                 7839808
+D:\yh\gradle-home\caches\transforms-3\36cee6026fa39caa3f21b7f157a6bfc3\transformed\arm64_v8a_release-1.0.0-cf56914b326edb0ccb123ffdc60f00060bd513fa\arm64-v8a\libflutter.so                    11057968
+D:\yh\gradle-home\caches\transforms-3\5002708f152af512c77877ba1f8b707a\transformed\x86_64_release-1.0.0-cf56914b326edb0ccb123ffdc60f00060bd513fa\x86_64\libflutter.so                          12134128
+D:\yh\build\mangayomi\build\app\intermediates\merged_native_libs\release\mergeReleaseNativeLibs\out\lib\x86_64\libflutter.so                                                                  165996904
+D:\yh\build\mangayomi\build\app\intermediates\stripped_native_libs\release\stripReleaseDebugSymbols\out\lib\x86_64\libflutter.so                                                               13051424
+
+
+

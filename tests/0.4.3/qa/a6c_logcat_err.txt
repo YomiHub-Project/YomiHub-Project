@@ -1,0 +1,196 @@
+--------- beginning of main
+
+10-28 10:08:47.409  3605  3605 E memtrack: Couldn't load memtrack module (No such file or directory)
+
+10-28 10:08:47.409  3605  3605 E android.os.Debug: failed to load memtrack module: -2
+
+--------- beginning of system
+
+10-28 10:08:47.796  3616  3616 E memtrack: Couldn't load memtrack module (No such file or directory)
+
+10-28 10:08:47.796  3616  3616 E android.os.Debug: failed to load memtrack module: -2
+
+10-28 10:08:48.010  1979  2141 E Surface : getSlotFromBufferLocked: unknown buffer: 0x7fbb96464e00
+
+10-28 10:08:48.731  3625  3625 E FlutterLoader: Flutter initialization failed.
+
+10-28 10:08:48.731  3625  3625 E FlutterLoader: java.util.concurrent.ExecutionException: java.lang.UnsatisfiedLinkError: dlopen failed: cannot locate symbol "__fwrite_chk" referenced by "/data/data/com.yomihub.app/app_lib/libflutter.so"...
+
+10-28 10:08:48.731  3625  3625 E FlutterLoader: 	at java.util.concurrent.FutureTask.report(FutureTask.java:94)
+
+10-28 10:08:48.731  3625  3625 E FlutterLoader: 	at java.util.concurrent.FutureTask.get(FutureTask.java:164)
+
+10-28 10:08:48.731  3625  3625 E FlutterLoader: 	at ns.a(r8-map-id-b48ab627fc2741dbcdec3ab1461c44d8f0551a7606c0201e58703df37634a48a:41)
+
+10-28 10:08:48.731  3625  3625 E FlutterLoader: 	at tr.<init>(r8-map-id-b48ab627fc2741dbcdec3ab1461c44d8f0551a7606c0201e58703df37634a48a:32)
+
+10-28 10:08:48.731  3625  3625 E FlutterLoader: 	at fr.e(r8-map-id-b48ab627fc2741dbcdec3ab1461c44d8f0551a7606c0201e58703df37634a48a:267)
+
+10-28 10:08:48.731  3625  3625 E FlutterLoader: 	at bs.onAttach(r8-map-id-b48ab627fc2741dbcdec3ab1461c44d8f0551a7606c0201e58703df37634a48a:16)
+
+10-28 10:08:48.731  3625  3625 E FlutterLoader: 	at androidx.fragment.app.Fragment.performAttach(r8-map-id-b48ab627fc2741dbcdec3ab1461c44d8f0551a7606c0201e58703df37634a48a:50)
+
+10-28 10:08:48.731  3625  3625 E FlutterLoader: 	at androidx.fragment.app.FragmentStateManager.attach(r8-map-id-b48ab627fc2741dbcdec3ab1461c44d8f0551a7606c0201e58703df37634a48a:168)
+
+10-28 10:08:48.731  3625  3625 E FlutterLoader: 	at androidx.fragment.app.FragmentStateManager.moveToExpectedState(r8-map-id-b48ab627fc2741dbcdec3ab1461c44d8f0551a7606c0201e58703df37634a48a:135)
+
+10-28 10:08:48.731  3625  3625 E FlutterLoader: 	at androidx.fragment.app.FragmentManager.executeOpsTogether(r8-map-id-b48ab627fc2741dbcdec3ab1461c44d8f0551a7606c0201e58703df37634a48a:348)
+
+10-28 10:08:48.731  3625  3625 E FlutterLoader: 	at androidx.fragment.app.FragmentManager.removeRedundantOperationsAndExecute(r8-map-id-b48ab627fc2741dbcdec3ab1461c44d8f0551a7606c0201e58703df37634a48a:82)
+
+10-28 10:08:48.731  3625  3625 E FlutterLoader: 	at androidx.fragment.app.FragmentManager.execPendingActions(r8-map-id-b48ab627fc2741dbcdec3ab1461c44d8f0551a7606c0201e58703df37634a48a:115)
+
+10-28 10:08:48.731  3625  3625 E FlutterLoader: 	at androidx.fragment.app.FragmentManager.dispatchStateChange(r8-map-id-b48ab627fc2741dbcdec3ab1461c44d8f0551a7606c0201e58703df37634a48a:41)
+
+10-28 10:08:48.731  3625  3625 E FlutterLoader: 	at androidx.fragment.app.FragmentManager.dispatchActivityCreated(r8-map-id-b48ab627fc2741dbcdec3ab1461c44d8f0551a7606c0201e58703df37634a48a:12)
+
+10-28 10:08:48.731  3625  3625 E FlutterLoader: 	at androidx.fragment.app.FragmentController.dispatchActivityCreated(r8-map-id-b48ab627fc2741dbcdec3ab1461c44d8f0551a7606c0201e58703df37634a48a:7)
+
+10-28 10:08:48.731  3625  3625 E FlutterLoader: 	at androidx.fragment.app.FragmentActivity.onStart(r8-map-id-b48ab627fc2741dbcdec3ab1461c44d8f0551a7606c0201e58703df37634a48a:21)
+
+10-28 10:08:48.731  3625  3625 E FlutterLoader: 	at android.app.Instrumentation.callActivityOnStart(Instrumentation.java:1237)
+
+10-28 10:08:48.731  3625  3625 E FlutterLoader: 	at android.app.Activity.performStart(Activity.java:6253)
+
+10-28 10:08:48.731  3625  3625 E FlutterLoader: 	at android.app.ActivityThread.performLaunchActivity(ActivityThread.java:2379)
+
+10-28 10:08:48.731  3625  3625 E FlutterLoader: 	at android.app.ActivityThread.handleLaunchActivity(ActivityThread.java:2476)
+
+10-28 10:08:48.731  3625  3625 E FlutterLoader: 	at android.app.ActivityThread.-wrap11(ActivityThread.java)
+
+10-28 10:08:48.731  3625  3625 E FlutterLoader: 	at android.app.ActivityThread$H.handleMessage(ActivityThread.java:1344)
+
+10-28 10:08:48.731  3625  3625 E FlutterLoader: 	at android.os.Handler.dispatchMessage(Handler.java:102)
+
+10-28 10:08:48.731  3625  3625 E FlutterLoader: 	at android.os.Looper.loop(Looper.java:148)
+
+10-28 10:08:48.731  3625  3625 E FlutterLoader: 	at android.app.ActivityThread.main(ActivityThread.java:5417)
+
+10-28 10:08:48.731  3625  3625 E FlutterLoader: 	at java.lang.reflect.Method.invoke(Native Method)
+
+10-28 10:08:48.731  3625  3625 E FlutterLoader: 	at com.android.internal.os.ZygoteInit$MethodAndArgsCaller.run(ZygoteInit.java:726)
+
+10-28 10:08:48.731  3625  3625 E FlutterLoader: 	at com.android.internal.os.ZygoteInit.main(ZygoteInit.java:616)
+
+10-28 10:08:48.731  3625  3625 E FlutterLoader: Caused by: java.lang.UnsatisfiedLinkError: dlopen failed: cannot locate symbol "__fwrite_chk" referenced by "/data/data/com.yomihub.app/app_lib/libflutter.so"...
+
+10-28 10:08:48.731  3625  3625 E FlutterLoader: 	at java.lang.Runtime.load(Runtime.java:332)
+
+10-28 10:08:48.731  3625  3625 E FlutterLoader: 	at java.lang.System.load(System.java:1069)
+
+10-28 10:08:48.731  3625  3625 E FlutterLoader: 	at io.flutter.embedding.engine.FlutterJNI.loadLibrary(r8-map-id-b48ab627fc2741dbcdec3ab1461c44d8f0551a7606c0201e58703df37634a48a:468)
+
+10-28 10:08:48.731  3625  3625 E FlutterLoader: 	at ls.call(r8-map-id-b48ab627fc2741dbcdec3ab1461c44d8f0551a7606c0201e58703df37634a48a:18)
+
+10-28 10:08:48.731  3625  3625 E FlutterLoader: 	at java.util.concurrent.FutureTask.run(FutureTask.java:237)
+
+10-28 10:08:48.731  3625  3625 E FlutterLoader: 	at java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1113)
+
+10-28 10:08:48.731  3625  3625 E FlutterLoader: 	at java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:588)
+
+10-28 10:08:48.731  3625  3625 E FlutterLoader: 	at java.lang.Thread.run(Thread.java:818)
+
+--------- beginning of crash
+
+10-28 10:08:48.731  3625  3625 E AndroidRuntime: FATAL EXCEPTION: main
+
+10-28 10:08:48.731  3625  3625 E AndroidRuntime: Process: com.yomihub.app, PID: 3625
+
+10-28 10:08:48.731  3625  3625 E AndroidRuntime: java.lang.RuntimeException: Unable to start activity ComponentInfo{com.yomihub.app/com.kodjodevf.mangayomi.MainActivity}: java.lang.RuntimeException: java.util.concurrent.ExecutionException: java.lang.UnsatisfiedLinkError: dlopen failed: cannot locate symbol "__fwrite_chk" referenced by "/data/data/com.yomihub.app/app_lib/libflutter.so"...
+
+10-28 10:08:48.731  3625  3625 E AndroidRuntime: 	at android.app.ActivityThread.performLaunchActivity(ActivityThread.java:2416)
+
+10-28 10:08:48.731  3625  3625 E AndroidRuntime: 	at android.app.ActivityThread.handleLaunchActivity(ActivityThread.java:2476)
+
+10-28 10:08:48.731  3625  3625 E AndroidRuntime: 	at android.app.ActivityThread.-wrap11(ActivityThread.java)
+
+10-28 10:08:48.731  3625  3625 E AndroidRuntime: 	at android.app.ActivityThread$H.handleMessage(ActivityThread.java:1344)
+
+10-28 10:08:48.731  3625  3625 E AndroidRuntime: 	at android.os.Handler.dispatchMessage(Handler.java:102)
+
+10-28 10:08:48.731  3625  3625 E AndroidRuntime: 	at android.os.Looper.loop(Looper.java:148)
+
+10-28 10:08:48.731  3625  3625 E AndroidRuntime: 	at android.app.ActivityThread.main(ActivityThread.java:5417)
+
+10-28 10:08:48.731  3625  3625 E AndroidRuntime: 	at java.lang.reflect.Method.invoke(Native Method)
+
+10-28 10:08:48.731  3625  3625 E AndroidRuntime: 	at com.android.internal.os.ZygoteInit$MethodAndArgsCaller.run(ZygoteInit.java:726)
+
+10-28 10:08:48.731  3625  3625 E AndroidRuntime: 	at com.android.internal.os.ZygoteInit.main(ZygoteInit.java:616)
+
+10-28 10:08:48.731  3625  3625 E AndroidRuntime: Caused by: java.lang.RuntimeException: java.util.concurrent.ExecutionException: java.lang.UnsatisfiedLinkError: dlopen failed: cannot locate symbol "__fwrite_chk" referenced by "/data/data/com.yomihub.app/app_lib/libflutter.so"...
+
+10-28 10:08:48.731  3625  3625 E AndroidRuntime: 	at lw.g(r8-map-id-b48ab627fc2741dbcdec3ab1461c44d8f0551a7606c0201e58703df37634a48a:3)
+
+10-28 10:08:48.731  3625  3625 E AndroidRuntime: 	at ns.a(r8-map-id-b48ab627fc2741dbcdec3ab1461c44d8f0551a7606c0201e58703df37634a48a:794)
+
+10-28 10:08:48.731  3625  3625 E AndroidRuntime: 	at tr.<init>(r8-map-id-b48ab627fc2741dbcdec3ab1461c44d8f0551a7606c0201e58703df37634a48a:32)
+
+10-28 10:08:48.731  3625  3625 E AndroidRuntime: 	at fr.e(r8-map-id-b48ab627fc2741dbcdec3ab1461c44d8f0551a7606c0201e58703df37634a48a:267)
+
+10-28 10:08:48.731  3625  3625 E AndroidRuntime: 	at bs.onAttach(r8-map-id-b48ab627fc2741dbcdec3ab1461c44d8f0551a7606c0201e58703df37634a48a:16)
+
+10-28 10:08:48.731  3625  3625 E AndroidRuntime: 	at androidx.fragment.app.Fragment.performAttach(r8-map-id-b48ab627fc2741dbcdec3ab1461c44d8f0551a7606c0201e58703df37634a48a:50)
+
+10-28 10:08:48.731  3625  3625 E AndroidRuntime: 	at androidx.fragment.app.FragmentStateManager.attach(r8-map-id-b48ab627fc2741dbcdec3ab1461c44d8f0551a7606c0201e58703df37634a48a:168)
+
+10-28 10:08:48.731  3625  3625 E AndroidRuntime: 	at androidx.fragment.app.FragmentStateManager.moveToExpectedState(r8-map-id-b48ab627fc2741dbcdec3ab1461c44d8f0551a7606c0201e58703df37634a48a:135)
+
+10-28 10:08:48.731  3625  3625 E AndroidRuntime: 	at androidx.fragment.app.FragmentManager.executeOpsTogether(r8-map-id-b48ab627fc2741dbcdec3ab1461c44d8f0551a7606c0201e58703df37634a48a:348)
+
+10-28 10:08:48.731  3625  3625 E AndroidRuntime: 	at androidx.fragment.app.FragmentManager.removeRedundantOperationsAndExecute(r8-map-id-b48ab627fc2741dbcdec3ab1461c44d8f0551a7606c0201e58703df37634a48a:82)
+
+10-28 10:08:48.731  3625  3625 E AndroidRuntime: 	at androidx.fragment.app.FragmentManager.execPendingActions(r8-map-id-b48ab627fc2741dbcdec3ab1461c44d8f0551a7606c0201e58703df37634a48a:115)
+
+10-28 10:08:48.731  3625  3625 E AndroidRuntime: 	at androidx.fragment.app.FragmentManager.dispatchStateChange(r8-map-id-b48ab627fc2741dbcdec3ab1461c44d8f0551a7606c0201e58703df37634a48a:41)
+
+10-28 10:08:48.731  3625  3625 E AndroidRuntime: 	at androidx.fragment.app.FragmentManager.dispatchActivityCreated(r8-map-id-b48ab627fc2741dbcdec3ab1461c44d8f0551a7606c0201e58703df37634a48a:12)
+
+10-28 10:08:48.731  3625  3625 E AndroidRuntime: 	at androidx.fragment.app.FragmentController.dispatchActivityCreated(r8-map-id-b48ab627fc2741dbcdec3ab1461c44d8f0551a7606c0201e58703df37634a48a:7)
+
+10-28 10:08:48.731  3625  3625 E AndroidRuntime: 	at androidx.fragment.app.FragmentActivity.onStart(r8-map-id-b48ab627fc2741dbcdec3ab1461c44d8f0551a7606c0201e58703df37634a48a:21)
+
+10-28 10:08:48.731  3625  3625 E AndroidRuntime: 	at android.app.Instrumentation.callActivityOnStart(Instrumentation.java:1237)
+
+10-28 10:08:48.731  3625  3625 E AndroidRuntime: 	at android.app.Activity.performStart(Activity.java:6253)
+
+10-28 10:08:48.731  3625  3625 E AndroidRuntime: 	at android.app.ActivityThread.performLaunchActivity(ActivityThread.java:2379)
+
+10-28 10:08:48.731  3625  3625 E AndroidRuntime: 	... 9 more
+
+10-28 10:08:48.731  3625  3625 E AndroidRuntime: Caused by: java.util.concurrent.ExecutionException: java.lang.UnsatisfiedLinkError: dlopen failed: cannot locate symbol "__fwrite_chk" referenced by "/data/data/com.yomihub.app/app_lib/libflutter.so"...
+
+10-28 10:08:48.731  3625  3625 E AndroidRuntime: 	at java.util.concurrent.FutureTask.report(FutureTask.java:94)
+
+10-28 10:08:48.731  3625  3625 E AndroidRuntime: 	at java.util.concurrent.FutureTask.get(FutureTask.java:164)
+
+10-28 10:08:48.731  3625  3625 E AndroidRuntime: 	at ns.a(r8-map-id-b48ab627fc2741dbcdec3ab1461c44d8f0551a7606c0201e58703df37634a48a:41)
+
+10-28 10:08:48.731  3625  3625 E AndroidRuntime: 	... 25 more
+
+10-28 10:08:48.731  3625  3625 E AndroidRuntime: Caused by: java.lang.UnsatisfiedLinkError: dlopen failed: cannot locate symbol "__fwrite_chk" referenced by "/data/data/com.yomihub.app/app_lib/libflutter.so"...
+
+10-28 10:08:48.731  3625  3625 E AndroidRuntime: 	at java.lang.Runtime.load(Runtime.java:332)
+
+10-28 10:08:48.731  3625  3625 E AndroidRuntime: 	at java.lang.System.load(System.java:1069)
+
+10-28 10:08:48.731  3625  3625 E AndroidRuntime: 	at 
+
+10-28 10:08:51.211  1252  1666 E SurfaceFlinger: ro.sf.lcd_density must be defined as a build property
+
+10-28 10:08:51.466  3647  3647 E memtrack: Couldn't load memtrack module (No such file or directory)
+
+10-28 10:08:51.466  3647  3647 E android.os.Debug: failed to load memtrack module: -2
+
+10-28 10:08:56.851  1252  1669 E SurfaceFlinger: ro.sf.lcd_density must be defined as a build property
+
+10-28 10:08:57.072  3662  3662 E memtrack: Couldn't load memtrack module (No such file or directory)
+
+10-28 10:08:57.072  3662  3662 E android.os.Debug: failed to load memtrack module: -2
+
+10-28 10:09:07.411  1252  1996 E SurfaceFlinger: ro.sf.lcd_density must be defined as a build property
+
+10-28 10:09:07.634  3678  3678 E memtrack: Couldn't load memtrack module (No such file or directory)
+
+10-28 10:09:07.634  3678  3678 E android.os.Debug: failed to load memtrack module: -2
+

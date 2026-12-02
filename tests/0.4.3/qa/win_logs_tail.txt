@@ -1,0 +1,40 @@
+[25/10/2026 22:33:38][WARNING] [Hiệu năng] Giao diện bị treo 2.8 giây (luồng UI bị chặn)
+[25/10/2026 22:33:43][INFO] Image/network load failed: Bad state: Failed to load https://i.hinhgg.com/ebook/230x300/houkago-family-restaurant-de-class-no-ano-ko-to_1727694178.png.
+[25/10/2026 22:33:43][ERROR] fetchStore failed for https://kohiden.xyz/Kohi-den/extensions/raw/branch/main/index.min.json: ClientException: Connection closed before full header was received, uri=https://kohiden.xyz/Kohi-den/extensions/raw/branch/main/index.min.json
+[25/10/2026 22:33:43][WARNING] fetchSourcesList: https://kohiden.xyz/Kohi-den/extensions/raw/branch/main/index.min.json unreachable: ClientException: Connection closed before full header was received, uri=https://kohiden.xyz/Kohi-den/extensions/raw/branch/main/index.min.json
+[25/10/2026 22:33:44][INFO] Image/network load failed: Bad state: Failed to load https://hentaicb.help/wp-content/uploads/2025/08/co-dau-cua-orc.webp.
+[25/10/2026 22:33:44][ERROR] fetchStore failed for https://kohiden.xyz/Kohi-den/extensions/raw/branch/main/index.min.json: ClientException: Connection closed before full header was received, uri=https://kohiden.xyz/Kohi-den/extensions/raw/branch/main/index.min.json
+[25/10/2026 22:33:45][ERROR] fetchStore failed for https://kohiden.xyz/Kohi-den/extensions/raw/branch/main/index.min.json: ClientException: Connection closed before full header was received, uri=https://kohiden.xyz/Kohi-den/extensions/raw/branch/main/index.min.json
+[26/10/2026 08:50:19][WARNING] 
+
+Logger initialized
+
+
+[26/10/2026 08:50:20][INFO] [Hiệu năng] Khung hình chậm: dựng 0ms, vẽ 1238ms
+[26/10/2026 08:50:21][INFO] Refreshed MAL token!
+[26/10/2026 08:50:28][ERROR] fetchStore failed for https://kohiden.xyz/Kohi-den/extensions/raw/branch/main/index.min.json: ClientException: Connection closed before full header was received, uri=https://kohiden.xyz/Kohi-den/extensions/raw/branch/main/index.min.json
+[26/10/2026 08:50:28][WARNING] fetchSourcesList: https://kohiden.xyz/Kohi-den/extensions/raw/branch/main/index.min.json unreachable: ClientException: Connection closed before full header was received, uri=https://kohiden.xyz/Kohi-den/extensions/raw/branch/main/index.min.json
+[26/10/2026 08:50:29][ERROR] fetchStore failed for https://kohiden.xyz/Kohi-den/extensions/raw/branch/main/index.min.json: ClientException: Connection closed before full header was received, uri=https://kohiden.xyz/Kohi-den/extensions/raw/branch/main/index.min.json
+[26/10/2026 08:50:29][ERROR] fetchStore failed for https://kohiden.xyz/Kohi-den/extensions/raw/branch/main/index.min.json: ClientException: Connection closed before full header was received, uri=https://kohiden.xyz/Kohi-den/extensions/raw/branch/main/index.min.json
+[26/10/2026 08:50:30][INFO] Image/network load failed: Bad state: Failed to load https://i.hinhgg.com/ebook/230x300/houkago-family-restaurant-de-class-no-ano-ko-to_1727694178.png.
+[26/10/2026 08:50:31][INFO] Image/network load failed: Bad state: Failed to load https://hentaicb.help/wp-content/uploads/2025/08/ban-chat-khong-the-tach-roi.webp.
+[26/10/2026 08:50:45][INFO] Image/network load failed: Bad state: Failed to load https://cdn77-pic.xvideos-cdn.com/videos/thumbs169ll/1a/81/2f/1a812ff3d5f066faf2cb7e27fbec4939/1a812ff3d5f066faf2cb7e27fbec4939.16.jpg.
+[26/10/2026 08:50:46][INFO] Image/network load failed: Bad state: Failed to load https://rule34video.com/contents/videos_screenshots/3960000/3960626/320x180/1.jpg.
+[28/10/2026 11:39:22][WARNING] 
+
+Logger initialized
+
+
+[28/10/2026 11:39:28][INFO] [Hiệu năng] Khung hình chậm: dựng 704ms, vẽ 80ms
+[28/10/2026 11:41:05][ERROR] fetchStore failed for https://raw.githubusercontent.com/keiyoushi/extensions/repo/index.min.json: TimeoutException after 0:00:25.000000: Future not completed
+[28/10/2026 11:41:05][ERROR] fetchStore failed for https://raw.githubusercontent.com/yuzono/anime-repo/repo/index.min.json: TimeoutException after 0:00:25.000000: Future not completed
+[28/10/2026 11:41:05][ERROR] fetchStore failed for https://raw.githubusercontent.com/kodjodevf/mangayomi-extensions/refs/heads/main/novel_index.json: TimeoutException after 0:00:25.000000: Future not completed
+[28/10/2026 11:41:11][INFO] [Hiệu năng] Khung hình chậm: dựng 6ms, vẽ 1835ms
+[28/10/2026 11:41:30][WARNING] [Hiệu năng] Giao diện bị treo 2.6 giây (luồng UI bị chặn)
+[28/10/2026 11:41:30][ERROR] fetchStore failed for https://codeberg.org/hollow/aniyomi-extensions-fr/media/branch/repo/index.min.json: TimeoutException after 0:00:25.000000: Future not completed
+[28/10/2026 11:41:31][ERROR] fetchStore failed for https://kohiden.xyz/Kohi-den/extensions/raw/branch/main/index.min.json: TimeoutException after 0:00:25.000000: Future not completed
+[28/10/2026 11:41:32][WARNING] fetchSourcesList: https://kohiden.xyz/Kohi-den/extensions/raw/branch/main/index.min.json unreachable: ClientException: Connection closed before full header was received, uri=https://kohiden.xyz/Kohi-den/extensions/raw/branch/main/index.min.json
+[28/10/2026 11:41:33][ERROR] fetchStore failed for https://kohiden.xyz/Kohi-den/extensions/raw/branch/main/index.min.json: ClientException: Connection closed before full header was received, uri=https://kohiden.xyz/Kohi-den/extensions/raw/branch/main/index.min.json
+[28/10/2026 11:41:38][ERROR] fetchStore failed for https://m2k3a.github.io/mangayomi-extensions/index.json: TimeoutException after 0:00:25.000000: Future not completed
+[28/10/2026 11:41:38][ERROR] fetchStore failed for https://kohiden.xyz/Kohi-den/extensions/raw/branch/main/index.min.json: ClientException: Connection closed before full header was received, uri=https://kohiden.xyz/Kohi-den/extensions/raw/branch/main/index.min.json
+[28/10/2026 11:43:16][INFO] [Hợp nhất] Đã hợp nhất tự chọn 2 tiện ích: 920260010, 920260004

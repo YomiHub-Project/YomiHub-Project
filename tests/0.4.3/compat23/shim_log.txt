@@ -1,0 +1,7 @@
+ndk D:\yh\tools\android-sdk\ndk\28.2.13676358
+x86_64 :  : 7424
+arm64-v8a :  : 8024
+armeabi-v7a :  : 6040
+android-arm-release 41981856
+android-arm64-release 42885483
+android-x64-release 43201673

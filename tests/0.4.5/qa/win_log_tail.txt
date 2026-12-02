@@ -1,0 +1,12 @@
+[30/10/2026 12:59:30][INFO] Image/network load failed: Bad state: Failed to load https://i.hinhgg.com/ebook/230x300/houkago-family-restaurant-de-class-no-ano-ko-to_1727694178.png.
+[30/10/2026 12:59:35][INFO] Image/network load failed: Bad state: Failed to load https://hentaicb.help/wp-content/uploads/2025/08/me-ke-tren-chuyen-tau.webp.
+[30/10/2026 13:55:16][WARNING] 
+
+Logger initialized
+
+
+[30/10/2026 13:55:18][INFO] Refreshed MAL token!
+[30/10/2026 13:55:20][INFO] Image/network load failed: Bad state: Failed to load https://i.hinhgg.com/ebook/230x300/houkago-family-restaurant-de-class-no-ano-ko-to_1727694178.png.
+[30/10/2026 13:55:22][WARNING] [Kho tiện ích] Không tải được kho https://kohiden.xyz/Kohi-den/extensions/raw/branch/main/index.min.json: ClientException: Connection closed before full header was received, uri=https://kohiden.xyz/Kohi-den/extensions/raw/branch/main/index.min.json
+[30/10/2026 13:55:22][WARNING] fetchSourcesList: https://kohiden.xyz/Kohi-den/extensions/raw/branch/main/index.min.json unreachable: ClientException: Connection closed before full header was received, uri=https://kohiden.xyz/Kohi-den/extensions/raw/branch/main/index.min.json
+[30/10/2026 13:55:25][INFO] Image/network load failed: Bad state: Failed to load https://hentaicb.help/wp-content/uploads/2025/08/duoc-me-va-em-gai-an-ui.webp.

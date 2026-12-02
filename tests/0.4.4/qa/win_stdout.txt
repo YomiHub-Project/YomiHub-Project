@@ -1,0 +1,11 @@
+package:media_kit_libs_windows_video registered.
+Problem getting physical monitors
+Problem getting physical monitors
+IsarCore using libmdbx: v0.13.8-temp-upstream-fix
+Problem getting physical monitors
+[LocalLibraryScanner] _scanDirectory start: name=local, path=C:\Users\nguye\Documents\YomiHub\local, platform=windows, platformVersion="Windows 10 Pro" 10.0 (Build 26300), configuredFolders=1
+[LocalLibraryScanner] configured local folders: name=local, path=C:\Users\nguye\Documents\YomiHub\local
+[LocalLibraryScanner] _scanDirectory directory probe [initial]: path=C:\Users\nguye\Documents\YomiHub\local, absolutePath=C:\Users\nguye\Documents\YomiHub\local, normalizedPath=C:/Users/nguye/Documents/YomiHub/local, parent=C:\Users\nguye\Documents\YomiHub, exists=false, parentExists=true, statType=notFound, statMode=---------, modified=1970-01-01T00:00:00.000Z
+[LocalLibraryScanner] _scanDirectory direct Android candidates: <none>
+[LocalLibraryScanner] _scanDirectory external_path candidates: <none>
+[LocalLibraryScanner] _scanDirectory skipped: directory does not exist or is not accessible: C:\Users\nguye\Documents\YomiHub\local

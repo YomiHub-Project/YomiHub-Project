@@ -1,0 +1,29 @@
+emb=D:\yh\gradle-home\caches\modules-2\files-2.1\io.flutter\flutter_embedding_release\1.0.0-692136cb6582dbfc5af3fb33c2515a069f2f66d0\5cca8241c566b4c3a9e09414b1e29e2a19902e99\flutter_embedding_release-1.0.0-692136cb6582dbfc5af3fb33c2515a069f2f66d0.jar
+ann=D:\yh\gradle-home\caches\modules-2\files-2.1\androidx.annotation\annotation-jvm\1.9.1\b17951747e38bf3986a24431b9ba0d039958aa5f\annotation-jvm-1.9.1.jar
+core=D:\yh\gradle-home\caches\modules-2\files-2.1\androidx.core\core\1.19.0\d02fce1ab8daa45d29ffc2f52f2046d71acdcb80\core-1.19.0.aar
+javac.exe : Note: D:\A.I Project\A.I Project - YomiHub 
+Project\YomiHub-Project\audit-0.4.3\compat23\embedding\src\io\flutter\view\AccessibilityViewEmbedder.java uses or 
+overrides a deprecated API.
+At D:\A.I Project\A.I Project - YomiHub Project\YomiHub-Project\audit-0.4.3\compat23\embedding\build_embedding.ps1:15 
+char:1
++ & 'D:\yh\tools\jdk\bin\javac.exe' -nowarn -proc:none --release 11 -en ...
++ ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (Note: D:\A.I Pr...deprecated API.:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+Note: Recompile with -Xlint:deprecation for details.
+javac exit 0
+io\flutter\plugin\editing\TextInputPlugin$1.class
+io\flutter\plugin\editing\TextInputPlugin$2.class
+io\flutter\plugin\editing\TextInputPlugin$3.class
+io\flutter\plugin\editing\TextInputPlugin$InputTarget$Type.class
+io\flutter\plugin\editing\TextInputPlugin$InputTarget.class
+io\flutter\plugin\editing\TextInputPlugin$MinMax.class
+io\flutter\plugin\editing\TextInputPlugin.class
+io\flutter\plugin\localization\LocalizationPlugin$1.class
+io\flutter\plugin\localization\LocalizationPlugin.class
+io\flutter\util\PathUtils.class
+io\flutter\view\AccessibilityViewEmbedder$ReflectionAccessors.class
+io\flutter\view\AccessibilityViewEmbedder$ViewAndId.class
+io\flutter\view\AccessibilityViewEmbedder.class
+jar exit 0 size 1542183

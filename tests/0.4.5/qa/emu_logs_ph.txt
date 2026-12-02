@@ -1,0 +1,6 @@
+[30/10/2026 20:05:25][WARNING] 
+
+Logger initialized
+
+
+[30/10/2026 20:09:27][WARNING] Shorts Pornhub (18+): lỗi phát video: Failed to open http://127.0.0.1:38667/yh_hls?u=https%3A%2F%2Fhv-h.phncdn.com%2Fhls%2Fvideos%2F202303%2F24%2F428088411%2F720P_4000K_428088411.mp4%2Fmaster.m3u8%3Fh%3DmdCm1M2h2pGAyhh8Pu0OC8qCJPA%253D%26e%3D1793369360%26f%3D1&h=eyJVc2VyLUFnZW50IjoiTW96aWxsYS81LjAgKExpbnV4OyBBbmRyb2lkIDE0OyBQaXhlbCA4KSBBcHBsZVdlYktpdC81MzcuMzYgKEtIVE1MLCBsaWtlIEdlY2tvKSBDaHJvbWUvMTQwLjAuMC4wIE1vYmlsZSBTYWZhcmkvNTM3LjM2IiwiUmVmZXJlciI6Imh0dHBzOi8vd3d3LnBvcm5odWIuY29tLyJ9.

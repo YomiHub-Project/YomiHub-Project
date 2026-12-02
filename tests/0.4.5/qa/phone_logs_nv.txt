@@ -1,0 +1,117 @@
+[30/10/2026 06:09:04][WARNING] 
+
+Logger initialized
+
+
+[30/10/2026 06:09:05][INFO] Refreshed MAL token!
+[30/10/2026 06:09:05][INFO] Refreshed Trakt.tv token!
+[30/10/2026 06:09:06][INFO] Image/network load failed: Bad state: Failed to load https://i.hinhhinh.com/ebook/190x247/chung-ta-song-chung-voi-nhau-di_1722789893.png?gt=hdfgdfg&mobile=2.
+[30/10/2026 06:09:08][INFO] Image/network load failed: Bad state: Failed to load https://nhattruyensss.com/images/comics/chung-ta-song-chung-voi-nhau-di.jpg.
+[30/10/2026 06:09:08][INFO] Image/network load failed: Bad state: Failed to load https://i.hinhgg.com/ebook/230x300/the-fairytale-like-you-goes-on-the-assault-1724266434.jpg.
+[30/10/2026 06:09:11][ERROR] [Booru App] Không tải được danh sách (Rule34, api.rule34.xxx): Rule34: missing authentication – trang yêu cầu tài khoản/API key: nhập trong Cài đặt › Booru App
+[30/10/2026 06:09:13][INFO] Image/network load failed: Bad state: Failed to load https://hentaicb.help/wp-content/uploads/2025/08/koigokoro.webp.
+[30/10/2026 06:09:52][INFO] [Hiệu năng] Hệ thống báo thiếu bộ nhớ (RAM máy 11.1 GB) – đã giải phóng: đã dọn bộ nhớ Java (GC), không còn bộ đệm nào khác
+[30/10/2026 09:10:57][WARNING] 
+
+Logger initialized
+
+
+[30/10/2026 09:10:58][INFO] Refreshed MAL token!
+[30/10/2026 09:10:58][INFO] Refreshed Trakt.tv token!
+[30/10/2026 09:10:59][INFO] [Hiệu năng] Khung hình chậm: dựng 421ms, vẽ 434ms
+[30/10/2026 09:11:00][INFO] Image/network load failed: Bad state: Failed to load https://i.hinhhinh.com/ebook/190x247/chung-ta-song-chung-voi-nhau-di_1722789893.png?gt=hdfgdfg&mobile=2.
+[30/10/2026 09:11:02][INFO] Image/network load failed: Bad state: Failed to load https://i.hinhgg.com/ebook/230x300/houkago-family-restaurant-de-class-no-ano-ko-to_1727694178.png.
+[30/10/2026 09:11:07][INFO] Image/network load failed: Bad state: Failed to load https://hentaicb.help/wp-content/uploads/2025/08/duoc-me-va-em-gai-an-ui.webp.
+[30/10/2026 09:11:56][INFO] Image/network load failed: Bad state: Failed to load https://nhattruyensss.com/images/comics/chung-ta-song-chung-voi-nhau-di.jpg.
+[30/10/2026 09:12:30][WARNING] Download index: 81 on disk, +9, -0
+[30/10/2026 09:13:11][INFO] [Hiệu năng] Hệ thống báo thiếu bộ nhớ (RAM máy 11.1 GB) – đã giải phóng: đã dọn bộ nhớ Java (GC), không còn bộ đệm nào khác
+[30/10/2026 09:38:32][WARNING] 
+
+Logger initialized
+
+
+[30/10/2026 09:38:34][INFO] Refreshed MAL token!
+[30/10/2026 09:38:34][INFO] Refreshed Trakt.tv token!
+[30/10/2026 09:38:35][INFO] Image/network load failed: Bad state: Failed to load https://i.hinhhinh.com/ebook/190x247/chung-ta-song-chung-voi-nhau-di_1722789893.png?gt=hdfgdfg&mobile=2.
+[30/10/2026 09:38:37][INFO] Image/network load failed: Bad state: Failed to load https://nhattruyensss.com/images/comics/chung-ta-song-chung-voi-nhau-di.jpg.
+[30/10/2026 09:38:37][INFO] Image/network load failed: Bad state: Failed to load https://i.hinhgg.com/ebook/230x300/isekai-yakkyoku-1726029836.jpg.
+[30/10/2026 09:38:42][INFO] Image/network load failed: Bad state: Failed to load https://hentaicb.help/wp-content/uploads/2020/04/lo-cua-di-ay.webp.
+[30/10/2026 09:44:28][ERROR] [Đồng bộ đám mây] Không tải bản sao lưu lên Telegram (bot): Exception: Telegram upload: HTTP 400 {"ok":false,"error_code":400,"description":"Bad Request: chat_id is empty"}
+[30/10/2026 10:07:34][WARNING] 
+
+Logger initialized
+
+
+[30/10/2026 10:07:36][INFO] Refreshed MAL token!
+[30/10/2026 10:07:36][INFO] Refreshed Trakt.tv token!
+[30/10/2026 10:07:39][INFO] Image/network load failed: Bad state: Failed to load https://i.hinhhinh.com/ebook/190x247/chung-ta-song-chung-voi-nhau-di_1722789893.png?gt=hdfgdfg&mobile=2.
+[30/10/2026 10:07:41][INFO] Image/network load failed: Bad state: Failed to load https://nhattruyensss.com/images/comics/chung-ta-song-chung-voi-nhau-di.jpg.
+[30/10/2026 10:07:41][INFO] Image/network load failed: Bad state: Failed to load https://i.hinhgg.com/ebook/230x300/toi-da-mua-mot-no-le-medusa-1723916123.jpg.
+[30/10/2026 10:07:46][INFO] Image/network load failed: Bad state: Failed to load https://hentaicb.help/wp-content/uploads/2025/08/xac-minh-trinh-tiet.webp.
+[30/10/2026 10:13:33][INFO] Image/network load failed: Bad state: Failed to load https://cdn77-pic.xvideos-cdn.com/videos/thumbs169ll/1a/81/2f/1a812ff3d5f066faf2cb7e27fbec4939/1a812ff3d5f066faf2cb7e27fbec4939.16.jpg.
+[30/10/2026 10:13:33][INFO] [Hiệu năng] Khung hình chậm: dựng 1054ms, vẽ 169ms
+[30/10/2026 10:13:34][INFO] Image/network load failed: Bad state: Failed to load https://rule34video.com/contents/videos_screenshots/3960000/3960626/320x180/1.jpg.
+[30/10/2026 10:14:39][INFO] Image/network load failed: Bad state: Failed to load https://cdn.javsts.com/wp-content/uploads/2025/08/072525-001-CARIB-1753423226.jpg.
+[30/10/2026 10:15:47][WARNING] 
+
+Logger initialized
+
+
+[30/10/2026 10:15:49][INFO] Refreshed MAL token!
+[30/10/2026 10:15:49][INFO] Refreshed Trakt.tv token!
+[30/10/2026 10:15:50][INFO] Image/network load failed: Bad state: Failed to load https://i.hinhhinh.com/ebook/190x247/chung-ta-song-chung-voi-nhau-di_1722789893.png?gt=hdfgdfg&mobile=2.
+[30/10/2026 10:15:51][INFO] Image/network load failed: Bad state: Failed to load https://nhattruyensss.com/images/comics/chung-ta-song-chung-voi-nhau-di.jpg.
+[30/10/2026 10:15:51][INFO] Image/network load failed: Bad state: Failed to load https://i.hinhgg.com/ebook/230x300/toi-da-mua-mot-no-le-medusa-1723916123.jpg.
+[30/10/2026 10:15:56][INFO] Image/network load failed: Bad state: Failed to load https://hentaicb.help/wp-content/uploads/2025/08/ban-chat-khong-the-tach-roi.webp.
+[30/10/2026 10:18:35][WARNING] [Booru App] Không tải được danh sách (Rule34, api.rule34.xxx): Rule34: missing authentication – trang yêu cầu tài khoản/API key: nhập trong Cài đặt › Booru App
+[30/10/2026 10:21:12][INFO] [Hiệu năng] Khung hình chậm: dựng 967ms, vẽ 15ms
+[30/10/2026 10:27:28][INFO] ChapterRecognition: no number detected in "Trực tiếp" (manga: "VTV1") – chapters of this series keep their source order
+[30/10/2026 10:27:38][INFO] [Trình phát] Tiếp tục xem video tại 46s
+[30/10/2026 10:27:40][ERROR] [Trình phát] Lỗi video không tải được: Cannot seek in this stream.
+[30/10/2026 10:27:40][ERROR] [Trình phát] Lỗi video không tải được: You can force it with '--force-seekable=yes'.
+[30/10/2026 10:27:40][INFO] [Trình phát] Tiếp tục xem video tại 46s
+[30/10/2026 10:27:41][ERROR] [Trình phát] Lỗi video không tải được: Cannot seek in this stream.
+[30/10/2026 10:27:41][ERROR] [Trình phát] Lỗi video không tải được: You can force it with '--force-seekable=yes'.
+[30/10/2026 10:27:41][INFO] [Trình phát] Tiếp tục xem video tại 46s
+[30/10/2026 10:27:41][INFO] [Trình phát] Tiếp tục xem video tại 46s
+[30/10/2026 10:27:41][ERROR] [Trình phát] Lỗi video không tải được: Cannot seek in this stream.
+[30/10/2026 10:27:41][ERROR] [Trình phát] Lỗi video không tải được: You can force it with '--force-seekable=yes'.
+[30/10/2026 10:27:41][ERROR] [Trình phát] Lỗi video không tải được: Cannot seek in this stream.
+[30/10/2026 10:27:41][ERROR] [Trình phát] Lỗi video không tải được: You can force it with '--force-seekable=yes'.
+[30/10/2026 10:33:49][WARNING] 
+
+Logger initialized
+
+
+[30/10/2026 10:33:51][INFO] Refreshed MAL token!
+[30/10/2026 10:33:51][INFO] Refreshed Trakt.tv token!
+[30/10/2026 10:33:52][INFO] Image/network load failed: Bad state: Failed to load https://i.hinhhinh.com/ebook/190x247/chung-ta-song-chung-voi-nhau-di_1722789893.png?gt=hdfgdfg&mobile=2.
+[30/10/2026 10:33:54][INFO] Image/network load failed: Bad state: Failed to load https://nhattruyensss.com/images/comics/chung-ta-song-chung-voi-nhau-di.jpg.
+[30/10/2026 10:33:54][INFO] Image/network load failed: Bad state: Failed to load https://i.hinhgg.com/ebook/230x300/houkago-family-restaurant-de-class-no-ano-ko-to_1727694178.png.
+[30/10/2026 10:33:58][INFO] Image/network load failed: Bad state: Failed to load https://hentaicb.help/wp-content/uploads/2025/08/im-looking-forward-to-tonight.webp.
+[30/10/2026 11:00:30][WARNING] 
+
+Logger initialized
+
+
+[30/10/2026 11:00:32][INFO] Refreshed MAL token!
+[30/10/2026 11:00:32][INFO] Refreshed Trakt.tv token!
+[30/10/2026 11:00:34][INFO] Image/network load failed: Bad state: Failed to load https://i.hinhhinh.com/ebook/190x247/chung-ta-song-chung-voi-nhau-di_1722789893.png?gt=hdfgdfg&mobile=2.
+[30/10/2026 11:00:34][INFO] Image/network load failed: Bad state: Failed to load https://nhattruyensss.com/images/comics/chung-ta-song-chung-voi-nhau-di.jpg.
+[30/10/2026 11:00:35][INFO] Image/network load failed: Bad state: Failed to load https://i.hinhgg.com/ebook/230x300/kiwi-medio-yuki-sama_1751943858.jpg.
+[30/10/2026 11:00:40][INFO] Image/network load failed: Bad state: Failed to load https://hentaicb.help/wp-content/uploads/2025/08/duoc-me-va-em-gai-an-ui.webp.
+[30/10/2026 11:02:14][WARNING] 
+
+Logger initialized
+
+
+[30/10/2026 11:02:17][INFO] Refreshed MAL token!
+[30/10/2026 11:02:17][INFO] Refreshed Trakt.tv token!
+[30/10/2026 11:02:19][INFO] Image/network load failed: Bad state: Failed to load https://i.hinhhinh.com/ebook/190x247/chung-ta-song-chung-voi-nhau-di_1722789893.png?gt=hdfgdfg&mobile=2.
+[30/10/2026 11:02:20][INFO] Image/network load failed: Bad state: Failed to load https://nhattruyensss.com/images/comics/chung-ta-song-chung-voi-nhau-di.jpg.
+[30/10/2026 11:02:20][INFO] Image/network load failed: Bad state: Failed to load https://i.hinhgg.com/ebook/230x300/the-fairytale-like-you-goes-on-the-assault-1724266434.jpg.
+[30/10/2026 11:02:25][INFO] Image/network load failed: Bad state: Failed to load https://hentaicb.help/wp-content/uploads/2025/08/xac-minh-trinh-tiet.webp.
+[30/10/2026 11:05:50][INFO] Image/network load failed: Bad state: Failed to load https://cdn77-pic.xvideos-cdn.com/videos/thumbs169ll/f8/83/d1/f883d1c1b977fb66276606dd1a817c1b/f883d1c1b977fb66276606dd1a817c1b.16.jpg.
+[30/10/2026 11:05:51][INFO] Image/network load failed: Bad state: Failed to load https://rule34video.com/contents/videos_screenshots/3960000/3960626/320x180/1.jpg.
+[30/10/2026 11:07:01][INFO] Image/network load failed: Bad state: Failed to load https://cdn.javsts.com/wp-content/uploads/2025/08/072525-001-CARIB-1753423226.jpg.
+[30/10/2026 11:33:05][INFO] [Hiệu năng] Khung hình chậm: dựng 1195ms, vẽ 6ms

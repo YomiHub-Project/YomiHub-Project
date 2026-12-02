@@ -1,0 +1,38 @@
+[30/10/2026 06:09:04][WARNING] 
+
+Logger initialized
+
+
+[30/10/2026 06:09:05][INFO] Refreshed MAL token!
+[30/10/2026 06:09:05][INFO] Refreshed Trakt.tv token!
+[30/10/2026 06:09:06][INFO] Image/network load failed: Bad state: Failed to load https://i.hinhhinh.com/ebook/190x247/chung-ta-song-chung-voi-nhau-di_1722789893.png?gt=hdfgdfg&mobile=2.
+[30/10/2026 06:09:08][INFO] Image/network load failed: Bad state: Failed to load https://nhattruyensss.com/images/comics/chung-ta-song-chung-voi-nhau-di.jpg.
+[30/10/2026 06:09:08][INFO] Image/network load failed: Bad state: Failed to load https://i.hinhgg.com/ebook/230x300/the-fairytale-like-you-goes-on-the-assault-1724266434.jpg.
+[30/10/2026 06:09:11][ERROR] [Booru App] Không tải được danh sách (Rule34, api.rule34.xxx): Rule34: missing authentication – trang yêu cầu tài khoản/API key: nhập trong Cài đặt › Booru App
+[30/10/2026 06:09:13][INFO] Image/network load failed: Bad state: Failed to load https://hentaicb.help/wp-content/uploads/2025/08/koigokoro.webp.
+[30/10/2026 06:09:52][INFO] [Hiệu năng] Hệ thống báo thiếu bộ nhớ (RAM máy 11.1 GB) – đã giải phóng: đã dọn bộ nhớ Java (GC), không còn bộ đệm nào khác
+[30/10/2026 09:10:57][WARNING] 
+
+Logger initialized
+
+
+[30/10/2026 09:10:58][INFO] Refreshed MAL token!
+[30/10/2026 09:10:58][INFO] Refreshed Trakt.tv token!
+[30/10/2026 09:10:59][INFO] [Hiệu năng] Khung hình chậm: dựng 421ms, vẽ 434ms
+[30/10/2026 09:11:00][INFO] Image/network load failed: Bad state: Failed to load https://i.hinhhinh.com/ebook/190x247/chung-ta-song-chung-voi-nhau-di_1722789893.png?gt=hdfgdfg&mobile=2.
+[30/10/2026 09:11:02][INFO] Image/network load failed: Bad state: Failed to load https://i.hinhgg.com/ebook/230x300/houkago-family-restaurant-de-class-no-ano-ko-to_1727694178.png.
+[30/10/2026 09:11:07][INFO] Image/network load failed: Bad state: Failed to load https://hentaicb.help/wp-content/uploads/2025/08/duoc-me-va-em-gai-an-ui.webp.
+[30/10/2026 09:11:56][INFO] Image/network load failed: Bad state: Failed to load https://nhattruyensss.com/images/comics/chung-ta-song-chung-voi-nhau-di.jpg.
+[30/10/2026 09:12:30][WARNING] Download index: 81 on disk, +9, -0
+[30/10/2026 09:13:11][INFO] [Hiệu năng] Hệ thống báo thiếu bộ nhớ (RAM máy 11.1 GB) – đã giải phóng: đã dọn bộ nhớ Java (GC), không còn bộ đệm nào khác
+[30/10/2026 09:38:32][WARNING] 
+
+Logger initialized
+
+
+[30/10/2026 09:38:34][INFO] Refreshed MAL token!
+[30/10/2026 09:38:34][INFO] Refreshed Trakt.tv token!
+[30/10/2026 09:38:35][INFO] Image/network load failed: Bad state: Failed to load https://i.hinhhinh.com/ebook/190x247/chung-ta-song-chung-voi-nhau-di_1722789893.png?gt=hdfgdfg&mobile=2.
+[30/10/2026 09:38:37][INFO] Image/network load failed: Bad state: Failed to load https://nhattruyensss.com/images/comics/chung-ta-song-chung-voi-nhau-di.jpg.
+[30/10/2026 09:38:37][INFO] Image/network load failed: Bad state: Failed to load https://i.hinhgg.com/ebook/230x300/isekai-yakkyoku-1726029836.jpg.
+[30/10/2026 09:38:42][INFO] Image/network load failed: Bad state: Failed to load https://hentaicb.help/wp-content/uploads/2020/04/lo-cua-di-ay.webp.

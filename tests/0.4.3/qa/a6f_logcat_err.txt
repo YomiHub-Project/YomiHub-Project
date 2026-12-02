@@ -1,0 +1,30 @@
+--------- beginning of main
+
+--------- beginning of system
+
+10-28 12:33:07.691  3194  3194 E memtrack: Couldn't load memtrack module (No such file or directory)
+
+10-28 12:33:07.691  3194  3194 E android.os.Debug: failed to load memtrack module: -2
+
+10-28 12:33:07.844  1984  2157 E Surface : getSlotFromBufferLocked: unknown buffer: 0x7fb7e6de0a40
+
+10-28 12:33:08.373  1258  1668 E SurfaceFlinger: ro.sf.lcd_density must be defined as a build property
+
+10-28 12:33:11.093  1258  1668 E SurfaceFlinger: ro.sf.lcd_density must be defined as a build property
+
+10-28 12:33:11.297  3241  3241 E memtrack: Couldn't load memtrack module (No such file or directory)
+
+10-28 12:33:11.297  3241  3241 E android.os.Debug: failed to load memtrack module: -2
+
+10-28 12:33:16.661  1258  1668 E SurfaceFlinger: ro.sf.lcd_density must be defined as a build property
+
+10-28 12:33:16.860  3256  3256 E memtrack: Couldn't load memtrack module (No such file or directory)
+
+10-28 12:33:16.860  3256  3256 E android.os.Debug: failed to load memtrack module: -2
+
+10-28 12:33:27.260  1258  2034 E SurfaceFlinger: ro.sf.lcd_density must be defined as a build property
+
+10-28 12:33:27.451  3272  3272 E memtrack: Couldn't load memtrack module (No such file or directory)
+
+10-28 12:33:27.451  3272  3272 E android.os.Debug: failed to load memtrack module: -2
+

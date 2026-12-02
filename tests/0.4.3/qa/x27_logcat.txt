@@ -1,0 +1,1151 @@
+--------- beginning of main
+10-29 08:10:42.482 E/Zygote  ( 8164): process_name_ptr:8164 com.yomihub.app
+10-29 08:10:42.483 E/Zygote  ( 8164): SetMemoryProtected process_name_ptr:8164 com.yomihub.app
+10-29 08:10:42.491 I/com.yomihub.app( 8164): Using generational CollectorTypeCMC GC.
+10-29 08:10:42.498 D/nativeloader( 8164): Load libframework-connectivity-tiramisu-jni.so using APEX ns com_android_tethering for caller /apex/com.android.tethering/javalib/framework-connectivity-t.jar: ok
+--------- beginning of system
+10-29 08:10:42.501 I/ActivityThread( 8164): Current dynamic renderEngine type=0
+10-29 08:10:42.510 D/MiuiDownscaleImpl( 8164): set override inverted scale : 1.0
+10-29 08:10:42.512 I/RENDER_TURBO( 8164): onActivityThreadCreate not in white list, pkg=com.yomihub.app, type=goya
+10-29 08:10:42.514 D/AppScoutStateMachine( 8164): 8164-ScoutStateMachinecreated
+10-29 08:10:42.518 D/ActivityThread( 8164): setEmbeddedParam packageName=com.yomihub.app processName=com.yomihub.app isEmbedded=false isIsolated=false
+10-29 08:10:42.519 D/ApplicationLoaders( 8164): Returning zygote-cached class loader: /system_ext/framework/androidx.window.extensions.jar
+10-29 08:10:42.519 D/ApplicationLoaders( 8164): Returning zygote-cached class loader: /system_ext/framework/androidx.window.sidecar.jar
+10-29 08:10:42.522 I/com.yomihub.app( 8164): Duplicate interns in the .data.img.rel.ro section of /data/app/~~7dyq0Y7-8PgcGoE8R0JCtQ==/com.yomihub.app-oYf5240BVgKvMB0iFYB0Lw==/oat/arm64/base.odex mapped to immutable spaces.
+10-29 08:10:42.523 D/nativeloader( 8164): Configuring clns-10 for other apk /data/app/~~7dyq0Y7-8PgcGoE8R0JCtQ==/com.yomihub.app-oYf5240BVgKvMB0iFYB0Lw==/base.apk. target_sdk_version=36, uses_libraries=, library_path=/data/app/~~7dyq0Y7-8PgcGoE8R0JCtQ==/com.yomihub.app-oYf5240BVgKvMB0iFYB0Lw==/lib/arm64:/data/app/~~7dyq0Y7-8PgcGoE8R0JCtQ==/com.yomihub.app-oYf5240BVgKvMB0iFYB0Lw==/base.apk!/lib/arm64-v8a, permitted_path=/data:/mnt/expand:/data/user/0/com.yomihub.app
+10-29 08:10:42.524 I/com.yomihub.app( 8164): AssetManager2(0xb400007861334c18) locale list changing from [] to [vi-VN]
+10-29 08:10:42.525 E/MiuiPreloadClassImpl( 8164): invoke error.
+10-29 08:10:42.525 D/MiuiMonitorThread( 8164): Shared singleton Thread for stability monitor start
+10-29 08:10:42.526 D/HWUI    ( 8164): [HWUI] Flag vulkan_enhance_pipeline_cache enabled
+10-29 08:10:42.526 D/HWUI    ( 8164): [HWUI] EnhanceVkPipelineCache is enabled
+10-29 08:10:42.526 D/HWUI    ( 8164): [HWUI] Flag ddre enabled
+10-29 08:10:42.527 V/GraphicsEnvironment( 8164): Currently set values for:
+10-29 08:10:42.527 V/GraphicsEnvironment( 8164):   angle_gl_driver_selection_pkgs=[com.android.angle, com.linecorp.b612.android, com.campmobile.snow, com.google.android.apps.tachyon]
+10-29 08:10:42.527 V/GraphicsEnvironment( 8164):   angle_gl_driver_selection_values=[angle, native, native, native]
+10-29 08:10:42.527 V/GraphicsEnvironment( 8164): com.yomihub.app is not listed in per-application setting
+10-29 08:10:42.527 V/GraphicsEnvironment( 8164): ANGLE allowlist from config: 
+10-29 08:10:42.527 V/GraphicsEnvironment( 8164): com.yomihub.app is not listed in ANGLE allowlist or settings, returning default
+10-29 08:10:42.527 V/GraphicsEnvironment( 8164): App is not on the allowlist for updatable production driver.
+10-29 08:10:42.528 I/ActivityThread( 8164): TrafficStats init done
+10-29 08:10:42.529 I/ForceDarkHelperStubImpl( 8164): initialize for com.yomihub.app , ForceDarkAppConfig: null
+10-29 08:10:42.530 D/nativeloader( 8164): Load libforcedarkimpl.so using system ns (caller=/system_ext/framework/miui-framework.jar): ok
+10-29 08:10:42.531 D/HWUI    ( 8164): JNI_OnLoad success
+10-29 08:10:42.531 I/MiuiForceDarkConfig( 8164): setConfig density:3.250000, mainRule:0, secondaryRule:0, tertiaryRule:0
+10-29 08:10:42.533 I/com.yomihub.app( 8164): MiResources: find entry failed for resource 7f0803e1
+10-29 08:10:42.533 I/asset   ( 8164): MiResources: Not found for resource 7f0803e1
+10-29 08:10:42.533 I/com.yomihub.app( 8164): AssetManager2(this=0xb400007861334c18)
+10-29 08:10:42.533 D/ResMonitorStub( 8164): The current process type is: third_party_app, process name is: com.yomihub.app
+10-29 08:10:42.533 I/com.yomihub.app( 8164): ApkAssets: /system/framework/framework-res.apk,/vendor/overlay/FrameworkResOverlay/FrameworkResOverlay.apk,/vendor/overlay/FrameworkResOverlayExt/FrameworkResOverlayExt.apk,/vendor/overlay/FrameworkResOverlay_goya.apk,/product/overlay/CaptivePortalLoginFrameworkOverlay.apk,/product/overlay/CircleToSearchOverlay.apk,/product/overlay/GmsConfigOverlayASI_Features.apk,/product/overlay/GmsConfigOverlayCommon.apk,/product/overlay/GmsConfigOverlayComms.apk,/product/overlay/GmsConfigOverlayGSA.apk,/product/overlay/GmsConfigOverlayGeotz.apk,/product/overlay/GmsConfigOverlayPersonalSafety.apk,/product/overlay/GmsConfigOverlayPhotos.apk,/product/overlay/GmsConfigOverlaySearchSelector.apk,/product/overlay/GoogleExtServicesConfigOverlay.apk,/product/overlay/GoogleHealthFitnessFrameworkOverlay.apk,/product/overlay/GooglePermissionControllerFrameworkOverlay.apk,/product/overlay/MiuiServiceOverlay/MiuiServiceOverlay.apk,/product/overlay/ModuleMetadataGoogleOverlay.apk,/product/overlay/SafetyCenterMiuiConfigOverlay.apk,/product/overlay/framework-res__nosdcard__auto_generated_characteristics_rro.apk,/product/overlay/MiuiHomeLauncherResOverlay.apk,/product/overlay/AospFrameworkResOverlay.apk,/product/overlay/DevicesAndroidOverlay.apk,/product/overlay/MiuiGlobalWallpaperOverlay.apk,/product/overlay/AospFrameworkTelephonyResOverlay.apk,/system_ext/framework/framework-ext-res/framework-ext-res.apk,/product/overlay/MiuiFrameworkResOverlay.apk,/product/overlay/MiuiFrameworkTelephonyResOverlay.apk,/system_ext/app/mediatek-res/mediatek-res.apk,/data/app/~~7dyq0Y7-8PgcGoE8R0JCtQ==/com.yomihub.app-oYf5240BVgKvMB0iFYB0Lw==/base.apk,/data/resource-cache/com.android.systemui-neutral-hz23.frro,/data/resource-cache/com.android.systemui-accent-UTaL.frro,/data/resource-cache/com.android.systemui-dynamic-hKrZ.frro,
+10-29 08:10:42.533 I/com.yomihub.app( 8164): Package ID map: 01 -> 0, 02 -> 4, 03 -> 5, 04 -> 6, 05 -> 7, 06 -> 8, 07 -> 9, 08 -> 2, 09 -> 10, 0a -> 11, 0b -> 12, 0c -> 13, 0d -> 14, 0e -> 15, 0f -> 16, 10 -> 17, 11 -> 1, 12 -> 18, 13 -> 19, 14 -> 20, 15 -> 21, 16 -> 22, 17 -> 23, 18 -> 24, 19 -> 25, 1a -> 26, 1b -> 27, 1c -> 28, 1d -> 29, 1e -> 30, 7f -> 3, 
+10-29 08:10:42.533 I/com.yomihub.app( 8164): PG (01): android(01), android(01), android(01), android(01), android(01), android(01), android(01), 
+10-29 08:10:42.533 I/com.yomihub.app( 8164):     e[0x01] -> 0x01
+10-29 08:10:42.533 I/com.yomihub.app( 8164):     e[0x08] -> 0x08
+10-29 08:10:42.533 I/com.yomihub.app( 8164):     e[0x09] -> 0x09
+10-29 08:10:42.533 I/com.yomihub.app( 8164):     e[0x7f] -> 0x7f
+10-29 08:10:42.533 I/com.yomihub.app( 8164):   android -> 0
+10-29 08:10:42.533 I/com.yomihub.app( 8164):   android -> 0
+10-29 08:10:42.533 I/com.yomihub.app( 8164):   android -> 0
+10-29 08:10:42.533 I/com.yomihub.app( 8164):   android -> 0
+10-29 08:10:42.533 I/com.yomihub.app( 8164):   android -> 0
+10-29 08:10:42.533 I/com.yomihub.app( 8164):   android -> 0
+10-29 08:10:42.533 I/com.yomihub.app( 8164):   android -> 0
+10-29 08:10:42.533 I/com.yomihub.app( 8164): PG (11): android.miui(11), 
+10-29 08:10:42.533 I/com.yomihub.app( 8164):     e[0x01] -> 0x01
+10-29 08:10:42.533 I/com.yomihub.app( 8164):     e[0x08] -> 0x08
+10-29 08:10:42.533 I/com.yomihub.app( 8164):     e[0x09] -> 0x09
+10-29 08:10:42.533 I/com.yomihub.app( 8164):     e[0x11] -> 0x11
+10-29 08:10:42.533 I/com.yomihub.app( 8164):     e[0x7f] -> 0x7f
+10-29 08:10:42.533 I/com.yomihub.app( 8164):   android.miui -> 26
+10-29 08:10:42.533 I/com.yomihub.app( 8164): PG (08): com.mediatek(08), 
+10-29 08:10:42.533 I/com.yomihub.app( 8164):     e[0x01] -> 0x01
+10-29 08:10:42.533 I/com.yomihub.app( 8164):     e[0x08] -> 0x08
+10-29 08:10:42.533 I/com.yomihub.app( 8164):     e[0x09] -> 0x09
+10-29 08:10:42.533 I/com.yomihub.app( 8164):     e[0x7f] -> 0x7f
+10-29 08:10:42.533 I/com.yomihub.app( 8164):   com.mediatek -> 29
+10-29 08:10:42.533 I/com.yomihub.app( 8164): PG (7f): com.yomihub.app(7f), 
+10-29 08:10:42.533 I/com.yomihub.app( 8164):     e[0x01] -> 0x01
+10-29 08:10:42.533 I/com.yomihub.app( 8164):     e[0x08] -> 0x08
+10-29 08:10:42.533 I/com.yomihub.app( 8164):     e[0x09] -> 0x09
+10-29 08:10:42.533 I/com.yomihub.app( 8164):     e[0x7f] -> 0x7f
+10-29 08:10:42.533 I/com.yomihub.app( 8164):   com.yomihub.app -> 30
+10-29 08:10:42.533 I/com.yomihub.app( 8164): PG (02): com.mediatek.frameworkresoverlay(7f dynamic), 
+10-29 08:10:42.533 I/com.yomihub.app( 8164):     e[0x01] -> 0x01
+10-29 08:10:42.533 I/com.yomihub.app( 8164):     e[0x08] -> 0x08
+10-29 08:10:42.533 I/com.yomihub.app( 8164):     e[0x09] -> 0x09
+10-29 08:10:42.533 I/com.yomihub.app( 8164):     e[0x7f] -> 0x7f
+10-29 08:10:42.533 I/com.yomihub.app( 8164):   com.mediatek.frameworkresoverlay -> 1
+10-29 08:10:42.533 I/com.yomihub.app( 8164): PG (03): com.mediatek.FrameworkResOverlayExt(7f dynamic), 
+10-29 08:10:42.533 I/com.yomihub.app( 8164):     e[0x01] -> 0x01
+10-29 08:10:42.533 I/com.yomihub.app( 8164):     e[0x08] -> 0x08
+10-29 08:10:42.533 I/com.yomihub.app( 8164):     e[0x09] -> 0x09
+10-29 08:10:42.533 I/com.yomihub.app( 8164):     e[0x7f] -> 0x7f
+10-29 08:10:42.533 I/com.yomihub.app( 8164):   com.mediatek.FrameworkResOverlayExt -> 2
+10-29 08:10:42.533 I/com.yomihub.app( 8164): PG (04): com.xiaomi.android.overlay.goya(7f dynamic), 
+10-29 08:10:42.533 I/com.yomihub.app( 8164):     e[0x01] -> 0x01
+10-29 08:10:42.533 I/com.yomihub.app( 8164):     e[0x08] -> 0x08
+10-29 08:10:42.533 I/com.yomihub.app( 8164):     e[0x09] -> 0x09
+10-29 08:10:42.533 I/com.yomihub.app( 8164):     e[0x7f] -> 0x7f
+10-29 08:10:42.533 I/com.yomihub.app( 8164):   com.xiaomi.android.overlay.goya -> 3
+10-29 08:10:42.533 I/com.yomihub.app( 8164): PG (05): com.google.android.overlay.modules.captiveportallogin.forframework(7f dynamic), 
+10-29 08:10:42.533 I/com.yomihub.app( 8164):     e[0x01] -> 0x01
+10-29 08:10:42.533 I/com.yomihub.app( 8164):     e[0x08] -> 0x08
+10-29 08:10:42.533 I/com.yomihub.app( 8164):     e[0x09] -> 0x09
+10-29 08:10:42.533 I/com.yomihub.app( 8164):     e[0x7f] -> 0x7f
+10-29 08:10:42.533 I/com.yomihub.app( 8164):   com.google.android.overlay.modules.captiveportallogin.forframework -> 4
+10-29 08:10:42.533 I/com.yomihub.app( 8164): PG (06): com.android.overlay.circletosearch(7f dynamic), 
+10-29 08:10:42.533 I/com.yomihub.app( 8164):     e[0x01] -> 0x01
+10-29 08:10:42.533 I/com.yomihub.app( 8164):     e[0x08] -> 0x08
+10-29 08:10:42.533 I/com.yomihub.app( 8164):     e[0x09] -> 0x09
+10-29 08:10:42.533 I/com.yomihub.app( 8164):     e[0x7f] -> 0x7f
+10-29 08:10:42.533 I/com.yomihub.app( 8164):   com.android.overlay.circletosearch -> 5
+10-29 08:10:42.533 I/com.yomihub.app( 8164): PG (07): com.google.android.overlay.gmsconfig.asi(7f dynamic), 
+10-29 08:10:42.533 I/com.yomihub.app( 8164):     e[0x01] -> 0x01
+10-29 08:10:42.533 I/com.yomihub.app( 8164):     e[0x08] -> 0x08
+10-29 08:10:42.533 I/com.yomihub.app( 8164):     e[0x09] -> 0x09
+10-29 08:10:42.533 I/com.yomihub.app( 8164):     e[0x7f] -> 0x7f
+10-29 08:10:42.533 I/com.yomihub.app( 8164):   com.google.android.overlay.gmsconfig.asi -> 6
+10-29 08:10:42.533 I/com.yomihub.app( 8164): PG (09): com.google.android.overlay.gmsconfig.common(7f dynamic), 
+10-29 08:10:42.533 I/com.yomihub.app( 8164):     e[0x01] -> 0x01
+10-29 08:10:42.533 I/com.yomihub.app( 8164):     e[0x08] -> 0x08
+10-29 08:10:42.533 I/com.yomihub.app( 8164):     e[0x09] -> 0x09
+10-29 08:10:42.533 I/com.yomihub.app( 8164):     e[0x7f] -> 0x7f
+10-29 08:10:42.533 I/com.yomihub.app( 8164):   com.google.android.overlay.gmsconfig.common -> 7
+10-29 08:10:42.533 I/com.yomihub.app( 8164): PG (0a): com.google.android.overlay.gmsconfig.comms(7f dynamic), 
+10-29 08:10:42.533 I/com.yomihub.app( 8164):     e[0x01] -> 0x01
+10-29 08:10:42.533 I/com.yomihub.app( 8164):     e[0x08] -> 0x08
+10-29 08:10:42.533 I/com.yomihub.app( 8164):     e[0x09] -> 0x09
+10-29 08:10:42.533 I/com.yomihub.app( 8164):     e[0x7f] -> 0x7f
+10-29 08:10:42.533 I/com.yomihub.app( 8164):   com.google.android.overlay.gmsconfig.comms -> 8
+10-29 08:10:42.533 I/com.yomihub.app( 8164): PG (0b): com.google.android.overlay.gmsconfig.gsa(7f dynamic), 
+10-29 08:10:42.533 I/com.yomihub.app( 8164):     e[0x01] -> 0x01
+10-29 08:10:42.533 I/com.yomihub.app( 8164):     e[0x08] -> 0x08
+10-29 08:10:42.533 I/com.yomihub.app( 8164):     e[0x09] -> 0x09
+10-29 08:10:42.533 I/com.yomihub.app( 8164):     e[0x7f] -> 0x7f
+10-29 08:10:42.533 I/com.yomihub.app( 8164):   com.google.android.overlay.gmsconfig.gsa -> 9
+10-29 08:10:42.533 I/com.yomihub.app( 8164): PG (0c): com.google.android.overlay.gmsconfig.geotz(7f dynamic), 
+10-29 08:10:42.533 I/com.yomihub.app( 8164):     e[0x01] -> 0x01
+10-29 08:10:42.533 I/com.yomihub.app( 8164):     e[0x08] -> 0x08
+10-29 08:10:42.533 I/com.yomihub.app( 8164):     e[0x09] -> 0x09
+10-29 08:10:42.533 I/com.yomihub.app( 8164):     e[0x7f] -> 0x7f
+10-29 08:10:42.533 I/com.yomihub.app( 8164):   com.google.android.overlay.gmsconfig.geotz -> 10
+10-29 08:10:42.533 I/com.yomihub.app( 8164): PG (0d): com.google.android.overlay.gmsconfig.personalsafety(7f dynamic), 
+10-29 08:10:42.533 I/com.yomihub.app( 8164):     e[0x01] -> 0x01
+10-29 08:10:42.533 I/com.yomihub.app( 8164):     e[0x08] -> 0x08
+10-29 08:10:42.533 I/com.yomihub.app( 8164):     e[0x09] -> 0x09
+10-29 08:10:42.533 I/com.yomihub.app( 8164):     e[0x7f] -> 0x7f
+10-29 08:10:42.533 I/com.yomihub.app( 8164):   com.google.android.overlay.gmsconfig.personalsafety -> 11
+10-29 08:10:42.533 I/com.yomihub.app( 8164): PG (0e): com.google.android.overlay.gmsconfig.photos(7f dynamic), 
+10-29 08:10:42.533 I/com.yomihub.app( 8164):     e[0x01] -> 0x01
+10-29 08:10:42.533 I/com.yomihub.app( 8164):     e[0x08] -> 0x08
+10-29 08:10:42.533 I/com.yomihub.app( 8164):     e[0x09] -> 0x09
+10-29 08:10:42.533 I/com.yomihub.app( 8164):     e[0x7f] -> 0x7f
+10-29 08:10:42.533 I/com.yomihub.app( 8164):   com.google.android.overlay.gmsconfig.photos -> 12
+10-29 08:10:42.533 I/com.yomihub.app( 8164): PG (0f): com.google.android.overlay.gmsconfig.searchselector(7f dynamic), 
+10-29 08:10:42.533 I/com.yomihub.app( 8164):     e[0x01] -> 0x01
+10-29 08:10:42.533 I/com.yomihub.app( 8164):     e[0x08] -> 0x08
+10-29 08:10:42.533 I/com.yomihub.app( 8164):     e[0x09] -> 0x09
+10-29 08:10:42.533 I/com.yomihub.app( 8164):     e[0x7f] -> 0x7f
+10-29 08:10:42.533 I/com.yomihub.app( 8164):   com.google.android.overlay.gmsconfig.searchselector -> 13
+10-29 08:10:42.533 I/com.yomihub.app( 8164): PG (10): com.google.android.overlay.modules.ext.services(7f dynamic), 
+10-29 08:10:42.533 I/com.yomihub.app( 8164):     e[0x01] -> 0x01
+10-29 08:10:42.533 I/com.yomihub.app( 8164):     e[0x08] -> 0x08
+10-29 08:10:42.533 I/com.yomihub.app( 8164):     e[0x09] -> 0x09
+10-29 08:10:42.533 I/com.yomihub.app( 8164):     e[0x7f] -> 0x7f
+10-29 08:10:42.533 I/com.yomihub.app( 8164):   com.google.android.overlay.modules.ext.services -> 14
+10-29 08:10:42.533 I/com.yomihub.app( 8164): PG (12): com.google.android.overlay.modules.healthfitness.forframework(7f dynamic), 
+10-29 08:10:42.533 I/com.yomihub.app( 8164):     e[0x01] -> 0x01
+10-29 08:10:42.533 I/com.yomihub.app( 8164):     e[0x08] -> 0x08
+10-29 08:10:42.533 I/com.yomihub.app( 8164):     e[0x09] -> 0x09
+10-29 08:10:42.533 I/com.yomihub.app( 8164):     e[0x7f] -> 0x7f
+10-29 08:10:42.533 I/com.yomihub.app( 8164):   com.google.android.overlay.modules.healthfitness.forframework -> 15
+10-29 08:10:42.533 I/com.yomihub.app( 8164): PG (13): com.google.android.overlay.modules.permissioncontroller.forframework(7f dynamic), 
+10-29 08:10:42.533 I/com.yomihub.app( 8164):     e[0x01] -> 0x01
+10-29 08:10:42.533 I/com.yomihub.app( 8164):     e[0x08] -> 0x08
+10-29 08:10:42.533 I/com.yomihub.app( 8164):     e[0x09] -> 0x09
+10-29 08:10:42.533 I/com.yomihub.app( 8164):     e[0x7f] -> 0x7f
+10-29 08:10:42.533 I/com.yomihub.app( 8164):   com.google.android.overlay.modules.permissioncontroller.forframework -> 16
+10-29 08:10:42.533 I/com.yomihub.app( 8164): PG (14): com.miui.core.internal.services(7f dynamic), 
+10-29 08:10:42.533 I/com.yomihub.app( 8164):     e[0x01] -> 0x01
+10-29 08:10:42.533 I/com.yomihub.app( 8164):     e[0x08] -> 0x08
+10-29 08:10:42.533 I/com.yomihub.app( 8164):     e[0x09] -> 0x09
+10-29 08:10:42.533 I/com.yomihub.app( 8164):     e[0x7f] -> 0x7f
+10-29 08:10:42.533 I/com.yomihub.app( 8164):   com.miui.core.internal.services -> 17
+10-29 08:10:42.533 I/com.yomihub.app( 8164): PG (15): com.google.android.overlay.modules.modulemetadata.forframework(7f dynamic), 
+10-29 08:10:42.533 I/com.yomihub.app( 8164):     e[0x01] -> 0x01
+10-29 08:10:42.533 I/com.yomihub.app( 8164):     e[0x08] -> 0x08
+10-29 08:10:42.533 I/com.yomihub.app( 8164):     e[0x09] -> 0x09
+10-29 08:10:42.533 I/com.yomihub.app( 8164):     e[0x7f] -> 0x7f
+10-29 08:10:42.533 I/com.yomihub.app( 8164):   com.google.android.overlay.modules.modulemetadata.forframework -> 18
+10-29 08:10:42.533 I/com.yomihub.app( 8164): PG (16): com.miui.safetycenter.config.overlay(7f dynamic), 
+10-29 08:10:42.533 I/com.yomihub.app( 8164):     e[0x01] -> 0x01
+10-29 08:10:42.533 I/com.yomihub.app( 8164):     e[0x08] -> 0x08
+10-29 08:10:42.533 I/com.yomihub.app( 8164):     e[0x09] -> 0x09
+10-29 08:10:42.533 I/com.yomihub.app( 8164):     e[0x7f] -> 0x7f
+10-29 08:10:42.533 I/com.yomihub.app( 8164):   com.miui.safetycenter.config.overlay -> 19
+10-29 08:10:42.533 I/com.yomihub.app( 8164): PG (17): android.auto_generated_characteristics_rro(7f dynamic), 
+10-29 08:10:42.533 I/com.yomihub.app( 8164):     e[0x01] -> 0x01
+10-29 08:10:42.533 I/com.yomihub.app( 8164):     e[0x08] -> 0x08
+10-29 08:10:42.533 I/com.yomihub.app( 8164):     e[0x09] -> 0x09
+10-29 08:10:42.533 I/com.yomihub.app( 8164):     e[0x7f] -> 0x7f
+10-29 08:10:42.533 I/com.yomihub.app( 8164):   android.auto_generated_characteristics_rro -> 20
+10-29 08:10:42.533 I/com.yomihub.app( 8164): PG (18): android.miui.home.launcher.res(7f dynamic), 
+10-29 08:10:42.533 I/com.yomihub.app( 8164):     e[0x01] -> 0x01
+10-29 08:10:42.533 I/com.yomihub.app( 8164):     e[0x08] -> 0x08
+10-29 08:10:42.533 I/com.yomihub.app( 8164):     e[0x09] -> 0x09
+10-29 08:10:42.533 I/com.yomihub.app( 8164):     e[0x7f] -> 0x7f
+10-29 08:10:42.533 I/com.yomihub.app( 8164):   android.miui.home.launcher.res -> 21
+10-29 08:10:42.533 I/com.yomihub.app( 8164): PG (19): android.aosp.overlay(7f dynamic), 
+10-29 08:10:42.533 I/com.yomihub.app( 8164):     e[0x01] -> 0x01
+10-29 08:10:42.533 I/com.yomihub.app( 8164):     e[0x08] -> 0x08
+10-29 08:10:42.533 I/com.yomihub.app( 8164):     e[0x09] -> 0x09
+10-29 08:10:42.533 I/com.yomihub.app( 8164):     e[0x7f] -> 0x7f
+10-29 08:10:42.533 I/com.yomihub.app( 8164):   android.aosp.overlay -> 22
+10-29 08:10:42.533 I/com.yomihub.app( 8164): PG (1a): com.miui.systemui.overlay.devices.android(7f dynamic), 
+10-29 08:10:42.533 I/com.yomihub.app( 8164):     e[0x01] -> 0x01
+10-29 08:10:42.533 I/com.yomihub.app( 8164):     e[0x08] -> 0x08
+10-29 08:10:42.533 I/com.yomihub.app( 8164):     e[0x09] -> 0x09
+10-29 08:10:42.533 I/com.yomihub.app( 8164):     e[0x7f] -> 0x7f
+10-29 08:10:42.533 I/com.yomihub.app( 8164):   com.miui.systemui.overlay.devices.android -> 23
+10-29 08:10:42.533 I/com.yomihub.app( 8164): PG (1b): com.miui.wallpaper.overlay(7f dynamic), 
+10-29 08:10:42.533 I/com.yomihub.app( 8164):     e[0x01] -> 0x01
+10-29 08:10:42.533 I/com.yomihub.app( 8164):     e[0x08] -> 0x08
+10-29 08:10:42.533 I/com.yomihub.app( 8164):     e[0x09] -> 0x09
+10-29 08:10:42.533 I/com.yomihub.app( 8164):     e[0x7f] -> 0x7f
+10-29 08:10:42.533 I/com.yomihub.app( 8164):   com.miui.wallpaper.overlay -> 24
+10-29 08:10:42.533 I/com.yomihub.app( 8164): PG (1c): android.aosp.overlay.telephony(7f dynamic), 
+10-29 08:10:42.533 I/com.yomihub.app( 8164):     e[0x01] -> 0x01
+10-29 08:10:42.533 I/com.yomihub.app( 8164):     e[0x08] -> 0x08
+10-29 08:10:42.533 I/com.yomihub.app( 8164):     e[0x09] -> 0x09
+10-29 08:10:42.533 I/com.yomihub.app( 8164):     e[0x7f] -> 0x7f
+10-29 08:10:42.533 I/com.yomihub.app( 8164):   android.aosp.overlay.telephony -> 25
+10-29 08:10:42.533 I/com.yomihub.app( 8164): PG (1d): android.miui.overlay(7f dynamic), 
+10-29 08:10:42.533 I/com.yomihub.app( 8164):     e[0x01] -> 0x01
+10-29 08:10:42.533 I/com.yomihub.app( 8164):     e[0x08] -> 0x08
+10-29 08:10:42.533 I/com.yomihub.app( 8164):     e[0x09] -> 0x09
+10-29 08:10:42.533 I/com.yomihub.app( 8164):     e[0x7f] -> 0x7f
+10-29 08:10:42.533 I/com.yomihub.app( 8164):   android.miui.overlay -> 27
+10-29 08:10:42.533 I/com.yomihub.app( 8164): PG (1e): android.miui.overlay.telephony(7f dynamic), 
+10-29 08:10:42.533 I/com.yomihub.app( 8164):     e[0x01] -> 0x01
+10-29 08:10:42.533 I/com.yomihub.app( 8164):     e[0x08] -> 0x08
+10-29 08:10:42.533 I/com.yomihub.app( 8164):     e[0x09] -> 0x09
+10-29 08:10:42.533 I/com.yomihub.app( 8164):     e[0x7f] -> 0x7f
+10-29 08:10:42.533 I/com.yomihub.app( 8164):   android.miui.overlay.telephony -> 28
+10-29 08:10:42.533 I/MiResource( 8164): invalid cookie from nativeGetResourceValue, cookie = -1, origValue = TypedValue{t=0x0/d=0x0}, value =TypedValue{t=0x0/d=0x0}
+10-29 08:10:42.533 W/AsyncDrawableCache( 8164): can not found res: 2131231713, maybe dynamic res id.
+10-29 08:10:42.533 I/com.yomihub.app( 8164): MiResources: find entry failed for resource 7f080946
+10-29 08:10:42.533 I/asset   ( 8164): MiResources: Not found for resource 7f080946
+10-29 08:10:42.533 I/com.yomihub.app( 8164): AssetManager2(this=0xb400007861334c18)
+10-29 08:10:42.533 I/com.yomihub.app( 8164): ApkAssets: /system/framework/framework-res.apk,/vendor/overlay/FrameworkResOverlay/FrameworkResOverlay.apk,/vendor/overlay/FrameworkResOverlayExt/FrameworkResOverlayExt.apk,/vendor/overlay/FrameworkResOverlay_goya.apk,/product/overlay/CaptivePortalLoginFrameworkOverlay.apk,/product/overlay/CircleToSearchOverlay.apk,/product/overlay/GmsConfigOverlayASI_Features.apk,/product/overlay/GmsConfigOverlayCommon.apk,/product/overlay/GmsConfigOverlayComms.apk,/product/overlay/GmsConfigOverlayGSA.apk,/product/overlay/GmsConfigOverlayGeotz.apk,/product/overlay/GmsConfigOverlayPersonalSafety.apk,/product/overlay/GmsConfigOverlayPhotos.apk,/product/overlay/GmsConfigOverlaySearchSelector.apk,/product/overlay/GoogleExtServicesConfigOverlay.apk,/product/overlay/GoogleHealthFitnessFrameworkOverlay.apk,/product/overlay/GooglePermissionControllerFrameworkOverlay.apk,/product/overlay/MiuiServiceOverlay/MiuiServiceOverlay.apk,/product/overlay/ModuleMetadataGoogleOverlay.apk,/product/overlay/SafetyCenterMiuiConfigOverlay.apk,/product/overlay/framework-res__nosdcard__auto_generated_characteristics_rro.apk,/product/overlay/MiuiHomeLauncherResOverlay.apk,/product/overlay/AospFrameworkResOverlay.apk,/product/overlay/DevicesAndroidOverlay.apk,/product/overlay/MiuiGlobalWallpaperOverlay.apk,/product/overlay/AospFrameworkTelephonyResOverlay.apk,/system_ext/framework/framework-ext-res/framework-ext-res.apk,/product/overlay/MiuiFrameworkResOverlay.apk,/product/overlay/MiuiFrameworkTelephonyResOverlay.apk,/system_ext/app/mediatek-res/mediatek-res.apk,/data/app/~~7dyq0Y7-8PgcGoE8R0JCtQ==/com.yomihub.app-oYf5240BVgKvMB0iFYB0Lw==/base.apk,/data/resource-cache/com.android.systemui-neutral-hz23.frro,/data/resource-cache/com.android.systemui-accent-UTaL.frro,/data/resource-cache/com.android.systemui-dynamic-hKrZ.frro,
+10-29 08:10:42.533 I/com.yomihub.app( 8164): Package ID map: 01 -> 0, 02 -> 4, 03 -> 5, 04 -> 6, 05 -> 7, 06 -> 8, 07 -> 9, 08 -> 2, 09 -> 10, 0a -> 11, 0b -> 12, 0c -> 13, 0d -> 14, 0e -> 15, 0f -> 16, 10 -> 17, 11 -> 1, 12 -> 18, 13 -> 19, 14 -> 20, 15 -> 21, 16 -> 22, 17 -> 23, 18 -> 24, 19 -> 25, 1a -> 26, 1b -> 27, 1c -> 28, 1d -> 29, 1e -> 30, 7f -> 3, 
+10-29 08:10:42.533 I/com.yomihub.app( 8164): PG (01): android(01), android(01), android(01), android(01), android(01), android(01), android(01), 
+10-29 08:10:42.533 I/com.yomihub.app( 8164):     e[0x01] -> 0x01
+10-29 08:10:42.533 I/com.yomihub.app( 8164):     e[0x08] -> 0x08
+10-29 08:10:42.533 I/com.yomihub.app( 8164):     e[0x09] -> 0x09
+10-29 08:10:42.533 I/com.yomihub.app( 8164):     e[0x7f] -> 0x7f
+10-29 08:10:42.533 I/com.yomihub.app( 8164):   android -> 0
+10-29 08:10:42.533 I/com.yomihub.app( 8164):   android -> 0
+10-29 08:10:42.533 I/com.yomihub.app( 8164):   android -> 0
+10-29 08:10:42.533 I/com.yomihub.app( 8164):   android -> 0
+10-29 08:10:42.533 I/com.yomihub.app( 8164):   android -> 0
+10-29 08:10:42.533 I/com.yomihub.app( 8164):   android -> 0
+10-29 08:10:42.533 I/com.yomihub.app( 8164):   android -> 0
+10-29 08:10:42.533 I/com.yomihub.app( 8164): PG (11): android.miui(11), 
+10-29 08:10:42.533 I/com.yomihub.app( 8164):     e[0x01] -> 0x01
+10-29 08:10:42.533 I/com.yomihub.app( 8164):     e[0x08] -> 0x08
+10-29 08:10:42.533 I/com.yomihub.app( 8164):     e[0x09] -> 0x09
+10-29 08:10:42.533 I/com.yomihub.app( 8164):     e[0x11] -> 0x11
+10-29 08:10:42.533 I/com.yomihub.app( 8164):     e[0x7f] -> 0x7f
+10-29 08:10:42.533 I/com.yomihub.app( 8164):   android.miui -> 26
+10-29 08:10:42.533 I/com.yomihub.app( 8164): PG (08): com.mediatek(08), 
+10-29 08:10:42.533 I/com.yomihub.app( 8164):     e[0x01] -> 0x01
+10-29 08:10:42.533 I/com.yomihub.app( 8164):     e[0x08] -> 0x08
+10-29 08:10:42.533 I/com.yomihub.app( 8164):     e[0x09] -> 0x09
+10-29 08:10:42.533 I/com.yomihub.app( 8164):     e[0x7f] -> 0x7f
+10-29 08:10:42.533 I/com.yomihub.app( 8164):   com.mediatek -> 29
+10-29 08:10:42.533 I/com.yomihub.app( 8164): PG (7f): com.yomihub.app(7f), 
+10-29 08:10:42.533 I/com.yomihub.app( 8164):     e[0x01] -> 0x01
+10-29 08:10:42.533 I/com.yomihub.app( 8164):     e[0x08] -> 0x08
+10-29 08:10:42.533 I/com.yomihub.app( 8164):     e[0x09] -> 0x09
+10-29 08:10:42.533 I/com.yomihub.app( 8164):     e[0x7f] -> 0x7f
+10-29 08:10:42.533 I/com.yomihub.app( 8164):   com.yomihub.app -> 30
+10-29 08:10:42.533 I/com.yomihub.app( 8164): PG (02): com.mediatek.frameworkresoverlay(7f dynamic), 
+10-29 08:10:42.533 I/com.yomihub.app( 8164):     e[0x01] -> 0x01
+10-29 08:10:42.534 I/com.yomihub.app( 8164):     e[0x08] -> 0x08
+10-29 08:10:42.534 I/com.yomihub.app( 8164):     e[0x09] -> 0x09
+10-29 08:10:42.534 I/com.yomihub.app( 8164):     e[0x7f] -> 0x7f
+10-29 08:10:42.534 I/com.yomihub.app( 8164):   com.mediatek.frameworkresoverlay -> 1
+10-29 08:10:42.534 I/com.yomihub.app( 8164): PG (03): com.mediatek.FrameworkResOverlayExt(7f dynamic), 
+10-29 08:10:42.534 I/com.yomihub.app( 8164):     e[0x01] -> 0x01
+10-29 08:10:42.534 I/com.yomihub.app( 8164):     e[0x08] -> 0x08
+10-29 08:10:42.534 I/com.yomihub.app( 8164):     e[0x09] -> 0x09
+10-29 08:10:42.534 I/com.yomihub.app( 8164):     e[0x7f] -> 0x7f
+10-29 08:10:42.534 I/com.yomihub.app( 8164):   com.mediatek.FrameworkResOverlayExt -> 2
+10-29 08:10:42.534 I/com.yomihub.app( 8164): PG (04): com.xiaomi.android.overlay.goya(7f dynamic), 
+10-29 08:10:42.534 I/com.yomihub.app( 8164):     e[0x01] -> 0x01
+10-29 08:10:42.534 I/com.yomihub.app( 8164):     e[0x08] -> 0x08
+10-29 08:10:42.534 I/com.yomihub.app( 8164):     e[0x09] -> 0x09
+10-29 08:10:42.534 I/com.yomihub.app( 8164):     e[0x7f] -> 0x7f
+10-29 08:10:42.534 I/com.yomihub.app( 8164):   com.xiaomi.android.overlay.goya -> 3
+10-29 08:10:42.534 I/com.yomihub.app( 8164): PG (05): com.google.android.overlay.modules.captiveportallogin.forframework(7f dynamic), 
+10-29 08:10:42.534 I/com.yomihub.app( 8164):     e[0x01] -> 0x01
+10-29 08:10:42.534 I/com.yomihub.app( 8164):     e[0x08] -> 0x08
+10-29 08:10:42.534 I/com.yomihub.app( 8164):     e[0x09] -> 0x09
+10-29 08:10:42.534 I/com.yomihub.app( 8164):     e[0x7f] -> 0x7f
+10-29 08:10:42.534 I/com.yomihub.app( 8164):   com.google.android.overlay.modules.captiveportallogin.forframework -> 4
+10-29 08:10:42.534 I/com.yomihub.app( 8164): PG (06): com.android.overlay.circletosearch(7f dynamic), 
+10-29 08:10:42.534 I/com.yomihub.app( 8164):     e[0x01] -> 0x01
+10-29 08:10:42.534 I/com.yomihub.app( 8164):     e[0x08] -> 0x08
+10-29 08:10:42.534 I/com.yomihub.app( 8164):     e[0x09] -> 0x09
+10-29 08:10:42.534 I/com.yomihub.app( 8164):     e[0x7f] -> 0x7f
+10-29 08:10:42.534 I/com.yomihub.app( 8164):   com.android.overlay.circletosearch -> 5
+10-29 08:10:42.534 I/com.yomihub.app( 8164): PG (07): com.google.android.overlay.gmsconfig.asi(7f dynamic), 
+10-29 08:10:42.534 I/com.yomihub.app( 8164):     e[0x01] -> 0x01
+10-29 08:10:42.534 I/com.yomihub.app( 8164):     e[0x08] -> 0x08
+10-29 08:10:42.534 I/com.yomihub.app( 8164):     e[0x09] -> 0x09
+10-29 08:10:42.534 I/com.yomihub.app( 8164):     e[0x7f] -> 0x7f
+10-29 08:10:42.534 I/com.yomihub.app( 8164):   com.google.android.overlay.gmsconfig.asi -> 6
+10-29 08:10:42.534 I/com.yomihub.app( 8164): PG (09): com.google.android.overlay.gmsconfig.common(7f dynamic), 
+10-29 08:10:42.534 I/com.yomihub.app( 8164):     e[0x01] -> 0x01
+10-29 08:10:42.534 I/com.yomihub.app( 8164):     e[0x08] -> 0x08
+10-29 08:10:42.534 I/com.yomihub.app( 8164):     e[0x09] -> 0x09
+10-29 08:10:42.534 I/com.yomihub.app( 8164):     e[0x7f] -> 0x7f
+10-29 08:10:42.534 I/com.yomihub.app( 8164):   com.google.android.overlay.gmsconfig.common -> 7
+10-29 08:10:42.534 I/com.yomihub.app( 8164): PG (0a): com.google.android.overlay.gmsconfig.comms(7f dynamic), 
+10-29 08:10:42.534 I/com.yomihub.app( 8164):     e[0x01] -> 0x01
+10-29 08:10:42.534 I/com.yomihub.app( 8164):     e[0x08] -> 0x08
+10-29 08:10:42.534 I/com.yomihub.app( 8164):     e[0x09] -> 0x09
+10-29 08:10:42.534 I/com.yomihub.app( 8164):     e[0x7f] -> 0x7f
+10-29 08:10:42.534 I/com.yomihub.app( 8164):   com.google.android.overlay.gmsconfig.comms -> 8
+10-29 08:10:42.534 I/com.yomihub.app( 8164): PG (0b): com.google.android.overlay.gmsconfig.gsa(7f dynamic), 
+10-29 08:10:42.534 I/com.yomihub.app( 8164):     e[0x01] -> 0x01
+10-29 08:10:42.534 I/com.yomihub.app( 8164):     e[0x08] -> 0x08
+10-29 08:10:42.534 I/com.yomihub.app( 8164):     e[0x09] -> 0x09
+10-29 08:10:42.534 I/com.yomihub.app( 8164):     e[0x7f] -> 0x7f
+10-29 08:10:42.534 I/com.yomihub.app( 8164):   com.google.android.overlay.gmsconfig.gsa -> 9
+10-29 08:10:42.534 I/com.yomihub.app( 8164): PG (0c): com.google.android.overlay.gmsconfig.geotz(7f dynamic), 
+10-29 08:10:42.534 I/com.yomihub.app( 8164):     e[0x01] -> 0x01
+10-29 08:10:42.534 I/com.yomihub.app( 8164):     e[0x08] -> 0x08
+10-29 08:10:42.534 I/com.yomihub.app( 8164):     e[0x09] -> 0x09
+10-29 08:10:42.534 I/com.yomihub.app( 8164):     e[0x7f] -> 0x7f
+10-29 08:10:42.534 I/com.yomihub.app( 8164):   com.google.android.overlay.gmsconfig.geotz -> 10
+10-29 08:10:42.534 I/com.yomihub.app( 8164): PG (0d): com.google.android.overlay.gmsconfig.personalsafety(7f dynamic), 
+10-29 08:10:42.534 I/com.yomihub.app( 8164):     e[0x01] -> 0x01
+10-29 08:10:42.534 I/com.yomihub.app( 8164):     e[0x08] -> 0x08
+10-29 08:10:42.534 I/com.yomihub.app( 8164):     e[0x09] -> 0x09
+10-29 08:10:42.534 I/com.yomihub.app( 8164):     e[0x7f] -> 0x7f
+10-29 08:10:42.534 I/com.yomihub.app( 8164):   com.google.android.overlay.gmsconfig.personalsafety -> 11
+10-29 08:10:42.534 I/com.yomihub.app( 8164): PG (0e): com.google.android.overlay.gmsconfig.photos(7f dynamic), 
+10-29 08:10:42.534 I/com.yomihub.app( 8164):     e[0x01] -> 0x01
+10-29 08:10:42.534 I/com.yomihub.app( 8164):     e[0x08] -> 0x08
+10-29 08:10:42.534 I/com.yomihub.app( 8164):     e[0x09] -> 0x09
+10-29 08:10:42.534 I/com.yomihub.app( 8164):     e[0x7f] -> 0x7f
+10-29 08:10:42.534 I/com.yomihub.app( 8164):   com.google.android.overlay.gmsconfig.photos -> 12
+10-29 08:10:42.534 I/com.yomihub.app( 8164): PG (0f): com.google.android.overlay.gmsconfig.searchselector(7f dynamic), 
+10-29 08:10:42.534 I/com.yomihub.app( 8164):     e[0x01] -> 0x01
+10-29 08:10:42.534 I/com.yomihub.app( 8164):     e[0x08] -> 0x08
+10-29 08:10:42.534 I/com.yomihub.app( 8164):     e[0x09] -> 0x09
+10-29 08:10:42.534 I/com.yomihub.app( 8164):     e[0x7f] -> 0x7f
+10-29 08:10:42.534 I/com.yomihub.app( 8164):   com.google.android.overlay.gmsconfig.searchselector -> 13
+10-29 08:10:42.534 I/com.yomihub.app( 8164): PG (10): com.google.android.overlay.modules.ext.services(7f dynamic), 
+10-29 08:10:42.534 I/com.yomihub.app( 8164):     e[0x01] -> 0x01
+10-29 08:10:42.534 I/com.yomihub.app( 8164):     e[0x08] -> 0x08
+10-29 08:10:42.534 I/com.yomihub.app( 8164):     e[0x09] -> 0x09
+10-29 08:10:42.534 I/com.yomihub.app( 8164):     e[0x7f] -> 0x7f
+10-29 08:10:42.534 I/com.yomihub.app( 8164):   com.google.android.overlay.modules.ext.services -> 14
+10-29 08:10:42.534 I/com.yomihub.app( 8164): PG (12): com.google.android.overlay.modules.healthfitness.forframework(7f dynamic), 
+10-29 08:10:42.534 I/com.yomihub.app( 8164):     e[0x01] -> 0x01
+10-29 08:10:42.534 I/com.yomihub.app( 8164):     e[0x08] -> 0x08
+10-29 08:10:42.534 I/com.yomihub.app( 8164):     e[0x09] -> 0x09
+10-29 08:10:42.534 I/com.yomihub.app( 8164):     e[0x7f] -> 0x7f
+10-29 08:10:42.534 I/com.yomihub.app( 8164):   com.google.android.overlay.modules.healthfitness.forframework -> 15
+10-29 08:10:42.534 I/com.yomihub.app( 8164): PG (13): com.google.android.overlay.modules.permissioncontroller.forframework(7f dynamic), 
+10-29 08:10:42.534 I/com.yomihub.app( 8164):     e[0x01] -> 0x01
+10-29 08:10:42.534 I/com.yomihub.app( 8164):     e[0x08] -> 0x08
+10-29 08:10:42.534 I/com.yomihub.app( 8164):     e[0x09] -> 0x09
+10-29 08:10:42.534 I/com.yomihub.app( 8164):     e[0x7f] -> 0x7f
+10-29 08:10:42.534 I/com.yomihub.app( 8164):   com.google.android.overlay.modules.permissioncontroller.forframework -> 16
+10-29 08:10:42.534 I/com.yomihub.app( 8164): PG (14): com.miui.core.internal.services(7f dynamic), 
+10-29 08:10:42.534 I/com.yomihub.app( 8164):     e[0x01] -> 0x01
+10-29 08:10:42.534 I/com.yomihub.app( 8164):     e[0x08] -> 0x08
+10-29 08:10:42.534 I/com.yomihub.app( 8164):     e[0x09] -> 0x09
+10-29 08:10:42.534 I/com.yomihub.app( 8164):     e[0x7f] -> 0x7f
+10-29 08:10:42.534 I/com.yomihub.app( 8164):   com.miui.core.internal.services -> 17
+10-29 08:10:42.534 I/com.yomihub.app( 8164): PG (15): com.google.android.overlay.modules.modulemetadata.forframework(7f dynamic), 
+10-29 08:10:42.534 I/com.yomihub.app( 8164):     e[0x01] -> 0x01
+10-29 08:10:42.534 I/com.yomihub.app( 8164):     e[0x08] -> 0x08
+10-29 08:10:42.534 I/com.yomihub.app( 8164):     e[0x09] -> 0x09
+10-29 08:10:42.534 I/com.yomihub.app( 8164):     e[0x7f] -> 0x7f
+10-29 08:10:42.534 I/com.yomihub.app( 8164):   com.google.android.overlay.modules.modulemetadata.forframework -> 18
+10-29 08:10:42.534 I/com.yomihub.app( 8164): PG (16): com.miui.safetycenter.config.overlay(7f dynamic), 
+10-29 08:10:42.534 I/com.yomihub.app( 8164):     e[0x01] -> 0x01
+10-29 08:10:42.534 I/com.yomihub.app( 8164):     e[0x08] -> 0x08
+10-29 08:10:42.534 I/com.yomihub.app( 8164):     e[0x09] -> 0x09
+10-29 08:10:42.534 I/com.yomihub.app( 8164):     e[0x7f] -> 0x7f
+10-29 08:10:42.534 I/com.yomihub.app( 8164):   com.miui.safetycenter.config.overlay -> 19
+10-29 08:10:42.534 I/com.yomihub.app( 8164): PG (17): android.auto_generated_characteristics_rro(7f dynamic), 
+10-29 08:10:42.534 I/com.yomihub.app( 8164):     e[0x01] -> 0x01
+10-29 08:10:42.534 I/com.yomihub.app( 8164):     e[0x08] -> 0x08
+10-29 08:10:42.534 I/com.yomihub.app( 8164):     e[0x09] -> 0x09
+10-29 08:10:42.534 I/com.yomihub.app( 8164):     e[0x7f] -> 0x7f
+10-29 08:10:42.534 I/com.yomihub.app( 8164):   android.auto_generated_characteristics_rro -> 20
+10-29 08:10:42.534 I/com.yomihub.app( 8164): PG (18): android.miui.home.launcher.res(7f dynamic), 
+10-29 08:10:42.534 I/com.yomihub.app( 8164):     e[0x01] -> 0x01
+10-29 08:10:42.534 I/com.yomihub.app( 8164):     e[0x08] -> 0x08
+10-29 08:10:42.534 I/com.yomihub.app( 8164):     e[0x09] -> 0x09
+10-29 08:10:42.534 I/com.yomihub.app( 8164):     e[0x7f] -> 0x7f
+10-29 08:10:42.534 I/com.yomihub.app( 8164):   android.miui.home.launcher.res -> 21
+10-29 08:10:42.534 I/com.yomihub.app( 8164): PG (19): android.aosp.overlay(7f dynamic), 
+10-29 08:10:42.534 I/com.yomihub.app( 8164):     e[0x01] -> 0x01
+10-29 08:10:42.534 I/com.yomihub.app( 8164):     e[0x08] -> 0x08
+10-29 08:10:42.534 I/com.yomihub.app( 8164):     e[0x09] -> 0x09
+10-29 08:10:42.534 I/com.yomihub.app( 8164):     e[0x7f] -> 0x7f
+10-29 08:10:42.534 I/com.yomihub.app( 8164):   android.aosp.overlay -> 22
+10-29 08:10:42.534 I/com.yomihub.app( 8164): PG (1a): com.miui.systemui.overlay.devices.android(7f dynamic), 
+10-29 08:10:42.534 I/com.yomihub.app( 8164):     e[0x01] -> 0x01
+10-29 08:10:42.534 I/com.yomihub.app( 8164):     e[0x08] -> 0x08
+10-29 08:10:42.534 I/com.yomihub.app( 8164):     e[0x09] -> 0x09
+10-29 08:10:42.534 I/com.yomihub.app( 8164):     e[0x7f] -> 0x7f
+10-29 08:10:42.534 I/com.yomihub.app( 8164):   com.miui.systemui.overlay.devices.android -> 23
+10-29 08:10:42.534 I/com.yomihub.app( 8164): PG (1b): com.miui.wallpaper.overlay(7f dynamic), 
+10-29 08:10:42.534 I/com.yomihub.app( 8164):     e[0x01] -> 0x01
+10-29 08:10:42.534 I/com.yomihub.app( 8164):     e[0x08] -> 0x08
+10-29 08:10:42.534 I/com.yomihub.app( 8164):     e[0x09] -> 0x09
+10-29 08:10:42.534 I/com.yomihub.app( 8164):     e[0x7f] -> 0x7f
+10-29 08:10:42.534 I/com.yomihub.app( 8164):   com.miui.wallpaper.overlay -> 24
+10-29 08:10:42.534 I/com.yomihub.app( 8164): PG (1c): android.aosp.overlay.telephony(7f dynamic), 
+10-29 08:10:42.534 I/com.yomihub.app( 8164):     e[0x01] -> 0x01
+10-29 08:10:42.534 I/com.yomihub.app( 8164):     e[0x08] -> 0x08
+10-29 08:10:42.534 I/com.yomihub.app( 8164):     e[0x09] -> 0x09
+10-29 08:10:42.534 I/com.yomihub.app( 8164):     e[0x7f] -> 0x7f
+10-29 08:10:42.534 I/com.yomihub.app( 8164):   android.aosp.overlay.telephony -> 25
+10-29 08:10:42.534 I/com.yomihub.app( 8164): PG (1d): android.miui.overlay(7f dynamic), 
+10-29 08:10:42.534 I/com.yomihub.app( 8164):     e[0x01] -> 0x01
+10-29 08:10:42.534 I/com.yomihub.app( 8164):     e[0x08] -> 0x08
+10-29 08:10:42.534 I/com.yomihub.app( 8164):     e[0x09] -> 0x09
+10-29 08:10:42.534 I/com.yomihub.app( 8164):     e[0x7f] -> 0x7f
+10-29 08:10:42.534 I/com.yomihub.app( 8164):   android.miui.overlay -> 27
+10-29 08:10:42.534 I/com.yomihub.app( 8164): PG (1e): android.miui.overlay.telephony(7f dynamic), 
+10-29 08:10:42.534 I/com.yomihub.app( 8164):     e[0x01] -> 0x01
+10-29 08:10:42.534 I/com.yomihub.app( 8164):     e[0x08] -> 0x08
+10-29 08:10:42.534 I/com.yomihub.app( 8164):     e[0x09] -> 0x09
+10-29 08:10:42.534 I/com.yomihub.app( 8164):     e[0x7f] -> 0x7f
+10-29 08:10:42.534 I/com.yomihub.app( 8164):   android.miui.overlay.telephony -> 28
+10-29 08:10:42.534 I/MiResource( 8164): invalid cookie from nativeGetResourceValue, cookie = -1, origValue = TypedValue{t=0x0/d=0x0}, value =TypedValue{t=0x0/d=0x0}
+10-29 08:10:42.534 W/AsyncDrawableCache( 8164): can not found res: 2131233094, maybe dynamic res id.
+10-29 08:10:42.534 I/com.yomihub.app( 8164): MiResources: find entry failed for resource 7f100000
+10-29 08:10:42.534 I/asset   ( 8164): MiResources: Not found for resource 7f100000
+10-29 08:10:42.534 I/com.yomihub.app( 8164): AssetManager2(this=0xb400007861334c18)
+10-29 08:10:42.534 I/com.yomihub.app( 8164): ApkAssets: /system/framework/framework-res.apk,/vendor/overlay/FrameworkResOverlay/FrameworkResOverlay.apk,/vendor/overlay/FrameworkResOverlayExt/FrameworkResOverlayExt.apk,/vendor/overlay/FrameworkResOverlay_goya.apk,/product/overlay/CaptivePortalLoginFrameworkOverlay.apk,/product/overlay/CircleToSearchOverlay.apk,/product/overlay/GmsConfigOverlayASI_Features.apk,/product/overlay/GmsConfigOverlayCommon.apk,/product/overlay/GmsConfigOverlayComms.apk,/product/overlay/GmsConfigOverlayGSA.apk,/product/overlay/GmsConfigOverlayGeotz.apk,/product/overlay/GmsConfigOverlayPersonalSafety.apk,/product/overlay/GmsConfigOverlayPhotos.apk,/product/overlay/GmsConfigOverlaySearchSelector.apk,/product/overlay/GoogleExtServicesConfigOverlay.apk,/product/overlay/GoogleHealthFitnessFrameworkOverlay.apk,/product/overlay/GooglePermissionControllerFrameworkOverlay.apk,/product/overlay/MiuiServiceOverlay/MiuiServiceOverlay.apk,/product/overlay/ModuleMetadataGoogleOverlay.apk,/product/overlay/SafetyCenterMiuiConfigOverlay.apk,/product/overlay/framework-res__nosdcard__auto_generated_characteristics_rro.apk,/product/overlay/MiuiHomeLauncherResOverlay.apk,/product/overlay/AospFrameworkResOverlay.apk,/product/overlay/DevicesAndroidOverlay.apk,/product/overlay/MiuiGlobalWallpaperOverlay.apk,/product/overlay/AospFrameworkTelephonyResOverlay.apk,/system_ext/framework/framework-ext-res/framework-ext-res.apk,/product/overlay/MiuiFrameworkResOverlay.apk,/product/overlay/MiuiFrameworkTelephonyResOverlay.apk,/system_ext/app/mediatek-res/mediatek-res.apk,/data/app/~~7dyq0Y7-8PgcGoE8R0JCtQ==/com.yomihub.app-oYf5240BVgKvMB0iFYB0Lw==/base.apk,/data/resource-cache/com.android.systemui-neutral-hz23.frro,/data/resource-cache/com.android.systemui-accent-UTaL.frro,/data/resource-cache/com.android.systemui-dynamic-hKrZ.frro,
+10-29 08:10:42.534 I/com.yomihub.app( 8164): Package ID map: 01 -> 0, 02 -> 4, 03 -> 5, 04 -> 6, 05 -> 7, 06 -> 8, 07 -> 9, 08 -> 2, 09 -> 10, 0a -> 11, 0b -> 12, 0c -> 13, 0d -> 14, 0e -> 15, 0f -> 16, 10 -> 17, 11 -> 1, 12 -> 18, 13 -> 19, 14 -> 20, 15 -> 21, 16 -> 22, 17 -> 23, 18 -> 24, 19 -> 25, 1a -> 26, 1b -> 27, 1c -> 28, 1d -> 29, 1e -> 30, 7f -> 3, 
+10-29 08:10:42.534 I/com.yomihub.app( 8164): PG (01): android(01), android(01), android(01), android(01), android(01), android(01), android(01), 
+10-29 08:10:42.534 I/com.yomihub.app( 8164):     e[0x01] -> 0x01
+10-29 08:10:42.534 I/com.yomihub.app( 8164):     e[0x08] -> 0x08
+10-29 08:10:42.534 I/com.yomihub.app( 8164):     e[0x09] -> 0x09
+10-29 08:10:42.534 I/com.yomihub.app( 8164):     e[0x7f] -> 0x7f
+10-29 08:10:42.534 I/com.yomihub.app( 8164):   android -> 0
+10-29 08:10:42.534 I/com.yomihub.app( 8164):   android -> 0
+10-29 08:10:42.534 I/com.yomihub.app( 8164):   android -> 0
+10-29 08:10:42.534 I/com.yomihub.app( 8164):   android -> 0
+10-29 08:10:42.534 I/com.yomihub.app( 8164):   android -> 0
+10-29 08:10:42.534 I/com.yomihub.app( 8164):   android -> 0
+10-29 08:10:42.534 I/com.yomihub.app( 8164):   android -> 0
+10-29 08:10:42.534 I/com.yomihub.app( 8164): PG (11): android.miui(11), 
+10-29 08:10:42.534 I/com.yomihub.app( 8164):     e[0x01] -> 0x01
+10-29 08:10:42.534 I/com.yomihub.app( 8164):     e[0x08] -> 0x08
+10-29 08:10:42.534 I/com.yomihub.app( 8164):     e[0x09] -> 0x09
+10-29 08:10:42.534 I/com.yomihub.app( 8164):     e[0x11] -> 0x11
+10-29 08:10:42.534 I/com.yomihub.app( 8164):     e[0x7f] -> 0x7f
+10-29 08:10:42.534 I/com.yomihub.app( 8164):   android.miui -> 26
+10-29 08:10:42.534 I/com.yomihub.app( 8164): PG (08): com.mediatek(08), 
+10-29 08:10:42.534 I/com.yomihub.app( 8164):     e[0x01] -> 0x01
+10-29 08:10:42.534 I/com.yomihub.app( 8164):     e[0x08] -> 0x08
+10-29 08:10:42.534 I/com.yomihub.app( 8164):     e[0x09] -> 0x09
+10-29 08:10:42.534 I/com.yomihub.app( 8164):     e[0x7f] -> 0x7f
+10-29 08:10:42.534 I/com.yomihub.app( 8164):   com.mediatek -> 29
+10-29 08:10:42.534 I/com.yomihub.app( 8164): PG (7f): com.yomihub.app(7f), 
+10-29 08:10:42.534 I/com.yomihub.app( 8164):     e[0x01] -> 0x01
+10-29 08:10:42.534 I/com.yomihub.app( 8164):     e[0x08] -> 0x08
+10-29 08:10:42.534 I/com.yomihub.app( 8164):     e[0x09] -> 0x09
+10-29 08:10:42.534 I/com.yomihub.app( 8164):     e[0x7f] -> 0x7f
+10-29 08:10:42.534 I/com.yomihub.app( 8164):   com.yomihub.app -> 30
+10-29 08:10:42.534 I/com.yomihub.app( 8164): PG (02): com.mediatek.frameworkresoverlay(7f dynamic), 
+10-29 08:10:42.534 I/com.yomihub.app( 8164):     e[0x01] -> 0x01
+10-29 08:10:42.534 I/com.yomihub.app( 8164):     e[0x08] -> 0x08
+10-29 08:10:42.534 I/com.yomihub.app( 8164):     e[0x09] -> 0x09
+10-29 08:10:42.534 I/com.yomihub.app( 8164):     e[0x7f] -> 0x7f
+10-29 08:10:42.534 I/com.yomihub.app( 8164):   com.mediatek.frameworkresoverlay -> 1
+10-29 08:10:42.534 I/com.yomihub.app( 8164): PG (03): com.mediatek.FrameworkResOverlayExt(7f dynamic), 
+10-29 08:10:42.534 I/com.yomihub.app( 8164):     e[0x01] -> 0x01
+10-29 08:10:42.534 I/com.yomihub.app( 8164):     e[0x08] -> 0x08
+10-29 08:10:42.534 I/com.yomihub.app( 8164):     e[0x09] -> 0x09
+10-29 08:10:42.534 I/com.yomihub.app( 8164):     e[0x7f] -> 0x7f
+10-29 08:10:42.534 I/com.yomihub.app( 8164):   com.mediatek.FrameworkResOverlayExt -> 2
+10-29 08:10:42.534 I/com.yomihub.app( 8164): PG (04): com.xiaomi.android.overlay.goya(7f dynamic), 
+10-29 08:10:42.534 I/com.yomihub.app( 8164):     e[0x01] -> 0x01
+10-29 08:10:42.534 I/com.yomihub.app( 8164):     e[0x08] -> 0x08
+10-29 08:10:42.534 I/com.yomihub.app( 8164):     e[0x09] -> 0x09
+10-29 08:10:42.534 I/com.yomihub.app( 8164):     e[0x7f] -> 0x7f
+10-29 08:10:42.534 I/com.yomihub.app( 8164):   com.xiaomi.android.overlay.goya -> 3
+10-29 08:10:42.534 I/com.yomihub.app( 8164): PG (05): com.google.android.overlay.modules.captiveportallogin.forframework(7f dynamic), 
+10-29 08:10:42.534 I/com.yomihub.app( 8164):     e[0x01] -> 0x01
+10-29 08:10:42.534 I/com.yomihub.app( 8164):     e[0x08] -> 0x08
+10-29 08:10:42.534 I/com.yomihub.app( 8164):     e[0x09] -> 0x09
+10-29 08:10:42.534 I/com.yomihub.app( 8164):     e[0x7f] -> 0x7f
+10-29 08:10:42.534 I/com.yomihub.app( 8164):   com.google.android.overlay.modules.captiveportallogin.forframework -> 4
+10-29 08:10:42.534 I/com.yomihub.app( 8164): PG (06): com.android.overlay.circletosearch(7f dynamic), 
+10-29 08:10:42.534 I/com.yomihub.app( 8164):     e[0x01] -> 0x01
+10-29 08:10:42.534 I/com.yomihub.app( 8164):     e[0x08] -> 0x08
+10-29 08:10:42.534 I/com.yomihub.app( 8164):     e[0x09] -> 0x09
+10-29 08:10:42.534 I/com.yomihub.app( 8164):     e[0x7f] -> 0x7f
+10-29 08:10:42.534 I/com.yomihub.app( 8164):   com.android.overlay.circletosearch -> 5
+10-29 08:10:42.534 I/com.yomihub.app( 8164): PG (07): com.google.android.overlay.gmsconfig.asi(7f dynamic), 
+10-29 08:10:42.534 I/com.yomihub.app( 8164):     e[0x01] -> 0x01
+10-29 08:10:42.534 I/com.yomihub.app( 8164):     e[0x08] -> 0x08
+10-29 08:10:42.534 I/com.yomihub.app( 8164):     e[0x09] -> 0x09
+10-29 08:10:42.534 I/com.yomihub.app( 8164):     e[0x7f] -> 0x7f
+10-29 08:10:42.534 I/com.yomihub.app( 8164):   com.google.android.overlay.gmsconfig.asi -> 6
+10-29 08:10:42.534 I/com.yomihub.app( 8164): PG (09): com.google.android.overlay.gmsconfig.common(7f dynamic), 
+10-29 08:10:42.534 I/com.yomihub.app( 8164):     e[0x01] -> 0x01
+10-29 08:10:42.534 I/com.yomihub.app( 8164):     e[0x08] -> 0x08
+10-29 08:10:42.534 I/com.yomihub.app( 8164):     e[0x09] -> 0x09
+10-29 08:10:42.534 I/com.yomihub.app( 8164):     e[0x7f] -> 0x7f
+10-29 08:10:42.534 I/com.yomihub.app( 8164):   com.google.android.overlay.gmsconfig.common -> 7
+10-29 08:10:42.534 I/com.yomihub.app( 8164): PG (0a): com.google.android.overlay.gmsconfig.comms(7f dynamic), 
+10-29 08:10:42.534 I/com.yomihub.app( 8164):     e[0x01] -> 0x01
+10-29 08:10:42.534 I/com.yomihub.app( 8164):     e[0x08] -> 0x08
+10-29 08:10:42.534 I/com.yomihub.app( 8164):     e[0x09] -> 0x09
+10-29 08:10:42.534 I/com.yomihub.app( 8164):     e[0x7f] -> 0x7f
+10-29 08:10:42.534 I/com.yomihub.app( 8164):   com.google.android.overlay.gmsconfig.comms -> 8
+10-29 08:10:42.534 I/com.yomihub.app( 8164): PG (0b): com.google.android.overlay.gmsconfig.gsa(7f dynamic), 
+10-29 08:10:42.534 I/com.yomihub.app( 8164):     e[0x01] -> 0x01
+10-29 08:10:42.534 I/com.yomihub.app( 8164):     e[0x08] -> 0x08
+10-29 08:10:42.534 I/com.yomihub.app( 8164):     e[0x09] -> 0x09
+10-29 08:10:42.534 I/com.yomihub.app( 8164):     e[0x7f] -> 0x7f
+10-29 08:10:42.534 I/com.yomihub.app( 8164):   com.google.android.overlay.gmsconfig.gsa -> 9
+10-29 08:10:42.534 I/com.yomihub.app( 8164): PG (0c): com.google.android.overlay.gmsconfig.geotz(7f dynamic), 
+10-29 08:10:42.534 I/com.yomihub.app( 8164):     e[0x01] -> 0x01
+10-29 08:10:42.534 I/com.yomihub.app( 8164):     e[0x08] -> 0x08
+10-29 08:10:42.534 I/com.yomihub.app( 8164):     e[0x09] -> 0x09
+10-29 08:10:42.534 I/com.yomihub.app( 8164):     e[0x7f] -> 0x7f
+10-29 08:10:42.534 I/com.yomihub.app( 8164):   com.google.android.overlay.gmsconfig.geotz -> 10
+10-29 08:10:42.534 I/com.yomihub.app( 8164): PG (0d): com.google.android.overlay.gmsconfig.personalsafety(7f dynamic), 
+10-29 08:10:42.534 I/com.yomihub.app( 8164):     e[0x01] -> 0x01
+10-29 08:10:42.534 I/com.yomihub.app( 8164):     e[0x08] -> 0x08
+10-29 08:10:42.534 I/com.yomihub.app( 8164):     e[0x09] -> 0x09
+10-29 08:10:42.534 I/com.yomihub.app( 8164):     e[0x7f] -> 0x7f
+10-29 08:10:42.534 I/com.yomihub.app( 8164):   com.google.android.overlay.gmsconfig.personalsafety -> 11
+10-29 08:10:42.534 I/com.yomihub.app( 8164): PG (0e): com.google.android.overlay.gmsconfig.photos(7f dynamic), 
+10-29 08:10:42.534 I/com.yomihub.app( 8164):     e[0x01] -> 0x01
+10-29 08:10:42.534 I/com.yomihub.app( 8164):     e[0x08] -> 0x08
+10-29 08:10:42.534 I/com.yomihub.app( 8164):     e[0x09] -> 0x09
+10-29 08:10:42.534 I/com.yomihub.app( 8164):     e[0x7f] -> 0x7f
+10-29 08:10:42.534 I/com.yomihub.app( 8164):   com.google.android.overlay.gmsconfig.photos -> 12
+10-29 08:10:42.534 I/com.yomihub.app( 8164): PG (0f): com.google.android.overlay.gmsconfig.searchselector(7f dynamic), 
+10-29 08:10:42.534 I/com.yomihub.app( 8164):     e[0x01] -> 0x01
+10-29 08:10:42.534 I/com.yomihub.app( 8164):     e[0x08] -> 0x08
+10-29 08:10:42.534 I/com.yomihub.app( 8164):     e[0x09] -> 0x09
+10-29 08:10:42.534 I/com.yomihub.app( 8164):     e[0x7f] -> 0x7f
+10-29 08:10:42.534 I/com.yomihub.app( 8164):   com.google.android.overlay.gmsconfig.searchselector -> 13
+10-29 08:10:42.534 I/com.yomihub.app( 8164): PG (10): com.google.android.overlay.modules.ext.services(7f dynamic), 
+10-29 08:10:42.534 E/ashmem  ( 8164): Pinning is deprecated since Android Q. Please use trim or other methods.
+10-29 08:10:42.534 I/com.yomihub.app( 8164):     e[0x01] -> 0x01
+10-29 08:10:42.534 I/com.yomihub.app( 8164):     e[0x08] -> 0x08
+10-29 08:10:42.534 I/com.yomihub.app( 8164):     e[0x09] -> 0x09
+10-29 08:10:42.534 I/com.yomihub.app( 8164):     e[0x7f] -> 0x7f
+10-29 08:10:42.534 I/com.yomihub.app( 8164):   com.google.android.overlay.modules.ext.services -> 14
+10-29 08:10:42.534 I/com.yomihub.app( 8164): PG (12): com.google.android.overlay.modules.healthfitness.forframework(7f dynamic), 
+10-29 08:10:42.534 I/com.yomihub.app( 8164):     e[0x01] -> 0x01
+10-29 08:10:42.534 I/com.yomihub.app( 8164):     e[0x08] -> 0x08
+10-29 08:10:42.534 I/com.yomihub.app( 8164):     e[0x09] -> 0x09
+10-29 08:10:42.534 I/com.yomihub.app( 8164):     e[0x7f] -> 0x7f
+10-29 08:10:42.534 I/com.yomihub.app( 8164):   com.google.android.overlay.modules.healthfitness.forframework -> 15
+10-29 08:10:42.534 I/com.yomihub.app( 8164): PG (13): com.google.android.overlay.modules.permissioncontroller.forframework(7f dynamic), 
+10-29 08:10:42.534 I/com.yomihub.app( 8164):     e[0x01] -> 0x01
+10-29 08:10:42.534 I/com.yomihub.app( 8164):     e[0x08] -> 0x08
+10-29 08:10:42.534 I/com.yomihub.app( 8164):     e[0x09] -> 0x09
+10-29 08:10:42.534 I/com.yomihub.app( 8164):     e[0x7f] -> 0x7f
+10-29 08:10:42.534 I/com.yomihub.app( 8164):   com.google.android.overlay.modules.permissioncontroller.forframework -> 16
+10-29 08:10:42.534 I/com.yomihub.app( 8164): PG (14): com.miui.core.internal.services(7f dynamic), 
+10-29 08:10:42.534 I/com.yomihub.app( 8164):     e[0x01] -> 0x01
+10-29 08:10:42.534 I/com.yomihub.app( 8164):     e[0x08] -> 0x08
+10-29 08:10:42.534 I/com.yomihub.app( 8164):     e[0x09] -> 0x09
+10-29 08:10:42.534 I/com.yomihub.app( 8164):     e[0x7f] -> 0x7f
+10-29 08:10:42.534 I/com.yomihub.app( 8164):   com.miui.core.internal.services -> 17
+10-29 08:10:42.534 I/com.yomihub.app( 8164): PG (15): com.google.android.overlay.modules.modulemetadata.forframework(7f dynamic), 
+10-29 08:10:42.534 I/com.yomihub.app( 8164):     e[0x01] -> 0x01
+10-29 08:10:42.534 I/com.yomihub.app( 8164):     e[0x08] -> 0x08
+10-29 08:10:42.534 I/com.yomihub.app( 8164):     e[0x09] -> 0x09
+10-29 08:10:42.534 I/com.yomihub.app( 8164):     e[0x7f] -> 0x7f
+10-29 08:10:42.534 I/com.yomihub.app( 8164):   com.google.android.overlay.modules.modulemetadata.forframework -> 18
+10-29 08:10:42.534 I/com.yomihub.app( 8164): PG (16): com.miui.safetycenter.config.overlay(7f dynamic), 
+10-29 08:10:42.534 I/com.yomihub.app( 8164):     e[0x01] -> 0x01
+10-29 08:10:42.534 I/com.yomihub.app( 8164):     e[0x08] -> 0x08
+10-29 08:10:42.534 I/com.yomihub.app( 8164):     e[0x09] -> 0x09
+10-29 08:10:42.534 I/com.yomihub.app( 8164):     e[0x7f] -> 0x7f
+10-29 08:10:42.534 I/com.yomihub.app( 8164):   com.miui.safetycenter.config.overlay -> 19
+10-29 08:10:42.534 I/com.yomihub.app( 8164): PG (17): android.auto_generated_characteristics_rro(7f dynamic), 
+10-29 08:10:42.534 I/com.yomihub.app( 8164):     e[0x01] -> 0x01
+10-29 08:10:42.534 I/com.yomihub.app( 8164):     e[0x08] -> 0x08
+10-29 08:10:42.534 I/com.yomihub.app( 8164):     e[0x09] -> 0x09
+10-29 08:10:42.534 I/com.yomihub.app( 8164):     e[0x7f] -> 0x7f
+10-29 08:10:42.534 I/com.yomihub.app( 8164):   android.auto_generated_characteristics_rro -> 20
+10-29 08:10:42.534 I/com.yomihub.app( 8164): PG (18): android.miui.home.launcher.res(7f dynamic), 
+10-29 08:10:42.534 I/com.yomihub.app( 8164):     e[0x01] -> 0x01
+10-29 08:10:42.534 I/com.yomihub.app( 8164):     e[0x08] -> 0x08
+10-29 08:10:42.534 I/com.yomihub.app( 8164):     e[0x09] -> 0x09
+10-29 08:10:42.534 I/com.yomihub.app( 8164):     e[0x7f] -> 0x7f
+10-29 08:10:42.534 I/com.yomihub.app( 8164):   android.miui.home.launcher.res -> 21
+10-29 08:10:42.534 I/com.yomihub.app( 8164): PG (19): android.aosp.overlay(7f dynamic), 
+10-29 08:10:42.534 I/com.yomihub.app( 8164):     e[0x01] -> 0x01
+10-29 08:10:42.534 I/com.yomihub.app( 8164):     e[0x08] -> 0x08
+10-29 08:10:42.534 I/com.yomihub.app( 8164):     e[0x09] -> 0x09
+10-29 08:10:42.534 I/com.yomihub.app( 8164):     e[0x7f] -> 0x7f
+10-29 08:10:42.534 I/com.yomihub.app( 8164):   android.aosp.overlay -> 22
+10-29 08:10:42.534 I/com.yomihub.app( 8164): PG (1a): com.miui.systemui.overlay.devices.android(7f dynamic), 
+10-29 08:10:42.534 I/com.yomihub.app( 8164):     e[0x01] -> 0x01
+10-29 08:10:42.534 I/com.yomihub.app( 8164):     e[0x08] -> 0x08
+10-29 08:10:42.534 I/com.yomihub.app( 8164):     e[0x09] -> 0x09
+10-29 08:10:42.534 I/com.yomihub.app( 8164):     e[0x7f] -> 0x7f
+10-29 08:10:42.534 I/com.yomihub.app( 8164):   com.miui.systemui.overlay.devices.android -> 23
+10-29 08:10:42.534 I/com.yomihub.app( 8164): PG (1b): com.miui.wallpaper.overlay(7f dynamic), 
+10-29 08:10:42.534 I/com.yomihub.app( 8164):     e[0x01] -> 0x01
+10-29 08:10:42.534 I/com.yomihub.app( 8164):     e[0x08] -> 0x08
+10-29 08:10:42.534 I/com.yomihub.app( 8164):     e[0x09] -> 0x09
+10-29 08:10:42.534 I/com.yomihub.app( 8164):     e[0x7f] -> 0x7f
+10-29 08:10:42.534 I/com.yomihub.app( 8164):   com.miui.wallpaper.overlay -> 24
+10-29 08:10:42.534 I/com.yomihub.app( 8164): PG (1c): android.aosp.overlay.telephony(7f dynamic), 
+10-29 08:10:42.534 I/com.yomihub.app( 8164):     e[0x01] -> 0x01
+10-29 08:10:42.534 I/com.yomihub.app( 8164):     e[0x08] -> 0x08
+10-29 08:10:42.534 I/com.yomihub.app( 8164):     e[0x09] -> 0x09
+10-29 08:10:42.534 I/com.yomihub.app( 8164):     e[0x7f] -> 0x7f
+10-29 08:10:42.534 I/com.yomihub.app( 8164):   android.aosp.overlay.telephony -> 25
+10-29 08:10:42.534 I/com.yomihub.app( 8164): PG (1d): android.miui.overlay(7f dynamic), 
+10-29 08:10:42.534 I/com.yomihub.app( 8164):     e[0x01] -> 0x01
+10-29 08:10:42.534 I/com.yomihub.app( 8164):     e[0x08] -> 0x08
+10-29 08:10:42.534 I/com.yomihub.app( 8164):     e[0x09] -> 0x09
+10-29 08:10:42.534 I/com.yomihub.app( 8164):     e[0x7f] -> 0x7f
+10-29 08:10:42.534 I/com.yomihub.app( 8164):   android.miui.overlay -> 27
+10-29 08:10:42.534 I/com.yomihub.app( 8164): PG (1e): android.miui.overlay.telephony(7f dynamic), 
+10-29 08:10:42.534 I/com.yomihub.app( 8164):     e[0x01] -> 0x01
+10-29 08:10:42.534 I/com.yomihub.app( 8164):     e[0x08] -> 0x08
+10-29 08:10:42.534 I/com.yomihub.app( 8164):     e[0x09] -> 0x09
+10-29 08:10:42.534 I/com.yomihub.app( 8164):     e[0x7f] -> 0x7f
+10-29 08:10:42.534 I/com.yomihub.app( 8164):   android.miui.overlay.telephony -> 28
+10-29 08:10:42.534 I/MiResource( 8164): invalid cookie from nativeGetResourceValue, cookie = -1, origValue = TypedValue{t=0x0/d=0x0}, value =TypedValue{t=0x0/d=0x0}
+10-29 08:10:42.534 W/AsyncDrawableCache( 8164): can not found res: 2131755008, maybe dynamic res id.
+10-29 08:10:42.534 I/com.yomihub.app( 8164): MiResources: find entry failed for resource 7f0803e4
+10-29 08:10:42.534 I/asset   ( 8164): MiResources: Not found for resource 7f0803e4
+10-29 08:10:42.534 I/com.yomihub.app( 8164): AssetManager2(this=0xb400007861334c18)
+10-29 08:10:42.534 I/com.yomihub.app( 8164): ApkAssets: /system/framework/framework-res.apk,/vendor/overlay/FrameworkResOverlay/FrameworkResOverlay.apk,/vendor/overlay/FrameworkResOverlayExt/FrameworkResOverlayExt.apk,/vendor/overlay/FrameworkResOverlay_goya.apk,/product/overlay/CaptivePortalLoginFrameworkOverlay.apk,/product/overlay/CircleToSearchOverlay.apk,/product/overlay/GmsConfigOverlayASI_Features.apk,/product/overlay/GmsConfigOverlayCommon.apk,/product/overlay/GmsConfigOverlayComms.apk,/product/overlay/GmsConfigOverlayGSA.apk,/product/overlay/GmsConfigOverlayGeotz.apk,/product/overlay/GmsConfigOverlayPersonalSafety.apk,/product/overlay/GmsConfigOverlayPhotos.apk,/product/overlay/GmsConfigOverlaySearchSelector.apk,/product/overlay/GoogleExtServicesConfigOverlay.apk,/product/overlay/GoogleHealthFitnessFrameworkOverlay.apk,/product/overlay/GooglePermissionControllerFrameworkOverlay.apk,/product/overlay/MiuiServiceOverlay/MiuiServiceOverlay.apk,/product/overlay/ModuleMetadataGoogleOverlay.apk,/product/overlay/SafetyCenterMiuiConfigOverlay.apk,/product/overlay/framework-res__nosdcard__auto_generated_characteristics_rro.apk,/product/overlay/MiuiHomeLauncherResOverlay.apk,/product/overlay/AospFrameworkResOverlay.apk,/product/overlay/DevicesAndroidOverlay.apk,/product/overlay/MiuiGlobalWallpaperOverlay.apk,/product/overlay/AospFrameworkTelephonyResOverlay.apk,/system_ext/framework/framework-ext-res/framework-ext-res.apk,/product/overlay/MiuiFrameworkResOverlay.apk,/product/overlay/MiuiFrameworkTelephonyResOverlay.apk,/system_ext/app/mediatek-res/mediatek-res.apk,/data/app/~~7dyq0Y7-8PgcGoE8R0JCtQ==/com.yomihub.app-oYf5240BVgKvMB0iFYB0Lw==/base.apk,/data/resource-cache/com.android.systemui-neutral-hz23.frro,/data/resource-cache/com.android.systemui-accent-UTaL.frro,/data/resource-cache/com.android.systemui-dynamic-hKrZ.frro,
+10-29 08:10:42.534 I/com.yomihub.app( 8164): Package ID map: 01 -> 0, 02 -> 4, 03 -> 5, 04 -> 6, 05 -> 7, 06 -> 8, 07 -> 9, 08 -> 2, 09 -> 10, 0a -> 11, 0b -> 12, 0c -> 13, 0d -> 14, 0e -> 15, 0f -> 16, 10 -> 17, 11 -> 1, 12 -> 18, 13 -> 19, 14 -> 20, 15 -> 21, 16 -> 22, 17 -> 23, 18 -> 24, 19 -> 25, 1a -> 26, 1b -> 27, 1c -> 28, 1d -> 29, 1e -> 30, 7f -> 3, 
+10-29 08:10:42.534 I/com.yomihub.app( 8164): PG (01): android(01), android(01), android(01), android(01), android(01), android(01), android(01), 
+10-29 08:10:42.534 I/com.yomihub.app( 8164):     e[0x01] -> 0x01
+10-29 08:10:42.534 I/com.yomihub.app( 8164):     e[0x08] -> 0x08
+10-29 08:10:42.534 I/com.yomihub.app( 8164):     e[0x09] -> 0x09
+10-29 08:10:42.534 I/com.yomihub.app( 8164):     e[0x7f] -> 0x7f
+10-29 08:10:42.534 I/com.yomihub.app( 8164):   android -> 0
+10-29 08:10:42.534 I/com.yomihub.app( 8164):   android -> 0
+10-29 08:10:42.534 I/com.yomihub.app( 8164):   android -> 0
+10-29 08:10:42.534 I/com.yomihub.app( 8164):   android -> 0
+10-29 08:10:42.534 I/com.yomihub.app( 8164):   android -> 0
+10-29 08:10:42.534 I/com.yomihub.app( 8164):   android -> 0
+10-29 08:10:42.534 I/com.yomihub.app( 8164):   android -> 0
+10-29 08:10:42.534 I/com.yomihub.app( 8164): PG (11): android.miui(11), 
+10-29 08:10:42.535 I/com.yomihub.app( 8164):     e[0x7f] -> 0x7f
+10-29 08:10:42.535 I/com.yomihub.app( 8164):     e[0x08] -> 0x08
+10-29 08:10:42.535 I/com.yomihub.app( 8164):     e[0x09] -> 0x09
+10-29 08:10:42.535 I/com.yomihub.app( 8164):     e[0x7f] -> 0x7f
+10-29 08:10:42.535 I/com.yomihub.app( 8164):   com.google.android.overlay.gmsconfig.geotz -> 10
+10-29 08:10:42.535 I/com.yomihub.app( 8164): PG (0d): com.google.android.overlay.gmsconfig.personalsafety(7f dynamic), 
+10-29 08:10:42.535 I/com.yomihub.app( 8164):     e[0x01] -> 0x01
+10-29 08:10:42.535 I/com.yomihub.app( 8164):     e[0x08] -> 0x08
+10-29 08:10:42.535 I/com.yomihub.app( 8164):     e[0x09] -> 0x09
+10-29 08:10:42.535 I/com.yomihub.app( 8164):     e[0x7f] -> 0x7f
+10-29 08:10:42.535 I/com.yomihub.app( 8164):   com.google.android.overlay.gmsconfig.personalsafety -> 11
+10-29 08:10:42.535 I/com.yomihub.app( 8164): PG (0e): com.google.android.overlay.gmsconfig.photos(7f dynamic), 
+10-29 08:10:42.535 I/com.yomihub.app( 8164):     e[0x01] -> 0x01
+10-29 08:10:42.535 I/com.yomihub.app( 8164):     e[0x08] -> 0x08
+10-29 08:10:42.535 I/com.yomihub.app( 8164):     e[0x09] -> 0x09
+10-29 08:10:42.535 I/com.yomihub.app( 8164):     e[0x7f] -> 0x7f
+10-29 08:10:42.535 I/com.yomihub.app( 8164):   com.google.android.overlay.gmsconfig.photos -> 12
+10-29 08:10:42.535 I/com.yomihub.app( 8164): PG (0f): com.google.android.overlay.gmsconfig.searchselector(7f dynamic), 
+10-29 08:10:42.535 I/com.yomihub.app( 8164):     e[0x01] -> 0x01
+10-29 08:10:42.535 I/com.yomihub.app( 8164):     e[0x08] -> 0x08
+10-29 08:10:42.535 I/com.yomihub.app( 8164):     e[0x09] -> 0x09
+10-29 08:10:42.535 I/com.yomihub.app( 8164):     e[0x7f] -> 0x7f
+10-29 08:10:42.535 I/com.yomihub.app( 8164):   com.google.android.overlay.gmsconfig.searchselector -> 13
+10-29 08:10:42.535 I/com.yomihub.app( 8164): PG (10): com.google.android.overlay.modules.ext.services(7f dynamic), 
+10-29 08:10:42.535 I/com.yomihub.app( 8164):     e[0x01] -> 0x01
+10-29 08:10:42.535 I/com.yomihub.app( 8164):     e[0x08] -> 0x08
+10-29 08:10:42.535 I/com.yomihub.app( 8164):     e[0x09] -> 0x09
+10-29 08:10:42.535 I/com.yomihub.app( 8164):     e[0x7f] -> 0x7f
+10-29 08:10:42.535 I/com.yomihub.app( 8164):   com.google.android.overlay.modules.ext.services -> 14
+10-29 08:10:42.535 I/com.yomihub.app( 8164): PG (12): com.google.android.overlay.modules.healthfitness.forframework(7f dynamic), 
+10-29 08:10:42.535 I/com.yomihub.app( 8164):     e[0x01] -> 0x01
+10-29 08:10:42.535 I/com.yomihub.app( 8164):     e[0x08] -> 0x08
+10-29 08:10:42.535 I/com.yomihub.app( 8164):     e[0x09] -> 0x09
+10-29 08:10:42.535 I/com.yomihub.app( 8164):     e[0x7f] -> 0x7f
+10-29 08:10:42.535 I/com.yomihub.app( 8164):   com.google.android.overlay.modules.healthfitness.forframework -> 15
+10-29 08:10:42.535 I/com.yomihub.app( 8164): PG (13): com.google.android.overlay.modules.permissioncontroller.forframework(7f dynamic), 
+10-29 08:10:42.535 I/com.yomihub.app( 8164):     e[0x01] -> 0x01
+10-29 08:10:42.535 I/com.yomihub.app( 8164):     e[0x08] -> 0x08
+10-29 08:10:42.535 I/com.yomihub.app( 8164):     e[0x09] -> 0x09
+10-29 08:10:42.535 I/com.yomihub.app( 8164):     e[0x7f] -> 0x7f
+10-29 08:10:42.535 I/com.yomihub.app( 8164):   com.google.android.overlay.modules.permissioncontroller.forframework -> 16
+10-29 08:10:42.535 I/com.yomihub.app( 8164): PG (14): com.miui.core.internal.services(7f dynamic), 
+10-29 08:10:42.535 I/com.yomihub.app( 8164):     e[0x01] -> 0x01
+10-29 08:10:42.535 I/com.yomihub.app( 8164):     e[0x08] -> 0x08
+10-29 08:10:42.535 I/com.yomihub.app( 8164):     e[0x09] -> 0x09
+10-29 08:10:42.535 I/com.yomihub.app( 8164):     e[0x7f] -> 0x7f
+10-29 08:10:42.535 I/com.yomihub.app( 8164):   com.miui.core.internal.services -> 17
+10-29 08:10:42.535 I/com.yomihub.app( 8164): PG (15): com.google.android.overlay.modules.modulemetadata.forframework(7f dynamic), 
+10-29 08:10:42.535 I/com.yomihub.app( 8164):     e[0x01] -> 0x01
+10-29 08:10:42.535 I/com.yomihub.app( 8164):     e[0x08] -> 0x08
+10-29 08:10:42.535 I/com.yomihub.app( 8164):     e[0x09] -> 0x09
+10-29 08:10:42.535 I/com.yomihub.app( 8164):     e[0x7f] -> 0x7f
+10-29 08:10:42.535 I/com.yomihub.app( 8164):   com.google.android.overlay.modules.modulemetadata.forframework -> 18
+10-29 08:10:42.535 I/com.yomihub.app( 8164): PG (16): com.miui.safetycenter.config.overlay(7f dynamic), 
+10-29 08:10:42.535 I/com.yomihub.app( 8164):     e[0x01] -> 0x01
+10-29 08:10:42.535 I/com.yomihub.app( 8164):     e[0x08] -> 0x08
+10-29 08:10:42.535 I/com.yomihub.app( 8164):     e[0x09] -> 0x09
+10-29 08:10:42.535 I/com.yomihub.app( 8164):     e[0x7f] -> 0x7f
+10-29 08:10:42.535 I/com.yomihub.app( 8164):   com.miui.safetycenter.config.overlay -> 19
+10-29 08:10:42.535 I/com.yomihub.app( 8164): PG (17): android.auto_generated_characteristics_rro(7f dynamic), 
+10-29 08:10:42.535 I/com.yomihub.app( 8164):     e[0x01] -> 0x01
+10-29 08:10:42.535 I/com.yomihub.app( 8164):     e[0x08] -> 0x08
+10-29 08:10:42.535 I/com.yomihub.app( 8164):     e[0x09] -> 0x09
+10-29 08:10:42.535 I/com.yomihub.app( 8164):     e[0x7f] -> 0x7f
+10-29 08:10:42.535 I/com.yomihub.app( 8164):   android.auto_generated_characteristics_rro -> 20
+10-29 08:10:42.535 I/com.yomihub.app( 8164): PG (18): android.miui.home.launcher.res(7f dynamic), 
+10-29 08:10:42.535 I/com.yomihub.app( 8164):     e[0x01] -> 0x01
+10-29 08:10:42.535 I/com.yomihub.app( 8164):     e[0x08] -> 0x08
+10-29 08:10:42.535 I/com.yomihub.app( 8164):     e[0x09] -> 0x09
+10-29 08:10:42.535 I/com.yomihub.app( 8164):     e[0x7f] -> 0x7f
+10-29 08:10:42.535 I/com.yomihub.app( 8164):   android.miui.home.launcher.res -> 21
+10-29 08:10:42.535 I/com.yomihub.app( 8164): PG (19): android.aosp.overlay(7f dynamic), 
+10-29 08:10:42.535 I/com.yomihub.app( 8164):     e[0x01] -> 0x01
+10-29 08:10:42.535 I/com.yomihub.app( 8164):     e[0x08] -> 0x08
+10-29 08:10:42.535 I/com.yomihub.app( 8164):     e[0x09] -> 0x09
+10-29 08:10:42.535 I/com.yomihub.app( 8164):     e[0x7f] -> 0x7f
+10-29 08:10:42.535 I/com.yomihub.app( 8164):   android.aosp.overlay -> 22
+10-29 08:10:42.535 I/com.yomihub.app( 8164): PG (1a): com.miui.systemui.overlay.devices.android(7f dynamic), 
+10-29 08:10:42.535 I/com.yomihub.app( 8164):     e[0x01] -> 0x01
+10-29 08:10:42.535 I/com.yomihub.app( 8164):     e[0x08] -> 0x08
+10-29 08:10:42.535 I/com.yomihub.app( 8164):     e[0x09] -> 0x09
+10-29 08:10:42.535 I/com.yomihub.app( 8164):     e[0x7f] -> 0x7f
+10-29 08:10:42.535 I/com.yomihub.app( 8164):   com.miui.systemui.overlay.devices.android -> 23
+10-29 08:10:42.535 I/com.yomihub.app( 8164): PG (1b): com.miui.wallpaper.overlay(7f dynamic), 
+10-29 08:10:42.535 I/com.yomihub.app( 8164):     e[0x01] -> 0x01
+10-29 08:10:42.535 I/com.yomihub.app( 8164):     e[0x08] -> 0x08
+10-29 08:10:42.535 I/com.yomihub.app( 8164):     e[0x09] -> 0x09
+10-29 08:10:42.535 I/com.yomihub.app( 8164):     e[0x7f] -> 0x7f
+10-29 08:10:42.535 I/com.yomihub.app( 8164):   com.miui.wallpaper.overlay -> 24
+10-29 08:10:42.535 I/com.yomihub.app( 8164): PG (1c): android.aosp.overlay.telephony(7f dynamic), 
+10-29 08:10:42.535 I/com.yomihub.app( 8164):     e[0x01] -> 0x01
+10-29 08:10:42.535 I/com.yomihub.app( 8164):     e[0x08] -> 0x08
+10-29 08:10:42.535 I/com.yomihub.app( 8164):     e[0x09] -> 0x09
+10-29 08:10:42.535 I/com.yomihub.app( 8164):     e[0x7f] -> 0x7f
+10-29 08:10:42.535 I/com.yomihub.app( 8164):   android.aosp.overlay.telephony -> 25
+10-29 08:10:42.535 I/com.yomihub.app( 8164): PG (1d): android.miui.overlay(7f dynamic), 
+10-29 08:10:42.535 I/com.yomihub.app( 8164):     e[0x01] -> 0x01
+10-29 08:10:42.535 I/com.yomihub.app( 8164):     e[0x08] -> 0x08
+10-29 08:10:42.535 I/com.yomihub.app( 8164):     e[0x09] -> 0x09
+10-29 08:10:42.535 I/com.yomihub.app( 8164):     e[0x7f] -> 0x7f
+10-29 08:10:42.535 I/com.yomihub.app( 8164):   android.miui.overlay -> 27
+10-29 08:10:42.535 I/com.yomihub.app( 8164): PG (1e): android.miui.overlay.telephony(7f dynamic), 
+10-29 08:10:42.535 I/com.yomihub.app( 8164):     e[0x01] -> 0x01
+10-29 08:10:42.535 I/com.yomihub.app( 8164):     e[0x08] -> 0x08
+10-29 08:10:42.535 I/com.yomihub.app( 8164):     e[0x09] -> 0x09
+10-29 08:10:42.535 I/com.yomihub.app( 8164):     e[0x7f] -> 0x7f
+10-29 08:10:42.535 I/com.yomihub.app( 8164):   android.miui.overlay.telephony -> 28
+10-29 08:10:42.535 I/MiResource( 8164): invalid cookie from nativeGetResourceValue, cookie = -1, origValue = TypedValue{t=0x0/d=0x0}, value =TypedValue{t=0x0/d=0x0}
+10-29 08:10:42.535 W/AsyncDrawableCache( 8164): can not found res: 2131231716, maybe dynamic res id.
+10-29 08:10:42.536 I/ActivityThread( 8164): Miui Feature Init done
+10-29 08:10:42.549 W/libc    ( 8164): Access denied finding property "ro.vendor.perf.scroll_opt"
+10-29 08:10:42.552 D/nativeloader( 8164): Load libpowerhalwrap_jni.so using system ns (caller=/system_ext/framework/mediatek-framework.jar): ok
+10-29 08:10:42.552 I/PowerHalWrapper( 8164): PowerHalWrapper.getInstance 
+10-29 08:10:42.552 I/PowerHalWrapper( 8164): PowerHalWrapper.getInstance 
+10-29 08:10:42.552 I/M-ProMotion( 8164): M-ProMotion is disabled
+10-29 08:10:42.554 D/HWUI    ( 8164): [HWUI] Flag vulkan_enhance_pipeline_cache enabled
+10-29 08:10:42.554 D/HWUI    ( 8164): [HWUI] EnhanceVkPipelineCache is enabled
+10-29 08:10:42.554 D/HWUI    ( 8164): [HWUI] Flag ddre enabled
+10-29 08:10:42.554 D/com.yomihub.app( 8164): blurUtils, initBackgroundBlurMinInterval processName(com.yomihub.app), inWhiteLists(0)
+10-29 08:10:42.555 I/ActivityThread( 8164): HardwareRenderer preload  done
+10-29 08:10:42.555 I/DisplayManager( 8164): Choreographer implicitly registered for the refresh rate.
+10-29 08:10:42.568 I/com.yomihub.app( 8164): AssetManager2(0xb400007861333c78) locale list changing from [] to [vi-VN]
+10-29 08:10:42.573 W/libc    ( 8164): Access denied finding property "vendor.mivk.log.debug"
+10-29 08:10:42.573 D/vulkan  ( 8164): searching for layers in '/data/app/~~7dyq0Y7-8PgcGoE8R0JCtQ==/com.yomihub.app-oYf5240BVgKvMB0iFYB0Lw==/lib/arm64'
+10-29 08:10:42.573 D/vulkan  ( 8164): searching for layers in '/data/app/~~7dyq0Y7-8PgcGoE8R0JCtQ==/com.yomihub.app-oYf5240BVgKvMB0iFYB0Lw==/base.apk!/lib/arm64-v8a'
+10-29 08:10:42.580 D/MMUD    ( 8164): mtk_memory_debug_init com.yomihub.app 0xb400007a9986c230
+10-29 08:10:42.585 D/CompatChangeReporter( 8164): Compat change id reported: 377864165; UID 10383; state: ENABLED
+10-29 08:10:42.593 D/DesktopModeFlags( 8164): Toggle override initialized to: OVERRIDE_UNSET
+10-29 08:10:42.594 D/DecorView( 8164): updateFreeformOutlineFromActivity, inFreeform=false,inFreeformWindowMode=false
+10-29 08:10:42.596 I/libEGL  ( 8164): shader cache num entries: 2
+10-29 08:10:42.597 D/HWUI    ( 8164): [HWUI] Flag vulkan_enhance_pipeline_cache enabled
+10-29 08:10:42.597 D/HWUI    ( 8164): [HWUI] EnhanceVkPipelineCache is enabled
+10-29 08:10:42.597 D/HWUI    ( 8164): [HWUI] Flag ddre enabled
+10-29 08:10:42.597 D/SKIA    ( 8164): [Skia] Flag vulkan_enhance_pipeline_cache enabled
+10-29 08:10:42.597 D/SKIA    ( 8164): [Skia] EnhanceVkPipelineCache is true
+10-29 08:10:42.646 D/nativeloader( 8164): Load /data/app/~~7dyq0Y7-8PgcGoE8R0JCtQ==/com.yomihub.app-oYf5240BVgKvMB0iFYB0Lw==/lib/arm64/libflutter.so using class loader ns clns-10 (caller=/data/app/~~7dyq0Y7-8PgcGoE8R0JCtQ==/com.yomihub.app-oYf5240BVgKvMB0iFYB0Lw==/base.apk!2): ok
+10-29 08:10:42.650 I/com.yomihub.app( 8164): AssetManager2(0xb40000786133eb78) locale list changing from [] to [vi-VN]
+10-29 08:10:42.654 D/skia    ( 8164): [SkFontMgr Android Parser] '/product/etc/fonts_customization.xml' could not be opened
+10-29 08:10:42.652 W/com.yomihub.app( 8164): type=1400 audit(0.0:16879): avc:  denied  { read } for  name="max_map_count" dev="proc" ino=1323461 scontext=u:r:untrusted_app:s0:c127,c257,c512,c768 tcontext=u:object_r:proc_max_map_count:s0 tclass=file permissive=0 app=com.yomihub.app
+10-29 08:10:42.662 W/InsetsSource( 8164): Has no intersection or mTmpFrame.height(), return Insets.NONE mTmpFrame.height() =0 hasIntersection =false
+10-29 08:10:42.662 W/InsetsSource( 8164): Has no intersection or mTmpFrame.height(), return Insets.NONE mTmpFrame.height() =0 hasIntersection =false
+10-29 08:10:42.662 W/InsetsSource( 8164): Has no intersection or mTmpFrame.height(), return Insets.NONE mTmpFrame.height() =0 hasIntersection =false
+10-29 08:10:42.662 W/InsetsSource( 8164): Has no intersection or mTmpFrame.height(), return Insets.NONE mTmpFrame.height() =0 hasIntersection =false
+10-29 08:10:42.670 D/MMUD    ( 8164): mtk_memory_debug_init com.yomihub.app 0xb400007a94078230
+10-29 08:10:42.684 D/MMUD    ( 8164): get_leak_baseline 3246391296
+10-29 08:10:42.697 I/flutter ( 8164): [IMPORTANT:flutter/shell/platform/android/android_context_vk_impeller.cc(62)] Using the Impeller rendering backend (Vulkan).
+10-29 08:10:42.941 I/com.yomihub.app( 8164): AssetManager2(0xb400007861345f18) locale list changing from [] to [vi-VN]
+10-29 08:10:42.942 I/TextToSpeech( 8164): Sucessfully bound to com.google.android.tts
+10-29 08:10:42.942 D/nativeloader( 8164): Load /data/app/~~7dyq0Y7-8PgcGoE8R0JCtQ==/com.yomihub.app-oYf5240BVgKvMB0iFYB0Lw==/lib/arm64/libdartjni.so using class loader ns clns-10 (caller=/data/app/~~7dyq0Y7-8PgcGoE8R0JCtQ==/com.yomihub.app-oYf5240BVgKvMB0iFYB0Lw==/base.apk!2): ok
+10-29 08:10:42.950 D/nativeloader( 8164): Load /data/app/~~7dyq0Y7-8PgcGoE8R0JCtQ==/com.yomihub.app-oYf5240BVgKvMB0iFYB0Lw==/lib/arm64/libmpv.so using class loader ns clns-10 (caller=/data/app/~~7dyq0Y7-8PgcGoE8R0JCtQ==/com.yomihub.app-oYf5240BVgKvMB0iFYB0Lw==/base.apk!2): ok
+10-29 08:10:42.950 I/media_kit( 8164): package:media_kit_libs_android_video attached.
+10-29 08:10:42.952 D/nativeloader( 8164): Load /data/app/~~7dyq0Y7-8PgcGoE8R0JCtQ==/com.yomihub.app-oYf5240BVgKvMB0iFYB0Lw==/lib/arm64/libmediakitandroidhelper.so using class loader ns clns-10 (caller=/data/app/~~7dyq0Y7-8PgcGoE8R0JCtQ==/com.yomihub.app-oYf5240BVgKvMB0iFYB0Lw==/base.apk!2): ok
+10-29 08:10:42.952 D/media_kit( 8164): Xiaomi
+10-29 08:10:42.952 D/media_kit( 8164): goya
+10-29 08:10:42.952 D/media_kit( 8164): Xiaomi/goya_global/goya:16/BP2A.250605.031.A3/OS3.0.303.0.WOEMIXM:user/release-keys
+10-29 08:10:42.952 D/media_kit( 8164): mt6899
+10-29 08:10:42.952 D/media_kit( 8164): 25069PTEBG
+10-29 08:10:42.952 D/media_kit( 8164): Xiaomi
+10-29 08:10:42.952 D/media_kit( 8164): goya_global
+10-29 08:10:42.952 I/media_kit( 8164): Saved application context.
+10-29 08:10:42.958 D/nativeloader( 8164): Load /data/app/~~7dyq0Y7-8PgcGoE8R0JCtQ==/com.yomihub.app-oYf5240BVgKvMB0iFYB0Lw==/lib/arm64/libopvpnutil.so using class loader ns clns-10 (caller=/data/app/~~7dyq0Y7-8PgcGoE8R0JCtQ==/com.yomihub.app-oYf5240BVgKvMB0iFYB0Lw==/base.apk!2): ok
+10-29 08:10:42.958 D/openvpn ( 8164): Loading openvpn native library $id$ compiled on Jun 23 2020 13:36:40
+10-29 08:10:42.959 I/SurfaceFactory( 8164): [static] sSurfaceFactory = com.mediatek.view.impl.SurfaceFactoryImpl@475eebe
+10-29 08:10:42.960 D/MiuiMultiWindowUtils( 8164): freeform resolution args raw data:{  "wide_default":{    "freeform_args": {        "vertical_portrait":{"aspect_ratio":0.626, "original_ratio":0.5643,"original_scale":0.74,"top_margin":0.168,"left_margin":0.484},        "horizontal_portrait":{"aspect_ratio":0.626, "original_ratio":0.5643,"original_scale":0.74,"top_margin":0.1222,"left_margin":0.59745},        "vertical_landscape":{"aspect_ratio":1.6, "original_ratio":0.6992,"original_scale":0.604,"top_margin":0.2596,"left_margin":0.2624},        "horizontal_landscape":{"aspect_ratio":1.6, "original_ratio":0.6992,"original_scale":0.604,"top_margin":0.213,"left_margin":0.3758}    },    "mini_freeform_args":{        "vertical_portrait":{"original_ratio":0.147},        "horizontal_portrait":{"original_ratio":0.147},        "vertical_landscape":{"original_ratio":0.165},        "horizontal_landscape":{"original_ratio":0.165}    }  },  "narrow_default": {    "freeform_args": {        "vertical_portrait":{"aspect_ratio":0.626, "original_ratio":1,"original_scale":0.74,"top_margin":0.0753,"left_margin":-1},        "horizontal_portrait":{"aspect_ratio":0.626, "original_ratio":1,"original_scale":0.5756,"top_margin":-1,"left_margin":0.0753},        "vertical_landscape":{"aspect_ratio":1.6, "original_ratio":1,"original_scale":0.587,"top_margin":0.0753,"left_margin":-1},        "horizontal_landscape":{"aspect_ratio":1.6, "original_ratio":1,"original_scale":0.587,"top_margin":-1,"left_margin":0.0753}    },    "mini_freeform_args":{        "vertical_portrait":{"original_ratio":0.26},        "horizontal_portrait":{"original_ratio":0.26},        "vertical_landscape":{"original_ratio":0.293},        "horizontal_landscape":{"original_ratio":0.293}    }  },  "regular_default": {    "freeform_args": {      "vertical_portrait":{"aspect_ratio":0.625, "original_ratio":1,"original_scale":0.7,"top_margin":0.109,"left_margin":-1},      "horizontal_portrait":{"aspect_ratio":0.6667, "original_ratio":1,"original_scale":0.6102,"top_margin":-1,"left_margin":0.026},      "vertical_landscape":{"aspect_ratio":1.6, "original_ratio":1,"original_scale":0.5899,"top_margin":0.109,"left_margin":-1},      "horizontal_landscape":{"aspect_ratio":1.6, "original_ratio":1,"original_scale":0.5899,"top_margin":-1,"left_margin":0.026}    },    "mini_freeform_args":{      "vertical_portrait":{"original_ratio":0.25},      "horizontal_portrait":{"original_ratio":0.25},      "vertical_landscape":{"original_ratio":0.25},      "horizontal_landscape":{"original_ratio":0.25}    }  },  "pad_default": {    "freeform_args": {      "vertical_portrait":{"aspect_ratio":0.5625, "original_ratio":0.375,"original_scale":0.835,"top_margin":0.049,"left_margin":0.2775},      "horizontal_portrait":{"aspect_ratio":0.5625, "original_ratio":0.375,"original_scale":0.835,"top_margin":-1,"left_margin":0.6525},      "vertical_landscape":{"aspect_ratio":-1, "original_ratio":1,"original_scale":0.468,"top_margin":0.049,"left_margin":-1},      "horizontal_landscape":{"aspect_ratio":-1, "original_ratio":1,"original_scale":0.468,"top_margin":-1,"left_margin":0.4976}    },    "mini_freeform_args":{      "vertical_portrait":{"original_ratio":0.144},      "horizontal_portrait":{"original_ratio":0.144},      "vertical_landscape":{"original_ratio":0.2},      "horizontal_landscape":{"original_ratio":0.2}    }  }}
+10-29 08:10:42.960 D/MiuiMultiWindowUtils( 8164): initFreeFormResolutionArgs failed, device is goya
+10-29 08:10:42.968 W/MessageMonitor( 8164): PerfMonitor: Slow Operation: Activity com.yomihub.app/com.kodjodevf.mangayomi.MainActivity onStart took 371ms
+10-29 08:10:42.968 D/Activity( 8164): Activity = ActivityInfo{188dca5 com.kodjodevf.mangayomi.MainActivity}, Resume onConfigurationChanged = {1.0 452mcc2mnc [vi_VN] ldltr sw394dp w394dp h853dp 520dpi nrml long hdr widecg port night finger -keyb/v/h -nav/h winConfig={ mBounds=Rect(0, 0 - 1280, 2772) mAppBounds=Rect(0, 0 - 1280, 2772) mMaxBounds=Rect(0, 0 - 1280, 2772) mDisplayRotation=ROTATION_0 mWindowingMode=fullscreen mActivityType=standard mAlwaysOnTop=undefined mRotation=ROTATION_0 mInSplitScreen=false letterBoxed=false foScaled=false isSpecificEmbedded=false embeddingScale=1.0} s.2 fontWeightAdjustment=0/d/0 themeChanged=0 themeChangedFlags=0 display=0 extraData = Bundle[{}] screenType=0/0}
+10-29 08:10:42.973 I/PowerHalWrapper( 8164): PowerHalWrapper.getInstance 
+10-29 08:10:42.983 D/FramePredict( 8164): FramePredict init: false
+10-29 08:10:42.997 E/MI-PreRender( 8164): init cloud whiteList failed
+10-29 08:10:43.004 D/com.yomihub.app( 8164): MiuiProcessManagerServiceStub setSchedFifo
+10-29 08:10:43.004 I/MiuiProcessManagerImpl( 8164): setSchedFifo pid:8164, mode:3
+10-29 08:10:43.005 W/libc    ( 8164): Access denied finding property "ro.vendor.display.iris_x7.support"
+10-29 08:10:43.005 I/pwIrisCR( 8164): isCnVersion = 0, isSupportIris = 0
+10-29 08:10:43.007 D/HWUI    ( 8164): TAG_DDRE, CanvasContext::setDdreActivities: 
+10-29 08:10:43.008 I/ForceDarkHelperStubImpl( 8164): setViewRootImplForceDark: false for com.kodjodevf.mangayomi.MainActivity@7cf9e21, reason: AppDarkModeEnable
+10-29 08:10:43.012 W/InsetsSource( 8164): Has no intersection or mTmpFrame.height(), return Insets.NONE mTmpFrame.height() =0 hasIntersection =false
+10-29 08:10:43.012 W/InsetsSource( 8164): Has no intersection or mTmpFrame.height(), return Insets.NONE mTmpFrame.height() =0 hasIntersection =false
+10-29 08:10:43.012 W/InsetsSource( 8164): Has no intersection or mTmpFrame.height(), return Insets.NONE mTmpFrame.height() =0 hasIntersection =false
+10-29 08:10:43.013 D/InputEventReceiver( 8164): Input log is disabled in InputEventReceiver.
+10-29 08:10:43.026 I/Choreographer( 8164): Skipped 57 frames!  The application may be doing too much work on its main thread.
+10-29 08:10:43.026 D/DecorViewImmersiveImpl( 8164): onAttachedToWindow. pkg: com.yomihub.app
+10-29 08:10:43.027 I/ComputilityLevel( 8164): getComputilityLevel(): 4
+10-29 08:10:43.027 D/DecorViewImmersiveImpl( 8164): com.kodjodevf.mangayomi.MainActivity@7cf9e21 already set forced E2E by app
+10-29 08:10:43.028 I/WindowExtensionsImpl( 8164): Initializing Window Extensions, vendor API level=9, activity embedding enabled=true
+10-29 08:10:43.030 W/InsetsSource( 8164): Has no intersection or mTmpFrame.height(), return Insets.NONE mTmpFrame.height() =0 hasIntersection =false
+10-29 08:10:43.030 W/InsetsSource( 8164): Has no intersection or mTmpFrame.height(), return Insets.NONE mTmpFrame.height() =0 hasIntersection =false
+10-29 08:10:43.030 W/InsetsSource( 8164): Has no intersection or mTmpFrame.height(), return Insets.NONE mTmpFrame.height() =0 hasIntersection =false
+10-29 08:10:43.030 W/InsetsSource( 8164): Has no intersection or mTmpFrame.height(), return Insets.NONE mTmpFrame.height() =0 hasIntersection =false
+10-29 08:10:43.035 W/InsetsSource( 8164): Has no intersection or mTmpFrame.height(), return Insets.NONE mTmpFrame.height() =0 hasIntersection =false
+10-29 08:10:43.035 W/InsetsSource( 8164): Has no intersection or mTmpFrame.height(), return Insets.NONE mTmpFrame.height() =0 hasIntersection =false
+10-29 08:10:43.035 W/InsetsSource( 8164): Has no intersection or mTmpFrame.height(), return Insets.NONE mTmpFrame.height() =0 hasIntersection =false
+10-29 08:10:43.036 E/com.yomihub.app( 8164): [perfctl] 8164 8164 FPSGO ver:7
+10-29 08:10:43.036 E/com.yomihub.app( 8164): [perfctl] 1 1 1 0
+10-29 08:10:43.036 D/BufferQueueConsumer( 8164): [](id:1fe400000000,api:0,p:-1,c:8164) connect: controlledByApp=false
+10-29 08:10:43.038 D/BLASTBufferQueue( 8164): [VRI[MainActivity]#0](f:0,a:0) constructor()
+10-29 08:10:43.038 D/BLASTBufferQueue( 8164): [VRI[MainActivity]#0](f:0,a:0) update width=1280 height=2772 format=-3 mTransformHint=0
+10-29 08:10:43.040 D/SurfaceView( 8164): UPDATE null, mIsCastMode = false
+10-29 08:10:43.041 D/ViewRootImplStubImpl( 8164): onSurfaceViewAttached:
+10-29 08:10:43.041 D/ViewRootImplStubImpl( 8164): , vri:android.view.ViewRootImpl@14f50ce, com.yomihub.app/com.kodjodevf.mangayomi.MainActivity
+10-29 08:10:43.041 D/ViewRootImplStubImpl( 8164): , vri size:1280x2772
+10-29 08:10:43.041 D/ViewRootImplStubImpl( 8164): , surfaceView:io.flutter.embedding.android.FlutterSurfaceView{bb84f64 V.E...... ......ID 0,0-1280,2772}, SurfaceView[com.yomihub.app/com.kodjodevf.mangayomi.MainActivity]
+10-29 08:10:43.041 D/ViewRootImplStubImpl( 8164): , surfaceView size:1280x2772
+10-29 08:10:43.041 D/ViewRootImplStubImpl( 8164): , surfaceControl:Surface(name=bb84f64 SurfaceView[com.yomihub.app/com.kodjodevf.mangayomi.MainActivity](BLAST)#1390)/@0x6b85bef
+10-29 08:10:43.041 D/BufferQueueConsumer( 8164): [](id:1fe400000001,api:0,p:-1,c:8164) connect: controlledByApp=false
+10-29 08:10:43.041 D/BLASTBufferQueue( 8164): [bb84f64 SurfaceView[com.yomihub.app/com.kodjodevf.mangayomi.MainActivity]#1](f:0,a:0) constructor()
+10-29 08:10:43.041 D/BLASTBufferQueue( 8164): [bb84f64 SurfaceView[com.yomihub.app/com.kodjodevf.mangayomi.MainActivity]#1](f:0,a:0) update width=1280 height=2772 format=4 mTransformHint=0
+10-29 08:10:43.139 D/HWUI    ( 8164): [HWUI] Flag vulkan_enhance_pipeline_cache enabled
+10-29 08:10:43.139 D/HWUI    ( 8164): [HWUI] EnhanceVkPipelineCache is enabled
+10-29 08:10:43.139 D/HWUI    ( 8164): [HWUI] Flag ddre enabled
+10-29 08:10:43.145 I/flutter ( 8164): IsarCore using libmdbx: v0.13.8-temp-upstream-fix
+10-29 08:10:43.148 D/SurfaceView( 8164): UPDATE Surface(name=bb84f64 SurfaceView[com.yomihub.app/com.kodjodevf.mangayomi.MainActivity]#1389)/@0x8059185, mIsProjectionMode = false
+10-29 08:10:43.149 W/InsetsSource( 8164): Has no intersection or mTmpFrame.height(), return Insets.NONE mTmpFrame.height() =0 hasIntersection =false
+10-29 08:10:43.149 W/InsetsSource( 8164): Has no intersection or mTmpFrame.height(), return Insets.NONE mTmpFrame.height() =0 hasIntersection =false
+10-29 08:10:43.149 W/InsetsSource( 8164): Has no intersection or mTmpFrame.height(), return Insets.NONE mTmpFrame.height() =0 hasIntersection =false
+10-29 08:10:43.150 D/WindowLayoutComponentImpl( 8164): Register WindowLayoutInfoListener on Context=com.kodjodevf.mangayomi.MainActivity@7cf9e21, of which baseContext=android.app.ContextImpl@112c101
+10-29 08:10:43.151 W/InsetsSource( 8164): Has no intersection or mTmpFrame.height(), return Insets.NONE mTmpFrame.height() =0 hasIntersection =false
+10-29 08:10:43.151 W/InsetsSource( 8164): Has no intersection or mTmpFrame.height(), return Insets.NONE mTmpFrame.height() =0 hasIntersection =false
+10-29 08:10:43.151 W/InsetsSource( 8164): Has no intersection or mTmpFrame.height(), return Insets.NONE mTmpFrame.height() =0 hasIntersection =false
+10-29 08:10:43.151 W/InsetsSource( 8164): Has no intersection or mTmpFrame.height(), return Insets.NONE mTmpFrame.height() =0 hasIntersection =false
+10-29 08:10:43.317 I/TextToSpeech( 8164): Connected to TTS engine
+10-29 08:10:43.550 I/GrallocExtra( 8164): gralloc_extra_query:is_SW3D 0
+10-29 08:10:43.550 I/GrallocExtra( 8164): gralloc_extra_query:is_SW3D 0
+10-29 08:10:43.551 W/libc    ( 8164): Access denied finding property "ro.vendor.display.iris_x7.support"
+10-29 08:10:43.551 D/BLASTBufferQueue( 8164): [bb84f64 SurfaceView[com.yomihub.app/com.kodjodevf.mangayomi.MainActivity]#1](f:0,a:1) acquireNextBufferLocked size=1280x2772 mFrameNumber=1 applyTransaction=true mTimestamp=5160168197461(auto) mPendingTransactions.size=0 graphicBufferId=35064113004554 transform=0
+10-29 08:10:44.421 W/BpBinder( 8164): PerfMonitor binderTransact: time=1099ms interface=android.speech.tts.ITextToSpeechService code=15
+10-29 08:10:44.421 I/TextToSpeech( 8164): Setting up the connection to TTS engine...
+10-29 08:10:44.812 I/Choreographer( 8164): Skipped 151 frames!  The application may be doing too much work on its main thread.
+10-29 08:10:44.813 D/VRI[MainActivity]( 8164): vri.Setup new sync=wmsSync-VRI[MainActivity]#1
+10-29 08:10:44.820 I/SKIA    ( 8164): CreateGraphicsPipeline pipeline cache hit. elpased time: 2.38 ms.
+10-29 08:10:44.820 I/SKIA    ( 8164): CreateGraphicsPipeline pipeline cache hit. elpased time: 0.08 ms.
+10-29 08:10:44.821 D/BLASTBufferQueue( 8164): [VRI[MainActivity]#0](f:0,a:1) acquireNextBufferLocked size=1280x2772 mFrameNumber=1 applyTransaction=true mTimestamp=5161438506691(auto) mPendingTransactions.size=0 graphicBufferId=35064113004560 transform=0
+10-29 08:10:44.821 D/VRI[MainActivity]( 8164): vri.reportDrawFinished 0 0 Rect(0, 0 - 1280, 2772)
+10-29 08:10:44.821 I/NativeTurboSchedManager( 8164): Load libmiui_runtime
+10-29 08:10:44.835 I/HWUI    ( 8164): Davey! duration=1270ms; Flags=129, FrameTimelineVsyncId=2299414, IntendedVsync=5160170424184, Vsync=5161426962832, InputEventId=0, HandleInputStart=5161430744845, AnimationStart=5161430746076, PerformTraversalsStart=5161430748845, DrawStart=5161431601153, FrameDeadline=5160180424184, FrameStartTime=5161430375384, FrameInterval=8321448, WorkloadTarget=10000000, FlingPosition=0, FlingFrameInterval=0, InputEventTime=0, InputEventAction=0, FirstTimeForInputEventAction=0, InputEventSignal=0, WindowMode=0, SyncQueued=5161432326999, SyncStart=5161432383999, IssueDrawCommandsStart=5161432671384, SwapBuffers=5161438243614, FrameCompleted=5161441234461, DequeueBufferDuration=1364923, QueueBufferDuration=351769, GpuCompleted=5161441234461, SwapBuffersCompleted=5161438978691, DisplayPresentTime=-434555577498079835, CommandSubmissionCompleted=5161438243614, 
+10-29 08:10:44.890 I/HandWritingStubImpl( 8164): refreshLastKeyboardType: 1
+10-29 08:10:44.890 I/HandWritingStubImpl( 8164): getCurrentKeyboardType: 1
+10-29 08:10:44.894 D/InsetsController( 8164): hide(ime(), fromIme=false)
+10-29 08:10:44.894 I/ImeTracker( 8164): com.yomihub.app:34253046: onCancelled at PHASE_CLIENT_ALREADY_HIDDEN
+10-29 08:10:44.980 I/HandWritingStubImpl( 8164): getCurrentKeyboardType: 1
+10-29 08:10:44.980 I/HandWritingStubImpl( 8164): getCurrentKeyboardType: 1
+10-29 08:10:44.980 W/InsetsSource( 8164): Has no intersection or mTmpFrame.height(), return Insets.NONE mTmpFrame.height() =0 hasIntersection =false
+10-29 08:10:44.980 W/InsetsSource( 8164): Has no intersection or mTmpFrame.height(), return Insets.NONE mTmpFrame.height() =0 hasIntersection =false
+10-29 08:10:44.980 W/InsetsSource( 8164): Has no intersection or mTmpFrame.height(), return Insets.NONE mTmpFrame.height() =0 hasIntersection =false
+10-29 08:10:45.549 I/flutter ( 8164): [LocalLibraryScanner] _scanDirectory start: name=local, path=/storage/emulated/0/YomiHub/local, platform=android, platformVersion=BP2A.250605.031.A3, configuredFolders=5
+10-29 08:10:45.549 I/flutter ( 8164): [LocalLibraryScanner] configured local folders: name=local, path=/storage/emulated/0/YomiHub/local | name=Backup Yomi Apps local, path=/storage/emulated/0/Backup & Sync/Backup Yomi Apps/local | name=Backup Yomi Apps localanime, path=/storage/emulated/0/Backup & Sync/Backup Yomi Apps/localanime | name=Backup Yomi Apps localnovel, path=/storage/emulated/0/Backup & Sync/Backup Yomi Apps/localnovel | name=downloads, path=/storage/emulated/0/Backup & Sync/Backup Yomi Apps/downloads
+10-29 08:10:45.579 I/flutter ( 8164): [LocalLibraryScanner] _scanDirectory directory probe [initial]: path=/storage/emulated/0/YomiHub/local, absolutePath=/storage/emulated/0/YomiHub/local, normalizedPath=/storage/emulated/0/YomiHub/local, parent=/storage/emulated/0/YomiHub, exists=false, parentExists=true, statType=notFound, statMode=---------, modified=1970-01-01T00:00:00.000Z
+10-29 08:10:45.602 I/flutter ( 8164): [LocalLibraryScanner] _scanDirectory Android storage permission retry: granted=true, path=/storage/emulated/0/YomiHub/local
+10-29 08:10:45.609 D/nativeloader( 8164): Load /data/app/~~7dyq0Y7-8PgcGoE8R0JCtQ==/com.yomihub.app-oYf5240BVgKvMB0iFYB0Lw==/lib/arm64/libtor.so using class loader ns clns-10 (caller=/data/app/~~7dyq0Y7-8PgcGoE8R0JCtQ==/com.yomihub.app-oYf5240BVgKvMB0iFYB0Lw==/base.apk!4): ok
+10-29 08:10:45.617 I/flutter ( 8164): [LocalLibraryScanner] _scanDirectory directory probe [after-permission]: path=/storage/emulated/0/YomiHub/local, absolutePath=/storage/emulated/0/YomiHub/local, normalizedPath=/storage/emulated/0/YomiHub/local, parent=/storage/emulated/0/YomiHub, exists=false, parentExists=true, statType=notFound, statMode=---------, modified=1970-01-01T00:00:00.000Z
+10-29 08:10:45.617 I/flutter ( 8164): [LocalLibraryScanner] _scanDirectory direct Android candidates: <none>
+10-29 08:10:45.630 I/TorService( 8164): Acquired lock
+10-29 08:10:45.632 I/flutter ( 8164): [LocalLibraryScanner] external_path roots: /storage/emulated/0 | /storage/emulated/0/Documents | /storage/emulated/0/Download
+10-29 08:10:45.632 I/flutter ( 8164): [LocalLibraryScanner] _scanDirectory external_path candidates: /storage/emulated/0/0/YomiHub/local | /storage/emulated/0/local | /storage/emulated/0/Documents/0/YomiHub/local | /storage/emulated/0/Documents/local | /storage/emulated/0/Download/0/YomiHub/local | /storage/emulated/0/Download/local
+10-29 08:10:45.645 I/flutter ( 8164): [LocalLibraryScanner] _scanDirectory directory probe [external_path-candidate]: path=/storage/emulated/0/0/YomiHub/local, absolutePath=/storage/emulated/0/0/YomiHub/local, normalizedPath=/storage/emulated/0/0/YomiHub/local, parent=/storage/emulated/0/0/YomiHub, exists=false, parentExists=false, statType=notFound, statMode=---------, modified=1970-01-01T00:00:00.000Z
+10-29 08:10:45.646 I/flutter ( 8164): [LocalLibraryScanner] _scanDirectory directory probe [external_path-candidate]: path=/storage/emulated/0/local, absolutePath=/storage/emulated/0/local, normalizedPath=/storage/emulated/0/local, parent=/storage/emulated/0, exists=false, parentExists=true, statType=notFound, statMode=---------, modified=1970-01-01T00:00:00.000Z
+10-29 08:10:45.649 I/flutter ( 8164): [LocalLibraryScanner] _scanDirectory directory probe [external_path-candidate]: path=/storage/emulated/0/Documents/0/YomiHub/local, absolutePath=/storage/emulated/0/Documents/0/YomiHub/local, normalizedPath=/storage/emulated/0/Documents/0/YomiHub/local, parent=/storage/emulated/0/Documents/0/YomiHub, exists=false, parentExists=false, statType=notFound, statMode=---------, modified=1970-01-01T00:00:00.000Z
+10-29 08:10:45.651 I/flutter ( 8164): [LocalLibraryScanner] _scanDirectory directory probe [external_path-candidate]: path=/storage/emulated/0/Documents/local, absolutePath=/storage/emulated/0/Documents/local, normalizedPath=/storage/emulated/0/Documents/local, parent=/storage/emulated/0/Documents, exists=false, parentExists=true, statType=notFound, statMode=---------, modified=1970-01-01T00:00:00.000Z
+10-29 08:10:45.654 I/flutter ( 8164): [LocalLibraryScanner] _scanDirectory directory probe [external_path-candidate]: path=/storage/emulated/0/Download/0/YomiHub/local, absolutePath=/storage/emulated/0/Download/0/YomiHub/local, normalizedPath=/storage/emulated/0/Download/0/YomiHub/local, parent=/storage/emulated/0/Download/0/YomiHub, exists=false, parentExists=false, statType=notFound, statMode=---------, modified=1970-01-01T00:00:00.000Z
+10-29 08:10:45.655 I/flutter ( 8164): [LocalLibraryScanner] _scanDirectory directory probe [external_path-candidate]: path=/storage/emulated/0/Download/local, absolutePath=/storage/emulated/0/Download/local, normalizedPath=/storage/emulated/0/Download/local, parent=/storage/emulated/0/Download, exists=false, parentExists=true, statType=notFound, statMode=---------, modified=1970-01-01T00:00:00.000Z
+10-29 08:10:45.655 I/flutter ( 8164): [LocalLibraryScanner] _scanDirectory skipped: directory does not exist or is not accessible: /storage/emulated/0/YomiHub/local
+10-29 08:10:45.655 I/flutter ( 8164): [LocalLibraryScanner] _scanDirectory start: name=Backup Yomi Apps local, path=/storage/emulated/0/Backup & Sync/Backup Yomi Apps/local, platform=android, platformVersion=BP2A.250605.031.A3, configuredFolders=5
+10-29 08:10:45.655 I/flutter ( 8164): [LocalLibraryScanner] configured local folders: name=local, path=/storage/emulated/0/YomiHub/local | name=Backup Yomi Apps local, path=/storage/emulated/0/Backup & Sync/Backup Yomi Apps/local | name=Backup Yomi Apps localanime, path=/storage/emulated/0/Backup & Sync/Backup Yomi Apps/localanime | name=Backup Yomi Apps localnovel, path=/storage/emulated/0/Backup & Sync/Backup Yomi Apps/localnovel | name=downloads, path=/storage/emulated/0/Backup & Sync/Backup Yomi Apps/downloads
+10-29 08:10:45.657 I/flutter ( 8164): [LocalLibraryScanner] _scanDirectory directory probe [initial]: path=/storage/emulated/0/Backup & Sync/Backup Yomi Apps/local, absolutePath=/storage/emulated/0/Backup & Sync/Backup Yomi Apps/local, normalizedPath=/storage/emulated/0/Backup & Sync/Backup Yomi Apps/local, parent=/storage/emulated/0/Backup & Sync/Backup Yomi Apps, exists=true, parentExists=true, statType=directory, statMode=(guid) rwxrwx---, modified=2026-10-02T23:11:19.807573
+10-29 08:10:45.724 W/FinalizerDaemon( 8164): type=1400 audit(0.0:16920): avc:  denied  { getopt } for  path="/dev/socket/usap_pool_primary" scontext=u:r:untrusted_app:s0:c127,c257,c512,c768 tcontext=u:r:zygote:s0 tclass=unix_stream_socket permissive=0 app=com.yomihub.app
+10-29 08:10:45.750 I/flutter ( 8164): [LocalLibraryScanner] _scanDirectory root entries: path=/storage/emulated/0/Backup & Sync/Backup Yomi Apps/local, total=1, folders=1, preview=_Directory:Truyß╗çn, S├ích (Book) .EPUB
+10-29 08:10:45.849 I/flutter ( 8164): [LocalLibraryScanner] _scanDirectory title scan: title=Truyß╗çn, S├ích (Book) .EPUB, relativePath=Backup Yomi Apps local/Truyß╗çn, S├ích (Book) .EPUB, children=13, folders=11, files=2, imageFolders=1, archives=false, videos=false, epubs=false, preview=_File:Xem C╞ín cß║úm nß║»ng nhß║╣, rß╗ôi sß║╜ hß║┐t nhanh phß║úi kh├┤ng ΓÇ£Tß╗¢ th├¡ch cß║¡u, thß║¡t ─æß║Ñy! Ngay tß╗½ lß║ºn ─æß║ºu ti├¬n thß║Ñy cß║¡u, nß╗Ñ c╞░ß╗¥i ß║Ñm ├íp cß╗ºa cß║¡u ─æ├ú chß║ím v├áo tim tß╗¢ rß╗ôiΓÇª.ΓÇ¥.txt, _File:[Tin s├ích] 100 tiß╗âu thuyß║┐t Trinh th├ím - Kinh dß╗ï hay nhß║Ñt mß╗ìi thß╗¥i ─æß║íi - DTV eBook - Th╞░ Viß╗çn S├ích Truyß╗çn Tiß╗âu Thuyß║┐t V─ân Hß╗ìc Miß╗àn Ph├¡ Tß║úi PRC_PDF_EPUB_AZW3.eml, _Directory:Danh Ng├┤n, _Directory:Khoa Hß╗ìc, _Directory:Kinh Doanh - Kinh Tß║┐ Hß╗ìc - Quß║ún Trß╗ï, _Directory:Lß╗ïch Sß╗¡ - ─Éß╗ïa L├╜, _Directory:Ngoß║íi Ngß╗», _Directory:Truyß╗çn, S├ích Kh├íc
+10-29 08:10:45.915 I/flutter ( 8164): [LocalLibraryScanner] _scanDirectory scan summary: folder=/storage/emulated/0/Backup & Sync/Backup Yomi Apps/local, processedMangas=1, newMangas=0, newChapters=0
+10-29 08:10:45.916 I/flutter ( 8164): [LocalLibraryScanner] _scanDirectory start: name=Backup Yomi Apps localanime, path=/storage/emulated/0/Backup & Sync/Backup Yomi Apps/localanime, platform=android, platformVersion=BP2A.250605.031.A3, configuredFolders=5
+10-29 08:10:45.916 I/flutter ( 8164): [LocalLibraryScanner] configured local folders: name=local, path=/storage/emulated/0/YomiHub/local | name=Backup Yomi Apps local, path=/storage/emulated/0/Backup & Sync/Backup Yomi Apps/local | name=Backup Yomi Apps localanime, path=/storage/emulated/0/Backup & Sync/Backup Yomi Apps/localanime | name=Backup Yomi Apps localnovel, path=/storage/emulated/0/Backup & Sync/Backup Yomi Apps/localnovel | name=downloads, path=/storage/emulated/0/Backup & Sync/Backup Yomi Apps/downloads
+10-29 08:10:45.917 I/flutter ( 8164): [LocalLibraryScanner] _scanDirectory directory probe [initial]: path=/storage/emulated/0/Backup & Sync/Backup Yomi Apps/localanime, absolutePath=/storage/emulated/0/Backup & Sync/Backup Yomi Apps/localanime, normalizedPath=/storage/emulated/0/Backup & Sync/Backup Yomi Apps/localanime, parent=/storage/emulated/0/Backup & Sync/Backup Yomi Apps, exists=true, parentExists=true, statType=directory, statMode=(guid) rwxrwx---, modified=2026-10-02T23:17:17.375573
+10-29 08:10:45.930 I/flutter ( 8164): [LocalLibraryScanner] _scanDirectory root entries: path=/storage/emulated/0/Backup & Sync/Backup Yomi Apps/localanime, total=0, folders=0, preview=<empty>
+10-29 08:10:45.930 I/flutter ( 8164): [LocalLibraryScanner] _scanDirectory scan summary: folder=/storage/emulated/0/Backup & Sync/Backup Yomi Apps/localanime, processedMangas=0, newMangas=0, newChapters=0
+10-29 08:10:45.931 I/flutter ( 8164): [LocalLibraryScanner] _scanDirectory start: name=Backup Yomi Apps localnovel, path=/storage/emulated/0/Backup & Sync/Backup Yomi Apps/localnovel, platform=android, platformVersion=BP2A.250605.031.A3, configuredFolders=5
+10-29 08:10:45.931 I/flutter ( 8164): [LocalLibraryScanner] configured local folders: name=local, path=/storage/emulated/0/YomiHub/local | name=Backup Yomi Apps local, path=/storage/emulated/0/Backup & Sync/Backup Yomi Apps/local | name=Backup Yomi Apps localanime, path=/storage/emulated/0/Backup & Sync/Backup Yomi Apps/localanime | name=Backup Yomi Apps localnovel, path=/storage/emulated/0/Backup & Sync/Backup Yomi Apps/localnovel | name=downloads, path=/storage/emulated/0/Backup & Sync/Backup Yomi Apps/downloads
+10-29 08:10:45.932 I/flutter ( 8164): [LocalLibraryScanner] _scanDirectory directory probe [initial]: path=/storage/emulated/0/Backup & Sync/Backup Yomi Apps/localnovel, absolutePath=/storage/emulated/0/Backup & Sync/Backup Yomi Apps/localnovel, normalizedPath=/storage/emulated/0/Backup & Sync/Backup Yomi Apps/localnovel, parent=/storage/emulated/0/Backup & Sync/Backup Yomi Apps, exists=true, parentExists=true, statType=directory, statMode=(guid) rwxrwx---, modified=2026-10-03T00:21:31.559573
+10-29 08:10:45.944 I/flutter ( 8164): [LocalLibraryScanner] _scanDirectory root entries: path=/storage/emulated/0/Backup & Sync/Backup Yomi Apps/localnovel, total=3, folders=3, preview=_Directory:localnovel, _Directory:Truyß╗çn, S├ích (Book) .EPUB, _Directory:Durarara!!
+10-29 08:10:45.987 I/flutter ( 8164): [LocalLibraryScanner] _scanDirectory title scan: title=localnovel, relativePath=Backup Yomi Apps localnovel/localnovel, children=7, folders=6, files=1, imageFolders=0, archives=false, videos=false, epubs=false, preview=_Directory:autobackup, _Directory:local, _Directory:localanime, _Directory:downloads, _Directory:mpv-config, _Directory:localnovel, _File:.noxml
+10-29 08:10:45.988 I/flutter ( 8164): [LocalLibraryScanner] _scanDirectory title skipped: no supported local content found for localnovel
+10-29 08:10:46.080 I/flutter ( 8164): [LocalLibraryScanner] _scanDirectory title scan: title=Truyß╗çn, S├ích (Book) .EPUB, relativePath=Backup Yomi Apps localnovel/Truyß╗çn, S├ích (Book) .EPUB, children=12, folders=11, files=1, imageFolders=0, archives=false, videos=false, epubs=false, preview=_Directory:Danh Ng├┤n, _Directory:Khoa Hß╗ìc, _Directory:Kinh Doanh - Kinh Tß║┐ Hß╗ìc - Quß║ún Trß╗ï, _Directory:Lß╗ïch Sß╗¡ - ─Éß╗ïa L├╜, _Directory:Ngoß║íi Ngß╗», _Directory:Truyß╗çn, S├ích Kh├íc, _Directory:T├óm l├╜ hß╗ìc, _Directory:Tß╗¡ Vi, Chi├¬m Tinh, Phong Thß╗ºy, Kinh Dß╗ïch
+10-29 08:10:46.080 I/flutter ( 8164): [LocalLibraryScanner] _scanDirectory title skipped: no supported local content found for Truyß╗çn, S├ích (Book) .EPUB
+10-29 08:10:46.088 I/flutter ( 8164): [LocalLibraryScanner] _scanDirectory title scan: title=Durarara!!, relativePath=Backup Yomi Apps localnovel/Durarara!!, children=4, folders=0, files=4, imageFolders=0, archives=false, videos=false, epubs=true, preview=_File:Durarara!! vol 01.epub, _File:Durarara!! vol 02.epub, _File:.nomedia, _File:.noxml
+10-29 08:10:46.088 I/flutter ( 8164): [LocalLibraryScanner] _scanDirectory scan summary: folder=/storage/emulated/0/Backup & Sync/Backup Yomi Apps/localnovel, processedMangas=1, newMangas=0, newChapters=0
+10-29 08:10:46.089 I/flutter ( 8164): [LocalLibraryScanner] _scanDirectory start: name=downloads, path=/storage/emulated/0/Backup & Sync/Backup Yomi Apps/downloads, platform=android, platformVersion=BP2A.250605.031.A3, configuredFolders=5
+10-29 08:10:46.089 I/flutter ( 8164): [LocalLibraryScanner] configured local folders: name=local, path=/storage/emulated/0/YomiHub/local | name=Backup Yomi Apps local, path=/storage/emulated/0/Backup & Sync/Backup Yomi Apps/local | name=Backup Yomi Apps localanime, path=/storage/emulated/0/Backup & Sync/Backup Yomi Apps/localanime | name=Backup Yomi Apps localnovel, path=/storage/emulated/0/Backup & Sync/Backup Yomi Apps/localnovel | name=downloads, path=/storage/emulated/0/Backup & Sync/Backup Yomi Apps/downloads
+10-29 08:10:46.091 I/flutter ( 8164): [LocalLibraryScanner] _scanDirectory directory probe [initial]: path=/storage/emulated/0/Backup & Sync/Backup Yomi Apps/downloads, absolutePath=/storage/emulated/0/Backup & Sync/Backup Yomi Apps/downloads, normalizedPath=/storage/emulated/0/Backup & Sync/Backup Yomi Apps/downloads, parent=/storage/emulated/0/Backup & Sync/Backup Yomi Apps, exists=true, parentExists=true, statType=directory, statMode=(guid) rwxrwx---, modified=2026-10-03T00:00:48.983573
+10-29 08:10:46.124 I/flutter ( 8164): [LocalLibraryScanner] _scanDirectory root entries: path=/storage/emulated/0/Backup & Sync/Backup Yomi Apps/downloads, total=30, folders=29, preview=_Directory:Truyß╗çn Hentai 18+ (VI), _Directory:CBHentai (VI), _File:.nomedia, _Directory:MiMiHentai (VI), _Directory:Xvideos (ALL), _Directory:MissAV (ALL), _Directory:ΦéëΦªûΘá╗ (ALL), _Directory:SayHentai (VI)
+10-29 08:10:46.560 I/com.yomihub.app( 8164): DynamicFPS DF top: com.yomihub.app : 0.000000
+10-29 08:10:46.560 I/com.yomihub.app( 8164): DF com.yomihub.app Support DynamicFPS.
+10-29 08:10:46.740 E/LB      ( 8164): fail to open file: No such file or directory
+10-29 08:10:47.541 I/flutter ( 8164): [LocalLibraryScanner] _scanDirectory title scan: title=Truyß╗çn Hentai 18+ (VI), relativePath=downloads/Truyß╗çn Hentai 18+ (VI), children=40, folders=40, files=0, imageFolders=0, archives=false, videos=false, epubs=false, preview=_Directory:Neteru Aida Karada O Jiyuu Ni Tsukawasetekureru Classmate No Morita-san, _Directory:Kyuu Kousha Ura Bunkasai, _Directory:Iemoto No Hyakuya Taetara Soku Kaihou! Jikkyou Tanetsuke Namahaishin, _Directory:─Éiß╗üu Trß╗ï Bß║▒ng Thuß╗æc G├óy M├¬, _Directory:ß╗¿ng Dß╗Ñng Thao T├║ng T├óm Tr├¡, _Directory:How To Seal The Deal, _Directory:─Éiß╗üu D╞░ß╗íng Vui Vß║╗ Vß╗¢i Shirasaki, _Directory:Oushun Jogakuen No Danyuu 4
+10-29 08:10:47.541 I/flutter ( 8164): [LocalLibraryScanner] _scanDirectory title skipped: no supported local content found for Truyß╗çn Hentai 18+ (VI)
+10-29 08:10:47.960 W/tor     ( 8164): type=1400 audit(0.0:16953): avc:  denied  { ioctl } for  path="socket:[1301310]" dev="sockfs" ino=1301310 ioctlcmd=0x894b scontext=u:r:untrusted_app:s0:c127,c257,c512,c768 tcontext=u:r:untrusted_app:s0:c127,c257,c512,c768 tclass=tcp_socket permissive=0 app=com.yomihub.app
+10-29 08:10:47.969 I/flutter ( 8164): [LocalLibraryScanner] _scanDirectory title scan: title=CBHentai (VI), relativePath=downloads/CBHentai (VI), children=135, folders=135, files=0, imageFolders=0, archives=false, videos=false, epubs=false, preview=_Directory:Bß║ín c├╣ng lß╗¢p Morita cho ph├⌐p t├┤i tß╗▒ do sß╗¡ dß╗Ñng c╞í thß╗â khi c├┤ ß║Ñy ngß╗º, _Directory:Mß║╖t nß║í ch├║ng t├┤i ─æeo, _Directory:Mß║╣ kß║┐ v├á kß║┐ hoß║ích thß╗Ñ thai cß╗ºa t├┤i, _Directory:Thß║¡t dß╗à d├áng ─æß╗â bß╗ï tß║⌐y n├úo, _Directory:Yareru Appli, _Directory:Hanazono no Mesudorei, _Directory:─Éß╗ïa ngß╗Ñc n╞íi tr╞░ß╗¥ng nß╗», _Directory:Kangoku Senkan ΓÇô Hidou no Sennou Kaizou Koukai
+10-29 08:10:47.969 I/flutter ( 8164): [LocalLibraryScanner] _scanDirectory title skipped: no supported local content found for CBHentai (VI)
+10-29 08:10:48.017 I/flutter ( 8164): [LocalLibraryScanner] _scanDirectory title scan: title=MiMiHentai (VI), relativePath=downloads/MiMiHentai (VI), children=5, folders=5, files=0, imageFolders=0, archives=false, videos=false, epubs=false, preview=_Directory:Buß╗òi hß║╣n h├▓ c├╣ng ─æ├án chß╗ï nh├ám ch├ín cß╗ºa t├┤i!, _Directory:Ph├▓ Phi├¬u l╞░u k├╜ [Bitches Journey], _Directory:Con c├í vß║┐u bß╗▒ v├á ├öng l├úo ─æ├ính c├í, _Directory:My Little BrotherΓÇÖs Daughter [Otouto no Musume], _Directory:Hypnotic Sexual Counseling
+10-29 08:10:48.018 I/flutter ( 8164): [LocalLibraryScanner] _scanDirectory title skipped: no supported local content found for MiMiHentai (VI)
+10-29 08:10:48.054 I/flutter ( 8164): [LocalLibraryScanner] _scanDirectory title scan: title=Xvideos (ALL), relativePath=downloads/Xvideos (ALL), children=2, folders=2, files=0, imageFolders=0, archives=false, videos=false, epubs=false, preview=_Directory:Deep Anal Massage 56 sec1080p, _Directory:True Asian Anal Vol 59 7 min1080p
+10-29 08:10:48.054 I/flutter ( 8164): [LocalLibraryScanner] _scanDirectory title skipped: no supported local content found for Xvideos (ALL)
+10-29 08:10:48.145 I/flutter ( 8164): [LocalLibraryScanner] _scanDirectory title scan: title=MissAV (ALL), relativePath=downloads/MissAV (ALL), children=4, folders=4, files=0, imageFolders=0, archives=false, videos=false, epubs=false, preview=_Directory:FC2-PPV-4752861 [4K high-quality shooting] A neat and voluptuous _big breasts x waist x big ass_ apparel store clerk with a superb waist and a massive squirting sex, _Directory:DVMM-118 Face-revealing MM-go, black pantyhose only, The Magic Mirror, big-assed office lady's first milk enema experience! An elite office lady who has a large amount of milk injected into her anus can't hold it in and squirts in public wh, _Directory:SDDE-733 Come to the Japan Girls' Expo - Joshi Expo!! - 6 types of pavilions and booths will be set up! Breast comparison! Kiss comparison! Sex comparison! Thoroughly investigate the ecology of girls! 0 0 - Shiraishi Plane, _Directory:START-311 Unheard of! Yuna Ogura's wall ass panel is available for rental! We follow her for two days as she receives the semen of men who are
+10-29 08:10:48.145 I/flutter ( 8164): [LocalLibraryScanner] _scanDirectory title skipped: no supported local content found for MissAV (ALL)
+10-29 08:10:48.168 I/flutter ( 8164): [LocalLibraryScanner] _scanDirectory title scan: title=ΦéëΦªûΘá╗ (ALL), relativePath=downloads/ΦéëΦªûΘá╗ (ALL), children=1, folders=1, files=0, imageFolders=0, archives=false, videos=false, epubs=false, preview=_Directory:µâàΣ║║τ»ÇΦªÅσèâ Θ¢ÖσÑ│σä¬τ┤äµê░26cmΘ╗æσ╖ºσàïσè¢∩╝êΣ╕è∩╝ë σñÅµÖ┤σ¡É σ¡ƒΦïÑτ╛╜
+10-29 08:10:48.168 I/flutter ( 8164): [LocalLibraryScanner] _scanDirectory title skipped: no supported local content found for ΦéëΦªûΘá╗ (ALL)
+10-29 08:10:48.179 D/ProfileInstaller( 8164): Installing profile for com.yomihub.app
+10-29 08:10:48.224 W/tor     ( 8164): type=1400 audit(0.0:16954): avc:  denied  { ioctl } for  path="socket:[1301310]" dev="sockfs" ino=1301310 ioctlcmd=0x894b scontext=u:r:untrusted_app:s0:c127,c257,c512,c768 tcontext=u:r:untrusted_app:s0:c127,c257,c512,c768 tclass=tcp_socket permissive=0 app=com.yomihub.app
+10-29 08:10:48.297 I/flutter ( 8164): [LocalLibraryScanner] _scanDirectory title scan: title=SayHentai (VI), relativePath=downloads/SayHentai (VI), children=15, folders=15, files=0, imageFolders=0, archives=false, videos=false, epubs=false, preview=_Directory:Nicchi na Seishori shiteru Tsubaki-san, _Directory:Seijo no Mita Yume, _Directory:C├┤ Bß║ín G├íi Chß╗ë C├│ T├¼nh Y├¬u, _Directory:Th├┤i mi├¬n mß╗Öt gia ─æ├¼nh, _Directory:Th├┤i mi├¬n Hß╗Öi hß╗ìc sinh, _Directory:Th├┤i mi├¬n nß╗» sinh sau giß╗¥ hß╗ìc, _Directory:Sennou Sareru dake no Kantan na Oshigoto desu, _Directory:T╞░ vß║Ñn t├¼nh dß╗Ñc bß║▒ng liß╗çu ph├íp th├┤i mi├¬n
+10-29 08:10:48.297 I/flutter ( 8164): [LocalLibraryScanner] _scanDirectory title skipped: no supported local content found for SayHentai (VI)
+10-29 08:10:48.360 W/tor     ( 8164): type=1400 audit(0.0:16955): avc:  denied  { ioctl } for  path="socket:[1324272]" dev="sockfs" ino=1324272 ioctlcmd=0x894b scontext=u:r:untrusted_app:s0:c127,c257,c512,c768 tcontext=u:r:untrusted_app:s0:c127,c257,c512,c768 tclass=tcp_socket permissive=0 app=com.yomihub.app
+10-29 08:10:48.377 I/flutter ( 8164): [LocalLibraryScanner] _scanDirectory title scan: title=Google Drive (ALL), relativePath=downloads/Google Drive (ALL), children=6, folders=6, files=0, imageFolders=0, archives=false, videos=false, epubs=false, preview=_Directory:Overlord II, _Directory:Overlord IV, _Directory:Overlord III, _Directory:Horimiya, _Directory:Overlord Movie 3, _Directory:Horimiya - Piece
+10-29 08:10:48.377 I/flutter ( 8164): [LocalLibraryScanner] _scanDirectory title skipped: no supported local content found for Google Drive (ALL)
+10-29 08:10:48.472 W/tor     ( 8164): type=1400 audit(0.0:16956): avc:  denied  { ioctl } for  path="socket:[1301310]" dev="sockfs" ino=1301310 ioctlcmd=0x894b scontext=u:r:untrusted_app:s0:c127,c257,c512,c768 tcontext=u:r:untrusted_app:s0:c127,c257,c512,c768 tclass=tcp_socket permissive=0 app=com.yomihub.app
+10-29 08:10:48.660 W/tor     ( 8164): type=1400 audit(0.0:16957): avc:  denied  { ioctl } for  path="socket:[1301310]" dev="sockfs" ino=1301310 ioctlcmd=0x894b scontext=u:r:untrusted_app:s0:c127,c257,c512,c768 tcontext=u:r:untrusted_app:s0:c127,c257,c512,c768 tclass=tcp_socket permissive=0 app=com.yomihub.app
+10-29 08:10:49.114 I/flutter ( 8164): [LocalLibraryScanner] _scanDirectory title scan: title=HentaiVN.plus (VI), relativePath=downloads/HentaiVN.plus (VI), children=151, folders=151, files=0, imageFolders=0, archives=false, videos=false, epubs=false, preview=_Directory:Iemoto no Geneki Fukki Kanzen Fukujuu Dosukebe Ura Senshadou, _Directory:Kangoku Academia, _Directory:Guigui Kuru Gibo to AV Kanshou, _Directory:Bullied Revenge Hypnosis, _Directory:Th├┤i Mi├¬n Hß╗Öi hß╗ìc sinh, _Directory:Hypnotized Princess, _Directory:D├án G├íi Xinh Trong Bß╗ôn Tß║»m, _Directory:C├┤ Bß║ín G├íi Chß╗ë C├│ T├¼nh Y├¬u
+10-29 08:10:49.114 I/flutter ( 8164): [LocalLibraryScanner] _scanDirectory title skipped: no supported local content found for HentaiVN.plus (VI)
+10-29 08:10:49.124 I/flutter ( 8164): [LocalLibraryScanner] _scanDirectory title scan: title=NetTruyenCO (unoriginal) (VI), relativePath=downloads/NetTruyenCO (unoriginal) (VI), children=1, folders=1, files=0, imageFolders=0, archives=false, videos=false, epubs=false, preview=_Directory:Shishunki no Iron Maiden
+10-29 08:10:49.124 I/flutter ( 8164): [LocalLibraryScanner] _scanDirectory title skipped: no supported local content found for NetTruyenCO (unoriginal) (VI)
+10-29 08:10:49.144 W/tor     ( 8164): type=1400 audit(0.0:16961): avc:  denied  { ioctl } for  path="socket:[1301310]" dev="sockfs" ino=1301310 ioctlcmd=0x894b scontext=u:r:untrusted_app:s0:c127,c257,c512,c768 tcontext=u:r:untrusted_app:s0:c127,c257,c512,c768 tclass=tcp_socket permissive=0 app=com.yomihub.app
+10-29 08:10:49.168 W/tor     ( 8164): type=1400 audit(0.0:16962): avc:  denied  { ioctl } for  path="socket:[1324272]" dev="sockfs" ino=1324272 ioctlcmd=0x894b scontext=u:r:untrusted_app:s0:c127,c257,c512,c768 tcontext=u:r:untrusted_app:s0:c127,c257,c512,c768 tclass=tcp_socket permissive=0 app=com.yomihub.app
+10-29 08:10:49.208 W/tor     ( 8164): type=1400 audit(0.0:16963): avc:  denied  { ioctl } for  path="socket:[1301310]" dev="sockfs" ino=1301310 ioctlcmd=0x894b scontext=u:r:untrusted_app:s0:c127,c257,c512,c768 tcontext=u:r:untrusted_app:s0:c127,c257,c512,c768 tclass=tcp_socket permissive=0 app=com.yomihub.app
+10-29 08:10:49.208 W/tor     ( 8164): type=1400 audit(0.0:16964): avc:  denied  { ioctl } for  path="socket:[1324272]" dev="sockfs" ino=1324272 ioctlcmd=0x894b scontext=u:r:untrusted_app:s0:c127,c257,c512,c768 tcontext=u:r:untrusted_app:s0:c127,c257,c512,c768 tclass=tcp_socket permissive=0 app=com.yomihub.app
+10-29 08:10:49.416 W/tor     ( 8164): type=1400 audit(0.0:16965): avc:  denied  { ioctl } for  path="socket:[1301310]" dev="sockfs" ino=1301310 ioctlcmd=0x894b scontext=u:r:untrusted_app:s0:c127,c257,c512,c768 tcontext=u:r:untrusted_app:s0:c127,c257,c512,c768 tclass=tcp_socket permissive=0 app=com.yomihub.app
+10-29 08:10:49.435 I/flutter ( 8164): [LocalLibraryScanner] _scanDirectory title scan: title=FoxTruyen (VI), relativePath=downloads/FoxTruyen (VI), children=21, folders=21, files=0, imageFolders=0, archives=false, videos=false, epubs=false, preview=_Directory:Yasei No Last Boss Ga Arawareta, _Directory:Kß║┐t H├┤n Vß╗¢i Ng╞░ß╗¥i M├á T├┤i Gh├⌐t Nhß║Ñt, _Directory:Hiß╗çp Sß╗╣ C├┤ng Ch├║a L├á N├áng D├óu Tß╗Öc Man Di, _Directory:Hiß╗ün Giß║ú Lv1 Chß╗ë D├╣ng ─É╞░ß╗úc Ph├⌐p Thuß║¡t C╞í Bß║ún Nh╞░ng Vß║½n Mß║ính Vl, _Directory:Sau Khi T├¼nh Cß╗¥ Gi├║p ─Éß╗í Mß╗Öt B├⌐ G├íi Lß║íc ─É╞░ß╗¥ng, N├áng Mß╗╣ Nß╗» Du Hß╗ìc Sinh Th╞░ß╗¥ng Xuy├¬n Lui Tß╗¢i C─ân Hß╗Ö Cß╗ºa T├┤i, _Directory:Yowa Yowa Sensei, _Directory:Mß╗Öt C├┤ G├íi C├│ Thß╗â N├│i _Tß╗¢ Th├¡ch Cß║¡u_ Mß╗Öt C├ích Thß║¡t L├▓ng Th├¼ Bß║Ñt Khß║ú Chiß║┐n Bß║íi, _Directory:ß╗₧ ─Éß╗¥i Thß╗▒c C┼⌐ng Phß║úi Hß║ính Ph├║c Nh├⌐!
+10-29 08:10:49.435 I/flutter ( 8164): [LocalLibraryScanner] _scanDirectory title skipped: no supported local content found for FoxTruyen (VI)
+10-29 08:10:49.448 I/flutter ( 8164): [LocalLibraryScanner] _scanDirectory title scan: title=NhatTruyenS (unoriginal) (VI), relativePath=downloads/NhatTruyenS (unoriginal) (VI), children=2, folders=2, files=0, imageFolders=0, archives=false, videos=false, epubs=false, preview=_Directory:Trß║¡n B├│ng Chuyß╗ün 3 ─Éß║Ñu 1, _Directory:Ph├▓ Phi├¬u L╞░u K├╜
+10-29 08:10:49.448 I/flutter ( 8164): [LocalLibraryScanner] _scanDirectory title skipped: no supported local content found for NhatTruyenS (unoriginal) (VI)
+10-29 08:10:49.458 I/flutter ( 8164): [LocalLibraryScanner] _scanDirectory title scan: title=LXManga (VI), relativePath=downloads/LXManga (VI), children=2, folders=2, files=0, imageFolders=0, archives=false, videos=false, epubs=false, preview=_Directory:Seijo no Mita Yume, _Directory:Saimin Nama Onaho de Asobo
+10-29 08:10:49.458 I/flutter ( 8164): [LocalLibraryScanner] _scanDirectory title skipped: no supported local content found for LXManga (VI)
+10-29 08:10:49.515 I/flutter ( 8164): [LocalLibraryScanner] _scanDirectory title scan: title=MeHentai (VI), relativePath=downloads/MeHentai (VI), children=13, folders=13, files=0, imageFolders=0, archives=false, videos=false, epubs=false, preview=_Directory:Zenbu Gal na Nee-chan no Sei, _Directory:Millenium Saiin Shinshoku, _Directory:Onee-chan Tokken desu, _Directory:Onaho Kyoshitsuuuu, _Directory:Let's Kiss With The Lower ΓÖÑ Mouth, _Directory:Smack Smack Soft Lewd Holeee, _Directory:Huß║Ñn luyß╗çn hß║¡u m├┤n cß╗ºa nß╗» anh h├╣ng p2, _Directory:Huß║Ñn luyß╗çn hß║¡u m├┤n cß╗ºa nß╗» anh h├╣ng
+10-29 08:10:49.515 I/flutter ( 8164): [LocalLibraryScanner] _scanDirectory title skipped: no supported local content found for MeHentai (VI)
+10-29 08:10:49.521 I/flutter ( 8164): [LocalLibraryScanner] _scanDirectory title scan: title=DocTruyen3Q (VI), relativePath=downloads/DocTruyen3Q (VI), children=1, folders=1, files=0, imageFolders=0, archives=false, videos=false, epubs=false, preview=_Directory:Th├┤i Mi├¬n Nß╗» Sinh
+10-29 08:10:49.521 I/flutter ( 8164): [LocalLibraryScanner] _scanDirectory title skipped: no supported local content found for DocTruyen3Q (VI)
+10-29 08:10:49.527 I/flutter ( 8164): [LocalLibraryScanner] _scanDirectory title scan: title=3Hentai (VI), relativePath=downloads/3Hentai (VI), children=1, folders=1, files=0, imageFolders=0, archives=false, videos=false, epubs=false, preview=_Directory:(C96) [Hohoihoi (Hinazuka Ryo)] Suki na Hito ni Kawaii tte Iwareru to Watashi Torotoro ni Nacchau [Vietnamese Tiß║┐ng Viß╗çt] [Colorized]
+10-29 08:10:49.527 I/flutter ( 8164): [LocalLibraryScanner] _scanDirectory title skipped: no supported local content found for 3Hentai (VI)
+10-29 08:10:49.535 I/flutter ( 8164): [LocalLibraryScanner] _scanDirectory title scan: title=XBatCat (VI), relativePath=downloads/XBatCat (VI), children=1, folders=1, files=0, imageFolders=0, archives=false, videos=false, epubs=false, preview=_Directory:S Rank Boukensha de aru Ore no Musume-tachi wa Juudo no Father Con deshita
+10-29 08:10:49.535 I/flutter ( 8164): [LocalLibraryScanner] _scanDirectory title skipped: no supported local content found for XBatCat (VI)
+10-29 08:10:49.541 I/flutter ( 8164): [LocalLibraryScanner] _scanDirectory title scan: title=Hitomi (VI), relativePath=downloads/Hitomi (VI), children=1, folders=1, files=0, imageFolders=0, archives=false, videos=false, epubs=false, preview=_Directory:M├¼nh tan chß║úy khi ng╞░ß╗¥i ß║Ñy n├│i m├¼nh ─æ├íng y├¬u
+10-29 08:10:49.541 I/flutter ( 8164): [LocalLibraryScanner] _scanDirectory title skipped: no supported local content found for Hitomi (VI)
+10-29 08:10:49.845 I/flutter ( 8164): [LocalLibraryScanner] _scanDirectory title scan: title=DamCoNuong (VI), relativePath=downloads/DamCoNuong (VI), children=40, folders=40, files=0, imageFolders=0, archives=false, videos=false, epubs=false, preview=_Directory:Varisa bß╗ï th├┤i mi├¬n v├á nhß╗»ng chuyß╗çn kh├íc, _Directory:The Junior Spellcaster and the Succubus Curse, _Directory:Mualani 1-3, _Directory:Sß╗▒ Nß╗òi Tiß║┐ng 2, _Directory:Genius Vampires Don't Fall for Hypnosis, _Directory:Th├┤i mi├¬n v├á NTR em Firefly v├á Silver Wolf~, _Directory:Seitokaichou no Atashi ga Saimin Appli nanka ni Shihai sareteiru Wake nai Wa! Zenpen, _Directory:Touhou Hypnosis Record (Touhou Project)
+10-29 08:10:49.845 I/flutter ( 8164): [LocalLibraryScanner] _scanDirectory title skipped: no supported local content found for DamCoNuong (VI)
+10-29 08:10:49.854 I/flutter ( 8164): [LocalLibraryScanner] _scanDirectory title scan: title=ViHentai (VI), relativePath=downloads/ViHentai (VI), children=1, folders=1, files=0, imageFolders=0, archives=false, videos=false, epubs=false, preview=_Directory:Saimin SEX Dorei -Mesu Tonteishoku Oomori
+10-29 08:10:49.854 I/flutter ( 8164): [LocalLibraryScanner] _scanDirectory title skipped: no supported local content found for ViHentai (VI)
+10-29 08:10:49.897 I/flutter ( 8164): [LocalLibraryScanner] _scanDirectory title scan: title=Manga, relativePath=downloads/Manga, children=7, folders=7, files=0, imageFolders=0, archives=false, videos=false, epubs=false, preview=_Directory:CBHentai (VI), _Directory:Truyß╗çn Hentai 18+ (VI), _Directory:HentaiVN.plus (VI), _Directory:SayHentai (VI), _Directory:NhentaiClub (VI), _Directory:FoxTruyen (VI), _Directory:DamCoNuong (VI)
+10-29 08:10:49.897 I/flutter ( 8164): [LocalLibraryScanner] _scanDirectory title skipped: no supported local content found for Manga
+10-29 08:10:49.914 I/flutter ( 8164): [LocalLibraryScanner] _scanDirectory title scan: title=AnimeOnsen (ALL), relativePath=downloads/AnimeOnsen (ALL), children=2, folders=2, files=0, imageFolders=0, archives=false, videos=false, epubs=false, preview=_Directory:Akujiki Reijou to Kyouketsu Koushaku, _Directory:Overlord_ Sei Oukoku-hen (Movie)
+10-29 08:10:49.914 I/flutter ( 8164): [LocalLibraryScanner] _scanDirectory title skipped: no supported local content found for AnimeOnsen (ALL)
+10-29 08:10:49.935 I/flutter ( 8164): [LocalLibraryScanner] _scanDirectory title scan: title=Hentai Torrent (Torrent) (ALL), relativePath=downloads/Hentai Torrent (Torrent) (ALL), children=2, folders=2, files=0, imageFolders=0, archives=false, videos=false, epubs=false, preview=_Directory:Maplestar (24) [uncen] [2020-2023, Anal, Bent Over, Big Tits, Blowjob, Cosplay, Deamon, Elf, Femdom, Glasses, Handjob, Housewives, Parody, Princess, Restraint, Straight, Tentacles, Titsjob, WEB- DL] [jap] [1080p], _Directory:[65.08 GB] Animations with Russian voice acting. Part 5 (95 videos) Pack [2017-2025, 3DCG, 2D, Animation, All Sex, Anal, Blowjob, Bestiality, Creampie, Cumshot, DickGirl, DP, TAP, FACEFUKK, FFM, Futanari, Gang Bang, Gang Bang, Gang Bang, Ga
+10-29 08:10:49.935 I/flutter ( 8164): [LocalLibraryScanner] _scanDirectory title skipped: no supported local content found for Hentai Torrent (Torrent) (ALL)
+10-29 08:10:49.959 I/flutter ( 8164): [LocalLibraryScanner] _scanDirectory title scan: title=downloads, relativePath=downloads/downloads, children=3, folders=3, files=0, imageFolders=0, archives=false, videos=false, epubs=false, preview=_Directory:Manga, _Directory:Anime, _Directory:Novel
+10-29 08:10:49.959 I/flutter ( 8164): [LocalLibraryScanner] _scanDirectory title skipped: no supported local content found for downloads
+10-29 08:10:49.986 I/flutter ( 8164): [LocalLibraryScanner] _scanDirectory title scan: title=Anime, relativePath=downloads/Anime, children=6, folders=6, files=0, imageFolders=0, archives=false, videos=false, epubs=false, preview=_Directory:Xvideos (ALL), _Directory:Pornhub (18+) (VI), _Directory:HihiSex (18+) (VI), _Directory:FikFap (18+) (ALL), _Directory:FapReel (18+) (ALL), _Directory:AnimeVN (VI)
+10-29 08:10:49.987 I/flutter ( 8164): [LocalLibraryScanner] _scanDirectory title skipped: no supported local content found for Anime
+10-29 08:10:49.999 I/flutter ( 8164): [LocalLibraryScanner] _scanDirectory title scan: title=VinaHentai (VI), relativePath=downloads/VinaHentai (VI), children=2, folders=2, files=0, imageFolders=0, archives=false, videos=false, epubs=false, preview=_Directory:Saimin Appli de! ~Tsukiatte 3-kagetsu Hatsu Ecchi Mokuzen no Couple ni Ecchi no Shikata o Oshiete Mita~, _Directory:Anh h├╣ng chuyß╗ân giß╗¢i sa ─æoß║í v├áo c├íi ├íc [TSσïçΦÇàµé¬σáòπüí]
+10-29 08:10:49.999 I/flutter ( 8164): [LocalLibraryScanner] _scanDirectory title skipped: no supported local content found for VinaHentai (VI)
+10-29 08:10:50.008 I/flutter ( 8164): [LocalLibraryScanner] _scanDirectory title scan: title=Novel, relativePath=downloads/Novel, children=1, folders=1, files=0, imageFolders=0, archives=false, videos=false, epubs=false, preview=_Directory:Hako (VI)
+10-29 08:10:50.008 I/flutter ( 8164): [LocalLibraryScanner] _scanDirectory title skipped: no supported local content found for Novel
+10-29 08:10:50.074 I/flutter ( 8164): [LocalLibraryScanner] _scanDirectory title scan: title=TruyenHentaivn (VI), relativePath=downloads/TruyenHentaivn (VI), children=1, folders=1, files=0, imageFolders=0, archives=false, videos=false, epubs=false, preview=_Directory:Saimin SEX Dorei -Mesu Tonteishoku Oomori
+10-29 08:10:50.074 I/flutter ( 8164): [LocalLibraryScanner] _scanDirectory title skipped: no supported local content found for TruyenHentaivn (VI)
+10-29 08:10:50.160 W/tor     ( 8164): type=1400 audit(0.0:16983): avc:  denied  { ioctl } for  path="socket:[1301310]" dev="sockfs" ino=1301310 ioctlcmd=0x894b scontext=u:r:untrusted_app:s0:c127,c257,c512,c768 tcontext=u:r:untrusted_app:s0:c127,c257,c512,c768 tclass=tcp_socket permissive=0 app=com.yomihub.app
+10-29 08:10:50.228 I/flutter ( 8164): [LocalLibraryScanner] _scanDirectory title scan: title=MiMi (VI), relativePath=downloads/MiMi (VI), children=1, folders=1, files=0, imageFolders=0, archives=false, videos=false, epubs=false, preview=_Directory:Cß╗¢ sß╗▒ tß╗½ quß║ºn l├│t cß╗ºa chß╗ï g├íi
+10-29 08:10:50.228 I/flutter ( 8164): [LocalLibraryScanner] _scanDirectory title skipped: no supported local content found for MiMi (VI)
+10-29 08:10:50.228 I/flutter ( 8164): [LocalLibraryScanner] _scanDirectory scan summary: folder=/storage/emulated/0/Backup & Sync/Backup Yomi Apps/downloads, processedMangas=0, newMangas=0, newChapters=0
+10-29 08:10:50.296 W/tor     ( 8164): type=1400 audit(0.0:16984): avc:  denied  { ioctl } for  path="socket:[1301310]" dev="sockfs" ino=1301310 ioctlcmd=0x894b scontext=u:r:untrusted_app:s0:c127,c257,c512,c768 tcontext=u:r:untrusted_app:s0:c127,c257,c512,c768 tclass=tcp_socket permissive=0 app=com.yomihub.app
+10-29 08:10:50.296 W/tor     ( 8164): type=1400 audit(0.0:16985): avc:  denied  { ioctl } for  path="socket:[1324272]" dev="sockfs" ino=1324272 ioctlcmd=0x894b scontext=u:r:untrusted_app:s0:c127,c257,c512,c768 tcontext=u:r:untrusted_app:s0:c127,c257,c512,c768 tclass=tcp_socket permissive=0 app=com.yomihub.app
+10-29 08:10:50.336 W/tor     ( 8164): type=1400 audit(0.0:16986): avc:  denied  { ioctl } for  path="socket:[1324272]" dev="sockfs" ino=1324272 ioctlcmd=0x894b scontext=u:r:untrusted_app:s0:c127,c257,c512,c768 tcontext=u:r:untrusted_app:s0:c127,c257,c512,c768 tclass=tcp_socket permissive=0 app=com.yomihub.app
+10-29 08:10:50.664 W/tor     ( 8164): type=1400 audit(0.0:16987): avc:  denied  { ioctl } for  path="socket:[1301310]" dev="sockfs" ino=1301310 ioctlcmd=0x894b scontext=u:r:untrusted_app:s0:c127,c257,c512,c768 tcontext=u:r:untrusted_app:s0:c127,c257,c512,c768 tclass=tcp_socket permissive=0 app=com.yomihub.app
+10-29 08:10:51.212 W/tor     ( 8164): type=1400 audit(0.0:16999): avc:  denied  { ioctl } for  path="socket:[1324272]" dev="sockfs" ino=1324272 ioctlcmd=0x894b scontext=u:r:untrusted_app:s0:c127,c257,c512,c768 tcontext=u:r:untrusted_app:s0:c127,c257,c512,c768 tclass=tcp_socket permissive=0 app=com.yomihub.app
+10-29 08:10:51.220 W/tor     ( 8164): type=1400 audit(0.0:17000): avc:  denied  { ioctl } for  path="socket:[1324272]" dev="sockfs" ino=1324272 ioctlcmd=0x894b scontext=u:r:untrusted_app:s0:c127,c257,c512,c768 tcontext=u:r:untrusted_app:s0:c127,c257,c512,c768 tclass=tcp_socket permissive=0 app=com.yomihub.app
+10-29 08:10:51.352 W/tor     ( 8164): type=1400 audit(0.0:17001): avc:  denied  { ioctl } for  path="socket:[1324272]" dev="sockfs" ino=1324272 ioctlcmd=0x894b scontext=u:r:untrusted_app:s0:c127,c257,c512,c768 tcontext=u:r:untrusted_app:s0:c127,c257,c512,c768 tclass=tcp_socket permissive=0 app=com.yomihub.app
+10-29 08:10:52.544 D/ActivityThread( 8164): invoke error.
+10-29 08:11:14.285 I/com.yomihub.app( 8164): AssetManager2(0xb4000078613b5138) locale list changing from [] to [vi-VN]
+10-29 08:11:14.285 D/ActivityThread( 8164): Activity = com.kodjodevf.mangayomi.MainActivity@7cf9e21, onConfigurationChanged = {1.0 452mcc2mnc [vi_VN] ldltr sw394dp w853dp h394dp 520dpi nrml long hdr widecg land night finger -keyb/v/h -nav/h winConfig={ mBounds=Rect(0, 0 - 2772, 1280) mAppBounds=Rect(0, 0 - 2772, 1280) mMaxBounds=Rect(0, 0 - 2772, 1280) mDisplayRotation=ROTATION_90 mWindowingMode=fullscreen mActivityType=standard mAlwaysOnTop=undefined mRotation=ROTATION_90 mInSplitScreen=false letterBoxed=false foScaled=false isSpecificEmbedded=false embeddingScale=1.0} s.3 fontWeightAdjustment=0/d/0 themeChanged=0 themeChangedFlags=0 display=0 extraData = Bundle[{}] screenType=0/0}
+10-29 08:11:14.293 W/InsetsSource( 8164): Has no intersection or mTmpFrame.height(), return Insets.NONE mTmpFrame.height() =0 hasIntersection =false
+10-29 08:11:14.293 W/InsetsSource( 8164): Has no intersection or mTmpFrame.height(), return Insets.NONE mTmpFrame.height() =0 hasIntersection =false
+10-29 08:11:14.293 W/InsetsSource( 8164): Has no intersection or mTmpFrame.height(), return Insets.NONE mTmpFrame.height() =0 hasIntersection =false
+10-29 08:11:14.293 W/InsetsSource( 8164): Has no intersection or mTmpFrame.height(), return Insets.NONE mTmpFrame.height() =0 hasIntersection =false
+10-29 08:11:14.293 D/VRI[MainActivity]( 8164): updateConfiguration: {1.0 452mcc2mnc [vi_VN] ldltr sw394dp w853dp h394dp 520dpi nrml long hdr widecg land night finger -keyb/v/h -nav/h winConfig={ mBounds=Rect(0, 0 - 2772, 1280) mAppBounds=Rect(0, 0 - 2772, 1280) mMaxBounds=Rect(0, 0 - 2772, 1280) mDisplayRotation=ROTATION_90 mWindowingMode=fullscreen mActivityType=standard mAlwaysOnTop=undefined mRotation=ROTATION_90 mInSplitScreen=false letterBoxed=false foScaled=false isSpecificEmbedded=false embeddingScale=1.0} s.3 fontWeightAdjustment=0/d/0 themeChanged=0 themeChangedFlags=0 display=0 extraData = Bundle[{}] screenType=0/0}, ViewRootImpl: android.view.ViewRootImpl@14f50ce, context: com.android.internal.policy.DecorContext@bcd3ca
+10-29 08:11:14.310 W/InsetsSource( 8164): Has no intersection or mTmpFrame.height(), return Insets.NONE mTmpFrame.height() =0 hasIntersection =false
+10-29 08:11:14.310 W/InsetsSource( 8164): Has no intersection or mTmpFrame.height(), return Insets.NONE mTmpFrame.height() =0 hasIntersection =false
+10-29 08:11:14.310 W/InsetsSource( 8164): Has no intersection or mTmpFrame.height(), return Insets.NONE mTmpFrame.height() =0 hasIntersection =false
+10-29 08:11:14.310 W/InsetsSource( 8164): Has no intersection or mTmpFrame.height(), return Insets.NONE mTmpFrame.height() =0 hasIntersection =false
+10-29 08:11:14.311 I/ForceDarkHelperStubImpl( 8164): setViewRootImplForceDark: false for com.kodjodevf.mangayomi.MainActivity@7cf9e21, reason: AppDarkModeEnable
+10-29 08:11:14.355 W/InsetsSource( 8164): Has no intersection or mTmpFrame.height(), return Insets.NONE mTmpFrame.height() =0 hasIntersection =false
+10-29 08:11:14.355 W/InsetsSource( 8164): Has no intersection or mTmpFrame.height(), return Insets.NONE mTmpFrame.height() =0 hasIntersection =false
+10-29 08:11:14.355 W/InsetsSource( 8164): Has no intersection or mTmpFrame.height(), return Insets.NONE mTmpFrame.height() =0 hasIntersection =false
+10-29 08:11:14.355 W/InsetsSource( 8164): Has no intersection or mTmpFrame.height(), return Insets.NONE mTmpFrame.height() =0 hasIntersection =false
+10-29 08:11:14.356 D/VRI[MainActivity]( 8164): getMiuiFreeformStackInfo mTmpFrames.miuiFreeFormStackInfo: null
+10-29 08:11:14.357 D/BLASTBufferQueue( 8164): [VRI[MainActivity]#0](f:0,a:2) update width=2772 height=1280 format=-3 mTransformHint=4
+10-29 08:11:14.358 D/BLASTBufferQueue( 8164): [bb84f64 SurfaceView[com.yomihub.app/com.kodjodevf.mangayomi.MainActivity]#1](f:0,a:2) update width=2772 height=1280 format=4 mTransformHint=4
+10-29 08:11:14.358 W/com.yomihub.app( 8164): Binder 0xb400007941348d20 destroyed after setInheritRt before being parceled.
+10-29 08:11:14.365 D/VRI[MainActivity]( 8164): vri.Setup new sync=wmsSync-VRI[MainActivity]#4
+10-29 08:11:14.369 D/BLASTBufferQueue( 8164): [VRI[MainActivity]#0](f:0,a:3) producer disconnected before acquireNextBufferLocked
+10-29 08:11:14.369 D/VRI[MainActivity]( 8164): vri.reportDrawFinished 0 0 Rect(0, 0 - 2772, 1280)
+10-29 08:11:15.024 E/Surface ( 8164): freeAllBuffers: 1 buffers were freed while being dequeued!
+10-29 08:11:15.024 W/com.yomihub.app( 8164): Binder 0xb400007941347dc0 destroyed after setInheritRt before being parceled.
+10-29 08:11:15.052 I/Choreographer( 8164): Skipped 82 frames!  The application may be doing too much work on its main thread.
+10-29 08:11:15.198 W/InsetsSource( 8164): Has no intersection or mTmpFrame.height(), return Insets.NONE mTmpFrame.height() =0 hasIntersection =false
+10-29 08:11:15.198 W/InsetsSource( 8164): Has no intersection or mTmpFrame.height(), return Insets.NONE mTmpFrame.height() =0 hasIntersection =false
+10-29 08:11:15.198 W/InsetsSource( 8164): Has no intersection or mTmpFrame.height(), return Insets.NONE mTmpFrame.height() =0 hasIntersection =false
+10-29 08:11:16.202 D/ActivityThread( 8164): Activity = com.kodjodevf.mangayomi.MainActivity@7cf9e21, onConfigurationChanged = {1.0 452mcc2mnc [vi_VN] ldltr sw394dp w394dp h853dp 520dpi nrml long hdr widecg port night finger -keyb/v/h -nav/h winConfig={ mBounds=Rect(0, 0 - 1280, 2772) mAppBounds=Rect(0, 0 - 1280, 2772) mMaxBounds=Rect(0, 0 - 1280, 2772) mDisplayRotation=ROTATION_0 mWindowingMode=fullscreen mActivityType=standard mAlwaysOnTop=undefined mRotation=ROTATION_0 mInSplitScreen=false letterBoxed=false foScaled=false isSpecificEmbedded=false embeddingScale=1.0} s.4 fontWeightAdjustment=0/d/0 themeChanged=0 themeChangedFlags=0 display=0 extraData = Bundle[{}] screenType=0/0}
+10-29 08:11:16.205 D/VRI[MainActivity]( 8164): updateConfiguration: {1.0 452mcc2mnc [vi_VN] ldltr sw394dp w394dp h853dp 520dpi nrml long hdr widecg port night finger -keyb/v/h -nav/h winConfig={ mBounds=Rect(0, 0 - 1280, 2772) mAppBounds=Rect(0, 0 - 1280, 2772) mMaxBounds=Rect(0, 0 - 1280, 2772) mDisplayRotation=ROTATION_0 mWindowingMode=fullscreen mActivityType=standard mAlwaysOnTop=undefined mRotation=ROTATION_0 mInSplitScreen=false letterBoxed=false foScaled=false isSpecificEmbedded=false embeddingScale=1.0} s.2 fontWeightAdjustment=0/d/0 themeChanged=0 themeChangedFlags=0 display=0 extraData = Bundle[{}] screenType=0/0}, ViewRootImpl: android.view.ViewRootImpl@14f50ce, context: com.android.internal.policy.DecorContext@bcd3ca
+10-29 08:11:16.223 W/InsetsSource( 8164): Has no intersection or mTmpFrame.height(), return Insets.NONE mTmpFrame.height() =0 hasIntersection =false
+10-29 08:11:16.223 W/InsetsSource( 8164): Has no intersection or mTmpFrame.height(), return Insets.NONE mTmpFrame.height() =0 hasIntersection =false
+10-29 08:11:16.223 W/InsetsSource( 8164): Has no intersection or mTmpFrame.height(), return Insets.NONE mTmpFrame.height() =0 hasIntersection =false
+10-29 08:11:16.223 W/InsetsSource( 8164): Has no intersection or mTmpFrame.height(), return Insets.NONE mTmpFrame.height() =0 hasIntersection =false
+10-29 08:11:16.224 I/ForceDarkHelperStubImpl( 8164): setViewRootImplForceDark: false for com.kodjodevf.mangayomi.MainActivity@7cf9e21, reason: AppDarkModeEnable
+10-29 08:11:16.254 W/InsetsSource( 8164): Has no intersection or mTmpFrame.height(), return Insets.NONE mTmpFrame.height() =0 hasIntersection =false
+10-29 08:11:16.254 W/InsetsSource( 8164): Has no intersection or mTmpFrame.height(), return Insets.NONE mTmpFrame.height() =0 hasIntersection =false
+10-29 08:11:16.254 W/InsetsSource( 8164): Has no intersection or mTmpFrame.height(), return Insets.NONE mTmpFrame.height() =0 hasIntersection =false
+10-29 08:11:16.254 W/InsetsSource( 8164): Has no intersection or mTmpFrame.height(), return Insets.NONE mTmpFrame.height() =0 hasIntersection =false
+10-29 08:11:16.255 D/VRI[MainActivity]( 8164): getMiuiFreeformStackInfo mTmpFrames.miuiFreeFormStackInfo: null
+10-29 08:11:16.256 D/BLASTBufferQueue( 8164): [VRI[MainActivity]#0](f:0,a:2) update width=1280 height=2772 format=-3 mTransformHint=0
+10-29 08:11:16.257 W/com.yomihub.app( 8164): Binder 0xb40000794136d740 destroyed after setInheritRt before being parceled.
+10-29 08:11:16.258 D/BLASTBufferQueue( 8164): [bb84f64 SurfaceView[com.yomihub.app/com.kodjodevf.mangayomi.MainActivity]#1](f:0,a:1) update width=1280 height=2772 format=4 mTransformHint=0
+10-29 08:11:16.259 D/VRI[MainActivity]( 8164): vri.Setup new sync=wmsSync-VRI[MainActivity]#7
+10-29 08:11:16.269 D/BLASTBufferQueue( 8164): [VRI[MainActivity]#0](f:0,a:3) producer disconnected before acquireNextBufferLocked
+10-29 08:11:16.277 D/VRI[MainActivity]( 8164): vri.reportDrawFinished 0 0 Rect(0, 0 - 1280, 2772)
+10-29 08:11:16.625 E/Surface ( 8164): freeAllBuffers: 1 buffers were freed while being dequeued!
+10-29 08:11:16.626 W/com.yomihub.app( 8164): Binder 0xb40000794139b1c0 destroyed after setInheritRt before being parceled.
+10-29 08:11:16.643 I/Choreographer( 8164): Skipped 46 frames!  The application may be doing too much work on its main thread.
+10-29 08:11:16.798 W/InsetsSource( 8164): Has no intersection or mTmpFrame.height(), return Insets.NONE mTmpFrame.height() =0 hasIntersection =false
+10-29 08:11:16.798 W/InsetsSource( 8164): Has no intersection or mTmpFrame.height(), return Insets.NONE mTmpFrame.height() =0 hasIntersection =false
+10-29 08:11:16.798 W/InsetsSource( 8164): Has no intersection or mTmpFrame.height(), return Insets.NONE mTmpFrame.height() =0 hasIntersection =false
+10-29 08:12:15.641 I/com.yomihub.app( 8164): AssetManager2(0xb4000078613ba598) locale list changing from [] to [vi-VN]
+10-29 08:12:15.642 I/WebViewFactory( 8164): Loading com.google.android.webview version 157.0.8103.14 (code 810301413)
+10-29 08:12:15.642 I/MiResource( 8164): Start adding sharedLibAssets
+10-29 08:12:15.643 I/com.yomihub.app( 8164): AssetManager2(0xb4000078613d6ab8) locale list changing from [] to [vi-VN]
+10-29 08:12:15.643 I/MiResource( 8164): Updating cached ResourcesImpl for resources : android.content.res.MiuiResources@11f5258, old impl = android.content.res.MiuiResourcesImpl@46f83ee, new impl = android.content.res.MiuiResourcesImpl@3925f1c , new paths = [/system/framework/framework-res.apk, /vendor/overlay/FrameworkResOverlay/FrameworkResOverlay.apk, /vendor/overlay/FrameworkResOverlayExt/FrameworkResOverlayExt.apk, /vendor/overlay/FrameworkResOverlay_goya.apk, /product/overlay/CaptivePortalLoginFrameworkOverlay.apk, /product/overlay/CircleToSearchOverlay.apk, /product/overlay/GmsConfigOverlayASI_Features.apk, /product/overlay/GmsConfigOverlayCommon.apk, /product/overlay/GmsConfigOverlayComms.apk, /product/overlay/GmsConfigOverlayGSA.apk, /product/overlay/GmsConfigOverlayGeotz.apk, /product/overlay/GmsConfigOverlayPersonalSafety.apk, /product/overlay/GmsConfigOverlayPhotos.apk, /product/overlay/GmsConfigOverlaySearchSelector.apk, /product/overlay/GoogleExtServicesConfigOverlay.apk, /product/overlay/GoogleHealthFitnessFrameworkOverlay.apk, /product/overlay/GooglePermissionControllerFrameworkOverlay.apk, /product/overlay/MiuiServiceOverlay/MiuiServiceOverlay.apk, /product/overlay/ModuleMetadataGoogleOverlay.apk, /product/overlay/SafetyCenterMiuiConfigOverlay.apk, /product/overlay/framework-res__nosdcard__auto_generated_characteristics_rro.apk, /product/overlay/MiuiHomeLauncherResOverlay.apk, /product/overlay/AospFrameworkResOverlay.apk, /product/overlay/DevicesAndroidOverlay.apk, /product/overlay/MiuiGlobalWallpaperOverlay.apk, /product/overlay/AospFrameworkTelephonyResOverlay.apk, /system_ext/framework/framework-ext-res/framework-ext-res.apk, /product/overlay/MiuiFrameworkResOverlay.apk, /product/overlay/MiuiFrameworkTelephonyResOverlay.apk, /system_ext/app/mediatek-res/mediatek-res.apk, /data/app/~~7dyq0Y7-8PgcGoE8R0JCtQ==/com.yomihub.app-oYf5240BVgKvMB0iFYB0Lw==/base.apk, /data/app/~~NIDtp7RdFBvJTtwGKgegJQ==/com.google.android.webview-R6C3GKpU6POyeYOq5oL7Uw==/base.apk, /data/resource-cache/com.android.systemui-neutral-hz23.frro, /data/resource-cache/com.android.systemui-accent-UTaL.frro, /data/resource-cache/com.android.systemui-dynamic-hKrZ.frro]
+10-29 08:12:15.643 I/com.yomihub.app( 8164): AssetManager2(0xb4000078614158f8) locale list changing from [] to [vi-VN]
+10-29 08:12:15.643 I/MiResource( 8164): Updating cached ResourcesImpl for resources : android.content.res.MiuiResources@1b70a63, old impl = android.content.res.MiuiResourcesImpl@5902d69, new impl = android.content.res.MiuiResourcesImpl@9f53725 , new paths = [/system/framework/framework-res.apk, /vendor/overlay/FrameworkResOverlay/FrameworkResOverlay.apk, /vendor/overlay/FrameworkResOverlayExt/FrameworkResOverlayExt.apk, /vendor/overlay/FrameworkResOverlay_goya.apk, /product/overlay/CaptivePortalLoginFrameworkOverlay.apk, /product/overlay/CircleToSearchOverlay.apk, /product/overlay/GmsConfigOverlayASI_Features.apk, /product/overlay/GmsConfigOverlayCommon.apk, /product/overlay/GmsConfigOverlayComms.apk, /product/overlay/GmsConfigOverlayGSA.apk, /product/overlay/GmsConfigOverlayGeotz.apk, /product/overlay/GmsConfigOverlayPersonalSafety.apk, /product/overlay/GmsConfigOverlayPhotos.apk, /product/overlay/GmsConfigOverlaySearchSelector.apk, /product/overlay/GoogleExtServicesConfigOverlay.apk, /product/overlay/GoogleHealthFitnessFrameworkOverlay.apk, /product/overlay/GooglePermissionControllerFrameworkOverlay.apk, /product/overlay/MiuiServiceOverlay/MiuiServiceOverlay.apk, /product/overlay/ModuleMetadataGoogleOverlay.apk, /product/overlay/SafetyCenterMiuiConfigOverlay.apk, /product/overlay/framework-res__nosdcard__auto_generated_characteristics_rro.apk, /product/overlay/MiuiHomeLauncherResOverlay.apk, /product/overlay/AospFrameworkResOverlay.apk, /product/overlay/DevicesAndroidOverlay.apk, /product/overlay/MiuiGlobalWallpaperOverlay.apk, /product/overlay/AospFrameworkTelephonyResOverlay.apk, /system_ext/framework/framework-ext-res/framework-ext-res.apk, /product/overlay/MiuiFrameworkResOverlay.apk, /product/overlay/MiuiFrameworkTelephonyResOverlay.apk, /system_ext/app/mediatek-res/mediatek-res.apk, /data/app/~~7dyq0Y7-8PgcGoE8R0JCtQ==/com.yomihub.app-oYf5240BVgKvMB0iFYB0Lw==/base.apk, /data/app/~~NIDtp7RdFBvJTtwGKgegJQ==/com.google.android.webview-R6C3GKpU6POyeYOq5oL7Uw==/base.apk, /data/resource-cache/com.android.systemui-neutral-hz23.frro, /data/resource-cache/com.android.systemui-accent-UTaL.frro, /data/resource-cache/com.android.systemui-dynamic-hKrZ.frro]
+10-29 08:12:15.643 I/MiResource( 8164): Updating cached ResourcesImpl for resources : android.content.res.MiuiResources@7ce19a2, old impl = android.content.res.MiuiResourcesImpl@46f83ee, new impl = android.content.res.MiuiResourcesImpl@3925f1c , new paths = [/system/framework/framework-res.apk, /vendor/overlay/FrameworkResOverlay/FrameworkResOverlay.apk, /vendor/overlay/FrameworkResOverlayExt/FrameworkResOverlayExt.apk, /vendor/overlay/FrameworkResOverlay_goya.apk, /product/overlay/CaptivePortalLoginFrameworkOverlay.apk, /product/overlay/CircleToSearchOverlay.apk, /product/overlay/GmsConfigOverlayASI_Features.apk, /product/overlay/GmsConfigOverlayCommon.apk, /product/overlay/GmsConfigOverlayComms.apk, /product/overlay/GmsConfigOverlayGSA.apk, /product/overlay/GmsConfigOverlayGeotz.apk, /product/overlay/GmsConfigOverlayPersonalSafety.apk, /product/overlay/GmsConfigOverlayPhotos.apk, /product/overlay/GmsConfigOverlaySearchSelector.apk, /product/overlay/GoogleExtServicesConfigOverlay.apk, /product/overlay/GoogleHealthFitnessFrameworkOverlay.apk, /product/overlay/GooglePermissionControllerFrameworkOverlay.apk, /product/overlay/MiuiServiceOverlay/MiuiServiceOverlay.apk, /product/overlay/ModuleMetadataGoogleOverlay.apk, /product/overlay/SafetyCenterMiuiConfigOverlay.apk, /product/overlay/framework-res__nosdcard__auto_generated_characteristics_rro.apk, /product/overlay/MiuiHomeLauncherResOverlay.apk, /product/overlay/AospFrameworkResOverlay.apk, /product/overlay/DevicesAndroidOverlay.apk, /product/overlay/MiuiGlobalWallpaperOverlay.apk, /product/overlay/AospFrameworkTelephonyResOverlay.apk, /system_ext/framework/framework-ext-res/framework-ext-res.apk, /product/overlay/MiuiFrameworkResOverlay.apk, /product/overlay/MiuiFrameworkTelephonyResOverlay.apk, /system_ext/app/mediatek-res/mediatek-res.apk, /data/app/~~7dyq0Y7-8PgcGoE8R0JCtQ==/com.yomihub.app-oYf5240BVgKvMB0iFYB0Lw==/base.apk, /data/app/~~NIDtp7RdFBvJTtwGKgegJQ==/com.google.android.webview-R6C3GKpU6POyeYOq5oL7Uw==/base.apk, /data/resource-cache/com.android.systemui-neutral-hz23.frro, /data/resource-cache/com.android.systemui-accent-UTaL.frro, /data/resource-cache/com.android.systemui-dynamic-hKrZ.frro]
+10-29 08:12:15.644 I/com.yomihub.app( 8164): AssetManager2(0xb4000078613df438) locale list changing from [] to [vi-VN]
+10-29 08:12:15.644 I/MiResource( 8164): Updating cached ResourcesImpl for resources : android.content.res.MiuiResources@2ad68bb, old impl = android.content.res.MiuiResourcesImpl@6e9f3f0, new impl = android.content.res.MiuiResourcesImpl@fd3f0fa , new paths = [/system/framework/framework-res.apk, /vendor/overlay/FrameworkResOverlay/FrameworkResOverlay.apk, /vendor/overlay/FrameworkResOverlayExt/FrameworkResOverlayExt.apk, /vendor/overlay/FrameworkResOverlay_goya.apk, /product/overlay/CaptivePortalLoginFrameworkOverlay.apk, /product/overlay/CircleToSearchOverlay.apk, /product/overlay/GmsConfigOverlayASI_Features.apk, /product/overlay/GmsConfigOverlayCommon.apk, /product/overlay/GmsConfigOverlayComms.apk, /product/overlay/GmsConfigOverlayGSA.apk, /product/overlay/GmsConfigOverlayGeotz.apk, /product/overlay/GmsConfigOverlayPersonalSafety.apk, /product/overlay/GmsConfigOverlayPhotos.apk, /product/overlay/GmsConfigOverlaySearchSelector.apk, /product/overlay/GoogleExtServicesConfigOverlay.apk, /product/overlay/GoogleHealthFitnessFrameworkOverlay.apk, /product/overlay/GooglePermissionControllerFrameworkOverlay.apk, /product/overlay/MiuiServiceOverlay/MiuiServiceOverlay.apk, /product/overlay/ModuleMetadataGoogleOverlay.apk, /product/overlay/SafetyCenterMiuiConfigOverlay.apk, /product/overlay/framework-res__nosdcard__auto_generated_characteristics_rro.apk, /product/overlay/MiuiHomeLauncherResOverlay.apk, /product/overlay/AospFrameworkResOverlay.apk, /product/overlay/DevicesAndroidOverlay.apk, /product/overlay/MiuiGlobalWallpaperOverlay.apk, /product/overlay/AospFrameworkTelephonyResOverlay.apk, /system_ext/framework/framework-ext-res/framework-ext-res.apk, /product/overlay/MiuiFrameworkResOverlay.apk, /product/overlay/MiuiFrameworkTelephonyResOverlay.apk, /system_ext/app/mediatek-res/mediatek-res.apk, /data/app/~~NIDtp7RdFBvJTtwGKgegJQ==/com.google.android.webview-R6C3GKpU6POyeYOq5oL7Uw==/base.apk, /data/app/~~NIDtp7RdFBvJTtwGKgegJQ==/com.google.android.webview-R6C3GKpU6POyeYOq5oL7Uw==/base.apk, /data/resource-cache/com.android.systemui-neutral-hz23.frro, /data/resource-cache/com.android.systemui-accent-UTaL.frro, /data/resource-cache/com.android.systemui-dynamic-hKrZ.frro]
+10-29 08:12:15.645 D/ApplicationLoaders( 8164): Returning zygote-cached class loader: /system/framework/android.test.base.jar
+10-29 08:12:15.645 D/ApplicationLoaders( 8164): Returning zygote-cached class loader: /system_ext/framework/androidx.window.extensions.jar
+10-29 08:12:15.647 D/nativeloader( 8164): Configuring clns-11 for other apk /data/app/~~NIDtp7RdFBvJTtwGKgegJQ==/com.google.android.webview-R6C3GKpU6POyeYOq5oL7Uw==/base.apk. target_sdk_version=36, uses_libraries=, library_path=/data/app/~~NIDtp7RdFBvJTtwGKgegJQ==/com.google.android.webview-R6C3GKpU6POyeYOq5oL7Uw==/lib/arm64:/data/app/~~NIDtp7RdFBvJTtwGKgegJQ==/com.google.android.webview-R6C3GKpU6POyeYOq5oL7Uw==/base.apk!/lib/arm64-v8a, permitted_path=/data:/mnt/expand
+10-29 08:12:15.656 E/NativeTurboSchedManagerJni( 8164): ioctl 8 failed!
+10-29 08:12:15.656 E/TurboSchedMonitor( 8164): failed to find setSchedAffinity method com.yomihub.app
+10-29 08:12:15.659 E/NativeTurboSchedManagerJni( 8164): ioctl 9 failed!
+10-29 08:12:15.663 I/com.yomihub.app( 8164): AssetManager2(0xb400007861409418) locale list changing from [] to [vi-VN]
+10-29 08:12:15.664 I/cr_WVCFactoryProvider( 8164): version=157.0.8103.14 (810301413) minSdkVersion=29 multiprocess=true packageId=2 splits=<none>
+10-29 08:12:15.666 D/nativeloader( 8164): Load /data/app/~~NIDtp7RdFBvJTtwGKgegJQ==/com.google.android.webview-R6C3GKpU6POyeYOq5oL7Uw==/base.apk!/lib/arm64-v8a/libwebviewchromium.so using class loader ns clns-11 (caller=/data/app/~~NIDtp7RdFBvJTtwGKgegJQ==/com.google.android.webview-R6C3GKpU6POyeYOq5oL7Uw==/base.apk): ok
+10-29 08:12:15.668 D/nativeloader( 8164): Load /system/lib64/libwebviewchromium_plat_support.so using class loader ns clns-11 (caller=/data/app/~~NIDtp7RdFBvJTtwGKgegJQ==/com.google.android.webview-R6C3GKpU6POyeYOq5oL7Uw==/base.apk): ok
+10-29 08:12:15.670 I/cr_LibraryLoader( 8164): Successfully loaded native library
+10-29 08:12:15.671 I/cr_CachingUmaRecorder( 8164): Flushed 31 samples from 11 histograms, 0 samples were dropped.
+10-29 08:12:15.679 I/cr_ChildProcLH( 8164): ScopedServiceBindingBatch.tryActivate: false
+10-29 08:12:15.681 I/cr_CombinedPProvider( 8164): #registerProvider() provider:WV.sj@7c7b3e4 isPolicyCacheEnabled:false policyProvidersSize:0
+10-29 08:12:15.681 I/cr_PolicyProvider( 8164): #setManagerAndSource() 0
+10-29 08:12:15.681 E/TurboSchedMonitor( 8164): failed to find setSchedAffinity method com.yomihub.app
+10-29 08:12:15.682 I/cr_policy( 8164): registerReceiver succeeded after 1ms
+10-29 08:12:15.683 I/cr_DisplayManager( 8164): Is Display Topology available: false
+10-29 08:12:15.683 I/com.yomihub.app( 8164): AssetManager2(0xb4000078613e2c78) locale list changing from [] to [vi-VN]
+10-29 08:12:15.685 I/com.yomihub.app( 8164): AssetManager2(0xb4000078613bfd18) locale list changing from [] to [vi-VN]
+10-29 08:12:15.686 W/InsetsSource( 8164): Has no intersection or mTmpFrame.height(), return Insets.NONE mTmpFrame.height() =0 hasIntersection =false
+10-29 08:12:15.686 W/InsetsSource( 8164): Has no intersection or mTmpFrame.height(), return Insets.NONE mTmpFrame.height() =0 hasIntersection =false
+10-29 08:12:15.686 W/InsetsSource( 8164): Has no intersection or mTmpFrame.height(), return Insets.NONE mTmpFrame.height() =0 hasIntersection =false
+10-29 08:12:15.686 W/InsetsSource( 8164): Has no intersection or mTmpFrame.height(), return Insets.NONE mTmpFrame.height() =0 hasIntersection =false
+10-29 08:12:15.697 I/cr_CombinedPProvider( 8164): #linkNativeInternal() 1
+10-29 08:12:15.697 I/cr_AppResProvider( 8164): #getApplicationRestrictionsFromUserManager() Bundle[EMPTY_PARCEL]
+10-29 08:12:15.697 I/cr_PolicyProvider( 8164): #notifySettingsAvailable() 0
+10-29 08:12:15.697 I/cr_CombinedPProvider( 8164): #onSettingsAvailable() 0
+10-29 08:12:15.697 I/cr_CombinedPProvider( 8164): #flushPolicies()
+10-29 08:12:15.741 I/cr_AppResProvider( 8164): #getApplicationRestrictionsFromUserManager() Bundle[EMPTY_PARCEL]
+10-29 08:12:15.741 I/cr_PolicyProvider( 8164): #notifySettingsAvailable() 0
+10-29 08:12:15.741 I/cr_CombinedPProvider( 8164): #onSettingsAvailable() 0
+10-29 08:12:15.741 I/cr_CombinedPProvider( 8164): #flushPolicies()
+10-29 08:12:15.742 I/CameraManagerGlobal( 8164): Connecting to camera service
+10-29 08:12:15.746 D/CameraExtStub( 8164): init android.hardware.camera2.impl.CameraExtImplXiaoMi
+10-29 08:12:15.747 D/CameraInjector( 8164): waitForResult: 
+10-29 08:12:15.747 D/CameraInjector( 8164): updateCloudCameraControllerInfoAsync: E
+10-29 08:12:15.752 D/CameraInjector( 8164): isMiviInfo4: use MiviInfo V4.0
+10-29 08:12:15.752 D/CameraInjector( 8164): parseMiviInfo4 cameraExposedRoleIdList: 20#21#63#60#61#0
+10-29 08:12:15.752 D/CameraInjector( 8164): updateCloudCameraControllerInfoAsync: X
+10-29 08:12:15.752 W/CameraExtImplXiaoMi( 8164): ignore the status update of camera: 2
+10-29 08:12:15.753 D/CameraInjector( 8164): updateCloudCameraControllerInfoAsync: has aleardy start update task.
+10-29 08:12:15.753 D/CameraInjector( 8164): waitForResult: 
+10-29 08:12:15.753 W/CameraExtImplXiaoMi( 8164): ignore the status update of camera: 3
+10-29 08:12:15.753 D/CameraInjector( 8164): updateCloudCameraControllerInfoAsync: has aleardy start update task.
+10-29 08:12:15.753 D/CameraInjector( 8164): waitForResult: 
+10-29 08:12:15.753 W/CameraExtImplXiaoMi( 8164): ignore the status update of camera: 4
+10-29 08:12:15.753 D/CameraInjector( 8164): updateCloudCameraControllerInfoAsync: has aleardy start update task.
+10-29 08:12:15.753 D/CameraInjector( 8164): waitForResult: 
+10-29 08:12:15.753 W/CameraExtImplXiaoMi( 8164): ignore the status update of camera: 5
+10-29 08:12:15.754 D/CameraInjector( 8164): updateCloudCameraControllerInfoAsync: has aleardy start update task.
+10-29 08:12:15.754 D/CameraInjector( 8164): waitForResult: 
+10-29 08:12:15.754 W/CameraManagerGlobal( 8164): ignore the torch status update of camera: 2
+10-29 08:12:15.754 D/CameraInjector( 8164): updateCloudCameraControllerInfoAsync: has aleardy start update task.
+10-29 08:12:15.754 D/CameraInjector( 8164): waitForResult: 
+10-29 08:12:15.754 W/CameraManagerGlobal( 8164): ignore the torch status update of camera: 3
+10-29 08:12:15.755 D/CameraInjector( 8164): updateCloudCameraControllerInfoAsync: has aleardy start update task.
+10-29 08:12:15.755 D/CameraInjector( 8164): waitForResult: 
+10-29 08:12:15.755 W/CameraManagerGlobal( 8164): ignore the torch status update of camera: 4
+10-29 08:12:15.755 D/CameraInjector( 8164): updateCloudCameraControllerInfoAsync: has aleardy start update task.
+10-29 08:12:15.755 D/CameraInjector( 8164): waitForResult: 
+10-29 08:12:15.755 W/CameraManagerGlobal( 8164): ignore the torch status update of camera: 5
+10-29 08:12:30.787 E/FilePhenotypeFlags( 8164): Config package com.google.android.gms.clearcut_client#com.yomihub.app cannot use FILE backing without declarative registration. See go/phenotype-android-integration#phenotype for more information. This will lead to stale flags.
+10-29 08:12:30.788 E/FilePhenotypeFlags( 8164): Config package com.google.android.gms.clearcut_client#com.yomihub.app cannot use FILE backing without declarative registration. See go/phenotype-android-integration#phenotype for more information. This will lead to stale flags.
+10-29 08:12:30.824 E/FilePhenotypeFlags( 8164): Config package com.google.android.gms.clearcut_client#com.yomihub.app cannot use FILE backing without declarative registration. See go/phenotype-android-integration#phenotype for more information. This will lead to stale flags.
+10-29 08:12:30.824 E/FilePhenotypeFlags( 8164): Config package com.google.android.gms.clearcut_client#com.yomihub.app cannot use FILE backing without declarative registration. See go/phenotype-android-integration#phenotype for more information. This will lead to stale flags.

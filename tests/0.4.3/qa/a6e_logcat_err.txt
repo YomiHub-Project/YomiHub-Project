@@ -1,0 +1,90 @@
+--------- beginning of main
+
+10-28 10:48:52.335  4072  4072 E memtrack: Couldn't load memtrack module (No such file or directory)
+
+10-28 10:48:52.335  4072  4072 E android.os.Debug: failed to load memtrack module: -2
+
+--------- beginning of system
+
+10-28 10:48:52.580  1979  2141 E Surface : getSlotFromBufferLocked: unknown buffer: 0x7fbb964653a0
+
+--------- beginning of crash
+
+10-28 10:48:52.895  4081  4081 E AndroidRuntime: FATAL EXCEPTION: main
+
+10-28 10:48:52.895  4081  4081 E AndroidRuntime: Process: com.yomihub.app, PID: 4081
+
+10-28 10:48:52.895  4081  4081 E AndroidRuntime: java.lang.NoSuchMethodError: No virtual method getLocales()Landroid/os/LocaleList; in class Landroid/content/res/Configuration; or its super classes (declaration of 'android.content.res.Configuration' appears in /system/framework/framework.jar)
+
+10-28 10:48:52.895  4081  4081 E AndroidRuntime: 	at s90.c(r8-map-id-b48ab627fc2741dbcdec3ab1461c44d8f0551a7606c0201e58703df37634a48a:6)
+
+10-28 10:48:52.895  4081  4081 E AndroidRuntime: 	at io.flutter.embedding.engine.a.<init>(r8-map-id-b48ab627fc2741dbcdec3ab1461c44d8f0551a7606c0201e58703df37634a48a:328)
+
+10-28 10:48:52.895  4081  4081 E AndroidRuntime: 	at tr.a(r8-map-id-b48ab627fc2741dbcdec3ab1461c44d8f0551a7606c0201e58703df37634a48a:65)
+
+10-28 10:48:52.895  4081  4081 E AndroidRuntime: 	at fr.e(r8-map-id-b48ab627fc2741dbcdec3ab1461c44d8f0551a7606c0201e58703df37634a48a:294)
+
+10-28 10:48:52.895  4081  4081 E AndroidRuntime: 	at bs.onAttach(r8-map-id-b48ab627fc2741dbcdec3ab1461c44d8f0551a7606c0201e58703df37634a48a:16)
+
+10-28 10:48:52.895  4081  4081 E AndroidRuntime: 	at androidx.fragment.app.Fragment.performAttach(r8-map-id-b48ab627fc2741dbcdec3ab1461c44d8f0551a7606c0201e58703df37634a48a:50)
+
+10-28 10:48:52.895  4081  4081 E AndroidRuntime: 	at androidx.fragment.app.FragmentStateManager.attach(r8-map-id-b48ab627fc2741dbcdec3ab1461c44d8f0551a7606c0201e58703df37634a48a:168)
+
+10-28 10:48:52.895  4081  4081 E AndroidRuntime: 	at androidx.fragment.app.FragmentStateManager.moveToExpectedState(r8-map-id-b48ab627fc2741dbcdec3ab1461c44d8f0551a7606c0201e58703df37634a48a:135)
+
+10-28 10:48:52.895  4081  4081 E AndroidRuntime: 	at androidx.fragment.app.FragmentManager.executeOpsTogether(r8-map-id-b48ab627fc2741dbcdec3ab1461c44d8f0551a7606c0201e58703df37634a48a:348)
+
+10-28 10:48:52.895  4081  4081 E AndroidRuntime: 	at androidx.fragment.app.FragmentManager.removeRedundantOperationsAndExecute(r8-map-id-b48ab627fc2741dbcdec3ab1461c44d8f0551a7606c0201e58703df37634a48a:82)
+
+10-28 10:48:52.895  4081  4081 E AndroidRuntime: 	at androidx.fragment.app.FragmentManager.execPendingActions(r8-map-id-b48ab627fc2741dbcdec3ab1461c44d8f0551a7606c0201e58703df37634a48a:115)
+
+10-28 10:48:52.895  4081  4081 E AndroidRuntime: 	at androidx.fragment.app.FragmentManager.dispatchStateChange(r8-map-id-b48ab627fc2741dbcdec3ab1461c44d8f0551a7606c0201e58703df37634a48a:41)
+
+10-28 10:48:52.895  4081  4081 E AndroidRuntime: 	at androidx.fragment.app.FragmentManager.dispatchActivityCreated(r8-map-id-b48ab627fc2741dbcdec3ab1461c44d8f0551a7606c0201e58703df37634a48a:12)
+
+10-28 10:48:52.895  4081  4081 E AndroidRuntime: 	at androidx.fragment.app.FragmentController.dispatchActivityCreated(r8-map-id-b48ab627fc2741dbcdec3ab1461c44d8f0551a7606c0201e58703df37634a48a:7)
+
+10-28 10:48:52.895  4081  4081 E AndroidRuntime: 	at androidx.fragment.app.FragmentActivity.onStart(r8-map-id-b48ab627fc2741dbcdec3ab1461c44d8f0551a7606c0201e58703df37634a48a:21)
+
+10-28 10:48:52.895  4081  4081 E AndroidRuntime: 	at android.app.Instrumentation.callActivityOnStart(Instrumentation.java:1237)
+
+10-28 10:48:52.895  4081  4081 E AndroidRuntime: 	at android.app.Activity.performStart(Activity.java:6253)
+
+10-28 10:48:52.895  4081  4081 E AndroidRuntime: 	at android.app.ActivityThread.performLaunchActivity(ActivityThread.java:2379)
+
+10-28 10:48:52.895  4081  4081 E AndroidRuntime: 	at android.app.ActivityThread.handleLaunchActivity(ActivityThread.java:2476)
+
+10-28 10:48:52.895  4081  4081 E AndroidRuntime: 	at android.app.ActivityThread.-wrap11(ActivityThread.java)
+
+10-28 10:48:52.895  4081  4081 E AndroidRuntime: 	at android.app.ActivityThread$H.handleMessage(ActivityThread.java:1344)
+
+10-28 10:48:52.895  4081  4081 E AndroidRuntime: 	at android.os.Handler.dispatchMessage(Handler.java:102)
+
+10-28 10:48:52.895  4081  4081 E AndroidRuntime: 	at android.os.Looper.loop(Looper.java:148)
+
+10-28 10:48:52.895  4081  4081 E AndroidRuntime: 	at android.app.ActivityThread.main(ActivityThread.java:5417)
+
+10-28 10:48:52.895  4081  4081 E AndroidRuntime: 	at java.lang.reflect.Method.invoke(Native Method)
+
+10-28 10:48:52.895  4081  4081 E AndroidRuntime: 	at com.android.internal.os.ZygoteInit$MethodAndArgsCaller.run(ZygoteInit.java:726)
+
+10-28 10:48:52.895  4081  4081 E AndroidRuntime: 	at com.android.internal.os.ZygoteInit.main(ZygoteInit.java:616)
+
+10-28 10:48:55.725  1252  1669 E SurfaceFlinger: ro.sf.lcd_density must be defined as a build property
+
+10-28 10:48:55.999  4109  4109 E memtrack: Couldn't load memtrack module (No such file or directory)
+
+10-28 10:48:55.999  4109  4109 E android.os.Debug: failed to load memtrack module: -2
+
+10-28 10:49:01.421  1252  1271 E SurfaceFlinger: ro.sf.lcd_density must be defined as a build property
+
+10-28 10:49:01.720  4125  4125 E memtrack: Couldn't load memtrack module (No such file or directory)
+
+10-28 10:49:01.720  4125  4125 E android.os.Debug: failed to load memtrack module: -2
+
+10-28 10:49:12.137  1252  1268 E SurfaceFlinger: ro.sf.lcd_density must be defined as a build property
+
+10-28 10:49:12.412  4140  4140 E memtrack: Couldn't load memtrack module (No such file or directory)
+
+10-28 10:49:12.412  4140  4140 E android.os.Debug: failed to load memtrack module: -2
+

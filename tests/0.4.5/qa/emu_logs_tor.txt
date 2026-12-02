@@ -1,0 +1,7 @@
+[30/10/2026 17:52:48][WARNING] 
+
+Logger initialized
+
+
+[30/10/2026 17:52:57][WARNING] [VPN] Tor chưa kết nối trực tiếp được – chuyển sang cầu nối "snowflake"
+[30/10/2026 17:56:44][WARNING] [VPN] Tor chưa kết nối trực tiếp được – chuyển sang cầu nối "meek"

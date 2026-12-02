@@ -1,0 +1,37 @@
+10-30 16:41:01.340  2023  2023 I adbd    : adbd service requested 'shell,v2,TERM=xterm-256color,raw:screenrecord --bit-rate 4000000 --time-limit 180 /data/local/tmp/e045_tor_snowflake.mp4'
+10-30 16:41:03.644  8575  8575 W liblyrebird.so: type=1400 audit(0.0:110): avc:  denied  { search } for  name="tests" dev="dm-6" ino=65540 scontext=u:r:untrusted_app_34:s0:c235,c256,c512,c768 tcontext=u:object_r:shell_test_data_file:s0 tclass=dir permissive=0 app=com.yomihub.app
+10-30 16:41:03.652  8575  8575 W liblyrebird.so: type=1400 audit(0.0:111): avc:  denied  { search } for  name="tests" dev="dm-6" ino=65540 scontext=u:r:untrusted_app_34:s0:c235,c256,c512,c768 tcontext=u:object_r:shell_test_data_file:s0 tclass=dir permissive=0 app=com.yomihub.app
+10-30 16:41:03.652  8575  8575 W liblyrebird.so: type=1400 audit(0.0:112): avc:  denied  { search } for  name="tests" dev="dm-6" ino=65540 scontext=u:r:untrusted_app_34:s0:c235,c256,c512,c768 tcontext=u:object_r:shell_test_data_file:s0 tclass=dir permissive=0 app=com.yomihub.app
+10-30 16:41:03.664  8575  8575 W liblyrebird.so: type=1400 audit(0.0:113): avc:  denied  { search } for  name="tests" dev="dm-6" ino=65540 scontext=u:r:untrusted_app_34:s0:c235,c256,c512,c768 tcontext=u:object_r:shell_test_data_file:s0 tclass=dir permissive=0 app=com.yomihub.app
+10-30 16:41:03.724  8575  8575 W liblyrebird.so: type=1400 audit(0.0:114): avc:  denied  { search } for  name="/" dev="cgroup" ino=1 scontext=u:r:untrusted_app_34:s0:c235,c256,c512,c768 tcontext=u:object_r:cgroup:s0 tclass=dir permissive=0 app=com.yomihub.app
+10-30 16:41:14.605  2023  2023 I adbd    : adbd service requested 'shell,v2,raw:ps -A -o PID,NAME | grep -i lyrebird'
+10-30 16:41:27.933  2023  2023 I adbd    : adbd service requested 'shell,v2,raw:ps -A -o PID,NAME | grep -i lyrebird'
+10-30 16:41:41.252  2023  2023 I adbd    : adbd service requested 'shell,v2,raw:ps -A -o PID,NAME | grep -i lyrebird'
+10-30 16:41:54.520  2023  2023 I adbd    : adbd service requested 'shell,v2,raw:ps -A -o PID,NAME | grep -i lyrebird'
+10-30 16:42:07.835  2023  2023 I adbd    : adbd service requested 'shell,v2,raw:ps -A -o PID,NAME | grep -i lyrebird'
+10-30 16:42:20.024  2023  2023 I adbd    : adbd service requested 'shell,v2,raw:ps -A -o PID,NAME | grep -i lyrebird'
+10-30 16:42:32.237  2023  2023 I adbd    : adbd service requested 'shell,v2,raw:ps -A -o PID,NAME | grep -i lyrebird'
+10-30 16:42:44.433  2023  2023 I adbd    : adbd service requested 'shell,v2,raw:ps -A -o PID,NAME | grep -i lyrebird'
+10-30 16:42:56.625  2023  2023 I adbd    : adbd service requested 'shell,v2,raw:ps -A -o PID,NAME | grep -i lyrebird'
+10-30 16:43:08.832  2023  2023 I adbd    : adbd service requested 'shell,v2,raw:ps -A -o PID,NAME | grep -i lyrebird'
+10-30 16:43:21.048  2023  2023 I adbd    : adbd service requested 'shell,v2,raw:ps -A -o PID,NAME | grep -i lyrebird'
+10-30 16:43:33.255  2023  2023 I adbd    : adbd service requested 'shell,v2,raw:ps -A -o PID,NAME | grep -i lyrebird'
+10-30 16:43:45.452  2023  2023 I adbd    : adbd service requested 'shell,v2,raw:ps -A -o PID,NAME | grep -i lyrebird'
+10-30 16:43:57.728  2023  2023 I adbd    : adbd service requested 'shell,v2,raw:ps -A -o PID,NAME | grep -i lyrebird'
+10-30 16:44:02.078  1906  8865 W ModernMediaScanner: Failed to visit /data/local/tmp/e045_tor_snowflake.mp4: java.nio.file.AccessDeniedException: /data/local/tmp/e045_tor_snowflake.mp4
+10-30 16:44:09.942  2023  2023 I adbd    : adbd service requested 'shell,v2,raw:ps -A -o PID,NAME | grep -i lyrebird'
+10-30 16:44:22.173  2023  2023 I adbd    : adbd service requested 'shell,v2,raw:ps -A -o PID,NAME | grep -i lyrebird'
+10-30 16:44:34.399  2023  2023 I adbd    : adbd service requested 'shell,v2,raw:ps -A -o PID,NAME | grep -i lyrebird'
+10-30 16:44:46.620  2023  2023 I adbd    : adbd service requested 'shell,v2,raw:ps -A -o PID,NAME | grep -i lyrebird'
+10-30 16:44:58.852  2023  2023 I adbd    : adbd service requested 'shell,v2,raw:ps -A -o PID,NAME | grep -i lyrebird'
+10-30 16:45:11.110  2023  2023 I adbd    : adbd service requested 'shell,v2,raw:ps -A -o PID,NAME | grep -i lyrebird'
+10-30 16:45:23.325  2023  2023 I adbd    : adbd service requested 'shell,v2,raw:ps -A -o PID,NAME | grep -i lyrebird'
+10-30 16:45:35.555  2023  2023 I adbd    : adbd service requested 'shell,v2,raw:ps -A -o PID,NAME | grep -i lyrebird'
+10-30 16:45:47.794  2023  2023 I adbd    : adbd service requested 'shell,v2,raw:ps -A -o PID,NAME | grep -i lyrebird'
+10-30 16:46:00.026  2023  2023 I adbd    : adbd service requested 'shell,v2,raw:ps -A -o PID,NAME | grep -i lyrebird'
+10-30 16:46:12.433  2023  2023 I adbd    : adbd service requested 'shell,v2,raw:ps -A -o PID,NAME | grep -i lyrebird'
+10-30 16:46:24.671  2023  2023 I adbd    : adbd service requested 'shell,v2,raw:ps -A -o PID,NAME | grep -i lyrebird'
+10-30 16:46:36.899  2023  2023 I adbd    : adbd service requested 'shell,v2,raw:ps -A -o PID,NAME | grep -i lyrebird'
+10-30 16:46:49.138  2023  2023 I adbd    : adbd service requested 'shell,v2,raw:ps -A -o PID,NAME | grep -i lyrebird'
+10-30 16:47:01.379  2023  2023 I adbd    : adbd service requested 'shell,v2,raw:ps -A -o PID,NAME | grep -i lyrebird'
+10-30 16:47:13.618  2023  2023 I adbd    : adbd service requested 'shell,v2,raw:ps -A -o PID,NAME | grep -i lyrebird'

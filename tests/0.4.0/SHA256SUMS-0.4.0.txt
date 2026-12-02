@@ -1,0 +1,9 @@
+7163b4c4eb2d83f8711c1ae32597b1b47d39bab3bac37218ae8de0dafbb52010 *YomiHub-0.4.0-arm64-v8a.apk
+f5de39bc4cf5b8999a242304d2540ebc1e8cd172f5a14b54a2dc387a91a92ae9 *YomiHub-0.4.0-armeabi-v7a.apk
+9137cbd230608faeda5bc4eff7a7d0d3a19fa929a3e0b23edeb32e9227832e39 *YomiHub-0.4.0-windows-x64-full.zip
+55b5ad171b772a1744bd0e4a181b66e8c270316a7d11b9ad3062759a470352b6 *YomiHub-0.4.0-windows-x64-Setup.exe
+74abefe6a75fc4980b7f16ecd3bca653c4c0a00475aef4f2cb00a83bd5a55493 *YomiHub-0.4.0-windows-x64.zip
+a1b49ace02836bf43b3c927d7349e204272700884013149aa213aedf61603466 *YomiHub-0.4.0-x86_64.apk
+e0ff9de24fe5408455a36cbbfc1fe73fe232e515b93e9bf7f9b50a7e1de1be6d *YumiHub-Android-TV-0.4.0-arm64-v8a.apk
+3f79769527d12feb128af0d99bba9f29ecdc4fb63038411be67a1ae2760e9edd *YumiHub-Android-TV-0.4.0-armeabi-v7a.apk
+d09ac3245142723081fac21be98981fac2c9a837728b7267d59988189a760fd2 *YumiHub-Android-TV-0.4.0-x86_64.apk
