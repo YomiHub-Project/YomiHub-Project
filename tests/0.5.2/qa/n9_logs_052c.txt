@@ -1,0 +1,213 @@
+[06/11/2026 06:07:14][WARNING] 
+
+Logger initialized
+
+
+[06/11/2026 06:07:32][WARNING] [Kiểm tra cập nhật] Không đọc được nguồn GitHub Releases: ClientException with SocketException: Failed host lookup: 'api.github.com' (DNS hệ thống và DNS-over-HTTPS), uri=https://api.github.com/repos/kiritokmn1403/YomiHub-Project/releases/latest
+[06/11/2026 06:07:45][WARNING] [Kiểm tra cập nhật] Không đọc được nguồn Google Drive 16PCPorl1Ae9nmKMMWAC3Oz1rp_w9tH__: ClientException with SocketException: Failed host lookup: 'drive.google.com' (DNS hệ thống và DNS-over-HTTPS), uri=https://drive.google.com/embeddedfolderview?id=16PCPorl1Ae9nmKMMWAC3Oz1rp_w9tH__#list
+[06/11/2026 06:07:45][WARNING] [Kiểm tra cập nhật] Không đọc được nguồn Google Drive 1EF_4MJQVxLpeKhRoMSctHBFPklPsmAdn: ClientException with SocketException: Failed host lookup: 'drive.google.com' (DNS hệ thống và DNS-over-HTTPS), uri=https://drive.google.com/embeddedfolderview?id=1EF_4MJQVxLpeKhRoMSctHBFPklPsmAdn#list
+[06/11/2026 06:07:45][WARNING] [Kiểm tra cập nhật] Không đọc được nguồn Google Drive 1vLWPTfFznhWko0O6YGJqecnFEU5CLr10: ClientException with SocketException: Failed host lookup: 'drive.google.com' (DNS hệ thống và DNS-over-HTTPS), uri=https://drive.google.com/embeddedfolderview?id=1vLWPTfFznhWko0O6YGJqecnFEU5CLr10#list
+[06/11/2026 06:07:58][WARNING] [Kiểm tra cập nhật] Không đọc được nguồn MediaFire kg0wfu3lpbc98: ClientException with SocketException: Failed host lookup: 'www.mediafire.com' (DNS hệ thống và DNS-over-HTTPS), uri=https://www.mediafire.com/api/1.5/folder/get_content.php?folder_key=kg0wfu3lpbc98&content_type=files&response_format=json&chunk_size=200
+[06/11/2026 06:07:58][WARNING] [Kiểm tra cập nhật] Không đọc được nguồn MediaFire 8s2tlcukdmw6x: ClientException with SocketException: Failed host lookup: 'www.mediafire.com' (DNS hệ thống và DNS-over-HTTPS), uri=https://www.mediafire.com/api/1.5/folder/get_content.php?folder_key=8s2tlcukdmw6x&content_type=files&response_format=json&chunk_size=200
+[06/11/2026 06:07:58][WARNING] [Kiểm tra cập nhật] Không đọc được nguồn MediaFire jmgm4xds8kamx: ClientException with SocketException: Failed host lookup: 'www.mediafire.com' (DNS hệ thống và DNS-over-HTTPS), uri=https://www.mediafire.com/api/1.5/folder/get_content.php?folder_key=jmgm4xds8kamx&content_type=files&response_format=json&chunk_size=200
+[06/11/2026 06:07:58][ERROR] [Kiểm tra cập nhật] Thất bại: Exception: Không nguồn cập nhật nào trả lời (GitHub Releases: ClientException with SocketException: Failed host lookup: 'api.github.com' (DNS hệ thống và DNS-over-HTTPS), uri=https://api.github.com/repos/kiritokmn1403/YomiHub-Project/releases/latest)
+[06/11/2026 06:08:21][WARNING] [Kho tiện ích] Không tải được kho https://raw.githubusercontent.com/Darkrai9x/vbook-extensions/master/plugin.json: TimeoutException after 0:00:25.000000: Future not completed
+[06/11/2026 06:08:21][WARNING] [Kho tiện ích] Không tải được kho https://raw.githubusercontent.com/Ivan1hai/ext/main/plugin.json: TimeoutException after 0:00:25.000000: Future not completed
+[06/11/2026 06:09:25][WARNING] fetchSourcesList: raw.githubusercontent.com unreachable (vd. https://raw.githubusercontent.com/Darkrai9x/vbook-extensions/master/plugin.json): TimeoutException after 0:00:25.000000: Future not completed – sẽ thử lại khi có mạng
+[06/11/2026 06:09:39][WARNING] [Kho tiện ích] Không kết nối được raw.githubusercontent.com (không có mạng hoặc DNS bị chặn) – sẽ thử lại khi có mạng
+[06/11/2026 06:20:13][WARNING] Extension "Anime47" (vi, engine: javascript, repo: Built-in/Local) getPopular 1: [RhttpConnectionException] Connection error. URL: https://animevui.com/api/anime/filter?page=1&sort=views (hyper_util::client::legacy::Error(Connect, ConnectError("tcp connect error", Custom { kind: NotConnected, error: "Network unreachable" })))
+[06/11/2026 06:20:17][WARNING] Extension "Anime47" (vi, engine: javascript, repo: Built-in/Local) search slime: [RhttpConnectionException] Connection error. URL: https://animevui.com/api/search/full/?keyword=slime&page=1 (hyper_util::client::legacy::Error(Connect, ConnectError("tcp connect error", Custom { kind: NotConnected, error: "Network unreachable" })))
+[06/11/2026 06:24:07][WARNING] 
+
+Logger initialized
+
+
+[06/11/2026 06:24:10][WARNING] [Kho tiện ích] Không kết nối được raw.githubusercontent.com (không có mạng hoặc DNS bị chặn) – sẽ thử lại khi có mạng
+[06/11/2026 06:24:10][WARNING] fetchSourcesList: raw.githubusercontent.com unreachable (vd. https://raw.githubusercontent.com/Darkrai9x/vbook-extensions/master/plugin.json): ClientException with SocketException: Failed host lookup: 'raw.githubusercontent.com' (DNS hệ thống và DNS-over-HTTPS), uri=https://raw.githubusercontent.com/Darkrai9x/vbook-extensions/master/plugin.json – sẽ thử lại khi có mạng
+[06/11/2026 06:24:11][WARNING] [Kiểm tra cập nhật] Không đọc được nguồn GitHub Releases: ClientException with SocketException: Failed host lookup: 'api.github.com' (DNS hệ thống và DNS-over-HTTPS), uri=https://api.github.com/repos/kiritokmn1403/YomiHub-Project/releases/latest
+[06/11/2026 06:24:11][WARNING] [Kiểm tra cập nhật] Không đọc được nguồn Google Drive 16PCPorl1Ae9nmKMMWAC3Oz1rp_w9tH__: ClientException with SocketException: Failed host lookup: 'drive.google.com' (DNS hệ thống và DNS-over-HTTPS), uri=https://drive.google.com/embeddedfolderview?id=16PCPorl1Ae9nmKMMWAC3Oz1rp_w9tH__#list
+[06/11/2026 06:24:11][WARNING] [Kiểm tra cập nhật] Không đọc được nguồn Google Drive 1EF_4MJQVxLpeKhRoMSctHBFPklPsmAdn: ClientException with SocketException: Failed host lookup: 'drive.google.com' (DNS hệ thống và DNS-over-HTTPS), uri=https://drive.google.com/embeddedfolderview?id=1EF_4MJQVxLpeKhRoMSctHBFPklPsmAdn#list
+[06/11/2026 06:24:11][WARNING] [Kiểm tra cập nhật] Không đọc được nguồn Google Drive 1vLWPTfFznhWko0O6YGJqecnFEU5CLr10: ClientException with SocketException: Failed host lookup: 'drive.google.com' (DNS hệ thống và DNS-over-HTTPS), uri=https://drive.google.com/embeddedfolderview?id=1vLWPTfFznhWko0O6YGJqecnFEU5CLr10#list
+[06/11/2026 06:24:11][WARNING] [Kiểm tra cập nhật] Không đọc được nguồn MediaFire kg0wfu3lpbc98: ClientException with SocketException: Failed host lookup: 'www.mediafire.com' (DNS hệ thống và DNS-over-HTTPS), uri=https://www.mediafire.com/api/1.5/folder/get_content.php?folder_key=kg0wfu3lpbc98&content_type=files&response_format=json&chunk_size=200
+[06/11/2026 06:24:11][WARNING] [Kiểm tra cập nhật] Không đọc được nguồn MediaFire 8s2tlcukdmw6x: ClientException with SocketException: Failed host lookup: 'www.mediafire.com' (DNS hệ thống và DNS-over-HTTPS), uri=https://www.mediafire.com/api/1.5/folder/get_content.php?folder_key=8s2tlcukdmw6x&content_type=files&response_format=json&chunk_size=200
+[06/11/2026 06:24:11][WARNING] [Kiểm tra cập nhật] Không đọc được nguồn MediaFire jmgm4xds8kamx: ClientException with SocketException: Failed host lookup: 'www.mediafire.com' (DNS hệ thống và DNS-over-HTTPS), uri=https://www.mediafire.com/api/1.5/folder/get_content.php?folder_key=jmgm4xds8kamx&content_type=files&response_format=json&chunk_size=200
+[06/11/2026 06:24:11][ERROR] [Kiểm tra cập nhật] Thất bại: Exception: Không nguồn cập nhật nào trả lời (GitHub Releases: ClientException with SocketException: Failed host lookup: 'api.github.com' (DNS hệ thống và DNS-over-HTTPS), uri=https://api.github.com/repos/kiritokmn1403/YomiHub-Project/releases/latest)
+[06/11/2026 06:39:01][WARNING] [Hiệu năng] Giao diện bị treo 2.7 giây (luồng UI bị chặn)
+[06/11/2026 06:39:44][WARNING] [Hiệu năng] Giao diện bị treo 2.5 giây (luồng UI bị chặn)
+[06/11/2026 06:51:28][WARNING] 
+
+Logger initialized
+
+
+[06/11/2026 06:52:39][WARNING] Extension "Anime47" (vi, engine: javascript, repo: Built-in/Local) getDetail 10321: Anime47 cần đăng nhập: bấm nút Webview (biểu tượng quả địa cầu) ở trang phim, đăng nhập Anime47 rồi quay lại và tải lại; hoặc nhập tài khoản trong cài đặt tiện ích.
+    at json (<eval>:340:22) (needs setup)
+[06/11/2026 06:52:39][ERROR] [Báo cáo lỗi] updateMangaDetail @ /manga-reader: Error: Anime47 cần đăng nhập: bấm nút Webview (biểu tượng quả địa cầu) ở trang phim, đăng nhập Anime47 rồi quay lại và tải lại; hoặc nhập tài khoản trong cài đặt tiện ích.
+    at json (<eval>:340:22)
+
+
+[06/11/2026 06:55:47][WARNING] 
+
+Logger initialized
+
+
+[06/11/2026 06:56:34][ERROR] Extension "Rule34Video" (en, engine: mihon, repo: repo <https://raw.githubusercontent.com/yuzono/anime-repo/repo/index.min.json>) getDetail /video/3960626/summer-hmv-hot-tub/: HTTP error 404 
+
+
+statusCode: 404
+*** *** *** *** *** *** *** *** *** *** *** *** *** *** *** ***
+pid: 2328, tid: 487003381480, name 2.ui
+os: android arch: arm64 comp: yes sim: no
+build_id: '02a6a171fc1691338cc763d1d57cd56e'
+isolate_dso_base: 706a358000, vm_dso_base: 0
+isolate_instructions: 706ab48000, vm_instructions: 0
+    #00 abs 000000706c39d357 virt 0000000002045357 _kDartSnapshotText+0x1855357
+    #01 abs 000000706c39c853 virt 0000000002044853 _kDartSnapshotText+0x1854853
+<asynchronous suspension>
+    #02 abs 000000706c242bb7 virt 0000000001eeabb7 _kDartSnapshotText+0x16fabb7
+<asynchronous suspension>
+    #03 abs 000000706c22634f virt 0000000001ece34f _kDartSnapshotText+0x16de34f
+<asynchronous suspension>
+    #04 abs 000000706c223b53 virt 0000000001ecbb53 _kDartSnapshotText+0x16dbb53
+<asynchronous suspension>
+    #05 abs 000000706ad743b4 virt 0000000000a1c3b4 _kDartSnapshotText+0x22c3b4
+<asynchronous suspension>
+    #06 abs 000000706ad7438c virt 0000000000a1c38c _kDartSnapshotText+0x22c38c
+<asynchronous suspension>
+
+[06/11/2026 06:56:34][ERROR] [Cập nhật thư viện] Không cập nhật được Anime "Summer HMV | Hot Tub" • nguồn: Rule34Video (en) • lỗi: HTTP error 404 statusCode: 404
+[06/11/2026 06:58:22][ERROR] Extension "Xvideos" (all, engine: mihon, repo: repo <https://raw.githubusercontent.com/yuzono/anime-repo/repo/index.min.json>) getDetail /video.keilvekd89b/slave_training_of_anal_blonde_slut: HTTP error 404 
+
+
+statusCode: 404
+*** *** *** *** *** *** *** *** *** *** *** *** *** *** *** ***
+pid: 2328, tid: 487003381480, name 2.ui
+os: android arch: arm64 comp: yes sim: no
+build_id: '02a6a171fc1691338cc763d1d57cd56e'
+isolate_dso_base: 706a358000, vm_dso_base: 0
+isolate_instructions: 706ab48000, vm_instructions: 0
+    #00 abs 000000706c39d357 virt 0000000002045357 _kDartSnapshotText+0x1855357
+    #01 abs 000000706c39c853 virt 0000000002044853 _kDartSnapshotText+0x1854853
+<asynchronous suspension>
+    #02 abs 000000706c242bb7 virt 0000000001eeabb7 _kDartSnapshotText+0x16fabb7
+<asynchronous suspension>
+    #03 abs 000000706c22634f virt 0000000001ece34f _kDartSnapshotText+0x16de34f
+<asynchronous suspension>
+    #04 abs 000000706c223b53 virt 0000000001ecbb53 _kDartSnapshotText+0x16dbb53
+<asynchronous suspension>
+    #05 abs 000000706ad743b4 virt 0000000000a1c3b4 _kDartSnapshotText+0x22c3b4
+<asynchronous suspension>
+    #06 abs 000000706ad7438c virt 0000000000a1c38c _kDartSnapshotText+0x22c38c
+<asynchronous suspension>
+
+[06/11/2026 06:58:22][ERROR] [Cập nhật thư viện] Không cập nhật được Anime "Slave training of anal blonde slut 5 min720p" • nguồn: Xvideos (all) • lỗi: HTTP error 404 statusCode: 404
+[06/11/2026 06:58:23][ERROR] [Cập nhật thư viện] Không cập nhật được Anime "Slave training of anal blonde slut 5 min720p" • nguồn: Xvideos (all) • lỗi: HTTP error 404 statusCode: 404
+[06/11/2026 07:00:46][WARNING] [Hiệu năng] Giao diện bị treo 3.0 giây (luồng UI bị chặn)
+[06/11/2026 07:14:03][WARNING] [Kho tiện ích] Không tải được kho https://kohiden.xyz/Kohi-den/extensions/raw/branch/main/index.min.json: HandshakeException: Handshake error in client (OS Error: 
+	CERTIFICATE_VERIFY_FAILED: unable to get local issuer certificate(handshake.cc:320))
+[06/11/2026 07:14:03][WARNING] [Kho tiện ích] Không tải được kho https://kohiden.xyz/Kohi-den/extensions/raw/branch/main/repo.json: HandshakeException: Handshake error in client (OS Error: 
+	CERTIFICATE_VERIFY_FAILED: unable to get local issuer certificate(handshake.cc:320))
+[06/11/2026 07:14:03][WARNING] [Kho tiện ích] Không tải được kho https://kohiden.xyz/Kohi-den/extensions/raw/branch/main/index.pb: HandshakeException: Handshake error in client (OS Error: 
+	CERTIFICATE_VERIFY_FAILED: unable to get local issuer certificate(handshake.cc:320))
+[06/11/2026 07:14:04][WARNING] [Kho tiện ích] Không tải được kho https://kohiden.xyz/Kohi-den/extensions/raw/branch/main/plugins.min.json: HandshakeException: Handshake error in client (OS Error: 
+	CERTIFICATE_VERIFY_FAILED: unable to get local issuer certificate(handshake.cc:320))
+[06/11/2026 07:14:04][WARNING] [Kho tiện ích] Không tải được kho https://kohiden.xyz/Kohi-den/extensions/raw/branch/main: HandshakeException: Handshake error in client (OS Error: 
+	CERTIFICATE_VERIFY_FAILED: unable to get local issuer certificate(handshake.cc:320))
+[06/11/2026 07:14:59][WARNING] [Hiệu năng] Giao diện bị treo 46.1 giây (luồng UI bị chặn)
+[06/11/2026 07:15:15][ERROR] fetchSourcesList: filtering sources failed (https://kohiden.xyz/Kohi-den/extensions/raw/branch/main/index.min.json): HandshakeException: Handshake error in client (OS Error: 
+	CERTIFICATE_VERIFY_FAILED: unable to get local issuer certificate(handshake.cc:320))
+*** *** *** *** *** *** *** *** *** *** *** *** *** *** *** ***
+pid: 2328, tid: 487003381480, name 2.ui
+os: android arch: arm64 comp: yes sim: no
+build_id: '02a6a171fc1691338cc763d1d57cd56e'
+isolate_dso_base: 706a358000, vm_dso_base: 0
+isolate_instructions: 706ab48000, vm_instructions: 0
+    #00 abs 000000706c20f13b virt 0000000001eb713b _kDartSnapshotText+0x16c713b
+<asynchronous suspension>
+    #01 abs 000000706c3b83a7 virt 00000000020603a7 _kDartSnapshotText+0x18703a7
+<asynchronous suspension>
+    #02 abs 000000706c3b7f1b virt 000000000205ff1b _kDartSnapshotText+0x186ff1b
+<asynchronous suspension>
+    #03 abs 000000706ad743b4 virt 0000000000a1c3b4 _kDartSnapshotText+0x22c3b4
+<asynchronous suspension>
+    #04 abs 000000706ad7438c virt 0000000000a1c38c _kDartSnapshotText+0x22c38c
+<asynchronous suspension>
+
+[06/11/2026 07:15:18][ERROR] fetchSourcesList: filtering sources failed (https://kohiden.xyz/Kohi-den/extensions/raw/branch/main/index.min.json): HandshakeException: Handshake error in client (OS Error: 
+	CERTIFICATE_VERIFY_FAILED: unable to get local issuer certificate(handshake.cc:320))
+*** *** *** *** *** *** *** *** *** *** *** *** *** *** *** ***
+pid: 2328, tid: 487003381480, name 2.ui
+os: android arch: arm64 comp: yes sim: no
+build_id: '02a6a171fc1691338cc763d1d57cd56e'
+isolate_dso_base: 706a358000, vm_dso_base: 0
+isolate_instructions: 706ab48000, vm_instructions: 0
+    #00 abs 000000706c20f13b virt 0000000001eb713b _kDartSnapshotText+0x16c713b
+<asynchronous suspension>
+    #01 abs 000000706c3b83a7 virt 00000000020603a7 _kDartSnapshotText+0x18703a7
+<asynchronous suspension>
+    #02 abs 000000706c3b7f1b virt 000000000205ff1b _kDartSnapshotText+0x186ff1b
+<asynchronous suspension>
+    #03 abs 000000706ad743b4 virt 0000000000a1c3b4 _kDartSnapshotText+0x22c3b4
+<asynchronous suspension>
+    #04 abs 000000706ad7438c virt 0000000000a1c38c _kDartSnapshotText+0x22c38c
+<asynchronous suspension>
+
+[06/11/2026 07:15:36][ERROR] fetchSourcesList: filtering sources failed (https://kohiden.xyz/Kohi-den/extensions/raw/branch/main/index.min.json): HandshakeException: Handshake error in client (OS Error: 
+	CERTIFICATE_VERIFY_FAILED: unable to get local issuer certificate(handshake.cc:320))
+*** *** *** *** *** *** *** *** *** *** *** *** *** *** *** ***
+pid: 2328, tid: 487003381480, name 2.ui
+os: android arch: arm64 comp: yes sim: no
+build_id: '02a6a171fc1691338cc763d1d57cd56e'
+isolate_dso_base: 706a358000, vm_dso_base: 0
+isolate_instructions: 706ab48000, vm_instructions: 0
+    #00 abs 000000706c20f13b virt 0000000001eb713b _kDartSnapshotText+0x16c713b
+<asynchronous suspension>
+    #01 abs 000000706c3b83a7 virt 00000000020603a7 _kDartSnapshotText+0x18703a7
+<asynchronous suspension>
+    #02 abs 000000706c3b7f1b virt 000000000205ff1b _kDartSnapshotText+0x186ff1b
+<asynchronous suspension>
+    #03 abs 000000706ad743b4 virt 0000000000a1c3b4 _kDartSnapshotText+0x22c3b4
+<asynchronous suspension>
+    #04 abs 000000706ad7438c virt 0000000000a1c38c _kDartSnapshotText+0x22c38c
+<asynchronous suspension>
+
+[06/11/2026 07:15:42][ERROR] fetchSourcesList: filtering sources failed (https://kohiden.xyz/Kohi-den/extensions/raw/branch/main/index.min.json): HandshakeException: Handshake error in client (OS Error: 
+	CERTIFICATE_VERIFY_FAILED: unable to get local issuer certificate(handshake.cc:320))
+*** *** *** *** *** *** *** *** *** *** *** *** *** *** *** ***
+pid: 2328, tid: 487003381480, name 2.ui
+os: android arch: arm64 comp: yes sim: no
+build_id: '02a6a171fc1691338cc763d1d57cd56e'
+isolate_dso_base: 706a358000, vm_dso_base: 0
+isolate_instructions: 706ab48000, vm_instructions: 0
+    #00 abs 000000706c20f13b virt 0000000001eb713b _kDartSnapshotText+0x16c713b
+<asynchronous suspension>
+    #01 abs 000000706c3b83a7 virt 00000000020603a7 _kDartSnapshotText+0x18703a7
+<asynchronous suspension>
+    #02 abs 000000706c3b7f1b virt 000000000205ff1b _kDartSnapshotText+0x186ff1b
+<asynchronous suspension>
+    #03 abs 000000706ad743b4 virt 0000000000a1c3b4 _kDartSnapshotText+0x22c3b4
+<asynchronous suspension>
+    #04 abs 000000706ad7438c virt 0000000000a1c38c _kDartSnapshotText+0x22c38c
+<asynchronous suspension>
+
+[06/11/2026 07:16:28][WARNING] [Hiệu năng] Giao diện bị treo 2.6 giây (luồng UI bị chặn)
+[06/11/2026 07:17:00][WARNING] [Hiệu năng] Giao diện bị treo 2.6 giây (luồng UI bị chặn)
+[06/11/2026 07:17:31][WARNING] [Hiệu năng] Giao diện bị treo 2.6 giây (luồng UI bị chặn)
+[06/11/2026 07:21:57][ERROR] fetchSourcesList: filtering sources failed (https://kohiden.xyz/Kohi-den/extensions/raw/branch/main/index.min.json): HandshakeException: Handshake error in client (OS Error: 
+	CERTIFICATE_VERIFY_FAILED: unable to get local issuer certificate(handshake.cc:320))
+*** *** *** *** *** *** *** *** *** *** *** *** *** *** *** ***
+pid: 2328, tid: 487003381480, name 2.ui
+os: android arch: arm64 comp: yes sim: no
+build_id: '02a6a171fc1691338cc763d1d57cd56e'
+isolate_dso_base: 706a358000, vm_dso_base: 0
+isolate_instructions: 706ab48000, vm_instructions: 0
+    #00 abs 000000706c20f13b virt 0000000001eb713b _kDartSnapshotText+0x16c713b
+<asynchronous suspension>
+    #01 abs 000000706c3b83a7 virt 00000000020603a7 _kDartSnapshotText+0x18703a7
+<asynchronous suspension>
+    #02 abs 000000706c3b7f1b virt 000000000205ff1b _kDartSnapshotText+0x186ff1b
+<asynchronous suspension>
+    #03 abs 000000706ad743b4 virt 0000000000a1c3b4 _kDartSnapshotText+0x22c3b4
+<asynchronous suspension>
+    #04 abs 000000706ad7438c virt 0000000000a1c38c _kDartSnapshotText+0x22c38c
+<asynchronous suspension>
+
