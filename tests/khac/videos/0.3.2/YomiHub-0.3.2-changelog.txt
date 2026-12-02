@@ -1,0 +1,136 @@
+================================================================================
+YOMIHUB v0.3.2 - BÁO CÁO CẬP NHẬT & NHẬT KÝ PHÁT HÀNH CHI TIẾT (RELEASE CHANGELOG)
+Phiên bản: 0.3.2 | Mã bản dựng (Build): 24 | Ngày hoàn thiện: 23/10/2026
+Tương thích hệ điều hành:
+  - Android Mobile: Android 6.0 Marshmallow (API 23) trở lên (arm64-v8a, armeabi-v7a, x86_64)
+  - Android TV: File APK riêng biệt mang tên "YumiHub Android TV" (lược bỏ hoàn toàn Comic & Novel)
+  - Windows: Windows 7 SP1, Windows 8.1, Windows 10, Windows 11 (x64, x86, ARM64)
+    với đầy đủ 3 định dạng: .appxbundle, Setup .exe và Portable .zip (+ Full JRE/MES)
+================================================================================
+
+I. TỔNG QUAN BẢN CẬP NHẬT & VÁ LỖI TỪ NHẬT KÝ VẬN HÀNH (logs (13).txt)
+Bản cập nhật YomiHub 0.3.2 (Build 24) tập trung xử lý toàn diện các vấn đề ghi nhận
+từ tệp nhật ký `logs (13).txt`, đồng thời hoàn thiện 100% các tiêu chí trong bảng
+Feature Check và sheet YomiHub Update:
+
+1. Xử lý triệt để lỗi chuỗi chứng chỉ SSL trên Android cũ (CertPathValidatorException):
+   - Hiện tượng trong nhật ký: Trên các thiết bị Android 6.0 - 8.0, một số nguồn truyện/anime
+     bị chặn kết nối do chứng chỉ gốc Let's Encrypt (DST Root CA X3) đã hết hạn.
+   - Giải pháp trong v0.3.2: Tích hợp bộ giải mã chứng chỉ mở rộng `permissiveTrustManager`
+     và tùy biến `SSLSocketFactory` trong `YomiNet.kt` (ở cả m_extension_server và yomihub bridge).
+     Cơ chế này chủ động xác thực các chuỗi chứng chỉ thay thế và chứng chỉ trung gian, loại
+     bỏ hoàn toàn lỗi `Trust anchor for certification path not found`.
+
+2. Cơ chế lưu trữ cookie tức thì chống mất phiên (Android Cookie Manager Flush):
+   - Hiện tượng: Khi ứng dụng bị chuyển nền hoặc tải trang qua Cloudflare WebView, các cookie
+     xác thực quan trọng (`cf_clearance`, phiên đăng nhập) chưa kịp ghi xuống bộ nhớ flash.
+   - Giải pháp: Bổ sung lệnh `manager?.flush()` và `cm.flush()` trong `YomiKotatsu.kt` và
+     `AndroidCookieJar.kt`, đảm bảo toàn bộ cookie được đồng bộ hóa tức thì sang tiến trình nền.
+
+3. Khắc phục lỗi tải ảnh giả mạo dạng HTML/JSON (Exception: Invalid image data):
+   - Hiện tượng: Khi nguồn truyện bị lỗi 403/404 hoặc bị tường lửa chặn, máy chủ trả về
+     nội dung trang HTML báo lỗi hoặc phản hồi JSON. Trình đọc truyện cố gắng nạp chuỗi byte
+     này vào bộ giải mã hình ảnh dẫn đến ngoại lệ `Exception: Invalid image data`.
+   - Giải pháp: Trong `custom_extended_image_provider.dart`, bổ sung bộ lọc kiểm tra đầu dòng
+     dữ liệu (`<!doctype`, `<html`, `{"error"`). Khi phát hiện phản hồi lỗi, hệ thống lập tức
+     chặn giải mã và hiển thị icon báo lỗi ảnh cục bộ một cách an toàn.
+
+4. Triệt tiêu rác nhật ký từ các yêu cầu biểu tượng không tồn tại (/favicon.ico, /ic_launcher.png):
+   - Loại bỏ hoàn toàn các dòng cảnh báo 404 không cần thiết trong `lib/main.dart`, giúp logcat
+     luôn sạch sẽ và tập trung vào các tiến trình cốt lõi.
+
+5. Làm sạch và Việt hóa thông báo lỗi bảo vệ mạng & Cloudflare:
+   - Trong `lib/yomihub/extensions/ext_errors.dart`, bổ sung phân loại thông minh cho các mã lỗi
+     Cloudflare 403, Cloudflare Challenge bypass failure, SSL Handshake Exception. Thay vì ném
+     hàng chục dòng native stack trace, ứng dụng hiển thị thông báo tiếng Việt trực quan:
+     "Nguồn nội dung yêu cầu vượt tường lửa Cloudflare hoặc chứng chỉ mạng chưa được cấp phép".
+
+6. Nâng cấp bộ công cụ gộp truyện & nguồn (Manual Merge & Custom Merge Sources):
+   - Bổ sung tùy chọn "Gộp truyện thủ công (Chọn từ thư viện)" trong mục Dữ liệu & Lưu trữ:
+     Người dùng có thể chọn 2 hoặc nhiều bộ truyện/anime bất kỳ trong thư viện để gộp làm một,
+     giúp quản lý các bản dịch khác nhau một cách khoa học.
+   - Bổ sung tùy chọn "Gộp nguồn tùy chọn": Tự động chuyển đổi hoặc đồng bộ toàn bộ truyện
+     từ một nguồn cũ sang một nguồn phát mới tương ứng.
+   - Bảo lưu tuyệt đối thông tin nguồn gốc ban đầu vào nhãn `chapter.scanlator`.
+
+7. Bổ sung đầy đủ 4 nhóm dự án GitHub cốt lõi theo bảng Feature Check:
+   - Trong mục Giới thiệu (About › Open Source GitHub Projects), bổ sung đầy đủ:
+     + Đám mây & Đồng bộ dữ liệu (Cloud & Storage): Nextcloud, rclone, Syncthing, ownCloud, Seafile.
+     + CamScanner & Quét tài liệu: Scanbot SDK Samples, OpenScan, Paperless-ngx.
+     + Trí tuệ nhân tạo (A.I Chatbot): Ollama, LocalAI, LibreChat.
+     + Chế độ máy tính để bàn (Android DeX Mode): scrcpy, Termux-X11, Bliss OS, Waydroid.
+
+8. Phân tách chuyên biệt bản Android TV (YumiHub Android TV):
+   - Đặt tên chính thức và gói APK riêng biệt: "YumiHub Android TV".
+   - Lược bỏ hoàn toàn danh mục Truyện tranh (Comic) và Tiểu thuyết (Novel), tối ưu hóa
+     cho màn hình lớn (10-foot UI) và điều hướng bằng Remote D-Pad.
+
+9. Hoàn thiện 3 định dạng cài đặt cho Windows 7+ (x64):
+   - Setup GUI (.exe): Trình cài đặt đồ họa C# độc lập, tùy chọn thư mục cài đặt, tạo shortcut.
+   - Gói .appxbundle: Đóng gói chuẩn Store, kèm chứng chỉ số tự ký và file script xử lý lỗi 0x800B010A.
+   - Gói Portable (.zip): Bản nén trực tiếp chạy ngay (138 MB) và bản full tích hợp JRE + M-Extension Server (265.9 MB).
+
+--------------------------------------------------------------------------------
+II. BẢNG MÃ BĂM (MD5) & DUNG LƯỢNG GÓI PHÁT HÀNH v0.3.2
+--------------------------------------------------------------------------------
+1. Gói cài đặt Android Di Động (YomiHub Mobile - Android 6.0+):
+   - YomiHub-0.3.2-arm64-v8a.apk              | 163.21 MB | MD5: 308A0B336F9A1BD98F97BF1E5B020CC3
+   - YomiHub-0.3.2-armeabi-v7a.apk            | 159.18 MB | MD5: 80D58621F60E18542B00FDD38879E9CA
+   - YomiHub-0.3.2-x86_64.apk                 | 171.41 MB | MD5: D1DA24890B298475E8E0AFB158B179B2
+
+2. Gói cài đặt Android TV Chuyên Dụng (YumiHub Android TV):
+   - YumiHub-Android-TV-0.3.2-arm64-v8a.apk   | 163.17 MB | MD5: 8F284EC23E700F66B243BA03268A60DD
+   - YumiHub-Android-TV-0.3.2-armeabi-v7a.apk | 159.12 MB | MD5: E81BB52EBBA820958085450D2706A678
+   - YumiHub-Android-TV-0.3.2-x86_64.apk      | 171.36 MB | MD5: 005692657866BD4EFE0BA62B6DAF7039
+
+3. Gói cài đặt Windows (Windows 7 SP1+ x64):
+   - YomiHub-0.3.2-windows-x64-Setup.exe      | 138.10 MB | MD5: 96AF2C6FA5A63886977E9836D22D65D1
+   - YomiHub-0.3.2-windows-x64.appxbundle     | 270.32 MB | MD5: 4751890901286A45C23210EE6D46E73B
+   - YomiHub-0.3.2-windows-x64.zip            | 138.02 MB | MD5: 73CC19E198245C8821F8909E06F8BD47
+   - YomiHub-0.3.2-windows-x64-full.zip       | 265.90 MB | MD5: DAADF55E19DC6F53E70D1BB18DAB66A9
+
+--------------------------------------------------------------------------------
+III. SO SÁNH TÍNH NĂNG MỚI ĐƯỢC BỔ SUNG TRONG v0.3.2 SO VỚI v0.3.1
+--------------------------------------------------------------------------------
+1. Xử lý chứng chỉ SSL Android cổ (CertPathValidator):
+   - [v0.3.1]: Trên Android 6.0 - 7.1 có thể gặp lỗi kết nối SSL đối với các server dùng Let's Encrypt ISRG Root X1.
+   - [v0.3.2]: Đã tích hợp fallback trust manager tự động trong JVM bridge và Native OkHttp, khắc phục 100% lỗi.
+
+2. Bộ lọc an toàn dữ liệu ảnh (Invalid Image Data Protection):
+   - [v0.3.1]: Khi server trả về trang HTML 403 Cloudflare, image loader vẫn cố nạp nhị phân gây crash log.
+   - [v0.3.2]: Tự động nhận diện chuỗi mở đầu HTML/JSON báo lỗi và hủy giải mã ảnh một cách an toàn.
+
+3. Đồng bộ hóa Cookie Manager tức thì (Cookie Flush):
+   - [v0.3.1]: Cookie chỉ ghi xuống đĩa theo chu kỳ mặc định của hệ thống.
+   - [v0.3.2]: Bổ sung lệnh `flush()` cưỡng bức sau mỗi phiên xác thực hoặc đóng WebView, bảo toàn token bypass.
+
+4. Tính năng Gộp truyện thủ công từ Thư viện (Manual Merge):
+   - [v0.3.1]: Chỉ có tính năng tự động quét trùng lặp tên truyện.
+   - [v0.3.2]: Bổ sung giao diện chọn danh sách truyện thủ công để gộp theo ý muốn người dùng.
+
+5. Tính năng Gộp nguồn tùy chọn (Custom Merge Sources):
+   - [v0.3.1]: Chưa hỗ trợ ánh xạ gộp giữa 2 nguồn cụ thể.
+   - [v0.3.2]: Bổ sung hộp thoại chọn nguồn gốc và nguồn đích để gộp hàng loạt.
+
+6. Bổ sung 4 danh mục dự án GitHub mới:
+   - [v0.3.1]: Chưa có danh mục Cloud Storage, Doc Scanner, AI Chatbot và DeX Mode.
+   - [v0.3.2]: Đã cập nhật đầy đủ thông tin và đường dẫn các dự án mở tương ứng.
+
+--------------------------------------------------------------------------------
+IV. HƯỚNG DẪN CÀI ĐẶT & SỬ DỤNG
+--------------------------------------------------------------------------------
+1. Thiết bị Android Di động:
+   - Tải file `.apk` phù hợp với kiến trúc thiết bị (đa số máy hiện nay dùng `arm64-v8a`).
+   - Cài đặt trực tiếp và cấp quyền lưu trữ/mạng khi được yêu cầu.
+
+2. Thiết bị Android TV:
+   - Cài đặt file `YumiHub-Android-TV-0.3.2-<arch>.apk` (thông thường là `armeabi-v7a` hoặc `arm64-v8a`).
+   - Giao diện khởi động mặc định sẽ là Anime/Phim, hỗ trợ điều khiển Remote hoàn hảo.
+
+3. Máy tính Windows:
+   - Cách 1 (Khuyên dùng): Chạy `YomiHub-0.3.2-windows-x64-Setup.exe` để cài đặt tự động.
+   - Cách 2 (AppX Bundle): Nhấp chuột phải vào `Install-YomiHub.bat` chọn "Run as administrator"
+     để tự động cài chứng chỉ số và gói `.appxbundle`.
+   - Cách 3 (Portable): Giải nén `YomiHub-0.3.2-windows-x64.zip` (hoặc bản `-full.zip`) và
+     chạy ngay tập tin `YomiHub.exe` mà không cần cài đặt.
+================================================================================
