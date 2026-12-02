@@ -1,0 +1,59 @@
+20/11 09:55:31 === BAT DAU dung bo goi chinh 0.6.3 ===
+20/11 09:55:31 --> buoc sync
+20/11 09:55:31 NGOAI LE buoc sync: LỖI: git không báo tệp overlay nào thay đổi
+20/11 09:55:31 <-- buoc sync exit=99 (0 phut)
+20/11 09:55:31 DUNG vi buoc sync loi
+20/11 09:58:16 === BAT DAU dung bo goi chinh 0.6.3 ===
+20/11 09:58:16 --> buoc sync
+20/11 09:58:30 <-- buoc sync exit=0 (0 phut)
+20/11 09:58:30 --> buoc test
+20/11 10:09:00 <-- buoc test exit=0 (11 phut)
+20/11 10:09:00 --> buoc apk
+20/11 11:00:50 <-- buoc apk exit=0 (52 phut)
+20/11 11:00:50 --> buoc tv
+20/11 11:14:07 DUNG tay (Claude): dung lai lan cuoi co sua LNReader-Tor, trang Cap nhat, De Xuat, logo
+20/11 11:24:22 === BAT DAU dung bo goi chinh 0.6.3 ===
+20/11 11:24:22 --> buoc sync
+20/11 11:24:33 <-- buoc sync exit=0 (0 phut)
+20/11 11:24:33 --> buoc test
+20/11 11:31:57 DUNG tay (Claude): dung lan 3 de them sua The loai TriState (DamCoNuong)
+20/11 11:36:11 === BAT DAU dung bo goi chinh 0.6.3 ===
+20/11 11:36:11 --> buoc sync
+20/11 11:36:19 <-- buoc sync exit=0 (0 phut)
+20/11 11:36:19 --> buoc test
+20/11 11:42:58 <-- buoc test exit=0 (7 phut)
+20/11 11:42:58 --> buoc apk
+20/11 12:12:04 <-- buoc apk exit=0 (29 phut)
+20/11 12:12:04 --> buoc tv
+20/11 12:27:37 DUNG tay (Claude): dung lan 4 de them tu sua bo loc da luu (The loai)
+20/11 12:37:01 === BAT DAU dung bo goi chinh 0.6.3 ===
+20/11 12:37:01 --> buoc sync
+20/11 12:37:10 <-- buoc sync exit=0 (0 phut)
+20/11 12:37:10 --> buoc test
+20/11 12:42:28 <-- buoc test exit=0 (5 phut)
+20/11 12:42:28 --> buoc apk
+20/11 13:26:13 <-- buoc apk exit=0 (44 phut)
+20/11 13:26:13 --> buoc tv
+20/11 13:30:21 DUNG tay (Claude): dung lan 5 (buoc tv) de them 9 sua theo review Codex (Tu Sach, auto-Tor, trang Cap nhat)
+20/11 13:44:47 === BAT DAU dung bo goi chinh 0.6.3 ===
+20/11 13:44:48 --> buoc sync
+20/11 13:44:58 <-- buoc sync exit=0 (0 phut)
+20/11 13:44:58 --> buoc test
+20/11 13:51:53 <-- buoc test exit=0 (7 phut)
+20/11 13:51:53 --> buoc apk
+20/11 14:28:13 <-- buoc apk exit=0 (36 phut)
+20/11 14:28:13 --> buoc tv
+20/11 14:59:16 <-- buoc tv exit=0 (31 phut)
+20/11 14:59:16 --> buoc wintest
+20/11 15:04:03 <-- buoc wintest exit=0 (5 phut)
+20/11 15:04:03 --> buoc win
+20/11 15:19:48 <-- buoc win exit=0 (16 phut)
+20/11 15:19:48 --> buoc pack
+20/11 15:22:09 <-- buoc pack exit=0 (2 phut)
+20/11 15:22:09 --> buoc a6build
+20/11 15:52:47 <-- buoc a6build exit=0 (31 phut)
+20/11 15:52:47 --> buoc a6copy
+20/11 15:53:34 <-- buoc a6copy exit=0 (1 phut)
+20/11 15:53:34 --> buoc verify
+20/11 15:55:08 <-- buoc verify exit=0 (2 phut)
+20/11 15:55:08 === XONG bo goi chinh 0.6.3 (gom APK android6 + verify) ===

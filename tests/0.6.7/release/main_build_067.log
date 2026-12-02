@@ -1,0 +1,905 @@
+**********************
+Windows PowerShell transcript start
+Start time: 20261126223241
+Username: KIRITOKMN_LAP\nguye
+RunAs User: KIRITOKMN_LAP\nguye
+Configuration Name: 
+Machine: KIRITOKMN_LAP (Microsoft Windows NT 10.0.26300.0)
+Host Application: C:\Windows\System32\WindowsPowerShell\v1.0\powershell.exe -NoProfile -ExecutionPolicy Bypass -Command & 'D:\A.I Project\A.I Project - YomiHub Project\YomiHub-Project\jobs\pending_fast\x067_build_main.ps1' *> 'D:\A.I Project\A.I Project - YomiHub Project\YomiHub-Project\jobs\done\x067_build_main.log'
+Process ID: 31248
+PSVersion: 5.1.26100.10068
+PSEdition: Desktop
+PSCompatibleVersions: 1.0, 2.0, 3.0, 4.0, 5.0, 5.1.26100.10068
+BuildVersion: 10.0.26100.10068
+CLRVersion: 4.0.30319.42000
+WSManStackVersion: 3.0
+PSRemotingProtocolVersion: 2.3
+SerializationVersion: 1.1.0.1
+**********************
+26/11 22:32:41 === BAT DAU dung bo goi chinh 0.6.7 ===
+26/11 22:32:41 --> buoc sync
+Đã tạo lại D:\A.I Project\A.I Project - YomiHub Project\YomiHub-Project\audit\audit-0.6.7\release\changed_files_067.txt (89 tệp)
+=== Bắt đầu đồng bộ YomiHub 0.6.7 ===
+Lượt chạy: 20261126_223245
+Tổng số tệp overlay cần đồng bộ: 89
+[android] Đã đồng bộ: android/app/src/main/kotlin/com/kodjodevf/mangayomi/YomiTools.kt
+[windows] Đã đồng bộ: android/app/src/main/kotlin/com/kodjodevf/mangayomi/YomiTools.kt
+[android] Đã đồng bộ: assets/yomihub_i18n/am.json
+[windows] Đã đồng bộ: assets/yomihub_i18n/am.json
+[android] Đã đồng bộ: assets/yomihub_i18n/ar.json
+[windows] Đã đồng bộ: assets/yomihub_i18n/ar.json
+[android] Đã đồng bộ: assets/yomihub_i18n/as.json
+[windows] Đã đồng bộ: assets/yomihub_i18n/as.json
+[android] Đã đồng bộ: assets/yomihub_i18n/be.json
+[windows] Đã đồng bộ: assets/yomihub_i18n/be.json
+[android] Đã đồng bộ: assets/yomihub_i18n/bg.json
+[windows] Đã đồng bộ: assets/yomihub_i18n/bg.json
+[android] Đã đồng bộ: assets/yomihub_i18n/bn.json
+[windows] Đã đồng bộ: assets/yomihub_i18n/bn.json
+[android] Đã đồng bộ: assets/yomihub_i18n/ca.json
+[windows] Đã đồng bộ: assets/yomihub_i18n/ca.json
+[android] Đã đồng bộ: assets/yomihub_i18n/cs.json
+[windows] Đã đồng bộ: assets/yomihub_i18n/cs.json
+[android] Đã đồng bộ: assets/yomihub_i18n/da.json
+[windows] Đã đồng bộ: assets/yomihub_i18n/da.json
+[android] Đã đồng bộ: assets/yomihub_i18n/de.json
+[windows] Đã đồng bộ: assets/yomihub_i18n/de.json
+[android] Đã đồng bộ: assets/yomihub_i18n/el.json
+[windows] Đã đồng bộ: assets/yomihub_i18n/el.json
+[android] Đã đồng bộ: assets/yomihub_i18n/en.json
+[windows] Đã đồng bộ: assets/yomihub_i18n/en.json
+[android] Đã đồng bộ: assets/yomihub_i18n/es.json
+[windows] Đã đồng bộ: assets/yomihub_i18n/es.json
+[android] Đã đồng bộ: assets/yomihub_i18n/es_419.json
+[windows] Đã đồng bộ: assets/yomihub_i18n/es_419.json
+[android] Đã đồng bộ: assets/yomihub_i18n/et.json
+[windows] Đã đồng bộ: assets/yomihub_i18n/et.json
+[android] Đã đồng bộ: assets/yomihub_i18n/eu.json
+[windows] Đã đồng bộ: assets/yomihub_i18n/eu.json
+[android] Đã đồng bộ: assets/yomihub_i18n/fa.json
+[windows] Đã đồng bộ: assets/yomihub_i18n/fa.json
+[android] Đã đồng bộ: assets/yomihub_i18n/fi.json
+[windows] Đã đồng bộ: assets/yomihub_i18n/fi.json
+[android] Đã đồng bộ: assets/yomihub_i18n/fil.json
+[windows] Đã đồng bộ: assets/yomihub_i18n/fil.json
+[android] Đã đồng bộ: assets/yomihub_i18n/fr.json
+[windows] Đã đồng bộ: assets/yomihub_i18n/fr.json
+[android] Đã đồng bộ: assets/yomihub_i18n/gl.json
+[windows] Đã đồng bộ: assets/yomihub_i18n/gl.json
+[android] Đã đồng bộ: assets/yomihub_i18n/gu.json
+[windows] Đã đồng bộ: assets/yomihub_i18n/gu.json
+[android] Đã đồng bộ: assets/yomihub_i18n/he.json
+[windows] Đã đồng bộ: assets/yomihub_i18n/he.json
+[android] Đã đồng bộ: assets/yomihub_i18n/hi.json
+[windows] Đã đồng bộ: assets/yomihub_i18n/hi.json
+[android] Đã đồng bộ: assets/yomihub_i18n/hr.json
+[windows] Đã đồng bộ: assets/yomihub_i18n/hr.json
+[android] Đã đồng bộ: assets/yomihub_i18n/hu.json
+[windows] Đã đồng bộ: assets/yomihub_i18n/hu.json
+[android] Đã đồng bộ: assets/yomihub_i18n/id.json
+[windows] Đã đồng bộ: assets/yomihub_i18n/id.json
+[android] Đã đồng bộ: assets/yomihub_i18n/it.json
+[windows] Đã đồng bộ: assets/yomihub_i18n/it.json
+[android] Đã đồng bộ: assets/yomihub_i18n/ja.json
+[windows] Đã đồng bộ: assets/yomihub_i18n/ja.json
+[android] Đã đồng bộ: assets/yomihub_i18n/ka.json
+[windows] Đã đồng bộ: assets/yomihub_i18n/ka.json
+[android] Đã đồng bộ: assets/yomihub_i18n/kk.json
+[windows] Đã đồng bộ: assets/yomihub_i18n/kk.json
+[android] Đã đồng bộ: assets/yomihub_i18n/km.json
+[windows] Đã đồng bộ: assets/yomihub_i18n/km.json
+[android] Đã đồng bộ: assets/yomihub_i18n/kn.json
+[windows] Đã đồng bộ: assets/yomihub_i18n/kn.json
+[android] Đã đồng bộ: assets/yomihub_i18n/ko.json
+[windows] Đã đồng bộ: assets/yomihub_i18n/ko.json
+[android] Đã đồng bộ: assets/yomihub_i18n/lo.json
+[windows] Đã đồng bộ: assets/yomihub_i18n/lo.json
+[android] Đã đồng bộ: assets/yomihub_i18n/lt.json
+[windows] Đã đồng bộ: assets/yomihub_i18n/lt.json
+[android] Đã đồng bộ: assets/yomihub_i18n/lv.json
+[windows] Đã đồng bộ: assets/yomihub_i18n/lv.json
+[android] Đã đồng bộ: assets/yomihub_i18n/ml.json
+[windows] Đã đồng bộ: assets/yomihub_i18n/ml.json
+[android] Đã đồng bộ: assets/yomihub_i18n/mr.json
+[windows] Đã đồng bộ: assets/yomihub_i18n/mr.json
+[android] Đã đồng bộ: assets/yomihub_i18n/ms.json
+[windows] Đã đồng bộ: assets/yomihub_i18n/ms.json
+[android] Đã đồng bộ: assets/yomihub_i18n/my.json
+[windows] Đã đồng bộ: assets/yomihub_i18n/my.json
+[android] Đã đồng bộ: assets/yomihub_i18n/nb.json
+[windows] Đã đồng bộ: assets/yomihub_i18n/nb.json
+[android] Đã đồng bộ: assets/yomihub_i18n/ne.json
+[windows] Đã đồng bộ: assets/yomihub_i18n/ne.json
+[android] Đã đồng bộ: assets/yomihub_i18n/nl.json
+[windows] Đã đồng bộ: assets/yomihub_i18n/nl.json
+[android] Đã đồng bộ: assets/yomihub_i18n/or.json
+[windows] Đã đồng bộ: assets/yomihub_i18n/or.json
+[android] Đã đồng bộ: assets/yomihub_i18n/pa.json
+[windows] Đã đồng bộ: assets/yomihub_i18n/pa.json
+[android] Đã đồng bộ: assets/yomihub_i18n/pl.json
+[windows] Đã đồng bộ: assets/yomihub_i18n/pl.json
+[android] Đã đồng bộ: assets/yomihub_i18n/pt.json
+[windows] Đã đồng bộ: assets/yomihub_i18n/pt.json
+[android] Đã đồng bộ: assets/yomihub_i18n/pt_BR.json
+[windows] Đã đồng bộ: assets/yomihub_i18n/pt_BR.json
+[android] Đã đồng bộ: assets/yomihub_i18n/ro.json
+[windows] Đã đồng bộ: assets/yomihub_i18n/ro.json
+[android] Đã đồng bộ: assets/yomihub_i18n/ru.json
+[windows] Đã đồng bộ: assets/yomihub_i18n/ru.json
+[android] Đã đồng bộ: assets/yomihub_i18n/si.json
+[windows] Đã đồng bộ: assets/yomihub_i18n/si.json
+[android] Đã đồng bộ: assets/yomihub_i18n/sk.json
+[windows] Đã đồng bộ: assets/yomihub_i18n/sk.json
+[android] Đã đồng bộ: assets/yomihub_i18n/sl.json
+[windows] Đã đồng bộ: assets/yomihub_i18n/sl.json
+[android] Đã đồng bộ: assets/yomihub_i18n/sq.json
+[windows] Đã đồng bộ: assets/yomihub_i18n/sq.json
+[android] Đã đồng bộ: assets/yomihub_i18n/sr.json
+[windows] Đã đồng bộ: assets/yomihub_i18n/sr.json
+[android] Đã đồng bộ: assets/yomihub_i18n/sv.json
+[windows] Đã đồng bộ: assets/yomihub_i18n/sv.json
+[android] Đã đồng bộ: assets/yomihub_i18n/ta.json
+[windows] Đã đồng bộ: assets/yomihub_i18n/ta.json
+[android] Đã đồng bộ: assets/yomihub_i18n/te.json
+[windows] Đã đồng bộ: assets/yomihub_i18n/te.json
+[android] Đã đồng bộ: assets/yomihub_i18n/th.json
+[windows] Đã đồng bộ: assets/yomihub_i18n/th.json
+[android] Đã đồng bộ: assets/yomihub_i18n/tr.json
+[windows] Đã đồng bộ: assets/yomihub_i18n/tr.json
+[android] Đã đồng bộ: assets/yomihub_i18n/uk.json
+[windows] Đã đồng bộ: assets/yomihub_i18n/uk.json
+[android] Đã đồng bộ: assets/yomihub_i18n/ur.json
+[windows] Đã đồng bộ: assets/yomihub_i18n/ur.json
+[android] Đã đồng bộ: assets/yomihub_i18n/uz.json
+[windows] Đã đồng bộ: assets/yomihub_i18n/uz.json
+[android] Đã đồng bộ: assets/yomihub_i18n/zh.json
+[windows] Đã đồng bộ: assets/yomihub_i18n/zh.json
+[android] Đã đồng bộ: assets/yomihub_i18n/zh_Hant.json
+[windows] Đã đồng bộ: assets/yomihub_i18n/zh_Hant.json
+[android] Đã đồng bộ: lib/modules/anime/anime_player_view.dart
+[windows] Đã đồng bộ: lib/modules/anime/anime_player_view.dart
+[android] Đã đồng bộ: lib/modules/browse/browse_screen.dart
+[windows] Đã đồng bộ: lib/modules/browse/browse_screen.dart
+[android] Đã đồng bộ: lib/modules/browse/global_search/global_search_screen.dart
+[windows] Đã đồng bộ: lib/modules/browse/global_search/global_search_screen.dart
+[android] Đã đồng bộ: lib/modules/more/data_and_storage/providers/backup_format.dart
+[windows] Đã đồng bộ: lib/modules/more/data_and_storage/providers/backup_format.dart
+[android] Đã đồng bộ: lib/modules/widgets/custom_extended_image_provider.dart
+[windows] Đã đồng bộ: lib/modules/widgets/custom_extended_image_provider.dart
+[android] Đã đồng bộ: lib/services/fetch_item_sources.dart
+[windows] Đã đồng bộ: lib/services/fetch_item_sources.dart
+[android] Đã đồng bộ: lib/services/isolate_service.dart
+[windows] Đã đồng bộ: lib/services/isolate_service.dart
+[android] Đã đồng bộ: lib/utils/image_load_timeout.dart
+[windows] Đã đồng bộ: lib/utils/image_load_timeout.dart
+[android] Đã đồng bộ: lib/yomihub/extensions/builtin_extensions.dart
+[windows] Đã đồng bộ: lib/yomihub/extensions/builtin_extensions.dart
+[android] Đã đồng bộ: lib/yomihub/extensions/repo_log_format.dart
+[windows] Đã đồng bộ: lib/yomihub/extensions/repo_log_format.dart
+[android] Đã đồng bộ: lib/yomihub/library/local_image_uri.dart
+[windows] Đã đồng bộ: lib/yomihub/library/local_image_uri.dart
+[android] Đã đồng bộ: lib/yomihub/mes/yomi_mes.dart
+[windows] Đã đồng bộ: lib/yomihub/mes/yomi_mes.dart
+[android] Đã đồng bộ: lib/yomihub/win/win_diag_screen.dart
+[windows] Đã đồng bộ: lib/yomihub/win/win_diag_screen.dart
+[android] Đã đồng bộ: pubspec.yaml
+[windows] Đã đồng bộ: pubspec.yaml
+[android] Đã đồng bộ: test/yh_053_test.dart
+[windows] Đã đồng bộ: test/yh_053_test.dart
+[android] Đã đồng bộ: test/yh_065_log_fixes_test.dart
+[windows] Đã đồng bộ: test/yh_065_log_fixes_test.dart
+[android] Đã đồng bộ: test/yh_066_win_mes_test.dart
+[windows] Đã đồng bộ: test/yh_066_win_mes_test.dart
+[android] Đã đồng bộ: test/yh_067_global_search_test.dart
+[windows] Đã đồng bộ: test/yh_067_global_search_test.dart
+[android] Đã đồng bộ: test/yh_067_image_breaker_test.dart
+[windows] Đã đồng bộ: test/yh_067_image_breaker_test.dart
+[android] Đã đồng bộ: test/yh_067_issue2_test.dart
+[windows] Đã đồng bộ: test/yh_067_issue2_test.dart
+[android] Đã đồng bộ: test/yh_067_local_image_test.dart
+[windows] Đã đồng bộ: test/yh_067_local_image_test.dart
+[android] Đã đồng bộ: test/yh_067_repo_rename_test.dart
+[windows] Đã đồng bộ: test/yh_067_repo_rename_test.dart
+=== Hoàn tất đồng bộ YomiHub 0.6.7 ===
+Tổng số lượt copy: 178
+Manifest SHA256 đã lưu tại: D:\A.I Project\A.I Project - YomiHub Project\YomiHub-Project\audit\audit-0.6.7\release\overlay_manifest_067.txt
+26/11 22:32:55 <-- buoc sync exit=0 (0 phut)
+26/11 22:32:55 --> buoc test
+PS>TerminatingError(): "Build number pubspec là '61', kỳ vọng '59' (sync_067.ps1 chưa chạy?)"
+>> TerminatingError(): "Build number pubspec là '61', kỳ vọng '59' (sync_067.ps1 chưa chạy?)"
+26/11 22:32:55 NGOAI LE buoc test: Build number pubspec là '61', kỳ vọng '59' (sync_067.ps1 chưa chạy?)
+26/11 22:32:55 <-- buoc test exit=99 (0 phut)
+26/11 22:32:55 DUNG vi buoc test loi
+### EXIT 99
+PS>$global:?
+True
+**********************
+Windows PowerShell transcript end
+End time: 20261126223255
+**********************
+**********************
+Windows PowerShell transcript start
+Start time: 20261126223444
+Username: KIRITOKMN_LAP\nguye
+RunAs User: KIRITOKMN_LAP\nguye
+Configuration Name: 
+Machine: KIRITOKMN_LAP (Microsoft Windows NT 10.0.26300.0)
+Host Application: C:\Windows\System32\WindowsPowerShell\v1.0\powershell.exe -NoProfile -ExecutionPolicy Bypass -Command & 'D:\A.I Project\A.I Project - YomiHub Project\YomiHub-Project\jobs\pending_fast\x067_build_main2.ps1' *> 'D:\A.I Project\A.I Project - YomiHub Project\YomiHub-Project\jobs\done\x067_build_main2.log'
+Process ID: 24496
+PSVersion: 5.1.26100.10068
+PSEdition: Desktop
+PSCompatibleVersions: 1.0, 2.0, 3.0, 4.0, 5.0, 5.1.26100.10068
+BuildVersion: 10.0.26100.10068
+CLRVersion: 4.0.30319.42000
+WSManStackVersion: 3.0
+PSRemotingProtocolVersion: 2.3
+SerializationVersion: 1.1.0.1
+**********************
+26/11 22:34:44 Loc buoc theo RunSteps: test, apk, tv, wintest, win, pack, a6build, a6copy, verify
+26/11 22:34:44 === BAT DAU dung bo goi chinh 0.6.7 ===
+26/11 22:34:44 --> buoc test
+[22:34:45] === BẮT ĐẦU QUY TRÌNH BUILD YOMIHUB 0.6.7 (step=test, ver=0.6.7, build=61) ===
+[22:34:45] Đã giữ BUILD_LOCK
+[22:34:45] > flutter.bat pub get --offline
+[22:35:22] > flutter.bat gen-l10n
+[22:35:33] > dart.bat analyze --no-fatal-warnings lib/modules/widgets/custom_extended_image_provider.dart lib/yomihub/extensions/url_override.dart lib/utils/log/logger.dart lib/utils/image_load_timeout.dart lib/yomihub/library/local_image_uri.dart lib/yomihub/extensions/builtin_extensions.dart lib/modules/browse/global_search/global_search_screen.dart
+[22:37:21] Chạy bộ kiểm thử tự động toàn diện...
+[22:37:22] > flutter.bat test --no-pub
+[22:42:30] === QUY TRÌNH BUILD YOMIHUB 0.6.7 (ANDROID) HOÀN TẤT THÀNH CÔNG (step=test) ===
+[22:42:30] Đã trả BUILD_LOCK
+26/11 22:42:30 <-- buoc test exit=0 (8 phut)
+26/11 22:42:30 --> buoc apk
+[22:42:31] === BẮT ĐẦU QUY TRÌNH BUILD YOMIHUB 0.6.7 (step=apk, ver=0.6.7, build=61) ===
+[22:42:31] Đã giữ BUILD_LOCK
+[22:42:31] app_name = YomiHub
+[22:42:31] > flutter.bat build apk --no-pub --release --split-per-abi --target-platform android-arm,android-arm64,android-x64 --build-name 0.6.7 --build-number 61 --split-debug-info D:\yh\symbols_067 --dart-define=YH_DROPBOX_APP_KEY=[DA-AN]--dart-define=YH_GOOGLE_TV_CLIENT_ID=[DA-AN-CLIENT-ID] --dart-define=YH_GOOGLE_TV_CLIENT_SECRET=[DA-AN-CLIENT-SECRET] --dart-define=YH_GOOGLE_DESKTOP_CLIENT_ID=[DA-AN-CLIENT-ID] --dart-define=YH_GOOGLE_DESKTOP_CLIENT_SECRET=[DA-AN-CLIENT-SECRET]
+**********************
+Windows PowerShell transcript start
+Start time: 20261126233944
+Username: KIRITOKMN_LAP\nguye
+RunAs User: KIRITOKMN_LAP\nguye
+Configuration Name: 
+Machine: KIRITOKMN_LAP (Microsoft Windows NT 10.0.26300.0)
+Host Application: C:\Windows\System32\WindowsPowerShell\v1.0\powershell.exe -NoProfile -ExecutionPolicy Bypass -Command & 'D:\A.I Project\A.I Project - YomiHub Project\YomiHub-Project\jobs\pending\x067_build_main3.ps1' *> 'D:\A.I Project\A.I Project - YomiHub Project\YomiHub-Project\jobs\done\x067_build_main3.log'
+Process ID: 4700
+PSVersion: 5.1.26100.10068
+PSEdition: Desktop
+PSCompatibleVersions: 1.0, 2.0, 3.0, 4.0, 5.0, 5.1.26100.10068
+BuildVersion: 10.0.26100.10068
+CLRVersion: 4.0.30319.42000
+WSManStackVersion: 3.0
+PSRemotingProtocolVersion: 2.3
+SerializationVersion: 1.1.0.1
+**********************
+26/11 23:39:44 === BAT DAU dung bo goi chinh 0.6.7 ===
+26/11 23:39:45 --> buoc sync
+Đã tạo lại D:\A.I Project\A.I Project - YomiHub Project\YomiHub-Project\audit\audit-0.6.7\release\changed_files_067.txt (90 tệp)
+=== Bắt đầu đồng bộ YomiHub 0.6.7 ===
+Lượt chạy: 20261126_234011
+Tổng số tệp overlay cần đồng bộ: 90
+[android] Đã đồng bộ: android/app/src/main/kotlin/com/kodjodevf/mangayomi/YomiTools.kt
+[windows] Đã đồng bộ: android/app/src/main/kotlin/com/kodjodevf/mangayomi/YomiTools.kt
+[android] Đã đồng bộ: assets/yomihub_i18n/am.json
+[windows] Đã đồng bộ: assets/yomihub_i18n/am.json
+[android] Đã đồng bộ: assets/yomihub_i18n/ar.json
+[windows] Đã đồng bộ: assets/yomihub_i18n/ar.json
+[android] Đã đồng bộ: assets/yomihub_i18n/as.json
+[windows] Đã đồng bộ: assets/yomihub_i18n/as.json
+[android] Đã đồng bộ: assets/yomihub_i18n/be.json
+[windows] Đã đồng bộ: assets/yomihub_i18n/be.json
+[android] Đã đồng bộ: assets/yomihub_i18n/bg.json
+[windows] Đã đồng bộ: assets/yomihub_i18n/bg.json
+[android] Đã đồng bộ: assets/yomihub_i18n/bn.json
+[windows] Đã đồng bộ: assets/yomihub_i18n/bn.json
+[android] Đã đồng bộ: assets/yomihub_i18n/ca.json
+[windows] Đã đồng bộ: assets/yomihub_i18n/ca.json
+[android] Đã đồng bộ: assets/yomihub_i18n/cs.json
+[windows] Đã đồng bộ: assets/yomihub_i18n/cs.json
+[android] Đã đồng bộ: assets/yomihub_i18n/da.json
+[windows] Đã đồng bộ: assets/yomihub_i18n/da.json
+[android] Đã đồng bộ: assets/yomihub_i18n/de.json
+[windows] Đã đồng bộ: assets/yomihub_i18n/de.json
+[android] Đã đồng bộ: assets/yomihub_i18n/el.json
+[windows] Đã đồng bộ: assets/yomihub_i18n/el.json
+[android] Đã đồng bộ: assets/yomihub_i18n/en.json
+[windows] Đã đồng bộ: assets/yomihub_i18n/en.json
+[android] Đã đồng bộ: assets/yomihub_i18n/es.json
+[windows] Đã đồng bộ: assets/yomihub_i18n/es.json
+[android] Đã đồng bộ: assets/yomihub_i18n/es_419.json
+[windows] Đã đồng bộ: assets/yomihub_i18n/es_419.json
+[android] Đã đồng bộ: assets/yomihub_i18n/et.json
+[windows] Đã đồng bộ: assets/yomihub_i18n/et.json
+[android] Đã đồng bộ: assets/yomihub_i18n/eu.json
+[windows] Đã đồng bộ: assets/yomihub_i18n/eu.json
+[android] Đã đồng bộ: assets/yomihub_i18n/fa.json
+[windows] Đã đồng bộ: assets/yomihub_i18n/fa.json
+[android] Đã đồng bộ: assets/yomihub_i18n/fi.json
+[windows] Đã đồng bộ: assets/yomihub_i18n/fi.json
+[android] Đã đồng bộ: assets/yomihub_i18n/fil.json
+[windows] Đã đồng bộ: assets/yomihub_i18n/fil.json
+[android] Đã đồng bộ: assets/yomihub_i18n/fr.json
+[windows] Đã đồng bộ: assets/yomihub_i18n/fr.json
+[android] Đã đồng bộ: assets/yomihub_i18n/gl.json
+[windows] Đã đồng bộ: assets/yomihub_i18n/gl.json
+[android] Đã đồng bộ: assets/yomihub_i18n/gu.json
+[windows] Đã đồng bộ: assets/yomihub_i18n/gu.json
+[android] Đã đồng bộ: assets/yomihub_i18n/he.json
+[windows] Đã đồng bộ: assets/yomihub_i18n/he.json
+[android] Đã đồng bộ: assets/yomihub_i18n/hi.json
+[windows] Đã đồng bộ: assets/yomihub_i18n/hi.json
+[android] Đã đồng bộ: assets/yomihub_i18n/hr.json
+[windows] Đã đồng bộ: assets/yomihub_i18n/hr.json
+[android] Đã đồng bộ: assets/yomihub_i18n/hu.json
+[windows] Đã đồng bộ: assets/yomihub_i18n/hu.json
+[android] Đã đồng bộ: assets/yomihub_i18n/id.json
+[windows] Đã đồng bộ: assets/yomihub_i18n/id.json
+[android] Đã đồng bộ: assets/yomihub_i18n/it.json
+[windows] Đã đồng bộ: assets/yomihub_i18n/it.json
+[android] Đã đồng bộ: assets/yomihub_i18n/ja.json
+[windows] Đã đồng bộ: assets/yomihub_i18n/ja.json
+[android] Đã đồng bộ: assets/yomihub_i18n/ka.json
+[windows] Đã đồng bộ: assets/yomihub_i18n/ka.json
+[android] Đã đồng bộ: assets/yomihub_i18n/kk.json
+[windows] Đã đồng bộ: assets/yomihub_i18n/kk.json
+[android] Đã đồng bộ: assets/yomihub_i18n/km.json
+[windows] Đã đồng bộ: assets/yomihub_i18n/km.json
+[android] Đã đồng bộ: assets/yomihub_i18n/kn.json
+[windows] Đã đồng bộ: assets/yomihub_i18n/kn.json
+[android] Đã đồng bộ: assets/yomihub_i18n/ko.json
+[windows] Đã đồng bộ: assets/yomihub_i18n/ko.json
+[android] Đã đồng bộ: assets/yomihub_i18n/lo.json
+[windows] Đã đồng bộ: assets/yomihub_i18n/lo.json
+[android] Đã đồng bộ: assets/yomihub_i18n/lt.json
+[windows] Đã đồng bộ: assets/yomihub_i18n/lt.json
+[android] Đã đồng bộ: assets/yomihub_i18n/lv.json
+[windows] Đã đồng bộ: assets/yomihub_i18n/lv.json
+[android] Đã đồng bộ: assets/yomihub_i18n/ml.json
+[windows] Đã đồng bộ: assets/yomihub_i18n/ml.json
+[android] Đã đồng bộ: assets/yomihub_i18n/mr.json
+[windows] Đã đồng bộ: assets/yomihub_i18n/mr.json
+[android] Đã đồng bộ: assets/yomihub_i18n/ms.json
+[windows] Đã đồng bộ: assets/yomihub_i18n/ms.json
+[android] Đã đồng bộ: assets/yomihub_i18n/my.json
+[windows] Đã đồng bộ: assets/yomihub_i18n/my.json
+[android] Đã đồng bộ: assets/yomihub_i18n/nb.json
+[windows] Đã đồng bộ: assets/yomihub_i18n/nb.json
+[android] Đã đồng bộ: assets/yomihub_i18n/ne.json
+[windows] Đã đồng bộ: assets/yomihub_i18n/ne.json
+[android] Đã đồng bộ: assets/yomihub_i18n/nl.json
+[windows] Đã đồng bộ: assets/yomihub_i18n/nl.json
+[android] Đã đồng bộ: assets/yomihub_i18n/or.json
+[windows] Đã đồng bộ: assets/yomihub_i18n/or.json
+[android] Đã đồng bộ: assets/yomihub_i18n/pa.json
+[windows] Đã đồng bộ: assets/yomihub_i18n/pa.json
+[android] Đã đồng bộ: assets/yomihub_i18n/pl.json
+[windows] Đã đồng bộ: assets/yomihub_i18n/pl.json
+[android] Đã đồng bộ: assets/yomihub_i18n/pt.json
+[windows] Đã đồng bộ: assets/yomihub_i18n/pt.json
+[android] Đã đồng bộ: assets/yomihub_i18n/pt_BR.json
+[windows] Đã đồng bộ: assets/yomihub_i18n/pt_BR.json
+[android] Đã đồng bộ: assets/yomihub_i18n/ro.json
+[windows] Đã đồng bộ: assets/yomihub_i18n/ro.json
+[android] Đã đồng bộ: assets/yomihub_i18n/ru.json
+[windows] Đã đồng bộ: assets/yomihub_i18n/ru.json
+[android] Đã đồng bộ: assets/yomihub_i18n/si.json
+[windows] Đã đồng bộ: assets/yomihub_i18n/si.json
+[android] Đã đồng bộ: assets/yomihub_i18n/sk.json
+[windows] Đã đồng bộ: assets/yomihub_i18n/sk.json
+[android] Đã đồng bộ: assets/yomihub_i18n/sl.json
+[windows] Đã đồng bộ: assets/yomihub_i18n/sl.json
+[android] Đã đồng bộ: assets/yomihub_i18n/sq.json
+[windows] Đã đồng bộ: assets/yomihub_i18n/sq.json
+[android] Đã đồng bộ: assets/yomihub_i18n/sr.json
+[windows] Đã đồng bộ: assets/yomihub_i18n/sr.json
+[android] Đã đồng bộ: assets/yomihub_i18n/sv.json
+[windows] Đã đồng bộ: assets/yomihub_i18n/sv.json
+[android] Đã đồng bộ: assets/yomihub_i18n/ta.json
+[windows] Đã đồng bộ: assets/yomihub_i18n/ta.json
+[android] Đã đồng bộ: assets/yomihub_i18n/te.json
+[windows] Đã đồng bộ: assets/yomihub_i18n/te.json
+[android] Đã đồng bộ: assets/yomihub_i18n/th.json
+[windows] Đã đồng bộ: assets/yomihub_i18n/th.json
+[android] Đã đồng bộ: assets/yomihub_i18n/tr.json
+[windows] Đã đồng bộ: assets/yomihub_i18n/tr.json
+[android] Đã đồng bộ: assets/yomihub_i18n/uk.json
+[windows] Đã đồng bộ: assets/yomihub_i18n/uk.json
+[android] Đã đồng bộ: assets/yomihub_i18n/ur.json
+[windows] Đã đồng bộ: assets/yomihub_i18n/ur.json
+[android] Đã đồng bộ: assets/yomihub_i18n/uz.json
+[windows] Đã đồng bộ: assets/yomihub_i18n/uz.json
+[android] Đã đồng bộ: assets/yomihub_i18n/zh.json
+[windows] Đã đồng bộ: assets/yomihub_i18n/zh.json
+[android] Đã đồng bộ: assets/yomihub_i18n/zh_Hant.json
+[windows] Đã đồng bộ: assets/yomihub_i18n/zh_Hant.json
+[android] Đã đồng bộ: lib/modules/anime/anime_player_view.dart
+[windows] Đã đồng bộ: lib/modules/anime/anime_player_view.dart
+[android] Đã đồng bộ: lib/modules/anime/utils/mpv_track_snapshot.dart
+[windows] Đã đồng bộ: lib/modules/anime/utils/mpv_track_snapshot.dart
+[android] Đã đồng bộ: lib/modules/browse/browse_screen.dart
+[windows] Đã đồng bộ: lib/modules/browse/browse_screen.dart
+[android] Đã đồng bộ: lib/modules/browse/global_search/global_search_screen.dart
+[windows] Đã đồng bộ: lib/modules/browse/global_search/global_search_screen.dart
+[android] Đã đồng bộ: lib/modules/more/data_and_storage/providers/backup_format.dart
+[windows] Đã đồng bộ: lib/modules/more/data_and_storage/providers/backup_format.dart
+[android] Đã đồng bộ: lib/modules/widgets/custom_extended_image_provider.dart
+[windows] Đã đồng bộ: lib/modules/widgets/custom_extended_image_provider.dart
+[android] Đã đồng bộ: lib/services/fetch_item_sources.dart
+[windows] Đã đồng bộ: lib/services/fetch_item_sources.dart
+[android] Đã đồng bộ: lib/services/isolate_service.dart
+[windows] Đã đồng bộ: lib/services/isolate_service.dart
+[android] Đã đồng bộ: lib/utils/image_load_timeout.dart
+[windows] Đã đồng bộ: lib/utils/image_load_timeout.dart
+[android] Đã đồng bộ: lib/yomihub/extensions/builtin_extensions.dart
+[windows] Đã đồng bộ: lib/yomihub/extensions/builtin_extensions.dart
+[android] Đã đồng bộ: lib/yomihub/extensions/repo_log_format.dart
+[windows] Đã đồng bộ: lib/yomihub/extensions/repo_log_format.dart
+[android] Đã đồng bộ: lib/yomihub/library/local_image_uri.dart
+[windows] Đã đồng bộ: lib/yomihub/library/local_image_uri.dart
+[android] Đã đồng bộ: lib/yomihub/mes/yomi_mes.dart
+[windows] Đã đồng bộ: lib/yomihub/mes/yomi_mes.dart
+[android] Đã đồng bộ: lib/yomihub/win/win_diag_screen.dart
+[windows] Đã đồng bộ: lib/yomihub/win/win_diag_screen.dart
+[android] Đã đồng bộ: pubspec.yaml
+[windows] Đã đồng bộ: pubspec.yaml
+[android] Đã đồng bộ: test/yh_053_test.dart
+[windows] Đã đồng bộ: test/yh_053_test.dart
+[android] Đã đồng bộ: test/yh_065_log_fixes_test.dart
+[windows] Đã đồng bộ: test/yh_065_log_fixes_test.dart
+[android] Đã đồng bộ: test/yh_066_win_mes_test.dart
+[windows] Đã đồng bộ: test/yh_066_win_mes_test.dart
+[android] Đã đồng bộ: test/yh_067_global_search_test.dart
+[windows] Đã đồng bộ: test/yh_067_global_search_test.dart
+[android] Đã đồng bộ: test/yh_067_image_breaker_test.dart
+[windows] Đã đồng bộ: test/yh_067_image_breaker_test.dart
+[android] Đã đồng bộ: test/yh_067_issue2_test.dart
+[windows] Đã đồng bộ: test/yh_067_issue2_test.dart
+[android] Đã đồng bộ: test/yh_067_local_image_test.dart
+[windows] Đã đồng bộ: test/yh_067_local_image_test.dart
+[android] Đã đồng bộ: test/yh_067_repo_rename_test.dart
+[windows] Đã đồng bộ: test/yh_067_repo_rename_test.dart
+=== Hoàn tất đồng bộ YomiHub 0.6.7 ===
+Tổng số lượt copy: 180
+Manifest SHA256 đã lưu tại: D:\A.I Project\A.I Project - YomiHub Project\YomiHub-Project\audit\audit-0.6.7\release\overlay_manifest_067.txt
+26/11 23:40:46 <-- buoc sync exit=0 (1 phut)
+26/11 23:40:46 --> buoc test
+[23:40:48] === BẮT ĐẦU QUY TRÌNH BUILD YOMIHUB 0.6.7 (step=test, ver=0.6.7, build=61) ===
+[23:40:49] Đã giữ BUILD_LOCK
+[23:40:49] > flutter.bat pub get --offline
+[23:42:52] > flutter.bat gen-l10n
+[23:43:04] > dart.bat analyze --no-fatal-warnings lib/modules/widgets/custom_extended_image_provider.dart lib/yomihub/extensions/url_override.dart lib/utils/log/logger.dart lib/utils/image_load_timeout.dart lib/yomihub/library/local_image_uri.dart lib/yomihub/extensions/builtin_extensions.dart lib/modules/browse/global_search/global_search_screen.dart
+[23:48:39] Chạy bộ kiểm thử tự động toàn diện...
+[23:48:40] > flutter.bat test --no-pub
+PS>TerminatingError(): "flutter.bat thất bại (exit 1) - xem chi tiết tại logs\b067_test.txt"
+[23:54:00] LỖI NGHIÊM TRỌNG: flutter.bat thất bại (exit 1) - xem chi tiết tại logs\b067_test.txt
+[23:54:00] Đã trả BUILD_LOCK
+26/11 23:54:00 <-- buoc test exit=1 (13 phut)
+26/11 23:54:00 DUNG vi buoc test loi
+**********************
+Windows PowerShell transcript end
+End time: 20261126235400
+**********************
+**********************
+Windows PowerShell transcript start
+Start time: 20261127000636
+Username: KIRITOKMN_LAP\nguye
+RunAs User: KIRITOKMN_LAP\nguye
+Configuration Name: 
+Machine: KIRITOKMN_LAP (Microsoft Windows NT 10.0.26300.0)
+Host Application: C:\Windows\System32\WindowsPowerShell\v1.0\powershell.exe -NoProfile -ExecutionPolicy Bypass -Command & 'D:\A.I Project\A.I Project - YomiHub Project\YomiHub-Project\jobs\pending\x067_build_main4.ps1' *> 'D:\A.I Project\A.I Project - YomiHub Project\YomiHub-Project\jobs\done\x067_build_main4.log'
+Process ID: 48004
+PSVersion: 5.1.26100.10068
+PSEdition: Desktop
+PSCompatibleVersions: 1.0, 2.0, 3.0, 4.0, 5.0, 5.1.26100.10068
+BuildVersion: 10.0.26100.10068
+CLRVersion: 4.0.30319.42000
+WSManStackVersion: 3.0
+PSRemotingProtocolVersion: 2.3
+SerializationVersion: 1.1.0.1
+**********************
+27/11 00:06:36 === BAT DAU dung bo goi chinh 0.6.7 ===
+27/11 00:06:36 --> buoc sync
+Đã tạo lại D:\A.I Project\A.I Project - YomiHub Project\YomiHub-Project\audit\audit-0.6.7\release\changed_files_067.txt (91 tệp)
+=== Bắt đầu đồng bộ YomiHub 0.6.7 ===
+Lượt chạy: 20261127_000645
+Tổng số tệp overlay cần đồng bộ: 91
+[android] Đã đồng bộ: android/app/src/main/kotlin/com/kodjodevf/mangayomi/YomiTools.kt
+[windows] Đã đồng bộ: android/app/src/main/kotlin/com/kodjodevf/mangayomi/YomiTools.kt
+[android] Đã đồng bộ: assets/yomihub_i18n/am.json
+[windows] Đã đồng bộ: assets/yomihub_i18n/am.json
+[android] Đã đồng bộ: assets/yomihub_i18n/ar.json
+[windows] Đã đồng bộ: assets/yomihub_i18n/ar.json
+[android] Đã đồng bộ: assets/yomihub_i18n/as.json
+[windows] Đã đồng bộ: assets/yomihub_i18n/as.json
+[android] Đã đồng bộ: assets/yomihub_i18n/be.json
+[windows] Đã đồng bộ: assets/yomihub_i18n/be.json
+[android] Đã đồng bộ: assets/yomihub_i18n/bg.json
+[windows] Đã đồng bộ: assets/yomihub_i18n/bg.json
+[android] Đã đồng bộ: assets/yomihub_i18n/bn.json
+[windows] Đã đồng bộ: assets/yomihub_i18n/bn.json
+[android] Đã đồng bộ: assets/yomihub_i18n/ca.json
+[windows] Đã đồng bộ: assets/yomihub_i18n/ca.json
+[android] Đã đồng bộ: assets/yomihub_i18n/cs.json
+[windows] Đã đồng bộ: assets/yomihub_i18n/cs.json
+[android] Đã đồng bộ: assets/yomihub_i18n/da.json
+[windows] Đã đồng bộ: assets/yomihub_i18n/da.json
+[android] Đã đồng bộ: assets/yomihub_i18n/de.json
+[windows] Đã đồng bộ: assets/yomihub_i18n/de.json
+[android] Đã đồng bộ: assets/yomihub_i18n/el.json
+[windows] Đã đồng bộ: assets/yomihub_i18n/el.json
+[android] Đã đồng bộ: assets/yomihub_i18n/en.json
+[windows] Đã đồng bộ: assets/yomihub_i18n/en.json
+[android] Đã đồng bộ: assets/yomihub_i18n/es.json
+[windows] Đã đồng bộ: assets/yomihub_i18n/es.json
+[android] Đã đồng bộ: assets/yomihub_i18n/es_419.json
+[windows] Đã đồng bộ: assets/yomihub_i18n/es_419.json
+[android] Đã đồng bộ: assets/yomihub_i18n/et.json
+[windows] Đã đồng bộ: assets/yomihub_i18n/et.json
+[android] Đã đồng bộ: assets/yomihub_i18n/eu.json
+[windows] Đã đồng bộ: assets/yomihub_i18n/eu.json
+[android] Đã đồng bộ: assets/yomihub_i18n/fa.json
+[windows] Đã đồng bộ: assets/yomihub_i18n/fa.json
+[android] Đã đồng bộ: assets/yomihub_i18n/fi.json
+[windows] Đã đồng bộ: assets/yomihub_i18n/fi.json
+[android] Đã đồng bộ: assets/yomihub_i18n/fil.json
+[windows] Đã đồng bộ: assets/yomihub_i18n/fil.json
+[android] Đã đồng bộ: assets/yomihub_i18n/fr.json
+[windows] Đã đồng bộ: assets/yomihub_i18n/fr.json
+[android] Đã đồng bộ: assets/yomihub_i18n/gl.json
+[windows] Đã đồng bộ: assets/yomihub_i18n/gl.json
+[android] Đã đồng bộ: assets/yomihub_i18n/gu.json
+[windows] Đã đồng bộ: assets/yomihub_i18n/gu.json
+[android] Đã đồng bộ: assets/yomihub_i18n/he.json
+[windows] Đã đồng bộ: assets/yomihub_i18n/he.json
+[android] Đã đồng bộ: assets/yomihub_i18n/hi.json
+[windows] Đã đồng bộ: assets/yomihub_i18n/hi.json
+[android] Đã đồng bộ: assets/yomihub_i18n/hr.json
+[windows] Đã đồng bộ: assets/yomihub_i18n/hr.json
+[android] Đã đồng bộ: assets/yomihub_i18n/hu.json
+[windows] Đã đồng bộ: assets/yomihub_i18n/hu.json
+[android] Đã đồng bộ: assets/yomihub_i18n/id.json
+[windows] Đã đồng bộ: assets/yomihub_i18n/id.json
+[android] Đã đồng bộ: assets/yomihub_i18n/it.json
+[windows] Đã đồng bộ: assets/yomihub_i18n/it.json
+[android] Đã đồng bộ: assets/yomihub_i18n/ja.json
+[windows] Đã đồng bộ: assets/yomihub_i18n/ja.json
+[android] Đã đồng bộ: assets/yomihub_i18n/ka.json
+[windows] Đã đồng bộ: assets/yomihub_i18n/ka.json
+[android] Đã đồng bộ: assets/yomihub_i18n/kk.json
+[windows] Đã đồng bộ: assets/yomihub_i18n/kk.json
+[android] Đã đồng bộ: assets/yomihub_i18n/km.json
+[windows] Đã đồng bộ: assets/yomihub_i18n/km.json
+[android] Đã đồng bộ: assets/yomihub_i18n/kn.json
+[windows] Đã đồng bộ: assets/yomihub_i18n/kn.json
+[android] Đã đồng bộ: assets/yomihub_i18n/ko.json
+[windows] Đã đồng bộ: assets/yomihub_i18n/ko.json
+[android] Đã đồng bộ: assets/yomihub_i18n/lo.json
+[windows] Đã đồng bộ: assets/yomihub_i18n/lo.json
+[android] Đã đồng bộ: assets/yomihub_i18n/lt.json
+[windows] Đã đồng bộ: assets/yomihub_i18n/lt.json
+[android] Đã đồng bộ: assets/yomihub_i18n/lv.json
+[windows] Đã đồng bộ: assets/yomihub_i18n/lv.json
+[android] Đã đồng bộ: assets/yomihub_i18n/ml.json
+[windows] Đã đồng bộ: assets/yomihub_i18n/ml.json
+[android] Đã đồng bộ: assets/yomihub_i18n/mr.json
+[windows] Đã đồng bộ: assets/yomihub_i18n/mr.json
+[android] Đã đồng bộ: assets/yomihub_i18n/ms.json
+[windows] Đã đồng bộ: assets/yomihub_i18n/ms.json
+[android] Đã đồng bộ: assets/yomihub_i18n/my.json
+[windows] Đã đồng bộ: assets/yomihub_i18n/my.json
+[android] Đã đồng bộ: assets/yomihub_i18n/nb.json
+[windows] Đã đồng bộ: assets/yomihub_i18n/nb.json
+[android] Đã đồng bộ: assets/yomihub_i18n/ne.json
+[windows] Đã đồng bộ: assets/yomihub_i18n/ne.json
+[android] Đã đồng bộ: assets/yomihub_i18n/nl.json
+[windows] Đã đồng bộ: assets/yomihub_i18n/nl.json
+[android] Đã đồng bộ: assets/yomihub_i18n/or.json
+[windows] Đã đồng bộ: assets/yomihub_i18n/or.json
+[android] Đã đồng bộ: assets/yomihub_i18n/pa.json
+[windows] Đã đồng bộ: assets/yomihub_i18n/pa.json
+[android] Đã đồng bộ: assets/yomihub_i18n/pl.json
+[windows] Đã đồng bộ: assets/yomihub_i18n/pl.json
+[android] Đã đồng bộ: assets/yomihub_i18n/pt.json
+[windows] Đã đồng bộ: assets/yomihub_i18n/pt.json
+[android] Đã đồng bộ: assets/yomihub_i18n/pt_BR.json
+[windows] Đã đồng bộ: assets/yomihub_i18n/pt_BR.json
+[android] Đã đồng bộ: assets/yomihub_i18n/ro.json
+[windows] Đã đồng bộ: assets/yomihub_i18n/ro.json
+[android] Đã đồng bộ: assets/yomihub_i18n/ru.json
+[windows] Đã đồng bộ: assets/yomihub_i18n/ru.json
+[android] Đã đồng bộ: assets/yomihub_i18n/si.json
+[windows] Đã đồng bộ: assets/yomihub_i18n/si.json
+[android] Đã đồng bộ: assets/yomihub_i18n/sk.json
+[windows] Đã đồng bộ: assets/yomihub_i18n/sk.json
+[android] Đã đồng bộ: assets/yomihub_i18n/sl.json
+[windows] Đã đồng bộ: assets/yomihub_i18n/sl.json
+[android] Đã đồng bộ: assets/yomihub_i18n/sq.json
+[windows] Đã đồng bộ: assets/yomihub_i18n/sq.json
+[android] Đã đồng bộ: assets/yomihub_i18n/sr.json
+[windows] Đã đồng bộ: assets/yomihub_i18n/sr.json
+[android] Đã đồng bộ: assets/yomihub_i18n/sv.json
+[windows] Đã đồng bộ: assets/yomihub_i18n/sv.json
+[android] Đã đồng bộ: assets/yomihub_i18n/ta.json
+[windows] Đã đồng bộ: assets/yomihub_i18n/ta.json
+[android] Đã đồng bộ: assets/yomihub_i18n/te.json
+[windows] Đã đồng bộ: assets/yomihub_i18n/te.json
+[android] Đã đồng bộ: assets/yomihub_i18n/th.json
+[windows] Đã đồng bộ: assets/yomihub_i18n/th.json
+[android] Đã đồng bộ: assets/yomihub_i18n/tr.json
+[windows] Đã đồng bộ: assets/yomihub_i18n/tr.json
+[android] Đã đồng bộ: assets/yomihub_i18n/uk.json
+[windows] Đã đồng bộ: assets/yomihub_i18n/uk.json
+[android] Đã đồng bộ: assets/yomihub_i18n/ur.json
+[windows] Đã đồng bộ: assets/yomihub_i18n/ur.json
+[android] Đã đồng bộ: assets/yomihub_i18n/uz.json
+[windows] Đã đồng bộ: assets/yomihub_i18n/uz.json
+[android] Đã đồng bộ: assets/yomihub_i18n/zh.json
+[windows] Đã đồng bộ: assets/yomihub_i18n/zh.json
+[android] Đã đồng bộ: assets/yomihub_i18n/zh_Hant.json
+[windows] Đã đồng bộ: assets/yomihub_i18n/zh_Hant.json
+[android] Đã đồng bộ: lib/modules/anime/anime_player_view.dart
+[windows] Đã đồng bộ: lib/modules/anime/anime_player_view.dart
+[android] Đã đồng bộ: lib/modules/anime/utils/mpv_track_snapshot.dart
+[windows] Đã đồng bộ: lib/modules/anime/utils/mpv_track_snapshot.dart
+[android] Đã đồng bộ: lib/modules/browse/browse_screen.dart
+[windows] Đã đồng bộ: lib/modules/browse/browse_screen.dart
+[android] Đã đồng bộ: lib/modules/browse/global_search/global_search_screen.dart
+[windows] Đã đồng bộ: lib/modules/browse/global_search/global_search_screen.dart
+[android] Đã đồng bộ: lib/modules/more/data_and_storage/providers/backup_format.dart
+[windows] Đã đồng bộ: lib/modules/more/data_and_storage/providers/backup_format.dart
+[android] Đã đồng bộ: lib/modules/widgets/custom_extended_image_provider.dart
+[windows] Đã đồng bộ: lib/modules/widgets/custom_extended_image_provider.dart
+[android] Đã đồng bộ: lib/services/fetch_item_sources.dart
+[windows] Đã đồng bộ: lib/services/fetch_item_sources.dart
+[android] Đã đồng bộ: lib/services/isolate_service.dart
+[windows] Đã đồng bộ: lib/services/isolate_service.dart
+[android] Đã đồng bộ: lib/utils/image_load_timeout.dart
+[windows] Đã đồng bộ: lib/utils/image_load_timeout.dart
+[android] Đã đồng bộ: lib/yomihub/extensions/builtin_extensions.dart
+[windows] Đã đồng bộ: lib/yomihub/extensions/builtin_extensions.dart
+[android] Đã đồng bộ: lib/yomihub/extensions/repo_log_format.dart
+[windows] Đã đồng bộ: lib/yomihub/extensions/repo_log_format.dart
+[android] Đã đồng bộ: lib/yomihub/library/local_image_uri.dart
+[windows] Đã đồng bộ: lib/yomihub/library/local_image_uri.dart
+[android] Đã đồng bộ: lib/yomihub/mes/yomi_mes.dart
+[windows] Đã đồng bộ: lib/yomihub/mes/yomi_mes.dart
+[android] Đã đồng bộ: lib/yomihub/win/win_diag_screen.dart
+[windows] Đã đồng bộ: lib/yomihub/win/win_diag_screen.dart
+[android] Đã đồng bộ: pubspec.yaml
+[windows] Đã đồng bộ: pubspec.yaml
+[android] Đã đồng bộ: test/yh_053_test.dart
+[windows] Đã đồng bộ: test/yh_053_test.dart
+[android] Đã đồng bộ: test/yh_054_test.dart
+[windows] Đã đồng bộ: test/yh_054_test.dart
+[android] Đã đồng bộ: test/yh_065_log_fixes_test.dart
+[windows] Đã đồng bộ: test/yh_065_log_fixes_test.dart
+[android] Đã đồng bộ: test/yh_066_win_mes_test.dart
+[windows] Đã đồng bộ: test/yh_066_win_mes_test.dart
+[android] Đã đồng bộ: test/yh_067_global_search_test.dart
+[windows] Đã đồng bộ: test/yh_067_global_search_test.dart
+[android] Đã đồng bộ: test/yh_067_image_breaker_test.dart
+[windows] Đã đồng bộ: test/yh_067_image_breaker_test.dart
+[android] Đã đồng bộ: test/yh_067_issue2_test.dart
+[windows] Đã đồng bộ: test/yh_067_issue2_test.dart
+[android] Đã đồng bộ: test/yh_067_local_image_test.dart
+[windows] Đã đồng bộ: test/yh_067_local_image_test.dart
+[android] Đã đồng bộ: test/yh_067_repo_rename_test.dart
+[windows] Đã đồng bộ: test/yh_067_repo_rename_test.dart
+=== Hoàn tất đồng bộ YomiHub 0.6.7 ===
+Tổng số lượt copy: 182
+Manifest SHA256 đã lưu tại: D:\A.I Project\A.I Project - YomiHub Project\YomiHub-Project\audit\audit-0.6.7\release\overlay_manifest_067.txt
+27/11 00:06:52 <-- buoc sync exit=0 (0 phut)
+27/11 00:06:52 --> buoc test
+[00:06:53] === BẮT ĐẦU QUY TRÌNH BUILD YOMIHUB 0.6.7 (step=test, ver=0.6.7, build=61) ===
+[00:06:53] Đã giữ BUILD_LOCK
+[00:06:53] > flutter.bat pub get --offline
+[00:07:47] > flutter.bat gen-l10n
+[00:07:58] > dart.bat analyze --no-fatal-warnings lib/modules/widgets/custom_extended_image_provider.dart lib/yomihub/extensions/url_override.dart lib/utils/log/logger.dart lib/utils/image_load_timeout.dart lib/yomihub/library/local_image_uri.dart lib/yomihub/extensions/builtin_extensions.dart lib/modules/browse/global_search/global_search_screen.dart
+[00:13:46] Chạy bộ kiểm thử tự động toàn diện...
+[00:13:47] > flutter.bat test --no-pub
+PS>TerminatingError(): "flutter.bat thất bại (exit 1) - xem chi tiết tại logs\b067_test.txt"
+[00:24:00] LỖI NGHIÊM TRỌNG: flutter.bat thất bại (exit 1) - xem chi tiết tại logs\b067_test.txt
+[00:24:02] Đã trả BUILD_LOCK
+27/11 00:24:02 <-- buoc test exit=1 (17 phut)
+27/11 00:24:02 DUNG vi buoc test loi
+**********************
+Windows PowerShell transcript end
+End time: 20261127002402
+**********************
+**********************
+Windows PowerShell transcript start
+Start time: 20261127002619
+Username: KIRITOKMN_LAP\nguye
+RunAs User: KIRITOKMN_LAP\nguye
+Configuration Name: 
+Machine: KIRITOKMN_LAP (Microsoft Windows NT 10.0.26300.0)
+Host Application: C:\Windows\System32\WindowsPowerShell\v1.0\powershell.exe -NoProfile -ExecutionPolicy Bypass -Command & 'D:\A.I Project\A.I Project - YomiHub Project\YomiHub-Project\jobs\pending\x067_build_main5.ps1' *> 'D:\A.I Project\A.I Project - YomiHub Project\YomiHub-Project\jobs\done\x067_build_main5.log'
+Process ID: 26144
+PSVersion: 5.1.26100.10068
+PSEdition: Desktop
+PSCompatibleVersions: 1.0, 2.0, 3.0, 4.0, 5.0, 5.1.26100.10068
+BuildVersion: 10.0.26100.10068
+CLRVersion: 4.0.30319.42000
+WSManStackVersion: 3.0
+PSRemotingProtocolVersion: 2.3
+SerializationVersion: 1.1.0.1
+**********************
+27/11 00:26:19 Loc buoc theo RunSteps: test, apk, tv, wintest, win, pack, a6build, a6copy, verify
+27/11 00:26:19 === BAT DAU dung bo goi chinh 0.6.7 ===
+27/11 00:26:19 --> buoc test
+[00:26:20] === BẮT ĐẦU QUY TRÌNH BUILD YOMIHUB 0.6.7 (step=test, ver=0.6.7, build=61) ===
+[00:26:20] Đã giữ BUILD_LOCK
+[00:26:20] > flutter.bat pub get --offline
+[00:27:30] > flutter.bat gen-l10n
+[00:27:43] > dart.bat analyze --no-fatal-warnings lib/modules/widgets/custom_extended_image_provider.dart lib/yomihub/extensions/url_override.dart lib/utils/log/logger.dart lib/utils/image_load_timeout.dart lib/yomihub/library/local_image_uri.dart lib/yomihub/extensions/builtin_extensions.dart lib/modules/browse/global_search/global_search_screen.dart
+[00:32:27] Chạy bộ kiểm thử tự động toàn diện...
+[00:32:28] > flutter.bat test --no-pub
+[00:37:59] === QUY TRÌNH BUILD YOMIHUB 0.6.7 (ANDROID) HOÀN TẤT THÀNH CÔNG (step=test) ===
+[00:37:59] Đã trả BUILD_LOCK
+27/11 00:38:00 <-- buoc test exit=0 (12 phut)
+27/11 00:38:00 --> buoc apk
+[00:38:01] === BẮT ĐẦU QUY TRÌNH BUILD YOMIHUB 0.6.7 (step=apk, ver=0.6.7, build=61) ===
+[00:38:01] Đã giữ BUILD_LOCK
+[00:38:01] app_name = YomiHub
+[00:38:01] > flutter.bat build apk --no-pub --release --split-per-abi --target-platform android-arm,android-arm64,android-x64 --build-name 0.6.7 --build-number 61 --split-debug-info D:\yh\symbols_067 --dart-define=YH_DROPBOX_APP_KEY=[DA-AN]--dart-define=YH_GOOGLE_TV_CLIENT_ID=[DA-AN-CLIENT-ID] --dart-define=YH_GOOGLE_TV_CLIENT_SECRET=[DA-AN-CLIENT-SECRET] --dart-define=YH_GOOGLE_DESKTOP_CLIENT_ID=[DA-AN-CLIENT-ID] --dart-define=YH_GOOGLE_DESKTOP_CLIENT_SECRET=[DA-AN-CLIENT-SECRET]
+[01:22:43] --- Kiểm tra toàn diện APK: YomiHub-0.6.7-arm64-v8a.apk ---
+[01:22:46] Nội dung thực APK hợp lệ: libapp.so (37.3 MB), libflutter.so (11.2 MB), 118 assets
+[01:22:47] XÁC MINH NÂNG CẤP ABI HỢP LỆ: arm64-v8a (0.5.7 code=2050 -> 0.6.7 code=2061)
+[01:22:47] Kiểm tra chữ ký số bằng apksigner...
+[01:22:51] XÁC MINH THÀNH CÔNG: YomiHub-0.6.7-arm64-v8a.apk | Label: YomiHub | ABI: arm64-v8a | Ver: 0.6.7 (2061) | Chữ ký: HỢP LỆ (175.5 MB)
+[01:22:52] --- Kiểm tra toàn diện APK: YomiHub-0.6.7-armeabi-v7a.apk ---
+[01:22:52] Nội dung thực APK hợp lệ: libapp.so (39.9 MB), libflutter.so (8.2 MB), 118 assets
+[01:22:54] XÁC MINH NÂNG CẤP ABI HỢP LỆ: armeabi-v7a (0.5.7 code=1050 -> 0.6.7 code=1061)
+[01:22:54] Kiểm tra chữ ký số bằng apksigner...
+[01:22:55] XÁC MINH THÀNH CÔNG: YomiHub-0.6.7-armeabi-v7a.apk | Label: YomiHub | ABI: armeabi-v7a | Ver: 0.6.7 (1061) | Chữ ký: HỢP LỆ (172.7 MB)
+[01:22:57] --- Kiểm tra toàn diện APK: YomiHub-0.6.7-x86_64.apk ---
+[01:22:57] Nội dung thực APK hợp lệ: libapp.so (38.4 MB), libflutter.so (12.4 MB), 118 assets
+[01:22:59] XÁC MINH NÂNG CẤP ABI HỢP LỆ: x86_64 (0.5.7 code=4050 -> 0.6.7 code=4061)
+[01:22:59] Kiểm tra chữ ký số bằng apksigner...
+[01:23:00] XÁC MINH THÀNH CÔNG: YomiHub-0.6.7-x86_64.apk | Label: YomiHub | ABI: x86_64 | Ver: 0.6.7 (4061) | Chữ ký: HỢP LỆ (184.9 MB)
+[01:23:00] === QUY TRÌNH BUILD YOMIHUB 0.6.7 (ANDROID) HOÀN TẤT THÀNH CÔNG (step=apk) ===
+[01:23:00] Đã trả BUILD_LOCK
+27/11 01:23:00 <-- buoc apk exit=0 (45 phut)
+27/11 01:23:00 --> buoc tv
+[01:23:01] === BẮT ĐẦU QUY TRÌNH BUILD YOMIHUB 0.6.7 (step=tv, ver=0.6.7, build=61) ===
+[01:23:01] Đã giữ BUILD_LOCK
+[01:23:01] app_name = YumiHub Android TV
+[01:23:01] > flutter.bat build apk --no-pub --release --split-per-abi --target-platform android-arm,android-arm64,android-x64 --build-name 0.6.7 --build-number 61 --split-debug-info D:\yh\symbols_tv_067 --dart-define=IS_TV_BUILD=true --dart-define=APP_NAME=YumiHub Android TV --dart-define=YH_DROPBOX_APP_KEY=[DA-AN]--dart-define=YH_GOOGLE_TV_CLIENT_ID=[DA-AN-CLIENT-ID] --dart-define=YH_GOOGLE_TV_CLIENT_SECRET=[DA-AN-CLIENT-SECRET] --dart-define=YH_GOOGLE_DESKTOP_CLIENT_ID=[DA-AN-CLIENT-ID] --dart-define=YH_GOOGLE_DESKTOP_CLIENT_SECRET=[DA-AN-CLIENT-SECRET]
+[01:59:05] --- Kiểm tra toàn diện APK: YumiHub-Android-TV-0.6.7-arm64-v8a.apk ---
+[01:59:06] Nội dung thực APK hợp lệ: libapp.so (36.3 MB), libflutter.so (11.2 MB), 118 assets
+[01:59:07] XÁC MINH NÂNG CẤP ABI HỢP LỆ: arm64-v8a (0.5.7 code=2050 -> 0.6.7 code=2061)
+[01:59:07] Kiểm tra chữ ký số bằng apksigner...
+[01:59:10] XÁC MINH THÀNH CÔNG: YumiHub-Android-TV-0.6.7-arm64-v8a.apk | Label: YumiHub Android TV | ABI: arm64-v8a | Ver: 0.6.7 (2061) | Chữ ký: HỢP LỆ (175.2 MB)
+[01:59:12] --- Kiểm tra toàn diện APK: YumiHub-Android-TV-0.6.7-armeabi-v7a.apk ---
+[01:59:13] Nội dung thực APK hợp lệ: libapp.so (38.9 MB), libflutter.so (8.2 MB), 118 assets
+[01:59:14] XÁC MINH NÂNG CẤP ABI HỢP LỆ: armeabi-v7a (0.5.7 code=1050 -> 0.6.7 code=1061)
+[01:59:14] Kiểm tra chữ ký số bằng apksigner...
+[01:59:15] XÁC MINH THÀNH CÔNG: YumiHub-Android-TV-0.6.7-armeabi-v7a.apk | Label: YumiHub Android TV | ABI: armeabi-v7a | Ver: 0.6.7 (1061) | Chữ ký: HỢP LỆ (172.3 MB)
+[01:59:19] --- Kiểm tra toàn diện APK: YumiHub-Android-TV-0.6.7-x86_64.apk ---
+[01:59:19] Nội dung thực APK hợp lệ: libapp.so (37.4 MB), libflutter.so (12.4 MB), 118 assets
+[01:59:20] XÁC MINH NÂNG CẤP ABI HỢP LỆ: x86_64 (0.5.7 code=4050 -> 0.6.7 code=4061)
+[01:59:20] Kiểm tra chữ ký số bằng apksigner...
+[01:59:21] XÁC MINH THÀNH CÔNG: YumiHub-Android-TV-0.6.7-x86_64.apk | Label: YumiHub Android TV | ABI: x86_64 | Ver: 0.6.7 (4061) | Chữ ký: HỢP LỆ (184.5 MB)
+[01:59:21] app_name = YomiHub
+[01:59:21] === QUY TRÌNH BUILD YOMIHUB 0.6.7 (ANDROID) HOÀN TẤT THÀNH CÔNG (step=tv) ===
+[01:59:21] Đã trả BUILD_LOCK
+27/11 01:59:21 <-- buoc tv exit=0 (36 phut)
+27/11 01:59:22 --> buoc wintest
+[01:59:22] === BẮT ĐẦU QUY TRÌNH BUILD YOMIHUB 0.6.7 (step=test, ver=0.6.7, build=61) ===
+[01:59:22] Đã giữ BUILD_LOCK
+[01:59:23] Chạy kiểm thử đơn vị hồi quy 0.6.7...
+[01:59:23] > flutter.bat test --no-pub --reporter expanded test/yh_067_local_image_test.dart test/yh_067_image_breaker_test.dart test/yh_067_repo_rename_test.dart test/yh_067_global_search_test.dart test/yh_067_issue2_test.dart test/yh_062_filter_pagestorage_test.dart test/yh_062_filter_v2_classifier_test.dart test/yh_061_multi_select_test.dart test/yh_061_extra_roots_test.dart test/yh_061_gif_viewer_test.dart test/yh_060_log_fixes_test.dart test/yh_060_video_url_test.dart test/yh_060_filter_checkbox_test.dart test/yh_059_log_tag_test.dart test/yh_058_core_test.dart test/yh_0561_vpn_resume_test.dart test/yh_057_vpn_test.dart test/yh_055_test.dart test/yh_054_test.dart
+[02:04:51] === QUY TRÌNH BUILD YOMIHUB 0.6.7 HOÀN TẤT THÀNH CÔNG ===
+[02:04:52] Đã trả BUILD_LOCK
+27/11 02:04:52 <-- buoc wintest exit=0 (6 phut)
+27/11 02:04:52 --> buoc win
+[02:04:53] === BẮT ĐẦU QUY TRÌNH BUILD YOMIHUB 0.6.7 (step=win, ver=0.6.7, build=61) ===
+[02:04:53] Đã giữ BUILD_LOCK
+[02:04:53] > flutter.bat pub get --offline
+[02:05:46] > flutter.bat gen-l10n
+[02:05:58] > flutter.bat build windows --no-pub --release --build-name 0.6.7 --build-number 61 --dart-define=YH_DROPBOX_APP_KEY=[DA-AN]--dart-define=YH_GOOGLE_TV_CLIENT_ID=[DA-AN-CLIENT-ID] --dart-define=YH_GOOGLE_TV_CLIENT_SECRET=[DA-AN-CLIENT-SECRET] --dart-define=YH_GOOGLE_DESKTOP_CLIENT_ID=[DA-AN-CLIENT-ID] --dart-define=YH_GOOGLE_DESKTOP_CLIENT_SECRET=[DA-AN-CLIENT-SECRET]
+[02:21:46] VC++ runtime bundled từ C:\Program Files (x86)\Microsoft Visual Studio\2022\BuildTools\VC\Redist\MSVC\14.44.35112\x64\Microsoft.VC143.CRT
+[02:21:49] yomihub_bin: xray + tor đã được tích hợp
+[02:21:50] Đã tạo version.json: {"app_name":"YomiHub","version":"0.6.7","build_number":"61","package_name":"com.kodjodevf.mangayomi"}
+[02:22:09] yomihub_bin\mes: MExtensionServer-v1.1.1-r1.jar + JRE đã được tích hợp
+[02:23:10] TẠO THÀNH CÔNG: YomiHub-0.6.7-windows-x64.zip (254.7 MB, kèm M-Extension-Server)
+[02:23:10] === QUY TRÌNH BUILD YOMIHUB 0.6.7 HOÀN TẤT THÀNH CÔNG ===
+[02:23:10] Đã trả BUILD_LOCK
+27/11 02:23:11 <-- buoc win exit=0 (18 phut)
+27/11 02:23:11 --> buoc pack
+[02:23:11] === BẮT ĐẦU QUY TRÌNH BUILD YOMIHUB 0.6.7 (step=pack, ver=0.6.7, build=61) ===
+[02:23:11] Đã giữ BUILD_LOCK
+[02:23:11] Installer payload: YomiHub-0.6.7-windows-x64.zip
+[02:23:19] Đang thực thi make_installer_exe_067.ps1...
+[02:23:32] make_installer_exe_067.ps1 hoàn tất thành công ({0:N1} MB)
+[02:23:33] Đang thực thi make_appxbundle_067.ps1...
+[02:25:16] make_appxbundle_067.ps1 hoàn tất thành công ({0:N1} MB)
+[02:25:19] Di chuyển artifact thành công: YomiHub-0.6.7-windows-x64-Setup.exe -> D:\A.I Project\A.I Project - YomiHub Project\YomiHub-Project\output\0.6.7
+[02:25:23] Di chuyển artifact thành công: YomiHub-0.6.7-windows-x64.appxbundle -> D:\A.I Project\A.I Project - YomiHub Project\YomiHub-Project\output\0.6.7
+[02:25:23] Di chuyển artifact thành công: YomiHub-RootCA.cer -> D:\A.I Project\A.I Project - YomiHub Project\YomiHub-Project\output\0.6.7
+[02:25:23] Di chuyển artifact thành công: Install-YomiHub.bat -> D:\A.I Project\A.I Project - YomiHub Project\YomiHub-Project\output\0.6.7
+[02:25:24] Di chuyển artifact thành công: Install-YomiHub.ps1 -> D:\A.I Project\A.I Project - YomiHub Project\YomiHub-Project\output\0.6.7
+[02:25:26] CẢNH BÁO: Bộ phát hành 0.6.7 còn thiếu 3 tệp: YomiHub-0.6.7-android6-arm64-v8a.apk, YomiHub-0.6.7-android6-armeabi-v7a.apk, YomiHub-0.6.7-android6-x86_64.apk
+[02:25:26] --- Tạo bảng băm SHA256SUMS-0.6.7.txt ---
+[02:26:48] Đã xuất bảng băm D:\A.I Project\A.I Project - YomiHub Project\YomiHub-Project\output\0.6.7\SHA256SUMS-0.6.7.txt với 13 tệp (UTF-8 No-BOM, Unix LF)
+[02:26:48] --- Xác minh nội dung chi tiết các gói Windows ---
+[02:26:48] Xác minh Portable ZIP thành công: Đầy đủ tệp thực thi, tài nguyên và M-Extension-Server (254.7 MB)
+[02:26:48] Xác minh Setup.exe thành công: PE header MZ hợp lệ (254.8 MB)
+[02:26:48] Xác minh AppxBundle thành công: Manifest và payload (259.7 MB)
+[02:26:48] === QUY TRÌNH BUILD YOMIHUB 0.6.7 HOÀN TẤT THÀNH CÔNG ===
+[02:26:48] Đã trả BUILD_LOCK
+27/11 02:26:48 <-- buoc pack exit=0 (4 phut)
+27/11 02:26:48 --> buoc a6build
+[02:26:55] Đầu vào hợp lệ: engine 692136cb6582dbfc5af3fb33c2515a069f2f66d0, 16 thư viện đã vá, embedding yh23
+[02:26:55] === YomiHub 0.6.7 Android 6.0 (step=all, abi=arm64-v8a,armeabi-v7a,x86_64)
+[02:26:55] Đã giữ BUILD_LOCK
+[02:26:55] Đồng bộ D:\yh\build\mangayomi -> D:\yh\build23\mangayomi
+[02:27:14] Vá build23 cho API 23
+[02:27:14]   vá strings.xml: 1 chỗ
+[02:27:14]   vá build.gradle: 1 chỗ
+[02:27:14]   vá build.gradle: thêm khối A6
+[02:27:14]   .flutter-plugins-dependencies -> build23
+[02:27:15]   xóa .dart_tool\flutter_build (dựng lại Dart từ mã build23)
+[02:27:15]   vá AndroidManifest.xml: 1 chỗ
+[02:27:15]   vá build.gradle: 1 chỗ
+[02:27:15]   vá build.gradle: 1 chỗ
+[02:27:15]   vá build.gradle: 1 chỗ
+[02:27:15]   vá YomiVpn.kt: 1 chỗ
+[02:27:15]   vá YomiTunnels.kt: 1 chỗ
+[02:27:15]   vá build.gradle: 1 chỗ
+[02:27:15]   vá YomiVpn.kt: 1 chỗ
+[02:27:15]   vá main.dart: 1 chỗ
+[02:27:16]   vá download_isolate_pool.dart: 1 chỗ
+[02:27:16]   vá isolate_service.dart: 1 chỗ
+[02:27:16]   vá MainActivity.kt: 1 chỗ
+[02:27:16]   vá MainActivity.kt: 1 chỗ
+[02:27:16]   jniLibs\arm64-v8a : libflutter.so, libisar.so, librust_lib_mangayomi.so, libtor.so, libyhcompat.so
+[02:27:16]   jniLibs\armeabi-v7a : libflutter.so, libisar.so, libmpv.so, librust_lib_mangayomi.so, libtor.so, libyhcompat.so
+[02:27:16]   jniLibs\x86_64 : libflutter.so, libisar.so, librust_lib_mangayomi.so, libtor.so, libyhcompat.so
+[02:27:16] Dựng APK (flutter build apk)
+[03:10:28] Đã trả BUILD_LOCK
+[03:10:33] Đã chép YomiHub-0.6.7-android6-arm64-v8a.apk
+[03:10:39] Đã chép YomiHub-0.6.7-android6-armeabi-v7a.apk
+[03:10:44] Đã chép YomiHub-0.6.7-android6-x86_64.apk
+[03:11:25] ĐẠT YomiHub-0.6.7-android6-arm64-v8a.apk: versionCode='2061' versionName='0.6.7' platformBuildVersionName='17' platformBuildVersionCode='37' compileSdkVersion='37' compileSdkVersionCodename='17' | sdkVersion 23 | native-code: 'arm64-v8a' | thư viện vá khớp sha | chứng chỉ = APK chính (184.3 MB)
+[03:11:35] ĐẠT YomiHub-0.6.7-android6-armeabi-v7a.apk: versionCode='1061' versionName='0.6.7' platformBuildVersionName='17' platformBuildVersionCode='37' compileSdkVersion='37' compileSdkVersionCodename='17' | sdkVersion 23 | native-code: 'armeabi-v7a' | thư viện vá khớp sha | chứng chỉ = APK chính (173.4 MB)
+[03:11:43] ĐẠT YomiHub-0.6.7-android6-x86_64.apk: versionCode='4061' versionName='0.6.7' platformBuildVersionName='17' platformBuildVersionCode='37' compileSdkVersion='37' compileSdkVersionCodename='17' | sdkVersion 23 | native-code: 'x86_64' | thư viện vá khớp sha | chứng chỉ = APK chính (194.6 MB)
+[03:12:11] SHA256SUMS-0.6.7-android6.txt đã ghi
+[03:12:11] === HOÀN TẤT (step=all)
+27/11 03:12:12 <-- buoc a6build exit=0 (45 phut)
+27/11 03:12:12 --> buoc a6copy
+[03:12:12] === BẮT ĐẦU QUY TRÌNH BUILD YOMIHUB 0.6.7 (step=a6, ver=0.6.7, build=61) ===
+[03:12:12] --- Kiểm tra toàn diện APK: YomiHub-0.6.7-android6-arm64-v8a.apk ---
+[03:12:13] Nội dung thực APK hợp lệ: libapp.so (37.6 MB), libflutter.so (11.2 MB), 118 assets
+[03:12:14] XÁC MINH NÂNG CẤP ABI HỢP LỆ: arm64-v8a (0.5.7 code=2050 -> 0.6.7 code=2061)
+[03:12:14] Kiểm tra chữ ký số bằng apksigner...
+[03:12:22] XÁC MINH THÀNH CÔNG: YomiHub-0.6.7-android6-arm64-v8a.apk | Label: YomiHub | ABI: arm64-v8a | Ver: 0.6.7 (2061) | Chữ ký: HỢP LỆ (184.3 MB)
+[03:12:24] Đã chép YomiHub-0.6.7-android6-arm64-v8a.apk (184.3 MB)
+[03:12:24] --- Kiểm tra toàn diện APK: YomiHub-0.6.7-android6-armeabi-v7a.apk ---
+[03:12:25] Nội dung thực APK hợp lệ: libapp.so (40.3 MB), libflutter.so (8.2 MB), 118 assets
+[03:12:27] XÁC MINH NÂNG CẤP ABI HỢP LỆ: armeabi-v7a (0.5.7 code=1050 -> 0.6.7 code=1061)
+[03:12:27] Kiểm tra chữ ký số bằng apksigner...
+[03:12:34] XÁC MINH THÀNH CÔNG: YomiHub-0.6.7-android6-armeabi-v7a.apk | Label: YomiHub | ABI: armeabi-v7a | Ver: 0.6.7 (1061) | Chữ ký: HỢP LỆ (173.4 MB)
+[03:12:36] Đã chép YomiHub-0.6.7-android6-armeabi-v7a.apk (173.4 MB)
+[03:12:36] --- Kiểm tra toàn diện APK: YomiHub-0.6.7-android6-x86_64.apk ---
+[03:12:38] Nội dung thực APK hợp lệ: libapp.so (38.8 MB), libflutter.so (12.5 MB), 118 assets
+[03:12:39] XÁC MINH NÂNG CẤP ABI HỢP LỆ: x86_64 (0.5.7 code=4050 -> 0.6.7 code=4061)
+[03:12:39] Kiểm tra chữ ký số bằng apksigner...
+[03:12:46] XÁC MINH THÀNH CÔNG: YomiHub-0.6.7-android6-x86_64.apk | Label: YomiHub | ABI: x86_64 | Ver: 0.6.7 (4061) | Chữ ký: HỢP LỆ (194.6 MB)
+[03:12:49] Đã chép YomiHub-0.6.7-android6-x86_64.apk (194.6 MB)
+[03:12:49] === QUY TRÌNH BUILD YOMIHUB 0.6.7 (ANDROID) HOÀN TẤT THÀNH CÔNG (step=a6) ===
+27/11 03:12:49 <-- buoc a6copy exit=0 (1 phut)
+27/11 03:12:49 --> buoc verify
+[03:12:50] === BẮT ĐẦU QUY TRÌNH BUILD YOMIHUB 0.6.7 (step=verify, ver=0.6.7, build=61) ===
+[03:12:51] --- Tạo bảng băm SHA256SUMS-0.6.7.txt ---
+[03:15:00] Đã xuất bảng băm D:\A.I Project\A.I Project - YomiHub Project\YomiHub-Project\output\0.6.7\SHA256SUMS-0.6.7.txt với 16 tệp (UTF-8 No-BOM, Unix LF)
+[03:15:00] --- Xác minh nội dung chi tiết các gói Windows ---
+[03:15:00] Xác minh Portable ZIP thành công: Đầy đủ tệp thực thi, tài nguyên và M-Extension-Server (254.7 MB)
+[03:15:01] Xác minh Setup.exe thành công: PE header MZ hợp lệ (254.8 MB)
+[03:15:01] Xác minh AppxBundle thành công: Manifest và payload (259.7 MB)
+[03:15:01] === QUY TRÌNH BUILD YOMIHUB 0.6.7 HOÀN TẤT THÀNH CÔNG ===
+27/11 03:15:01 <-- buoc verify exit=0 (2 phut)
+27/11 03:15:01 === XONG bo goi chinh 0.6.7 (gom APK android6 + verify) ===
+**********************
+Windows PowerShell transcript end
+End time: 20261127031501
+**********************

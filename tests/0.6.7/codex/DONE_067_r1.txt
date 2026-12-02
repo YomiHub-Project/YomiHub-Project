@@ -1,0 +1,8 @@
+YomiHub 0.6.7 — Phần B, đợt 1
+Hoàn tất báo cáo và rà soát lúc 2026-11-26 21:29:58 +07:00.
+
+B1 LOG_COVERAGE_067.md — 38 bản ghi khung hình chậm, 4 bản ghi treo giao diện. Windows chỉ có 0.6.5 (58) trong phạm vi và không có log sau hotfix 0.6.6+60.
+B2 ISSUES_067.md — GitHub Search trả 1 Issue mở (#2). Hai lần gọi REST công khai lỗi DNS và cách nhau 67 giây, dưới mốc 70 giây. Chưa có xác nhận độc lập từ REST.
+B3 FEATURE_CHECK_067.md — Feature Check: 1 Có, 42 Một phần, 0 Chưa. YomiHub Update: 3 Có, 26 Một phần, 2 Chưa. Kết quả rà mã tĩnh.
+B4 — Tham chiếu tệp:dòng hợp lệ; bộ dò không phát hiện mẫu thông tin xác thực.
+Bản vá patches_067/B1_01_windows_portable_label.diff — 1 tệp Dart và 66 bản dịch; git apply --check trả 0; bản vá chưa áp dụng.

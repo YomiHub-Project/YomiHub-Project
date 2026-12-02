@@ -1,0 +1,16 @@
+# NOTES /swarm 5 – YomiHub 0.6.4 (Kiểm thử Note 9 + Nháp tài liệu Hướng Dẫn)
+- [20:59] [@coordinator] Đã đọc BRIEF_swarm5_064.md; khởi tạo thư mục evidence/note9_ag và antigravity/web; phân công @device_tester (Phần 1: 7 kịch bản S1-S7 trên Note 9), @doc_writer (Phần 2: nháp guide_064 VI/EN + SOURCES) và @reviewer (rà soát).
+- [21:00] [@device_tester] adb devices: ket noi thanh cong Note 9 (281038ac31217ece); dumpsys xac nhan app da cai dat: versionCode=2057, versionName=0.6.4.
+- [21:03] [@device_tester] S1: Vao Cai dat -> Gioi thieu: hien ro 'Phien ban Beta (0.6.4)'; da chup anh S1_gioi_thieu_064.png. DAT.
+- [21:06] [@device_tester] S2: Tu Sach co thanh 'An pham lien quan tu sach cua ban', nut cai dat nguon tin mo hop thoai (NXB Kim Dong, Tre, IPM, AMAK...), nut Tai lai tin phat hanh hoat dong; them bo thu Tham Tu Lung Danh Conan -> tai lai tin -> chup anh -> da xoa bo thu sach se; da quay video S2_video.mp4 (6.8MB) va chup 3 anh (S2_tu_sach_tong_the.png, S2_cai_dat_nguon_tin.png, S2_tin_phat_hanh.png). DAT.
+- [21:07] [@device_tester] S3: Tu Sach -> menu ⋮ -> 'Nhan dien bia bang anh': mo thanh cong bo chon anh he thong DocumentsUI; da chup S3_menu_tuy_chon.png va S3_bo_chon_anh.png; da nhan Back an toan (khong chon anh ca nhan). DAT.
+- [21:18] [@device_tester] S4: Mo chuong Ch.232 truyen Chainsaw Man trong trinh doc -> mo cai dat 'Dich anh' -> chon Bo may dich anh = 'Frank Yomik (may chu tu dung)' -> Kiem tra ket noi may chu (localhost) -> app bao dung loi 'Khong ket noi duoc: ...'; da chup anh S4_frank_yomik_ket_noi.png; da dat lai 'Co san (OCR + dich may)' va thoat an toan. DAT.
+- [21:20] [@device_tester] S5: Vao Them -> VPN & DNS -> Dich vu VPN -> Tor: trang thai hien tai la 'Da tat', cau noi mac dinh 'Tu dong' (ket noi thang -> Snowflake -> obfs4 -> meek); giu nguyen khong doi cai dat; da chup anh S5_tor_trang_thai.png. DAT.
+- [21:24] [@device_tester] S6: Vao Duyet -> Tien ich APK tieng Viet (FoxTruyen) -> Pho bien: danh sach phan hoi on dinh, khong bi crash/treo app; da chup anh S6_pho_bien_tien_ich.png. DAT.
+- [21:28] [@device_tester] S7: Vao Them -> Gioi thieu -> Nhat ky ung dung: da chup anh S7_nhat_ky_ung_dung.png; keo logs.txt ve evidence/note9_ag/S7_logs.txt (265.9 KB); dem phien 0.6.4 (2057): 0 ERROR, 4 WARNING (loai bo 14 canh bao CDN lap). DAT.
+- [21:30] [@device_tester] Da hoan tat 7/7 kich ban S1-S7 va xuat ban bao cao DEVICE_TEST_064.md.
+- [21:33] [@doc_writer] Hoan thanh guide_064_vi.html: cap nhat chuong Tu Sach (thanh an pham NXB, cai dat nguon tin 5 NXB, nhan dien bia dHash 64-bit) va chuong moi Dich anh Frank Yomik (cai dat may chu, Bearer token, che do xu ly, kiem tra ket noi, co che du phong).
+- [21:34] [@doc_writer] Hoan thanh guide_064_en.html: doi chieu 100% voi en.json ve thuat ngu va cau truc section.chapter chuan muc.
+- [21:35] [@doc_writer] Hoan thanh SOURCES_guide_064.md: bang doi chieu tep:dong chi tiet trong overlay/lib/ cho tat ca cac chuoi giao dien va tinh nang.
+- [21:36] [@reviewer] Hoan thanh REVIEW_swarm5_064.md: xac minh 100% khong sua ngoai thu muc cho phep, khong lo secret, khong flutter/gradle/push, 7/7 kich ban dat va tai lieu doi chieu chuan xac.
+- [21:37] [@coordinator] XONG

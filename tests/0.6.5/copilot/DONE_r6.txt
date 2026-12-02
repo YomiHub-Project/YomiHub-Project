@@ -1,0 +1,2 @@
+Dot 6 - [release] XONG 09:37 : RELEASE_PRECHECK_065.md, verify_sha256_065.ps1 (17/17 khop tren output\0.6.5), CHANGELOG_065_patch.md. Phat hien chinh: repo mac dinh script khac origin; changelog va SHA256SUMS can sinh lai sau khi chen.
+[review]: review chua xong

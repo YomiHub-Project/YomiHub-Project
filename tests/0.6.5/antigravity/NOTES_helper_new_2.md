@@ -1,0 +1,3 @@
+# NOTES_helper_new_2.md - YomiHub 0.6.5 i18n Đợt 2 (28 chuỗi mới)
+- [23:05] đã làm: khởi tạo tiến trình, nhận phân công dịch 11 ngôn ngữ (es, es_419, et, eu, fa, fi, fil, fr, gl, gu, he) từ @translator_a; nạp mẫu kiểm tra thuật ngữ / đang làm: soạn thảo bản dịch cho es, es_419, et, eu, fa, fi, fil, fr, gl, gu, he / còn lại: 11 ngôn ngữ cần dịch, validate qua script node và ghi đĩa.
+- [23:10] đã làm: hoàn tất toàn bộ 11/11 ngôn ngữ (es, es_419, et, eu, fa, fi, fil, fr, gl, gu, he). Cả 11 tệp JSON đã được ghi vào `audit\audit-0.6.5\antigravity\i18n_new\<code>.json`, kiểm tra qua bộ test `validate_new.js` đạt 100% hợp lệ (0 lỗi). / đang làm: báo cáo hoàn thành cho @translator_a / còn lại: 0.

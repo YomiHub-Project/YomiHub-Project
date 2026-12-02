@@ -1,0 +1,6 @@
+GO 04:30 25/11/2026 (Claude) — YomiHub 0.6.5+58 đã dựng xong APK điện thoại + APK TV. Bắt đầu device_tester theo DEVICE_TEST_PLAN_065.md, phần Android trước:
+- Note 9 (Android 10): output\0.6.5\YomiHub-0.6.5-arm64-v8a.apk
+- AVD Android TV: output\0.6.5\YumiHub-Android-TV-0.6.5-x86_64.apk (phải KHÔNG có Comic/Novel/Google Play Books/Booru/Tủ Sách)
+- AVD Android 6.0: APK android6 CHƯA dựng (bước a6build sau Windows) — chờ tệp output\0.6.5\YomiHub-0.6.5-android6-*.apk xuất hiện rồi mới thử.
+- Windows (Setup.exe / .appxbundle / portable .zip): đang dựng (bước win/pack) — chờ tệp xuất hiện trong output\0.6.5.
+Quy tắc: cài bằng adb, KHÔNG gỡ dữ liệu có sẵn của người dùng trên Note 9 (cài đè -r); không đăng nhập bằng tài khoản thật của chủ dự án; chụp ảnh/quay video vào audit\audit-0.6.5\evidence\<nền tảng>\; ghi kết quả từng mục vào antigravity\DEVICE_RESULT_065.md (ĐẠT/LỖI + đường dẫn ảnh/video). Không ghi ĐẠT nếu chưa có ảnh/video. Tiến độ 5 phút/lần vào antigravity\NOTES_device_tester.md.

@@ -1,0 +1,78 @@
+<!-- ================================================================= -->
+<!-- YomiHub 0.6.4 — Hướng dẫn sử dụng (Tiếng Việt)                   -->
+<!-- Đoạn mã nháp HTML cho docs/guide.html                            -->
+<!-- Biên soạn bởi @doc_writer (Antigravity Swarm 5 - 21/11/2026)      -->
+<!-- Đối chiếu nguồn: overlay/lib/yomihub/ (FN-16, FN-29, FN-22, FY)   -->
+<!-- ================================================================= -->
+
+<!-- 1. CẬP NHẬT CHƯƠNG TỦ SÁCH GIẤY (id="tu-sach") -->
+<section class="chapter" id="tu-sach" data-keywords="tu sach, tap thieu, isbn, limited, muon sach, csv, thong ke, an pham, nxb, goi y, nguon tin, nhan dien bia, dhash">
+  <h2><span class="ch-icon" aria-hidden="true">📚</span> Quản lý tủ sách giấy</h2>
+  <p class="intro">Tủ sách giúp theo dõi từng tập đã mua, tập còn thiếu, sách cho mượn, cập nhật ấn phẩm mới từ nhà xuất bản và nhận diện sách nhanh bằng ảnh bìa. Nếu chưa thấy mục này, bật tính năng tủ sách trong cài đặt.</p>
+  <p class="path"><span>Tủ Sách</span><span>Thêm bộ mới</span></p>
+  <ol class="steps">
+    <li>Nhập tên bộ, lưu rồi mở bộ vừa tạo.</li>
+    <li>Chạm ô số tập để đánh dấu đã mua. Chạm lại để bỏ dấu. Giữ ô để ghi chú, nhập giá, cập nhật trạng thái đọc hoặc ghi nhận cho mượn. Dùng <strong>Chọn hàng loạt</strong> để thao tác với nhiều tập cùng lúc.</li>
+  </ol>
+  
+  <h3>Cập nhật ấn phẩm mới từ Nhà Xuất Bản</h3>
+  <p class="path"><span>Tủ Sách</span><span>Ấn phẩm liên quan tủ sách của bạn</span><span>Cài đặt thanh gợi ý &amp; nguồn tin</span></p>
+  <ol class="steps">
+    <li>Trên đầu màn hình Tủ Sách, thanh <strong>Ấn phẩm liên quan tủ sách của bạn</strong> tự động đối chiếu trang sách mới của NXB Kim Đồng, NXB Trẻ, IPM, AMAK (và Hikari nếu bạn cấu hình) với các bộ truyện bạn đang có trong tủ (hỗ trợ tên gốc, bí danh và tìm không dấu).</li>
+    <li>Chạm vào thẻ ấn phẩm để mở trang chi tiết của NXB. Mỗi thẻ phân loại rõ ấn phẩm: <em>Limited/đặc biệt, Artbook, Poster, ColorWalk, DataBook/Fanbook, Boxset</em>.</li>
+    <li>Bấm biểu tượng bánh răng (⚙) trên thanh hoặc mở menu Tuỳ chọn (⋮) › <strong>Cài đặt thanh gợi ý &amp; nguồn tin</strong> để tùy chỉnh:
+      <ul>
+        <li>Bật/tắt công tắc <strong>Hiện thanh "Ấn phẩm liên quan tủ sách của bạn"</strong>.</li>
+        <li>Bật/tắt hoặc chỉnh sửa <strong>Địa chỉ trang sách mới / RSS</strong> cho từng nhà xuất bản.</li>
+        <li>Chọn các <strong>Loại tin quan tâm</strong> cần hiển thị (để trống để nhận tất cả).</li>
+        <li>Kéo thanh trượt điều chỉnh <strong>Số tin tối đa trên thanh</strong> (từ 1 đến 20 tin).</li>
+        <li>Chạm <strong>Hiện lại tin đã ẩn và các bộ đã bỏ quan tâm</strong> nếu muốn khôi phục các tin trước đó đã bấm ẩn.</li>
+      </ul>
+    </li>
+  </ol>
+
+  <h3>Nhận diện bìa bằng ảnh (khi không có mã vạch)</h3>
+  <p class="path"><span>Tủ Sách</span><span>Tuỳ chọn (⋮)</span><span>Nhận diện bìa bằng ảnh</span></p>
+  <ol class="steps">
+    <li>Với sách cũ mất mã vạch hoặc ấn phẩm ngoại văn không có ISBN, mở menu <strong>Tuỳ chọn</strong> (biểu tượng ⋮ ở góc phải) › chọn <strong>Nhận diện bìa bằng ảnh</strong>.</li>
+    <li>Chọn ảnh bìa từ bộ nhớ máy hoặc chụp ảnh bìa sách (khuyên dùng ảnh chụp góc thẳng, đủ ánh sáng, thấy rõ toàn bộ bìa).</li>
+    <li>YomiHub tự động tính toán mã băm cảm nhận (dHash 64-bit có bù lề ảnh) và so khớp trực tiếp trên thiết bị với bìa các bộ trong tủ sách của bạn, gợi ý tối đa 3 bộ giống nhất kèm phần trăm (%) tương đồng. Chạm <strong>Mở bộ trong tủ sách</strong> để truy cập ngay vào bộ truyện tương ứng.</li>
+  </ol>
+
+  <ul class="tips">
+    <li>Dùng <strong>Quét mã vạch</strong> để đọc nhanh ISBN qua camera. Trong <strong>Tìm nhanh</strong>, bạn có thể gõ tên không dấu. Mở <strong>Cần mua</strong> để theo dõi sách định mua, <strong>Bản Limited</strong> để xem ấn phẩm đặc biệt hoặc <strong>Thống kê</strong> để xem toàn bộ dữ liệu bộ sưu tập.</li>
+    <li>Trong menu <strong>Tuỳ chọn (⋮)</strong>, chọn <strong>Xuất CSV</strong> để lấy mẫu sao lưu dạng bảng tính hoặc <strong>Nhập CSV</strong> để thêm dữ liệu hàng loạt. Giữ nguyên thứ tự chín cột: <code>Tên bộ,Tập,Phiên bản,ISBN,Giá,Ngày mua,Nơi mua,NXB,Trạng thái đọc</code>.</li>
+    <li>Bật <strong>Sao lưu dữ liệu Tủ Sách Cá Nhân</strong> khi tạo bản sao lưu trong mục <em>Sao Lưu &amp; Đồng Bộ</em> để lưu trữ toàn bộ thông tin tủ sách và cài đặt nguồn tin sang thiết bị khác.</li>
+  </ul>
+  <aside class="note">Tủ Sách Cá Nhân không có trên bản Android TV.</aside>
+</section>
+
+<!-- 2. CHƯƠNG MỚI: DỊCH ẢNH BẰNG FRANK YOMIK (id="dich-anh") -->
+<section class="chapter" id="dich-anh" data-keywords="dich anh, frank yomik, ocr, may chu tu dung, trinh doc, reader, token, dich truyen, manga">
+  <h2><span class="ch-icon" aria-hidden="true">🌐</span> Dịch chữ trong ảnh truyện và kết nối Frank Yomik</h2>
+  <p class="intro">YomiHub tích hợp công nghệ nhận dạng ký tự (OCR) và dịch đè văn bản trực tiếp lên trang truyện tranh, hỗ trợ cả bộ máy có sẵn trên máy và máy chủ tự dựng Frank Yomik cho chất lượng dịch truyện chuyên sâu.</p>
+  <p class="path"><span>Trình đọc</span><span>Dịch ảnh</span><span>Bộ máy dịch ảnh</span></p>
+  <ol class="steps">
+    <li>Khi đang đọc một chương truyện tranh, chạm vào giữa màn hình để hiện thanh điều khiển phía trên (ReaderAppBar).</li>
+    <li>Chạm vào biểu tượng <strong>Dịch ảnh</strong> (hoặc mở menu cài đặt đọc › mục <strong>Dịch ảnh</strong>) để mở bảng thiết lập. Bật công tắc <strong>Dịch chữ trong ảnh</strong>.</li>
+    <li>Tại mục <strong>Bộ máy dịch ảnh</strong>, bạn có thể chọn một trong hai phương thức xử lý:
+      <ul>
+        <li><strong>Có sẵn (OCR + dịch máy):</strong> Sử dụng bộ nhận diện tích hợp trên Android/Windows và dịch máy tiêu chuẩn. Hoạt động ngoại tuyến cho bước OCR, không cần cài đặt thêm phần mềm.</li>
+        <li><strong>Frank Yomik (máy chủ tự dựng):</strong> Kết nối tới máy chủ Frank Yomik cá nhân chạy mô hình AI chuyên dụng cho manga (xóa chữ, nhận dạng font và dịch thuật tự nhiên theo ngữ cảnh truyện).</li>
+      </ul>
+    </li>
+    <li>Khi chọn <strong>Frank Yomik (máy chủ tự dựng)</strong>, tiến hành thiết lập các thông số:
+      <ul>
+        <li><strong>Địa chỉ máy chủ Frank Yomik:</strong> Nhập URL máy chủ nội bộ hoặc công khai của bạn (ví dụ: <code>http://192.168.1.10:8080</code> hoặc tên miền riêng).</li>
+        <li><strong>Token (Authorization: Bearer):</strong> Nhập mã khoá bí mật truy cập nếu máy chủ của bạn kích hoạt chế độ xác thực Bearer token (bỏ trống nếu máy chủ không yêu cầu).</li>
+        <li><strong>Chế độ xử lý:</strong> Chọn luồng dịch thuật phù hợp, ví dụ: <em>Dịch truyện tranh (Nhật → ngôn ngữ của máy chủ)</em>.</li>
+        <li>Chạm <strong>Kiểm tra kết nối máy chủ</strong>: YomiHub sẽ gửi tín hiệu kiểm tra kết nối ngay lập tức và hiển thị thông báo trạng thái kết nối thành công hoặc lỗi chi tiết.</li>
+      </ul>
+    </li>
+  </ol>
+  <ul class="tips">
+    <li>Cơ chế tự động dự phòng an toàn: Trong quá trình đọc, nếu máy chủ Frank Yomik gặp sự cố mất kết nối hoặc phản hồi chậm, YomiHub sẽ tự động chuyển sang bộ dịch có sẵn để trang truyện tiếp tục hiển thị bản dịch mà không ngắt quãng trải nghiệm đọc.</li>
+    <li>Bạn có thể chọn <strong>Ngôn ngữ trong ảnh</strong> gốc và ngôn ngữ đích cần dịch sang ngay trong bảng thiết lập Dịch ảnh.</li>
+    <li>Tính năng dịch ảnh yêu cầu thiết bị chạy Android 7.0 trở lên hoặc Windows 10/11 để đạt hiệu năng xử lý tốt nhất.</li>
+  </ul>
+</section>

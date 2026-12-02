@@ -1,0 +1,29 @@
+DONE Phần E — Đợt 2 (YomiHub 0.6.7)
+Thời gian hoàn tất: 2026-11-26 22:24 (+07:00)
+Điều phối: Google Antigravity /swarm ("YomiHub 0.6.7 - Phan E r2 (Issue #2, Tizen CI, Review)")
+
+Sản phẩm đã hoàn thành & được @verifier kiểm chứng độc lập (REVIEW_067_r2.md — 4/4 HẠNG MỤC ĐẠT):
+
+1. E1 — Sửa Issue #2 phía ứng dụng (đúng 5 tệp trong overlay/ + 3 tệp trong antigravity/):
+   - overlay/lib/yomihub/extensions/repo_log_format.dart (tạo mới, thuần Dart: sanitizeRepoUrl, formatExtensionLogHeader, RepoFailureKind, RepoRefreshFailure, classifyRepoError, findDuplicateRepoHosts, repoDisplayLabel)
+   - overlay/lib/services/isolate_service.dart (dùng formatExtensionLogHeader kèm source.id, source.version, URL kho đã làm sạch)
+   - overlay/lib/services/fetch_item_sources.dart (thêm RepoRefreshResult + refreshExtensionReposDetailed tách 2 kho cùng host & phân loại lỗi DNS/hết thời gian/HTTP/định dạng sai/mạng; giữ nguyên chữ ký refreshExtensionRepos tương thích yh_056_part_c_test.dart)
+   - overlay/lib/modules/browse/browse_screen.dart (hiển thị tối đa 3 kho lỗi + lý do ngắn trong BotToast 5s dùng 1 literal tr() duy nhất + log 1 dòng đầy đủ)
+   - overlay/test/yh_067_issue2_test.dart (tạo mới: sanitizeRepoUrl, formatExtensionLogHeader, classifyRepoError, 2 kho cùng host + refreshExtensionRepos)
+   - audit/audit-0.6.7/antigravity/I18N_KEYS_067_r2.md (2 khóa tr() mới + bản dịch VI/EN để Claude gộp vào assets/yomihub_i18n/*.json)
+   - audit/audit-0.6.7/antigravity/ISSUE2_FIX_067.md
+   - audit/audit-0.6.7/antigravity/NOTES_issue_fixer.md
+   - Lưu ý: Không chạy flutter/dart/job runner theo quy tắc; đã kiểm cân bằng ngoặc ()[]{} OK stack=0 trên cả 5 tệp Dart.
+
+2. E2 — Đóng gói Tizen không cần chứng chỉ & phím remote:
+   - audit/audit-0.6.7/antigravity/tizen/tools/check_es5.mjs (Node thuần 0 phụ thuộc: --self-test PASS 14 ca âm tính + 3 ca biên ES5; thử âm tính chuỗi ES6+ báo 5 lỗi; quet 8/8 tệp tizen/js/*.js PASS exit 0)
+   - audit/audit-0.6.7/antigravity/tizen/ci/tizen-wgt.yml (workflow GitHub Actions: chạy check_es5.mjs, nén root .wgt YumiHub-SamsungTV-<version>-unsigned.wgt + .sha256 làm artifact; bước ký Tizen CLI để tắt sẵn khi chưa có TIZEN_AUTHOR_P12 / TIZEN_DIST_P12)
+   - audit/audit-0.6.7/antigravity/tizen/js/remote.js & app.js (đăng ký registerKeyBatch/registerKey bọc try/catch đủ MediaPlayPause/MediaPlay/MediaPause/MediaStop/MediaRewind/MediaFastForward & ColorF0Red..ColorF3Blue; xử lý ColorF0–3 chuyển 4 tab thanh bên + Return 10009)
+   - audit/audit-0.6.7/antigravity/tizen/README_tizen.md (cập nhật hướng dẫn check_es5.mjs, tizen-wgt.yml, ColorF0–3)
+   - 6 ảnh chụp thật 1920x1080 qua Chrome headless (0 console error, 6 MD5 khác nhau): audit/audit-0.6.7/antigravity/tizen/shots/r2_01_color_f0_library.png .. r2_06_return_10009_detail.png
+   - audit/audit-0.6.7/antigravity/NOTES_tizen_ci.md
+
+3. E3 — Kiểm chứng độc lập & Tiến độ:
+   - audit/audit-0.6.7/antigravity/REVIEW_067_r2.md (4/4 ĐẠT: 10 nhóm tệp bị khóa không bị chạm, 0 bí mật, 0 chuỗi "Kiritokmn Extension Repo")
+   - audit/audit-0.6.7/antigravity/NOTES_verifier.md
+   - audit/audit-0.6.7/antigravity/NOTES_067.md

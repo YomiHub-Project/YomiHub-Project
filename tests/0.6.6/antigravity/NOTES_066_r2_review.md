@@ -1,0 +1,10 @@
+# Nhật ký tiến độ R2-2 (`code-reviewer`) — Rà soát thay đổi 0.6.6
+
+- **22:00**: Bắt đầu nhiệm vụ R2-2. Đọc `BRIEF_COMMON_066.md`, `BRIEF_antigravity_066_r2.md`, kiểm tra `git diff 7028da1 --stat -- overlay` (24 tệp, +919/-93 dòng). Đang đọc tài liệu nền tảng (`04_technical_lesson`, `07_performance_rules`, `TECHNICAL_UPDATE_NOTES.md` từ dòng 3964).
+- **22:09**: Hoàn tất rà soát toàn bộ `git diff 7028da1 -- overlay` (24 tệp) + 5 tệp Claude mới cập nhật trong working tree (`anime_player_view.dart`, `booru_api.dart`, `booru_screen.dart`, `en.json`, `yh_066_log_fixes_test.dart`).
+- Phát hiện **4 lỗi Cao · 6 lỗi TB · 4 lỗi Thấp**:
+  - Cao: (C1) 5 khóa `tr()` thiếu trong `en.json` + 14 khóa mới chưa đồng bộ sang 65 tệp ngôn ngữ khác (`yh_049`, `yh_058` sẽ trượt); (C2) `YomiMes.fallbackBridge()` race song song & cache không xóa khi `setRemoteUrl`; (C3) `isolate_service`/`yomi_suggestions` đánh dấu `markSetup` vĩnh viễn khi `MesUnavailableException` xảy ra lúc đang tự cài nền; (C4) `BookshelfStore` sao lưu/khôi phục ảnh trùng `_baseName`, bỏ qua ghi đè trên cùng máy, thiếu chặn `..` và `onRestored()` `unawaited`.
+  - TB: (TB1) `installWindows`/`autoInstallWindows` mất progress UI & restart kép JVM; (TB2) `needsAndroidRuntime`/`_incompatible` bỏ sót `NoClassDefFoundError`/`ClassNotFoundException` và gói `android.*` khác; (TB3) `bsParseMoney` sai x100 với `"120.000,50"`; (TB4) `YomiQuickBackup._reportCloudResult` gắn listener muộn & rò rỉ; (TB5) `_SauceThumbState` thiếu `didUpdateWidget`; (TB6) `yomiSwitchMap` treo nếu inner stream đóng đồng bộ.
+  - Thấp: (T1) `vbook.js` `__vbLooseDecls`/`__vbExpandLoads`; (T2) biên CSV/ngày đến hạn Tủ Sách; (T3) `cloud_backup_service`/`screen` biên nhỏ; (T4) `lnreader/service.dart` protocol-relative & `mv2_nav_shell.dart` shrink layout gap.
+- Xuất 4 bản vá tại `audit/audit-0.6.6/antigravity/patches_066/review_01..04.diff`, kiểm tra toàn bộ bằng `git apply --check` → **4/4 exit 0**.
+- Đã ghi báo cáo chi tiết vào `audit/audit-0.6.6/antigravity/REVIEW_CLAUDE_066.md`.

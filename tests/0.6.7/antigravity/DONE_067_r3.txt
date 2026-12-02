@@ -1,0 +1,29 @@
+DONE Phần F — Đợt 3 (YomiHub 0.6.7)
+Thời gian hoàn tất: 2026-11-26 23:11 (+07:00)
+Điều phối: Google Antigravity /swarm ("YomiHub 0.6.7 - Phan F r3 (Yomi-Website, README, Player Stall)")
+
+Sản phẩm đã hoàn thành & được @verifier kiểm chứng độc lập (REVIEW_067_r3.md — 7/7 HẠNG MỤC ĐẠT):
+
+1. F1 — Cập nhật Yomi-Website & nháp README cho 0.6.7:
+   - Yomi-Website (chỉ sửa đúng 6 tệp HTML; privacy.html, en/privacy.html, assets/site.css, assets/site.js, wp-export/, tools/ nguyên vẹn 100%):
+     + D:\A.I Project\A.I Project - YomiHub Project\Yomi-Website\index.html & en\index.html: thêm "Có gì mới trong 0.6.7" / "What's new in 0.6.7" từ YomiHub-0.6.7-changelog.md, cập nhật 0.6.7 & meta description, không thêm link tải trực tiếp.
+     + D:\A.I Project\A.I Project - YomiHub Project\Yomi-Website\download.html & en\download.html: đổi link/tên tệp sang v0.6.7/0.6.7 (giữ 18 data-pat có {v}, khớp bảng gói changelog, không bịa SHA-256 giả), thêm khối #samsung-tv "Samsung TV (Tizen 4.0+) — bản xem trước".
+     + D:\A.I Project\A.I Project - YomiHub Project\Yomi-Website\guide.html & en\guide.html: thêm chương id="samsung-tv" "Samsung TV (Tizen)" (phím remote + màu A-D + nhập sao lưu) khớp id VI/EN.
+   - audit/audit-0.6.7/antigravity/README_067_draft.md: nâng lên 0.6.7, bảng tải v0.6.7, "Có gì mới ở 0.6.7", mục Samsung TV (Tizen 4.0+), giữ GitHub Pages + thêm link WordPress https://yomihubproject.wordpress.com/.
+   - 8 ảnh chụp thật Chrome headless (1366x900 & 390x844, 0 lỗi console, 8 MD5 khác nhau):
+     audit/audit-0.6.7/antigravity/web_shots/r3_01_index_desktop.png .. r3_08_en_index_desktop.png
+   - audit/audit-0.6.7/antigravity/NOTES_web_writer.md
+
+2. F2 — Phân tích trình phát khựng 3,8–4,2 s (KHÔNG sửa overlay/):
+   - audit/audit-0.6.7/antigravity/PLAYER_STALL_067.md: đối chiếu log logs_17.txt (trích <= 3 dòng/chỗ), xếp hạng 6 giả thuyết kèm tệp:dòng, và hướng dẫn đo trước/sau sửa.
+   - 4 bản vá diff đề xuất trong audit/audit-0.6.7/antigravity/patches_067_r3/ (KHÔNG áp vào overlay/, git apply --check từng tệp và gộp 4/4 đều EXIT 0):
+     + 01_observe_seekable_no_sync_ffi.diff
+     + 02_cache_episode_nav_mobile_controls.diff
+     + 03_skip_redundant_font_write_and_db_churn.diff
+     + 04_dedup_stop_before_open_on_switch.diff
+   - audit/audit-0.6.7/antigravity/NOTES_player_profiler.md
+
+3. F3 — Kiểm chứng độc lập & Tiến độ:
+   - audit/audit-0.6.7/antigravity/REVIEW_067_r3.md (7/7 ĐẠT, 0 bí mật, 0 chuỗi "Kiritokmn Extension Repo", 0 SHA-256 giả)
+   - audit/audit-0.6.7/antigravity/NOTES_verifier.md
+   - audit/audit-0.6.7/antigravity/NOTES_067.md

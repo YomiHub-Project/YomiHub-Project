@@ -1,0 +1,69 @@
+25/11 02:41:21 === BAT DAU dung bo goi chinh 0.6.5 ===
+25/11 02:41:21 --> buoc sync
+25/11 02:41:45 <-- buoc sync exit=0 (0 phut)
+25/11 02:41:45 --> buoc test
+25/11 02:50:55 <-- buoc test exit=1 (9 phut)
+25/11 02:50:55 DUNG vi buoc test loi
+25/11 03:01:27 === BAT DAU dung bo goi chinh 0.6.5 ===
+25/11 03:01:27 --> buoc sync
+25/11 03:01:49 <-- buoc sync exit=0 (0 phut)
+25/11 03:01:49 --> buoc test
+25/11 03:14:06 <-- buoc test exit=0 (12 phut)
+25/11 03:14:06 --> buoc apk
+25/11 03:57:37 <-- buoc apk exit=0 (44 phut)
+25/11 03:57:38 --> buoc tv
+25/11 04:23:50 <-- buoc tv exit=0 (26 phut)
+25/11 04:23:50 --> buoc wintest
+25/11 04:28:59 <-- buoc wintest exit=0 (5 phut)
+25/11 04:28:59 --> buoc win
+25/11 04:54:02 <-- buoc win exit=0 (25 phut)
+25/11 04:54:02 --> buoc pack
+25/11 04:58:17 <-- buoc pack exit=0 (4 phut)
+25/11 04:58:17 --> buoc a6build
+25/11 06:36:20 === BAT DAU dung bo goi chinh 0.6.5 ===
+25/11 06:36:20 cho khoa: A6 04:58
+25/11 06:43:50 === BAT DAU dung bo goi chinh 0.6.5 ===
+25/11 06:43:51 cho khoa: A6 04:58
+25/11 06:50:55 --> buoc sync
+25/11 06:51:52 <-- buoc sync exit=0 (1 phut)
+25/11 06:51:52 --> buoc test
+25/11 07:12:51 <-- buoc test exit=0 (21 phut)
+25/11 07:12:51 --> buoc apk
+25/11 07:48:29 <-- buoc apk exit=0 (36 phut)
+25/11 07:48:29 --> buoc tv
+25/11 08:21:32 <-- buoc tv exit=0 (33 phut)
+25/11 08:21:32 --> buoc wintest
+25/11 08:27:08 <-- buoc wintest exit=0 (6 phut)
+25/11 08:27:08 --> buoc win
+25/11 08:52:22 <-- buoc win exit=0 (25 phut)
+25/11 08:52:22 --> buoc pack
+25/11 08:56:20 <-- buoc pack exit=0 (4 phut)
+25/11 08:56:20 --> buoc a6build
+25/11 09:22:34 <-- buoc a6build exit=0 (26 phut)
+25/11 09:22:34 --> buoc a6copy
+25/11 09:25:07 <-- buoc a6copy exit=0 (3 phut)
+25/11 09:25:07 --> buoc verify
+25/11 09:29:01 <-- buoc verify exit=0 (4 phut)
+25/11 09:29:01 === XONG bo goi chinh 0.6.5 (gom APK android6 + verify) ===
+25/11 09:46:47 === BAT DAU dung bo goi chinh 0.6.5 ===
+25/11 09:46:47 --> buoc sync
+25/11 09:47:21 <-- buoc sync exit=0 (1 phut)
+25/11 09:47:21 --> buoc test
+25/11 09:59:26 <-- buoc test exit=0 (12 phut)
+25/11 09:59:26 --> buoc apk
+25/11 10:23:24 <-- buoc apk exit=0 (24 phut)
+25/11 10:23:24 --> buoc tv
+25/11 10:47:00 <-- buoc tv exit=0 (24 phut)
+25/11 10:47:00 --> buoc wintest
+25/11 10:49:38 <-- buoc wintest exit=0 (3 phut)
+25/11 10:49:38 --> buoc win
+25/11 11:15:07 <-- buoc win exit=0 (25 phut)
+25/11 11:15:07 --> buoc pack
+25/11 11:19:06 <-- buoc pack exit=0 (4 phut)
+25/11 11:19:06 --> buoc a6build
+25/11 11:36:00 <-- buoc a6build exit=0 (17 phut)
+25/11 11:36:00 --> buoc a6copy
+25/11 11:36:25 <-- buoc a6copy exit=0 (0 phut)
+25/11 11:36:25 --> buoc verify
+25/11 11:38:58 <-- buoc verify exit=0 (3 phut)
+25/11 11:38:58 === XONG bo goi chinh 0.6.5 (gom APK android6 + verify) ===

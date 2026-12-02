@@ -1,0 +1,9 @@
+XONG r4 25/11/2026 ~02:55 - Changelog, README đủ mục Standard, R1-R6, docs_065 + site.js đã làm; không sửa overlay/docs gốc, không chạy build.
+Tệp kết quả:
+- codex/CHANGELOG_065_draft.md (mới)
+- codex/README_065_draft.md (thêm Yêu cầu hệ thống, Sử dụng, Lộ trình, Đóng góp, Giấy phép, Liên hệ, Lời cảm ơn)
+- codex/LOG_COVERAGE_065.md, codex/FEATURE_CHECK_065.md (sửa R1-R6 + mục "Đính chính 0.6.5 r3")
+- codex/DOCS_065_CHANGES.md (mới)
+- release/docs_065/assets/site.js (mới, sửa dòng 369, 382 sang repo YomiHub-Project)
+- copilot/NOTES_r4.md
+Còn lại cho Claude: N2, N14, B3, L4 trong changelog chưa có tệp:dòng; tên 18 asset chưa xác minh với Release thật; xoá dòng "bản bàn giao" ở download*.html:49 khi phát hành.

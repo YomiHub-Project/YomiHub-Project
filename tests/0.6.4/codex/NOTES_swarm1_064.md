@@ -1,0 +1,12 @@
+- 2026-11-21 | Bắt đầu Phần C: đã đọc brief và AGENTS; chỉ ghi thư mục codex, Git chỉ đọc, không dựng ứng dụng.
+- 2026-11-21 | Đã chia việc cho log_analyst, feature_auditor, projects_diff; reviewer kiểm chéo sau khi có báo cáo; giữ giới hạn chỉ đọc mã nguồn.
+- 2026-11-21 | log_analyst kiểm đếm logs_13: 77 ERROR + 890 WARNING = 967 sự kiện; mẫu log phải che nội dung riêng và ID.
+- 2026-11-21 | feature_auditor xác định 43 Feature Check, 16 YomiHub Update, 9 nhóm New Filter và 30 FN Tủ Sách từ JSON đã che.
+- 2026-11-21 | projects_diff đang chuẩn hóa 689 dòng sheet GitHub, xử lý dòng tiếp nối và nhóm công cụ không được thêm.
+- 2026-11-21 | Baseline HEAD ecaef944a7b2ae516ac61e7ac990defcc46b9084; tag v0.6.3 1cb297dece6c27557b32a571f13310400fba97aa; lúc khảo sát diff lib/Kotlin rỗng.
+- 2026-11-21 | projects_diff phát hiện 5 liên kết công cụ bị quy tắc loại trừ đang có sẵn trong About; sẽ tách danh sách cần gỡ/tạm ẩn khỏi dự án thiếu hợp lệ, không sửa overlay.
+- 2026-11-21 | Kiểm độc lập thứ tự U1–U16 theo JSON hiện tại; không dùng lại số mục lệch trong ghi chú 0.6.3.
+- 2026-11-21 | feature_auditor thấy mã bộ lọc V2/công tắc giao diện, Merge trong Settings, Drive hai provider và nhãn logger; tiếp tục xác minh thiếu sót Tủ Sách và giới hạn nền tảng.
+- 2026-11-21 | reviewer đã khởi động kiểm độc lập; yêu cầu kiểm nội dung tại dòng thật, số tổng, phân loại dự án và rò rỉ dữ liệu.
+- 2026-11-21 | reviewer đếm độc lập xác nhận 77 ERROR + 890 WARNING và 43/16 yêu cầu; phát hiện thêm 2 liên kết công cụ cần loại trừ, đã phản hồi projects_diff.
+- 2026-11-21 | Root kiểm bảng log_event_map: đối chiếu số dòng duy nhất, tổng severity và nhóm để ngăn đếm trùng; bảng chỉ giữ metadata, không sao nguyên văn log riêng.

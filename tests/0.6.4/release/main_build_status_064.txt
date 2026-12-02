@@ -1,0 +1,27 @@
+21/11 17:48:18 === BAT DAU dung bo goi chinh 0.6.4 ===
+21/11 17:48:19 --> buoc sync
+21/11 17:48:19 NGOAI LE buoc sync: LỖI: git không báo tệp overlay nào thay đổi
+21/11 17:48:19 <-- buoc sync exit=99 (0 phut)
+21/11 17:48:19 DUNG vi buoc sync loi
+21/11 17:49:40 === BAT DAU dung bo goi chinh 0.6.4 ===
+21/11 17:49:40 --> buoc sync
+21/11 17:49:45 <-- buoc sync exit=0 (0 phut)
+21/11 17:49:45 --> buoc test
+21/11 18:16:55 <-- buoc test exit=0 (27 phut)
+21/11 18:16:55 --> buoc apk
+21/11 19:12:20 <-- buoc apk exit=0 (55 phut)
+21/11 19:12:20 --> buoc tv
+21/11 19:52:17 <-- buoc tv exit=0 (40 phut)
+21/11 19:52:17 --> buoc wintest
+21/11 20:01:47 <-- buoc wintest exit=0 (9 phut)
+21/11 20:01:47 --> buoc win
+21/11 20:25:47 <-- buoc win exit=0 (24 phut)
+21/11 20:25:47 --> buoc pack
+21/11 20:31:44 <-- buoc pack exit=0 (6 phut)
+21/11 20:31:44 --> buoc a6build
+21/11 21:37:47 <-- buoc a6build exit=0 (66 phut)
+21/11 21:37:47 --> buoc a6copy
+21/11 21:38:03 <-- buoc a6copy exit=0 (0 phut)
+21/11 21:38:03 --> buoc verify
+21/11 21:39:39 <-- buoc verify exit=0 (2 phut)
+21/11 21:39:39 === XONG bo goi chinh 0.6.4 (gom APK android6 + verify) ===

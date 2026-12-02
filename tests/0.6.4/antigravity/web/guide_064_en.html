@@ -1,0 +1,78 @@
+<!-- ================================================================= -->
+<!-- YomiHub 0.6.4 — User Guide (English)                             -->
+<!-- Draft HTML snippets for docs/en/guide.html                       -->
+<!-- Prepared by @doc_writer (Antigravity Swarm 5 - 21/11/2026)       -->
+<!-- Cross-referenced with overlay/lib/ and overlay/assets/yomihub_i18n/en.json -->
+<!-- ================================================================= -->
+
+<!-- 1. UPDATED CHAPTER: PERSONAL BOOKSHELF (id="tu-sach") -->
+<section class="chapter" id="tu-sach" data-keywords="bookshelf, missing volumes, isbn, limited edition, loan, csv, statistics, releases, publisher, suggestions, news sources, recognise cover, dhash">
+  <h2><span class="ch-icon" aria-hidden="true">📚</span> Manage your physical book collection</h2>
+  <p class="intro">Track the volumes you own, missing volumes, lent books, receive new release alerts from publishers matching your collection, and quickly identify books by cover photo. If the bookshelf is not visible, enable it in settings.</p>
+  <p class="path"><span>Bookshelf</span><span>Add new series</span></p>
+  <ol class="steps">
+    <li>Enter a series name, save it and open the series you just created.</li>
+    <li>Tap a volume number to mark it as owned. Tap again to clear the mark. Press and hold to add a note, enter a price, update reading progress or record a loan. Use <strong>Bulk select</strong> to work with several volumes at once.</li>
+  </ol>
+
+  <h3>Publisher releases matching your collection</h3>
+  <p class="path"><span>Bookshelf</span><span>Releases related to your bookshelf</span><span>Suggestion bar &amp; news sources</span></p>
+  <ol class="steps">
+    <li>At the top of the Bookshelf screen, the <strong>Releases related to your bookshelf</strong> bar automatically checks the new-book pages of NXB Kim Đồng, NXB Trẻ, IPM, AMAK (and Hikari if configured) against series in your shelf (supporting original titles, aliases, and accent-insensitive search).</li>
+    <li>Tap any card to open the publisher's product page. Each card indicates the kind of release: <em>Limited/special, Artbook, Poster, ColorWalk, DataBook/Fanbook, Boxset</em>.</li>
+    <li>Tap the gear icon (⚙) on the bar or open the Options menu (⋮) › <strong>Suggestion bar &amp; news sources</strong> to customize:
+      <ul>
+        <li>Toggle the switch <strong>Show the "Releases related to your bookshelf" bar</strong>.</li>
+        <li>Enable/disable or edit the <strong>New book page / RSS address</strong> for each publisher.</li>
+        <li>Select interested <strong>Release kinds</strong> (leave unselected to follow all).</li>
+        <li>Adjust the slider for <strong>Maximum cards on the bar</strong> (from 1 to 20).</li>
+        <li>Tap <strong>Restore hidden news and muted series</strong> to recover previously dismissed cards.</li>
+      </ul>
+    </li>
+  </ol>
+
+  <h3>Recognise a cover from a photo (without barcodes)</h3>
+  <p class="path"><span>Bookshelf</span><span>Options (⋮)</span><span>Recognise a cover from a photo</span></p>
+  <ol class="steps">
+    <li>For older books with damaged barcodes or imported editions lacking an ISBN, tap the <strong>Options</strong> menu (⋮ in the top-right corner) › select <strong>Recognise a cover from a photo</strong>.</li>
+    <li>Pick an image from device storage or take a photo of the book cover (for best results, take the whole cover straight on and well lit).</li>
+    <li>YomiHub computes a perceptual hash (64-bit dHash with margin tolerance) entirely on-device and compares it against covers in your bookshelf, suggesting up to 3 best-matching series with a similarity percentage. Tap <strong>Open the series in the bookshelf</strong> to view the series details immediately.</li>
+  </ol>
+
+  <ul class="tips">
+    <li>Use <strong>Scan barcode</strong> to read an ISBN via camera. In <strong>Quick Search</strong>, you can enter titles without accents. Open <strong>To Buy</strong> for your shopping list, <strong>Limited Edition</strong> for special editions, or <strong>Statistics</strong> for collection totals.</li>
+    <li>Under <strong>Options (⋮)</strong>, choose <strong>Export bookshelf CSV</strong> for spreadsheet backup or <strong>Import CSV</strong> to add records in bulk. Keep the nine column headings in this order: <code>Tên bộ,Tập,Phiên bản,ISBN,Giá,Ngày mua,Nơi mua,NXB,Trạng thái đọc</code>.</li>
+    <li>Turn on <strong>Back up Personal Bookshelf data</strong> when creating a backup under <em>Backup &amp; Sync</em> to migrate your collection and feed preferences to another device.</li>
+  </ul>
+  <aside class="note">Personal Bookshelf is unavailable on Android TV.</aside>
+</section>
+
+<!-- 2. NEW CHAPTER: IMAGE TRANSLATION & FRANK YOMIK (id="dich-anh") -->
+<section class="chapter" id="dich-anh" data-keywords="image translation, frank yomik, ocr, self-hosted server, reader, token, translate manga, comic translation">
+  <h2><span class="ch-icon" aria-hidden="true">🌐</span> Translate text in comic pages &amp; Frank Yomik server</h2>
+  <p class="intro">YomiHub features optical character recognition (OCR) and in-place text translation rendered directly over comic pages, supporting both built-in device engines and self-hosted Frank Yomik servers for advanced manga rendering.</p>
+  <p class="path"><span>Reader</span><span>Image translation</span><span>Image translation engine</span></p>
+  <ol class="steps">
+    <li>While reading a comic chapter, tap the center of the screen to reveal the top ReaderAppBar.</li>
+    <li>Tap the <strong>Image translation</strong> button (or open the reader settings sheet › <strong>Image translation</strong> section). Turn on <strong>Translate text in images</strong>.</li>
+    <li>In <strong>Image translation engine</strong>, select your preferred processing mode:
+      <ul>
+        <li><strong>Built-in (OCR + machine translation):</strong> Uses local ML Kit / Windows OCR text recognition with standard machine translation. Works offline for OCR with zero external setup.</li>
+        <li><strong>Frank Yomik (self-hosted server):</strong> Connects to your dedicated Frank Yomik instance running specialized deep learning models tailored for manga (text inpainting, font matching, and contextual translation).</li>
+      </ul>
+    </li>
+    <li>When <strong>Frank Yomik (self-hosted server)</strong> is selected, configure the server credentials:
+      <ul>
+        <li><strong>Frank Yomik server address:</strong> Enter the HTTP address of your server (e.g. <code>http://192.168.1.10:8080</code> or a public domain).</li>
+        <li><strong>Token (Authorization: Bearer):</strong> Enter the secret access token if authentication is enabled on your Frank Yomik server (leave blank if unauthenticated).</li>
+        <li><strong>Processing mode:</strong> Select the translation pipeline, e.g. <em>Translate manga (Japanese → server language)</em>.</li>
+        <li>Tap <strong>Test the server connection</strong>: YomiHub will ping the server immediately and display a status SnackBar indicating connection health or the specific network error.</li>
+      </ul>
+    </li>
+  </ol>
+  <ul class="tips">
+    <li>Automatic fallback protection: If the Frank Yomik server disconnects, times out, or fails during active reading, YomiHub seamlessly falls back to the built-in translation engine for that page to prevent reading interruption.</li>
+    <li>You can customize the source language detected on the page and the target language directly in the Image translation settings.</li>
+    <li>Image translation requires Android 7.0+ or Windows 10/11 for optimal performance.</li>
+  </ul>
+</section>

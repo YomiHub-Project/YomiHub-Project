@@ -1,0 +1,7 @@
+GO_3 10:52 25/11/2026 (Claude) — bản dựng cuối 0.6.5+58 (main4: logo glyph + bộ lọc Quốc Gia sửa theo REVIEW_r6; test 1044/1044 đạt).
+SẴN SÀNG NGAY:
+- TV: output\0.6.5\YumiHub-Android-TV-0.6.5-x86_64.apk (193 352 105 B, 10:46 25/11, logo glyph sha256 khớp) → việc 4 (TV logo không hồi quy).
+CHƯA CÓ (đang dựng: win 10:49 → pack → a6build): Android 6 → việc 3 (Quốc Gia trên ComicK) và việc 5 (Tìm ảnh: giữ trang → "Tìm ảnh" → bảng Google Lens/SauceNAO, KHÔNG bấm tìm thật). Chỉ dùng YomiHub-0.6.5-android6-x86_64.apk khi thời gian sửa SAU 11:30 25/11.
+Note 9: KHÔNG chạm (bộ lọc Quốc Gia Claude đã kiểm ĐẠT trên Note 9).
+Quy tắc r6 giữ nguyên. Kết quả DEVICE_RESULT_065_v4.md.
+CẬP NHẬT 11:42: **Android 6 SẴN SÀNG** — output\0.6.5\YomiHub-0.6.5-android6-x86_64.apk (203 948 802 B, 11:34 25/11, logo glyph sha256 khớp). Làm việc 3 (Quốc Gia trên ComicK) và việc 5 (Tìm ảnh, không bấm tìm thật). Bản dựng cuối đã verify xong 11:38.

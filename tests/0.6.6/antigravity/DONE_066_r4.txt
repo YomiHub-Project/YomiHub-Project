@@ -1,0 +1,24 @@
+DONE_066_r4 (@reviewer — Phần D, đợt r4)
+Ngày: 2026-11-26
+
+1. CÁC TỆP ĐÃ RÀ SOÁT (7 tệp overlay, git diff HEAD trống, git diff dc850f3 có 7 files / +53 -41):
+- overlay/lib/modules/browse/sources/sources_screen.dart (UI-15): ĐẠT (ngoặc OK, không hồi quy)
+- overlay/lib/yomihub/ui/mangayomi_v2/mv2_manga_card.dart (UI-16): ĐẠT (ngoặc OK, ghi chú 2 điểm biên Thấp khi test thiết bị)
+- overlay/lib/modules/novel/novel_reader_view.dart (UI-17): ĐẠT (ngoặc OK, TTS bar cao ~67px từ 145..212 < bottom 215)
+- overlay/lib/yomihub/player/yomi_shorts.dart (UI-18): ĐẠT (ngoặc OK, cuộn được khi cửa sổ thấp, tôn trọng SafeArea)
+- overlay/lib/modules/manga/home/manga_home_screen.dart (UI-19): CẦN SỬA [TB] tại dòng 763-770 (.clamp(200.0, double.infinity) gây tràn dọc khi size.height - kb < 200 và SafeArea đặt ngoài SizedBox)
+- overlay/lib/modules/more/settings/appearance/appearance_screen.dart (UI-11): ĐẠT (ngoặc OK, hết title: Row)
+- overlay/lib/modules/more/settings/reader/reader_screen.dart (UI-11): ĐẠT (ngoặc OK, hết title: Row)
+
+2. CÁC TỆP ĐÃ TẠO TRONG audit/audit-0.6.6/antigravity/:
+- audit/audit-0.6.6/antigravity/NOTES_066_r4_review.md
+- audit/audit-0.6.6/antigravity/patches_066/r4_01_manga_filter_sheet_clamp.diff
+- audit/audit-0.6.6/antigravity/DONE_066_r4.txt
+
+3. KẾT QUẢ KIỂM CHỨNG:
+- Kiểm tra cân bằng ngoặc ()[]{} bằng Node.js (lexer Dart) trên cả 7 tệp overlay/: 7/7 OK.
+- Sinh patch r4_01_manga_filter_sheet_clamp.diff bằng git diff --no-index từ bản sao _work/r4/{a,b}/.
+- git -C "D:\A.I Project\A.I Project - YomiHub Project\YomiHub-Project" apply --check "audit/audit-0.6.6/antigravity/patches_066/r4_01_manga_filter_sheet_clamp.diff": exit code 0.
+- Áp thử lên bản sao kiểm chứng _work/r4/c/: exit code 0; kiểm tra ngoặc sau áp: OK.
+- Xác nhận quy tắc cứng: chỉ ghi trong audit/audit-0.6.6/antigravity/; không sửa overlay/, docs/, README.md, TECHNICAL_UPDATE_NOTES.md, A.I Brain - Second Brain/; không chạy flutter/dart/gradle/adb/AVD; không git commit/push; không chạy R4-3.
+- Xác nhận `git status --short`: chỉ còn sẵn `M assets/logo/yomihub_logo_1024.png`, `?? YomiHub-Project/`, `?? src/mangayomi-0.9.96/`; không có tệp nào ngoài `audit/audit-0.6.6/antigravity/` do `@reviewer` chạm.

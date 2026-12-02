@@ -1,0 +1,8 @@
+DONE_r8 2026-11-25 11:53
+- Viec 1: A6_COVERS_065.md HOAN TAT (ComicK 4/4 bia tai du sau 60s; YomiA6Tls nap 121 CA goc; MangaDex loi do ISP chan SNI mangadex.org).
+- Viec 2: SECOND_BRAIN_065_draft.md da bo sung 4 bai hoc (f)-(i), khong sua Second Brain goc.
+- Viec 3: Android 6 ban 11:34:41 (versionCode=4058) ComicK Quoc Gia Phat Hanh (Manga/Manhwa/Manhua) & Danh Muc (khong Type), MangaDex khong gop Original language vao Quoc Gia -> DAT.
+- Viec 4: Android TV ban 10:45:54 armeabi-v7a (versionCode=1058) logo sach+play+BETA ro net, khong hoi quy, khong muc cam -> DAT.
+- Viec 5: Android 6 ban 11:34:41 (versionCode=4058) giu trang -> "Tim anh" -> bang Google Lens/SauceNAO, khong bam tim that -> DAT.
+- Note 9 (281038ac31217ece): KHONG CHAM.
+- Bao cao: audit/audit-0.6.5/antigravity/DEVICE_RESULT_065_v4.md

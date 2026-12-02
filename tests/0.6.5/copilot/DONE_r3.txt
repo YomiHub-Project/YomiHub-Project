@@ -1,0 +1,2 @@
+Đợt 3 xong 02:20 25/11/2026: review mã mới (2 nghiêm trọng, 14 vừa, 33 nhỏ), hiệu năng /backupSync, thiết kế A7.
+Tệp kết quả: REVIEW_r3.md, PERF_backupSync.md, A7_category_display_backup.md, NOTES_r3.md

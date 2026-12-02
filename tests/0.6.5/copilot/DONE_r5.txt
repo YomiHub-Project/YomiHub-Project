@@ -1,0 +1,8 @@
+DONE r5 — 25/11/2026 07:02
+
+[patch] XONG 07:02: copilot/patches_066/ gồm V2, V3, V4, V8, V9, V10, V11, V12, V13, V14 (.diff riêng) + ALL_066.diff + README.md.
+  - git apply --check trên overlay hiện tại: exit 0 cho V2,V3,V8,V9,V10,V12,V13,V14 và ALL_066.diff; V4 cần V3, V11 cần V9 (diff tăng dần); áp tuần tự cả 10: exit 0.
+  - Chưa biên dịch / chưa chạy flutter analyze hay test (theo quy tắc) — chưa có bằng chứng chạy được.
+  - Overlay không bị sửa (git status overlay trống).
+
+[docs] XONG 06:55 (theo NOTES_r5.md): README_065_final, docs_065. Lưu ý từ docs: 3 tệp android6-*.apk chưa có trong output/0.6.5 (15/18) nên link android6 chưa kiểm với tệp thật.

@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>YomiHub – Hướng dẫn sử dụng tính năng</title>
+<meta name="description" content="Hướng dẫn chi tiết sử dụng các tính năng của ứng dụng YomiHub: đọc truyện, xem phim, quản lý Tủ Sách Cá Nhân, VPN &amp; Tor, sao lưu và đồng bộ trên Android, Android TV và Windows.">
+<link rel="icon" href="assets/favicon.ico" sizes="any">
+<link rel="icon" type="image/png" sizes="32x32" href="assets/favicon-32.png">
+<link rel="icon" type="image/png" sizes="192x192" href="assets/icon-192.png">
+<link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+<meta property="og:title" content="YomiHub – Hướng dẫn sử dụng tính năng">
+<meta property="og:description" content="Hướng dẫn chi tiết từng bước sử dụng các tính năng của YomiHub trên mọi thiết bị.">
+<meta property="og:image" content="https://kiritokmn1403.github.io/YomiHub-Project/assets/icon-512.png">
+<meta name="theme-color" content="#2371e1">
+<link rel="prefetch" href="index.html">
+<link rel="prefetch" href="privacy.html">
+<link rel="stylesheet" href="assets/site.css">
+</head>
+<body>
+
+<!-- Dải banner dốc màu tím -> xanh dương -> ngọc -->
+<header class="banner-band">
+  <div class="banner-container">
+    <div class="top-bar">
+      <a class="brand-link" href="index.html">
+        <img class="brand-logo" src="assets/icon-512.png" alt="Logo YomiHub" width="40" height="40">
+        <span>YomiHub</span>
+      </a>
+      <div class="top-actions">
+        <a class="btn-top" href="index.html#tai-ve">Tải bản mới nhất</a>
+      </div>
+    </div>
+
+    <!-- Hero Compact Hướng Dẫn -->
+    <div class="hero-compact">
+      <div class="hero-compact-text">
+        <h1>Hướng dẫn sử dụng</h1>
+        <p class="hero-compact-lead">Cẩm nang chi tiết các tính năng, đường dẫn menu, mẹo và lưu ý khi dùng YomiHub trên mọi thiết bị.</p>
+      </div>
+      <img class="hero-compact-icon" src="assets/icon-512.png" alt="Biểu tượng YomiHub" width="72" height="72">
+    </div>
+
+    <!-- 3 mấu đánh dấu trang (bookmark tabs) -->
+    <nav class="bookmark-nav" aria-label="Trang">
+      <a class="tab-link" href="index.html">Trang Chủ</a>
+      <a class="tab-link active" href="guide.html" aria-current="page">Hướng Dẫn</a>
+      <a class="tab-link" href="privacy.html">Chính Sách</a>
+    </nav>
+  </div>
+</header>
+
+<!-- Tờ giấy nội dung: Bố cục 2 cột (Desktop) hoặc tích hợp (Mobile) -->
+<div class="wrap">
+  <!-- Mobile Accordion TOC & Search -->
+  <details class="toc-details">
+    <summary class="toc-summary">Mục lục hướng dẫn</summary>
+    <div class="guide-search-box" style="margin-top: 12px;">
+      <input type="search" class="guide-search-input" placeholder="Tìm trong hướng dẫn…" oninput="document.getElementById('guide-search').value = this.value; document.getElementById('guide-search').dispatchEvent(new Event('input'))">
+    </div>
+    <ul class="toc-list" id="toc-list-mobile" style="margin-top: 10px;"></ul>
+  </details>
+
+  <div class="guide-layout">
+    <!-- Cột trái: Mục lục dính (Sticky) & Ô tìm kiếm (Desktop >= 960px) -->
+    <aside class="guide-sidebar" aria-label="Mục lục hướng dẫn">
+      <div class="guide-search-box">
+        <input type="search" id="guide-search" class="guide-search-input" placeholder="Tìm trong hướng dẫn…" aria-label="Tìm kiếm chương">
+      </div>
+      <div class="toc-heading">Mục lục chương</div>
+      <ul class="toc-list" id="toc-list"></ul>
+    </aside>
+
+    <!-- Cột phải: Các chương nội dung -->
+    <main id="guide" class="guide-main">
+      <div id="guide-no-results" class="search-no-results">
+        Không có chương nào khớp. Thử từ khóa khác, ví dụ: <code>tor</code>, <code>sao lưu</code>, <code>bộ lọc</code>.
+      </div>
+
+<!-- GUIDE_SECTIONS -->
+
+      <!-- Chương mẫu 1: cai-dat -->
+      <section class="chapter" id="cai-dat" data-keywords="cai dat, android, windows, tv, apk, setup, appx, sha256">
+        <h2><span class="ch-icon" aria-hidden="true">📦</span> Cài đặt &amp; Khởi chạy</h2>
+        <p class="intro">Hướng dẫn tải về và cài đặt YomiHub chính xác theo từng nền tảng thiết bị bạn đang sử dụng.</p>
+        <p class="path"><span>Trang chủ YomiHub</span><span>Chọn bản cài</span><span>Tải về</span></p>
+        <ol class="steps">
+          <li><strong>Android 7.0+:</strong> Tải tệp APK phù hợp (chọn <code>arm64-v8a</code> cho hầu hết máy hiện đại). Mở tệp vừa tải và đồng ý cài đặt từ nguồn tin cậy.</li>
+          <li><strong>Android 6.0:</strong> Tải riêng bản dành cho Android 6 (gói <code>android6</code>) được xây dựng tối ưu tương thích.</li>
+          <li><strong>Android TV:</strong> Cài đặt bản <em>YumiHub Android TV</em> tối ưu giao diện màn hình lớn và thao tác remote D-Pad.</li>
+          <li><strong>Windows 10/11:</strong> Chọn cài đặt nhanh qua <code>Setup.exe</code> hoặc giải nén bản <code>.zip</code> để dùng ngay mà không cần cài đặt.</li>
+        </ol>
+        <ul class="tips">
+          <li>Bạn có thể kiểm tra tính toàn vẹn của tệp đã tải qua bảng mã băm <code>SHA256SUMS-0.6.3.txt</code>.</li>
+          <li>Trên Windows, nếu dùng tiện ích nguồn APK, hãy tải bản <code>-full.zip</code> để có sẵn Java Extension Server.</li>
+        </ul>
+        <aside class="note">Lưu ý: Phiên bản Android TV được tinh gọn tập trung cho trải nghiệm phim &amp; anime, không bao gồm Comic, Novel, Google Play Sách, Booru và Tủ Sách Cá Nhân.</aside>
+      </section>
+
+      <!-- Chương mẫu 2: tu-sach -->
+      <section class="chapter" id="tu-sach" data-keywords="tu sach ca nhan, quan ly truyen, sach giay, isbn, barcode, quet ma, can mua, tap thieu, csv">
+        <h2><span class="ch-icon" aria-hidden="true">🗂️</span> Tủ Sách Cá Nhân</h2>
+        <p class="intro">Quản lý toàn bộ sách truyện giấy thực tế, quét mã vạch ISBN, phát hiện tập thiếu và theo dõi danh sách cần mua ngoại tuyến.</p>
+        <p class="path"><span>Trang chủ app</span><span>Tủ Sách Cá Nhân</span><span>Thêm bộ sách</span></p>
+        <ol class="steps">
+          <li>Nhấn vào biểu tượng <strong>Tủ Sách Cá Nhân</strong> ở hàng nút tính năng chính cạnh Booru App.</li>
+          <li>Nhấn nút thêm (<strong>+</strong>) để tạo bộ sách mới hoặc sử dụng tính năng <strong>Quét mã vạch</strong>.</li>
+          <li>Hướng máy ảnh vào mã vạch ISBN ở bìa sau cuốn sách; ứng dụng sẽ tự động tra cứu tên sách, tác giả và nhà xuất bản từ Google Books hoặc Open Library.</li>
+          <li>Đánh dấu các tập đã sở hữu, phân loại phiên bản (Bản thường, Limited, Đặc biệt) và thêm ghi chú phụ kiện đi kèm nếu có.</li>
+        </ol>
+        <ul class="tips">
+          <li>Mục <strong>Tập thiếu &amp; Cần mua</strong> sẽ tự động tổng hợp những tập bạn chưa đánh dấu có trong tủ sách để tránh mua trùng khi đi nhà sách.</li>
+          <li>Bạn có thể sao lưu dữ liệu tủ sách ra tệp CSV hoặc đồng bộ cùng ứng dụng lên Google Drive trong mục <em>Sao lưu &amp; Đồng bộ</em>.</li>
+        </ul>
+        <aside class="note">Lưu ý: Tính năng Tủ Sách Cá Nhân lưu trữ dữ liệu hoàn toàn cục bộ trên thiết bị của bạn và không có trên phiên bản Android TV.</aside>
+      </section>
+    </main>
+  </div>
+</div>
+
+<footer>
+  <div class="footer-nav">
+    <a href="https://github.com/kiritokmn1403/YomiHub-Project/releases/latest">Tải về</a>
+    <a href="https://github.com/kiritokmn1403/YomiHub-Project">GitHub</a>
+    <a href="guide.html">Hướng dẫn sử dụng</a>
+    <a href="privacy.html">Chính sách quyền riêng tư</a>
+    <a href="https://github.com/kiritokmn1403/YomiHub-Project/issues">Báo lỗi</a>
+  </div>
+  <p class="footer-disclaimer">YomiHub là phần mềm mã nguồn mở. Nội dung truyện/phim do các tiện ích bạn tự cài tải từ trang nguồn; YomiHub không lưu trữ nội dung.</p>
+</footer>
+
+<script src="assets/site.js"></script>
+</body>
+</html>

@@ -1,0 +1,33 @@
+DONE Phần D — Đợt 1 (YomiHub 0.6.7)
+Thời gian hoàn tất: 2026-11-26 21:40 (+07:00)
+Điều phối: Google Antigravity /swarm ("YomiHub 0.6.7 - Phan D r1 (Tizen, Repos, Test Plan)")
+
+Sản phẩm đã hoàn thành & được @verifier kiểm chứng độc lập (REVIEW_067_r1.md — 6/6 HẠNG MỤC ĐẠT):
+1. D1 — Nghiên cứu Samsung TV Tizen 2018+:
+   - audit/audit-0.6.7/antigravity/TIZEN_PLAN_067.md (27,950 B)
+   - Bảng đời Samsung Smart TV 2018–2026 <-> Tizen 4.0..10.0 <-> Chromium M56..M130 (9 nguồn chính thức, truy cập 26/11/2026)
+   - Kiểm chứng flutter-tizen (3.47.5-tizen.1.0.2, chỉ hỗ trợ TV từ Tizen 6.0 đời 2021+), rà 83 dependencies + 9 dev_dependencies trong overlay/pubspec.yaml
+   - Đề xuất chốt: Phương án (b) Tizen Web App .wgt (ES5/Chromium M56) cho TV 2018+
+   - Ghi chú chi tiết: audit/audit-0.6.7/antigravity/NOTES_tizen_researcher.md
+
+2. D2 — Khung Tizen Web App ES5 & Ảnh chụp thật:
+   - audit/audit-0.6.7/antigravity/tizen/ (config.xml required_version="4.0", tizen:profile name="tv", index.html, css/style.css, 8 tệp js/ thuần ES5 đã kiểm vm.Script, assets/icon-red.png, README_tizen.md)
+   - Chỉ Phim & Điện ảnh (bỏ hoàn toàn Comic, Novel, Google Play Books, Booru, Tủ Sách); màn chờ 5 s logo tròn, thanh bên 4 mục, remote keyCode, HTML5 + adapter webapis.avplay nhớ vị trí localStorage, nhập .backup ZIP/Gzip/JSON lọc itemType === 1
+   - 6 ảnh chụp thật 1920x1080 qua Chrome headless trong audit/audit-0.6.7/antigravity/tizen/shots/ (01_splash_5s.png .. 06_more_backup_import.png, 6 MD5 khác nhau, đã mở kiểm trực quan)
+   - Ghi chú chi tiết: audit/audit-0.6.7/antigravity/NOTES_tizen_builder.md
+
+3. D3 — Kiểm tra kho tiện ích & Extension-Repo:
+   - audit/audit-0.6.7/antigravity/REPO_COMPAT_067.md (23,880 B)
+   - Đo HTTP & đếm số tiện ích thật: 14 URL Extension Repo (13 ổn định 200 OK, p.codekk.com chập chờn rồi 200 OK; Keiyoushi 1,707->1,708), kho mới YomiHub-Project/YomiHub-Extension-Repo (repo/index.json 200 OK: 201 nguồn; repo/repo.json 200 OK; main/repo.json 404; repo/aidoku 152; repo/plugins.min.json 115), 13 Website Scan (12 200 OK, vbookext.me 780->782; bio.link 403)
+   - Đối chiếu git grep overlay/lib: YomiHub-Extension-Repo = 0 kết quả; builtin_extensions.dart, browse_state_provider.dart, repo_importer.dart, yomi_backup_extras.dart, github_projects.dart vẫn trỏ Kiritokmn---Extension-Repo / kiritokmn1403
+   - Ghi chú chi tiết: audit/audit-0.6.7/antigravity/NOTES_repo_checker.md
+
+4. D4 — Kế hoạch kiểm thử thiết bị & đa nền tảng:
+   - audit/audit-0.6.7/antigravity/DEVICE_TEST_PLAN_067.md (68,274 B)
+   - 38 ca kiểm thử trên 4 nền tảng: AVD TV YomiHub_TV_API34 (10 ca), AVD Android 6.0 OOS_Android6_API23 (12 ca), Windows 10/11 x64 kèm chạy thật javaw.exe + MExtensionServer-*.jar gọi /capabilities HTTP 200 (9 ca), Tizen Samsung TV 2018+ (7 ca). Chưa chạy adb/AVD (chưa có GO_DEVICE_067.txt)
+   - Ghi chú chi tiết: audit/audit-0.6.7/antigravity/NOTES_test_planner.md
+
+5. Kiểm chứng & Tổng hợp tiến độ:
+   - audit/audit-0.6.7/antigravity/REVIEW_067_r1.md (6/6 ĐẠT, 0 lộ bí mật, git status sạch ngoài audit/audit-0.6.7/antigravity/)
+   - audit/audit-0.6.7/antigravity/NOTES_verifier.md
+   - audit/audit-0.6.7/antigravity/NOTES_067.md

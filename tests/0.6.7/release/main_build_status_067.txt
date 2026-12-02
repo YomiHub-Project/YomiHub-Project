@@ -1,0 +1,46 @@
+26/11 22:32:41 === BAT DAU dung bo goi chinh 0.6.7 ===
+26/11 22:32:41 --> buoc sync
+26/11 22:32:55 <-- buoc sync exit=0 (0 phut)
+26/11 22:32:55 --> buoc test
+26/11 22:32:55 NGOAI LE buoc test: Build number pubspec là '61', kỳ vọng '59' (sync_067.ps1 chưa chạy?)
+26/11 22:32:55 <-- buoc test exit=99 (0 phut)
+26/11 22:32:55 DUNG vi buoc test loi
+26/11 22:34:44 Loc buoc theo RunSteps: test, apk, tv, wintest, win, pack, a6build, a6copy, verify
+26/11 22:34:44 === BAT DAU dung bo goi chinh 0.6.7 ===
+26/11 22:34:44 --> buoc test
+26/11 22:42:30 <-- buoc test exit=0 (8 phut)
+26/11 22:42:30 --> buoc apk
+26/11 23:39:41 DUNG TAY: dung x067_build_main2 de dung lai voi ban sua Codex G1 + Antigravity F2
+26/11 23:39:44 === BAT DAU dung bo goi chinh 0.6.7 ===
+26/11 23:39:45 --> buoc sync
+26/11 23:40:46 <-- buoc sync exit=0 (1 phut)
+26/11 23:40:46 --> buoc test
+26/11 23:54:00 <-- buoc test exit=1 (13 phut)
+26/11 23:54:00 DUNG vi buoc test loi
+27/11 00:06:36 === BAT DAU dung bo goi chinh 0.6.7 ===
+27/11 00:06:36 --> buoc sync
+27/11 00:06:52 <-- buoc sync exit=0 (0 phut)
+27/11 00:06:52 --> buoc test
+27/11 00:24:02 <-- buoc test exit=1 (17 phut)
+27/11 00:24:02 DUNG vi buoc test loi
+27/11 00:26:19 Loc buoc theo RunSteps: test, apk, tv, wintest, win, pack, a6build, a6copy, verify
+27/11 00:26:19 === BAT DAU dung bo goi chinh 0.6.7 ===
+27/11 00:26:19 --> buoc test
+27/11 00:38:00 <-- buoc test exit=0 (12 phut)
+27/11 00:38:00 --> buoc apk
+27/11 01:23:00 <-- buoc apk exit=0 (45 phut)
+27/11 01:23:00 --> buoc tv
+27/11 01:59:21 <-- buoc tv exit=0 (36 phut)
+27/11 01:59:22 --> buoc wintest
+27/11 02:04:52 <-- buoc wintest exit=0 (6 phut)
+27/11 02:04:52 --> buoc win
+27/11 02:23:11 <-- buoc win exit=0 (18 phut)
+27/11 02:23:11 --> buoc pack
+27/11 02:26:48 <-- buoc pack exit=0 (4 phut)
+27/11 02:26:48 --> buoc a6build
+27/11 03:12:12 <-- buoc a6build exit=0 (45 phut)
+27/11 03:12:12 --> buoc a6copy
+27/11 03:12:49 <-- buoc a6copy exit=0 (1 phut)
+27/11 03:12:49 --> buoc verify
+27/11 03:15:01 <-- buoc verify exit=0 (2 phut)
+27/11 03:15:01 === XONG bo goi chinh 0.6.7 (gom APK android6 + verify) ===

@@ -1,0 +1,1 @@
+git apply --check audit/audit-0.6.6/codex/patches_066/B2_01_mes_recovery.diff exit=0 

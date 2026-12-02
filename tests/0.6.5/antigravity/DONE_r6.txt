@@ -1,0 +1,7 @@
+DONE_r6 09:06 25/11/2026 (Antigravity @device_tester)
+Hoàn tất kiểm thử Đợt 6 theo BRIEF_antigravity_065_r6.md:
+- Note 9 (281038ac31217ece): Không chạm (tuân thủ STOP_DEVICE.txt).
+- AVD Android TV (YomiHub_TV_API34): TV1, TV2, TV3 ĐẠT 100% trên APK TV mới (08:20:08 25/11), đủ ảnh chụp thật + fg=.
+- Windows Portable (YomiHub-0.6.5-windows-x64.zip 08:51:22 25/11): W1, W2, W3 ĐẠT trên YomiHub.exe thật, đủ ảnh thật + fg= + trích log.
+Báo cáo: audit\audit-0.6.5\antigravity\DEVICE_RESULT_065_v3.md
+Nhật ký: audit\audit-0.6.5\antigravity\NOTES_r6.md

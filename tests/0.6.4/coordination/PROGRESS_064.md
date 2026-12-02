@@ -1,0 +1,46 @@
+# YomiHub 0.6.4 – Tiến độ (Claude Opus 5.5 điều phối + Google Antigravity + ChatGPT Codex)
+- 21/11/2026 16:52 chủ dự án xác nhận yêu cầu 0.6.4 (Win10/11 x64, APK chính 7.0+, APK android6, TV; Anime47 chủ dự án tự đăng nhập).
+- 16:54 đọc Second Brain 00→12. Runner sống. pubspec → 0.6.4+57. Bộ script *_064 chép từ *_063 (so sánh tag v0.6.3).
+- 16:56 chủ dự án: tự lưu tiến độ 5 phút/lần → autosave_progress_064.ps1 (Start-Sleep 300), job f064_a01_start (fetch tag v0.6.3, bật autosave, adb devices).
+- 17:02 brief /swarm 1: antigravity/BRIEF_swarm1_064.md (Phần B kho tiện ích), codex/BRIEF_swarm1_064.md (Phần C phân tích). Phần A (Claude): sửa mã overlay, dựng, kiểm thử Note 9 (adb device OK)/AVD/Windows, phát hành.
+- 17:15 sửa Tor 100% Done (YomiVpn.kt scheduleTorWaiterTimeout + vpn_service _scheduleTorRecheck), proxy HLS: timeout 25s + 302 về gốc khi lỗi (chunk_proxy.dart).
+- 17:18 job f064_b01: analyze 0 lỗi; test 11/11 đạt (yh_064_log_fixes 4 mới + yh_063_autotor/isolate_vpn).
+- 17:27 Tủ Sách FN-16/29 (bookshelf_feed.dart + ui/bookshelf_feed_ui.dart: thanh tin NXB Kim Đồng/Trẻ/IPM/AMAK/Hikari, cài đặt nguồn, loại tin, ẩn tin, bỏ quan tâm, tối đa banner) + FN-22 (bookshelf_cover_match.dart dHash). Job f064_b02.
+- 17:42 test f064_b04: 25/25 (Tủ Sách feed/cover + yh_049 + section terms); i18n +24 khóa × 18 ngôn ngữ. 17:45 kho chết: thử index.json<->index.min.json, 404/410/451 cảnh báo 1 lần (fetch_sources_list.dart, browse_state_provider.dart). Job f064_b05.
+- 17:46 test f064_b05 kho chết 6/6 đạt. Frank Yomik (R7): lib/yomihub/reader/frank_yomik.dart + nối vào image_translate.dart (bộ máy dịch "Frank Yomik (máy chủ tự dựng)", URL/token/pipeline, kiểm tra kết nối, lỗi → bộ dịch có sẵn + nhật ký); test yh_064_frank_yomik (job f064_b06 đang chạy). i18n +11 khóa × 18 (tổng 1.990/ngôn ngữ).
+- 17:46 Codex hết hạn mức (mở lại 21:34). Antigravity /swarm 1: @repo_checker xong kiểm 35 URL (anymex 451 DMCA, sugoi chỉ có index.json, kohiden đỗ tên miền); @ext_fixer đang sửa 8 nguồn.
+## Còn lại
+1. Đọc kết quả f064_b06 → chạy dây chuyền `run_064_main.ps1` (sync→test→apk→tv→wintest→win→pack→a6build→a6copy→verify).
+2. Duyệt kết quả Antigravity (REPO_COMPAT_064, VERIFICATION, commit repo tiện ích) → đẩy Extension Repo.
+3. Giao 48 ngôn ngữ còn lại (35 khóa mới) + rà mã (Codex sau 21:34 hoặc Antigravity).
+4. Kiểm thử Note 9 (adb OK), AVD Android 6/TV, Windows Setup/portable/appxbundle – ảnh + video.
+5. TECHNICAL_UPDATE_NOTES mục 0.6.4, README/website, Release v0.6.4, Second Brain, thống kê.
+- 17:48 lưu tiến độ: commit 2e9660f (43 tệp) + Project doc 'claude/YomiHub 0.6.4 progress.md'. Test Frank Yomik 3/3. 17:49 dây chuyền lần 1: jobs/pending/x064_build_main1.ps1
+- 17:52 dây chuyền lần 1 dừng ở sync: sync_064 so với tag v0.6.4 (lỗi thay chuỗi 2 lượt khi chép script) → sửa v0.6.3; lần 2 x064_build_main2.
+- 17:53 TECHNICAL_UPDATE_NOTES mục 0.6.4 (1–6) + Second Brain 04/09 bài học 0.6.4; jobs/q064_dev.ps1; Note 9 device (Android 10, 0.6.3/2056); /swarm 2 Antigravity xếp hàng; lịch tự kiểm tra 18:23 (trig_01ExCyLt5GCdbnsBZfY7yUV9).
+- 18:24 tự kiểm tra: bước test dây chuyền ĐẠT (27'), apk đang dựng từ 18:16. Antigravity @ext_fixer 2/8 (fikfap, animevnnet).
+- 18:35 README_064.md nháp (link v0.6.4, Tủ Sách mới, Dịch ảnh Frank Yomik). apk vẫn đang dựng; @ext_fixer 3/8.
+- 18:34 chủ dự án: lưu tiến độ ngay → job f064_c02_save + Project doc.
+- 18:36 đã lưu: commit 4c9c0c5 (push, main=origin/main) + Project doc cập nhật.
+- 18:53 apk vẫn dựng (37'), Gradle java 742 s CPU, RAM trống ~400 MB (chậm). Lịch kiểm tra 19:13.
+## Phiên 2 (19:33–) – Claude Opus 5.5 nhận bàn giao
+- 19:33 chủ dự án gửi lại log 13 + 3 Excel: phân tích tiến độ, xin đủ quyền (máy, GitHub, clipboard), /swarm chia đều Antigravity + Codex (bên hết token → chia phần còn lại cho bên kia), lưu phiên 5 phút/lần cho cả Claude, Antigravity, Codex.
+- 19:38 đọc Second Brain 00→12, AGENTS, ghi chú 0.6.4, PROGRESS. Dây chuyền lần 2 đang ở bước tv (apk xong 19:12). Codex hết hạn mức tới 21:34; Antigravity Gemini hết AI credits (làm mới 21:37), @ext_fixer dừng ở 3/8.
+- 19:40 quyền computer use: Antigravity, ChatGPT, GitHub Desktop, Phone Link, YomiHub, Cốc Cốc (full); File Explorer, VS Code, Android Studio, PowerShell (click); clipboard đọc/ghi, phím hệ thống.
+- 19:44 Antigravity đổi mô hình Claude Sonnet 5.5 (Gemini đều hết credits) → /swarm 3 (BRIEF_swarm3_064.md: P1 rà mã diff v0.6.3..HEAD thay Codex, P2 5 nguồn còn lại, P3 dịch 48 ngôn ngữ). Tin xếp hàng → bấm "Send now"; đang Working.
+- 19:46 autosave 064b (scripts/autosave/autosave_progress_064b.ps1, 5 phút): Claude commit+push; chụp NOTES/REVIEW Antigravity + Codex + PROGRESS vào audit/audit-0.6.4/backup/autosave/<giờ>/; Extension Repo lưu patch chưa commit + log. Autosave 064 cũ đã dừng (STOP_AUTOSAVE_064). Lỗi đầu: Start-Process -ArgumentList dạng mảng không bọc ngoặc đường dẫn có dấu cách → dùng chuỗi có `"`.
+- 19:55 chủ dự án: BỎ Codex – phần Codex chia cho Antigravity + Claude. Antigravity hết AI credits cả với Claude Sonnet 5.5 (quỹ dùng chung) tới 21:37 → Claude tự rà mã (REVIEW_CODE_064_claude.md: 0 lỗi Cao/TB, 6 Thấp → pending_065); /swarm 4 cho Antigravity (P2 5 nguồn + P3 dịch 48 ngôn ngữ) hẹn 21:40 (trig_01AU3itStVdoCxgCuA86i8MD; lịch cũ có Codex đã tắt). Note 9 adb offline (lỗi ủy quyền phía điện thoại) – nhờ chủ dự án cắm lại.
+- 20:05 rà README_064.md + trang chủ VI/EN 0.6.4 (phần Codex cũ → Claude): bản nháp audit/audit-0.6.4/release/docs_064/{index.html,en/index.html} (mục Có gì mới 0.6.4, nhãn Cập nhật 0.6.4 cho Tủ Sách/VPN/Kho tiện ích); chép vào docs/ lúc phát hành (autosave đẩy docs/ 5 phút/lần nên không sửa docs/ sớm). download.html cập nhật sau verify (SHA).
+- 20:03 Note 9 vẫn offline → Xiaomi 15T qua Phone Link: chép APK 0.6.4 arm64 vào CrossDevice\Xiaomi 15T\storage\Download (19:59); Phone Link đòi cấp quyền chiếu màn hình (đã bấm Resend notification, nhờ chủ dự án bấm trên điện thoại). pending_065: sửa REVIEW #1 (service.dart) + #3 (chunk_proxy.dart). Lịch tự kiểm tra 20:28.
+- 20:04 chủ dự án: giao Antigravity trước → /swarm 4 (BRIEF_swarm4_064.md: P2 5 nguồn + P3 dịch 48 ngôn ngữ) bằng Gemini 3.8 Flash High; tin xếp hàng → Send now; Antigravity đang đọc brief (không báo hết credits). Lịch 21:40 đã tắt (tránh gửi trùng). Dây chuyền: wintest ĐẠT (9'), đang win.
+- 20:28 chủ dự án cắm lại Note 9: PnP thấy, adb vẫn offline (kill/start server) → nhờ thu hồi ủy quyền + bấm Cho phép; job f064_d12 chờ tối đa ~5 phút.
+- 20:58 Antigravity /swarm 4 XONG: 8/8 nguồn (commit cục bộ 50bf8a3…39d60ed, chưa push), 48 ngôn ngữ × 35 khóa (Claude kiểm lại: hợp lệ, chỉ 'Token (Authorization: Bearer)' để nguyên). 20:52 Note 9 về 'device' sau khi đóng Samsung DeX (DeX trên PC chiếm adb); cài 0.6.4 (2057) Success. Giao /swarm 5: kiểm thử Note 9 S1–S7 + nháp chương Hướng Dẫn 0.6.4.
+- 20:59 /swarm 5 gửi (Gemini 3.8 Flash), Antigravity đang đọc brief. Windows: Setup.exe cài đè 0.6.3 → 0.6.4+57 ĐẠT, Tủ Sách có thanh 'Ấn phẩm liên quan tủ sách của bạn' + hộp cài đặt nguồn tin (evidence/windows/w01, w02). Lịch kiểm tra 21:20.
+- 21:01 chủ dự án: 48 ngôn ngữ phụ để 0.6.5 (đã chép vào pending_065/i18n_secondary); tự kiểm lại sau 10 phút, xong thì đẩy lên GitHub (cho phép phát hành Release v0.6.4 + push).
+- 21:13 tự kiểm: dây chuyền vẫn a6build (từ 20:31, máy tải nặng) → chưa phát hành. Antigravity /swarm 5 S1–S3 có ảnh; Claude mở ảnh: S1 'Beta (0.6.4)' ĐẠT, S2 hộp nguồn tin ĐẠT nhưng bộ thử gõ thành 'Tham%20Tu%20Lung…' (adb input text %20) → phép thử khớp tin NXB KHÔNG có giá trị dù Antigravity ghi ĐẠT (Claude sẽ tự thử khớp tin trên Windows); S3 bộ chọn ảnh ĐẠT.
+- 21:16 Claude tự thử Tủ Sách FN-16/29 trên Windows 0.6.4: thêm bộ thử 'Ngôi nhà nhỏ trên thảo nguyên' (NXB Kim Đồng) → Tải lại tin → 4 thẻ 'NXB Kim Đồng · Bản thường' Tập 4–7 khớp bộ (evidence/windows/w03_feed_matches_kimdong.png); 'Ẩn tin này' ẩn đúng 1 tin; 'Hiện lại tin đã ẩn…' khôi phục; đã xoá bộ thử (tủ trống như trước). AMAK báo HTTP 404 trong app → pending_065.
+- 21:21 Claude mở ảnh S4 (Antigravity ghi ĐẠT): lỗi giao diện thật – 'Chế độ xử lý' Frank Yomik bị ép 1 chữ/dòng (dropdown trailing chữ dài) → sửa vào pending_065 (không dựng lại; chỉ hiện khi chọn Frank Yomik). Dây chuyền vẫn a6build (máy còn ~180 MB RAM).
+- 21:26 tự kiểm: vẫn a6build (55'); Antigravity S5 Tor (đã tắt, giữ nguyên cài đặt) có ảnh. Lịch tiếp ~21:32.
+- 21:31 Antigravity /swarm 5 Phần 1 XONG 7/7 (DEVICE_TEST_064.md). Claude kiểm lại S7_logs: phiên 0.6.4 (2057) 0 ERROR, 5 WARNING (kohiden chết, AMAK 404, HentaiVN.plus mạng, bộ giải ảnh Android 10, Frank Yomik localhost – đúng như thử). Dây chuyền vẫn a6build (Gradle CPU 6834 s, tăng đều – không treo). Lịch ~21:43.
+- 21:39 dây chuyền XONG. 21:45 changelog bổ sung (Frank Yomik, index.json, kho chết, repo tiện ích, +35) + cập nhật dòng băm SHA256SUMS (sha256sum -c đạt). 21:46 website VI/EN + README → f569ed5 (push). 21:46 Release v0.6.4 tạo (id 453759599), đang tải 19 tệp ~1,1 MB/s. 21:47 Extension Repo push 6 commit. 21:50 TECHNICAL_UPDATE_NOTES mục 1 + 0.6.4 › 7, Second Brain 04/06/07/09/11-J/12. Lịch kiểm Release ~22:16.
+- 22:22 Release v0.6.4 XONG 19/19; 22:25 xác minh độc lập: 19 asset size khớp, latest=v0.6.4, APK HEAD 200, Pages 5 trang 200 (download VI/EN 18 link v0.6.4). Ghi chú kỹ thuật + 11-J cập nhật; lượt lưu cuối rồi dừng autosave 064b.

@@ -1,0 +1,306 @@
+**********************
+Windows PowerShell transcript start
+Start time: 20261127000913
+Username: KIRITOKMN_LAP\nguye
+RunAs User: KIRITOKMN_LAP\nguye
+Configuration Name: 
+Machine: KIRITOKMN_LAP (Microsoft Windows NT 10.0.26300.0)
+Host Application: C:\Windows\System32\WindowsPowerShell\v1.0\powershell.exe -NoProfile -ExecutionPolicy Bypass -File D:\A.I Project\A.I Project - YomiHub Project\YomiHub-Project\scripts\tizen\cai_goi_samsung_tv.ps1
+Process ID: 2752
+PSVersion: 5.1.26100.10068
+PSEdition: Desktop
+PSCompatibleVersions: 1.0, 2.0, 3.0, 4.0, 5.0, 5.1.26100.10068
+BuildVersion: 10.0.26100.10068
+CLRVersion: 4.0.30319.42000
+WSManStackVersion: 3.0
+PSRemotingProtocolVersion: 2.3
+SerializationVersion: 1.1.0.1
+**********************
+=== Bat kho mo rong Samsung ===
+Package Manager (0.5.64)
+Preparing...
+Validating...
+Index        : 1
+Name         : Samsung Certificate Extension
+Repository   : https://download.tizen.org/sdk/extensions/tizen-certificate-extension_2.0.75.zip
+Default      : true
+Activate     : true
+
+Index        : 2
+Name         : Samsung Wearable Extension
+Repository   : https://developer.samsung.com/sdk-manager/repository/tizen-wearable-extension-sdk-1.5.0.zip
+Default      : true
+Activate     : true
+
+Index        : 3
+Name         : Samsung Tizen TV SDK
+Repository   : https://download.tizen.org/sdk/extensions/tv_extensions
+Default      : true
+Activate     : true
+
+Index        : 4
+Name         : Tizen IoT Headed
+Repository   : https://download.tizen.org/sdk/extensions/Tizen_IoT_Headed
+Default      : true
+Activate     : true
+
+Index        : 5
+Name         : Tizen IoT Headless
+Repository   : https://download.tizen.org/sdk/extensions/Tizen_IoT_Headless
+Default      : true
+Activate     : true
+
+Package Manager (0.5.64)
+Preparing...
+Validating...
+
+* Invalid index : [Certificate, Extension]
+
+
+Package Manager (0.5.64)
+Preparing...
+Validating...
+
+* Invalid index : [Tizen, TV, SDK]
+
+
+=== Danh sach goi ===
+Display installed packages' information
+Package Manager (0.5.64)
+
+Status	Package Name                            	Package Version	Component Name
+------------------------------------------------------------------------------------------------------------------------
+ni   	TIZEN-10.0                              	0.0.35         	10.0 Tizen
+ni   	TIZEN-10.0-Emulator                     	0.0.35         	Emulator
+ni   	TIZEN-10.0-NativeAppDevelopment         	0.0.35         	Native app. development (IDE)
+ni   	TIZEN-10.0-WebAppDevelopment            	0.0.35         	Web app. development (IDE)
+ni   	AdvancedTIZEN-10.0                      	0.0.0          	Advanced
+ni   	TIZEN-10.0-NativeAppDevelopment-CLI     	0.0.35         	Native app. development (CLI)
+ni   	TIZEN-10.0-WebAppDevelopment-CLI        	0.0.35         	Web app. development (CLI)
+u    	TIZEN-9.0                               	0.0.27         	9.0 Tizen
+ni   	TIZEN-9.0-Emulator                      	0.0.27         	Emulator
+ni   	TIZEN-9.0-NativeAppDevelopment          	0.0.27         	Native app. development (IDE)
+ni   	TIZEN-9.0-WebAppDevelopment             	0.0.27         	Web app. development (IDE)
+ni   	AdvancedTIZEN-9.0                       	0.0.0          	Advanced
+ni   	TIZEN-9.0-NativeAppDevelopment-CLI      	0.0.27         	Native app. development (CLI)
+ni   	TIZEN-9.0-WebFramework-TAU-CLI          	0.0.27         	TAU (CLI)
+ni   	TIZEN-9.0-WebFramework-TAU              	0.0.27         	TAU (IDE)
+u    	TIZEN-9.0-WebAppDevelopment-CLI         	0.0.27         	Web app. development (CLI)
+u    	TIZEN-8.0                               	0.0.25         	8.0 Tizen
+ni   	TIZEN-8.0-Emulator                      	0.0.25         	Emulator
+ni   	TIZEN-8.0-NativeAppDevelopment          	0.0.25         	Native app. development (IDE)
+ni   	TIZEN-8.0-WebAppDevelopment             	0.0.25         	Web app. development (IDE)
+ni   	AdvancedTIZEN-8.0                       	0.0.0          	Advanced
+ni   	TIZEN-8.0-NativeAppDevelopment-CLI      	0.0.25         	Native app. development (CLI)
+ni   	TIZEN-8.0-WebFramework-TAU-CLI          	0.0.25         	TAU (CLI)
+ni   	TIZEN-8.0-WebFramework-TAU              	0.0.25         	TAU (IDE)
+u    	TIZEN-8.0-WebAppDevelopment-CLI         	0.0.25         	Web app. development (CLI)
+u    	MOBILE-7.0                              	0.0.13         	7.0 Mobile
+ni   	MOBILE-7.0-Emulator                     	0.0.13         	Emulator
+ni   	MOBILE-7.0-NativeAppDevelopment         	0.0.13         	Native app. development (IDE)
+ni   	MOBILE-7.0-WebAppDevelopment            	0.0.13         	Web app. development (IDE)
+ni   	AdvancedMOBILE-7.0                      	0.0.0          	Advanced
+ni   	MOBILE-7.0-NativeAppDevelopment-CLI     	0.0.13         	Native app. development (CLI)
+ni   	MOBILE-7.0-WebFramework-TAU-CLI         	0.0.13         	TAU (CLI)
+ni   	MOBILE-7.0-WebFramework-TAU             	0.0.13         	TAU (IDE)
+u    	MOBILE-7.0-WebAppDevelopment-CLI        	0.0.13         	Web app. development (CLI)
+u    	WEARABLE-7.0                            	0.0.13         	7.0 Wearable
+ni   	WEARABLE-7.0-Emulator                   	0.0.13         	Emulator
+ni   	WEARABLE-7.0-NativeAppDevelopment       	0.0.13         	Native app. development (IDE)
+ni   	WEARABLE-7.0-WebAppDevelopment          	0.0.13         	Web app. development (IDE)
+ni   	AdvancedWEARABLE-7.0                    	0.0.0          	Advanced
+ni   	WEARABLE-7.0-NativeAppDevelopment-CLI   	0.0.13         	Native app. development (CLI)
+ni   	WEARABLE-7.0-WebFramework-TAU-CLI       	0.0.13         	TAU (CLI)
+ni   	WEARABLE-7.0-WebFramework-TAU           	0.0.13         	TAU (IDE)
+u    	WEARABLE-7.0-WebAppDevelopment-CLI      	0.0.13         	Web app. development (CLI)
+u    	MOBILE-6.5                              	0.0.9          	6.5 Mobile
+ni   	MOBILE-6.5-Emulator                     	0.0.9          	Emulator
+ni   	MOBILE-6.5-NativeAppDevelopment         	0.0.9          	Native app. development (IDE)
+ni   	MOBILE-6.5-WebAppDevelopment            	0.0.9          	Web app. development (IDE)
+ni   	AdvancedMOBILE-6.5                      	0.0.0          	Advanced
+ni   	MOBILE-6.5-NativeAppDevelopment-CLI     	0.0.9          	Native app. development (CLI)
+ni   	MOBILE-6.5-WebFramework-TAU-CLI         	0.0.9          	TAU (CLI)
+ni   	MOBILE-6.5-WebFramework-TAU             	0.0.9          	TAU (IDE)
+u    	MOBILE-6.5-WebAppDevelopment-CLI        	0.0.9          	Web app. development (CLI)
+u    	WEARABLE-6.5                            	0.0.9          	6.5 Wearable
+ni   	WEARABLE-6.5-Emulator                   	0.0.9          	Emulator
+ni   	WEARABLE-6.5-NativeAppDevelopment       	0.0.9          	Native app. development (IDE)
+ni   	WEARABLE-6.5-WebAppDevelopment          	0.0.9          	Web app. development (IDE)
+ni   	AdvancedWEARABLE-6.5                    	0.0.0          	Advanced
+ni   	WEARABLE-6.5-NativeAppDevelopment-CLI   	0.0.9          	Native app. development (CLI)
+ni   	WEARABLE-6.5-WebFramework-TAU-CLI       	0.0.9          	TAU (CLI)
+ni   	WEARABLE-6.5-WebFramework-TAU           	0.0.9          	TAU (IDE)
+u    	WEARABLE-6.5-WebAppDevelopment-CLI      	0.0.9          	Web app. development (CLI)
+u    	MOBILE-6.0                              	0.0.9          	6.0 Mobile
+ni   	MOBILE-6.0-Emulator                     	0.0.9          	Emulator
+ni   	MOBILE-6.0-NativeAppDevelopment         	0.0.9          	Native app. development (IDE)
+ni   	MOBILE-6.0-WebAppDevelopment            	0.0.9          	Web app. development (IDE)
+ni   	AdvancedMOBILE-6.0                      	0.0.0          	Advanced
+ni   	MOBILE-6.0-NativeAppDevelopment-CLI     	0.0.9          	Native app. development (CLI)
+ni   	MOBILE-6.0-WebFramework-TAU-CLI         	0.0.9          	TAU (CLI)
+ni   	MOBILE-6.0-WebFramework-TAU             	0.0.9          	TAU (IDE)
+u    	MOBILE-6.0-WebAppDevelopment-CLI        	0.0.9          	Web app. development (CLI)
+u    	WEARABLE-6.0                            	0.0.9          	6.0 Wearable
+ni   	WEARABLE-6.0-Emulator                   	0.0.9          	Emulator
+ni   	WEARABLE-6.0-NativeAppDevelopment       	0.0.9          	Native app. development (IDE)
+ni   	WEARABLE-6.0-WebAppDevelopment          	0.0.9          	Web app. development (IDE)
+ni   	AdvancedWEARABLE-6.0                    	0.0.0          	Advanced
+ni   	WEARABLE-6.0-NativeAppDevelopment-CLI   	0.0.9          	Native app. development (CLI)
+ni   	WEARABLE-6.0-WebFramework-TAU-CLI       	0.0.9          	TAU (CLI)
+ni   	WEARABLE-6.0-WebFramework-TAU           	0.0.9          	TAU (IDE)
+u    	WEARABLE-6.0-WebAppDevelopment-CLI      	0.0.9          	Web app. development (CLI)
+u    	TOOLS                                   	3.1.3          	Tizen SDK tools
+ni   	Baseline-SDK                            	3.1.3          	Baseline SDK
+ni   	DOTNET-CLI-EXT                          	3.1.3          	.NET CLI
+ni   	Certificate-Manager                     	3.1.3          	Certificate Manager
+ni   	Emulator                                	3.1.3          	Emulator manager
+ni   	NativeCLI                               	3.1.3          	Native CLI
+ni   	NativeIDE                               	3.1.3          	Native IDE
+ni   	NativeToolchain                         	3.1.3          	Native toolchain
+ni   	NativeToolchain-Gcc-14.2                	3.1.3          	Gcc 14.2 toolchain
+ni   	NativeToolchain-Gcc-9.2                 	3.1.3          	Gcc 9.2 toolchain
+u    	WebCLI                                  	3.1.3          	Web CLI
+ni   	WebIDE                                  	3.1.3          	Web IDE
+ni   	EXTRAS                                  	0.0.0          	Extras
+ni   	TV-SAMSUNG-Public                       	10.0.0         	TV Extensions-10.0
+ni   	TV-SAMSUNG-Public-Emulator              	10.0.0         	Emulator
+ni   	TV-SAMSUNG-Public-WebAppDevelopment     	10.0.0         	Web app. development
+ni   	IOT-Headed-4.0                          	0.0.15         	IOT-Headed-4.0
+ni   	IOT-Headed-4.0-NativeAppDevelopment     	0.0.15         	Native app. development (IDE)
+ni   	AdvancedIOT-Headed-4.0                  	0.0.0          	Advanced
+ni   	IOT-Headed-4.0-NativeAppDevelopment-CLI 	0.0.15         	Native app. development (CLI)
+ni   	IOT-Headed-5.0                          	0.0.15         	IOT-Headed-5.0
+ni   	IOT-Headed-5.0-NativeAppDevelopment     	0.0.15         	Native app. development (IDE)
+ni   	AdvancedIOT-Headed-5.0                  	0.0.0          	Advanced
+ni   	IOT-Headed-5.0-NativeAppDevelopment-CLI 	0.0.15         	Native app. development (CLI)
+ni   	IOT-Headed-5.5                          	0.0.15         	IOT-Headed-5.5
+ni   	IOT-Headed-5.5-NativeAppDevelopment     	0.0.15         	Native app. development (IDE)
+ni   	AdvancedIOT-Headed-5.5                  	0.0.0          	Advanced
+ni   	IOT-Headed-5.5-NativeAppDevelopment-CLI 	0.0.15         	Native app. development (CLI)
+ni   	IOT-Headed-6.0                          	0.0.15         	IOT-Headed-6.0
+ni   	IOT-Headed-6.0-NativeAppDevelopment     	0.0.15         	Native app. development (IDE)
+ni   	AdvancedIOT-Headed-6.0                  	0.0.0          	Advanced
+ni   	IOT-Headed-6.0-NativeAppDevelopment-CLI 	0.0.15         	Native app. development (CLI)
+ni   	IOT-Headed-6.5                          	0.0.16         	IOT-Headed-6.5
+ni   	IOT-Headed-6.5-NativeAppDevelopment     	0.0.16         	Native app. development (IDE)
+ni   	AdvancedIOT-Headed-6.5                  	0.0.0          	Advanced
+ni   	IOT-Headed-6.5-NativeAppDevelopment-CLI 	0.0.16         	Native app. development (CLI)
+ni   	IOT-Headed-7.0                          	0.0.17         	IOT-Headed-7.0
+ni   	IOT-Headed-7.0-NativeAppDevelopment     	0.0.17         	Native app. development (IDE)
+ni   	AdvancedIOT-Headed-7.0                  	0.0.0          	Advanced
+ni   	IOT-Headed-7.0-NativeAppDevelopment-CLI 	0.0.17         	Native app. development (CLI)
+ni   	IOT-Headless-4.0                        	0.0.15         	IOT-Headless-4.0
+ni   	IOT-Headless-4.0-NativeAppDevelopment   	0.0.15         	Native app. development (IDE)
+ni   	AdvancedIOT-Headless-4.0                	0.0.0          	Advanced
+ni   	IOT-Headless-4.0-NativeAppDevelopment-CLI	0.0.15         	Native app. development (CLI)
+ni   	IOT-Headless-5.0                        	0.0.15         	IOT-Headless-5.0
+ni   	IOT-Headless-5.0-NativeAppDevelopment   	0.0.15         	Native app. development (IDE)
+ni   	AdvancedIOT-Headless-5.0                	0.0.0          	Advanced
+ni   	IOT-Headless-5.0-NativeAppDevelopment-CLI	0.0.15         	Native app. development (CLI)
+ni   	IOT-Headless-5.5                        	0.0.15         	IOT-Headless-5.5
+ni   	IOT-Headless-5.5-NativeAppDevelopment   	0.0.15         	Native app. development (IDE)
+ni   	AdvancedIOT-Headless-5.5                	0.0.0          	Advanced
+ni   	IOT-Headless-5.5-NativeAppDevelopment-CLI	0.0.15         	Native app. development (CLI)
+ni   	IOT-Headless-6.0                        	0.0.15         	IOT-Headless-6.0
+ni   	IOT-Headless-6.0-NativeAppDevelopment   	0.0.15         	Native app. development (IDE)
+ni   	AdvancedIOT-Headless-6.0                	0.0.0          	Advanced
+ni   	IOT-Headless-6.0-NativeAppDevelopment-CLI	0.0.15         	Native app. development (CLI)
+ni   	IOT-Headless-6.5                        	0.0.16         	IOT-Headless-6.5
+ni   	IOT-Headless-6.5-NativeAppDevelopment   	0.0.16         	Native app. development (IDE)
+ni   	AdvancedIOT-Headless-6.5                	0.0.0          	Advanced
+ni   	IOT-Headless-6.5-NativeAppDevelopment-CLI	0.0.16         	Native app. development (CLI)
+ni   	IOT-Headless-7.0                        	0.0.17         	IOT-Headless-7.0
+ni   	IOT-Headless-7.0-NativeAppDevelopment   	0.0.17         	Native app. development (IDE)
+ni   	AdvancedIOT-Headless-7.0                	0.0.0          	Advanced
+ni   	IOT-Headless-7.0-NativeAppDevelopment-CLI	0.0.17         	Native app. development (CLI)
+ni   	cert-add-on                             	2.0.75         	Samsung Certificate Extension
+ni   	tizen-wearable-extension                	1.5.0          	Samsung Wearable Extension
+ni   	TV-SAMSUNG-Extension-Tools              	10.0.0         	TV Extensions Tools
+ni   	TV-SAMSUNG-Extension-Resources          	10.0.0         	Web app. tools
+=== Cai: TOOLS, tools, Certificate-Manager, WebCLI, TV-SAMSUNG-Public, TV-SAMSUNG-Public-Emulator, TV-SAMSUNG-Public-WebAppDevelopment, cert-add-on, TV-SAMSUNG-Extension-Tools, Tools, TV-SAMSUNG-Extension-Resources ===
+Package Manager (0.5.64)
+
+****************************************
+******* Start to update packages *******
+****************************************
+Under packages will be updated.
+	 * WebCLI
+	 * MOBILE-6.0-WebAppDevelopment-CLI
+	 * WEARABLE-6.0-WebAppDevelopment-CLI
+	 * MOBILE-6.5-WebAppDevelopment-CLI
+	 * WEARABLE-6.5-WebAppDevelopment-CLI
+	 * MOBILE-7.0-WebAppDevelopment-CLI
+	 * WEARABLE-7.0-WebAppDevelopment-CLI
+	 * TIZEN-8.0-WebAppDevelopment-CLI
+	 * TIZEN-9.0-WebAppDevelopment-CLI
+[WebCLI]
+0% [----------------------------------------] 100 %
+   [++++++++++++++++++++++++++++++++++++++++]
+[MOBILE-6.0-WebAppDevelopment-CLI]
+0% [----------------------------------------] 100 %
+   [++++++++++++++++++++++++++++++++++++++++]
+[WEARABLE-6.0-WebAppDevelopment-CLI]
+0% [----------------------------------------] 100 %
+   [++++++++++++++++++++++++++++++++++++++++]
+[MOBILE-6.5-WebAppDevelopment-CLI]
+0% [----------------------------------------] 100 %
+   [++++++++++++++++++++++++++++++++++++++++]
+[WEARABLE-6.5-WebAppDevelopment-CLI]
+0% [----------------------------------------] 100 %
+   [++++++++++++++++++++++++++++++++++++++++]
+[MOBILE-7.0-WebAppDevelopment-CLI]
+0% [----------------------------------------] 100 %
+   [++++++++++++++++++++++++++++++++++++++++]
+[WEARABLE-7.0-WebAppDevelopment-CLI]
+0% [----------------------------------------] 100 %
+   [++++++++++++++++++++++++++++++++++++++++]
+[TIZEN-8.0-WebAppDevelopment-CLI]
+0% [----------------------------------------] 100 %
+   [++++++++++++++++++++++++++++++++++++++++]
+[TIZEN-9.0-WebAppDevelopment-CLI]
+0% [----------------------------------------] 100 %
+   [++++++++++++++++++++++++++++++++++++++++]
+Updating has been completed.
+
+****************************************
+****** Start to install packages *******
+****************************************
+Under packages will be installed.
+	 * Certificate-Manager
+[Certificate-Manager]
+0% [----------------------------------------] 100 %
+   [++++++++++++++++++++++++++++++++++++++++]
+Installation has been completed.
+Under packages will be installed.
+	 * Emulator
+	 * TV-SAMSUNG-Public-Emulator
+	 * WebIDE
+	 * TV-SAMSUNG-Extension-Resources
+	 * TV-SAMSUNG-Public-WebAppDevelopment
+[Emulator]
+0% [----------------------------------------] 100 %
+   [++++++++++++++++++++++++++++++++++++++++]
+[TV-SAMSUNG-Public-Emulator]
+0% [----------------------------------------] 100 %
+   [++++++++++++++++++++++++++++++++++++++++]
+[WebIDE]
+0% [----------------------------------------] 100 %
+   [++++++++++++++++++++++++++++++++++++++++]
+[TV-SAMSUNG-Extension-Resources]
+0% [----------------------------------------] 100 %
+   [++++++++++++++++++++++++++++++++++++++++]
+[TV-SAMSUNG-Public-WebAppDevelopment]
+0% [----------------------------------------] 100 %
+   [++++++++++++++++++++++++++++++++++++++++]
+Installation has been completed.
+Under packages will be installed.
+	 * cert-add-on
+[cert-add-on]
+0% [----------------------------------------] 100 %
+   [++++++++++++++++++++++++++++++++++++++++]
+Installation has been completed.
+=== XONG ===
+**********************
+Windows PowerShell transcript end
+End time: 20261127003126
+**********************

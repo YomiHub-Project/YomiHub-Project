@@ -1,0 +1,25 @@
+# YomiHub 0.6.6 – Tiến độ (Claude điều phối)
+- 21:20 Kiệt: tập trung lỗi log, ApkBridge/MES, phần dở 0.6.5, Tủ Sách; phần khác chỉ kiểm ổn định; chia 4 phần + /swarm.
+- 21:24 autosave 066 chạy (5 phút/lần, jobs\STOP_AUTOSAVE_066 để dừng).
+- 21:28 /swarm Phần D → Antigravity (REPO_COMPAT, vBook Anime47, kế hoạch kiểm thiết bị).
+- 21:29 /swarm Phần B → ChatGPT (LOG_COVERAGE_066, MES_APKBRIDGE_066).
+- 21:31 Phần C → GitHub Copilot (Tủ Sách gap + patches_066 recheck/test).
+- 21:32 Claude bắt đầu Phần A (sửa overlay).
+- 22:00–22:35 Đã áp dụng: Copilot ALL_066 + V15 + bookshelf + tests_066; Antigravity review_01..04, ui_01..03; A7 cài đặt hiển thị theo Danh Mục (Claude).
+- 22:31 Kiệt: xem lại tiến độ, chia lại việc.
+- 22:40 Trạng thái: Copilot hết credit (ngừng). Codex hết lượt tới 02:10 26/11 nhưng đã giao REVIEW_066_r1 + MES_APKBRIDGE_066 + B2_01 → Claude đã áp B2_01. Antigravity r3 i18n 65/65 → Claude sửa lt/ne/th, gộp 1235 bản dịch; ui_04_rest còn nợ.
+- 22:40 a07: analyze 2 lỗi (migrate_screen ngoặc sai do ui_02; _SauceThumb key) → đã sửa; a08 chạy lại.
+- 22:41 Chia lại: Antigravity r4 (3 khóa A7 ×65 ngôn ngữ, ui_04_rest, kiểm thiết bị sau GO_DEVICE). Codex (sau 02:10) r2: review diff cuối + precheck phát hành + kiểm README/website. Claude: a08, build pipeline, Note 9, phát hành.
+- 22:38 Antigravity cũng hết hạn mức (Gemini 5h mở lại ~00:05). Claude tự làm UI-11/15–19 + 3 khóa A7×65 ngôn ngữ; đặt lịch gửi r4 (00:10) / Codex r2 (03:25).
+- 22:58 a08: analyze 0 lỗi (123 tệp), test 85 đạt, yh_066_patches lỗi OutsideTestException → sửa `late final` + cập nhật chuỗi switchMap theo review_04 → a10: 13/13 đạt.
+- 23:01 Bắt đầu build toàn bộ (x066_build_main: sync → test → apk → tv → win → pack → android6 → verify).
+- 23:13 Build dừng ở bước test: 1067 đạt / 1 trượt (`yh_057_t4`: gợi ý tiện ích không tương thích nay khác trên Windows → test chọn theo nền tảng). a11: 9/9 đạt.
+- 00:15 Build lại (bỏ bước test Android đã chạy, giữ sync + wintest): sync → apk → tv → wintest → win → pack → android6 → verify.
+- 00:16 Antigravity Gemini 5h hồi 100% (tuần còn 20%) → /swarm r4 chỉ phần @reviewer 7 tệp UI; kiểm thiết bị gửi riêng khi build xong.
+- 01:05 apk xong (49'), 01:35 tv xong (31'); đang wintest → win → pack → android6 → verify.
+- 01:30 Antigravity r4 DONE: 6/7 tệp ĐẠT, 1 lỗi TB (sheet bộ lọc ép 200 px khi xoay ngang + bàn phím) → bản vá r4_01 hợp lệ, xếp vào PENDING_REBUILD_066.md (chờ Codex r2 để build lại 1 lần nếu cần).
+- 01:32–01:40 Note 9: cài đè 0.6.5 → 0.6.6 (2059) OK; "Giới thiệu" không còn bị thanh điều hướng che; ảnh + video trong evidence/note9_claude (không lên GitHub).
+- 02:52–03:28 build lần 3 (pack sửa +58→pubspec, android6, verify) XONG 17 gói.
+- 02:57 Kiệt dừng điều khiển máy tính → không gửi Codex r2 / Antigravity R4-3.
+- 05:51 Kiệt: "Tiếp tục" → Claude kiểm AVD TV (armeabi-v7a) + Android 6 ĐẠT; Windows chỉ kiểm tĩnh (YomiHub.exe đang mở); đẩy repo tiện ích 8cfe2be.
+- 06:19–07:04 Release v0.6.6: 19 asset khớp kích thước, latest = v0.6.6; 07:05 README + docs VI/EN lên main (31a3e15), Pages hiển thị 0.6.6.

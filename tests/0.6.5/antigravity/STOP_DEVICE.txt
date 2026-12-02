@@ -1,0 +1,3 @@
+STOP 08:03 25/11/2026 (Claude): DỪNG NGAY mọi thao tác adb trên Note 9 (281038ac31217ece).
+Lý do: ảnh vòng 2 KHÔNG phải YomiHub — n03 = màn đăng ký TikTok, n07 = cài đặt TeamViewer, n02 = ngăn ứng dụng, n04 = Mangayomi gốc v0.9.96 (n01 và n04 trùng hệt). Kịch bản đang chạm mù vào ứng dụng cá nhân của chủ dự án.
+Không chạy lại test_note9_v2.ps1. Không chạm/cài/gỡ gì trên Note 9. Ghi DEVICE_RESULT_065_v2.md: toàn bộ Note 9 = KHÔNG HỢP LỆ. Claude sẽ tự kiểm thử Note 9 bằng uiautomator (chạm theo text/package, xác nhận gói đang ở trước là com.kodjodevf.mangayomi hoặc gói YomiHub trước mỗi ảnh).

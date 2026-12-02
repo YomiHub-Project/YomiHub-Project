@@ -1,0 +1,24 @@
+Artbook
+Bản Limited / đặc biệt
+Bộ trong tủ: {p0}
+Chưa có ấn phẩm mới khớp với các bộ trong tủ sách.
+Chưa đọc được tin của một số NXB: {p0}
+ColorWalk
+Cài đặt thanh gợi ý & nguồn tin
+DataBook / Fanbook
+Giống {p0}%
+Hiện lại tin đã ẩn và các bộ đã bỏ quan tâm
+Hiện thanh "Ấn phẩm liên quan tủ sách của bạn"
+Không quan tâm bộ này
+Không tìm thấy bộ nào có bìa giống ảnh này. Hãy chụp thẳng, đủ sáng, cả bìa – hoặc thêm ảnh bìa cho các bộ trong tủ sách.
+Loại tin quan tâm (không chọn = tất cả)
+Mở bộ trong tủ sách
+Nhận diện bìa bằng ảnh
+Số tin tối đa trên thanh: {p0}
+Tor đã tải xong (100%) – đang chờ xác nhận mạch kết nối, YomiHub sẽ tự dùng Tor ngay khi sẵn sàng.
+Trang của tiện ích không phản hồi sau {p0} giây (có thể trang đang lỗi hoặc bị nhà mạng chặn) – thử bật VPN/Tor cho tiện ích hoặc đổi tên miền.
+Tải lại tin phát hành
+Đang so ảnh với bìa các bộ trong tủ sách…
+Địa chỉ trang sách mới / RSS
+Ấn phẩm liên quan tủ sách của bạn
+Ẩn tin này

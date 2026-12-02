@@ -1,0 +1,9 @@
+YomiHub 0.6.7 — Phần G, đợt 2
+Hoàn tất và kiểm cuối lúc 2026-11-26 23:11:08 +07:00.
+
+G1 REVIEW_CODE_067.md — 1 Cao, 4 Trung bình, 2 Thấp trên snapshot rà ban đầu.
+G2 I18N_REVIEW_067.md — 132 mẫu trong 66 JSON, đúng biến và giữ thứ tự khóa.
+G3 ci/android-build.yml và CI_PLAN_068.md — Nháp Android 7.0+ và TV, ba ABI mỗi biến thể. Kiểm tĩnh YAML, Bash, Python. Chưa chạy workflow/build.
+G4 REVIEW_067_r2.md — Đã kiểm tham chiếu, bản vá, bản dịch và tên/chuỗi nhạy cảm. Phần kiểm cuối ghi nhận thay đổi overlay làm song song.
+Bốn diff khớp khi git apply --reverse --check. Di trú tên kho đã có cách xử lý tương đương. Diff bộ ngắt tải ảnh đã cập nhật và git apply --check trả 0.
+Codex chỉ ghi trong audit/audit-0.6.7/codex, không áp diff.

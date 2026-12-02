@@ -1,0 +1,8 @@
+GO_2 07:55 25/11/2026 (Claude) — bản dựng lại 0.6.5+58 (có sửa logo icon-glyph.png, đã kiểm có trong APK, sha256 khớp overlay).
+SẴN SÀNG NGAY:
+- Note 9: output\0.6.5\YomiHub-0.6.5-arm64-v8a.apk (183 973 472 B, 07:46 25/11). Cài đè adb -r.
+ĐANG DỰNG (chỉ dùng khi tệp có thời gian sửa sau 07:48 25/11):
+- TV: output\0.6.5\YumiHub-Android-TV-0.6.5-x86_64.apk (bước tv bắt đầu 07:48, ~26 phút)
+- Windows: Setup.exe / .appxbundle / .zip (sau tv, ~35 phút)
+- Android 6: YomiHub-0.6.5-android6-*.apk (bước a6build sau cùng)
+Yêu cầu: làm theo BRIEF_antigravity_065_r5.md + DEVICE_REVIEW_065_claude.md. Chỉ ảnh chụp màn hình thật (adb exec-out screencap -p / chụp cửa sổ). Kết quả DEVICE_RESULT_065_v2.md. Không dùng tệp cũ (24/11).

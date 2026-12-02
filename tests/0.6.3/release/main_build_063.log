@@ -1,0 +1,1071 @@
+**********************
+Windows PowerShell transcript start
+Start time: 20261120095531
+Username: KIRITOKMN_LAP\nguye
+RunAs User: KIRITOKMN_LAP\nguye
+Configuration Name: 
+Machine: KIRITOKMN_LAP (Microsoft Windows NT 10.0.26300.0)
+Host Application: C:\Windows\System32\WindowsPowerShell\v1.0\powershell.exe -NoProfile -ExecutionPolicy Bypass -Command & 'D:\A.I Project\A.I Project - YomiHub Project\YomiHub-Project\jobs\pending\x063_build_main.ps1' *> 'D:\A.I Project\A.I Project - YomiHub Project\YomiHub-Project\jobs\done\x063_build_main.log'
+Process ID: 26460
+PSVersion: 5.1.26100.9818
+PSEdition: Desktop
+PSCompatibleVersions: 1.0, 2.0, 3.0, 4.0, 5.0, 5.1.26100.9818
+BuildVersion: 10.0.26100.9818
+CLRVersion: 4.0.30319.42000
+WSManStackVersion: 3.0
+PSRemotingProtocolVersion: 2.3
+SerializationVersion: 1.1.0.1
+**********************
+20/11 09:55:31 === BAT DAU dung bo goi chinh 0.6.3 ===
+20/11 09:55:31 --> buoc sync
+git.exe : fatal: bad revision 'v0.6.2'
+At D:\A.I Project\A.I Project - YomiHub Project\YomiHub-Project\scripts\sync\sync_063.ps1:16 char:12
++     $l = @(& $git -C $root -c core.safecrlf=false diff --name-only v0 ...
++            ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (fatal: bad revision 'v0.6.2':String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+PS>TerminatingError(sync_063.ps1): "The running command stopped because the preference variable "ErrorActionPreference" or common parameter is set to Stop: LỖI: git không báo tệp overlay nào thay đổi"
+>> TerminatingError(sync_063.ps1): "The running command stopped because the preference variable "ErrorActionPreference" or common parameter is set to Stop: LỖI: git không báo tệp overlay nào thay đổi"
+>> TerminatingError(sync_063.ps1): "The running command stopped because the preference variable "ErrorActionPreference" or common parameter is set to Stop: LỖI: git không báo tệp overlay nào thay đổi"
+20/11 09:55:31 NGOAI LE buoc sync: LỖI: git không báo tệp overlay nào thay đổi
+20/11 09:55:31 <-- buoc sync exit=99 (0 phut)
+20/11 09:55:31 DUNG vi buoc sync loi
+**********************
+Windows PowerShell transcript end
+End time: 20261120095531
+**********************
+**********************
+Windows PowerShell transcript start
+Start time: 20261120095816
+Username: KIRITOKMN_LAP\nguye
+RunAs User: KIRITOKMN_LAP\nguye
+Configuration Name: 
+Machine: KIRITOKMN_LAP (Microsoft Windows NT 10.0.26300.0)
+Host Application: C:\Windows\System32\WindowsPowerShell\v1.0\powershell.exe -NoProfile -ExecutionPolicy Bypass -Command & 'D:\A.I Project\A.I Project - YomiHub Project\YomiHub-Project\jobs\pending\x063_build_main2.ps1' *> 'D:\A.I Project\A.I Project - YomiHub Project\YomiHub-Project\jobs\done\x063_build_main2.log'
+Process ID: 29372
+PSVersion: 5.1.26100.9818
+PSEdition: Desktop
+PSCompatibleVersions: 1.0, 2.0, 3.0, 4.0, 5.0, 5.1.26100.9818
+BuildVersion: 10.0.26100.9818
+CLRVersion: 4.0.30319.42000
+WSManStackVersion: 3.0
+PSRemotingProtocolVersion: 2.3
+SerializationVersion: 1.1.0.1
+**********************
+20/11 09:58:16 === BAT DAU dung bo goi chinh 0.6.3 ===
+20/11 09:58:16 --> buoc sync
+Đã tạo lại D:\A.I Project\A.I Project - YomiHub Project\YomiHub-Project\audit\audit-0.6.3\release\changed_files_063.txt (53 tệp)
+=== Bắt đầu đồng bộ YomiHub 0.6.3 ===
+Lượt chạy: 20261120_095818
+Tổng số tệp overlay cần đồng bộ: 53
+[android] Đã đồng bộ: android/app/src/main/kotlin/com/kodjodevf/mangayomi/YomiVpn.kt
+[windows] Đã đồng bộ: android/app/src/main/kotlin/com/kodjodevf/mangayomi/YomiVpn.kt
+[android] Đã đồng bộ: assets/yomihub_i18n/ar.json
+[windows] Đã đồng bộ: assets/yomihub_i18n/ar.json
+[android] Đã đồng bộ: assets/yomihub_i18n/as.json
+[windows] Đã đồng bộ: assets/yomihub_i18n/as.json
+[android] Đã đồng bộ: assets/yomihub_i18n/de.json
+[windows] Đã đồng bộ: assets/yomihub_i18n/de.json
+[android] Đã đồng bộ: assets/yomihub_i18n/en.json
+[windows] Đã đồng bộ: assets/yomihub_i18n/en.json
+[android] Đã đồng bộ: assets/yomihub_i18n/es.json
+[windows] Đã đồng bộ: assets/yomihub_i18n/es.json
+[android] Đã đồng bộ: assets/yomihub_i18n/es_419.json
+[windows] Đã đồng bộ: assets/yomihub_i18n/es_419.json
+[android] Đã đồng bộ: assets/yomihub_i18n/fr.json
+[windows] Đã đồng bộ: assets/yomihub_i18n/fr.json
+[android] Đã đồng bộ: assets/yomihub_i18n/hi.json
+[windows] Đã đồng bộ: assets/yomihub_i18n/hi.json
+[android] Đã đồng bộ: assets/yomihub_i18n/id.json
+[windows] Đã đồng bộ: assets/yomihub_i18n/id.json
+[android] Đã đồng bộ: assets/yomihub_i18n/it.json
+[windows] Đã đồng bộ: assets/yomihub_i18n/it.json
+[android] Đã đồng bộ: assets/yomihub_i18n/ja.json
+[windows] Đã đồng bộ: assets/yomihub_i18n/ja.json
+[android] Đã đồng bộ: assets/yomihub_i18n/ko.json
+[windows] Đã đồng bộ: assets/yomihub_i18n/ko.json
+[android] Đã đồng bộ: assets/yomihub_i18n/pt.json
+[windows] Đã đồng bộ: assets/yomihub_i18n/pt.json
+[android] Đã đồng bộ: assets/yomihub_i18n/pt_BR.json
+[windows] Đã đồng bộ: assets/yomihub_i18n/pt_BR.json
+[android] Đã đồng bộ: assets/yomihub_i18n/ru.json
+[windows] Đã đồng bộ: assets/yomihub_i18n/ru.json
+[android] Đã đồng bộ: assets/yomihub_i18n/th.json
+[windows] Đã đồng bộ: assets/yomihub_i18n/th.json
+[android] Đã đồng bộ: assets/yomihub_i18n/tr.json
+[windows] Đã đồng bộ: assets/yomihub_i18n/tr.json
+[android] Đã đồng bộ: assets/yomihub_i18n/zh.json
+[windows] Đã đồng bộ: assets/yomihub_i18n/zh.json
+[android] Đã đồng bộ: lib/eval/mihon/service.dart
+[windows] Đã đồng bộ: lib/eval/mihon/service.dart
+[android] Đã đồng bộ: lib/main.dart
+[windows] Đã đồng bộ: lib/main.dart
+[android] Đã đồng bộ: lib/modules/library/widgets/library_gridview_widget.dart
+[windows] Đã đồng bộ: lib/modules/library/widgets/library_gridview_widget.dart
+[android] Đã đồng bộ: lib/modules/main_view/main_screen.dart
+[windows] Đã đồng bộ: lib/modules/main_view/main_screen.dart
+[android] Đã đồng bộ: lib/modules/manga/detail/manga_detail_view.dart
+[windows] Đã đồng bộ: lib/modules/manga/detail/manga_detail_view.dart
+[android] Đã đồng bộ: lib/modules/more/data_and_storage/create_backup.dart
+[windows] Đã đồng bộ: lib/modules/more/data_and_storage/create_backup.dart
+[android] Đã đồng bộ: lib/modules/more/data_and_storage/data_and_storage.dart
+[windows] Đã đồng bộ: lib/modules/more/data_and_storage/data_and_storage.dart
+[android] Đã đồng bộ: lib/modules/more/settings/appearance/appearance_screen.dart
+[windows] Đã đồng bộ: lib/modules/more/settings/appearance/appearance_screen.dart
+[android] Đã đồng bộ: lib/modules/more/settings/reader/providers/reader_state_provider.dart
+[windows] Đã đồng bộ: lib/modules/more/settings/reader/providers/reader_state_provider.dart
+[android] Đã đồng bộ: lib/modules/widgets/custom_extended_image_provider.dart
+[windows] Đã đồng bộ: lib/modules/widgets/custom_extended_image_provider.dart
+[android] Đã đồng bộ: lib/router/router.dart
+[windows] Đã đồng bộ: lib/router/router.dart
+[android] Đã đồng bộ: lib/services/http/m_client.dart
+[windows] Đã đồng bộ: lib/services/http/m_client.dart
+[android] Đã đồng bộ: lib/yomihub/about/github_projects.dart
+[windows] Đã đồng bộ: lib/yomihub/about/github_projects.dart
+[android] Đã đồng bộ: lib/yomihub/backup/yomi_backup_extras.dart
+[windows] Đã đồng bộ: lib/yomihub/backup/yomi_backup_extras.dart
+[android] Đã đồng bộ: lib/yomihub/bookshelf/bookshelf_logic.dart
+[windows] Đã đồng bộ: lib/yomihub/bookshelf/bookshelf_logic.dart
+[android] Đã đồng bộ: lib/yomihub/bookshelf/bookshelf_models.dart
+[windows] Đã đồng bộ: lib/yomihub/bookshelf/bookshelf_models.dart
+[android] Đã đồng bộ: lib/yomihub/bookshelf/bookshelf_setting_tile.dart
+[windows] Đã đồng bộ: lib/yomihub/bookshelf/bookshelf_setting_tile.dart
+[android] Đã đồng bộ: lib/yomihub/bookshelf/bookshelf_store.dart
+[windows] Đã đồng bộ: lib/yomihub/bookshelf/bookshelf_store.dart
+[android] Đã đồng bộ: lib/yomihub/bookshelf/ui/bookshelf_dialogs.dart
+[windows] Đã đồng bộ: lib/yomihub/bookshelf/ui/bookshelf_dialogs.dart
+[android] Đã đồng bộ: lib/yomihub/bookshelf/ui/bookshelf_home_screen.dart
+[windows] Đã đồng bộ: lib/yomihub/bookshelf/ui/bookshelf_home_screen.dart
+[android] Đã đồng bộ: lib/yomihub/bookshelf/ui/bookshelf_scan_screen.dart
+[windows] Đã đồng bộ: lib/yomihub/bookshelf/ui/bookshelf_scan_screen.dart
+[android] Đã đồng bộ: lib/yomihub/bookshelf/ui/bookshelf_series_screen.dart
+[windows] Đã đồng bộ: lib/yomihub/bookshelf/ui/bookshelf_series_screen.dart
+[android] Đã đồng bộ: lib/yomihub/extensions/ext_errors.dart
+[windows] Đã đồng bộ: lib/yomihub/extensions/ext_errors.dart
+[android] Đã đồng bộ: lib/yomihub/features/feature_toggle_screen.dart
+[windows] Đã đồng bộ: lib/yomihub/features/feature_toggle_screen.dart
+[android] Đã đồng bộ: lib/yomihub/library/library_hub.dart
+[windows] Đã đồng bộ: lib/yomihub/library/library_hub.dart
+[android] Đã đồng bộ: lib/yomihub/mes/yomi_mes.dart
+[windows] Đã đồng bộ: lib/yomihub/mes/yomi_mes.dart
+[android] Đã đồng bộ: lib/yomihub/ui/mangayomi_v2/mv2_adaptive.dart
+[windows] Đã đồng bộ: lib/yomihub/ui/mangayomi_v2/mv2_adaptive.dart
+[android] Đã đồng bộ: lib/yomihub/vpn/auto_tor.dart
+[windows] Đã đồng bộ: lib/yomihub/vpn/auto_tor.dart
+[android] Đã đồng bộ: lib/yomihub/vpn/tor_fallback.dart
+[windows] Đã đồng bộ: lib/yomihub/vpn/tor_fallback.dart
+[android] Đã đồng bộ: lib/yomihub/vpn/vpn_screen.dart
+[windows] Đã đồng bộ: lib/yomihub/vpn/vpn_screen.dart
+[android] Đã đồng bộ: lib/yomihub/vpn/vpn_service.dart
+[windows] Đã đồng bộ: lib/yomihub/vpn/vpn_service.dart
+[android] Đã đồng bộ: pubspec.yaml
+[windows] Đã đồng bộ: pubspec.yaml
+[android] Đã đồng bộ: test/yh_063_autotor_test.dart
+[windows] Đã đồng bộ: test/yh_063_autotor_test.dart
+[android] Đã đồng bộ: test/yh_063_bookshelf_test.dart
+[windows] Đã đồng bộ: test/yh_063_bookshelf_test.dart
+=== Hoàn tất đồng bộ YomiHub 0.6.3 ===
+Tổng số lượt copy: 106
+Manifest SHA256 đã lưu tại: D:\A.I Project\A.I Project - YomiHub Project\YomiHub-Project\audit\audit-0.6.3\release\overlay_manifest_063.txt
+20/11 09:58:30 <-- buoc sync exit=0 (0 phut)
+20/11 09:58:30 --> buoc test
+[09:58:30] === BẮT ĐẦU QUY TRÌNH BUILD YOMIHUB 0.6.3 (step=test, ver=0.6.3, build=56) ===
+[09:58:30] Đã giữ BUILD_LOCK
+[09:58:30] > flutter.bat pub get --offline
+[09:59:27] > flutter.bat gen-l10n
+[09:59:35] > dart.bat analyze --no-fatal-warnings lib/modules/widgets/custom_extended_image_provider.dart lib/yomihub/extensions/url_override.dart lib/utils/log/logger.dart
+[10:03:45] Chạy bộ kiểm thử tự động toàn diện...
+[10:03:45] > flutter.bat test --no-pub
+[10:09:00] === QUY TRÌNH BUILD YOMIHUB 0.6.3 (ANDROID) HOÀN TẤT THÀNH CÔNG (step=test) ===
+[10:09:00] Đã trả BUILD_LOCK
+20/11 10:09:00 <-- buoc test exit=0 (11 phut)
+20/11 10:09:00 --> buoc apk
+[10:09:00] === BẮT ĐẦU QUY TRÌNH BUILD YOMIHUB 0.6.3 (step=apk, ver=0.6.3, build=56) ===
+[10:09:00] Đã giữ BUILD_LOCK
+[10:09:01] app_name = YomiHub
+[10:09:01] > flutter.bat build apk --no-pub --release --split-per-abi --target-platform android-arm,android-arm64,android-x64 --build-name 0.6.3 --build-number 56 --split-debug-info D:\yh\symbols_063 --dart-define=YH_GOOGLE_TV_CLIENT_ID=[DA-AN-CLIENT-ID] --dart-define=YH_GOOGLE_TV_CLIENT_SECRET=[DA-AN-CLIENT-SECRET] --dart-define=YH_GOOGLE_DESKTOP_CLIENT_ID=[DA-AN-CLIENT-ID] --dart-define=YH_GOOGLE_DESKTOP_CLIENT_SECRET=[DA-AN-CLIENT-SECRET]
+[11:00:22] --- Kiểm tra toàn diện APK: YomiHub-0.6.3-arm64-v8a.apk ---
+[11:00:25] Nội dung thực APK hợp lệ: libapp.so (36.9 MB), libflutter.so (11.2 MB), 111 assets
+[11:00:30] XÁC MINH NÂNG CẤP ABI HỢP LỆ: arm64-v8a (0.5.7 code=2050 -> 0.6.3 code=2056)
+[11:00:30] Kiểm tra chữ ký số bằng apksigner...
+[11:00:34] XÁC MINH THÀNH CÔNG: YomiHub-0.6.3-arm64-v8a.apk | Label: YomiHub | ABI: arm64-v8a | Ver: 0.6.3 (2056) | Chữ ký: HỢP LỆ (173.9 MB)
+[11:00:38] --- Kiểm tra toàn diện APK: YomiHub-0.6.3-armeabi-v7a.apk ---
+[11:00:39] Nội dung thực APK hợp lệ: libapp.so (39.5 MB), libflutter.so (8.2 MB), 111 assets
+[11:00:39] XÁC MINH NÂNG CẤP ABI HỢP LỆ: armeabi-v7a (0.5.7 code=1050 -> 0.6.3 code=1056)
+[11:00:39] Kiểm tra chữ ký số bằng apksigner...
+[11:00:42] XÁC MINH THÀNH CÔNG: YomiHub-0.6.3-armeabi-v7a.apk | Label: YomiHub | ABI: armeabi-v7a | Ver: 0.6.3 (1056) | Chữ ký: HỢP LỆ (171.1 MB)
+[11:00:46] --- Kiểm tra toàn diện APK: YomiHub-0.6.3-x86_64.apk ---
+[11:00:47] Nội dung thực APK hợp lệ: libapp.so (38.1 MB), libflutter.so (12.4 MB), 111 assets
+[11:00:47] XÁC MINH NÂNG CẤP ABI HỢP LỆ: x86_64 (0.5.7 code=4050 -> 0.6.3 code=4056)
+[11:00:47] Kiểm tra chữ ký số bằng apksigner...
+[11:00:50] XÁC MINH THÀNH CÔNG: YomiHub-0.6.3-x86_64.apk | Label: YomiHub | ABI: x86_64 | Ver: 0.6.3 (4056) | Chữ ký: HỢP LỆ (183.2 MB)
+[11:00:50] === QUY TRÌNH BUILD YOMIHUB 0.6.3 (ANDROID) HOÀN TẤT THÀNH CÔNG (step=apk) ===
+[11:00:50] Đã trả BUILD_LOCK
+20/11 11:00:50 <-- buoc apk exit=0 (52 phut)
+20/11 11:00:50 --> buoc tv
+[11:00:51] === BẮT ĐẦU QUY TRÌNH BUILD YOMIHUB 0.6.3 (step=tv, ver=0.6.3, build=56) ===
+[11:00:51] Đã giữ BUILD_LOCK
+[11:00:51] app_name = YumiHub Android TV
+[11:00:51] > flutter.bat build apk --no-pub --release --split-per-abi --target-platform android-arm,android-arm64,android-x64 --build-name 0.6.3 --build-number 56 --split-debug-info D:\yh\symbols_tv_063 --dart-define=IS_TV_BUILD=true --dart-define=APP_NAME=YumiHub Android TV --dart-define=YH_GOOGLE_TV_CLIENT_ID=[DA-AN-CLIENT-ID] --dart-define=YH_GOOGLE_TV_CLIENT_SECRET=[DA-AN-CLIENT-SECRET] --dart-define=YH_GOOGLE_DESKTOP_CLIENT_ID=[DA-AN-CLIENT-ID] --dart-define=YH_GOOGLE_DESKTOP_CLIENT_SECRET=[DA-AN-CLIENT-SECRET]
+**********************
+Windows PowerShell transcript start
+Start time: 20261120112422
+Username: KIRITOKMN_LAP\nguye
+RunAs User: KIRITOKMN_LAP\nguye
+Configuration Name: 
+Machine: KIRITOKMN_LAP (Microsoft Windows NT 10.0.26300.0)
+Host Application: C:\Windows\System32\WindowsPowerShell\v1.0\powershell.exe -NoProfile -ExecutionPolicy Bypass -Command & 'D:\A.I Project\A.I Project - YomiHub Project\YomiHub-Project\jobs\pending\x063_build_main3.ps1' *> 'D:\A.I Project\A.I Project - YomiHub Project\YomiHub-Project\jobs\done\x063_build_main3.log'
+Process ID: 23588
+PSVersion: 5.1.26100.9818
+PSEdition: Desktop
+PSCompatibleVersions: 1.0, 2.0, 3.0, 4.0, 5.0, 5.1.26100.9818
+BuildVersion: 10.0.26100.9818
+CLRVersion: 4.0.30319.42000
+WSManStackVersion: 3.0
+PSRemotingProtocolVersion: 2.3
+SerializationVersion: 1.1.0.1
+**********************
+20/11 11:24:22 === BAT DAU dung bo goi chinh 0.6.3 ===
+20/11 11:24:22 --> buoc sync
+Đã tạo lại D:\A.I Project\A.I Project - YomiHub Project\YomiHub-Project\audit\audit-0.6.3\release\changed_files_063.txt (59 tệp)
+=== Bắt đầu đồng bộ YomiHub 0.6.3 ===
+Lượt chạy: 20261120_112423
+Tổng số tệp overlay cần đồng bộ: 59
+[android] Đã đồng bộ: android/app/src/main/kotlin/com/kodjodevf/mangayomi/YomiVpn.kt
+[windows] Đã đồng bộ: android/app/src/main/kotlin/com/kodjodevf/mangayomi/YomiVpn.kt
+[android] Đã đồng bộ: assets/yomihub_i18n/ar.json
+[windows] Đã đồng bộ: assets/yomihub_i18n/ar.json
+[android] Đã đồng bộ: assets/yomihub_i18n/as.json
+[windows] Đã đồng bộ: assets/yomihub_i18n/as.json
+[android] Đã đồng bộ: assets/yomihub_i18n/de.json
+[windows] Đã đồng bộ: assets/yomihub_i18n/de.json
+[android] Đã đồng bộ: assets/yomihub_i18n/en.json
+[windows] Đã đồng bộ: assets/yomihub_i18n/en.json
+[android] Đã đồng bộ: assets/yomihub_i18n/es.json
+[windows] Đã đồng bộ: assets/yomihub_i18n/es.json
+[android] Đã đồng bộ: assets/yomihub_i18n/es_419.json
+[windows] Đã đồng bộ: assets/yomihub_i18n/es_419.json
+[android] Đã đồng bộ: assets/yomihub_i18n/fr.json
+[windows] Đã đồng bộ: assets/yomihub_i18n/fr.json
+[android] Đã đồng bộ: assets/yomihub_i18n/hi.json
+[windows] Đã đồng bộ: assets/yomihub_i18n/hi.json
+[android] Đã đồng bộ: assets/yomihub_i18n/id.json
+[windows] Đã đồng bộ: assets/yomihub_i18n/id.json
+[android] Đã đồng bộ: assets/yomihub_i18n/it.json
+[windows] Đã đồng bộ: assets/yomihub_i18n/it.json
+[android] Đã đồng bộ: assets/yomihub_i18n/ja.json
+[windows] Đã đồng bộ: assets/yomihub_i18n/ja.json
+[android] Đã đồng bộ: assets/yomihub_i18n/ko.json
+[windows] Đã đồng bộ: assets/yomihub_i18n/ko.json
+[android] Đã đồng bộ: assets/yomihub_i18n/pt.json
+[windows] Đã đồng bộ: assets/yomihub_i18n/pt.json
+[android] Đã đồng bộ: assets/yomihub_i18n/pt_BR.json
+[windows] Đã đồng bộ: assets/yomihub_i18n/pt_BR.json
+[android] Đã đồng bộ: assets/yomihub_i18n/ru.json
+[windows] Đã đồng bộ: assets/yomihub_i18n/ru.json
+[android] Đã đồng bộ: assets/yomihub_i18n/th.json
+[windows] Đã đồng bộ: assets/yomihub_i18n/th.json
+[android] Đã đồng bộ: assets/yomihub_i18n/tr.json
+[windows] Đã đồng bộ: assets/yomihub_i18n/tr.json
+[android] Đã đồng bộ: assets/yomihub_i18n/zh.json
+[windows] Đã đồng bộ: assets/yomihub_i18n/zh.json
+[android] Đã đồng bộ: lib/eval/mihon/service.dart
+[windows] Đã đồng bộ: lib/eval/mihon/service.dart
+[android] Đã đồng bộ: lib/main.dart
+[windows] Đã đồng bộ: lib/main.dart
+[android] Đã đồng bộ: lib/modules/library/widgets/library_gridview_widget.dart
+[windows] Đã đồng bộ: lib/modules/library/widgets/library_gridview_widget.dart
+[android] Đã đồng bộ: lib/modules/main_view/main_screen.dart
+[windows] Đã đồng bộ: lib/modules/main_view/main_screen.dart
+[android] Đã đồng bộ: lib/modules/manga/detail/manga_detail_view.dart
+[windows] Đã đồng bộ: lib/modules/manga/detail/manga_detail_view.dart
+[android] Đã đồng bộ: lib/modules/more/data_and_storage/create_backup.dart
+[windows] Đã đồng bộ: lib/modules/more/data_and_storage/create_backup.dart
+[android] Đã đồng bộ: lib/modules/more/data_and_storage/data_and_storage.dart
+[windows] Đã đồng bộ: lib/modules/more/data_and_storage/data_and_storage.dart
+[android] Đã đồng bộ: lib/modules/more/settings/appearance/appearance_screen.dart
+[windows] Đã đồng bộ: lib/modules/more/settings/appearance/appearance_screen.dart
+[android] Đã đồng bộ: lib/modules/more/settings/reader/providers/reader_state_provider.dart
+[windows] Đã đồng bộ: lib/modules/more/settings/reader/providers/reader_state_provider.dart
+[android] Đã đồng bộ: lib/modules/updates/updates_screen.dart
+[windows] Đã đồng bộ: lib/modules/updates/updates_screen.dart
+[android] Đã đồng bộ: lib/modules/widgets/custom_extended_image_provider.dart
+[windows] Đã đồng bộ: lib/modules/widgets/custom_extended_image_provider.dart
+[android] Đã đồng bộ: lib/router/router.dart
+[windows] Đã đồng bộ: lib/router/router.dart
+[android] Đã đồng bộ: lib/services/http/m_client.dart
+[windows] Đã đồng bộ: lib/services/http/m_client.dart
+[android] Đã đồng bộ: lib/services/isolate_service.dart
+[windows] Đã đồng bộ: lib/services/isolate_service.dart
+[android] Đã đồng bộ: lib/yomihub/about/github_projects.dart
+[windows] Đã đồng bộ: lib/yomihub/about/github_projects.dart
+[android] Đã đồng bộ: lib/yomihub/backup/yomi_backup_extras.dart
+[windows] Đã đồng bộ: lib/yomihub/backup/yomi_backup_extras.dart
+[android] Đã đồng bộ: lib/yomihub/bookshelf/bookshelf_logic.dart
+[windows] Đã đồng bộ: lib/yomihub/bookshelf/bookshelf_logic.dart
+[android] Đã đồng bộ: lib/yomihub/bookshelf/bookshelf_models.dart
+[windows] Đã đồng bộ: lib/yomihub/bookshelf/bookshelf_models.dart
+[android] Đã đồng bộ: lib/yomihub/bookshelf/bookshelf_setting_tile.dart
+[windows] Đã đồng bộ: lib/yomihub/bookshelf/bookshelf_setting_tile.dart
+[android] Đã đồng bộ: lib/yomihub/bookshelf/bookshelf_store.dart
+[windows] Đã đồng bộ: lib/yomihub/bookshelf/bookshelf_store.dart
+[android] Đã đồng bộ: lib/yomihub/bookshelf/ui/bookshelf_dialogs.dart
+[windows] Đã đồng bộ: lib/yomihub/bookshelf/ui/bookshelf_dialogs.dart
+[android] Đã đồng bộ: lib/yomihub/bookshelf/ui/bookshelf_home_screen.dart
+[windows] Đã đồng bộ: lib/yomihub/bookshelf/ui/bookshelf_home_screen.dart
+[android] Đã đồng bộ: lib/yomihub/bookshelf/ui/bookshelf_scan_screen.dart
+[windows] Đã đồng bộ: lib/yomihub/bookshelf/ui/bookshelf_scan_screen.dart
+[android] Đã đồng bộ: lib/yomihub/bookshelf/ui/bookshelf_series_screen.dart
+[windows] Đã đồng bộ: lib/yomihub/bookshelf/ui/bookshelf_series_screen.dart
+[android] Đã đồng bộ: lib/yomihub/browse/yomi_suggestions.dart
+[windows] Đã đồng bộ: lib/yomihub/browse/yomi_suggestions.dart
+[android] Đã đồng bộ: lib/yomihub/extensions/ext_errors.dart
+[windows] Đã đồng bộ: lib/yomihub/extensions/ext_errors.dart
+[android] Đã đồng bộ: lib/yomihub/features/feature_toggle_screen.dart
+[windows] Đã đồng bộ: lib/yomihub/features/feature_toggle_screen.dart
+[android] Đã đồng bộ: lib/yomihub/library/library_hub.dart
+[windows] Đã đồng bộ: lib/yomihub/library/library_hub.dart
+[android] Đã đồng bộ: lib/yomihub/mes/yomi_mes.dart
+[windows] Đã đồng bộ: lib/yomihub/mes/yomi_mes.dart
+[android] Đã đồng bộ: lib/yomihub/perf/updates_preload.dart
+[windows] Đã đồng bộ: lib/yomihub/perf/updates_preload.dart
+[android] Đã đồng bộ: lib/yomihub/ui/mangayomi_v2/mv2_adaptive.dart
+[windows] Đã đồng bộ: lib/yomihub/ui/mangayomi_v2/mv2_adaptive.dart
+[android] Đã đồng bộ: lib/yomihub/vpn/auto_tor.dart
+[windows] Đã đồng bộ: lib/yomihub/vpn/auto_tor.dart
+[android] Đã đồng bộ: lib/yomihub/vpn/tor_fallback.dart
+[windows] Đã đồng bộ: lib/yomihub/vpn/tor_fallback.dart
+[android] Đã đồng bộ: lib/yomihub/vpn/vpn_screen.dart
+[windows] Đã đồng bộ: lib/yomihub/vpn/vpn_screen.dart
+[android] Đã đồng bộ: lib/yomihub/vpn/vpn_service.dart
+[windows] Đã đồng bộ: lib/yomihub/vpn/vpn_service.dart
+[android] Đã đồng bộ: lib/yomihub/vpn/vpn_state.dart
+[windows] Đã đồng bộ: lib/yomihub/vpn/vpn_state.dart
+[android] Đã đồng bộ: pubspec.yaml
+[windows] Đã đồng bộ: pubspec.yaml
+[android] Đã đồng bộ: test/yh_063_autotor_test.dart
+[windows] Đã đồng bộ: test/yh_063_autotor_test.dart
+[android] Đã đồng bộ: test/yh_063_bookshelf_test.dart
+[windows] Đã đồng bộ: test/yh_063_bookshelf_test.dart
+[android] Đã đồng bộ: test/yh_063_isolate_vpn_test.dart
+[windows] Đã đồng bộ: test/yh_063_isolate_vpn_test.dart
+=== Hoàn tất đồng bộ YomiHub 0.6.3 ===
+Tổng số lượt copy: 118
+Manifest SHA256 đã lưu tại: D:\A.I Project\A.I Project - YomiHub Project\YomiHub-Project\audit\audit-0.6.3\release\overlay_manifest_063.txt
+20/11 11:24:33 <-- buoc sync exit=0 (0 phut)
+20/11 11:24:33 --> buoc test
+[11:24:34] === BẮT ĐẦU QUY TRÌNH BUILD YOMIHUB 0.6.3 (step=test, ver=0.6.3, build=56) ===
+[11:24:34] Đã giữ BUILD_LOCK
+[11:24:34] > flutter.bat pub get --offline
+[11:25:03] > flutter.bat gen-l10n
+[11:25:07] > dart.bat analyze --no-fatal-warnings lib/modules/widgets/custom_extended_image_provider.dart lib/yomihub/extensions/url_override.dart lib/utils/log/logger.dart
+[11:27:16] Chạy bộ kiểm thử tự động toàn diện...
+[11:27:16] > flutter.bat test --no-pub
+**********************
+Windows PowerShell transcript start
+Start time: 20261120113611
+Username: KIRITOKMN_LAP\nguye
+RunAs User: KIRITOKMN_LAP\nguye
+Configuration Name: 
+Machine: KIRITOKMN_LAP (Microsoft Windows NT 10.0.26300.0)
+Host Application: C:\Windows\System32\WindowsPowerShell\v1.0\powershell.exe -NoProfile -ExecutionPolicy Bypass -Command & 'D:\A.I Project\A.I Project - YomiHub Project\YomiHub-Project\jobs\pending\x063_build_main4.ps1' *> 'D:\A.I Project\A.I Project - YomiHub Project\YomiHub-Project\jobs\done\x063_build_main4.log'
+Process ID: 1896
+PSVersion: 5.1.26100.9818
+PSEdition: Desktop
+PSCompatibleVersions: 1.0, 2.0, 3.0, 4.0, 5.0, 5.1.26100.9818
+BuildVersion: 10.0.26100.9818
+CLRVersion: 4.0.30319.42000
+WSManStackVersion: 3.0
+PSRemotingProtocolVersion: 2.3
+SerializationVersion: 1.1.0.1
+**********************
+20/11 11:36:11 === BAT DAU dung bo goi chinh 0.6.3 ===
+20/11 11:36:11 --> buoc sync
+Đã tạo lại D:\A.I Project\A.I Project - YomiHub Project\YomiHub-Project\audit\audit-0.6.3\release\changed_files_063.txt (61 tệp)
+=== Bắt đầu đồng bộ YomiHub 0.6.3 ===
+Lượt chạy: 20261120_113613
+Tổng số tệp overlay cần đồng bộ: 61
+[android] Đã đồng bộ: android/app/src/main/kotlin/com/kodjodevf/mangayomi/YomiVpn.kt
+[windows] Đã đồng bộ: android/app/src/main/kotlin/com/kodjodevf/mangayomi/YomiVpn.kt
+[android] Đã đồng bộ: assets/yomihub_i18n/ar.json
+[windows] Đã đồng bộ: assets/yomihub_i18n/ar.json
+[android] Đã đồng bộ: assets/yomihub_i18n/as.json
+[windows] Đã đồng bộ: assets/yomihub_i18n/as.json
+[android] Đã đồng bộ: assets/yomihub_i18n/de.json
+[windows] Đã đồng bộ: assets/yomihub_i18n/de.json
+[android] Đã đồng bộ: assets/yomihub_i18n/en.json
+[windows] Đã đồng bộ: assets/yomihub_i18n/en.json
+[android] Đã đồng bộ: assets/yomihub_i18n/es.json
+[windows] Đã đồng bộ: assets/yomihub_i18n/es.json
+[android] Đã đồng bộ: assets/yomihub_i18n/es_419.json
+[windows] Đã đồng bộ: assets/yomihub_i18n/es_419.json
+[android] Đã đồng bộ: assets/yomihub_i18n/fr.json
+[windows] Đã đồng bộ: assets/yomihub_i18n/fr.json
+[android] Đã đồng bộ: assets/yomihub_i18n/hi.json
+[windows] Đã đồng bộ: assets/yomihub_i18n/hi.json
+[android] Đã đồng bộ: assets/yomihub_i18n/id.json
+[windows] Đã đồng bộ: assets/yomihub_i18n/id.json
+[android] Đã đồng bộ: assets/yomihub_i18n/it.json
+[windows] Đã đồng bộ: assets/yomihub_i18n/it.json
+[android] Đã đồng bộ: assets/yomihub_i18n/ja.json
+[windows] Đã đồng bộ: assets/yomihub_i18n/ja.json
+[android] Đã đồng bộ: assets/yomihub_i18n/ko.json
+[windows] Đã đồng bộ: assets/yomihub_i18n/ko.json
+[android] Đã đồng bộ: assets/yomihub_i18n/pt.json
+[windows] Đã đồng bộ: assets/yomihub_i18n/pt.json
+[android] Đã đồng bộ: assets/yomihub_i18n/pt_BR.json
+[windows] Đã đồng bộ: assets/yomihub_i18n/pt_BR.json
+[android] Đã đồng bộ: assets/yomihub_i18n/ru.json
+[windows] Đã đồng bộ: assets/yomihub_i18n/ru.json
+[android] Đã đồng bộ: assets/yomihub_i18n/th.json
+[windows] Đã đồng bộ: assets/yomihub_i18n/th.json
+[android] Đã đồng bộ: assets/yomihub_i18n/tr.json
+[windows] Đã đồng bộ: assets/yomihub_i18n/tr.json
+[android] Đã đồng bộ: assets/yomihub_i18n/zh.json
+[windows] Đã đồng bộ: assets/yomihub_i18n/zh.json
+[android] Đã đồng bộ: lib/eval/mihon/service.dart
+[windows] Đã đồng bộ: lib/eval/mihon/service.dart
+[android] Đã đồng bộ: lib/main.dart
+[windows] Đã đồng bộ: lib/main.dart
+[android] Đã đồng bộ: lib/modules/library/widgets/library_gridview_widget.dart
+[windows] Đã đồng bộ: lib/modules/library/widgets/library_gridview_widget.dart
+[android] Đã đồng bộ: lib/modules/main_view/main_screen.dart
+[windows] Đã đồng bộ: lib/modules/main_view/main_screen.dart
+[android] Đã đồng bộ: lib/modules/manga/detail/manga_detail_view.dart
+[windows] Đã đồng bộ: lib/modules/manga/detail/manga_detail_view.dart
+[android] Đã đồng bộ: lib/modules/more/data_and_storage/create_backup.dart
+[windows] Đã đồng bộ: lib/modules/more/data_and_storage/create_backup.dart
+[android] Đã đồng bộ: lib/modules/more/data_and_storage/data_and_storage.dart
+[windows] Đã đồng bộ: lib/modules/more/data_and_storage/data_and_storage.dart
+[android] Đã đồng bộ: lib/modules/more/settings/appearance/appearance_screen.dart
+[windows] Đã đồng bộ: lib/modules/more/settings/appearance/appearance_screen.dart
+[android] Đã đồng bộ: lib/modules/more/settings/reader/providers/reader_state_provider.dart
+[windows] Đã đồng bộ: lib/modules/more/settings/reader/providers/reader_state_provider.dart
+[android] Đã đồng bộ: lib/modules/updates/updates_screen.dart
+[windows] Đã đồng bộ: lib/modules/updates/updates_screen.dart
+[android] Đã đồng bộ: lib/modules/widgets/custom_extended_image_provider.dart
+[windows] Đã đồng bộ: lib/modules/widgets/custom_extended_image_provider.dart
+[android] Đã đồng bộ: lib/router/router.dart
+[windows] Đã đồng bộ: lib/router/router.dart
+[android] Đã đồng bộ: lib/services/fetch_sources_list.dart
+[windows] Đã đồng bộ: lib/services/fetch_sources_list.dart
+[android] Đã đồng bộ: lib/services/http/m_client.dart
+[windows] Đã đồng bộ: lib/services/http/m_client.dart
+[android] Đã đồng bộ: lib/services/isolate_service.dart
+[windows] Đã đồng bộ: lib/services/isolate_service.dart
+[android] Đã đồng bộ: lib/yomihub/about/github_projects.dart
+[windows] Đã đồng bộ: lib/yomihub/about/github_projects.dart
+[android] Đã đồng bộ: lib/yomihub/backup/yomi_backup_extras.dart
+[windows] Đã đồng bộ: lib/yomihub/backup/yomi_backup_extras.dart
+[android] Đã đồng bộ: lib/yomihub/bookshelf/bookshelf_logic.dart
+[windows] Đã đồng bộ: lib/yomihub/bookshelf/bookshelf_logic.dart
+[android] Đã đồng bộ: lib/yomihub/bookshelf/bookshelf_models.dart
+[windows] Đã đồng bộ: lib/yomihub/bookshelf/bookshelf_models.dart
+[android] Đã đồng bộ: lib/yomihub/bookshelf/bookshelf_setting_tile.dart
+[windows] Đã đồng bộ: lib/yomihub/bookshelf/bookshelf_setting_tile.dart
+[android] Đã đồng bộ: lib/yomihub/bookshelf/bookshelf_store.dart
+[windows] Đã đồng bộ: lib/yomihub/bookshelf/bookshelf_store.dart
+[android] Đã đồng bộ: lib/yomihub/bookshelf/ui/bookshelf_dialogs.dart
+[windows] Đã đồng bộ: lib/yomihub/bookshelf/ui/bookshelf_dialogs.dart
+[android] Đã đồng bộ: lib/yomihub/bookshelf/ui/bookshelf_home_screen.dart
+[windows] Đã đồng bộ: lib/yomihub/bookshelf/ui/bookshelf_home_screen.dart
+[android] Đã đồng bộ: lib/yomihub/bookshelf/ui/bookshelf_scan_screen.dart
+[windows] Đã đồng bộ: lib/yomihub/bookshelf/ui/bookshelf_scan_screen.dart
+[android] Đã đồng bộ: lib/yomihub/bookshelf/ui/bookshelf_series_screen.dart
+[windows] Đã đồng bộ: lib/yomihub/bookshelf/ui/bookshelf_series_screen.dart
+[android] Đã đồng bộ: lib/yomihub/browse/yomi_suggestions.dart
+[windows] Đã đồng bộ: lib/yomihub/browse/yomi_suggestions.dart
+[android] Đã đồng bộ: lib/yomihub/extensions/ext_errors.dart
+[windows] Đã đồng bộ: lib/yomihub/extensions/ext_errors.dart
+[android] Đã đồng bộ: lib/yomihub/features/feature_toggle_screen.dart
+[windows] Đã đồng bộ: lib/yomihub/features/feature_toggle_screen.dart
+[android] Đã đồng bộ: lib/yomihub/library/library_hub.dart
+[windows] Đã đồng bộ: lib/yomihub/library/library_hub.dart
+[android] Đã đồng bộ: lib/yomihub/mes/yomi_mes.dart
+[windows] Đã đồng bộ: lib/yomihub/mes/yomi_mes.dart
+[android] Đã đồng bộ: lib/yomihub/perf/updates_preload.dart
+[windows] Đã đồng bộ: lib/yomihub/perf/updates_preload.dart
+[android] Đã đồng bộ: lib/yomihub/ui/mangayomi_v2/mv2_adaptive.dart
+[windows] Đã đồng bộ: lib/yomihub/ui/mangayomi_v2/mv2_adaptive.dart
+[android] Đã đồng bộ: lib/yomihub/vpn/auto_tor.dart
+[windows] Đã đồng bộ: lib/yomihub/vpn/auto_tor.dart
+[android] Đã đồng bộ: lib/yomihub/vpn/tor_fallback.dart
+[windows] Đã đồng bộ: lib/yomihub/vpn/tor_fallback.dart
+[android] Đã đồng bộ: lib/yomihub/vpn/vpn_screen.dart
+[windows] Đã đồng bộ: lib/yomihub/vpn/vpn_screen.dart
+[android] Đã đồng bộ: lib/yomihub/vpn/vpn_service.dart
+[windows] Đã đồng bộ: lib/yomihub/vpn/vpn_service.dart
+[android] Đã đồng bộ: lib/yomihub/vpn/vpn_state.dart
+[windows] Đã đồng bộ: lib/yomihub/vpn/vpn_state.dart
+[android] Đã đồng bộ: pubspec.yaml
+[windows] Đã đồng bộ: pubspec.yaml
+[android] Đã đồng bộ: test/yh_063_autotor_test.dart
+[windows] Đã đồng bộ: test/yh_063_autotor_test.dart
+[android] Đã đồng bộ: test/yh_063_bookshelf_test.dart
+[windows] Đã đồng bộ: test/yh_063_bookshelf_test.dart
+[android] Đã đồng bộ: test/yh_063_filter_genre_tristate_test.dart
+[windows] Đã đồng bộ: test/yh_063_filter_genre_tristate_test.dart
+[android] Đã đồng bộ: test/yh_063_isolate_vpn_test.dart
+[windows] Đã đồng bộ: test/yh_063_isolate_vpn_test.dart
+=== Hoàn tất đồng bộ YomiHub 0.6.3 ===
+Tổng số lượt copy: 122
+Manifest SHA256 đã lưu tại: D:\A.I Project\A.I Project - YomiHub Project\YomiHub-Project\audit\audit-0.6.3\release\overlay_manifest_063.txt
+20/11 11:36:19 <-- buoc sync exit=0 (0 phut)
+20/11 11:36:19 --> buoc test
+[11:36:20] === BẮT ĐẦU QUY TRÌNH BUILD YOMIHUB 0.6.3 (step=test, ver=0.6.3, build=56) ===
+[11:36:20] Đã giữ BUILD_LOCK
+[11:36:20] > flutter.bat pub get --offline
+[11:36:49] > flutter.bat gen-l10n
+[11:36:54] > dart.bat analyze --no-fatal-warnings lib/modules/widgets/custom_extended_image_provider.dart lib/yomihub/extensions/url_override.dart lib/utils/log/logger.dart
+[11:38:52] Chạy bộ kiểm thử tự động toàn diện...
+[11:38:52] > flutter.bat test --no-pub
+[11:42:58] === QUY TRÌNH BUILD YOMIHUB 0.6.3 (ANDROID) HOÀN TẤT THÀNH CÔNG (step=test) ===
+[11:42:58] Đã trả BUILD_LOCK
+20/11 11:42:58 <-- buoc test exit=0 (7 phut)
+20/11 11:42:58 --> buoc apk
+[11:42:59] === BẮT ĐẦU QUY TRÌNH BUILD YOMIHUB 0.6.3 (step=apk, ver=0.6.3, build=56) ===
+[11:42:59] Đã giữ BUILD_LOCK
+[11:42:59] app_name = YomiHub
+[11:42:59] > flutter.bat build apk --no-pub --release --split-per-abi --target-platform android-arm,android-arm64,android-x64 --build-name 0.6.3 --build-number 56 --split-debug-info D:\yh\symbols_063 --dart-define=YH_GOOGLE_TV_CLIENT_ID=[DA-AN-CLIENT-ID] --dart-define=YH_GOOGLE_TV_CLIENT_SECRET=[DA-AN-CLIENT-SECRET] --dart-define=YH_GOOGLE_DESKTOP_CLIENT_ID=[DA-AN-CLIENT-ID] --dart-define=YH_GOOGLE_DESKTOP_CLIENT_SECRET=[DA-AN-CLIENT-SECRET]
+[12:11:45] --- Kiểm tra toàn diện APK: YomiHub-0.6.3-arm64-v8a.apk ---
+[12:11:48] Nội dung thực APK hợp lệ: libapp.so (36.9 MB), libflutter.so (11.2 MB), 111 assets
+[12:11:49] XÁC MINH NÂNG CẤP ABI HỢP LỆ: arm64-v8a (0.5.7 code=2050 -> 0.6.3 code=2056)
+[12:11:49] Kiểm tra chữ ký số bằng apksigner...
+[12:11:52] XÁC MINH THÀNH CÔNG: YomiHub-0.6.3-arm64-v8a.apk | Label: YomiHub | ABI: arm64-v8a | Ver: 0.6.3 (2056) | Chữ ký: HỢP LỆ (173.9 MB)
+[12:11:54] --- Kiểm tra toàn diện APK: YomiHub-0.6.3-armeabi-v7a.apk ---
+[12:11:54] Nội dung thực APK hợp lệ: libapp.so (39.5 MB), libflutter.so (8.2 MB), 111 assets
+[12:11:55] XÁC MINH NÂNG CẤP ABI HỢP LỆ: armeabi-v7a (0.5.7 code=1050 -> 0.6.3 code=1056)
+[12:11:55] Kiểm tra chữ ký số bằng apksigner...
+[12:11:56] XÁC MINH THÀNH CÔNG: YomiHub-0.6.3-armeabi-v7a.apk | Label: YomiHub | ABI: armeabi-v7a | Ver: 0.6.3 (1056) | Chữ ký: HỢP LỆ (171.1 MB)
+[12:12:02] --- Kiểm tra toàn diện APK: YomiHub-0.6.3-x86_64.apk ---
+[12:12:02] Nội dung thực APK hợp lệ: libapp.so (38.1 MB), libflutter.so (12.4 MB), 111 assets
+[12:12:03] XÁC MINH NÂNG CẤP ABI HỢP LỆ: x86_64 (0.5.7 code=4050 -> 0.6.3 code=4056)
+[12:12:03] Kiểm tra chữ ký số bằng apksigner...
+[12:12:04] XÁC MINH THÀNH CÔNG: YomiHub-0.6.3-x86_64.apk | Label: YomiHub | ABI: x86_64 | Ver: 0.6.3 (4056) | Chữ ký: HỢP LỆ (183.2 MB)
+[12:12:04] === QUY TRÌNH BUILD YOMIHUB 0.6.3 (ANDROID) HOÀN TẤT THÀNH CÔNG (step=apk) ===
+[12:12:04] Đã trả BUILD_LOCK
+20/11 12:12:04 <-- buoc apk exit=0 (29 phut)
+20/11 12:12:04 --> buoc tv
+[12:12:05] === BẮT ĐẦU QUY TRÌNH BUILD YOMIHUB 0.6.3 (step=tv, ver=0.6.3, build=56) ===
+[12:12:05] Đã giữ BUILD_LOCK
+[12:12:05] app_name = YumiHub Android TV
+[12:12:05] > flutter.bat build apk --no-pub --release --split-per-abi --target-platform android-arm,android-arm64,android-x64 --build-name 0.6.3 --build-number 56 --split-debug-info D:\yh\symbols_tv_063 --dart-define=IS_TV_BUILD=true --dart-define=APP_NAME=YumiHub Android TV --dart-define=YH_GOOGLE_TV_CLIENT_ID=[DA-AN-CLIENT-ID] --dart-define=YH_GOOGLE_TV_CLIENT_SECRET=[DA-AN-CLIENT-SECRET] --dart-define=YH_GOOGLE_DESKTOP_CLIENT_ID=[DA-AN-CLIENT-ID] --dart-define=YH_GOOGLE_DESKTOP_CLIENT_SECRET=[DA-AN-CLIENT-SECRET]
+**********************
+Windows PowerShell transcript start
+Start time: 20261120123701
+Username: KIRITOKMN_LAP\nguye
+RunAs User: KIRITOKMN_LAP\nguye
+Configuration Name: 
+Machine: KIRITOKMN_LAP (Microsoft Windows NT 10.0.26300.0)
+Host Application: C:\Windows\System32\WindowsPowerShell\v1.0\powershell.exe -NoProfile -ExecutionPolicy Bypass -Command & 'D:\A.I Project\A.I Project - YomiHub Project\YomiHub-Project\jobs\pending\x063_build_main5.ps1' *> 'D:\A.I Project\A.I Project - YomiHub Project\YomiHub-Project\jobs\done\x063_build_main5.log'
+Process ID: 25860
+PSVersion: 5.1.26100.9818
+PSEdition: Desktop
+PSCompatibleVersions: 1.0, 2.0, 3.0, 4.0, 5.0, 5.1.26100.9818
+BuildVersion: 10.0.26100.9818
+CLRVersion: 4.0.30319.42000
+WSManStackVersion: 3.0
+PSRemotingProtocolVersion: 2.3
+SerializationVersion: 1.1.0.1
+**********************
+20/11 12:37:01 === BAT DAU dung bo goi chinh 0.6.3 ===
+20/11 12:37:01 --> buoc sync
+Đã tạo lại D:\A.I Project\A.I Project - YomiHub Project\YomiHub-Project\audit\audit-0.6.3\release\changed_files_063.txt (61 tệp)
+=== Bắt đầu đồng bộ YomiHub 0.6.3 ===
+Lượt chạy: 20261120_123702
+Tổng số tệp overlay cần đồng bộ: 61
+[android] Đã đồng bộ: android/app/src/main/kotlin/com/kodjodevf/mangayomi/YomiVpn.kt
+[windows] Đã đồng bộ: android/app/src/main/kotlin/com/kodjodevf/mangayomi/YomiVpn.kt
+[android] Đã đồng bộ: assets/yomihub_i18n/ar.json
+[windows] Đã đồng bộ: assets/yomihub_i18n/ar.json
+[android] Đã đồng bộ: assets/yomihub_i18n/as.json
+[windows] Đã đồng bộ: assets/yomihub_i18n/as.json
+[android] Đã đồng bộ: assets/yomihub_i18n/de.json
+[windows] Đã đồng bộ: assets/yomihub_i18n/de.json
+[android] Đã đồng bộ: assets/yomihub_i18n/en.json
+[windows] Đã đồng bộ: assets/yomihub_i18n/en.json
+[android] Đã đồng bộ: assets/yomihub_i18n/es.json
+[windows] Đã đồng bộ: assets/yomihub_i18n/es.json
+[android] Đã đồng bộ: assets/yomihub_i18n/es_419.json
+[windows] Đã đồng bộ: assets/yomihub_i18n/es_419.json
+[android] Đã đồng bộ: assets/yomihub_i18n/fr.json
+[windows] Đã đồng bộ: assets/yomihub_i18n/fr.json
+[android] Đã đồng bộ: assets/yomihub_i18n/hi.json
+[windows] Đã đồng bộ: assets/yomihub_i18n/hi.json
+[android] Đã đồng bộ: assets/yomihub_i18n/id.json
+[windows] Đã đồng bộ: assets/yomihub_i18n/id.json
+[android] Đã đồng bộ: assets/yomihub_i18n/it.json
+[windows] Đã đồng bộ: assets/yomihub_i18n/it.json
+[android] Đã đồng bộ: assets/yomihub_i18n/ja.json
+[windows] Đã đồng bộ: assets/yomihub_i18n/ja.json
+[android] Đã đồng bộ: assets/yomihub_i18n/ko.json
+[windows] Đã đồng bộ: assets/yomihub_i18n/ko.json
+[android] Đã đồng bộ: assets/yomihub_i18n/pt.json
+[windows] Đã đồng bộ: assets/yomihub_i18n/pt.json
+[android] Đã đồng bộ: assets/yomihub_i18n/pt_BR.json
+[windows] Đã đồng bộ: assets/yomihub_i18n/pt_BR.json
+[android] Đã đồng bộ: assets/yomihub_i18n/ru.json
+[windows] Đã đồng bộ: assets/yomihub_i18n/ru.json
+[android] Đã đồng bộ: assets/yomihub_i18n/th.json
+[windows] Đã đồng bộ: assets/yomihub_i18n/th.json
+[android] Đã đồng bộ: assets/yomihub_i18n/tr.json
+[windows] Đã đồng bộ: assets/yomihub_i18n/tr.json
+[android] Đã đồng bộ: assets/yomihub_i18n/zh.json
+[windows] Đã đồng bộ: assets/yomihub_i18n/zh.json
+[android] Đã đồng bộ: lib/eval/mihon/service.dart
+[windows] Đã đồng bộ: lib/eval/mihon/service.dart
+[android] Đã đồng bộ: lib/main.dart
+[windows] Đã đồng bộ: lib/main.dart
+[android] Đã đồng bộ: lib/modules/library/widgets/library_gridview_widget.dart
+[windows] Đã đồng bộ: lib/modules/library/widgets/library_gridview_widget.dart
+[android] Đã đồng bộ: lib/modules/main_view/main_screen.dart
+[windows] Đã đồng bộ: lib/modules/main_view/main_screen.dart
+[android] Đã đồng bộ: lib/modules/manga/detail/manga_detail_view.dart
+[windows] Đã đồng bộ: lib/modules/manga/detail/manga_detail_view.dart
+[android] Đã đồng bộ: lib/modules/more/data_and_storage/create_backup.dart
+[windows] Đã đồng bộ: lib/modules/more/data_and_storage/create_backup.dart
+[android] Đã đồng bộ: lib/modules/more/data_and_storage/data_and_storage.dart
+[windows] Đã đồng bộ: lib/modules/more/data_and_storage/data_and_storage.dart
+[android] Đã đồng bộ: lib/modules/more/settings/appearance/appearance_screen.dart
+[windows] Đã đồng bộ: lib/modules/more/settings/appearance/appearance_screen.dart
+[android] Đã đồng bộ: lib/modules/more/settings/reader/providers/reader_state_provider.dart
+[windows] Đã đồng bộ: lib/modules/more/settings/reader/providers/reader_state_provider.dart
+[android] Đã đồng bộ: lib/modules/updates/updates_screen.dart
+[windows] Đã đồng bộ: lib/modules/updates/updates_screen.dart
+[android] Đã đồng bộ: lib/modules/widgets/custom_extended_image_provider.dart
+[windows] Đã đồng bộ: lib/modules/widgets/custom_extended_image_provider.dart
+[android] Đã đồng bộ: lib/router/router.dart
+[windows] Đã đồng bộ: lib/router/router.dart
+[android] Đã đồng bộ: lib/services/fetch_sources_list.dart
+[windows] Đã đồng bộ: lib/services/fetch_sources_list.dart
+[android] Đã đồng bộ: lib/services/http/m_client.dart
+[windows] Đã đồng bộ: lib/services/http/m_client.dart
+[android] Đã đồng bộ: lib/services/isolate_service.dart
+[windows] Đã đồng bộ: lib/services/isolate_service.dart
+[android] Đã đồng bộ: lib/yomihub/about/github_projects.dart
+[windows] Đã đồng bộ: lib/yomihub/about/github_projects.dart
+[android] Đã đồng bộ: lib/yomihub/backup/yomi_backup_extras.dart
+[windows] Đã đồng bộ: lib/yomihub/backup/yomi_backup_extras.dart
+[android] Đã đồng bộ: lib/yomihub/bookshelf/bookshelf_logic.dart
+[windows] Đã đồng bộ: lib/yomihub/bookshelf/bookshelf_logic.dart
+[android] Đã đồng bộ: lib/yomihub/bookshelf/bookshelf_models.dart
+[windows] Đã đồng bộ: lib/yomihub/bookshelf/bookshelf_models.dart
+[android] Đã đồng bộ: lib/yomihub/bookshelf/bookshelf_setting_tile.dart
+[windows] Đã đồng bộ: lib/yomihub/bookshelf/bookshelf_setting_tile.dart
+[android] Đã đồng bộ: lib/yomihub/bookshelf/bookshelf_store.dart
+[windows] Đã đồng bộ: lib/yomihub/bookshelf/bookshelf_store.dart
+[android] Đã đồng bộ: lib/yomihub/bookshelf/ui/bookshelf_dialogs.dart
+[windows] Đã đồng bộ: lib/yomihub/bookshelf/ui/bookshelf_dialogs.dart
+[android] Đã đồng bộ: lib/yomihub/bookshelf/ui/bookshelf_home_screen.dart
+[windows] Đã đồng bộ: lib/yomihub/bookshelf/ui/bookshelf_home_screen.dart
+[android] Đã đồng bộ: lib/yomihub/bookshelf/ui/bookshelf_scan_screen.dart
+[windows] Đã đồng bộ: lib/yomihub/bookshelf/ui/bookshelf_scan_screen.dart
+[android] Đã đồng bộ: lib/yomihub/bookshelf/ui/bookshelf_series_screen.dart
+[windows] Đã đồng bộ: lib/yomihub/bookshelf/ui/bookshelf_series_screen.dart
+[android] Đã đồng bộ: lib/yomihub/browse/yomi_suggestions.dart
+[windows] Đã đồng bộ: lib/yomihub/browse/yomi_suggestions.dart
+[android] Đã đồng bộ: lib/yomihub/extensions/ext_errors.dart
+[windows] Đã đồng bộ: lib/yomihub/extensions/ext_errors.dart
+[android] Đã đồng bộ: lib/yomihub/features/feature_toggle_screen.dart
+[windows] Đã đồng bộ: lib/yomihub/features/feature_toggle_screen.dart
+[android] Đã đồng bộ: lib/yomihub/library/library_hub.dart
+[windows] Đã đồng bộ: lib/yomihub/library/library_hub.dart
+[android] Đã đồng bộ: lib/yomihub/mes/yomi_mes.dart
+[windows] Đã đồng bộ: lib/yomihub/mes/yomi_mes.dart
+[android] Đã đồng bộ: lib/yomihub/perf/updates_preload.dart
+[windows] Đã đồng bộ: lib/yomihub/perf/updates_preload.dart
+[android] Đã đồng bộ: lib/yomihub/ui/mangayomi_v2/mv2_adaptive.dart
+[windows] Đã đồng bộ: lib/yomihub/ui/mangayomi_v2/mv2_adaptive.dart
+[android] Đã đồng bộ: lib/yomihub/vpn/auto_tor.dart
+[windows] Đã đồng bộ: lib/yomihub/vpn/auto_tor.dart
+[android] Đã đồng bộ: lib/yomihub/vpn/tor_fallback.dart
+[windows] Đã đồng bộ: lib/yomihub/vpn/tor_fallback.dart
+[android] Đã đồng bộ: lib/yomihub/vpn/vpn_screen.dart
+[windows] Đã đồng bộ: lib/yomihub/vpn/vpn_screen.dart
+[android] Đã đồng bộ: lib/yomihub/vpn/vpn_service.dart
+[windows] Đã đồng bộ: lib/yomihub/vpn/vpn_service.dart
+[android] Đã đồng bộ: lib/yomihub/vpn/vpn_state.dart
+[windows] Đã đồng bộ: lib/yomihub/vpn/vpn_state.dart
+[android] Đã đồng bộ: pubspec.yaml
+[windows] Đã đồng bộ: pubspec.yaml
+[android] Đã đồng bộ: test/yh_063_autotor_test.dart
+[windows] Đã đồng bộ: test/yh_063_autotor_test.dart
+[android] Đã đồng bộ: test/yh_063_bookshelf_test.dart
+[windows] Đã đồng bộ: test/yh_063_bookshelf_test.dart
+[android] Đã đồng bộ: test/yh_063_filter_genre_tristate_test.dart
+[windows] Đã đồng bộ: test/yh_063_filter_genre_tristate_test.dart
+[android] Đã đồng bộ: test/yh_063_isolate_vpn_test.dart
+[windows] Đã đồng bộ: test/yh_063_isolate_vpn_test.dart
+=== Hoàn tất đồng bộ YomiHub 0.6.3 ===
+Tổng số lượt copy: 122
+Manifest SHA256 đã lưu tại: D:\A.I Project\A.I Project - YomiHub Project\YomiHub-Project\audit\audit-0.6.3\release\overlay_manifest_063.txt
+20/11 12:37:10 <-- buoc sync exit=0 (0 phut)
+20/11 12:37:10 --> buoc test
+[12:37:10] === BẮT ĐẦU QUY TRÌNH BUILD YOMIHUB 0.6.3 (step=test, ver=0.6.3, build=56) ===
+[12:37:10] Đã giữ BUILD_LOCK
+[12:37:10] > flutter.bat pub get --offline
+[12:37:39] > flutter.bat gen-l10n
+[12:37:44] > dart.bat analyze --no-fatal-warnings lib/modules/widgets/custom_extended_image_provider.dart lib/yomihub/extensions/url_override.dart lib/utils/log/logger.dart
+[12:38:41] Chạy bộ kiểm thử tự động toàn diện...
+[12:38:42] > flutter.bat test --no-pub
+[12:42:28] === QUY TRÌNH BUILD YOMIHUB 0.6.3 (ANDROID) HOÀN TẤT THÀNH CÔNG (step=test) ===
+[12:42:28] Đã trả BUILD_LOCK
+20/11 12:42:28 <-- buoc test exit=0 (5 phut)
+20/11 12:42:28 --> buoc apk
+[12:42:29] === BẮT ĐẦU QUY TRÌNH BUILD YOMIHUB 0.6.3 (step=apk, ver=0.6.3, build=56) ===
+[12:42:29] Đã giữ BUILD_LOCK
+[12:42:29] app_name = YomiHub
+[12:42:29] > flutter.bat build apk --no-pub --release --split-per-abi --target-platform android-arm,android-arm64,android-x64 --build-name 0.6.3 --build-number 56 --split-debug-info D:\yh\symbols_063 --dart-define=YH_GOOGLE_TV_CLIENT_ID=[DA-AN-CLIENT-ID] --dart-define=YH_GOOGLE_TV_CLIENT_SECRET=[DA-AN-CLIENT-SECRET] --dart-define=YH_GOOGLE_DESKTOP_CLIENT_ID=[DA-AN-CLIENT-ID] --dart-define=YH_GOOGLE_DESKTOP_CLIENT_SECRET=[DA-AN-CLIENT-SECRET]
+[13:25:24] --- Kiểm tra toàn diện APK: YomiHub-0.6.3-arm64-v8a.apk ---
+[13:25:26] Nội dung thực APK hợp lệ: libapp.so (36.9 MB), libflutter.so (11.2 MB), 111 assets
+[13:25:27] XÁC MINH NÂNG CẤP ABI HỢP LỆ: arm64-v8a (0.5.7 code=2050 -> 0.6.3 code=2056)
+[13:25:27] Kiểm tra chữ ký số bằng apksigner...
+[13:25:32] XÁC MINH THÀNH CÔNG: YomiHub-0.6.3-arm64-v8a.apk | Label: YomiHub | ABI: arm64-v8a | Ver: 0.6.3 (2056) | Chữ ký: HỢP LỆ (173.9 MB)
+[13:25:38] --- Kiểm tra toàn diện APK: YomiHub-0.6.3-armeabi-v7a.apk ---
+[13:25:53] Nội dung thực APK hợp lệ: libapp.so (39.5 MB), libflutter.so (8.2 MB), 111 assets
+[13:25:54] XÁC MINH NÂNG CẤP ABI HỢP LỆ: armeabi-v7a (0.5.7 code=1050 -> 0.6.3 code=1056)
+[13:25:54] Kiểm tra chữ ký số bằng apksigner...
+[13:25:58] XÁC MINH THÀNH CÔNG: YomiHub-0.6.3-armeabi-v7a.apk | Label: YomiHub | ABI: armeabi-v7a | Ver: 0.6.3 (1056) | Chữ ký: HỢP LỆ (171.1 MB)
+[13:26:05] --- Kiểm tra toàn diện APK: YomiHub-0.6.3-x86_64.apk ---
+[13:26:05] Nội dung thực APK hợp lệ: libapp.so (38.1 MB), libflutter.so (12.4 MB), 111 assets
+[13:26:12] XÁC MINH NÂNG CẤP ABI HỢP LỆ: x86_64 (0.5.7 code=4050 -> 0.6.3 code=4056)
+[13:26:12] Kiểm tra chữ ký số bằng apksigner...
+[13:26:12] XÁC MINH THÀNH CÔNG: YomiHub-0.6.3-x86_64.apk | Label: YomiHub | ABI: x86_64 | Ver: 0.6.3 (4056) | Chữ ký: HỢP LỆ (183.2 MB)
+[13:26:12] === QUY TRÌNH BUILD YOMIHUB 0.6.3 (ANDROID) HOÀN TẤT THÀNH CÔNG (step=apk) ===
+[13:26:13] Đã trả BUILD_LOCK
+20/11 13:26:13 <-- buoc apk exit=0 (44 phut)
+20/11 13:26:13 --> buoc tv
+[13:26:14] === BẮT ĐẦU QUY TRÌNH BUILD YOMIHUB 0.6.3 (step=tv, ver=0.6.3, build=56) ===
+[13:26:14] Đã giữ BUILD_LOCK
+[13:26:14] app_name = YumiHub Android TV
+[13:26:14] > flutter.bat build apk --no-pub --release --split-per-abi --target-platform android-arm,android-arm64,android-x64 --build-name 0.6.3 --build-number 56 --split-debug-info D:\yh\symbols_tv_063 --dart-define=IS_TV_BUILD=true --dart-define=APP_NAME=YumiHub Android TV --dart-define=YH_GOOGLE_TV_CLIENT_ID=[DA-AN-CLIENT-ID] --dart-define=YH_GOOGLE_TV_CLIENT_SECRET=[DA-AN-CLIENT-SECRET] --dart-define=YH_GOOGLE_DESKTOP_CLIENT_ID=[DA-AN-CLIENT-ID] --dart-define=YH_GOOGLE_DESKTOP_CLIENT_SECRET=[DA-AN-CLIENT-SECRET]
+**********************
+Windows PowerShell transcript start
+Start time: 20261120134447
+Username: KIRITOKMN_LAP\nguye
+RunAs User: KIRITOKMN_LAP\nguye
+Configuration Name: 
+Machine: KIRITOKMN_LAP (Microsoft Windows NT 10.0.26300.0)
+Host Application: C:\Windows\System32\WindowsPowerShell\v1.0\powershell.exe -NoProfile -ExecutionPolicy Bypass -Command & 'D:\A.I Project\A.I Project - YomiHub Project\YomiHub-Project\jobs\pending\x063_build_main6.ps1' *> 'D:\A.I Project\A.I Project - YomiHub Project\YomiHub-Project\jobs\done\x063_build_main6.log'
+Process ID: 31768
+PSVersion: 5.1.26100.9818
+PSEdition: Desktop
+PSCompatibleVersions: 1.0, 2.0, 3.0, 4.0, 5.0, 5.1.26100.9818
+BuildVersion: 10.0.26100.9818
+CLRVersion: 4.0.30319.42000
+WSManStackVersion: 3.0
+PSRemotingProtocolVersion: 2.3
+SerializationVersion: 1.1.0.1
+**********************
+20/11 13:44:47 === BAT DAU dung bo goi chinh 0.6.3 ===
+20/11 13:44:48 --> buoc sync
+Đã tạo lại D:\A.I Project\A.I Project - YomiHub Project\YomiHub-Project\audit\audit-0.6.3\release\changed_files_063.txt (61 tệp)
+=== Bắt đầu đồng bộ YomiHub 0.6.3 ===
+Lượt chạy: 20261120_134449
+Tổng số tệp overlay cần đồng bộ: 61
+[android] Đã đồng bộ: android/app/src/main/kotlin/com/kodjodevf/mangayomi/YomiVpn.kt
+[windows] Đã đồng bộ: android/app/src/main/kotlin/com/kodjodevf/mangayomi/YomiVpn.kt
+[android] Đã đồng bộ: assets/yomihub_i18n/ar.json
+[windows] Đã đồng bộ: assets/yomihub_i18n/ar.json
+[android] Đã đồng bộ: assets/yomihub_i18n/as.json
+[windows] Đã đồng bộ: assets/yomihub_i18n/as.json
+[android] Đã đồng bộ: assets/yomihub_i18n/de.json
+[windows] Đã đồng bộ: assets/yomihub_i18n/de.json
+[android] Đã đồng bộ: assets/yomihub_i18n/en.json
+[windows] Đã đồng bộ: assets/yomihub_i18n/en.json
+[android] Đã đồng bộ: assets/yomihub_i18n/es.json
+[windows] Đã đồng bộ: assets/yomihub_i18n/es.json
+[android] Đã đồng bộ: assets/yomihub_i18n/es_419.json
+[windows] Đã đồng bộ: assets/yomihub_i18n/es_419.json
+[android] Đã đồng bộ: assets/yomihub_i18n/fr.json
+[windows] Đã đồng bộ: assets/yomihub_i18n/fr.json
+[android] Đã đồng bộ: assets/yomihub_i18n/hi.json
+[windows] Đã đồng bộ: assets/yomihub_i18n/hi.json
+[android] Đã đồng bộ: assets/yomihub_i18n/id.json
+[windows] Đã đồng bộ: assets/yomihub_i18n/id.json
+[android] Đã đồng bộ: assets/yomihub_i18n/it.json
+[windows] Đã đồng bộ: assets/yomihub_i18n/it.json
+[android] Đã đồng bộ: assets/yomihub_i18n/ja.json
+[windows] Đã đồng bộ: assets/yomihub_i18n/ja.json
+[android] Đã đồng bộ: assets/yomihub_i18n/ko.json
+[windows] Đã đồng bộ: assets/yomihub_i18n/ko.json
+[android] Đã đồng bộ: assets/yomihub_i18n/pt.json
+[windows] Đã đồng bộ: assets/yomihub_i18n/pt.json
+[android] Đã đồng bộ: assets/yomihub_i18n/pt_BR.json
+[windows] Đã đồng bộ: assets/yomihub_i18n/pt_BR.json
+[android] Đã đồng bộ: assets/yomihub_i18n/ru.json
+[windows] Đã đồng bộ: assets/yomihub_i18n/ru.json
+[android] Đã đồng bộ: assets/yomihub_i18n/th.json
+[windows] Đã đồng bộ: assets/yomihub_i18n/th.json
+[android] Đã đồng bộ: assets/yomihub_i18n/tr.json
+[windows] Đã đồng bộ: assets/yomihub_i18n/tr.json
+[android] Đã đồng bộ: assets/yomihub_i18n/zh.json
+[windows] Đã đồng bộ: assets/yomihub_i18n/zh.json
+[android] Đã đồng bộ: lib/eval/mihon/service.dart
+[windows] Đã đồng bộ: lib/eval/mihon/service.dart
+[android] Đã đồng bộ: lib/main.dart
+[windows] Đã đồng bộ: lib/main.dart
+[android] Đã đồng bộ: lib/modules/library/widgets/library_gridview_widget.dart
+[windows] Đã đồng bộ: lib/modules/library/widgets/library_gridview_widget.dart
+[android] Đã đồng bộ: lib/modules/main_view/main_screen.dart
+[windows] Đã đồng bộ: lib/modules/main_view/main_screen.dart
+[android] Đã đồng bộ: lib/modules/manga/detail/manga_detail_view.dart
+[windows] Đã đồng bộ: lib/modules/manga/detail/manga_detail_view.dart
+[android] Đã đồng bộ: lib/modules/more/data_and_storage/create_backup.dart
+[windows] Đã đồng bộ: lib/modules/more/data_and_storage/create_backup.dart
+[android] Đã đồng bộ: lib/modules/more/data_and_storage/data_and_storage.dart
+[windows] Đã đồng bộ: lib/modules/more/data_and_storage/data_and_storage.dart
+[android] Đã đồng bộ: lib/modules/more/settings/appearance/appearance_screen.dart
+[windows] Đã đồng bộ: lib/modules/more/settings/appearance/appearance_screen.dart
+[android] Đã đồng bộ: lib/modules/more/settings/reader/providers/reader_state_provider.dart
+[windows] Đã đồng bộ: lib/modules/more/settings/reader/providers/reader_state_provider.dart
+[android] Đã đồng bộ: lib/modules/updates/updates_screen.dart
+[windows] Đã đồng bộ: lib/modules/updates/updates_screen.dart
+[android] Đã đồng bộ: lib/modules/widgets/custom_extended_image_provider.dart
+[windows] Đã đồng bộ: lib/modules/widgets/custom_extended_image_provider.dart
+[android] Đã đồng bộ: lib/router/router.dart
+[windows] Đã đồng bộ: lib/router/router.dart
+[android] Đã đồng bộ: lib/services/fetch_sources_list.dart
+[windows] Đã đồng bộ: lib/services/fetch_sources_list.dart
+[android] Đã đồng bộ: lib/services/http/m_client.dart
+[windows] Đã đồng bộ: lib/services/http/m_client.dart
+[android] Đã đồng bộ: lib/services/isolate_service.dart
+[windows] Đã đồng bộ: lib/services/isolate_service.dart
+[android] Đã đồng bộ: lib/yomihub/about/github_projects.dart
+[windows] Đã đồng bộ: lib/yomihub/about/github_projects.dart
+[android] Đã đồng bộ: lib/yomihub/backup/yomi_backup_extras.dart
+[windows] Đã đồng bộ: lib/yomihub/backup/yomi_backup_extras.dart
+[android] Đã đồng bộ: lib/yomihub/bookshelf/bookshelf_logic.dart
+[windows] Đã đồng bộ: lib/yomihub/bookshelf/bookshelf_logic.dart
+[android] Đã đồng bộ: lib/yomihub/bookshelf/bookshelf_models.dart
+[windows] Đã đồng bộ: lib/yomihub/bookshelf/bookshelf_models.dart
+[android] Đã đồng bộ: lib/yomihub/bookshelf/bookshelf_setting_tile.dart
+[windows] Đã đồng bộ: lib/yomihub/bookshelf/bookshelf_setting_tile.dart
+[android] Đã đồng bộ: lib/yomihub/bookshelf/bookshelf_store.dart
+[windows] Đã đồng bộ: lib/yomihub/bookshelf/bookshelf_store.dart
+[android] Đã đồng bộ: lib/yomihub/bookshelf/ui/bookshelf_dialogs.dart
+[windows] Đã đồng bộ: lib/yomihub/bookshelf/ui/bookshelf_dialogs.dart
+[android] Đã đồng bộ: lib/yomihub/bookshelf/ui/bookshelf_home_screen.dart
+[windows] Đã đồng bộ: lib/yomihub/bookshelf/ui/bookshelf_home_screen.dart
+[android] Đã đồng bộ: lib/yomihub/bookshelf/ui/bookshelf_scan_screen.dart
+[windows] Đã đồng bộ: lib/yomihub/bookshelf/ui/bookshelf_scan_screen.dart
+[android] Đã đồng bộ: lib/yomihub/bookshelf/ui/bookshelf_series_screen.dart
+[windows] Đã đồng bộ: lib/yomihub/bookshelf/ui/bookshelf_series_screen.dart
+[android] Đã đồng bộ: lib/yomihub/browse/yomi_suggestions.dart
+[windows] Đã đồng bộ: lib/yomihub/browse/yomi_suggestions.dart
+[android] Đã đồng bộ: lib/yomihub/extensions/ext_errors.dart
+[windows] Đã đồng bộ: lib/yomihub/extensions/ext_errors.dart
+[android] Đã đồng bộ: lib/yomihub/features/feature_toggle_screen.dart
+[windows] Đã đồng bộ: lib/yomihub/features/feature_toggle_screen.dart
+[android] Đã đồng bộ: lib/yomihub/library/library_hub.dart
+[windows] Đã đồng bộ: lib/yomihub/library/library_hub.dart
+[android] Đã đồng bộ: lib/yomihub/mes/yomi_mes.dart
+[windows] Đã đồng bộ: lib/yomihub/mes/yomi_mes.dart
+[android] Đã đồng bộ: lib/yomihub/perf/updates_preload.dart
+[windows] Đã đồng bộ: lib/yomihub/perf/updates_preload.dart
+[android] Đã đồng bộ: lib/yomihub/ui/mangayomi_v2/mv2_adaptive.dart
+[windows] Đã đồng bộ: lib/yomihub/ui/mangayomi_v2/mv2_adaptive.dart
+[android] Đã đồng bộ: lib/yomihub/vpn/auto_tor.dart
+[windows] Đã đồng bộ: lib/yomihub/vpn/auto_tor.dart
+[android] Đã đồng bộ: lib/yomihub/vpn/tor_fallback.dart
+[windows] Đã đồng bộ: lib/yomihub/vpn/tor_fallback.dart
+[android] Đã đồng bộ: lib/yomihub/vpn/vpn_screen.dart
+[windows] Đã đồng bộ: lib/yomihub/vpn/vpn_screen.dart
+[android] Đã đồng bộ: lib/yomihub/vpn/vpn_service.dart
+[windows] Đã đồng bộ: lib/yomihub/vpn/vpn_service.dart
+[android] Đã đồng bộ: lib/yomihub/vpn/vpn_state.dart
+[windows] Đã đồng bộ: lib/yomihub/vpn/vpn_state.dart
+[android] Đã đồng bộ: pubspec.yaml
+[windows] Đã đồng bộ: pubspec.yaml
+[android] Đã đồng bộ: test/yh_063_autotor_test.dart
+[windows] Đã đồng bộ: test/yh_063_autotor_test.dart
+[android] Đã đồng bộ: test/yh_063_bookshelf_test.dart
+[windows] Đã đồng bộ: test/yh_063_bookshelf_test.dart
+[android] Đã đồng bộ: test/yh_063_filter_genre_tristate_test.dart
+[windows] Đã đồng bộ: test/yh_063_filter_genre_tristate_test.dart
+[android] Đã đồng bộ: test/yh_063_isolate_vpn_test.dart
+[windows] Đã đồng bộ: test/yh_063_isolate_vpn_test.dart
+=== Hoàn tất đồng bộ YomiHub 0.6.3 ===
+Tổng số lượt copy: 122
+Manifest SHA256 đã lưu tại: D:\A.I Project\A.I Project - YomiHub Project\YomiHub-Project\audit\audit-0.6.3\release\overlay_manifest_063.txt
+20/11 13:44:58 <-- buoc sync exit=0 (0 phut)
+20/11 13:44:58 --> buoc test
+[13:44:58] === BẮT ĐẦU QUY TRÌNH BUILD YOMIHUB 0.6.3 (step=test, ver=0.6.3, build=56) ===
+[13:44:58] Đã giữ BUILD_LOCK
+[13:44:58] > flutter.bat pub get --offline
+[13:45:26] > flutter.bat gen-l10n
+[13:45:31] > dart.bat analyze --no-fatal-warnings lib/modules/widgets/custom_extended_image_provider.dart lib/yomihub/extensions/url_override.dart lib/utils/log/logger.dart
+[13:47:10] Chạy bộ kiểm thử tự động toàn diện...
+[13:47:11] > flutter.bat test --no-pub
+[13:51:53] === QUY TRÌNH BUILD YOMIHUB 0.6.3 (ANDROID) HOÀN TẤT THÀNH CÔNG (step=test) ===
+[13:51:53] Đã trả BUILD_LOCK
+20/11 13:51:53 <-- buoc test exit=0 (7 phut)
+20/11 13:51:53 --> buoc apk
+[13:51:54] === BẮT ĐẦU QUY TRÌNH BUILD YOMIHUB 0.6.3 (step=apk, ver=0.6.3, build=56) ===
+[13:51:54] Đã giữ BUILD_LOCK
+[13:51:54] app_name = YomiHub
+[13:51:54] > flutter.bat build apk --no-pub --release --split-per-abi --target-platform android-arm,android-arm64,android-x64 --build-name 0.6.3 --build-number 56 --split-debug-info D:\yh\symbols_063 --dart-define=YH_GOOGLE_TV_CLIENT_ID=[DA-AN-CLIENT-ID] --dart-define=YH_GOOGLE_TV_CLIENT_SECRET=[DA-AN-CLIENT-SECRET] --dart-define=YH_GOOGLE_DESKTOP_CLIENT_ID=[DA-AN-CLIENT-ID] --dart-define=YH_GOOGLE_DESKTOP_CLIENT_SECRET=[DA-AN-CLIENT-SECRET]
+[14:27:17] --- Kiểm tra toàn diện APK: YomiHub-0.6.3-arm64-v8a.apk ---
+[14:27:20] Nội dung thực APK hợp lệ: libapp.so (36.9 MB), libflutter.so (11.2 MB), 111 assets
+[14:27:21] XÁC MINH NÂNG CẤP ABI HỢP LỆ: arm64-v8a (0.5.7 code=2050 -> 0.6.3 code=2056)
+[14:27:21] Kiểm tra chữ ký số bằng apksigner...
+[14:27:24] XÁC MINH THÀNH CÔNG: YomiHub-0.6.3-arm64-v8a.apk | Label: YomiHub | ABI: arm64-v8a | Ver: 0.6.3 (2056) | Chữ ký: HỢP LỆ (173.9 MB)
+[14:27:30] --- Kiểm tra toàn diện APK: YomiHub-0.6.3-armeabi-v7a.apk ---
+[14:27:30] Nội dung thực APK hợp lệ: libapp.so (39.5 MB), libflutter.so (8.2 MB), 111 assets
+[14:28:02] XÁC MINH NÂNG CẤP ABI HỢP LỆ: armeabi-v7a (0.5.7 code=1050 -> 0.6.3 code=1056)
+[14:28:02] Kiểm tra chữ ký số bằng apksigner...
+[14:28:05] XÁC MINH THÀNH CÔNG: YomiHub-0.6.3-armeabi-v7a.apk | Label: YomiHub | ABI: armeabi-v7a | Ver: 0.6.3 (1056) | Chữ ký: HỢP LỆ (171.1 MB)
+[14:28:11] --- Kiểm tra toàn diện APK: YomiHub-0.6.3-x86_64.apk ---
+[14:28:11] Nội dung thực APK hợp lệ: libapp.so (38.1 MB), libflutter.so (12.4 MB), 111 assets
+[14:28:12] XÁC MINH NÂNG CẤP ABI HỢP LỆ: x86_64 (0.5.7 code=4050 -> 0.6.3 code=4056)
+[14:28:12] Kiểm tra chữ ký số bằng apksigner...
+[14:28:13] XÁC MINH THÀNH CÔNG: YomiHub-0.6.3-x86_64.apk | Label: YomiHub | ABI: x86_64 | Ver: 0.6.3 (4056) | Chữ ký: HỢP LỆ (183.2 MB)
+[14:28:13] === QUY TRÌNH BUILD YOMIHUB 0.6.3 (ANDROID) HOÀN TẤT THÀNH CÔNG (step=apk) ===
+[14:28:13] Đã trả BUILD_LOCK
+20/11 14:28:13 <-- buoc apk exit=0 (36 phut)
+20/11 14:28:13 --> buoc tv
+[14:28:14] === BẮT ĐẦU QUY TRÌNH BUILD YOMIHUB 0.6.3 (step=tv, ver=0.6.3, build=56) ===
+[14:28:14] Đã giữ BUILD_LOCK
+[14:28:14] app_name = YumiHub Android TV
+[14:28:14] > flutter.bat build apk --no-pub --release --split-per-abi --target-platform android-arm,android-arm64,android-x64 --build-name 0.6.3 --build-number 56 --split-debug-info D:\yh\symbols_tv_063 --dart-define=IS_TV_BUILD=true --dart-define=APP_NAME=YumiHub Android TV --dart-define=YH_GOOGLE_TV_CLIENT_ID=[DA-AN-CLIENT-ID] --dart-define=YH_GOOGLE_TV_CLIENT_SECRET=[DA-AN-CLIENT-SECRET] --dart-define=YH_GOOGLE_DESKTOP_CLIENT_ID=[DA-AN-CLIENT-ID] --dart-define=YH_GOOGLE_DESKTOP_CLIENT_SECRET=[DA-AN-CLIENT-SECRET]
+[14:59:03] --- Kiểm tra toàn diện APK: YumiHub-Android-TV-0.6.3-arm64-v8a.apk ---
+[14:59:03] Nội dung thực APK hợp lệ: libapp.so (36.0 MB), libflutter.so (11.2 MB), 111 assets
+[14:59:06] XÁC MINH NÂNG CẤP ABI HỢP LỆ: arm64-v8a (0.5.7 code=2050 -> 0.6.3 code=2056)
+[14:59:06] Kiểm tra chữ ký số bằng apksigner...
+[14:59:09] XÁC MINH THÀNH CÔNG: YumiHub-Android-TV-0.6.3-arm64-v8a.apk | Label: YumiHub Android TV | ABI: arm64-v8a | Ver: 0.6.3 (2056) | Chữ ký: HỢP LỆ (173.6 MB)
+[14:59:09] --- Kiểm tra toàn diện APK: YumiHub-Android-TV-0.6.3-armeabi-v7a.apk ---
+[14:59:10] Nội dung thực APK hợp lệ: libapp.so (38.6 MB), libflutter.so (8.2 MB), 111 assets
+[14:59:12] XÁC MINH NÂNG CẤP ABI HỢP LỆ: armeabi-v7a (0.5.7 code=1050 -> 0.6.3 code=1056)
+[14:59:12] Kiểm tra chữ ký số bằng apksigner...
+[14:59:13] XÁC MINH THÀNH CÔNG: YumiHub-Android-TV-0.6.3-armeabi-v7a.apk | Label: YumiHub Android TV | ABI: armeabi-v7a | Ver: 0.6.3 (1056) | Chữ ký: HỢP LỆ (170.7 MB)
+[14:59:13] --- Kiểm tra toàn diện APK: YumiHub-Android-TV-0.6.3-x86_64.apk ---
+[14:59:13] Nội dung thực APK hợp lệ: libapp.so (37.2 MB), libflutter.so (12.4 MB), 111 assets
+[14:59:15] XÁC MINH NÂNG CẤP ABI HỢP LỆ: x86_64 (0.5.7 code=4050 -> 0.6.3 code=4056)
+[14:59:15] Kiểm tra chữ ký số bằng apksigner...
+[14:59:16] XÁC MINH THÀNH CÔNG: YumiHub-Android-TV-0.6.3-x86_64.apk | Label: YumiHub Android TV | ABI: x86_64 | Ver: 0.6.3 (4056) | Chữ ký: HỢP LỆ (182.9 MB)
+[14:59:16] app_name = YomiHub
+[14:59:16] === QUY TRÌNH BUILD YOMIHUB 0.6.3 (ANDROID) HOÀN TẤT THÀNH CÔNG (step=tv) ===
+[14:59:16] Đã trả BUILD_LOCK
+20/11 14:59:16 <-- buoc tv exit=0 (31 phut)
+20/11 14:59:16 --> buoc wintest
+[14:59:17] === BẮT ĐẦU QUY TRÌNH BUILD YOMIHUB 0.6.3 (step=test, ver=0.6.3, build=56) ===
+[14:59:17] Đã giữ BUILD_LOCK
+[14:59:17] Chạy kiểm thử đơn vị hồi quy 0.6.3...
+[14:59:17] > flutter.bat test --no-pub --reporter expanded test/yh_062_filter_pagestorage_test.dart test/yh_062_filter_v2_classifier_test.dart test/yh_061_multi_select_test.dart test/yh_061_extra_roots_test.dart test/yh_061_gif_viewer_test.dart test/yh_060_log_fixes_test.dart test/yh_060_video_url_test.dart test/yh_060_filter_checkbox_test.dart test/yh_059_log_tag_test.dart test/yh_058_core_test.dart test/yh_0561_vpn_resume_test.dart test/yh_057_vpn_test.dart test/yh_055_test.dart test/yh_054_test.dart
+[15:04:03] === QUY TRÌNH BUILD YOMIHUB 0.6.3 HOÀN TẤT THÀNH CÔNG ===
+[15:04:03] Đã trả BUILD_LOCK
+20/11 15:04:03 <-- buoc wintest exit=0 (5 phut)
+20/11 15:04:03 --> buoc win
+[15:04:04] === BẮT ĐẦU QUY TRÌNH BUILD YOMIHUB 0.6.3 (step=win, ver=0.6.3, build=56) ===
+[15:04:04] Đã giữ BUILD_LOCK
+[15:04:04] > flutter.bat pub get --offline
+[15:04:47] > flutter.bat gen-l10n
+[15:04:52] > flutter.bat build windows --no-pub --release --build-name 0.6.3 --build-number 56 --dart-define=YH_GOOGLE_TV_CLIENT_ID=[DA-AN-CLIENT-ID] --dart-define=YH_GOOGLE_TV_CLIENT_SECRET=[DA-AN-CLIENT-SECRET] --dart-define=YH_GOOGLE_DESKTOP_CLIENT_ID=[DA-AN-CLIENT-ID] --dart-define=YH_GOOGLE_DESKTOP_CLIENT_SECRET=[DA-AN-CLIENT-SECRET]
+[15:18:24] VC++ runtime bundled từ C:\Program Files (x86)\Microsoft Visual Studio\2022\BuildTools\VC\Redist\MSVC\14.44.35112\x64\Microsoft.VC143.CRT
+[15:18:28] yomihub_bin: xray + tor đã được tích hợp
+[15:18:28] Đã tạo version.json: {"app_name":"YomiHub","version":"0.6.3","build_number":"56","package_name":"com.kodjodevf.mangayomi"}
+[15:19:05] TẠO THÀNH CÔNG: YomiHub-0.6.3-windows-x64.zip (125.2 MB)
+[15:19:47] TẠO THÀNH CÔNG FULL: YomiHub-0.6.3-windows-x64-full.zip (253.1 MB)
+[15:19:47] === QUY TRÌNH BUILD YOMIHUB 0.6.3 HOÀN TẤT THÀNH CÔNG ===
+[15:19:48] Đã trả BUILD_LOCK
+20/11 15:19:48 <-- buoc win exit=0 (16 phut)
+20/11 15:19:48 --> buoc pack
+[15:19:48] === BẮT ĐẦU QUY TRÌNH BUILD YOMIHUB 0.6.3 (step=pack, ver=0.6.3, build=56) ===
+[15:19:48] Đã giữ BUILD_LOCK
+[15:19:48] Installer payload: YomiHub-0.6.3-windows-x64-full.zip
+[15:19:53] Đang thực thi make_installer_exe_063.ps1...
+[15:19:59] make_installer_exe_063.ps1 hoàn tất thành công ({0:N1} MB)
+[15:19:59] Đang thực thi make_appxbundle_063.ps1...
+[15:21:04] make_appxbundle_063.ps1 hoàn tất thành công ({0:N1} MB)
+[15:21:06] Di chuyển artifact thành công: YomiHub-0.6.3-windows-x64-Setup.exe -> D:\A.I Project\A.I Project - YomiHub Project\YomiHub-Project\output\0.6.3
+[15:21:09] Di chuyển artifact thành công: YomiHub-0.6.3-windows-x64.appxbundle -> D:\A.I Project\A.I Project - YomiHub Project\YomiHub-Project\output\0.6.3
+[15:21:09] Di chuyển artifact thành công: YomiHub-RootCA.cer -> D:\A.I Project\A.I Project - YomiHub Project\YomiHub-Project\output\0.6.3
+[15:21:09] Di chuyển artifact thành công: Install-YomiHub.bat -> D:\A.I Project\A.I Project - YomiHub Project\YomiHub-Project\output\0.6.3
+[15:21:09] Di chuyển artifact thành công: Install-YomiHub.ps1 -> D:\A.I Project\A.I Project - YomiHub Project\YomiHub-Project\output\0.6.3
+[15:21:10] CẢNH BÁO: Bộ phát hành 0.6.3 còn thiếu 3 tệp: YomiHub-0.6.3-android6-arm64-v8a.apk, YomiHub-0.6.3-android6-armeabi-v7a.apk, YomiHub-0.6.3-android6-x86_64.apk
+[15:21:10] --- Tạo bảng băm SHA256SUMS-0.6.3.txt ---
+[15:22:08] Đã xuất bảng băm D:\A.I Project\A.I Project - YomiHub Project\YomiHub-Project\output\0.6.3\SHA256SUMS-0.6.3.txt với 14 tệp (UTF-8 No-BOM, Unix LF)
+[15:22:08] --- Xác minh nội dung chi tiết các gói Windows ---
+[15:22:08] Xác minh Portable ZIP thành công: Đầy đủ tệp thực thi và tài nguyên (125.2 MB)
+[15:22:08] Xác minh Full ZIP thành công: Đầy đủ MExtensionServer và nhúng JRE (253.1 MB)
+[15:22:09] Xác minh Setup.exe thành công: PE header MZ hợp lệ (125.3 MB)
+[15:22:09] Xác minh AppxBundle thành công: Manifest và payload (257.8 MB)
+[15:22:09] === QUY TRÌNH BUILD YOMIHUB 0.6.3 HOÀN TẤT THÀNH CÔNG ===
+[15:22:09] Đã trả BUILD_LOCK
+20/11 15:22:09 <-- buoc pack exit=0 (2 phut)
+20/11 15:22:09 --> buoc a6build
+[15:22:15] Đầu vào hợp lệ: engine 692136cb6582dbfc5af3fb33c2515a069f2f66d0, 16 thư viện đã vá, embedding yh23
+[15:22:15] === YomiHub 0.6.3 Android 6.0 (step=all, abi=arm64-v8a,armeabi-v7a,x86_64)
+[15:22:15] Đã giữ BUILD_LOCK
+[15:22:15] Đồng bộ D:\yh\build\mangayomi -> D:\yh\build23\mangayomi
+[15:22:48] Vá build23 cho API 23
+[15:22:48]   vá strings.xml: 1 chỗ
+[15:22:48]   vá build.gradle: 1 chỗ
+[15:22:48]   vá build.gradle: thêm khối A6
+[15:22:48]   .flutter-plugins-dependencies -> build23
+[15:22:48]   xóa .dart_tool\flutter_build (dựng lại Dart từ mã build23)
+[15:22:48]   vá AndroidManifest.xml: 1 chỗ
+[15:22:48]   vá build.gradle: 1 chỗ
+[15:22:48]   vá build.gradle: 1 chỗ
+[15:22:48]   vá build.gradle: 1 chỗ
+[15:22:48]   vá YomiVpn.kt: 1 chỗ
+[15:22:48]   vá YomiTunnels.kt: 1 chỗ
+[15:22:49]   vá build.gradle: 1 chỗ
+[15:22:49]   vá YomiVpn.kt: 1 chỗ
+[15:22:49]   vá main.dart: 1 chỗ
+[15:22:49]   vá download_isolate_pool.dart: 1 chỗ
+[15:22:49]   vá isolate_service.dart: 1 chỗ
+[15:22:49]   vá MainActivity.kt: 1 chỗ
+[15:22:49]   vá MainActivity.kt: 1 chỗ
+[15:22:49]   jniLibs\arm64-v8a : libflutter.so, libisar.so, librust_lib_mangayomi.so, libtor.so, libyhcompat.so
+[15:22:49]   jniLibs\armeabi-v7a : libflutter.so, libisar.so, libmpv.so, librust_lib_mangayomi.so, libtor.so, libyhcompat.so
+[15:22:49]   jniLibs\x86_64 : libflutter.so, libisar.so, librust_lib_mangayomi.so, libtor.so, libyhcompat.so
+[15:22:49] Dựng APK (flutter build apk)
+[15:52:01] Đã trả BUILD_LOCK
+[15:52:01] Đã chép YomiHub-0.6.3-android6-arm64-v8a.apk
+[15:52:04] Đã chép YomiHub-0.6.3-android6-armeabi-v7a.apk
+[15:52:08] Đã chép YomiHub-0.6.3-android6-x86_64.apk
+[15:52:37] ĐẠT YomiHub-0.6.3-android6-arm64-v8a.apk: versionCode='2056' versionName='0.6.3' platformBuildVersionName='17' platformBuildVersionCode='37' compileSdkVersion='37' compileSdkVersionCodename='17' | sdkVersion 23 | native-code: 'arm64-v8a' | thư viện vá khớp sha | chứng chỉ = APK chính (182.7 MB)
+[15:52:42] ĐẠT YomiHub-0.6.3-android6-armeabi-v7a.apk: versionCode='1056' versionName='0.6.3' platformBuildVersionName='17' platformBuildVersionCode='37' compileSdkVersion='37' compileSdkVersionCodename='17' | sdkVersion 23 | native-code: 'armeabi-v7a' | thư viện vá khớp sha | chứng chỉ = APK chính (171.7 MB)
+[15:52:46] ĐẠT YomiHub-0.6.3-android6-x86_64.apk: versionCode='4056' versionName='0.6.3' platformBuildVersionName='17' platformBuildVersionCode='37' compileSdkVersion='37' compileSdkVersionCodename='17' | sdkVersion 23 | native-code: 'x86_64' | thư viện vá khớp sha | chứng chỉ = APK chính (193.0 MB)
+[15:52:47] SHA256SUMS-0.6.3-android6.txt đã ghi
+[15:52:47] === HOÀN TẤT (step=all)
+20/11 15:52:47 <-- buoc a6build exit=0 (31 phut)
+20/11 15:52:47 --> buoc a6copy
+[15:52:49] === BẮT ĐẦU QUY TRÌNH BUILD YOMIHUB 0.6.3 (step=a6, ver=0.6.3, build=56) ===
+[15:52:49] --- Kiểm tra toàn diện APK: YomiHub-0.6.3-android6-arm64-v8a.apk ---
+[15:52:49] Nội dung thực APK hợp lệ: libapp.so (37.3 MB), libflutter.so (11.2 MB), 111 assets
+[15:53:16] XÁC MINH NÂNG CẤP ABI HỢP LỆ: arm64-v8a (0.5.7 code=2050 -> 0.6.3 code=2056)
+[15:53:16] Kiểm tra chữ ký số bằng apksigner...
+[15:53:18] XÁC MINH THÀNH CÔNG: YomiHub-0.6.3-android6-arm64-v8a.apk | Label: YomiHub | ABI: arm64-v8a | Ver: 0.6.3 (2056) | Chữ ký: HỢP LỆ (182.7 MB)
+[15:53:18] Đã chép YomiHub-0.6.3-android6-arm64-v8a.apk (182.7 MB)
+[15:53:18] --- Kiểm tra toàn diện APK: YomiHub-0.6.3-android6-armeabi-v7a.apk ---
+[15:53:19] Nội dung thực APK hợp lệ: libapp.so (39.9 MB), libflutter.so (8.2 MB), 111 assets
+[15:53:24] XÁC MINH NÂNG CẤP ABI HỢP LỆ: armeabi-v7a (0.5.7 code=1050 -> 0.6.3 code=1056)
+[15:53:24] Kiểm tra chữ ký số bằng apksigner...
+[15:53:26] XÁC MINH THÀNH CÔNG: YomiHub-0.6.3-android6-armeabi-v7a.apk | Label: YomiHub | ABI: armeabi-v7a | Ver: 0.6.3 (1056) | Chữ ký: HỢP LỆ (171.7 MB)
+[15:53:26] Đã chép YomiHub-0.6.3-android6-armeabi-v7a.apk (171.7 MB)
+[15:53:26] --- Kiểm tra toàn diện APK: YomiHub-0.6.3-android6-x86_64.apk ---
+[15:53:26] Nội dung thực APK hợp lệ: libapp.so (38.4 MB), libflutter.so (12.5 MB), 111 assets
+[15:53:31] XÁC MINH NÂNG CẤP ABI HỢP LỆ: x86_64 (0.5.7 code=4050 -> 0.6.3 code=4056)
+[15:53:31] Kiểm tra chữ ký số bằng apksigner...
+[15:53:34] XÁC MINH THÀNH CÔNG: YomiHub-0.6.3-android6-x86_64.apk | Label: YomiHub | ABI: x86_64 | Ver: 0.6.3 (4056) | Chữ ký: HỢP LỆ (193.0 MB)
+[15:53:34] Đã chép YomiHub-0.6.3-android6-x86_64.apk (193.0 MB)
+[15:53:34] === QUY TRÌNH BUILD YOMIHUB 0.6.3 (ANDROID) HOÀN TẤT THÀNH CÔNG (step=a6) ===
+20/11 15:53:34 <-- buoc a6copy exit=0 (1 phut)
+20/11 15:53:34 --> buoc verify
+[15:53:38] === BẮT ĐẦU QUY TRÌNH BUILD YOMIHUB 0.6.3 (step=verify, ver=0.6.3, build=56) ===
+[15:53:38] --- Tạo bảng băm SHA256SUMS-0.6.3.txt ---
+[15:55:08] Đã xuất bảng băm D:\A.I Project\A.I Project - YomiHub Project\YomiHub-Project\output\0.6.3\SHA256SUMS-0.6.3.txt với 17 tệp (UTF-8 No-BOM, Unix LF)
+[15:55:08] --- Xác minh nội dung chi tiết các gói Windows ---
+[15:55:08] Xác minh Portable ZIP thành công: Đầy đủ tệp thực thi và tài nguyên (125.2 MB)
+[15:55:08] Xác minh Full ZIP thành công: Đầy đủ MExtensionServer và nhúng JRE (253.1 MB)
+[15:55:08] Xác minh Setup.exe thành công: PE header MZ hợp lệ (125.3 MB)
+[15:55:08] Xác minh AppxBundle thành công: Manifest và payload (257.8 MB)
+[15:55:08] === QUY TRÌNH BUILD YOMIHUB 0.6.3 HOÀN TẤT THÀNH CÔNG ===
+20/11 15:55:08 <-- buoc verify exit=0 (2 phut)
+20/11 15:55:08 === XONG bo goi chinh 0.6.3 (gom APK android6 + verify) ===
+**********************
+Windows PowerShell transcript end
+End time: 20261120155508
+**********************

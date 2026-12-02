@@ -1,0 +1,26 @@
+DONE_066_r1 — Google Antigravity Phần D, Đợt 1 (YomiHub 0.6.6)
+Thời gian hoàn tất: 2026-11-25 21:44 (GMT+7)
+Trạng thái: ĐẠT (cả D1, D2, D3 đã được @verifier kiểm chứng độc lập)
+
+1. D1 (@repo-checker) — ĐẠT
+   - Báo cáo: audit/audit-0.6.6/antigravity/REPO_COMPAT_066.md
+   - Tiến độ: audit/audit-0.6.6/antigravity/NOTES_066_repo.md
+   - Nội dung kiểm chứng: đủ 14 URL Extension Repo (14/14 HTTP 200), 13 trang Website Scan (12 HTTP 200, 1 HTTP 403 Cloudflare bio.link), 3 URL kho YomiHub-Project/Kiritokmn---Extension-Repo (repo/index.min.json: 200 / 64,353 B / 196 gói; repo/index.json: 200 / 140,803 B / 201 nguồn; repo/plugin.json: 200 / 100,245 B / 196 nguồn — đã kiểm chứng fetch độc lập) + đối chiếu REPO_COMPAT_064.md + phân tích nguyên nhân log "0 tiện ích" kèm tệp:dòng.
+
+2. D2 (@ext-fixer) — ĐẠT
+   - Ghi chú: audit/audit-0.6.6/antigravity/NOTES_066_ext.md
+   - Repo tiện ích: D:\A.I Project\A.I Project - Extension Repo\Kiritokmn - Extension Repo
+   - Commit cục bộ: 8cfe2bef62c0a92edc226f128f69b556c99a550e (branch main, [ahead 1], KHÔNG git push)
+   - Tệp sửa/build (6 tệp): sources/anime47/src/config.js (var API_URL -> var API_BASE, ưu tiên DOMAIN_CUSTOM > DOMAIN), sources/anime47/plugin.json (version 7 -> 8), repo/vbook/anime47.zip, repo/plugin.json, repo/mangayomi/anime47.js, repo/aniyomi/sources.json.
+   - Kiểm chứng: chạy lại node .build/test/anime47.mjs -> PASS anime47 popular✓ search✓ detail✓ chapters✓ videos✓ (exit 0).
+   - AVSub (vBook): ghi nhận trạng thái CLOUDFLARE, không vượt Cloudflare.
+
+3. D3 (@test-planner) — ĐẠT
+   - Kế hoạch: audit/audit-0.6.6/antigravity/DEVICE_TEST_PLAN_066.md (29 ca: TC_TV_01..09, TC_A6_01..10, TC_WIN_01..10)
+   - Tiến độ: audit/audit-0.6.6/antigravity/NOTES_066_plan.md
+   - Kiểm chứng: phủ đủ AVD Android TV (gồm TC_TV_03 xác minh không có Comic/Novel/Play Books/Booru/Tủ Sách), AVD Android 6, Windows (Portable/Setup.exe/appxbundle) và đủ 10 hạng mục bắt buộc; GO_DEVICE_066.txt chưa tồn tại, evidence/ trống, chưa chạy adb/AVD mới.
+
+4. Quy tắc cứng & tổng hợp
+   - Tổng hợp: audit/audit-0.6.6/antigravity/NOTES_066.md
+   - Không sửa docs/, README.md, TECHNICAL_UPDATE_NOTES.md, A.I Brain - Second Brain/, và các tác tử Antigravity không sửa overlay/. (Trong YomiHub-Project git status có assets/logo/yomihub_logo_1024.png từ 24/11 và overlay/lib/yomihub/ui/mangayomi_v2/mv2_nav_shell.dart lúc 21:41:20 thuộc Phần A của Claude điều phối.)
+   - Không chạy flutter/dart/gradle; không git push.

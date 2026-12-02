@@ -1,0 +1,58 @@
+25/11 23:01:45 === BAT DAU dung bo goi chinh 0.6.6 ===
+25/11 23:01:45 --> buoc sync
+25/11 23:02:11 <-- buoc sync exit=0 (0 phut)
+25/11 23:02:11 --> buoc test
+25/11 23:13:56 <-- buoc test exit=1 (12 phut)
+25/11 23:13:56 DUNG vi buoc test loi
+26/11 00:15:33 Loc buoc theo RunSteps: sync, apk, tv, wintest, win, pack, a6build, a6copy, verify
+26/11 00:15:33 === BAT DAU dung bo goi chinh 0.6.6 ===
+26/11 00:15:33 --> buoc sync
+26/11 00:16:02 <-- buoc sync exit=0 (0 phut)
+26/11 00:16:02 --> buoc apk
+26/11 01:05:06 <-- buoc apk exit=0 (49 phut)
+26/11 01:05:06 --> buoc tv
+26/11 01:35:48 <-- buoc tv exit=0 (31 phut)
+26/11 01:35:48 --> buoc wintest
+26/11 01:43:13 <-- buoc wintest exit=0 (7 phut)
+26/11 01:43:13 --> buoc win
+26/11 02:02:10 <-- buoc win exit=0 (19 phut)
+26/11 02:02:10 --> buoc pack
+26/11 02:02:19 NGOAI LE buoc pack: YomiHub.exe ProductVersion la '0.6.6+59', ky vong '0.6.6+58' (kiem tra overlay/windows/runner/Runner.rc va 
+26/11 02:02:19 <-- buoc pack exit=99 (0 phut)
+26/11 02:02:19 DUNG vi buoc pack loi
+26/11 02:52:01 Loc buoc theo RunSteps: pack, a6build, a6copy, verify
+26/11 02:52:02 === BAT DAU dung bo goi chinh 0.6.6 ===
+26/11 02:52:02 --> buoc pack
+26/11 02:56:47 <-- buoc pack exit=0 (5 phut)
+26/11 02:56:47 --> buoc a6build
+26/11 03:26:02 <-- buoc a6build exit=0 (29 phut)
+26/11 03:26:02 --> buoc a6copy
+26/11 03:26:24 <-- buoc a6copy exit=0 (0 phut)
+26/11 03:26:24 --> buoc verify
+26/11 03:27:58 <-- buoc verify exit=0 (2 phut)
+26/11 03:27:58 === XONG bo goi chinh 0.6.6 (gom APK android6 + verify) ===
+26/11 07:56:40 Loc buoc theo RunSteps: sync, wintest, win, pack, verify
+26/11 07:56:40 === BAT DAU dung bo goi chinh 0.6.6 ===
+26/11 07:56:40 --> buoc sync
+26/11 07:56:47 NGOAI LE buoc sync: LỖI: overlay/pubspec.yaml phải là version: 0.6.6+59
+26/11 07:56:47 <-- buoc sync exit=99 (0 phut)
+26/11 07:56:47 DUNG vi buoc sync loi
+26/11 07:58:20 Loc buoc theo RunSteps: sync, wintest, win, pack, verify
+26/11 07:58:21 === BAT DAU dung bo goi chinh 0.6.6 ===
+26/11 07:58:21 --> buoc sync
+26/11 07:58:53 <-- buoc sync exit=0 (1 phut)
+26/11 07:58:53 --> buoc wintest
+26/11 07:58:56 NGOAI LE buoc wintest: Build number pubspec là '60', kỳ vọng '59' (sync_066.ps1 chưa chạy?)
+26/11 07:58:56 <-- buoc wintest exit=99 (0 phut)
+26/11 07:58:56 DUNG vi buoc wintest loi
+26/11 08:00:24 Loc buoc theo RunSteps: wintest, win, pack, verify
+26/11 08:00:24 === BAT DAU dung bo goi chinh 0.6.6 ===
+26/11 08:00:24 --> buoc wintest
+26/11 08:07:06 <-- buoc wintest exit=0 (7 phut)
+26/11 08:07:07 --> buoc win
+26/11 08:29:17 <-- buoc win exit=0 (22 phut)
+26/11 08:29:17 --> buoc pack
+26/11 08:34:36 <-- buoc pack exit=0 (5 phut)
+26/11 08:34:36 --> buoc verify
+26/11 08:36:05 <-- buoc verify exit=0 (1 phut)
+26/11 08:36:05 === XONG bo goi chinh 0.6.6 (gom APK android6 + verify) ===

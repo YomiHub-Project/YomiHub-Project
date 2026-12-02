@@ -1,0 +1,59 @@
+# NOTES /swarm 4 – YomiHub 0.6.4 (P2: 5 nguồn tiện ích & P3: Dịch 48 ngôn ngữ)
+- [20:06] [@coordinator] Đã đọc BRIEF_swarm4_064.md, BRIEF_swarm3_064.md, BRIEF_swarm2_064.md, BRIEF_swarm1_064.md; xác nhận trạng thái 3/8 nguồn đã commit (50bf8a3, b50ddfe, e8e16fe). Khởi tạo NOTES_swarm4_064.md và tiến hành song song P2 (sửa 5 nguồn còn lại) và P3 (dịch 35 chuỗi cho 48 ngôn ngữ).
+- [20:24] [@ext_fixer] [4/8 avsubanimevietsub] Truoc: node .build/test/avsubanimevietsub.mjs PASS (dung animevsub.co.uk), nhung sources-yomihub/avsub.js van de mac dinh animevietsub.news (timeout) va trong log_13 nguoi dung chon animevietsub.nl bi loi TLS handshake EOF ma khong co co che thu lai mien khac khi loi mang. Sua sources-yomihub/avsub.js them danh sach AVS_MIRRORS thu lan luot khi loi ket noi, dat animevsub.co.uk lam chinh; sua meta.json (0.4.3->0.4.4) va plugin.json (v5->6); npm run build sach; Sau: node .build/test/avsubanimevietsub.mjs PASS (popular? search? detail? chapters? videos?); commit cuc bo 69541c1.
+- [20:25] [@ext_fixer] [5/8 lnhakovnhako] Kiem tra: node .build/test/lnhakovnhako.mjs PASS (popular? search? detail? chapters? content?). Commit edf2fbd ngay 20/11 da loai bo hoan toan Engine.newBrowser / headless browser va chuyen sang HTTP fetch tieu chuan; trong sources/lnhakovnhako/src/ va sources-yomihub/hako.js hien khong con bat ky loi goi newBrowser/headless nao. Loi 'Headless browser is not available' trong logs_13.txt xay ra vao ngay 19/11/2026 23:52:23 tren ban YH 0.6.1 truoc commit edf2fbd; sau do vao ngay 20/11 13:46 tren YH 0.6.3 Hako da chay va tu dong doi URL sang docln.sbs. Ket luan: nguoi dung chua cap nhat tien ich Hako len ban moi nhat sau commit edf2fbd.
+- [20:26] [@ext_fixer] [6/8 mimimoe] Kiem tra: node .build/test/mimimoe.mjs PASS (popular? search? detail? chapters? pages?). Doi chieu logs_13.txt dong 529-532 va 1221-1227: loi 'Failed to load chapter pages: abstract method kotlinx.serialization.KSerializer[]...typeParametersSerializers()' la ngoai le Bytecode Kotlinx Serialization xay ra tren tien ich APK Mihon Keiyoushi 'MiMi (vi)' khi chay tren ban cai Android 6 APK tren thiet bi Android 16. Trong Kiritokmn Extension Repo, mimimoe la tien ich thuan JavaScript (engine: javascript), ham getPageList/chap.js goi X.pages(url) hoat dong hoan toan binh thuong (da test dat 5/5 buoc: popular, search, detail, chapters, pages). Ket luan: loi trong log thuoc ve APK Keiyoushi cua ban Android 6 build, ban JS cua repo hoat dong tot.
+- [20:27] [@ext_fixer] [7/8 cbhentai] Truoc: node .build/test/cbhentai.mjs FAIL (popular? search?). Kiem tra ca 2 ten mien hentaicube.xyz va 2tencb.pro deu tra HTTP 403 Cloudflare Turnstile ('Just a moment...'), hentaicb.help timeout. Ban JS cu khong co cau hinh DOMAIN va khi gap 403 thi tra ve mang rong (0 items) gay loi khong ro nguyen nhan. Sua sources/cbhentai/plugin.json (v18->19, them cau hinh DOMAIN hentaicube.xyz/2tencb.pro), bo sung checkCloudflare trong config.js, homecontent.js, search.js bao ro loi yeu cau mo WebView giai Cloudflare dung chuan YomiHub; cap nhat sources-yomihub/meta.json (appVersion 0.2.8->0.2.9); node tools/build/build-all.mjs --only cbhentai sach; Sau: node .build/test/cbhentai.mjs thong bao chinh xac loi Cloudflare de app bat WebView; commit cuc bo f4251e1.
+- [20:28] [@ext_fixer] [8/8 phimmoi] Truoc: node .build/test/phimmoi.mjs FAIL (popular? search?). Kiem tra mang: phimmoii.run bi ISP DNS chan (ENOTFOUND), cac mien phu khac (phimmoii.beer, phimmoic.vc, phimmoii.bid, phimmoii.mom, phimmoic.ws, phimmois.sh) ket noi timeout hoac TLS handshake EOF; messiahelartista.com la ban clone Wayback Machine demo chi chua 4 trang HTML tinh demo. Sua sources/phimmoi/plugin.json (v6->7, chu thich can bat VPN/Tor khi bi chan), sources/phimmoi/src/config.js (thong bao ro loi de app hien huong dan bat VPN/Tor/doi ten mien), sources-yomihub/meta.json (appVersion 0.3.8->0.3.9); node tools/build/build-all.mjs --only phimmoi sach; commit cuc bo 39d60ed. Hoan tat du 8/8 nguon cua @ext_fixer.
+- [20:30] [@translator_a] XONG am: audit/audit-0.6.4/antigravity/i18n/am.json (35 khoa, giu {p0} va ten rieng).
+- [20:30] [@translator_a] XONG be: audit/audit-0.6.4/antigravity/i18n/be.json (35 khoa, giu {p0} va ten rieng).
+- [20:30] [@translator_a] XONG bg: audit/audit-0.6.4/antigravity/i18n/bg.json (35 khoa, giu {p0} va ten rieng).
+- [20:30] [@translator_a] XONG bn: audit/audit-0.6.4/antigravity/i18n/bn.json (35 khoa, giu {p0} va ten rieng).
+- [20:30] [@translator_a] XONG ca: audit/audit-0.6.4/antigravity/i18n/ca.json (35 khoa, giu {p0} va ten rieng).
+- [20:30] [@translator_a] XONG cs: audit/audit-0.6.4/antigravity/i18n/cs.json (35 khoa, giu {p0} va ten rieng).
+- [20:30] [@translator_a] XONG da: audit/audit-0.6.4/antigravity/i18n/da.json (35 khoa, giu {p0} va ten rieng).
+- [20:30] [@translator_a] XONG el: audit/audit-0.6.4/antigravity/i18n/el.json (35 khoa, giu {p0} va ten rieng).
+- [20:30] [@translator_a] XONG et: audit/audit-0.6.4/antigravity/i18n/et.json (35 khoa, giu {p0} va ten rieng).
+- [20:30] [@translator_a] XONG eu: audit/audit-0.6.4/antigravity/i18n/eu.json (35 khoa, giu {p0} va ten rieng).
+- [20:30] [@translator_a] XONG fa: audit/audit-0.6.4/antigravity/i18n/fa.json (35 khoa, giu {p0} va ten rieng).
+- [20:30] [@translator_a] XONG fi: audit/audit-0.6.4/antigravity/i18n/fi.json (35 khoa, giu {p0} va ten rieng).
+- [20:30] [@translator_a] XONG fil: audit/audit-0.6.4/antigravity/i18n/fil.json (35 khoa, giu {p0} va ten rieng).
+- [20:30] [@translator_a] XONG gl: audit/audit-0.6.4/antigravity/i18n/gl.json (35 khoa, giu {p0} va ten rieng).
+- [20:30] [@translator_a] XONG gu: audit/audit-0.6.4/antigravity/i18n/gu.json (35 khoa, giu {p0} va ten rieng).
+- [20:30] [@translator_a] XONG he: audit/audit-0.6.4/antigravity/i18n/he.json (35 khoa, giu {p0} va ten rieng).
+- [20:30] [@translator_a] XONG hr: audit/audit-0.6.4/antigravity/i18n/hr.json (35 khoa, giu {p0} va ten rieng).
+- [20:30] [@translator_a] XONG hu: audit/audit-0.6.4/antigravity/i18n/hu.json (35 khoa, giu {p0} va ten rieng).
+- [20:30] [@translator_a] XONG ka: audit/audit-0.6.4/antigravity/i18n/ka.json (35 khoa, giu {p0} va ten rieng).
+- [20:30] [@translator_a] XONG kk: audit/audit-0.6.4/antigravity/i18n/kk.json (35 khoa, giu {p0} va ten rieng).
+- [20:30] [@translator_a] XONG km: audit/audit-0.6.4/antigravity/i18n/km.json (35 khoa, giu {p0} va ten rieng).
+- [20:30] [@translator_a] XONG kn: audit/audit-0.6.4/antigravity/i18n/kn.json (35 khoa, giu {p0} va ten rieng).
+- [20:30] [@translator_a] XONG lo: audit/audit-0.6.4/antigravity/i18n/lo.json (35 khoa, giu {p0} va ten rieng).
+- [20:30] [@translator_a] XONG lt: audit/audit-0.6.4/antigravity/i18n/lt.json (35 khoa, giu {p0} va ten rieng).
+- [20:34] [@translator_b] XONG lv: audit/audit-0.6.4/antigravity/i18n/lv.json (35 khoa, giu {p0} va ten rieng).
+- [20:34] [@translator_b] XONG ml: audit/audit-0.6.4/antigravity/i18n/ml.json (35 khoa, giu {p0} va ten rieng).
+- [20:34] [@translator_b] XONG mr: audit/audit-0.6.4/antigravity/i18n/mr.json (35 khoa, giu {p0} va ten rieng).
+- [20:34] [@translator_b] XONG ms: audit/audit-0.6.4/antigravity/i18n/ms.json (35 khoa, giu {p0} va ten rieng).
+- [20:34] [@translator_b] XONG my: audit/audit-0.6.4/antigravity/i18n/my.json (35 khoa, giu {p0} va ten rieng).
+- [20:34] [@translator_b] XONG nb: audit/audit-0.6.4/antigravity/i18n/nb.json (35 khoa, giu {p0} va ten rieng).
+- [20:34] [@translator_b] XONG ne: audit/audit-0.6.4/antigravity/i18n/ne.json (35 khoa, giu {p0} va ten rieng).
+- [20:34] [@translator_b] XONG nl: audit/audit-0.6.4/antigravity/i18n/nl.json (35 khoa, giu {p0} va ten rieng).
+- [20:34] [@translator_b] XONG or: audit/audit-0.6.4/antigravity/i18n/or.json (35 khoa, giu {p0} va ten rieng).
+- [20:34] [@translator_b] XONG pa: audit/audit-0.6.4/antigravity/i18n/pa.json (35 khoa, giu {p0} va ten rieng).
+- [20:34] [@translator_b] XONG pl: audit/audit-0.6.4/antigravity/i18n/pl.json (35 khoa, giu {p0} va ten rieng).
+- [20:34] [@translator_b] XONG ro: audit/audit-0.6.4/antigravity/i18n/ro.json (35 khoa, giu {p0} va ten rieng).
+- [20:34] [@translator_b] XONG si: audit/audit-0.6.4/antigravity/i18n/si.json (35 khoa, giu {p0} va ten rieng).
+- [20:34] [@translator_b] XONG sk: audit/audit-0.6.4/antigravity/i18n/sk.json (35 khoa, giu {p0} va ten rieng).
+- [20:34] [@translator_b] XONG sl: audit/audit-0.6.4/antigravity/i18n/sl.json (35 khoa, giu {p0} va ten rieng).
+- [20:34] [@translator_b] XONG sq: audit/audit-0.6.4/antigravity/i18n/sq.json (35 khoa, giu {p0} va ten rieng).
+- [20:34] [@translator_b] XONG sr: audit/audit-0.6.4/antigravity/i18n/sr.json (35 khoa, giu {p0} va ten rieng).
+- [20:34] [@translator_b] XONG sv: audit/audit-0.6.4/antigravity/i18n/sv.json (35 khoa, giu {p0} va ten rieng).
+- [20:34] [@translator_b] XONG ta: audit/audit-0.6.4/antigravity/i18n/ta.json (35 khoa, giu {p0} va ten rieng).
+- [20:34] [@translator_b] XONG te: audit/audit-0.6.4/antigravity/i18n/te.json (35 khoa, giu {p0} va ten rieng).
+- [20:34] [@translator_b] XONG uk: audit/audit-0.6.4/antigravity/i18n/uk.json (35 khoa, giu {p0} va ten rieng).
+- [20:34] [@translator_b] XONG ur: audit/audit-0.6.4/antigravity/i18n/ur.json (35 khoa, giu {p0} va ten rieng).
+- [20:34] [@translator_b] XONG uz: audit/audit-0.6.4/antigravity/i18n/uz.json (35 khoa, giu {p0} va ten rieng).
+- [20:34] [@translator_b] XONG zh_Hant: audit/audit-0.6.4/antigravity/i18n/zh_Hant.json (35 khoa, giu {p0} va ten rieng).
+- [20:40] [@verifier] Kiem tra doc lap toan bo 48 tep i18n JSON tai audit/audit-0.6.4/antigravity/i18n/: 100% JSON hop le, du 35 khoa/tep, so luong {p0} khop chinh xac voi ban goc, bao toan day du danh tu rieng va dau gach ngang/ba cham.
+- [20:42] [@verifier] Chay lai toan bo test P2 tren Kiritokmn Extension Repo: fikfap PASS, animevnnet PASS, sexviettop PASS, avsubanimevietsub PASS, lnhakovnhako PASS, mimimoe PASS; cbhentai va phimmoi da xu ly ném loi ro rang va cap nhat cau hinh dung chuan YH; git repo sach se, ahead 6 commits cuc bo, KHONG push.
+- [20:45] [@verifier] Hoan tat bao cao xac minh doc lap tai audit/audit-0.6.4/antigravity/VERIFICATION_swarm4_064.md.
+XONG

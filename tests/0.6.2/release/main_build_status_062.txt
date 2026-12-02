@@ -1,0 +1,65 @@
+19/11 22:56:59 === BAT DAU dung bo goi chinh 0.6.2 ===
+19/11 22:56:59 --> buoc sync
+19/11 22:57:06 <-- buoc sync exit=0 (0 phut)
+19/11 22:57:06 --> buoc test
+19/11 23:05:38 <-- buoc test exit=1 (9 phut)
+19/11 23:05:38 DUNG vi buoc test loi
+19/11 23:16:27 === BAT DAU dung bo goi chinh 0.6.2 ===
+19/11 23:16:27 --> buoc sync
+19/11 23:16:34 <-- buoc sync exit=0 (0 phut)
+19/11 23:16:34 --> buoc test
+19/11 23:23:17 <-- buoc test exit=1 (7 phut)
+19/11 23:23:17 DUNG vi buoc test loi
+19/11 23:24:38 Loc buoc theo RunSteps: apk, tv, wintest, win, pack, a6build, a6copy, verify
+19/11 23:24:38 === BAT DAU dung bo goi chinh 0.6.2 ===
+19/11 23:24:38 --> buoc apk
+20/11 00:05:13 <-- buoc apk exit=0 (41 phut)
+20/11 00:05:13 --> buoc tv
+20/11 00:30:03 DUNG tay (Claude): dung lai lan cuoi co 48 ngon ngu
+20/11 00:30:51 Loc buoc theo RunSteps: sync
+20/11 00:30:51 === BAT DAU dung bo goi chinh 0.6.2 ===
+20/11 00:30:51 --> buoc sync
+20/11 00:31:35 <-- buoc sync exit=0 (1 phut)
+20/11 00:31:35 === XONG bo goi chinh 0.6.2 (gom APK android6 + verify) ===
+20/11 00:39:52 Loc buoc theo RunSteps: sync, test, apk, tv, wintest, win, pack, a6build, a6copy, verify
+20/11 00:39:52 === BAT DAU dung bo goi chinh 0.6.2 ===
+20/11 00:39:52 --> buoc sync
+20/11 00:40:27 <-- buoc sync exit=0 (1 phut)
+20/11 00:40:27 --> buoc test
+20/11 00:46:54 <-- buoc test exit=1 (6 phut)
+20/11 00:46:54 DUNG vi buoc test loi
+20/11 01:02:27 Loc buoc theo RunSteps: sync, test, apk, tv, wintest, win, pack, a6build, a6copy, verify
+20/11 01:02:27 === BAT DAU dung bo goi chinh 0.6.2 ===
+20/11 01:02:27 --> buoc sync
+20/11 01:02:45 <-- buoc sync exit=0 (0 phut)
+20/11 01:02:45 --> buoc test
+20/11 01:10:10 <-- buoc test exit=0 (7 phut)
+20/11 01:10:10 --> buoc apk
+20/11 01:30:56 <-- buoc apk exit=0 (21 phut)
+20/11 01:30:56 --> buoc tv
+20/11 01:49:35 <-- buoc tv exit=0 (19 phut)
+20/11 01:49:35 --> buoc wintest
+20/11 01:53:36 NGOAI LE buoc wintest: flutter.bat thất bại (exit 1) - xem chi tiết tại logs\b062_part_c_test.txt
+20/11 01:53:36 <-- buoc wintest exit=99 (4 phut)
+20/11 01:53:36 DUNG vi buoc wintest loi
+20/11 02:22:26 Loc buoc theo RunSteps: wintest, win, pack, a6build, a6copy, verify
+20/11 02:22:26 === BAT DAU dung bo goi chinh 0.6.2 ===
+20/11 02:22:26 --> buoc wintest
+20/11 02:24:04 <-- buoc wintest exit=0 (2 phut)
+20/11 02:24:04 --> buoc win
+20/11 02:37:54 <-- buoc win exit=0 (14 phut)
+20/11 02:37:54 --> buoc pack
+20/11 02:39:19 NGOAI LE buoc pack: Thiếu changelog D:\A.I Project\A.I Project - YomiHub Project\YomiHub-Project\audit\audit-0.6.2\release\YomiHub-0.6.2-changelog.md
+20/11 02:39:19 <-- buoc pack exit=99 (1 phut)
+20/11 02:39:19 DUNG vi buoc pack loi
+20/11 03:03:16 Loc buoc theo RunSteps: pack, a6build, a6copy, verify
+20/11 03:03:16 === BAT DAU dung bo goi chinh 0.6.2 ===
+20/11 03:03:16 --> buoc pack
+20/11 03:06:04 <-- buoc pack exit=0 (3 phut)
+20/11 03:06:04 --> buoc a6build
+20/11 03:30:55 <-- buoc a6build exit=0 (25 phut)
+20/11 03:31:00 --> buoc a6copy
+20/11 03:31:32 <-- buoc a6copy exit=0 (1 phut)
+20/11 03:31:32 --> buoc verify
+20/11 03:34:25 <-- buoc verify exit=0 (3 phut)
+20/11 03:34:25 === XONG bo goi chinh 0.6.2 (gom APK android6 + verify) ===

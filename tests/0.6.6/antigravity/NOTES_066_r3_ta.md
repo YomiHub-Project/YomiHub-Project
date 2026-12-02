@@ -1,0 +1,35 @@
+# translator-a – Tiến độ R3-2 (nửa đầu: 33 ngôn ngữ)
+
+XONG am
+XONG ar
+XONG as
+XONG be
+XONG bg
+XONG bn
+XONG ca
+XONG cs
+XONG da
+XONG de
+XONG el
+XONG es
+XONG es_419
+XONG et
+XONG eu
+XONG fa
+XONG fi
+XONG fil
+XONG fr
+XONG gl
+XONG gu
+XONG he
+XONG hi
+XONG hr
+XONG hu
+XONG id
+XONG it
+XONG ja
+XONG ka
+XONG kk
+XONG km
+XONG kn
+XONG ko

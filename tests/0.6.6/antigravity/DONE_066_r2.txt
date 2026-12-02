@@ -1,0 +1,25 @@
+DONE_066_r2 — Google Antigravity Phần D, Đợt 2 (YomiHub 0.6.6)
+Thời gian hoàn tất: 2026-11-25 22:11 (GMT+7)
+Trạng thái: ĐẠT (cả R2-1, R2-2, R2-3 đã được @verifier kiểm chứng độc lập)
+
+1. R2-1 (@ui-auditor) — ĐẠT
+   - Báo cáo: audit/audit-0.6.6/antigravity/UI_OVERLAP_066.md
+   - Nhật ký: audit/audit-0.6.6/antigravity/NOTES_066_r2_ui.md
+   - Phát hiện: 19 mục (Cao: 10, TB: 7, Thấp: 2) trên Old Version / Shiori / New Version (mv2), Android & Windows.
+   - Bản vá (patches_066/): ui_01_fab_bottom_padding.diff, ui_02_narrow_row_overflow.diff, ui_03_dialog_height_360x640.diff — git apply --check riêng lẻ và gộp cả 3 đều exit 0.
+
+2. R2-2 (@code-reviewer) — ĐẠT
+   - Báo cáo: audit/audit-0.6.6/antigravity/REVIEW_CLAUDE_066.md
+   - Nhật ký: audit/audit-0.6.6/antigravity/NOTES_066_r2_review.md
+   - Phát hiện: 14 mục (Cao: 4, TB: 6, Thấp: 4) trên git diff 7028da1 -- overlay (24 tệp) + 5 tệp working tree.
+   - Bản vá (patches_066/): review_01_i18n_en.diff, review_02_mes_and_ext_errors.diff, review_03_bookshelf_photos_and_money.diff, review_04_quick_backup_sauces_switchmap.diff — git apply --check riêng lẻ, gộp 4 review_*.diff, và gộp toàn bộ 7 tệp .diff đều exit 0.
+
+3. R2-3 (@bookshelf-checker) — ĐẠT
+   - Báo cáo: audit/audit-0.6.6/antigravity/BOOKSHELF_GAP_066.md
+   - Nhật ký: audit/audit-0.6.6/antigravity/NOTES_066_r2_bookshelf.md
+   - Kết quả FN-01..30 (đủ 30/30 dòng): Đã có: 21 | Một phần: 9 | Thiếu: 0 | Lỗi: 0 (ghi nhận lỗi biên nhỏ tại bookshelf_scan_screen.dart:1264-1265,1297).
+
+4. Quy tắc cứng & tổng hợp
+   - Tổng hợp: audit/audit-0.6.6/antigravity/NOTES_066_r2.md
+   - Antigravity chỉ ghi trong audit/audit-0.6.6/antigravity/, không sửa overlay/, docs/, README.md, TECHNICAL_UPDATE_NOTES.md, A.I Brain - Second Brain/.
+   - GO_DEVICE_066.txt chưa tồn tại; không chạy flutter/dart/gradle; không git push; không chạy adb/AVD.
