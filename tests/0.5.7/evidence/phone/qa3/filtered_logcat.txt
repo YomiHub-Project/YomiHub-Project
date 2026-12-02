@@ -1,0 +1,61 @@
+11-15 08:24:31.868   949   949 D WindowManager: w is invisible : e10fa46 com.yomihub.app/com.kodjodevf.mangayomi.MainActivity
+11-15 08:24:31.868   949   949 D WindowManager: windowMattersToAccessibility, check : e10fa46 com.yomihub.app/com.kodjodevf.mangayomi.MainActivity
+11-15 08:24:33.663   949   949 D WindowManager: w is invisible : e10fa46 com.yomihub.app/com.kodjodevf.mangayomi.MainActivity
+11-15 08:24:33.663   949   949 D WindowManager: windowMattersToAccessibility, check : e10fa46 com.yomihub.app/com.kodjodevf.mangayomi.MainActivity
+11-15 08:24:33.664  7024  7024 I AppIconSolution: return adaptive icon for com.yomihub.app
+11-15 08:24:34.777   949  2932 V WindowManager: Relayout Window{e10fa46 u0 com.yomihub.app/com.kodjodevf.mangayomi.MainActivity}: viewVisibility=0 req=1440x2960
+11-15 08:24:34.778   949  1055 D WindowManager: setSystemUiVisibility: displayId=0, vis=0xa518, fullVis=0x2000, dockVis=0x0, win=Window{e10fa46 u0 com.yomihub.app/com.kodjodevf.mangayomi.MainActivity}
+11-15 08:24:40.445  7024  7024 I AppIconSolution: return adaptive icon for com.yomihub.app
+11-15 08:24:50.393   949   949 D WindowManager: w is invisible : e10fa46 com.yomihub.app/com.kodjodevf.mangayomi.MainActivity
+11-15 08:24:50.393   949   949 D WindowManager: windowMattersToAccessibility, check : e10fa46 com.yomihub.app/com.kodjodevf.mangayomi.MainActivity
+11-15 08:24:52.288  7024  7024 I AppIconSolution: return adaptive icon for com.yomihub.app
+11-15 08:24:57.155  7024  7024 I AppIconSolution: return adaptive icon for com.yomihub.app
+11-15 08:25:55.273 25879 25879 V InputMethodManager: Starting input: tba=com.yomihub.app ic=null mNaviBarColor -788742 mIsGetNaviBarColorSuccess true , NavVisible : true , NavTrans : false
+11-15 08:25:55.774   949  1057 D GameManagerService: notePauseComponent(), received paused-component: com.yomihub.app
+11-15 08:25:55.832   526  2508 E BufferQueueProducer: [SurfaceView - com.yomihub.app/com.kodjodevf.mangayomi.MainActivity@1924b1e@0#0] disconnect: not connected (req=1)
+11-15 08:25:55.836 25879 25879 I SurfaceView: remove() io.flutter.embedding.android.FlutterSurfaceView{1924b1e V.E...... ........ 0,0-1440,2792} Surface(name=SurfaceView - com.yomihub.app/com.kodjodevf.mangayomi.MainActivity@1924b1e@0)/@0xb988043
+11-15 08:25:55.837   526  2508 I Layer   : id=3443 removeFromCurrentState SurfaceView - com.yomihub.app/com.kodjodevf.mangayomi.MainActivity@1924b1e@0#0 (78)
+11-15 08:25:55.837   526  2508 I Layer   : id=3444 removeFromCurrentState Background for -SurfaceView - com.yomihub.app/com.kodjodevf.mangayomi.MainActivity@1924b1e@0#0 (78)
+11-15 08:25:55.837   526  2508 I SurfaceFlinger: id=3443 Removed SurfaceView - com.yomihub.app/com.kodjodevf.mangayomi.MainActivity@1924b1e@0#0 (78)
+11-15 08:25:55.838   526   581 I Layer   : id=3444 removeFromCurrentState Background for -SurfaceView - com.yomihub.app/com.kodjodevf.mangayomi.MainActivity@1924b1e@0#0 (78)
+11-15 08:25:55.838   526  2508 I SurfaceFlinger: id=3444 Removed Background for -SurfaceView - com.yomihub.app/com.kodjodevf.mangayomi.MainActivity@1924b1e@0#0 (78)
+11-15 08:25:55.839   526  2508 I Layer   : id=3442 removeFromCurrentState Bounds for - com.yomihub.app/com.kodjodevf.mangayomi.MainActivity@0#0 (78)
+11-15 08:25:55.839   526  2508 I SurfaceFlinger: id=3442 Removed Bounds for - com.yomihub.app/com.kodjodevf.mangayomi.MainActivity@0#0 (78)
+11-15 08:25:55.926   526   526 I Layer   : id=3442[1] Destroyed Bounds for - com.yomihub.app/com.kodjodevf.mangayomi.MainActivity@0#0
+11-15 08:25:55.926   526   526 I Layer   : id=3443[1] Destroyed SurfaceView - com.yomihub.app/com.kodjodevf.mangayomi.MainActivity@1924b1e@0#0
+11-15 08:25:55.926   526   526 I Layer   : id=3444[1] Destroyed Background for -SurfaceView - com.yomihub.app/com.kodjodevf.mangayomi.MainActivity@1924b1e@0#0
+11-15 08:25:55.992   949  3037 V WindowManager: Changing focus from Window{e10fa46 u0 com.yomihub.app/com.kodjodevf.mangayomi.MainActivity} to null displayId=0 Callers=com.android.server.wm.RootWindowContainer.updateFocusedWindowLocked:204 com.android.server.wm.WindowManagerService.updateFocusedWindowLocked:6458 com.android.server.wm.AppWindowToken.commitVisibility:898 com.android.server.wm.AppWindowToken.setVisibility:821 com.android.server.wm.ActivityRecord.setVisibility:2278 com.android.server.wm.ActivityRecord.setVisible:2292 
+11-15 08:25:55.995   949  3037 V WindowManager: Setting visibility of Window{e10fa46 u0 com.yomihub.app/com.kodjodevf.mangayomi.MainActivity}: false, caller=com.android.server.wm.WindowContainer.sendAppVisibilityToClients:644 com.android.server.wm.AppWindowToken.setClientHidden:632 com.android.server.wm.AppWindowToken.onAnimationFinished:3913 com.android.server.wm.AppWindowToken.commitVisibility:914 com.android.server.wm.AppWindowToken.setVisibility:821 
+11-15 08:25:56.009   949  1057 I WindowManager: Focus moving from Window{e10fa46 u0 com.yomihub.app/com.kodjodevf.mangayomi.MainActivity} to null displayId=0
+11-15 08:25:56.013   949  1057 I WindowManager: Losing focus: Window{e10fa46 u0 com.yomihub.app/com.kodjodevf.mangayomi.MainActivity}
+11-15 08:25:56.033   526   582 E BufferQueueProducer: [com.yomihub.app/com.kodjodevf.mangayomi.MainActivity$_25879#0] disconnect: not connected (req=1)
+11-15 08:25:56.040   949  3037 V WindowManager: Relayout Window{e10fa46 u0 com.yomihub.app/com.kodjodevf.mangayomi.MainActivity}: viewVisibility=8 req=1440x2960
+11-15 08:25:56.040   949  3037 E WindowManager: win=Window{e10fa46 u0 com.yomihub.app/com.kodjodevf.mangayomi.MainActivity} destroySurfaces: appStopped=true win.mWindowRemovalAllowed=false win.mRemoveOnExit=false win.mViewVisibility=8 caller=com.android.server.wm.WindowManagerService.tryStartExitingAnimation:2815 com.android.server.wm.WindowManagerService.relayoutWindow:2548 com.android.server.wm.Session.relayout:202 android.view.IWindowSession$Stub.onTransact:716 com.android.server.wm.Session.onTransact:142 android.os.Binder.execTransactInternal:1056 android.os.Binder.execTransact:1029 
+11-15 08:25:56.040   949  3037 I WindowManager: Destroying surface Surface(name=com.yomihub.app/com.kodjodevf.mangayomi.MainActivity$_25879)/@0x7949882 called by com.android.server.wm.WindowStateAnimator.destroySurface:1834 com.android.server.wm.WindowStateAnimator.destroySurfaceLocked:733 com.android.server.wm.WindowState.destroySurfaceUnchecked:3649 com.android.server.wm.WindowState.destroySurface:3623 com.android.server.wm.WindowManagerService.tryStartExitingAnimation:2815 com.android.server.wm.WindowManagerService.relayoutWindow:2548 com.android.server.wm.Session.relayout:202 android.view.IWindowSession$Stub.onTransact:716 
+11-15 08:25:56.040   526   582 I Layer   : id=3441 removeFromCurrentState com.yomihub.app/com.kodjodevf.mangayomi.MainActivity$_25879#0 (75)
+11-15 08:25:56.517   949  1057 D WindowManager: w is invisible : e10fa46 com.yomihub.app/com.kodjodevf.mangayomi.MainActivity
+11-15 08:25:56.517   949  1057 D WindowManager: w is invisible : e10fa46 com.yomihub.app/com.kodjodevf.mangayomi.MainActivity
+11-15 08:26:00.831   526   582 I SurfaceFlinger: id=3441 Removed com.yomihub.app/com.kodjodevf.mangayomi.MainActivity$_25879#0 (74)
+11-15 08:26:00.843   526   526 I Layer   : id=3441[1] Destroyed com.yomihub.app/com.kodjodevf.mangayomi.MainActivity$_25879#0
+11-15 08:27:31.670   949 27806 D PkgPredictorService-BootUpBooster: mBootUpPkgList with AUF pkgs : [ com.yomihub.app,0,  app.nekoyomi,0,  xyz.jmir.tachiyomi.mi,0,  com.microsoft.emmx,0,  com.kodjodevf.mangayomi,0,  com.vbook.app,0,  com.samsung.android.dialer,0,  dev.haipham22.leechtext,0,  steptracker.healthandfitness.walkingtracker.pedometer,0,  com.google.android.calendar,0,  com.rajarsheechatterjee.LNReader,0,  com.sec.android.app.camera,0,  com.google.android.apps.messaging,0,  com.sec.android.app.sbrowser,0,  com.samsung.android.app.contacts,0,  com.android.chrome,0,  com.android.vending,0,  com.appliedastrology.tuvi,0,  com.google.android.apps.nbu.files,0,  com.google.android.apps.photosgo,0,  com.google.android.googlequicksearchbox,0,  com.grammarly.android.keyboard,0,  com.samsung.android.app.notes,0,  com.samsung.android.calendar,0,  com.samsung.android.game.gamehome,0,  com.sec.android.app.myfiles,0,  com.sec.android.app.samsungapps,0,  com.sec.android.gallery3d,0,  com.visicons.appliedastrology,0]
+11-15 08:27:31.673   949 27806 D PkgPredictorService-NapPreloadController: preloadWithUid pkg: [com.yomihub.app, app.nekoyomi, xyz.jmir.tachiyomi.mi, com.microsoft.emmx, com.kodjodevf.mangayomi, com.vbook.app] Uid: [0, 0, 0, 0, 0, 0]
+11-15 08:27:36.680   949  1300 D PkgPredictorService-NapPreloadController: Sent booster pkg = [com.yomihub.app, app.nekoyomi, xyz.jmir.tachiyomi.mi, com.microsoft.emmx, com.kodjodevf.mangayomi, com.vbook.app] uid: 0
+11-15 08:27:36.680   949  1300 D PkgPredictorService-NapPreloadController: Sent pkg = com.yomihub.app type: booster
+11-15 08:27:36.681   949  1792 D ActivityManager: [ML] packageName : com.yomihub.app uid : 0 type : booster
+11-15 08:27:36.681   949  1792 D ActivityManager: [ML] Booster pkgs: [com.yomihub.app, app.nekoyomi, xyz.jmir.tachiyomi.mi, com.microsoft.emmx, com.kodjodevf.mangayomi, com.vbook.app]
+11-15 08:27:37.678   949  1300 D PkgPredictorService-NapPreloadController: Sent booster pkg = [com.yomihub.app, app.nekoyomi, xyz.jmir.tachiyomi.mi, com.microsoft.emmx, com.kodjodevf.mangayomi, com.vbook.app] uid: 0
+11-15 08:27:38.677   949  1300 D PkgPredictorService-NapPreloadController: Sent booster pkg = [com.yomihub.app, app.nekoyomi, xyz.jmir.tachiyomi.mi, com.microsoft.emmx, com.kodjodevf.mangayomi, com.vbook.app] uid: 0
+11-15 08:27:39.678   949  1300 D PkgPredictorService-NapPreloadController: Sent booster pkg = [com.yomihub.app, app.nekoyomi, xyz.jmir.tachiyomi.mi, com.microsoft.emmx, com.kodjodevf.mangayomi, com.vbook.app] uid: 0
+11-15 08:27:40.676   949  1300 D PkgPredictorService-NapPreloadController: Sent booster pkg = [com.yomihub.app, app.nekoyomi, xyz.jmir.tachiyomi.mi, com.microsoft.emmx, com.kodjodevf.mangayomi, com.vbook.app] uid: 0
+11-15 08:27:41.676   949  1300 D PkgPredictorService-NapPreloadController: Sent booster pkg = [com.yomihub.app, app.nekoyomi, xyz.jmir.tachiyomi.mi, com.microsoft.emmx, com.kodjodevf.mangayomi, com.vbook.app] uid: 0
+11-15 08:27:41.678   949  1063 D ActivityManager: update ML list: [com.yomihub.app, app.nekoyomi, xyz.jmir.tachiyomi.mi, com.microsoft.emmx, com.kodjodevf.mangayomi, com.vbook.app] uid:[0, 0, 0, 0, 0, 0]
+11-15 08:29:37.171 15551 25322 I SmProvider: makeValuesForFasUpdate contentValues=package_name=com.yomihub.app extras=0 uid=10313 level=1 resetTime=1794705955703
+11-15 08:30:06.546   949  1655 D GameManagerService: identifyForegroundApp. com.yomihub.app, mCurrentUserId: 0, callerUserId: 0
+11-15 08:30:06.546   949  1655 D GamePkgDataHelper: getGamePkgData(). com.yomihub.app
+11-15 08:34:41.401  1838  2598 E vDM (Thread-2) : VdmRawConnection#open: SocketTimeoutException: failed to connect to dmc.nate.com/211.188.149.218 (port 7015) from /192.168.1.3 (port 57114) after 30000ms
+11-15 08:35:31.124   949  2950 W ProcessStats: Tracking association SourceState{2f0d3c7 com.yomihub.app/10313 Top #216897} whose proc state 1 is better than process ProcessState{3fafdf4 com.samsung.SMT/1000 pkg=com.samsung.SMT} proc state 2 (11 skipped)
+11-15 08:45:16.511   949  1734 D GameManagerService: identifyForegroundApp. com.yomihub.app, mCurrentUserId: 0, callerUserId: 0
+11-15 08:45:16.511   949  1734 D GamePkgDataHelper: getGamePkgData(). com.yomihub.app
+11-15 08:49:41.427  1838  2598 E vDM (Thread-2) : VdmRawConnection#open: SocketTimeoutException: failed to connect to dmc.nate.com/211.188.149.218 (port 7015) from /192.168.1.3 (port 57190) after 30000ms
+11-15 09:04:41.330  1838  2598 E vDM (Thread-2) : VdmRawConnection#open: SocketTimeoutException: failed to connect to dmc.nate.com/211.188.149.218 (port 7015) from /192.168.1.3 (port 57254) after 30000ms
+11-15 09:19:41.356  1838  2598 E vDM (Thread-2) : VdmRawConnection#open: SocketTimeoutException: failed to connect to dmc.nate.com/211.188.149.218 (port 7015) from /192.168.1.3 (port 57278) after 30000ms

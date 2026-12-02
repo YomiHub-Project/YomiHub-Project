@@ -1,0 +1,16 @@
+11-13 07:51:36.719 E/AndroidRuntime( 4312): FATAL EXCEPTION: pool-2-thread-1
+
+11-13 07:51:36.719 E/AndroidRuntime( 4312): Process: com.yomihub.app, PID: 4312
+
+11-13 07:51:36.719 E/AndroidRuntime( 4312): java.lang.NoClassDefFoundError: com.wireguard.android.backend.GoBackend
+
+11-13 07:51:36.719 E/AndroidRuntime( 4312): 	at m61.a(r8-map-id-7d6be63e6cee5e0172c193cc30fdab6f8f04084ff4c3a927cdc201f7c3e34116:13)
+
+11-13 07:51:36.719 E/AndroidRuntime( 4312): 	at h61.run(r8-map-id-7d6be63e6cee5e0172c193cc30fdab6f8f04084ff4c3a927cdc201f7c3e34116:38)
+
+11-13 07:51:36.719 E/AndroidRuntime( 4312): 	at java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1113)
+
+11-13 07:51:36.719 E/AndroidRuntime( 4312): 	at java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:588)
+
+11-13 07:51:36.719 E/AndroidRuntime( 4312): 	at java.lang.Thread.run(Thread.java:818)
+

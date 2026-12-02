@@ -1,0 +1,4 @@
+C [14,98][182,266] Quay lại
+- [252,128][961,236] Hàng đợi tải xuống
+C [1272,98][1440,266] Savior – tải video từ trang web
+- [482,1498][958,1575] Không có tải xuống

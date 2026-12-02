@@ -1,0 +1,415 @@
+--------- beginning of main
+11-14 15:34:23.248 32184 32224 I Finsky  : [8884] SCH: Scheduling phonesky job Id: 1-1337, CT: 1794642727859, Constraints: [{ L: 43185996, D: 86385996, C: CHARGING_NONE, I: IDLE_NONE, N: NET_ANY, B: BATTERY_ANY }]
+11-14 15:34:23.248 32184 32224 I Finsky  : [8884] SCH: Scheduling phonesky job Id: 12-1, CT: 1794645248500, Constraints: [{ L: 15000, D: 86400000, C: CHARGING_NONE, I: IDLE_NONE, N: NET_ANY, B: BATTERY_ANY }]
+11-14 15:34:23.248 32184 32224 I Finsky  : [8884] SCH: Scheduling phonesky job Id: 34-6847, CT: 1794642736759, Constraints: [{ L: 604800000, D: 2526591587, C: CHARGING_NONE, I: IDLE_NONE, N: NET_ANY, B: BATTERY_ANY }]
+11-14 15:34:23.248 32184 32224 I Finsky  : [8884] SCH: Scheduling phonesky job Id: 34-6850, CT: 1794642736759, Constraints: [{ L: 13791450, D: 1309791450, C: CHARGING_NONE, I: IDLE_NONE, N: NET_ANY, B: BATTERY_ANY }]
+11-14 15:34:23.255 32184 32218 I Finsky  : [8878] SCH: Scheduling 1 system job(s)
+11-14 15:34:23.255 32184 32218 I Finsky  : [8878] SCH: Scheduling system job Id: 9833, L: 0, D: 83850600, C: false, I: false, N: 1
+11-14 15:34:23.260 32184 32184 I Finsky  : [2] SCH: job service start with id 9833.
+11-14 15:34:23.270 32184  1362 I Finsky  : [8950] SCH: job service finished with id 9829.
+11-14 15:34:23.282 32184 32220 I Finsky  : [8880] SCH: Scheduling phonesky job Id: 1-1337, CT: 1794642727859, Constraints: [{ L: 43185996, D: 86385996, C: CHARGING_NONE, I: IDLE_NONE, N: NET_ANY, B: BATTERY_ANY }]
+11-14 15:34:23.282 32184 32220 I Finsky  : [8880] SCH: Scheduling phonesky job Id: 12-1, CT: 1794645248500, Constraints: [{ L: 15000, D: 86400000, C: CHARGING_NONE, I: IDLE_NONE, N: NET_ANY, B: BATTERY_ANY }]
+11-14 15:34:23.282 32184 32220 I Finsky  : [8880] SCH: Scheduling phonesky job Id: 34-6847, CT: 1794642736759, Constraints: [{ L: 604800000, D: 2526591587, C: CHARGING_NONE, I: IDLE_NONE, N: NET_ANY, B: BATTERY_ANY }]
+11-14 15:34:23.282 32184 32220 I Finsky  : [8880] SCH: Scheduling phonesky job Id: 34-6850, CT: 1794642736759, Constraints: [{ L: 13791450, D: 1309791450, C: CHARGING_NONE, I: IDLE_NONE, N: NET_ANY, B: BATTERY_ANY }]
+11-14 15:34:23.289 32184 32218 I Finsky  : [8878] SCH: Scheduling 1 system job(s)
+11-14 15:34:23.289 32184 32218 I Finsky  : [8878] SCH: Scheduling system job Id: 9837, L: 0, D: 83850566, C: false, I: false, N: 1
+11-14 15:34:23.293 32184 32184 I Finsky  : [2] SCH: job service start with id 9837.
+11-14 15:34:23.303 32184  1362 I Finsky  : [8950] SCH: job service finished with id 9833.
+11-14 15:34:23.317 32184 32224 I Finsky  : [8884] SCH: Scheduling phonesky job Id: 1-1337, CT: 1794642727859, Constraints: [{ L: 43185996, D: 86385996, C: CHARGING_NONE, I: IDLE_NONE, N: NET_ANY, B: BATTERY_ANY }]
+11-14 15:34:23.317 32184 32224 I Finsky  : [8884] SCH: Scheduling phonesky job Id: 12-1, CT: 1794645248500, Constraints: [{ L: 15000, D: 86400000, C: CHARGING_NONE, I: IDLE_NONE, N: NET_ANY, B: BATTERY_ANY }]
+11-14 15:34:23.317 32184 32224 I Finsky  : [8884] SCH: Scheduling phonesky job Id: 34-6847, CT: 1794642736759, Constraints: [{ L: 604800000, D: 2526591587, C: CHARGING_NONE, I: IDLE_NONE, N: NET_ANY, B: BATTERY_ANY }]
+11-14 15:34:23.317 32184 32224 I Finsky  : [8884] SCH: Scheduling phonesky job Id: 34-6850, CT: 1794642736759, Constraints: [{ L: 13791450, D: 1309791450, C: CHARGING_NONE, I: IDLE_NONE, N: NET_ANY, B: BATTERY_ANY }]
+11-14 15:34:23.323 32184 32221 I Finsky  : [8881] SCH: Scheduling 1 system job(s)
+11-14 15:34:23.323 32184 32221 I Finsky  : [8881] SCH: Scheduling system job Id: 9841, L: 0, D: 83850532, C: false, I: false, N: 1
+11-14 15:34:23.328 32184 32184 I Finsky  : [2] SCH: job service start with id 9841.
+11-14 15:34:23.336 32184  1362 I Finsky  : [8950] SCH: job service finished with id 9837.
+11-14 15:34:23.351 32184 32224 I Finsky  : [8884] SCH: Scheduling phonesky job Id: 1-1337, CT: 1794642727859, Constraints: [{ L: 43185996, D: 86385996, C: CHARGING_NONE, I: IDLE_NONE, N: NET_ANY, B: BATTERY_ANY }]
+11-14 15:34:23.351 32184 32224 I Finsky  : [8884] SCH: Scheduling phonesky job Id: 12-1, CT: 1794645248500, Constraints: [{ L: 15000, D: 86400000, C: CHARGING_NONE, I: IDLE_NONE, N: NET_ANY, B: BATTERY_ANY }]
+11-14 15:34:23.351 32184 32224 I Finsky  : [8884] SCH: Scheduling phonesky job Id: 34-6847, CT: 1794642736759, Constraints: [{ L: 604800000, D: 2526591587, C: CHARGING_NONE, I: IDLE_NONE, N: NET_ANY, B: BATTERY_ANY }]
+11-14 15:34:23.351 32184 32224 I Finsky  : [8884] SCH: Scheduling phonesky job Id: 34-6850, CT: 1794642736759, Constraints: [{ L: 13791450, D: 1309791450, C: CHARGING_NONE, I: IDLE_NONE, N: NET_ANY, B: BATTERY_ANY }]
+11-14 15:34:23.358 32184 32221 I Finsky  : [8881] SCH: Scheduling 1 system job(s)
+11-14 15:34:23.358 32184 32221 I Finsky  : [8881] SCH: Scheduling system job Id: 9845, L: 0, D: 83850497, C: false, I: false, N: 1
+11-14 15:34:23.365 32184 32184 I Finsky  : [2] SCH: job service start with id 9845.
+11-14 15:34:23.374 32184  1362 I Finsky  : [8950] SCH: job service finished with id 9841.
+11-14 15:34:23.384 32184 32218 I Finsky  : [8878] SCH: Scheduling phonesky job Id: 1-1337, CT: 1794642727859, Constraints: [{ L: 43185996, D: 86385996, C: CHARGING_NONE, I: IDLE_NONE, N: NET_ANY, B: BATTERY_ANY }]
+11-14 15:34:23.385 32184 32218 I Finsky  : [8878] SCH: Scheduling phonesky job Id: 12-1, CT: 1794645248500, Constraints: [{ L: 15000, D: 86400000, C: CHARGING_NONE, I: IDLE_NONE, N: NET_ANY, B: BATTERY_ANY }]
+11-14 15:34:23.385 32184 32218 I Finsky  : [8878] SCH: Scheduling phonesky job Id: 34-6847, CT: 1794642736759, Constraints: [{ L: 604800000, D: 2526591587, C: CHARGING_NONE, I: IDLE_NONE, N: NET_ANY, B: BATTERY_ANY }]
+11-14 15:34:23.385 32184 32218 I Finsky  : [8878] SCH: Scheduling phonesky job Id: 34-6850, CT: 1794642736759, Constraints: [{ L: 13791450, D: 1309791450, C: CHARGING_NONE, I: IDLE_NONE, N: NET_ANY, B: BATTERY_ANY }]
+11-14 15:34:23.390 32184 32221 I Finsky  : [8881] SCH: Scheduling 1 system job(s)
+11-14 15:34:23.391 32184 32221 I Finsky  : [8881] SCH: Scheduling system job Id: 9849, L: 0, D: 83850464, C: false, I: false, N: 1
+11-14 15:34:23.398 32184 32184 I Finsky  : [2] SCH: job service start with id 9849.
+11-14 15:34:23.406 32184  1362 I Finsky  : [8950] SCH: job service finished with id 9845.
+11-14 15:34:23.423 32184 32220 I Finsky  : [8880] SCH: Scheduling phonesky job Id: 1-1337, CT: 1794642727859, Constraints: [{ L: 43185996, D: 86385996, C: CHARGING_NONE, I: IDLE_NONE, N: NET_ANY, B: BATTERY_ANY }]
+11-14 15:34:23.423 32184 32220 I Finsky  : [8880] SCH: Scheduling phonesky job Id: 12-1, CT: 1794645248500, Constraints: [{ L: 15000, D: 86400000, C: CHARGING_NONE, I: IDLE_NONE, N: NET_ANY, B: BATTERY_ANY }]
+11-14 15:34:23.423 32184 32220 I Finsky  : [8880] SCH: Scheduling phonesky job Id: 34-6847, CT: 1794642736759, Constraints: [{ L: 604800000, D: 2526591587, C: CHARGING_NONE, I: IDLE_NONE, N: NET_ANY, B: BATTERY_ANY }]
+11-14 15:34:23.424 32184 32220 I Finsky  : [8880] SCH: Scheduling phonesky job Id: 34-6850, CT: 1794642736759, Constraints: [{ L: 13791450, D: 1309791450, C: CHARGING_NONE, I: IDLE_NONE, N: NET_ANY, B: BATTERY_ANY }]
+11-14 15:34:23.436 32184 32221 I Finsky  : [8881] SCH: Scheduling 1 system job(s)
+11-14 15:34:23.436 32184 32221 I Finsky  : [8881] SCH: Scheduling system job Id: 9853, L: 0, D: 83850419, C: false, I: false, N: 1
+11-14 15:34:23.442 32184 32184 I Finsky  : [2] SCH: job service start with id 9853.
+--------- beginning of system
+11-14 15:34:23.445   949  1060 E Watchdog: !@Sync: 1461 heap: 96 / 100 [2026-11-14 15:34:23.445] sdogWay: softdog
+11-14 15:34:23.450 32184  1362 I Finsky  : [8950] SCH: job service finished with id 9849.
+11-14 15:34:23.461 32184 32224 I Finsky  : [8884] SCH: Scheduling phonesky job Id: 1-1337, CT: 1794642727859, Constraints: [{ L: 43185996, D: 86385996, C: CHARGING_NONE, I: IDLE_NONE, N: NET_ANY, B: BATTERY_ANY }]
+11-14 15:34:23.462 32184 32224 I Finsky  : [8884] SCH: Scheduling phonesky job Id: 12-1, CT: 1794645248500, Constraints: [{ L: 15000, D: 86400000, C: CHARGING_NONE, I: IDLE_NONE, N: NET_ANY, B: BATTERY_ANY }]
+11-14 15:34:23.462 32184 32224 I Finsky  : [8884] SCH: Scheduling phonesky job Id: 34-6847, CT: 1794642736759, Constraints: [{ L: 604800000, D: 2526591587, C: CHARGING_NONE, I: IDLE_NONE, N: NET_ANY, B: BATTERY_ANY }]
+11-14 15:34:23.462 32184 32224 I Finsky  : [8884] SCH: Scheduling phonesky job Id: 34-6850, CT: 1794642736759, Constraints: [{ L: 13791450, D: 1309791450, C: CHARGING_NONE, I: IDLE_NONE, N: NET_ANY, B: BATTERY_ANY }]
+11-14 15:34:23.471 32184 32220 I Finsky  : [8880] SCH: Scheduling 1 system job(s)
+11-14 15:34:23.472 32184 32220 I Finsky  : [8880] SCH: Scheduling system job Id: 9857, L: 0, D: 83850384, C: false, I: false, N: 1
+11-14 15:34:23.478 32184 32184 I Finsky  : [2] SCH: job service start with id 9857.
+11-14 15:34:23.486 32184  1362 I Finsky  : [8950] SCH: job service finished with id 9853.
+11-14 15:34:23.492  2050  2050 D BoundBrokerSvc: onUnbind: Intent { act=com.google.android.gms.feedback.internal.IFeedbackService dat=chimera-action: cmp=com.google.android.gms/.chimera.GmsApiService }
+11-14 15:34:23.501 32184 32218 I Finsky  : [8878] SCH: Scheduling phonesky job Id: 1-1337, CT: 1794642727859, Constraints: [{ L: 43185996, D: 86385996, C: CHARGING_NONE, I: IDLE_NONE, N: NET_ANY, B: BATTERY_ANY }]
+11-14 15:34:23.502 32184 32218 I Finsky  : [8878] SCH: Scheduling phonesky job Id: 12-1, CT: 1794645248500, Constraints: [{ L: 15000, D: 86400000, C: CHARGING_NONE, I: IDLE_NONE, N: NET_ANY, B: BATTERY_ANY }]
+11-14 15:34:23.502 32184 32218 I Finsky  : [8878] SCH: Scheduling phonesky job Id: 34-6847, CT: 1794642736759, Constraints: [{ L: 604800000, D: 2526591587, C: CHARGING_NONE, I: IDLE_NONE, N: NET_ANY, B: BATTERY_ANY }]
+11-14 15:34:23.502 32184 32218 I Finsky  : [8878] SCH: Scheduling phonesky job Id: 34-6850, CT: 1794642736759, Constraints: [{ L: 13791450, D: 1309791450, C: CHARGING_NONE, I: IDLE_NONE, N: NET_ANY, B: BATTERY_ANY }]
+11-14 15:34:23.508 32184 32220 I Finsky  : [8880] SCH: Scheduling 1 system job(s)
+11-14 15:34:23.508 32184 32220 I Finsky  : [8880] SCH: Scheduling system job Id: 9861, L: 0, D: 83850347, C: false, I: false, N: 1
+11-14 15:34:23.527 32184 32184 I Finsky  : [2] SCH: job service start with id 9861.
+11-14 15:34:23.538 32184  1362 I Finsky  : [8950] SCH: job service finished with id 9857.
+11-14 15:34:23.548 32184 32643 I Finsky  : [8942] SCH: Satisfied jobs for 9861 are: 12-1
+11-14 15:34:23.570 32184  1362 I Finsky  : [8950] SCH: Job 12-1 starting
+11-14 15:34:23.571 32184 32184 I Finsky  : [2] WM::SCH: Logging work start for 12-1
+11-14 15:34:23.572 32184 32184 I Finsky  : [2] [ContentSync] job started
+11-14 15:34:23.577 32184  1363 I Finsky  : [8951] PSR: Package cache is empty, setup cache.
+11-14 15:34:23.667  1413  1595 D BtGatt.GattService: onScanResult to scannerId: 11- eventType=0x10, addressType=1, address=81:E, primaryPhy=1, secondaryPhy=0, advertisingSid=0xff, txPower=127, rssi=-78, periodicAdvInt=0x0
+11-14 15:34:24.076  2050 32547 I NearbyMediums: Found Fast Ble Advertisements :
+11-14 15:34:24.076  2050 32547 I NearbyMediums: BleAdvertisement { version=2, socketVersion=2, isFast=true, serviceIdHash=null, data=[ 0x23 0x31 0x4e 0x58 0x4d 0x11 0x32 0xf4 0x7d 0xd5 0x49 0x1f 0xbf 0x09 0x03 0xea 0x2e 0x4f 0xc6 0x35 0xf2 0x58 0x17 ], deviceToken=[ 0x5e 0x70 ], rxAdvertisement=null } : 9 times.
+11-14 15:34:24.076  2050 32547 I NearbyMediums: BleAdvertisement { version=2, socketVersion=2, isFast=true, serviceIdHash=null, data=[ 0x23 0x54 0x4c 0x49 0x43 0x11 0x32 0x44 0x38 0x66 0xf0 0x99 0x9a 0x44 0x87 0xa8 0x71 0x55 0xb0 0x77 0xc1 0xf8 0xb9 ], deviceToken=[ 0xf1 0x71 ], rxAdvertisement=null } : 4 times.
+11-14 15:34:24.076  2050 32547 I NearbyMediums: BleAdvertisement { version=2, socketVersion=2, isFast=true, serviceIdHash=null, data=[ 0x23 0x56 0x30 0x30 0x4b 0x11 0x32 0x81 0x80 0xa9 0x03 0x8b 0xd0 0xfd 0x3f 0x1a 0x15 0x1a 0x52 0x7b 0x34 0x1f 0xde ], deviceToken=[ 0xa4 0xfe ], rxAdvertisement=null } : 2 times.
+11-14 15:34:24.076  2050 32547 I NearbyMediums: BleAdvertisement { version=2, socketVersion=2, isFast=true, serviceIdHash=null, data=[ 0x23 0x36 0x47 0x5a 0x59 0x11 0x32 0xe9 0x18 0xaf 0x39 0x5b 0x79 0x22 0xc7 0x5b 0x61 0xa6 0x3a 0xdb 0x43 0x8b 0x0c ], deviceToken=[ 0x67 0x07 ], rxAdvertisement=null } : 6 times.
+11-14 15:34:24.076  2050 32547 I NearbyMediums: Total 21 fast advertisements from 4 unique advertisers.
+11-14 15:34:24.076  2050 32547 I NearbyMediums: Current Tracked Scanning Clients are : {NearbyConnections.EnvironmentMonitor, NearbySharing}
+11-14 15:34:24.257  1432  1663 D NetworkController.MobileSignalController(0/2147483647): onSignalStrengthsChanged signalStrength=SignalStrength:{mCdma=Invalid,mGsm=Invalid,mWcdma=CellSignalStrengthWcdma: ss=-77 ber=99 rscp=-71 ecno=0 level=4,mTdscdma=Invalid,mLte=Invalid,mNr=Invalid,SignalBarInfo{ wcdmaLevel=4 },rat=3,primary=CellSignalStrengthWcdma} level=4
+11-14 15:34:24.258  1432  1663 D NetworkController.MobileSignalController(0/2147483647): getMobileIconGroup(): 0
+11-14 15:34:24.278   949   975 I system_server: Background young concurrent copying GC freed 291437(15MB) AllocSpace objects, 69(1572KB) LOS objects, 16% free, 83MB/100MB, paused 762us total 122.623ms
+11-14 15:34:24.443  1413  1595 D BtGatt.GattService: onScanResult to scannerId: 11- eventType=0x10, addressType=1, address=DE:E, primaryPhy=1, secondaryPhy=0, advertisingSid=0xff, txPower=127, rssi=-69, periodicAdvInt=0x0
+11-14 15:34:24.456  1413  1595 D BtGatt.GattService: onScanResult to scannerId: 11- eventType=0x10, addressType=1, address=68:5, primaryPhy=1, secondaryPhy=0, advertisingSid=0xff, txPower=127, rssi=-81, periodicAdvInt=0x0
+11-14 15:34:24.526  1413  1595 D BtGatt.GattService: onScanResult to scannerId: 11- eventType=0x10, addressType=1, address=81:E, primaryPhy=1, secondaryPhy=0, advertisingSid=0xff, txPower=127, rssi=-72, periodicAdvInt=0x0
+11-14 15:34:24.625 32184  1363 W Finsky  : [8951] SLM: no metadata property com.android.vending.derived.apk.id found for shared library com.google.android.trichromelibrary_404413833:
+11-14 15:34:24.625 32184  1363 W Finsky  : [8951] SLM: no metadata property com.android.vending.sdk.version.patch found for shared library com.google.android.trichromelibrary_404413833:
+11-14 15:34:24.660   526   526 I SurfaceFlinger: SFWD update time=43875081458963
+11-14 15:34:25.112  2506  2506 I io_stats: !@   8,0 r 1861248 80052132 w 499557 15035564 d 47862 8962164 f 108890 109541 iot 905740 816430 th 102400 0 0 pt 0 inp 0 0 43875.532
+11-14 15:34:25.217  1413  1595 D BtGatt.GattService: onScanResult to scannerId: 11- eventType=0x10, addressType=0, address=81:B, primaryPhy=1, secondaryPhy=0, advertisingSid=0xff, txPower=127, rssi=-88, periodicAdvInt=0x0
+11-14 15:34:25.265  1413  1595 D BtGatt.GattService: onScanResult to scannerId: 11- eventType=0x10, addressType=1, address=68:5, primaryPhy=1, secondaryPhy=0, advertisingSid=0xff, txPower=127, rssi=-80, periodicAdvInt=0x0
+11-14 15:34:25.354   949  1063 I ActivityManager: Waited long enough for: ServiceRecord{c326a84 u0 com.samsung.android.sm.devicesecurity/.PostInstallationScanService}
+11-14 15:34:25.547  2934  3472 D SDHMS:com.sec.android.sdhms.thermal.siop.B: SIOP:: AP:270(445,100) BAT:320(320,0) CHG:403(403,0) USB:333(333,0) WIFI:271(344,50) PA:281(350,50) LRF:-888(-888) LRB:-888(-888) 
+11-14 15:34:26.625  1413  1595 D BtGatt.GattService: onScanResult to scannerId: 11- eventType=0x10, addressType=1, address=68:5, primaryPhy=1, secondaryPhy=0, advertisingSid=0xff, txPower=127, rssi=-84, periodicAdvInt=0x0
+11-14 15:34:26.642  1413  1595 D BtGatt.GattService: onScanResult to scannerId: 11- eventType=0x10, addressType=0, address=81:B, primaryPhy=1, secondaryPhy=0, advertisingSid=0xff, txPower=127, rssi=-90, periodicAdvInt=0x0
+11-14 15:34:27.424  1413  1595 D BtGatt.GattService: onScanResult to scannerId: 11- eventType=0x10, addressType=1, address=68:5, primaryPhy=1, secondaryPhy=0, advertisingSid=0xff, txPower=127, rssi=-82, periodicAdvInt=0x0
+11-14 15:34:27.500  1413  1595 D BtGatt.GattService: onScanResult to scannerId: 11- eventType=0x10, addressType=0, address=81:B, primaryPhy=1, secondaryPhy=0, advertisingSid=0xff, txPower=127, rssi=-87, periodicAdvInt=0x0
+11-14 15:34:27.503  1413  1595 D BtGatt.GattService: onScanResult to scannerId: 11- eventType=0x10, addressType=1, address=DE:E, primaryPhy=1, secondaryPhy=0, advertisingSid=0xff, txPower=127, rssi=-76, periodicAdvInt=0x0
+11-14 15:34:27.553   949  1912 D NtpTrustedTime: currentTimeMillis() cache hit
+11-14 15:34:27.562   794   863 I netd    : tetherGetStats() <4.45ms>
+11-14 15:34:27.567   949  1912 D NtpTrustedTime: currentTimeMillis() cache hit
+11-14 15:34:27.570   949  1257 D NtpTrustedTime: currentTimeMillis() cache hit
+11-14 15:34:27.575   949  1912 D NtpTrustedTime: currentTimeMillis() cache hit
+11-14 15:34:27.583   794   863 I netd    : tetherGetStats() <3.77ms>
+11-14 15:34:27.588   949  1912 D NtpTrustedTime: currentTimeMillis() cache hit
+11-14 15:34:27.591   949  1257 D NtpTrustedTime: currentTimeMillis() cache hit
+11-14 15:34:27.609   949  1912 D SamsungAlarmManager: Cancel Alarm calling from uid:10086 pid :2050 / op:PendingIntent{7b31162: PendingIntentRecord{a5672f3 com.google.android.gms broadcastIntent}}
+11-14 15:34:27.654   794   862 D EnterpriseController: netId is 0
+11-14 15:34:27.654   794   862 E Netd    : getNetworkForDns: getNetId from enterpriseCtrl is netid 0
+11-14 15:34:27.654   794   862 D DnsProxyListener: DNSDBG::dns addrinfo af 2 - 10086
+11-14 15:34:27.818   794   862 D EnterpriseController: netId is 0
+11-14 15:34:27.818   794   862 E Netd    : getNetworkForDns: getNetId from enterpriseCtrl is netid 0
+11-14 15:34:27.818   794   862 D DnsProxyListener: DNSDBG::dns addrinfo af 2 - 10313
+11-14 15:34:27.992  2050 32662 I NetworkScheduler: (REDACTED) Error inserting %s
+11-14 15:34:28.007   949  1912 D SamsungAlarmManager: Cancel Alarm calling from uid:10086 pid :2050 / op:PendingIntent{b94ce1a: PendingIntentRecord{a5672f3 com.google.android.gms broadcastIntent}}
+11-14 15:34:28.074  1413  1595 D BtGatt.GattService: onScanResult to scannerId: 11- eventType=0x10, addressType=0, address=81:B, primaryPhy=1, secondaryPhy=0, advertisingSid=0xff, txPower=127, rssi=-89, periodicAdvInt=0x0
+11-14 15:34:28.082  2050  2050 D BoundBrokerSvc: onUnbind: Intent { act=com.google.android.gms.presencemanager.service.START dat=chimera-action: cmp=com.google.android.gms/.chimera.PersistentApiService }
+11-14 15:34:28.087  2050  2050 D BoundBrokerSvc: onUnbind: Intent { act=com.google.android.gms.presencemanager.service.INTERNAL_IDENTITY dat=chimera-action: cmp=com.google.android.gms/.chimera.PersistentApiService }
+11-14 15:34:28.869   526   526 I SurfaceFlinger: SFWD update time=43879291329152
+11-14 15:34:29.146  1432  1663 D TileLifecycleManager: Unbinding service Intent { cmp=com.samsung.android.smartmirroring/.tile.SmartMirroringTile (has extras) } UserHandle{0}
+11-14 15:34:29.156 32571 32571 D SmartMirroringTile: onDestroy
+11-14 15:34:29.537  1413  1595 D BtGatt.GattService: onScanResult to scannerId: 11- eventType=0x10, addressType=1, address=DE:E, primaryPhy=1, secondaryPhy=0, advertisingSid=0xff, txPower=127, rssi=-77, periodicAdvInt=0x0
+11-14 15:34:29.586  1413  1595 D BtGatt.GattService: onScanResult to scannerId: 11- eventType=0x10, addressType=1, address=68:5, primaryPhy=1, secondaryPhy=0, advertisingSid=0xff, txPower=127, rssi=-82, periodicAdvInt=0x0
+11-14 15:34:29.666  1413  1595 D BtGatt.GattService: onScanResult to scannerId: 11- eventType=0x10, addressType=1, address=81:E, primaryPhy=1, secondaryPhy=0, advertisingSid=0xff, txPower=127, rssi=-81, periodicAdvInt=0x0
+11-14 15:34:30.113  2506  2506 I io_stats: !@   8,0 r 1867167 80081780 w 500108 15086080 d 47869 8962292 f 108920 109571 iot 906676 817384 th 102400 0 0 pt 0 inp 0 0 43880.534
+11-14 15:34:30.387  1413  1595 D BtGatt.GattService: onScanResult to scannerId: 11- eventType=0x10, addressType=1, address=68:5, primaryPhy=1, secondaryPhy=0, advertisingSid=0xff, txPower=127, rssi=-79, periodicAdvInt=0x0
+11-14 15:34:30.410   949  1201 D SamsungAlarmManager: Expired : 8
+11-14 15:34:30.410   949  1201 V SamsungAlarmManager: Sending to uid : 5010 action=com.samsung.android.rubin.alarm.ACTION_ALARM alarm=Alarm{6710327 type 1 when 1794645270410 com.samsung.android.rubin.app}
+11-14 15:34:30.419   949  1201 I SamsungAlarmManager: setLocked to kernel - T:2 / 20261114T153508, SetElapsed=68520465, nowELAPSED=68481896
+11-14 15:34:30.420   949  1201 I SamsungAlarmManager: setLocked to kernel - T:3 / 20261114T153500, SetElapsed=68511477, nowELAPSED=68481896
+11-14 15:34:30.424   949  1912 I ApplicationPolicy: isApplicationExternalStorageWhitelisted:com.samsung.android.samsungpositioning user:0
+11-14 15:34:30.424   949  1912 D ApplicationPolicy: isApplicationExternalStorageWhitelisted: DO is not enabled on user 0. Allowed.
+11-14 15:34:30.424   949  1912 D ActivityManager: package  com.samsung.android.samsungpositioning, user - 0 is SDcard whitelisted
+11-14 15:34:30.424   949  1912 I ApplicationPolicy: isApplicationExternalStorageBlacklisted:com.samsung.android.samsungpositioning user:0
+11-14 15:34:30.424   949  1912 D ApplicationPolicy: isApplicationExternalStorageBlacklisted: DO is not enabled on user 0. Allowed.
+11-14 15:34:30.424   949  1912 I ApplicationPolicy: isApplicationExternalStorageBlacklisted:com.samsung.android.samsungpositioning user:0
+11-14 15:34:30.424   949  1912 D ApplicationPolicy: isApplicationExternalStorageBlacklisted: DO is not enabled on user 0. Allowed.
+11-14 15:34:30.425   949  1912 W ActivityManager: wait for provider publish: waiters=1 callerApp=ProcessRecord{54563a3 13388:com.samsung.android.rubin.app/5010} cpr=ContentProviderRecord{c9d77d u0 com.samsung.android.samsungpositioning/.PathHistoryProvider}
+11-14 15:34:30.435   738   738 D Zygote  : Forked child process 1388
+11-14 15:34:30.438   949  1064 I ActivityManager: Start proc 1388:com.samsung.android.samsungpositioning/5017 for content provider {com.samsung.android.samsungpositioning/com.samsung.android.samsungpositioning.PathHistoryProvider}
+11-14 15:34:30.438  1388  1388 E Zygote  : isWhitelistProcess - Process is Whitelisted
+11-14 15:34:30.439  1388  1388 E Zygote  : accessInfo : 1
+11-14 15:34:30.448  1388  1388 E sungpositionin: Not starting debugger since process cannot load the jdwp agent.
+11-14 15:34:30.454  1388  1388 D ActivityThread: setConscryptValidator
+11-14 15:34:30.454  1388  1388 D ActivityThread: setConscryptValidator - put
+11-14 15:34:30.458   949  2971 I ActivityManager: DSS OFF for com.samsung.android.samsungpositioning
+11-14 15:34:30.554   949  2971 D PackageManager: setEnabledSetting : userId = 0 packageName = com.samsung.android.samsungpositioning cmp = androidx.work.impl.background.systemjob.SystemJobService newState = 1 callingPackage = 5017/com.samsung.android.samsungpositioning
+11-14 15:34:30.563  1388  1388 I [SPOS]PathProvider: @onCreate
+11-14 15:34:30.581   949  1734 I GenerationRegistry: mBackingStore.isClosed() : false
+11-14 15:34:30.617  1388  1388 D libmdf  : libmdf v2.9.0.0 On 64bit PLATFORM
+11-14 15:34:30.657   789  1438 D keystore: [getKeyCharacteristics::end]
+11-14 15:34:30.665   447   447 W keymaster_tee: [WRN]start nwd_get_key_characteristics
+11-14 15:34:30.667   447   447 W keymaster_tee: [WRN]ret OK PARAMS: A32 P0 P1 B2 P64 NAR1 S128 2020.09.16,17:07:06.367 
+11-14 15:34:30.667   447   447 W keymaster_tee: [WRN]begin req PARAMS: A32 B2 P64 
+11-14 15:34:30.670   789  1439 D keystore: [BEGIN::end]
+11-14 15:34:30.673   789  1439 D keystore: [UPDATE::end]
+11-14 15:34:30.676   789  1439 D keystore: [FINISH::end]
+11-14 15:34:30.678  1388  1388 D [SPOS]PathHistoryRoomDatabase: Build the Room Database - Encrypted
+11-14 15:34:30.684  1388  1388 I [SPOS]SamsungPositioningApplication: @onCreate
+11-14 15:34:30.686  1388  1388 D SamsungAnalytics605015: [Validation] dma pkg:670401000
+11-14 15:34:30.692  1388  1440 I [SPOS]PathProvider: @query
+11-14 15:34:30.696   949  1912 I GenerationRegistry: mBackingStore.isClosed() : false
+11-14 15:34:30.697  1388  1388 D SamsungAnalytics605015: AppVersion = 3.1.01.1, prefAppVerison = 3.1.01.1, beforeSendCommonTime = 1794063106523, success = true
+11-14 15:34:30.698  1388  1388 D SamsungAnalytics605015: newThread on Executor
+11-14 15:34:30.708  1388  1440 D [SPOS]PathProvider: requestPathHistory
+11-14 15:34:30.717  1388  1388 D SamsungAnalytics605015: [Tracker] Tracker start:6.05.015 , senderType : 3
+11-14 15:34:30.719  1388  1388 D DIAGMON_SDK[605015]: Status is chaged to UncaughtException
+11-14 15:34:30.719  1388  1388 I DIAGMON_SDK[605015]: SetConfiguration
+11-14 15:34:30.719  1388  1442 D SamsungAnalytics605015: [Setting Sender] No status log
+11-14 15:34:30.721  1388  1388 I DIAGMON_SDK[605015]: generated SR object
+11-14 15:34:30.721  1388  1388 D DIAGMON_SDK[605015]: Agreement value : D
+11-14 15:34:30.721  1388  1388 I DIAGMON_SDK[605015]: Valid SR object
+11-14 15:34:30.721  1388  1388 I DIAGMON_SDK[605015]: Request Service Registration
+11-14 15:34:30.731  2870  3043 I DMASA[D]: [DiagmonProvider]Received msg based on provider : registration / register_service
+11-14 15:34:30.734  2870  3043 I DMASA[D]: [DiagmonProvider]Signature Check Success
+11-14 15:34:30.736  2870  3043 I DMASA[D]: [ServiceValidation]Service Agree: true
+11-14 15:34:30.736  2870  3043 I DMASA[D]: [ServiceValidation]Device ID is null or empty
+11-14 15:34:30.736  2870  3043 I DMASA[D]: [ServiceValidation]Tracking ID is null or empty
+11-14 15:34:30.743  1388  1388 I DIAGMON_SDK[605015]: Service ID : 4I7-399-515357, results : Success
+11-14 15:34:30.753  1388  1388 V [SPOS]StatusPrefsUtil: Load Version Code from prefs <- 310100001[Default Version code is 300000000]
+11-14 15:34:30.766  1388  1469 D [SPOS]IpcSendService: IpcSendService - onHandleWork()
+11-14 15:34:30.790  1388  1469 D [SPOS]IpcSendService: [Step 0] libipcHelper has been loaded
+11-14 15:34:30.791  1388  1469 D [SPOS]IpcSendService: IpcSendService - mode : 9
+11-14 15:34:30.791  1388  1469 D [SPOS]IpcSendService: IpcSendService - sendToCp(mode : 9 )
+11-14 15:34:30.807  1391  1605 I System.out: Broadcasting: Intent { act=com.samsung.android.intent.action.CLM_TT cmp=com.samsung.android.samsungpositioning/.SpServiceReceiver (has extras) }
+11-14 15:34:30.820  1388  1388 D [SPOS]SpServiceReceiver: intent.getAction() is coming
+11-14 15:34:30.820  1388  1388 D [SPOS]SpServiceReceiver: intent mode is MODE_PATH_HISTORY_RESPONSE
+11-14 15:34:30.839   794   863 I netd    : firewallSetUidRule(2, 10503, 1) <10.05ms>
+11-14 15:34:30.851  1388  1388 D [SPOS]PathHistoryService: enqueueWork!!
+11-14 15:34:30.861   949   949 I ApplicationPolicy: isApplicationExternalStorageWhitelisted:com.google.android.apps.walletnfcrel user:0
+11-14 15:34:30.861   949   949 D ApplicationPolicy: isApplicationExternalStorageWhitelisted: DO is not enabled on user 0. Allowed.
+11-14 15:34:30.861   949   949 D ActivityManager: package  com.google.android.apps.walletnfcrel, user - 0 is SDcard whitelisted
+11-14 15:34:30.861   949   949 I ApplicationPolicy: isApplicationExternalStorageBlacklisted:com.google.android.apps.walletnfcrel user:0
+11-14 15:34:30.861   949   949 D ApplicationPolicy: isApplicationExternalStorageBlacklisted: DO is not enabled on user 0. Allowed.
+11-14 15:34:30.861   949   949 I ApplicationPolicy: isApplicationExternalStorageBlacklisted:com.google.android.apps.walletnfcrel user:0
+11-14 15:34:30.862   949   949 D ApplicationPolicy: isApplicationExternalStorageBlacklisted: DO is not enabled on user 0. Allowed.
+11-14 15:34:30.869  1388  1388 D [SPOS]PathHistoryService: PathHistoryService default construct()
+11-14 15:34:30.869  1388  1388 D [SPOS]PathHistoryService: OnCreat()
+11-14 15:34:30.870  1391 28891 I System.out: Broadcast completed: result=0
+11-14 15:34:30.871  1388  1388 D [SPOS]PathHisRepoImpl: PathHistoryRepositoryImpl - Constructure called!!
+11-14 15:34:30.872  1388  1388 D [SPOS]PathHistoryRoomDatabase: Build the Room Database - Encrypted
+11-14 15:34:30.876   738   738 D Zygote  : Forked child process 1475
+11-14 15:34:30.879  1388  1469 D [SPOS]PathHistoryService: Start Task
+11-14 15:34:30.879  1475  1475 E Zygote  : isWhitelistProcess - Process is Whitelisted
+11-14 15:34:30.880  1475  1475 E Zygote  : accessInfo : 1
+11-14 15:34:30.880  1388  1469 D [SPOS]PathHistoryRoomDatabase: Build the Room Database - Encrypted
+11-14 15:34:30.880  1388  1469 D [SPOS]PathHistoryService: UpdatePathHistoryObserver - onComplete
+11-14 15:34:30.880  1388  1469 D [SPOS]PathHistoryService: End Task
+11-14 15:34:30.883  1388  1388 D [SPOS]PathHistoryService: OnDestroy()
+11-14 15:34:30.884   949  1064 I ActivityManager: Start proc 1475:com.google.android.apps.walletnfcrel/u0a503 for service {com.google.android.apps.walletnfcrel/androidx.work.impl.background.systemjob.SystemJobService}
+11-14 15:34:30.887  1475  1475 E ps.walletnfcre: Not starting debugger since process cannot load the jdwp agent.
+11-14 15:34:30.893  1475  1475 D ActivityThread: setConscryptValidator
+11-14 15:34:30.893  1475  1475 D ActivityThread: setConscryptValidator - put
+11-14 15:34:30.897   949  3037 I ActivityManager: DSS OFF for com.google.android.apps.walletnfcrel
+11-14 15:34:30.965  1475  1475 W ps.walletnfcre: JIT profile information will not be recorded: profile file does not exits.
+11-14 15:34:30.965  1475  1475 W ps.walletnfcre: JIT profile information will not be recorded: profile file does not exits.
+11-14 15:34:31.053  1475  1475 I FirebaseApp: Device unlocked: initializing all Firebase APIs for app [DEFAULT]
+11-14 15:34:31.084  1475  1475 I FirebaseInitProvider: FirebaseApp initialization successful
+11-14 15:34:31.105  1475  1502 I DynamiteModule: Considering local module com.google.android.gms.measurement.dynamite:219 and remote module com.google.android.gms.measurement.dynamite:218
+11-14 15:34:31.106  1475  1502 I DynamiteModule: Selected local version of com.google.android.gms.measurement.dynamite
+11-14 15:34:31.108  1413  1595 D BtGatt.GattService: onScanResult to scannerId: 11- eventType=0x10, addressType=1, address=81:E, primaryPhy=1, secondaryPhy=0, advertisingSid=0xff, txPower=127, rssi=-75, periodicAdvInt=0x0
+11-14 15:34:31.123  2050  2050 D BoundBrokerSvc: onRebind: Intent { act=com.google.android.gms.cloudmessaging.service.START dat=chimera-action: cmp=com.google.android.gms/.chimera.PersistentApiService }
+11-14 15:34:31.158  1475  1508 I FA      : App measurement initialized, version: 195002
+11-14 15:34:31.158  1475  1508 I FA      : To enable debug logging run: adb shell setprop log.tag.FA VERBOSE
+11-14 15:34:31.158  1475  1508 I FA      : To enable faster debug mode event logging run:
+11-14 15:34:31.158  1475  1508 I FA      :   adb shell setprop debug.firebase.analytics.app com.google.android.apps.walletnfcrel
+11-14 15:34:31.161  1475  1475 I axsm    : SslGuard completed installation.
+11-14 15:34:31.175  1475  1518 I AccountsGroomerImpl: Account grooming started
+11-14 15:34:31.198  1475  1521 D WM-Schedulers: Created SystemJobScheduler and enabled SystemJobService
+11-14 15:34:31.200  1475  1522 D WM-ForceStopRunnable: The default process name was not specified.
+11-14 15:34:31.203  2050  2050 D BoundBrokerSvc: onBind: Intent { act=com.google.android.gms.pay.service.BIND dat=chimera-action: cmp=com.google.android.gms/.chimera.GmsApiService }
+11-14 15:34:31.203  2050  2050 D BoundBrokerSvc: Loading bound service for intent: Intent { act=com.google.android.gms.pay.service.BIND dat=chimera-action: cmp=com.google.android.gms/.chimera.GmsApiService }
+11-14 15:34:31.204  1475  1517 I BackgroundTaskManagerIm: Executing task ACCOUNT_FRESHENER.freshen with SEQUENTIAL execution policy.
+11-14 15:34:31.204  1475  1522 D WM-ForceStopRunnable: Performing cleanup operations.
+11-14 15:34:31.204  1475  1517 I AccountFreshener: Checking if the active account has changed.
+11-14 15:34:31.207  1475  1519 I AccountsGroomerImpl: Accounts list was empty
+11-14 15:34:31.207  1475  1519 I GlobalPreferences: Set new accounts list
+11-14 15:34:31.219  1475  1475 D WM-SystemJobService: onStartJob for WorkGenerationalId(workSpecId=e5e22a2f-beb6-463b-b9a8-fa56fcc381da, generation=0)
+11-14 15:34:31.249   949  1734 I GenerationRegistry: mBackingStore.isClosed() : false
+11-14 15:34:31.308  2050 32543 I TapAndPay: (REDACTED) Package verification for [%s]. callingPackage: %s - isIssuerOperation: %s - verified: %s
+11-14 15:34:31.319   949  3307 I EDMNativeHelperService: isScreenCaptureEnabled
+11-14 15:34:31.320   949  3307 D RestrictionPolicy: isScreenCaptureEnabled : ret=true userId=0
+11-14 15:34:31.335  1475  1517 I AccountFreshener: Clearing the active account and calling setActiveAccountChanged(true).
+11-14 15:34:31.344  1475  1518 I WalletTileServiceManage: Enabling QAW tile
+11-14 15:34:31.345  1475  1517 I AccountFreshener: Failed to update the active account
+11-14 15:34:31.347   386   386 I hwservicemanager: getTransport: Cannot find entry android.hardware.graphics.mapper@3.0::IMapper/default in either framework or device manifest.
+11-14 15:34:31.348  1529  1529 W Gralloc3: mapper 3.x is not supported
+11-14 15:34:31.355  1475  1475 I ActiveAccountChangedRec: Received broadcast to change the active account. Action: com.google.android.apps.wallet.util.sharedpreferences.ACTIVE_ACCOUNTS_CHANGED
+11-14 15:34:31.362  1529  1529 I gralloc : Arm Module v1.0
+11-14 15:34:31.385   949  3307 D PackageManager: setEnabledSetting : userId = 0 packageName = com.google.android.apps.walletnfcrel cmp = com.google.android.apps.wallet.quicksettings.WalletTileService newState = 1 callingPackage = 10503/com.google.android.apps.walletnfcrel
+11-14 15:34:31.424  1475  1522 D WM-SystemJobScheduler: Reconciling jobs
+11-14 15:34:31.535  1475  1522 D WM-ForceStopRunnable: Found unfinished work, scheduling it.
+11-14 15:34:31.546  2050  1030 D AdvertisingIdClient: AdvertisingIdClient already created.
+11-14 15:34:31.559  2050  1030 I AdvertisingIdClient: shouldSendLog 67738547
+11-14 15:34:31.559  2050  1030 I AdvertisingIdClient: GetInfoInternal elapse 12ms
+11-14 15:34:31.571  1475  1522 D WM-SystemJobScheduler: Scheduling work ID 7c2e7302-1823-49a8-9c1d-f82c8872845c (com.google.android.apps.wallet.pmode.doodle.TapDoodleSyncWorker), Job ID 6031
+11-14 15:34:31.589  1475  1522 D WM-SystemJobScheduler: Scheduling work ID f399ccb8-b082-439d-93a1-a818dc59c593 (com.google.android.apps.wallet.infrastructure.chime.registration.ChimeRegistrationWorker), Job ID 5837
+11-14 15:34:31.601  1475  1522 D WM-SystemJobScheduler: Scheduling work ID 414c5989-2320-499e-801e-99d345ebae56 (com.google.android.apps.wallet.infrastructure.gsuite.GSuitePaymentBitCheckWorker), Job ID 5765
+11-14 15:34:31.615  1475  1522 D WM-SystemJobScheduler: Scheduling work ID 9d0077a9-5e5e-4646-89c5-fcdf3c00d731 (com.google.apps.tiktok.contrib.work.TikTokListenableWorker), Job ID 5968
+11-14 15:34:31.634  1475  1522 D WM-SystemJobScheduler: Scheduling work ID 867cf74b-8187-491b-908f-eef834e64165 (com.google.android.apps.wallet.geofence.worker.GeofenceWorker), Job ID 6030
+11-14 15:34:31.649  1475  1522 D WM-SystemJobScheduler: Scheduling work ID e5e22a2f-beb6-463b-b9a8-fa56fcc381da (com.google.android.apps.wallet.infrastructure.account.supervised.SupervisedChildWorker), Job ID 6034
+11-14 15:34:31.659   794   863 I netd    : firewallSetUidRule(2, 10503, 2) <7.71ms>
+11-14 15:34:31.660   949  1734 D JobServiceContext: sendStopMessageLocked stop reason: job rescheduled by app
+11-14 15:34:31.660  1475  1475 D WM-SystemJobService: onStopJob for WorkGenerationalId(workSpecId=e5e22a2f-beb6-463b-b9a8-fa56fcc381da, generation=0)
+11-14 15:34:31.668   794   863 I netd    : firewallSetUidRule(2, 10503, 1) <7.11ms>
+11-14 15:34:31.670  1475  1522 D WM-GreedyScheduler: Starting tracking for e5e22a2f-beb6-463b-b9a8-fa56fcc381da
+11-14 15:34:31.693  1475  1475 D WM-SystemJobService: onStartJob for WorkGenerationalId(workSpecId=e5e22a2f-beb6-463b-b9a8-fa56fcc381da, generation=0)
+11-14 15:34:31.702  1475  1522 D WM-SystemJobScheduler: Scheduling work ID 3ab3c0df-2536-4bc4-8d3a-53d2805795f0 (com.google.android.apps.wallet.infrastructure.chime.registration.ChimeRegistrationWorker), Job ID 6035
+11-14 15:34:31.709  1475  1522 D WM-GreedyScheduler: Starting tracking for 3ab3c0df-2536-4bc4-8d3a-53d2805795f0,e5e22a2f-beb6-463b-b9a8-fa56fcc381da
+11-14 15:34:31.709  1475  1475 D WM-SystemJobService: onStartJob for WorkGenerationalId(workSpecId=3ab3c0df-2536-4bc4-8d3a-53d2805795f0, generation=0)
+11-14 15:34:31.720  1475  1522 D WM-GreedyScheduler: Starting tracking for 3ab3c0df-2536-4bc4-8d3a-53d2805795f0,e5e22a2f-beb6-463b-b9a8-fa56fcc381da
+11-14 15:34:31.724  1475  1550 D WM-EnqueueRunnable: WorkSpec f399ccb8-b082-439d-93a1-a818dc59c593 with unique name "ChimeRegPeriodic" is already in state ENQUEUED. Ignoring enqueue with ExistingWorkPolicy.KEEP for: [d248ec7e-068d-48cc-914a-b5bce2b30fc3]
+11-14 15:34:31.732  1475  1550 D WM-GreedyScheduler: Starting tracking for 3ab3c0df-2536-4bc4-8d3a-53d2805795f0,e5e22a2f-beb6-463b-b9a8-fa56fcc381da
+11-14 15:34:31.734  1475  1550 D WM-EnqueueRunnable: WorkSpec 414c5989-2320-499e-801e-99d345ebae56 with unique name "GSuiteService" is already in state ENQUEUED. Ignoring enqueue with ExistingWorkPolicy.KEEP for: [8edac2b6-5ea7-4f70-81be-2c7fddddbf64]
+11-14 15:34:31.745  1413  1595 D BtGatt.GattService: onScanResult to scannerId: 11- eventType=0x10, addressType=1, address=68:5, primaryPhy=1, secondaryPhy=0, advertisingSid=0xff, txPower=127, rssi=-82, periodicAdvInt=0x0
+11-14 15:34:31.745  1475  1550 D WM-Processor: Processor cancelling 867cf74b-8187-491b-908f-eef834e64165
+11-14 15:34:31.745  1475  1550 D WM-Processor: WorkerWrapper could not be found for 867cf74b-8187-491b-908f-eef834e64165
+11-14 15:34:31.747  1475  1550 D WM-SystemJobScheduler: Cancelling work ID 867cf74b-8187-491b-908f-eef834e64165, Job ID 6030
+11-14 15:34:31.760  1475  1550 D WM-GreedyScheduler: Cancelling work ID 867cf74b-8187-491b-908f-eef834e64165
+11-14 15:34:31.774  1475  1550 D WM-SystemJobScheduler: Scheduling work ID d865d0f8-d805-4045-b0e7-bce182bff1c0 (com.google.android.apps.wallet.geofence.worker.GeofenceWorker), Job ID 6036
+11-14 15:34:31.786  1475  1475 D WM-SystemJobService: onStartJob for WorkGenerationalId(workSpecId=d865d0f8-d805-4045-b0e7-bce182bff1c0, generation=0)
+11-14 15:34:31.787  1475  1550 D WM-GreedyScheduler: Starting tracking for 3ab3c0df-2536-4bc4-8d3a-53d2805795f0,d865d0f8-d805-4045-b0e7-bce182bff1c0,e5e22a2f-beb6-463b-b9a8-fa56fcc381da
+11-14 15:34:31.790  1475  1550 D WM-EnqueueRunnable: WorkSpec e5e22a2f-beb6-463b-b9a8-fa56fcc381da with unique name "updateSupervisedStatus" is already in state ENQUEUED. Ignoring enqueue with ExistingWorkPolicy.KEEP for: [b20e6537-419b-412a-8995-1e2ee41c98c9]
+11-14 15:34:31.797  1475  1550 D WM-SystemJobScheduler: Cancelling work ID 7c2e7302-1823-49a8-9c1d-f82c8872845c, Job ID 6031
+11-14 15:34:31.801  1413  1595 D BtGatt.GattService: onScanResult to scannerId: 11- eventType=0x10, addressType=0, address=81:B, primaryPhy=1, secondaryPhy=0, advertisingSid=0xff, txPower=127, rssi=-90, periodicAdvInt=0x0
+11-14 15:34:31.802   794   862 D EnterpriseController: netId is 0
+11-14 15:34:31.802   794   862 E Netd    : getNetworkForDns: getNetId from enterpriseCtrl is netid 0
+11-14 15:34:31.802   794   862 D DnsProxyListener: DNSDBG::dns addrinfo af 2 - 10313
+11-14 15:34:31.820  1475  1550 D WM-GreedyScheduler: Cancelling work ID 7c2e7302-1823-49a8-9c1d-f82c8872845c
+11-14 15:34:31.837  1475  1550 D WM-SystemJobScheduler: Scheduling work ID 7c2e7302-1823-49a8-9c1d-f82c8872845c (com.google.android.apps.wallet.pmode.doodle.TapDoodleSyncWorker), Job ID 6037
+11-14 15:34:31.841  1475  1550 D WM-GreedyScheduler: Starting tracking for 3ab3c0df-2536-4bc4-8d3a-53d2805795f0,d865d0f8-d805-4045-b0e7-bce182bff1c0,e5e22a2f-beb6-463b-b9a8-fa56fcc381da
+11-14 15:34:31.845  1475  1550 D WM-Processor: och: processing WorkGenerationalId(workSpecId=e5e22a2f-beb6-463b-b9a8-fa56fcc381da, generation=0)
+11-14 15:34:31.864  1475  1550 D WM-SystemJobScheduler: Scheduling work ID 53973a90-478b-4eb2-80b0-41156ce7a96a (com.google.android.apps.wallet.secard.ipass.worker.IpassOnActiveAccountChangedWorker), Job ID 6038
+11-14 15:34:31.872  1475  1475 D WM-SystemJobService: onStartJob for WorkGenerationalId(workSpecId=53973a90-478b-4eb2-80b0-41156ce7a96a, generation=0)
+11-14 15:34:31.875  1475  1550 D WM-GreedyScheduler: Starting work for 53973a90-478b-4eb2-80b0-41156ce7a96a
+11-14 15:34:31.876  1475  1550 D WM-GreedyScheduler: Starting tracking for 3ab3c0df-2536-4bc4-8d3a-53d2805795f0,d865d0f8-d805-4045-b0e7-bce182bff1c0,e5e22a2f-beb6-463b-b9a8-fa56fcc381da
+11-14 15:34:31.887  1475  1550 D WM-Processor: WorkerWrapper interrupted for e5e22a2f-beb6-463b-b9a8-fa56fcc381da (com.google.android.apps.wallet.infrastructure.account.supervised.SupervisedChildWorker), reason: -512
+11-14 15:34:31.888  1475  1550 D WM-StopWorkRunnable: StopWorkRunnable for e5e22a2f-beb6-463b-b9a8-fa56fcc381da; Processor.stopWork = true, reason: -512
+11-14 15:34:31.892  1475  1550 D WM-Processor: och: processing WorkGenerationalId(workSpecId=e5e22a2f-beb6-463b-b9a8-fa56fcc381da, generation=0)
+11-14 15:34:31.896  1475  1550 D WM-Processor: och: processing WorkGenerationalId(workSpecId=3ab3c0df-2536-4bc4-8d3a-53d2805795f0, generation=0)
+11-14 15:34:31.899  1475  1550 D WM-Processor: och: processing WorkGenerationalId(workSpecId=d865d0f8-d805-4045-b0e7-bce182bff1c0, generation=0)
+11-14 15:34:31.902  1475  1550 D WM-WorkerWrapper: Status for e5e22a2f-beb6-463b-b9a8-fa56fcc381da is ENQUEUED; not doing any work and rescheduling for later execution
+11-14 15:34:31.906  1475  1475 D WM-Processor: och e5e22a2f-beb6-463b-b9a8-fa56fcc381da executed; reschedule = true
+11-14 15:34:31.906  1475  1475 D WM-GreedyScheduler: Stopping tracking for WorkGenerationalId(workSpecId=e5e22a2f-beb6-463b-b9a8-fa56fcc381da, generation=0)
+11-14 15:34:31.907  1475  1475 D WM-SystemJobService: e5e22a2f-beb6-463b-b9a8-fa56fcc381da executed on JobScheduler
+11-14 15:34:31.919  1475  1550 D WM-Processor: och: processing WorkGenerationalId(workSpecId=53973a90-478b-4eb2-80b0-41156ce7a96a, generation=0)
+11-14 15:34:31.919   794   863 I netd    : firewallSetUidRule(2, 10503, 2) <6.77ms>
+11-14 15:34:31.920   949   949 D JobServiceContext: sendStopMessageLocked stop reason: cancelled due to unsatisfied constraints
+11-14 15:34:31.921   949   949 D JobServiceContext: sendStopMessageLocked stop reason: cancelled due to unsatisfied constraints
+11-14 15:34:31.921  1475  1475 D WM-SystemJobService: onStopJob for WorkGenerationalId(workSpecId=3ab3c0df-2536-4bc4-8d3a-53d2805795f0, generation=0)
+11-14 15:34:31.924  1475  1550 D WM-Processor: Work WorkGenerationalId(workSpecId=53973a90-478b-4eb2-80b0-41156ce7a96a, generation=0) is already enqueued for processing
+11-14 15:34:31.927   794   863 I netd    : firewallSetUidRule(2, 10503, 1) <5.82ms>
+11-14 15:34:31.935  1475  1475 D WM-SystemJobService: onStopJob for WorkGenerationalId(workSpecId=d865d0f8-d805-4045-b0e7-bce182bff1c0, generation=0)
+11-14 15:34:31.943   949   949 I SamsungAlarmManager: setLocked to kernel - T:2 / 20261114T153508, SetElapsed=68520465, nowELAPSED=68483419
+11-14 15:34:31.943   949   949 I SamsungAlarmManager: setLocked to kernel - T:3 / 20261114T153500, SetElapsed=68511477, nowELAPSED=68483420
+11-14 15:34:31.943   949   949 D SamsungAlarmManager: setInexact Listener (T:3/F:0/AC:false) 20261114T153501 - CU:1000/CP:949
+11-14 15:34:31.943   949   949 I SamsungAlarmManager: setLocked to kernel - T:2 / 20261114T153508, SetElapsed=68520465, nowELAPSED=68483420
+11-14 15:34:31.943   949   949 I SamsungAlarmManager: setLocked to kernel - T:3 / 20261114T153500, SetElapsed=68511477, nowELAPSED=68483420
+11-14 15:34:31.950   949   949 I SamsungAlarmManager: setLocked to kernel - T:2 / 20261114T153508, SetElapsed=68520465, nowELAPSED=68483426
+11-14 15:34:31.950   949   949 I SamsungAlarmManager: setLocked to kernel - T:3 / 20261114T153500, SetElapsed=68511477, nowELAPSED=68483426
+11-14 15:34:31.950   949   949 D SamsungAlarmManager: setInexact Listener (T:3/F:0/AC:false) 20261114T153501 - CU:1000/CP:949
+11-14 15:34:31.950   949   949 I SamsungAlarmManager: setLocked to kernel - T:2 / 20261114T153508, SetElapsed=68520465, nowELAPSED=68483426
+11-14 15:34:31.950   949   949 I SamsungAlarmManager: setLocked to kernel - T:3 / 20261114T153500, SetElapsed=68511477, nowELAPSED=68483426
+11-14 15:34:31.963  2050  2050 D BoundBrokerSvc: onBind: Intent { act=com.google.android.gms.auth.service.START pkg=com.google.android.gms }
+11-14 15:34:31.963  2050  2050 D BoundBrokerSvc: Loading bound service for intent: Intent { act=com.google.android.gms.auth.service.START pkg=com.google.android.gms }
+11-14 15:34:31.970   794   863 I netd    : firewallSetUidRule(2, 10503, 2) <3.29ms>
+11-14 15:34:31.974  1475  1475 D WM-WorkerWrapper: Starting work for com.google.android.apps.wallet.infrastructure.account.supervised.SupervisedChildWorker
+11-14 15:34:31.975  2050  2050 D BoundBrokerSvc: onRebind: Intent { act=com.google.android.gms.auth.aang.events.services.START dat=chimera-action: cmp=com.google.android.gms/.chimera.PersistentApiService }
+11-14 15:34:31.980   949   949 I SamsungAlarmManager: setLocked to kernel - T:2 / 20261114T153508, SetElapsed=68520465, nowELAPSED=68483457
+11-14 15:34:31.980   949   949 I SamsungAlarmManager: setLocked to kernel - T:3 / 20261114T153459, SetElapsed=68511476, nowELAPSED=68483457
+11-14 15:34:31.981   949   949 D SamsungAlarmManager: setInexact Listener (T:3/F:0/AC:false) 20261114T153746 - CU:1000/CP:949
+11-14 15:34:31.981   949   949 I SamsungAlarmManager: setLocked to kernel - T:2 / 20261114T153508, SetElapsed=68520465, nowELAPSED=68483457
+11-14 15:34:31.981   949   949 I SamsungAlarmManager: setLocked to kernel - T:3 / 20261114T153500, SetElapsed=68511476, nowELAPSED=68483457
+11-14 15:34:32.001  1475  1518 W SupervisedChildWorker: [Hamster] No accounts found, skipping.
+11-14 15:34:32.013  1475  1475 D WM-WorkerWrapper: Starting work for com.google.android.apps.wallet.infrastructure.chime.registration.ChimeRegistrationWorker
+11-14 15:34:32.014  1475  1550 E WM-WorkerWrapper: Could not create Worker com.google.android.apps.wallet.geofence.worker.GeofenceWorker
+11-14 15:34:32.015  1475  1550 I WM-WorkerWrapper: Worker result FAILURE for Work [ id=d865d0f8-d805-4045-b0e7-bce182bff1c0, class=com.google.android.apps.wallet.geofence.worker.GeofenceWorker, tags={ com.google.android.apps.wallet.geofence.worker.GeofenceWorker } ]
+11-14 15:34:32.025  1475  1475 D WM-Processor: och d865d0f8-d805-4045-b0e7-bce182bff1c0 executed; reschedule = false
+11-14 15:34:32.025  1475  1475 D WM-GreedyScheduler: Stopping tracking for WorkGenerationalId(workSpecId=d865d0f8-d805-4045-b0e7-bce182bff1c0, generation=0)
+11-14 15:34:32.040  1475  1550 D WM-SystemJobScheduler: Cancelling work ID e5e22a2f-beb6-463b-b9a8-fa56fcc381da, Job ID 6034
+11-14 15:34:32.067  1475  1550 D WM-GreedyScheduler: Cancelling work ID e5e22a2f-beb6-463b-b9a8-fa56fcc381da
+11-14 15:34:32.088  1475  1550 D WM-SystemJobScheduler: Scheduling work ID d865d0f8-d805-4045-b0e7-bce182bff1c0 (com.google.android.apps.wallet.geofence.worker.GeofenceWorker), Job ID 6036
+11-14 15:34:32.107  1475  1559 I FirebaseApp: Device unlocked: initializing all Firebase APIs for app CHIME_ANDROID_SDK
+11-14 15:34:32.146  1475  1475 D WM-WorkerWrapper: Starting work for com.google.android.apps.wallet.secard.ipass.worker.IpassOnActiveAccountChangedWorker
+11-14 15:34:32.148  1475  1550 D WM-Processor: WorkerWrapper interrupted for 3ab3c0df-2536-4bc4-8d3a-53d2805795f0 (com.google.android.apps.wallet.infrastructure.chime.registration.ChimeRegistrationWorker), reason: -512
+11-14 15:34:32.148  1475  1550 D WM-StopWorkRunnable: StopWorkRunnable for 3ab3c0df-2536-4bc4-8d3a-53d2805795f0; Processor.stopWork = true, reason: -512
+11-14 15:34:32.150  1475  1533 I IpassOnActiveAccountCha: Skipping update iPASS CRS state since iPASS flag is not enabled.
+11-14 15:34:32.150  1475  1533 I IpassOnActiveAccountCha: Skipping invalidate SE registration state since iPASS flag is not enabled.
+11-14 15:34:32.154  1475  1550 D WM-StopWorkRunnable: StopWorkRunnable for d865d0f8-d805-4045-b0e7-bce182bff1c0; Processor.stopWork = false, reason: -512
+11-14 15:34:32.157  1475  1550 D WM-WorkConstraintsTrack: NetworkRequestConstraintController register callback
+11-14 15:34:32.160  1475  1550 D ConnectivityManager: requestNetwork; CallingUid : 10503, CallingPid : 1475
+11-14 15:34:32.161   949  2971 D ConnectivityService: listenForNetwork for uid/pid:10503/1475 NetworkRequest [ LISTEN id=911, [ Capabilities: INTERNET&TRUSTED&VALIDATED&FOREGROUND Uid: 10503] ]
+11-14 15:34:32.161   949  1271 D ConnectivityService: rematching NetworkAgentInfo [WIFI () - 602]
+11-14 15:34:32.161   949  1271 D ConnectivityService:  network has: [ Transports: WIFI Capabilities: NOT_METERED&INTERNET&NOT_RESTRICTED&TRUSTED&NOT_VPN&VALIDATED&NOT_ROAMING&FOREGROUND&NOT_CONGESTED&NOT_SUSPENDED LinkUpBandwidth>=1048576Kbps LinkDnBandwidth>=1048576Kbps Specifier: <WifiNetworkAgentSpecifier [WifiConfiguration=, SSID="Ban Dieu Hanh Du An CLC 2", BSSID=b8:29:03:67:56:ea, mOriginalRequestorUid=-1, mOriginalRequestorPackageName=]> SignalStrength: -53 SSID: "Ban Dieu Hanh Du An CLC 2"]
+11-14 15:34:32.161   949  1271 D ConnectivityService: Network NetworkAgentInfo [WIFI () - 602] was already satisfying request 202. No change.
+11-14 15:34:32.162   949  1271 D ConnectivityService: Network NetworkAgentInfo [WIFI () - 602] was already satisfying request 904. No change.
+11-14 15:34:32.162   949  1271 D ConnectivityService: Network NetworkAgentInfo [WIFI () - 602] was already satisfying request 13. No change.
+11-14 15:34:32.162   949  1271 D ConnectivityService: Network NetworkAgentInfo [WIFI () - 602] was already satisfying request 902. No change.
+11-14 15:34:32.162   949  1271 D ConnectivityService: Network NetworkAgentInfo [WIFI () - 602] was already satisfying request 1. No change.
+11-14 15:34:32.162   949  1271 D ConnectivityService: Network NetworkAgentInfo [WIFI () - 602] was already satisfying request 907. No change.
+11-14 15:34:32.162   949  1271 D ConnectivityService: Network NetworkAgentInfo [WIFI () - 602] was already satisfying request 32. No change.
+11-14 15:34:32.162   949  1271 D ConnectivityService: Network NetworkAgentInfo [WIFI () - 602] was already satisfying request 848. No change.
+11-14 15:34:32.162   949  1271 D ConnectivityService: Network NetworkAgentInfo [WIFI () - 602] was already satisfying request 47. No change.
+11-14 15:34:32.162   949  1271 D ConnectivityService: Network NetworkAgentInfo [WIFI () - 602] was already satisfying request 464. No change.
+11-14 15:34:32.162   949  1271 D ConnectivityService: Network NetworkAgentInfo [WIFI () - 602] was already satisfying request 24. No change.
+11-14 15:34:32.162   949  1271 D ConnectivityService: Network NetworkAgentInfo [WIFI () - 602] was already satisfying request 906. No change.
+11-14 15:34:32.162   949  1271 D ConnectivityService: Network NetworkAgentInfo [WIFI () - 602] was already satisfying request 759. No change.
+11-14 15:34:32.162   949  1271 D ConnectivityService: Network NetworkAgentInfo [WIFI () - 602] was already satisfying request 900. No change.
+11-14 15:34:32.162   949  1271 D ConnectivityService: Network NetworkAgentInfo [WIFI () - 602] was already satisfying request 19. No change.
+11-14 15:34:32.162   949  1271 D ConnectivityService: Network NetworkAgentInfo [WIFI () - 602] was already satisfying request 86. No change.
+11-14 15:34:32.162   949  1271 D ConnectivityService: Network NetworkAgentInfo [WIFI () - 602] was already satisfying request 8. No change.
+11-14 15:34:32.162   949  1271 D ConnectivityService: Network NetworkAgentInfo [WIFI () - 602] was already satisfying request 885. No change.
+11-14 15:34:32.162   949  1271 D ConnectivityService: Network NetworkAgentInfo [WIFI () - 602] was already satisfying request 903. No change.
+11-14 15:34:32.162   949  1271 D ConnectivityService: Network NetworkAgentInfo [WIFI () - 602] was already satisfying request 461. No change.
+11-14 15:34:32.162   949  1271 D ConnectivityService: Network NetworkAgentInfo [WIFI () - 602] was already satisfying request 705. No change.
+11-14 15:34:32.162   949  1271 D ConnectivityService: Network NetworkAgentInfo [WIFI () - 602] was already satisfying request 204. No change.
+11-14 15:34:32.162   949  1271 D ConnectivityService: Network NetworkAgentInfo [WIFI () - 602] was already satisfying request 901. No change.
+11-14 15:34:32.162   949  1271 D ConnectivityService: Network NetworkAgentInfo [WIFI () - 602] was already satisfying request 43. No change.
+11-14 15:34:32.162   949  1271 D ConnectivityService: Network NetworkAgentInfo [WIFI () - 602] was already satisfying request 55. No change.
+11-14 15:34:32.162   949  1271 D ConnectivityService: Network NetworkAgentInfo [WIFI () - 602] was already satisfying request 15. No change.
+11-14 15:34:32.162   949  1271 D ConnectivityService: Network NetworkAgentInfo [WIFI () - 602] was already satisfying request 199. No change.
+11-14 15:34:32.162   949  1271 D ConnectivityService: Network NetworkAgentInfo [WIFI () - 602] was already satisfying request 707. No change.
+11-14 15:34:32.162   949  1271 D ConnectivityService: sending notification CALLBACK_AVAILABLE for NetworkRequest [ LISTEN id=911, [ Capabilities: INTERNET&TRUSTED&VALIDATED&FOREGROUND Uid: 10503] ]
+11-14 15:34:32.164  1475  1573 D WM-WorkConstraintsTrack: NetworkRequestConstraintController onCapabilitiesChanged callback
+11-14 15:34:32.168  1475  1550 I WM-WorkerWrapper: Work [ id=3ab3c0df-2536-4bc4-8d3a-53d2805795f0, class=com.google.android.apps.wallet.infrastructure.chime.registration.ChimeRegistrationWorker, tags={ com.google.android.apps.wallet.infrastructure.chime.registration.ChimeRegistrationWorker,ChimeRegImmediate } ] was cancelled
+11-14 15:34:32.168  1475  1550 I WM-WorkerWrapper: odz
+11-14 15:34:32.168  1475  1550 I WM-WorkerWrapper: 	at och.e(:com.google.android.apps.walletnfcrel@934023188@26.44.1009480308:5)
+11-14 15:34:32.168  1475  1550 I WM-WorkerWrapper: 	at olq.run(:com.google.android.apps.walletnfcrel@934023188@26.44.1009480308:92)
+11-14 15:34:32.168  1475  1550 I WM-WorkerWrapper: 	at olm.run(:com.google.android.apps.walletnfcrel@934023188@26.44.1009480308:3)
+11-14 15:34:32.168  1475  1550 I WM-WorkerWrapper: 	at bube.run(:com.google.android.apps.walletnfcrel@934023188@26.44.1009480308:3)
+11-14 15:34:32.168  1475  1550 I WM-WorkerWrapper: 	at buay.e(:com.google.android.apps.walletnfcrel@934023188@26.44.1009480308:1)
+11-14 15:34:32.168  1475  1550 I WM-WorkerWrapper: 	at buax.run(:com.google.android.apps.walletnfcrel@934023188@26.44.1009480308:76)
+11-14 15:34:32.175  1475  1550 D WM-WorkerWrapper: Status for 3ab3c0df-2536-4bc4-8d3a-53d2805795f0 is RUNNING; not doing any work and rescheduling for later execution
+11-14 15:34:32.181  1475  1475 D WM-Processor: och 3ab3c0df-2536-4bc4-8d3a-53d2805795f0 executed; reschedule = true
+11-14 15:34:32.181  1475  1475 D WM-GreedyScheduler: Stopping tracking for WorkGenerationalId(workSpecId=3ab3c0df-2536-4bc4-8d3a-53d2805795f0, generation=0)
+11-14 15:34:32.185  1475  1550 I WM-WorkerWrapper: Worker result SUCCESS for Work [ id=e5e22a2f-beb6-463b-b9a8-fa56fcc381da, class=com.google.android.apps.wallet.infrastructure.account.supervised.SupervisedChildWorker, tags={ com.google.android.apps.wallet.infrastructure.account.supervised.SupervisedChildWorker } ]
+11-14 15:34:32.199  1475  1475 D WM-Processor: och e5e22a2f-beb6-463b-b9a8-fa56fcc381da executed; reschedule = false
+11-14 15:34:32.202  1475  1550 I WM-WorkerWrapper: Worker result SUCCESS for Work [ id=53973a90-478b-4eb2-80b0-41156ce7a96a, class=com.google.android.apps.wallet.secard.ipass.worker.IpassOnActiveAccountChangedWorker, tags={ com.google.android.apps.wallet.secard.ipass.worker.IpassOnActiveAccountChangedWorker,IpassOnActiveAccountChangedWorker } ]
+11-14 15:34:32.207  1475  1475 D WM-Processor: och 53973a90-478b-4eb2-80b0-41156ce7a96a executed; reschedule = false
+11-14 15:34:32.207  1475  1475 D WM-SystemJobService: 53973a90-478b-4eb2-80b0-41156ce7a96a executed on JobScheduler
+11-14 15:34:32.223  1475  1550 D WM-SystemJobScheduler: Cancelling work ID 3ab3c0df-2536-4bc4-8d3a-53d2805795f0, Job ID 6035
+11-14 15:34:32.251  1475  1550 D WM-GreedyScheduler: Cancelling work ID 3ab3c0df-2536-4bc4-8d3a-53d2805795f0
+11-14 15:34:32.256   794   863 I netd    : firewallSetUidRule(2, 10221, 1) <7.05ms>
+11-14 15:34:32.269  1475  1550 D WM-SystemJobScheduler: Scheduling work ID 3ab3c0df-2536-4bc4-8d3a-53d2805795f0 (com.google.android.apps.wallet.infrastructure.chime.registration.ChimeRegistrationWorker), Job ID 6039
+11-14 15:34:32.286  1475  1550 D WM-SystemJobScheduler: Scheduling work ID e5e22a2f-beb6-463b-b9a8-fa56fcc381da (com.google.android.apps.wallet.infrastructure.account.supervised.SupervisedChildWorker), Job ID 6040
+11-14 15:34:32.289  1475  1550 D WM-WorkConstraintsTrack: NetworkRequestConstraintController unregister callback
+11-14 15:34:32.289  1475  1550 D ConnectivityManager: unregisterNetworkCallback; CallingUid : 10503, CallingPid : 1475
+11-14 15:34:32.290   949  1271 D ConnectivityService: releasing NetworkRequest [ LISTEN id=911, [ Capabilities: INTERNET&TRUSTED&VALIDATED&FOREGROUND Uid: 10503] ] (release request)
+11-14 15:34:32.296  1475  1550 D WM-GreedyScheduler: Cancelling work ID 53973a90-478b-4eb2-80b0-41156ce7a96a
+11-14 15:34:32.512  1413  1595 D BtGatt.GattService: onScanResult to scannerId: 11- eventType=0x10, addressType=1, address=81:E, primaryPhy=1, secondaryPhy=0, advertisingSid=0xff, txPower=127, rssi=-87, periodicAdvInt=0x0
+11-14 15:34:32.558  1413  1595 D BtGatt.GattService: onScanResult to scannerId: 11- eventType=0x10, addressType=1, address=68:5, primaryPhy=1, secondaryPhy=0, advertisingSid=0xff, txPower=127, rssi=-80, periodicAdvInt=0x0
+11-14 15:34:32.602  1413  1595 D BtGatt.GattService: onScanResult to scannerId: 11- eventType=0x10, addressType=1, address=DE:E, primaryPhy=1, secondaryPhy=0, advertisingSid=0xff, txPower=127, rssi=-74, periodicAdvInt=0x0
+11-14 15:34:33.012   526   526 I SurfaceFlinger: SFWD update time=43883434315534

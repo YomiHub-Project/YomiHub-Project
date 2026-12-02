@@ -1,0 +1,1266 @@
+**********************
+Windows PowerShell transcript start
+Start time: 20261113072632
+Username: KIRITOKMN_LAP\nguye
+RunAs User: KIRITOKMN_LAP\nguye
+Configuration Name: 
+Machine: KIRITOKMN_LAP (Microsoft Windows NT 10.0.26300.0)
+Host Application: C:\Windows\System32\WindowsPowerShell\v1.0\powershell.exe -NoProfile -ExecutionPolicy Bypass -File D:\A.I Project\A.I Project - YomiHub Project\YomiHub-Project\run_0561_main.ps1
+Process ID: 29572
+PSVersion: 5.1.26100.9818
+PSEdition: Desktop
+PSCompatibleVersions: 1.0, 2.0, 3.0, 4.0, 5.0, 5.1.26100.9818
+BuildVersion: 10.0.26100.9818
+CLRVersion: 4.0.30319.42000
+WSManStackVersion: 3.0
+PSRemotingProtocolVersion: 2.3
+SerializationVersion: 1.1.0.1
+**********************
+13/11 07:26:32 === BAT DAU dung bo goi chinh 0.5.6.1 ===
+13/11 07:26:32 cho khoa: A6 07:24
+13/11 07:36:32 cho khoa: A6 07:24
+13/11 07:44:32 --> buoc sync
+Đã tạo lại D:\A.I Project\A.I Project - YomiHub Project\YomiHub-Project\audit-0.5.7\release\changed_files_0561.txt (10 tệp)
+=== Bắt đầu đồng bộ YomiHub 0.5.6.1 ===
+Lượt chạy: 20261113_074435
+Tổng số tệp overlay cần đồng bộ: 10
+[android] Đã đồng bộ: android/app/src/main/kotlin/com/kodjodevf/mangayomi/YomiTorVpnService.kt
+[windows] Đã đồng bộ: android/app/src/main/kotlin/com/kodjodevf/mangayomi/YomiTorVpnService.kt
+[android] Đã đồng bộ: android/app/src/main/kotlin/com/kodjodevf/mangayomi/YomiTunnels.kt
+[windows] Đã đồng bộ: android/app/src/main/kotlin/com/kodjodevf/mangayomi/YomiTunnels.kt
+[android] Đã đồng bộ: android/app/src/main/kotlin/com/kodjodevf/mangayomi/YomiVpn.kt
+[windows] Đã đồng bộ: android/app/src/main/kotlin/com/kodjodevf/mangayomi/YomiVpn.kt
+[android] Đã đồng bộ: android/app/src/main/kotlin/com/kodjodevf/mangayomi/YomiWg.kt
+[windows] Đã đồng bộ: android/app/src/main/kotlin/com/kodjodevf/mangayomi/YomiWg.kt
+[android] Đã đồng bộ: lib/yomihub/app_identity.dart
+[windows] Đã đồng bộ: lib/yomihub/app_identity.dart
+[android] Đã đồng bộ: lib/yomihub/vpn/vpn_service.dart
+[windows] Đã đồng bộ: lib/yomihub/vpn/vpn_service.dart
+[android] Đã đồng bộ: lib/yomihub/vpn/vpn_tunnels.dart
+[windows] Đã đồng bộ: lib/yomihub/vpn/vpn_tunnels.dart
+[android] Đã đồng bộ: pubspec.yaml
+[windows] Đã đồng bộ: pubspec.yaml
+[android] Đã đồng bộ: test/yh_0561_vpn_resume_test.dart
+[windows] Đã đồng bộ: test/yh_0561_vpn_resume_test.dart
+[android] Đã đồng bộ: test/yh_057_vpn_test.dart
+[windows] Đã đồng bộ: test/yh_057_vpn_test.dart
+=== Hoàn tất đồng bộ YomiHub 0.5.6.1 ===
+Tổng số lượt copy: 20
+Manifest SHA256 đã lưu tại: D:\A.I Project\A.I Project - YomiHub Project\YomiHub-Project\audit-0.5.7\release\overlay_manifest_0561.txt
+13/11 07:44:37 <-- buoc sync exit=0 (0 phut)
+13/11 07:44:37 --> buoc test
+[07:44:38] === BẮT ĐẦU QUY TRÌNH BUILD YOMIHUB 0.5.6.1 (step=test, ver=0.5.6.1, build=49) ===
+[07:44:38] Đã giữ BUILD_LOCK
+[07:44:38] > flutter.bat pub get --offline
+
+[07:45:16] > flutter.bat gen-l10n
+
+[07:45:19] > dart.bat analyze --no-fatal-warnings lib/repositories/db_write_queue.dart lib/yomihub/vpn lib/yomihub/app_identity.dart
+
+[07:48:29] Chạy bộ kiểm thử tự động toàn diện...
+[07:48:29] > flutter.bat test --no-pub test/widgets/onboarding_screen_test.dart test/yh_0561_vpn_resume_test.dart test/yh_057_vpn_test.dart test/yh_056_a_test.dart test/yh_056_test.dart test/yh_056_part_c_test.dart test/yh_056_c2_ui_test.dart test/yh_056_r22_hub_phone_test.dart test/yh_055_test.dart test/yh_054_test.dart test/yh_053_test.dart test/yh_052_test.dart test/yh_051_test.dart test/yh_050_test.dart test/yh_049_test.dart test/yh_048_test.dart test/yh_047_test.dart test/yh_046_test.dart test/yh_045_test.dart test/yh_044_test.dart test/yh_043_test.dart test/yh_042_test.dart test/yh_041_test.dart test/yh_040_test.dart
+
+PS>TerminatingError(): "flutter.bat thất bại (exit 1) - xem chi tiết tại logs\b0561_test.txt"
+[07:52:02] LỖI NGHIÊM TRỌNG: flutter.bat thất bại (exit 1) - xem chi tiết tại logs\b0561_test.txt
+[07:52:03] Đã trả BUILD_LOCK
+13/11 07:52:03 <-- buoc test exit=1 (7 phut)
+13/11 07:52:03 DUNG vi buoc test loi
+**********************
+Windows PowerShell transcript end
+End time: 20261113075203
+**********************
+**********************
+Windows PowerShell transcript start
+Start time: 20261113080605
+Username: KIRITOKMN_LAP\nguye
+RunAs User: KIRITOKMN_LAP\nguye
+Configuration Name: 
+Machine: KIRITOKMN_LAP (Microsoft Windows NT 10.0.26300.0)
+Host Application: C:\Windows\System32\WindowsPowerShell\v1.0\powershell.exe -NoProfile -ExecutionPolicy Bypass -File D:\A.I Project\A.I Project - YomiHub Project\YomiHub-Project\run_0561_main.ps1
+Process ID: 13892
+PSVersion: 5.1.26100.9818
+PSEdition: Desktop
+PSCompatibleVersions: 1.0, 2.0, 3.0, 4.0, 5.0, 5.1.26100.9818
+BuildVersion: 10.0.26100.9818
+CLRVersion: 4.0.30319.42000
+WSManStackVersion: 3.0
+PSRemotingProtocolVersion: 2.3
+SerializationVersion: 1.1.0.1
+**********************
+13/11 08:06:05 === BAT DAU dung bo goi chinh 0.5.6.1 ===
+13/11 08:06:05 --> buoc sync
+Đã tạo lại D:\A.I Project\A.I Project - YomiHub Project\YomiHub-Project\audit-0.5.7\release\changed_files_0561.txt (28 tệp)
+=== Bắt đầu đồng bộ YomiHub 0.5.6.1 ===
+Lượt chạy: 20261113_080608
+Tổng số tệp overlay cần đồng bộ: 28
+[android] Đã đồng bộ: android/app/src/main/kotlin/com/kodjodevf/mangayomi/YomiTorVpnService.kt
+[windows] Đã đồng bộ: android/app/src/main/kotlin/com/kodjodevf/mangayomi/YomiTorVpnService.kt
+[android] Đã đồng bộ: android/app/src/main/kotlin/com/kodjodevf/mangayomi/YomiTunnels.kt
+[windows] Đã đồng bộ: android/app/src/main/kotlin/com/kodjodevf/mangayomi/YomiTunnels.kt
+[android] Đã đồng bộ: android/app/src/main/kotlin/com/kodjodevf/mangayomi/YomiVpn.kt
+[windows] Đã đồng bộ: android/app/src/main/kotlin/com/kodjodevf/mangayomi/YomiVpn.kt
+[android] Đã đồng bộ: android/app/src/main/kotlin/com/kodjodevf/mangayomi/YomiWg.kt
+[windows] Đã đồng bộ: android/app/src/main/kotlin/com/kodjodevf/mangayomi/YomiWg.kt
+[android] Đã đồng bộ: assets/yomihub_i18n/ar.json
+[windows] Đã đồng bộ: assets/yomihub_i18n/ar.json
+[android] Đã đồng bộ: assets/yomihub_i18n/as.json
+[windows] Đã đồng bộ: assets/yomihub_i18n/as.json
+[android] Đã đồng bộ: assets/yomihub_i18n/de.json
+[windows] Đã đồng bộ: assets/yomihub_i18n/de.json
+[android] Đã đồng bộ: assets/yomihub_i18n/en.json
+[windows] Đã đồng bộ: assets/yomihub_i18n/en.json
+[android] Đã đồng bộ: assets/yomihub_i18n/es.json
+[windows] Đã đồng bộ: assets/yomihub_i18n/es.json
+[android] Đã đồng bộ: assets/yomihub_i18n/es_419.json
+[windows] Đã đồng bộ: assets/yomihub_i18n/es_419.json
+[android] Đã đồng bộ: assets/yomihub_i18n/fr.json
+[windows] Đã đồng bộ: assets/yomihub_i18n/fr.json
+[android] Đã đồng bộ: assets/yomihub_i18n/hi.json
+[windows] Đã đồng bộ: assets/yomihub_i18n/hi.json
+[android] Đã đồng bộ: assets/yomihub_i18n/id.json
+[windows] Đã đồng bộ: assets/yomihub_i18n/id.json
+[android] Đã đồng bộ: assets/yomihub_i18n/it.json
+[windows] Đã đồng bộ: assets/yomihub_i18n/it.json
+[android] Đã đồng bộ: assets/yomihub_i18n/ja.json
+[windows] Đã đồng bộ: assets/yomihub_i18n/ja.json
+[android] Đã đồng bộ: assets/yomihub_i18n/ko.json
+[windows] Đã đồng bộ: assets/yomihub_i18n/ko.json
+[android] Đã đồng bộ: assets/yomihub_i18n/pt.json
+[windows] Đã đồng bộ: assets/yomihub_i18n/pt.json
+[android] Đã đồng bộ: assets/yomihub_i18n/pt_BR.json
+[windows] Đã đồng bộ: assets/yomihub_i18n/pt_BR.json
+[android] Đã đồng bộ: assets/yomihub_i18n/ru.json
+[windows] Đã đồng bộ: assets/yomihub_i18n/ru.json
+[android] Đã đồng bộ: assets/yomihub_i18n/th.json
+[windows] Đã đồng bộ: assets/yomihub_i18n/th.json
+[android] Đã đồng bộ: assets/yomihub_i18n/tr.json
+[windows] Đã đồng bộ: assets/yomihub_i18n/tr.json
+[android] Đã đồng bộ: assets/yomihub_i18n/zh.json
+[windows] Đã đồng bộ: assets/yomihub_i18n/zh.json
+[android] Đã đồng bộ: lib/yomihub/app_identity.dart
+[windows] Đã đồng bộ: lib/yomihub/app_identity.dart
+[android] Đã đồng bộ: lib/yomihub/vpn/vpn_service.dart
+[windows] Đã đồng bộ: lib/yomihub/vpn/vpn_service.dart
+[android] Đã đồng bộ: lib/yomihub/vpn/vpn_tunnels.dart
+[windows] Đã đồng bộ: lib/yomihub/vpn/vpn_tunnels.dart
+[android] Đã đồng bộ: pubspec.yaml
+[windows] Đã đồng bộ: pubspec.yaml
+[android] Đã đồng bộ: test/yh_0561_vpn_resume_test.dart
+[windows] Đã đồng bộ: test/yh_0561_vpn_resume_test.dart
+[android] Đã đồng bộ: test/yh_057_vpn_test.dart
+[windows] Đã đồng bộ: test/yh_057_vpn_test.dart
+=== Hoàn tất đồng bộ YomiHub 0.5.6.1 ===
+Tổng số lượt copy: 56
+Manifest SHA256 đã lưu tại: D:\A.I Project\A.I Project - YomiHub Project\YomiHub-Project\audit-0.5.7\release\overlay_manifest_0561.txt
+13/11 08:06:10 <-- buoc sync exit=0 (0 phut)
+13/11 08:06:10 --> buoc test
+[08:06:11] === BẮT ĐẦU QUY TRÌNH BUILD YOMIHUB 0.5.6.1 (step=test, ver=0.5.6.1, build=49) ===
+[08:06:11] Đã giữ BUILD_LOCK
+[08:06:11] > flutter.bat pub get --offline
+
+[08:06:40] > flutter.bat gen-l10n
+
+[08:06:43] > dart.bat analyze --no-fatal-warnings lib/repositories/db_write_queue.dart lib/yomihub/vpn lib/yomihub/app_identity.dart
+
+[08:08:33] Chạy bộ kiểm thử tự động toàn diện...
+[08:08:33] > flutter.bat test --no-pub test/widgets/onboarding_screen_test.dart test/yh_0561_vpn_resume_test.dart test/yh_057_vpn_test.dart test/yh_056_a_test.dart test/yh_056_test.dart test/yh_056_part_c_test.dart test/yh_056_c2_ui_test.dart test/yh_056_r22_hub_phone_test.dart test/yh_055_test.dart test/yh_054_test.dart test/yh_053_test.dart test/yh_052_test.dart test/yh_051_test.dart test/yh_050_test.dart test/yh_049_test.dart test/yh_048_test.dart test/yh_047_test.dart test/yh_046_test.dart test/yh_045_test.dart test/yh_044_test.dart test/yh_043_test.dart test/yh_042_test.dart test/yh_041_test.dart test/yh_040_test.dart
+
+[08:09:34] === QUY TRÌNH BUILD YOMIHUB 0.5.6.1 (ANDROID) HOÀN TẤT THÀNH CÔNG (step=test) ===
+[08:09:35] Đã trả BUILD_LOCK
+13/11 08:09:35 <-- buoc test exit=0 (3 phut)
+13/11 08:09:35 --> buoc apk
+[08:09:35] === BẮT ĐẦU QUY TRÌNH BUILD YOMIHUB 0.5.6.1 (step=apk, ver=0.5.6.1, build=49) ===
+[08:09:35] Đã giữ BUILD_LOCK
+[08:09:35] app_name = YomiHub
+[08:09:35] > flutter.bat build apk --no-pub --release --split-per-abi --target-platform android-arm,android-arm64,android-x64 --build-name 0.5.6.1 --build-number 49 --split-debug-info D:\yh\symbols
+
+[08:24:24] --- Kiểm tra toàn diện APK: YomiHub-0.5.6.1-arm64-v8a.apk ---
+[08:24:29] Nội dung thực APK hợp lệ: libapp.so (32.7 MB), libflutter.so (11.2 MB), 63 assets
+[08:24:34] XÁC MINH NÂNG CẤP ABI HỢP LỆ: arm64-v8a (0.5.6 code=2048 -> 0.5.6.1 code=2049)
+[08:24:34] Kiểm tra chữ ký số bằng apksigner...
+[08:24:39] XÁC MINH THÀNH CÔNG: YomiHub-0.5.6.1-arm64-v8a.apk | Label: YomiHub | ABI: arm64-v8a | Ver: 0.5.6.1 (2049) | Chữ ký: HỢP LỆ (168.8 MB)
+[08:24:41] --- Kiểm tra toàn diện APK: YomiHub-0.5.6.1-armeabi-v7a.apk ---
+[08:24:42] Nội dung thực APK hợp lệ: libapp.so (34.7 MB), libflutter.so (8.2 MB), 63 assets
+[08:24:43] XÁC MINH NÂNG CẤP ABI HỢP LỆ: armeabi-v7a (0.5.6 code=1048 -> 0.5.6.1 code=1049)
+[08:24:43] Kiểm tra chữ ký số bằng apksigner...
+[08:24:44] XÁC MINH THÀNH CÔNG: YomiHub-0.5.6.1-armeabi-v7a.apk | Label: YomiHub | ABI: armeabi-v7a | Ver: 0.5.6.1 (1049) | Chữ ký: HỢP LỆ (165.6 MB)
+[08:24:47] --- Kiểm tra toàn diện APK: YomiHub-0.5.6.1-x86_64.apk ---
+[08:24:48] Nội dung thực APK hợp lệ: libapp.so (34.0 MB), libflutter.so (12.4 MB), 63 assets
+[08:24:48] XÁC MINH NÂNG CẤP ABI HỢP LỆ: x86_64 (0.5.6 code=4048 -> 0.5.6.1 code=4049)
+[08:24:48] Kiểm tra chữ ký số bằng apksigner...
+[08:24:49] XÁC MINH THÀNH CÔNG: YomiHub-0.5.6.1-x86_64.apk | Label: YomiHub | ABI: x86_64 | Ver: 0.5.6.1 (4049) | Chữ ký: HỢP LỆ (178.1 MB)
+[08:24:49] === QUY TRÌNH BUILD YOMIHUB 0.5.6.1 (ANDROID) HOÀN TẤT THÀNH CÔNG (step=apk) ===
+[08:24:49] Đã trả BUILD_LOCK
+13/11 08:24:49 <-- buoc apk exit=0 (15 phut)
+13/11 08:24:49 --> buoc tv
+[08:24:50] === BẮT ĐẦU QUY TRÌNH BUILD YOMIHUB 0.5.6.1 (step=tv, ver=0.5.6.1, build=49) ===
+[08:24:50] Đã giữ BUILD_LOCK
+[08:24:50] app_name = YumiHub Android TV
+[08:24:50] > flutter.bat build apk --no-pub --release --split-per-abi --target-platform android-arm,android-arm64,android-x64 --build-name 0.5.6.1 --build-number 49 --split-debug-info D:\yh\symbols_tv --dart-define=IS_TV_BUILD=true --dart-define=APP_NAME=YumiHub Android TV
+
+[08:39:21] --- Kiểm tra toàn diện APK: YumiHub-Android-TV-0.5.6.1-arm64-v8a.apk ---
+[08:39:24] Nội dung thực APK hợp lệ: libapp.so (32.3 MB), libflutter.so (11.2 MB), 63 assets
+[08:39:26] XÁC MINH NÂNG CẤP ABI HỢP LỆ: arm64-v8a (0.5.6 code=2048 -> 0.5.6.1 code=2049)
+[08:39:26] Kiểm tra chữ ký số bằng apksigner...
+[08:39:29] XÁC MINH THÀNH CÔNG: YumiHub-Android-TV-0.5.6.1-arm64-v8a.apk | Label: YumiHub Android TV | ABI: arm64-v8a | Ver: 0.5.6.1 (2049) | Chữ ký: HỢP LỆ (168.7 MB)
+[08:39:30] --- Kiểm tra toàn diện APK: YumiHub-Android-TV-0.5.6.1-armeabi-v7a.apk ---
+[08:39:30] Nội dung thực APK hợp lệ: libapp.so (34.3 MB), libflutter.so (8.2 MB), 63 assets
+[08:39:32] XÁC MINH NÂNG CẤP ABI HỢP LỆ: armeabi-v7a (0.5.6 code=1048 -> 0.5.6.1 code=1049)
+[08:39:32] Kiểm tra chữ ký số bằng apksigner...
+[08:39:33] XÁC MINH THÀNH CÔNG: YumiHub-Android-TV-0.5.6.1-armeabi-v7a.apk | Label: YumiHub Android TV | ABI: armeabi-v7a | Ver: 0.5.6.1 (1049) | Chữ ký: HỢP LỆ (165.5 MB)
+[08:39:34] --- Kiểm tra toàn diện APK: YumiHub-Android-TV-0.5.6.1-x86_64.apk ---
+[08:39:34] Nội dung thực APK hợp lệ: libapp.so (33.6 MB), libflutter.so (12.4 MB), 63 assets
+[08:39:36] XÁC MINH NÂNG CẤP ABI HỢP LỆ: x86_64 (0.5.6 code=4048 -> 0.5.6.1 code=4049)
+[08:39:36] Kiểm tra chữ ký số bằng apksigner...
+[08:39:37] XÁC MINH THÀNH CÔNG: YumiHub-Android-TV-0.5.6.1-x86_64.apk | Label: YumiHub Android TV | ABI: x86_64 | Ver: 0.5.6.1 (4049) | Chữ ký: HỢP LỆ (178.0 MB)
+[08:39:37] app_name = YomiHub
+[08:39:37] === QUY TRÌNH BUILD YOMIHUB 0.5.6.1 (ANDROID) HOÀN TẤT THÀNH CÔNG (step=tv) ===
+[08:39:37] Đã trả BUILD_LOCK
+13/11 08:39:37 <-- buoc tv exit=0 (15 phut)
+13/11 08:39:37 --> buoc wintest
+[08:39:38] === BẮT ĐẦU QUY TRÌNH BUILD YOMIHUB 0.5.6.1 (step=test, ver=0.5.6.1, build=49) ===
+[08:39:38] Đã giữ BUILD_LOCK
+[08:39:38] Chạy kiểm thử đơn vị hồi quy 0.5.6.1...
+[08:39:38] > flutter.bat test --no-pub --reporter expanded test/yh_056_part_c_test.dart test/yh_0561_vpn_resume_test.dart test/yh_057_vpn_test.dart test/yh_055_test.dart test/yh_054_test.dart
+
+[08:42:57] === QUY TRÌNH BUILD YOMIHUB 0.5.6.1 HOÀN TẤT THÀNH CÔNG ===
+[08:42:57] Đã trả BUILD_LOCK
+13/11 08:42:57 <-- buoc wintest exit=0 (3 phut)
+13/11 08:42:57 --> buoc win
+[08:42:58] === BẮT ĐẦU QUY TRÌNH BUILD YOMIHUB 0.5.6.1 (step=win, ver=0.5.6.1, build=49) ===
+[08:42:58] Đã giữ BUILD_LOCK
+[08:42:58] > flutter.bat pub get --offline
+
+[08:43:36] > flutter.bat gen-l10n
+
+[08:43:38] > flutter.bat build windows --no-pub --release --build-name 0.5.6.1 --build-number 49
+
+[08:52:29] VC++ runtime bundled từ C:\Program Files (x86)\Microsoft Visual Studio\2022\BuildTools\VC\Redist\MSVC\14.44.35112\x64\Microsoft.VC143.CRT
+[08:52:31] yomihub_bin: xray + tor đã được tích hợp
+[08:52:31] Đã tạo version.json: {"app_name":"YomiHub","version":"0.5.6.1","build_number":"49","package_name":"com.kodjodevf.mangayomi"}
+[08:52:58] TẠO THÀNH CÔNG: YomiHub-0.5.6.1-windows-x64.zip (119.4 MB)
+[08:53:38] TẠO THÀNH CÔNG FULL: YomiHub-0.5.6.1-windows-x64-full.zip (247.3 MB)
+[08:53:38] === QUY TRÌNH BUILD YOMIHUB 0.5.6.1 HOÀN TẤT THÀNH CÔNG ===
+[08:53:38] Đã trả BUILD_LOCK
+13/11 08:53:38 <-- buoc win exit=0 (11 phut)
+13/11 08:53:38 --> buoc pack
+[08:53:38] === BẮT ĐẦU QUY TRÌNH BUILD YOMIHUB 0.5.6.1 (step=pack, ver=0.5.6.1, build=49) ===
+[08:53:38] Đã giữ BUILD_LOCK
+[08:53:38] Installer payload: YomiHub-0.5.6.1-windows-x64-full.zip
+[08:53:41] Đang thực thi make_installer_exe_0561.ps1...
+Windows executable version does not match 0.5.6
+At D:\A.I Project\A.I Project - YomiHub Project\YomiHub-Project\make_installer_exe_0561.ps1:15 char:5
++     throw "Windows executable version does not match $pubVer"
++     ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : OperationStopped: (Windows executa...not match 0.5.6:String) [], RuntimeException
+    + FullyQualifiedErrorId : Windows executable version does not match 0.5.6
+[08:53:43] LỖI BUILD 0.5.6.1: LỖI ĐÓNG GÓI: make_installer_exe_0561.ps1 kết thúc với mã lỗi 1
+[08:53:43] Đã trả BUILD_LOCK
+PS>TerminatingError(): "LỖI ĐÓNG GÓI: make_installer_exe_0561.ps1 kết thúc với mã lỗi 1"
+>> TerminatingError(): "LỖI ĐÓNG GÓI: make_installer_exe_0561.ps1 kết thúc với mã lỗi 1"
+13/11 08:53:43 NGOAI LE buoc pack: LỖI ĐÓNG GÓI: make_installer_exe_0561.ps1 kết thúc với mã lỗi 1
+13/11 08:53:43 <-- buoc pack exit=99 (0 phut)
+13/11 08:53:43 DUNG vi buoc pack loi
+**********************
+Windows PowerShell transcript end
+End time: 20261113085343
+**********************
+**********************
+Windows PowerShell transcript start
+Start time: 20261113090121
+Username: KIRITOKMN_LAP\nguye
+RunAs User: KIRITOKMN_LAP\nguye
+Configuration Name: 
+Machine: KIRITOKMN_LAP (Microsoft Windows NT 10.0.26300.0)
+Host Application: C:\Windows\System32\WindowsPowerShell\v1.0\powershell.exe -NoProfile -ExecutionPolicy Bypass -File D:\A.I Project\A.I Project - YomiHub Project\YomiHub-Project\run_0561_winonly.ps1
+Process ID: 8288
+PSVersion: 5.1.26100.9818
+PSEdition: Desktop
+PSCompatibleVersions: 1.0, 2.0, 3.0, 4.0, 5.0, 5.1.26100.9818
+BuildVersion: 10.0.26100.9818
+CLRVersion: 4.0.30319.42000
+WSManStackVersion: 3.0
+PSRemotingProtocolVersion: 2.3
+SerializationVersion: 1.1.0.1
+**********************
+13/11 09:01:21 === BAT DAU dung bo goi chinh 0.5.6.1 (chi Windows) ===
+13/11 09:01:21 --> buoc sync
+Đã tạo lại D:\A.I Project\A.I Project - YomiHub Project\YomiHub-Project\audit-0.5.7\release\changed_files_0561.txt (29 tệp)
+=== Bắt đầu đồng bộ YomiHub 0.5.6.1 ===
+Lượt chạy: 20261113_090125
+Tổng số tệp overlay cần đồng bộ: 29
+[android] Đã đồng bộ: android/app/src/main/kotlin/com/kodjodevf/mangayomi/YomiTorVpnService.kt
+[windows] Đã đồng bộ: android/app/src/main/kotlin/com/kodjodevf/mangayomi/YomiTorVpnService.kt
+[android] Đã đồng bộ: android/app/src/main/kotlin/com/kodjodevf/mangayomi/YomiTunnels.kt
+[windows] Đã đồng bộ: android/app/src/main/kotlin/com/kodjodevf/mangayomi/YomiTunnels.kt
+[android] Đã đồng bộ: android/app/src/main/kotlin/com/kodjodevf/mangayomi/YomiVpn.kt
+[windows] Đã đồng bộ: android/app/src/main/kotlin/com/kodjodevf/mangayomi/YomiVpn.kt
+[android] Đã đồng bộ: android/app/src/main/kotlin/com/kodjodevf/mangayomi/YomiWg.kt
+[windows] Đã đồng bộ: android/app/src/main/kotlin/com/kodjodevf/mangayomi/YomiWg.kt
+[android] Đã đồng bộ: assets/yomihub_i18n/ar.json
+[windows] Đã đồng bộ: assets/yomihub_i18n/ar.json
+[android] Đã đồng bộ: assets/yomihub_i18n/as.json
+[windows] Đã đồng bộ: assets/yomihub_i18n/as.json
+[android] Đã đồng bộ: assets/yomihub_i18n/de.json
+[windows] Đã đồng bộ: assets/yomihub_i18n/de.json
+[android] Đã đồng bộ: assets/yomihub_i18n/en.json
+[windows] Đã đồng bộ: assets/yomihub_i18n/en.json
+[android] Đã đồng bộ: assets/yomihub_i18n/es.json
+[windows] Đã đồng bộ: assets/yomihub_i18n/es.json
+[android] Đã đồng bộ: assets/yomihub_i18n/es_419.json
+[windows] Đã đồng bộ: assets/yomihub_i18n/es_419.json
+[android] Đã đồng bộ: assets/yomihub_i18n/fr.json
+[windows] Đã đồng bộ: assets/yomihub_i18n/fr.json
+[android] Đã đồng bộ: assets/yomihub_i18n/hi.json
+[windows] Đã đồng bộ: assets/yomihub_i18n/hi.json
+[android] Đã đồng bộ: assets/yomihub_i18n/id.json
+[windows] Đã đồng bộ: assets/yomihub_i18n/id.json
+[android] Đã đồng bộ: assets/yomihub_i18n/it.json
+[windows] Đã đồng bộ: assets/yomihub_i18n/it.json
+[android] Đã đồng bộ: assets/yomihub_i18n/ja.json
+[windows] Đã đồng bộ: assets/yomihub_i18n/ja.json
+[android] Đã đồng bộ: assets/yomihub_i18n/ko.json
+[windows] Đã đồng bộ: assets/yomihub_i18n/ko.json
+[android] Đã đồng bộ: assets/yomihub_i18n/pt.json
+[windows] Đã đồng bộ: assets/yomihub_i18n/pt.json
+[android] Đã đồng bộ: assets/yomihub_i18n/pt_BR.json
+[windows] Đã đồng bộ: assets/yomihub_i18n/pt_BR.json
+[android] Đã đồng bộ: assets/yomihub_i18n/ru.json
+[windows] Đã đồng bộ: assets/yomihub_i18n/ru.json
+[android] Đã đồng bộ: assets/yomihub_i18n/th.json
+[windows] Đã đồng bộ: assets/yomihub_i18n/th.json
+[android] Đã đồng bộ: assets/yomihub_i18n/tr.json
+[windows] Đã đồng bộ: assets/yomihub_i18n/tr.json
+[android] Đã đồng bộ: assets/yomihub_i18n/zh.json
+[windows] Đã đồng bộ: assets/yomihub_i18n/zh.json
+[android] Đã đồng bộ: lib/yomihub/app_identity.dart
+[windows] Đã đồng bộ: lib/yomihub/app_identity.dart
+[android] Đã đồng bộ: lib/yomihub/vpn/vpn_service.dart
+[windows] Đã đồng bộ: lib/yomihub/vpn/vpn_service.dart
+[android] Đã đồng bộ: lib/yomihub/vpn/vpn_tunnels.dart
+[windows] Đã đồng bộ: lib/yomihub/vpn/vpn_tunnels.dart
+[android] Đã đồng bộ: pubspec.yaml
+[windows] Đã đồng bộ: pubspec.yaml
+[android] Đã đồng bộ: test/yh_0561_vpn_resume_test.dart
+[windows] Đã đồng bộ: test/yh_0561_vpn_resume_test.dart
+[android] Đã đồng bộ: test/yh_057_vpn_test.dart
+[windows] Đã đồng bộ: test/yh_057_vpn_test.dart
+[android] Đã đồng bộ: windows/runner/Runner.rc
+[windows] Đã đồng bộ: windows/runner/Runner.rc
+=== Hoàn tất đồng bộ YomiHub 0.5.6.1 ===
+Tổng số lượt copy: 58
+Manifest SHA256 đã lưu tại: D:\A.I Project\A.I Project - YomiHub Project\YomiHub-Project\audit-0.5.7\release\overlay_manifest_0561.txt
+13/11 09:01:27 <-- buoc sync exit=0 (0 phut)
+13/11 09:01:27 --> buoc win
+[09:01:27] === BẮT ĐẦU QUY TRÌNH BUILD YOMIHUB 0.5.6.1 (step=win, ver=0.5.6.1, build=49) ===
+[09:01:27] Đã giữ BUILD_LOCK
+[09:01:27] > flutter.bat pub get --offline
+
+[09:01:48] > flutter.bat gen-l10n
+
+[09:01:50] > flutter.bat build windows --no-pub --release --build-name 0.5.6 --build-number 49
+
+[09:10:08] VC++ runtime bundled từ C:\Program Files (x86)\Microsoft Visual Studio\2022\BuildTools\VC\Redist\MSVC\14.44.35112\x64\Microsoft.VC143.CRT
+[09:10:10] yomihub_bin: xray + tor đã được tích hợp
+[09:10:10] Đã tạo version.json: {"app_name":"YomiHub","version":"0.5.6.1","build_number":"49","package_name":"com.kodjodevf.mangayomi"}
+[09:10:41] TẠO THÀNH CÔNG: YomiHub-0.5.6.1-windows-x64.zip (119.4 MB)
+[09:11:27] TẠO THÀNH CÔNG FULL: YomiHub-0.5.6.1-windows-x64-full.zip (247.3 MB)
+[09:11:27] === QUY TRÌNH BUILD YOMIHUB 0.5.6.1 HOÀN TẤT THÀNH CÔNG ===
+[09:11:27] Đã trả BUILD_LOCK
+13/11 09:11:27 <-- buoc win exit=0 (10 phut)
+13/11 09:11:27 --> buoc pack
+[09:11:28] === BẮT ĐẦU QUY TRÌNH BUILD YOMIHUB 0.5.6.1 (step=pack, ver=0.5.6.1, build=49) ===
+[09:11:28] Đã giữ BUILD_LOCK
+[09:11:28] Installer payload: YomiHub-0.5.6.1-windows-x64-full.zip
+[09:11:29] Đang thực thi make_installer_exe_0561.ps1...
+[09:11:31] INSTALLER BUILD START: Compiling YomiHub 0.5.6.1 Setup (.exe)
+[09:11:31] Compiling D:\A.I Project\A.I Project - YomiHub Project\YomiHub-Project\output\YomiHub-0.5.6.1-windows-x64-Set
+up.exe via csc.exe
+[09:11:32] Embedding application archive (D:\A.I Project\A.I Project - YomiHub Project\YomiHub-Project\output\YomiHub-0.
+5.6.1-windows-x64.zip) into installer...
+Microsoft (R) Visual C# Compiler version 14.8.10001.0
+for C# 5
+Copyright (C) Microsoft Corporation. All rights reserved.
+
+This compiler is provided as part of the Microsoft (R) .NET Framework, but only supports language versions up to C# 5, w
+hich is no longer the latest version. For compilers that support newer versions of the C# programming language, see http
+://go.microsoft.com/fwlink/?LinkID=533240
+
+[09:11:34] INSTALLER EXE DONE: YomiHub-0.5.6.1-windows-x64-Setup.exe (247.3 MB)
+[09:11:34] make_installer_exe_0561.ps1 hoàn tất thành công ({0:N1} MB)
+[09:11:34] Đang thực thi make_appxbundle_0561.ps1...
+[09:11:35] APPXBUILD START: Packaging YomiHub 0.5.6.1 into .appxbundle
+[09:11:41] Copied release files to layout
+[09:11:41] Generated AppX assets in D:\yh\buildwin\appx_layout\Assets
+[09:11:41] Generated AppxManifest.xml
+[09:11:42] Certificate exported: D:\A.I Project\A.I Project - YomiHub Project\YomiHub-Project\output\YomiHub-RootCA.cer
+Microsoft (R) MakeAppx Tool
+Copyright (C) 2013 Microsoft.  All rights reserved.
+
+The path (/p) parameter is: "\\?\D:\yh\buildwin\bundle_staging\YomiHub_0.5.6.1_x64.appx"
+The content directory (/d) parameter is: "\\?\D:\yh\buildwin\appx_layout"
+Enumerating files from directory "\\?\D:\yh\buildwin\appx_layout"
+Packing 396 file(s) in "\\?\D:\yh\buildwin\appx_layout" (content directory) to "\\?\D:\yh\buildwin\bundle_staging\YomiHu
+b_0.5.6.1_x64.appx" (output file name).
+Memory limit defaulting to 8482615296 bytes.
+Using "\\?\D:\yh\buildwin\appx_layout\AppxManifest.xml" as the manifest for the package.
+Processing "\\?\D:\yh\buildwin\appx_layout\yomihub_bin\tor\LICENSE-lyrebird.txt" as a payload file.  Its path in the pac
+kage will be "yomihub_bin\tor\LICENSE-lyrebird.txt".
+Processing "\\?\D:\yh\buildwin\appx_layout\yomihub_bin\tor\tor.exe" as a payload file.  Its path in the package will be
+"yomihub_bin\tor\tor.exe".
+Processing "\\?\D:\yh\buildwin\appx_layout\yomihub_bin\tor\pluggable_transports\pt_config.json" as a payload file.  Its
+path in the package will be "yomihub_bin\tor\pluggable_transports\pt_config.json".
+Processing "\\?\D:\yh\buildwin\appx_layout\yomihub_bin\tor\pluggable_transports\lyrebird.exe" as a payload file.  Its pa
+th in the package will be "yomihub_bin\tor\pluggable_transports\lyrebird.exe".
+Processing "\\?\D:\yh\buildwin\appx_layout\yomihub_bin\tor\LICENSE-tor.txt" as a payload file.  Its path in the package
+will be "yomihub_bin\tor\LICENSE-tor.txt".
+Processing "\\?\D:\yh\buildwin\appx_layout\yomihub_bin\tor\geoip" as a payload file.  Its path in the package will be "y
+omihub_bin\tor\geoip".
+Processing "\\?\D:\yh\buildwin\appx_layout\d3dcompiler_47.dll" as a payload file.  Its path in the package will be "d3dc
+ompiler_47.dll".
+Processing "\\?\D:\yh\buildwin\appx_layout\libEGL.dll" as a payload file.  Its path in the package will be "libEGL.dll".
+
+Processing "\\?\D:\yh\buildwin\appx_layout\libGLESv2.dll" as a payload file.  Its path in the package will be "libGLESv2
+.dll".
+Processing "\\?\D:\yh\buildwin\appx_layout\vk_swiftshader.dll" as a payload file.  Its path in the package will be "vk_s
+wiftshader.dll".
+Processing "\\?\D:\yh\buildwin\appx_layout\vulkan-1.dll" as a payload file.  Its path in the package will be "vulkan-1.d
+ll".
+Processing "\\?\D:\yh\buildwin\appx_layout\zlib.dll" as a payload file.  Its path in the package will be "zlib.dll".
+Processing "\\?\D:\yh\buildwin\appx_layout\libmpv-2.dll" as a payload file.  Its path in the package will be "libmpv-2.d
+ll".
+Processing "\\?\D:\yh\buildwin\appx_layout\WebView2Loader.dll" as a payload file.  Its path in the package will be "WebV
+iew2Loader.dll".
+Processing "\\?\D:\yh\buildwin\appx_layout\yomihub_bin\xray.exe" as a payload file.  Its path in the package will be "yo
+mihub_bin\xray.exe".
+Processing "\\?\D:\yh\buildwin\appx_layout\yomihub_bin\LICENSE-xray.txt" as a payload file.  Its path in the package wil
+l be "yomihub_bin\LICENSE-xray.txt".
+Processing "\\?\D:\yh\buildwin\appx_layout\data\flutter_assets\assets\app_icons\icon_red_tv_2.png" as a payload file.  I
+ts path in the package will be "data\flutter_assets\assets\app_icons\icon_red_tv_2.png".
+Processing "\\?\D:\yh\buildwin\appx_layout\data\flutter_assets\assets\app_icons\icon_red_tv_3.png" as a payload file.  I
+ts path in the package will be "data\flutter_assets\assets\app_icons\icon_red_tv_3.png".
+Processing "\\?\D:\yh\buildwin\appx_layout\data\flutter_assets\assets\app_icons\icon_red_tv.png" as a payload file.  Its
+ path in the package will be "data\flutter_assets\assets\app_icons\icon_red_tv.png".
+Processing "\\?\D:\yh\buildwin\appx_layout\data\flutter_assets\assets\fonts\OpenDyslexic\OpenDyslexic-Bold.otf" as a pay
+load file.  Its path in the package will be "data\flutter_assets\assets\fonts\OpenDyslexic\OpenDyslexic-Bold.otf".
+Processing "\\?\D:\yh\buildwin\appx_layout\data\flutter_assets\assets\fonts\OpenDyslexic\OpenDyslexic-Regular.otf" as a
+payload file.  Its path in the package will be "data\flutter_assets\assets\fonts\OpenDyslexic\OpenDyslexic-Regular.otf".
+
+Processing "\\?\D:\yh\buildwin\appx_layout\data\flutter_assets\assets\mangayomi_mpv.zip" as a payload file.  Its path in
+ the package will be "data\flutter_assets\assets\mangayomi_mpv.zip".
+Processing "\\?\D:\yh\buildwin\appx_layout\data\flutter_assets\assets\trackers_icons\tracker_anilist.webp" as a payload
+file.  Its path in the package will be "data\flutter_assets\assets\trackers_icons\tracker_anilist.webp".
+Processing "\\?\D:\yh\buildwin\appx_layout\libmtorrentserver.dll" as a payload file.  Its path in the package will be "l
+ibmtorrentserver.dll".
+Processing "\\?\D:\yh\buildwin\appx_layout\data\flutter_assets\assets\transparent.png" as a payload file.  Its path in t
+he package will be "data\flutter_assets\assets\transparent.png".
+Processing "\\?\D:\yh\buildwin\appx_layout\data\flutter_assets\assets\trackers_icons\tracker_kitsu.webp" as a payload fi
+le.  Its path in the package will be "data\flutter_assets\assets\trackers_icons\tracker_kitsu.webp".
+Processing "\\?\D:\yh\buildwin\appx_layout\data\flutter_assets\assets\trackers_icons\tracker_mal.webp" as a payload file
+.  Its path in the package will be "data\flutter_assets\assets\trackers_icons\tracker_mal.webp".
+Processing "\\?\D:\yh\buildwin\appx_layout\data\flutter_assets\assets\trackers_icons\tracker_trakt.webp" as a payload fi
+le.  Its path in the package will be "data\flutter_assets\assets\trackers_icons\tracker_trakt.webp".
+Processing "\\?\D:\yh\buildwin\appx_layout\data\flutter_assets\assets\trackers_icons\tracker_simkl.webp" as a payload fi
+le.  Its path in the package will be "data\flutter_assets\assets\trackers_icons\tracker_simkl.webp".
+Processing "\\?\D:\yh\buildwin\appx_layout\data\icudtl.dat" as a payload file.  Its path in the package will be "data\ic
+udtl.dat".
+Processing "\\?\D:\yh\buildwin\appx_layout\flutter_windows.dll" as a payload file.  Its path in the package will be "flu
+tter_windows.dll".
+Processing "\\?\D:\yh\buildwin\appx_layout\yomihub_bin\mes\jre\jre\lib\psfont.properties.ja" as a payload file.  Its pat
+h in the package will be "yomihub_bin\mes\jre\jre\lib\psfont.properties.ja".
+Processing "\\?\D:\yh\buildwin\appx_layout\yomihub_bin\mes\jre\jre\lib\psfontj2d.properties" as a payload file.  Its pat
+h in the package will be "yomihub_bin\mes\jre\jre\lib\psfontj2d.properties".
+Processing "\\?\D:\yh\buildwin\appx_layout\yomihub_bin\mes\jre\jre\lib\jvm.cfg" as a payload file.  Its path in the pack
+age will be "yomihub_bin\mes\jre\jre\lib\jvm.cfg".
+Processing "\\?\D:\yh\buildwin\appx_layout\yomihub_bin\mes\jre\jre\lib\jrt-fs.jar" as a payload file.  Its path in the p
+ackage will be "yomihub_bin\mes\jre\jre\lib\jrt-fs.jar".
+Processing "\\?\D:\yh\buildwin\appx_layout\yomihub_bin\mes\jre\jre\lib\jawt.lib" as a payload file.  Its path in the pac
+kage will be "yomihub_bin\mes\jre\jre\lib\jawt.lib".
+Processing "\\?\D:\yh\buildwin\appx_layout\yomihub_bin\mes\jre\jre\lib\fontconfig.properties.src" as a payload file.  It
+s path in the package will be "yomihub_bin\mes\jre\jre\lib\fontconfig.properties.src".
+Processing "\\?\D:\yh\buildwin\appx_layout\yomihub_bin\mes\jre\jre\lib\fontconfig.bfc" as a payload file.  Its path in t
+he package will be "yomihub_bin\mes\jre\jre\lib\fontconfig.bfc".
+Processing "\\?\D:\yh\buildwin\appx_layout\yomihub_bin\mes\jre\jre\lib\classlist" as a payload file.  Its path in the pa
+ckage will be "yomihub_bin\mes\jre\jre\lib\classlist".
+Processing "\\?\D:\yh\buildwin\appx_layout\yomihub_bin\mes\jre\jre\legal\jdk.zipfs\LICENSE" as a payload file.  Its path
+ in the package will be "yomihub_bin\mes\jre\jre\legal\jdk.zipfs\LICENSE".
+Processing "\\?\D:\yh\buildwin\appx_layout\yomihub_bin\mes\jre\jre\legal\jdk.zipfs\ASSEMBLY_EXCEPTION" as a payload file
+.  Its path in the package will be "yomihub_bin\mes\jre\jre\legal\jdk.zipfs\ASSEMBLY_EXCEPTION".
+Processing "\\?\D:\yh\buildwin\appx_layout\yomihub_bin\mes\jre\jre\legal\jdk.zipfs\ADDITIONAL_LICENSE_INFO" as a payload
+ file.  Its path in the package will be "yomihub_bin\mes\jre\jre\legal\jdk.zipfs\ADDITIONAL_LICENSE_INFO".
+Processing "\\?\D:\yh\buildwin\appx_layout\yomihub_bin\mes\jre\jre\legal\jdk.unsupported\LICENSE" as a payload file.  It
+s path in the package will be "yomihub_bin\mes\jre\jre\legal\jdk.unsupported\LICENSE".
+Processing "\\?\D:\yh\buildwin\appx_layout\yomihub_bin\mes\jre\jre\legal\jdk.unsupported\ASSEMBLY_EXCEPTION" as a payloa
+d file.  Its path in the package will be "yomihub_bin\mes\jre\jre\legal\jdk.unsupported\ASSEMBLY_EXCEPTION".
+Processing "\\?\D:\yh\buildwin\appx_layout\yomihub_bin\mes\jre\jre\legal\jdk.unsupported\ADDITIONAL_LICENSE_INFO" as a p
+ayload file.  Its path in the package will be "yomihub_bin\mes\jre\jre\legal\jdk.unsupported\ADDITIONAL_LICENSE_INFO".
+Processing "\\?\D:\yh\buildwin\appx_layout\yomihub_bin\mes\jre\jre\legal\jdk.unsupported.desktop\LICENSE" as a payload f
+ile.  Its path in the package will be "yomihub_bin\mes\jre\jre\legal\jdk.unsupported.desktop\LICENSE".
+Processing "\\?\D:\yh\buildwin\appx_layout\yomihub_bin\mes\jre\jre\legal\jdk.unsupported.desktop\ASSEMBLY_EXCEPTION" as
+a payload file.  Its path in the package will be "yomihub_bin\mes\jre\jre\legal\jdk.unsupported.desktop\ASSEMBLY_EXCEPTI
+ON".
+Processing "\\?\D:\yh\buildwin\appx_layout\yomihub_bin\mes\jre\jre\legal\jdk.unsupported.desktop\ADDITIONAL_LICENSE_INFO
+" as a payload file.  Its path in the package will be "yomihub_bin\mes\jre\jre\legal\jdk.unsupported.desktop\ADDITIONAL_
+LICENSE_INFO".
+Processing "\\?\D:\yh\buildwin\appx_layout\yomihub_bin\mes\jre\jre\legal\jdk.net\LICENSE" as a payload file.  Its path i
+n the package will be "yomihub_bin\mes\jre\jre\legal\jdk.net\LICENSE".
+Processing "\\?\D:\yh\buildwin\appx_layout\yomihub_bin\mes\jre\jre\legal\jdk.net\ASSEMBLY_EXCEPTION" as a payload file.
+ Its path in the package will be "yomihub_bin\mes\jre\jre\legal\jdk.net\ASSEMBLY_EXCEPTION".
+Processing "\\?\D:\yh\buildwin\appx_layout\yomihub_bin\mes\jre\jre\legal\jdk.net\ADDITIONAL_LICENSE_INFO" as a payload f
+ile.  Its path in the package will be "yomihub_bin\mes\jre\jre\legal\jdk.net\ADDITIONAL_LICENSE_INFO".
+Processing "\\?\D:\yh\buildwin\appx_layout\yomihub_bin\mes\jre\jre\legal\jdk.management\LICENSE" as a payload file.  Its
+ path in the package will be "yomihub_bin\mes\jre\jre\legal\jdk.management\LICENSE".
+Processing "\\?\D:\yh\buildwin\appx_layout\yomihub_bin\mes\jre\jre\legal\jdk.management\ASSEMBLY_EXCEPTION" as a payload
+ file.  Its path in the package will be "yomihub_bin\mes\jre\jre\legal\jdk.management\ASSEMBLY_EXCEPTION".
+Processing "\\?\D:\yh\buildwin\appx_layout\yomihub_bin\mes\jre\jre\legal\jdk.management\ADDITIONAL_LICENSE_INFO" as a pa
+yload file.  Its path in the package will be "yomihub_bin\mes\jre\jre\legal\jdk.management\ADDITIONAL_LICENSE_INFO".
+Processing "\\?\D:\yh\buildwin\appx_layout\yomihub_bin\mes\jre\jre\legal\jdk.jdwp.agent\LICENSE" as a payload file.  Its
+ path in the package will be "yomihub_bin\mes\jre\jre\legal\jdk.jdwp.agent\LICENSE".
+Processing "\\?\D:\yh\buildwin\appx_layout\yomihub_bin\mes\jre\jre\legal\jdk.jdwp.agent\ASSEMBLY_EXCEPTION" as a payload
+ file.  Its path in the package will be "yomihub_bin\mes\jre\jre\legal\jdk.jdwp.agent\ASSEMBLY_EXCEPTION".
+Processing "\\?\D:\yh\buildwin\appx_layout\yomihub_bin\mes\jre\jre\legal\jdk.jdwp.agent\ADDITIONAL_LICENSE_INFO" as a pa
+yload file.  Its path in the package will be "yomihub_bin\mes\jre\jre\legal\jdk.jdwp.agent\ADDITIONAL_LICENSE_INFO".
+Processing "\\?\D:\yh\buildwin\appx_layout\yomihub_bin\mes\jre\jre\legal\jdk.jdi\LICENSE" as a payload file.  Its path i
+n the package will be "yomihub_bin\mes\jre\jre\legal\jdk.jdi\LICENSE".
+Processing "\\?\D:\yh\buildwin\appx_layout\yomihub_bin\mes\jre\jre\legal\jdk.jdi\ASSEMBLY_EXCEPTION" as a payload file.
+ Its path in the package will be "yomihub_bin\mes\jre\jre\legal\jdk.jdi\ASSEMBLY_EXCEPTION".
+Processing "\\?\D:\yh\buildwin\appx_layout\yomihub_bin\mes\jre\jre\legal\jdk.jdi\ADDITIONAL_LICENSE_INFO" as a payload f
+ile.  Its path in the package will be "yomihub_bin\mes\jre\jre\legal\jdk.jdi\ADDITIONAL_LICENSE_INFO".
+Processing "\\?\D:\yh\buildwin\appx_layout\yomihub_bin\mes\jre\jre\legal\jdk.internal.jvmstat\LICENSE" as a payload file
+.  Its path in the package will be "yomihub_bin\mes\jre\jre\legal\jdk.internal.jvmstat\LICENSE".
+Processing "\\?\D:\yh\buildwin\appx_layout\yomihub_bin\mes\jre\jre\legal\jdk.internal.jvmstat\ASSEMBLY_EXCEPTION" as a p
+ayload file.  Its path in the package will be "yomihub_bin\mes\jre\jre\legal\jdk.internal.jvmstat\ASSEMBLY_EXCEPTION".
+Processing "\\?\D:\yh\buildwin\appx_layout\yomihub_bin\mes\jre\jre\legal\jdk.internal.jvmstat\ADDITIONAL_LICENSE_INFO" a
+s a payload file.  Its path in the package will be "yomihub_bin\mes\jre\jre\legal\jdk.internal.jvmstat\ADDITIONAL_LICENS
+E_INFO".
+Processing "\\?\D:\yh\buildwin\appx_layout\yomihub_bin\mes\jre\jre\legal\jdk.crypto.ec\LICENSE" as a payload file.  Its
+path in the package will be "yomihub_bin\mes\jre\jre\legal\jdk.crypto.ec\LICENSE".
+Processing "\\?\D:\yh\buildwin\appx_layout\yomihub_bin\mes\jre\jre\legal\jdk.crypto.ec\ASSEMBLY_EXCEPTION" as a payload
+file.  Its path in the package will be "yomihub_bin\mes\jre\jre\legal\jdk.crypto.ec\ASSEMBLY_EXCEPTION".
+Processing "\\?\D:\yh\buildwin\appx_layout\yomihub_bin\mes\jre\jre\legal\jdk.crypto.ec\ADDITIONAL_LICENSE_INFO" as a pay
+load file.  Its path in the package will be "yomihub_bin\mes\jre\jre\legal\jdk.crypto.ec\ADDITIONAL_LICENSE_INFO".
+Processing "\\?\D:\yh\buildwin\appx_layout\yomihub_bin\mes\jre\jre\legal\jdk.attach\LICENSE" as a payload file.  Its pat
+h in the package will be "yomihub_bin\mes\jre\jre\legal\jdk.attach\LICENSE".
+Processing "\\?\D:\yh\buildwin\appx_layout\yomihub_bin\mes\jre\jre\lib\security\blocked.certs" as a payload file.  Its p
+ath in the package will be "yomihub_bin\mes\jre\jre\lib\security\blocked.certs".
+Processing "\\?\D:\yh\buildwin\appx_layout\yomihub_bin\mes\jre\jre\lib\jvm.lib" as a payload file.  Its path in the pack
+age will be "yomihub_bin\mes\jre\jre\lib\jvm.lib".
+Processing "\\?\D:\yh\buildwin\appx_layout\yomihub_bin\mes\jre\jre\legal\jdk.accessibility\LICENSE" as a payload file.
+Its path in the package will be "yomihub_bin\mes\jre\jre\legal\jdk.accessibility\LICENSE".
+Processing "\\?\D:\yh\buildwin\appx_layout\yomihub_bin\mes\jre\jre\legal\jdk.accessibility\ASSEMBLY_EXCEPTION" as a payl
+oad file.  Its path in the package will be "yomihub_bin\mes\jre\jre\legal\jdk.accessibility\ASSEMBLY_EXCEPTION".
+Processing "\\?\D:\yh\buildwin\appx_layout\yomihub_bin\mes\jre\jre\lib\security\cacerts" as a payload file.  Its path in
+ the package will be "yomihub_bin\mes\jre\jre\lib\security\cacerts".
+Processing "\\?\D:\yh\buildwin\appx_layout\yomihub_bin\mes\jre\jre\legal\java.xml\xerces.md" as a payload file.  Its pat
+h in the package will be "yomihub_bin\mes\jre\jre\legal\java.xml\xerces.md".
+Processing "\\?\D:\yh\buildwin\appx_layout\yomihub_bin\mes\jre\jre\legal\java.xml\xalan.md" as a payload file.  Its path
+ in the package will be "yomihub_bin\mes\jre\jre\legal\java.xml\xalan.md".
+Processing "\\?\D:\yh\buildwin\appx_layout\yomihub_bin\mes\jre\jre\legal\java.xml\LICENSE" as a payload file.  Its path
+in the package will be "yomihub_bin\mes\jre\jre\legal\java.xml\LICENSE".
+Processing "\\?\D:\yh\buildwin\appx_layout\yomihub_bin\mes\jre\jre\legal\java.xml\jcup.md" as a payload file.  Its path
+in the package will be "yomihub_bin\mes\jre\jre\legal\java.xml\jcup.md".
+Processing "\\?\D:\yh\buildwin\appx_layout\yomihub_bin\mes\jre\jre\legal\java.xml\dom.md" as a payload file.  Its path i
+n the package will be "yomihub_bin\mes\jre\jre\legal\java.xml\dom.md".
+Processing "\\?\D:\yh\buildwin\appx_layout\yomihub_bin\mes\jre\jre\legal\java.xml\bcel.md" as a payload file.  Its path
+in the package will be "yomihub_bin\mes\jre\jre\legal\java.xml\bcel.md".
+Processing "\\?\D:\yh\buildwin\appx_layout\yomihub_bin\mes\jre\jre\legal\java.xml\ASSEMBLY_EXCEPTION" as a payload file.
+  Its path in the package will be "yomihub_bin\mes\jre\jre\legal\java.xml\ASSEMBLY_EXCEPTION".
+Processing "\\?\D:\yh\buildwin\appx_layout\yomihub_bin\mes\jre\jre\legal\java.xml\ADDITIONAL_LICENSE_INFO" as a payload
+file.  Its path in the package will be "yomihub_bin\mes\jre\jre\legal\java.xml\ADDITIONAL_LICENSE_INFO".
+Processing "\\?\D:\yh\buildwin\appx_layout\yomihub_bin\mes\jre\jre\legal\java.xml.crypto\santuario.md" as a payload file
+.  Its path in the package will be "yomihub_bin\mes\jre\jre\legal\java.xml.crypto\santuario.md".
+Processing "\\?\D:\yh\buildwin\appx_layout\yomihub_bin\mes\jre\jre\legal\java.xml.crypto\LICENSE" as a payload file.  It
+s path in the package will be "yomihub_bin\mes\jre\jre\legal\java.xml.crypto\LICENSE".
+Processing "\\?\D:\yh\buildwin\appx_layout\yomihub_bin\mes\jre\jre\legal\java.xml.crypto\ASSEMBLY_EXCEPTION" as a payloa
+d file.  Its path in the package will be "yomihub_bin\mes\jre\jre\legal\java.xml.crypto\ASSEMBLY_EXCEPTION".
+Processing "\\?\D:\yh\buildwin\appx_layout\yomihub_bin\mes\jre\jre\legal\java.xml.crypto\ADDITIONAL_LICENSE_INFO" as a p
+ayload file.  Its path in the package will be "yomihub_bin\mes\jre\jre\legal\java.xml.crypto\ADDITIONAL_LICENSE_INFO".
+Processing "\\?\D:\yh\buildwin\appx_layout\yomihub_bin\mes\jre\jre\legal\java.transaction.xa\LICENSE" as a payload file.
+  Its path in the package will be "yomihub_bin\mes\jre\jre\legal\java.transaction.xa\LICENSE".
+Processing "\\?\D:\yh\buildwin\appx_layout\yomihub_bin\mes\jre\jre\legal\java.transaction.xa\ASSEMBLY_EXCEPTION" as a pa
+yload file.  Its path in the package will be "yomihub_bin\mes\jre\jre\legal\java.transaction.xa\ASSEMBLY_EXCEPTION".
+Processing "\\?\D:\yh\buildwin\appx_layout\yomihub_bin\mes\jre\jre\legal\java.transaction.xa\ADDITIONAL_LICENSE_INFO" as
+ a payload file.  Its path in the package will be "yomihub_bin\mes\jre\jre\legal\java.transaction.xa\ADDITIONAL_LICENSE_
+INFO".
+Processing "\\?\D:\yh\buildwin\appx_layout\yomihub_bin\mes\jre\jre\legal\java.sql\LICENSE" as a payload file.  Its path
+in the package will be "yomihub_bin\mes\jre\jre\legal\java.sql\LICENSE".
+Processing "\\?\D:\yh\buildwin\appx_layout\yomihub_bin\mes\jre\jre\legal\java.sql\ASSEMBLY_EXCEPTION" as a payload file.
+  Its path in the package will be "yomihub_bin\mes\jre\jre\legal\java.sql\ASSEMBLY_EXCEPTION".
+Processing "\\?\D:\yh\buildwin\appx_layout\yomihub_bin\mes\jre\jre\legal\java.sql\ADDITIONAL_LICENSE_INFO" as a payload
+file.  Its path in the package will be "yomihub_bin\mes\jre\jre\legal\java.sql\ADDITIONAL_LICENSE_INFO".
+Processing "\\?\D:\yh\buildwin\appx_layout\yomihub_bin\mes\jre\jre\legal\java.sql.rowset\LICENSE" as a payload file.  It
+s path in the package will be "yomihub_bin\mes\jre\jre\legal\java.sql.rowset\LICENSE".
+Processing "\\?\D:\yh\buildwin\appx_layout\yomihub_bin\mes\jre\jre\legal\java.sql.rowset\ASSEMBLY_EXCEPTION" as a payloa
+d file.  Its path in the package will be "yomihub_bin\mes\jre\jre\legal\java.sql.rowset\ASSEMBLY_EXCEPTION".
+Processing "\\?\D:\yh\buildwin\appx_layout\yomihub_bin\mes\jre\jre\legal\java.sql.rowset\ADDITIONAL_LICENSE_INFO" as a p
+ayload file.  Its path in the package will be "yomihub_bin\mes\jre\jre\legal\java.sql.rowset\ADDITIONAL_LICENSE_INFO".
+Processing "\\?\D:\yh\buildwin\appx_layout\yomihub_bin\mes\jre\jre\legal\java.se\LICENSE" as a payload file.  Its path i
+n the package will be "yomihub_bin\mes\jre\jre\legal\java.se\LICENSE".
+Processing "\\?\D:\yh\buildwin\appx_layout\yomihub_bin\mes\jre\jre\legal\java.se\ASSEMBLY_EXCEPTION" as a payload file.
+ Its path in the package will be "yomihub_bin\mes\jre\jre\legal\java.se\ASSEMBLY_EXCEPTION".
+Processing "\\?\D:\yh\buildwin\appx_layout\yomihub_bin\mes\jre\jre\legal\java.se\ADDITIONAL_LICENSE_INFO" as a payload f
+ile.  Its path in the package will be "yomihub_bin\mes\jre\jre\legal\java.se\ADDITIONAL_LICENSE_INFO".
+Processing "\\?\D:\yh\buildwin\appx_layout\yomihub_bin\mes\jre\jre\legal\java.security.sasl\LICENSE" as a payload file.
+ Its path in the package will be "yomihub_bin\mes\jre\jre\legal\java.security.sasl\LICENSE".
+Processing "\\?\D:\yh\buildwin\appx_layout\yomihub_bin\mes\jre\jre\legal\java.security.sasl\ASSEMBLY_EXCEPTION" as a pay
+load file.  Its path in the package will be "yomihub_bin\mes\jre\jre\legal\java.security.sasl\ASSEMBLY_EXCEPTION".
+Processing "\\?\D:\yh\buildwin\appx_layout\yomihub_bin\mes\jre\jre\legal\java.security.sasl\ADDITIONAL_LICENSE_INFO" as
+a payload file.  Its path in the package will be "yomihub_bin\mes\jre\jre\legal\java.security.sasl\ADDITIONAL_LICENSE_IN
+FO".
+Processing "\\?\D:\yh\buildwin\appx_layout\yomihub_bin\mes\jre\jre\legal\java.security.jgss\LICENSE" as a payload file.
+ Its path in the package will be "yomihub_bin\mes\jre\jre\legal\java.security.jgss\LICENSE".
+Processing "\\?\D:\yh\buildwin\appx_layout\yomihub_bin\mes\jre\jre\legal\java.security.jgss\ASSEMBLY_EXCEPTION" as a pay
+load file.  Its path in the package will be "yomihub_bin\mes\jre\jre\legal\java.security.jgss\ASSEMBLY_EXCEPTION".
+Processing "\\?\D:\yh\buildwin\appx_layout\yomihub_bin\mes\jre\jre\legal\java.security.jgss\ADDITIONAL_LICENSE_INFO" as
+a payload file.  Its path in the package will be "yomihub_bin\mes\jre\jre\legal\java.security.jgss\ADDITIONAL_LICENSE_IN
+FO".
+Processing "\\?\D:\yh\buildwin\appx_layout\yomihub_bin\mes\jre\jre\legal\java.scripting\LICENSE" as a payload file.  Its
+ path in the package will be "yomihub_bin\mes\jre\jre\legal\java.scripting\LICENSE".
+Processing "\\?\D:\yh\buildwin\appx_layout\yomihub_bin\mes\jre\jre\legal\java.scripting\ASSEMBLY_EXCEPTION" as a payload
+ file.  Its path in the package will be "yomihub_bin\mes\jre\jre\legal\java.scripting\ASSEMBLY_EXCEPTION".
+Processing "\\?\D:\yh\buildwin\appx_layout\yomihub_bin\mes\jre\jre\legal\java.scripting\ADDITIONAL_LICENSE_INFO" as a pa
+yload file.  Its path in the package will be "yomihub_bin\mes\jre\jre\legal\java.scripting\ADDITIONAL_LICENSE_INFO".
+Processing "\\?\D:\yh\buildwin\appx_layout\yomihub_bin\mes\jre\jre\legal\java.rmi\LICENSE" as a payload file.  Its path
+in the package will be "yomihub_bin\mes\jre\jre\legal\java.rmi\LICENSE".
+Processing "\\?\D:\yh\buildwin\appx_layout\yomihub_bin\mes\jre\jre\legal\jdk.attach\ADDITIONAL_LICENSE_INFO" as a payloa
+d file.  Its path in the package will be "yomihub_bin\mes\jre\jre\legal\jdk.attach\ADDITIONAL_LICENSE_INFO".
+Processing "\\?\D:\yh\buildwin\appx_layout\yomihub_bin\mes\jre\jre\legal\java.rmi\ASSEMBLY_EXCEPTION" as a payload file.
+  Its path in the package will be "yomihub_bin\mes\jre\jre\legal\java.rmi\ASSEMBLY_EXCEPTION".
+Processing "\\?\D:\yh\buildwin\appx_layout\yomihub_bin\mes\jre\jre\legal\java.rmi\ADDITIONAL_LICENSE_INFO" as a payload
+file.  Its path in the package will be "yomihub_bin\mes\jre\jre\legal\java.rmi\ADDITIONAL_LICENSE_INFO".
+Processing "\\?\D:\yh\buildwin\appx_layout\yomihub_bin\mes\jre\jre\legal\java.prefs\LICENSE" as a payload file.  Its pat
+h in the package will be "yomihub_bin\mes\jre\jre\legal\java.prefs\LICENSE".
+Processing "\\?\D:\yh\buildwin\appx_layout\yomihub_bin\mes\jre\jre\legal\java.prefs\ASSEMBLY_EXCEPTION" as a payload fil
+e.  Its path in the package will be "yomihub_bin\mes\jre\jre\legal\java.prefs\ASSEMBLY_EXCEPTION".
+Processing "\\?\D:\yh\buildwin\appx_layout\yomihub_bin\mes\jre\jre\legal\java.prefs\ADDITIONAL_LICENSE_INFO" as a payloa
+d file.  Its path in the package will be "yomihub_bin\mes\jre\jre\legal\java.prefs\ADDITIONAL_LICENSE_INFO".
+Processing "\\?\D:\yh\buildwin\appx_layout\yomihub_bin\mes\jre\jre\lib\modules" as a payload file.  Its path in the pack
+age will be "yomihub_bin\mes\jre\jre\lib\modules".
+Processing "\\?\D:\yh\buildwin\appx_layout\yomihub_bin\mes\jre\jre\legal\java.net.http\LICENSE" as a payload file.  Its
+path in the package will be "yomihub_bin\mes\jre\jre\legal\java.net.http\LICENSE".
+Processing "\\?\D:\yh\buildwin\appx_layout\yomihub_bin\mes\jre\jre\lib\security\default.policy" as a payload file.  Its
+path in the package will be "yomihub_bin\mes\jre\jre\lib\security\default.policy".
+Processing "\\?\D:\yh\buildwin\appx_layout\yomihub_bin\mes\jre\jre\lib\security\public_suffix_list.dat" as a payload fil
+e.  Its path in the package will be "yomihub_bin\mes\jre\jre\lib\security\public_suffix_list.dat".
+Processing "\\?\D:\yh\buildwin\appx_layout\yomihub_bin\mes\jre\jre\legal\java.net.http\ASSEMBLY_EXCEPTION" as a payload
+file.  Its path in the package will be "yomihub_bin\mes\jre\jre\legal\java.net.http\ASSEMBLY_EXCEPTION".
+Processing "\\?\D:\yh\buildwin\appx_layout\yomihub_bin\mes\jre\jre\lib\tzdb.dat" as a payload file.  Its path in the pac
+kage will be "yomihub_bin\mes\jre\jre\lib\tzdb.dat".
+Processing "\\?\D:\yh\buildwin\appx_layout\yomihub_bin\mes\jre\jre\legal\jdk.attach\ASSEMBLY_EXCEPTION" as a payload fil
+e.  Its path in the package will be "yomihub_bin\mes\jre\jre\legal\jdk.attach\ASSEMBLY_EXCEPTION".
+Processing "\\?\D:\yh\buildwin\appx_layout\yomihub_bin\mes\jre\jre\legal\java.net.http\ADDITIONAL_LICENSE_INFO" as a pay
+load file.  Its path in the package will be "yomihub_bin\mes\jre\jre\legal\java.net.http\ADDITIONAL_LICENSE_INFO".
+Processing "\\?\D:\yh\buildwin\appx_layout\yomihub_bin\mes\jre\jre\legal\java.naming\LICENSE" as a payload file.  Its pa
+th in the package will be "yomihub_bin\mes\jre\jre\legal\java.naming\LICENSE".
+Processing "\\?\D:\yh\buildwin\appx_layout\yomihub_bin\mes\jre\jre\legal\java.naming\ASSEMBLY_EXCEPTION" as a payload fi
+le.  Its path in the package will be "yomihub_bin\mes\jre\jre\legal\java.naming\ASSEMBLY_EXCEPTION".
+Processing "\\?\D:\yh\buildwin\appx_layout\yomihub_bin\mes\jre\jre\legal\java.naming\ADDITIONAL_LICENSE_INFO" as a paylo
+ad file.  Its path in the package will be "yomihub_bin\mes\jre\jre\legal\java.naming\ADDITIONAL_LICENSE_INFO".
+Processing "\\?\D:\yh\buildwin\appx_layout\yomihub_bin\mes\jre\jre\legal\java.management\LICENSE" as a payload file.  It
+s path in the package will be "yomihub_bin\mes\jre\jre\legal\java.management\LICENSE".
+Processing "\\?\D:\yh\buildwin\appx_layout\yomihub_bin\mes\jre\jre\legal\java.management\ASSEMBLY_EXCEPTION" as a payloa
+d file.  Its path in the package will be "yomihub_bin\mes\jre\jre\legal\java.management\ASSEMBLY_EXCEPTION".
+Processing "\\?\D:\yh\buildwin\appx_layout\yomihub_bin\mes\jre\jre\legal\java.management\ADDITIONAL_LICENSE_INFO" as a p
+ayload file.  Its path in the package will be "yomihub_bin\mes\jre\jre\legal\java.management\ADDITIONAL_LICENSE_INFO".
+Processing "\\?\D:\yh\buildwin\appx_layout\yomihub_bin\mes\jre\jre\legal\java.management.rmi\LICENSE" as a payload file.
+  Its path in the package will be "yomihub_bin\mes\jre\jre\legal\java.management.rmi\LICENSE".
+Processing "\\?\D:\yh\buildwin\appx_layout\yomihub_bin\mes\jre\jre\legal\java.management.rmi\ASSEMBLY_EXCEPTION" as a pa
+yload file.  Its path in the package will be "yomihub_bin\mes\jre\jre\legal\java.management.rmi\ASSEMBLY_EXCEPTION".
+Processing "\\?\D:\yh\buildwin\appx_layout\yomihub_bin\mes\jre\jre\legal\java.management.rmi\ADDITIONAL_LICENSE_INFO" as
+ a payload file.  Its path in the package will be "yomihub_bin\mes\jre\jre\legal\java.management.rmi\ADDITIONAL_LICENSE_
+INFO".
+Processing "\\?\D:\yh\buildwin\appx_layout\yomihub_bin\mes\jre\jre\legal\java.logging\LICENSE" as a payload file.  Its p
+ath in the package will be "yomihub_bin\mes\jre\jre\legal\java.logging\LICENSE".
+Processing "\\?\D:\yh\buildwin\appx_layout\yomihub_bin\mes\jre\jre\legal\java.logging\ASSEMBLY_EXCEPTION" as a payload f
+ile.  Its path in the package will be "yomihub_bin\mes\jre\jre\legal\java.logging\ASSEMBLY_EXCEPTION".
+Processing "\\?\D:\yh\buildwin\appx_layout\yomihub_bin\mes\jre\jre\legal\java.logging\ADDITIONAL_LICENSE_INFO" as a payl
+oad file.  Its path in the package will be "yomihub_bin\mes\jre\jre\legal\java.logging\ADDITIONAL_LICENSE_INFO".
+Processing "\\?\D:\yh\buildwin\appx_layout\yomihub_bin\mes\jre\jre\legal\java.instrument\LICENSE" as a payload file.  It
+s path in the package will be "yomihub_bin\mes\jre\jre\legal\java.instrument\LICENSE".
+Processing "\\?\D:\yh\buildwin\appx_layout\yomihub_bin\mes\jre\jre\legal\java.instrument\ASSEMBLY_EXCEPTION" as a payloa
+d file.  Its path in the package will be "yomihub_bin\mes\jre\jre\legal\java.instrument\ASSEMBLY_EXCEPTION".
+Processing "\\?\D:\yh\buildwin\appx_layout\yomihub_bin\mes\jre\jre\legal\java.instrument\ADDITIONAL_LICENSE_INFO" as a p
+ayload file.  Its path in the package will be "yomihub_bin\mes\jre\jre\legal\java.instrument\ADDITIONAL_LICENSE_INFO".
+Processing "\\?\D:\yh\buildwin\appx_layout\yomihub_bin\mes\jre\jre\lib\tzmappings" as a payload file.  Its path in the p
+ackage will be "yomihub_bin\mes\jre\jre\lib\tzmappings".
+Processing "\\?\D:\yh\buildwin\appx_layout\yomihub_bin\mes\jre\jre\legal\java.desktop\mesa3d.md" as a payload file.  Its
+ path in the package will be "yomihub_bin\mes\jre\jre\legal\java.desktop\mesa3d.md".
+Processing "\\?\D:\yh\buildwin\appx_layout\yomihub_bin\mes\jre\jre\release" as a payload file.  Its path in the package
+will be "yomihub_bin\mes\jre\jre\release".
+Processing "\\?\D:\yh\buildwin\appx_layout\yomihub_bin\mes\MExtensionServer-v1.0.8-r1.jar" as a payload file.  Its path
+in the package will be "yomihub_bin\mes\MExtensionServer-v1.0.8-r1.jar".
+Processing "\\?\D:\yh\buildwin\appx_layout\yomihub_bin\mes\jre\jre\legal\java.desktop\LICENSE" as a payload file.  Its p
+ath in the package will be "yomihub_bin\mes\jre\jre\legal\java.desktop\LICENSE".
+Processing "\\?\D:\yh\buildwin\appx_layout\yomihub_bin\mes\jre\jre\legal\java.desktop\libpng.md" as a payload file.  Its
+ path in the package will be "yomihub_bin\mes\jre\jre\legal\java.desktop\libpng.md".
+Processing "\\?\D:\yh\buildwin\appx_layout\yomihub_bin\mes\jre\jre\legal\java.desktop\lcms.md" as a payload file.  Its p
+ath in the package will be "yomihub_bin\mes\jre\jre\legal\java.desktop\lcms.md".
+Processing "\\?\D:\yh\buildwin\appx_layout\yomihub_bin\mes\jre\jre\legal\jdk.accessibility\ADDITIONAL_LICENSE_INFO" as a
+ payload file.  Its path in the package will be "yomihub_bin\mes\jre\jre\legal\jdk.accessibility\ADDITIONAL_LICENSE_INFO
+".
+Processing "\\?\D:\yh\buildwin\appx_layout\yomihub_bin\mes\jre\jre\bin\api-ms-win-core-console-l1-1-0.dll" as a payload
+file.  Its path in the package will be "yomihub_bin\mes\jre\jre\bin\api-ms-win-core-console-l1-1-0.dll".
+Processing "\\?\D:\yh\buildwin\appx_layout\yomihub_bin\mes\jre\jre\bin\api-ms-win-core-console-l1-2-0.dll" as a payload
+file.  Its path in the package will be "yomihub_bin\mes\jre\jre\bin\api-ms-win-core-console-l1-2-0.dll".
+Processing "\\?\D:\yh\buildwin\appx_layout\yomihub_bin\mes\jre\jre\bin\api-ms-win-core-datetime-l1-1-0.dll" as a payload
+ file.  Its path in the package will be "yomihub_bin\mes\jre\jre\bin\api-ms-win-core-datetime-l1-1-0.dll".
+Processing "\\?\D:\yh\buildwin\appx_layout\yomihub_bin\mes\jre\jre\bin\api-ms-win-core-debug-l1-1-0.dll" as a payload fi
+le.  Its path in the package will be "yomihub_bin\mes\jre\jre\bin\api-ms-win-core-debug-l1-1-0.dll".
+Processing "\\?\D:\yh\buildwin\appx_layout\yomihub_bin\mes\jre\jre\bin\api-ms-win-core-errorhandling-l1-1-0.dll" as a pa
+yload file.  Its path in the package will be "yomihub_bin\mes\jre\jre\bin\api-ms-win-core-errorhandling-l1-1-0.dll".
+Processing "\\?\D:\yh\buildwin\appx_layout\yomihub_bin\mes\jre\jre\bin\api-ms-win-core-fibers-l1-1-0.dll" as a payload f
+ile.  Its path in the package will be "yomihub_bin\mes\jre\jre\bin\api-ms-win-core-fibers-l1-1-0.dll".
+Processing "\\?\D:\yh\buildwin\appx_layout\yomihub_bin\mes\jre\jre\bin\api-ms-win-core-fibers-l1-1-1.dll" as a payload f
+ile.  Its path in the package will be "yomihub_bin\mes\jre\jre\bin\api-ms-win-core-fibers-l1-1-1.dll".
+Processing "\\?\D:\yh\buildwin\appx_layout\yomihub_bin\mes\jre\jre\bin\api-ms-win-core-file-l1-1-0.dll" as a payload fil
+e.  Its path in the package will be "yomihub_bin\mes\jre\jre\bin\api-ms-win-core-file-l1-1-0.dll".
+Processing "\\?\D:\yh\buildwin\appx_layout\yomihub_bin\mes\jre\jre\bin\api-ms-win-core-file-l1-2-0.dll" as a payload fil
+e.  Its path in the package will be "yomihub_bin\mes\jre\jre\bin\api-ms-win-core-file-l1-2-0.dll".
+Processing "\\?\D:\yh\buildwin\appx_layout\yomihub_bin\mes\jre\jre\bin\api-ms-win-core-file-l2-1-0.dll" as a payload fil
+e.  Its path in the package will be "yomihub_bin\mes\jre\jre\bin\api-ms-win-core-file-l2-1-0.dll".
+Processing "\\?\D:\yh\buildwin\appx_layout\yomihub_bin\mes\jre\jre\bin\api-ms-win-core-handle-l1-1-0.dll" as a payload f
+ile.  Its path in the package will be "yomihub_bin\mes\jre\jre\bin\api-ms-win-core-handle-l1-1-0.dll".
+Processing "\\?\D:\yh\buildwin\appx_layout\yomihub_bin\mes\jre\jre\bin\api-ms-win-core-heap-l1-1-0.dll" as a payload fil
+e.  Its path in the package will be "yomihub_bin\mes\jre\jre\bin\api-ms-win-core-heap-l1-1-0.dll".
+Processing "\\?\D:\yh\buildwin\appx_layout\yomihub_bin\mes\jre\jre\bin\api-ms-win-core-interlocked-l1-1-0.dll" as a payl
+oad file.  Its path in the package will be "yomihub_bin\mes\jre\jre\bin\api-ms-win-core-interlocked-l1-1-0.dll".
+Processing "\\?\D:\yh\buildwin\appx_layout\yomihub_bin\mes\jre\jre\bin\api-ms-win-core-kernel32-legacy-l1-1-1.dll" as a
+payload file.  Its path in the package will be "yomihub_bin\mes\jre\jre\bin\api-ms-win-core-kernel32-legacy-l1-1-1.dll".
+
+Processing "\\?\D:\yh\buildwin\appx_layout\yomihub_bin\mes\jre\jre\bin\api-ms-win-core-libraryloader-l1-1-0.dll" as a pa
+yload file.  Its path in the package will be "yomihub_bin\mes\jre\jre\bin\api-ms-win-core-libraryloader-l1-1-0.dll".
+Processing "\\?\D:\yh\buildwin\appx_layout\yomihub_bin\mes\jre\jre\bin\api-ms-win-core-localization-l1-2-0.dll" as a pay
+load file.  Its path in the package will be "yomihub_bin\mes\jre\jre\bin\api-ms-win-core-localization-l1-2-0.dll".
+Processing "\\?\D:\yh\buildwin\appx_layout\yomihub_bin\mes\jre\jre\bin\api-ms-win-core-memory-l1-1-0.dll" as a payload f
+ile.  Its path in the package will be "yomihub_bin\mes\jre\jre\bin\api-ms-win-core-memory-l1-1-0.dll".
+Processing "\\?\D:\yh\buildwin\appx_layout\yomihub_bin\mes\jre\jre\bin\api-ms-win-core-namedpipe-l1-1-0.dll" as a payloa
+d file.  Its path in the package will be "yomihub_bin\mes\jre\jre\bin\api-ms-win-core-namedpipe-l1-1-0.dll".
+Processing "\\?\D:\yh\buildwin\appx_layout\yomihub_bin\mes\jre\jre\bin\api-ms-win-core-processenvironment-l1-1-0.dll" as
+ a payload file.  Its path in the package will be "yomihub_bin\mes\jre\jre\bin\api-ms-win-core-processenvironment-l1-1-0
+.dll".
+Processing "\\?\D:\yh\buildwin\appx_layout\yomihub_bin\mes\jre\jre\bin\api-ms-win-core-processthreads-l1-1-0.dll" as a p
+ayload file.  Its path in the package will be "yomihub_bin\mes\jre\jre\bin\api-ms-win-core-processthreads-l1-1-0.dll".
+Processing "\\?\D:\yh\buildwin\appx_layout\yomihub_bin\mes\jre\jre\bin\api-ms-win-core-processthreads-l1-1-1.dll" as a p
+ayload file.  Its path in the package will be "yomihub_bin\mes\jre\jre\bin\api-ms-win-core-processthreads-l1-1-1.dll".
+Processing "\\?\D:\yh\buildwin\appx_layout\yomihub_bin\mes\jre\jre\bin\api-ms-win-core-profile-l1-1-0.dll" as a payload
+file.  Its path in the package will be "yomihub_bin\mes\jre\jre\bin\api-ms-win-core-profile-l1-1-0.dll".
+Processing "\\?\D:\yh\buildwin\appx_layout\yomihub_bin\mes\jre\jre\bin\api-ms-win-core-rtlsupport-l1-1-0.dll" as a paylo
+ad file.  Its path in the package will be "yomihub_bin\mes\jre\jre\bin\api-ms-win-core-rtlsupport-l1-1-0.dll".
+Processing "\\?\D:\yh\buildwin\appx_layout\yomihub_bin\mes\jre\jre\bin\api-ms-win-core-string-l1-1-0.dll" as a payload f
+ile.  Its path in the package will be "yomihub_bin\mes\jre\jre\bin\api-ms-win-core-string-l1-1-0.dll".
+Processing "\\?\D:\yh\buildwin\appx_layout\yomihub_bin\mes\jre\jre\bin\api-ms-win-core-synch-l1-1-0.dll" as a payload fi
+le.  Its path in the package will be "yomihub_bin\mes\jre\jre\bin\api-ms-win-core-synch-l1-1-0.dll".
+Processing "\\?\D:\yh\buildwin\appx_layout\yomihub_bin\mes\jre\jre\bin\api-ms-win-core-synch-l1-2-0.dll" as a payload fi
+le.  Its path in the package will be "yomihub_bin\mes\jre\jre\bin\api-ms-win-core-synch-l1-2-0.dll".
+Processing "\\?\D:\yh\buildwin\appx_layout\yomihub_bin\mes\jre\jre\bin\api-ms-win-core-sysinfo-l1-1-0.dll" as a payload
+file.  Its path in the package will be "yomihub_bin\mes\jre\jre\bin\api-ms-win-core-sysinfo-l1-1-0.dll".
+Processing "\\?\D:\yh\buildwin\appx_layout\yomihub_bin\mes\jre\jre\bin\api-ms-win-core-sysinfo-l1-2-0.dll" as a payload
+file.  Its path in the package will be "yomihub_bin\mes\jre\jre\bin\api-ms-win-core-sysinfo-l1-2-0.dll".
+Processing "\\?\D:\yh\buildwin\appx_layout\yomihub_bin\mes\jre\jre\bin\api-ms-win-core-timezone-l1-1-0.dll" as a payload
+ file.  Its path in the package will be "yomihub_bin\mes\jre\jre\bin\api-ms-win-core-timezone-l1-1-0.dll".
+Processing "\\?\D:\yh\buildwin\appx_layout\yomihub_bin\mes\jre\jre\bin\api-ms-win-core-util-l1-1-0.dll" as a payload fil
+e.  Its path in the package will be "yomihub_bin\mes\jre\jre\bin\api-ms-win-core-util-l1-1-0.dll".
+Processing "\\?\D:\yh\buildwin\appx_layout\yomihub_bin\mes\jre\jre\bin\api-ms-win-crt-conio-l1-1-0.dll" as a payload fil
+e.  Its path in the package will be "yomihub_bin\mes\jre\jre\bin\api-ms-win-crt-conio-l1-1-0.dll".
+Processing "\\?\D:\yh\buildwin\appx_layout\yomihub_bin\mes\jre\jre\bin\api-ms-win-crt-convert-l1-1-0.dll" as a payload f
+ile.  Its path in the package will be "yomihub_bin\mes\jre\jre\bin\api-ms-win-crt-convert-l1-1-0.dll".
+Processing "\\?\D:\yh\buildwin\appx_layout\yomihub_bin\mes\jre\jre\bin\api-ms-win-crt-environment-l1-1-0.dll" as a paylo
+ad file.  Its path in the package will be "yomihub_bin\mes\jre\jre\bin\api-ms-win-crt-environment-l1-1-0.dll".
+Processing "\\?\D:\yh\buildwin\appx_layout\yomihub_bin\mes\jre\jre\bin\api-ms-win-crt-filesystem-l1-1-0.dll" as a payloa
+d file.  Its path in the package will be "yomihub_bin\mes\jre\jre\bin\api-ms-win-crt-filesystem-l1-1-0.dll".
+Processing "\\?\D:\yh\buildwin\appx_layout\yomihub_bin\mes\jre\jre\bin\api-ms-win-crt-heap-l1-1-0.dll" as a payload file
+.  Its path in the package will be "yomihub_bin\mes\jre\jre\bin\api-ms-win-crt-heap-l1-1-0.dll".
+Processing "\\?\D:\yh\buildwin\appx_layout\yomihub_bin\mes\jre\jre\bin\api-ms-win-crt-locale-l1-1-0.dll" as a payload fi
+le.  Its path in the package will be "yomihub_bin\mes\jre\jre\bin\api-ms-win-crt-locale-l1-1-0.dll".
+Processing "\\?\D:\yh\buildwin\appx_layout\yomihub_bin\mes\jre\jre\bin\api-ms-win-crt-math-l1-1-0.dll" as a payload file
+.  Its path in the package will be "yomihub_bin\mes\jre\jre\bin\api-ms-win-crt-math-l1-1-0.dll".
+Processing "\\?\D:\yh\buildwin\appx_layout\yomihub_bin\mes\jre\jre\bin\api-ms-win-crt-multibyte-l1-1-0.dll" as a payload
+ file.  Its path in the package will be "yomihub_bin\mes\jre\jre\bin\api-ms-win-crt-multibyte-l1-1-0.dll".
+Processing "\\?\D:\yh\buildwin\appx_layout\yomihub_bin\mes\jre\jre\bin\api-ms-win-crt-private-l1-1-0.dll" as a payload f
+ile.  Its path in the package will be "yomihub_bin\mes\jre\jre\bin\api-ms-win-crt-private-l1-1-0.dll".
+Processing "\\?\D:\yh\buildwin\appx_layout\yomihub_bin\mes\jre\jre\bin\api-ms-win-crt-process-l1-1-0.dll" as a payload f
+ile.  Its path in the package will be "yomihub_bin\mes\jre\jre\bin\api-ms-win-crt-process-l1-1-0.dll".
+Processing "\\?\D:\yh\buildwin\appx_layout\yomihub_bin\mes\jre\jre\bin\api-ms-win-crt-runtime-l1-1-0.dll" as a payload f
+ile.  Its path in the package will be "yomihub_bin\mes\jre\jre\bin\api-ms-win-crt-runtime-l1-1-0.dll".
+Processing "\\?\D:\yh\buildwin\appx_layout\yomihub_bin\mes\jre\jre\bin\api-ms-win-crt-stdio-l1-1-0.dll" as a payload fil
+e.  Its path in the package will be "yomihub_bin\mes\jre\jre\bin\api-ms-win-crt-stdio-l1-1-0.dll".
+Processing "\\?\D:\yh\buildwin\appx_layout\yomihub_bin\mes\jre\jre\bin\api-ms-win-crt-string-l1-1-0.dll" as a payload fi
+le.  Its path in the package will be "yomihub_bin\mes\jre\jre\bin\api-ms-win-crt-string-l1-1-0.dll".
+Processing "\\?\D:\yh\buildwin\appx_layout\yomihub_bin\mes\jre\jre\bin\api-ms-win-crt-time-l1-1-0.dll" as a payload file
+.  Its path in the package will be "yomihub_bin\mes\jre\jre\bin\api-ms-win-crt-time-l1-1-0.dll".
+Processing "\\?\D:\yh\buildwin\appx_layout\yomihub_bin\mes\jre\jre\bin\api-ms-win-crt-utility-l1-1-0.dll" as a payload f
+ile.  Its path in the package will be "yomihub_bin\mes\jre\jre\bin\api-ms-win-crt-utility-l1-1-0.dll".
+Processing "\\?\D:\yh\buildwin\appx_layout\yomihub_bin\mes\jre\jre\bin\attach.dll" as a payload file.  Its path in the p
+ackage will be "yomihub_bin\mes\jre\jre\bin\attach.dll".
+Processing "\\?\D:\yh\buildwin\appx_layout\yomihub_bin\mes\jre\jre\bin\awt.dll" as a payload file.  Its path in the pack
+age will be "yomihub_bin\mes\jre\jre\bin\awt.dll".
+Processing "\\?\D:\yh\buildwin\appx_layout\yomihub_bin\mes\jre\jre\bin\dt_shmem.dll" as a payload file.  Its path in the
+ package will be "yomihub_bin\mes\jre\jre\bin\dt_shmem.dll".
+Processing "\\?\D:\yh\buildwin\appx_layout\yomihub_bin\mes\jre\jre\bin\dt_socket.dll" as a payload file.  Its path in th
+e package will be "yomihub_bin\mes\jre\jre\bin\dt_socket.dll".
+Processing "\\?\D:\yh\buildwin\appx_layout\yomihub_bin\mes\jre\jre\bin\extnet.dll" as a payload file.  Its path in the p
+ackage will be "yomihub_bin\mes\jre\jre\bin\extnet.dll".
+Processing "\\?\D:\yh\buildwin\appx_layout\yomihub_bin\mes\jre\jre\bin\fontmanager.dll" as a payload file.  Its path in
+the package will be "yomihub_bin\mes\jre\jre\bin\fontmanager.dll".
+Processing "\\?\D:\yh\buildwin\appx_layout\yomihub_bin\mes\jre\jre\bin\freetype.dll" as a payload file.  Its path in the
+ package will be "yomihub_bin\mes\jre\jre\bin\freetype.dll".
+Processing "\\?\D:\yh\buildwin\appx_layout\yomihub_bin\mes\jre\jre\bin\instrument.dll" as a payload file.  Its path in t
+he package will be "yomihub_bin\mes\jre\jre\bin\instrument.dll".
+Processing "\\?\D:\yh\buildwin\appx_layout\yomihub_bin\mes\jre\jre\bin\j2gss.dll" as a payload file.  Its path in the pa
+ckage will be "yomihub_bin\mes\jre\jre\bin\j2gss.dll".
+Processing "\\?\D:\yh\buildwin\appx_layout\yomihub_bin\mes\jre\jre\bin\jabswitch.exe" as a payload file.  Its path in th
+e package will be "yomihub_bin\mes\jre\jre\bin\jabswitch.exe".
+Processing "\\?\D:\yh\buildwin\appx_layout\yomihub_bin\mes\jre\jre\bin\jaccessinspector.exe" as a payload file.  Its pat
+h in the package will be "yomihub_bin\mes\jre\jre\bin\jaccessinspector.exe".
+Processing "\\?\D:\yh\buildwin\appx_layout\yomihub_bin\mes\jre\jre\bin\jaccesswalker.exe" as a payload file.  Its path i
+n the package will be "yomihub_bin\mes\jre\jre\bin\jaccesswalker.exe".
+Processing "\\?\D:\yh\buildwin\appx_layout\yomihub_bin\mes\jre\jre\bin\java.dll" as a payload file.  Its path in the pac
+kage will be "yomihub_bin\mes\jre\jre\bin\java.dll".
+Processing "\\?\D:\yh\buildwin\appx_layout\yomihub_bin\mes\jre\jre\bin\java.exe" as a payload file.  Its path in the pac
+kage will be "yomihub_bin\mes\jre\jre\bin\java.exe".
+Processing "\\?\D:\yh\buildwin\appx_layout\yomihub_bin\mes\jre\jre\bin\javaaccessbridge.dll" as a payload file.  Its pat
+h in the package will be "yomihub_bin\mes\jre\jre\bin\javaaccessbridge.dll".
+Processing "\\?\D:\yh\buildwin\appx_layout\yomihub_bin\mes\jre\jre\bin\javajpeg.dll" as a payload file.  Its path in the
+ package will be "yomihub_bin\mes\jre\jre\bin\javajpeg.dll".
+Processing "\\?\D:\yh\buildwin\appx_layout\yomihub_bin\mes\jre\jre\bin\javaw.exe" as a payload file.  Its path in the pa
+ckage will be "yomihub_bin\mes\jre\jre\bin\javaw.exe".
+Processing "\\?\D:\yh\buildwin\appx_layout\yomihub_bin\mes\jre\jre\bin\jawt.dll" as a payload file.  Its path in the pac
+kage will be "yomihub_bin\mes\jre\jre\bin\jawt.dll".
+Processing "\\?\D:\yh\buildwin\appx_layout\yomihub_bin\mes\jre\jre\bin\jdb.exe" as a payload file.  Its path in the pack
+age will be "yomihub_bin\mes\jre\jre\bin\jdb.exe".
+Processing "\\?\D:\yh\buildwin\appx_layout\yomihub_bin\mes\jre\jre\bin\jdwp.dll" as a payload file.  Its path in the pac
+kage will be "yomihub_bin\mes\jre\jre\bin\jdwp.dll".
+Processing "\\?\D:\yh\buildwin\appx_layout\yomihub_bin\mes\jre\jre\bin\jimage.dll" as a payload file.  Its path in the p
+ackage will be "yomihub_bin\mes\jre\jre\bin\jimage.dll".
+Processing "\\?\D:\yh\buildwin\appx_layout\yomihub_bin\mes\jre\jre\bin\jli.dll" as a payload file.  Its path in the pack
+age will be "yomihub_bin\mes\jre\jre\bin\jli.dll".
+Processing "\\?\D:\yh\buildwin\appx_layout\yomihub_bin\mes\jre\jre\bin\jrunscript.exe" as a payload file.  Its path in t
+he package will be "yomihub_bin\mes\jre\jre\bin\jrunscript.exe".
+Processing "\\?\D:\yh\buildwin\appx_layout\yomihub_bin\mes\jre\jre\bin\jsound.dll" as a payload file.  Its path in the p
+ackage will be "yomihub_bin\mes\jre\jre\bin\jsound.dll".
+Processing "\\?\D:\yh\buildwin\appx_layout\yomihub_bin\mes\jre\jre\bin\keytool.exe" as a payload file.  Its path in the
+package will be "yomihub_bin\mes\jre\jre\bin\keytool.exe".
+Processing "\\?\D:\yh\buildwin\appx_layout\yomihub_bin\mes\jre\jre\bin\kinit.exe" as a payload file.  Its path in the pa
+ckage will be "yomihub_bin\mes\jre\jre\bin\kinit.exe".
+Processing "\\?\D:\yh\buildwin\appx_layout\yomihub_bin\mes\jre\jre\bin\klist.exe" as a payload file.  Its path in the pa
+ckage will be "yomihub_bin\mes\jre\jre\bin\klist.exe".
+Processing "\\?\D:\yh\buildwin\appx_layout\yomihub_bin\mes\jre\jre\bin\ktab.exe" as a payload file.  Its path in the pac
+kage will be "yomihub_bin\mes\jre\jre\bin\ktab.exe".
+Processing "\\?\D:\yh\buildwin\appx_layout\yomihub_bin\mes\jre\jre\bin\lcms.dll" as a payload file.  Its path in the pac
+kage will be "yomihub_bin\mes\jre\jre\bin\lcms.dll".
+Processing "\\?\D:\yh\buildwin\appx_layout\yomihub_bin\mes\jre\jre\bin\management.dll" as a payload file.  Its path in t
+he package will be "yomihub_bin\mes\jre\jre\bin\management.dll".
+Processing "\\?\D:\yh\buildwin\appx_layout\yomihub_bin\mes\jre\jre\bin\management_ext.dll" as a payload file.  Its path
+in the package will be "yomihub_bin\mes\jre\jre\bin\management_ext.dll".
+Processing "\\?\D:\yh\buildwin\appx_layout\yomihub_bin\mes\jre\jre\bin\mlib_image.dll" as a payload file.  Its path in t
+he package will be "yomihub_bin\mes\jre\jre\bin\mlib_image.dll".
+Processing "\\?\D:\yh\buildwin\appx_layout\yomihub_bin\mes\jre\jre\bin\msvcp140.dll" as a payload file.  Its path in the
+ package will be "yomihub_bin\mes\jre\jre\bin\msvcp140.dll".
+Processing "\\?\D:\yh\buildwin\appx_layout\yomihub_bin\mes\jre\jre\bin\net.dll" as a payload file.  Its path in the pack
+age will be "yomihub_bin\mes\jre\jre\bin\net.dll".
+Processing "\\?\D:\yh\buildwin\appx_layout\yomihub_bin\mes\jre\jre\bin\nio.dll" as a payload file.  Its path in the pack
+age will be "yomihub_bin\mes\jre\jre\bin\nio.dll".
+Processing "\\?\D:\yh\buildwin\appx_layout\yomihub_bin\mes\jre\jre\bin\prefs.dll" as a payload file.  Its path in the pa
+ckage will be "yomihub_bin\mes\jre\jre\bin\prefs.dll".
+Processing "\\?\D:\yh\buildwin\appx_layout\yomihub_bin\mes\jre\jre\bin\rmi.dll" as a payload file.  Its path in the pack
+age will be "yomihub_bin\mes\jre\jre\bin\rmi.dll".
+Processing "\\?\D:\yh\buildwin\appx_layout\yomihub_bin\mes\jre\jre\bin\rmiregistry.exe" as a payload file.  Its path in
+the package will be "yomihub_bin\mes\jre\jre\bin\rmiregistry.exe".
+Processing "\\?\D:\yh\buildwin\appx_layout\yomihub_bin\mes\jre\jre\bin\server\jvm.dll" as a payload file.  Its path in t
+he package will be "yomihub_bin\mes\jre\jre\bin\server\jvm.dll".
+Processing "\\?\D:\yh\buildwin\appx_layout\yomihub_bin\mes\jre\jre\bin\splashscreen.dll" as a payload file.  Its path in
+ the package will be "yomihub_bin\mes\jre\jre\bin\splashscreen.dll".
+Processing "\\?\D:\yh\buildwin\appx_layout\yomihub_bin\mes\jre\jre\bin\sspi_bridge.dll" as a payload file.  Its path in
+the package will be "yomihub_bin\mes\jre\jre\bin\sspi_bridge.dll".
+Processing "\\?\D:\yh\buildwin\appx_layout\yomihub_bin\mes\jre\jre\bin\syslookup.dll" as a payload file.  Its path in th
+e package will be "yomihub_bin\mes\jre\jre\bin\syslookup.dll".
+Processing "\\?\D:\yh\buildwin\appx_layout\yomihub_bin\mes\jre\jre\bin\ucrtbase.dll" as a payload file.  Its path in the
+ package will be "yomihub_bin\mes\jre\jre\bin\ucrtbase.dll".
+Processing "\\?\D:\yh\buildwin\appx_layout\yomihub_bin\mes\jre\jre\bin\vcruntime140.dll" as a payload file.  Its path in
+ the package will be "yomihub_bin\mes\jre\jre\bin\vcruntime140.dll".
+Processing "\\?\D:\yh\buildwin\appx_layout\yomihub_bin\mes\jre\jre\bin\vcruntime140_1.dll" as a payload file.  Its path
+in the package will be "yomihub_bin\mes\jre\jre\bin\vcruntime140_1.dll".
+Processing "\\?\D:\yh\buildwin\appx_layout\yomihub_bin\mes\jre\jre\bin\verify.dll" as a payload file.  Its path in the p
+ackage will be "yomihub_bin\mes\jre\jre\bin\verify.dll".
+Processing "\\?\D:\yh\buildwin\appx_layout\yomihub_bin\mes\jre\jre\bin\w2k_lsa_auth.dll" as a payload file.  Its path in
+ the package will be "yomihub_bin\mes\jre\jre\bin\w2k_lsa_auth.dll".
+Processing "\\?\D:\yh\buildwin\appx_layout\yomihub_bin\mes\jre\jre\bin\windowsaccessbridge-64.dll" as a payload file.  I
+ts path in the package will be "yomihub_bin\mes\jre\jre\bin\windowsaccessbridge-64.dll".
+Processing "\\?\D:\yh\buildwin\appx_layout\yomihub_bin\mes\jre\jre\bin\zip.dll" as a payload file.  Its path in the pack
+age will be "yomihub_bin\mes\jre\jre\bin\zip.dll".
+Processing "\\?\D:\yh\buildwin\appx_layout\yomihub_bin\mes\jre\jre\conf\jaxp.properties" as a payload file.  Its path in
+ the package will be "yomihub_bin\mes\jre\jre\conf\jaxp.properties".
+Processing "\\?\D:\yh\buildwin\appx_layout\yomihub_bin\mes\jre\jre\conf\logging.properties" as a payload file.  Its path
+ in the package will be "yomihub_bin\mes\jre\jre\conf\logging.properties".
+Processing "\\?\D:\yh\buildwin\appx_layout\yomihub_bin\mes\jre\jre\conf\net.properties" as a payload file.  Its path in
+the package will be "yomihub_bin\mes\jre\jre\conf\net.properties".
+Processing "\\?\D:\yh\buildwin\appx_layout\yomihub_bin\mes\jre\jre\conf\security\java.policy" as a payload file.  Its pa
+th in the package will be "yomihub_bin\mes\jre\jre\conf\security\java.policy".
+Processing "\\?\D:\yh\buildwin\appx_layout\yomihub_bin\mes\jre\jre\conf\security\java.security" as a payload file.  Its
+path in the package will be "yomihub_bin\mes\jre\jre\conf\security\java.security".
+Processing "\\?\D:\yh\buildwin\appx_layout\yomihub_bin\mes\jre\jre\conf\security\policy\limited\default_local.policy" as
+ a payload file.  Its path in the package will be "yomihub_bin\mes\jre\jre\conf\security\policy\limited\default_local.po
+licy".
+Processing "\\?\D:\yh\buildwin\appx_layout\yomihub_bin\mes\jre\jre\conf\security\policy\limited\default_US_export.policy
+" as a payload file.  Its path in the package will be "yomihub_bin\mes\jre\jre\conf\security\policy\limited\default_US_e
+xport.policy".
+Processing "\\?\D:\yh\buildwin\appx_layout\yomihub_bin\mes\jre\jre\conf\security\policy\limited\exempt_local.policy" as
+a payload file.  Its path in the package will be "yomihub_bin\mes\jre\jre\conf\security\policy\limited\exempt_local.poli
+cy".
+Processing "\\?\D:\yh\buildwin\appx_layout\yomihub_bin\mes\jre\jre\conf\security\policy\README.txt" as a payload file.
+Its path in the package will be "yomihub_bin\mes\jre\jre\conf\security\policy\README.txt".
+Processing "\\?\D:\yh\buildwin\appx_layout\yomihub_bin\mes\jre\jre\conf\security\policy\unlimited\default_local.policy"
+as a payload file.  Its path in the package will be "yomihub_bin\mes\jre\jre\conf\security\policy\unlimited\default_loca
+l.policy".
+Processing "\\?\D:\yh\buildwin\appx_layout\yomihub_bin\mes\jre\jre\conf\security\policy\unlimited\default_US_export.poli
+cy" as a payload file.  Its path in the package will be "yomihub_bin\mes\jre\jre\conf\security\policy\unlimited\default_
+US_export.policy".
+Processing "\\?\D:\yh\buildwin\appx_layout\yomihub_bin\mes\jre\jre\conf\sound.properties" as a payload file.  Its path i
+n the package will be "yomihub_bin\mes\jre\jre\conf\sound.properties".
+Processing "\\?\D:\yh\buildwin\appx_layout\yomihub_bin\mes\jre\jre\legal\java.base\ADDITIONAL_LICENSE_INFO" as a payload
+ file.  Its path in the package will be "yomihub_bin\mes\jre\jre\legal\java.base\ADDITIONAL_LICENSE_INFO".
+Processing "\\?\D:\yh\buildwin\appx_layout\yomihub_bin\mes\jre\jre\legal\java.base\aes.md" as a payload file.  Its path
+in the package will be "yomihub_bin\mes\jre\jre\legal\java.base\aes.md".
+Processing "\\?\D:\yh\buildwin\appx_layout\yomihub_bin\mes\jre\jre\legal\java.base\asm.md" as a payload file.  Its path
+in the package will be "yomihub_bin\mes\jre\jre\legal\java.base\asm.md".
+Processing "\\?\D:\yh\buildwin\appx_layout\yomihub_bin\mes\jre\jre\legal\java.base\ASSEMBLY_EXCEPTION" as a payload file
+.  Its path in the package will be "yomihub_bin\mes\jre\jre\legal\java.base\ASSEMBLY_EXCEPTION".
+Processing "\\?\D:\yh\buildwin\appx_layout\yomihub_bin\mes\jre\jre\legal\java.base\c-libutl.md" as a payload file.  Its
+path in the package will be "yomihub_bin\mes\jre\jre\legal\java.base\c-libutl.md".
+Processing "\\?\D:\yh\buildwin\appx_layout\yomihub_bin\mes\jre\jre\legal\java.base\cldr.md" as a payload file.  Its path
+ in the package will be "yomihub_bin\mes\jre\jre\legal\java.base\cldr.md".
+Processing "\\?\D:\yh\buildwin\appx_layout\yomihub_bin\mes\jre\jre\legal\java.base\icu.md" as a payload file.  Its path
+in the package will be "yomihub_bin\mes\jre\jre\legal\java.base\icu.md".
+Processing "\\?\D:\yh\buildwin\appx_layout\yomihub_bin\mes\jre\jre\legal\java.base\LICENSE" as a payload file.  Its path
+ in the package will be "yomihub_bin\mes\jre\jre\legal\java.base\LICENSE".
+Processing "\\?\D:\yh\buildwin\appx_layout\yomihub_bin\mes\jre\jre\legal\java.base\public_suffix.md" as a payload file.
+ Its path in the package will be "yomihub_bin\mes\jre\jre\legal\java.base\public_suffix.md".
+Processing "\\?\D:\yh\buildwin\appx_layout\yomihub_bin\mes\jre\jre\legal\java.base\siphash.md" as a payload file.  Its p
+ath in the package will be "yomihub_bin\mes\jre\jre\legal\java.base\siphash.md".
+Processing "\\?\D:\yh\buildwin\appx_layout\yomihub_bin\mes\jre\jre\legal\java.base\unicode.md" as a payload file.  Its p
+ath in the package will be "yomihub_bin\mes\jre\jre\legal\java.base\unicode.md".
+Processing "\\?\D:\yh\buildwin\appx_layout\yomihub_bin\mes\jre\jre\legal\java.base\wepoll.md" as a payload file.  Its pa
+th in the package will be "yomihub_bin\mes\jre\jre\legal\java.base\wepoll.md".
+Processing "\\?\D:\yh\buildwin\appx_layout\yomihub_bin\mes\jre\jre\legal\java.base\zlib.md" as a payload file.  Its path
+ in the package will be "yomihub_bin\mes\jre\jre\legal\java.base\zlib.md".
+Processing "\\?\D:\yh\buildwin\appx_layout\yomihub_bin\mes\jre\jre\legal\java.compiler\ADDITIONAL_LICENSE_INFO" as a pay
+load file.  Its path in the package will be "yomihub_bin\mes\jre\jre\legal\java.compiler\ADDITIONAL_LICENSE_INFO".
+Processing "\\?\D:\yh\buildwin\appx_layout\yomihub_bin\mes\jre\jre\legal\java.compiler\ASSEMBLY_EXCEPTION" as a payload
+file.  Its path in the package will be "yomihub_bin\mes\jre\jre\legal\java.compiler\ASSEMBLY_EXCEPTION".
+Processing "\\?\D:\yh\buildwin\appx_layout\yomihub_bin\mes\jre\jre\legal\java.compiler\LICENSE" as a payload file.  Its
+path in the package will be "yomihub_bin\mes\jre\jre\legal\java.compiler\LICENSE".
+Processing "\\?\D:\yh\buildwin\appx_layout\yomihub_bin\mes\jre\jre\legal\java.datatransfer\ADDITIONAL_LICENSE_INFO" as a
+ payload file.  Its path in the package will be "yomihub_bin\mes\jre\jre\legal\java.datatransfer\ADDITIONAL_LICENSE_INFO
+".
+Processing "\\?\D:\yh\buildwin\appx_layout\yomihub_bin\mes\jre\jre\legal\java.datatransfer\ASSEMBLY_EXCEPTION" as a payl
+oad file.  Its path in the package will be "yomihub_bin\mes\jre\jre\legal\java.datatransfer\ASSEMBLY_EXCEPTION".
+Processing "\\?\D:\yh\buildwin\appx_layout\yomihub_bin\mes\jre\jre\legal\java.datatransfer\LICENSE" as a payload file.
+Its path in the package will be "yomihub_bin\mes\jre\jre\legal\java.datatransfer\LICENSE".
+Processing "\\?\D:\yh\buildwin\appx_layout\yomihub_bin\mes\jre\jre\legal\java.desktop\ADDITIONAL_LICENSE_INFO" as a payl
+oad file.  Its path in the package will be "yomihub_bin\mes\jre\jre\legal\java.desktop\ADDITIONAL_LICENSE_INFO".
+Processing "\\?\D:\yh\buildwin\appx_layout\yomihub_bin\mes\jre\jre\legal\java.desktop\ASSEMBLY_EXCEPTION" as a payload f
+ile.  Its path in the package will be "yomihub_bin\mes\jre\jre\legal\java.desktop\ASSEMBLY_EXCEPTION".
+Processing "\\?\D:\yh\buildwin\appx_layout\yomihub_bin\mes\jre\jre\legal\java.desktop\colorimaging.md" as a payload file
+.  Its path in the package will be "yomihub_bin\mes\jre\jre\legal\java.desktop\colorimaging.md".
+Processing "\\?\D:\yh\buildwin\appx_layout\yomihub_bin\mes\jre\jre\legal\java.desktop\freetype.md" as a payload file.  I
+ts path in the package will be "yomihub_bin\mes\jre\jre\legal\java.desktop\freetype.md".
+Processing "\\?\D:\yh\buildwin\appx_layout\yomihub_bin\mes\jre\jre\legal\java.desktop\giflib.md" as a payload file.  Its
+ path in the package will be "yomihub_bin\mes\jre\jre\legal\java.desktop\giflib.md".
+Processing "\\?\D:\yh\buildwin\appx_layout\yomihub_bin\mes\jre\jre\legal\java.desktop\harfbuzz.md" as a payload file.  I
+ts path in the package will be "yomihub_bin\mes\jre\jre\legal\java.desktop\harfbuzz.md".
+Processing "\\?\D:\yh\buildwin\appx_layout\yomihub_bin\mes\jre\jre\legal\java.desktop\jpeg.md" as a payload file.  Its p
+ath in the package will be "yomihub_bin\mes\jre\jre\legal\java.desktop\jpeg.md".
+Processing "\\?\D:\yh\buildwin\appx_layout\data\flutter_assets\packages\font_awesome_flutter\lib\fonts\Font-Awesome-7-Fr
+ee-Regular-400.otf" as a payload file.  Its path in the package will be "data\flutter_assets\packages\font_awesome_flutt
+er\lib\fonts\Font-Awesome-7-Free-Regular-400.otf".
+Processing "\\?\D:\yh\buildwin\appx_layout\data\flutter_assets\packages\flutter_inappwebview_web\assets\web\web_support.
+js" as a payload file.  Its path in the package will be "data\flutter_assets\packages\flutter_inappwebview_web\assets\we
+b\web_support.js".
+Processing "\\?\D:\yh\buildwin\appx_layout\data\flutter_assets\packages\wakelock_plus\assets\no_sleep.js" as a payload f
+ile.  Its path in the package will be "data\flutter_assets\packages\wakelock_plus\assets\no_sleep.js".
+Processing "\\?\D:\yh\buildwin\appx_layout\libisar.dll" as a payload file.  Its path in the package will be "libisar.dll
+".
+Processing "\\?\D:\yh\buildwin\appx_layout\data\flutter_assets\packages\flutter_qjs\assets\js\fetch.js" as a payload fil
+e.  Its path in the package will be "data\flutter_assets\packages\flutter_qjs\assets\js\fetch.js".
+Processing "\\?\D:\yh\buildwin\appx_layout\data\flutter_assets\packages\media_kit\assets\web\hls1.4.10.js" as a payload
+file.  Its path in the package will be "data\flutter_assets\packages\media_kit\assets\web\hls1.4.10.js".
+Processing "\\?\D:\yh\buildwin\appx_layout\data\flutter_assets\packages\flutter_inappwebview\assets\t_rex_runner\t-rex.c
+ss" as a payload file.  Its path in the package will be "data\flutter_assets\packages\flutter_inappwebview\assets\t_rex_
+runner\t-rex.css".
+Processing "\\?\D:\yh\buildwin\appx_layout\data\flutter_assets\packages\flutter_inappwebview\assets\t_rex_runner\t-rex.h
+tml" as a payload file.  Its path in the package will be "data\flutter_assets\packages\flutter_inappwebview\assets\t_rex
+_runner\t-rex.html".
+Processing "\\?\D:\yh\buildwin\appx_layout\concrt140.dll" as a payload file.  Its path in the package will be "concrt140
+.dll".
+Processing "\\?\D:\yh\buildwin\appx_layout\msvcp140.dll" as a payload file.  Its path in the package will be "msvcp140.d
+ll".
+Processing "\\?\D:\yh\buildwin\appx_layout\msvcp140_1.dll" as a payload file.  Its path in the package will be "msvcp140
+_1.dll".
+Processing "\\?\D:\yh\buildwin\appx_layout\msvcp140_2.dll" as a payload file.  Its path in the package will be "msvcp140
+_2.dll".
+Processing "\\?\D:\yh\buildwin\appx_layout\vcruntime140.dll" as a payload file.  Its path in the package will be "vcrunt
+ime140.dll".
+Processing "\\?\D:\yh\buildwin\appx_layout\vcruntime140_1.dll" as a payload file.  Its path in the package will be "vcru
+ntime140_1.dll".
+Processing "\\?\D:\yh\buildwin\appx_layout\flutter_discord_rpc_fork.dll" as a payload file.  Its path in the package wil
+l be "flutter_discord_rpc_fork.dll".
+Processing "\\?\D:\yh\buildwin\appx_layout\data\flutter_assets\assets\yomihub_extensions\hotphim.js" as a payload file.
+ Its path in the package will be "data\flutter_assets\assets\yomihub_extensions\hotphim.js".
+Processing "\\?\D:\yh\buildwin\appx_layout\data\flutter_assets\assets\yomihub_extensions\vtvgo.js" as a payload file.  I
+ts path in the package will be "data\flutter_assets\assets\yomihub_extensions\vtvgo.js".
+Processing "\\?\D:\yh\buildwin\appx_layout\data\flutter_assets\assets\trackers_icons\tracker_shikimori.png" as a payload
+ file.  Its path in the package will be "data\flutter_assets\assets\trackers_icons\tracker_shikimori.png".
+Processing "\\?\D:\yh\buildwin\appx_layout\data\flutter_assets\assets\trackers_icons\tracker_mangaupdates.png" as a payl
+oad file.  Its path in the package will be "data\flutter_assets\assets\trackers_icons\tracker_mangaupdates.png".
+Processing "\\?\D:\yh\buildwin\appx_layout\data\flutter_assets\assets\trackers_icons\tracker_kavita.png" as a payload fi
+le.  Its path in the package will be "data\flutter_assets\assets\trackers_icons\tracker_kavita.png".
+Processing "\\?\D:\yh\buildwin\appx_layout\data\flutter_assets\assets\trackers_icons\tracker_suwayomi.png" as a payload
+file.  Its path in the package will be "data\flutter_assets\assets\trackers_icons\tracker_suwayomi.png".
+Processing "\\?\D:\yh\buildwin\appx_layout\data\flutter_assets\assets\trackers_icons\tracker_bangumi.png" as a payload f
+ile.  Its path in the package will be "data\flutter_assets\assets\trackers_icons\tracker_bangumi.png".
+Processing "\\?\D:\yh\buildwin\appx_layout\data\flutter_assets\assets\yomihub_extensions\hihisex.js" as a payload file.
+ Its path in the package will be "data\flutter_assets\assets\yomihub_extensions\hihisex.js".
+Processing "\\?\D:\yh\buildwin\appx_layout\data\flutter_assets\assets\yomihub_extensions\animevn.js" as a payload file.
+ Its path in the package will be "data\flutter_assets\assets\yomihub_extensions\animevn.js".
+Processing "\\?\D:\yh\buildwin\appx_layout\data\flutter_assets\assets\app_icons\icon.png" as a payload file.  Its path i
+n the package will be "data\flutter_assets\assets\app_icons\icon.png".
+Processing "\\?\D:\yh\buildwin\appx_layout\data\flutter_assets\assets\app_icons\icon-black.png" as a payload file.  Its
+path in the package will be "data\flutter_assets\assets\app_icons\icon-black.png".
+Processing "\\?\D:\yh\buildwin\appx_layout\data\flutter_assets\assets\app_icons\icon-red.png" as a payload file.  Its pa
+th in the package will be "data\flutter_assets\assets\app_icons\icon-red.png".
+Processing "\\?\D:\yh\buildwin\appx_layout\data\flutter_assets\assets\app_icons\yomihub_splash.png" as a payload file.
+Its path in the package will be "data\flutter_assets\assets\app_icons\yomihub_splash.png".
+Processing "\\?\D:\yh\buildwin\appx_layout\data\flutter_assets\assets\yomihub_extensions\sonako.js" as a payload file.
+Its path in the package will be "data\flutter_assets\assets\yomihub_extensions\sonako.js".
+Processing "\\?\D:\yh\buildwin\appx_layout\data\flutter_assets\assets\yomihub_vpn\urban_locations.json" as a payload fil
+e.  Its path in the package will be "data\flutter_assets\assets\yomihub_vpn\urban_locations.json".
+Processing "\\?\D:\yh\buildwin\appx_layout\data\flutter_assets\assets\yomihub_extensions\ireader.js" as a payload file.
+ Its path in the package will be "data\flutter_assets\assets\yomihub_extensions\ireader.js".
+Processing "\\?\D:\yh\buildwin\appx_layout\data\flutter_assets\assets\yomihub_extensions\tikporn.js" as a payload file.
+ Its path in the package will be "data\flutter_assets\assets\yomihub_extensions\tikporn.js".
+Processing "\\?\D:\yh\buildwin\appx_layout\data\flutter_assets\assets\yomihub_extensions\xfree.js" as a payload file.  I
+ts path in the package will be "data\flutter_assets\assets\yomihub_extensions\xfree.js".
+Processing "\\?\D:\yh\buildwin\appx_layout\data\flutter_assets\assets\yomihub_extensions\fapreel.js" as a payload file.
+ Its path in the package will be "data\flutter_assets\assets\yomihub_extensions\fapreel.js".
+Processing "\\?\D:\yh\buildwin\appx_layout\data\flutter_assets\assets\yomihub_vpn\CloudFlareWARP+.conf" as a payload fil
+e.  Its path in the package will be "data\flutter_assets\assets\yomihub_vpn\CloudFlareWARP+.conf".
+Processing "\\?\D:\yh\buildwin\appx_layout\data\flutter_assets\assets\yomihub_vpn\CloudFlareWARP.conf" as a payload file
+.  Its path in the package will be "data\flutter_assets\assets\yomihub_vpn\CloudFlareWARP.conf".
+Processing "\\?\D:\yh\buildwin\appx_layout\data\flutter_assets\assets\yomihub_extensions\kwiky.js" as a payload file.  I
+ts path in the package will be "data\flutter_assets\assets\yomihub_extensions\kwiky.js".
+Processing "\\?\D:\yh\buildwin\appx_layout\data\flutter_assets\assets\yomihub_extensions\hihiphim.js" as a payload file.
+  Its path in the package will be "data\flutter_assets\assets\yomihub_extensions\hihiphim.js".
+Processing "\\?\D:\yh\buildwin\appx_layout\data\flutter_assets\assets\yomihub_extensions\phimmoihd.js" as a payload file
+.  Its path in the package will be "data\flutter_assets\assets\yomihub_extensions\phimmoihd.js".
+Processing "\\?\D:\yh\buildwin\appx_layout\data\flutter_assets\assets\yomihub_extensions\phimmoi.js" as a payload file.
+ Its path in the package will be "data\flutter_assets\assets\yomihub_extensions\phimmoi.js".
+Processing "\\?\D:\yh\buildwin\appx_layout\data\flutter_assets\assets\yomihub_extensions\xemphimgi.js" as a payload file
+.  Its path in the package will be "data\flutter_assets\assets\yomihub_extensions\xemphimgi.js".
+Processing "\\?\D:\yh\buildwin\appx_layout\data\flutter_assets\assets\yomihub_extensions\haychill.js" as a payload file.
+  Its path in the package will be "data\flutter_assets\assets\yomihub_extensions\haychill.js".
+Processing "\\?\D:\yh\buildwin\appx_layout\data\flutter_assets\assets\yomihub_extensions\motphim.js" as a payload file.
+ Its path in the package will be "data\flutter_assets\assets\yomihub_extensions\motphim.js".
+Processing "\\?\D:\yh\buildwin\appx_layout\data\flutter_assets\assets\yomihub_extensions\nextphim.js" as a payload file.
+  Its path in the package will be "data\flutter_assets\assets\yomihub_extensions\nextphim.js".
+Processing "\\?\D:\yh\buildwin\appx_layout\data\flutter_assets\assets\yomihub_extensions\vfilm.js" as a payload file.  I
+ts path in the package will be "data\flutter_assets\assets\yomihub_extensions\vfilm.js".
+Processing "\\?\D:\yh\buildwin\appx_layout\data\flutter_assets\assets\yomihub_extensions\xoilac.js" as a payload file.
+Its path in the package will be "data\flutter_assets\assets\yomihub_extensions\xoilac.js".
+Processing "\\?\D:\yh\buildwin\appx_layout\data\flutter_assets\assets\yomihub_extensions\damconuong.js" as a payload fil
+e.  Its path in the package will be "data\flutter_assets\assets\yomihub_extensions\damconuong.js".
+Processing "\\?\D:\yh\buildwin\appx_layout\data\flutter_assets\assets\yomihub_extensions\sexviettop.js" as a payload fil
+e.  Its path in the package will be "data\flutter_assets\assets\yomihub_extensions\sexviettop.js".
+Processing "\\?\D:\yh\buildwin\appx_layout\data\flutter_assets\assets\yomihub_extensions\sayhentai.js" as a payload file
+.  Its path in the package will be "data\flutter_assets\assets\yomihub_extensions\sayhentai.js".
+Processing "\\?\D:\yh\buildwin\appx_layout\data\flutter_assets\assets\yomihub_extensions\youtube.js" as a payload file.
+ Its path in the package will be "data\flutter_assets\assets\yomihub_extensions\youtube.js".
+Processing "\\?\D:\yh\buildwin\appx_layout\data\flutter_assets\assets\yomihub_extensions\rophim.js" as a payload file.
+Its path in the package will be "data\flutter_assets\assets\yomihub_extensions\rophim.js".
+Processing "\\?\D:\yh\buildwin\appx_layout\rust_lib_mangayomi.dll" as a payload file.  Its path in the package will be "
+rust_lib_mangayomi.dll".
+Processing "\\?\D:\yh\buildwin\appx_layout\data\flutter_assets\assets\yomihub_extensions\cbhentai.js" as a payload file.
+  Its path in the package will be "data\flutter_assets\assets\yomihub_extensions\cbhentai.js".
+Processing "\\?\D:\yh\buildwin\appx_layout\data\flutter_assets\assets\yomihub_extensions\avsub.js" as a payload file.  I
+ts path in the package will be "data\flutter_assets\assets\yomihub_extensions\avsub.js".
+Processing "\\?\D:\yh\buildwin\appx_layout\data\flutter_assets\assets\yomihub_vpn\tor_pt_config.json" as a payload file.
+  Its path in the package will be "data\flutter_assets\assets\yomihub_vpn\tor_pt_config.json".
+Processing "\\?\D:\yh\buildwin\appx_layout\data\flutter_assets\assets\yomihub_extensions\pornhub.js" as a payload file.
+ Its path in the package will be "data\flutter_assets\assets\yomihub_extensions\pornhub.js".
+Processing "\\?\D:\yh\buildwin\appx_layout\data\flutter_assets\assets\yomihub_extensions\kotatsu.js" as a payload file.
+ Its path in the package will be "data\flutter_assets\assets\yomihub_extensions\kotatsu.js".
+Processing "\\?\D:\yh\buildwin\appx_layout\data\flutter_assets\assets\yomihub_extensions\hako.js" as a payload file.  It
+s path in the package will be "data\flutter_assets\assets\yomihub_extensions\hako.js".
+Processing "\\?\D:\yh\buildwin\appx_layout\data\flutter_assets\assets\yomihub_extensions\_common.js" as a payload file.
+ Its path in the package will be "data\flutter_assets\assets\yomihub_extensions\_common.js".
+Processing "\\?\D:\yh\buildwin\appx_layout\data\flutter_assets\assets\yomihub_extensions\fikfap.js" as a payload file.
+Its path in the package will be "data\flutter_assets\assets\yomihub_extensions\fikfap.js".
+Processing "\\?\D:\yh\buildwin\appx_layout\data\flutter_assets\assets\yomihub_extensions\anime47.js" as a payload file.
+ Its path in the package will be "data\flutter_assets\assets\yomihub_extensions\anime47.js".
+Processing "\\?\D:\yh\buildwin\appx_layout\data\flutter_assets\assets\yomihub_extensions\vbook.js" as a payload file.  I
+ts path in the package will be "data\flutter_assets\assets\yomihub_extensions\vbook.js".
+Processing "\\?\D:\yh\buildwin\appx_layout\app_links_plugin.dll" as a payload file.  Its path in the package will be "ap
+p_links_plugin.dll".
+Processing "\\?\D:\yh\buildwin\appx_layout\connectivity_plus_plugin.dll" as a payload file.  Its path in the package wil
+l be "connectivity_plus_plugin.dll".
+Processing "\\?\D:\yh\buildwin\appx_layout\flutter_inappwebview_windows_plugin.dll" as a payload file.  Its path in the
+package will be "flutter_inappwebview_windows_plugin.dll".
+Processing "\\?\D:\yh\buildwin\appx_layout\flutter_qjs_plugin.dll" as a payload file.  Its path in the package will be "
+flutter_qjs_plugin.dll".
+Processing "\\?\D:\yh\buildwin\appx_layout\flutter_secure_storage_windows_plugin.dll" as a payload file.  Its path in th
+e package will be "flutter_secure_storage_windows_plugin.dll".
+Processing "\\?\D:\yh\buildwin\appx_layout\flutter_tts_plugin.dll" as a payload file.  Its path in the package will be "
+flutter_tts_plugin.dll".
+Processing "\\?\D:\yh\buildwin\appx_layout\isar_community_flutter_libs_plugin.dll" as a payload file.  Its path in the p
+ackage will be "isar_community_flutter_libs_plugin.dll".
+Processing "\\?\D:\yh\buildwin\appx_layout\m_extension_server_plugin.dll" as a payload file.  Its path in the package wi
+ll be "m_extension_server_plugin.dll".
+Processing "\\?\D:\yh\buildwin\appx_layout\media_kit_libs_windows_video_plugin.dll" as a payload file.  Its path in the
+package will be "media_kit_libs_windows_video_plugin.dll".
+Processing "\\?\D:\yh\buildwin\appx_layout\media_kit_video_plugin.dll" as a payload file.  Its path in the package will
+be "media_kit_video_plugin.dll".
+Processing "\\?\D:\yh\buildwin\appx_layout\screen_brightness_windows_plugin.dll" as a payload file.  Its path in the pac
+kage will be "screen_brightness_windows_plugin.dll".
+Processing "\\?\D:\yh\buildwin\appx_layout\screen_retriever_windows_plugin.dll" as a payload file.  Its path in the pack
+age will be "screen_retriever_windows_plugin.dll".
+Processing "\\?\D:\yh\buildwin\appx_layout\share_plus_plugin.dll" as a payload file.  Its path in the package will be "s
+hare_plus_plugin.dll".
+Processing "\\?\D:\yh\buildwin\appx_layout\url_launcher_windows_plugin.dll" as a payload file.  Its path in the package
+will be "url_launcher_windows_plugin.dll".
+Processing "\\?\D:\yh\buildwin\appx_layout\volume_controller_plugin.dll" as a payload file.  Its path in the package wil
+l be "volume_controller_plugin.dll".
+Processing "\\?\D:\yh\buildwin\appx_layout\window_manager_plugin.dll" as a payload file.  Its path in the package will b
+e "window_manager_plugin.dll".
+Processing "\\?\D:\yh\buildwin\appx_layout\window_to_front_plugin.dll" as a payload file.  Its path in the package will
+be "window_to_front_plugin.dll".
+Processing "\\?\D:\yh\buildwin\appx_layout\dartjni.dll" as a payload file.  Its path in the package will be "dartjni.dll
+".
+Processing "\\?\D:\yh\buildwin\appx_layout\subsampling_scale_image_view.dll" as a payload file.  Its path in the package
+ will be "subsampling_scale_image_view.dll".
+Processing "\\?\D:\yh\buildwin\appx_layout\data\flutter_assets\assets\yomihub_i18n\ar.json" as a payload file.  Its path
+ in the package will be "data\flutter_assets\assets\yomihub_i18n\ar.json".
+Processing "\\?\D:\yh\buildwin\appx_layout\data\flutter_assets\assets\yomihub_i18n\as.json" as a payload file.  Its path
+ in the package will be "data\flutter_assets\assets\yomihub_i18n\as.json".
+Processing "\\?\D:\yh\buildwin\appx_layout\data\flutter_assets\assets\yomihub_i18n\de.json" as a payload file.  Its path
+ in the package will be "data\flutter_assets\assets\yomihub_i18n\de.json".
+Processing "\\?\D:\yh\buildwin\appx_layout\data\flutter_assets\assets\yomihub_i18n\en.json" as a payload file.  Its path
+ in the package will be "data\flutter_assets\assets\yomihub_i18n\en.json".
+Processing "\\?\D:\yh\buildwin\appx_layout\data\flutter_assets\assets\yomihub_i18n\es.json" as a payload file.  Its path
+ in the package will be "data\flutter_assets\assets\yomihub_i18n\es.json".
+Processing "\\?\D:\yh\buildwin\appx_layout\data\flutter_assets\assets\yomihub_i18n\es_419.json" as a payload file.  Its
+path in the package will be "data\flutter_assets\assets\yomihub_i18n\es_419.json".
+Processing "\\?\D:\yh\buildwin\appx_layout\data\flutter_assets\assets\yomihub_i18n\fr.json" as a payload file.  Its path
+ in the package will be "data\flutter_assets\assets\yomihub_i18n\fr.json".
+Processing "\\?\D:\yh\buildwin\appx_layout\data\flutter_assets\assets\yomihub_i18n\hi.json" as a payload file.  Its path
+ in the package will be "data\flutter_assets\assets\yomihub_i18n\hi.json".
+Processing "\\?\D:\yh\buildwin\appx_layout\data\flutter_assets\assets\yomihub_i18n\id.json" as a payload file.  Its path
+ in the package will be "data\flutter_assets\assets\yomihub_i18n\id.json".
+Processing "\\?\D:\yh\buildwin\appx_layout\data\flutter_assets\assets\yomihub_i18n\it.json" as a payload file.  Its path
+ in the package will be "data\flutter_assets\assets\yomihub_i18n\it.json".
+Processing "\\?\D:\yh\buildwin\appx_layout\data\flutter_assets\assets\yomihub_i18n\ja.json" as a payload file.  Its path
+ in the package will be "data\flutter_assets\assets\yomihub_i18n\ja.json".
+Processing "\\?\D:\yh\buildwin\appx_layout\data\flutter_assets\assets\yomihub_i18n\ko.json" as a payload file.  Its path
+ in the package will be "data\flutter_assets\assets\yomihub_i18n\ko.json".
+Processing "\\?\D:\yh\buildwin\appx_layout\data\flutter_assets\assets\yomihub_i18n\pt.json" as a payload file.  Its path
+ in the package will be "data\flutter_assets\assets\yomihub_i18n\pt.json".
+Processing "\\?\D:\yh\buildwin\appx_layout\data\flutter_assets\assets\yomihub_i18n\pt_BR.json" as a payload file.  Its p
+ath in the package will be "data\flutter_assets\assets\yomihub_i18n\pt_BR.json".
+Processing "\\?\D:\yh\buildwin\appx_layout\data\flutter_assets\assets\yomihub_i18n\ru.json" as a payload file.  Its path
+ in the package will be "data\flutter_assets\assets\yomihub_i18n\ru.json".
+Processing "\\?\D:\yh\buildwin\appx_layout\data\flutter_assets\assets\yomihub_i18n\th.json" as a payload file.  Its path
+ in the package will be "data\flutter_assets\assets\yomihub_i18n\th.json".
+Processing "\\?\D:\yh\buildwin\appx_layout\data\flutter_assets\assets\yomihub_i18n\tr.json" as a payload file.  Its path
+ in the package will be "data\flutter_assets\assets\yomihub_i18n\tr.json".
+Processing "\\?\D:\yh\buildwin\appx_layout\data\flutter_assets\assets\yomihub_i18n\zh.json" as a payload file.  Its path
+ in the package will be "data\flutter_assets\assets\yomihub_i18n\zh.json".
+Processing "\\?\D:\yh\buildwin\appx_layout\data\flutter_assets\NativeAssetsManifest.json" as a payload file.  Its path i
+n the package will be "data\flutter_assets\NativeAssetsManifest.json".
+Processing "\\?\D:\yh\buildwin\appx_layout\data\app.so" as a payload file.  Its path in the package will be "data\app.so
+".
+Processing "\\?\D:\yh\buildwin\appx_layout\data\flutter_assets\FontManifest.json" as a payload file.  Its path in the pa
+ckage will be "data\flutter_assets\FontManifest.json".
+Processing "\\?\D:\yh\buildwin\appx_layout\data\flutter_assets\NOTICES.Z" as a payload file.  Its path in the package wi
+ll be "data\flutter_assets\NOTICES.Z".
+Processing "\\?\D:\yh\buildwin\appx_layout\data\flutter_assets\AssetManifest.bin" as a payload file.  Its path in the pa
+ckage will be "data\flutter_assets\AssetManifest.bin".
+Processing "\\?\D:\yh\buildwin\appx_layout\data\flutter_assets\shaders\stretch_effect.frag" as a payload file.  Its path
+ in the package will be "data\flutter_assets\shaders\stretch_effect.frag".
+Processing "\\?\D:\yh\buildwin\appx_layout\data\flutter_assets\packages\material_ui\shaders\ink_sparkle.frag" as a paylo
+ad file.  Its path in the package will be "data\flutter_assets\packages\material_ui\shaders\ink_sparkle.frag".
+Processing "\\?\D:\yh\buildwin\appx_layout\data\flutter_assets\shaders\ink_sparkle.frag" as a payload file.  Its path in
+ the package will be "data\flutter_assets\shaders\ink_sparkle.frag".
+Processing "\\?\D:\yh\buildwin\appx_layout\data\flutter_assets\packages\cupertino_icons\assets\CupertinoIcons.ttf" as a
+payload file.  Its path in the package will be "data\flutter_assets\packages\cupertino_icons\assets\CupertinoIcons.ttf".
+
+Processing "\\?\D:\yh\buildwin\appx_layout\data\flutter_assets\packages\font_awesome_flutter\lib\fonts\Font-Awesome-7-Fr
+ee-Solid-900.otf" as a payload file.  Its path in the package will be "data\flutter_assets\packages\font_awesome_flutter
+\lib\fonts\Font-Awesome-7-Free-Solid-900.otf".
+Processing "\\?\D:\yh\buildwin\appx_layout\data\flutter_assets\packages\font_awesome_flutter\lib\fonts\Font-Awesome-7-Br
+ands-Regular-400.otf" as a payload file.  Its path in the package will be "data\flutter_assets\packages\font_awesome_flu
+tter\lib\fonts\Font-Awesome-7-Brands-Regular-400.otf".
+Processing "\\?\D:\yh\buildwin\appx_layout\data\flutter_assets\fonts\MaterialIcons-Regular.otf" as a payload file.  Its
+path in the package will be "data\flutter_assets\fonts\MaterialIcons-Regular.otf".
+Processing "\\?\D:\yh\buildwin\appx_layout\local_auth_windows_plugin.dll" as a payload file.  Its path in the package wi
+ll be "local_auth_windows_plugin.dll".
+Processing "\\?\D:\yh\buildwin\appx_layout\permission_handler_windows_plugin.dll" as a payload file.  Its path in the pa
+ckage will be "permission_handler_windows_plugin.dll".
+Processing "\\?\D:\yh\buildwin\appx_layout\YomiHub.exe" as a payload file.  Its path in the package will be "YomiHub.exe
+".
+Processing "\\?\D:\yh\buildwin\appx_layout\data\flutter_assets\version.json" as a payload file.  Its path in the package
+ will be "data\flutter_assets\version.json".
+Processing "\\?\D:\yh\buildwin\appx_layout\Assets\StoreLogo.png" as a payload file.  Its path in the package will be "As
+sets\StoreLogo.png".
+Processing "\\?\D:\yh\buildwin\appx_layout\Assets\Square150x150Logo.png" as a payload file.  Its path in the package wil
+l be "Assets\Square150x150Logo.png".
+Processing "\\?\D:\yh\buildwin\appx_layout\Assets\Square44x44Logo.png" as a payload file.  Its path in the package will
+be "Assets\Square44x44Logo.png".
+Processing "\\?\D:\yh\buildwin\appx_layout\Assets\Wide310x150Logo.png" as a payload file.  Its path in the package will
+be "Assets\Wide310x150Logo.png".
+Processing "\\?\D:\yh\buildwin\appx_layout\Assets\SplashScreen.png" as a payload file.  Its path in the package will be
+"Assets\SplashScreen.png".
+Package creation succeeded.
+[09:12:27] Created package: D:\yh\buildwin\bundle_staging\YomiHub_0.5.6.1_x64.appx
+Done Adding Additional Store
+Successfully signed: D:\yh\buildwin\bundle_staging\YomiHub_0.5.6.1_x64.appx
+[09:12:31] Signed .appx package
+Microsoft (R) MakeAppx Tool
+Copyright (C) 2013 Microsoft.  All rights reserved.
+
+The path (/p) parameter is: "\\?\D:\A.I Project\A.I Project - YomiHub Project\YomiHub-Project\output\YomiHub-0.5.6.1-win
+dows-x64.appxbundle"
+The content directory (/d) parameter is: "\\?\D:\yh\buildwin\bundle_staging"
+Enumerating files from directory "\\?\D:\yh\buildwin\bundle_staging"
+Packing 1 file(s) in "\\?\D:\yh\buildwin\bundle_staging" (content directory) to "\\?\D:\A.I Project\A.I Project - YomiHu
+b Project\YomiHub-Project\output\YomiHub-0.5.6.1-windows-x64.appxbundle" (output file name).
+Adding "\\?\D:\yh\buildwin\bundle_staging\YomiHub_0.5.6.1_x64.appx" to the bundle as a payload package.  Its path in the
+ bundle is "YomiHub_0.5.6.1_x64.appx".
+Bundle creation succeeded.
+[09:12:34] Created bundle: D:\A.I Project\A.I Project - YomiHub Project\YomiHub-Project\output\YomiHub-0.5.6.1-windows-x
+64.appxbundle (Version: 0.5.6.1)
+Done Adding Additional Store
+Successfully signed: D:\A.I Project\A.I Project - YomiHub Project\YomiHub-Project\output\YomiHub-0.5.6.1-windows-x64.app
+xbundle
+[09:12:44] APPXBUNDLE DONE: YomiHub-0.5.6.1-windows-x64.appxbundle (251.7 MB)
+[09:12:44] Generated Install-YomiHub.bat and Install-YomiHub.ps1
+[09:12:44] make_appxbundle_0561.ps1 hoàn tất thành công ({0:N1} MB)
+[09:12:44] Di chuyển artifact thành công: YomiHub-0.5.6.1-windows-x64-Setup.exe -> D:\A.I Project\A.I Project - YomiHub Project\YomiHub-Project\output\0.5.6.1
+[09:12:48] Di chuyển artifact thành công: YomiHub-0.5.6.1-windows-x64.appxbundle -> D:\A.I Project\A.I Project - YomiHub Project\YomiHub-Project\output\0.5.6.1
+[09:12:48] Di chuyển artifact thành công: YomiHub-RootCA.cer -> D:\A.I Project\A.I Project - YomiHub Project\YomiHub-Project\output\0.5.6.1
+[09:12:48] Di chuyển artifact thành công: Install-YomiHub.bat -> D:\A.I Project\A.I Project - YomiHub Project\YomiHub-Project\output\0.5.6.1
+[09:12:48] Di chuyển artifact thành công: Install-YomiHub.ps1 -> D:\A.I Project\A.I Project - YomiHub Project\YomiHub-Project\output\0.5.6.1
+[09:12:49] CẢNH BÁO: changelog còn chỗ trống <<...>> - release_0561_publish.ps1 sẽ chặn khi -Execute
+[09:12:49] CẢNH BÁO: Bộ phát hành 0.5.6.1 còn thiếu 3 tệp: YomiHub-0.5.6.1-android6-arm64-v8a.apk, YomiHub-0.5.6.1-android6-armeabi-v7a.apk, YomiHub-0.5.6.1-android6-x86_64.apk
+[09:12:49] --- Tạo bảng băm SHA256SUMS-0.5.6.1.txt ---
+[09:13:04] Đã xuất bảng băm D:\A.I Project\A.I Project - YomiHub Project\YomiHub-Project\output\0.5.6.1\SHA256SUMS-0.5.6.1.txt với 14 tệp (UTF-8 No-BOM, Unix LF)
+[09:13:04] --- Xác minh nội dung chi tiết các gói Windows ---
+[09:13:04] Xác minh Portable ZIP thành công: Đầy đủ tệp thực thi và tài nguyên (119.4 MB)
+[09:13:04] Xác minh Full ZIP thành công: Đầy đủ MExtensionServer và nhúng JRE (247.3 MB)
+[09:13:04] Xác minh Setup.exe thành công: PE header MZ hợp lệ (247.3 MB)
+[09:13:04] Xác minh AppxBundle thành công: Manifest và payload (251.7 MB)
+[09:13:04] === QUY TRÌNH BUILD YOMIHUB 0.5.6.1 HOÀN TẤT THÀNH CÔNG ===
+[09:13:04] Đã trả BUILD_LOCK
+13/11 09:13:05 <-- buoc pack exit=0 (2 phut)
+13/11 09:13:05 === XONG bo goi chinh 0.5.6.1 (chua co APK android6, chua verify toan bo) ===
+**********************
+Windows PowerShell transcript end
+End time: 20261113091305
+**********************

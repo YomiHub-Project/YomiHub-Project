@@ -1,0 +1,13 @@
+C [14,98][182,266] Quay lại
+- [252,128][580,236] Theo dõi
+C [0,280][1440,476] Cập nhật tiến độ sau khi đọc
+C [0,476][1440,868] Tự động nhảy đến các chương đang đọc Tự động định vị và chọn chương/tập theo tiến độ đang theo dõi
+- [53,886][222,956] Dịch vụ
+C [0,1008][1440,1204] Anilist
+C [0,1239][1440,1435] Kitsu
+C [0,1470][1440,1666] MyAnimeList
+C [0,1701][1440,1897] Simkl
+C [0,1932][1440,2128] Trakt
+C [0,2163][1440,2359] MangaUpdates
+C [0,2394][1440,2590] Shikimori
+C [0,2625][1440,2792] Bangumi

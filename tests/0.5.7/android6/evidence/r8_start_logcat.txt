@@ -1,0 +1,404 @@
+--------- beginning of main
+
+11-13 01:18:59.333 I/AndroidRuntime( 3143): VM exiting with result code 0.
+
+11-13 01:19:00.244 I/Icing   ( 2368): Indexing com.google.android.gms-apps from com.google.android.gms
+
+11-13 01:19:00.294 I/Icing   ( 2368): Indexing done com.google.android.gms-apps
+
+11-13 01:19:00.294 I/Icing   ( 2368): Indexing com.google.android.googlequicksearchbox-applications_uri from com.google.android.googlequicksearchbox
+
+11-13 01:19:00.315 I/Icing   ( 2368): Indexing com.google.android.gms-internal.3p:MobileApplication from com.google.android.gms
+
+11-13 01:19:00.321 D/AndroidRuntime( 3166): >>>>>> START com.android.internal.os.RuntimeInit uid 0 <<<<<<
+
+11-13 01:19:00.322 D/AndroidRuntime( 3166): CheckJNI is OFF
+
+11-13 01:19:00.329 I/Icing   ( 2368): Indexing done com.google.android.googlequicksearchbox-applications_uri
+
+11-13 01:19:00.331 D/ICU     ( 3166): No timezone override file found: /data/misc/zoneinfo/current/icu/icu_tzdata.dat
+
+11-13 01:19:00.332 I/Icing   ( 2368): Indexing done com.google.android.gms-internal.3p:MobileApplication
+
+11-13 01:19:00.348 E/memtrack( 3166): Couldn't load memtrack module (No such file or directory)
+
+11-13 01:19:00.348 E/android.os.Debug( 3166): failed to load memtrack module: -2
+
+11-13 01:19:00.348 I/Radio-JNI( 3166): register_android_hardware_Radio DONE
+
+11-13 01:19:00.352 D/AndroidRuntime( 3166): Calling main entry com.android.commands.input.Input
+
+11-13 01:19:00.358 I/Input   ( 3166): injectKeyEvent: KeyEvent { action=ACTION_DOWN, keyCode=KEYCODE_WAKEUP, scanCode=0, metaState=0, flags=0x0, repeatCount=0, eventTime=56015, downTime=56015, deviceId=-1, source=0x101 }
+
+11-13 01:19:00.361 I/Input   ( 3166): injectKeyEvent: KeyEvent { action=ACTION_UP, keyCode=KEYCODE_WAKEUP, scanCode=0, metaState=0, flags=0x0, repeatCount=0, eventTime=56015, downTime=56015, deviceId=-1, source=0x101 }
+
+11-13 01:19:00.362 D/AndroidRuntime( 3166): Shutting down VM
+
+11-13 01:19:00.699 D/AndroidRuntime( 3176): >>>>>> START com.android.internal.os.RuntimeInit uid 0 <<<<<<
+
+11-13 01:19:00.699 D/AndroidRuntime( 3176): CheckJNI is OFF
+
+11-13 01:19:00.706 D/ICU     ( 3176): No timezone override file found: /data/misc/zoneinfo/current/icu/icu_tzdata.dat
+
+11-13 01:19:00.717 E/memtrack( 3176): Couldn't load memtrack module (No such file or directory)
+
+11-13 01:19:00.717 E/android.os.Debug( 3176): failed to load memtrack module: -2
+
+11-13 01:19:00.718 I/Radio-JNI( 3176): register_android_hardware_Radio DONE
+
+11-13 01:19:00.722 D/AndroidRuntime( 3176): Calling main entry com.android.commands.input.Input
+
+11-13 01:19:00.726 I/Input   ( 3176): injectKeyEvent: KeyEvent { action=ACTION_DOWN, keyCode=KEYCODE_MENU, scanCode=0, metaState=0, flags=0x0, repeatCount=0, eventTime=56384, downTime=56384, deviceId=-1, source=0x101 }
+
+11-13 01:19:00.763 I/Input   ( 3176): injectKeyEvent: KeyEvent { action=ACTION_UP, keyCode=KEYCODE_MENU, scanCode=0, metaState=0, flags=0x0, repeatCount=0, eventTime=56384, downTime=56384, deviceId=-1, source=0x101 }
+
+11-13 01:19:00.764 D/AndroidRuntime( 3176): Shutting down VM
+
+11-13 01:19:01.322 D/AndroidRuntime( 3185): >>>>>> START com.android.internal.os.RuntimeInit uid 0 <<<<<<
+
+11-13 01:19:01.323 D/AndroidRuntime( 3185): CheckJNI is OFF
+
+11-13 01:19:01.333 D/ICU     ( 3185): No timezone override file found: /data/misc/zoneinfo/current/icu/icu_tzdata.dat
+
+11-13 01:19:01.367 E/memtrack( 3185): Couldn't load memtrack module (No such file or directory)
+
+11-13 01:19:01.367 E/android.os.Debug( 3185): failed to load memtrack module: -2
+
+11-13 01:19:01.367 I/Radio-JNI( 3185): register_android_hardware_Radio DONE
+
+11-13 01:19:01.374 D/AndroidRuntime( 3185): Calling main entry com.android.commands.am.Am
+
+--------- beginning of system
+
+11-13 01:19:01.381 I/ActivityManager( 1621): START u0 {flg=0x10000000 cmp=com.yomihub.app/com.kodjodevf.mangayomi.MainActivity} from uid 0 on display 0
+
+11-13 01:19:01.408 D/AndroidRuntime( 3185): Shutting down VM
+
+11-13 01:19:01.420 I/ActivityManager( 1621): Start proc 3194:com.yomihub.app/u0a77 for activity com.yomihub.app/com.kodjodevf.mangayomi.MainActivity
+
+11-13 01:19:01.467 D/gralloc_ranchu( 1282): gralloc_alloc: Creating ashmem region of size 8294400
+
+11-13 01:19:01.520 D/EGL_emulation( 1997): eglMakeCurrent: 0x7f999f861fa0: ver 2 0 (tinfo 0x7f999f842b60)
+
+11-13 01:19:01.522 E/Surface ( 1997): getSlotFromBufferLocked: unknown buffer: 0x7f999be91040
+
+11-13 01:19:01.584 D/skia    ( 3194): [SkFontMgr Android Parser] '/product/etc/fonts_customization.xml' could not be opened
+
+11-13 01:19:01.612 I/flutter ( 3194): [IMPORTANT:flutter/shell/common/shell.cc(528)] [Action Required]: Impeller opt-out deprecated.
+
+11-13 01:19:01.612 I/flutter ( 3194):     The application opted out of Impeller by either using the
+
+11-13 01:19:01.612 I/flutter ( 3194):     `--no-enable-impeller` flag or the
+
+11-13 01:19:01.612 I/flutter ( 3194):     `io.flutter.embedding.android.EnableImpeller` `AndroidManifest.xml` entry.
+
+11-13 01:19:01.612 I/flutter ( 3194):     These options are going to go away in an upcoming Flutter release. Remove
+
+11-13 01:19:01.612 I/flutter ( 3194):     the explicit opt-out. If you need to opt-out, please report a bug describing
+
+11-13 01:19:01.612 I/flutter ( 3194):     the issue.
+
+11-13 01:19:01.612 I/flutter ( 3194): 
+
+11-13 01:19:01.612 I/flutter ( 3194):     https://github.com/flutter/flutter/issues/new?template=02_bug.yml
+
+11-13 01:19:01.612 I/flutter ( 3194): 
+
+11-13 01:19:01.613 D/        ( 3194): HostConnection::get() New Host Connection established 0x7f998bb97480, tid 3194
+
+11-13 01:19:01.618 D/EGL_emulation( 3194): eglCreateContext: 0x7f999b6a62e0: maj 2 min 0 rcv 2
+
+11-13 01:19:01.622 D/EGL_emulation( 3194): eglCreateContext: 0x7f999b6a69c0: maj 2 min 0 rcv 2
+
+11-13 01:19:01.635 D/        ( 3194): HostConnection::get() New Host Connection established 0x7f998bb976c0, tid 3210
+
+11-13 01:19:01.636 D/EGL_emulation( 3194): eglMakeCurrent: 0x7f999b6a69c0: ver 2 0 (tinfo 0x7f999bdbfb80)
+
+11-13 01:19:01.708 I/TextToSpeech( 3194): Sucessfully bound to com.svox.pico
+
+11-13 01:19:01.716 V/SynthProxy( 3117): About to load libttspico.so, applyFilter=true
+
+11-13 01:19:01.727 I/media_kit( 3194): package:media_kit_libs_android_video attached.
+
+11-13 01:19:01.728 D/media_kit( 3194): Android
+
+11-13 01:19:01.728 D/media_kit( 3194): generic_x86_64
+
+11-13 01:19:01.728 D/media_kit( 3194): Android/sdk_google_phone_x86_64/generic_x86_64:6.0/MASTER/6695544:userdebug/test-keys
+
+11-13 01:19:01.728 D/media_kit( 3194): ranchu
+
+11-13 01:19:01.728 D/media_kit( 3194): Android SDK built for x86_64
+
+11-13 01:19:01.728 D/media_kit( 3194): unknown
+
+11-13 01:19:01.729 D/media_kit( 3194): sdk_google_phone_x86_64
+
+11-13 01:19:01.729 I/media_kit( 3194): Saved application context.
+
+11-13 01:19:01.745 I/SVOX Pico Engine( 3117): loaded en-US successfully
+
+11-13 01:19:01.860 E/SurfaceFlinger( 1282): ro.sf.lcd_density must be defined as a build property
+
+11-13 01:19:01.861 D/OpenGLRenderer( 3194): Use EGL_SWAP_BEHAVIOR_PRESERVED: true
+
+11-13 01:19:01.889 I/TextToSpeech( 3194): Connected to ComponentInfo{com.svox.pico/com.svox.pico.PicoService}
+
+11-13 01:19:01.894 I/TextToSpeech( 3194): Set up connection to ComponentInfo{com.svox.pico/com.svox.pico.PicoService}
+
+11-13 01:19:01.899 I/art     ( 3194): Rejecting re-init on previously-failed class java.lang.Class<androidx.window.layout.adapter.sidecar.DistinctElementSidecarCallback>
+
+11-13 01:19:01.899 I/art     ( 3194): Rejecting re-init on previously-failed class java.lang.Class<androidx.window.layout.adapter.sidecar.DistinctElementSidecarCallback>
+
+11-13 01:19:01.899 I/art     ( 3194): Rejecting re-init on previously-failed class java.lang.Class<androidx.window.layout.adapter.sidecar.SidecarCompat$TranslatingCallback>
+
+11-13 01:19:01.899 I/art     ( 3194): Rejecting re-init on previously-failed class java.lang.Class<androidx.window.layout.adapter.sidecar.SidecarCompat$TranslatingCallback>
+
+11-13 01:19:01.933 I/OpenGLRenderer( 3194): Initialized EGL, version 1.4
+
+11-13 01:19:01.933 D/        ( 3194): HostConnection::get() New Host Connection established 0x7f9987e74060, tid 3217
+
+11-13 01:19:01.940 D/EGL_emulation( 3194): eglCreateContext: 0x7f9987b7a0a0: maj 2 min 0 rcv 2
+
+11-13 01:19:01.941 D/EGL_emulation( 3194): eglMakeCurrent: 0x7f9987b7a0a0: ver 2 0 (tinfo 0x7f9987b7f8a0)
+
+11-13 01:19:01.954 D/EGL_emulation( 3194): eglMakeCurrent: 0x7f9987b7a0a0: ver 2 0 (tinfo 0x7f9987b7f8a0)
+
+11-13 01:19:02.106 D/        ( 3194): HostConnection::get() New Host Connection established 0x7f998bb98440, tid 3209
+
+11-13 01:19:02.115 D/EGL_emulation( 3194): eglMakeCurrent: 0x7f999b6a62e0: ver 2 0 (tinfo 0x7f999bdbfa80)
+
+11-13 01:19:02.121 D/EGL_emulation( 3194): eglCreateContext: 0x7f999f862040: maj 2 min 0 rcv 2
+
+11-13 01:19:02.121 D/EGL_emulation( 3194): eglMakeCurrent: 0x7f999f862040: ver 2 0 (tinfo 0x7f999bdbfa80)
+
+11-13 01:19:02.122 D/EGL_emulation( 3194): eglMakeCurrent: 0x7f999b6a62e0: ver 2 0 (tinfo 0x7f999bdbfa80)
+
+11-13 01:19:02.133 D/EGL_emulation( 3194): eglMakeCurrent: 0x7f999b6a62e0: ver 2 0 (tinfo 0x7f999bdbfa80)
+
+11-13 01:19:02.145 I/flutter ( 3194): IsarCore using libmdbx: v0.13.8-temp-upstream-fix
+
+11-13 01:19:02.322 I/ContentMaintenance( 2368): Internal cache bytes used: 0; limit: 100000000; download size: 0
+
+11-13 01:19:02.342 I/RealtimeCacheCleanup( 2368): Beginning Realtime garbage collection.
+
+11-13 01:19:02.343 I/RealtimeCacheCleanup( 2368): Finished Realtime garbage collection.
+
+--------- beginning of crash
+
+11-13 01:19:02.563 F/libc    ( 3194): Fatal signal 11 (SIGSEGV), code 128, fault addr 0x0 in tid 3194 (com.yomihub.app)
+
+11-13 01:19:02.602 D/        ( 1282): HostConnection::get() New Host Connection established 0x7fa064012420, tid 2030
+
+11-13 01:19:02.615 I/SELinux ( 1340): SELinux: Loaded file_contexts contexts from /file_contexts.
+
+11-13 01:19:02.631 F/DEBUG   ( 1340): *** *** *** *** *** *** *** *** *** *** *** *** *** *** *** ***
+
+11-13 01:19:02.631 F/DEBUG   ( 1340): Build fingerprint: 'Android/sdk_google_phone_x86_64/generic_x86_64:6.0/MASTER/6695544:userdebug/test-keys'
+
+11-13 01:19:02.631 F/DEBUG   ( 1340): Revision: '0'
+
+11-13 01:19:02.631 F/DEBUG   ( 1340): ABI: 'x86_64'
+
+11-13 01:19:02.631 F/DEBUG   ( 1340): pid: 3194, tid: 3194, name: com.yomihub.app  >>> com.yomihub.app <<<
+
+11-13 01:19:02.631 F/DEBUG   ( 1340): signal 11 (SIGSEGV), code 128 (SI_KERNEL), fault addr 0x0
+
+11-13 01:19:02.635 F/DEBUG   ( 1340):     rax 00007f99a21a4070  rbx 00007f9988762918  rcx 000000ff33443480  rdx 00000000712d8dc0
+
+11-13 01:19:02.635 F/DEBUG   ( 1340):     rsi 0000000000000030  rdi 0000000013084000
+
+11-13 01:19:02.635 F/DEBUG   ( 1340):     r8  0000000000000002  r9  00007fff70ddd590  r10 00000000130848ec  r11 ffffffffffffffff
+
+11-13 01:19:02.635 F/DEBUG   ( 1340):     r12 00000000131fda60  r13 00000000131fda50  r14 000000001321e5c0  r15 0000000023f8fa4d
+
+11-13 01:19:02.635 F/DEBUG   ( 1340):     cs  0000000000000033  ss  000000000000002b
+
+11-13 01:19:02.635 F/DEBUG   ( 1340):     rip 00007f99926fc2da  rbp 000000001321e520  rsp 00007fff70ddd550  eflags 0000000000010203
+
+11-13 01:19:02.635 F/DEBUG   ( 1340): 
+
+11-13 01:19:02.635 F/DEBUG   ( 1340): backtrace:
+
+11-13 01:19:02.635 F/DEBUG   ( 1340):     #00 pc 0000000004e0a2da  /data/app/com.yomihub.app-1/oat/x86_64/base.odex (offset 0x329a000)
+
+11-13 01:19:02.708 F/DEBUG   ( 1340): 
+
+11-13 01:19:02.708 F/DEBUG   ( 1340): Tombstone written to: /data/tombstones/tombstone_01
+
+11-13 01:19:02.708 E/DEBUG   ( 1340): AM write failed: Broken pipe
+
+11-13 01:19:02.711 I/BootReceiver( 1621): Copying /data/tombstones/tombstone_01 to DropBox (SYSTEM_TOMBSTONE)
+
+11-13 01:19:02.714 W/ActivityManager( 1621):   Force finishing activity com.yomihub.app/com.kodjodevf.mangayomi.MainActivity
+
+11-13 01:19:02.724 W/InputDispatcher( 1621): channel '261a55 com.yomihub.app/com.kodjodevf.mangayomi.MainActivity (server)' ~ Consumer closed input channel or an error occurred.  events=0x9
+
+11-13 01:19:02.724 E/InputDispatcher( 1621): channel '261a55 com.yomihub.app/com.kodjodevf.mangayomi.MainActivity (server)' ~ Channel is unrecoverably broken and will be disposed!
+
+11-13 01:19:02.725 D/GraphicsStats( 1621): Buffer count: 2
+
+11-13 01:19:02.725 I/WindowState( 1621): WIN DEATH: Window{261a55 u0 com.yomihub.app/com.kodjodevf.mangayomi.MainActivity}
+
+11-13 01:19:02.725 W/InputDispatcher( 1621): Attempted to unregister already unregistered input channel '261a55 com.yomihub.app/com.kodjodevf.mangayomi.MainActivity (server)'
+
+11-13 01:19:02.728 I/WindowState( 1621): WIN DEATH: Window{3fb06d1 u0 SurfaceView}
+
+11-13 01:19:02.752 I/Zygote  ( 1347): Process 3194 exited due to signal (11)
+
+11-13 01:19:02.833 W/ActivityManager( 1621): Exception thrown during pause
+
+11-13 01:19:02.833 W/ActivityManager( 1621): android.os.DeadObjectException
+
+11-13 01:19:02.833 W/ActivityManager( 1621): 	at android.os.BinderProxy.transactNative(Native Method)
+
+11-13 01:19:02.833 W/ActivityManager( 1621): 	at android.os.BinderProxy.transact(Binder.java:503)
+
+11-13 01:19:02.833 W/ActivityManager( 1621): 	at android.app.ApplicationThreadProxy.schedulePauseActivity(ApplicationThreadNative.java:727)
+
+11-13 01:19:02.833 W/ActivityManager( 1621): 	at com.android.server.am.ActivityStack.startPausingLocked(ActivityStack.java:867)
+
+11-13 01:19:02.833 W/ActivityManager( 1621): 	at com.android.server.am.ActivityStack.finishActivityLocked(ActivityStack.java:2907)
+
+11-13 01:19:02.833 W/ActivityManager( 1621): 	at com.android.server.am.ActivityStack.finishTopRunningActivityLocked(ActivityStack.java:2763)
+
+11-13 01:19:02.833 W/ActivityManager( 1621): 	at com.android.server.am.ActivityStackSupervisor.finishTopRunningActivityLocked(ActivityStackSupervisor.java:2755)
+
+11-13 01:19:02.833 W/ActivityManager( 1621): 	at com.android.server.am.ActivityManagerService.handleAppCrashLocked(ActivityManagerService.java:11971)
+
+11-13 01:19:02.833 W/ActivityManager( 1621): 	at com.android.server.am.ActivityManagerService.makeAppCrashingLocked(ActivityManagerService.java:11867)
+
+11-13 01:19:02.833 W/ActivityManager( 1621): 	at com.android.server.am.ActivityManagerService.crashApplication(ActivityManagerService.java:12556)
+
+11-13 01:19:02.833 W/ActivityManager( 1621): 	at com.android.server.am.ActivityManagerService.handleApplicationCrashInner(ActivityManagerService.java:12063)
+
+11-13 01:19:02.833 W/ActivityManager( 1621): 	at com.android.server.am.NativeCrashListener$NativeCrashReporter.run(NativeCrashListener.java:86)
+
+11-13 01:19:02.838 W/art     ( 1621): Long monitor contention event with owner method=void com.android.server.am.ActivityManagerService.crashApplication(com.android.server.am.ProcessRecord, android.app.ApplicationErrorReport$CrashInfo) from ActivityManagerService.java:12502 waiters=0 for 112ms
+
+11-13 01:19:02.855 E/SurfaceFlinger( 1282): ro.sf.lcd_density must be defined as a build property
+
+11-13 01:19:02.856 D/OpenGLRenderer( 1621): Use EGL_SWAP_BEHAVIOR_PRESERVED: true
+
+11-13 01:19:02.857 I/ActivityManager( 1621): Process com.yomihub.app (pid 3194) has died
+
+11-13 01:19:02.893 I/AccountManagerService( 1621): getTypesVisibleToCaller: isPermitted? true
+
+11-13 01:19:02.911 I/AccountManagerService( 1621): getTypesVisibleToCaller: isPermitted? true
+
+11-13 01:19:02.913 D/EGL_emulation( 1997): eglMakeCurrent: 0x7f999f861fa0: ver 2 0 (tinfo 0x7f999f842b60)
+
+11-13 01:19:02.915 D/        ( 1621): HostConnection::get() New Host Connection established 0x7f998df547c0, tid 3249
+
+11-13 01:19:02.917 I/OpenGLRenderer( 1621): Initialized EGL, version 1.4
+
+11-13 01:19:02.919 D/EGL_emulation( 1621): eglCreateContext: 0x7f9989b68980: maj 2 min 0 rcv 2
+
+11-13 01:19:02.920 D/EGL_emulation( 1621): eglMakeCurrent: 0x7f9989b68980: ver 2 0 (tinfo 0x7f998ea68d80)
+
+11-13 01:19:02.939 D/EGL_emulation( 1621): eglMakeCurrent: 0x7f9989b68980: ver 2 0 (tinfo 0x7f998ea68d80)
+
+11-13 01:19:03.844 I/AccountManagerService( 1621): getTypesVisibleToCaller: isPermitted? true
+
+11-13 01:19:09.099 I/Vision  ( 2368): Requesting optional module download of ocr.
+
+11-13 01:19:09.100 I/Vision  ( 2368): Exceeded maximum feature download tries for ocr
+
+11-13 01:19:09.100 W/Vision  ( 2368): Request of optional module download of ocr failed.
+
+11-13 01:19:09.119 I/Vision  ( 2368): Checking for download completion for 74778 -- ocr
+
+11-13 01:19:09.916 W/ChimeraConfigurator( 2368): Error syncing flags: qoq: COMMIT_TIMEOUT
+
+11-13 01:19:09.916 I/ChmraDebugLogger( 2368): [79] COMMIT_TIMEOUT
+
+11-13 01:19:09.926 I/ChmraDebugLogger( 2368): [52] null
+
+11-13 01:19:09.940 W/ChimeraConfigService( 2368): Retry attempt was throttled.
+
+11-13 01:19:11.728 E/SurfaceFlinger( 1282): ro.sf.lcd_density must be defined as a build property
+
+11-13 01:19:11.729 D/gralloc_ranchu( 1282): gralloc_alloc: Creating ashmem region of size 8294400
+
+11-13 01:19:11.730 D/        ( 1282): HostConnection::get() New Host Connection established 0x7fa06383dd20, tid 2118
+
+11-13 01:19:11.733 D/        ( 3256): HostConnection::get() New Host Connection established 0x7f64e24d2480, tid 3256
+
+11-13 01:19:11.916 D/AndroidRuntime( 3262): >>>>>> START com.android.internal.os.RuntimeInit uid 0 <<<<<<
+
+11-13 01:19:11.916 D/AndroidRuntime( 3262): CheckJNI is OFF
+
+11-13 01:19:11.924 D/ICU     ( 3262): No timezone override file found: /data/misc/zoneinfo/current/icu/icu_tzdata.dat
+
+11-13 01:19:11.938 E/memtrack( 3262): Couldn't load memtrack module (No such file or directory)
+
+11-13 01:19:11.938 E/android.os.Debug( 3262): failed to load memtrack module: -2
+
+11-13 01:19:11.938 I/Radio-JNI( 3262): register_android_hardware_Radio DONE
+
+11-13 01:19:11.943 D/AndroidRuntime( 3262): Calling main entry com.android.commands.am.Am
+
+11-13 01:19:11.950 D/MediaScannerReceiver( 1759): action: android.intent.action.MEDIA_SCANNER_SCAN_FILE path: /storage/emulated/0/q.png
+
+11-13 01:19:11.953 D/AndroidRuntime( 3262): Shutting down VM
+
+11-13 01:19:13.929 D/hwcomposer( 1282): hw_composer sent 353 syncs in 67s
+
+11-13 01:19:18.020 I/MediaFocusControl( 1621):  AudioFocus  abandonAudioFocus() from [email-da-an]$3@da39dc5
+
+11-13 01:19:18.022 I/ActivityManager( 1621): Killing 2144:com.android.music/u0a40 (adj 15): empty #17
+
+11-13 01:19:19.125 I/Vision  ( 2368): Requesting optional module download of ocr.
+
+11-13 01:19:19.131 I/Vision  ( 2368): Checking for download completion for 84790 -- ocr
+
+11-13 01:19:19.135 I/ChimeraConfigurator( 2368): Starting update, reason: 4 urgentFeatures: vision.ocr:-1
+
+11-13 01:19:27.291 E/SurfaceFlinger( 1282): ro.sf.lcd_density must be defined as a build property
+
+11-13 01:19:27.294 D/gralloc_ranchu( 1282): gralloc_alloc: Creating ashmem region of size 8294400
+
+11-13 01:19:27.295 D/        ( 3275): HostConnection::get() New Host Connection established 0x7fbbf02d2480, tid 3275
+
+11-13 01:19:27.487 D/AndroidRuntime( 3280): >>>>>> START com.android.internal.os.RuntimeInit uid 0 <<<<<<
+
+11-13 01:19:27.489 D/AndroidRuntime( 3280): CheckJNI is OFF
+
+11-13 01:19:27.495 D/ICU     ( 3280): No timezone override file found: /data/misc/zoneinfo/current/icu/icu_tzdata.dat
+
+11-13 01:19:27.512 E/memtrack( 3280): Couldn't load memtrack module (No such file or directory)
+
+11-13 01:19:27.512 E/android.os.Debug( 3280): failed to load memtrack module: -2
+
+11-13 01:19:27.513 I/Radio-JNI( 3280): register_android_hardware_Radio DONE
+
+11-13 01:19:27.518 D/AndroidRuntime( 3280): Calling main entry com.android.commands.am.Am
+
+11-13 01:19:27.525 D/MediaScannerReceiver( 1759): action: android.intent.action.MEDIA_SCANNER_SCAN_FILE path: /storage/emulated/0/q.png
+
+11-13 01:19:27.527 D/AndroidRuntime( 3280): Shutting down VM
+
+11-13 01:19:28.067 D/AndroidRuntime( 3295): >>>>>> START com.android.internal.os.RuntimeInit uid 0 <<<<<<
+
+11-13 01:19:28.067 D/AndroidRuntime( 3295): CheckJNI is OFF
+
+11-13 01:19:28.074 D/ICU     ( 3295): No timezone override file found: /data/misc/zoneinfo/current/icu/icu_tzdata.dat
+
+11-13 01:19:28.089 E/memtrack( 3295): Couldn't load memtrack module (No such file or directory)
+
+11-13 01:19:28.089 E/android.os.Debug( 3295): failed to load memtrack module: -2
+
+11-13 01:19:28.090 I/Radio-JNI( 3295): register_android_hardware_Radio DONE
+
+11-13 01:19:28.094 D/AndroidRuntime( 3295): Calling main entry com.android.commands.uiautomator.Launcher
+
+11-13 01:19:29.147 W/AccessibilityNodeInfoDumper( 3295): Fetch time: 2ms
+
+11-13 01:19:29.147 W/WindowManager( 1621): Attempted to remove non-existing token: [DA-AN]
+
+11-13 01:19:29.165 I/Vision  ( 2368): Requesting optional module download of ocr.
+
+11-13 01:19:29.165 D/AndroidRuntime( 3295): Shutting down VM
+
+11-13 01:19:29.165 I/Vision  ( 2368): Checking for download completion for 94824 -- ocr
+

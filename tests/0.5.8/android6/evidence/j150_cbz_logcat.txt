@@ -1,0 +1,518 @@
+--------- beginning of main
+
+11-13 09:51:57.358 D/AndroidRuntime( 3215): >>>>>> START com.android.internal.os.RuntimeInit uid 0 <<<<<<
+
+11-13 09:51:57.359 D/AndroidRuntime( 3215): CheckJNI is OFF
+
+11-13 09:51:57.366 D/ICU     ( 3215): No timezone override file found: /data/misc/zoneinfo/current/icu/icu_tzdata.dat
+
+11-13 09:51:57.379 E/memtrack( 3215): Couldn't load memtrack module (No such file or directory)
+
+11-13 09:51:57.379 E/android.os.Debug( 3215): failed to load memtrack module: -2
+
+11-13 09:51:57.380 I/Radio-JNI( 3215): register_android_hardware_Radio DONE
+
+11-13 09:51:57.384 D/AndroidRuntime( 3215): Calling main entry com.android.commands.am.Am
+
+--------- beginning of system
+
+11-13 09:51:57.390 I/ActivityManager( 1623): Force stopping com.yomihub.app appid=10081 user=0: from pid 3215
+
+11-13 09:51:57.390 I/ActivityManager( 1623): Killing 3029:com.yomihub.app/u0a81 (adj 0): stop com.yomihub.app
+
+11-13 09:51:57.396 W/InputDispatcher( 1623): channel 'dcd30aa com.yomihub.app/com.kodjodevf.mangayomi.MainActivity (server)' ~ Consumer closed input channel or an error occurred.  events=0x9
+
+11-13 09:51:57.396 E/InputDispatcher( 1623): channel 'dcd30aa com.yomihub.app/com.kodjodevf.mangayomi.MainActivity (server)' ~ Channel is unrecoverably broken and will be disposed!
+
+11-13 09:51:57.398 I/WindowState( 1623): WIN DEATH: Window{f33a7d0 u0 SurfaceView}
+
+11-13 09:51:57.398 D/GraphicsStats( 1623): Buffer count: 2
+
+11-13 09:51:57.401 I/WindowState( 1623): WIN DEATH: Window{dcd30aa u0 com.yomihub.app/com.kodjodevf.mangayomi.MainActivity}
+
+11-13 09:51:57.401 W/InputDispatcher( 1623): Attempted to unregister already unregistered input channel 'dcd30aa com.yomihub.app/com.kodjodevf.mangayomi.MainActivity (server)'
+
+11-13 09:51:57.471 W/ActivityManager( 1623): Force removing ActivityRecord{668833 u0 com.yomihub.app/com.kodjodevf.mangayomi.MainActivity t28}: app died, no saved state
+
+11-13 09:51:57.479 D/AndroidRuntime( 3215): Shutting down VM
+
+11-13 09:51:57.479 W/ActivityManager( 1623): Spurious death for ProcessRecord{461e423 0:com.yomihub.app/u0a81}, curProc for 3029: null
+
+11-13 09:51:57.511 D/EGL_emulation( 1983): eglMakeCurrent: 0x7f3b83de1fa0: ver 2 0 (tinfo 0x7f3b83dc2be0)
+
+11-13 09:51:57.514 W/InputMethodManagerService( 1623): Got RemoteException sending setActive(false) notification to pid 3029 uid 10081
+
+11-13 09:51:57.551 I/AccountManagerService( 1623): getTypesVisibleToCaller: isPermitted? true
+
+11-13 09:51:57.607 W/PathParser( 1733): Points are too far apart 4.030360828967057
+
+11-13 09:51:57.607 W/PathParser( 1733): Points are too far apart 4.030360538880159
+
+11-13 09:51:57.624 W/PathParser( 1733): Points are too far apart 4.030360828967057
+
+11-13 09:51:57.625 W/PathParser( 1733): Points are too far apart 4.030360538880159
+
+11-13 09:51:57.642 W/PathParser( 1733): Points are too far apart 4.030360828967057
+
+11-13 09:51:57.642 W/PathParser( 1733): Points are too far apart 4.030360538880159
+
+11-13 09:51:57.659 W/PathParser( 1733): Points are too far apart 4.030360828967057
+
+11-13 09:51:57.659 W/PathParser( 1733): Points are too far apart 4.030360538880159
+
+11-13 09:51:57.679 W/PathParser( 1733): Points are too far apart 4.030360828967057
+
+11-13 09:51:57.679 W/PathParser( 1733): Points are too far apart 4.030360538880159
+
+11-13 09:51:57.695 W/PathParser( 1733): Points are too far apart 4.030360828967057
+
+11-13 09:51:57.695 W/PathParser( 1733): Points are too far apart 4.030360538880159
+
+11-13 09:51:57.720 W/PathParser( 1733): Points are too far apart 4.030360828967057
+
+11-13 09:51:57.720 W/PathParser( 1733): Points are too far apart 4.030360538880159
+
+11-13 09:51:57.911 D/AndroidRuntime( 3226): >>>>>> START com.android.internal.os.RuntimeInit uid 0 <<<<<<
+
+11-13 09:51:57.912 D/AndroidRuntime( 3226): CheckJNI is OFF
+
+11-13 09:51:57.919 D/ICU     ( 3226): No timezone override file found: /data/misc/zoneinfo/current/icu/icu_tzdata.dat
+
+11-13 09:51:57.931 E/memtrack( 3226): Couldn't load memtrack module (No such file or directory)
+
+11-13 09:51:57.931 E/android.os.Debug( 3226): failed to load memtrack module: -2
+
+11-13 09:51:57.932 I/Radio-JNI( 3226): register_android_hardware_Radio DONE
+
+11-13 09:51:57.937 D/AndroidRuntime( 3226): Calling main entry com.android.commands.input.Input
+
+11-13 09:51:57.940 I/Input   ( 3226): injectKeyEvent: KeyEvent { action=ACTION_DOWN, keyCode=KEYCODE_WAKEUP, scanCode=0, metaState=0, flags=0x0, repeatCount=0, eventTime=110683, downTime=110683, deviceId=-1, source=0x101 }
+
+11-13 09:51:57.941 I/Input   ( 3226): injectKeyEvent: KeyEvent { action=ACTION_UP, keyCode=KEYCODE_WAKEUP, scanCode=0, metaState=0, flags=0x0, repeatCount=0, eventTime=110683, downTime=110683, deviceId=-1, source=0x101 }
+
+11-13 09:51:57.941 D/AndroidRuntime( 3226): Shutting down VM
+
+11-13 09:51:58.271 D/AndroidRuntime( 3235): >>>>>> START com.android.internal.os.RuntimeInit uid 0 <<<<<<
+
+11-13 09:51:58.272 D/AndroidRuntime( 3235): CheckJNI is OFF
+
+11-13 09:51:58.279 D/ICU     ( 3235): No timezone override file found: /data/misc/zoneinfo/current/icu/icu_tzdata.dat
+
+11-13 09:51:58.292 E/memtrack( 3235): Couldn't load memtrack module (No such file or directory)
+
+11-13 09:51:58.292 E/android.os.Debug( 3235): failed to load memtrack module: -2
+
+11-13 09:51:58.293 I/Radio-JNI( 3235): register_android_hardware_Radio DONE
+
+11-13 09:51:58.298 D/AndroidRuntime( 3235): Calling main entry com.android.commands.am.Am
+
+11-13 09:51:58.304 I/ActivityManager( 1623): START u0 {flg=0x10000000 cmp=com.yomihub.app/com.kodjodevf.mangayomi.MainActivity} from uid 0 on display 0
+
+11-13 09:51:58.319 D/AndroidRuntime( 3235): Shutting down VM
+
+11-13 09:51:58.338 I/ActivityManager( 1623): Start proc 3244:com.yomihub.app/u0a81 for activity com.yomihub.app/com.kodjodevf.mangayomi.MainActivity
+
+11-13 09:51:58.363 D/gralloc_ranchu( 1253): gralloc_alloc: Creating ashmem region of size 8294400
+
+11-13 09:51:58.424 D/EGL_emulation( 1983): eglMakeCurrent: 0x7f3b83de1fa0: ver 2 0 (tinfo 0x7f3b83dc2be0)
+
+11-13 09:51:58.427 E/Surface ( 1983): getSlotFromBufferLocked: unknown buffer: 0x7f3b80325900
+
+11-13 09:51:58.523 D/skia    ( 3244): [SkFontMgr Android Parser] '/product/etc/fonts_customization.xml' could not be opened
+
+11-13 09:51:58.574 I/flutter ( 3244): [IMPORTANT:flutter/shell/common/shell.cc(528)] [Action Required]: Impeller opt-out deprecated.
+
+11-13 09:51:58.574 I/flutter ( 3244):     The application opted out of Impeller by either using the
+
+11-13 09:51:58.574 I/flutter ( 3244):     `--no-enable-impeller` flag or the
+
+11-13 09:51:58.574 I/flutter ( 3244):     `io.flutter.embedding.android.EnableImpeller` `AndroidManifest.xml` entry.
+
+11-13 09:51:58.574 I/flutter ( 3244):     These options are going to go away in an upcoming Flutter release. Remove
+
+11-13 09:51:58.574 I/flutter ( 3244):     the explicit opt-out. If you need to opt-out, please report a bug describing
+
+11-13 09:51:58.574 I/flutter ( 3244):     the issue.
+
+11-13 09:51:58.574 I/flutter ( 3244): 
+
+11-13 09:51:58.574 I/flutter ( 3244):     https://github.com/flutter/flutter/issues/new?template=02_bug.yml
+
+11-13 09:51:58.574 I/flutter ( 3244): 
+
+11-13 09:51:58.575 D/        ( 3244): HostConnection::get() New Host Connection established 0x7f3b7fae6480, tid 3244
+
+11-13 09:51:58.583 D/EGL_emulation( 3244): eglCreateContext: 0x7f3b80311180: maj 2 min 0 rcv 2
+
+11-13 09:51:58.585 D/EGL_emulation( 3244): eglCreateContext: 0x7f3b80311ea0: maj 2 min 0 rcv 2
+
+11-13 09:51:58.587 D/        ( 3244): HostConnection::get() New Host Connection established 0x7f3b7fae66c0, tid 3260
+
+11-13 09:51:58.593 D/EGL_emulation( 3244): eglMakeCurrent: 0x7f3b80311ea0: ver 2 0 (tinfo 0x7f3b7fa94840)
+
+11-13 09:51:58.638 I/YomiA6Tls( 3244): TMPDIR = /data/user/0/com.yomihub.app/cache
+
+11-13 09:51:58.688 I/YomiA6Tls( 3244): Android 23: thêm 121 CA gốc đóng gói vào kho tin cậy Java
+
+11-13 09:51:58.716 I/TextToSpeech( 3244): Sucessfully bound to com.svox.pico
+
+11-13 09:51:58.719 V/SynthProxy( 3050): About to load libttspico.so, applyFilter=true
+
+11-13 09:51:58.726 I/SVOX Pico Engine( 3050): loaded en-US successfully
+
+11-13 09:51:58.731 I/media_kit( 3244): package:media_kit_libs_android_video attached.
+
+11-13 09:51:58.733 D/media_kit( 3244): Android
+
+11-13 09:51:58.733 D/media_kit( 3244): generic_x86_64
+
+11-13 09:51:58.733 D/media_kit( 3244): Android/sdk_google_phone_x86_64/generic_x86_64:6.0/MASTER/6695544:userdebug/test-keys
+
+11-13 09:51:58.733 D/media_kit( 3244): ranchu
+
+11-13 09:51:58.733 D/media_kit( 3244): Android SDK built for x86_64
+
+11-13 09:51:58.733 D/media_kit( 3244): unknown
+
+11-13 09:51:58.733 D/media_kit( 3244): sdk_google_phone_x86_64
+
+11-13 09:51:58.733 I/media_kit( 3244): Saved application context.
+
+11-13 09:51:58.852 E/SurfaceFlinger( 1253): ro.sf.lcd_density must be defined as a build property
+
+11-13 09:51:58.853 D/OpenGLRenderer( 3244): Use EGL_SWAP_BEHAVIOR_PRESERVED: true
+
+11-13 09:51:58.897 I/flutter ( 3244): [YomiA6Tls] Dart: them 121 CA goc dong goi (SDK < 24)
+
+11-13 09:51:58.905 I/TextToSpeech( 3244): Connected to ComponentInfo{com.svox.pico/com.svox.pico.PicoService}
+
+11-13 09:51:58.912 I/TextToSpeech( 3244): Set up connection to ComponentInfo{com.svox.pico/com.svox.pico.PicoService}
+
+11-13 09:51:58.918 I/art     ( 3244): Rejecting re-init on previously-failed class java.lang.Class<androidx.window.layout.adapter.sidecar.DistinctElementSidecarCallback>
+
+11-13 09:51:58.918 I/art     ( 3244): Rejecting re-init on previously-failed class java.lang.Class<androidx.window.layout.adapter.sidecar.DistinctElementSidecarCallback>
+
+11-13 09:51:58.918 I/art     ( 3244): Rejecting re-init on previously-failed class java.lang.Class<androidx.window.layout.adapter.sidecar.SidecarCompat$TranslatingCallback>
+
+11-13 09:51:58.918 I/art     ( 3244): Rejecting re-init on previously-failed class java.lang.Class<androidx.window.layout.adapter.sidecar.SidecarCompat$TranslatingCallback>
+
+11-13 09:51:58.993 I/OpenGLRenderer( 3244): Initialized EGL, version 1.4
+
+11-13 09:51:58.994 D/        ( 3244): HostConnection::get() New Host Connection established 0x7f3b703b5060, tid 3267
+
+11-13 09:51:59.000 D/EGL_emulation( 3244): eglCreateContext: 0x7f3b703f60a0: maj 2 min 0 rcv 2
+
+11-13 09:51:59.001 D/EGL_emulation( 3244): eglMakeCurrent: 0x7f3b703f60a0: ver 2 0 (tinfo 0x7f3b703e1b80)
+
+11-13 09:51:59.014 D/EGL_emulation( 3244): eglMakeCurrent: 0x7f3b703f60a0: ver 2 0 (tinfo 0x7f3b703e1b80)
+
+11-13 09:51:59.065 D/        ( 3244): HostConnection::get() New Host Connection established 0x7f3b7fae8ee0, tid 3259
+
+11-13 09:51:59.070 D/EGL_emulation( 3244): eglMakeCurrent: 0x7f3b80311180: ver 2 0 (tinfo 0x7f3b7fa94760)
+
+11-13 09:51:59.073 D/EGL_emulation( 3244): eglCreateContext: 0x7f3b83de5240: maj 2 min 0 rcv 2
+
+11-13 09:51:59.074 D/EGL_emulation( 3244): eglMakeCurrent: 0x7f3b83de5240: ver 2 0 (tinfo 0x7f3b7fa94760)
+
+11-13 09:51:59.075 D/EGL_emulation( 3244): eglMakeCurrent: 0x7f3b80311180: ver 2 0 (tinfo 0x7f3b7fa94760)
+
+11-13 09:51:59.081 D/EGL_emulation( 3244): eglMakeCurrent: 0x7f3b80311180: ver 2 0 (tinfo 0x7f3b7fa94760)
+
+11-13 09:51:59.103 I/flutter ( 3244): IsarCore using libmdbx: v0.13.8-temp-upstream-fix
+
+11-13 09:51:59.429 I/TorService( 3244): Acquired lock
+
+11-13 09:51:59.800 I/ActivityManager( 1623): Displayed com.yomihub.app/com.kodjodevf.mangayomi.MainActivity: +1s481ms
+
+11-13 09:51:59.828 W/PathParser( 1733): Points are too far apart 4.030360828967057
+
+11-13 09:51:59.828 W/PathParser( 1733): Points are too far apart 4.030360538880159
+
+11-13 09:51:59.860 W/PathParser( 1733): Points are too far apart 4.030360828967057
+
+11-13 09:51:59.860 W/PathParser( 1733): Points are too far apart 4.030360538880159
+
+11-13 09:51:59.865 W/PathParser( 1733): Points are too far apart 4.030360828967057
+
+11-13 09:51:59.865 W/PathParser( 1733): Points are too far apart 4.030360538880159
+
+11-13 09:51:59.893 W/PathParser( 1733): Points are too far apart 4.030360828967057
+
+11-13 09:51:59.894 W/PathParser( 1733): Points are too far apart 4.030360538880159
+
+11-13 09:51:59.925 W/PathParser( 1733): Points are too far apart 4.030360828967057
+
+11-13 09:51:59.925 W/PathParser( 1733): Points are too far apart 4.030360538880159
+
+11-13 09:51:59.962 W/PathParser( 1733): Points are too far apart 4.030360828967057
+
+11-13 09:51:59.962 W/PathParser( 1733): Points are too far apart 4.030360538880159
+
+11-13 09:52:01.244 I/flutter ( 3244): [LocalLibraryScanner] _scanDirectory start: name=local, path=/storage/emulated/0/YomiHub/local, platform=android, platformVersion=sdk_google_phone_x86_64-userdebug 6.0 MASTER 6695544 test-keys, configuredFolders=1
+
+11-13 09:52:01.244 I/flutter ( 3244): [LocalLibraryScanner] configured local folders: name=local, path=/storage/emulated/0/YomiHub/local
+
+11-13 09:52:01.247 I/flutter ( 3244): [LocalLibraryScanner] _scanDirectory directory probe [initial]: path=/storage/emulated/0/YomiHub/local, absolutePath=/storage/emulated/0/YomiHub/local, normalizedPath=/storage/emulated/0/YomiHub/local, parent=/storage/emulated/0/YomiHub, exists=true, parentExists=true, statType=directory, statMode=rwxrwx---, modified=2026-11-13T09:36:32.412
+
+11-13 09:52:01.254 I/flutter ( 3244): [LocalLibraryScanner] _scanDirectory root entries: path=/storage/emulated/0/YomiHub/local, total=4, folders=0, preview=_File:A6 Test Manga.cbz, _File:A6 Test Novel.epub, _File:A6 Test Video.mp4, _File:A6 Test Manga JPEG.cbz
+
+11-13 09:52:01.254 I/flutter ( 3244): [LocalLibraryScanner] title folders: top=0, titles=0
+
+11-13 09:52:01.254 I/flutter ( 3244): [LocalLibraryScanner] _scanDirectory scan summary: folder=/storage/emulated/0/YomiHub/local, processedMangas=4, newMangas=0, newChapters=0
+
+11-13 09:52:01.301 W/art     ( 3244): Long monitor contention event with owner method=void java.lang.Object.wait!() from Object.java:4294967294 waiters=0 for 850ms
+
+11-13 09:52:04.480 I/Vision  ( 2370): Requesting optional module download of ocr.
+
+11-13 09:52:04.481 I/Vision  ( 2370): Checking for download completion for 127226 -- ocr
+
+11-13 09:52:04.879 I/WebViewFactory( 3244): Loading com.android.webview version 44.0.2403.119 (code 246011960)
+
+11-13 09:52:04.887 W/System  ( 3244): ClassLoader referenced unknown path: /system/app/webview/lib/x86_64
+
+11-13 09:52:04.897 I/LibraryLoader( 3244): Time to load native libraries: 5 ms (timestamps 7637-7642)
+
+11-13 09:52:04.897 I/LibraryLoader( 3244): Expected native library version number "",actual native library version number ""
+
+11-13 09:52:07.424 W/art     ( 3244): Native thread exiting without having called DetachCurrentThread (maybe it's going to use a pthread_key_create destructor?): Thread[15,tid=3274,Native,Thread*=0x7f3b6c116400,peer=0x132a30a0,"Thread-140"]
+
+11-13 09:52:10.270 D/hwcomposer( 1253): hw_composer sent 577 syncs in 61s
+
+11-13 09:52:14.486 I/Vision  ( 2370): Requesting optional module download of ocr.
+
+11-13 09:52:14.486 I/Vision  ( 2370): Checking for download completion for 137231 -- ocr
+
+11-13 09:52:14.709 W/ChimeraConfigurator( 2370): Error syncing flags: qoq: COMMIT_TIMEOUT
+
+11-13 09:52:14.709 I/ChmraDebugLogger( 2370): [79] COMMIT_TIMEOUT
+
+11-13 09:52:14.710 I/ChmraDebugLogger( 2370): [52] null
+
+11-13 09:52:14.710 W/ChimeraConfigService( 2370): Retry attempt was throttled.
+
+11-13 09:52:20.687 D/AndroidRuntime( 3308): >>>>>> START com.android.internal.os.RuntimeInit uid 0 <<<<<<
+
+11-13 09:52:20.688 D/AndroidRuntime( 3308): CheckJNI is OFF
+
+11-13 09:52:20.695 D/ICU     ( 3308): No timezone override file found: /data/misc/zoneinfo/current/icu/icu_tzdata.dat
+
+11-13 09:52:20.712 E/memtrack( 3308): Couldn't load memtrack module (No such file or directory)
+
+11-13 09:52:20.712 E/android.os.Debug( 3308): failed to load memtrack module: -2
+
+11-13 09:52:20.713 I/Radio-JNI( 3308): register_android_hardware_Radio DONE
+
+11-13 09:52:20.717 D/AndroidRuntime( 3308): Calling main entry com.android.commands.uiautomator.Launcher
+
+11-13 09:52:21.777 W/AccessibilityNodeInfoDumper( 3308): Fetch time: 1ms
+
+11-13 09:52:21.777 W/WindowManager( 1623): Attempted to remove non-existing token: [DA-AN]
+
+11-13 09:52:21.794 D/AndroidRuntime( 3308): Shutting down VM
+
+11-13 09:52:22.181 D/AndroidRuntime( 3320): >>>>>> START com.android.internal.os.RuntimeInit uid 0 <<<<<<
+
+11-13 09:52:22.182 D/AndroidRuntime( 3320): CheckJNI is OFF
+
+11-13 09:52:22.191 D/ICU     ( 3320): No timezone override file found: /data/misc/zoneinfo/current/icu/icu_tzdata.dat
+
+11-13 09:52:22.207 E/memtrack( 3320): Couldn't load memtrack module (No such file or directory)
+
+11-13 09:52:22.207 E/android.os.Debug( 3320): failed to load memtrack module: -2
+
+11-13 09:52:22.207 I/Radio-JNI( 3320): register_android_hardware_Radio DONE
+
+11-13 09:52:22.212 D/AndroidRuntime( 3320): Calling main entry com.android.commands.input.Input
+
+11-13 09:52:22.216 I/Input   ( 3320): injectMotionEvent: MotionEvent { action=ACTION_DOWN, actionButton=0, id[0]=0, x[0]=756.0, y[0]=1815.0, toolType[0]=TOOL_TYPE_UNKNOWN, buttonState=0, metaState=0, flags=0x0, edgeFlags=0x0, pointerCount=1, historySize=0, eventTime=134958, downTime=134958, deviceId=0, source=0x1002 }
+
+11-13 09:52:22.220 I/Input   ( 3320): injectMotionEvent: MotionEvent { action=ACTION_UP, actionButton=0, id[0]=0, x[0]=756.0, y[0]=1815.0, toolType[0]=TOOL_TYPE_UNKNOWN, buttonState=0, metaState=0, flags=0x0, edgeFlags=0x0, pointerCount=1, historySize=0, eventTime=134958, downTime=134958, deviceId=0, source=0x1002 }
+
+11-13 09:52:22.223 D/AndroidRuntime( 3320): Shutting down VM
+
+11-13 09:52:24.492 I/Vision  ( 2370): Requesting optional module download of ocr.
+
+11-13 09:52:24.493 I/Vision  ( 2370): Exceeded maximum feature download tries for ocr
+
+11-13 09:52:24.493 W/Vision  ( 2370): Request of optional module download of ocr failed.
+
+11-13 09:52:24.493 I/Vision  ( 2370): Checking for download completion for 147238 -- ocr
+
+11-13 09:52:25.372 W/audio_hw_generic( 1346): Not supplying enough data to HAL, expected position 411919 , only wrote 275637
+
+11-13 09:52:26.558 D/AndroidRuntime( 3332): >>>>>> START com.android.internal.os.RuntimeInit uid 0 <<<<<<
+
+11-13 09:52:26.558 D/AndroidRuntime( 3332): CheckJNI is OFF
+
+11-13 09:52:26.565 D/ICU     ( 3332): No timezone override file found: /data/misc/zoneinfo/current/icu/icu_tzdata.dat
+
+11-13 09:52:26.580 E/memtrack( 3332): Couldn't load memtrack module (No such file or directory)
+
+11-13 09:52:26.580 E/android.os.Debug( 3332): failed to load memtrack module: -2
+
+11-13 09:52:26.581 I/Radio-JNI( 3332): register_android_hardware_Radio DONE
+
+11-13 09:52:26.584 D/AndroidRuntime( 3332): Calling main entry com.android.commands.input.Input
+
+11-13 09:52:26.588 I/Input   ( 3332): injectMotionEvent: MotionEvent { action=ACTION_DOWN, actionButton=0, id[0]=0, x[0]=194.0, y[0]=415.0, toolType[0]=TOOL_TYPE_UNKNOWN, buttonState=0, metaState=0, flags=0x0, edgeFlags=0x0, pointerCount=1, historySize=0, eventTime=139330, downTime=139330, deviceId=0, source=0x1002 }
+
+11-13 09:52:26.591 I/Input   ( 3332): injectMotionEvent: MotionEvent { action=ACTION_UP, actionButton=0, id[0]=0, x[0]=194.0, y[0]=415.0, toolType[0]=TOOL_TYPE_UNKNOWN, buttonState=0, metaState=0, flags=0x0, edgeFlags=0x0, pointerCount=1, historySize=0, eventTime=139330, downTime=139330, deviceId=0, source=0x1002 }
+
+11-13 09:52:26.593 D/AndroidRuntime( 3332): Shutting down VM
+
+11-13 09:52:26.822 I/GmscoreIpa( 2370): how are you::
+
+11-13 09:52:29.755 W/audio_hw_generic( 1346): Not supplying enough data to HAL, expected position 551563 , only wrote 414447
+
+11-13 09:52:29.955 D/AndroidRuntime( 3341): >>>>>> START com.android.internal.os.RuntimeInit uid 0 <<<<<<
+
+11-13 09:52:29.956 D/AndroidRuntime( 3341): CheckJNI is OFF
+
+11-13 09:52:29.964 D/ICU     ( 3341): No timezone override file found: /data/misc/zoneinfo/current/icu/icu_tzdata.dat
+
+11-13 09:52:29.978 E/memtrack( 3341): Couldn't load memtrack module (No such file or directory)
+
+11-13 09:52:29.978 E/android.os.Debug( 3341): failed to load memtrack module: -2
+
+11-13 09:52:29.979 I/Radio-JNI( 3341): register_android_hardware_Radio DONE
+
+11-13 09:52:29.983 D/AndroidRuntime( 3341): Calling main entry com.android.commands.input.Input
+
+11-13 09:52:29.986 I/Input   ( 3341): injectMotionEvent: MotionEvent { action=ACTION_DOWN, actionButton=0, id[0]=0, x[0]=300.0, y[0]=1240.0, toolType[0]=TOOL_TYPE_UNKNOWN, buttonState=0, metaState=0, flags=0x0, edgeFlags=0x0, pointerCount=1, historySize=0, eventTime=142730, downTime=142730, deviceId=0, source=0x1002 }
+
+11-13 09:52:29.988 I/Input   ( 3341): injectMotionEvent: MotionEvent { action=ACTION_UP, actionButton=0, id[0]=0, x[0]=300.0, y[0]=1240.0, toolType[0]=TOOL_TYPE_UNKNOWN, buttonState=0, metaState=0, flags=0x0, edgeFlags=0x0, pointerCount=1, historySize=0, eventTime=142730, downTime=142730, deviceId=0, source=0x1002 }
+
+11-13 09:52:29.989 D/AndroidRuntime( 3341): Shutting down VM
+
+11-13 09:52:30.034 D/AudioFlinger( 1346): mixer(0xf4340000) throttle end: throttle time(11)
+
+11-13 09:52:33.123 W/audio_hw_generic( 1346): Not supplying enough data to HAL, expected position 687644 , only wrote 551935
+
+11-13 09:52:34.499 I/Vision  ( 2370): Requesting optional module download of ocr.
+
+11-13 09:52:34.503 I/Vision  ( 2370): Checking for download completion for 157248 -- ocr
+
+11-13 09:52:34.511 I/ChimeraConfigurator( 2370): Starting update, reason: 4 urgentFeatures: vision.ocr:-1
+
+11-13 09:52:40.371 D/AndroidRuntime( 3362): >>>>>> START com.android.internal.os.RuntimeInit uid 0 <<<<<<
+
+11-13 09:52:40.371 D/AndroidRuntime( 3362): CheckJNI is OFF
+
+11-13 09:52:40.379 D/ICU     ( 3362): No timezone override file found: /data/misc/zoneinfo/current/icu/icu_tzdata.dat
+
+11-13 09:52:40.397 E/memtrack( 3362): Couldn't load memtrack module (No such file or directory)
+
+11-13 09:52:40.397 E/android.os.Debug( 3362): failed to load memtrack module: -2
+
+11-13 09:52:40.398 I/Radio-JNI( 3362): register_android_hardware_Radio DONE
+
+11-13 09:52:40.403 D/AndroidRuntime( 3362): Calling main entry com.android.commands.uiautomator.Launcher
+
+11-13 09:52:41.494 W/AccessibilityNodeInfoDumper( 3362): Fetch time: 4ms
+
+11-13 09:52:41.495 W/WindowManager( 1623): Attempted to remove non-existing token: [DA-AN]
+
+11-13 09:52:41.516 D/AndroidRuntime( 3362): Shutting down VM
+
+11-13 09:52:41.972 D/AndroidRuntime( 3374): >>>>>> START com.android.internal.os.RuntimeInit uid 0 <<<<<<
+
+11-13 09:52:41.972 D/AndroidRuntime( 3374): CheckJNI is OFF
+
+11-13 09:52:41.979 D/ICU     ( 3374): No timezone override file found: /data/misc/zoneinfo/current/icu/icu_tzdata.dat
+
+11-13 09:52:41.992 E/memtrack( 3374): Couldn't load memtrack module (No such file or directory)
+
+11-13 09:52:41.992 E/android.os.Debug( 3374): failed to load memtrack module: -2
+
+11-13 09:52:41.993 I/Radio-JNI( 3374): register_android_hardware_Radio DONE
+
+11-13 09:52:41.997 D/AndroidRuntime( 3374): Calling main entry com.android.commands.input.Input
+
+11-13 09:52:42.000 I/Input   ( 3374): injectMotionEvent: MotionEvent { action=ACTION_DOWN, actionButton=0, id[0]=0, x[0]=270.0, y[0]=808.0, toolType[0]=TOOL_TYPE_UNKNOWN, buttonState=0, metaState=0, flags=0x0, edgeFlags=0x0, pointerCount=1, historySize=0, eventTime=154743, downTime=154743, deviceId=0, source=0x1002 }
+
+11-13 09:52:42.002 I/Input   ( 3374): injectMotionEvent: MotionEvent { action=ACTION_UP, actionButton=0, id[0]=0, x[0]=270.0, y[0]=808.0, toolType[0]=TOOL_TYPE_UNKNOWN, buttonState=0, metaState=0, flags=0x0, edgeFlags=0x0, pointerCount=1, historySize=0, eventTime=154743, downTime=154743, deviceId=0, source=0x1002 }
+
+11-13 09:52:42.003 D/AndroidRuntime( 3374): Shutting down VM
+
+11-13 09:52:44.507 I/Vision  ( 2370): Requesting optional module download of ocr.
+
+11-13 09:52:44.508 I/Vision  ( 2370): Checking for download completion for 167253 -- ocr
+
+11-13 09:52:45.195 W/audio_hw_generic( 1346): Not supplying enough data to HAL, expected position 830437 , only wrote 692067
+
+11-13 09:52:48.345 D/AndroidRuntime( 3387): >>>>>> START com.android.internal.os.RuntimeInit uid 0 <<<<<<
+
+11-13 09:52:48.346 D/AndroidRuntime( 3387): CheckJNI is OFF
+
+11-13 09:52:48.353 D/ICU     ( 3387): No timezone override file found: /data/misc/zoneinfo/current/icu/icu_tzdata.dat
+
+11-13 09:52:48.371 E/memtrack( 3387): Couldn't load memtrack module (No such file or directory)
+
+11-13 09:52:48.371 E/android.os.Debug( 3387): failed to load memtrack module: -2
+
+11-13 09:52:48.372 I/Radio-JNI( 3387): register_android_hardware_Radio DONE
+
+11-13 09:52:48.376 D/AndroidRuntime( 3387): Calling main entry com.android.commands.uiautomator.Launcher
+
+11-13 09:52:49.430 W/AccessibilityNodeInfoDumper( 3387): Fetch time: 1ms
+
+11-13 09:52:49.431 W/WindowManager( 1623): Attempted to remove non-existing token: [DA-AN]
+
+11-13 09:52:49.446 D/AndroidRuntime( 3387): Shutting down VM
+
+11-13 09:52:49.854 D/AndroidRuntime( 3399): >>>>>> START com.android.internal.os.RuntimeInit uid 0 <<<<<<
+
+11-13 09:52:49.855 D/AndroidRuntime( 3399): CheckJNI is OFF
+
+11-13 09:52:49.864 D/ICU     ( 3399): No timezone override file found: /data/misc/zoneinfo/current/icu/icu_tzdata.dat
+
+11-13 09:52:49.879 E/memtrack( 3399): Couldn't load memtrack module (No such file or directory)
+
+11-13 09:52:49.879 E/android.os.Debug( 3399): failed to load memtrack module: -2
+
+11-13 09:52:49.880 I/Radio-JNI( 3399): register_android_hardware_Radio DONE
+
+11-13 09:52:49.885 D/AndroidRuntime( 3399): Calling main entry com.android.commands.input.Input
+
+11-13 09:52:49.889 I/Input   ( 3399): injectMotionEvent: MotionEvent { action=ACTION_DOWN, actionButton=0, id[0]=0, x[0]=540.0, y[0]=1505.0, toolType[0]=TOOL_TYPE_UNKNOWN, buttonState=0, metaState=0, flags=0x0, edgeFlags=0x0, pointerCount=1, historySize=0, eventTime=162631, downTime=162631, deviceId=0, source=0x1002 }
+
+11-13 09:52:49.891 I/Input   ( 3399): injectMotionEvent: MotionEvent { action=ACTION_UP, actionButton=0, id[0]=0, x[0]=540.0, y[0]=1505.0, toolType[0]=TOOL_TYPE_UNKNOWN, buttonState=0, metaState=0, flags=0x0, edgeFlags=0x0, pointerCount=1, historySize=0, eventTime=162631, downTime=162631, deviceId=0, source=0x1002 }
+
+11-13 09:52:49.892 D/AndroidRuntime( 3399): Shutting down VM
+
+11-13 09:52:49.926 I/flutter ( 3244): [LocalLibraryScanner] resolveLocalArchivePath directory probe [initial]: path=/storage/emulated/0/YomiHub/local, absolutePath=/storage/emulated/0/YomiHub/local, normalizedPath=/storage/emulated/0/YomiHub/local, parent=/storage/emulated/0/YomiHub, exists=true, parentExists=true, statType=directory, statMode=rwxrwx---, modified=2026-11-13T09:36:32.412
+
+11-13 09:52:53.069 W/audio_hw_generic( 1346): Not supplying enough data to HAL, expected position 969264 , only wrote 831538
+
+11-13 09:52:54.515 I/Vision  ( 2370): Requesting optional module download of ocr.
+
+11-13 09:52:54.515 I/Vision  ( 2370): Checking for download completion for 177260 -- ocr
+
+11-13 09:53:02.168 E/SurfaceFlinger( 1253): ro.sf.lcd_density must be defined as a build property
+
+11-13 09:53:02.169 D/gralloc_ranchu( 1253): gralloc_alloc: Creating ashmem region of size 8294400
+
+11-13 09:53:02.170 D/        ( 3416): HostConnection::get() New Host Connection established 0x7f6b11052480, tid 3416
+
+11-13 09:53:02.359 D/AndroidRuntime( 3421): >>>>>> START com.android.internal.os.RuntimeInit uid 0 <<<<<<
+
+11-13 09:53:02.359 D/AndroidRuntime( 3421): CheckJNI is OFF
+
+11-13 09:53:02.370 D/ICU     ( 3421): No timezone override file found: /data/misc/zoneinfo/current/icu/icu_tzdata.dat
+
+11-13 09:53:02.386 E/memtrack( 3421): Couldn't load memtrack module (No such file or directory)
+
+11-13 09:53:02.386 E/android.os.Debug( 3421): failed to load memtrack module: -2
+
+11-13 09:53:02.387 I/Radio-JNI( 3421): register_android_hardware_Radio DONE
+
+11-13 09:53:02.394 D/AndroidRuntime( 3421): Calling main entry com.android.commands.am.Am
+
+11-13 09:53:02.403 D/MediaScannerReceiver( 1746): action: android.intent.action.MEDIA_SCANNER_SCAN_FILE path: /storage/emulated/0/q.png
+
+11-13 09:53:02.410 D/AndroidRuntime( 3421): Shutting down VM
+
+11-13 09:53:02.615 I/AccountManagerService( 1623): getTypesVisibleToCaller: isPermitted? true
+
+11-13 09:53:02.672 I/AccountManagerService( 1623): getTypesVisibleToCaller: isPermitted? true
+

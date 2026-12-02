@@ -1,0 +1,11 @@
+C [21,84][168,210] Show roots
+- [210,111][374,182] Recent
+C [806,84][933,210] Search
+C [933,84][1059,210] More options
+C [21,231][277,357] Images
+C [298,231][529,357] Audio
+C [550,231][798,357] Videos
+C [819,231][1080,357] Documents
+- [63,357][890,515] RECENT FILES ON PHONE
+C [890,373][1017,499] Grid view
+- [455,1237][624,1294] No items

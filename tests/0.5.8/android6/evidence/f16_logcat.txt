@@ -1,0 +1,264 @@
+--------- beginning of main
+
+11-13 06:02:30.923 D/AndroidRuntime( 9049): Shutting down VM
+
+11-13 06:02:31.297 D/AndroidRuntime( 9060): >>>>>> START com.android.internal.os.RuntimeInit uid 0 <<<<<<
+
+11-13 06:02:31.298 D/AndroidRuntime( 9060): CheckJNI is OFF
+
+11-13 06:02:31.306 D/ICU     ( 9060): No timezone override file found: /data/misc/zoneinfo/current/icu/icu_tzdata.dat
+
+11-13 06:02:31.321 E/memtrack( 9060): Couldn't load memtrack module (No such file or directory)
+
+11-13 06:02:31.321 E/android.os.Debug( 9060): failed to load memtrack module: -2
+
+11-13 06:02:31.322 I/Radio-JNI( 9060): register_android_hardware_Radio DONE
+
+11-13 06:02:31.326 D/AndroidRuntime( 9060): Calling main entry com.android.commands.input.Input
+
+11-13 06:02:31.331 I/Input   ( 9060): injectMotionEvent: MotionEvent { action=ACTION_DOWN, actionButton=0, id[0]=0, x[0]=540.0, y[0]=884.0, toolType[0]=TOOL_TYPE_UNKNOWN, buttonState=0, metaState=0, flags=0x0, edgeFlags=0x0, pointerCount=1, historySize=0, eventTime=12636742, downTime=12636742, deviceId=0, source=0x1002 }
+
+11-13 06:02:31.333 I/Input   ( 9060): injectMotionEvent: MotionEvent { action=ACTION_UP, actionButton=0, id[0]=0, x[0]=540.0, y[0]=884.0, toolType[0]=TOOL_TYPE_UNKNOWN, buttonState=0, metaState=0, flags=0x0, edgeFlags=0x0, pointerCount=1, historySize=0, eventTime=12636742, downTime=12636742, deviceId=0, source=0x1002 }
+
+11-13 06:02:31.335 D/AndroidRuntime( 9060): Shutting down VM
+
+11-13 06:02:31.388 I/TorService( 8785): Acquired lock
+
+--------- beginning of crash
+
+11-13 06:02:31.475 E/AndroidRuntime( 8785): FATAL EXCEPTION: ControlSocket
+
+11-13 06:02:31.475 E/AndroidRuntime( 8785): Process: com.yomihub.app, PID: 8785
+
+11-13 06:02:31.475 E/AndroidRuntime( 8785): java.lang.NoSuchMethodError: No direct method <init>(Ljava/io/File;)V in class Landroid/os/FileObserver; or its super classes (declaration of 'android.os.FileObserver' appears in /system/framework/framework.jar)
+
+11-13 06:02:31.475 E/AndroidRuntime( 8785): 	at org.torproject.jni.TorService$1$1.<init>(r8-map-id-68f3e327ec91bb3d24927aca48613f530af152fe90a7f676bf084d298d899194:3)
+
+11-13 06:02:31.475 E/AndroidRuntime( 8785): 	at org.torproject.jni.TorService$1.run(r8-map-id-68f3e327ec91bb3d24927aca48613f530af152fe90a7f676bf084d298d899194:22)
+
+--------- beginning of system
+
+11-13 06:02:31.493 W/ActivityManager( 1620):   Force finishing activity com.yomihub.app/com.kodjodevf.mangayomi.MainActivity
+
+11-13 06:02:31.507 D/gralloc_ranchu( 1276): gralloc_alloc: Creating ashmem region of size 1019904
+
+11-13 06:02:31.511 D/        ( 1620): HostConnection::get() New Host Connection established 0x7ff00c033020, tid 2114
+
+11-13 06:02:31.580 I/art     ( 1620): Background partial concurrent mark sweep GC freed 11391(894KB) AllocSpace objects, 3(1160KB) LOS objects, 30% free, 9MB/13MB, paused 5.388ms total 47.482ms
+
+11-13 06:02:31.595 E/SurfaceFlinger( 1276): ro.sf.lcd_density must be defined as a build property
+
+11-13 06:02:31.595 D/OpenGLRenderer( 1620): Use EGL_SWAP_BEHAVIOR_PRESERVED: true
+
+11-13 06:02:31.611 I/ActivityManager( 1620): Killing 2965:com.android.defcontainer/u0a4 (adj 15): empty for 12593s
+
+11-13 06:02:31.691 I/AccountManagerService( 1620): getTypesVisibleToCaller: isPermitted? true
+
+11-13 06:02:31.717 D/EGL_emulation( 1989): eglMakeCurrent: 0x7ff019321fa0: ver 2 0 (tinfo 0x7ff019302bc0)
+
+11-13 06:02:31.718 E/Surface ( 8785): getSlotFromBufferLocked: unknown buffer: 0x7ff019321aa0
+
+11-13 06:02:31.742 I/OpenGLRenderer( 1620): Initialized EGL, version 1.4
+
+11-13 06:02:31.743 D/        ( 1620): HostConnection::get() New Host Connection established 0x7ff002d99840, tid 9077
+
+11-13 06:02:31.753 D/EGL_emulation( 1620): eglCreateContext: 0x7ff002daa460: maj 2 min 0 rcv 2
+
+11-13 06:02:31.759 I/media_kit( 8785): package:media_kit_libs_android_video detached.
+
+11-13 06:02:31.762 D/EGL_emulation( 1620): eglMakeCurrent: 0x7ff002daa460: ver 2 0 (tinfo 0x7ff0042f81e0)
+
+11-13 06:02:31.781 D/EGL_emulation( 1620): eglMakeCurrent: 0x7ff002daa460: ver 2 0 (tinfo 0x7ff0042f81e0)
+
+11-13 06:02:31.801 D/EGL_emulation( 8785): eglMakeCurrent: 0x7ff01f825760: ver 2 0 (tinfo 0x7ff00997e800)
+
+11-13 06:02:31.856 D/EGL_emulation( 8785): eglMakeCurrent: 0x7ff0059340a0: ver 2 0 (tinfo 0x7ff01df9c1c0)
+
+11-13 06:02:31.857 E/Surface ( 8785): getSlotFromBufferLocked: unknown buffer: 0x7ff0059348c0
+
+11-13 06:02:31.945 W/PathParser( 1731): Points are too far apart 4.030360828967057
+
+11-13 06:02:31.945 W/PathParser( 1731): Points are too far apart 4.030360538880159
+
+11-13 06:02:31.966 W/PathParser( 1731): Points are too far apart 4.030360828967057
+
+11-13 06:02:31.966 W/PathParser( 1731): Points are too far apart 4.030360538880159
+
+11-13 06:02:31.983 W/PathParser( 1731): Points are too far apart 4.030360828967057
+
+11-13 06:02:31.983 W/PathParser( 1731): Points are too far apart 4.030360538880159
+
+11-13 06:02:32.004 W/PathParser( 1731): Points are too far apart 4.030360828967057
+
+11-13 06:02:32.004 W/PathParser( 1731): Points are too far apart 4.030360538880159
+
+11-13 06:02:32.018 W/PathParser( 1731): Points are too far apart 4.030360828967057
+
+11-13 06:02:32.018 W/PathParser( 1731): Points are too far apart 4.030360538880159
+
+11-13 06:02:32.050 W/PathParser( 1731): Points are too far apart 4.030360828967057
+
+11-13 06:02:32.050 W/PathParser( 1731): Points are too far apart 4.030360538880159
+
+11-13 06:02:32.117 W/PathParser( 1731): Points are too far apart 4.030360828967057
+
+11-13 06:02:32.117 W/PathParser( 1731): Points are too far apart 4.030360538880159
+
+11-13 06:02:32.250 W/OpenGLRenderer( 1989): Incorrectly called buildLayer on View: ShortcutAndWidgetContainer, destroying layer...
+
+11-13 06:02:32.250 W/OpenGLRenderer( 1989): Incorrectly called buildLayer on View: ShortcutAndWidgetContainer, destroying layer...
+
+11-13 06:02:34.498 W/audio_hw_generic( 1343): Not supplying enough data to HAL, expected position 5781439 , only wrote 5644279
+
+11-13 06:02:36.666 E/System  ( 8785): Uncaught exception thrown by finalizer
+
+11-13 06:02:36.667 E/System  ( 8785): java.lang.NullPointerException: Attempt to invoke virtual method 'int java.lang.Integer.intValue()' on a null object reference
+
+11-13 06:02:36.667 E/System  ( 8785): 	at android.os.FileObserver.stopWatching(FileObserver.java:189)
+
+11-13 06:02:36.667 E/System  ( 8785): 	at android.os.FileObserver.finalize(FileObserver.java:169)
+
+11-13 06:02:36.667 E/System  ( 8785): 	at java.lang.Daemons$FinalizerDaemon.doFinalize(Daemons.java:202)
+
+11-13 06:02:36.667 E/System  ( 8785): 	at java.lang.Daemons$FinalizerDaemon.run(Daemons.java:185)
+
+11-13 06:02:36.667 E/System  ( 8785): 	at java.lang.Thread.run(Thread.java:818)
+
+11-13 06:02:36.728 D/AndroidRuntime( 9083): >>>>>> START com.android.internal.os.RuntimeInit uid 0 <<<<<<
+
+11-13 06:02:36.729 D/AndroidRuntime( 9083): CheckJNI is OFF
+
+11-13 06:02:36.735 D/ICU     ( 9083): No timezone override file found: /data/misc/zoneinfo/current/icu/icu_tzdata.dat
+
+11-13 06:02:36.749 E/memtrack( 9083): Couldn't load memtrack module (No such file or directory)
+
+11-13 06:02:36.750 E/android.os.Debug( 9083): failed to load memtrack module: -2
+
+11-13 06:02:36.750 I/Radio-JNI( 9083): register_android_hardware_Radio DONE
+
+11-13 06:02:36.754 D/AndroidRuntime( 9083): Calling main entry com.android.commands.uiautomator.Launcher
+
+11-13 06:02:37.785 W/AccessibilityNodeInfoDumper( 9083): Fetch time: 2ms
+
+11-13 06:02:37.786 W/WindowManager( 1620): Attempted to remove non-existing token: [DA-AN]
+
+11-13 06:02:37.796 D/AndroidRuntime( 9083): Shutting down VM
+
+11-13 06:02:38.286 D/AndroidRuntime( 9095): >>>>>> START com.android.internal.os.RuntimeInit uid 0 <<<<<<
+
+11-13 06:02:38.287 D/AndroidRuntime( 9095): CheckJNI is OFF
+
+11-13 06:02:38.296 D/ICU     ( 9095): No timezone override file found: /data/misc/zoneinfo/current/icu/icu_tzdata.dat
+
+11-13 06:02:38.313 E/memtrack( 9095): Couldn't load memtrack module (No such file or directory)
+
+11-13 06:02:38.313 E/android.os.Debug( 9095): failed to load memtrack module: -2
+
+11-13 06:02:38.314 I/Radio-JNI( 9095): register_android_hardware_Radio DONE
+
+11-13 06:02:38.320 D/AndroidRuntime( 9095): Calling main entry com.android.commands.uiautomator.Launcher
+
+11-13 06:02:39.343 W/AccessibilityNodeInfoDumper( 9095): Fetch time: 2ms
+
+11-13 06:02:39.344 W/WindowManager( 1620): Attempted to remove non-existing token: [DA-AN]
+
+11-13 06:02:39.356 D/AndroidRuntime( 9095): Shutting down VM
+
+11-13 06:02:39.735 D/AndroidRuntime( 9107): >>>>>> START com.android.internal.os.RuntimeInit uid 0 <<<<<<
+
+11-13 06:02:39.737 D/AndroidRuntime( 9107): CheckJNI is OFF
+
+11-13 06:02:39.744 D/ICU     ( 9107): No timezone override file found: /data/misc/zoneinfo/current/icu/icu_tzdata.dat
+
+11-13 06:02:39.758 E/memtrack( 9107): Couldn't load memtrack module (No such file or directory)
+
+11-13 06:02:39.758 E/android.os.Debug( 9107): failed to load memtrack module: -2
+
+11-13 06:02:39.759 I/Radio-JNI( 9107): register_android_hardware_Radio DONE
+
+11-13 06:02:39.763 D/AndroidRuntime( 9107): Calling main entry com.android.commands.input.Input
+
+11-13 06:02:39.767 I/Input   ( 9107): injectMotionEvent: MotionEvent { action=ACTION_DOWN, actionButton=0, id[0]=0, x[0]=895.0, y[0]=1054.0, toolType[0]=TOOL_TYPE_UNKNOWN, buttonState=0, metaState=0, flags=0x0, edgeFlags=0x0, pointerCount=1, historySize=0, eventTime=12645178, downTime=12645178, deviceId=0, source=0x1002 }
+
+11-13 06:02:39.782 I/Input   ( 9107): injectMotionEvent: MotionEvent { action=ACTION_UP, actionButton=0, id[0]=0, x[0]=895.0, y[0]=1054.0, toolType[0]=TOOL_TYPE_UNKNOWN, buttonState=0, metaState=0, flags=0x0, edgeFlags=0x0, pointerCount=1, historySize=0, eventTime=12645178, downTime=12645178, deviceId=0, source=0x1002 }
+
+11-13 06:02:39.785 D/AndroidRuntime( 9107): Shutting down VM
+
+11-13 06:02:39.790 D/EGL_emulation( 1620): eglMakeCurrent: 0x7ff002daa460: ver 2 0 (tinfo 0x7ff0042f81e0)
+
+11-13 06:02:39.792 E/Surface ( 1620): getSlotFromBufferLocked: unknown buffer: 0x7ff002dadde0
+
+11-13 06:02:39.793 I/Process ( 8785): Sending signal. PID: 8785 SIG: 9
+
+11-13 06:02:39.811 D/GraphicsStats( 1620): Buffer count: 3
+
+11-13 06:02:39.814 W/InputMethodManagerService( 1620): Got RemoteException sending setActive(false) notification to pid 8785 uid 10078
+
+11-13 06:02:39.843 I/ActivityManager( 1620): Process com.yomihub.app (pid 8785) has died
+
+11-13 06:02:40.046 W/AppOps  ( 1620): Finishing op nesting under-run: uid 1000 pkg android code 24 time=0 duration=0 nesting=0
+
+11-13 06:02:42.954 W/audio_hw_generic( 1343): Not supplying enough data to HAL, expected position 5920144 , only wrote 5783089
+
+11-13 06:03:00.045 D/hwcomposer( 1276): hw_composer sent 105 syncs in 60s
+
+11-13 06:03:06.524 I/ProcessStatsService( 1620): Prepared write state in 0ms
+
+11-13 06:03:06.525 I/ProcessStatsService( 1620): Prepared write state in 1ms
+
+11-13 06:03:23.080 E/SurfaceFlinger( 1276): ro.sf.lcd_density must be defined as a build property
+
+11-13 06:03:23.082 D/gralloc_ranchu( 1276): gralloc_alloc: Creating ashmem region of size 8294400
+
+11-13 06:03:23.085 D/        ( 9118): HostConnection::get() New Host Connection established 0x7fcc4f952480, tid 9118
+
+11-13 06:03:23.321 D/AndroidRuntime( 9123): >>>>>> START com.android.internal.os.RuntimeInit uid 0 <<<<<<
+
+11-13 06:03:23.322 D/AndroidRuntime( 9123): CheckJNI is OFF
+
+11-13 06:03:23.329 D/ICU     ( 9123): No timezone override file found: /data/misc/zoneinfo/current/icu/icu_tzdata.dat
+
+11-13 06:03:23.344 E/memtrack( 9123): Couldn't load memtrack module (No such file or directory)
+
+11-13 06:03:23.344 E/android.os.Debug( 9123): failed to load memtrack module: -2
+
+11-13 06:03:23.345 I/Radio-JNI( 9123): register_android_hardware_Radio DONE
+
+11-13 06:03:23.349 D/AndroidRuntime( 9123): Calling main entry com.android.commands.am.Am
+
+11-13 06:03:23.356 D/MediaScannerReceiver( 1742): action: android.intent.action.MEDIA_SCANNER_SCAN_FILE path: /storage/emulated/0/q.png
+
+11-13 06:03:23.368 D/AndroidRuntime( 9123): Shutting down VM
+
+11-13 06:03:23.523 I/BackgroundMemoryTrimmer( 2110): Trimming objects from memory, since app is in the background.
+
+11-13 06:03:23.751 D/AndroidRuntime( 9133): >>>>>> START com.android.internal.os.RuntimeInit uid 0 <<<<<<
+
+11-13 06:03:23.752 D/AndroidRuntime( 9133): CheckJNI is OFF
+
+11-13 06:03:23.758 D/ICU     ( 9133): No timezone override file found: /data/misc/zoneinfo/current/icu/icu_tzdata.dat
+
+11-13 06:03:23.773 E/memtrack( 9133): Couldn't load memtrack module (No such file or directory)
+
+11-13 06:03:23.773 E/android.os.Debug( 9133): failed to load memtrack module: -2
+
+11-13 06:03:23.773 I/Radio-JNI( 9133): register_android_hardware_Radio DONE
+
+11-13 06:03:23.778 D/AndroidRuntime( 9133): Calling main entry com.android.commands.uiautomator.Launcher
+
+11-13 06:03:24.819 I/AccessibilityNodeInfoDumper( 9133): Skipping invisible child: android.view.accessibility.AccessibilityNodeInfo@8000d6f0; boundsInParent: Rect(0, 0 - 1058, 1393); boundsInScreen: Rect(1091, 242 - 1080, 1635); packageName: com.android.launcher3; className: android.view.ViewGroup; text: null; error: null; maxTextLength: -1; contentDescription: null; viewIdResName: null; checkable: false; checked: false; focusable: false; focused: false; selected: false; clickable: true; longClickable: true; contextClickable: false; enabled: true; password: [DA-AN]; scrollable: false; actions: [AccessibilityAction: ACTION_SELECT - null, AccessibilityAction: ACTION_CLEAR_SELECTION - null, AccessibilityAction: ACTION_CLICK - null, AccessibilityAction: ACTION_LONG_CLICK - null, AccessibilityAction: ACTION_ACCESSIBILITY_FOCUS - null, AccessibilityAction: ACTION_UNKNOWN - null]
+
+11-13 06:03:24.821 I/AccessibilityNodeInfoDumper( 9133): Skipping invisible child: android.view.accessibility.AccessibilityNodeInfo@80008bdc; boundsInParent: Rect(0, 0 - 1080, 179); boundsInScreen: Rect(0, 63 - 1080, 242); packageName: com.android.launcher3; className: android.widget.LinearLayout; text: null; error: null; maxTextLength: -1; contentDescription: null; viewIdResName: com.android.launcher3:id/drag_target_bar; checkable: false; checked: false; focusable: false; focused: false; selected: false; clickable: false; longClickable: false; contextClickable: false; enabled: true; password: [DA-AN]; scrollable: false; actions: [AccessibilityAction: ACTION_SELECT - null, AccessibilityAction: ACTION_CLEAR_SELECTION - null, AccessibilityAction: ACTION_ACCESSIBILITY_FOCUS - null, AccessibilityAction: ACTION_UNKNOWN - null]
+
+11-13 06:03:24.821 I/AccessibilityNodeInfoDumper( 9133): Skipping invisible child: android.view.accessibility.AccessibilityNodeInfo@8000b8e8; boundsInParent: Rect(0, 0 - 137, 137); boundsInScreen: Rect(0, 63 - 137, 200); packageName: com.android.launcher3; className: android.view.View; text: null; error: null; maxTextLength: -1; contentDescription: null; viewIdResName: com.android.launcher3:id/focus_indicator; checkable: false; checked: false; focusable: false; focused: false; selected: false; clickable: false; longClickable: false; contextClickable: false; enabled: true; password: [DA-AN]; scrollable: false; actions: [AccessibilityAction: ACTION_SELECT - null, AccessibilityAction: ACTION_CLEAR_SELECTION - null, AccessibilityAction: ACTION_ACCESSIBILITY_FOCUS - null, AccessibilityAction: ACTION_UNKNOWN - null]
+
+11-13 06:03:24.821 I/AccessibilityNodeInfoDumper( 9133): Skipping invisible child: android.view.accessibility.AccessibilityNodeInfo@8000e5f4; boundsInParent: Rect(0, 0 - 32, 32); boundsInScreen: Rect(508, 1656 - 540, 1688); packageName: com.android.launcher3; className: android.widget.ImageView; text: null; error: null; maxTextLength: -1; contentDescription: null; viewIdResName: com.android.launcher3:id/inactive; checkable: false; checked: false; focusable: false; focused: false; selected: false; clickable: false; longClickable: false; contextClickable: false; enabled: true; password: [DA-AN]; scrollable: false; actions: [AccessibilityAction: ACTION_SELECT - null, AccessibilityAction: ACTION_CLEAR_SELECTION - null, AccessibilityAction: ACTION_ACCESSIBILITY_FOCUS - null, AccessibilityAction: ACTION_UNKNOWN - null]
+
+11-13 06:03:24.821 I/AccessibilityNodeInfoDumper( 9133): Skipping invisible child: android.view.accessibility.AccessibilityNodeInfo@8000e9b5; boundsInParent: Rect(0, 0 - 32, 32); boundsInScreen: Rect(548, 1664 - 564, 1680); packageName: com.android.launcher3; className: android.widget.ImageView; text: null; error: null; maxTextLength: -1; contentDescription: null; viewIdResName: com.android.launcher3:id/active; checkable: false; checked: false; focusable: false; focused: false; selected: false; clickable: false; longClickable: false; contextClickable: false; enabled: true; password: [DA-AN]; scrollable: false; actions: [AccessibilityAction: ACTION_SELECT - null, AccessibilityAction: ACTION_CLEAR_SELECTION - null, AccessibilityAction: ACTION_ACCESSIBILITY_FOCUS - null, AccessibilityAction: ACTION_UNKNOWN - null]
+
+11-13 06:03:24.822 W/AccessibilityNodeInfoDumper( 9133): Fetch time: 7ms
+
+11-13 06:03:24.823 W/WindowManager( 1620): Attempted to remove non-existing token: [DA-AN]
+
+11-13 06:03:24.830 D/AndroidRuntime( 9133): Shutting down VM
+

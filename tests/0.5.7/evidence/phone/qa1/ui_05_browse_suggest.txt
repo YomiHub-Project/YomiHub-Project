@@ -1,0 +1,24 @@
+- [56,128][270,236] Duyệt
+C [1104,98][1272,266] 
+C [1272,98][1440,266] 
+C [182,280][1114,448] Cài đặt tiện ích Truyện tranh 136 Tab 1 trong tổng số 3
+C [1114,280][1440,448] Cài đặt tiện ích Phim & Điện ảnh 43 Tab 2 trong tổng số 3
+C [28,469][489,637] Nguồn
+C [489,469][951,637] Tiện ích 136
+C [951,469][1412,637] Đề xuất
+- [126,672][1342,749] Đề xuất theo các nhãn bạn hay đọc/xem
+C [42,763][384,917] Tất cả
+C [412,763][708,917] ahegao
+C [736,763][1000,917] vếu to
+C [1028,763][1429,917] truyện ngắn
+C [42,952][466,1848] MangaDex Theme World
+C [508,952][932,1848] MangaDex Oshi ga Shinushi Tasukerushi
+C [974,952][1398,1848] MangaDex Husband Anyway!
+C [42,1890][466,2512] MangaDex Exorcist no Hanayome
+C [508,1890][932,2512] MangaDex Ib - Staying: 5 years After (Doujinshi)
+C [974,1890][1398,2512] MangaDex Ryou Kataomoi no Room Share
+C [0,2512][288,2792] Thư viện Tab 1 trong tổng số 5
+C [288,2512][576,2792] Booru Tab 2 trong tổng số 5
+C [576,2512][864,2792] 123 Cập nhật Tab 3 trong tổng số 5
+C [864,2512][1152,2792] 187 Duyệt Tab 4 trong tổng số 5
+C [1152,2512][1440,2792] Thêm Tab 5 trong tổng số 5

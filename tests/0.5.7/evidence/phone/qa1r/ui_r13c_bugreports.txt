@@ -1,0 +1,7 @@
+C [14,98][182,266] Quay lại
+- [252,128][669,236] Báo cáo lỗi
+C [1272,98][1440,266] Xóa
+- [0,284][1440,679] Đã thu gọn
+C [0,284][1440,679] [RhttpUnknownException] hyper_util::client::legacy::Error(SendRequest, hyper::Error(Io, Custom { kind: UnexpectedEof,... 2026-11-08 16:47:18 · /manga-reader, Đã thu gọn
+- [0,690][1440,1085] Đã thu gọn
+C [0,690][1440,1085] Error: Anime47 cần đăng nhập: bấm nút Webview (biểu tượng quả địa cầu) ở trang phim, đăng nhập Anime47 rồi quay lại v... 2026-11-06 06:52:39 · /manga-reader, Đã thu gọn

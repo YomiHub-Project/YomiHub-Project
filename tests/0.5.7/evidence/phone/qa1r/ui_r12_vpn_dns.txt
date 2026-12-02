@@ -1,0 +1,8 @@
+C [14,98][182,266] Quay lại
+- [252,128][681,236] VPN & DNS
+- [0,280][1440,588] VPN đang tắt Chưa bật dịch vụ nào
+C [0,588][1440,889] Dịch vụ VPN Tor, Cloudflare WARP, OpenVPN, WireGuard, SoftEther, AdGuard VPN, Urban VPN, Windscribe, Hotspot Shield, Mihon Proxy, Proxy riêng — chỉ bật 1 dịch vụ cùng lúc
+C [0,889][1440,1281] VPN cho tiện ích, WebView & trình duyệt mọi tiện ích • mọi Booru • WebView • trình duyệt
+C [0,1281][1440,1596] VPN cho ứng dụng ngoài / toàn thiết bị Chỉ YomiHub
+C [0,1596][1440,1848] Quốc gia đích 🌐 Tự động (nhanh nhất)
+C [0,1848][1440,2149] DNS DNS-over-HTTPS (DoH) và nhà cung cấp DNS

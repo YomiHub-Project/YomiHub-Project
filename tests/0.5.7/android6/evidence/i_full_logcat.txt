@@ -1,0 +1,108 @@
+--------- beginning of main
+
+11-13 09:45:45.489 D/hwcomposer( 1253): hw_composer sent 669 syncs in 60s
+
+11-13 09:45:46.883 D/AndroidRuntime( 6121): >>>>>> START com.android.internal.os.RuntimeInit uid 0 <<<<<<
+
+11-13 09:45:46.884 D/AndroidRuntime( 6121): CheckJNI is OFF
+
+11-13 09:45:46.892 D/ICU     ( 6121): No timezone override file found: /data/misc/zoneinfo/current/icu/icu_tzdata.dat
+
+11-13 09:45:46.906 E/memtrack( 6121): Couldn't load memtrack module (No such file or directory)
+
+11-13 09:45:46.906 E/android.os.Debug( 6121): failed to load memtrack module: -2
+
+11-13 09:45:46.907 I/Radio-JNI( 6121): register_android_hardware_Radio DONE
+
+11-13 09:45:46.911 D/AndroidRuntime( 6121): Calling main entry com.android.commands.am.Am
+
+--------- beginning of system
+
+11-13 09:45:46.917 I/ActivityManager( 1621): START u0 {flg=0x10000000 cmp=com.yomihub.app/com.kodjodevf.mangayomi.MainActivity} from uid 0 on display 0
+
+11-13 09:45:46.921 D/AndroidRuntime( 6121): Shutting down VM
+
+11-13 09:45:46.995 D/EGL_emulation( 6002): eglMakeCurrent: 0x7ff5514862e0: ver 2 0 (tinfo 0x7ff54547f7a0)
+
+11-13 09:45:46.996 D/EGL_emulation( 6002): eglMakeCurrent: 0x7ff5514862e0: ver 2 0 (tinfo 0x7ff54547f7a0)
+
+11-13 09:45:47.004 D/EGL_emulation( 6002): eglMakeCurrent: 0x7ff54152b0a0: ver 2 0 (tinfo 0x7ff54173f520)
+
+11-13 09:45:47.087 D/EGL_emulation( 1975): eglMakeCurrent: 0x7ff554f61d20: ver 2 0 (tinfo 0x7ff554f428a0)
+
+11-13 09:45:47.088 E/Surface ( 1975): getSlotFromBufferLocked: unknown buffer: 0x7ff5514921c0
+
+11-13 09:45:47.548 W/PathParser( 1732): Points are too far apart 4.030360828967057
+
+11-13 09:45:47.549 W/PathParser( 1732): Points are too far apart 4.030360538880159
+
+11-13 09:45:47.568 W/PathParser( 1732): Points are too far apart 4.030360828967057
+
+11-13 09:45:47.568 W/PathParser( 1732): Points are too far apart 4.030360538880159
+
+11-13 09:45:47.589 W/PathParser( 1732): Points are too far apart 4.030360828967057
+
+11-13 09:45:47.589 W/PathParser( 1732): Points are too far apart 4.030360538880159
+
+11-13 09:45:47.606 W/PathParser( 1732): Points are too far apart 4.030360828967057
+
+11-13 09:45:47.606 W/PathParser( 1732): Points are too far apart 4.030360538880159
+
+11-13 09:45:47.626 W/PathParser( 1732): Points are too far apart 4.030360828967057
+
+11-13 09:45:47.626 W/PathParser( 1732): Points are too far apart 4.030360538880159
+
+11-13 09:45:47.639 W/PathParser( 1732): Points are too far apart 4.030360828967057
+
+11-13 09:45:47.639 W/PathParser( 1732): Points are too far apart 4.030360538880159
+
+11-13 09:45:47.661 W/PathParser( 1732): Points are too far apart 4.030360828967057
+
+11-13 09:45:47.661 W/PathParser( 1732): Points are too far apart 4.030360538880159
+
+11-13 09:46:07.219 E/SurfaceFlinger( 1253): ro.sf.lcd_density must be defined as a build property
+
+11-13 09:46:07.221 D/gralloc_ranchu( 1253): gralloc_alloc: Creating ashmem region of size 8294400
+
+11-13 09:46:07.223 D/        ( 6132): HostConnection::get() New Host Connection established 0x7fa30ed52480, tid 6132
+
+11-13 09:46:07.414 D/AndroidRuntime( 6137): >>>>>> START com.android.internal.os.RuntimeInit uid 0 <<<<<<
+
+11-13 09:46:07.415 D/AndroidRuntime( 6137): CheckJNI is OFF
+
+11-13 09:46:07.422 D/ICU     ( 6137): No timezone override file found: /data/misc/zoneinfo/current/icu/icu_tzdata.dat
+
+11-13 09:46:07.437 E/memtrack( 6137): Couldn't load memtrack module (No such file or directory)
+
+11-13 09:46:07.437 E/android.os.Debug( 6137): failed to load memtrack module: -2
+
+11-13 09:46:07.438 I/Radio-JNI( 6137): register_android_hardware_Radio DONE
+
+11-13 09:46:07.442 D/AndroidRuntime( 6137): Calling main entry com.android.commands.am.Am
+
+11-13 09:46:07.450 D/MediaScannerReceiver( 1761): action: android.intent.action.MEDIA_SCANNER_SCAN_FILE path: /storage/emulated/0/q.png
+
+11-13 09:46:07.452 D/AndroidRuntime( 6137): Shutting down VM
+
+11-13 09:46:07.701 I/AccountManagerService( 1621): getTypesVisibleToCaller: isPermitted? true
+
+11-13 09:46:07.842 D/AndroidRuntime( 6148): >>>>>> START com.android.internal.os.RuntimeInit uid 0 <<<<<<
+
+11-13 09:46:07.843 D/AndroidRuntime( 6148): CheckJNI is OFF
+
+11-13 09:46:07.851 D/ICU     ( 6148): No timezone override file found: /data/misc/zoneinfo/current/icu/icu_tzdata.dat
+
+11-13 09:46:07.867 E/memtrack( 6148): Couldn't load memtrack module (No such file or directory)
+
+11-13 09:46:07.867 E/android.os.Debug( 6148): failed to load memtrack module: -2
+
+11-13 09:46:07.868 I/Radio-JNI( 6148): register_android_hardware_Radio DONE
+
+11-13 09:46:07.872 D/AndroidRuntime( 6148): Calling main entry com.android.commands.uiautomator.Launcher
+
+11-13 09:46:08.942 W/AccessibilityNodeInfoDumper( 6148): Fetch time: 3ms
+
+11-13 09:46:08.943 W/WindowManager( 1621): Attempted to remove non-existing token: [DA-AN]
+
+11-13 09:46:08.955 D/AndroidRuntime( 6148): Shutting down VM
+

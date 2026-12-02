@@ -1,0 +1,19 @@
+C [0,0][1440,22] Lịch sử
+C [0,22][1440,218] Hàng đợi tải xuống
+C [0,218][1440,414] Trình duyệt
+C [0,414][1440,610] Ebook & PDF
+C [0,610][1440,806] AirDrop & Quicksharing
+C [0,806][1440,1002] Hợp nhất tiện ích
+C [0,1002][1440,1198] VPN & DNS
+C [0,1198][1440,1394] Danh mục
+C [0,1394][1440,1590] Thống kê
+C [0,1590][1440,1786] Lịch
+C [0,1786][1440,1982] Sao Lưu & Đồng Bộ
+C [0,1982][1440,2178] Dữ liệu và bộ nhớ
+C [0,2234][1440,2430] Cài đặt
+C [0,2430][1440,2512] Giới thiệu
+C [0,2512][288,2792] Thư viện Tab 1 trong tổng số 5
+C [288,2512][576,2792] Booru Tab 2 trong tổng số 5
+C [576,2512][864,2792] 123 Cập nhật Tab 3 trong tổng số 5
+C [864,2512][1152,2792] 187 Duyệt Tab 4 trong tổng số 5
+C [1152,2512][1440,2792] Thêm Tab 5 trong tổng số 5

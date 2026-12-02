@@ -1,0 +1,14 @@
+C [14,98][182,266] Quay lại
+- [252,128][606,236] Giao diện
+- [0,280][1440,503] Giao diện ứng dụng Mới – điều hướng kiểu Mangayomi 0.9.95: Cập nhật và Lịch sử gộp thành mục Hoạt động, bộ chọn tab dạng viên
+C [56,503][330,671] Cũ
+C [330,503][603,671] Mới
+C [0,699][1440,1000] Liquid Glass Hiệu ứng kính mờ cho toàn bộ giao diện
+- [0,1000][1440,1469] Tỉ lệ giao diện Phóng to hoặc thu nhỏ giao diện cho phù hợp với màn hình và khoảng cách xem. (100%)
+C [570,1273][738,1441] 38%, 100%
+C [0,1469][1440,1721] Ngôn ngữ ứng dụng Tiếng Việt
+C [0,1721][1440,1973] Phông chữ Mặc định
+C [0,1973][1440,2225] Tùy chỉnh thanh điều hướng Sắp xếp và bật/tắt từng mục điều hướng theo nhu cầu.
+- [53,2260][356,2330] Dấu thời gian
+C [0,2330][1440,2582] Thời gian tương đối Dài (Ngắn+, n ngày trước)
+C [0,2582][1440,2792] Định dạng ngày M/d/y (11/15/2026)

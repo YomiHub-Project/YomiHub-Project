@@ -1,0 +1,316 @@
+--------- beginning of main
+
+11-12 21:28:36.567 I/AccountManagerService( 1622): getTypesVisibleToCaller: isPermitted? true
+
+11-12 21:28:36.798 D/EGL_emulation( 2792): eglCreateContext: 0x7f779b1c9680: maj 2 min 0 rcv 2
+
+11-12 21:28:36.799 D/EGL_emulation( 2792): eglMakeCurrent: 0x7f779b1c9680: ver 2 0 (tinfo 0x7f7787ab6140)
+
+11-12 21:28:36.813 D/AndroidRuntime( 4635): >>>>>> START com.android.internal.os.RuntimeInit uid 0 <<<<<<
+
+11-12 21:28:36.813 D/AndroidRuntime( 4635): CheckJNI is OFF
+
+11-12 21:28:36.823 D/ICU     ( 4635): No timezone override file found: /data/misc/zoneinfo/current/icu/icu_tzdata.dat
+
+11-12 21:28:36.838 E/memtrack( 4635): Couldn't load memtrack module (No such file or directory)
+
+11-12 21:28:36.838 E/android.os.Debug( 4635): failed to load memtrack module: -2
+
+11-12 21:28:36.838 I/Radio-JNI( 4635): register_android_hardware_Radio DONE
+
+11-12 21:28:36.842 D/AndroidRuntime( 4635): Calling main entry com.android.commands.input.Input
+
+11-12 21:28:36.845 I/Input   ( 4635): injectKeyEvent: KeyEvent { action=ACTION_DOWN, keyCode=KEYCODE_WAKEUP, scanCode=0, metaState=0, flags=0x0, repeatCount=0, eventTime=744598, downTime=744598, deviceId=-1, source=0x101 }
+
+11-12 21:28:36.848 I/Input   ( 4635): injectKeyEvent: KeyEvent { action=ACTION_UP, keyCode=KEYCODE_WAKEUP, scanCode=0, metaState=0, flags=0x0, repeatCount=0, eventTime=744598, downTime=744598, deviceId=-1, source=0x101 }
+
+11-12 21:28:36.849 D/AndroidRuntime( 4635): Shutting down VM
+
+11-12 21:28:37.173 D/AndroidRuntime( 4646): >>>>>> START com.android.internal.os.RuntimeInit uid 0 <<<<<<
+
+11-12 21:28:37.173 D/AndroidRuntime( 4646): CheckJNI is OFF
+
+11-12 21:28:37.180 D/ICU     ( 4646): No timezone override file found: /data/misc/zoneinfo/current/icu/icu_tzdata.dat
+
+11-12 21:28:37.195 E/memtrack( 4646): Couldn't load memtrack module (No such file or directory)
+
+11-12 21:28:37.195 E/android.os.Debug( 4646): failed to load memtrack module: -2
+
+11-12 21:28:37.196 I/Radio-JNI( 4646): register_android_hardware_Radio DONE
+
+11-12 21:28:37.200 D/AndroidRuntime( 4646): Calling main entry com.android.commands.input.Input
+
+11-12 21:28:37.202 I/Input   ( 4646): injectKeyEvent: KeyEvent { action=ACTION_DOWN, keyCode=KEYCODE_MENU, scanCode=0, metaState=0, flags=0x0, repeatCount=0, eventTime=744957, downTime=744957, deviceId=-1, source=0x101 }
+
+11-12 21:28:37.226 I/Input   ( 4646): injectKeyEvent: KeyEvent { action=ACTION_UP, keyCode=KEYCODE_MENU, scanCode=0, metaState=0, flags=0x0, repeatCount=0, eventTime=744957, downTime=744957, deviceId=-1, source=0x101 }
+
+11-12 21:28:37.228 D/AndroidRuntime( 4646): Shutting down VM
+
+11-12 21:28:37.245 W/Conscrypt( 1966): Could not set socket write timeout: java.net.SocketException: Socket closed
+
+11-12 21:28:37.245 E/art     ( 1966): invalid stream - problem with parameter iterator in /system/priv-app/PrebuiltGmsCore/PrebuiltGmsCore.apk:classes3.dex for method void com.google.android.gms.org.conscrypt.ConscryptFileDescriptorSocket.setSoWriteTimeout(int)
+
+11-12 21:28:37.245 W/Conscrypt( 1966): 	at com.google.android.gms.org.conscrypt.Platform.setSocketWriteTimeout(:com.google.android.gms@202414023@20.24.14 (040800-319035315):2)
+
+11-12 21:28:37.245 W/Conscrypt( 1966): 	at com.google.android.gms.org.conscrypt.ConscryptFileDescriptorSocket.setSoWriteTimeout(:com.google.android.gms@202414023@20.24.14 (040800-319035315))
+
+11-12 21:28:37.304 W/Conscrypt( 1966): Could not set socket write timeout: java.net.SocketException: Socket closed
+
+11-12 21:28:37.304 E/art     ( 1966): invalid stream - problem with parameter iterator in /system/priv-app/PrebuiltGmsCore/PrebuiltGmsCore.apk:classes3.dex for method void com.google.android.gms.org.conscrypt.ConscryptFileDescriptorSocket.setSoWriteTimeout(int)
+
+11-12 21:28:37.304 W/Conscrypt( 1966): 	at com.google.android.gms.org.conscrypt.Platform.setSocketWriteTimeout(:com.google.android.gms@202414023@20.24.14 (040800-319035315):2)
+
+11-12 21:28:37.304 W/Conscrypt( 1966): 	at com.google.android.gms.org.conscrypt.ConscryptFileDescriptorSocket.setSoWriteTimeout(:com.google.android.gms@202414023@20.24.14 (040800-319035315))
+
+11-12 21:28:37.415 E/art     ( 1966): invalid stream - problem with parameter iterator in /system/priv-app/PrebuiltGmsCore/PrebuiltGmsCore.apk for method java.lang.Object hwr.a(hwx)
+
+11-12 21:28:37.425 W/GLSUser ( 1966): [AppCertManager] Failed to get security token.
+
+11-12 21:28:37.425 W/GLSUser ( 1966): java.io.IOException: Invalid scope
+
+11-12 21:28:37.425 W/GLSUser ( 1966): 	at adiw.b(:com.google.android.gms@202414023@20.24.14 (040800-319035315):23)
+
+11-12 21:28:37.425 W/GLSUser ( 1966): 	at adiw.a(:com.google.android.gms@202414023@20.24.14 (040800-319035315):18)
+
+11-12 21:28:37.425 W/GLSUser ( 1966): 	at adiw.a(:com.google.android.gms@202414023@20.24.14 (040800-319035315):11)
+
+11-12 21:28:37.425 W/GLSUser ( 1966): 	at hwy.a(:com.google.android.gms@202414023@20.24.14 (040800-319035315):17)
+
+11-12 21:28:37.425 W/GLSUser ( 1966): 	at hww.a(:com.google.android.gms@202414023@20.24.14 (040800-319035315):45)
+
+11-12 21:28:37.425 W/GLSUser ( 1966): 	at hwr.a(:com.google.android.gms@202414023@20.24.14 (040800-319035315))
+
+11-12 21:28:37.425 W/GLSUser ( 1966): 	at hwu.a(:com.google.android.gms@202414023@20.24.14 (040800-319035315):10)
+
+11-12 21:28:37.425 W/GLSUser ( 1966): 	at gbi.call(:com.google.android.gms@202414023@20.24.14 (040800-319035315):0)
+
+11-12 21:28:37.425 W/GLSUser ( 1966): 	at java.util.concurrent.FutureTask.run(FutureTask.java:237)
+
+11-12 21:28:37.425 W/GLSUser ( 1966): 	at soy.b(:com.google.android.gms@202414023@20.24.14 (040800-319035315):12)
+
+11-12 21:28:37.425 W/GLSUser ( 1966): 	at soy.run(:com.google.android.gms@202414023@20.24.14 (040800-319035315):7)
+
+11-12 21:28:37.425 W/GLSUser ( 1966): 	at java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1113)
+
+11-12 21:28:37.425 W/GLSUser ( 1966): 	at java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:588)
+
+11-12 21:28:37.425 W/GLSUser ( 1966): 	at sux.run(:com.google.android.gms@202414023@20.24.14 (040800-319035315):0)
+
+11-12 21:28:37.425 W/GLSUser ( 1966): 	at java.lang.Thread.run(Thread.java:818)
+
+11-12 21:28:37.493 W/Conscrypt( 1966): Could not set socket write timeout: java.net.SocketException: Socket closed
+
+11-12 21:28:37.493 E/art     ( 1966): invalid stream - problem with parameter iterator in /system/priv-app/PrebuiltGmsCore/PrebuiltGmsCore.apk:classes3.dex for method void com.google.android.gms.org.conscrypt.ConscryptFileDescriptorSocket.setSoWriteTimeout(int)
+
+11-12 21:28:37.493 E/art     ( 1966): invalid stream - problem with parameter iterator in /system/priv-app/PrebuiltGmsCore/PrebuiltGmsCore.apk for method java.lang.Object hwr.a(hwx)
+
+11-12 21:28:37.493 W/Conscrypt( 1966): 	at com.google.android.gms.org.conscrypt.Platform.setSocketWriteTimeout(:com.google.android.gms@202414023@20.24.14 (040800-319035315):2)
+
+11-12 21:28:37.493 W/Conscrypt( 1966): 	at com.google.android.gms.org.conscrypt.ConscryptFileDescriptorSocket.setSoWriteTimeout(:com.google.android.gms@202414023@20.24.14 (040800-319035315))
+
+11-12 21:28:37.570 W/Conscrypt( 1966): Could not set socket write timeout: java.net.SocketException: Socket closed
+
+11-12 21:28:37.570 E/art     ( 1966): invalid stream - problem with parameter iterator in /system/priv-app/PrebuiltGmsCore/PrebuiltGmsCore.apk:classes3.dex for method void com.google.android.gms.org.conscrypt.ConscryptFileDescriptorSocket.setSoWriteTimeout(int)
+
+11-12 21:28:37.570 E/art     ( 1966): invalid stream - problem with parameter iterator in /system/priv-app/PrebuiltGmsCore/PrebuiltGmsCore.apk for method java.lang.Object hwr.a(hwx)
+
+11-12 21:28:37.571 W/Conscrypt( 1966): 	at com.google.android.gms.org.conscrypt.Platform.setSocketWriteTimeout(:com.google.android.gms@202414023@20.24.14 (040800-319035315):2)
+
+11-12 21:28:37.571 W/Conscrypt( 1966): 	at com.google.android.gms.org.conscrypt.ConscryptFileDescriptorSocket.setSoWriteTimeout(:com.google.android.gms@202414023@20.24.14 (040800-319035315))
+
+11-12 21:28:37.657 E/art     ( 1966): invalid stream - problem with parameter iterator in /system/priv-app/PrebuiltGmsCore/PrebuiltGmsCore.apk for method java.lang.Object hwr.a(hwx)
+
+11-12 21:28:37.658 W/GLSUser ( 1966): [AppCertManager] IOException while requesting key: 
+
+11-12 21:28:37.658 W/GLSUser ( 1966): java.io.IOException: Invalid device key response.
+
+11-12 21:28:37.658 W/GLSUser ( 1966): 	at hwy.a(:com.google.android.gms@202414023@20.24.14 (040800-319035315):49)
+
+11-12 21:28:37.658 W/GLSUser ( 1966): 	at hww.a(:com.google.android.gms@202414023@20.24.14 (040800-319035315):45)
+
+11-12 21:28:37.658 W/GLSUser ( 1966): 	at hwr.a(:com.google.android.gms@202414023@20.24.14 (040800-319035315))
+
+11-12 21:28:37.658 W/GLSUser ( 1966): 	at hwu.a(:com.google.android.gms@202414023@20.24.14 (040800-319035315):10)
+
+11-12 21:28:37.658 W/GLSUser ( 1966): 	at gbi.call(:com.google.android.gms@202414023@20.24.14 (040800-319035315):0)
+
+11-12 21:28:37.658 W/GLSUser ( 1966): 	at java.util.concurrent.FutureTask.run(FutureTask.java:237)
+
+11-12 21:28:37.658 W/GLSUser ( 1966): 	at soy.b(:com.google.android.gms@202414023@20.24.14 (040800-319035315):12)
+
+11-12 21:28:37.658 W/GLSUser ( 1966): 	at soy.run(:com.google.android.gms@202414023@20.24.14 (040800-319035315):7)
+
+11-12 21:28:37.658 W/GLSUser ( 1966): 	at java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1113)
+
+11-12 21:28:37.658 W/GLSUser ( 1966): 	at java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:588)
+
+11-12 21:28:37.658 W/GLSUser ( 1966): 	at sux.run(:com.google.android.gms@202414023@20.24.14 (040800-319035315):0)
+
+11-12 21:28:37.658 W/GLSUser ( 1966): 	at java.lang.Thread.run(Thread.java:818)
+
+11-12 21:28:37.712 D/AndroidRuntime( 4656): >>>>>> START com.android.internal.os.RuntimeInit uid 0 <<<<<<
+
+11-12 21:28:37.714 D/AndroidRuntime( 4656): CheckJNI is OFF
+
+11-12 21:28:37.726 D/ICU     ( 4656): No timezone override file found: /data/misc/zoneinfo/current/icu/icu_tzdata.dat
+
+11-12 21:28:37.744 E/memtrack( 4656): Couldn't load memtrack module (No such file or directory)
+
+11-12 21:28:37.744 E/android.os.Debug( 4656): failed to load memtrack module: -2
+
+11-12 21:28:37.745 I/Radio-JNI( 4656): register_android_hardware_Radio DONE
+
+11-12 21:28:37.754 D/AndroidRuntime( 4656): Calling main entry com.android.commands.am.Am
+
+--------- beginning of system
+
+11-12 21:28:37.771 I/ActivityManager( 1622): START u0 {flg=0x10000000 cmp=com.yomihub.app/com.kodjodevf.mangayomi.MainActivity} from uid 0 on display 0
+
+11-12 21:28:37.782 D/AndroidRuntime( 4656): Shutting down VM
+
+11-12 21:28:37.863 D/EGL_emulation( 3520): eglMakeCurrent: 0x7f779b1cc560: ver 2 0 (tinfo 0x7f779aa513c0)
+
+11-12 21:28:37.864 D/EGL_emulation( 3520): eglMakeCurrent: 0x7f779b1cc560: ver 2 0 (tinfo 0x7f779aa513c0)
+
+11-12 21:28:37.869 D/EGL_emulation( 3520): eglMakeCurrent: 0x7f7786c320a0: ver 2 0 (tinfo 0x7f77a391d9c0)
+
+11-12 21:28:37.944 D/EGL_emulation( 1997): eglMakeCurrent: 0x7f779eda1d20: ver 2 0 (tinfo 0x7f779ed828e0)
+
+11-12 21:28:37.947 E/Surface ( 1997): getSlotFromBufferLocked: unknown buffer: 0x7f779cae5120
+
+11-12 21:28:38.380 W/PathParser( 1734): Points are too far apart 4.030360828967057
+
+11-12 21:28:38.380 W/PathParser( 1734): Points are too far apart 4.030360538880159
+
+11-12 21:28:38.402 W/PathParser( 1734): Points are too far apart 4.030360828967057
+
+11-12 21:28:38.402 W/PathParser( 1734): Points are too far apart 4.030360538880159
+
+11-12 21:28:38.416 W/PathParser( 1734): Points are too far apart 4.030360828967057
+
+11-12 21:28:38.416 W/PathParser( 1734): Points are too far apart 4.030360538880159
+
+11-12 21:28:38.436 W/PathParser( 1734): Points are too far apart 4.030360828967057
+
+11-12 21:28:38.436 W/PathParser( 1734): Points are too far apart 4.030360538880159
+
+11-12 21:28:38.449 W/PathParser( 1734): Points are too far apart 4.030360828967057
+
+11-12 21:28:38.449 W/PathParser( 1734): Points are too far apart 4.030360538880159
+
+11-12 21:28:38.466 W/PathParser( 1734): Points are too far apart 4.030360828967057
+
+11-12 21:28:38.466 W/PathParser( 1734): Points are too far apart 4.030360538880159
+
+11-12 21:28:38.486 W/PathParser( 1734): Points are too far apart 4.030360828967057
+
+11-12 21:28:38.486 W/PathParser( 1734): Points are too far apart 4.030360538880159
+
+11-12 21:28:38.504 W/PathParser( 1734): Points are too far apart 4.030360828967057
+
+11-12 21:28:38.504 W/PathParser( 1734): Points are too far apart 4.030360538880159
+
+11-12 21:28:38.930 W/art     ( 1966): No such thread id for suspend: 21
+
+11-12 21:28:42.029 I/Vision  ( 2384): Requesting optional module download of ocr.
+
+11-12 21:28:42.029 I/Vision  ( 2384): Checking for download completion for 759785 -- ocr
+
+11-12 21:28:46.067 E/SurfaceFlinger( 1270): ro.sf.lcd_density must be defined as a build property
+
+11-12 21:28:46.069 D/gralloc_ranchu( 1270): gralloc_alloc: Creating ashmem region of size 8294400
+
+11-12 21:28:46.071 D/        ( 4668): HostConnection::get() New Host Connection established 0x7ff03f952480, tid 4668
+
+11-12 21:28:46.266 D/AndroidRuntime( 4673): >>>>>> START com.android.internal.os.RuntimeInit uid 0 <<<<<<
+
+11-12 21:28:46.267 D/AndroidRuntime( 4673): CheckJNI is OFF
+
+11-12 21:28:46.273 D/ICU     ( 4673): No timezone override file found: /data/misc/zoneinfo/current/icu/icu_tzdata.dat
+
+11-12 21:28:46.287 E/memtrack( 4673): Couldn't load memtrack module (No such file or directory)
+
+11-12 21:28:46.287 E/android.os.Debug( 4673): failed to load memtrack module: -2
+
+11-12 21:28:46.287 I/Radio-JNI( 4673): register_android_hardware_Radio DONE
+
+11-12 21:28:46.291 D/AndroidRuntime( 4673): Calling main entry com.android.commands.am.Am
+
+11-12 21:28:46.297 D/MediaScannerReceiver( 1768): action: android.intent.action.MEDIA_SCANNER_SCAN_FILE path: /storage/emulated/0/q.png
+
+11-12 21:28:46.299 D/AndroidRuntime( 4673): Shutting down VM
+
+11-12 21:28:52.037 I/Vision  ( 2384): Requesting optional module download of ocr.
+
+11-12 21:28:52.037 I/Vision  ( 2384): Checking for download completion for 769793 -- ocr
+
+11-12 21:28:52.040 I/Authzen ( 2384): [DeviceStateSyncManager] The server is in sync with current state. Nothing to do
+
+11-12 21:29:02.044 I/Vision  ( 2384): Requesting optional module download of ocr.
+
+11-12 21:29:02.044 I/Vision  ( 2384): Exceeded maximum feature download tries for ocr
+
+11-12 21:29:02.044 W/Vision  ( 2384): Request of optional module download of ocr failed.
+
+11-12 21:29:02.044 I/Vision  ( 2384): Checking for download completion for 779800 -- ocr
+
+11-12 21:29:06.531 I/GmscoreIpa( 2384): how are you::
+
+11-12 21:29:07.370 E/SurfaceFlinger( 1270): ro.sf.lcd_density must be defined as a build property
+
+11-12 21:29:07.372 D/gralloc_ranchu( 1270): gralloc_alloc: Creating ashmem region of size 8294400
+
+11-12 21:29:07.374 D/        ( 4690): HostConnection::get() New Host Connection established 0x7fbb63552480, tid 4690
+
+11-12 21:29:07.617 D/AndroidRuntime( 4695): >>>>>> START com.android.internal.os.RuntimeInit uid 0 <<<<<<
+
+11-12 21:29:07.618 D/AndroidRuntime( 4695): CheckJNI is OFF
+
+11-12 21:29:07.627 D/ICU     ( 4695): No timezone override file found: /data/misc/zoneinfo/current/icu/icu_tzdata.dat
+
+11-12 21:29:07.643 E/memtrack( 4695): Couldn't load memtrack module (No such file or directory)
+
+11-12 21:29:07.643 E/android.os.Debug( 4695): failed to load memtrack module: -2
+
+11-12 21:29:07.644 I/Radio-JNI( 4695): register_android_hardware_Radio DONE
+
+11-12 21:29:07.652 D/AndroidRuntime( 4695): Calling main entry com.android.commands.am.Am
+
+11-12 21:29:07.661 D/MediaScannerReceiver( 1768): action: android.intent.action.MEDIA_SCANNER_SCAN_FILE path: /storage/emulated/0/q.png
+
+11-12 21:29:07.667 D/AndroidRuntime( 4695): Shutting down VM
+
+11-12 21:29:12.051 I/Vision  ( 2384): Requesting optional module download of ocr.
+
+11-12 21:29:12.058 I/Vision  ( 2384): Checking for download completion for 789813 -- ocr
+
+11-12 21:29:12.066 I/ChimeraConfigurator( 2384): Starting update, reason: 4 urgentFeatures: vision.ocr:-1
+
+11-12 21:29:22.062 I/Vision  ( 2384): Requesting optional module download of ocr.
+
+11-12 21:29:22.062 I/Vision  ( 2384): Checking for download completion for 799817 -- ocr
+
+11-12 21:29:22.993 E/SurfaceFlinger( 1270): ro.sf.lcd_density must be defined as a build property
+
+11-12 21:29:22.995 D/gralloc_ranchu( 1270): gralloc_alloc: Creating ashmem region of size 8294400
+
+11-12 21:29:22.997 D/        ( 4706): HostConnection::get() New Host Connection established 0x7f4cd2652480, tid 4706
+
+11-12 21:29:23.183 D/AndroidRuntime( 4711): >>>>>> START com.android.internal.os.RuntimeInit uid 0 <<<<<<
+
+11-12 21:29:23.184 D/AndroidRuntime( 4711): CheckJNI is OFF
+
+11-12 21:29:23.191 D/ICU     ( 4711): No timezone override file found: /data/misc/zoneinfo/current/icu/icu_tzdata.dat
+
+11-12 21:29:23.204 E/memtrack( 4711): Couldn't load memtrack module (No such file or directory)
+
+11-12 21:29:23.204 E/android.os.Debug( 4711): failed to load memtrack module: -2
+
+11-12 21:29:23.205 I/Radio-JNI( 4711): register_android_hardware_Radio DONE
+
+11-12 21:29:23.209 D/AndroidRuntime( 4711): Calling main entry com.android.commands.am.Am
+
+11-12 21:29:23.215 D/MediaScannerReceiver( 1768): action: android.intent.action.MEDIA_SCANNER_SCAN_FILE path: /storage/emulated/0/q.png
+
+11-12 21:29:23.218 D/AndroidRuntime( 4711): Shutting down VM
+

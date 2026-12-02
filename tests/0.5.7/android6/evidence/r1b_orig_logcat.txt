@@ -1,0 +1,478 @@
+--------- beginning of main
+
+11-12 21:41:42.458 I/Icing   ( 2384): IndexChimeraService.getServiceInterface callingPackage=com.google.android.gms componentName=AppsCorpus serviceId=36
+
+11-12 21:41:42.564 I/AccountManagerService( 1622): getTypesVisibleToCaller: isPermitted? true
+
+11-12 21:41:42.564 W/Icing   ( 2384): No valid account for uploading user actions
+
+11-12 21:41:42.609 I/Icing   ( 2384): IndexChimeraService.getServiceInterface callingPackage=com.google.android.googlequicksearchbox componentName=null serviceId=36
+
+11-12 21:41:42.616 I/Icing   ( 2384): Usage reports ok 0, Failed Usage reports 0, indexed 0, rejected 0
+
+11-12 21:41:42.623 W/Icing   ( 2384): No valid account for uploading user actions
+
+11-12 21:41:42.625 I/Icing   ( 2384): IndexChimeraService.getServiceInterface callingPackage=com.google.android.gms componentName=null serviceId=30
+
+11-12 21:41:42.635 I/Icing   ( 2384): Usage reports ok 0, Failed Usage reports 0, indexed 0, rejected 0
+
+11-12 21:41:42.637 I/UpdateIcingCorporaServi( 2099): UpdateCorporaTask done [took 200 ms] updated apps [took 200 ms] 
+
+11-12 21:41:42.640 W/Icing   ( 2384): No valid account for uploading user actions
+
+11-12 21:41:42.646 I/Icing   ( 2384): Usage reports ok 0, Failed Usage reports 0, indexed 0, rejected 0
+
+11-12 21:41:42.797 D/AndroidRuntime( 4868): >>>>>> START com.android.internal.os.RuntimeInit uid 0 <<<<<<
+
+11-12 21:41:42.800 D/AndroidRuntime( 4868): CheckJNI is OFF
+
+11-12 21:41:42.856 D/ICU     ( 4868): No timezone override file found: /data/misc/zoneinfo/current/icu/icu_tzdata.dat
+
+11-12 21:41:42.918 E/memtrack( 4868): Couldn't load memtrack module (No such file or directory)
+
+11-12 21:41:42.918 E/android.os.Debug( 4868): failed to load memtrack module: -2
+
+11-12 21:41:42.924 I/Radio-JNI( 4868): register_android_hardware_Radio DONE
+
+11-12 21:41:42.937 D/AndroidRuntime( 4868): Calling main entry com.android.commands.input.Input
+
+11-12 21:41:42.940 I/Input   ( 4868): injectKeyEvent: KeyEvent { action=ACTION_DOWN, keyCode=KEYCODE_WAKEUP, scanCode=0, metaState=0, flags=0x0, repeatCount=0, eventTime=1530696, downTime=1530696, deviceId=-1, source=0x101 }
+
+--------- beginning of system
+
+11-12 21:41:42.941 I/PowerManagerService( 1622): Waking up from sleep (uid 1000)...
+
+11-12 21:41:42.942 I/DisplayPowerController( 1622): Blocking screen on until initial contents have been drawn.
+
+11-12 21:41:42.943 I/Input   ( 4868): injectKeyEvent: KeyEvent { action=ACTION_UP, keyCode=KEYCODE_WAKEUP, scanCode=0, metaState=0, flags=0x0, repeatCount=0, eventTime=1530696, downTime=1530696, deviceId=-1, source=0x101 }
+
+11-12 21:41:42.946 D/AndroidRuntime( 4868): Shutting down VM
+
+11-12 21:41:42.950 W/InputMethodManagerService( 1622): Got RemoteException sending setActive(false) notification to pid 3520 uid 10072
+
+11-12 21:41:42.950 V/KeyguardServiceDelegate( 1622): onStartedWakingUp()
+
+11-12 21:41:42.958 V/KeyguardServiceDelegate( 1622): onScreenTurnedOn(showListener = com.android.server.policy.PhoneWindowManager$2@6b3f5e0)
+
+11-12 21:41:42.960 E/WifiStateMachine( 1622):  Fail to set up pno, want false now false
+
+11-12 21:41:42.963 I/DisplayManagerService( 1622): Display device changed state: "Built-in Screen", ON
+
+11-12 21:41:42.964 D/SurfaceFlinger( 1270): Set power mode=2, type=0 flinger=0x7fca4b903c00
+
+11-12 21:41:42.973 D/hwcomposer( 1270): hw_composer sent 29 syncs in 725s
+
+11-12 21:41:42.980 I/Vision  ( 2384): Requesting optional module download of ocr.
+
+11-12 21:41:42.980 I/Vision  ( 2384): Checking for download completion for 1540735 -- ocr
+
+11-12 21:41:43.023 V/KeyguardServiceDelegate( 1622): **** SHOWN CALLED ****
+
+11-12 21:41:43.044 D/EGL_emulation( 1997): eglMakeCurrent: 0x7f779eda1d20: ver 2 0 (tinfo 0x7f779ed828e0)
+
+11-12 21:41:43.047 W/PathParser( 1734): Points are too far apart 4.030360828967057
+
+11-12 21:41:43.047 W/PathParser( 1734): Points are too far apart 4.030360538880159
+
+11-12 21:41:43.053 W/InputMethodManagerService( 1622): Got RemoteException sending setActive(false) notification to pid 3520 uid 10072
+
+11-12 21:41:43.069 W/PathParser( 1734): Points are too far apart 4.030360828967057
+
+11-12 21:41:43.069 W/PathParser( 1734): Points are too far apart 4.030360538880159
+
+11-12 21:41:43.078 I/CastDatabase( 2384): Opening the database
+
+11-12 21:41:43.081 W/PathParser( 1734): Points are too far apart 4.030360828967057
+
+11-12 21:41:43.081 W/PathParser( 1734): Points are too far apart 4.030360538880159
+
+11-12 21:41:43.092 I/DiscoveryManager( 2384): WifiGuestModeDeviceScanner enabled.
+
+11-12 21:41:43.099 W/PathParser( 1734): Points are too far apart 4.030360828967057
+
+11-12 21:41:43.099 W/PathParser( 1734): Points are too far apart 4.030360538880159
+
+11-12 21:41:43.103 I/SQLiteCastStore( 2384): 0 CastNetworkInfo instances loaded, 0 CastDeviceInfo instances loaded, 0 paired guest mode devices loaded.
+
+11-12 21:41:43.119 W/PathParser( 1734): Points are too far apart 4.030360828967057
+
+11-12 21:41:43.119 W/PathParser( 1734): Points are too far apart 4.030360538880159
+
+11-12 21:41:43.144 W/PathParser( 1734): Points are too far apart 4.030360828967057
+
+11-12 21:41:43.144 W/PathParser( 1734): Points are too far apart 4.030360538880159
+
+11-12 21:41:43.160 W/PathParser( 1734): Points are too far apart 4.030360828967057
+
+11-12 21:41:43.160 W/PathParser( 1734): Points are too far apart 4.030360538880159
+
+11-12 21:41:43.236 I/DisplayPowerController( 1622): Unblocked screen on after 294 ms
+
+11-12 21:41:43.243 V/KeyguardServiceDelegate( 1622): onScreenTurnedOn()
+
+11-12 21:41:43.621 I/Icing   ( 2384): Indexing com.google.android.gms-apps from com.google.android.gms
+
+11-12 21:41:43.627 D/AndroidRuntime( 4877): >>>>>> START com.android.internal.os.RuntimeInit uid 0 <<<<<<
+
+11-12 21:41:43.629 D/AndroidRuntime( 4877): CheckJNI is OFF
+
+11-12 21:41:43.639 D/ICU     ( 4877): No timezone override file found: /data/misc/zoneinfo/current/icu/icu_tzdata.dat
+
+11-12 21:41:43.640 W/OpenGLRenderer( 1997): Incorrectly called buildLayer on View: ShortcutAndWidgetContainer, destroying layer...
+
+11-12 21:41:43.640 W/OpenGLRenderer( 1997): Incorrectly called buildLayer on View: ShortcutAndWidgetContainer, destroying layer...
+
+11-12 21:41:43.666 E/memtrack( 4877): Couldn't load memtrack module (No such file or directory)
+
+11-12 21:41:43.666 E/android.os.Debug( 4877): failed to load memtrack module: -2
+
+11-12 21:41:43.667 I/Radio-JNI( 4877): register_android_hardware_Radio DONE
+
+11-12 21:41:43.670 I/Icing   ( 2384): Indexing com.google.android.gms-internal.3p:MobileApplication from com.google.android.gms
+
+11-12 21:41:43.674 D/AndroidRuntime( 4877): Calling main entry com.android.commands.input.Input
+
+11-12 21:41:43.677 I/Icing   ( 2384): Indexing done com.google.android.gms-apps
+
+11-12 21:41:43.678 I/Input   ( 4877): injectKeyEvent: KeyEvent { action=ACTION_DOWN, keyCode=KEYCODE_MENU, scanCode=0, metaState=0, flags=0x0, repeatCount=0, eventTime=1531433, downTime=1531433, deviceId=-1, source=0x101 }
+
+11-12 21:41:43.679 I/Icing   ( 2384): Indexing done com.google.android.gms-internal.3p:MobileApplication
+
+11-12 21:41:43.681 I/Input   ( 4877): injectKeyEvent: KeyEvent { action=ACTION_UP, keyCode=KEYCODE_MENU, scanCode=0, metaState=0, flags=0x0, repeatCount=0, eventTime=1531433, downTime=1531433, deviceId=-1, source=0x101 }
+
+11-12 21:41:43.682 I/Icing   ( 2384): Indexing com.google.android.googlequicksearchbox-applications_uri from com.google.android.googlequicksearchbox
+
+11-12 21:41:43.682 D/AndroidRuntime( 4877): Shutting down VM
+
+11-12 21:41:43.729 I/Icing   ( 2384): Indexing done com.google.android.googlequicksearchbox-applications_uri
+
+11-12 21:41:44.274 D/AndroidRuntime( 4886): >>>>>> START com.android.internal.os.RuntimeInit uid 0 <<<<<<
+
+11-12 21:41:44.276 D/AndroidRuntime( 4886): CheckJNI is OFF
+
+11-12 21:41:44.285 D/ICU     ( 4886): No timezone override file found: /data/misc/zoneinfo/current/icu/icu_tzdata.dat
+
+11-12 21:41:44.303 E/memtrack( 4886): Couldn't load memtrack module (No such file or directory)
+
+11-12 21:41:44.303 E/android.os.Debug( 4886): failed to load memtrack module: -2
+
+11-12 21:41:44.304 I/Radio-JNI( 4886): register_android_hardware_Radio DONE
+
+11-12 21:41:44.309 D/AndroidRuntime( 4886): Calling main entry com.android.commands.am.Am
+
+11-12 21:41:44.318 I/ActivityManager( 1622): START u0 {flg=0x10000000 cmp=com.yomihub.app/com.kodjodevf.mangayomi.MainActivity} from uid 0 on display 0
+
+11-12 21:41:44.331 D/AndroidRuntime( 4886): Shutting down VM
+
+11-12 21:41:44.352 I/ActivityManager( 1622): Start proc 4895:com.yomihub.app/u0a73 for activity com.yomihub.app/com.kodjodevf.mangayomi.MainActivity
+
+11-12 21:41:44.419 D/gralloc_ranchu( 1270): gralloc_alloc: Creating ashmem region of size 8294400
+
+11-12 21:41:44.482 D/EGL_emulation( 1997): eglMakeCurrent: 0x7f779eda1d20: ver 2 0 (tinfo 0x7f779ed828e0)
+
+11-12 21:41:44.485 E/Surface ( 1997): getSlotFromBufferLocked: unknown buffer: 0x7f77918f3180
+
+11-12 21:41:44.590 D/skia    ( 4895): [SkFontMgr Android Parser] '/product/etc/fonts_customization.xml' could not be opened
+
+11-12 21:41:44.609 I/flutter ( 4895): [IMPORTANT:flutter/shell/common/shell.cc(528)] [Action Required]: Impeller opt-out deprecated.
+
+11-12 21:41:44.609 I/flutter ( 4895):     The application opted out of Impeller by either using the
+
+11-12 21:41:44.609 I/flutter ( 4895):     `--no-enable-impeller` flag or the
+
+11-12 21:41:44.609 I/flutter ( 4895):     `io.flutter.embedding.android.EnableImpeller` `AndroidManifest.xml` entry.
+
+11-12 21:41:44.609 I/flutter ( 4895):     These options are going to go away in an upcoming Flutter release. Remove
+
+11-12 21:41:44.609 I/flutter ( 4895):     the explicit opt-out. If you need to opt-out, please report a bug describing
+
+11-12 21:41:44.609 I/flutter ( 4895):     the issue.
+
+11-12 21:41:44.609 I/flutter ( 4895): 
+
+11-12 21:41:44.609 I/flutter ( 4895):     https://github.com/flutter/flutter/issues/new?template=02_bug.yml
+
+11-12 21:41:44.609 I/flutter ( 4895): 
+
+11-12 21:41:44.626 D/        ( 4895): HostConnection::get() New Host Connection established 0x7f779b161ae0, tid 4895
+
+11-12 21:41:44.633 D/EGL_emulation( 4895): eglCreateContext: 0x7f779b1cc2e0: maj 2 min 0 rcv 2
+
+11-12 21:41:44.637 D/EGL_emulation( 4895): eglCreateContext: 0x7f779b1cc740: maj 2 min 0 rcv 2
+
+11-12 21:41:44.643 D/        ( 4895): HostConnection::get() New Host Connection established 0x7f779b162020, tid 4911
+
+11-12 21:41:44.655 D/EGL_emulation( 4895): eglMakeCurrent: 0x7f779b1cc740: ver 2 0 (tinfo 0x7f779ead8d60)
+
+11-12 21:41:44.896 I/TextToSpeech( 4895): Sucessfully bound to com.svox.pico
+
+11-12 21:41:44.920 I/media_kit( 4895): package:media_kit_libs_android_video attached.
+
+11-12 21:41:44.921 D/media_kit( 4895): Android
+
+11-12 21:41:44.921 D/media_kit( 4895): generic_x86_64
+
+11-12 21:41:44.921 D/media_kit( 4895): Android/sdk_google_phone_x86_64/generic_x86_64:6.0/MASTER/6695544:userdebug/test-keys
+
+11-12 21:41:44.925 D/media_kit( 4895): ranchu
+
+11-12 21:41:44.925 D/media_kit( 4895): Android SDK built for x86_64
+
+11-12 21:41:44.925 D/media_kit( 4895): unknown
+
+11-12 21:41:44.925 D/media_kit( 4895): sdk_google_phone_x86_64
+
+11-12 21:41:44.925 I/media_kit( 4895): Saved application context.
+
+11-12 21:41:44.950 V/SynthProxy( 3280): About to load libttspico.so, applyFilter=true
+
+11-12 21:41:44.976 I/SVOX Pico Engine( 3280): loaded en-US successfully
+
+11-12 21:41:45.127 E/SurfaceFlinger( 1270): ro.sf.lcd_density must be defined as a build property
+
+11-12 21:41:45.130 D/OpenGLRenderer( 4895): Use EGL_SWAP_BEHAVIOR_PRESERVED: true
+
+11-12 21:41:45.150 I/TextToSpeech( 4895): Connected to ComponentInfo{com.svox.pico/com.svox.pico.PicoService}
+
+11-12 21:41:45.162 I/art     ( 4895): Rejecting re-init on previously-failed class java.lang.Class<androidx.window.layout.adapter.sidecar.DistinctElementSidecarCallback>
+
+11-12 21:41:45.162 I/art     ( 4895): Rejecting re-init on previously-failed class java.lang.Class<androidx.window.layout.adapter.sidecar.DistinctElementSidecarCallback>
+
+11-12 21:41:45.162 I/art     ( 4895): Rejecting re-init on previously-failed class java.lang.Class<androidx.window.layout.adapter.sidecar.SidecarCompat$TranslatingCallback>
+
+11-12 21:41:45.162 I/art     ( 4895): Rejecting re-init on previously-failed class java.lang.Class<androidx.window.layout.adapter.sidecar.SidecarCompat$TranslatingCallback>
+
+11-12 21:41:45.168 I/TextToSpeech( 4895): Set up connection to ComponentInfo{com.svox.pico/com.svox.pico.PicoService}
+
+11-12 21:41:45.188 I/OpenGLRenderer( 4895): Initialized EGL, version 1.4
+
+11-12 21:41:45.188 D/        ( 4895): HostConnection::get() New Host Connection established 0x7f7787038060, tid 4918
+
+11-12 21:41:45.196 D/EGL_emulation( 4895): eglCreateContext: 0x7f77878bb0a0: maj 2 min 0 rcv 2
+
+11-12 21:41:45.196 D/EGL_emulation( 4895): eglMakeCurrent: 0x7f77878bb0a0: ver 2 0 (tinfo 0x7f77878aef00)
+
+11-12 21:41:45.213 D/EGL_emulation( 4895): eglMakeCurrent: 0x7f77878bb0a0: ver 2 0 (tinfo 0x7f77878aef00)
+
+11-12 21:41:45.221 D/        ( 4895): HostConnection::get() New Host Connection established 0x7f778848c740, tid 4910
+
+11-12 21:41:45.229 D/EGL_emulation( 4895): eglMakeCurrent: 0x7f779b1cc2e0: ver 2 0 (tinfo 0x7f77a37233c0)
+
+11-12 21:41:45.232 D/EGL_emulation( 4895): eglCreateContext: 0x7f779eda2040: maj 2 min 0 rcv 2
+
+11-12 21:41:45.233 D/EGL_emulation( 4895): eglMakeCurrent: 0x7f779eda2040: ver 2 0 (tinfo 0x7f77a37233c0)
+
+11-12 21:41:45.233 D/EGL_emulation( 4895): eglMakeCurrent: 0x7f779b1cc2e0: ver 2 0 (tinfo 0x7f77a37233c0)
+
+11-12 21:41:45.236 D/EGL_emulation( 4895): eglMakeCurrent: 0x7f779b1cc2e0: ver 2 0 (tinfo 0x7f77a37233c0)
+
+11-12 21:41:45.253 I/flutter ( 4895): IsarCore using libmdbx: v0.13.8-temp-upstream-fix
+
+11-12 21:41:45.866 I/ActivityManager( 1622): Displayed com.yomihub.app/com.kodjodevf.mangayomi.MainActivity: +1s534ms
+
+11-12 21:41:45.917 W/PathParser( 1734): Points are too far apart 4.030360828967057
+
+11-12 21:41:45.917 W/PathParser( 1734): Points are too far apart 4.030360538880159
+
+11-12 21:41:45.928 W/PathParser( 1734): Points are too far apart 4.030360828967057
+
+11-12 21:41:45.928 W/PathParser( 1734): Points are too far apart 4.030360538880159
+
+11-12 21:41:45.946 W/PathParser( 1734): Points are too far apart 4.030360828967057
+
+11-12 21:41:45.946 W/PathParser( 1734): Points are too far apart 4.030360538880159
+
+11-12 21:41:45.965 W/PathParser( 1734): Points are too far apart 4.030360828967057
+
+11-12 21:41:45.965 W/PathParser( 1734): Points are too far apart 4.030360538880159
+
+11-12 21:41:45.986 W/PathParser( 1734): Points are too far apart 4.030360828967057
+
+11-12 21:41:45.986 W/PathParser( 1734): Points are too far apart 4.030360538880159
+
+11-12 21:41:46.003 W/PathParser( 1734): Points are too far apart 4.030360828967057
+
+11-12 21:41:46.003 W/PathParser( 1734): Points are too far apart 4.030360538880159
+
+11-12 21:41:46.017 W/PathParser( 1734): Points are too far apart 4.030360828967057
+
+11-12 21:41:46.017 W/PathParser( 1734): Points are too far apart 4.030360538880159
+
+11-12 21:41:52.989 I/Vision  ( 2384): Requesting optional module download of ocr.
+
+11-12 21:41:52.989 I/Vision  ( 2384): Checking for download completion for 1550745 -- ocr
+
+11-12 21:41:54.645 E/SurfaceFlinger( 1270): ro.sf.lcd_density must be defined as a build property
+
+11-12 21:41:54.647 D/gralloc_ranchu( 1270): gralloc_alloc: Creating ashmem region of size 8294400
+
+11-12 21:41:54.652 D/        ( 4928): HostConnection::get() New Host Connection established 0x7f892c312480, tid 4928
+
+11-12 21:41:54.935 D/AndroidRuntime( 4933): >>>>>> START com.android.internal.os.RuntimeInit uid 0 <<<<<<
+
+11-12 21:41:54.936 D/AndroidRuntime( 4933): CheckJNI is OFF
+
+11-12 21:41:54.946 D/ICU     ( 4933): No timezone override file found: /data/misc/zoneinfo/current/icu/icu_tzdata.dat
+
+11-12 21:41:54.960 E/memtrack( 4933): Couldn't load memtrack module (No such file or directory)
+
+11-12 21:41:54.960 E/android.os.Debug( 4933): failed to load memtrack module: -2
+
+11-12 21:41:54.961 I/Radio-JNI( 4933): register_android_hardware_Radio DONE
+
+11-12 21:41:54.965 D/AndroidRuntime( 4933): Calling main entry com.android.commands.am.Am
+
+11-12 21:41:54.975 D/MediaScannerReceiver( 1768): action: android.intent.action.MEDIA_SCANNER_SCAN_FILE path: /storage/emulated/0/q.png
+
+11-12 21:41:54.978 D/AndroidRuntime( 4933): Shutting down VM
+
+11-12 21:41:55.256 I/art     ( 1966): Background sticky concurrent mark sweep GC freed 47694(3MB) AllocSpace objects, 0(0B) LOS objects, 16% free, 18MB/22MB, paused 5.530ms total 49.645ms
+
+11-12 21:41:55.311 I/Checkin ( 2384): [EventLogChimeraService] Opted in for usage reporting: false
+
+11-12 21:41:55.314 I/AccountManagerService( 1622): getTypesVisibleToCaller: isPermitted? true
+
+11-12 21:41:55.336 I/Checkin ( 2384): [EventLogChimeraService] Aggregate from 1794493009634 (log), 1794493006411 (data)
+
+11-12 21:41:55.429 I/AccountManagerService( 1622): getTypesVisibleToCaller: isPermitted? true
+
+11-12 21:41:55.693 D/        ( 2792): HostConnection::get() New Host Connection established 0x7f779ed917e0, tid 3085
+
+11-12 21:41:55.695 D/EGL_emulation( 2792): eglCreateContext: 0x7f779ee35000: maj 2 min 0 rcv 2
+
+11-12 21:41:55.696 D/EGL_emulation( 2792): eglMakeCurrent: 0x7f779ee35000: ver 2 0 (tinfo 0x7f7787575e80)
+
+11-12 21:41:56.011 W/Conscrypt( 1966): Could not set socket write timeout: java.net.SocketException: Socket closed
+
+11-12 21:41:56.013 E/art     ( 1966): invalid stream - problem with parameter iterator in /system/priv-app/PrebuiltGmsCore/PrebuiltGmsCore.apk:classes3.dex for method void com.google.android.gms.org.conscrypt.ConscryptFileDescriptorSocket.setSoWriteTimeout(int)
+
+11-12 21:41:56.026 W/Conscrypt( 1966): 	at com.google.android.gms.org.conscrypt.Platform.setSocketWriteTimeout(:com.google.android.gms@202414023@20.24.14 (040800-319035315):2)
+
+11-12 21:41:56.026 W/Conscrypt( 1966): 	at com.google.android.gms.org.conscrypt.ConscryptFileDescriptorSocket.setSoWriteTimeout(:com.google.android.gms@202414023@20.24.14 (040800-319035315))
+
+11-12 21:41:56.082 W/Conscrypt( 1966): Could not set socket write timeout: java.net.SocketException: Socket closed
+
+11-12 21:41:56.083 E/art     ( 1966): invalid stream - problem with parameter iterator in /system/priv-app/PrebuiltGmsCore/PrebuiltGmsCore.apk:classes3.dex for method void com.google.android.gms.org.conscrypt.ConscryptFileDescriptorSocket.setSoWriteTimeout(int)
+
+11-12 21:41:56.083 W/Conscrypt( 1966): 	at com.google.android.gms.org.conscrypt.Platform.setSocketWriteTimeout(:com.google.android.gms@202414023@20.24.14 (040800-319035315):2)
+
+11-12 21:41:56.083 W/Conscrypt( 1966): 	at com.google.android.gms.org.conscrypt.ConscryptFileDescriptorSocket.setSoWriteTimeout(:com.google.android.gms@202414023@20.24.14 (040800-319035315))
+
+11-12 21:41:56.231 E/art     ( 1966): invalid stream - problem with parameter iterator in /system/priv-app/PrebuiltGmsCore/PrebuiltGmsCore.apk for method java.lang.Object hwr.a(hwx)
+
+11-12 21:41:56.231 W/GLSUser ( 1966): [AppCertManager] Failed to get security token.
+
+11-12 21:41:56.231 W/GLSUser ( 1966): java.io.IOException: Invalid scope
+
+11-12 21:41:56.231 W/GLSUser ( 1966): 	at adiw.b(:com.google.android.gms@202414023@20.24.14 (040800-319035315):23)
+
+11-12 21:41:56.231 W/GLSUser ( 1966): 	at adiw.a(:com.google.android.gms@202414023@20.24.14 (040800-319035315):18)
+
+11-12 21:41:56.231 W/GLSUser ( 1966): 	at adiw.a(:com.google.android.gms@202414023@20.24.14 (040800-319035315):11)
+
+11-12 21:41:56.231 W/GLSUser ( 1966): 	at hwy.a(:com.google.android.gms@202414023@20.24.14 (040800-319035315):17)
+
+11-12 21:41:56.231 W/GLSUser ( 1966): 	at hww.a(:com.google.android.gms@202414023@20.24.14 (040800-319035315):45)
+
+11-12 21:41:56.231 W/GLSUser ( 1966): 	at hwr.a(:com.google.android.gms@202414023@20.24.14 (040800-319035315))
+
+11-12 21:41:56.231 W/GLSUser ( 1966): 	at hwu.a(:com.google.android.gms@202414023@20.24.14 (040800-319035315):10)
+
+11-12 21:41:56.231 W/GLSUser ( 1966): 	at gbi.call(:com.google.android.gms@202414023@20.24.14 (040800-319035315):0)
+
+11-12 21:41:56.231 W/GLSUser ( 1966): 	at java.util.concurrent.FutureTask.run(FutureTask.java:237)
+
+11-12 21:41:56.231 W/GLSUser ( 1966): 	at soy.b(:com.google.android.gms@202414023@20.24.14 (040800-319035315):12)
+
+11-12 21:41:56.231 W/GLSUser ( 1966): 	at soy.run(:com.google.android.gms@202414023@20.24.14 (040800-319035315):7)
+
+11-12 21:41:56.231 W/GLSUser ( 1966): 	at java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1113)
+
+11-12 21:41:56.231 W/GLSUser ( 1966): 	at java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:588)
+
+11-12 21:41:56.231 W/GLSUser ( 1966): 	at sux.run(:com.google.android.gms@202414023@20.24.14 (040800-319035315):0)
+
+11-12 21:41:56.231 W/GLSUser ( 1966): 	at java.lang.Thread.run(Thread.java:818)
+
+11-12 21:41:56.253 I/Auth    ( 1966): [ReflectiveChannelBinder] Successfully bound channel!
+
+11-12 21:41:56.443 W/Conscrypt( 1966): Could not set socket write timeout: java.net.SocketException: Socket closed
+
+11-12 21:41:56.443 E/art     ( 1966): invalid stream - problem with parameter iterator in /system/priv-app/PrebuiltGmsCore/PrebuiltGmsCore.apk:classes3.dex for method void com.google.android.gms.org.conscrypt.ConscryptFileDescriptorSocket.setSoWriteTimeout(int)
+
+11-12 21:41:56.445 E/art     ( 1966): invalid stream - problem with parameter iterator in /system/priv-app/PrebuiltGmsCore/PrebuiltGmsCore.apk for method java.lang.Object hwr.a(hwx)
+
+11-12 21:41:56.445 W/Conscrypt( 1966): 	at com.google.android.gms.org.conscrypt.Platform.setSocketWriteTimeout(:com.google.android.gms@202414023@20.24.14 (040800-319035315):2)
+
+11-12 21:41:56.445 W/Conscrypt( 1966): 	at com.google.android.gms.org.conscrypt.ConscryptFileDescriptorSocket.setSoWriteTimeout(:com.google.android.gms@202414023@20.24.14 (040800-319035315))
+
+11-12 21:41:56.563 W/Conscrypt( 1966): Could not set socket write timeout: java.net.SocketException: Socket closed
+
+11-12 21:41:56.563 E/art     ( 1966): invalid stream - problem with parameter iterator in /system/priv-app/PrebuiltGmsCore/PrebuiltGmsCore.apk:classes3.dex for method void com.google.android.gms.org.conscrypt.ConscryptFileDescriptorSocket.setSoWriteTimeout(int)
+
+11-12 21:41:56.563 E/art     ( 1966): invalid stream - problem with parameter iterator in /system/priv-app/PrebuiltGmsCore/PrebuiltGmsCore.apk for method java.lang.Object hwr.a(hwx)
+
+11-12 21:41:56.563 W/Conscrypt( 1966): 	at com.google.android.gms.org.conscrypt.Platform.setSocketWriteTimeout(:com.google.android.gms@202414023@20.24.14 (040800-319035315):2)
+
+11-12 21:41:56.563 W/Conscrypt( 1966): 	at com.google.android.gms.org.conscrypt.ConscryptFileDescriptorSocket.setSoWriteTimeout(:com.google.android.gms@202414023@20.24.14 (040800-319035315))
+
+11-12 21:41:56.654 E/art     ( 1966): invalid stream - problem with parameter iterator in /system/priv-app/PrebuiltGmsCore/PrebuiltGmsCore.apk for method java.lang.Object hwr.a(hwx)
+
+11-12 21:41:56.654 W/GLSUser ( 1966): [AppCertManager] IOException while requesting key: 
+
+11-12 21:41:56.654 W/GLSUser ( 1966): java.io.IOException: Invalid device key response.
+
+11-12 21:41:56.654 W/GLSUser ( 1966): 	at hwy.a(:com.google.android.gms@202414023@20.24.14 (040800-319035315):49)
+
+11-12 21:41:56.654 W/GLSUser ( 1966): 	at hww.a(:com.google.android.gms@202414023@20.24.14 (040800-319035315):45)
+
+11-12 21:41:56.654 W/GLSUser ( 1966): 	at hwr.a(:com.google.android.gms@202414023@20.24.14 (040800-319035315))
+
+11-12 21:41:56.654 W/GLSUser ( 1966): 	at hwu.a(:com.google.android.gms@202414023@20.24.14 (040800-319035315):10)
+
+11-12 21:41:56.654 W/GLSUser ( 1966): 	at gbi.call(:com.google.android.gms@202414023@20.24.14 (040800-319035315):0)
+
+11-12 21:41:56.654 W/GLSUser ( 1966): 	at java.util.concurrent.FutureTask.run(FutureTask.java:237)
+
+11-12 21:41:56.654 W/GLSUser ( 1966): 	at soy.b(:com.google.android.gms@202414023@20.24.14 (040800-319035315):12)
+
+11-12 21:41:56.654 W/GLSUser ( 1966): 	at soy.run(:com.google.android.gms@202414023@20.24.14 (040800-319035315):7)
+
+11-12 21:41:56.654 W/GLSUser ( 1966): 	at java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1113)
+
+11-12 21:41:56.654 W/GLSUser ( 1966): 	at java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:588)
+
+11-12 21:41:56.654 W/GLSUser ( 1966): 	at sux.run(:com.google.android.gms@202414023@20.24.14 (040800-319035315):0)
+
+11-12 21:41:56.654 W/GLSUser ( 1966): 	at java.lang.Thread.run(Thread.java:818)
+
+11-12 21:42:03.001 I/Vision  ( 2384): Requesting optional module download of ocr.
+
+11-12 21:42:03.001 I/Vision  ( 2384): Checking for download completion for 1560757 -- ocr
+
+11-12 21:42:03.002 I/Authzen ( 2384): [DeviceStateSyncManager] The server is in sync with current state. Nothing to do
+
+11-12 21:42:10.318 E/SurfaceFlinger( 1270): ro.sf.lcd_density must be defined as a build property
+
+11-12 21:42:10.319 D/gralloc_ranchu( 1270): gralloc_alloc: Creating ashmem region of size 8294400
+
+11-12 21:42:10.321 D/        ( 4957): HostConnection::get() New Host Connection established 0x7f3b724d2480, tid 4957
+
+11-12 21:42:10.540 D/AndroidRuntime( 4962): >>>>>> START com.android.internal.os.RuntimeInit uid 0 <<<<<<
+
+11-12 21:42:10.541 D/AndroidRuntime( 4962): CheckJNI is OFF
+
+11-12 21:42:10.549 D/ICU     ( 4962): No timezone override file found: /data/misc/zoneinfo/current/icu/icu_tzdata.dat
+
+11-12 21:42:10.564 E/memtrack( 4962): Couldn't load memtrack module (No such file or directory)
+
+11-12 21:42:10.564 E/android.os.Debug( 4962): failed to load memtrack module: -2
+
+11-12 21:42:10.565 I/Radio-JNI( 4962): register_android_hardware_Radio DONE
+
+11-12 21:42:10.569 D/AndroidRuntime( 4962): Calling main entry com.android.commands.am.Am
+
+11-12 21:42:10.577 D/MediaScannerReceiver( 1768): action: android.intent.action.MEDIA_SCANNER_SCAN_FILE path: /storage/emulated/0/q.png
+
+11-12 21:42:10.579 D/AndroidRuntime( 4962): Shutting down VM
+

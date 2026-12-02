@@ -1,0 +1,12 @@
+- [56,289][880,397] Tiểu thuyết
+C [936,259][1104,427] 
+C [1104,259][1272,427] 
+C [1272,259][1440,427] Hiển thị menu
+C [0,487][720,1608] Kumo Desu Ga Nani Ka
+C [720,487][1440,1608] 280 Mushoku Tensei - Isekai Ittara Honki Dasu
+C [0,1608][720,2512] 70 Ryoushin no Shakkin wo Katagawari shite Morau Jouken wa Nihon Ichi
+C [0,2512][288,2792] Thư viện Tab 1 trong tổng số 5
+C [288,2512][576,2792] Booru Tab 2 trong tổng số 5
+C [576,2512][864,2792] 123 Cập nhật Tab 3 trong tổng số 5
+C [864,2512][1152,2792] 187 Duyệt Tab 4 trong tổng số 5
+C [1152,2512][1440,2792] Thêm Tab 5 trong tổng số 5

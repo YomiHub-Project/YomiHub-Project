@@ -1,0 +1,14 @@
+C [14,98][182,266] Quay lại
+- [252,128][976,236] Sao Lưu & Đồng Bộ
+- [53,350][530,420] Sao lưu và khôi phục
+C [53,490][720,778] Tạo bản sao lưu
+C [720,490][1388,778] Khôi phục bản sao lưu
+- [0,782][1440,1034] Đã thu gọn
+C [0,782][1440,1034] Hoàn tác thay đổi gần nhất Có 3 thay đổi gần đây có thể hoàn tác, Đã thu gọn
+C [0,1037][1440,1289] Tần suất sao lưu Tắt
+C [0,1289][1440,1541] Số lượng bản sao lưu Không giới hạn
+C [0,1541][1440,1793] Mã hóa bản sao lưu Đặt mật khẩu cho tệp sao lưu bằng mã hóa AES
+- [0,1793][1440,2227] Mức nén Nén càng cao thì tệp sao lưu càng nhỏ nhưng tốn CPU hơn. Mặc định: 6
+C [808,2031][976,2199] 67%, 6
+C [0,2227][1440,2612] Vị trí sao lưu /storage/7563-670C/Backup & Sync/Backup Yomi Apps/autobackup Thư mục này không còn tồn tại – bản tự sao lưu được lưu vào thư mục mặc định. Chọn lại vị trí sao lưu.
+- [0,2612][1440,2792] Bạn nên lưu thêm bản sao ở nơi khác

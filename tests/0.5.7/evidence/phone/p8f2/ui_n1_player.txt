@@ -1,0 +1,11 @@
+C [14,98][182,266] Quay lại
+- [252,128][631,236] Trình phát
+C [0,280][1440,672] Tiếp tục phát video từ vị trí đã xem Tự động tua đến thời điểm đang xem dở của tập video khi mở lại
+C [0,672][1440,1127] Tự động chuyển server Khi server đang phát bị lỗi hoặc tải quá lâu, tự chuyển sang server/chất lượng kế tiếp của tập (mọi tiện ích Phim & Điện ảnh)
+- [0,1127][1440,1442] Chuyển khi tải quá 12 giây
+C [165,1246][333,1414] 9%, 12s
+C [0,1442][1440,1911] Chặn quảng cáo mạng trong trình phát web Tắt (mặc định): chỉ ẩn quảng cáo và chặn pop-up, để trang không phát hiện trình chặn quảng cáo
+C [0,1911][1440,2163] Trình phát tích hợp Tiến độ, điều khiển, hướng màn hình
+C [0,2163][1440,2415] Bộ giải mã Giải mã phần cứng, định dạng điểm ảnh, khử dải màu
+C [0,2415][1440,2667] Âm thanh Ngôn ngữ ưu tiên, chỉnh cao độ, kênh âm thanh
+C [0,2667][1440,2792] Nút tùy chỉnh Chạy mã lua bằng nút tùy chỉnh

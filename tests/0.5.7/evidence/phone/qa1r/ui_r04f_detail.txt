@@ -1,0 +1,20 @@
+C [14,98][182,266] Quay lại
+C [936,98][1104,266] Tải xuống
+C [1104,98][1272,266] 
+C [1272,98][1440,266] Hiển thị menu
+- [0,280][1440,2792] Fuse Đang tiến hành • MangaDex (VI) 0 chương
+C [46,350][387,873] 
+C [432,426][1440,643] Lúc Đó Tôi Đã Chuyển Sinh Thành Slime
+C [0,943][360,1146] Trong thư viện
+C [360,961][720,1129] N/A
+C [720,961][1080,1129] Theo dõi
+C [1080,961][1440,1129] Webview
+C [35,1164][1397,1416] The ordinary Mikami Satoru found himself dying after being stabbed by a slasher. It should have been the end of his meager 37 years, but he found himself d
+C [1285,1318][1369,1416] …
+C [49,1300][1391,1405] 
+C [49,1433][476,1538] Reincarnation
+C [490,1433][832,1538] Monsters
+C [846,1433][1131,1538] Action
+C [1145,1433][1398,1538] Demons
+C [32,1612][718,1836] Đề xuất
+C [722,1612][1409,1836] Liên quan

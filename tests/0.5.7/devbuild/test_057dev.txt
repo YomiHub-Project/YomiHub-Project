@@ -1,0 +1,964 @@
+flutter.bat : Microsoft (R) C/C++ Optimizing Compiler Version 19.44.35229 for x64
+At D:\A.I Project\A.I Project - YomiHub Project\YomiHub-Project\jobs\pending\z057_dev_apk.ps1:32 char:1
++ & flutter.bat test --no-pub -r expanded *> "$OUT\test_057dev.txt"
++ ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (Microsoft (R) C...4.35229 for x64:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+Copyright (C) Microsoft Corporation.  All rights reserved.
+
+
+
+Microsoft (R) C/C++ Optimizing Compiler Version 19.44.35229 for x64
+
+
+Copyright (C) Microsoft Corporation.  All rights reserved.
+
+
+
+00:00 +0: loading D:/yh/build/mangayomi/test/eval/bridge_cast_test.dart
+00:00 +0: D:/yh/build/mangayomi/test/eval/bridge_cast_test.dart: a list-typed bridged property takes a list, and types its contents
+00:00 +1: D:/yh/build/mangayomi/test/eval/bridge_cast_test.dart: a list-typed bridged property takes a list, and types its contents
+00:00 +2: D:/yh/build/mangayomi/test/eval/js_errors_test.dart: telling an unimplemented method from a broken source anything else is
+00:00 +3: D:/yh/build/mangayomi/test/eval/bridge_cast_test.dart: a list-typed bridged property names the property and the missing () when given a method
+00:00 +4: D:/yh/build/mangayomi/test/eval/bridge_cast_test.dart: a list-typed bridged property names the property and the missing () when given a method
+00:00 +5: D:/yh/build/mangayomi/test/eval/js_errors_test.dart: what the reader is told says which call failed when it is a call
+00:00 +6: D:/yh/build/mangayomi/test/eval/bridge_cast_test.dart: a list-typed bridged property names what it got when given something else entirely
+00:00 +7: D:/yh/build/mangayomi/test/eval/bridge_cast_test.dart: a list-typed bridged property names what it got when given something else entirely
+00:00 +8: D:/yh/build/mangayomi/test/eval/bridge_cast_test.dart: a map-typed bridged property takes a map and refuses a method
+00:00 +9: D:/yh/build/mangayomi/test/eval/bridge_cast_test.dart: what an error toast shows one line, not the frames under it
+00:00 +10: D:/yh/build/mangayomi/test/eval/bridge_cast_test.dart: what an error toast shows a long first line is cut rather than allowed to fill the screen
+00:00 +11: D:/yh/build/mangayomi/test/eval/bridge_cast_test.dart: what an error toast shows a url in the message loses its path here too
+00:01 +12: D:/yh/build/mangayomi/test/modules/anime/anime_player_position_test.dart: (setUpAll)
+IsarCore using libmdbx: v0.13.8-temp-upstream-fix
+00:02 +12: D:/yh/build/mangayomi/test/modules/anime/anime_player_position_test.dart: saving playback progress persists the total duration
+00:02 +13: D:/yh/build/mangayomi/test/modules/anime/anime_player_position_test.dart: completion marks the episode seen and updates history
+00:03 +14: D:/yh/build/mangayomi/test/modules/anime/anime_player_position_test.dart: (tearDownAll)
+00:03 +14: D:/yh/build/mangayomi/test/modules/anime/audio_track_fallback_test.dart: recognizes decoder initialization errors that name a codec
+00:03 +15: D:/yh/build/mangayomi/test/modules/anime/audio_track_fallback_test.dart: recognizes generic audio decode errors
+00:03 +16: D:/yh/build/mangayomi/test/modules/anime/audio_track_fallback_test.dart: prefers an alternative in the failed track language
+00:03 +17: D:/yh/build/mangayomi/test/modules/anime/audio_track_fallback_test.dart: skips tracks using codecs and track ids that already failed
+00:05 +18: D:/yh/build/mangayomi/test/modules/anime/audio_track_label_test.dart: formats embedded audio metadata
+00:05 +19: D:/yh/build/mangayomi/test/modules/anime/audio_track_label_test.dart: does not repeat a title that is already the language name
+00:05 +20: D:/yh/build/mangayomi/test/modules/anime/audio_track_label_test.dart: normalizes two- and three-letter language codes
+00:05 +21: D:/yh/build/mangayomi/test/modules/anime/audio_track_label_test.dart: keeps None and external tracks readable
+00:07 +22: D:/yh/build/mangayomi/test/modules/anime/player_focus_test.dart: restores player focus before a focused control is removed
+00:07 +23: D:/yh/build/mangayomi/test/modules/anime/player_focus_test.dart: does not steal focus from outside the player
+00:08 +24: D:/yh/build/mangayomi/test/modules/anime/player_lifecycle_test.dart: episode replacement preserves desktop fullscreen
+00:08 +25: D:/yh/build/mangayomi/test/modules/anime/player_lifecycle_test.dart: leaving the player exits desktop fullscreen
+00:08 +26: D:/yh/build/mangayomi/test/modules/anime/player_lifecycle_test.dart: Windows allows configurable hardware accelerated video output
+00:08 +27: D:/yh/build/mangayomi/test/modules/anime/player_lifecycle_test.dart: surface is hidden before waiting for the raster thread
+00:08 +28: D:/yh/build/mangayomi/test/modules/anime/player_lifecycle_test.dart: player disposal waits for listener cancellation
+00:08 +29: D:/yh/build/mangayomi/test/modules/anime/player_lifecycle_test.dart: player is disposed even when cancellation fails
+00:09 +30: D:/yh/build/mangayomi/test/modules/anime/utils/playback_media_test.dart: localFileUri preserves a named Windows UNC host as URI authority
+00:09 +31: D:/yh/build/mangayomi/test/modules/anime/utils/playback_media_test.dart: localFileUri preserves an IP Windows UNC host as URI authority
+00:09 +32: D:/yh/build/mangayomi/test/modules/anime/utils/playback_media_test.dart: localFileUri converts drive paths including extensionless files
+00:09 +33: D:/yh/build/mangayomi/test/modules/anime/utils/playback_media_test.dart: localFileUri converts POSIX paths for macOS and Linux
+00:09 +34: D:/yh/build/mangayomi/test/modules/anime/utils/playback_media_test.dart: localFileUri does not reinterpret an existing file URI
+00:09 +35: D:/yh/build/mangayomi/test/modules/anime/utils/playback_media_test.dart: local media bypasses dependency URI normalization
+00:09 +36: D:/yh/build/mangayomi/test/modules/anime/utils/playback_media_test.dart: remote media retains normal media_kit handling
+00:10 +37: D:/yh/build/mangayomi/test/modules/double_page_alignment_test.dart: Double Page PageCount (Issue #167) Standard double page count (singleFirst = false)
+00:10 +38: D:/yh/build/mangayomi/test/modules/double_page_alignment_test.dart: Double Page PageCount (Issue #167) Shifted double page count (singleFirst = true)
+00:10 +39: D:/yh/build/mangayomi/test/modules/double_page_alignment_test.dart: Double Page Index Mapping (Issue #167) pageViewToActualIndex mapping with singleFirst = false
+00:10 +40: D:/yh/build/mangayomi/test/modules/double_page_alignment_test.dart: Double Page Index Mapping (Issue #167) pageViewToActualIndex mapping with singleFirst = true
+00:11 +41: D:/yh/build/mangayomi/test/modules/double_page_alignment_test.dart: Double Page Index Mapping (Issue #167) actualToPageViewIndex mapping with singleFirst = false
+00:11 +42: D:/yh/build/mangayomi/test/modules/double_page_alignment_test.dart: Double Page Index Mapping (Issue #167) actualToPageViewIndex mapping with singleFirst = true
+00:11 +43: D:/yh/build/mangayomi/test/modules/double_page_alignment_test.dart: Double Page Pair Construction (Issue #167) singleFirst = true correctly isolates first page and pairs the rest
+00:11 +44: D:/yh/build/mangayomi/test/modules/double_page_alignment_test.dart: Double Page Pair Construction (Issue #167) singleFirst = false pairs from the very first page
+00:11 +45: D:/yh/build/mangayomi/test/modules/double_page_alignment_test.dart: Double Page Index Label (Issue #167) Label formatting with singleFirst = false
+00:11 +46: D:/yh/build/mangayomi/test/modules/double_page_alignment_test.dart: Double Page Index Label (Issue #167) Label formatting with singleFirst = true
+00:11 +47: D:/yh/build/mangayomi/test/modules/double_page_alignment_test.dart: Double Page Startup & Mode Transition Consistency Opening chapter in double page mode correctly maps saved actualIndex to pageViewIndex
+00:11 +48: D:/yh/build/mangayomi/test/modules/double_page_alignment_test.dart: Double Page Startup & Mode Transition Consistency Toggling page mode preserves the active page
+00:11 +49: D:/yh/build/mangayomi/test/modules/double_page_alignment_test.dart: Double Page Startup & Mode Transition Consistency Toggling singleFirst while reading preserves the active page spread
+00:11 +50: D:/yh/build/mangayomi/test/modules/double_page_alignment_test.dart: Chapter-Aware Double Page Spreads (ReaderPageIndexMath - Issue #1008) Odd-length chapter endpoint does NOT pair with transition page (Issue #1008 Point 3)
+00:11 +51: D:/yh/build/mangayomi/test/modules/double_page_alignment_test.dart: Chapter-Aware Double Page Spreads (ReaderPageIndexMath - Issue #1008) Chapter-aware spreads with singleFirst = true
+00:11 +52: D:/yh/build/mangayomi/test/modules/double_page_alignment_test.dart: Chapter-Aware Double Page Spreads (ReaderPageIndexMath - Issue #1008) Adjacent chapters without transition page never pair across chapter boundary
+00:11 +53: D:/yh/build/mangayomi/test/modules/double_page_alignment_test.dart: Chapter-Aware Double Page Spreads (ReaderPageIndexMath - Issue #1008) ReaderPageIndexMath round-trip indexing with chapter transitions
+00:11 +54: D:/yh/build/mangayomi/test/modules/double_page_alignment_test.dart: Chapter-Aware Double Page Spreads (ReaderPageIndexMath - Issue #1008) Synthetic spreads fallback when pages is omitted
+00:11 +55: D:/yh/build/mangayomi/test/modules/double_page_alignment_test.dart: Chapter-Aware Double Page Spreads (ReaderPageIndexMath - Issue #1008) Wide page (landscape spread) is isolated as a single spread
+00:11 +56: D:/yh/build/mangayomi/test/modules/double_page_alignment_test.dart: Chapter-Aware Double Page Spreads (ReaderPageIndexMath - Issue #1008) Multiple wide pages in sequence are each isolated
+00:11 +57: D:/yh/build/mangayomi/test/modules/double_page_alignment_test.dart: Chapter-Aware Double Page Spreads (ReaderPageIndexMath - Issue #1008) Continuous chapter mode toggle preserves active page in chapter 2
+00:12 +58: D:/yh/build/mangayomi/test/modules/library/library_unread_sort_test.dart: ascending unread sort keeps zero-unread entries last
+00:12 +59: D:/yh/build/mangayomi/test/modules/library/library_unread_sort_test.dart: descending unread sort also keeps zero-unread entries last
+00:13 +60: D:/yh/build/mangayomi/test/modules/manga/archive_reader/archive_reader_page_order_test.dart: archive pages use natural numeric filename order
+00:13 +61: D:/yh/build/mangayomi/test/modules/manga/archive_reader/archive_reader_page_order_test.dart: numeric runs do not overflow integers
+00:13 +62: D:/yh/build/mangayomi/test/modules/manga/archive_reader/archive_reader_page_order_test.dart: comparison is stable for case and identical numeric values
+00:14 +63: D:/yh/build/mangayomi/test/modules/manga/detail/chapter_bulk_actions_test.dart: multiple read chapters are uniformly marked unread
+00:14 +64: D:/yh/build/mangayomi/test/modules/manga/detail/chapter_bulk_actions_test.dart: mixed selection is uniformly marked read
+00:15 +65: D:/yh/build/mangayomi/test/modules/manga/reader/reader_interactive_region_test.dart: ReaderInteractiveHitTestBlocker yields hit-test to ReaderInteractiveRegion
+00:17 +66: D:/yh/build/mangayomi/test/modules/manga/reader/webtoon_gesture_test.dart: WebtoonScaleGestureRecognizer converts accepted to rejected when unzoomed with < 2 pointers
+00:18 +67: D:/yh/build/mangayomi/test/modules/more/data_and_storage/kotatsu_backup_test.dart: reads current Kotatsu category_id fields and preserves their order
+00:18 +68: D:/yh/build/mangayomi/test/modules/more/data_and_storage/kotatsu_backup_test.dart: groups repeated favourites and remaps every category assignment
+00:18 +69: D:/yh/build/mangayomi/test/modules/more/data_and_storage/kotatsu_backup_test.dart: accepts the legacy category id field
+00:20 +70: D:/yh/build/mangayomi/test/modules/more/download_queue/download_queue_persistence_test.dart: (setUpAll)
+IsarCore using libmdbx: v0.13.8-temp-upstream-fix
+00:20 +70: D:/yh/build/mangayomi/test/modules/more/download_queue/download_queue_persistence_test.dart: enqueue waits for persistence and preserves queue entries
+00:22 +71: D:/yh/build/mangayomi/test/modules/more/download_queue/download_queue_persistence_test.dart: starting the queue never deletes existing entries
+00:23 +72: D:/yh/build/mangayomi/test/modules/more/download_queue/download_queue_persistence_test.dart: enqueue retries failures without resetting completed entries
+00:23 +73: D:/yh/build/mangayomi/test/modules/more/download_queue/download_queue_persistence_test.dart: (tearDownAll)
+00:23 +73: D:/yh/build/mangayomi/test/modules/novel_ref_after_dispose_test.dart: a late field read first by dispose reaches for a dead ref
+00:25 +74: D:/yh/build/mangayomi/test/modules/novel_ref_after_dispose_test.dart: resolving it in initState leaves dispose something to use
+00:25 +75: D:/yh/build/mangayomi/test/modules/novel_double_page_test.dart: NovelPaginator Tests Empty content returns single empty page and 0 spreads
+00:25 +76: D:/yh/build/mangayomi/test/modules/novel_double_page_test.dart: NovelPaginator Tests Multiple paragraphs are paginated across pages and spreads
+00:26 +77: D:/yh/build/mangayomi/test/modules/player_after_dispose_test.dart: a pending callback fires after the widget is gone
+00:26 +78: D:/yh/build/mangayomi/test/modules/player_after_dispose_test.dart: a pending callback fires after the widget is gone
+00:26 +79: D:/yh/build/mangayomi/test/modules/player_after_dispose_test.dart: a pending callback fires after the widget is gone
+00:26 +80: D:/yh/build/mangayomi/test/modules/player_after_dispose_test.dart: a pending callback fires after the widget is gone
+00:26 +81: D:/yh/build/mangayomi/test/modules/player_after_dispose_test.dart: a pending callback fires after the widget is gone
+00:26 +82: D:/yh/build/mangayomi/test/modules/player_after_dispose_test.dart: a pending callback fires after the widget is gone
+00:26 +83: D:/yh/build/mangayomi/test/modules/player_after_dispose_test.dart: a pending callback fires after the widget is gone
+00:26 +84: D:/yh/build/mangayomi/test/modules/player_after_dispose_test.dart: a pending callback fires after the widget is gone
+00:26 +85: D:/yh/build/mangayomi/test/modules/player_after_dispose_test.dart: a pending callback fires after the widget is gone
+00:26 +86: D:/yh/build/mangayomi/test/modules/player_after_dispose_test.dart: a pending callback fires after the widget is gone
+00:26 +87: D:/yh/build/mangayomi/test/modules/player_after_dispose_test.dart: a pending callback fires after the widget is gone
+00:26 +88: D:/yh/build/mangayomi/test/modules/player_after_dispose_test.dart: a pending callback fires after the widget is gone
+00:26 +89: D:/yh/build/mangayomi/test/modules/player_after_dispose_test.dart: a pending callback fires after the widget is gone
+00:26 +90: D:/yh/build/mangayomi/test/modules/player_after_dispose_test.dart: a pending callback fires after the widget is gone
+00:26 +91: D:/yh/build/mangayomi/test/modules/player_after_dispose_test.dart: a pending callback fires after the widget is gone
+00:26 +92: D:/yh/build/mangayomi/test/modules/player_after_dispose_test.dart: guarding on mounted keeps it off the disposed player
+00:26 +93: D:/yh/build/mangayomi/test/modules/player_after_dispose_test.dart: and still runs normally when the reader stays
+00:27 +94: D:/yh/build/mangayomi/test/modules/repo_dedup_test.dart: Repo deduplication logic detects duplicates with case insensitivity and trailing slashes
+00:27 +95: D:/yh/build/mangayomi/test/modules/repo_dedup_test.dart: Repo deduplication logic deduplicates a list of Repos preserving first occurrence
+00:27 +96: D:/yh/build/mangayomi/test/modules/repo_dedup_test.dart: Repo deduplication logic infers sensible repo name from URL when name is index.json or empty
+00:28 +97: D:/yh/build/mangayomi/test/providers/storage_provider_linux_test.dart: Linux documents fallback preserves the home directory location
+00:30 +98: D:/yh/build/mangayomi/test/repositories/manga_repository_test.dart: (setUpAll)
+IsarCore using libmdbx: v0.13.8-temp-upstream-fix
+00:30 +98: D:/yh/build/mangayomi/test/repositories/manga_repository_test.dart: save queues behind an active async Isar write
+00:30 +99: D:/yh/build/mangayomi/test/repositories/manga_repository_test.dart: (tearDownAll)
+00:32 +99: D:/yh/build/mangayomi/test/router/tv_branch_retention_test.dart: a television mounts only the branch it is showing
+00:32 +100: D:/yh/build/mangayomi/test/router/tv_branch_retention_test.dart: and drops the old one when the tab changes
+00:32 +101: D:/yh/build/mangayomi/test/router/tv_branch_retention_test.dart: everywhere else keeps every branch mounted
+00:33 +102: D:/yh/build/mangayomi/test/services/chapter_cache_test.dart: ChapterCache Tests getKey includes mangaId and chapter url strictly
+00:33 +103: D:/yh/build/mangayomi/test/services/chapter_cache_test.dart: ChapterCache Tests putPageListToCache and getPageListFromCache round-trip works
+00:33 +104: D:/yh/build/mangayomi/test/services/chapter_cache_test.dart: ChapterCache Tests cache misses when chapter URL changes
+00:33 +105: D:/yh/build/mangayomi/test/services/chapter_cache_test.dart: ChapterCache Tests cache persists without time-based expiry until explicitly removed or cleared
+00:33 +106: D:/yh/build/mangayomi/test/services/chapter_cache_test.dart: ChapterCache Tests remove and clear methods work properly
+00:34 +107: D:/yh/build/mangayomi/test/services/chapter_cache_test.dart: ChapterCache Tests trimCache evicts oldest entries when exceeding maxBytes
+00:34 +108: D:/yh/build/mangayomi/test/services/check_for_update_test.dart: compareVersions Tests standard semver comparisons
+00:34 +109: D:/yh/build/mangayomi/test/services/check_for_update_test.dart: compareVersions Tests multi-digit segment comparison (0.9.1 vs 0.10.0)
+00:34 +110: D:/yh/build/mangayomi/test/services/check_for_update_test.dart: compareVersions Tests different segment lengths
+00:34 +111: D:/yh/build/mangayomi/test/services/check_for_update_test.dart: compareVersions Tests handles leading v or V prefix
+00:34 +112: D:/yh/build/mangayomi/test/services/check_for_update_test.dart: compareVersions Tests handles build metadata and pre-release suffixes
+00:34 +113: D:/yh/build/mangayomi/test/services/check_for_update_test.dart: compareVersions Tests handles whitespace gracefully
+00:36 +114: D:/yh/build/mangayomi/test/services/community_repo_persistence_test.dart: (setUpAll)
+IsarCore using libmdbx: v0.13.8-temp-upstream-fix
+00:36 +114: D:/yh/build/mangayomi/test/services/community_repo_persistence_test.dart: awaiting set guarantees that the repository is persisted
+00:37 +115: D:/yh/build/mangayomi/test/services/community_repo_persistence_test.dart: concurrent content-type writes are serialized without loss
+00:37 +116: D:/yh/build/mangayomi/test/services/community_repo_persistence_test.dart: set waits behind an active settings transaction
+00:37 +117: D:/yh/build/mangayomi/test/services/community_repo_persistence_test.dart: set waits behind an active settings transaction
+00:37 +118: D:/yh/build/mangayomi/test/services/community_repo_persistence_test.dart: set waits behind an active settings transaction
+00:38 +119: D:/yh/build/mangayomi/test/services/community_repo_persistence_test.dart: set waits behind an active settings transaction
+00:38 +120: D:/yh/build/mangayomi/test/services/community_repo_persistence_test.dart: set waits behind an active settings transaction
+00:38 +121: D:/yh/build/mangayomi/test/services/community_repo_persistence_test.dart: set waits behind an active settings transaction
+00:38 +122: D:/yh/build/mangayomi/test/services/community_repo_persistence_test.dart: set waits behind an active settings transaction
+00:38 +123: D:/yh/build/mangayomi/test/services/community_repo_persistence_test.dart: set waits behind an active settings transaction
+00:38 +124: D:/yh/build/mangayomi/test/services/community_repo_persistence_test.dart: (tearDownAll)
+00:39 +124: D:/yh/build/mangayomi/test/services/crash_report_test.dart: redaction a url keeps its host and loses everything after it
+00:39 +125: D:/yh/build/mangayomi/test/services/crash_report_test.dart: redaction a home directory becomes a tilde, taking the account name with it
+00:39 +126: D:/yh/build/mangayomi/test/services/crash_report_test.dart: redaction anything credential-shaped is removed, not just masked in part
+00:39 +127: D:/yh/build/mangayomi/test/services/crash_report_test.dart: redaction an ordinary message is left alone
+00:39 +128: D:/yh/build/mangayomi/test/services/crash_report_test.dart: likely cause names the ones worth naming
+00:39 +129: D:/yh/build/mangayomi/test/services/crash_report_test.dart: likely cause stays quiet rather than guessing at something it does not know
+00:39 +130: D:/yh/build/mangayomi/test/services/crash_report_test.dart: the kept reports a recorded error survives a restart
+00:39 +131: D:/yh/build/mangayomi/test/services/crash_report_test.dart: the kept reports the file is capped rather than grown for the life of the install
+00:40 +132: D:/yh/build/mangayomi/test/services/crash_report_test.dart: the kept reports identical errors are folded into one useful entry
+00:40 +133: D:/yh/build/mangayomi/test/services/crash_report_test.dart: the kept reports the same generic message on different screens stays separate
+00:40 +134: D:/yh/build/mangayomi/test/services/crash_report_test.dart: the kept reports an error is offered once, then stays quiet
+00:40 +135: D:/yh/build/mangayomi/test/services/crash_report_test.dart: the kept reports a corrupt file loses the history rather than the launch
+00:40 +136: D:/yh/build/mangayomi/test/services/crash_report_test.dart: the kept reports recording before storage is ready is not lost
+00:40 +137: D:/yh/build/mangayomi/test/services/crash_report_test.dart: an expected failure is recognised from what the app actually reports
+00:40 +138: D:/yh/build/mangayomi/test/services/crash_report_test.dart: an expected failure source challenges and HTTP responses stay out of the app tracker
+00:40 +139: D:/yh/build/mangayomi/test/services/crash_report_test.dart: an expected failure the Rust http stack failing is the same network failure
+00:40 +140: D:/yh/build/mangayomi/test/services/crash_report_test.dart: an expected failure and what a failed download decodes to afterwards
+00:40 +141: D:/yh/build/mangayomi/test/services/crash_report_test.dart: an expected failure an app bug is not one of them
+00:40 +142: D:/yh/build/mangayomi/test/services/crash_report_test.dart: an expected failure is kept, but does not interrupt the reader
+00:40 +143: D:/yh/build/mangayomi/test/services/crash_report_test.dart: an expected failure a real bug alongside one still interrupts
+00:40 +144: D:/yh/build/mangayomi/test/services/crash_report_test.dart: an expected failure an extension failure is kept without becoming an unseen app bug
+00:40 +145: D:/yh/build/mangayomi/test/services/crash_report_test.dart: an extension failure is told apart from an app bug
+00:40 +146: D:/yh/build/mangayomi/test/services/crash_report_test.dart: an extension failure a Mihon extension failing is one too
+00:40 +147: D:/yh/build/mangayomi/test/services/crash_report_test.dart: an extension failure and an LNReader plugin returning nothing usable
+00:40 +148: D:/yh/build/mangayomi/test/services/crash_report_test.dart: an extension failure uses the recorder source when the exception text is generic
+00:40 +149: D:/yh/build/mangayomi/test/services/crash_report_test.dart: an extension failure recognises interpreter frames caught by a global handler
+00:40 +150: D:/yh/build/mangayomi/test/services/crash_report_test.dart: an extension failure an app bug is not one
+00:40 +151: D:/yh/build/mangayomi/test/services/crash_report_test.dart: a reportable failure must be an app failure rather than network or extension noise
+00:40 +152: D:/yh/build/mangayomi/test/services/crash_report_test.dart: a reportable failure extension context wins over a generic HTTP classification
+00:40 +153: D:/yh/build/mangayomi/test/services/crash_report_test.dart: recent tracker regressions #966 is app
+00:40 +154: D:/yh/build/mangayomi/test/services/crash_report_test.dart: recent tracker regressions #964 is app
+00:40 +155: D:/yh/build/mangayomi/test/services/crash_report_test.dart: recent tracker regressions #963 is extension
+00:40 +156: D:/yh/build/mangayomi/test/services/crash_report_test.dart: recent tracker regressions #962 is extension
+00:40 +157: D:/yh/build/mangayomi/test/services/crash_report_test.dart: recent tracker regressions #961 is extension
+00:40 +158: D:/yh/build/mangayomi/test/services/crash_report_test.dart: recent tracker regressions #960 is external
+00:40 +159: D:/yh/build/mangayomi/test/services/crash_report_test.dart: recent tracker regressions #953 is external
+00:40 +160: D:/yh/build/mangayomi/test/services/crash_report_test.dart: recent tracker regressions #935 is extension
+00:40 +161: D:/yh/build/mangayomi/test/services/crash_report_test.dart: recent tracker regressions #933 is external
+00:40 +162: D:/yh/build/mangayomi/test/services/crash_report_test.dart: recent tracker regressions #927 is external
+00:40 +163: D:/yh/build/mangayomi/test/services/crash_report_test.dart: reporting the same fault twice is refused once it has been sent
+00:40 +164: D:/yh/build/mangayomi/test/services/crash_report_test.dart: reporting the same fault twice matches the same fault across runs, ids and all
+00:40 +165: D:/yh/build/mangayomi/test/services/crash_report_test.dart: reporting the same fault twice survives a restart, or the reader is asked again
+00:40 +166: D:/yh/build/mangayomi/test/services/crash_report_test.dart: reporting the same fault twice a file written by an older build is still read
+00:40 +167: D:/yh/build/mangayomi/test/services/crash_report_test.dart: the issue link opens the repository form with the fields already filled
+00:40 +168: D:/yh/build/mangayomi/test/services/crash_report_test.dart: the issue link says what happened and what the app thinks caused it
+00:40 +169: D:/yh/build/mangayomi/test/services/crash_report_test.dart: the issue link is a link, so nothing is sent by building it
+00:40 +170: D:/yh/build/mangayomi/test/services/crash_report_test.dart: the issue link refuses to build links for external and extension failures
+00:40 +171: D:/yh/build/mangayomi/test/services/crash_report_test.dart: the issue link a long stack is truncated rather than silently dropped by GitHub
+00:40 +172: D:/yh/build/mangayomi/test/services/crash_report_test.dart: the issue link the complete encoded link stays within GitHub-safe bounds
+00:40 +173: D:/yh/build/mangayomi/test/services/discovery/service_availability_test.dart: reading a refusal passes on the service's own words rather than inventing any
+00:40 +174: D:/yh/build/mangayomi/test/services/discovery/service_availability_test.dart: reading a refusal still says something when the body explains nothing
+00:40 +175: D:/yh/build/mangayomi/test/services/discovery/service_availability_test.dart: reading a refusal a normal answer is not a refusal
+00:40 +176: D:/yh/build/mangayomi/test/services/discovery/service_availability_test.dart: the cooldown a refusal stops the next call before it is sent
+00:40 +177: D:/yh/build/mangayomi/test/services/discovery/service_availability_test.dart: the cooldown it expires, so an outage is not permanent
+00:40 +178: D:/yh/build/mangayomi/test/services/discovery/service_availability_test.dart: the cooldown one service being down says nothing about the other
+00:40 +179: D:/yh/build/mangayomi/test/services/discovery/service_availability_test.dart: the cooldown an answer clears it
+00:40 +180: D:/yh/build/mangayomi/test/services/discovery/service_availability_test.dart: the cooldown what it throws names the service and the reason
+00:40 +181: D:/yh/build/mangayomi/test/services/discovery/service_availability_test.dart: losing the network is not the same as a service refusing
+00:40 +182: D:/yh/build/mangayomi/test/services/discovery/service_availability_test.dart: the Kitsu fallback stitches the relationship list back onto the media it points at
+00:40 +183: D:/yh/build/mangayomi/test/services/discovery/service_availability_test.dart: the Kitsu fallback what it produces is tagged as Kitsu, because the ids differ
+00:40 +184: D:/yh/build/mangayomi/test/services/discovery/service_availability_test.dart: the Kitsu fallback maps the fields the UI actually reads
+00:40 +185: D:/yh/build/mangayomi/test/services/discovery/service_availability_test.dart: the Kitsu fallback a body with no relations is empty, not a crash
+00:40 +186: D:/yh/build/mangayomi/test/services/discovery/service_availability_test.dart: an AniList media is tagged as AniList without anyone having to say so
+00:41 +187: D:/yh/build/mangayomi/test/services/downloaded_chapter_test.dart: findChapterArchive finds the archive the downloader writes
+00:41 +188: D:/yh/build/mangayomi/test/services/downloaded_chapter_test.dart: findChapterArchive finds it when the title held a colon the downloader stripped
+00:41 +189: D:/yh/build/mangayomi/test/services/downloaded_chapter_test.dart: findChapterArchive finds it under a name with nothing to sanitise
+00:41 +190: D:/yh/build/mangayomi/test/services/downloaded_chapter_test.dart: findChapterArchive is null when nothing was downloaded
+00:41 +191: D:/yh/build/mangayomi/test/services/downloaded_chapter_test.dart: findChapterArchive does not match another chapter in the same manga folder
+00:41 +192: D:/yh/build/mangayomi/test/services/downloaded_chapter_test.dart: findDownloadedChapterIn is null when nothing was downloaded anywhere
+00:41 +193: D:/yh/build/mangayomi/test/services/downloaded_chapter_test.dart: findDownloadedChapterIn finds an archive in the downloads directory
+00:41 +194: D:/yh/build/mangayomi/test/services/downloaded_chapter_test.dart: findDownloadedChapterIn falls back to a local folder, where older builds put it
+00:41 +195: D:/yh/build/mangayomi/test/services/downloaded_chapter_test.dart: findDownloadedChapterIn prefers the downloads directory when both hold a copy
+00:41 +196: D:/yh/build/mangayomi/test/services/downloaded_chapter_test.dart: findDownloadedChapterIn finds a page folder and counts it
+00:41 +197: D:/yh/build/mangayomi/test/services/downloaded_chapter_test.dart: findDownloadedChapterIn finds a page folder in a local folder too
+00:42 +198: D:/yh/build/mangayomi/test/services/downloaded_chapter_test.dart: findDownloadedChapterIn ignores a page folder while the download is still running
+00:42 +199: D:/yh/build/mangayomi/test/services/downloaded_chapter_test.dart: findDownloadedChapterIn still takes an archive while a download is running, since an archive is only written once the download finished
+00:42 +200: D:/yh/build/mangayomi/test/services/downloaded_chapter_test.dart: findDownloadedChapterIn prefers the archive over a page folder beside it
+00:42 +201: D:/yh/build/mangayomi/test/services/downloaded_chapter_test.dart: countDownloadedPages counts a complete chapter
+00:42 +202: D:/yh/build/mangayomi/test/services/downloaded_chapter_test.dart: countDownloadedPages stops at the first gap, since the reader asks by page index
+00:42 +203: D:/yh/build/mangayomi/test/services/downloaded_chapter_test.dart: countDownloadedPages is zero for a folder holding no first page
+00:42 +204: D:/yh/build/mangayomi/test/services/downloaded_chapter_test.dart: countDownloadedPages is zero for a folder that was never created
+00:43 +205: D:/yh/build/mangayomi/test/services/download_manager/download_isolate_pool_test.dart: cancellation during cold worker initialization prevents submission
+[DownloadPool] Initializing with 1 workers...
+[DownloadPool] Pool initialized with 1 workers
+00:43 +206: D:/yh/build/mangayomi/test/services/download_manager/download_isolate_pool_test.dart: cancelling active and waiting tasks settles callers and releases worker
+[DownloadPool] Initializing with 1 workers...
+[DownloadPool] Pool initialized with 1 workers
+[DownloadPool] Worker 0 starting task blocked
+[DownloadPool] Worker 0 finished task blocked, available workers: 1
+[DownloadPool] Worker 0 starting task next
+[DownloadPool] Worker 0 finished task next, available workers: 1
+00:43 +207: D:/yh/build/mangayomi/test/services/download_manager/download_isolate_pool_test.dart: worker startup errors surface instead of hanging forever
+[DownloadPool] Initializing with 1 workers...
+[DownloadPool] Initializing with 1 workers...
+00:45 +208: D:/yh/build/mangayomi/test/services/download_manager/m3u8_downloader_test.dart: temporary paths stay short and distinguish stream variants
+00:45 +209: D:/yh/build/mangayomi/test/services/download_manager/m3u8_downloader_test.dart: merge uses playlist order and ignores leftover files
+00:45 +210: D:/yh/build/mangayomi/test/services/download_manager/m3u8_downloader_test.dart: failed merge preserves output and removes partial output
+00:45 +211: D:/yh/build/mangayomi/test/services/download_manager/m3u8_downloader_test.dart: segment retries HTTP errors and interrupted bodies before publishing
+00:45 +212: D:/yh/build/mangayomi/test/services/download_manager/m3u8_downloader_test.dart: free slots continue while another segment is stalled
+00:45 +213: D:/yh/build/mangayomi/test/services/download_manager/m3u8_downloader_test.dart: resolves ordinary playlist references relative to the playlist
+00:45 +214: D:/yh/build/mangayomi/test/services/download_manager/m3u8_downloader_test.dart: roots Mihon video proxy references at the video route
+00:45 +215: D:/yh/build/mangayomi/test/services/download_manager/m3u8_downloader_test.dart: selects the highest-bandwidth master playlist variant
+00:46 +216: D:/yh/build/mangayomi/test/services/download_manager/next_downloads_test.dart: next downloads skip watched entries wherever they appear
+00:46 +217: D:/yh/build/mangayomi/test/services/download_manager/next_downloads_test.dart: repeated batches advance past queued and completed entries
+00:46 +218: D:/yh/build/mangayomi/test/services/download_manager/next_downloads_test.dart: failed entries can be retried and the series end is bounded
+00:48 +219: D:/yh/build/mangayomi/test/services/library_update_due_test.dart: isLibraryUpdateDue an interval of 0 never runs, however long it has been
+00:48 +220: D:/yh/build/mangayomi/test/services/library_update_due_test.dart: isLibraryUpdateDue a library that has never refreshed is due right away
+00:48 +221: D:/yh/build/mangayomi/test/services/library_update_due_test.dart: isLibraryUpdateDue waits out the interval, then runs
+00:48 +222: D:/yh/build/mangayomi/test/services/library_update_due_test.dart: isLibraryUpdateDue a refresh that just started is not due again
+00:48 +223: D:/yh/build/mangayomi/test/services/library_update_due_test.dart: isLibraryUpdateDue every offered interval is honoured
+00:48 +224: D:/yh/build/mangayomi/test/services/library_update_due_test.dart: isLibraryUpdateDue a clock that moved backwards does not run early
+00:50 +225: D:/yh/build/mangayomi/test/services/related_titles_test.dart: ordering an adaptation in the other medium leads
+00:50 +226: D:/yh/build/mangayomi/test/services/related_titles_test.dart: ordering an adaptation within the same medium does not
+00:50 +227: D:/yh/build/mangayomi/test/services/related_titles_test.dart: ordering keeps the whole story order in order
+00:50 +228: D:/yh/build/mangayomi/test/services/related_titles_test.dart: ordering drops a repeat of the same title in the same medium
+00:50 +229: D:/yh/build/mangayomi/test/services/related_titles_test.dart: ordering keeps the same title when it is the other medium
+00:50 +230: D:/yh/build/mangayomi/test/services/related_titles_test.dart: ordering drops an entry with no title rather than drawing a blank card
+00:50 +231: D:/yh/build/mangayomi/test/services/related_titles_test.dart: which library an entry belongs to anime is anime
+00:50 +232: D:/yh/build/mangayomi/test/services/related_titles_test.dart: which library an entry belongs to a novel is a novel, not a manga
+00:50 +233: D:/yh/build/mangayomi/test/services/related_titles_test.dart: which library an entry belongs to anything else is a manga
+00:50 +234: D:/yh/build/mangayomi/test/services/related_titles_test.dart: crossesMedium is about video, not about the exact library
+00:51 +235: D:/yh/build/mangayomi/test/services/simkl_endpoints_test.dart: an anime goes to the anime endpoints, not the tv ones
+00:51 +236: D:/yh/build/mangayomi/test/services/simkl_endpoints_test.dart: an anime so its search path and public URL both say anime
+00:51 +237: D:/yh/build/mangayomi/test/services/simkl_endpoints_test.dart: an anime and its trending and library lists do too
+00:51 +238: D:/yh/build/mangayomi/test/services/simkl_endpoints_test.dart: manga is left exactly where it was
+00:53 +239: D:/yh/build/mangayomi/test/services/title_match_test.dart: normalising case and punctuation do not count
+00:53 +240: D:/yh/build/mangayomi/test/services/title_match_test.dart: normalising a script without spaces survives as one token
+00:53 +241: D:/yh/build/mangayomi/test/services/title_match_test.dart: similarity the same title, differently punctuated, is the same title
+00:53 +242: D:/yh/build/mangayomi/test/services/title_match_test.dart: similarity a subtitled entry scores below the title itself
+00:53 +243: D:/yh/build/mangayomi/test/services/title_match_test.dart: similarity unrelated titles score nothing
+00:53 +244: D:/yh/build/mangayomi/test/services/title_match_test.dart: similarity an empty side scores nothing rather than throwing
+00:53 +245: D:/yh/build/mangayomi/test/services/title_match_test.dart: picking a candidate the exact title wins over one that merely contains it
+00:53 +246: D:/yh/build/mangayomi/test/services/title_match_test.dart: picking a candidate a match on any of an entry alternate names counts
+00:53 +247: D:/yh/build/mangayomi/test/services/title_match_test.dart: picking a candidate nothing close enough is null, not the first hit
+00:53 +248: D:/yh/build/mangayomi/test/services/title_match_test.dart: picking a candidate an earlier candidate wins a tie
+00:53 +249: D:/yh/build/mangayomi/test/services/title_match_test.dart: picking a candidate no candidates is null
+00:53 +250: D:/yh/build/mangayomi/test/services/title_match_test.dart: picking a candidate the floor can be relaxed by a caller that wants a guess
+00:54 +251: D:/yh/build/mangayomi/test/services/torrent_server_cleanup_test.dart: MTorrentServer.normalizeInfoHash normalizes 40-character hex hash to lowercase
+00:54 +252: D:/yh/build/mangayomi/test/services/torrent_server_cleanup_test.dart: MTorrentServer.normalizeInfoHash converts 32-character base32 hash to 40-character hex
+00:54 +253: D:/yh/build/mangayomi/test/services/torrent_server_cleanup_test.dart: MTorrentServer.normalizeInfoHash leaves non-standard strings untouched
+00:54 +254: D:/yh/build/mangayomi/test/services/torrent_server_cleanup_test.dart: Torrent stream infohash extraction logic extracts infohash query parameter from stream URL
+00:54 +255: D:/yh/build/mangayomi/test/services/torrent_server_cleanup_test.dart: Torrent stream infohash extraction logic extracts infohash from magnet URI with urn:btih
+00:56 +256: D:/yh/build/mangayomi/test/services/tracker_account_test.dart: AniList keeps the id and the name apart
+00:56 +257: D:/yh/build/mangayomi/test/services/tracker_account_test.dart: AniList survives an account with no avatar set
+00:56 +258: D:/yh/build/mangayomi/test/services/tracker_account_test.dart: MyAnimeList is the one service where the id is the name
+00:56 +259: D:/yh/build/mangayomi/test/services/tracker_account_test.dart: MyAnimeList reads no picture as no picture rather than an empty URL
+00:56 +260: D:/yh/build/mangayomi/test/services/tracker_account_test.dart: Simkl takes the id from account and the name from user
+00:56 +261: D:/yh/build/mangayomi/test/services/tracker_account_test.dart: Simkl still logs in when the user block is missing
+00:56 +262: D:/yh/build/mangayomi/test/services/tracker_account_test.dart: Kitsu falls back to the slug, which is readable, not the numeric id
+00:56 +263: D:/yh/build/mangayomi/test/services/tracker_account_test.dart: Kitsu prefers the name when there is one
+00:56 +264: D:/yh/build/mangayomi/test/services/tracker_account_test.dart: no service reports an id it cannot give back
+00:57 +265: D:/yh/build/mangayomi/test/services/voe_extractor_test.dart: extracts videos from the current encoded VOE payload
+00:58 +266: D:/yh/build/mangayomi/test/settings/pure_black_test.dart: pure black makes the page actually black
+00:58 +267: D:/yh/build/mangayomi/test/settings/pure_black_test.dart: a blend chosen earlier does not survive turning pure black on
+00:58 +268: D:/yh/build/mangayomi/test/settings/pure_black_test.dart: the surfaces come down with it, not just the scaffold
+00:58 +269: D:/yh/build/mangayomi/test/settings/pure_black_test.dart: and they come down neutral, not tinted black
+00:58 +270: D:/yh/build/mangayomi/test/settings/pure_black_test.dart: turning it off gives the chosen blend back
+00:58 +271: D:/yh/build/mangayomi/test/settings/pure_black_test.dart: without pure black, blend still does its job
+01:04 +272: D:/yh/build/mangayomi/test/settings/settings_clobber_test.dart: (setUpAll)
+IsarCore using libmdbx: v0.13.8-temp-upstream-fix
+01:04 +272: D:/yh/build/mangayomi/test/settings/settings_clobber_test.dart: following the system theme survives the write that turns it on
+01:05 +273: D:/yh/build/mangayomi/test/settings/settings_clobber_test.dart: settingsRepository.update recreates a missing settings row instead of null-crashing
+01:05 +274: D:/yh/build/mangayomi/test/settings/settings_clobber_test.dart: settingsRepository.update keeps a change made after the caller last looked at the row
+01:05 +275: D:/yh/build/mangayomi/test/settings/settings_clobber_test.dart: settingsRepository.update stamps updatedAt so a sync sees the change
+01:05 +276: D:/yh/build/mangayomi/test/settings/settings_clobber_test.dart: picking a colour scheme does not undo the theme it was picked under
+01:05 +277: D:/yh/build/mangayomi/test/settings/settings_clobber_test.dart: (tearDownAll)
+01:06 +277: D:/yh/build/mangayomi/test/utils/avif_test.dart: detects AVIF major and compatible brands
+01:07 +278: D:/yh/build/mangayomi/test/utils/chapter_dedup_test.dart: the sort key cannot tell decimal chapters apart 12, 12.1 and 12.5 share one sort key
+01:07 +279: D:/yh/build/mangayomi/test/utils/chapter_dedup_test.dart: the exact number can 12, 12.1 and 12.5 are three different chapters
+01:07 +280: D:/yh/build/mangayomi/test/utils/chapter_dedup_test.dart: the exact number can a composite key built from it keeps them apart
+01:07 +281: D:/yh/build/mangayomi/test/utils/chapter_dedup_test.dart: the exact number can the same composite key from the sort key collapses to one
+01:07 +282: D:/yh/build/mangayomi/test/utils/chapter_dedup_test.dart: the exact number can a name with no number is null, not zero
+01:07 +283: D:/yh/build/mangayomi/test/utils/chapter_dedup_test.dart: the exact number can a whole chapter is still itself
+01:11 +284: D:/yh/build/mangayomi/test/utils/design_tokens_test.dart: the ladder is what the contract says
+01:11 +285: D:/yh/build/mangayomi/test/utils/design_tokens_test.dart: disabled clears the floor that 0.5 and 0.6 were used for
+01:11 +286: D:/yh/build/mangayomi/test/utils/design_tokens_test.dart: a television focus is louder than a pointer one
+01:11 +287: D:/yh/build/mangayomi/test/utils/design_tokens_test.dart: secondary text stays legible, tints stay out of the way
+01:11 +288: D:/yh/build/mangayomi/test/utils/design_tokens_test.dart: covers are 2:3
+01:14 +289: D:/yh/build/mangayomi/test/utils/discord_rpc_test.dart: an outgoing reader cannot reset a newer chapter presence
+01:16 +290: D:/yh/build/mangayomi/test/utils/memory_probe_test.dart: reading one sample a cache at its ceiling is the state worth catching
+01:16 +291: D:/yh/build/mangayomi/test/utils/memory_probe_test.dart: reading one sample a cache with room is not, however large it looks
+01:16 +292: D:/yh/build/mangayomi/test/utils/memory_probe_test.dart: reading one sample a zero budget does not divide by it
+01:16 +293: D:/yh/build/mangayomi/test/utils/memory_probe_test.dart: what the samples add up to peaks survive a later dip, which is the point of tracking them
+01:16 +294: D:/yh/build/mangayomi/test/utils/memory_probe_test.dart: what the samples add up to the ceiling share says whether the budget is the constraint
+01:16 +295: D:/yh/build/mangayomi/test/utils/memory_probe_test.dart: what the samples add up to no samples is not a division by zero
+01:16 +296: D:/yh/build/mangayomi/test/utils/memory_probe_test.dart: the probe records on demand without needing a real clock
+01:16 +297: D:/yh/build/mangayomi/test/utils/memory_probe_test.dart: the probe reset clears history so a run starts from a known point
+01:16 +298: D:/yh/build/mangayomi/test/utils/memory_probe_test.dart: the probe starting twice does not sample twice as fast
+01:16 +299: D:/yh/build/mangayomi/test/utils/memory_probe_test.dart: showing a number on a television reads at a glance from across the room
+01:18 +300: D:/yh/build/mangayomi/test/utils/platform_utils_test.dart: isTv follows detection by default, which is false off a TV
+01:18 +301: D:/yh/build/mangayomi/test/utils/platform_utils_test.dart: isTv override forces the TV layout on
+01:18 +302: D:/yh/build/mangayomi/test/utils/platform_utils_test.dart: isTv override forces the TV layout off
+01:18 +303: D:/yh/build/mangayomi/test/utils/platform_utils_test.dart: isTv clearing the override goes back to detection
+01:18 +304: D:/yh/build/mangayomi/test/utils/platform_utils_test.dart: tvPageInsets is zero off TV, so phone and desktop layouts are unchanged
+01:18 +305: D:/yh/build/mangayomi/test/utils/platform_utils_test.dart: tvPageInsets adds horizontal room for panel overscan on TV
+01:20 +306: D:/yh/build/mangayomi/test/utils/season_identity_test.dart: a season is part of a chapter identity the same episode number in two seasons is two chapters
+01:20 +307: D:/yh/build/mangayomi/test/utils/season_identity_test.dart: a season is part of a chapter identity a shorter second season survives the first
+01:20 +308: D:/yh/build/mangayomi/test/utils/season_identity_test.dart: a season is part of a chapter identity two full seasons of the same length both survive
+01:20 +309: D:/yh/build/mangayomi/test/utils/season_identity_test.dart: a season is part of a chapter identity de-duplication within one season still works
+01:20 +310: D:/yh/build/mangayomi/test/utils/season_identity_test.dart: what the key refuses to answer a name with no number is not an identity
+01:20 +311: D:/yh/build/mangayomi/test/utils/season_identity_test.dart: what the key refuses to answer decimal chapters stay apart
+01:20 +312: D:/yh/build/mangayomi/test/utils/season_identity_test.dart: what the key refuses to answer the scanlator separates releases, and is optional
+01:22 +313: D:/yh/build/mangayomi/test/utils/share_fallback_test.dart: a file already on disk is reported where it is
+01:22 +314: D:/yh/build/mangayomi/test/utils/share_fallback_test.dart: several files are reported one per line
+01:22 +315: D:/yh/build/mangayomi/test/utils/share_fallback_test.dart: a file carried as bytes is written out so the path points at something real
+01:22 +316: D:/yh/build/mangayomi/test/utils/share_fallback_test.dart: a file carried as bytes keeps an extension it already has
+01:22 +317: D:/yh/build/mangayomi/test/utils/share_fallback_test.dart: a file carried as bytes is named rather than left blank when nobody supplied one
+01:22 +318: D:/yh/build/mangayomi/test/utils/share_fallback_test.dart: a file carried as bytes cannot escape the directory through its name
+01:22 +319: D:/yh/build/mangayomi/test/utils/share_fallback_test.dart: a file carried as bytes has nowhere to go without a directory, and says so
+01:22 +320: D:/yh/build/mangayomi/test/utils/share_fallback_test.dart: with no files the text is what gets copied
+01:22 +321: D:/yh/build/mangayomi/test/utils/share_fallback_test.dart: with no files a uri is copied when there is no text
+01:22 +322: D:/yh/build/mangayomi/test/utils/share_fallback_test.dart: with no files nothing to share copies nothing
+01:25 +323: D:/yh/build/mangayomi/test/utils/string_extensions_and_data_uri_test.dart: StringExtensions.getUrlWithoutDomain (Issue #961) extracts path and query from normal HTTP URL
+01:25 +324: D:/yh/build/mangayomi/test/utils/string_extensions_and_data_uri_test.dart: StringExtensions.getUrlWithoutDomain (Issue #961) extracts path from relative URL
+01:25 +325: D:/yh/build/mangayomi/test/utils/string_extensions_and_data_uri_test.dart: StringExtensions.getUrlWithoutDomain (Issue #961) does not throw on invalid URI / JSON string payload
+01:25 +326: D:/yh/build/mangayomi/test/utils/string_extensions_and_data_uri_test.dart: StringExtensions.getUrlWithoutDomain (Issue #961) does not throw on invalid characters or schemes
+01:25 +327: D:/yh/build/mangayomi/test/utils/string_extensions_and_data_uri_test.dart: CustomExtendedNetworkImageProvider.tryDecodeDataUri (Issue #953) decodes valid base64 gif data URI
+01:25 +328: D:/yh/build/mangayomi/test/utils/string_extensions_and_data_uri_test.dart: CustomExtendedNetworkImageProvider.tryDecodeDataUri (Issue #953) decodes plain text data URI
+01:25 +329: D:/yh/build/mangayomi/test/utils/string_extensions_and_data_uri_test.dart: CustomExtendedNetworkImageProvider.tryDecodeDataUri (Issue #953) returns null for non-data URIs
+01:25 +330: D:/yh/build/mangayomi/test/utils/string_extensions_and_data_uri_test.dart: CustomExtendedNetworkImageProvider.tryDecodeDataUri (Issue #953) returns null for malformed data URI
+01:26 +331: D:/yh/build/mangayomi/test/widgets/browse_initial_tab_test.dart: a requested tab is cleared after the frame, not during it
+01:28 +332: D:/yh/build/mangayomi/test/widgets/cover_constraint_test.dart: a bare rail stretches the cover to the rail width
+01:28 +333: D:/yh/build/mangayomi/test/widgets/cover_constraint_test.dart: centring lets the cover keep its own width and aspect
+01:30 +334: D:/yh/build/mangayomi/test/widgets/cover_grid_skeleton_test.dart: goes through the real grid so the geometry matches
+01:31 +335: D:/yh/build/mangayomi/test/widgets/cover_grid_skeleton_test.dart: passes the aspect ratio through unchanged
+01:31 +336: D:/yh/build/mangayomi/test/widgets/cover_grid_skeleton_test.dart: settles when the platform asks for reduced motion
+01:32 +337: D:/yh/build/mangayomi/test/widgets/global_search_no_sources_test.dart: nothing installed for this item type
+01:32 +338: D:/yh/build/mangayomi/test/widgets/global_search_no_sources_test.dart: nothing installed still wins when the pinned filter is on
+01:32 +339: D:/yh/build/mangayomi/test/widgets/global_search_no_sources_test.dart: sources exist but the pinned filter removed them
+01:32 +340: D:/yh/build/mangayomi/test/widgets/global_search_no_sources_test.dart: sources exist, nothing is filtering but NSFW, so that is the cause
+01:32 +341: D:/yh/build/mangayomi/test/widgets/global_search_no_sources_test.dart: every reason is reachable, so none of the messages is dead
+01:33 +342: D:/yh/build/mangayomi/test/widgets/grouped_list_sort_test.dart: a rebuild with the same contents does not re-sort
+01:34 +343: D:/yh/build/mangayomi/test/widgets/grouped_list_sort_test.dart: changed contents do re-sort
+01:34 +344: D:/yh/build/mangayomi/test/widgets/grouped_list_sort_test.dart: the order it produces is unchanged
+01:36 +345: D:/yh/build/mangayomi/test/widgets/memory_overlay_test.dart: says so plainly before the first sample
+01:39 +346: D:/yh/build/mangayomi/test/widgets/onboarding_back_button_test.dart: goes back a step instead of popping the router underneath
+01:40 +347: D:/yh/build/mangayomi/test/widgets/onboarding_back_button_test.dart: goes back a step instead of popping the router underneath
+01:40 +348: D:/yh/build/mangayomi/test/widgets/onboarding_back_button_test.dart: goes back a step instead of popping the router underneath
+01:40 +349: D:/yh/build/mangayomi/test/widgets/onboarding_back_button_test.dart: goes back a step instead of popping the router underneath
+01:40 +350: D:/yh/build/mangayomi/test/widgets/onboarding_back_button_test.dart: goes back a step instead of popping the router underneath
+01:41 +351: D:/yh/build/mangayomi/test/widgets/onboarding_back_button_test.dart: goes back a step instead of popping the router underneath
+01:41 +352: D:/yh/build/mangayomi/test/widgets/onboarding_back_button_test.dart: goes back a step instead of popping the router underneath
+01:41 +353: D:/yh/build/mangayomi/test/widgets/onboarding_back_button_test.dart: goes back a step instead of popping the router underneath
+01:41 +354: D:/yh/build/mangayomi/test/widgets/onboarding_back_button_test.dart: goes back a step instead of popping the router underneath
+01:41 +355: D:/yh/build/mangayomi/test/widgets/onboarding_back_button_test.dart: goes back a step instead of popping the router underneath
+01:41 +356: D:/yh/build/mangayomi/test/widgets/onboarding_back_button_test.dart: goes back a step instead of popping the router underneath
+01:41 +357: D:/yh/build/mangayomi/test/widgets/onboarding_back_button_test.dart: goes back a step instead of popping the router underneath
+01:41 +358: D:/yh/build/mangayomi/test/widgets/onboarding_back_button_test.dart: goes back a step instead of popping the router underneath
+01:41 +359: D:/yh/build/mangayomi/test/widgets/onboarding_back_button_test.dart: goes back a step instead of popping the router underneath
+01:42 +360: D:/yh/build/mangayomi/test/widgets/onboarding_screen_test.dart: cannot add an empty repository
+01:42 +361: D:/yh/build/mangayomi/test/widgets/onboarding_screen_test.dart: cannot add an empty repository
+01:44 +362: D:/yh/build/mangayomi/test/widgets/onboarding_screen_test.dart: cannot add something that is not a url
+01:44 +363: D:/yh/build/mangayomi/test/widgets/tab_controller_retire_test.dart: a disposed TabController has no animation left to read
+01:45 +364: D:/yh/build/mangayomi/test/widgets/tab_controller_retire_test.dart: a disposed TabController has no animation left to read
+01:45 +365: D:/yh/build/mangayomi/test/widgets/onboarding_screen_test.dart: the steps opens by asking which libraries the user reads
+01:45 +366: D:/yh/build/mangayomi/test/widgets/tab_controller_retire_test.dart: the replaced controller is still alive during that build
+01:46 +367: D:/yh/build/mangayomi/test/widgets/tab_controller_retire_test.dart: the replaced controller is still alive during that build
+01:46 +368: D:/yh/build/mangayomi/test/widgets/tab_controller_retire_test.dart: the replaced controller is still alive during that build
+01:46 +369: D:/yh/build/mangayomi/test/widgets/onboarding_screen_test.dart: the steps skips arranging a bar that holds one library
+01:46 +370: D:/yh/build/mangayomi/test/widgets/onboarding_screen_test.dart: the steps skips arranging a bar that holds one library
+01:46 +371: D:/yh/build/mangayomi/test/widgets/tab_controller_retire_test.dart: a controller still waiting when the screen goes is disposed
+01:46 +372: D:/yh/build/mangayomi/test/widgets/onboarding_screen_test.dart: the steps keeps at least one library selected
+01:46 +373: D:/yh/build/mangayomi/test/widgets/onboarding_screen_test.dart: the steps only offers a repo type the user actually reads
+01:46 +374: D:/yh/build/mangayomi/test/yh_016_test.dart: Drive update folder
+01:47 +375: D:/yh/build/mangayomi/test/yh_016_test.dart: Drive update folder
+01:47 +375: D:/yh/build/mangayomi/test/widgets/onboarding_screen_test.dart: edge cases lands on the library the repo was filed under, not the one the picker happens to show
+PROBE: [Add a source, YomiHub comes with no sources of its own. Add a repository and the extensions it holds become available to install and browse., Comic, Film & Movie, Novel, Repo URL, Add repository, Test repo, Or use files you already have, Add a folder, Manga, anime and novels all work. Each title goes to the right library based on what is inside it., Continue]
+01:47 +376: D:/yh/build/mangayomi/test/yh_016_test.dart: Drive update folder
+01:48 +376: D:/yh/build/mangayomi/test/widgets/onboarding_screen_test.dart: edge cases a failed repo says what to do, not what threw
+----- Request -----
+GET example.invalid
+----- Response -----
+GET: example.invalid, statusCode: 400 
+----- Request -----
+GET example.invalid
+----- Response -----
+GET: example.invalid, statusCode: 400 
+----- Request -----
+GET example.invalid
+----- Response -----
+GET: example.invalid, statusCode: 400 
+----- Request -----
+GET example.invalid
+----- Response -----
+GET: example.invalid, statusCode: 400 
+----- Request -----
+GET example.invalid
+----- Response -----
+GET: example.invalid, statusCode: 400 
+----- Request -----
+GET example.invalid
+----- Response -----
+GET: example.invalid, statusCode: 400 
+----- Request -----
+GET example.invalid
+----- Response -----
+GET: example.invalid, statusCode: 400 
+----- Request -----
+GET example.invalid
+----- Response -----
+GET: example.invalid, statusCode: 400 
+----- Request -----
+GET example.invalid
+----- Response -----
+GET: example.invalid, statusCode: 400 
+----- Request -----
+GET example.invalid
+----- Response -----
+GET: example.invalid, statusCode: 400 
+01:48 +377: D:/yh/build/mangayomi/test/yh_016_test.dart: Drive update folder
+01:48 +378: D:/yh/build/mangayomi/test/yh_016_test.dart: Drive update folder
+01:48 +379: D:/yh/build/mangayomi/test/yh_016_test.dart: Drive update folder
+01:48 +380: D:/yh/build/mangayomi/test/yh_016_test.dart: Drive update folder
+01:48 +381: D:/yh/build/mangayomi/test/yh_016_test.dart: Drive update folder
+01:48 +382: D:/yh/build/mangayomi/test/yh_016_test.dart: Drive update folder
+01:48 +383: D:/yh/build/mangayomi/test/yh_016_test.dart: Drive update folder
+01:48 +384: D:/yh/build/mangayomi/test/yh_016_test.dart: Drive update folder
+01:48 +385: D:/yh/build/mangayomi/test/yh_016_test.dart: Drive update folder
+01:49 +386: D:/yh/build/mangayomi/test/yh_016_test.dart: Drive update folder
+01:49 +387: D:/yh/build/mangayomi/test/yh_016_test.dart: Drive update folder
+01:49 +388: D:/yh/build/mangayomi/test/yh_016_test.dart: Drive update folder
+01:49 +389: D:/yh/build/mangayomi/test/yh_016_test.dart: Drive update folder
+01:49 +390: D:/yh/build/mangayomi/test/yh_016_test.dart: Drive update folder
+01:49 +391: D:/yh/build/mangayomi/test/yh_016_test.dart: Drive update folder
+01:49 +392: D:/yh/build/mangayomi/test/yh_016_test.dart: Drive update folder
+01:49 +393: D:/yh/build/mangayomi/test/yh_016_test.dart: Drive update folder
+01:49 +393: D:/yh/build/mangayomi/test/yh_017_test.dart: Website Scan sheet: repos found per site (network)
+SITE Tachiyomi & Mihon community: 0 HTTP 403 
+01:49 +394: D:/yh/build/mangayomi/test/yh_016_test.dart: Drive update folder
+01:49 +395: D:/yh/build/mangayomi/test/yh_016_test.dart: Drive update folder
+01:49 +396: D:/yh/build/mangayomi/test/yh_016_test.dart: Drive update folder
+01:50 +397: D:/yh/build/mangayomi/test/yh_016_test.dart: Drive update folder
+01:50 +398: D:/yh/build/mangayomi/test/yh_016_test.dart: Drive update folder
+01:50 +399: D:/yh/build/mangayomi/test/yh_016_test.dart: Drive update folder
+01:50 +400: D:/yh/build/mangayomi/test/yh_016_test.dart: Drive update folder
+01:50 +400: D:/yh/build/mangayomi/test/yh_017_test.dart: Website Scan sheet: repos found per site (network)
+SITE MIYOMI (mikkiio): 0 0 kho 
+01:50 +401: D:/yh/build/mangayomi/test/yh_016_test.dart: Drive update folder
+01:50 +402: D:/yh/build/mangayomi/test/yh_016_test.dart: Drive update folder
+01:50 +403: D:/yh/build/mangayomi/test/yh_016_test.dart: Drive update folder
+01:51 +404: D:/yh/build/mangayomi/test/yh_016_test.dart: Drive update folder
+01:51 +405: D:/yh/build/mangayomi/test/yh_016_test.dart: Drive update folder
+01:51 +406: D:/yh/build/mangayomi/test/yh_016_test.dart: Drive update folder
+01:51 +407: D:/yh/build/mangayomi/test/yh_016_test.dart: Drive update folder
+01:51 +408: D:/yh/build/mangayomi/test/yh_016_test.dart: Drive update folder
+01:51 +409: D:/yh/build/mangayomi/test/yh_016_test.dart: Drive update folder
+01:51 +410: D:/yh/build/mangayomi/test/yh_016_test.dart: Drive update folder
+01:51 +411: D:/yh/build/mangayomi/test/yh_016_test.dart: Drive update folder
+01:51 +412: D:/yh/build/mangayomi/test/yh_016_test.dart: Drive update folder
+01:51 +413: D:/yh/build/mangayomi/test/yh_016_test.dart: Drive update folder
+01:52 +414: D:/yh/build/mangayomi/test/yh_016_test.dart: Drive update folder
+01:52 +415: D:/yh/build/mangayomi/test/yh_016_test.dart: Drive update folder
+01:52 +416: D:/yh/build/mangayomi/test/yh_016_test.dart: Drive update folder
+DRIVE from 0.0.1 => 0.4.4 10 files https://drive.google.com/drive/folders/17ykl9XPqY19AX-8bodMGmuY5FiZkUd7K
+01:55 +416: D:/yh/build/mangayomi/test/yh_017_test.dart: Website Scan sheet: repos found per site (network)
+SITE Tachiyomi Tips: 2 2 kho https://raw.githubusercontent.com/keiyoushi/extensions/repo/index.min.json | https://github.com/keiyoushi/extensions/raw/repo/index.pb
+01:56 +416: D:/yh/build/mangayomi/test/yh_039_merge_test.dart: (setUpAll)
+IsarCore using libmdbx: v0.13.8-temp-upstream-fix
+01:56 +416: D:/yh/build/mangayomi/test/yh_016_test.dart: Drive update folder
+01:56 +417: D:/yh/build/mangayomi/test/yh_016_test.dart: Drive update folder
+01:57 +418: D:/yh/build/mangayomi/test/yh_016_test.dart: Drive update folder
+01:57 +419: D:/yh/build/mangayomi/test/yh_016_test.dart: Drive update folder
+01:57 +419: D:/yh/build/mangayomi/test/yh_017_test.dart: Website Scan sheet: repos found per site (network)
+SITE Tachiyomi Extensions (frama.io): 1 1 kho https://observeroftime.frama.io/tachiyomi-extensions/index.min.json
+01:58 +420: D:/yh/build/mangayomi/test/yh_016_test.dart: Drive update folder
+01:58 +421: D:/yh/build/mangayomi/test/yh_016_test.dart: Drive update folder
+DRIVE from 0.1.6 => 0.4.4
+02:01 +422: D:/yh/build/mangayomi/test/yh_017_test.dart: Website Scan sheet: repos found per site (network)
+02:01 +423: D:/yh/build/mangayomi/test/yh_017_test.dart: Website Scan sheet: repos found per site (network)
+02:01 +424: D:/yh/build/mangayomi/test/yh_017_test.dart: Website Scan sheet: repos found per site (network)
+02:01 +425: D:/yh/build/mangayomi/test/yh_017_test.dart: Website Scan sheet: repos found per site (network)
+02:01 +426: D:/yh/build/mangayomi/test/yh_017_test.dart: Website Scan sheet: repos found per site (network)
+02:01 +427: D:/yh/build/mangayomi/test/yh_017_test.dart: Website Scan sheet: repos found per site (network)
+02:02 +427: D:/yh/build/mangayomi/test/yh_039_player_test.dart: (setUpAll)
+IsarCore using libmdbx: v0.13.8-temp-upstream-fix
+02:02 +427: D:/yh/build/mangayomi/test/yh_017_test.dart: Website Scan sheet: repos found per site (network)
+02:03 +428: D:/yh/build/mangayomi/test/yh_017_test.dart: Website Scan sheet: repos found per site (network)
+02:03 +429: D:/yh/build/mangayomi/test/yh_017_test.dart: Website Scan sheet: repos found per site (network)
+02:04 +430: D:/yh/build/mangayomi/test/yh_017_test.dart: Website Scan sheet: repos found per site (network)
+02:04 +431: D:/yh/build/mangayomi/test/yh_017_test.dart: Website Scan sheet: repos found per site (network)
+02:07 +432: D:/yh/build/mangayomi/test/yh_017_test.dart: Website Scan sheet: repos found per site (network)
+02:07 +433: D:/yh/build/mangayomi/test/yh_017_test.dart: Website Scan sheet: repos found per site (network)
+SITE EverythingMoe: 5 5 kho https://raw.githubusercontent.com/yuzono/anime-repo/repo/index.min.json | https://raw.githubusercontent.com/salmanbappi/extensions-repo/main/index.min.json | https://raw.githubusercontent.com/Claudemirovsky/cursedyomi-extensions/repo/index.min.json | https://raw.githubusercontent.com/Secozzi/aniyomi-extensions/repo/index.min.json | https://raw.githubusercontent.com/salmanbappi/extensions-repo/repo/index.min.json
+SITE Mihon & Aniyomi Extensions (x.noz.one): 8 8 kho https://x.noz.one/secozzi/index.pb | https://x.noz.one/yuzono/anime/index.pb | https://x.noz.one/yuzono/cursed/index.pb | https://x.noz.one/keiyoushi/index.pb | https://raw.githubusercontent.com/keiyoushi/extensions/repo/index.min.json | https://raw.githubusercontent.com/Secozzi/aniyomi-extensions/repo/index.min.json
+02:10 +434: D:/yh/build/mangayomi/test/yh_017_test.dart: Website Scan sheet: repos found per site (network)
+02:10 +435: D:/yh/build/mangayomi/test/yh_017_test.dart: Website Scan sheet: repos found per site (network)
+02:10 +436: D:/yh/build/mangayomi/test/yh_017_test.dart: Website Scan sheet: repos found per site (network)
+02:10 +437: D:/yh/build/mangayomi/test/yh_017_test.dart: Website Scan sheet: repos found per site (network)
+02:10 +438: D:/yh/build/mangayomi/test/yh_017_test.dart: Website Scan sheet: repos found per site (network)
+02:10 +439: D:/yh/build/mangayomi/test/yh_017_test.dart: Website Scan sheet: repos found per site (network)
+02:10 +440: D:/yh/build/mangayomi/test/yh_017_test.dart: Website Scan sheet: repos found per site (network)
+02:10 +441: D:/yh/build/mangayomi/test/yh_017_test.dart: Website Scan sheet: repos found per site (network)
+02:11 +442: D:/yh/build/mangayomi/test/yh_017_test.dart: Website Scan sheet: repos found per site (network)
+02:11 +443: D:/yh/build/mangayomi/test/yh_017_test.dart: Website Scan sheet: repos found per site (network)
+02:11 +444: D:/yh/build/mangayomi/test/yh_017_test.dart: Website Scan sheet: repos found per site (network)
+02:11 +445: D:/yh/build/mangayomi/test/yh_017_test.dart: Website Scan sheet: repos found per site (network)
+02:11 +446: D:/yh/build/mangayomi/test/yh_017_test.dart: Website Scan sheet: repos found per site (network)
+02:11 +447: D:/yh/build/mangayomi/test/yh_017_test.dart: Website Scan sheet: repos found per site (network)
+02:11 +448: D:/yh/build/mangayomi/test/yh_017_test.dart: Website Scan sheet: repos found per site (network)
+02:13 +449: D:/yh/build/mangayomi/test/yh_017_test.dart: Website Scan sheet: repos found per site (network)
+02:13 +450: D:/yh/build/mangayomi/test/yh_017_test.dart: Website Scan sheet: repos found per site (network)
+02:13 +451: D:/yh/build/mangayomi/test/yh_017_test.dart: Website Scan sheet: repos found per site (network)
+02:13 +452: D:/yh/build/mangayomi/test/yh_017_test.dart: Website Scan sheet: repos found per site (network)
+02:13 +453: D:/yh/build/mangayomi/test/yh_017_test.dart: Website Scan sheet: repos found per site (network)
+02:15 +454: D:/yh/build/mangayomi/test/yh_017_test.dart: Website Scan sheet: repos found per site (network)
+02:15 +455: D:/yh/build/mangayomi/test/yh_017_test.dart: Website Scan sheet: repos found per site (network)
+02:15 +456: D:/yh/build/mangayomi/test/yh_017_test.dart: Website Scan sheet: repos found per site (network)
+SITE Kotatsu Multi Parsers: 1 1 kho https://raw.githubusercontent.com/skepsun/kototoro-parsers/repo/index.min.json
+02:15 +456: D:/yh/build/mangayomi/test/yh_016_test.dart: wotaku + miyomi discovery
+DISCOVERED 45
+  3690 (vBook) | vBook Community Plugins ΓÇó noDes | https://raw.githubusercontent.com/gh369-639/vbook-ext-public/refs/heads/main/plugin.json
+  B (vBook) | vBook Community Plugins ΓÇó @.@ | https://raw.githubusercontent.com/dat-bi/ext-vbook/main/plugin.json
+  Claudemirovsky/cursedyomi-extensions | EverythingMoe | https://raw.githubusercontent.com/Claudemirovsky/cursedyomi-extensions/repo/index.min.json
+  Cursed Y┼½z┼ìn┼ì | wotaku.wiki ΓÇó mihon | https://raw.githubusercontent.com/mojuru/cursed-manga-repo/master/index.json
+  Gato404 | wotaku.wiki ΓÇó mangayomi | https://raw.githubusercontent.com/gato404/kegareta-sauces/main/index.json
+  Gold2k2k2k (vBook) | vBook Community Plugins ΓÇó Vbook extension made by Gold2k2k2k | https://raw.githubusercontent.com/Gold2k2k2k/HTri-Vbook-Ext/refs/heads/main/plugin.json
+  IReaderorg/IReader-extensions | IReader Extension | https://raw.githubusercontent.com/IReaderorg/IReader-extensions/repo/index.min.json
+  Ivan1hai (vBook) | vBook Community Plugins ΓÇó Vbook extension made by Ivan1hai | https://raw.githubusercontent.com/Ivan1hai/ext/main/plugin.json
+  Kavita | wotaku.wiki ΓÇó mihon | https://raw.githubusercontent.com/Kareadita/tach-extension/repo/index.min.json
+  Keiyoushi | wotaku.wiki ΓÇó mihon | https://raw.githubusercontent.com/keiyoushi/extensions/repo/index.min.json
+  LittleSurvival | wotaku.wiki ΓÇó mihon | https://raw.githubusercontent.com/LittleSurvival/copymanga-copy20/repo/index.min.json
+  Mallyd11 | wotaku.wiki ΓÇó mangayomi | https://raw.githubusercontent.com/Mallyd11/mangayomi-anime-extensions/main/index.json
+  Meo (vBook) | vBook Community Plugins ΓÇó Vbook extension made by Meo | https://raw.githubusercontent.com/hienpro00123/vbook_MeoU/refs/heads/main/plugin.json
+  Moleys (vBook) | vBook Community Plugins ΓÇó ≡ƒºÉ | https://raw.githubusercontent.com/Moleys/vbook-ext/main/plugin.json
+  Nahona (vBook) | vBook Community Plugins ΓÇó Nahona | https://raw.githubusercontent.com/SoulGodEve9x9/Vbook-ext/Nahona/plugin.json
+  Nhocconsr (vBook) | vBook Community Plugins ΓÇó Th├¡ch l├á nh├¡ch ^^ | https://raw.githubusercontent.com/lethituyen/vbooks-extension/refs/heads/master/plugin.json
+  QuocBao (vBook) | vBook Community Plugins | https://raw.githubusercontent.com/BaoBao666888/ext-vbook-w/main/plugin.json
+  Secozzi | wotaku.wiki ΓÇó aniyomi | https://raw.githubusercontent.com/Secozzi/aniyomi-extensions/repo/index.min.json
+  Suwayomi | wotaku.wiki ΓÇó mihon | https://raw.githubusercontent.com/Suwayomi/tachiyomi-extension/repo/index.min.json
+  Swakshan | wotaku.wiki ΓÇó mangayomi | https://raw.githubusercontent.com/Swakshan/mangayomi-swak-extensions/main/index.json
+  Vearn (vBook) | vBook Community Plugins ΓÇó Vearn | https://raw.githubusercontent.com/Evamirion/vbook-ext/main/plugin.json
+  WillSun28 (vBook) | vBook Community Plugins ΓÇó Will Sun's repository | https://raw.githubusercontent.com/WillSun28/vbook-extensions/refs/heads/main/plugin.json
+  github.com ΓÇó repo | Tachiyomi Tips | https://github.com/keiyoushi/extensions/raw/repo/index.pb
+  hajljnopera (vBook) | vBook Community Plugins ΓÇó ≡ƒÿó≡ƒÿó≡ƒÿó | https://raw.githubusercontent.com/hajljnopera/vbook-ext/main/plugin.json
+  hieu05 (vBook) | vBook Community Plugins ΓÇó hieu05 | https://raw.githubusercontent.com/yae-miko-313/ext-vbook/main/plugin.json
+  kychi (vBook) | vBook Community Plugins ΓÇó ext c├í nh├ón, fix mß╗Öt sß╗æ lß╗ùi tß╗½ c├íc nguß╗ôn hay ─æß╗ìc m├á c├íc dev ch╞░a fix, ─æß╗ông thß╗¥i th├¬m mß╗¢i nghß╗ïch code | https://raw.githubusercontent.com/kychitoge/vbook-ext/main/plugin.json
+  lnreader-plugins | wotaku.wiki ΓÇó lnreader | https://raw.githubusercontent.com/LNReader/lnreader-plugins/plugins/v3.0.0/.dist/plugins.min.json
+  m2k3a | wotaku.wiki ΓÇó mangayomi | https://raw.githubusercontent.com/m2k3a/mangayomi-extensions/main/index.json
+  mizhm (vBook) | vBook Community Plugins ΓÇó Vbook extension made by mizhm | https://raw.githubusercontent.com/mizhm/vbook-extensions/refs/heads/main/plugin.json
+  observeroftime.frama.io ΓÇó tachiyomi-extensions | Tachiyomi Extensions (frama.io) | https://observeroftime.frama.io/tachiyomi-extensions/index.min.json
+  salmanbappi/extensions-repo | EverythingMoe | https://raw.githubusercontent.com/salmanbappi/extensions-repo/repo/index.min.json
+  salmanbappi/extensions-repo | EverythingMoe | https://raw.githubusercontent.com/salmanbappi/extensions-repo/main/index.min.json
+  skepsun/kototoro-parsers | Kotatsu Multi Parsers | https://raw.githubusercontent.com/skepsun/kototoro-parsers/repo/index.min.json
+  tachiyomiorg/tachiyomi-extensions-1.x | IReader Extension | https://raw.githubusercontent.com/tachiyomiorg/extensions/repo/index.min.json
+  tympanicblock61 | wotaku.wiki ΓÇó mangayomi | https://raw.githubusercontent.com/tympanicblock61/mangayomi-extensions/main/index.json
+  vBook (vBook) | vBook Community Plugins ΓÇó Extension mß║╖c ─æß╗ïnh | https://raw.githubusercontent.com/Darkrai9x/vbook-extensions/master/plugin.json
+  vBook (vBook) | vBook Community Plugins ΓÇó Extension trang chinese | https://raw.githubusercontent.com/Darkrai9x/vbook-extensions/master/chinese_plugin.json
+  vBook (vBook) | vBook Community Plugins ΓÇó Extension nghe nhß║íc | https://raw.githubusercontent.com/Darkrai9x/vbook-extensions/master/audio.json
+  x.noz.one ΓÇó anime | Mihon & Aniyomi Extensions (x.noz.one) | https://x.noz.one/yuzono/anime/index.pb
+  x.noz.one ΓÇó cursed | Mihon & Aniyomi Extensions (x.noz.one) | https://x.noz.one/yuzono/cursed/index.pb
+  x.noz.one ΓÇó keiyoushi | Mihon & Aniyomi Extensions (x.noz.one) | https://x.noz.one/keiyoushi/index.pb
+  x.noz.one ΓÇó secozzi | Mihon & Aniyomi Extensions (x.noz.one) | https://x.noz.one/secozzi/index.pb
+  yuzono/anime-repo | EverythingMoe | https://raw.githubusercontent.com/yuzono/anime-repo/repo/index.min.json
+  yuzono/cursed-manga-repo | Mihon & Aniyomi Extensions (x.noz.one) | https://raw.githubusercontent.com/yuzono/cursed-manga-repo/master/index.json
+  ─É╞░ß╗¥ng ─æen (vBook) | vBook Community Plugins ΓÇó amateur | https://raw.githubusercontent.com/duongden/vbook/main/plugin.json
+02:15 +457: D:/yh/build/mangayomi/test/yh_017_test.dart: Website Scan sheet: repos found per site (network)
+SITE LNReader: 1 1 kho https://raw.githubusercontent.com/LNReader/lnreader-plugins/plugins/v3.0.0/.dist/plugins.min.json
+02:16 +458: D:/yh/build/mangayomi/test/yh_017_test.dart: Website Scan sheet: repos found per site (network)
+02:16 +459: D:/yh/build/mangayomi/test/yh_017_test.dart: Website Scan sheet: repos found per site (network)
+02:16 +460: D:/yh/build/mangayomi/test/yh_017_test.dart: Website Scan sheet: repos found per site (network)
+02:16 +461: D:/yh/build/mangayomi/test/yh_017_test.dart: Website Scan sheet: repos found per site (network)
+02:16 +462: D:/yh/build/mangayomi/test/yh_017_test.dart: Website Scan sheet: repos found per site (network)
+02:16 +463: D:/yh/build/mangayomi/test/yh_017_test.dart: Website Scan sheet: repos found per site (network)
+02:16 +464: D:/yh/build/mangayomi/test/yh_017_test.dart: Website Scan sheet: repos found per site (network)
+02:16 +465: D:/yh/build/mangayomi/test/yh_017_test.dart: Website Scan sheet: repos found per site (network)
+02:16 +466: D:/yh/build/mangayomi/test/yh_017_test.dart: Website Scan sheet: repos found per site (network)
+02:16 +467: D:/yh/build/mangayomi/test/yh_017_test.dart: Website Scan sheet: repos found per site (network)
+02:16 +468: D:/yh/build/mangayomi/test/yh_017_test.dart: Website Scan sheet: repos found per site (network)
+02:18 +469: D:/yh/build/mangayomi/test/yh_017_test.dart: Website Scan sheet: repos found per site (network)
+02:18 +470: D:/yh/build/mangayomi/test/yh_017_test.dart: Website Scan sheet: repos found per site (network)
+02:18 +471: D:/yh/build/mangayomi/test/yh_017_test.dart: Website Scan sheet: repos found per site (network)
+02:18 +472: D:/yh/build/mangayomi/test/yh_017_test.dart: Website Scan sheet: repos found per site (network)
+02:18 +473: D:/yh/build/mangayomi/test/yh_017_test.dart: Website Scan sheet: repos found per site (network)
+02:18 +474: D:/yh/build/mangayomi/test/yh_017_test.dart: Website Scan sheet: repos found per site (network)
+02:18 +475: D:/yh/build/mangayomi/test/yh_017_test.dart: Website Scan sheet: repos found per site (network)
+02:18 +476: D:/yh/build/mangayomi/test/yh_017_test.dart: Website Scan sheet: repos found per site (network)
+02:18 +477: D:/yh/build/mangayomi/test/yh_017_test.dart: Website Scan sheet: repos found per site (network)
+02:18 +478: D:/yh/build/mangayomi/test/yh_017_test.dart: Website Scan sheet: repos found per site (network)
+02:18 +479: D:/yh/build/mangayomi/test/yh_017_test.dart: Website Scan sheet: repos found per site (network)
+02:18 +480: D:/yh/build/mangayomi/test/yh_017_test.dart: Website Scan sheet: repos found per site (network)
+02:18 +481: D:/yh/build/mangayomi/test/yh_017_test.dart: Website Scan sheet: repos found per site (network)
+02:18 +482: D:/yh/build/mangayomi/test/yh_017_test.dart: Website Scan sheet: repos found per site (network)
+02:19 +483: D:/yh/build/mangayomi/test/yh_017_test.dart: Website Scan sheet: repos found per site (network)
+02:19 +484: D:/yh/build/mangayomi/test/yh_017_test.dart: Website Scan sheet: repos found per site (network)
+02:19 +485: D:/yh/build/mangayomi/test/yh_017_test.dart: Website Scan sheet: repos found per site (network)
+02:19 +486: D:/yh/build/mangayomi/test/yh_017_test.dart: Website Scan sheet: repos found per site (network)
+02:19 +487: D:/yh/build/mangayomi/test/yh_017_test.dart: Website Scan sheet: repos found per site (network)
+SITE IReader Extension: 2 2 kho https://raw.githubusercontent.com/IReaderorg/IReader-extensions/repo/index.min.json | https://raw.githubusercontent.com/tachiyomiorg/extensions/repo/index.min.json
+02:20 +488: D:/yh/build/mangayomi/test/yh_017_test.dart: Website Scan sheet: repos found per site (network)
+02:20 +489: D:/yh/build/mangayomi/test/yh_017_test.dart: Website Scan sheet: repos found per site (network)
+02:20 +490: D:/yh/build/mangayomi/test/yh_017_test.dart: Website Scan sheet: repos found per site (network)
+02:20 +491: D:/yh/build/mangayomi/test/yh_017_test.dart: Website Scan sheet: repos found per site (network)
+02:20 +492: D:/yh/build/mangayomi/test/yh_017_test.dart: Website Scan sheet: repos found per site (network)
+02:22 +493: D:/yh/build/mangayomi/test/yh_017_test.dart: Website Scan sheet: repos found per site (network)
+02:22 +494: D:/yh/build/mangayomi/test/yh_017_test.dart: Website Scan sheet: repos found per site (network)
+02:22 +495: D:/yh/build/mangayomi/test/yh_017_test.dart: Website Scan sheet: repos found per site (network)
+02:22 +496: D:/yh/build/mangayomi/test/yh_017_test.dart: Website Scan sheet: repos found per site (network)
+02:22 +497: D:/yh/build/mangayomi/test/yh_017_test.dart: Website Scan sheet: repos found per site (network)
+02:23 +498: D:/yh/build/mangayomi/test/yh_017_test.dart: Website Scan sheet: repos found per site (network)
+02:23 +499: D:/yh/build/mangayomi/test/yh_017_test.dart: Website Scan sheet: repos found per site (network)
+02:23 +500: D:/yh/build/mangayomi/test/yh_017_test.dart: Website Scan sheet: repos found per site (network)
+02:23 +501: D:/yh/build/mangayomi/test/yh_017_test.dart: Website Scan sheet: repos found per site (network)
+02:23 +502: D:/yh/build/mangayomi/test/yh_017_test.dart: Website Scan sheet: repos found per site (network)
+SITE codeKK: 2 2 kho https://raw.githubusercontent.com/IReaderorg/IReader-extensions/repo/index.min.json | https://raw.githubusercontent.com/tachiyomiorg/extensions/repo/index.min.json
+SITE vBook Extensions: 0 0 kho 
+SITE vBook Community Plugins: 19 19 kho https://raw.githubusercontent.com/Darkrai9x/vbook-extensions/master/plugin.json | https://raw.githubusercontent.com/Darkrai9x/vbook-extensions/master/chinese_plugin.json | https://raw.githubusercontent.com/Darkrai9x/vbook-extensions/master/audio.json | https://raw.githubusercontent.com/lethituyen/vbooks-extension/refs/heads/master/plugin.json | https://raw.githubusercontent.com/hajljnopera/vbook-ext/main/plugin.json | https://raw.githubusercontent.com/Moleys/vbook-ext/main/plugin.json
+02:26 +503: D:/yh/build/mangayomi/test/yh_049_test.dart: 0.4.9: version / user agent
+02:26 +504: D:/yh/build/mangayomi/test/yh_049_test.dart: DbWriteQueue (logs_6: async write transaction already in progress) runs writes in order, one at a time
+02:26 +505: D:/yh/build/mangayomi/test/yh_049_test.dart: DbWriteQueue (logs_6: async write transaction already in progress) is re-entrant (nested write does not deadlock)
+02:26 +506: D:/yh/build/mangayomi/test/yh_049_test.dart: DbWriteQueue (logs_6: async write transaction already in progress) an error does not block the next write
+02:26 +507: D:/yh/build/mangayomi/test/yh_049_test.dart: vBook bridge recognises a vBook repository index
+02:26 +508: D:/yh/build/mangayomi/test/yh_049_test.dart: vBook bridge maps entries to sources (type, language, relative paths, engines skipped)
+02:26 +509: D:/yh/build/mangayomi/test/yh_049_test.dart: vBook bridge builds the extension script from plugin.zip
+02:26 +510: D:/yh/build/mangayomi/test/yh_049_test.dart: vBook bridge refuses encrypted extensions with a clear message
+02:26 +511: D:/yh/build/mangayomi/test/yh_049_test.dart: vBook bridge runtime asset contains the transpiler and the adapter
+02:26 +512: D:/yh/build/mangayomi/test/yh_049_test.dart: Telegram backup (logs_6: chat_id is empty / chat not found) bot token never reaches the log
+02:26 +513: D:/yh/build/mangayomi/test/yh_049_test.dart: Telegram backup (logs_6: chat_id is empty / chat not found) Chat ID is optional (auto-detected from getUpdates)
+02:26 +514: D:/yh/build/mangayomi/test/yh_049_test.dart: update sources follow the "Website Update Apps" sheet order
+02:26 +515: D:/yh/build/mangayomi/test/yh_049_test.dart: GitHub projects of 0.4.9 are listed in About
+02:26 +516: D:/yh/build/mangayomi/test/yh_049_test.dart: no Anime47 account is shipped inside the extension
+02:26 +517: D:/yh/build/mangayomi/test/yh_049_test.dart: every tr() text has an English translation
+02:27 +518: D:/yh/build/mangayomi/test/yh_049_test.dart: every tr() text has an English translation
+02:27 +519: D:/yh/build/mangayomi/test/yh_049_test.dart: every tr() text has an English translation
+02:27 +520: D:/yh/build/mangayomi/test/yh_049_test.dart: every tr() text has an English translation
+02:28 +521: D:/yh/build/mangayomi/test/yh_049_test.dart: every tr() text has an English translation
+02:28 +522: D:/yh/build/mangayomi/test/yh_049_test.dart: every tr() text has an English translation
+02:28 +523: D:/yh/build/mangayomi/test/yh_049_test.dart: every tr() text has an English translation
+02:28 +524: D:/yh/build/mangayomi/test/yh_049_test.dart: every tr() text has an English translation
+02:28 +525: D:/yh/build/mangayomi/test/yh_049_test.dart: every tr() text has an English translation
+02:33 +526: D:/yh/build/mangayomi/test/yh_049_test.dart: every tr() text has an English translation
+02:34 +527: D:/yh/build/mangayomi/test/yh_049_test.dart: every tr() text has an English translation
+02:34 +528: D:/yh/build/mangayomi/test/yh_049_test.dart: every tr() text has an English translation
+02:34 +529: D:/yh/build/mangayomi/test/yh_049_test.dart: every tr() text has an English translation
+02:34 +530: D:/yh/build/mangayomi/test/yh_049_test.dart: every tr() text has an English translation
+02:34 +531: D:/yh/build/mangayomi/test/yh_049_test.dart: every tr() text has an English translation
+02:34 +532: D:/yh/build/mangayomi/test/yh_049_test.dart: every tr() text has an English translation
+02:34 +533: D:/yh/build/mangayomi/test/yh_049_test.dart: every tr() text has an English translation
+02:34 +534: D:/yh/build/mangayomi/test/yh_049_test.dart: every tr() text has an English translation
+02:34 +535: D:/yh/build/mangayomi/test/yh_049_test.dart: every tr() text has an English translation
+02:34 +536: D:/yh/build/mangayomi/test/yh_049_test.dart: every tr() text has an English translation
+02:34 +537: D:/yh/build/mangayomi/test/yh_049_test.dart: every tr() text has an English translation
+02:37 +538: D:/yh/build/mangayomi/test/yh_049_test.dart: every tr() text has an English translation
+02:37 +539: D:/yh/build/mangayomi/test/yh_049_test.dart: every tr() text has an English translation
+02:37 +540: D:/yh/build/mangayomi/test/yh_049_test.dart: every tr() text has an English translation
+02:37 +541: D:/yh/build/mangayomi/test/yh_049_test.dart: every tr() text has an English translation
+02:38 +542: D:/yh/build/mangayomi/test/yh_049_test.dart: every tr() text has an English translation
+02:39 +543: D:/yh/build/mangayomi/test/yh_049_test.dart: every tr() text has an English translation
+02:40 +544: D:/yh/build/mangayomi/test/yh_049_test.dart: every tr() text has an English translation
+02:40 +545: D:/yh/build/mangayomi/test/yh_049_test.dart: every tr() text has an English translation
+02:40 +546: D:/yh/build/mangayomi/test/yh_049_test.dart: every tr() text has an English translation
+02:40 +547: D:/yh/build/mangayomi/test/yh_049_test.dart: every tr() text has an English translation
+02:40 +548: D:/yh/build/mangayomi/test/yh_049_test.dart: every tr() text has an English translation
+02:41 +549: D:/yh/build/mangayomi/test/yh_049_test.dart: every tr() text has an English translation
+02:41 +550: D:/yh/build/mangayomi/test/yh_049_test.dart: every tr() text has an English translation
+02:41 +551: D:/yh/build/mangayomi/test/yh_049_test.dart: every tr() text has an English translation
+02:41 +552: D:/yh/build/mangayomi/test/yh_049_test.dart: every tr() text has an English translation
+02:41 +553: D:/yh/build/mangayomi/test/yh_049_test.dart: every tr() text has an English translation
+02:41 +554: D:/yh/build/mangayomi/test/yh_049_test.dart: every tr() text has an English translation
+02:42 +555: D:/yh/build/mangayomi/test/yh_049_test.dart: every tr() text has an English translation
+02:44 +556: D:/yh/build/mangayomi/test/yh_049_test.dart: every tr() text has an English translation
+02:44 +557: D:/yh/build/mangayomi/test/yh_049_test.dart: every tr() text has an English translation
+02:44 +558: D:/yh/build/mangayomi/test/yh_049_test.dart: every tr() text has an English translation
+02:45 +559: D:/yh/build/mangayomi/test/yh_049_test.dart: every tr() text has an English translation
+02:45 +560: D:/yh/build/mangayomi/test/yh_049_test.dart: every tr() text has an English translation
+02:45 +561: D:/yh/build/mangayomi/test/yh_049_test.dart: every tr() text has an English translation
+02:45 +562: D:/yh/build/mangayomi/test/yh_049_test.dart: every tr() text has an English translation
+02:45 +563: D:/yh/build/mangayomi/test/yh_049_test.dart: every tr() text has an English translation
+02:48 +563: D:/yh/build/mangayomi/test/yh_054_test.dart: (setUpAll)
+IsarCore using libmdbx: v0.13.8-temp-upstream-fix
+02:48 +563: D:/yh/build/mangayomi/test/yh_049_test.dart: every tr() text has an English translation
+02:48 +564: D:/yh/build/mangayomi/test/yh_049_test.dart: every tr() text has an English translation
+02:48 +565: D:/yh/build/mangayomi/test/yh_049_test.dart: every tr() text has an English translation
+02:48 +566: D:/yh/build/mangayomi/test/yh_049_test.dart: every tr() text has an English translation
+02:49 +567: D:/yh/build/mangayomi/test/yh_049_test.dart: every tr() text has an English translation
+02:50 +568: D:/yh/build/mangayomi/test/yh_049_test.dart: every tr() text has an English translation
+02:50 +569: D:/yh/build/mangayomi/test/yh_049_test.dart: every tr() text has an English translation
+02:50 +570: D:/yh/build/mangayomi/test/yh_049_test.dart: every tr() text has an English translation
+02:50 +571: D:/yh/build/mangayomi/test/yh_049_test.dart: every tr() text has an English translation
+02:50 +572: D:/yh/build/mangayomi/test/yh_049_test.dart: every tr() text has an English translation
+02:50 +573: D:/yh/build/mangayomi/test/yh_049_test.dart: every tr() text has an English translation
+02:50 +573: D:/yh/build/mangayomi/test/yh_055_test.dart: (setUpAll)
+IsarCore using libmdbx: v0.13.8-temp-upstream-fix
+02:50 +573: D:/yh/build/mangayomi/test/yh_049_test.dart: every tr() text has an English translation
+02:50 +574: D:/yh/build/mangayomi/test/yh_049_test.dart: every tr() text has an English translation
+02:52 +575: D:/yh/build/mangayomi/test/yh_049_test.dart: every tr() text has an English translation
+02:52 +576: D:/yh/build/mangayomi/test/yh_049_test.dart: every tr() text has an English translation
+02:52 +577: D:/yh/build/mangayomi/test/yh_049_test.dart: every tr() text has an English translation
+02:52 +578: D:/yh/build/mangayomi/test/yh_049_test.dart: every tr() text has an English translation
+02:53 +579: D:/yh/build/mangayomi/test/yh_049_test.dart: every tr() text has an English translation
+02:53 +580: D:/yh/build/mangayomi/test/yh_049_test.dart: every tr() text has an English translation
+02:53 +581: D:/yh/build/mangayomi/test/yh_049_test.dart: every tr() text has an English translation
+02:53 +582: D:/yh/build/mangayomi/test/yh_049_test.dart: every tr() text has an English translation
+02:53 +583: D:/yh/build/mangayomi/test/yh_049_test.dart: every tr() text has an English translation
+02:53 +584: D:/yh/build/mangayomi/test/yh_049_test.dart: every tr() text has an English translation
+02:53 +585: D:/yh/build/mangayomi/test/yh_049_test.dart: every tr() text has an English translation
+02:53 +586: D:/yh/build/mangayomi/test/yh_049_test.dart: every tr() text has an English translation
+02:53 +587: D:/yh/build/mangayomi/test/yh_049_test.dart: every tr() text has an English translation
+02:53 +588: D:/yh/build/mangayomi/test/yh_049_test.dart: every tr() text has an English translation
+02:53 +589: D:/yh/build/mangayomi/test/yh_049_test.dart: every tr() text has an English translation
+02:53 +590: D:/yh/build/mangayomi/test/yh_049_test.dart: every tr() text has an English translation
+02:57 +591: D:/yh/build/mangayomi/test/yh_049_test.dart: every tr() text has an English translation
+02:57 +592: D:/yh/build/mangayomi/test/yh_049_test.dart: every tr() text has an English translation
+02:57 +593: D:/yh/build/mangayomi/test/yh_049_test.dart: every tr() text has an English translation
+02:57 +594: D:/yh/build/mangayomi/test/yh_049_test.dart: every tr() text has an English translation
+02:57 +595: D:/yh/build/mangayomi/test/yh_049_test.dart: every tr() text has an English translation
+02:57 +596: D:/yh/build/mangayomi/test/yh_049_test.dart: every tr() text has an English translation
+02:57 +597: D:/yh/build/mangayomi/test/yh_049_test.dart: every tr() text has an English translation
+02:57 +598: D:/yh/build/mangayomi/test/yh_049_test.dart: every tr() text has an English translation
+02:58 +599: D:/yh/build/mangayomi/test/yh_049_test.dart: every tr() text has an English translation
+02:58 +600: D:/yh/build/mangayomi/test/yh_049_test.dart: every tr() text has an English translation
+02:58 +601: D:/yh/build/mangayomi/test/yh_049_test.dart: every tr() text has an English translation
+02:58 +602: D:/yh/build/mangayomi/test/yh_049_test.dart: every tr() text has an English translation
+03:00 +602 -1: D:/yh/build/mangayomi/test/yh_056_a_test.dart: A1 / U13 ΓÇô LibraryHubTabBar widget shows one tab per library and reports taps
+03:00 +602 -1: D:/yh/build/mangayomi/test/yh_049_test.dart: every tr() text has an English translation [E]
+  Expected: empty
+    Actual: ['Nguß╗ôn ─æß╗ìc']
+  Nguß╗ôn ─æß╗ìc
+  
+  package:matcher                                     expect
+  package:flutter_test/src/widget_tester.dart 473:18  expect
+  test\yh_049_test.dart 197:5                         main.<fn>
+  
+03:01 +603 -1: D:/yh/build/mangayomi/test/yh_056_a_test.dart: A1 / U13 ΓÇô LibraryHubTabBar widget a hidden feature has no tab
+03:01 +604 -1: D:/yh/build/mangayomi/test/yh_056_a_test.dart: A1 / U13 ΓÇô LibraryHubTabBar widget D-pad: arrows move focus between tabs, select activates
+03:01 +605 -1: D:/yh/build/mangayomi/test/yh_056_a_test.dart: A1 / U13 ΓÇô LibraryHubTabBar widget four tabs fit a narrow phone without overflow
+03:01 +606 -1: D:/yh/build/mangayomi/test/yh_056_a_test.dart: A1 / U13 ΓÇô sideways swipe between libraries (Mangayomi 0.9.95) neighbours of the current tab
+03:01 +607 -1: D:/yh/build/mangayomi/test/yh_056_a_test.dart: A1 / U13 ΓÇô sideways swipe between libraries (Mangayomi 0.9.95) a long swipe goes to the next / previous library
+03:01 +608 -1: D:/yh/build/mangayomi/test/yh_056_a_test.dart: A1 / U13 ΓÇô sideways swipe between libraries (Mangayomi 0.9.95) no swipe at the ends of the group
+03:01 +609 -1: D:/yh/build/mangayomi/test/yh_056_a_test.dart: A1 / U13 ΓÇô sideways swipe between libraries (Mangayomi 0.9.95) category pages keep their swipe; only the pull past the last page changes library
+03:01 +610 -1: D:/yh/build/mangayomi/test/yh_056_a_test.dart: A1 / U13 ΓÇô sideways swipe between libraries (Mangayomi 0.9.95) inactive (no callbacks): the tree is the same and nothing fires
+03:01 +611 -1: D:/yh/build/mangayomi/test/yh_056_a_test.dart: A2 / U12 ΓÇô Giao diß╗çn ß╗⌐ng dß╗Ñng: C┼⌐ / Mß╗¢i upgraders (no stored value) get the classic layout
+03:01 +612 -1: D:/yh/build/mangayomi/test/yh_056_a_test.dart: A2 / U12 ΓÇô Giao diß╗çn ß╗⌐ng dß╗Ñng: C┼⌐ / Mß╗¢i the choice is stored, notifies at once, and is part of the backup
+03:01 +613 -1: D:/yh/build/mangayomi/test/yh_056_a_test.dart: A2 / U12 ΓÇô Giao diß╗çn ß╗⌐ng dß╗Ñng: C┼⌐ / Mß╗¢i classic: no History tab; modern: Updates + History ΓåÆ Activity
+03:01 +614 -1: D:/yh/build/mangayomi/test/yh_056_a_test.dart: A2 / U12 ΓÇô Giao diß╗çn ß╗⌐ng dß╗Ñng: C┼⌐ / Mß╗¢i modern: a group needs two visible members (Mangayomi rule)
+03:01 +615 -1: D:/yh/build/mangayomi/test/yh_056_a_test.dart: A2 / U12 ΓÇô Giao diß╗çn ß╗⌐ng dß╗Ñng: C┼⌐ / Mß╗¢i modern: Activity opens the member used last and shows its strip
+03:01 +616 -1: D:/yh/build/mangayomi/test/yh_056_a_test.dart: A2 / U12 ΓÇô Giao diß╗çn ß╗⌐ng dß╗Ñng: C┼⌐ / Mß╗¢i settings tile switches the layout without a restart
+03:02 +617 -1: D:/yh/build/mangayomi/test/yh_056_a_test.dart: A2 / U12 ΓÇô Giao diß╗çn ß╗⌐ng dß╗Ñng: C┼⌐ / Mß╗¢i settings tile switches the layout without a restart
+03:02 +618 -1: D:/yh/build/mangayomi/test/yh_056_a_test.dart: A2 / U12 ΓÇô Giao diß╗çn ß╗⌐ng dß╗Ñng: C┼⌐ / Mß╗¢i settings tile switches the layout without a restart
+03:02 +619 -1: D:/yh/build/mangayomi/test/yh_056_a_test.dart: A2 / U12 ΓÇô Giao diß╗çn ß╗⌐ng dß╗Ñng: C┼⌐ / Mß╗¢i settings tile switches the layout without a restart
+03:02 +620 -1: D:/yh/build/mangayomi/test/yh_056_a_test.dart: A2 / U12 ΓÇô Giao diß╗çn ß╗⌐ng dß╗Ñng: C┼⌐ / Mß╗¢i settings tile switches the layout without a restart
+03:02 +621 -1: D:/yh/build/mangayomi/test/yh_056_a_test.dart: A2 / U12 ΓÇô Giao diß╗çn ß╗⌐ng dß╗Ñng: C┼⌐ / Mß╗¢i settings tile switches the layout without a restart
+03:02 +622 -1: D:/yh/build/mangayomi/test/yh_056_c2_ui_test.dart: Part C2: Shiori Tokens & Theme ShioriTheme decorations render correctly
+03:02 +623 -1: D:/yh/build/mangayomi/test/yh_056_a_test.dart: A2 / U12 ΓÇô Giao diß╗çn ß╗⌐ng dß╗Ñng: C┼⌐ / Mß╗¢i every new text is translated into all app languages
+03:02 +624 -1: D:/yh/build/mangayomi/test/yh_056_a_test.dart: A2 / U12 ΓÇô Giao diß╗çn ß╗⌐ng dß╗Ñng: C┼⌐ / Mß╗¢i every new text is translated into all app languages
+03:02 +625 -1: D:/yh/build/mangayomi/test/yh_056_c2_ui_test.dart: Part C2: Shiori Badge & Cover Card Widgets ShioriCoverCard renders title, progress bar, and badge
+03:02 +626 -1: D:/yh/build/mangayomi/test/yh_056_a_test.dart: A2 / U12 ΓÇô Giao diß╗çn ß╗⌐ng dß╗Ñng: C┼⌐ / Mß╗¢i R14: the "Play Books" tab label goes through tr() and exists in all app languages
+03:02 +627 -1: D:/yh/build/mangayomi/test/yh_056_a_test.dart: A2 / U12 ΓÇô Giao diß╗çn ß╗⌐ng dß╗Ñng: C┼⌐ / Mß╗¢i R14: the "Play Books" tab label goes through tr() and exists in all app languages
+03:02 +628 -1: D:/yh/build/mangayomi/test/yh_056_c2_ui_test.dart: Part C2: Shiori Floating Navigation Bar ShioriFloatingNavBar renders destinations and handles tap
+03:02 +629 -1: D:/yh/build/mangayomi/test/yh_056_c2_ui_test.dart: Part C2: Shiori Floating Navigation Bar ShioriFloatingNavBar renders destinations and handles tap
+03:02 +630 -1: D:/yh/build/mangayomi/test/yh_056_c2_ui_test.dart: Part C2: Shiori Floating Navigation Bar ShioriFloatingNavBar renders destinations and handles tap
+03:02 +631 -1: D:/yh/build/mangayomi/test/yh_056_c2_ui_test.dart: Part C2: Shiori Floating Navigation Bar ShioriFloatingNavBar renders destinations and handles tap
+03:02 +632 -1: D:/yh/build/mangayomi/test/yh_056_c2_ui_test.dart: Part C2: Shiori Floating Navigation Bar ShioriFloatingNavBar renders destinations and handles tap
+03:02 +633 -1: D:/yh/build/mangayomi/test/yh_056_c2_ui_test.dart: Part C2: Shiori Floating Navigation Bar ShioriFloatingNavBar renders destinations and handles tap
+03:02 +634 -1: D:/yh/build/mangayomi/test/yh_056_c2_ui_test.dart: Part C2: Shiori Floating Navigation Bar ShioriFloatingNavBar renders destinations and handles tap
+03:02 +635 -1: D:/yh/build/mangayomi/test/yh_056_c2_ui_test.dart: Part C2: Shiori Floating Navigation Bar ShioriFloatingNavBar renders destinations and handles tap
+03:02 +636 -1: D:/yh/build/mangayomi/test/yh_056_a_test.dart: A4 / U10 ΓÇô DbWriteQueue: detached work, nesting, no deadlock work a task left behind does not skip the queue once the task has finished (0.5.5 ran it in the middle of the next task)
+03:02 +637 -1: D:/yh/build/mangayomi/test/yh_056_c2_ui_test.dart: Part C2: YomiUi Style Switch & LibraryHubTabBar Integration YomiUi defaults to classic mode and switches cleanly to modern
+03:02 +638 -1: D:/yh/build/mangayomi/test/yh_056_a_test.dart: A4 / U10 ΓÇô DbWriteQueue: detached work, nesting, no deadlock detached work that fires while its own task still runs is nested
+03:03 +639 -1: D:/yh/build/mangayomi/test/yh_056_c2_ui_test.dart: Part C2: YomiUi Style Switch & LibraryHubTabBar Integration LibraryHubTabBar renders pill mode vs classic mode without error
+03:03 +640 -1: D:/yh/build/mangayomi/test/yh_056_a_test.dart: A4 / U10 ΓÇô DbWriteQueue: detached work, nesting, no deadlock FIFO order and error isolation are unchanged
+03:03 +641 -1: D:/yh/build/mangayomi/test/yh_056_c2_ui_test.dart: Part C2: Shiori Page Transitions ShioriPageTransition applies translation and opacity
+03:03 +642 -1: D:/yh/build/mangayomi/test/yh_056_a_test.dart: A4 / U10 ΓÇô DbWriteQueue: detached work, nesting, no deadlock no deadlock: a task that awaits a queued task is released after the stall timeout instead of hanging for ever
+03:03 +643 -1: D:/yh/build/mangayomi/test/yh_056_a_test.dart: A4 / U10 ΓÇô DbWriteQueue: detached work, nesting, no deadlock no deadlock: a task that awaits a queued task is released after the stall timeout instead of hanging for ever
+03:03 +644 -1: D:/yh/build/mangayomi/test/yh_056_a_test.dart: A4 / U10 ΓÇô DbWriteQueue: detached work, nesting, no deadlock no deadlock: a task that awaits a queued task is released after the stall timeout instead of hanging for ever
+03:03 +645 -1: D:/yh/build/mangayomi/test/yh_056_a_test.dart: A4 / U10 ΓÇô DbWriteQueue: detached work, nesting, no deadlock no deadlock: a task that awaits a queued task is released after the stall timeout instead of hanging for ever
+03:03 +646 -1: D:/yh/build/mangayomi/test/yh_056_a_test.dart: A4 / U10 ΓÇô DbWriteQueue: detached work, nesting, no deadlock no deadlock: a task that awaits a queued task is released after the stall timeout instead of hanging for ever
+03:03 +647 -1: D:/yh/build/mangayomi/test/yh_056_a_test.dart: A4 / U10 ΓÇô DbWriteQueue: detached work, nesting, no deadlock no deadlock: a task that awaits a queued task is released after the stall timeout instead of hanging for ever
+03:03 +648 -1: D:/yh/build/mangayomi/test/yh_056_a_test.dart: A4 / U10 ΓÇô DbWriteQueue: detached work, nesting, no deadlock a long task is not disturbed before the stall timeout
+03:03 +649 -1: D:/yh/build/mangayomi/test/yh_056_a_test.dart: A4 / U10 ΓÇô DbWriteQueue: detached work, nesting, no deadlock R15: restore-like task (one long synchronous transaction, longer than the stall timeout) ΓÇô waiting writes keep their turn
+03:04 +650 -1: D:/yh/build/mangayomi/test/yh_056_a_test.dart: A4 / U10 ΓÇô DbWriteQueue: detached work, nesting, no deadlock R15: a task marked longRunning may hold the queue far beyond the stall timeout without anything being run out of turn
+03:04 +651 -1: D:/yh/build/mangayomi/test/yh_056_a_test.dart: A4 / U10 ΓÇô DbWriteQueue: detached work, nesting, no deadlock R15: a task marked longRunning may hold the queue far beyond the stall timeout without anything being run out of turn
+03:04 +652 -1: D:/yh/build/mangayomi/test/yh_056_a_test.dart: A4 / U10 ΓÇô DbWriteQueue: detached work, nesting, no deadlock R15: a task marked longRunning may hold the queue far beyond the stall timeout without anything being run out of turn
+03:04 +653 -1: D:/yh/build/mangayomi/test/yh_056_a_test.dart: A4 / U10 ΓÇô DbWriteQueue: detached work, nesting, no deadlock R15: a task marked longRunning may hold the queue far beyond the stall timeout without anything being run out of turn
+03:04 +654 -1: D:/yh/build/mangayomi/test/yh_056_a_test.dart: A4 / U10 ΓÇô DbWriteQueue: detached work, nesting, no deadlock R15: a task marked longRunning may hold the queue far beyond the stall timeout without anything being run out of turn
+03:04 +655 -1: D:/yh/build/mangayomi/test/yh_056_a_test.dart: A4 / U10 ΓÇô DbWriteQueue: detached work, nesting, no deadlock R15: a task marked longRunning may hold the queue far beyond the stall timeout without anything being run out of turn
+03:04 +656 -1: D:/yh/build/mangayomi/test/yh_056_a_test.dart: A4 / U10 ΓÇô DbWriteQueue: detached work, nesting, no deadlock R15: a task marked longRunning may hold the queue far beyond the stall timeout without anything being run out of turn
+03:04 +657 -1: D:/yh/build/mangayomi/test/yh_056_a_test.dart: A4 / U10 ΓÇô DbWriteQueue: detached work, nesting, no deadlock R15: a task marked longRunning may hold the queue far beyond the stall timeout without anything being run out of turn
+03:04 +658 -1: D:/yh/build/mangayomi/test/yh_056_a_test.dart: A4 / U10 ΓÇô DbWriteQueue: detached work, nesting, no deadlock R15: a task marked longRunning may hold the queue far beyond the stall timeout without anything being run out of turn
+03:04 +659 -1: D:/yh/build/mangayomi/test/yh_056_a_test.dart: A4 / U10 ΓÇô DbWriteQueue: detached work, nesting, no deadlock R15: a task marked longRunning may hold the queue far beyond the stall timeout without anything being run out of turn
+03:04 +660 -1: D:/yh/build/mangayomi/test/yh_056_a_test.dart: A4 / U10 ΓÇô DbWriteQueue: detached work, nesting, no deadlock R15: a task marked longRunning may hold the queue far beyond the stall timeout without anything being run out of turn
+03:04 +661 -1: D:/yh/build/mangayomi/test/yh_056_a_test.dart: A4 / U10 ΓÇô DbWriteQueue: detached work, nesting, no deadlock R15: a task marked longRunning may hold the queue far beyond the stall timeout without anything being run out of turn
+03:04 +662 -1: D:/yh/build/mangayomi/test/yh_056_a_test.dart: A4 / U10 ΓÇô DbWriteQueue: detached work, nesting, no deadlock R15: a task marked longRunning may hold the queue far beyond the stall timeout without anything being run out of turn
+03:04 +663 -1: D:/yh/build/mangayomi/test/yh_056_a_test.dart: A4 / U10 ΓÇô DbWriteQueue: detached work, nesting, no deadlock R15: a task marked longRunning may hold the queue far beyond the stall timeout without anything being run out of turn
+03:04 +664 -1: D:/yh/build/mangayomi/test/yh_056_a_test.dart: A4 / U10 ΓÇô DbWriteQueue: detached work, nesting, no deadlock R15: a task marked longRunning may hold the queue far beyond the stall timeout without anything being run out of turn
+03:04 +665 -1: D:/yh/build/mangayomi/test/yh_056_a_test.dart: A4 / U10 ΓÇô DbWriteQueue: detached work, nesting, no deadlock R15: a task marked longRunning may hold the queue far beyond the stall timeout without anything being run out of turn
+03:04 +666 -1: D:/yh/build/mangayomi/test/yh_056_a_test.dart: A4 / U10 ΓÇô DbWriteQueue: detached work, nesting, no deadlock R15: a task marked longRunning may hold the queue far beyond the stall timeout without anything being run out of turn
+03:04 +667 -1: D:/yh/build/mangayomi/test/yh_056_a_test.dart: A4 / U10 ΓÇô DbWriteQueue: detached work, nesting, no deadlock R15: a task marked longRunning may hold the queue far beyond the stall timeout without anything being run out of turn
+03:05 +668 -1: D:/yh/build/mangayomi/test/yh_056_a_test.dart: A4 / U10 ΓÇô DbWriteQueue: detached work, nesting, no deadlock R15: longRunning nested inside an ordinary task protects the surrounding task while it lasts
+03:05 +669 -1: D:/yh/build/mangayomi/test/yh_056_a_test.dart: A4 / U10 ΓÇô DbWriteQueue: detached work, nesting, no deadlock R15: an unmarked task that keeps making progress (nested writes, reportProgress) is not interrupted either
+03:06 +670 -1: D:/yh/build/mangayomi/test/yh_056_r22_hub_phone_test.dart: Th╞░ Viß╗çn tr├¬n ─æiß╗çn thoß║íi, giao diß╗çn C┼⌐ c├│ ─æß╗º dß║úi tab, bß║Ñm tab ─æß╗òi trang
+03:06 +671 -1: D:/yh/build/mangayomi/test/yh_056_r22_hub_phone_test.dart: Th╞░ Viß╗çn tr├¬n ─æiß╗çn thoß║íi, giao diß╗çn C┼⌐ c├│ ─æß╗º dß║úi tab, bß║Ñm tab ─æß╗òi trang
+03:07 +672 -1: D:/yh/build/mangayomi/test/yh_056_a_test.dart: A4 / U10 ΓÇô DbWriteQueue: detached work, nesting, no deadlock R15: wait cycle on a task that is not first in line ΓÇô waiters are released oldest first, each runs exactly once
+03:07 +673 -1: D:/yh/build/mangayomi/test/yh_056_r22_hub_phone_test.dart: Th╞░ Viß╗çn tr├¬n ─æiß╗çn thoß║íi, giao diß╗çn C┼⌐ vuß╗æt ngang sang tab kß║┐ v├á quay lß║íi
+03:07 +674 -1: D:/yh/build/mangayomi/test/yh_056_a_test.dart: A4 / U10 ΓÇô DbWriteQueue: detached work, nesting, no deadlock R15: a task started out of turn that is still running when its turn comes keeps the queue; the next task waits for it
+03:07 +675 -1: D:/yh/build/mangayomi/test/yh_056_a_test.dart: A4 / U10 ΓÇô DbWriteQueue: detached work, nesting, no deadlock R15: a task started out of turn that is still running when its turn comes keeps the queue; the next task waits for it
+03:07 +676 -1: D:/yh/build/mangayomi/test/yh_056_a_test.dart: A4 / U10 ΓÇô DbWriteQueue: detached work, nesting, no deadlock R15: a task started out of turn that is still running when its turn comes keeps the queue; the next task waits for it
+03:07 +677 -1: D:/yh/build/mangayomi/test/yh_056_a_test.dart: A4 / U10 ΓÇô DbWriteQueue: detached work, nesting, no deadlock R15: a task started out of turn that is still running when its turn comes keeps the queue; the next task waits for it
+03:07 +678 -1: D:/yh/build/mangayomi/test/yh_056_r22_hub_phone_test.dart: Th╞░ Viß╗çn tr├¬n ─æiß╗çn thoß║íi, giao diß╗çn Mß╗¢i vuß╗æt ngang sang tab kß║┐ v├á quay lß║íi
+03:07 +679 -1: D:/yh/build/mangayomi/test/yh_056_r22_hub_phone_test.dart: Th╞░ Viß╗çn tr├¬n ─æiß╗çn thoß║íi, giao diß╗çn Mß╗¢i vuß╗æt ngang sang tab kß║┐ v├á quay lß║íi
+03:07 +680 -1: D:/yh/build/mangayomi/test/yh_056_a_test.dart: A4 / U10 ΓÇô DbWriteQueue: detached work, nesting, no deadlock real Isar: async / sync writes, nested and detached, all land without "async write transaction already in progress"
+IsarCore using libmdbx: v0.13.8-temp-upstream-fix
+03:07 +681 -1: D:/yh/build/mangayomi/test/yh_056_a_test.dart: A4 / U10 ΓÇô DbWriteQueue: detached work, nesting, no deadlock real Isar: async / sync writes, nested and detached, all land without "async write transaction already in progress"
+03:07 +682 -1: D:/yh/build/mangayomi/test/yh_056_a_test.dart: A4 / U10 ΓÇô DbWriteQueue: detached work, nesting, no deadlock real Isar: async / sync writes, nested and detached, all land without "async write transaction already in progress"
+03:07 +683 -1: D:/yh/build/mangayomi/test/yh_056_a_test.dart: A4 / U10 ΓÇô DbWriteQueue: detached work, nesting, no deadlock real Isar: async / sync writes, nested and detached, all land without "async write transaction already in progress"
+03:08 +684 -1: D:/yh/build/mangayomi/test/yh_056_a_test.dart: (tearDownAll)
+03:08 +684 -1: D:/yh/build/mangayomi/test/yh_056_test.dart: a Cloudflare challenge without a UI raises an error instead of returning HTML
+----- Response -----
+GET: example.invalid, statusCode: 403 Failed to bypass Cloudflare
+03:08 +685 -1: D:/yh/build/mangayomi/test/yh_056_test.dart: Telegram never substitutes another chat after the selected chat is rejected
+03:08 +686 -1: D:/yh/build/mangayomi/test/yh_056_test.dart: a secondary project link can be found and selected
+03:10 +687 -1: D:/yh/build/mangayomi/test/yh_056_test.dart: a secondary project link can be found and selected
+03:10 +688 -1: D:/yh/build/mangayomi/test/yh_056_test.dart: a secondary project link can be found and selected
+03:10 +689 -1: D:/yh/build/mangayomi/test/yh_056_test.dart: a secondary project link can be found and selected
+03:10 +690 -1: D:/yh/build/mangayomi/test/yh_057_f1_net_test.dart: 1. loopback never goes through a proxy MClient: kill switch on (Tor starting) ΓÇô a loopback server still answers (dart:io client)
+03:10 +691 -1: D:/yh/build/mangayomi/test/yh_057_f1_net_test.dart: 1. loopback never goes through a proxy MClient: kill switch on (Tor starting) ΓÇô a loopback server still answers (dart:io client)
+03:10 +692 -1: D:/yh/build/mangayomi/test/yh_057_f1_net_test.dart: 1. loopback never goes through a proxy MClient: kill switch on (Tor starting) ΓÇô a loopback server still answers (dart:io client)
+03:10 +693 -1: D:/yh/build/mangayomi/test/yh_057_f1_net_test.dart: 1. loopback never goes through a proxy MClient: kill switch on (Tor starting) ΓÇô a loopback server still answers (dart:io client)
+03:10 +694 -1: D:/yh/build/mangayomi/test/yh_057_f1_net_test.dart: 1. loopback never goes through a proxy MClient: kill switch on (Tor starting) ΓÇô a loopback server still answers (dart:io client)
+03:10 +695 -1: D:/yh/build/mangayomi/test/yh_057_f1_net_test.dart: 1. loopback never goes through a proxy MClient: kill switch on (Tor starting) ΓÇô a loopback server still answers (dart:io client)
+03:10 +696 -1: D:/yh/build/mangayomi/test/yh_057_f1_net_test.dart: 1. loopback never goes through a proxy MClient: kill switch on (Tor starting) ΓÇô a loopback server still answers (dart:io client)
+03:10 +697 -1: D:/yh/build/mangayomi/test/yh_057_f1_net_test.dart: 1. loopback never goes through a proxy MClient: kill switch on (Tor starting) ΓÇô a loopback server still answers (dart:io client)
+03:10 +698 -1: D:/yh/build/mangayomi/test/yh_057_f1_net_test.dart: 1. loopback never goes through a proxy MClient: kill switch on (Tor starting) ΓÇô a loopback server still answers (dart:io client)
+03:11 +699 -1: D:/yh/build/mangayomi/test/yh_057_f1_net_test.dart: 1. loopback never goes through a proxy MClient: kill switch on (Tor starting) ΓÇô a loopback server still answers (dart:io client)
+03:11 +700 -1: D:/yh/build/mangayomi/test/yh_057_f1_net_test.dart: 1. loopback never goes through a proxy MClient: kill switch on (Tor starting) ΓÇô a loopback server still answers (dart:io client)
+03:11 +701 -1: D:/yh/build/mangayomi/test/yh_057_f1_net_test.dart: 1. loopback never goes through a proxy MClient: kill switch on (Tor starting) ΓÇô a loopback server still answers (dart:io client)
+03:11 +702 -1: D:/yh/build/mangayomi/test/yh_057_f1_net_test.dart: 1. loopback never goes through a proxy MClient: kill switch on (Tor starting) ΓÇô a loopback server still answers (dart:io client)
+03:11 +703 -1: D:/yh/build/mangayomi/test/yh_057_f1_net_test.dart: 1. loopback never goes through a proxy MClient: kill switch on (Tor starting) ΓÇô a loopback server still answers (dart:io client)
+03:11 +704 -1: D:/yh/build/mangayomi/test/yh_057_f1_net_test.dart: 1. loopback never goes through a proxy MClient: kill switch on (Tor starting) ΓÇô a loopback server still answers (dart:io client)
+03:11 +705 -1: D:/yh/build/mangayomi/test/yh_057_f1_net_test.dart: 1. loopback never goes through a proxy MClient: kill switch on (Tor starting) ΓÇô a loopback server still answers (dart:io client)
+03:11 +706 -1: D:/yh/build/mangayomi/test/yh_057_f1_net_test.dart: 1. loopback never goes through a proxy MClient: kill switch on (Tor starting) ΓÇô a loopback server still answers (dart:io client)
+03:11 +707 -1: D:/yh/build/mangayomi/test/yh_057_f1_net_test.dart: 1. loopback never goes through a proxy MClient: kill switch on (Tor starting) ΓÇô a loopback server still answers (dart:io client)
+03:11 +708 -1: D:/yh/build/mangayomi/test/yh_057_f1_net_test.dart: 1. loopback never goes through a proxy MClient: kill switch on (Tor starting) ΓÇô a loopback server still answers (dart:io client)
+03:12 +709 -1: D:/yh/build/mangayomi/test/yh_057_f1_net_test.dart: 1. loopback never goes through a proxy MClient: kill switch on (Tor starting) ΓÇô a loopback server still answers (dart:io client)
+03:12 +710 -1: D:/yh/build/mangayomi/test/yh_057_f1_net_test.dart: 1. loopback never goes through a proxy MClient: kill switch on (Tor starting) ΓÇô a loopback server still answers (dart:io client)
+03:12 +711 -1: D:/yh/build/mangayomi/test/yh_057_f1_net_test.dart: 1. loopback never goes through a proxy MClient: default path (rhttp when available) is wrapped too when a proxy applies
+03:12 +712 -1: D:/yh/build/mangayomi/test/yh_057_f1_net_test.dart: 2. Tor bridge fallback (stall = progress not increasing) order: chosen transport, the other transports with bridge lines, then direct
+03:12 +713 -1: D:/yh/build/mangayomi/test/yh_057_f1_net_test.dart: 2. Tor bridge fallback (stall = progress not increasing) parses status/bootstrap-phase
+03:12 +714 -1: D:/yh/build/mangayomi/test/yh_057_f1_net_test.dart: 2. Tor bridge fallback (stall = progress not increasing) log 12/11 06:27: stuck at 45 % with snowflake ΓåÆ switch after 75 s without progress
+03:12 +715 -1: D:/yh/build/mangayomi/test/yh_057_f1_net_test.dart: 2. Tor bridge fallback (stall = progress not increasing) a slow bootstrap that keeps advancing is never interrupted
+03:12 +716 -1: D:/yh/build/mangayomi/test/yh_057_f1_net_test.dart: 2. Tor bridge fallback (stall = progress not increasing) tries every transport, direct last (40 s), then goes back to the chosen one
+03:12 +717 -1: D:/yh/build/mangayomi/test/yh_057_f1_net_test.dart: 2. Tor bridge fallback (stall = progress not increasing) progress after a switch restarts the clock; 100 % ends on the fallback transport
+03:12 +718 -1: D:/yh/build/mangayomi/test/yh_057_f1_net_test.dart: 2. Tor bridge fallback (stall = progress not increasing) labels used in the Vietnamese log
+03:12 +719 -1: D:/yh/build/mangayomi/test/yh_057_f1_net_test.dart: 3. Cloudflare: identity of the WebView that earned cf_clearance captured identity ΓåÆ exact client hints + languages
+03:12 +720 -1: D:/yh/build/mangayomi/test/yh_057_f1_net_test.dart: 3. Cloudflare: identity of the WebView that earned cf_clearance clearance saved before 0.5.7 (User-Agent only): hints derived from that User-Agent
+03:12 +721 -1: D:/yh/build/mangayomi/test/yh_057_f1_net_test.dart: 3. Cloudflare: identity of the WebView that earned cf_clearance applyTo: replaces the extension's UA and contradicting hints, keeps its language
+03:12 +722 -1: D:/yh/build/mangayomi/test/yh_057_f1_net_test.dart: 3. Cloudflare: identity of the WebView that earned cf_clearance Firefox (GeckoView) identity sends no client hints; CloudScraper does not add its own
+03:12 +723 -1: D:/yh/build/mangayomi/test/yh_057_f1_net_test.dart: 3. Cloudflare: identity of the WebView that earned cf_clearance page state: a leftover cookie on a challenge page is not "solved"
+03:12 +724 -1: D:/yh/build/mangayomi/test/yh_057_f1_net_test.dart: 3. Cloudflare: identity of the WebView that earned cf_clearance route note: cf_clearance is bound to the IP ΓÇô WebView and extension must share a route
+03:13 +725 -1: D:/yh/build/mangayomi/test/yh_057_p5_test.dart: (setUpAll)
+03:13 +725 -1: D:/yh/build/mangayomi/test/yh_057_p5_test.dart: Feature Check 35 ΓÇô thß╗¥i l╞░ß╗úng ─æß╗ìc/xem seconds are carried over until they make a minute, reading and watching apart
+03:13 +726 -1: D:/yh/build/mangayomi/test/yh_057_p5_test.dart: Feature Check 35 ΓÇô thß╗¥i l╞░ß╗úng ─æß╗ìc/xem nonsense reports are ignored
+03:13 +727 -1: D:/yh/build/mangayomi/test/yh_057_p5_test.dart: Feature Check 35 ΓÇô thß╗¥i l╞░ß╗úng ─æß╗ìc/xem the history mixin reports the elapsed time (after the incognito check)
+03:13 +728 -1: D:/yh/build/mangayomi/test/yh_057_p5_test.dart: Feature Check 35 ΓÇô nhß║»c 20-20-20 fires after the chosen minutes in a reader / player, then starts over
+03:13 +729 -1: D:/yh/build/mangayomi/test/yh_057_p5_test.dart: Feature Check 35 ΓÇô nhß║»c 20-20-20 one minute away keeps the count, two minutes away are the break
+03:13 +730 -1: D:/yh/build/mangayomi/test/yh_057_p5_test.dart: Feature Check 35 ΓÇô nhß║»c 20-20-20 no reminder when Health Connect or the reminder is switched off
+03:13 +731 -1: D:/yh/build/mangayomi/test/yh_057_p5_test.dart: Feature Check 35 ΓÇô nhß║»c 20-20-20 readers and the player are the watched screens; main.dart starts the watch
+03:13 +732 -1: D:/yh/build/mangayomi/test/yh_057_p5_test.dart: (tearDownAll)
+03:15 +732 -1: D:/yh/build/mangayomi/test/yh_057_s1_logs_test.dart: classifyMessage extension "Bad state: No element" is a source error, not an app error
+03:15 +733 -1: D:/yh/build/mangayomi/test/yh_057_s1_logs_test.dart: classifyMessage extension messages keep the 404 / network categories
+03:15 +734 -1: D:/yh/build/mangayomi/test/yh_057_s1_logs_test.dart: classifyMessage real app errors are still app errors
+03:15 +735 -1: D:/yh/build/mangayomi/test/yh_057_s1_logs_test.dart: LogBurstAggregator first line at once, the rest counted per host in one summary
+03:15 +736 -1: D:/yh/build/mangayomi/test/yh_057_s1_logs_test.dart: LogBurstAggregator a new window after 1 minute flushes the summary then logs again
+03:15 +737 -1: D:/yh/build/mangayomi/test/yh_057_s1_logs_test.dart: LogBurstAggregator 164 events over 20 minutes make far fewer lines
+03:15 +738 -1: D:/yh/build/mangayomi/test/yh_057_s1_logs_test.dart: update sources one failure then success: result returned, no error recorded
+03:15 +739 -1: D:/yh/build/mangayomi/test/yh_057_s1_logs_test.dart: update sources two failures: null, error recorded, never throws
+03:15 +740 -1: D:/yh/build/mangayomi/test/yh_057_s1_logs_test.dart: update sources a hanging source times out and does not hang the caller
+03:16 +741 -1: D:/yh/build/mangayomi/test/yh_057_s1_logs_test.dart: update sources an older / equal version is not an update
+03:16 +742 -1: D:/yh/build/mangayomi/test/yh_057_s1_logs_test.dart: update sources all 8 sources of the "Website Update Apps" sheet are configured
+03:18 +743 -1: D:/yh/build/mangayomi/test/yh_057_s1_store_test.dart: looksLikeHtml: Cloudflare / HTML pages yes, protobuf and JSON no
+03:18 +744 -1: D:/yh/build/mangayomi/test/yh_057_s1_store_test.dart: valid index.pb fixture parses (control)
+03:18 +745 -1: D:/yh/build/mangayomi/test/yh_057_s1_store_test.dart: Cloudflare page: null + readable reason, not a parse error
+03:18 +746 -1: D:/yh/build/mangayomi/test/yh_057_s1_store_test.dart: plain HTML page (redirect / ISP block) gets the HTML reason
+03:18 +747 -1: D:/yh/build/mangayomi/test/yh_057_s1_store_test.dart: first attempt times out, the single retry succeeds
+03:19 +748 -1: D:/yh/build/mangayomi/test/yh_057_s1_store_test.dart: both attempts time out: null, reason says it was retried
+03:20 +749 -1: D:/yh/build/mangayomi/test/yh_057_s1_store_test.dart: garbage bytes (not protobuf): null with a reason
+03:20 +750 -1: D:/yh/build/mangayomi/test/yh_057_s1_store_test.dart: HTTP 503 is reported with its status
+03:25 +751 -1: D:/yh/build/mangayomi/test/yh_057_t4_test.dart: logs 7 ΓÇô ph├ón loß║íi lß╗ùi tiß╗çn ├¡ch Kavita without a server is "needs setup", not an app error
+03:25 +752 -1: D:/yh/build/mangayomi/test/yh_057_t4_test.dart: logs 7 ΓÇô ph├ón loß║íi lß╗ùi tiß╗çn ├¡ch HTTP 530 / "HTTP 0" are site problems with a hint
+03:25 +753 -1: D:/yh/build/mangayomi/test/yh_057_t4_test.dart: logs 7 ΓÇô ph├ón loß║íi lß╗ùi tiß╗çn ├¡ch MiMi: an extension that needs a newer runner is recognised
+03:25 +754 -1: D:/yh/build/mangayomi/test/yh_057_t4_test.dart: logs 7 ΓÇô ph├ón loß║íi lß╗ùi tiß╗çn ├¡ch answers the extension cannot read are source errors (no stack)
+03:25 +755 -1: D:/yh/build/mangayomi/test/yh_057_t4_test.dart: logs 7 ΓÇô ph├ón loß║íi lß╗ùi tiß╗çn ├¡ch extensions the repository marks as discontinued are noted once
+03:25 +756 -1: D:/yh/build/mangayomi/test/yh_057_t4_test.dart: logs 7 ΓÇô ph├ón loß║íi lß╗ùi tiß╗çn ├¡ch isolate_service uses the new classes before the ERROR + stack fallback
+03:25 +757 -1: D:/yh/build/mangayomi/test/yh_057_t4_test.dart: bß║ún APK Android 6.0 tr├¬n m├íy Android 7.0+ only the android6 build on API 24+ gets the notice, once per version
+03:25 +758 -1: D:/yh/build/mangayomi/test/yh_057_t4_test.dart: bß║ún APK Android 6.0 tr├¬n m├íy Android 7.0+ flag and start-up hook exist
+03:26 +759 -1: D:/yh/build/mangayomi/test/yh_057_tabs_test.dart: closing the sheet never paints a disposed TabController
+03:28 +760 -1: D:/yh/build/mangayomi/test/yh_057_tabs_test.dart: index callback fires once per change, not per frame
+03:29 +761 -1: D:/yh/build/mangayomi/test/yh_057_vpn_test.dart: 0.5.7 VPN ΓÇô Xray share links (V1) vmess tls with empty host/sni falls back to the server name
+03:29 +762 -1: D:/yh/build/mangayomi/test/yh_057_vpn_test.dart: 0.5.7 VPN ΓÇô Xray share links (V1) vless with empty sni= uses the host, a real sni wins
+03:29 +763 -1: D:/yh/build/mangayomi/test/yh_057_vpn_test.dart: 0.5.7 VPN ΓÇô Xray share links (V1) reality with empty sni keeps a usable serverName
+03:29 +764 -1: D:/yh/build/mangayomi/test/yh_057_vpn_test.dart: 0.5.7 VPN ΓÇô routing state kill switch blocks while Tor is starting, then follows Tor
+03:29 +765 -1: D:/yh/build/mangayomi/test/yh_057_vpn_test.dart: 0.5.7 VPN ΓÇô routing state scope: only chosen sources are routed when "all" is off
+03:29 +766 -1: D:/yh/build/mangayomi/test/yh_057_vpn_test.dart: 0.5.7 VPN ΓÇô routing state normaliseProxy accepts host:port and rejects junk
+03:30 +767 -1: D:/yh/build/mangayomi/test/yh_repos_test.dart: repos
+YH| 301 | Aidoku Community Sources | idx=https://aidoku-community.github.io/sources/index.min.json | {manga/aidoku: 301} | vi=18 | 3asq [2.0.0] https://aidoku-community.github.io/sources/sources/ar.aasq-v2.aix ; Aqua Manga [2.0.0] https://aidoku-community.github.io/sources/sources/en.aquamanga-v2.aix | https://aidoku-community.github.io/sources/index.min.json
+YH| 3 | Kavita Extension Repo | idx=https://raw.githubusercontent.com/Kareadita/tach-extension/repo/index.min.json | {manga/mihon: 3} | vi=0 | Kavita (1) [1.4.29] https://raw.githubusercontent.com/Kareadita/tach-extension/repo/apk/tachiyomi-all.kavita-v1.4.29.apk ; Kavita (2) [1.4.29] https://raw.githubusercontent.com/Kareadita/tach-extension/repo/apk/tachiyomi-all.kavita-v1.4.29.apk | https://raw.githubusercontent.com/Kareadita/tach-extension/repo/index.min.json
+YH| 147 | IReader-extensions | idx=https://raw.githubusercontent.com/IReaderorg/IReader-extensions/repov2/index.min.json | {novel/javascript: 147} | vi=0 | AllNovel [2.1] https://raw.githubusercontent.com/IReaderorg/IReader-extensions/repov2/apk/ireader-en-allnovel-v2.1.apk ; AllNovelFull [2.1] https://raw.githubusercontent.com/IReaderorg/IReader-extensions/repov2/apk/ireader-en-allnovelfull-v2.1.apk | https://raw.githubusercontent.com/IReaderorg/IReader-extensions/repov2/index.min.json
+YH| 334 | Mangayomi extensions (m2k3a) | idx=https://raw.githubusercontent.com/m2k3a/mangayomi-extensions/refs/heads/main/index.json | {manga/dart: 251, manga/javascript: 83} | vi=1 | 1st Kiss-Manga (unoriginal) [0.1.3] https://raw.githubusercontent.com/m2k3a/mangayomi-extensions/main/dart/manga/multisrc/madara/madara.dart ; Akuma no Tenshi [0.1.3] https://raw.githubusercontent.com/m2k3a/mangayomi-extensions/main/dart/manga/multisrc/madara/madara.dart | https://raw.githubusercontent.com/m2k3a/mangayomi-extensions/refs/heads/main/index.json
+YH| 64 | Mangayomi extensions (m2k3a) | idx=https://raw.githubusercontent.com/m2k3a/mangayomi-extensions/refs/heads/main/anime_index.json | {anime/dart: 40, anime/javascript: 24} | vi=0 | Gogoanime [0.1.2] https://raw.githubusercontent.com/m2k3a/mangayomi-extensions/main/dart/anime/src/en/gogoanime/gogoanime.dart ; FrAnime [0.0.8] https://raw.githubusercontent.com/m2k3a/mangayomi-extensions/main/dart/anime/src/fr/franime/franime.dart | https://raw.githubusercontent.com/m2k3a/mangayomi-extensions/refs/heads/main/anime_index.json
+YH| 8 | Mangayomi extensions (m2k3a) | idx=https://raw.githubusercontent.com/m2k3a/mangayomi-extensions/refs/heads/main/novel_index.json | {novel/dart: 1, novel/javascript: 7} | vi=0 | RoyalRoad [0.0.1] https://raw.githubusercontent.com/m2k3a/mangayomi-extensions/main/dart/novel/src/en/royalroad/royalroad.dart ; bookReadFree [0.0.1] https://raw.githubusercontent.com/m2k3a/mangayomi-extensions/main/javascript/novel/src/en/bookreadfree.js | https://raw.githubusercontent.com/m2k3a/mangayomi-extensions/refs/heads/main/novel_index.json
+YH| 372 | lnreader-plugins | idx=https://raw.githubusercontent.com/LNReader/lnreader-plugins/plugins/v3.0.0/.dist/plugins.min.json | {novel/lnreader: 372} | vi=6 | ArNovel [2.4.0] https://raw.githubusercontent.com/lnreader/lnreader-plugins/plugins/v3.0.0/.js/src/plugins/arabic/ArNovel[madara].js ; Azora [2.4.0] https://raw.githubusercontent.com/lnreader/lnreader-plugins/plugins/v3.0.0/.js/src/plugins/arabic/Azora[madara].js | https://raw.githubusercontent.com/LNReader/lnreader-plugins/plugins/v3.0.0/.dist/plugins.min.json
+YH| 302 | Y┼½z┼ìn┼ì | idx=https://raw.githubusercontent.com/yuzono/anime-repo/repo/index.min.json | {anime/mihon: 302} | vi=2 | AnimeOnsen [14.11] https://raw.githubusercontent.com/yuzono/anime-repo/repo/apk/aniyomi-all.animeonsen-v14.11.apk ; AnimeWorld India [14.25] https://raw.githubusercontent.com/yuzono/anime-repo/repo/apk/aniyomi-all.animeworldindia-v14.25.apk | https://raw.githubusercontent.com/yuzono/anime-repo/repo/index.min.json
+YH| 272 | kegareta-sauces | idx=https://raw.githubusercontent.com/gato404/kegareta-sauces/main/index.json | {manga/dart: 225, manga/javascript: 47} | vi=5 | 1st Manhwa [0.1.15] https://raw.githubusercontent.com/gato404/kegareta-sauces/main/dart/manga/multisrc/madara/madara.dart ; Adult Webtoon [0.1.15] https://raw.githubusercontent.com/gato404/kegareta-sauces/main/dart/manga/multisrc/madara/madara.dart | https://raw.githubusercontent.com/gato404/kegareta-sauces/main/index.json
+YH| 2406 | FelipeGFA | idx=https://github.com/FelipeGFA/extensoes/raw/repo/index.pb | {manga/mihon: 2406} | vi=98 | AHottie [1.6.4] https://github.com/FelipeGFA/extensoes/releases/download/dc65a16-0/tachiyomi-all.ahottie-v1.6.4.apk ; Akuma [1.4.10] https://github.com/FelipeGFA/extensoes/releases/download/dc65a16-0/tachiyomi-all.akuma-v1.4.10.apk | https://raw.githubusercontent.com/FelipeGFA/extensoes/repo/index.min.json
+YH| 2591 | Keiyoushi | idx=https://raw.githubusercontent.com/keiyoushi/extensions/repo/index.pb | {manga/mihon: 2591} | vi=104 | AHottie [1.6.5] https://github.com/keiyoushi/extensions/releases/download/b035310-0/tachiyomi-all.ahottie-v1.6.5.apk ; Ahri Gallery [1.6.1] https://github.com/keiyoushi/extensions/releases/download/3cf15bc/tachiyomi-all.ahrigallery-v1.6.1.apk | https://raw.githubusercontent.com/keiyoushi/extensions/repo/index.pb
+YH| 2591 | Keiyoushi | idx=https://github.com/keiyoushi/extensions/raw/repo/index.pb | {manga/mihon: 2591} | vi=104 | AHottie [1.6.5] https://github.com/keiyoushi/extensions/releases/download/b035310-0/tachiyomi-all.ahottie-v1.6.5.apk ; Ahri Gallery [1.6.1] https://github.com/keiyoushi/extensions/releases/download/3cf15bc/tachiyomi-all.ahrigallery-v1.6.1.apk | https://raw.githubusercontent.com/keiyoushi/extensions/repo/index.min.json
+03:36 +768 -1: Some tests failed.
+
+Failing tests:
+  D:/yh/build/mangayomi/test/yh_049_test.dart: every tr() text has an English translation

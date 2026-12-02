@@ -1,0 +1,3 @@
+0a8f8d2eb17ccba7dccecf60a6295c8276a927d7a8e319454b5e66ef25d6ea5c  YomiHub-0.6.2-android6-arm64-v8a.apk
+6cfce41f5c3a0da7581e988e5592063a032875832e56166b07ad408065379013  YomiHub-0.6.2-android6-armeabi-v7a.apk
+7c6ba54f802c507fd54b0ef5a0b5830710268f28df6de75d71f7dc91cbcea59b  YomiHub-0.6.2-android6-x86_64.apk

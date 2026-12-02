@@ -1,0 +1,1631 @@
+21:45:47 size: Physical size: 1440x2960
+21:45:48 fg:   mCurrentFocus=null   mCurrentFocus=Window{815a6f9 u0 com.samsung.android.app.spage/com.samsung.android.app.spage.news.ui.newsdetail.view.NewsDetailActivity}
+21:45:49 launch com.yomihub.app
+21:45:57 fg:   mCurrentFocus=null   mCurrentFocus=Window{c2a51bd u0 com.yomihub.app/com.kodjodevf.mangayomi.MainActivity}
+21:45:59 UI probe (38 nodes)
+21:46:01 SHOT 00_probe
+21:47:43 force-stop
+21:47:48 launch com.yomihub.app
+21:47:50 SHOT 01_launch_t01s
+21:47:53 SHOT 01_launch_t03s
+21:47:57 SHOT 01_launch_t05s
+21:48:01 SHOT 01_launch_t08s
+21:48:15 video pulled
+21:48:17 UI 01_after_launch (29 nodes)
+21:48:17 fg:   mCurrentFocus=null   mCurrentFocus=Window{1ddce71 u0 com.yomihub.app/com.kodjodevf.mangayomi.MainActivity}
+22:05:59 UI 02_lib_start (29 nodes)
+22:06:15 TAP-FAIL 'Phim' (not found)
+22:06:30 TAP-FAIL 'Tiểu thuy' (not found)
+22:06:45 TAP-FAIL 'Play Boo' (not found)
+22:06:48 TAP 'Truyện tr' -> (468,343) [Truyện tranh]
+22:06:52 SHOT 02_tab_truyen
+22:06:54 UI 02_tab_truyen (29 nodes)
+22:06:56 TAP '^Thêm' -> (1296,2652) [Thêm Tab 5 trong tổng số 5]
+22:06:59 SHOT 02_more
+22:07:00 UI 02_more (33 nodes)
+22:07:52 SHOT 02_tab_truyen
+22:07:54 UI 02_tab_truyen (30 nodes)
+22:07:58 SHOT 02_tab_phim
+22:08:00 UI 02_tab_phim (30 nodes)
+22:08:04 SHOT 02_tab_tieuthuyet
+22:08:07 UI 02_tab_tieuthuyet (30 nodes)
+22:08:11 SHOT 02_tab_playbooks
+22:08:13 UI 02_tab_playbooks (30 nodes)
+22:08:17 SHOT 02_tab_truyen_back
+22:08:19 UI 02_tab_truyen_back (30 nodes)
+22:08:20 force-stop
+22:08:21 launch com.yomihub.app
+22:08:33 TAP '^Truyện tr' -> (468,343) [Truyện tranh]
+22:08:37 SHOT 03_lib_before
+22:08:40 SHOT 03_sheet_open_1
+22:08:42 UI 03_sheet_open (34 nodes)
+22:10:04 SHOT 03_sheet_open_25
+22:10:07 SHOT 03_after_loop
+22:10:08 fg:   mCurrentFocus=null   mCurrentFocus=Window{3a33ea4 u0 com.yomihub.app/com.kodjodevf.mangayomi.MainActivity}
+22:10:12 LOGCAT: no Null check / FATAL
+22:12:15 TAP 'Thư viện Tab 1' -> (144,2652) [Thư viện Tab 1 trong tổng số 5]
+22:12:22 SHOT 02_tab_truyen
+22:12:24 UI 02_tab_truyen (29 nodes)
+22:12:30 SHOT 02_tab_phim
+22:12:33 UI 02_tab_phim (29 nodes)
+22:12:38 SHOT 02_tab_tieuthuyet
+22:12:40 UI 02_tab_tieuthuyet (28 nodes)
+22:12:44 SHOT 02_tab_playbooks
+22:12:46 UI 02_tab_playbooks (39 nodes)
+22:12:51 SHOT 02_tab_truyen_back
+22:12:54 UI 02_tab_truyen_back (29 nodes)
+22:12:55 force-stop
+22:12:57 launch com.yomihub.app
+22:13:12 SHOT 04_detail
+22:13:14 UI 04_detail (49 nodes)
+22:13:33 force-stop
+22:13:35 launch com.yomihub.app
+22:13:50 SHOT 04_detail
+22:14:00 SHOT 04_reader_1
+22:14:02 UI 04_reader_1 (15 nodes)
+22:14:06 SHOT 04_reader_menu
+22:14:08 UI 04_reader_menu (15 nodes)
+22:18:26 
+  NetworkAgentInfo{ ni{[type: WIFI[], state: CONNECTED/CONNECTED, reason: (unspecified), extra: (none), failover: 
+false, available: true, roaming: false]}  network{604}  nethandle{2597565943821}  lp{{InterfaceName: wlan0 
+LinkAddresses: [ fe80::28ff:cff:fe27:39bd/64,192.168.1.3/24,2001:ee0:4965:4170:28ff:cff:fe27:39bd/64,2001:ee0:4965:4170
+:a40d:2364:29b6:2797/64 ] DnsAddresses: [ /fe80::1%wlan0,/8.8.8.8,/8.8.4.4 ] Domains: 192.168.1.1 MTU: 0 
+TcpBufferSizes: 524288,1048576,4194304,524288,1048576,4194304 Routes: [ fe80::/64 -> :: wlan0,2001:ee0:4965:4170::/64 
+-> :: wlan0,192.168.1.0/24 -> 0.0.0.0 wlan0,0.0.0.0/0 -> 192.168.1.1 wlan0 ]}}  nc{[ Transports: WIFI Capabilities: 
+NOT_METERED&INTERNET&NOT_RESTRICTED&TRUSTED&NOT_VPN&VALIDATED&NOT_ROAMING&FOREGROUND&NOT_CONGESTED&NOT_SUSPENDED 
+LinkUpBandwidth>=1048576Kbps LinkDnBandwidth>=1048576Kbps Specifier: <WifiNetworkAgentSpecifier [WifiConfiguration=, 
+SSID="DKKK", BSSID=7c:7b:68:bb:ea:60, mOriginalRequestorUid=-1, mOriginalRequestorPackageName=]> SignalStrength: -49 
+SSID: "DKKK"]}  Score{60}  everValidated{true}  lastValidated{true}  created{true} lingering{false} 
+explicitlySelected{false} acceptUnvalidated{false} everCaptivePortalDetected{false} lastCaptivePortalDetected{false} 
+captivePortalValidationPending{false} partialConnectivity{false} acceptPartialConnectivity{true} clat{mBaseIface: 
+null, mIface: null, mState: IDLE} }
+  Current state:
+    1 NetworkAgentInfo [WIFI () - 604] CONNECTED/CONNECTED
+  Tether state:
+  2026-11-14T17:38:56.049 - ACQUIRE for NetworkAgentInfo [WIFI () - 603]
+  2026-11-14T17:37:52.388 - ACQUIRE for NetworkAgentInfo [WIFI () - 602]
+
+
+
+22:18:27 ping: PING 8.8.8.8 (8.8.8.8) 56(84) bytes of data. | 64 bytes from 8.8.8.8: icmp_seq=1 ttl=115 time=76.0 ms | 64 bytes from 8.8.8.8: icmp_seq=2 ttl=115 time=73.8 ms |  | --- 8.8.8.8 ping statistics --- | 2 packets transmitted, 2 received, 0% packet loss, time 1003ms | rtt min/avg/max/mdev = 73.822/74.935/76.049/1.146 ms
+22:18:29 wifi: Wi-Fi is enabled | mWifiInfo: [SSID: DKKK, BSSID: 7c:7b:68:bb:ea:60, MAC: 2a:ff:0c:27:39:bd, Supplicant state: COMPLETED, RSSI: -43, Link speed: 57Mbps, Tx Link speed: 57Mbps, Rx Link speed: -1Mbps, Frequency: 2447MHz, Net ID: 39, Metered hint: false, GigaAp: false, VenueName: null, WifiMode: 4, HotspotLiveAp: false, score: 60] | mWifiInfo SSID: DKKK, BSSID: 7c:7b:68:bb:ea:60, MAC: 2a:ff:0c:27:39:bd, Supplicant state: COMPLETED, RSSI: -43, Link speed: 57Mbps, Tx Link speed: 57Mbps, Rx Link speed: -1Mbps, Frequency: 2447MHz, Net ID: 39, Metered hint: false, GigaAp: false, VenueName: null, WifiMode: 4, HotspotLiveAp: false, score: 60
+22:18:29 airplane: 0
+22:18:41 force-stop
+22:18:42 launch com.yomihub.app
+22:18:57 SHOT 04_detail
+22:19:11 SHOT 04_reader_1
+22:19:13 UI 04_reader_1 (15 nodes)
+22:19:17 SHOT 04_reader_menu
+22:19:19 UI 04_reader_menu (15 nodes)
+22:19:36 ping host: ping: unknown host api.comick.fun
+22:19:36 ping6: unknown host
+22:19:37 ping google: PING www.google.com (142.251.150.119) 56(84) bytes of data. | 64 bytes from 142.251.150.119: icmp_seq=1 ttl=115 time=77.9 ms |  | --- www.google.com ping statistics --- | 1 packets transmitted, 1 received, 0% packet loss, time 0ms | rtt min/avg/max/mdev = 77.983/77.983/77.983/0.000 ms
+22:19:38 private dns: off
+22:19:41 vpn apps:   NetworkAgentInfo{ ni{[type: WIFI[], state: CONNECTED/CONNECTED, reason: (unspecified), extra: (none), failover: false, available: true, roaming: false]}  network{604}  nethandle{2597565943821}  lp{{InterfaceName: wlan0 LinkAddresses: [ fe80::28ff:cff:fe27:39bd/64,192.168.1.3/24,2001:ee0:4965:4170:28ff:cff:fe27:39bd/64,2001:ee0:4965:4170:a40d:2364:29b6:2797/64 ] DnsAddresses: [ /fe80::1%wlan0,/8.8.8.8,/8.8.4.4 ] Domains: 192.168.1.1 MTU: 0 TcpBufferSizes: 524288,1048576,4194304,524288,1048576,4194304 Routes: [ fe80::/64 -> :: wlan0,2001:ee0:4965:4170::/64 -> :: wlan0,192.168.1.0/24 -> 0.0.0.0 wlan0,0.0.0.0/0 -> 192.168.1.1 wlan0 ]}}  nc{[ Transports: WIFI Capabilities: NOT_METERED&INTERNET&NOT_RESTRICTED&TRUSTED&NOT_VPN&VALIDATED&NOT_ROAMING&FOREGROUND&NOT_CONGESTED&NOT_SUSPENDED LinkUpBandwidth>=1048576Kbps LinkDnBandwidth>=1048576Kbps Specifier: <WifiNetworkAgentSpecifier [WifiConfiguration=, SSID="DKKK", BSSID=7c:7b:68:bb:ea:60, mOriginalRequestorUid=-1, mOriginalRequestorPackageName=]> SignalStrength: -49 SSID: "DKKK"]}  Score{60}  everValidated{true}  lastValidated{true}  created{true} lingering{false} explicitlySelected{false} acceptUnvalidated{false} everCaptivePortalDetected{false} lastCaptivePortalDetected{false} captivePortalValidationPending{false} partialConnectivity{false} acceptPartialConnectivity{true} clat{mBaseIface: null, mIface: null, mState: IDLE} } |       NetworkRequest [ REQUEST id=1, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED&NOT_VPN] ] |       NetworkRequest [ LISTEN id=5, [ Capabilities: NOT_RESTRICTED&TRUSTED&NOT_VPN&FOREGROUND Uid: 1000] ]
+22:19:41 fg:   mCurrentFocus=null   mCurrentFocus=Window{89a7fd3 u0 com.yomihub.app/com.kodjodevf.mangayomi.MainActivity}
+22:20:59 force-stop
+22:21:01 launch com.yomihub.app
+22:21:14 TAP 'Thêm Tab 5' -> (1296,2652) [Thêm Tab 5 trong tổng số 5]
+22:21:19 SHOT 07_more_top
+22:21:21 UI 07_more_top (33 nodes)
+22:21:39 TAP-FAIL '^Cài đặt' (not found)
+22:21:39 no settings
+22:21:43 SHOT 07_settings
+22:21:46 UI 07_settings (30 nodes)
+22:22:59 force-stop
+22:23:00 launch com.yomihub.app
+22:23:14 TAP 'Thêm Tab 5' -> (1296,2652) [Thêm Tab 5 trong tổng số 5]
+22:23:19 SHOT 07_more_bottom
+22:23:22 UI 07_more_bottom (35 nodes)
+22:23:37 force-stop
+22:23:39 launch com.yomihub.app
+22:24:05 TAP-FAIL 'ThÃªm Tab 5' (not found)
+22:24:25 TAP-FAIL '^Sao Lưu' (not found)
+22:24:25 MISSING ^Sao Lưu
+22:24:46 TAP-FAIL '^Hợp nhất tiện ích' (not found)
+22:24:46 MISSING ^Hợp nhất tiện ích
+22:24:52 TAP '^VPN' -> (720,1854) [VPN]
+22:24:58 SHOT 12_vpn_dns
+22:25:00 UI 12_vpn_dns (25 nodes)
+22:25:06 TAP '^Cài đặt' -> (1258,2168) [Cài đặt Cài đặt]
+22:25:11 SHOT 07_settings
+22:25:15 UI 07_settings (65 nodes)
+22:25:28 force-stop
+22:25:30 launch com.yomihub.app
+22:25:42 TAP 'Th.m Tab 5' -> (1296,2652) [Thêm Tab 5 trong tổng số 5]
+22:25:48 TAP '^Sao Lưu' -> (720,1770) [Sao Lưu & Đồng Bộ]
+22:25:53 SHOT 07_backup
+22:25:56 UI 07_backup (27 nodes)
+22:26:02 TAP '^Hợp nhất tiện ích' -> (720,1070) [Hợp nhất tiện ích]
+22:26:06 SHOT 07_merge_ext
+22:26:09 UI 07_merge_ext (36 nodes)
+22:26:15 TAP '^VPN' -> (720,1266) [VPN & DNS]
+22:26:20 SHOT 12_vpn_dns
+22:26:22 UI 12_vpn_dns (21 nodes)
+22:26:27 TAP '^Cài đặt' -> (720,2456) [Cài đặt]
+22:26:32 SHOT 07_settings
+22:26:35 UI 07_settings (25 nodes)
+22:28:10 force-stop
+22:28:11 launch com.yomihub.app
+22:28:24 TAP 'Th.m Tab 5' -> (1296,2652) [Thêm Tab 5 trong tổng số 5]
+22:28:30 TAP '^Cài đặt' -> (720,2218) [Cài đặt]
+22:28:35 SHOT 07_settings
+22:28:38 UI 07_settings (25 nodes)
+22:28:41 TAP '^Bật/Tắt' -> (720,805) [Bật/Tắt tính năng & Nguồn mở rộng Bật/tắt tính năng và kho nguồn mở rộng Truyện tranh, Phim & Điện ảnh, Tiểu thuyết]
+22:28:45 SHOT 07_features
+22:28:48 UI 07_features (27 nodes)
+22:28:51 SHOT 07_features_b
+22:28:53 UI 07_features_b (31 nodes)
+22:28:58 TAP '^Giao diện' -> (720,574) [Giao diện]
+22:29:03 SHOT 02_appearance
+22:29:06 UI 02_appearance (34 nodes)
+22:29:09 SHOT 02_appearance_b
+22:29:11 UI 02_appearance_b (28 nodes)
+22:29:29 force-stop
+22:29:30 launch com.yomihub.app
+22:29:42 TAP 'Th.m Tab 5' -> (1296,2652) [Thêm Tab 5 trong tổng số 5]
+22:30:02 TAP-FAIL '^Cài đặt' (not found)
+22:30:02 MISSING ^Cài đặt
+22:30:18 TAP-FAIL '^Giao diện' (not found)
+22:30:18 MISSING ^Giao diện
+22:30:36 TAP-FAIL '^Mới' (not found)
+22:30:40 SHOT 02_ui_new_appearance
+22:30:42 UI 02_ui_new_appearance (32 nodes)
+22:30:51 SHOT 02_ui_new_home
+22:30:53 UI 02_ui_new_home (85 nodes)
+22:30:59 SHOT 02_ui_new_lib
+22:30:59 fg   mCurrentFocus=null   mCurrentFocus=Window{95a046d u0 com.sec.android.app.launcher/com.sec.android.app.launcher.activities.LauncherActivity}
+22:31:31 force-stop
+22:31:32 launch com.yomihub.app
+22:31:46 TAP 'Th.m Tab 5' -> (1296,2652) [Thêm Tab 5 trong tổng số 5]
+22:31:52 TAP '^Cài đặt' -> (720,2218) [Cài đặt]
+22:31:57 SHOT 07_settings
+22:32:00 UI 07_settings (25 nodes)
+22:32:03 TAP '^Giao diện' -> (720,574) [Giao diện]
+22:32:08 SHOT 02_appearance
+22:32:10 UI 02_appearance (34 nodes)
+22:32:15 TAP '^Mới' -> (466,510) [Mới]
+22:32:18 SHOT 02_ui_new_appearance
+22:32:20 UI 02_ui_new_appearance (28 nodes)
+22:32:27 SHOT 02_ui_new_home
+22:32:29 UI 02_ui_new_home (30 nodes)
+22:32:33 SHOT 02_ui_new_lib
+22:32:33 fg   mCurrentFocus=null   mCurrentFocus=Window{b14050 u0 com.yomihub.app/com.kodjodevf.mangayomi.MainActivity}
+22:34:48 force-stop
+22:34:49 launch com.yomihub.app
+22:35:03 TAP '^Thư viện Thư viện' -> (192,2649) [Thư viện Thư viện]
+22:35:08 SHOT 02_ui_new_library
+22:35:11 UI 02_ui_new_library (28 nodes)
+22:35:13 TAP '^Thêm Thêm' -> (1248,2649) [Thêm Thêm]
+22:35:31 TAP-FAIL '^Cài đặt' (not found)
+22:35:31 MISSING ^Cài đặt
+22:35:47 TAP-FAIL '^Giao diện' (not found)
+22:35:47 MISSING ^Giao diện
+22:36:04 TAP-FAIL '^Cũ' (not found)
+22:36:08 SHOT 02_ui_restored_old
+22:36:17 SHOT 02_ui_old_home
+22:36:19 UI 02_ui_old_home (85 nodes)
+22:39:10 launch com.yomihub.app
+22:39:17   mCurrentFocus=null   mCurrentFocus=Window{e0e939e u0 com.yomihub.app/com.kodjodevf.mangayomi.MainActivity}
+22:39:19 UI x2_a (28 nodes)
+22:39:23 TAP '^Thêm Thêm' -> (1248,2649) [Thêm Thêm]
+22:39:28 UI x2_b (32 nodes)
+22:39:29 SHOT x2_b
+22:39:42 force-stop
+22:39:44 launch com.yomihub.app
+22:39:57 TAP '^Thư viện Thư viện' -> (192,2649) [Thư viện Thư viện]
+22:40:02 SHOT 02_ui_new_library
+22:40:05 UI 02_ui_new_library (28 nodes)
+22:40:07 TAP '^Thêm Thêm' -> (1248,2649) [Thêm Thêm]
+22:40:27 TAP-FAIL '^Cài đặt' (not found)
+22:40:27 MISSING ^Cài đặt
+22:40:43 TAP-FAIL '^Giao diện' (not found)
+22:40:43 MISSING ^Giao diện
+22:41:01 TAP-FAIL '^Cũ' (not found)
+22:41:05 SHOT 02_ui_restored_old
+22:41:12 SHOT 02_ui_old_home
+22:41:14 UI 02_ui_old_home (85 nodes)
+22:41:29 launch com.yomihub.app
+22:41:34   mCurrentFocus=null   mCurrentFocus=Window{2198afb u0 com.yomihub.app/com.kodjodevf.mangayomi.MainActivity}
+22:41:37 TAP '^Thêm Thêm' -> (1248,2649) [Thêm Thêm]
+22:41:45 UI x2_c (34 nodes)
+22:41:46 SHOT x2_c
+22:41:59 launch com.yomihub.app
+22:42:06 TAP '^Thêm Thêm' -> (1248,2649) [Thêm Thêm]
+22:42:34 TAP-FAIL '^Giao diện' (not found)
+22:42:34 MISSING ^Giao diện
+22:42:38 UI 02c_app_b (24 nodes)
+22:42:54 TAP-FAIL '^Cũ' (not found)
+22:42:58 SHOT 02_ui_restored_old
+22:43:06 SHOT 02_ui_old_home
+22:43:08 UI 02_ui_old_home (85 nodes)
+22:43:26 force-stop
+22:43:28 launch com.yomihub.app
+22:43:43 TAP '^Thêm Thêm' -> (1248,2649) [Thêm Thêm]
+22:43:52 UI x3_a (34 nodes)
+22:43:53 SHOT x3_a
+22:44:06 force-stop
+22:44:08 launch com.yomihub.app
+22:44:23 TAP '^Thêm Thêm' -> (1248,2649) [Thêm Thêm]
+22:44:37 TAP '^Giao diện' -> (720,574) [Giao diện]
+22:44:42 SHOT 02c_appearance
+22:44:45 UI 02c_appearance (33 nodes)
+22:44:50 TAP '^Cũ' -> (193,510) [Cũ]
+22:44:54 SHOT 02_ui_restored_old
+22:45:00 SHOT 02_ui_old_home
+22:45:02 UI 02_ui_old_home (31 nodes)
+22:45:46 force-stop
+22:45:48 launch com.yomihub.app
+22:46:02 TAP 'Th.m Tab 5' -> (1296,2652) [Thêm Tab 5 trong tổng số 5]
+22:46:11 SHOT 11_about
+22:46:14 UI 11_about (32 nodes)
+22:46:29 TAP-FAIL '^Kiểm tra cập nhật$' (not found)
+22:46:31 applog row missing
+22:47:34 force-stop
+22:47:36 launch com.yomihub.app
+22:47:51 TAP 'Th.m Tab 5' -> (1296,2652) [Thêm Tab 5 trong tổng số 5]
+22:48:01 TAP '^Giới thiệu' -> (720,2414) [Giới thiệu]
+22:48:06 SHOT 11_about
+22:48:09 UI 11_about (32 nodes)
+22:48:25 TAP-FAIL '^Kiểm tra cập nhật$' (not found)
+22:48:27 applog row missing
+22:48:50 force-stop
+22:48:51 launch com.yomihub.app
+22:49:05 TAP 'Th.m Tab 5' -> (1296,2652) [Thêm Tab 5 trong tổng số 5]
+22:49:19 TAP '^Giới thiệu' -> (720,2414) [Giới thiệu]
+22:49:26 SHOT 11_about
+22:49:28 UI 11_about (22 nodes)
+22:49:32 TAP '^Kiểm tra cập nhật$' -> (720,1554) [Kiểm tra cập nhật]
+22:49:41 SHOT 11_update_check
+22:49:43 UI 11_update_check (22 nodes)
+22:49:47 applog row missing
+22:50:16 force-stop
+22:50:17 launch com.yomihub.app
+22:50:32 TAP 'Th.m Tab 5' -> (1296,2652) [Thêm Tab 5 trong tổng số 5]
+22:50:45 TAP '^Giới thiệu' -> (720,2414) [Giới thiệu]
+22:50:52 SHOT 11_about
+22:50:55 TAP '^Kiểm tra cập nhật$' -> (720,1554) [Kiểm tra cập nhật]
+22:50:58 SHOT 11_update_check
+22:51:00 UI 11_update_check (22 nodes)
+22:51:07 TAP '^Báo cáo lỗi' -> (720,2079) [Báo cáo lỗi Các lỗi ứng dụng đã ghi lại và cách báo cáo 2]
+22:51:12 SHOT 13_bugreports
+22:51:15 UI 13_bugreports (21 nodes)
+22:51:21 TAP '^Nhật ký ứng dụng' -> (720,2552) [Nhật ký ứng dụng Mọi báo cáo lỗi đều được ghi vào đây (bật "Ghi nhật ký" để ghi thêm chi tiết)]
+22:51:26 SHOT 13_applog
+22:51:29 UI 13_applog (26 nodes)
+22:51:32 SHOT 13_applog_b
+22:51:34 UI 13_applog_b (27 nodes)
+22:52:33 force-stop
+22:52:34 launch com.yomihub.app
+22:52:49 TAP '^187 Duyệt Tab 4' -> (1008,2652) [187 Duyệt Tab 4 trong tổng số 5]
+22:52:55 SHOT 05_browse
+22:52:58 UI 05_browse (56 nodes)
+22:53:16 force-stop
+22:53:18 launch com.yomihub.app
+22:53:33 TAP '^187 Duyệt Tab 4' -> (1008,2652) [187 Duyệt Tab 4 trong tổng số 5]
+22:53:38 SHOT 05_browse_sources
+22:53:42 TAP '^Tiện ích \d+' -> (720,553) [Tiện ích 136]
+22:53:47 SHOT 05_browse_ext
+22:53:50 UI 05_browse_ext (76 nodes)
+22:53:55 SHOT 06_icon1
+22:53:58 UI 06_icon1 (54 nodes)
+22:54:05 SHOT 06_icon2
+22:54:07 UI 06_icon2 (42 nodes)
+22:54:16 TAP '^Đề xuất' -> (1182,553) [Đề xuất]
+22:54:22 SHOT 05_browse_suggest
+22:54:25 UI 05_browse_suggest (57 nodes)
+22:54:54 force-stop
+22:54:56 launch com.yomihub.app
+22:55:11 TAP '^187 Duyệt Tab 4' -> (1008,2652) [187 Duyệt Tab 4 trong tổng số 5]
+22:55:21 SHOT 06_sources_filter
+22:55:23 UI 06_sources_filter (40 nodes)
+22:55:32 SHOT 06_sources_icon1
+22:55:35 UI 06_sources_icon1 (16 nodes)
+22:56:01 TAP-FAIL '^Tiện ích \d+' (not found)
+22:56:16 SHOT 06_ext_overflow
+22:56:18 UI 06_ext_overflow (26 nodes)
+22:56:32 force-stop
+22:56:34 launch com.yomihub.app
+22:56:49 TAP 'Th.m Tab 5' -> (1296,2652) [Thêm Tab 5 trong tổng số 5]
+22:56:56 TAP '^Cài đặt' -> (720,2218) [Cài đặt]
+22:57:01 SHOT 05b_settings
+22:57:04 UI 05b_settings (25 nodes)
+22:57:08 TAP '^Bật/Tắt' -> (720,805) [Bật/Tắt tính năng & Nguồn mở rộng Bật/tắt tính năng và kho nguồn mở rộng Truyện tranh, Phim & Điện ảnh, Tiểu thuyết]
+22:57:13 SHOT 05b_features
+22:57:16 UI 05b_features (27 nodes)
+22:57:21 SHOT 05b_repo_list
+22:57:24 UI 05b_repo_list (27 nodes)
+22:57:48 force-stop
+22:57:50 launch com.yomihub.app
+22:58:04 TAP 'Th.m Tab 5' -> (1296,2652) [Thêm Tab 5 trong tổng số 5]
+22:58:10 TAP '^Cài đặt' -> (720,2218) [Cài đặt]
+22:58:15 SHOT 05b_settings
+22:58:18 UI 05b_settings (25 nodes)
+22:58:20 TAP '^Bật/Tắt' -> (720,805) [Bật/Tắt tính năng & Nguồn mở rộng Bật/tắt tính năng và kho nguồn mở rộng Truyện tranh, Phim & Điện ảnh, Tiểu thuyết]
+22:58:25 SHOT 05b_features
+22:58:28 UI 05b_features (27 nodes)
+22:58:30 Quản lý danh sách kho Truyện tranh || Tính năng Truyện tranh Thư viện truyện tranh, lịch sử đọc và trình đọc truyện || Nguồn mở rộng Truyện tranh 10 kho đang bật / 10 tổng số
+22:58:35 SHOT 05b_restore_toggle
+22:59:18 force-stop
+22:59:20 launch com.yomihub.app
+22:59:35 TAP 'Th.m Tab 5' -> (1296,2652) [Thêm Tab 5 trong tổng số 5]
+22:59:42 TAP '^Cài đặt' -> (720,2218) [Cài đặt]
+22:59:47 SHOT 05b_settings
+22:59:50 UI 05b_settings (25 nodes)
+22:59:52 TAP '^Bật/Tắt' -> (720,805) [Bật/Tắt tính năng & Nguồn mở rộng Bật/tắt tính năng và kho nguồn mở rộng Truyện tranh, Phim & Điện ảnh, Tiểu thuyết]
+22:59:57 SHOT 05b_features
+23:00:00 UI 05b_features (27 nodes)
+23:00:05 SHOT 05b_repo_list
+23:00:08 UI 05b_repo_list (48 nodes)
+23:00:11 SHOT 05b_repo_list_b
+23:00:35 force-stop
+23:00:36 launch com.yomihub.app
+23:00:50 TAP '^Booru Tab 2' -> (432,2652) [Booru Tab 2 trong tổng số 5]
+23:00:58 SHOT 14_booru
+23:01:00 UI 14_booru (40 nodes)
+23:01:08 force-stop
+23:01:10 launch com.yomihub.app
+23:01:24 TAP '^Thư viện Tab 1' -> (144,2652) [Thư viện Tab 1 trong tổng số 5]
+23:01:32 TAP 'Akujiki' -> (1080,1008) [12 Akujiki Reijou to Kyouketsu Koushaku]
+23:01:39 SHOT 09_detail
+23:01:41 UI 09_detail (45 nodes)
+23:01:59 force-stop
+23:02:01 launch com.yomihub.app
+23:02:15 TAP '^Thư viện Tab 1' -> (144,2652) [Thư viện Tab 1 trong tổng số 5]
+23:02:23 TAP 'Akujiki' -> (1080,1008) [12 Akujiki Reijou to Kyouketsu Koushaku]
+23:02:32 TAP '^Episode 12' -> (720,2140) [Episode 12: 悪食令嬢のお披露目 8/22/2026]
+23:02:45 SHOT 09_play_t12s
+23:02:47 SHOT 09_play_controls_a
+23:02:49 UI 09_play_a (24 nodes)
+23:03:12 SHOT 09_play_controls_b
+23:03:14 UI 09_play_b (24 nodes)
+23:03:18 SHOT 09_after_back1
+23:03:20 UI 09_after_back1 (45 nodes)
+23:03:20   mCurrentFocus=null   mCurrentFocus=Window{dbfe3d3 u0 com.yomihub.app/com.kodjodevf.mangayomi.MainActivity}
+23:03:43 force-stop
+23:03:45 launch com.yomihub.app
+23:03:59 TAP '^Thư viện Tab 1' -> (144,2652) [Thư viện Tab 1 trong tổng số 5]
+23:04:07 TAP 'Akujiki' -> (1080,1008) [12 Akujiki Reijou to Kyouketsu Koushaku]
+23:04:21 SHOT 09_play_t06s
+23:04:21   mCurrentFocus=null   mCurrentFocus=Window{d4a94af u0 com.yomihub.app/com.kodjodevf.mangayomi.MainActivity}
+23:04:32 SHOT 09_play_t16s
+23:04:34 UI 09_play_t16 (45 nodes)
+23:04:48 force-stop
+23:04:49 launch com.yomihub.app
+23:05:05 TAP '^Thư viện Tab 1' -> (144,2652) [Thư viện Tab 1 trong tổng số 5]
+23:05:13 TAP 'Akujiki' -> (1080,1008) [12 Akujiki Reijou to Kyouketsu Koushaku]
+23:05:21 SHOT 09_try_1s
+23:05:24 SHOT 09_try_3s
+23:05:24 11-14 23:05:07.930  1795  1795 E ApduServiceInfo: ###---
+23:05:24 11-14 23:05:07.930  1795  1795 E ApduServiceInfo: Not adding <aid-group> with empty or invalid AIDs
+23:05:24 11-14 23:05:07.942  1391  1391 E PhoneInterfaceManager: [PhoneIntfMgr] getCarrierPackageNamesForIntent: No UICC
+23:05:24 11-14 23:05:08.003 31014 31014 E Zygote  : isWhitelistProcess - Process is Whitelisted
+23:05:24 11-14 23:05:08.004 31014 31014 E Zygote  : accessInfo : 1
+23:05:24 11-14 23:05:08.013 31014 31014 E nder:appservic: Not starting debugger since process cannot load the jdwp agent.
+23:05:24 11-14 23:05:08.051 30429 31013 E AppsEdge.DBHelper: getComponentItem : pkgName is not vaild
+23:05:24 11-14 23:05:08.102 30429 31013 E AppsEdge.DBHelper: getComponentItem : pkgName is not vaild
+23:05:24 11-14 23:05:08.122 30429 31013 E AppsEdge.DBHelper: getComponentItem : pkgName is not vaild
+23:05:24 11-14 23:05:08.173 30429 31013 E AppsEdge.DBHelper: getComponentItem : pkgName is not vaild
+23:05:24 11-14 23:05:08.306  7024  7024 E AppsEdge.DBHelper: getComponentItem : pkgName is not vaild
+23:05:24 11-14 23:05:08.362  7024  7024 E AppsEdge.DBHelper: getComponentItem : pkgName is not vaild
+23:05:24 11-14 23:05:08.381  7024  7024 E AppsEdge.DBHelper: getComponentItem : pkgName is not vaild
+23:05:24 11-14 23:05:08.398  7024  7024 E AppsEdge.DBHelper: getComponentItem : pkgName is not vaild
+23:05:24 11-14 23:05:08.683 27470 27489 E BSL@BixbySearch: (SearchManager) preInitSearcher unable to get index for caller package: com.samsung.android.app.cocktailbarservice
+23:05:24 11-14 23:05:08.891 27470 27489 E BSL@BixbySearch: (SearchManager) preInitSearcher unable to get index for caller package: com.samsung.android.app.cocktailbarservice
+23:05:24 11-14 23:05:08.927 27470 27532 E BSL@BixbySearch: (IndexManager) deleteIndex: ids is null or empty. Index: com.samsung.android.apps
+23:05:24 11-14 23:05:12.187   949  1060 E Watchdog: !@Sync: 1952 heap: 90 / 102 [2026-11-14 23:05:12.187] sdogWay: softdog
+23:05:24 11-14 23:05:12.903  1795  1795 E ApduServiceInfo: Not adding <aid-group> with empty or invalid AIDs
+23:05:24 11-14 23:05:12.904  1795  1795 E ApduServiceInfo: Not adding <aid-group> with empty or invalid AIDs
+23:05:24 11-14 23:05:12.911  1795  1795 E ApduServiceInfo: Not adding <aid-group> with empty or invalid AIDs
+23:05:24 11-14 23:05:12.917  1795  1795 E ApduServiceInfo: Not adding <aid-group> with empty or invalid AIDs
+23:05:24 11-14 23:05:12.923  1795  1795 E ApduServiceInfo: ###---
+23:05:24 11-14 23:05:12.923  1795  1795 E ApduServiceInfo: Not adding <aid-group> with empty or invalid AIDs
+23:05:24 11-14 23:05:12.923  1795  1795 E ApduServiceInfo: ###---
+23:05:24 11-14 23:05:12.924  1795  1795 E ApduServiceInfo: Not adding <aid-group> with empty or invalid AIDs
+23:05:24 11-14 23:05:12.949  1391  1391 E PhoneInterfaceManager: [PhoneIntfMgr] getCarrierPackageNamesForIntent: No UICC
+23:05:24 11-14 23:05:13.074 31049 31049 E SemAffinityControl: SemAffinityControl: registerfunction enter
+23:05:24 11-14 23:05:13.076 30429 31053 E AppsEdge.DBHelper: getComponentItem : pkgName is not vaild
+23:05:24 11-14 23:05:13.144 30429 31053 E AppsEdge.DBHelper: getComponentItem : pkgName is not vaild
+23:05:24 11-14 23:05:13.169 30429 31053 E AppsEdge.DBHelper: getComponentItem : pkgName is not vaild
+23:05:24 11-14 23:05:13.193 30429 31053 E AppsEdge.DBHelper: getComponentItem : pkgName is not vaild
+23:05:24 11-14 23:05:13.337  7024  7024 E AppsEdge.DBHelper: getComponentItem : pkgName is not vaild
+23:05:25 11-14 23:05:13.367  7024  7024 E AppsEdge.DBHelper: getComponentItem : pkgName is not vaild
+23:05:25 11-14 23:05:13.377  7024  7024 E AppsEdge.DBHelper: getComponentItem : pkgName is not vaild
+23:05:25 11-14 23:05:13.399  7024  7024 E AppsEdge.DBHelper: getComponentItem : pkgName is not vaild
+23:05:25 11-14 23:05:13.846 27470 32240 E BSL@BixbySearch: (SearchManager) preInitSearcher unable to get index for caller package: com.samsung.android.app.cocktailbarservice
+23:05:25 11-14 23:05:13.929 27470 27532 E BSL@BixbySearch: (IndexManager) deleteIndex: ids is null or empty. Index: com.samsung.android.apps
+23:05:25 11-14 23:05:14.070 27470 32240 E BSL@BixbySearch: (SearchManager) preInitSearcher unable to get index for caller package: com.samsung.android.app.cocktailbarservice
+23:05:25 11-14 23:05:15.404   794   862 E Netd    : getNetworkForDns: getNetId from enterpriseCtrl is netid 0
+23:35:12 force-stop
+23:35:14 launch com.yomihub.app
+23:35:40 TAP-FAIL '^Hoạt đ' (not found)
+23:36:00 TAP-FAIL 'Lịch sử' (not found)
+23:36:05 SHOT 04b_history
+23:36:17 SHOT 04b_reader_a
+23:36:19 UI 04b_reader_a (49 nodes)
+23:36:23 SHOT 04b_reader_menu
+23:36:25 UI 04b_reader_menu (49 nodes)
+23:36:25 fg   mCurrentFocus=null   mCurrentFocus=Window{b4b0048 u0 com.yomihub.app/com.kodjodevf.mangayomi.MainActivity}
+23:42:00 force-stop
+23:42:02 launch com.yomihub.app
+23:42:27 SHOT 04c_history
+23:42:30 UI 04c_history (35 nodes)
+23:42:40 SHOT 04c_queue
+23:42:42 UI 04c_queue (14 nodes)
+23:43:01 force-stop
+23:43:02 launch com.yomihub.app
+23:43:36 SHOT 04d_reader_a
+23:43:38 UI 04d_reader_a (12 nodes)
+23:43:42 SHOT 04d_reader_menu
+23:43:44 UI 04d_reader_menu (12 nodes)
+23:43:44 fg   mCurrentFocus=null   mCurrentFocus=Window{98e881 u0 com.yomihub.app/com.kodjodevf.mangayomi.MainActivity}
+23:45:07 force-stop
+23:45:09 launch com.yomihub.app
+23:45:42 SHOT 04e_item2
+23:45:45 UI 04e_item2 (35 nodes)
+23:46:02 SHOT 04e_item3
+23:46:04 UI 04e_item3 (18 nodes)
+23:46:21 SHOT 04e_item4
+23:46:23 UI 04e_item4 (18 nodes)
+23:47:00 force-stop
+23:47:02 launch com.yomihub.app
+23:47:33 SHOT 04f_list
+23:47:35 UI 04f_list (32 nodes)
+23:47:45 SHOT 04f_detail
+23:47:47 UI 04f_detail (49 nodes)
+23:48:40 force-stop
+23:48:42 launch com.yomihub.app
+23:49:33 SHOT 04g_reader_a
+23:49:35 UI 04g_reader_a (21 nodes)
+23:49:39 SHOT 04g_reader_menu
+23:49:41 UI 04g_reader_menu (21 nodes)
+23:49:41 fg   mCurrentFocus=null   mCurrentFocus=Window{1df1535 u0 com.yomihub.app/com.kodjodevf.mangayomi.MainActivity}
+23:49:59 force-stop
+23:50:01 launch com.yomihub.app
+23:50:52 SHOT 04h_reader_a
+23:50:54 UI 04h_reader_a (21 nodes)
+23:50:57 SHOT 04h_reader_menu
+23:50:59 UI 04h_reader_menu (21 nodes)
+23:51:00 fg   mCurrentFocus=null   mCurrentFocus=Window{5a019c0 u0 com.yomihub.app/com.kodjodevf.mangayomi.MainActivity}
+23:51:23 force-stop
+23:51:24 launch com.yomihub.app
+23:52:23 SHOT 04i_after_retry
+23:52:27 SHOT 04i_c1200
+23:52:29 UI 04i_c1200 (21 nodes)
+23:52:32 SHOT 04i_c800
+23:52:34 UI 04i_c800 (21 nodes)
+23:52:38 SHOT 04i_swipe
+23:52:40 UI 04i_swipe (22 nodes)
+23:53:03 force-stop
+23:53:05 launch com.yomihub.app
+23:53:57 SHOT 04j_hold
+23:53:59 UI 04j_hold (21 nodes)
+23:54:18 SHOT 04j_comanhua
+23:54:28 UI 04j_comanhua (33 nodes)
+23:55:41 force-stop
+23:55:43 launch com.yomihub.app
+23:56:12 SHOT 04k_list
+23:56:22 SHOT 04k_detail
+23:56:35 SHOT 04k_reader_a
+23:56:43 UI 04k_reader_a (33 nodes)
+23:56:47 SHOT 04k_reader_menu
+23:56:54 UI 04k_reader_menu (33 nodes)
+23:57:07 force-stop
+23:57:08 launch com.yomihub.app
+23:57:38 SHOT 04l_fox
+23:57:40 UI 04l_fox (25 nodes)
+23:57:59 SHOT 04l_mdunl
+23:58:01 UI 04l_mdunl (32 nodes)
+23:58:14 force-stop
+23:58:16 launch com.yomihub.app
+23:58:54 SHOT 04m_detail
+23:59:09 SHOT 04m_reader_a
+23:59:11 UI 04m_reader_a (21 nodes)
+23:59:15 SHOT 04m_reader_menu
+23:59:17 UI 04m_reader_menu (21 nodes)
+23:59:30 force-stop
+23:59:33 launch com.yomihub.app
+23:59:59 SHOT 09b_hist_phim
+00:00:01 UI 09b_hist_phim (35 nodes)
+00:00:18 SHOT 09b_play_a
+00:00:20 UI 09b_play_a (11 nodes)
+00:00:20 fg   mCurrentFocus=null   mCurrentFocus=Window{f85e3a1 u0 com.yomihub.app/com.kodjodevf.mangayomi.MainActivity}
+00:00:39 force-stop
+00:00:40 launch com.yomihub.app
+00:01:30 SHOT 09c_t25
+00:01:56 SHOT 09c_t50
+00:01:58 UI 09c_t50 (13 nodes)
+00:02:02 SHOT 09c_tap
+00:02:04 UI 09c_tap (19 nodes)
+07:56:13 install: Performing Streamed Install Success
+07:56:14 versionCode=2050 minSdk=24 targetSdk=36
+07:56:14 versionName=0.5.7
+07:56:14 firstInstallTime=2026-11-01 11:39:02
+07:56:14 lastUpdateTime=2026-11-15 07:55:48
+07:56:14 force-stop
+07:56:18 launch com.yomihub.app
+07:56:35 SHOT 01_after
+07:58:37 force-stop
+07:58:38 launch com.yomihub.app
+07:58:54 SHOT r04a_more
+07:58:56 UI r04a_more (56 nodes)
+07:59:14 TAP 'Th.m Tab 5' -> (1296,2652) [Thêm Tab 5 trong tổng số 5]
+07:59:18 SHOT r04b_more
+07:59:20 UI r04b_more (32 nodes)
+07:59:36 SHOT r04c_hist
+07:59:38 UI r04c_hist (35 nodes)
+08:00:11 SHOT r04d_a
+08:00:14 UI r04d_a (12 nodes)
+08:00:15 fg:   mCurrentFocus=null   mCurrentFocus=Window{36adee u0 com.yomihub.app/com.kodjodevf.mangayomi.MainActivity}
+08:00:37 TAP 'Duy.t Tab 4' -> (1008,2652) [187 Duyệt Tab 4 trong tổng số 5]
+08:00:42 TAP '^MangaDex Ti' -> (720,1953) [MangaDex Tiếng Việt]
+08:00:57 SHOT r04e_mdx
+08:00:59 UI r04e_mdx (32 nodes)
+08:01:27 SHOT r04f_detail
+08:01:29 UI r04f_detail (36 nodes)
+08:01:49 SHOT r04g_detail2
+08:01:51 UI r04g_detail2 (18 nodes)
+08:02:07 SHOT r04h_a
+08:02:09 UI r04h_a (18 nodes)
+08:02:13 SHOT r04h_b
+08:02:14 UI r04h_b (36 nodes)
+08:02:15 11-15 08:02:00.782 16345 16345 E SemAffinityControl: SemAffinityControl: registerfunction enter
+08:02:15 11-15 08:02:02.608 16363 16363 E SemAffinityControl: SemAffinityControl: registerfunction enter
+08:02:15 11-15 08:02:03.164  1795  1795 E ApduServiceInfo: Not adding <aid-group> with empty or invalid AIDs
+08:02:15 11-15 08:02:03.174  1795  1795 E ApduServiceInfo: Not adding <aid-group> with empty or invalid AIDs
+08:02:15 11-15 08:02:03.177  1795  1795 E ApduServiceInfo: Not adding <aid-group> with empty or invalid AIDs
+08:02:15 11-15 08:02:03.182  1795  1795 E ApduServiceInfo: ###---
+08:02:15 11-15 08:02:03.182  1795  1795 E ApduServiceInfo: Not adding <aid-group> with empty or invalid AIDs
+08:02:15 11-15 08:02:03.189  1795  1795 E ApduServiceInfo: ###---
+08:02:15 11-15 08:02:03.189  1795  1795 E ApduServiceInfo: Not adding <aid-group> with empty or invalid AIDs
+08:02:15 11-15 08:02:03.205  1391  1391 E PhoneInterfaceManager: [PhoneIntfMgr] getCarrierPackageNamesForIntent: No UICC
+08:02:15 11-15 08:02:03.234 16387 16387 E Zygote  : isWhitelistProcess - Process is Whitelisted
+08:02:15 11-15 08:02:03.235 16387 16387 E Zygote  : accessInfo : 1
+08:02:15 11-15 08:02:03.246 16387 16387 E nder:appservic: Not starting debugger since process cannot load the jdwp agent.
+08:02:15 11-15 08:02:03.255 11533 16382 E AppsEdge.DBHelper: getComponentItem : pkgName is not vaild
+08:02:15 11-15 08:02:03.292 11533 16382 E AppsEdge.DBHelper: getComponentItem : pkgName is not vaild
+08:02:15 11-15 08:02:03.311 11533 16382 E AppsEdge.DBHelper: getComponentItem : pkgName is not vaild
+08:02:15 11-15 08:02:03.333 11533 16382 E AppsEdge.DBHelper: getComponentItem : pkgName is not vaild
+08:02:15 11-15 08:02:03.456  7024  7024 E AppsEdge.DBHelper: getComponentItem : pkgName is not vaild
+08:02:15 11-15 08:02:03.478  7024  7024 E AppsEdge.DBHelper: getComponentItem : pkgName is not vaild
+08:02:15 11-15 08:02:03.487  7024  7024 E AppsEdge.DBHelper: getComponentItem : pkgName is not vaild
+08:02:15 11-15 08:02:03.501  7024  7024 E AppsEdge.DBHelper: getComponentItem : pkgName is not vaild
+08:02:15 11-15 08:02:03.731 12238 15454 E BSL@BixbySearch: (SearchManager) preInitSearcher unable to get index for caller package: com.samsung.android.app.cocktailbarservice
+08:02:15 11-15 08:02:03.939 12238 15454 E BSL@BixbySearch: (SearchManager) preInitSearcher unable to get index for caller package: com.samsung.android.app.cocktailbarservice
+08:02:15 11-15 08:02:04.177 12238 12285 E BSL@BixbySearch: (IndexManager) deleteIndex: ids is null or empty. Index: com.samsung.android.apps
+08:02:15 11-15 08:02:06.303 16431 16431 E SemAffinityControl: SemAffinityControl: registerfunction enter
+08:02:45 SHOT r04i_a
+08:02:52 UI r04i_a (36 nodes)
+08:03:15 UI r04j_a (36 nodes)
+08:03:27 SHOT r04j_b
+08:03:29 UI r04j_b (36 nodes)
+08:03:30 11-15 07:59:48.145 12631 14304 E FlutterImageDecoderImplDefault: 	at android.graphics.ImageDecoder.decodeBitmapImpl(ImageDecoder.java:1847)
+08:03:31 11-15 07:59:48.145 12631 14304 E FlutterImageDecoderImplDefault: 	at android.graphics.ImageDecoder.decodeBitmap(ImageDecoder.java:1840)
+08:03:31 11-15 07:59:48.145 12631 14304 E FlutterImageDecoderImplDefault: 	at o20.a(r8-map-id-01d449344db3ab28125ba22c1b07c6af75f24b75f2e1ce4df2dfb583c6575215:10)
+08:03:31 11-15 07:59:48.145 12631 14304 E FlutterImageDecoderImplDefault: 	at io.flutter.embedding.engine.FlutterJNI.decodeImage(r8-map-id-01d449344db3ab28125ba22c1b07c6af75f24b75f2e1ce4df2dfb583c6575215:182)
+08:03:31 11-15 07:59:48.146 12631 12631 I flutter : Exception: Invalid image data
+08:03:31 11-15 08:00:36.558 12631 14304 E FlutterImageDecoderImplDefault: Failed to decode image
+08:03:31 11-15 08:00:36.558 12631 14304 E FlutterImageDecoderImplDefault: android.graphics.ImageDecoder$DecodeException: Failed to create image decoder with message 'unimplemented'Input contained an error.
+08:03:31 11-15 08:00:36.558 12631 14304 E FlutterImageDecoderImplDefault: 	at android.graphics.ImageDecoder.nCreate(Native Method)
+08:03:31 11-15 08:00:36.558 12631 14304 E FlutterImageDecoderImplDefault: 	at android.graphics.ImageDecoder.access$200(ImageDecoder.java:173)
+08:03:31 11-15 08:00:36.558 12631 14304 E FlutterImageDecoderImplDefault: 	at android.graphics.ImageDecoder$ByteBufferSource.createImageDecoder(ImageDecoder.java:250)
+08:03:31 11-15 08:00:36.558 12631 14304 E FlutterImageDecoderImplDefault: 	at android.graphics.ImageDecoder.decodeBitmapImpl(ImageDecoder.java:1847)
+08:03:31 11-15 08:00:36.558 12631 14304 E FlutterImageDecoderImplDefault: 	at android.graphics.ImageDecoder.decodeBitmap(ImageDecoder.java:1840)
+08:03:31 11-15 08:00:36.558 12631 14304 E FlutterImageDecoderImplDefault: 	at o20.a(r8-map-id-01d449344db3ab28125ba22c1b07c6af75f24b75f2e1ce4df2dfb583c6575215:10)
+08:03:31 11-15 08:00:36.558 12631 14304 E FlutterImageDecoderImplDefault: 	at io.flutter.embedding.engine.FlutterJNI.decodeImage(r8-map-id-01d449344db3ab28125ba22c1b07c6af75f24b75f2e1ce4df2dfb583c6575215:182)
+08:03:31 11-15 08:00:36.558 12631 12631 I flutter : Exception: Invalid image data
+08:03:59 SHOT r04k_search
+08:04:01 UI r04k_search (29 nodes)
+08:04:23 SHOT r04l_detail
+08:04:25 UI r04l_detail (49 nodes)
+08:04:52 SHOT r04m_reader_a
+08:04:54 UI r04m_reader_a (17 nodes)
+08:04:57 SHOT r04m_reader_b
+08:04:59 UI r04m_reader_b (35 nodes)
+08:05:25 SHOT r04n_wait
+08:05:26 11-15 08:04:31.687   949  1200 I HcmInfo::e: update IllegalStateException : Couldn't read row 0, col -1 from CursorWindow.  Make sure the Cursor is initialized correctly before accessing data from it.
+08:05:26 11-15 08:04:41.495  1838  2598 E vDM (Thread-2) : VdmRawConnection#open: SocketTimeoutException: failed to connect to dmc.nate.com/211.188.149.218 (port 7015) from /192.168.1.3 (port 56108) after 30000ms
+08:05:26 11-15 08:04:42.276 27162 27311 I WM-WorkerWrapper: androidx.work.impl.WorkerStoppedException
+08:05:26 11-15 08:04:45.254  3321 17344 W ExifInterface: java.io.IOException: Invalid byte order: ffff8950
+08:05:26 11-15 08:04:45.357  3321 16862 W ExifInterface: java.io.IOException: Invalid byte order: ffff8950
+08:05:26 11-15 08:04:47.034   949   949 D WindowManager: w is invisible : 36adee com.yomihub.app/com.kodjodevf.mangayomi.MainActivity
+08:05:26 11-15 08:04:47.035   949   949 D WindowManager: windowMattersToAccessibility, check : 36adee com.yomihub.app/com.kodjodevf.mangayomi.MainActivity
+08:05:26 11-15 08:04:47.692   949  3307 V WindowManager: Relayout Window{36adee u0 com.yomihub.app/com.kodjodevf.mangayomi.MainActivity}: viewVisibility=0 req=1440x2960
+08:05:26 11-15 08:04:47.693   949  1055 D WindowManager: setSystemUiVisibility: displayId=0, vis=0xa518, fullVis=0x2000, dockVis=0x0, win=Window{36adee u0 com.yomihub.app/com.kodjodevf.mangayomi.MainActivity}
+08:05:26 11-15 08:04:47.715 12631 12631 I SurfaceView: surfaceChanged (1440,2792) 1 #5 io.flutter.embedding.android.FlutterSurfaceView{1924b1e V.E...... ......ID 0,0-1440,2792}
+08:05:26 11-15 08:04:47.719   526   582 E BufferQueueProducer: [SurfaceView - com.yomihub.app/com.kodjodevf.mangayomi.MainActivity@1924b1e@0#0] disconnect: not connected (req=1)
+08:05:26 11-15 08:04:47.722   949  2969 D WindowManager: finishDrawingWindow: Window{36adee u0 com.yomihub.app/com.kodjodevf.mangayomi.MainActivity} mDrawState=HAS_DRAWN
+08:05:26 11-15 08:04:47.748   526   526 I SurfaceFlinger:      DEVICE | 0x77a598ba00 | 0002 | RGBA_8888 |   0.0    0.0 1440.0 2792.0 |    0    0 1440 2792 | SurfaceView - com.yomihub.app/com.ko[...]f.mangayomi.MainActivity@1924b1e@0#0
+08:05:26 11-15 08:04:47.748   526   526 I SurfaceFlinger:      DEVICE | 0x77a598bf00 | 0000 | RGBA_8888 |   0.0    0.0 1440.0 2960.0 |    0    0 1440 2960 | com.yomihub.app/com.kodjodevf.mangayomi.MainActivity$_12631#0
+08:05:26 11-15 08:04:47.805   949  1057 D WindowManager: w is invisible : 36adee com.yomihub.app/com.kodjodevf.mangayomi.MainActivity
+08:05:26 11-15 08:04:47.806   949  1057 D WindowManager: windowMattersToAccessibility, check : 36adee com.yomihub.app/com.kodjodevf.mangayomi.MainActivity
+08:05:26 11-15 08:04:47.829   526   526 I SurfaceFlinger:      DEVICE | 0x77c5eaeac0 | 0002 | RGBA_8888 |   0.0    0.0 1440.0 2792.0 |    0    0 1440 2792 | SurfaceView - com.yomihub.app/com.ko[...]f.mangayomi.MainActivity@1924b1e@0#0
+08:05:26 11-15 08:04:47.829   526   526 I SurfaceFlinger:      DEVICE | 0x77a598bf00 | 0000 | RGBA_8888 |   0.0    0.0 1440.0 2960.0 |    0    0 1440 2960 | com.yomihub.app/com.kodjodevf.mangayomi.MainActivity$_12631#0
+08:05:26 11-15 08:04:47.914   949  1057 D WindowManager: w is invisible : 36adee com.yomihub.app/com.kodjodevf.mangayomi.MainActivity
+08:05:26 11-15 08:04:47.914   949  1057 D WindowManager: windowMattersToAccessibility, check : 36adee com.yomihub.app/com.kodjodevf.mangayomi.MainActivity
+08:05:26 11-15 08:04:48.060   949  1057 D WindowManager: w is invisible : 36adee com.yomihub.app/com.kodjodevf.mangayomi.MainActivity
+08:05:26 11-15 08:04:48.061   949  1057 D WindowManager: windowMattersToAccessibility, check : 36adee com.yomihub.app/com.kodjodevf.mangayomi.MainActivity
+08:05:26 11-15 08:04:48.771  7024  7024 I AppIconSolution: return adaptive icon for com.yomihub.app
+08:05:26 11-15 08:04:50.272  3321 17437 W ExifInterface: java.io.IOException: Invalid byte order: ffff8950
+08:05:26 11-15 08:04:50.365  3321 17664 W ExifInterface: java.io.IOException: Invalid byte order: ffff8950
+08:05:26 11-15 08:04:51.910   949   949 D WindowManager: w is invisible : 36adee com.yomihub.app/com.kodjodevf.mangayomi.MainActivity
+08:05:26 11-15 08:04:51.910   949   949 D WindowManager: windowMattersToAccessibility, check : 36adee com.yomihub.app/com.kodjodevf.mangayomi.MainActivity
+08:05:26 11-15 08:04:58.873  7024  7024 I AppIconSolution: return adaptive icon for com.yomihub.app
+08:05:26 11-15 08:05:18.396  3321 17487 W ExifInterface: java.io.IOException: Invalid byte order: ffff8950
+08:05:26 11-15 08:05:18.486  3321 18110 W ExifInterface: java.io.IOException: Invalid byte order: ffff8950
+08:05:42 ping: unknown host uploads.mangadex.org
+08:05:42 ping: unknown host api.mangadex.org
+08:06:03 SHOT r04o_reload
+08:06:05 UI r04o_reload (17 nodes)
+08:06:22 PING google.com (142.251.175.101) 56(84) bytes of data. | 64 bytes from sh-in-f101.1e100.net (142.251.175.101): icmp_seq=1 ttl=108 time=67.0 ms | 64 bytes from sh-in-f101.1e100.net (142.251.175.101): icmp_seq=2 ttl=108 time=76.2 ms |  | --- google.com ping statistics --- | 2 packets transmitted, 2 received, 0% packet loss, time 1001ms | rtt min/avg/max/mdev = 67.091/71.654/76.218/4.571 ms
+08:06:23 PING 8.8.8.8 (8.8.8.8) 56(84) bytes of data. | 64 bytes from 8.8.8.8: icmp_seq=1 ttl=115 time=69.2 ms | 64 bytes from 8.8.8.8: icmp_seq=2 ttl=115 time=127 ms |  | --- 8.8.8.8 ping statistics --- | 2 packets transmitted, 2 received, 0% packet loss, time 1001ms | rtt min/avg/max/mdev = 69.250/98.338/127.426/29.088 ms
+08:06:23 
+08:06:23 off
+08:06:23   NetworkAgentInfo{ ni{[type: WIFI[], state: CONNECTED/CONNECTED, reason: (unspecified), extra: (none), failover: false, available: true, roaming: false]}  network{604}  nethandle{2597565943821}  lp{{InterfaceName: wlan0 LinkAddresses: [ fe80::28ff:cff:fe27:39bd/64,192.168.1.3/24,2001:ee0:4965:4170:28ff:cff:fe27:39bd/64,2001:ee0:4965:4170:a40d:2364:29b6:2797/64 ] DnsAddresses: [ /fe80::1%wlan0,/8.8.8.8,/8.8.4.4 ] Domains: 192.168.1.1 MTU: 0 TcpBufferSizes: 524288,1048576,4194304,524288,1048576,4194304 Routes: [ fe80::/64 -> :: wlan0,2001:ee0:4965:4170::/64 -> :: wlan0,::/0 -> fe80::1 wlan0,192.168.1.0/24 -> 0.0.0.0 wlan0,0.0.0.0/0 -> 192.168.1.1 wlan0 ]}}  nc{[ Transports: WIFI Capabilities: NOT_METERED&INTERNET&NOT_RESTRICTED&TRUSTED&NOT_VPN&VALIDATED&NOT_ROAMING&FOREGROUND&NOT_CONGESTED&NOT_SUSPENDED LinkUpBandwidth>=1048576Kbps LinkDnBandwidth>=1048576Kbps Specifier: <WifiNetworkAgentSpecifier [WifiConfiguration=, SSID="DKKK", BSSID=7c:7b:68:bb:ea:60, mOriginalRequestorUid=-1, mOriginalRequestorPackageName=]> SignalStrength: -45 SSID: "DKKK"]}  Score{60}  everValidated{true}  lastValidated{true}  created{true} lingering{false} explicitlySelected{false} acceptUnvalidated{false} everCaptivePortalDetected{false} lastCaptivePortalDetected{false} captivePortalValidationPending{false} partialConnectivity{false} acceptPartialConnectivity{true} clat{mBaseIface: null, mIface: null, mState: IDLE} } |       NetworkRequest [ REQUEST id=1, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED&NOT_VPN] ] |       NetworkRequest [ LISTEN id=5, [ Capabilities: NOT_RESTRICTED&TRUSTED&NOT_VPN&FOREGROUND Uid: 1000] ] |       NetworkRequest [ LISTEN id=6, [ Transports: WIFI Capabilities: NOT_RESTRICTED&TRUSTED&NOT_VPN&FOREGROUND Uid: 1000] ]
+08:06:34 SHOT r04p_after
+08:07:02 menu markers: 0
+08:07:09 SHOT r04q_settings_open1
+08:07:11 UI r04q_settings_open1 (28 nodes)
+08:07:59 SHOT r04q_settings_open10
+08:08:03 SHOT r04q_after
+08:08:03 fg:   mCurrentFocus=null   mCurrentFocus=Window{36adee u0 com.yomihub.app/com.kodjodevf.mangayomi.MainActivity}
+08:08:04 LOGCAT-HITS:
+08:08:04 11-15 08:07:02.387  3321 17897 W ExifInterface: java.io.IOException: Invalid byte order: ffff8950
+08:08:04 11-15 08:07:02.529  3321 17664 W ExifInterface: java.io.IOException: Invalid byte order: ffff8950
+08:08:04 11-15 08:07:51.735  3321 18546 W ExifInterface: java.io.IOException: Invalid byte order: ffff8950
+08:08:04 11-15 08:07:51.828  3321 18110 W ExifInterface: java.io.IOException: Invalid byte order: ffff8950
+08:08:04 11-15 08:07:55.749  3321 18631 W ExifInterface: java.io.IOException: Invalid byte order: ffff8950
+08:08:04 11-15 08:07:55.816  3321 19465 W ExifInterface: java.io.IOException: Invalid byte order: ffff8950
+08:08:21 force-stop
+08:08:22 launch com.yomihub.app
+08:08:34 TAP '^Truyện tr' -> (468,343) [Truyện tranh]
+08:08:38 SHOT r03_lib_before
+08:08:41 SHOT r03_sheet_open_1
+08:08:43 UI r03_sheet_open (34 nodes)
+08:09:16 SHOT r03_sheet_open_10
+08:09:19 SHOT r03_after_loop
+08:09:19 fg:   mCurrentFocus=null   mCurrentFocus=Window{18aefea u0 com.yomihub.app/com.kodjodevf.mangayomi.MainActivity}
+08:09:20 LOGCAT: no Null check / FATAL
+08:09:36 force-stop
+08:09:37 launch com.yomihub.app
+08:09:50 TAP 'Th.m Tab 5' -> (1296,2652) [Thêm Tab 5 trong tổng số 5]
+08:10:04 SHOT r09a_hist_film
+08:10:06 UI r09a_hist_film (35 nodes)
+08:10:39 SHOT r09b_t20
+08:10:41 UI r09b_t20 (9 nodes)
+08:10:56 SHOT r09b_t35
+08:10:56 fg:   mCurrentFocus=null   mCurrentFocus=Window{20c07fd u0 com.yomihub.app/com.kodjodevf.mangayomi.MainActivity}
+08:11:20     package=com.android.server.telecom |     active=false |     metadata: null
+08:11:20   mDeferredRotationPauseCount=0 |   mCurrentFocus=null |     mDisplayInfo=DisplayInfo{"Desktop, displayId 2", uniqueId "virtual:android,1000,Desktop,0", app 1920 x 1028, real 1920 x 1080, largest app 1920 x 1868, smallest app 1080 x 1028, mode 5, defaultMode 5, modes [{id=5, width=1920, height=1080, fps=60.0}], colorMode 0, supportedColorModes [0], hdrCapabilities android.view.Display$HdrCapabilities@78444ca8, rotation 0, density 160 (160.0 x 160.0) dpi, layerStack 2, appVsyncOff 0, presDeadline 16666666, type VIRTUAL, state OFF, owner android (uid 1000), FLAG_SECURE, FLAG_NO_LOCK_PRESENTATION, removeMode 0}
+08:11:21 
+08:11:31   mWakefulness=Awake | Display Power: state=ON
+08:11:31 fg:   mCurrentFocus=null   mCurrentFocus=Window{20c07fd u0 com.yomihub.app/com.kodjodevf.mangayomi.MainActivity}
+08:11:35 SHOT r09d_wake
+08:11:38 UI r09d_wake (9 nodes)
+08:11:54   mWakefulness=Awake |   mWakefulnessChanging=false |   mHoldingDisplaySuspendBlocker=true | Display Power: state=ON
+08:12:01 SHOT r09e_a
+08:12:01 fg:   mCurrentFocus=null   mCurrentFocus=Window{95a046d u0 com.sec.android.app.launcher/com.sec.android.app.launcher.activities.LauncherActivity}
+08:12:17 force-stop
+08:12:18 launch com.yomihub.app
+08:12:32 TAP 'Th.m Tab 5' -> (1296,2652) [Thêm Tab 5 trong tổng số 5]
+08:12:57 SHOT r09f_t12
+08:12:59 UI r09f_t12 (194 nodes)
+08:13:11 SHOT r09f_t24
+08:13:24 force-stop
+08:13:26 launch com.yomihub.app
+08:13:39 SHOT r09g_home
+08:13:42 TAP 'Th.m Tab 5' -> (1296,2652) [Thêm Tab 5 trong tổng số 5]
+08:13:55 SHOT r09g_hist
+08:14:09 SHOT r09g_t12
+08:14:11 UI r09g_t12 (10 nodes)
+08:14:21 SHOT r09g_t22
+08:14:43 force-stop
+08:14:44 launch com.yomihub.app
+08:14:58 TAP 'Th.m Tab 5' -> (1296,2652) [Thêm Tab 5 trong tổng số 5]
+08:15:02 SHOT r07a_more_top
+08:15:04 UI r07a_more_top (33 nodes)
+08:15:19 SHOT r07b_more_bottom
+08:15:21 UI r07b_more_bottom (32 nodes)
+08:15:34 TAP '^H.p nh.t ti.n .ch' -> (720,790) [Hợp nhất tiện ích]
+08:15:39 SHOT r07c_merge
+08:15:42 UI r07c_merge (36 nodes)
+08:15:51 TAP '^VPN' -> (720,986) [VPN & DNS]
+08:15:55 SHOT r12_vpn_dns
+08:15:57 UI r12_vpn_dns (21 nodes)
+08:16:06 TAP '^Sao L' -> (720,1770) [Sao Lưu & Đồng Bộ]
+08:16:11 SHOT r07c_backup
+08:16:12 UI r07c_backup (27 nodes)
+08:16:34 TAP-FAIL '^C.i .t$' (not found)
+08:17:17 TAP-FAIL '^C.i .t$' (not found)
+08:17:33 TAP '^C.i .+t$' -> (1258,2168) [Cài đặt Cài đặt]
+08:17:37 SHOT r07d_settings
+08:17:39 UI r07d_settings (65 nodes)
+08:17:50 force-stop
+08:17:51 launch com.yomihub.app
+08:18:05 TAP 'Th.m Tab 5' -> (1296,2652) [Thêm Tab 5 trong tổng số 5]
+08:18:14 TAP '^C.i .+t$' -> (720,2218) [Cài đặt]
+08:18:18 SHOT r07e_settings
+08:18:19 UI r07e_settings (25 nodes)
+08:18:34 SHOT r07f_features
+08:18:36 UI r07f_features (27 nodes)
+08:18:51 SHOT r07g_features_bottom
+08:18:53 UI r07g_features_bottom (30 nodes)
+08:19:04 force-stop
+08:19:06 launch com.yomihub.app
+08:19:19 TAP 'Th. vi.n Tab 1' -> (144,2652) [Thư viện Tab 1 trong tổng số 5]
+08:19:33 SHOT r15_pb
+08:19:35 UI r15_pb (31 nodes)
+08:19:51 force-stop
+08:19:53 launch com.yomihub.app
+08:20:06 TAP 'Th.m Tab 5' -> (1296,2652) [Thêm Tab 5 trong tổng số 5]
+08:20:15 TAP '^Gi.i thi.u' -> (720,2471) [Giới thiệu]
+08:20:19 SHOT r13a_about
+08:20:21 UI r13a_about (33 nodes)
+08:20:35 SHOT r13b_about
+08:20:37 UI r13b_about (22 nodes)
+08:20:52 SHOT r13c_bugreports
+08:20:54 UI r13c_bugreports (21 nodes)
+08:21:02 SHOT r13c_applog
+08:21:04 UI r13c_applog (26 nodes)
+08:21:25 force-stop
+08:21:27 launch com.yomihub.app
+08:21:40 TAP 'Th.m Tab 5' -> (1296,2652) [Thêm Tab 5 trong tổng số 5]
+08:21:47 TAP '^Cài đặt' -> (720,2218) [Cài đặt]
+08:21:52 SHOT r07_settings
+08:21:53 UI r07_settings (25 nodes)
+08:21:56 TAP '^Giao diện' -> (720,574) [Giao diện]
+08:22:01 SHOT r02_appearance
+08:22:04 UI r02_appearance (34 nodes)
+08:22:09 TAP '^Mới' -> (466,510) [Mới]
+08:22:13 SHOT r02_ui_new_appearance
+08:22:15 UI r02_ui_new_appearance (28 nodes)
+08:22:21 SHOT r02_ui_new_home
+08:22:23 UI r02_ui_new_home (30 nodes)
+08:22:27 SHOT r02_ui_new_lib
+08:22:27 fg   mCurrentFocus=null   mCurrentFocus=Window{18448eb u0 com.yomihub.app/com.kodjodevf.mangayomi.MainActivity}
+08:22:28 force-stop
+08:22:30 launch com.yomihub.app
+08:22:43 TAP '^Thêm Thêm' -> (1248,2649) [Thêm Thêm]
+08:22:57 TAP '^Giao diện' -> (720,574) [Giao diện]
+08:23:01 SHOT r02c_appearance
+08:23:04 UI r02c_appearance (33 nodes)
+08:23:09 TAP '^Cũ' -> (193,510) [Cũ]
+08:23:13 SHOT r02_ui_restored_old
+08:23:18 SHOT r02_ui_old_home
+08:23:20 UI r02_ui_old_home (31 nodes)
+08:24:26 force-stop
+08:24:28 launch com.yomihub.app
+08:24:41 TAP 'Booru Tab 2' -> (432,2652) [Booru Tab 2 trong tổng số 5]
+08:24:56 SHOT r16_booru
+08:24:57 UI r16_booru (40 nodes)
+08:25:38 timeout=30000
+10:39:34 devices: List of devices attached | 281038ac31217ece	device | 
+10:39:35 before:     versionCode=2050 minSdk=24 targetSdk=36 ;     versionName=0.5.7 ;     lastUpdateTime=2026-11-15 07:55:48
+10:41:14 sha256 7C06AFE5598FF119A3DB616864857DD3051CAF1F5D0F141034736806BD378248
+10:42:52 install: Performing Streamed Install Success
+10:42:54 after:     versionCode=2050 minSdk=24 targetSdk=36 ;     versionName=0.5.7 ;     lastUpdateTime=2026-11-15 10:42:32
+10:42:55 force-stop
+10:42:57 launch com.yomihub.app
+10:43:09 launch com.yomihub.app
+10:43:20 launch com.yomihub.app
+10:43:30 launch com.yomihub.app
+10:43:41 launch com.yomihub.app
+10:43:51 launch com.yomihub.app
+10:44:02 launch com.yomihub.app
+10:44:14 SHOT q4_01_home
+10:45:00 fg:   mCurrentFocus=null   mCurrentFocus=Window{9212f8d u0 StatusBar}
+10:45:00 screen:   mWakefulness=Dozing ; Display Power: state=OFF
+10:45:01 pid: 26623
+10:45:06 SHOT q4_02_now
+10:45:09 11-15 10:43:44.549 I/AndroidRuntime( 4743): VM exiting with result code 0.
+10:45:09 11-15 10:43:44.553 D/GameManagerService(  949): noteResumeComponent(), received resumed-component: com.yomihub.app
+10:45:09 11-15 10:43:44.554 I/TrayUsageStatesWatcher( 7024): noteResumeComponent : ComponentInfo{com.yomihub.app/com.kodjodevf.mangayomi.MainActivity}, 4
+10:45:09 11-15 10:43:44.554 D/[AirCmd]_RemoteSpenMainController( 3588): hasGeneralAction : packageName is com.yomihub.app, activityName is com.kodjodevf.mangayomi.MainActivity, hasActions is false
+10:45:09 11-15 10:43:44.554 D/GameManagerService(  949): onLooperPrepared(), msg: { when=-1ms what=10000 obj=ComponentInfo{com.yomihub.app/com.kodjodevf.mangayomi.MainActivity} target=com.samsung.android.game.GameManagerService$FgCheckThread$1 }
+10:45:09 11-15 10:43:44.566 D/[AirCmd]_RemoteSpenMainController( 3588): onSwitch : package is com.yomihub.app   and activity is com.kodjodevf.mangayomi.MainActivity and isBleConnected is true and hasActions is false
+10:45:09 11-15 10:43:44.619 D/WindowManager(  949): w is invisible : bc56573 com.yomihub.app/com.kodjodevf.mangayomi.MainActivity
+10:45:09 11-15 10:43:44.619 D/WindowManager(  949): w is invisible : bc56573 com.yomihub.app/com.kodjodevf.mangayomi.MainActivity
+10:45:09 11-15 10:43:44.936 I/SurfaceView(26623): windowStopped(false) false io.flutter.embedding.android.FlutterSurfaceView{5614fff G.E...... ......ID 0,0-1440,2792} of ViewRootImpl@41fc3d2[MainActivity]
+10:45:09 11-15 10:43:45.024 W/ActivityTaskManager(  949): Activity top resumed state loss timeout for ActivityRecord{3bbfb57 u0 com.yomihub.app/com.kodjodevf.mangayomi.MainActivity t567}
+10:45:09 11-15 10:43:45.026 W/ActivityTaskManager(  949): Activity pause timeout for ActivityRecord{3bbfb57 u0 com.yomihub.app/com.kodjodevf.mangayomi.MainActivity t567}
+10:45:09 11-15 10:43:45.029 D/GameManagerService(  949): notePauseComponent(), received paused-component: com.yomihub.app
+10:45:09 11-15 10:43:45.029 I/TrayUsageStatesWatcher( 7024): notePauseComponent : ComponentInfo{com.yomihub.app/com.kodjodevf.mangayomi.MainActivity}, 4
+10:45:09 11-15 10:43:45.347 I/SurfaceView(26623): onWindowVisibilityChanged(8) false io.flutter.embedding.android.FlutterSurfaceView{5614fff V.E...... ......ID 0,0-1440,2792} of ViewRootImpl@41fc3d2[MainActivity]
+10:45:09 11-15 10:43:45.350 V/WindowManager(  949): Relayout Window{bc56573 u0 com.yomihub.app/com.kodjodevf.mangayomi.MainActivity}: viewVisibility=8 req=1440x2960
+10:45:09 11-15 10:43:45.666 I/SurfaceView(26623): windowStopped(true) false io.flutter.embedding.android.FlutterSurfaceView{5614fff V.E...... ......ID 0,0-1440,2792} of ViewRootImpl@41fc3d2[MainActivity]
+10:45:09 11-15 10:43:47.088 I/AppIconSolution( 7024): return adaptive icon for com.yomihub.app
+10:45:09 11-15 10:43:49.244 D/[AirCmd]_RemoteSpenMainController( 3588): hasGeneralAction : packageName is com.yomihub.app, activityName is com.kodjodevf.mangayomi.MainActivity, hasActions is false
+10:45:09 11-15 10:43:52.569 I/AppIconSolution( 7024): return adaptive icon for com.yomihub.app
+10:45:09 11-15 10:43:52.887 D/AndroidRuntime( 5317): >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+10:45:09 11-15 10:43:52.891 I/AndroidRuntime( 5317): Using default boot image
+10:45:09 11-15 10:43:52.891 I/AndroidRuntime( 5317): Leaving lock profiling enabled
+10:45:09 11-15 10:43:52.894 D/AndroidRuntime( 5317): addProductProperty
+10:45:09 11-15 10:43:52.894 D/AndroidRuntime( 5317): addProductProperty: pBrand1 != NULL
+10:45:09 11-15 10:43:52.894 D/AndroidRuntime( 5317): addProductProperty: else
+10:45:09 11-15 10:43:53.028 D/AndroidRuntime( 5317): Calling main entry com.android.commands.uiautomator.Launcher
+10:45:09 11-15 10:43:54.308 D/AndroidRuntime( 5317): Shutting down VM
+10:45:09 11-15 10:43:54.315 D/WindowManager(  949): w is invisible : bc56573 com.yomihub.app/com.kodjodevf.mangayomi.MainActivity
+10:45:09 11-15 10:43:54.315 D/WindowManager(  949): w is invisible : bc56573 com.yomihub.app/com.kodjodevf.mangayomi.MainActivity
+10:45:09 11-15 10:43:54.765 D/AndroidRuntime( 5459): >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+10:45:09 11-15 10:43:54.769 I/AndroidRuntime( 5459): Using default boot image
+10:45:09 11-15 10:43:54.769 I/AndroidRuntime( 5459): Leaving lock profiling enabled
+10:45:09 11-15 10:43:54.771 D/AndroidRuntime( 5459): addProductProperty
+10:45:09 11-15 10:43:54.771 D/AndroidRuntime( 5459): addProductProperty: pBrand1 != NULL
+10:45:09 11-15 10:43:54.771 D/AndroidRuntime( 5459): addProductProperty: else
+10:45:09 11-15 10:43:54.892 D/AndroidRuntime( 5459): Calling main entry com.android.commands.monkey.Monkey
+10:45:09 11-15 10:43:54.893 W/Monkey  ( 5459): args: [-p, com.yomihub.app, -c, android.intent.category.LAUNCHER, 1]
+10:45:09 11-15 10:43:54.893 W/Monkey  ( 5459):  arg: "com.yomihub.app"
+10:45:09 11-15 10:43:54.894 W/Monkey  ( 5459): data="com.yomihub.app"
+10:45:09 11-15 10:43:54.955 I/ActivityTaskManager(  949): START u0 {act=android.intent.action.MAIN cat=[android.intent.category.LAUNCHER] flg=0x10200000 cmp=com.yomihub.app/com.kodjodevf.mangayomi.MainActivity} from uid 2000
+10:45:09 11-15 10:43:54.962 V/WindowManager(  949): Setting visibility of Window{bc56573 u0 com.yomihub.app/com.kodjodevf.mangayomi.MainActivity}: true, caller=com.android.server.wm.WindowContainer.sendAppVisibilityToClients:644 com.android.server.wm.AppWindowToken.setClientHidden:632 com.android.server.wm.AppWindowToken.setVisibility:746 com.android.server.wm.ActivityRecord.setVisibility:2278 com.android.server.wm.ActivityStack.resumeTopActivityInnerLocked:3605 
+10:45:09 11-15 10:43:54.965 D/MARsPolicyManager(  949): onPackageResumedFG pkgName = com.yomihub.app, userId = 0
+10:45:09 11-15 10:43:54.967 V/WindowManager(  949): Setting visibility of Window{bc56573 u0 com.yomihub.app/com.kodjodevf.mangayomi.MainActivity}: false, caller=com.android.server.wm.WindowContainer.sendAppVisibilityToClients:644 com.android.server.wm.AppWindowToken.setClientHidden:632 com.android.server.wm.AppWindowToken.onAnimationFinished:3913 com.android.server.wm.AppWindowToken.commitVisibility:914 com.android.server.wm.AppWindowToken.setVisibility:821 
+10:45:09 11-15 10:43:54.981 I/AndroidRuntime( 5459): VM exiting with result code 0.
+10:45:09 11-15 10:43:54.987 D/GameManagerService(  949): noteResumeComponent(), received resumed-component: com.yomihub.app
+10:45:09 11-15 10:43:54.988 D/GameManagerService(  949): onLooperPrepared(), msg: { when=0 what=10000 obj=ComponentInfo{com.yomihub.app/com.kodjodevf.mangayomi.MainActivity} target=com.samsung.android.game.GameManagerService$FgCheckThread$1 }
+10:45:09 11-15 10:43:54.988 I/TrayUsageStatesWatcher( 7024): noteResumeComponent : ComponentInfo{com.yomihub.app/com.kodjodevf.mangayomi.MainActivity}, 4
+10:45:09 11-15 10:43:54.991 D/[AirCmd]_RemoteSpenMainController( 3588): hasGeneralAction : packageName is com.yomihub.app, activityName is com.kodjodevf.mangayomi.MainActivity, hasActions is false
+10:45:09 11-15 10:43:55.006 D/[AirCmd]_RemoteSpenMainController( 3588): onSwitch : package is com.yomihub.app   and activity is com.kodjodevf.mangayomi.MainActivity and isBleConnected is true and hasActions is false
+10:45:09 11-15 10:43:55.065 D/WindowManager(  949): w is invisible : bc56573 com.yomihub.app/com.kodjodevf.mangayomi.MainActivity
+10:45:09 11-15 10:43:55.066 D/WindowManager(  949): w is invisible : bc56573 com.yomihub.app/com.kodjodevf.mangayomi.MainActivity
+10:45:09 11-15 10:43:55.298 I/SurfaceView(26623): windowStopped(false) false io.flutter.embedding.android.FlutterSurfaceView{5614fff G.E...... ......ID 0,0-1440,2792} of ViewRootImpl@41fc3d2[MainActivity]
+10:45:09 11-15 10:43:55.469 W/ActivityTaskManager(  949): Activity pause timeout for ActivityRecord{3bbfb57 u0 com.yomihub.app/com.kodjodevf.mangayomi.MainActivity t567}
+10:45:09 11-15 10:43:55.472 D/GameManagerService(  949): notePauseComponent(), received paused-component: com.yomihub.app
+10:45:09 11-15 10:43:55.473 I/TrayUsageStatesWatcher( 7024): notePauseComponent : ComponentInfo{com.yomihub.app/com.kodjodevf.mangayomi.MainActivity}, 4
+10:45:09 11-15 10:43:55.527 I/SurfaceView(26623): onWindowVisibilityChanged(8) false io.flutter.embedding.android.FlutterSurfaceView{5614fff V.E...... ......ID 0,0-1440,2792} of ViewRootImpl@41fc3d2[MainActivity]
+10:45:09 11-15 10:43:55.528 V/WindowManager(  949): Relayout Window{bc56573 u0 com.yomihub.app/com.kodjodevf.mangayomi.MainActivity}: viewVisibility=8 req=1440x2960
+10:45:09 11-15 10:43:55.537 I/SurfaceView(26623): windowStopped(true) false io.flutter.embedding.android.FlutterSurfaceView{5614fff V.E...... ......ID 0,0-1440,2792} of ViewRootImpl@41fc3d2[MainActivity]
+10:45:09 11-15 10:43:57.413 I/AppIconSolution( 7024): return adaptive icon for com.yomihub.app
+10:45:09 11-15 10:44:02.936 I/AppIconSolution( 7024): return adaptive icon for com.yomihub.app
+10:45:30 timeout0: 30000
+10:45:36 screen:   mWakefulness=Awake
+10:45:36 fg:   mCurrentFocus=null   mCurrentFocus=Window{ebb47af u0 Bouncer}
+10:45:37 launch com.yomihub.app
+10:45:47 fg2:   mCurrentFocus=null   mCurrentFocus=Window{ebb47af u0 Bouncer}
+10:45:49 SHOT q4_03_launch
+10:51:47 fg:   mCurrentFocus=null   mCurrentFocus=Window{ebb47af u0 Bouncer}
+10:59:44 fg:   mCurrentFocus=null   mCurrentFocus=Window{ebb47af u0 Bouncer}
+11:44:15 versionCode=2050 minSdk=24 targetSdk=36
+11:44:15 versionName=0.5.7
+11:44:15 lastUpdateTime=2026-11-15 10:42:32
+11:44:15 mCurrentFocus=null
+11:44:15 mShowingDream=false mDreamingLockscreen=false mDreamingSleepToken=null
+11:44:15 mCurrentFocus=Window{95a046d u0 com.sec.android.app.launcher/com.sec.android.app.launcher.activities.LauncherActivity}
+11:44:15 mShowingDream=false mDreamingLockscreen=false mDreamingSleepToken=null
+11:44:16 size Physical size: 1440x2960
+11:44:19 SHOT s0_now
+11:44:43 force-stop
+11:44:45 launch com.yomihub.app
+11:45:08 SHOT s1_home
+11:45:11 UI s1_home (29 nodes)
+11:46:50 TAP 'Duy.t Tab 4' -> (1008,2652) [187 Duyệt Tab 4 trong tổng số 5]
+11:46:55 SHOT s2_browse
+11:46:58 UI s2_browse (56 nodes)
+11:47:22 SHOT s3_md
+11:47:37 UI s3_md (32 nodes)
+11:48:06 SHOT s4_search
+11:48:09 UI s4_search (29 nodes)
+11:48:39 SHOT s5_detail
+11:48:48 UI s5_detail (49 nodes)
+11:49:21 SHOT s6_reader_t10
+11:49:54 SHOT s6_reader_t40
+11:49:56 UI s6_reader_t40 (17 nodes)
+11:50:05 SHOT s6_reader_t48
+11:50:49 SHOT s6_reader_t70
+11:51:15 SHOT s6_reader_t95
+11:51:16 11-15 11:49:17.163   794   862 D DnsProxyListener: DNSDBG::dns addrinfo af 0 - 10158
+11:51:16 11-15 11:49:17.298   794 13568 E ResolverController: No valid NAT64 prefix (604, <unspecified>/0)
+11:51:16 11-15 11:49:21.583   794   862 E Netd    : getNetworkForDns: getNetId from enterpriseCtrl is netid 0
+11:51:16 11-15 11:49:21.583   794   862 D DnsProxyListener: DNSDBG::dns addrinfo af 0 - 10086
+11:51:16 11-15 11:49:40.587  6652  6678 I SmProvider: makeValuesForFasUpdate contentValues=package_name=com.yomihub.app extras=0 uid=10313 level=1 resetTime=1794717878070
+11:51:16 11-15 11:49:41.333  1838  2598 E vDM (Thread-2) : VdmRawConnection#open: SocketTimeoutException: failed to connect to dmc.nate.com/211.188.149.218 (port 7015) from /192.168.1.3 (port 60874) after 30000ms
+11:51:16 11-15 11:49:47.102  3321 13601 W ExifInterface: java.io.IOException: Invalid byte order: ffff8950
+11:51:16 11-15 11:49:47.195  3321 18110 W ExifInterface: java.io.IOException: Invalid byte order: ffff8950
+11:51:16 11-15 11:49:49.150   949   949 D WindowManager: w is invisible : 6367b41 com.yomihub.app/com.kodjodevf.mangayomi.MainActivity
+11:51:16 11-15 11:49:49.150   949   949 D WindowManager: windowMattersToAccessibility, check : 6367b41 com.yomihub.app/com.kodjodevf.mangayomi.MainActivity
+11:51:16 11-15 11:49:50.254   949  1054 W LocationProviderProxy-network: app.revanced.android.gms resolves service com.android.location.service.v3.NetworkLocationProvider, but has wrong signature, ignoring
+11:51:16 11-15 11:49:50.271   949  1054 W LocationProviderProxy-fused: app.revanced.android.gms resolves service com.android.location.service.FusedLocationProvider, but has wrong signature, ignoring
+11:51:16 11-15 11:49:50.273   949  1054 W GeocoderProxy: app.revanced.android.gms resolves service com.android.location.service.GeocodeProvider, but has wrong signature, ignoring
+11:51:16 11-15 11:49:50.309  1391  1391 D ImsResolver: maybeAddedImsService, packageName: com.teamviewer.quicksupport.addon.universal
+11:51:16 11-15 11:49:50.901  7024  7024 I AppIconSolution: return adaptive icon for com.yomihub.app
+11:51:16 11-15 11:49:55.282   949  1054 W LocationProviderProxy-network: app.revanced.android.gms resolves service com.android.location.service.v3.NetworkLocationProvider, but has wrong signature, ignoring
+11:51:16 11-15 11:49:55.285   949  1054 W LocationProviderProxy-fused: app.revanced.android.gms resolves service com.android.location.service.FusedLocationProvider, but has wrong signature, ignoring
+11:51:16 11-15 11:49:55.287   949  1054 W GeocoderProxy: app.revanced.android.gms resolves service com.android.location.service.GeocodeProvider, but has wrong signature, ignoring
+11:51:16 11-15 11:49:55.334  1391  1391 D ImsResolver: maybeAddedImsService, packageName: com.teamviewer.quicksupport.addon.universal
+11:51:16 11-15 11:49:55.900  7024  7024 I AppIconSolution: return adaptive icon for com.yomihub.app
+11:51:16 11-15 11:49:58.277  3321 13688 W ExifInterface: java.io.IOException: Invalid byte order: ffff8950
+11:51:16 11-15 11:49:58.399  3321 19465 W ExifInterface: java.io.IOException: Invalid byte order: ffff8950
+11:51:16 11-15 11:50:09.315   949 13755 D WifiConnectivityMonitor.DnsPingerHandler: setCurrentLinkProperties: lp={InterfaceName: wlan0 LinkAddresses: [ fe80::28ff:cff:fe27:39bd/64,192.168.1.3/24,2001:ee0:4965:4170:28ff:cff:fe27:39bd/64,2001:ee0:4965:4170:a40d:2364:29b6:2797/64 ] DnsAddresses: [ /fe80::1%wlan0,/8.8.8.8,/8.8.4.4 ] Domains: 192.168.1.1 MTU: 0 TcpBufferSizes: 524288,1048576,4194304,524288,1048576,4194304 Routes: [ fe80::/64 -> :: wlan0,2001:ee0:4965:4170::/64 -> :: wlan0,::/0 -> fe80::1 wlan0,192.168.1.0/24 -> 0.0.0.0 wlan0,0.0.0.0/0 -> 192.168.1.1 wlan0 ]}
+11:51:16 11-15 11:50:09.832   949 13756 D WifiConnectivityMonitor.DnsThread:  [|414] [] []
+11:51:16 11-15 11:50:09.835   949  1332 D WifiConnectivityMonitor: DNS resultType : 0, responseTime : 414
+11:51:16 11-15 11:50:09.837   949  1331 D WifiConnectivityMonitor: updateBssidLatestDnsResultType - result: 0
+11:51:16 11-15 11:50:41.739  3321 13790 W ExifInterface: java.io.IOException: Invalid byte order: ffff8950
+11:51:16 11-15 11:50:41.824  3321 16862 W ExifInterface: java.io.IOException: Invalid byte order: ffff8950
+11:51:16 11-15 11:51:07.779  3321 13812 W ExifInterface: java.io.IOException: Invalid byte order: ffff8950
+11:51:16 11-15 11:51:07.862  3321 17664 W ExifInterface: java.io.IOException: Invalid byte order: ffff8950
+11:51:18 PING dxlb.mangadex.org (45.129.229.1) 56(84) bytes of data. 64 bytes from 45.129.229.1: icmp_seq=1 ttl=58 time=59.4 ms 64 bytes from 45.129.229.1: icmp_seq=2 ttl=58 time=57.2 ms  --- dxlb.mangadex.org ping statistics --- 2 packets transmitted, 2 received, 0% packet loss, time 1000ms rtt min/avg/max/mdev = 57.200/58.309/59.419/1.135 ms
+11:51:19 PING dxlb.mangadex.org (45.129.229.1) 56(84) bytes of data. 64 bytes from 45.129.229.1: icmp_seq=1 ttl=58 time=58.3 ms 64 bytes from 45.129.229.1: icmp_seq=2 ttl=58 time=67.7 ms  --- dxlb.mangadex.org ping statistics --- 2 packets transmitted, 2 received, 0% packet loss, time 1001ms rtt min/avg/max/mdev = 58.374/63.074/67.775/4.707 ms
+11:51:56 SHOT s8_menu
+11:51:58 UI s8_menu (35 nodes)
+11:52:34 SHOT s9_reload_t12
+11:53:15 SHOT s9_reload_t52
+11:53:17 UI s9_reload_t52 (17 nodes)
+11:53:34 force-stop
+11:53:36 launch com.yomihub.app
+11:53:49 TAP 'Th.m Tab 5' -> (1296,2652) [Thêm Tab 5 trong tổng số 5]
+11:54:03 SHOT s10_hist
+11:54:05 UI s10_hist (35 nodes)
+11:54:35 SHOT s11_play_t12
+11:54:52 SHOT s11_play_t28
+11:54:54 UI s11_play_t28 (9 nodes)
+11:55:07 SHOT s11_play_t42
+11:55:29 SHOT s12_afterback
+11:55:31 not in history, re-nav
+11:55:48 SHOT s12_play_t15
+11:55:52 SHOT s12_play_t18
+11:55:54 UI s12_play_t18 (27 nodes)
+11:56:16 SHOT s12_play_t40
+11:56:45 SHOT s13_launcher
+11:56:46 force-stop
+11:56:47 launch com.yomihub.app
+11:57:02 TAP 'Th.m Tab 5' -> (1296,2652) [Thêm Tab 5 trong tổng số 5]
+11:57:18 SHOT s13_hist
+11:57:32 SHOT s13_play_t12
+11:57:34 UI s13_play_t12 (9 nodes)
+11:57:38 SHOT s13_play_t15
+11:57:40 UI s13_play_t15 (9 nodes)
+11:57:56 SHOT s13_play_t30
+11:58:18 force-stop
+11:58:19 launch com.yomihub.app
+11:58:47 TAP-FAIL 'Play Boo' (not found)
+11:58:56 SHOT s14_playbooks
+11:58:58 UI s14_playbooks (29 nodes)
+11:59:22 SHOT s15_playbooks
+11:59:24 UI s15_playbooks (31 nodes)
+11:59:41 force-stop
+11:59:42 launch com.yomihub.app
+11:59:57 TAP 'Th.m Tab 5' -> (1296,2652) [Thêm Tab 5 trong tổng số 5]
+12:00:04 TAP '^Cài đặt' -> (720,2218) [Cài đặt]
+12:00:09 SHOT s16_settings
+12:00:11 UI s16_settings (25 nodes)
+12:00:14 TAP '^Giao diện' -> (720,574) [Giao diện]
+12:00:19 SHOT s16_appearance
+12:00:21 UI s16_appearance (34 nodes)
+12:00:25 TAP '^Mới' -> (466,510) [Mới]
+12:00:30 SHOT s16_ui_new_appearance
+12:00:37 SHOT s16_ui_new_home
+12:00:39 UI s16_ui_new_home (30 nodes)
+12:00:56 force-stop
+12:00:57 launch com.yomihub.app
+12:01:11 TAP '^Thêm Thêm' -> (1248,2649) [Thêm Thêm]
+12:01:27 TAP '^Giao diện' -> (720,574) [Giao diện]
+12:01:32 SHOT s17_appearance
+12:01:35 UI s17_appearance (33 nodes)
+12:01:40 TAP '^Cũ' -> (193,510) [Cũ]
+12:01:44 SHOT s17_restored_old
+12:01:51 SHOT s17_old_home
+12:01:53 UI s17_old_home (31 nodes)
+12:01:55 LOGCAT-HITS:
+12:01:55 11-15 11:59:44.928 16877 16877 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12:01:55 11-15 11:59:44.935 16877 16877 I AndroidRuntime: Using default boot image
+12:01:55 11-15 11:59:44.935 16877 16877 I AndroidRuntime: Leaving lock profiling enabled
+12:01:55 11-15 11:59:44.939 16877 16877 D AndroidRuntime: addProductProperty
+12:01:56 11-15 11:59:44.939 16877 16877 D AndroidRuntime: addProductProperty: pBrand1 != NULL
+12:01:56 11-15 11:59:44.939 16877 16877 D AndroidRuntime: addProductProperty: else
+12:01:56 11-15 11:59:45.175 16877 16877 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+12:01:56 11-15 11:59:46.657 16877 16877 D AndroidRuntime: Shutting down VM
+12:01:56 11-15 11:59:47.234 16896 16896 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12:01:56 11-15 11:59:47.241 16896 16896 I AndroidRuntime: Using default boot image
+12:01:56 11-15 11:59:47.241 16896 16896 I AndroidRuntime: Leaving lock profiling enabled
+12:01:56 11-15 11:59:47.245 16896 16896 D AndroidRuntime: addProductProperty
+12:01:56 11-15 11:59:47.245 16896 16896 D AndroidRuntime: addProductProperty: pBrand1 != NULL
+12:01:56 11-15 11:59:47.245 16896 16896 D AndroidRuntime: addProductProperty: else
+12:01:56 11-15 11:59:47.480 16896 16896 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+12:01:56 Exception lines total: 51
+12:01:56 11-15 12:00:01.713  3321 17045 W ExifInterface: java.io.IOException: Invalid byte order: ffff8950
+12:01:56 11-15 12:00:01.815  3321 16862 W ExifInterface: java.io.IOException: Invalid byte order: ffff8950
+12:01:56 11-15 12:00:11.915  3321 17198 W ExifInterface: java.io.IOException: Invalid byte order: ffff8950
+12:01:56 11-15 12:00:12.005  3321 17664 W ExifInterface: java.io.IOException: Invalid byte order: ffff8950
+12:01:56 11-15 12:00:22.572  3321 17299 W ExifInterface: java.io.IOException: Invalid byte order: ffff8950
+12:01:56 11-15 12:00:22.650  3321 18110 W ExifInterface: java.io.IOException: Invalid byte order: ffff8950
+12:01:56 11-15 12:00:30.017  3321 17384 W ExifInterface: java.io.IOException: Invalid byte order: ffff8950
+12:01:56 11-15 12:00:30.048   949  2966 W ProcessCpuTracker: Failed to stat(/proc/17375): android.system.ErrnoException: stat failed: ENOENT (No such file or directory)
+12:06:29 force-stop
+12:06:31 launch com.yomihub.app
+12:06:44 TAP 'Th.m Tab 5' -> (1296,2652) [Thêm Tab 5 trong tổng số 5]
+12:06:52 SHOT r1_hist
+12:06:54 UI r1_hist (38 nodes)
+12:07:10 force-stop
+12:07:12 launch com.yomihub.app
+12:07:25 TAP 'Duy.t Tab 4' -> (1008,2652) [187 Duyệt Tab 4 trong tổng số 5]
+12:07:32 TAP 'MangaDex' -> (720,875) [MangaDex Tiếng Việt]
+12:07:55 SHOT r2_search
+12:08:07 SHOT r2_detail
+12:08:09 UI r2_detail (49 nodes)
+12:08:11 TAP 'Ch\.11' -> (720,2138) [Vol.2 Ch.11 Trông Nhà Hôm qua • ThesimpsNaJung Translation]
+12:08:32 SHOT r2_t20
+12:09:13 SHOT r2_t60
+12:09:15 UI r2_t60 (17 nodes)
+12:12:55 SHOT r4_a
+12:12:56 SHOT r4_b
+12:14:47 force-stop
+12:14:49 launch com.yomihub.app
+12:15:03 TAP 'Duy.t Tab 4' -> (1008,2652) [187 Duyệt Tab 4 trong tổng số 5]
+12:15:10 TAP 'MangaDex' -> (720,875) [MangaDex Tiếng Việt]
+12:15:47 TAP 'Ch\.11' -> (720,2138) [Vol.2 Ch.11 Trông Nhà Hôm qua • ThesimpsNaJung Translation]
+12:30:32 force-stop
+12:30:34 launch com.yomihub.app
+12:30:48 TAP 'Th.m Tab 5' -> (1296,2652) [Thêm Tab 5 trong tổng số 5]
+12:31:09 SHOT v1_t8
+12:31:20 SHOT v1_t18
+12:31:23 SHOT v1_t19_tap
+12:31:25 UI v1_t19 (9 nodes)
+12:31:35 SHOT v1_t30
+12:31:43 SHOT v1_back
+12:38:59 force-stop
+13:18:41 versionCode=2050 minSdk=24 targetSdk=36
+13:18:41 versionName=0.5.7
+13:18:41 lastUpdateTime=2026-11-15 13:17:18
+13:18:42 force-stop
+13:18:43 launch com.yomihub.app
+13:18:56 SHOT a1_home
+13:18:59 TAP 'Th.m Tab 5' -> (1296,2652) [Thêm Tab 5 trong tổng số 5]
+13:19:07 SHOT a1_hist
+13:19:09 UI a1_hist (38 nodes)
+13:19:15 
+13:19:17 UI a2_0 (35 nodes)
+13:19:22 UI a2_1 (37 nodes)
+13:19:27 UI a2_2 (37 nodes)
+13:19:32 UI a2_3 (37 nodes)
+13:19:37 UI a2_4 (37 nodes)
+13:19:41 UI a2_5 (37 nodes)
+13:19:46 UI a2_6 (37 nodes)
+13:19:51 UI a2_7 (37 nodes)
+13:19:54 SHOT a2_end
+13:20:17 force-stop
+13:20:19 launch com.yomihub.app
+13:20:32 TAP 'Duy.t Tab 4' -> (1008,2652) [187 Duyệt Tab 4 trong tổng số 5]
+13:20:38 TAP '^MangaDex Ti' -> (720,875) [MangaDex Tiếng Việt]
+13:20:53 SHOT a3_mdx
+13:20:55 UI a3_mdx (32 nodes)
+13:21:24 SHOT a4_search
+13:21:31 SHOT a4_detail
+13:21:33 UI a4_detail (49 nodes)
+13:21:40 SHOT a4_r_t3
+13:21:45 SHOT a4_r_t7
+13:21:54 SHOT a4_r_t15
+13:22:20 SHOT a5_p2
+13:22:33 SHOT a5_p5
+13:22:33 
+13:22:54 SHOT a6_right
+13:22:59 SHOT a6_up
+13:23:03 SHOT a6_tapleft
+13:23:08 SHOT a6_tapright
+13:23:43 SHOT a7_p5
+13:23:43 
+13:23:43 
+13:24:00 force-stop
+13:24:02 launch com.yomihub.app
+13:24:15 TAP 'Th.m Tab 5' -> (1296,2652) [Thêm Tab 5 trong tổng số 5]
+13:24:30 SHOT a8_detail
+13:24:32 UI a8_detail (12 nodes)
+13:24:45 SHOT a8_r_t12
+13:24:47 UI a8_r_t12 (12 nodes)
+13:24:58 
+13:24:58 
+13:24:58 
+13:25:28 SHOT b1_item1
+13:25:30 UI b1_item1 (35 nodes)
+13:25:49 SHOT b1_item2
+13:25:51 UI b1_item2 (18 nodes)
+13:26:11 SHOT b1_item3
+13:26:12 UI b1_item3 (18 nodes)
+13:26:25 force-stop
+13:26:26 launch com.yomihub.app
+13:26:40 TAP 'Duy.t Tab 4' -> (1008,2652) [187 Duyệt Tab 4 trong tổng số 5]
+13:26:44 SHOT b2_browse
+13:26:46 UI b2_browse (56 nodes)
+13:27:08 SHOT b3_list
+13:27:11 UI b3_list (25 nodes)
+13:27:20 SHOT b3_detail
+13:27:22 UI b3_detail (25 nodes)
+13:27:58 SHOT b4_list_1450
+13:27:59 UI b4_list_1450 (29 nodes)
+13:28:16 SHOT b4_list_1200
+13:28:23 UI b4_list_1200 (33 nodes)
+13:28:34 ping: unknown host api.comick.fun
+13:28:56 SHOT b5_list
+13:29:01 UI b5_list (29 nodes)
+13:29:25 force-stop
+13:29:31 launch com.yomihub.app
+13:29:46 TAP 'Th. vi.n Tab 1' -> (144,2652) [Thư viện Tab 1 trong tổng số 5]
+13:29:52 SHOT b6_lib
+13:29:54 UI b6_lib (29 nodes)
+13:30:15 SHOT b7_detail
+13:30:17 UI b7_detail (49 nodes)
+13:30:39 SHOT b8_t10
+13:30:41 UI b8_t10 (15 nodes)
+13:31:07 SHOT b8_t35
+13:31:09 UI b8_t35 (15 nodes)
+13:31:30 SHOT b9_retry
+13:31:32 UI b9_retry (12 nodes)
+13:31:33 force-stop
+13:31:34 launch com.yomihub.app
+13:31:48 TAP 'Th.m Tab 5' -> (1296,2652) [Thêm Tab 5 trong tổng số 5]
+13:32:02 SHOT b9_phim
+13:32:04 UI b9_phim (35 nodes)
+13:32:31 force-stop
+13:32:33 launch com.yomihub.app
+13:32:46 TAP 'Th.m Tab 5' -> (1296,2652) [Thêm Tab 5 trong tổng số 5]
+13:32:57 sau8 BEFORE=[5]
+13:32:58 loglines BEFORE=[1351]
+13:33:01 tapped Kungfu
+13:33:09 SHOT v1_t6
+13:33:18 SHOT v1_t12
+13:33:27 SHOT v1_tap
+13:33:28 UI v1_tap (9 nodes)
+13:33:45 SHOT v1_t27
+13:33:45     mResumedActivity: ActivityRecord{eb72245 u0 com.yomihub.app/com.kodjodevf.mangayomi.MainActivity t584}
+13:34:10 rec pulled
+13:34:11 sau8 AFTER=[6]
+13:34:11 [15/11/2026 13:25:03][WARNING] Kh├┤ng tß║úi ─æ╞░ß╗úc ß║únh tß╗½ i.hinhgg.com: M├íy chß╗º i.hinhgg.com tß╗½ chß╗æi hoß║╖c trß║ú lß╗ùi
+13:34:11 [15/11/2026 13:26:03][WARNING] Tß║úi ß║únh tß╗½ i.hinhgg.com vß║½n lß╗ùi: th├¬m 3 lß║ºn trong 1 ph├║t qua
+13:34:11 [15/11/2026 13:26:20][INFO] ===== Logger initialized (phi├¬n mß╗¢i) =====
+13:34:11 [15/11/2026 13:26:23][WARNING] Kh├┤ng tß║úi ─æ╞░ß╗úc ß║únh tß╗½ i.hinhgg.com: M├íy chß╗º i.hinhgg.com tß╗½ chß╗æi hoß║╖c trß║ú lß╗ùi
+13:34:11 [15/11/2026 13:26:45][WARNING] [Kho tiß╗çn ├¡ch] Kh├┤ng tß║úi ─æ╞░ß╗úc kho https://kohiden.xyz/Kohi-den/extensions/raw/branch/main/index.min.json: HandshakeException: Handshake error in client (OS Error: 
+13:34:11 	CERTIFICATE_VERIFY_FAILED: unable to get local issuer certificate(handshake.cc:320))
+13:34:11 [15/11/2026 13:27:23][WARNING] Tß║úi ß║únh tß╗½ i.hinhgg.com vß║½n lß╗ùi: th├¬m 3 lß║ºn trong 1 ph├║t qua
+13:34:11 [15/11/2026 13:27:38][WARNING] [Lß╗ùi Mß║íng / Tor Timeout] Extension "Comick" (vi, engine: javascript, repo: Mangayomi extensions (m2k3a) <https://raw.githubusercontent.com/m2k3a/mangayomi-extensions/refs/heads/main/index.json>) getPopular 1: [RhttpConnectionException] Connection error. URL: https://api.comick.fun/v1.0/search?sort=follow&page=1&tachiyomi=true (hyper_util::client::legacy::Error(Connect, ConnectError("tcp connect error", Custom { kind: NotConnected, error: "Network unreachable" })))
+13:34:11 [15/11/2026 13:27:57][WARNING] [Lß╗ùi Nguß╗ôn] Extension "CoManhua" (vi, engine: mihon, repo: repo <https://raw.githubusercontent.com/keiyoushi/extensions/repo/index.min.json>) getPopular 1: Unable to resolve host "comanhuavui.com" (system DNS and DNS-over-HTTPS) - the site may have moved to a new domain ΓÇô T├¬n miß╗ün kh├┤ng ph├ón giß║úi ─æ╞░ß╗úc: trang c├│ thß╗â ─æ├ú ─æß╗òi t├¬n miß╗ün hoß║╖c bß╗ï nh├á mß║íng chß║╖n. Thß╗¡ bß║¡t DNS/VPN trong "VPN & DNS", hoß║╖c d├╣ng "─Éß╗òi URL" trong trang tiß╗çn ├¡ch.
+13:34:11 [15/11/2026 13:29:24][INFO] ===== Logger initialized (phi├¬n mß╗¢i) =====
+13:34:11 [15/11/2026 13:29:28][WARNING] Kh├┤ng tß║úi ─æ╞░ß╗úc ß║únh tß╗½ i.hinhgg.com: M├íy chß╗º i.hinhgg.com tß╗½ chß╗æi hoß║╖c trß║ú lß╗ùi
+13:34:11 [15/11/2026 13:29:50][WARNING] [Kho tiß╗çn ├¡ch] Kh├┤ng tß║úi ─æ╞░ß╗úc kho https://kohiden.xyz/Kohi-den/extensions/raw/branch/main/index.min.json: HandshakeException: Handshake error in client (OS Error: 
+13:34:11 	CERTIFICATE_VERIFY_FAILED: unable to get local issuer certificate(handshake.cc:320))
+13:34:11 [15/11/2026 13:30:28][WARNING] Tß║úi ß║únh tß╗½ i.hinhgg.com vß║½n lß╗ùi: th├¬m 3 lß║ºn trong 1 ph├║t qua
+13:34:11 [15/11/2026 13:30:29][WARNING] [Lß╗ùi Mß║íng / Tor Timeout] Extension "Comick" (vi, engine: javascript, repo: Mangayomi extensions (m2k3a) <https://raw.githubusercontent.com/m2k3a/mangayomi-extensions/refs/heads/main/index.json>) getPageList /comic/mSzsT9go/s5fXfPEf-chapter-40-en: [RhttpConnectionException] Connection error. URL: https://api.comick.fun/chapter//comic/mSzsT9go/s5fXfPEf-chapter-40-en?tachiyomi=true (hyper_util::client::legacy::Error(Connect, ConnectError("tcp connect error", Custom { kind: NotConnected, error: "Network unreachable" })))
+13:34:11 [15/11/2026 13:31:27][INFO] ===== Logger initialized (phi├¬n mß╗¢i) =====
+13:34:11 [15/11/2026 13:31:31][WARNING] Kh├┤ng tß║úi ─æ╞░ß╗úc ß║únh tß╗½ i.hinhgg.com: M├íy chß╗º i.hinhgg.com tß╗½ chß╗æi hoß║╖c trß║ú lß╗ùi
+13:34:11 [15/11/2026 13:31:54][WARNING] [Kho tiß╗çn ├¡ch] Kh├┤ng tß║úi ─æ╞░ß╗úc kho https://kohiden.xyz/Kohi-den/extensions/raw/branch/main/index.min.json: HandshakeException: Handshake error in client (OS Error: 
+13:34:11 	CERTIFICATE_VERIFY_FAILED: unable to get local issuer certificate(handshake.cc:320))
+13:34:11 [15/11/2026 13:32:26][INFO] ===== Logger initialized (phi├¬n mß╗¢i) =====
+13:34:11 [15/11/2026 13:32:29][WARNING] Kh├┤ng tß║úi ─æ╞░ß╗úc ß║únh tß╗½ i.hinhgg.com: M├íy chß╗º i.hinhgg.com tß╗½ chß╗æi hoß║╖c trß║ú lß╗ùi
+13:34:11 [15/11/2026 13:32:51][WARNING] [Kho tiß╗çn ├¡ch] Kh├┤ng tß║úi ─æ╞░ß╗úc kho https://kohiden.xyz/Kohi-den/extensions/raw/branch/main/index.min.json: HandshakeException: Handshake error in client (OS Error: 
+13:34:11 	CERTIFICATE_VERIFY_FAILED: unable to get local issuer certificate(handshake.cc:320))
+13:34:11 [15/11/2026 13:33:23][WARNING] [Tr├¼nh ph├ít] Tr├¼nh ph├ít video kh├┤ng l╞░u ─æ├║ng vß╗ï tr├¡ ─æ├ú xem: kh├┤ng ph├ít tiß║┐p ─æ╞░ß╗úc tß║íi 42:57 sau 8 lß║ºn tua (tß║¡p "Xem phim"), ph├ít tß╗½ vß╗ï tr├¡ hiß╗çn tß║íi 43:22
+13:34:11 [15/11/2026 13:33:29][WARNING] Tß║úi ß║únh tß╗½ i.hinhgg.com vß║½n lß╗ùi: th├¬m 11 lß║ºn trong 1 ph├║t qua
+13:35:04 fg before back:   mCurrentFocus=null   mCurrentFocus=Window{dcd0ce8 u0 com.yomihub.app/com.kodjodevf.mangayomi.MainActivity}
+13:35:11 SHOT c1_back
+13:35:13 UI c1_back (85 nodes)
+13:35:13 fg after back:   mCurrentFocus=null   mCurrentFocus=Window{95a046d u0 com.sec.android.app.launcher/com.sec.android.app.launcher.activities.LauncherActivity}
+13:35:14   Stack #95: type=standard mode=pinned
+13:35:14            mOverrideConfig={1.1 ?mcc?mnc [vi_VN,en_US] ldltr sw108dp w192dp h108dp 560dpi smll hdr land night finger -keyb/v/h -nav/h winConfig={ mBounds=Rect(712, 2037 - 1384, 2415) mAppBounds=Rect(712, 2037 - 1384, 2415) mWindowingMode=pinned mDisplayWindowingMode=fullscreen mActivityType=standard mAlwaysOnTop=off mRotation=ROTATION_0} s.41 desktop/d dc/d bts=0 ff=0 bf=0 themeSeq=0}
+13:35:14           CurrentConfiguration={1.1 ?mcc?mnc [vi_VN,en_US] ldltr sw108dp w192dp h108dp 560dpi smll hdr land night finger -keyb/v/h -nav/h winConfig={ mBounds=Rect(712, 2037 - 1384, 2415) mAppBounds=Rect(712, 2037 - 1384, 2415) mWindowingMode=pinned mDisplayWindowingMode=fullscreen mActivityType=standard mAlwaysOnTop=off mRotation=ROTATION_0} s.41 desktop/d dc/d bts=0 ff=0 bf=0 themeSeq=0}
+13:35:14     mResumedActivity: ActivityRecord{65f46ad u0 com.sec.android.app.launcher/.activities.LauncherActivity t494}
+13:35:15 force-stop
+13:35:16 launch com.yomihub.app
+13:35:31 TAP '^Truyện tr' -> (468,343) [Truyện tranh]
+13:35:39 SHOT c1_libsheet
+13:35:41 UI c1_libsheet (34 nodes)
+13:36:02 SHOT c1_lib_after
+13:36:02 fg:   mCurrentFocus=null   mCurrentFocus=Window{3ca4632 u0 com.yomihub.app/com.kodjodevf.mangayomi.MainActivity}
+13:36:05 TAP 'Duy.t Tab 4' -> (1008,2652) [187 Duyệt Tab 4 trong tổng số 5]
+13:36:11 TAP '^MangaDex Ti' -> (720,2006) [MangaDex Tiếng Việt]
+13:36:55 SHOT c1_reader
+13:36:59 SHOT c1_reader_menu
+13:37:01 UI c1_reader_menu (35 nodes)
+13:37:03 SHOT c1_rsheet
+13:37:05 UI c1_rsheet (28 nodes)
+13:37:31 SHOT c1_reader_after
+13:37:33 fg:   mCurrentFocus=null   mCurrentFocus=Window{3ca4632 u0 com.yomihub.app/com.kodjodevf.mangayomi.MainActivity}
+13:52:43 force-stop
+13:52:45 launch com.yomihub.app
+13:52:58 TAP 'Th.m Tab 5' -> (1296,2652) [Thêm Tab 5 trong tổng số 5]
+13:53:12 SHOT e1_pre
+13:53:13 tapped Kungfu
+13:53:43 SHOT e1_t30
+13:53:52 SHOT e1_t40
+13:53:56 SHOT e1_t42tap
+13:54:04 SHOT e1_t52
+13:54:05 AppWindowToken{d7ecc95 token=[DA-AN] ActivityRecord{49bbc7f u0 com.yomihub.app/com.kodjodevf.mangayomi.MainActivity t586}}}#0
+13:54:05 dc68ccf com.yomihub.app/com.kodjodevf.mangayomi.MainActivity#0
+13:54:05 Background for -SurfaceView - com.yomihub.app/com.kodjodevf.mangayomi.MainActivity@1924b1e@0#0
+13:54:05 Bounds for - com.yomihub.app/com.kodjodevf.mangayomi.MainActivity@0#0
+13:54:05 SurfaceView - com.yomihub.app/com.kodjodevf.mangayomi.MainActivity@1924b1e@0#0
+13:54:05 com.yomihub.app/com.kodjodevf.mangayomi.MainActivity$_4325#0
+13:54:13 SHOT e1_afterback
+13:54:13   mCurrentFocus=null   mCurrentFocus=Window{dc68ccf u0 com.yomihub.app/com.kodjodevf.mangayomi.MainActivity}
+13:54:13     mResumedActivity: ActivityRecord{49bbc7f u0 com.yomihub.app/com.kodjodevf.mangayomi.MainActivity t586}
+13:55:56 force-stop
+13:55:58 launch com.yomihub.app
+13:56:12 TAP 'Th.m Tab 5' -> (1296,2652) [Thêm Tab 5 trong tổng số 5]
+13:56:18 TAP '^C.i ..t' -> (720,2218) [Cài đặt]
+13:56:23 UI n1_settings (25 nodes)
+13:56:26 TAP 'Tr.nh ph.t' -> (720,1428) [Trình phát]
+13:56:31 UI n1_player (24 nodes)
+13:56:34 TAP 'B. gi.i m.( |$)' -> (720,2289) [Bộ giải mã Giải mã phần cứng, định dạng điểm ảnh, khử dải màu]
+13:56:39 UI n1_decoder (18 nodes)
+13:56:39 SHOT n1_decoder
+13:57:12 force-stop
+13:57:14 launch com.yomihub.app
+13:57:27 TAP 'Th.m Tab 5' -> (1296,2652) [Thêm Tab 5 trong tổng số 5]
+13:57:34 TAP '^C.i ..t' -> (720,2218) [Cài đặt]
+13:57:39 TAP '^Tr.nh ph.t' -> (720,1428) [Trình phát]
+13:57:44 TAP '^B. gi.i m. Gi' -> (720,2289) [Bộ giải mã Giải mã phần cứng, định dạng điểm ảnh, khử dải màu]
+13:57:49 HWDEC BEFORE: Bộ giải mã phần cứng auto
+13:57:51 TAP '^B. gi.i m. ph.n c.ng' -> (720,658) [Bộ giải mã phần cứng auto]
+13:57:55 UI sethw_dlg (40 nodes)
+13:57:57 TAP '^mediacodec-copy' -> (720,2070) [mediacodec-copy - HW+ (Android)]
+13:58:03 HWDEC AFTER: Bộ giải mã phần cứng mediacodec-copy
+13:58:15 force-stop
+13:58:17 launch com.yomihub.app
+13:58:30 TAP 'Th.m Tab 5' -> (1296,2652) [Thêm Tab 5 trong tổng số 5]
+13:58:44 SHOT e2_pre
+13:58:45 tapped Kungfu
+13:59:15 SHOT e2_t30
+13:59:24 SHOT e2_t40
+13:59:26 SHOT e2_t42tap
+13:59:35 SHOT e2_t52
+13:59:35 AppWindowToken{3760ee7 token=[DA-AN] ActivityRecord{f64ae01 u0 com.yomihub.app/com.kodjodevf.mangayomi.MainActivity t589}}}#0
+13:59:35 7308809 com.yomihub.app/com.kodjodevf.mangayomi.MainActivity#0
+13:59:35 Background for -SurfaceView - com.yomihub.app/com.kodjodevf.mangayomi.MainActivity@1924b1e@0#0
+13:59:35 Bounds for - com.yomihub.app/com.kodjodevf.mangayomi.MainActivity@0#0
+13:59:35 SurfaceView - com.yomihub.app/com.kodjodevf.mangayomi.MainActivity@1924b1e@0#0
+13:59:35 com.yomihub.app/com.kodjodevf.mangayomi.MainActivity$_9115#0
+13:59:44 SHOT e2_afterback
+13:59:44   mCurrentFocus=null   mCurrentFocus=Window{7308809 u0 com.yomihub.app/com.kodjodevf.mangayomi.MainActivity}
+13:59:44     mResumedActivity: ActivityRecord{f64ae01 u0 com.yomihub.app/com.kodjodevf.mangayomi.MainActivity t589}
+14:00:51 force-stop
+14:00:51 launch com.yomihub.app
+14:01:00 force-stop
+14:01:33 force-stop
+14:01:50 TAP 'Th.m Tab 5' -> (1296,2652) [Thêm Tab 5 trong tổng số 5]
+14:02:07 SHOT e3_pre
+14:02:08 tapped Kungfu
+14:02:39 SHOT e3_t30
+14:02:47 SHOT e3_t40
+14:02:50 SHOT e3_t42tap
+14:02:59 SHOT e3_t52
+14:02:59 AppWindowToken{597d2e3 token=[DA-AN] ActivityRecord{3657a9d u0 com.yomihub.app/com.kodjodevf.mangayomi.MainActivity t592}}}#0
+14:02:59 ca727b4 com.yomihub.app/com.kodjodevf.mangayomi.MainActivity#0
+14:02:59 Background for -SurfaceView - com.yomihub.app/com.kodjodevf.mangayomi.MainActivity@5614fff@0#0
+14:02:59 Bounds for - com.yomihub.app/com.kodjodevf.mangayomi.MainActivity@0#0
+14:02:59 SurfaceView - com.yomihub.app/com.kodjodevf.mangayomi.MainActivity@5614fff@0#0
+14:02:59 com.yomihub.app/com.kodjodevf.mangayomi.MainActivity$_11086#0
+14:03:08 SHOT e3_afterback
+14:03:08   mCurrentFocus=null   mCurrentFocus=Window{ca727b4 u0 com.yomihub.app/com.kodjodevf.mangayomi.MainActivity}
+14:03:08     mResumedActivity: ActivityRecord{3657a9d u0 com.yomihub.app/com.kodjodevf.mangayomi.MainActivity t592}
+14:04:20 force-stop
+14:04:23 launch com.yomihub.app
+14:04:37 TAP 'Th.m Tab 5' -> (1296,2652) [Thêm Tab 5 trong tổng số 5]
+14:04:52 tapped Kungfu
+14:05:21 tap center 1
+14:05:27 tap center 2
+14:05:32 tap upper
+14:05:40 rec pulled
+14:05:40 brightness 59
+14:05:44   mCurrentFocus=null   mCurrentFocus=Window{5ca7e34 u0 com.yomihub.app/com.kodjodevf.mangayomi.MainActivity}
+14:07:18 force-stop
+14:07:19 launch com.yomihub.app
+14:07:34 TAP 'Th.m Tab 5' -> (1296,2652) [Thêm Tab 5 trong tổng số 5]
+14:07:46 tapped Kungfu
+14:08:32   mCurrentFocus=null   mCurrentFocus=Window{8fa0990 u0 com.yomihub.app/com.kodjodevf.mangayomi.MainActivity}
+14:09:19 force-stop
+14:09:21 launch com.yomihub.app
+14:09:35 TAP 'Th.m Tab 5' -> (1296,2652) [Thêm Tab 5 trong tổng số 5]
+14:09:48 tapped Kungfu
+14:10:23 SHOT e6_t34
+14:10:26 SHOT e6_tap
+14:10:35   mCurrentFocus=null   mCurrentFocus=Window{23aa295 u0 com.yomihub.app/com.kodjodevf.mangayomi.MainActivity}
+14:12:39 force-stop
+14:12:41 launch com.yomihub.app
+14:12:54 TAP 'Th.m Tab 5' -> (1296,2652) [Thêm Tab 5 trong tổng số 5]
+14:13:06 tapped Kungfu
+14:13:45 SHOT e7_t38
+14:13:50   mCurrentFocus=null   mCurrentFocus=Window{381d65 u0 com.yomihub.app/com.kodjodevf.mangayomi.MainActivity}
+14:33:15 force-stop
+14:33:17 launch com.yomihub.app
+14:33:30 TAP 'Th.m Tab 5' -> (1296,2652) [Thêm Tab 5 trong tổng số 5]
+14:33:50 TAP-FAIL '^C.i ..t' (not found)
+14:34:09 TAP-FAIL '^Tr.nh ph.t' (not found)
+14:34:27 TAP-FAIL '^B. gi.i m. Gi' (not found)
+14:34:32 HWDEC BEFORE: 
+14:34:47 TAP-FAIL '^B. gi.i m. ph.n c.ng' (not found)
+14:34:51 UI sethw_dlg (33 nodes)
+14:35:08 TAP-FAIL '^auto$' (not found)
+14:35:12 HWDEC AFTER: 
+14:35:12 force-stop
+15:16:59 force-stop
+15:17:01 launch com.yomihub.app
+15:17:16 TAP 'Th.m Tab 5' -> (1296,2652) [Thêm Tab 5 trong tổng số 5]
+15:17:30 SHOT fv1_pre
+15:17:31 tapped Kungfu
+15:18:02 SHOT fv1_t30
+15:18:11 SHOT fv1_t40
+15:18:13 SHOT fv1_t42tap
+15:18:22 SHOT fv1_t52
+15:18:22 AppWindowToken{5822c0d token=[DA-AN] ActivityRecord{ca88137 u0 com.yomihub.app/com.kodjodevf.mangayomi.MainActivity t598}}}#0
+15:18:22 c169511 com.yomihub.app/com.kodjodevf.mangayomi.MainActivity#0
+15:18:22 Background for -SurfaceView - com.yomihub.app/com.kodjodevf.mangayomi.MainActivity@1924b1e@0#0
+15:18:22 Bounds for - com.yomihub.app/com.kodjodevf.mangayomi.MainActivity@0#0
+15:18:22 SurfaceView - com.yomihub.app/com.kodjodevf.mangayomi.MainActivity@1924b1e@0#0
+15:18:22 com.yomihub.app/com.kodjodevf.mangayomi.MainActivity$_14148#0
+15:18:31 SHOT fv1_afterback
+15:18:31   mCurrentFocus=null   mCurrentFocus=Window{c169511 u0 com.yomihub.app/com.kodjodevf.mangayomi.MainActivity}
+15:18:31     mResumedActivity: ActivityRecord{ca88137 u0 com.yomihub.app/com.kodjodevf.mangayomi.MainActivity t598}
+15:20:18 force-stop
+15:20:20 launch com.yomihub.app
+15:20:35 TAP 'Th.m Tab 5' -> (1296,2652) [Thêm Tab 5 trong tổng số 5]
+15:20:50 SHOT fv2_pre
+15:20:51 tapped Kungfu
+15:21:17 tap1
+15:21:19 SHOT fv2_tap1
+15:21:34 tap2
+15:21:38 SHOT fv2_tap2
+15:22:01 SHOT fv2_afterback
+15:22:02     mResumedActivity: ActivityRecord{4add43c u0 com.yomihub.app/com.kodjodevf.mangayomi.MainActivity t599}
+16:37:05 force-stop
+16:37:08 launch com.yomihub.app
+16:37:22 TAP 'Th.m Tab 5' -> (1296,2652) [Thêm Tab 5 trong tổng số 5]
+16:37:37 SHOT fv3_pre
+16:37:38 tapped Kungfu
+16:38:03 tap1
+16:38:06 SHOT fv3_tap1
+16:38:21 tap2
+16:38:24 SHOT fv3_tap2
+16:38:48 SHOT fv3_afterback
+16:38:48     mResumedActivity: ActivityRecord{2515c4b u0 com.yomihub.app/com.kodjodevf.mangayomi.MainActivity t602}
+16:40:23 force-stop
+16:40:24 launch com.yomihub.app
+16:40:40 TAP 'Th.m Tab 5' -> (1296,2652) [Thêm Tab 5 trong tổng số 5]
+16:40:52 tapped Kungfu - de phat de chu du an nhin
+16:41:13 hien dieu khien
+19:17:51 force-stop
+19:17:53 launch com.yomihub.app
+19:18:12 launch com.yomihub.app
+19:18:28 launch com.yomihub.app
+19:18:44 launch com.yomihub.app
+19:19:09 TAP-FAIL 'Th.m Tab 5' (not found)
+19:19:48 TAP-FAIL 'Sao L.u & ..ng B' (not found)
+19:19:48 MISSING Sao L.u & ..ng B
+19:19:54 SHOT b0_now
+19:19:57 UI b0_now (63 nodes)
+19:19:57   mCurrentFocus=null   mCurrentFocus=null   mCurrentFocus=Window{95a046d u0 com.sec.android.app.launcher/com.sec.android.app.launcher.activities.LauncherActivity}
+19:20:19 Starting: Intent { cmp=com.yomihub.app/com.kodjodevf.mangayomi.MainActivity }
+19:20:19 Warning: Activity not started because the  current activity is being kept for the user.
+19:20:19 Status: ok
+19:20:19 LaunchState: UNKNOWN (0)
+19:20:19 TotalTime: 0
+19:20:19 WaitTime: 23
+19:20:19 Complete
+19:20:32   mCurrentFocus=null   mCurrentFocus=null   mCurrentFocus=Window{8d15e51 u0 com.yomihub.app/com.kodjodevf.mangayomi.MainActivity}
+19:20:32 --------- beginning of system
+19:20:32 --------- beginning of main
+19:20:32 11-15 19:20:11.575 17170 17170 I YomiHub : Android <= 10: SurfaceTexture video textures, Impeller off
+19:20:34 SHOT b0b_after_start
+19:21:07 TAP 'Th.m Tab 5' -> (1296,2652) [Thêm Tab 5 trong tổng số 5]
+19:21:19 TAP 'Sao L.u & ..ng B' -> (720,1770) [Sao Lưu & Đồng Bộ]
+19:21:29 SHOT b1_backup_section
+19:21:31 UI b1_backup_section (27 nodes)
+19:21:31 opened Sao Luu & Dong Bo
+19:23:58 SHOT b2_create_dialog
+19:24:01 UI b2_create_dialog (47 nodes)
+19:24:25 SHOT b3_create_bottom
+19:24:27 UI b3_create_bottom (45 nodes)
+19:24:49 SHOT b4_after_create
+19:24:52 UI b4_after_create (243 nodes)
+19:24:52 FOCUS   mCurrentFocus=null   mCurrentFocus=null   mCurrentFocus=Window{de99db5 u0 com.android.documentsui/com.android.documentsui.picker.PickActivity}
+19:25:14 SHOT b5_allow
+19:25:16 UI b5_allow (18 nodes)
+19:25:49 SHOT b6_created
+19:25:51 UI b6_created (45 nodes)
+19:26:08 LS drwxrwx--x 46 root sdcard_rw     4096 2026-11-15 19:25 . | -rw-rw----  1 root sdcard_rw 25656674 2026-11-15 19:25 yomihub_2026-11-15_19_25_32.021787.backup
+19:26:09 SHOT b7_done
+19:26:11 UI b7_done (27 nodes)
+19:26:40 PC FILE 25656674
+19:26:41 [15/11/2026 19:25:44][INFO] [Sao l╞░u] ─É├ú tß║ío bß║ún sao l╞░u yomihub_2026-11-15_19_25_32.021787.backup (24.5 MB) trong /storage/emulated/0/Download/YomiHub_test
+19:37:51 DEV List of devices attached
+19:37:51 DEV 281038ac31217ece	device
+19:37:51 DEV emulator-5554	device
+19:37:51 DEV 
+19:37:51 EMU=emulator-5554
+19:37:52 boot=1 sdk=29 rel=10
+19:38:20 APK  0 
+19:38:20 INSTALL adb.exe: filename doesn't end .apk or .apex: -g
+19:38:22 PUSH D:\yh\backup_test\yomihub_2026-11-15_19_33_59.270739.backup: 1 file pushed, 0 skipped. 16.3 MB/s (25356763 bytes in 1.483s)
+19:38:39 FOCUS   mCurrentFocus=Window{79b2031 u0 com.google.android.apps.nexuslauncher/com.google.android.apps.nexuslauncher.NexusLauncherActivity}
+19:38:40 SHOT a2_launch
+19:38:42 UI a2_launch (24 nodes)
+19:38:43 LC --------- beginning of main
+19:38:43 LC --------- beginning of system
+19:39:04 APK YomiHub-0.5.7-x86_64.apk 186928936 11/15/2026 16:31:56
+19:39:37 INSTALL Success
+19:39:55 FOCUS   mCurrentFocus=Window{2c88008 u0 com.yomihub.app/com.kodjodevf.mangayomi.MainActivity}
+19:39:55 SHOT a2_launch
+19:39:57 UI a2_launch (23 nodes)
+19:39:58 LC --------- beginning of main
+19:39:58 LC --------- beginning of system
+19:39:58 LC 11-15 19:39:33.939  6658  6658 I YomiHub : Android <= 10: SurfaceTexture video textures, Impeller off
+19:40:22 TAP 'Th.m Tab 5' -> (972,2115) [Thêm Tab 5 trong tổng số 5]
+19:40:33 TAP 'Sao L.u & ..ng B' -> (540,1454) [Sao Lưu & Đồng Bộ]
+19:40:38 TAP 'Kh.i ph.c b.n sao l.u' -> (790,444) [Khôi phục bản sao lưu]
+19:40:43 SHOT a3_picker
+19:40:45 UI a3_picker (40 nodes)
+19:41:00 TAP '^Downloads' -> (441,430) [Downloads]
+19:41:05 TAP 'YH_PC' -> (243,588) [YH_PC]
+19:41:09 SHOT a4_file
+19:41:11 TAP 'pc_win' -> (317,1038) [pc_win.backup]
+19:41:24 SHOT a4_mode
+19:41:26 UI a4_mode (17 nodes)
+19:41:49 UI a5_src (24 nodes)
+19:41:58 TAP '^OK$' -> (828,1808) [OK]
+19:42:04 SHOT a5_confirm
+19:42:06 UI a5_confirm (16 nodes)
+19:44:09 RESULT /sdcard/YomiHub/logs.txt
+19:44:26 TAP-FAIL 'Th.vi.n Tab 1' (not found)
+19:44:33 SHOT a6_library
+19:44:35 UI a6_library (29 nodes)
+19:45:07 APPLOG [15/11/2026 19:41:10][INFO] [Sao l╞░u] Xem tr╞░ß╗¢c bß║ún sao l╞░u Mangayomi/YomiHub: 4490 bß╗Ö mß╗¢i, 0 cß║¡p nhß║¡t, 88371 ch╞░╞íng mß╗¢i (0.2 s)
+19:45:07 APPLOG [15/11/2026 19:42:21][INFO] [Sao l╞░u] ─É├ú kh├┤i phß╗Ñc bß║ún sao l╞░u YomiHub/Mangayomi (thay thß║┐): 4490 bß╗Ö, 88371 ch╞░╞íng
+19:45:07 APPLOG [15/11/2026 19:42:21][INFO] [Sao l╞░u] Kh├┤i phß╗Ñc xong: pc_win.backup (mangayomi)
+19:45:07 DIR logs.txt
+19:45:07 DIR mpv
+19:45:07 DIR pre_import_backup
+19:45:08 PUSH D:\yh\backup_test\Test_Anime_VOD.mp4: 1 file pushed, 0 skipped. 51.1 MB/s (3844180 bytes in 0.072s)
+19:48:20 LS ls: /sdcard/YomiHub/local/YH Video Test/: No such file or directory
+19:48:42 SCAN [LocalLibraryScanner] _scanDirectory start: name=local, path=/storage/emulated/0/YomiHub/local, platform=android, platformVersion=sdk_gphone_x86_64-userdebug 10 QSR1.211112.011 13135432 dev-keys, configuredFolders=1
+19:48:42 SCAN [LocalLibraryScanner] configured local folders: name=local, path=/storage/emulated/0/YomiHub/local
+19:48:42 SCAN [LocalLibraryScanner] _scanDirectory directory probe [initial]: path=/storage/emulated/0/YomiHub/local, absolutePath=/storage/emulated/0/YomiHub/local, normalizedPath=/storage/emulated/0/YomiHub/local, parent=/storage/emulated/0/YomiHub, exists=true, parentExists=true, statType=directory, statMode=rwxrwx---, modified=2026-11-15T19:48:13.755
+19:48:42 SCAN [LocalLibraryScanner] _scanDirectory root entries: path=/storage/emulated/0/YomiHub/local, total=1, folders=1, preview=_Directory:YH
+19:48:42 SCAN [LocalLibraryScanner] title folders: top=1, titles=1
+19:48:42 SCAN [LocalLibraryScanner] _scanDirectory title scan: title=YH, relativePath=local/YH, children=0, folders=0, files=0, imageFolders=0, archives=false, videos=false, epubs=false, preview=<empty>
+19:48:42 SCAN [LocalLibraryScanner] _scanDirectory title skipped: no supported local content found for YH
+19:48:42 SCAN [LocalLibraryScanner] _scanDirectory scan summary: folder=/storage/emulated/0/YomiHub/local, processedMangas=0, newMangas=0, newChapters=0
+19:48:59 LS total 3776
+19:48:59 LS drwxrwx--x 2 root sdcard_rw    4096 2026-11-15 19:48 .
+19:48:59 LS drwxrwx--x 3 root sdcard_rw    4096 2026-11-15 19:48 ..
+19:48:59 LS -rw-rw---- 1 root sdcard_rw 3844180 2026-11-15 19:45 Tap01.mp4
+19:49:22 SCAN _scanDirectory title scan: title=YHVideoTest, relativePath=local/YHVideoTest, children=1, folders=0, files=1, imageFolders=0, archives=false, videos=true, epubs=false, preview=_File:Tap01.mp4
+19:49:22 SCAN _scanDirectory scan summary: folder=/storage/emulated/0/YomiHub/local, processedMangas=1, newMangas=1, newChapters=1
+19:49:48 TAP-FAIL 'Phim' (not found)
+19:50:00 SHOT a9_search
+19:50:01 UI a9_search (26 nodes)
+19:50:47 SHOT a9_search
+19:50:49 UI a9_search (26 nodes)
+19:52:27 done
+19:54:01 emulator-5554 FOCUS   mCurrentFocus=Window{edbbe81 u0 com.yomihub.app/com.kodjodevf.mangayomi.MainActivity}
+19:54:01 281038ac31217ece FOCUS   mCurrentFocus=null   mCurrentFocus=null   mCurrentFocus=Window{8d15e51 u0 com.yomihub.app/com.kodjodevf.mangayomi.MainActivity}
+19:54:02 SCRCPY 30204 :: "D:\yh\tools\scrcpy\scrcpy-win64-v5.0.1\scrcpy.exe" -s 281038ac31217ece --window-title Galaxy Note 9 (scrcpy) --stay-awake --max-size 1600 
+19:54:02 SCRCPY 14708 :: "D:\yh\tools\scrcpy\scrcpy-win64-v5.0.1\scrcpy.exe" -s 281038ac31217ece --window-title "Galaxy Note 9 (scrcpy)" --stay-awake --max-size 1600 
+19:54:02 SCRCPY 36204 :: "D:\A.I Project\yh\tools\scrcpy\scrcpy-win64-v5.0.1\scrcpy.exe" -s emulator-5554 --window-title "AVD Android 10" --max-size 1000 --no-audio 
+19:54:02 LC 11-15 19:53:31.507  8854  8854 I VideoOutputManager: com.alexmercerind.media_kit_video.VideoOutputManager.setSurfaceSize: 133209763860560 1440 2960
+19:54:27 SHOT a12_player1
+19:54:32 SHOT a12_player2
+19:54:32 WM Physical size: 1080x2220
+19:55:14 DEV List of devices attached
+19:55:14 DEV 281038ac31217ece       device product:crownlteks model:SM_N960N device:crownlteks transport_id:5
+19:55:14 DEV emulator-5554          device product:sdk_gphone_x86_64 model:Android_SDK_built_for_x86_64 device:generic_x86_64 transport_id:6
+19:55:14 DEV 
+19:55:15 emulator-5554 model=Android SDK built for x86_64 sdk=29 wm=Physical size: 1080x2220 focus=  mCurrentFocus=Window{edbbe81 u0 com.yomihub.app/com.kodjodevf.mangayomi.MainActivity} date=Sun Nov 15 19:55:09 +07 2026
+19:55:16   ACT       * Hist #0: ActivityRecord{2ea326d u0 com.yomihub.app/com.kodjodevf.mangayomi.MainActivity t8}
+19:55:16   ACT     mResumedActivity: ActivityRecord{2ea326d u0 com.yomihub.app/com.kodjodevf.mangayomi.MainActivity t8}
+19:55:16   ACT       * Hist #0: ActivityRecord{8fd5ac0 u0 com.google.android.apps.nexuslauncher/.NexusLauncherActivity t5}
+19:55:16 281038ac31217ece model=SM-N960N sdk=29 wm=Physical size: 1440x2960 focus=  mCurrentFocus=null   mCurrentFocus=null   mCurrentFocus=Window{8d15e51 u0 com.yomihub.app/com.kodjodevf.mangayomi.MainActivity} date=Sun Nov 15 19:55:07 +07 2026
+19:55:16   ACT       * Hist #0: ActivityRecord{dcc3d7d u0 com.yomihub.app/com.kodjodevf.mangayomi.MainActivity t608}
+19:55:16   ACT       * Hist #0: ActivityRecord{65f46ad u0 com.sec.android.app.launcher/.activities.LauncherActivity t494}
+19:55:16   ACT       * Hist #0: ActivityRecord{cbc4a5e u0 com.android.settings/.Settings t514}
+19:55:16   ACT       * Hist #0: ActivityRecord{91f7ee7 u0 com.sec.android.app.desktoplauncher/com.android.launcher3.Launcher t604}
+19:55:17   ACT     mResumedActivity: ActivityRecord{91f7ee7 u0 com.sec.android.app.desktoplauncher/com.android.launcher3.Launcher t604}
+19:55:53 SHOT a14_controls
+19:56:01 SHOT a14_t2
+19:56:19 REC 1277443
+19:56:20 LC 11-15 19:52:44.105  2631  2631 I Conv2QueryExtension: Conv2Query not enabled due to current app [com.yomihub.app] not in whitelist
+19:56:20 LC 11-15 19:53:05.823  2631  2631 I AndroidIME: LatinIme.onActivate() : EditorInfo = Package = com.yomihub.app : Type = Text : Learning = Enable : Suggestion = Show : AutoCorrection = Enable : Microphone = Show : NoPersonalizedLearning = Disable
+19:56:20 LC 11-15 19:53:05.852  2631  2631 I Conv2QueryExtension: Conv2Query not enabled due to current app [com.yomihub.app] not in whitelist
+19:56:20 LC 11-15 19:53:28.783  8854  8854 I VideoOutputManager: com.alexmercerind.media_kit_video.VideoOutputManager.create: 133209763860560
+19:56:20 LC 11-15 19:53:31.507  8854  8854 I VideoOutputManager: com.alexmercerind.media_kit_video.VideoOutputManager.setSurfaceSize: 133209763860560 1440 2960
+19:56:20 LC 11-15 19:55:40.176 14716 14716 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+19:56:20 LC 11-15 19:55:40.182 14716 14716 I AndroidRuntime: Using default boot image
+19:56:20 LC 11-15 19:55:40.182 14716 14716 I AndroidRuntime: Leaving lock profiling enabled
+19:56:20 LC 11-15 19:55:40.914 14716 14716 D AndroidRuntime: Calling main entry com.android.commands.input.Input
+19:56:20 LC 11-15 19:55:40.928 14716 14716 D AndroidRuntime: Shutting down VM
+19:57:10 PUSH D:\yh\backup_test\yomihub_2026-11-15_19_33_59.270739.backup: 1 file pushed, 0 skipped. 11.5 MB/s (25356763 bytes in 2.103s)
+19:57:16 UI b9_now (27 nodes)
+19:57:29 TAP 'Kh.i ph.c b.n sao l.u' -> (1054,634) [Khôi phục bản sao lưu]
+19:57:35 SHOT b9_picker
+19:57:43 UI b9_picker (232 nodes)
+19:58:29 UI b10_search (44 nodes)
+19:58:47 TAP-FAIL '^pc_win' (not found)
+19:58:48 SHOT b10_mode
+19:58:53 UI b10_mode (44 nodes)
+19:59:20 UI b10_search (83 nodes)
+19:59:24 TAP 'pc_' -> (462,1386) [1n9v0Fr0KNMRBPC_VQVlWDYKElEj2UD0I.png]
+19:59:38 SHOT b10_mode
+19:59:40 UI b10_mode (17 nodes)
+20:00:00 TAP '^H.y$' -> (880,1720) [Hủy]
+20:00:05 UI b11_after_cancel (27 nodes)
+20:00:08 TAP 'Kh.i ph.c b.n sao l.u' -> (1054,634) [Khôi phục bản sao lưu]
+20:00:23 UI b11_search (85 nodes)
+20:00:26 TAP 'pc_.in\.backup' -> (436,2228) [pc_win.backup]
+20:00:41 SHOT b11_mode
+20:00:43 UI b11_mode (18 nodes)
+20:01:14 UI b12_dlg (25 nodes)
+20:01:19 TAP '^OK$' -> (1104,2369) [OK]
+20:01:27 UI b12_dlg (17 nodes)
+20:01:33 SHOT b12_confirm
+20:01:35 TAP '^Thay th.$' -> (1070,1782) [Thay thế]
+20:01:41 APPLOG [15/11/2026 19:25:44][INFO] [Sao l╞░u] ─É├ú tß║ío bß║ún sao l╞░u yomihub_2026-11-15_19_25_32.021787.backup (24.5 MB) trong /storage/emulated/0/Download/YomiHub_test
+20:01:41 APPLOG [15/11/2026 20:00:21][INFO] [Sao l╞░u] ─É├ú giß║úi n├⌐n + ─æß╗ìc JSON pc_win.backup ß╗ƒ luß╗ông nß╗ün trong 3.5 s
+20:01:41 APPLOG [15/11/2026 20:00:27][INFO] [Sao l╞░u] Xem tr╞░ß╗¢c bß║ún sao l╞░u Mangayomi/YomiHub: 0 bß╗Ö mß╗¢i, 4490 cß║¡p nhß║¡t, 0 ch╞░╞íng mß╗¢i (5.6 s)
+20:01:45 force-stop
+20:01:47 launch com.yomihub.app
+20:02:04 SHOT b12_library
+20:02:26 done
+20:02:59 TAP 'Th.m Tab 5' -> (1296,2652) [Thêm Tab 5 trong tổng số 5]
+20:03:09 TAP 'Sao L.u & ..ng B' -> (720,1770) [Sao Lưu & Đồng Bộ]
+20:03:13 SHOT b14_section
+20:03:16 TAP 'Kh.i ph.c b.n sao l.u' -> (1054,634) [Khôi phục bản sao lưu]
+20:03:32 TAP 'pc_.in\.backup' -> (436,2228) [pc_win.backup]
+20:03:48 TAP '^Thay th' -> (720,1647) [Thay thế Xóa toàn bộ thư viện hiện tại và thay bằng bản sao lưu này.]
+20:03:55 UI b14_dlg (25 nodes)
+20:04:01 TAP '^OK$' -> (1104,2369) [OK]
+20:04:08 UI b14_dlg (17 nodes)
+20:04:13 SHOT b14_confirm
+20:04:16 TAP '^Thay th.$' -> (1070,1782) [Thay thế]
+20:04:16 CONFIRMED
+20:06:59 APPLOG [14/11/2026 22:56:24][ERROR] [Lß╗ùi Nguß╗ôn] Extension "Batoto (v2)" (All, engine: javascript, repo: Mangayomi extensions (m2k3a) <https://m2k3a.github.io/mangayomi-extensions/index.json>) getPopular 1: TypeError: cannot read property 'select' of null
+20:06:59 APPLOG [15/11/2026 00:00:24][ERROR] [Tr├¼nh ph├ít] Lß╗ùi video kh├┤ng tß║úi ─æ╞░ß╗úc: tcp: ffurl_read returned 0xffffff92
+20:06:59 APPLOG [15/11/2026 20:01:57][ERROR] [Lß╗ùi Mß║íng / Tor Timeout] [Kiß╗âm tra cß║¡p nhß║¡t] Thß║Ñt bß║íi: Exception: Kh├┤ng nguß╗ôn cß║¡p nhß║¡t n├áo trß║ú lß╗¥i (GitHub Releases: ClientException with SocketException: Failed host lookup: 'api.github.com' (DNS hß╗ç thß╗æng v├á DNS-over-HTTPS), uri=https://api.github.com/repos/kiritokmn1403/YomiHub-Project/releases/latest)
+20:06:59 FOCUS   mCurrentFocus=null
+20:06:59 FOCUS   mCurrentFocus=null
+20:06:59 FOCUS   mCurrentFocus=Window{e45c7bd u0 com.yomihub.app/com.kodjodevf.mangayomi.MainActivity}
+20:07:56 SHOT b16_now
+20:07:58 UI b16_now (15 nodes)
+20:10:44 APPLOG [14/11/2026 22:56:24][ERROR] [Lß╗ùi Nguß╗ôn] Extension "Batoto (v2)" (All, engine: javascript, repo: Mangayomi extensions (m2k3a) <https://m2k3a.github.io/mangayomi-extensions/index.json>) getPopular 1: TypeError: cannot read property 'select' of null
+20:10:45 APPLOG [15/11/2026 00:00:24][ERROR] [Tr├¼nh ph├ít] Lß╗ùi video kh├┤ng tß║úi ─æ╞░ß╗úc: tcp: ffurl_read returned 0xffffff92
+20:10:45 APPLOG [15/11/2026 20:01:57][ERROR] [Lß╗ùi Mß║íng / Tor Timeout] [Kiß╗âm tra cß║¡p nhß║¡t] Thß║Ñt bß║íi: Exception: Kh├┤ng nguß╗ôn cß║¡p nhß║¡t n├áo trß║ú lß╗¥i (GitHub Releases: ClientException with SocketException: Failed host lookup: 'api.github.com' (DNS hß╗ç thß╗æng v├á DNS-over-HTTPS), uri=https://api.github.com/repos/kiritokmn1403/YomiHub-Project/releases/latest)
+20:10:45 FOCUS   mCurrentFocus=null
+20:10:45 FOCUS   mCurrentFocus=null
+20:10:45 FOCUS   mCurrentFocus=Window{e45c7bd u0 com.yomihub.app/com.kodjodevf.mangayomi.MainActivity}
+20:11:43 UI b17_now (15 nodes)
+20:11:44 TOP 19175 u0_a313      10 -10  15G 693M 361M S 81.2  12.3   6:30.00 com.yomihub.app
+20:11:44 TOP 28478 shell        20   0  33M 2.2M 1.8M S  0.0   0.0   0:00.00 grep -i yomihub
+20:11:44 TOP 28475 shell        20   0  33M 2.8M 2.2M S  0.0   0.0   0:00.01 sh -c top -b -n 1 | grep -i yomihub
+20:11:44 FS ls: /data/data/com.yomihub.app/: Permission denied
+20:11:44 FS run-as: package not debuggable: com.yomihub.app
+20:11:44 LOG 17
+20:11:45 LOG [15/11/2026 20:02:10][WARNING] Kh├┤ng tß║úi ─æ╞░ß╗úc ß║únh tß╗½ i.hinhgg.com: Hß║┐t thß╗¥i gian chß╗¥ (30 gi├óy): m├íy chß╗º i.hinhgg.com kh├┤ng phß║ún hß╗ôi
+20:11:45 LOG [15/11/2026 20:02:34][WARNING] [Kho tiß╗çn ├¡ch] Kh├┤ng kß║┐t nß╗æi ─æ╞░ß╗úc raw.githubusercontent.com (kh├┤ng c├│ mß║íng hoß║╖c DNS bß╗ï chß║╖n) ΓÇô sß║╜ thß╗¡ lß║íi khi c├│ mß║íng
+20:12:00 PID 19175
+20:12:01 LC 11-15 20:11:52.089 28433 28472 E Finsky  : [20947] ItemStore: getItems RPC failed for item com.yomihub.app
+20:12:01 LC 11-15 20:11:52.091 28433 28471 E Finsky  : [20946] Failed getting com.yomihub.app
+20:12:01 LC 11-15 20:11:52.091 28433 28471 E Finsky  : network time: 0, HTTP status code: na, exception com.google.android.finsky.networkrequests.NetworkRequestException: ItemStore: getItems RPC failed for item com.yomihub.app
+20:12:01 LC 11-15 20:11:52.091 28433 28471 E Finsky  : Caused by: com.google.android.finsky.networkrequests.NetworkRequestException: ItemStore: getItems RPC failed for item com.yomihub.app
+20:12:22 CPU ticks in 10s: utime +418 stime +299 total utime=28196
+20:12:22 VmRSS:	  709216 kB
+20:12:22 Threads:	107
+20:14:42 APPLOG [15/11/2026 00:00:24][ERROR] [Tr├¼nh ph├ít] Lß╗ùi video kh├┤ng tß║úi ─æ╞░ß╗úc: tcp: ffurl_read returned 0xffffff92
+20:14:42 APPLOG [15/11/2026 20:01:57][ERROR] [Lß╗ùi Mß║íng / Tor Timeout] [Kiß╗âm tra cß║¡p nhß║¡t] Thß║Ñt bß║íi: Exception: Kh├┤ng nguß╗ôn cß║¡p nhß║¡t n├áo trß║ú lß╗¥i (GitHub Releases: ClientException with SocketException: Failed host lookup: 'api.github.com' (DNS hß╗ç thß╗æng v├á DNS-over-HTTPS), uri=https://api.github.com/repos/kiritokmn1403/YomiHub-Project/releases/latest)
+20:14:42 APPLOG [15/11/2026 20:14:31][INFO] [Sao l╞░u] Kh├┤i phß╗Ñc xong: pc_win.backup (mangayomi)
+20:14:43 FOCUS   mCurrentFocus=null
+20:14:43 FOCUS   mCurrentFocus=null
+20:14:43 FOCUS   mCurrentFocus=Window{e45c7bd u0 com.yomihub.app/com.kodjodevf.mangayomi.MainActivity}
+20:15:03 UI b20_now (5 nodes)
+20:15:19 TAP-FAIL 'Th.vi.n Tab 1' (not found)
+20:15:25 SHOT b20_note9_library_after_restore
+20:15:27 UI b20_lib (5 nodes)
+20:29:50 BADGING com.yomihub.app
+20:31:22 INSTALL Success
+20:31:25 PKG package:com.yomihub.app
+20:31:52 FOCUS   mCurrentFocus=Window{79b2031 u0 com.google.android.apps.nexuslauncher/com.google.android.apps.nexuslauncher.NexusLauncherActivity}
+20:31:54 SHOT a15_tv
+20:31:56 UI a15_tv (24 nodes)
+20:32:23 AM Starting: Intent { cmp=com.yomihub.app/com.kodjodevf.mangayomi.MainActivity }
+20:32:34 AM Status: timeout
+20:32:34 AM LaunchState: UNKNOWN (-1)
+20:32:34 AM Activity: com.yomihub.app/com.kodjodevf.mangayomi.MainActivity
+20:32:34 AM WaitTime: 10528
+20:32:34 AM Complete
+20:32:52 FOCUS   mCurrentFocus=Window{da2593c u0 com.yomihub.app/com.kodjodevf.mangayomi.MainActivity}
+20:32:54 SHOT a16_tv
+20:33:06 UI a16_tv (24 nodes)
+20:33:07 LC 11-15 20:32:18.240 19556 19556 I YomiHub : Android <= 10: SurfaceTexture video textures, Impeller off

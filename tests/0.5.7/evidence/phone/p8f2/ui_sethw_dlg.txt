@@ -1,0 +1,19 @@
+C [0,0][1440,86] Chế độ ẩn danh Tạm dừng ghi lịch sử đọc
+C [1146,0][1356,44] 
+C [0,142][1440,338] Lịch sử
+C [0,338][1440,534] Hàng đợi tải xuống
+C [0,534][1440,730] Trình duyệt
+C [0,730][1440,926] Ebook & PDF
+C [0,926][1440,1122] AirDrop & Quicksharing
+C [0,1122][1440,1318] Hợp nhất tiện ích
+C [0,1318][1440,1514] VPN & DNS
+C [0,1514][1440,1710] Danh mục
+C [0,1710][1440,1906] Thống kê
+C [0,1906][1440,2102] Lịch
+C [0,2102][1440,2298] Sao Lưu & Đồng Bộ
+C [0,2298][1440,2494] Dữ liệu và bộ nhớ
+C [0,2512][288,2792] Thư viện Tab 1 trong tổng số 5
+C [288,2512][576,2792] Booru Tab 2 trong tổng số 5
+C [576,2512][864,2792] 123 Cập nhật Tab 3 trong tổng số 5
+C [864,2512][1152,2792] 187 Duyệt Tab 4 trong tổng số 5
+C [1152,2512][1440,2792] Thêm Tab 5 trong tổng số 5

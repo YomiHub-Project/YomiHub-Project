@@ -1,0 +1,11 @@
+C [0,0][1080,2220] Bỏ qua
+- [168,412][912,496] Không tìm thấy nguồn
+- [168,538][912,716] Các nguồn trong bản sao lưu không khớp với tiện ích đã cài. Giữ tên gốc (nhập nhưng không có nguồn hoạt động), hoặc chuyển sang tiện ích đã cài để các bộ này cập nhật được.
+C [168,737][912,895] XBatCat Giữ tên gốc (không có nguồn hoạt động)
+C [168,895][912,1052] (Không rõ nguồn) Giữ tên gốc (không có nguồn hoạt động)
+C [168,1052][912,1210] Nguồn anime trên thiết bị Giữ tên gốc (không có nguồn hoạt động)
+C [168,1210][912,1367] AnimeOnsen Giữ tên gốc (không có nguồn hoạt động)
+C [168,1367][912,1525] SupJav Giữ tên gốc (không có nguồn hoạt động)
+C [168,1525][912,1682] TruyenGG Giữ tên gốc (không có nguồn hoạt động)
+C [576,1745][744,1871] Hủy
+C [744,1745][912,1871] OK

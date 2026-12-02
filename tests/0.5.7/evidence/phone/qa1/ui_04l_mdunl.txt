@@ -1,0 +1,15 @@
+C [14,97][182,265] Quay lại
+- [252,127][712,235] MangaDex (unlocked)
+C [768,97][936,265] Đã tải & cục bộ
+C [936,97][1104,265] 
+C [1104,97][1272,265] Hiển thị menu
+C [1272,97][1440,265] Hiển thị menu
+C [28,306][405,408] Phổ biến
+C [461,306][838,408] Mới nhất
+C [894,306][1208,408] Bộ lọc
+C [0,517][720,1639] Nhỏ Em Họ Của Tôi
+C [720,517][1440,1639] Shirley Madison
+C [0,1639][720,2760] My Student
+C [720,1639][1440,2760] Lý Trí của Taika
+C [0,2760][720,2792] 
+C [720,2760][1440,2792] My Youth Begins on a Train Platform with a Top-Tier Gal from Another School.

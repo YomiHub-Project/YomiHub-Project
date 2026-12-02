@@ -1,0 +1,1204 @@
+[   0.000][v][cplayer] mpv v0.39.0-dirty Copyright © 2000-2024 mpv/MPlayer/mplayer2 projects
+[   0.000][v][cplayer]  built on Aug  5 2025 23:51:48
+[   0.000][v][cplayer] libplacebo version: v7.349.0 (v7.349.0)
+[   0.000][v][cplayer] FFmpeg version: n7.1
+[   0.000][v][cplayer] FFmpeg library versions:
+[   0.000][v][cplayer]    libavcodec      61.19.100
+[   0.000][v][cplayer]    libavfilter     10.4.100
+[   0.000][v][cplayer]    libavformat     61.7.100
+[   0.000][v][cplayer]    libavutil       59.39.100
+[   0.000][v][cplayer]    libswresample   5.3.100
+[   0.000][v][cplayer]    libswscale      8.3.100
+[   0.000][v][cplayer] Configuration: -Dgpl=false -Dlibmpv=true -Dcplayer=false -Dlua=enabled -Diconv=disabled -Djavascript=disabled -Dmanpage-build=disabled -Ddefault_library=shared -Dprefer_static=True --cross-file=/home/runner/work/libmpv-android-video-build/libmpv-android-video-build/buildscripts/prefix/arm64-v8a/crossfile.txt
+[   0.000][v][cplayer] List of enabled features: android android-media-ndk build-date cplugins egl-android ffmpeg gl glibc-thread-name libass libdl libplacebo linux-fstatfs lua memrchr opensles posix ppoll pthread-condattr-setclock vector vt.h zlib
+[   0.000][d][global] home path: '' -> '/storage/emulated/0/YomiHub/mpv'
+[   0.000][d][global] user path: '~~home/' -> '/storage/emulated/0/YomiHub/mpv'
+[   0.000][d][global] user path: '~~old_home/' -> ''
+[   0.000][d][global] config path: 'encoding-profiles.conf' -/-> '/storage/emulated/0/YomiHub/mpv/encoding-profiles.conf'
+[   0.000][d][global] config path: 'mpv.conf' -> '/storage/emulated/0/YomiHub/mpv/mpv.conf'
+[   0.000][d][global] config path: 'config' -/-> '/storage/emulated/0/YomiHub/mpv/config'
+[   0.000][v][cplayer] Reading config file /storage/emulated/0/YomiHub/mpv/mpv.conf
+[   0.000][v][file] Opening /storage/emulated/0/YomiHub/mpv/mpv.conf
+[   0.000][d][file] resize stream to 131072 bytes, drop 0 bytes
+[   0.000][d][file] Stream opened successfully.
+[   0.000][v][cplayer] Applying profile 'default'...
+[   0.000][v][cplayer] Setting option 'glsl-shaders' = '' (flags = 4)
+[   0.000][v][cplayer] Setting option 'log-file' = '/sdcard/YomiHub/p8f_mpv.log' (flags = 4)
+[   0.000][v][cplayer] Setting option 'msg-level' = 'all=v' (flags = 4)
+[   0.000][d][global] config path: 'input.conf' -> '/storage/emulated/0/YomiHub/mpv/input.conf'
+[   0.000][d][global] user path: '/storage/emulated/0/YomiHub/mpv/input.conf' -> '/storage/emulated/0/YomiHub/mpv/input.conf'
+[   0.000][v][file] Opening /storage/emulated/0/YomiHub/mpv/input.conf
+[   0.000][d][file] resize stream to 131072 bytes, drop 0 bytes
+[   0.000][d][file] Stream opened successfully.
+[   0.000][v][input] Parsing input config file /storage/emulated/0/YomiHub/mpv/input.conf
+[   0.000][v][input] Input config file /storage/emulated/0/YomiHub/mpv/input.conf parsed: 0 binds
+[   0.000][d][global] user path: '/sdcard/YomiHub/p8f_mpv.log' -> '/sdcard/YomiHub/p8f_mpv.log'
+[   0.011][v][cplayer] mpv v0.39.0-dirty Copyright © 2000-2024 mpv/MPlayer/mplayer2 projects
+[   0.011][v][cplayer]  built on Aug  5 2025 23:51:48
+[   0.011][v][cplayer] libplacebo version: v7.349.0 (v7.349.0)
+[   0.011][v][cplayer] FFmpeg version: n7.1
+[   0.011][v][cplayer] FFmpeg library versions:
+[   0.011][v][cplayer]    libavcodec      61.19.100
+[   0.011][v][cplayer]    libavfilter     10.4.100
+[   0.011][v][cplayer]    libavformat     61.7.100
+[   0.011][v][cplayer]    libavutil       59.39.100
+[   0.011][v][cplayer]    libswresample   5.3.100
+[   0.011][v][cplayer]    libswscale      8.3.100
+[   0.011][v][cplayer] Configuration: -Dgpl=false -Dlibmpv=true -Dcplayer=false -Dlua=enabled -Diconv=disabled -Djavascript=disabled -Dmanpage-build=disabled -Ddefault_library=shared -Dprefer_static=True --cross-file=/home/runner/work/libmpv-android-video-build/libmpv-android-video-build/buildscripts/prefix/arm64-v8a/crossfile.txt
+[   0.011][v][cplayer] List of enabled features: android android-media-ndk build-date cplugins egl-android ffmpeg gl glibc-thread-name libass libdl libplacebo linux-fstatfs lua memrchr opensles posix ppoll pthread-condattr-setclock vector vt.h zlib
+[   0.011][d][ytdl_hook] Loading lua script @ytdl_hook.lua...
+[   0.011][d][stats] Loading lua script @stats.lua...
+[   0.012][d][console] Loading lua script @console.lua...
+[   0.012][d][auto_profiles] Loading lua script @auto_profiles.lua...
+[   0.012][d][select] Loading lua script @select.lua...
+[   0.012][d][ytdl_hook] loading mp.defaults
+[   0.013][d][global] config path: 'scripts' -> '/storage/emulated/0/YomiHub/mpv/scripts'
+[   0.013][d][console] loading mp.defaults
+[   0.013][d][auto_profiles] loading mp.defaults
+[   0.013][d][init_aniyomi_functions] Loading lua script /storage/emulated/0/YomiHub/mpv/scripts/init_aniyomi_functions.lua...
+[   0.014][d][init_shader_functions] Loading lua script /storage/emulated/0/YomiHub/mpv/scripts/init_shader_functions.lua...
+[   0.014][d][stats] loading mp.defaults
+[   0.015][d][init_aniyomi_functions] loading mp.defaults
+[   0.016][d][skip_to_silence] Loading lua script /storage/emulated/0/YomiHub/mpv/scripts/skip_to_silence.lua...
+[   0.017][d][chapter_titles] Loading lua script /storage/emulated/0/YomiHub/mpv/scripts/chapter_titles.lua...
+[   0.018][d][init_aniyomi_functions] loading file /storage/emulated/0/YomiHub/mpv/scripts/init_aniyomi_functions.lua
+[   0.018][d][init_custom_buttons] Loading lua script /storage/emulated/0/YomiHub/mpv/scripts/init_custom_buttons.lua...
+[   0.018][d][select] loading mp.defaults
+[   0.019][d][init_shader_functions] loading mp.defaults
+[   0.019][d][auto_profiles] loading @auto_profiles.lua
+[   0.023][d][skip_to_silence] loading mp.defaults
+[   0.023][d][chapter_titles] loading mp.defaults
+[   0.023][d][init_shader_functions] loading file /storage/emulated/0/YomiHub/mpv/scripts/init_shader_functions.lua
+[   0.023][d][skip_to_silence] loading file /storage/emulated/0/YomiHub/mpv/scripts/skip_to_silence.lua
+[   0.023][d][chapter_titles] loading file /storage/emulated/0/YomiHub/mpv/scripts/chapter_titles.lua
+[   0.023][d][console] loading @console.lua
+[   0.023][d][skip_to_silence] reading options for skip_to_silence
+[   0.023][d][global] config path: 'script-opts/skip_to_silence.conf' -/-> '/storage/emulated/0/YomiHub/mpv/script-opts/skip_to_silence.conf'
+[   0.024][d][skip_to_silence] script-opts/skip_to_silence.conf not found.
+[   0.024][d][global] config path: 'lua-settings/skip_to_silence.conf' -/-> '/storage/emulated/0/YomiHub/mpv/lua-settings/skip_to_silence.conf'
+[   0.024][d][skip_to_silence] lua-settings/skip_to_silence.conf not found.
+[   0.027][d][ytdl_hook] loading @ytdl_hook.lua
+[   0.027][d][stats] loading @stats.lua
+[   0.028][d][ytdl_hook] reading options for ytdl_hook
+[   0.028][d][global] config path: 'script-opts/ytdl_hook.conf' -/-> '/storage/emulated/0/YomiHub/mpv/script-opts/ytdl_hook.conf'
+[   0.028][d][ytdl_hook] script-opts/ytdl_hook.conf not found.
+[   0.029][d][global] config path: 'lua-settings/ytdl_hook.conf' -/-> '/storage/emulated/0/YomiHub/mpv/lua-settings/ytdl_hook.conf'
+[   0.029][d][ytdl_hook] lua-settings/ytdl_hook.conf not found.
+[   0.029][v][cplayer] Waiting for scripts...
+[   0.029][d][init_custom_buttons] loading mp.defaults
+[   0.032][d][init_custom_buttons] loading file /storage/emulated/0/YomiHub/mpv/scripts/init_custom_buttons.lua
+[   0.033][d][select] loading @select.lua
+[   0.033][d][global] config path: 'scripts' -> '/storage/emulated/0/YomiHub/mpv/scripts'
+[   0.033][d][stats] reading options for stats
+[   0.033][d][global] config path: 'script-opts/stats.conf' -/-> '/storage/emulated/0/YomiHub/mpv/script-opts/stats.conf'
+[   0.033][d][stats] script-opts/stats.conf not found.
+[   0.033][d][global] config path: 'lua-settings/stats.conf' -/-> '/storage/emulated/0/YomiHub/mpv/lua-settings/stats.conf'
+[   0.034][d][stats] lua-settings/stats.conf not found.
+[   0.035][d][cplayer] Run command: define-section, flags=64, args=[name="input_stats", contents="", flags="default"]
+[   0.035][d][cplayer] Run command: define-section, flags=64, args=[name="input_select", contents="", flags="default"]
+[   0.035][d][cplayer] Run command: enable-section, flags=64, args=[name="input_stats", flags="allow-hide-cursor+allow-vo-dragging"]
+[   0.035][d][cplayer] Run command: enable-section, flags=64, args=[name="input_select", flags="allow-hide-cursor+allow-vo-dragging"]
+[   0.035][d][cplayer] Run command: define-section, flags=64, args=[name="input_forced_stats", contents="", flags="force"]
+[   0.036][d][cplayer] Run command: define-section, flags=64, args=[name="input_forced_select", contents="", flags="force"]
+[   0.036][d][cplayer] Run command: enable-section, flags=64, args=[name="input_forced_select", flags="allow-hide-cursor+allow-vo-dragging"]
+[   0.036][d][cplayer] Run command: enable-section, flags=64, args=[name="input_forced_stats", flags="allow-hide-cursor+allow-vo-dragging"]
+[   0.037][d][console] reading options for console
+[   0.037][d][global] config path: 'script-opts/console.conf' -/-> '/storage/emulated/0/YomiHub/mpv/script-opts/console.conf'
+[   0.037][d][console] script-opts/console.conf not found.
+[   0.037][d][global] config path: 'lua-settings/console.conf' -/-> '/storage/emulated/0/YomiHub/mpv/lua-settings/console.conf'
+[   0.037][d][console] lua-settings/console.conf not found.
+[   0.038][v][cplayer] Done loading scripts.
+[   0.040][d][cplayer] Run command: define-section, flags=64, args=[name="input_console", contents="", flags="default"]
+[   0.041][d][cplayer] Run command: enable-section, flags=64, args=[name="input_console", flags="allow-hide-cursor+allow-vo-dragging"]
+[   0.041][d][cplayer] Run command: define-section, flags=64, args=[name="input_forced_console", contents="", flags="force"]
+[   0.041][d][cplayer] Run command: enable-section, flags=64, args=[name="input_forced_console", flags="allow-hide-cursor+allow-vo-dragging"]
+[   0.069][v][cplayer] Set property: idle="yes" -> 1
+[   0.069][v][cplayer] Set property: pause="yes" -> 1
+[   0.069][v][cplayer] Set property: keep-open="yes" -> 1
+[   0.069][v][cplayer] Set property: audio-display="no" -> 1
+[   0.069][v][cplayer] Set property: network-timeout="5" -> 1
+[   0.071][v][cplayer] Set property: scale="bilinear" -> 1
+[   0.071][v][cplayer] Set property: dscale="bilinear" -> 1
+[   0.071][v][cplayer] Set property: dither="no" -> 1
+[   0.071][v][cplayer] Set property: cache="yes" -> 1
+[   0.071][v][cplayer] Set property: cache-on-disk="yes" -> 1
+[   0.071][v][cplayer] Set property: hr-seek="yes" -> 1
+[   0.071][v][cplayer] Set property: hr-seek-framedrop="no" -> 1
+[   0.072][v][cplayer] Set property: correct-downscaling="no" -> 1
+[   0.072][v][cplayer] Set property: linear-downscaling="no" -> 1
+[   0.072][v][cplayer] Set property: sigmoid-upscaling="no" -> 1
+[   0.072][v][cplayer] Set property: hdr-compute-peak="no" -> 1
+[   0.072][v][cplayer] Set property: ao="opensles" -> 1
+[   0.072][v][cplayer] Set property: subs-fallback="yes" -> 1
+[   0.072][v][cplayer] Set property: subs-with-matching-audio="yes" -> 1
+[   0.072][v][cplayer] Set property: osc="no" -> 1
+[   0.072][v][cplayer] Set property: osd-level="0" -> 1
+[   0.072][v][cplayer] Set property: title="package:media_kit" -> 1
+[   0.073][v][cplayer] Set property: demuxer-max-bytes="33554432" -> 1
+[   0.073][v][cplayer] Set property: demuxer-max-back-bytes="33554432" -> 1
+[   0.073][v][cplayer] Set property: vo="null" -> 1
+[   0.073][v][cplayer] Set property: demuxer-lavf-o="seg_max_retry=5,strict=experimental,allowed_extensions=ALL,protocol_whitelist=[udp,rtp,tcp,tls,data,file,http,https,crypto]" -> 1
+[   0.073][v][cplayer] Set property: sub-ass="yes" -> 1
+[   0.074][v][cplayer] Set property: sub-visibility="yes" -> 1
+[   0.074][v][cplayer] Set property: secondary-sub-visibility="yes" -> 1
+[   0.201][v][cplayer] Set property: vo="null" -> 1
+[   0.201][v][cplayer] Set property: android-surface-size="1x1" -> 1
+[   0.202][v][cplayer] Set property: wid="10950" -> 1
+[   0.202][v][cplayer] Set property: vo="gpu" -> 1
+[   0.204][v][cplayer] Set property: vo="null" -> 1
+[   0.204][v][cplayer] Set property: hwdec="mediacodec-copy" -> 1
+[   0.204][v][cplayer] Set property: vid="auto" -> 1
+[   0.204][v][cplayer] Set property: opengl-es="yes" -> 1
+[   0.204][v][cplayer] Set property: force-window="yes" -> 1
+[   0.205][v][cplayer] Set property: gpu-context="android" -> 1
+[   0.205][v][cplayer] Set property: sub-use-margins="no" -> 1
+[   0.205][v][cplayer] Set property: sub-font-provider="none" -> 1
+[   0.205][v][cplayer] Set property: sub-scale-with-window="yes" -> 1
+[   0.205][v][cplayer] Set property: hwdec-codecs="h264,hevc,mpeg4,mpeg2video,vp8,vp9,av1" -> 1
+[   0.205][v][cplayer] Set property: user-data/current-anime/intro-length="85" -> 1
+[   0.206][d][cplayer] Run command: seek, flags=64, args=[target="0.000000", flags="absolute", legacy="unused"]
+[   0.221][v][cplayer] Set property: sub-fonts-dir="/data/user/0/com.yomihub.app/app_flutter" -> 1
+[   0.221][v][cplayer] Set property: sub-font="Droid Sans Fallback" -> 1
+[   0.221][d][cplayer] Run command: load-script, flags=64, args=[filename="/storage/emulated/0/YomiHub/mpv/scripts/init_custom_buttons.lua"]
+[   0.221][d][global] user path: '/storage/emulated/0/YomiHub/mpv/scripts/init_custom_buttons.lua' -> '/storage/emulated/0/YomiHub/mpv/scripts/init_custom_buttons.lua'
+[   0.221][d][init_custom_buttons2] Loading lua script /storage/emulated/0/YomiHub/mpv/scripts/init_custom_buttons.lua...
+[   0.221][v][cplayer] Set property: http-proxy="" -> 1
+[   0.221][v][cplayer] Set property: speed=1.000000 -> 1
+[   0.221][d][init_custom_buttons2] loading mp.defaults
+[   0.224][d][init_custom_buttons2] loading file /storage/emulated/0/YomiHub/mpv/scripts/init_custom_buttons.lua
+[   0.224][d][global] config path: 'scripts' -> '/storage/emulated/0/YomiHub/mpv/scripts'
+[   0.229][d][cplayer] Run command: stop, flags=64, args=[flags=""]
+[   0.231][d][cplayer] Run command: playlist-clear, flags=64, args=[]
+[   0.232][d][cplayer] Run command: playlist-play-index, flags=64, args=[index="none"]
+[   0.233][v][cplayer] Set property: pause=true -> 1
+[   0.534][d][cplayer] Run command: loadlist, flags=64, args=[url="/data/user/0/com.yomihub.app/files/b00274c6-1245-4376-a3f2-d2ec2aef767b", flags="append", index="-1"]
+[   0.535][v][playlist_parser] Parsing playlist file /data/user/0/com.yomihub.app/files/b00274c6-1245-4376-a3f2-d2ec2aef767b...
+[   0.535][v][file] Opening /data/user/0/com.yomihub.app/files/b00274c6-1245-4376-a3f2-d2ec2aef767b
+[   0.535][d][file] resize stream to 131072 bytes, drop 0 bytes
+[   0.535][d][file] Stream opened successfully.
+[   0.535][v][demux] Trying demuxers for level=request.
+[   0.536][d][demux] Trying demuxer: playlist (force-level: request)
+[   0.537][w][playlist] Reading plaintext playlist.
+[   0.537][v][playlist] demuxer read all data; closing stream
+[   0.537][v][demux] Detected file format: txt (Playlist file)
+[   0.537][v][playlist_parser] Playlist successfully parsed
+[   0.538][d][global] state path: 'watch_later' -> '/storage/emulated/0/YomiHub/mpv/watch_later'
+[   0.542][v][cplayer] Set property: pause=false -> 1
+[   0.543][v][cplayer] Set property: playlist-pos=0 -> 1
+[   0.543][v][cplayer] Running hook: auto_profiles/on_before_start_file
+[   0.544][d][global] state path: 'watch_later' -> '/storage/emulated/0/YomiHub/mpv/watch_later'
+[   0.544][i][cplayer] Playing: http://127.0.0.1:41083/yh_hls?u=https%3A%2F%2Fv7.kkphimplayer7.com%2F20260712%2FVyM0LcAY%2Findex.m3u8&h=eyJVc2VyLUFnZW50IjoiTW96aWxsYS81LjAgKExpbnV4OyBBbmRyb2lkIDE0OyBQaXhlbCA4KSBBcHBsZVdlYktpdC81MzcuMzYgKEtIVE1MLCBsaWtlIEdlY2tvKSBDaHJvbWUvMTQwLjAuMC4wIE1vYmlsZSBTYWZhcmkvNTM3LjM2IiwiUmVmZXJlciI6Imh0dHBzOi8vaG90cGhpbS5vcmcvIn0=
+[   0.544][v][cplayer] Running hook: ytdl_hook/on_load
+[   0.545][v][cplayer] Running hook: ytdl_hook/on_load
+[   0.546][v][ytdl_hook] playlist hook
+[   0.546][v][cplayer] Running hook: auto_profiles/on_load
+[   0.546][v][cplayer] Running hook: main/on_load
+[   0.547][v][cplayer] Set property: http-header-fields=["User-Agent: Mozilla/5.0 (Linux; Android 14; Pixel 8) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/140.0.0.0 Mobile Safari/537.36","Referer: https://hotphim.org/"] -> 1
+[   0.547][v][cplayer] Set property: start="0.000" -> 1
+[   0.549][v][stream_callback] Opening http://127.0.0.1:41083/yh_hls?u=https%3A%2F%2Fv7.kkphimplayer7.com%2F20260712%2FVyM0LcAY%2Findex.m3u8&h=eyJVc2VyLUFnZW50IjoiTW96aWxsYS81LjAgKExpbnV4OyBBbmRyb2lkIDE0OyBQaXhlbCA4KSBBcHBsZVdlYktpdC81MzcuMzYgKEtIVE1MLCBsaWtlIEdlY2tvKSBDaHJvbWUvMTQwLjAuMC4wIE1vYmlsZSBTYWZhcmkvNTM3LjM2IiwiUmVmZXJlciI6Imh0dHBzOi8vaG90cGhpbS5vcmcvIn0=
+[   0.549][v][ffmpeg] Opening http://127.0.0.1:41083/yh_hls?u=https%3A%2F%2Fv7.kkphimplayer7.com%2F20260712%2FVyM0LcAY%2Findex.m3u8&h=eyJVc2VyLUFnZW50IjoiTW96aWxsYS81LjAgKExpbnV4OyBBbmRyb2lkIDE0OyBQaXhlbCA4KSBBcHBsZVdlYktpdC81MzcuMzYgKEtIVE1MLCBsaWtlIEdlY2tvKSBDaHJvbWUvMTQwLjAuMC4wIE1vYmlsZSBTYWZhcmkvNTM3LjM2IiwiUmVmZXJlciI6Imh0dHBzOi8vaG90cGhpbS5vcmcvIn0=
+[   0.549][d][ffmpeg] tcp: Starting connection attempt to 127.0.0.1 port 41083
+[   0.553][d][ffmpeg] tcp: Successfully connected to 127.0.0.1 port 41083
+[   0.963][v][ffmpeg] Could not set AVOption tls_verify='0'
+[   0.963][d][ffmpeg] resize stream to 131072 bytes, drop 0 bytes
+[   0.963][v][ffmpeg] Mime-type: 'application/vnd.apple.mpegurl'
+[   0.963][d][ffmpeg] Stream opened successfully.
+[   0.963][v][demux] Trying demuxers for level=normal.
+[   0.963][d][demux] Trying demuxer: directory (force-level: normal)
+[   0.964][d][demux] Trying demuxer: disc (force-level: normal)
+[   0.965][d][demux] Trying demuxer: edl (force-level: normal)
+[   0.965][d][demux] Trying demuxer: cue (force-level: normal)
+[   0.965][d][demux] Trying demuxer: rawaudio (force-level: normal)
+[   0.965][d][demux] Trying demuxer: rawvideo (force-level: normal)
+[   0.965][d][demux] Trying demuxer: mkv (force-level: normal)
+[   0.965][d][demux] Trying demuxer: lavf (force-level: normal)
+[   0.975][v][lavf] Found 'hls' at score=100 size=421.
+[   0.976][d][ffmpeg] tcp: Starting connection attempt to 127.0.0.1 port 41083
+[   0.977][d][ffmpeg] tcp: Successfully connected to 127.0.0.1 port 41083
+[   1.288][v][ffmpeg/demuxer] hls: Opening 'http://127.0.0.1:41083/yh_hls?u=https%3A%2F%2Fv7.kkphimplayer7.com%2F20260712%2FVyM0LcAY%2F3500kb%2Fhls%2Findex.m3u8&h=eyJVc2VyLUFnZW50IjoiTW96aWxsYS81LjAgKExpbnV4OyBBbmRyb2lkIDE0OyBQaXhlbCA4KSBBcHBsZVdlYktpdC81MzcuMzYgKEtIVE1MLCBsaWtlIEdlY2tvKSBDaHJvbWUvMTQwLjAuMC4wIE1vYmlsZSBTYWZhcmkvNTM3LjM2IiwiUmVmZXJlciI6Imh0dHBzOi8vaG90cGhpbS5vcmcvIn0=' for reading
+[   1.288][d][ffmpeg] tcp: Starting connection attempt to 127.0.0.1 port 41083
+[   1.290][d][ffmpeg] tcp: Successfully connected to 127.0.0.1 port 41083
+[   1.671][v][ffmpeg/demuxer] hls: Skip ('#EXT-X-VERSION:3')
+[   1.672][v][ffmpeg/demuxer] hls: Skip ('#EXT-X-DISCONTINUITY')
+[   1.683][v][ffmpeg/demuxer] hls: Skip ('#EXT-X-DISCONTINUITY')
+[   1.738][d][ffmpeg/demuxer] hls: HLS request for url 'https://v7.kkphimplayer7.com/20260712/VyM0LcAY/3500kb/hls/H2dQcHGf.ts', offset 0, playlist 0
+[   1.739][v][ffmpeg/demuxer] hls: Opening 'https://v7.kkphimplayer7.com/20260712/VyM0LcAY/3500kb/hls/H2dQcHGf.ts' for reading
+[   1.744][d][ffmpeg] tcp: Starting connection attempt to 85.149.232.26 port 443
+[   1.834][d][ffmpeg] tcp: Successfully connected to 85.149.232.26 port 443
+[   2.020][d][ffmpeg/demuxer] hls: HLS request for url 'https://v7.kkphimplayer7.com/20260712/VyM0LcAY/3500kb/hls/xExYyKom.ts', offset 0, playlist 0
+[   2.020][v][ffmpeg/demuxer] hls: Opening 'https://v7.kkphimplayer7.com/20260712/VyM0LcAY/3500kb/hls/xExYyKom.ts' for reading
+[   2.028][d][ffmpeg] tcp: Starting connection attempt to 85.149.232.26 port 443
+[   2.067][d][ffmpeg] tcp: Successfully connected to 85.149.232.26 port 443
+[   2.496][v][lavf] Could not set AVOption strict='experimental'
+[   2.497][v][lavf] Could not set AVOption tls_verify='0'
+[   2.518][d][ffmpeg/video] h264: Reinit context to 1920x1088, pix_fmt: yuv420p
+[   2.602][v][lavf] avformat_find_stream_info() finished after 0 bytes.
+[   2.602][v][demux] Detected file format: hls (libavformat)
+[   2.602][d][global] cache path: '' -> '/storage/emulated/0/YomiHub/mpv'
+[   2.605][v][cplayer] Opening done: http://127.0.0.1:41083/yh_hls?u=https%3A%2F%2Fv7.kkphimplayer7.com%2F20260712%2FVyM0LcAY%2Findex.m3u8&h=eyJVc2VyLUFnZW50IjoiTW96aWxsYS81LjAgKExpbnV4OyBBbmRyb2lkIDE0OyBQaXhlbCA4KSBBcHBsZVdlYktpdC81MzcuMzYgKEtIVE1MLCBsaWtlIEdlY2tvKSBDaHJvbWUvMTQwLjAuMC4wIE1vYmlsZSBTYWZhcmkvNTM3LjM2IiwiUmVmZXJlciI6Imh0dHBzOi8vaG90cGhpbS5vcmcvIn0=
+[   2.606][d][global] config path: 'sub' -/-> '/storage/emulated/0/YomiHub/mpv/sub'
+[   2.606][v][cplayer] Running hook: ytdl_hook/on_preloaded
+[   2.606][v][cplayer] Running hook: auto_profiles/on_preloaded
+[   2.607][v][lavf] select track 0
+[   2.607][v][lavf] select track 1
+[   2.607][i][cplayer]  ● Video  --vid=1  (h264 1920x1080 25 fps 3500 kbps)
+[   2.607][i][cplayer]  ● Audio  --aid=1  (aac 2ch 44100 Hz 3500 kbps)
+[   2.608][v][vd] Container reported FPS: 25.000000
+[   2.608][v][vd] Codec list:
+[   2.608][v][vd]     h264 - (null)
+[   2.608][v][vd]     h264_v4l2m2m (h264) - (null)
+[   2.608][v][vd]     h264_mediacodec (h264) - (null)
+[   2.608][v][vd] Opening decoder h264
+[   2.609][v][vd] Looking at hwdec h264_mediacodec-mediacodec-copy...
+[   2.609][v][vd] Trying hardware decoding via h264_mediacodec-mediacodec-copy.
+[   2.609][v][vd] Using underlying hw-decoder 'h264_mediacodec'
+[   2.609][d][ffmpeg] h264_mp4toannexb: The input looks like it is Annex B already
+[   2.610][v][vd] Pixel formats supported by decoder: mediacodec
+[   2.610][v][vd] Codec profile: unknown (0x64)
+[   2.610][v][vd] Requesting pixfmt 'mediacodec' from decoder.
+[   2.610][e][ffmpeg/video] h264_mediacodec: Both surface and native_window are NULL
+[   2.610][v][ffmpeg/video] h264_mediacodec: Using surface 0x0
+[   2.790][v][ffmpeg/video] h264_mediacodec: Output crop parameters top=0 bottom=1079 left=0 right=1919, resulting dimensions width=1920 height=1080
+[   2.790][v][ffmpeg/video] h264_mediacodec: MediaCodec started successfully: codec = OMX.Exynos.avc.dec, ret = 0
+[   2.790][v][vd] Selected decoder: h264
+[   2.790][v][vf] User filter list:
+[   2.790][v][vf]   (empty)
+[   2.791][v][ad] Codec list:
+[   2.791][v][ad]     aac - (null)
+[   2.791][v][ad]     aac_fixed (aac) - (null)
+[   2.791][v][ad]     aac_mediacodec (aac) - (null)
+[   2.791][v][ad] Opening decoder aac
+[   2.791][v][ad] Requesting 1 threads for decoding.
+[   2.792][v][ad] Selected decoder: aac
+[   2.793][v][af] User filter list:
+[   2.793][v][af]   (empty)
+[   2.793][v][cplayer] Starting playback...
+[   2.794][v][lavf] queuing seek to 1.480000
+[   2.794][v][lavf] execute seek (to 1.480000 flags 32)
+[   2.794][d][ffmpeg] AVIOContext: Statistics: 425984 bytes read, 0 seeks
+[   2.794][d][ffmpeg] AVIOContext: Statistics: 0 bytes read, 0 seeks
+[   2.795][v][lavf] seek done
+[   2.858][v][cplayer] hr-seek, skipping to 0.000000 (no framedrop)
+[   2.859][d][ffmpeg/demuxer] hls: HLS request for url 'https://v7.kkphimplayer7.com/20260712/VyM0LcAY/3500kb/hls/H2dQcHGf.ts', offset 0, playlist 0
+[   2.859][v][ffmpeg/demuxer] hls: Opening 'https://v7.kkphimplayer7.com/20260712/VyM0LcAY/3500kb/hls/H2dQcHGf.ts' for reading
+[   2.862][v][cplayer] Set property: user-data/mangayomi/chapter_titles="[]" -> 1
+[   2.867][d][ffmpeg] tcp: Starting connection attempt to 85.149.232.26 port 443
+[   2.904][d][ffmpeg] tcp: Successfully connected to 85.149.232.26 port 443
+[   3.216][d][ffmpeg/demuxer] hls: HLS request for url 'https://v7.kkphimplayer7.com/20260712/VyM0LcAY/3500kb/hls/xExYyKom.ts', offset 0, playlist 0
+[   3.217][v][ffmpeg/demuxer] hls: Opening 'https://v7.kkphimplayer7.com/20260712/VyM0LcAY/3500kb/hls/xExYyKom.ts' for reading
+[   3.224][d][ffmpeg] tcp: Starting connection attempt to 85.149.232.26 port 443
+[   3.272][d][ffmpeg] tcp: Successfully connected to 85.149.232.26 port 443
+[   3.530][d][lavf] stream 1: resize index to 128
+[   3.532][v][af] [in] 44100Hz stereo 2ch floatp
+[   3.532][v][af] [userspeed] 44100Hz stereo 2ch floatp
+[   3.532][v][af] [userspeed] (disabled)
+[   3.533][v][af] [convert] 44100Hz stereo 2ch floatp
+[   3.568][v][ffmpeg/video] h264_mediacodec: Output MediaFormat changed to {crop-right=1919, vendor.rtc-ext-dec-caps-vt-driver-version.number=180315, vendor.rtc-ext-dec-low-latency.enable=0, color-format=21, slice-height=1088, image-data=java.nio.HeapByteBuffer[pos=0 lim=104 cap=104], mime=video/raw, vendor.sec-ext-dec-compressed-color-format=0, stride=1920, color-standard=1, color-transfer=3, crop-bottom=1079, crop-left=0, width=1920, crop-top=0, height=1088}
+[   3.569][v][ffmpeg/video] h264_mediacodec: Output crop parameters top=0 bottom=1079 left=0 right=1919, resulting dimensions width=1920 height=1080
+[   3.608][i][vd] Using hardware decoding (mediacodec-copy).
+[   3.609][v][vd] Decoder format: 1920x1080 nv12 bt.709/bt.709/bt.1886/limited/auto CL=mpeg2/4/h264 crop=1920x1080+0+0
+[   3.609][v][vf] [in] 1920x1080 nv12 bt.709/bt.709/bt.1886/limited/display CL=mpeg2/4/h264 crop=1920x1080+0+0
+[   3.609][v][vf] [userdeint] 1920x1080 nv12 bt.709/bt.709/bt.1886/limited/display CL=mpeg2/4/h264 crop=1920x1080+0+0
+[   3.610][v][vf] [userdeint] (disabled)
+[   3.610][v][vf] [autorotate] 1920x1080 nv12 bt.709/bt.709/bt.1886/limited/display CL=mpeg2/4/h264 crop=1920x1080+0+0
+[   3.610][v][vf] [autorotate] (disabled)
+[   3.610][v][vf] [convert] 1920x1080 nv12 bt.709/bt.709/bt.1886/limited/display CL=mpeg2/4/h264 crop=1920x1080+0+0
+[   3.610][v][vf] [convert] (disabled)
+[   3.610][v][vf] [out] 1920x1080 nv12 bt.709/bt.709/bt.1886/limited/display CL=mpeg2/4/h264 crop=1920x1080+0+0
+[   3.611][v][ao] Trying audio driver 'opensles'
+[   3.611][v][ao/opensles] requested format: 44100 Hz, stereo channels, floatp
+[   3.629][v][ao/opensles] device buffer: 11025 samples.
+[   3.629][v][ao/opensles] using soft-buffer of 11025 samples.
+[   3.629][i][cplayer] AO: [opensles] 44100Hz stereo 2ch float
+[   3.630][v][cplayer] AO: Description: OpenSL ES audio output
+[   3.631][v][autoconvert] inserting resampler
+[   3.631][v][swresample] format change, reinitializing resampler
+[   3.631][v][swresample] 44100Hz stereo floatp -> 44100Hz stereo float
+[   3.632][v][af] [out] 44100Hz stereo 2ch float
+[   3.639][i][cplayer] VO: [null] 1920x1080 nv12
+[   3.639][v][cplayer] VO: Description: Null video output
+[   3.639][v][vo/null] reconfig to 1920x1080 nv12 bt.709/bt.709/bt.1886/limited/display CL=mpeg2/4/h264 crop=1920x1080+0+0
+[   3.640][v][cplayer] first video frame after restart shown
+[   3.642][v][cplayer] audio ready
+[   3.642][d][cplayer] starting video playback
+[   3.642][v][cplayer] starting audio playback
+[   3.644][v][cplayer] playback restart complete @ 0.000000, audio=playing, video=playing
+[   3.970][v][cplayer] Set property: vo="null" -> 1
+[   4.007][v][cplayer] Set property: android-surface-size="1920x1080" -> 1
+[   4.007][v][cplayer] Set property: wid="11158" -> 1
+[   4.008][d][vd] Uninit decoder.
+[   4.041][d][ffmpeg/demuxer] hls: HLS request for url 'https://v7.kkphimplayer7.com/20260712/VyM0LcAY/3500kb/hls/fZmI8nNm.ts', offset 0, playlist 0
+[   4.041][v][ffmpeg] https: Opening 'https://v7.kkphimplayer7.com/20260712/VyM0LcAY/3500kb/hls/fZmI8nNm.ts' for reading
+[   4.108][d][lavf] stream 0: resize index to 128
+[   4.114][v][vo/gpu/opengl] Initializing GPU context 'android'
+[   4.114][v][vo/gpu/opengl] EGL_VERSION=1.4 Android META-EGL
+[   4.114][v][vo/gpu/opengl] EGL_VENDOR=Android
+[   4.114][v][vo/gpu/opengl] EGL_CLIENT_APIS=OpenGL_ES
+[   4.114][v][vo/gpu/opengl] Trying to create GLES 2.x + context.
+[   4.114][d][vo/gpu/opengl] Chosen EGLConfig:
+[   4.114][d][vo/gpu/opengl]   EGL_CONFIG_ID=0x19
+[   4.114][d][vo/gpu/opengl]   EGL_RED_SIZE=0xa
+[   4.115][d][vo/gpu/opengl]   EGL_GREEN_SIZE=0xa
+[   4.115][d][vo/gpu/opengl]   EGL_BLUE_SIZE=0xa
+[   4.115][d][vo/gpu/opengl]   EGL_ALPHA_SIZE=0x2
+[   4.115][d][vo/gpu/opengl]   EGL_COLOR_BUFFER_TYPE=0x308e
+[   4.115][d][vo/gpu/opengl]   EGL_CONFIG_CAVEAT=0x3038
+[   4.115][d][vo/gpu/opengl]   EGL_CONFORMANT=0x44
+[   4.115][d][vo/gpu/opengl]   EGL_NATIVE_VISUAL_ID=0x2b
+[   4.117][v][vo/gpu/opengl] GL_VERSION='OpenGL ES 3.2 v1.r19p0-01rel0.###other-sha0123456789ABCDEF0###'
+[   4.117][v][vo/gpu/opengl] Detected GLES 3.2.
+[   4.117][v][vo/gpu/opengl] GL_VENDOR='ARM'
+[   4.117][v][vo/gpu/opengl] GL_RENDERER='Mali-G72'
+[   4.117][v][vo/gpu/opengl] GL_SHADING_LANGUAGE_VERSION='OpenGL ES GLSL ES 3.20'
+[   4.117][d][vo/gpu/opengl] Combined OpenGL extensions string:
+[   4.117][d][vo/gpu/opengl] EGL_KHR_get_all_proc_addresses EGL_ANDROID_presentation_time EGL_KHR_swap_buffers_with_damage EGL_ANDROID_get_native_client_buffer EGL_ANDROID_front_buffer_auto_refresh EGL_ANDROID_get_frame_timestamps EGL_EXT_surface_SMPTE2086_metadata EGL_EXT_surface_CTA861_3_metadata EGL_EXT_gl_colorspace_scrgb EGL_EXT_gl_colorspace_scrgb_linear EGL_EXT_gl_colorspace_display_p3_linear EGL_EXT_gl_colorspace_display_p3 EGL_EXT_gl_colorspace_display_p3_passthrough EGL_EXT_gl_colorspace_bt2020_linear EGL_EXT_gl_colorspace_bt2020_pq EGL_KHR_image EGL_KHR_image_base EGL_EXT_image_gl_colorspace EGL_KHR_gl_colorspace EGL_KHR_gl_texture_2D_image EGL_KHR_gl_texture_cubemap_image EGL_KHR_gl_renderbuffer_image EGL_KHR_fence_sync EGL_KHR_create_context EGL_KHR_config_attribs EGL_KHR_surfaceless_context EGL_EXT_create_context_robustness EGL_ANDROID_image_native_buffer EGL_KHR_wait_sync EGL_ANDROID_recordable EGL_KHR_partial_update EGL_EXT_pixel_format_float EGL_KHR_mutable_render_buffer EGL_EXT_protected_content EGL_IMG_context_priority EGL_KHR_no_config_context  GL_EXT_debug_marker GL_ARM_rgba8 GL_ARM_mali_shader_binary GL_OES_depth24 GL_OES_depth_texture GL_OES_depth_texture_cube_map GL_OES_packed_depth_stencil GL_OES_rgb8_rgba8 GL_EXT_read_format_bgra GL_OES_compressed_paletted_texture GL_OES_compressed_ETC1_RGB8_texture GL_OES_standard_derivatives GL_OES_EGL_image GL_OES_EGL_image_external GL_OES_EGL_image_external_essl3 GL_OES_EGL_sync GL_OES_texture_npot GL_OES_vertex_half_float GL_OES_required_internalformat GL_OES_vertex_array_object GL_OES_mapbuffer GL_EXT_texture_format_BGRA8888 GL_EXT_texture_rg GL_EXT_texture_type_2_10_10_10_REV GL_OES_fbo_render_mipmap GL_OES_element_index_uint GL_EXT_shadow_samplers GL_OES_texture_compression_astc GL_KHR_texture_compression_astc_ldr GL_KHR_texture_compression_astc_hdr GL_KHR_texture_compression_astc_sliced_3d GL_KHR_debug GL_EXT_occlusion_query_boolean GL_EXT_disjoint_timer_query GL_EXT_blend_minmax GL_EXT_discard_framebuffer GL_OES_get_program_binary GL_OES_texture_3D GL_EXT_texture_storage GL_EXT_multisampled_render_to_texture GL_EXT_multisampled_render_to_texture2 GL_OES_surfaceless_context GL_OES_texture_stencil8 GL_EXT_shader_pixel_local_storage GL_ARM_shader_framebuffer_fetch GL_ARM_shader_framebuffer_fetch_depth_stencil GL_ARM_mali_program_binary GL_EXT_sRGB GL_EXT_sRGB_write_control GL_EXT_texture_sRGB_decode GL_EXT_texture_sRGB_R8 GL_EXT_texture_sRGB_RG8 GL_KHR_blend_equation_advanced GL_KHR_blend_equation_advanced_coherent GL_OES_texture_storage_multisample_2d_array GL_OES_shader_image_atomic GL_EXT_robustness GL_EXT_draw_buffers_indexed GL_OES_draw_buffers_indexed GL_EXT_texture_border_clamp GL_OES_texture_border_clamp GL_EXT_texture_cube_map_array GL_OES_texture_cube_map_array GL_OES_sample_variables GL_OES_sample_shading GL_OES_shader_multisample_interpolation GL_EXT_shader_io_blocks GL_OES_shader_io_blocks GL_EXT_tessellation_shader GL_OES_tessellation_shader GL_EXT_primitive_bounding_box GL_OES_primitive_bounding_box GL_EXT_geometry_shader GL_OES_geometry_shader GL_ANDROID_extension_pack_es31a GL_EXT_gpu_shader5 GL_OES_gpu_shader5 GL_EXT_texture_buffer GL_OES_texture_buffer GL_EXT_copy_image GL_OES_copy_image GL_EXT_shader_non_constant_global_initializers GL_EXT_color_buffer_half_float GL_EXT_color_buffer_float GL_EXT_YUV_target GL_OVR_multiview GL_OVR_multiview2 GL_OVR_multiview_multisampled_render_to_texture GL_KHR_robustness GL_KHR_robust_buffer_access_behavior GL_EXT_draw_elements_base_vertex GL_OES_draw_elements_base_vertex GL_EXT_protected_textures GL_EXT_buffer_storage GL_EXT_external_buffer GL_EXT_EGL_image_array 
+[   4.124][v][vo/gpu/opengl] Loaded extension GL_EXT_disjoint_timer_query.
+[   4.124][v][vo/gpu/opengl] Loaded extension GL_EXT_buffer_storage.
+[   4.125][v][vo/gpu/opengl] 16 bit UNORM textures not available.
+[   4.125][d][vo/gpu/opengl] Texture formats:
+[   4.125][d][vo/gpu/opengl]   NAME       COMP*TYPE SIZE           DEPTH PER COMP.
+[   4.125][d][vo/gpu/opengl]   r8         1*unorm   1B    LF CR ST {8}
+[   4.125][d][vo/gpu/opengl]   rg8        2*unorm   2B    LF CR ST {8 8}
+[   4.125][d][vo/gpu/opengl]   rgb8       3*unorm   3B    LF CR ST {8 8 8}
+[   4.125][d][vo/gpu/opengl]   rgba8      4*unorm   4B    LF CR ST {8 8 8 8}
+[   4.125][d][vo/gpu/opengl]   l          1*unorm   1B    LF CR ST {8}
+[   4.125][d][vo/gpu/opengl]   la         2*unorm   2B LA LF CR ST {8 8}
+[   4.126][d][vo/gpu/opengl]   r8ui       1*uint    1B       CR ST {8}
+[   4.126][d][vo/gpu/opengl]   rg8ui      2*uint    2B       CR ST {8 8}
+[   4.126][d][vo/gpu/opengl]   rgb8ui     3*uint    3B          ST {8 8 8}
+[   4.126][d][vo/gpu/opengl]   rgba8ui    4*uint    4B       CR ST {8 8 8 8}
+[   4.126][d][vo/gpu/opengl]   r16ui      1*uint    2B       CR ST {16}
+[   4.126][d][vo/gpu/opengl]   rg16ui     2*uint    4B       CR ST {16 16}
+[   4.126][d][vo/gpu/opengl]   rgb16ui    3*uint    6B          ST {16 16 16}
+[   4.126][d][vo/gpu/opengl]   rgba16ui   4*uint    8B       CR ST {16 16 16 16}
+[   4.126][d][vo/gpu/opengl]   r16f       1*float   4B    LF CR ST {32/16}
+[   4.126][d][vo/gpu/opengl]   rg16f      2*float   8B    LF CR ST {32/16 32/16}
+[   4.126][d][vo/gpu/opengl]   rgb16f     3*float  12B    LF    ST {32/16 32/16 32/16}
+[   4.126][d][vo/gpu/opengl]   rgba16f    4*float  16B    LF CR ST {32/16 32/16 32/16 32/16}
+[   4.126][d][vo/gpu/opengl]   r16f       1*float   4B    LF    ST {32/16}
+[   4.126][d][vo/gpu/opengl]   rg16f      2*float   8B    LF    ST {32/16 32/16}
+[   4.126][d][vo/gpu/opengl]   rgb16f     3*float  12B    LF    ST {32/16 32/16 32/16}
+[   4.126][d][vo/gpu/opengl]   rgba16f    4*float  16B    LF    ST {32/16 32/16 32/16 32/16}
+[   4.126][d][vo/gpu/opengl]   rgb10_a2   4*unorm   4B    LF CR ST {0/10 0/10 0/10 0/2}
+[   4.126][d][vo/gpu/opengl]  LA = LUMINANCE_ALPHA hack format
+[   4.126][d][vo/gpu/opengl]  LF = linear filterable
+[   4.126][d][vo/gpu/opengl]  CR = can be used for render targets
+[   4.126][d][vo/gpu/opengl]  ST = can be used for storable images
+[   4.126][d][vo/gpu/opengl] Image formats:
+[   4.126][d][vo/gpu/opengl]   yuv444p => 3 planes 1x1 8/0 [r8/r8/r8] (r/g/b) [unorm]
+[   4.126][d][vo/gpu/opengl]   yuv420p => 3 planes 2x2 8/0 [r8/r8/r8] (r/g/b) [unorm]
+[   4.126][d][vo/gpu/opengl]   gray => 1 planes 1x1 8/0 [r8] (r) [unorm]
+[   4.126][d][vo/gpu/opengl]   gray16 => 1 planes 1x1 16/0 [r16ui] (r) [uint ]
+[   4.126][d][vo/gpu/opengl]   uyvy422
+[   4.126][d][vo/gpu/opengl]   nv12 => 2 planes 2x2 8/0 [r8/rg8] (r/gb) [unorm]
+[   4.126][d][vo/gpu/opengl]   p010 => 2 planes 2x2 16/6 [r16ui/rg16ui] (r/gb) [uint ]
+[   4.126][d][vo/gpu/opengl]   argb => 1 planes 1x1 8/0 [rgba8] (argb) [unorm]
+[   4.126][d][vo/gpu/opengl]   bgra => 1 planes 1x1 8/0 [rgba8] (bgra) [unorm]
+[   4.126][d][vo/gpu/opengl]   abgr => 1 planes 1x1 8/0 [rgba8] (abgr) [unorm]
+[   4.126][d][vo/gpu/opengl]   rgba => 1 planes 1x1 8/0 [rgba8] (rgba) [unorm]
+[   4.126][d][vo/gpu/opengl]   bgr24 => 1 planes 1x1 8/0 [rgb8] (bgr) [unorm]
+[   4.127][d][vo/gpu/opengl]   rgb24 => 1 planes 1x1 8/0 [rgb8] (rgb) [unorm]
+[   4.127][d][vo/gpu/opengl]   0rgb => 1 planes 1x1 8/0 [rgba8] (_rgb) [unorm]
+[   4.127][d][vo/gpu/opengl]   bgr0 => 1 planes 1x1 8/0 [rgba8] (bgr) [unorm]
+[   4.127][d][vo/gpu/opengl]   0bgr => 1 planes 1x1 8/0 [rgba8] (_bgr) [unorm]
+[   4.127][d][vo/gpu/opengl]   rgb0 => 1 planes 1x1 8/0 [rgba8] (rgb) [unorm]
+[   4.127][d][vo/gpu/opengl]   rgba64 => 1 planes 1x1 16/0 [rgba16ui] (rgba) [uint ]
+[   4.127][d][vo/gpu/opengl]   rgb565
+[   4.127][d][vo/gpu/opengl]   pal8
+[   4.127][d][vo/gpu/opengl]   vdpau
+[   4.127][d][vo/gpu/opengl]   d3d11
+[   4.127][d][vo/gpu/opengl]   dxva2_vld
+[   4.127][d][vo/gpu/opengl]   mmal
+[   4.127][d][vo/gpu/opengl]   mediacodec
+[   4.127][d][vo/gpu/opengl]   cuda
+[   4.127][d][vo/gpu/opengl]   yap8 => 2 planes 1x1 8/0 [r8/r8] (r/a) [unorm]
+[   4.127][d][vo/gpu/opengl]   yap16 => 2 planes 1x1 16/0 [r16ui/r16ui] (r/a) [uint ]
+[   4.127][d][vo/gpu/opengl]   grayaf32 => 2 planes 1x1 32/0 [r16f/r16f] (r/a) [float]
+[   4.127][d][vo/gpu/opengl]   yuv444pf => 3 planes 1x1 32/0 [r16f/r16f/r16f] (r/g/b) [float]
+[   4.127][d][vo/gpu/opengl]   yuva444pf => 4 planes 1x1 32/0 [r16f/r16f/r16f/r16f] (r/g/b/a) [float]
+[   4.127][d][vo/gpu/opengl]   yuv420pf => 3 planes 2x2 32/0 [r16f/r16f/r16f] (r/g/b) [float]
+[   4.127][d][vo/gpu/opengl]   yuva420pf => 4 planes 2x2 32/0 [r16f/r16f/r16f/r16f] (r/g/b/a) [float]
+[   4.127][d][vo/gpu/opengl]   yuv422pf => 3 planes 2x1 32/0 [r16f/r16f/r16f] (r/g/b) [float]
+[   4.127][d][vo/gpu/opengl]   yuva422pf => 4 planes 2x1 32/0 [r16f/r16f/r16f/r16f] (r/g/b/a) [float]
+[   4.127][d][vo/gpu/opengl]   yuv440pf => 3 planes 1x2 32/0 [r16f/r16f/r16f] (r/g/b) [float]
+[   4.127][d][vo/gpu/opengl]   yuva440pf => 4 planes 1x2 32/0 [r16f/r16f/r16f/r16f] (r/g/b/a) [float]
+[   4.127][d][vo/gpu/opengl]   yuv410pf => 3 planes 4x4 32/0 [r16f/r16f/r16f] (r/g/b) [float]
+[   4.127][d][vo/gpu/opengl]   yuva410pf => 4 planes 4x4 32/0 [r16f/r16f/r16f/r16f] (r/g/b/a) [float]
+[   4.127][d][vo/gpu/opengl]   yuv411pf => 3 planes 4x1 32/0 [r16f/r16f/r16f] (r/g/b) [float]
+[   4.127][d][vo/gpu/opengl]   yuva411pf => 4 planes 4x1 32/0 [r16f/r16f/r16f/r16f] (r/g/b/a) [float]
+[   4.128][d][vo/gpu/opengl]   rgb30 => 1 planes 1x1 10/0 [rgb10_a2] (bgr) [unknown]
+[   4.128][d][vo/gpu/opengl]   y1 => 1 planes 1x1 8/-7 [r8] (r) [unorm]
+[   4.128][d][vo/gpu/opengl]   gbrp1 => 3 planes 1x1 8/-7 [r8/r8/r8] (g/b/r) [unorm]
+[   4.128][d][vo/gpu/opengl]   gbrp2 => 3 planes 1x1 8/-6 [r8/r8/r8] (g/b/r) [unorm]
+[   4.128][d][vo/gpu/opengl]   gbrp3 => 3 planes 1x1 8/-5 [r8/r8/r8] (g/b/r) [unorm]
+[   4.128][d][vo/gpu/opengl]   gbrp4 => 3 planes 1x1 8/-4 [r8/r8/r8] (g/b/r) [unorm]
+[   4.128][d][vo/gpu/opengl]   gbrp5 => 3 planes 1x1 8/-3 [r8/r8/r8] (g/b/r) [unorm]
+[   4.128][d][vo/gpu/opengl]   gbrp6 => 3 planes 1x1 8/-2 [r8/r8/r8] (g/b/r) [unorm]
+[   4.128][d][vo/gpu/opengl]   vdpau_output
+[   4.128][d][vo/gpu/opengl]   vaapi
+[   4.128][d][vo/gpu/opengl]   videotoolbox
+[   4.128][d][vo/gpu/opengl]   vulkan
+[   4.128][d][vo/gpu/opengl]   drm_prime
+[   4.128][d][vo/gpu/opengl]   yuyv422
+[   4.128][d][vo/gpu/opengl]   yuv422p => 3 planes 2x1 8/0 [r8/r8/r8] (r/g/b) [unorm]
+[   4.128][d][vo/gpu/opengl]   yuv410p => 3 planes 4x4 8/0 [r8/r8/r8] (r/g/b) [unorm]
+[   4.128][d][vo/gpu/opengl]   yuv411p => 3 planes 4x1 8/0 [r8/r8/r8] (r/g/b) [unorm]
+[   4.128][d][vo/gpu/opengl]   monow
+[   4.128][d][vo/gpu/opengl]   monob
+[   4.128][d][vo/gpu/opengl]   yuvj422p => 3 planes 2x1 8/0 [r8/r8/r8] (r/g/b) [unorm]
+[   4.128][d][vo/gpu/opengl]   uyyvyy411
+[   4.128][d][vo/gpu/opengl]   bgr8
+[   4.128][d][vo/gpu/opengl]   bgr4
+[   4.128][d][vo/gpu/opengl]   bgr4_byte
+[   4.128][d][vo/gpu/opengl]   rgb8
+[   4.128][d][vo/gpu/opengl]   rgb4
+[   4.128][d][vo/gpu/opengl]   rgb4_byte
+[   4.128][d][vo/gpu/opengl]   nv21 => 2 planes 2x2 8/0 [r8/rg8] (r/bg) [unorm]
+[   4.128][d][vo/gpu/opengl]   gray16be
+[   4.128][d][vo/gpu/opengl]   yuv440p => 3 planes 1x2 8/0 [r8/r8/r8] (r/g/b) [unorm]
+[   4.128][d][vo/gpu/opengl]   yuvj440p => 3 planes 1x2 8/0 [r8/r8/r8] (r/g/b) [unorm]
+[   4.129][d][vo/gpu/opengl]   yuva420p => 4 planes 2x2 8/0 [r8/r8/r8/r8] (r/g/b/a) [unorm]
+[   4.129][d][vo/gpu/opengl]   rgb48be
+[   4.129][d][vo/gpu/opengl]   rgb48 => 1 planes 1x1 16/0 [rgb16ui] (rgb) [uint ]
+[   4.129][d][vo/gpu/opengl]   rgb565be
+[   4.129][d][vo/gpu/opengl]   rgb555be
+[   4.129][d][vo/gpu/opengl]   rgb555
+[   4.129][d][vo/gpu/opengl]   bgr565be
+[   4.129][d][vo/gpu/opengl]   bgr565
+[   4.129][d][vo/gpu/opengl]   bgr555be
+[   4.129][d][vo/gpu/opengl]   bgr555
+[   4.129][d][vo/gpu/opengl]   yuv420p16 => 3 planes 2x2 16/0 [r16ui/r16ui/r16ui] (r/g/b) [uint ]
+[   4.129][d][vo/gpu/opengl]   yuv420p16be
+[   4.129][d][vo/gpu/opengl]   yuv422p16 => 3 planes 2x1 16/0 [r16ui/r16ui/r16ui] (r/g/b) [uint ]
+[   4.129][d][vo/gpu/opengl]   yuv422p16be
+[   4.129][d][vo/gpu/opengl]   yuv444p16 => 3 planes 1x1 16/0 [r16ui/r16ui/r16ui] (r/g/b) [uint ]
+[   4.129][d][vo/gpu/opengl]   yuv444p16be
+[   4.129][d][vo/gpu/opengl]   rgb444
+[   4.129][d][vo/gpu/opengl]   rgb444be
+[   4.129][d][vo/gpu/opengl]   bgr444
+[   4.129][d][vo/gpu/opengl]   bgr444be
+[   4.129][d][vo/gpu/opengl]   ya8 => 1 planes 1x1 8/0 [rg8] (ra) [unorm]
+[   4.129][d][vo/gpu/opengl]   bgr48be
+[   4.129][d][vo/gpu/opengl]   bgr48 => 1 planes 1x1 16/0 [rgb16ui] (bgr) [uint ]
+[   4.129][d][vo/gpu/opengl]   yuv420p9be
+[   4.129][d][vo/gpu/opengl]   yuv420p9 => 3 planes 2x2 16/-7 [r16ui/r16ui/r16ui] (r/g/b) [uint ]
+[   4.129][d][vo/gpu/opengl]   yuv420p10be
+[   4.129][d][vo/gpu/opengl]   yuv420p10 => 3 planes 2x2 16/-6 [r16ui/r16ui/r16ui] (r/g/b) [uint ]
+[   4.129][d][vo/gpu/opengl]   yuv422p10be
+[   4.129][d][vo/gpu/opengl]   yuv422p10 => 3 planes 2x1 16/-6 [r16ui/r16ui/r16ui] (r/g/b) [uint ]
+[   4.129][d][vo/gpu/opengl]   yuv444p9be
+[   4.129][d][vo/gpu/opengl]   yuv444p9 => 3 planes 1x1 16/-7 [r16ui/r16ui/r16ui] (r/g/b) [uint ]
+[   4.129][d][vo/gpu/opengl]   yuv444p10be
+[   4.129][d][vo/gpu/opengl]   yuv444p10 => 3 planes 1x1 16/-6 [r16ui/r16ui/r16ui] (r/g/b) [uint ]
+[   4.130][d][vo/gpu/opengl]   yuv422p9be
+[   4.130][d][vo/gpu/opengl]   yuv422p9 => 3 planes 2x1 16/-7 [r16ui/r16ui/r16ui] (r/g/b) [uint ]
+[   4.130][d][vo/gpu/opengl]   gbrp => 3 planes 1x1 8/0 [r8/r8/r8] (g/b/r) [unorm]
+[   4.130][d][vo/gpu/opengl]   gbrp9be
+[   4.130][d][vo/gpu/opengl]   gbrp9 => 3 planes 1x1 16/-7 [r16ui/r16ui/r16ui] (g/b/r) [uint ]
+[   4.130][d][vo/gpu/opengl]   gbrp10be
+[   4.130][d][vo/gpu/opengl]   gbrp10 => 3 planes 1x1 16/-6 [r16ui/r16ui/r16ui] (g/b/r) [uint ]
+[   4.130][d][vo/gpu/opengl]   gbrp16be
+[   4.130][d][vo/gpu/opengl]   gbrp16 => 3 planes 1x1 16/0 [r16ui/r16ui/r16ui] (g/b/r) [uint ]
+[   4.130][d][vo/gpu/opengl]   yuva422p => 4 planes 2x1 8/0 [r8/r8/r8/r8] (r/g/b/a) [unorm]
+[   4.130][d][vo/gpu/opengl]   yuva444p => 4 planes 1x1 8/0 [r8/r8/r8/r8] (r/g/b/a) [unorm]
+[   4.130][d][vo/gpu/opengl]   yuva420p9be
+[   4.130][d][vo/gpu/opengl]   yuva420p9 => 4 planes 2x2 16/-7 [r16ui/r16ui/r16ui/r16ui] (r/g/b/a) [uint ]
+[   4.130][d][vo/gpu/opengl]   yuva422p9be
+[   4.130][d][vo/gpu/opengl]   yuva422p9 => 4 planes 2x1 16/-7 [r16ui/r16ui/r16ui/r16ui] (r/g/b/a) [uint ]
+[   4.130][d][vo/gpu/opengl]   yuva444p9be
+[   4.130][d][vo/gpu/opengl]   yuva444p9 => 4 planes 1x1 16/-7 [r16ui/r16ui/r16ui/r16ui] (r/g/b/a) [uint ]
+[   4.130][d][vo/gpu/opengl]   yuva420p10be
+[   4.130][d][vo/gpu/opengl]   yuva420p10 => 4 planes 2x2 16/-6 [r16ui/r16ui/r16ui/r16ui] (r/g/b/a) [uint ]
+[   4.130][d][vo/gpu/opengl]   yuva422p10be
+[   4.130][d][vo/gpu/opengl]   yuva422p10 => 4 planes 2x1 16/-6 [r16ui/r16ui/r16ui/r16ui] (r/g/b/a) [uint ]
+[   4.130][d][vo/gpu/opengl]   yuva444p10be
+[   4.130][d][vo/gpu/opengl]   yuva444p10 => 4 planes 1x1 16/-6 [r16ui/r16ui/r16ui/r16ui] (r/g/b/a) [uint ]
+[   4.130][d][vo/gpu/opengl]   yuva420p16be
+[   4.130][d][vo/gpu/opengl]   yuva420p16 => 4 planes 2x2 16/0 [r16ui/r16ui/r16ui/r16ui] (r/g/b/a) [uint ]
+[   4.130][d][vo/gpu/opengl]   yuva422p16be
+[   4.130][d][vo/gpu/opengl]   yuva422p16 => 4 planes 2x1 16/0 [r16ui/r16ui/r16ui/r16ui] (r/g/b/a) [uint ]
+[   4.130][d][vo/gpu/opengl]   yuva444p16be
+[   4.130][d][vo/gpu/opengl]   yuva444p16 => 4 planes 1x1 16/0 [r16ui/r16ui/r16ui/r16ui] (r/g/b/a) [uint ]
+[   4.130][d][vo/gpu/opengl]   xyz12 => 1 planes 1x1 16/4 [rgb16ui] (rgb) [uint ]
+[   4.130][d][vo/gpu/opengl]   xyz12be
+[   4.130][d][vo/gpu/opengl]   nv16 => 2 planes 2x1 8/0 [r8/rg8] (r/gb) [unorm]
+[   4.130][d][vo/gpu/opengl]   nv20 => 2 planes 2x1 16/-6 [r16ui/rg16ui] (r/gb) [uint ]
+[   4.130][d][vo/gpu/opengl]   nv20be
+[   4.130][d][vo/gpu/opengl]   rgba64be
+[   4.131][d][vo/gpu/opengl]   bgra64be
+[   4.131][d][vo/gpu/opengl]   bgra64 => 1 planes 1x1 16/0 [rgba16ui] (bgra) [uint ]
+[   4.131][d][vo/gpu/opengl]   yvyu422
+[   4.131][d][vo/gpu/opengl]   ya16be
+[   4.131][d][vo/gpu/opengl]   ya16 => 1 planes 1x1 16/0 [rg16ui] (ra) [uint ]
+[   4.131][d][vo/gpu/opengl]   gbrap => 4 planes 1x1 8/0 [r8/r8/r8/r8] (g/b/r/a) [unorm]
+[   4.131][d][vo/gpu/opengl]   gbrap16be
+[   4.131][d][vo/gpu/opengl]   gbrap16 => 4 planes 1x1 16/0 [r16ui/r16ui/r16ui/r16ui] (g/b/r/a) [uint ]
+[   4.131][d][vo/gpu/opengl]   qsv
+[   4.131][d][vo/gpu/opengl]   d3d11va_vld
+[   4.131][d][vo/gpu/opengl]   yuv420p12be
+[   4.131][d][vo/gpu/opengl]   yuv420p12 => 3 planes 2x2 16/-4 [r16ui/r16ui/r16ui] (r/g/b) [uint ]
+[   4.131][d][vo/gpu/opengl]   yuv420p14be
+[   4.131][d][vo/gpu/opengl]   yuv420p14 => 3 planes 2x2 16/-2 [r16ui/r16ui/r16ui] (r/g/b) [uint ]
+[   4.131][d][vo/gpu/opengl]   yuv422p12be
+[   4.131][d][vo/gpu/opengl]   yuv422p12 => 3 planes 2x1 16/-4 [r16ui/r16ui/r16ui] (r/g/b) [uint ]
+[   4.131][d][vo/gpu/opengl]   yuv422p14be
+[   4.131][d][vo/gpu/opengl]   yuv422p14 => 3 planes 2x1 16/-2 [r16ui/r16ui/r16ui] (r/g/b) [uint ]
+[   4.131][d][vo/gpu/opengl]   yuv444p12be
+[   4.131][d][vo/gpu/opengl]   yuv444p12 => 3 planes 1x1 16/-4 [r16ui/r16ui/r16ui] (r/g/b) [uint ]
+[   4.131][d][vo/gpu/opengl]   yuv444p14be
+[   4.131][d][vo/gpu/opengl]   yuv444p14 => 3 planes 1x1 16/-2 [r16ui/r16ui/r16ui] (r/g/b) [uint ]
+[   4.131][d][vo/gpu/opengl]   gbrp12be
+[   4.131][d][vo/gpu/opengl]   gbrp12 => 3 planes 1x1 16/-4 [r16ui/r16ui/r16ui] (g/b/r) [uint ]
+[   4.131][d][vo/gpu/opengl]   gbrp14be
+[   4.131][d][vo/gpu/opengl]   gbrp14 => 3 planes 1x1 16/-2 [r16ui/r16ui/r16ui] (g/b/r) [uint ]
+[   4.131][d][vo/gpu/opengl]   yuvj411p => 3 planes 4x1 8/0 [r8/r8/r8] (r/g/b) [unorm]
+[   4.131][d][vo/gpu/opengl]   bayer_bggr8
+[   4.131][d][vo/gpu/opengl]   bayer_rggb8
+[   4.131][d][vo/gpu/opengl]   bayer_gbrg8
+[   4.131][d][vo/gpu/opengl]   bayer_grbg8
+[   4.131][d][vo/gpu/opengl]   bayer_bggr16
+[   4.131][d][vo/gpu/opengl]   bayer_bggr16be
+[   4.131][d][vo/gpu/opengl]   bayer_rggb16
+[   4.131][d][vo/gpu/opengl]   bayer_rggb16be
+[   4.131][d][vo/gpu/opengl]   bayer_gbrg16
+[   4.131][d][vo/gpu/opengl]   bayer_gbrg16be
+[   4.131][d][vo/gpu/opengl]   bayer_grbg16
+[   4.131][d][vo/gpu/opengl]   bayer_grbg16be
+[   4.131][d][vo/gpu/opengl]   yuv440p10 => 3 planes 1x2 16/-6 [r16ui/r16ui/r16ui] (r/g/b) [uint ]
+[   4.132][d][vo/gpu/opengl]   yuv440p10be
+[   4.132][d][vo/gpu/opengl]   yuv440p12 => 3 planes 1x2 16/-4 [r16ui/r16ui/r16ui] (r/g/b) [uint ]
+[   4.132][d][vo/gpu/opengl]   yuv440p12be
+[   4.132][d][vo/gpu/opengl]   ayuv64 => 1 planes 1x1 16/0 [rgba16ui] (argb) [uint ]
+[   4.132][d][vo/gpu/opengl]   ayuv64be
+[   4.132][d][vo/gpu/opengl]   p010be
+[   4.132][d][vo/gpu/opengl]   gbrap12be
+[   4.132][d][vo/gpu/opengl]   gbrap12 => 4 planes 1x1 16/-4 [r16ui/r16ui/r16ui/r16ui] (g/b/r/a) [uint ]
+[   4.132][d][vo/gpu/opengl]   gbrap10be
+[   4.132][d][vo/gpu/opengl]   gbrap10 => 4 planes 1x1 16/-6 [r16ui/r16ui/r16ui/r16ui] (g/b/r/a) [uint ]
+[   4.132][d][vo/gpu/opengl]   gray12be
+[   4.132][d][vo/gpu/opengl]   gray12 => 1 planes 1x1 16/-4 [r16ui] (r) [uint ]
+[   4.132][d][vo/gpu/opengl]   gray10be
+[   4.132][d][vo/gpu/opengl]   gray10 => 1 planes 1x1 16/-6 [r16ui] (r) [uint ]
+[   4.132][d][vo/gpu/opengl]   p016 => 2 planes 2x2 16/0 [r16ui/rg16ui] (r/gb) [uint ]
+[   4.132][d][vo/gpu/opengl]   p016be
+[   4.132][d][vo/gpu/opengl]   gray9be
+[   4.132][d][vo/gpu/opengl]   gray9 => 1 planes 1x1 16/-7 [r16ui] (r) [uint ]
+[   4.132][d][vo/gpu/opengl]   gbrpf32be
+[   4.132][d][vo/gpu/opengl]   gbrpf32 => 3 planes 1x1 32/0 [r16f/r16f/r16f] (g/b/r) [float]
+[   4.132][d][vo/gpu/opengl]   gbrapf32be
+[   4.132][d][vo/gpu/opengl]   gbrapf32 => 4 planes 1x1 32/0 [r16f/r16f/r16f/r16f] (g/b/r/a) [float]
+[   4.132][d][vo/gpu/opengl]   opencl
+[   4.132][d][vo/gpu/opengl]   gray14be
+[   4.132][d][vo/gpu/opengl]   gray14 => 1 planes 1x1 16/-2 [r16ui] (r) [uint ]
+[   4.132][d][vo/gpu/opengl]   grayf32be
+[   4.132][d][vo/gpu/opengl]   grayf32 => 1 planes 1x1 32/0 [r16f] (r) [float]
+[   4.132][d][vo/gpu/opengl]   yuva422p12be
+[   4.132][d][vo/gpu/opengl]   yuva422p12 => 4 planes 2x1 16/-4 [r16ui/r16ui/r16ui/r16ui] (r/g/b/a) [uint ]
+[   4.132][d][vo/gpu/opengl]   yuva444p12be
+[   4.132][d][vo/gpu/opengl]   yuva444p12 => 4 planes 1x1 16/-4 [r16ui/r16ui/r16ui/r16ui] (r/g/b/a) [uint ]
+[   4.132][d][vo/gpu/opengl]   nv24 => 2 planes 1x1 8/0 [r8/rg8] (r/gb) [unorm]
+[   4.132][d][vo/gpu/opengl]   nv42 => 2 planes 1x1 8/0 [r8/rg8] (r/bg) [unorm]
+[   4.132][d][vo/gpu/opengl]   y210be
+[   4.132][d][vo/gpu/opengl]   y210
+[   4.132][d][vo/gpu/opengl]   x2rgb10be
+[   4.132][d][vo/gpu/opengl]   x2bgr10
+[   4.132][d][vo/gpu/opengl]   x2bgr10be
+[   4.132][d][vo/gpu/opengl]   p210be
+[   4.132][d][vo/gpu/opengl]   p210 => 2 planes 2x1 16/6 [r16ui/rg16ui] (r/gb) [uint ]
+[   4.132][d][vo/gpu/opengl]   p410be
+[   4.132][d][vo/gpu/opengl]   p410 => 2 planes 1x1 16/6 [r16ui/rg16ui] (r/gb) [uint ]
+[   4.132][d][vo/gpu/opengl]   p216be
+[   4.133][d][vo/gpu/opengl]   p216 => 2 planes 2x1 16/0 [r16ui/rg16ui] (r/gb) [uint ]
+[   4.133][d][vo/gpu/opengl]   p416be
+[   4.133][d][vo/gpu/opengl]   p416 => 2 planes 1x1 16/0 [r16ui/rg16ui] (r/gb) [uint ]
+[   4.133][d][vo/gpu/opengl]   vuya => 1 planes 1x1 8/0 [rgba8] (bgra) [unorm]
+[   4.133][d][vo/gpu/opengl]   rgbaf16be
+[   4.133][d][vo/gpu/opengl]   rgbaf16
+[   4.133][d][vo/gpu/opengl]   vuyx => 1 planes 1x1 8/0 [rgba8] (bgr) [unorm]
+[   4.133][d][vo/gpu/opengl]   p012 => 2 planes 2x2 16/4 [r16ui/rg16ui] (r/gb) [uint ]
+[   4.133][d][vo/gpu/opengl]   p012be
+[   4.133][d][vo/gpu/opengl]   y212be
+[   4.133][d][vo/gpu/opengl]   y212
+[   4.133][d][vo/gpu/opengl]   xv30be
+[   4.133][d][vo/gpu/opengl]   xv30
+[   4.133][d][vo/gpu/opengl]   xv36be
+[   4.133][d][vo/gpu/opengl]   xv36 => 1 planes 1x1 16/4 [rgba16ui] (grb) [uint ]
+[   4.133][d][vo/gpu/opengl]   rgbf32be
+[   4.133][d][vo/gpu/opengl]   rgbf32
+[   4.133][d][vo/gpu/opengl]   rgbaf32be
+[   4.133][d][vo/gpu/opengl]   rgbaf32
+[   4.133][d][vo/gpu/opengl]   p212be
+[   4.133][d][vo/gpu/opengl]   p212 => 2 planes 2x1 16/4 [r16ui/rg16ui] (r/gb) [uint ]
+[   4.133][d][vo/gpu/opengl]   p412be
+[   4.133][d][vo/gpu/opengl]   p412 => 2 planes 1x1 16/4 [r16ui/rg16ui] (r/gb) [uint ]
+[   4.133][d][vo/gpu/opengl]   gbrap14be
+[   4.133][d][vo/gpu/opengl]   gbrap14 => 4 planes 1x1 16/-2 [r16ui/r16ui/r16ui/r16ui] (g/b/r/a) [uint ]
+[   4.133][d][vo/gpu/opengl]   d3d12
+[   4.133][v][vo/gpu] Testing FBO format rgba16f
+[   4.133][d][vo/gpu] Resizing texture: 16x16
+[   4.133][v][vo/gpu] Using FBO format rgba16f.
+[   4.133][d][global] cache path: '' -> '/storage/emulated/0/YomiHub/mpv'
+[   4.133][v][vo/gpu] reconfig to 960x540 yuv444p auto/auto/auto/auto/auto CL=unknown
+[   4.133][v][vo/gpu] Resize: 1920x1080
+[   4.133][v][vo/gpu] Window size: 1920x1080 (Borders: l=0 t=0 r=0 b=0)
+[   4.133][v][vo/gpu] Video source: 960x540 (1:1)
+[   4.133][v][vo/gpu] Video display: (0, 0) 960x540 -> (0, 0) 1920x1080
+[   4.133][v][vo/gpu] Video scale: 2.000000/2.000000
+[   4.133][v][vo/gpu] OSD borders: l=0 t=0 r=0 b=0
+[   4.133][v][vo/gpu] Video borders: l=0 t=0 r=0 b=0
+[   4.133][v][vo/gpu] Reported display depth: 8
+[   4.133][v][vo/gpu] Texture for plane 0: 960x540
+[   4.133][v][vo/gpu] Texture for plane 1: 960x540
+[   4.133][v][vo/gpu] Texture for plane 2: 960x540
+[   4.133][v][vo/gpu] Testing FBO format rgba16f
+[   4.133][d][vo/gpu] Resizing texture: 16x16
+[   4.133][v][vo/gpu] Using FBO format rgba16f.
+[   4.142][v][vd] Container reported FPS: 25.000000
+[   4.142][v][vd] Codec list:
+[   4.142][v][vd]     h264 - (null)
+[   4.142][v][vd]     h264_v4l2m2m (h264) - (null)
+[   4.142][v][vd]     h264_mediacodec (h264) - (null)
+[   4.142][v][vd] Opening decoder h264
+[   4.142][v][vd] Looking at hwdec h264_mediacodec-mediacodec-copy...
+[   4.142][v][vd] Trying hardware decoding via h264_mediacodec-mediacodec-copy.
+[   4.142][v][vd] Using underlying hw-decoder 'h264_mediacodec'
+[   4.143][d][ffmpeg] h264_mp4toannexb: The input looks like it is Annex B already
+[   4.143][v][vd] Pixel formats supported by decoder: mediacodec
+[   4.143][v][vd] Codec profile: unknown (0x64)
+[   4.143][v][vd] Requesting pixfmt 'mediacodec' from decoder.
+[   4.143][e][ffmpeg/video] h264_mediacodec: Both surface and native_window are NULL
+[   4.143][v][ffmpeg/video] h264_mediacodec: Using surface 0x0
+[   4.182][v][ffmpeg/video] h264_mediacodec: Output crop parameters top=0 bottom=1079 left=0 right=1919, resulting dimensions width=1920 height=1080
+[   4.182][v][ffmpeg/video] h264_mediacodec: MediaCodec started successfully: codec = OMX.Exynos.avc.dec, ret = 0
+[   4.182][v][vd] Selected decoder: h264
+[   4.182][v][vf] User filter list:
+[   4.182][v][vf]   (empty)
+[   4.183][v][cplayer] Set property: vo="gpu" -> 1
+[   4.251][v][ffmpeg/video] h264_mediacodec: Output MediaFormat changed to {crop-right=1919, vendor.rtc-ext-dec-caps-vt-driver-version.number=180315, vendor.rtc-ext-dec-low-latency.enable=0, color-format=21, slice-height=1088, image-data=java.nio.HeapByteBuffer[pos=0 lim=104 cap=104], mime=video/raw, vendor.sec-ext-dec-compressed-color-format=0, stride=1920, color-standard=1, color-transfer=3, crop-bottom=1079, crop-left=0, width=1920, crop-top=0, height=1088}
+[   4.251][v][ffmpeg/video] h264_mediacodec: Output crop parameters top=0 bottom=1079 left=0 right=1919, resulting dimensions width=1920 height=1080
+[   4.272][i][vd] Using hardware decoding (mediacodec-copy).
+[   4.272][v][vd] Decoder format: 1920x1080 nv12 bt.709/bt.709/bt.1886/limited/auto CL=mpeg2/4/h264 crop=1920x1080+0+0
+[   4.272][v][vf] [in] 1920x1080 nv12 bt.709/bt.709/bt.1886/limited/display CL=mpeg2/4/h264 crop=1920x1080+0+0
+[   4.272][v][vf] [userdeint] 1920x1080 nv12 bt.709/bt.709/bt.1886/limited/display CL=mpeg2/4/h264 crop=1920x1080+0+0
+[   4.273][v][vf] [userdeint] (disabled)
+[   4.273][v][vf] [autorotate] 1920x1080 nv12 bt.709/bt.709/bt.1886/limited/display CL=mpeg2/4/h264 crop=1920x1080+0+0
+[   4.273][v][vf] [autorotate] (disabled)
+[   4.273][v][vf] [convert] 1920x1080 nv12 bt.709/bt.709/bt.1886/limited/display CL=mpeg2/4/h264 crop=1920x1080+0+0
+[   4.273][v][vf] [convert] (disabled)
+[   4.273][v][vf] [out] 1920x1080 nv12 bt.709/bt.709/bt.1886/limited/display CL=mpeg2/4/h264 crop=1920x1080+0+0
+[   4.276][v][lavf] queuing seek to 2.056696
+[   4.276][v][lavf] cached range 0: 1.480000 <-> 5.440000 (bof=1, eof=0)
+[   4.276][v][lavf] ...using this range for in-cache seek.
+[   4.276][v][lavf] seeking stream 0 (video) to packet 1.480000/1.400000
+[   4.276][v][lavf] seeking stream 1 (audio) to packet 2.037278/2.037278
+[   4.301][v][cplayer] hr-seek, skipping to 0.576696 (no framedrop)
+[   4.302][d][cplayer] Run command: seek, flags=64, args=[target="0.000000", flags="absolute", legacy="unused"]
+[   4.303][d][global] config path: 'fonts' -/-> '/storage/emulated/0/YomiHub/mpv/fonts'
+[   4.303][d][osd/libass] ASS library version: 0x1703000 (runtime 0x1703000)
+[   4.303][v][osd/libass] libass API version: 0x1703000
+[   4.303][v][osd/libass] libass source: commit: 0.17.3-0-ge46aedea0a0d17da4c4ef49d84b94a7994664ab5
+[   4.303][v][osd/libass] Shaper: FriBidi 1.0.16 (SIMPLE) HarfBuzz-ng 10.0.1 (COMPLEX)
+[   4.303][d][global] config path: 'subfont.ttf' -/-> '/storage/emulated/0/YomiHub/mpv/subfont.ttf'
+[   4.304][d][global] config path: 'fonts.conf' -/-> '/storage/emulated/0/YomiHub/mpv/fonts.conf'
+[   4.304][v][osd/libass] Setting up fonts...
+[   4.342][i][osd/libass] can't find selected font provider
+[   4.343][v][osd/libass] Done.
+[   4.372][v][vd] Decoder format: 1920x1080 nv12 bt.709/bt.709/bt.1886/limited/auto CL=mpeg2/4/h264 crop=1920x1080+0+0
+[   4.471][i][cplayer] VO: [gpu] 1920x1080 nv12
+[   4.471][v][cplayer] VO: Description: Shader-based GPU Renderer
+[   4.472][v][vo/gpu] reconfig to 1920x1080 nv12 bt.709/bt.709/bt.1886/limited/display CL=mpeg2/4/h264 crop=1920x1080+0+0
+[   4.472][v][vo/gpu] Resize: 1920x1080
+[   4.472][v][vo/gpu] Window size: 1920x1080 (Borders: l=0 t=0 r=0 b=0)
+[   4.472][v][vo/gpu] Video source: 1920x1080 (1:1)
+[   4.472][v][vo/gpu] Video display: (0, 0) 1920x1080 -> (0, 0) 1920x1080
+[   4.472][v][vo/gpu] Video scale: 1.000000/1.000000
+[   4.472][v][vo/gpu] OSD borders: l=0 t=0 r=0 b=0
+[   4.472][v][vo/gpu] Video borders: l=0 t=0 r=0 b=0
+[   4.472][v][vo/gpu] Reported display depth: 10
+[   4.472][v][vo/gpu] Texture for plane 0: 1920x1080
+[   4.473][v][vo/gpu] Texture for plane 1: 960x540
+[   4.473][v][vo/gpu] Testing FBO format rgba16f
+[   4.473][d][vo/gpu] Resizing texture: 16x16
+[   4.474][v][vo/gpu] Using FBO format rgba16f.
+[   4.480][d][vo/gpu] Resizing texture: 1920x1080
+[   4.482][d][global] user path: '/storage/emulated/0/YomiHub/mpv' -> '/storage/emulated/0/YomiHub/mpv'
+[   4.483][d][vo/gpu] Trying to load shader from disk...
+[   4.484][d][vo/gpu/opengl] Loading binary program succeeded.
+[   4.485][d][global] user path: '/storage/emulated/0/YomiHub/mpv' -> '/storage/emulated/0/YomiHub/mpv'
+[   4.485][d][vo/gpu] Trying to load shader from disk...
+[   4.486][d][vo/gpu/opengl] Loading binary program succeeded.
+[   4.487][v][cplayer] first video frame after restart shown
+[   4.487][d][cplayer] Run command: seek, flags=64, args=[target="3359.440000", flags="absolute", legacy="unused"]
+[   4.493][d][vo/gpu] Resizing texture: 1920x1080
+[   4.495][v][cplayer] audio ready
+[   4.495][d][cplayer] starting video playback
+[   4.495][v][lavf] queuing seek to 3360.920000
+[   4.495][v][lavf] cached range 0: 1.480000 <-> 5.440000 (bof=1, eof=0)
+[   4.500][d][global] user path: '/storage/emulated/0/YomiHub/mpv' -> '/storage/emulated/0/YomiHub/mpv'
+[   4.501][d][vo/gpu] Trying to load shader from disk...
+[   4.501][d][vo/gpu/opengl] Loading binary program succeeded.
+[   4.512][v][cplayer] hr-seek, skipping to 3359.440000 (no framedrop)
+[   4.536][v][lavf] execute seek (to 3360.920000 flags 32)
+[   4.536][d][ffmpeg] AVIOContext: Statistics: 458752 bytes read, 0 seeks
+[   4.536][d][ffmpeg] AVIOContext: Statistics: 1840896 bytes read, 0 seeks
+[   4.537][v][lavf] seek done
+[   4.537][d][ffmpeg/demuxer] hls: HLS request for url 'https://v7.kkphimplayer7.com/20260712/VyM0LcAY/3500kb/hls/VfGw2IzI.ts', offset 0, playlist 0
+[   4.537][v][ffmpeg/demuxer] hls: Opening 'https://v7.kkphimplayer7.com/20260712/VyM0LcAY/3500kb/hls/VfGw2IzI.ts' for reading
+[   4.543][d][ffmpeg] tcp: Starting connection attempt to 85.149.232.26 port 443
+[   4.582][d][ffmpeg] tcp: Successfully connected to 85.149.232.26 port 443
+[   4.786][d][ffmpeg/demuxer] hls: HLS request for url 'https://v7.kkphimplayer7.com/20260712/VyM0LcAY/3500kb/hls/WnutRjtI.ts', offset 0, playlist 0
+[   4.786][v][ffmpeg/demuxer] hls: Opening 'https://v7.kkphimplayer7.com/20260712/VyM0LcAY/3500kb/hls/WnutRjtI.ts' for reading
+[   4.792][d][ffmpeg] tcp: Starting connection attempt to 85.149.232.26 port 443
+[   4.829][d][ffmpeg] tcp: Successfully connected to 85.149.232.26 port 443
+[   5.210][d][lavf] stream 1: resize index to 128
+[   5.250][v][vd] Decoder format: 1920x1080 nv12 bt.709/bt.709/bt.1886/limited/auto CL=mpeg2/4/h264 crop=1920x1080+0+0
+[   5.276][v][cplayer] first video frame after restart shown
+[   5.281][v][cplayer] audio ready
+[   5.281][d][cplayer] starting video playback
+[   5.281][v][cplayer] starting audio playback
+[   5.285][v][cplayer] playback restart complete @ 3380.880000, audio=playing, video=playing
+[   5.340][d][lavf] stream 0: resize index to 128
+[   5.473][d][ffmpeg/demuxer] hls: HLS request for url 'https://v7.kkphimplayer7.com/20260712/VyM0LcAY/3500kb/hls/vJSDRp6A.ts', offset 0, playlist 0
+[   5.473][v][ffmpeg] https: Opening 'https://v7.kkphimplayer7.com/20260712/VyM0LcAY/3500kb/hls/vJSDRp6A.ts' for reading
+[   6.229][d][ffmpeg/demuxer] hls: HLS request for url 'https://v7.kkphimplayer7.com/20260712/VyM0LcAY/3500kb/hls/hGr3Wqi7.ts', offset 0, playlist 0
+[   6.229][v][ffmpeg] https: Opening 'https://v7.kkphimplayer7.com/20260712/VyM0LcAY/3500kb/hls/hGr3Wqi7.ts' for reading
+[   6.432][d][ffmpeg/demuxer] hls: HLS request for url 'https://v7.kkphimplayer7.com/20260712/VyM0LcAY/3500kb/hls/KiPatt7o.ts', offset 0, playlist 0
+[   6.433][v][ffmpeg] https: Opening 'https://v7.kkphimplayer7.com/20260712/VyM0LcAY/3500kb/hls/KiPatt7o.ts' for reading
+[   7.242][d][ffmpeg/demuxer] hls: HLS request for url 'https://v7.kkphimplayer7.com/20260712/VyM0LcAY/3500kb/hls/1TjbDe43.ts', offset 0, playlist 0
+[   7.242][v][ffmpeg] https: Opening 'https://v7.kkphimplayer7.com/20260712/VyM0LcAY/3500kb/hls/1TjbDe43.ts' for reading
+[   7.347][d][cplayer] Run command: seek, flags=64, args=[target="3359.440000", flags="absolute", legacy="unused"]
+[   7.347][v][lavf] queuing seek to 3360.920000
+[   7.348][v][lavf] cached range 0: 1.480000 <-> 5.440000 (bof=1, eof=0)
+[   7.348][v][lavf] cached range 1: 3382.360000 <-> 3397.760000 (bof=0, eof=0)
+[   7.348][v][lavf] execute seek (to 3360.920000 flags 32)
+[   7.349][d][ffmpeg] AVIOContext: Statistics: 1836812 bytes read, 0 seeks
+[   7.350][d][ffmpeg] AVIOContext: Statistics: 2058224 bytes read, 0 seeks
+[   7.350][v][lavf] seek done
+[   7.367][v][cplayer] hr-seek, skipping to 3359.440000 (no framedrop)
+[   7.369][w][ffmpeg/demuxer] hls: The m3u8 list sequence may have been wrapped.
+[   7.369][d][ffmpeg/demuxer] hls: HLS request for url 'https://v7.kkphimplayer7.com/20260712/VyM0LcAY/3500kb/hls/VfGw2IzI.ts', offset 0, playlist 0
+[   7.369][v][ffmpeg/demuxer] hls: Opening 'https://v7.kkphimplayer7.com/20260712/VyM0LcAY/3500kb/hls/VfGw2IzI.ts' for reading
+[   7.375][d][ffmpeg] tcp: Starting connection attempt to 85.149.232.26 port 443
+[   7.403][d][ffmpeg] tcp: Successfully connected to 85.149.232.26 port 443
+[   7.703][d][ffmpeg/demuxer] hls: HLS request for url 'https://v7.kkphimplayer7.com/20260712/VyM0LcAY/3500kb/hls/WnutRjtI.ts', offset 0, playlist 0
+[   7.704][v][ffmpeg/demuxer] hls: Opening 'https://v7.kkphimplayer7.com/20260712/VyM0LcAY/3500kb/hls/WnutRjtI.ts' for reading
+[   7.711][d][ffmpeg] tcp: Starting connection attempt to 85.149.232.26 port 443
+[   7.759][d][ffmpeg] tcp: Successfully connected to 85.149.232.26 port 443
+[   8.037][d][lavf] stream 1: resize index to 128
+[   8.080][v][vd] Decoder format: 1920x1080 nv12 bt.709/bt.709/bt.1886/limited/auto CL=mpeg2/4/h264 crop=1920x1080+0+0
+[   8.098][d][lavf] stream 0: resize index to 128
+[   8.099][v][lavf] going to join ranges 3382.360000-3384.511289 + 3382.360000-3397.760000
+[   8.099][v][lavf] ranges joined!
+[   8.099][v][lavf] execute seek (to 3396.760000 flags 32)
+[   8.099][d][ffmpeg] AVIOContext: Statistics: 524288 bytes read, 0 seeks
+[   8.100][d][ffmpeg] AVIOContext: Statistics: 0 bytes read, 0 seeks
+[   8.101][v][lavf] seek done
+[   8.101][d][ffmpeg/demuxer] hls: HLS request for url 'https://v7.kkphimplayer7.com/20260712/VyM0LcAY/3500kb/hls/SITSa3Vv.ts', offset 0, playlist 0
+[   8.102][v][ffmpeg/demuxer] hls: Opening 'https://v7.kkphimplayer7.com/20260712/VyM0LcAY/3500kb/hls/SITSa3Vv.ts' for reading
+[   8.104][v][cplayer] first video frame after restart shown
+[   8.107][v][cplayer] audio ready
+[   8.108][d][cplayer] starting video playback
+[   8.108][v][cplayer] starting audio playback
+[   8.111][v][cplayer] playback restart complete @ 3380.880000, audio=playing, video=playing
+[   8.117][d][ffmpeg] tcp: Starting connection attempt to 85.149.232.26 port 443
+[   8.267][d][ffmpeg] tcp: Successfully connected to 85.149.232.26 port 443
+[   8.501][d][ffmpeg/demuxer] hls: HLS request for url 'https://v7.kkphimplayer7.com/20260712/VyM0LcAY/3500kb/hls/E0BhQ1n0.ts', offset 0, playlist 0
+[   8.501][v][ffmpeg/demuxer] hls: Opening 'https://v7.kkphimplayer7.com/20260712/VyM0LcAY/3500kb/hls/E0BhQ1n0.ts' for reading
+[   8.507][d][ffmpeg] tcp: Starting connection attempt to 85.149.232.26 port 443
+[   8.544][d][ffmpeg] tcp: Successfully connected to 85.149.232.26 port 443
+[   9.236][d][ffmpeg/demuxer] hls: HLS request for url 'https://v7.kkphimplayer7.com/20260712/VyM0LcAY/3500kb/hls/vXYocPBA.ts', offset 0, playlist 0
+[   9.236][v][ffmpeg] https: Opening 'https://v7.kkphimplayer7.com/20260712/VyM0LcAY/3500kb/hls/vXYocPBA.ts' for reading
+[   9.702][d][ffmpeg/demuxer] hls: HLS request for url 'https://v7.kkphimplayer7.com/20260712/VyM0LcAY/3500kb/hls/6N3o8CGM.ts', offset 0, playlist 0
+[   9.702][v][ffmpeg] https: Opening 'https://v7.kkphimplayer7.com/20260712/VyM0LcAY/3500kb/hls/6N3o8CGM.ts' for reading
+[   9.841][d][ffmpeg/demuxer] hls: HLS request for url 'https://v7.kkphimplayer7.com/20260712/VyM0LcAY/3500kb/hls/4Od5uWZZ.ts', offset 0, playlist 0
+[   9.841][v][ffmpeg] https: Opening 'https://v7.kkphimplayer7.com/20260712/VyM0LcAY/3500kb/hls/4Od5uWZZ.ts' for reading
+[   9.950][d][cplayer] Run command: seek, flags=64, args=[target="3359.440000", flags="absolute", legacy="unused"]
+[   9.950][v][lavf] queuing seek to 3360.920000
+[   9.950][v][lavf] cached range 0: 1.480000 <-> 5.440000 (bof=1, eof=0)
+[   9.950][v][lavf] cached range 1: 3382.360000 <-> 3430.858322 (bof=0, eof=0)
+[   9.973][v][cplayer] hr-seek, skipping to 3359.440000 (no framedrop)
+[  10.246][v][lavf] execute seek (to 3360.920000 flags 32)
+[  10.246][d][ffmpeg] AVIOContext: Statistics: 1251913 bytes read, 0 seeks
+[  10.247][d][ffmpeg] AVIOContext: Statistics: 1848604 bytes read, 0 seeks
+[  10.247][v][lavf] seek done
+[  10.247][w][ffmpeg/demuxer] hls: The m3u8 list sequence may have been wrapped.
+[  10.247][d][ffmpeg/demuxer] hls: HLS request for url 'https://v7.kkphimplayer7.com/20260712/VyM0LcAY/3500kb/hls/VfGw2IzI.ts', offset 0, playlist 0
+[  10.247][v][ffmpeg/demuxer] hls: Opening 'https://v7.kkphimplayer7.com/20260712/VyM0LcAY/3500kb/hls/VfGw2IzI.ts' for reading
+[  10.257][d][ffmpeg] tcp: Starting connection attempt to 85.149.232.26 port 443
+[  10.295][d][ffmpeg] tcp: Successfully connected to 85.149.232.26 port 443
+[  10.478][d][ffmpeg/demuxer] hls: HLS request for url 'https://v7.kkphimplayer7.com/20260712/VyM0LcAY/3500kb/hls/WnutRjtI.ts', offset 0, playlist 0
+[  10.478][v][ffmpeg/demuxer] hls: Opening 'https://v7.kkphimplayer7.com/20260712/VyM0LcAY/3500kb/hls/WnutRjtI.ts' for reading
+[  10.484][d][ffmpeg] tcp: Starting connection attempt to 85.149.232.26 port 443
+[  10.521][d][ffmpeg] tcp: Successfully connected to 85.149.232.26 port 443
+[  10.882][d][lavf] stream 1: resize index to 128
+[  10.911][v][vd] Decoder format: 1920x1080 nv12 bt.709/bt.709/bt.1886/limited/auto CL=mpeg2/4/h264 crop=1920x1080+0+0
+[  10.922][v][cplayer] first video frame after restart shown
+[  10.927][v][cplayer] audio ready
+[  10.927][d][cplayer] starting video playback
+[  10.927][v][cplayer] starting audio playback
+[  10.933][v][cplayer] playback restart complete @ 3380.880000, audio=playing, video=playing
+[  10.945][d][lavf] stream 0: resize index to 128
+[  10.945][v][lavf] going to join ranges 3382.360000-3384.511289 + 3382.360000-3430.858322
+[  10.945][v][lavf] ranges joined!
+[  10.945][v][lavf] execute seek (to 3429.858322 flags 32)
+[  10.945][d][ffmpeg] AVIOContext: Statistics: 524288 bytes read, 0 seeks
+[  10.946][d][ffmpeg] AVIOContext: Statistics: 0 bytes read, 0 seeks
+[  10.946][v][lavf] seek done
+[  10.946][d][ffmpeg/demuxer] hls: HLS request for url 'https://v7.kkphimplayer7.com/20260712/VyM0LcAY/3500kb/hls/xW8IXJfM.ts', offset 0, playlist 0
+[  10.946][v][ffmpeg/demuxer] hls: Opening 'https://v7.kkphimplayer7.com/20260712/VyM0LcAY/3500kb/hls/xW8IXJfM.ts' for reading
+[  10.950][d][ffmpeg] tcp: Starting connection attempt to 85.149.232.26 port 443
+[  11.004][d][ffmpeg] tcp: Successfully connected to 85.149.232.26 port 443
+[  11.181][d][ffmpeg/demuxer] hls: HLS request for url 'https://v7.kkphimplayer7.com/20260712/VyM0LcAY/3500kb/hls/yj97SrfU.ts', offset 0, playlist 0
+[  11.181][v][ffmpeg/demuxer] hls: Opening 'https://v7.kkphimplayer7.com/20260712/VyM0LcAY/3500kb/hls/yj97SrfU.ts' for reading
+[  11.187][d][ffmpeg] tcp: Starting connection attempt to 85.149.232.26 port 443
+[  11.235][d][ffmpeg] tcp: Successfully connected to 85.149.232.26 port 443
+[  11.746][d][ffmpeg/demuxer] hls: HLS request for url 'https://v7.kkphimplayer7.com/20260712/VyM0LcAY/3500kb/hls/hrnhEz1l.ts', offset 0, playlist 0
+[  11.746][v][ffmpeg] https: Opening 'https://v7.kkphimplayer7.com/20260712/VyM0LcAY/3500kb/hls/hrnhEz1l.ts' for reading
+[  12.350][d][ffmpeg/demuxer] hls: HLS request for url 'https://v7.kkphimplayer7.com/20260712/VyM0LcAY/3500kb/hls/l2q0mowS.ts', offset 0, playlist 0
+[  12.350][v][ffmpeg] https: Opening 'https://v7.kkphimplayer7.com/20260712/VyM0LcAY/3500kb/hls/l2q0mowS.ts' for reading
+[  12.497][d][ffmpeg/demuxer] hls: HLS request for url 'https://v7.kkphimplayer7.com/20260712/VyM0LcAY/3500kb/hls/atN17A9m.ts', offset 0, playlist 0
+[  12.497][v][ffmpeg] https: Opening 'https://v7.kkphimplayer7.com/20260712/VyM0LcAY/3500kb/hls/atN17A9m.ts' for reading
+[  12.706][d][cplayer] Run command: seek, flags=64, args=[target="3359.440000", flags="absolute", legacy="unused"]
+[  12.707][v][lavf] queuing seek to 3360.920000
+[  12.707][v][lavf] cached range 0: 1.480000 <-> 5.440000 (bof=1, eof=0)
+[  12.707][v][lavf] cached range 1: 3382.360000 <-> 3459.920000 (bof=0, eof=0)
+[  12.719][v][cplayer] hr-seek, skipping to 3359.440000 (no framedrop)
+[  12.729][v][lavf] execute seek (to 3360.920000 flags 32)
+[  12.730][d][ffmpeg] AVIOContext: Statistics: 1120348 bytes read, 0 seeks
+[  12.730][d][ffmpeg] AVIOContext: Statistics: 1223692 bytes read, 0 seeks
+[  12.731][v][lavf] seek done
+[  12.731][w][ffmpeg/demuxer] hls: The m3u8 list sequence may have been wrapped.
+[  12.731][d][ffmpeg/demuxer] hls: HLS request for url 'https://v7.kkphimplayer7.com/20260712/VyM0LcAY/3500kb/hls/VfGw2IzI.ts', offset 0, playlist 0
+[  12.731][v][ffmpeg/demuxer] hls: Opening 'https://v7.kkphimplayer7.com/20260712/VyM0LcAY/3500kb/hls/VfGw2IzI.ts' for reading
+[  12.737][d][ffmpeg] tcp: Starting connection attempt to 85.149.232.26 port 443
+[  12.807][d][ffmpeg] tcp: Successfully connected to 85.149.232.26 port 443
+[  13.011][d][ffmpeg/demuxer] hls: HLS request for url 'https://v7.kkphimplayer7.com/20260712/VyM0LcAY/3500kb/hls/WnutRjtI.ts', offset 0, playlist 0
+[  13.011][v][ffmpeg/demuxer] hls: Opening 'https://v7.kkphimplayer7.com/20260712/VyM0LcAY/3500kb/hls/WnutRjtI.ts' for reading
+[  13.015][d][ffmpeg] tcp: Starting connection attempt to 85.149.232.26 port 443
+[  13.057][d][ffmpeg] tcp: Successfully connected to 85.149.232.26 port 443
+[  13.399][d][lavf] stream 1: resize index to 128
+[  13.444][v][vd] Decoder format: 1920x1080 nv12 bt.709/bt.709/bt.1886/limited/auto CL=mpeg2/4/h264 crop=1920x1080+0+0
+[  13.459][v][cplayer] first video frame after restart shown
+[  13.461][d][lavf] stream 0: resize index to 128
+[  13.462][v][lavf] going to join ranges 3382.360000-3384.511289 + 3382.360000-3459.920000
+[  13.464][v][lavf] ranges joined!
+[  13.464][v][lavf] execute seek (to 3458.920000 flags 32)
+[  13.465][d][ffmpeg] AVIOContext: Statistics: 524288 bytes read, 0 seeks
+[  13.465][d][ffmpeg] AVIOContext: Statistics: 0 bytes read, 0 seeks
+[  13.465][v][lavf] seek done
+[  13.465][d][ffmpeg/demuxer] hls: HLS request for url 'https://v7.kkphimplayer7.com/20260712/VyM0LcAY/3500kb/hls/nLbPFh46.ts', offset 0, playlist 0
+[  13.465][v][ffmpeg/demuxer] hls: Opening 'https://v7.kkphimplayer7.com/20260712/VyM0LcAY/3500kb/hls/nLbPFh46.ts' for reading
+[  13.466][v][cplayer] audio ready
+[  13.466][d][cplayer] starting video playback
+[  13.466][v][cplayer] starting audio playback
+[  13.471][v][cplayer] playback restart complete @ 3380.880000, audio=playing, video=playing
+[  13.475][d][ffmpeg] tcp: Starting connection attempt to 85.149.232.26 port 443
+[  13.522][d][ffmpeg] tcp: Successfully connected to 85.149.232.26 port 443
+[  13.717][d][ffmpeg/demuxer] hls: HLS request for url 'https://v7.kkphimplayer7.com/20260712/VyM0LcAY/3500kb/hls/C7O4XSkk.ts', offset 0, playlist 0
+[  13.718][v][ffmpeg/demuxer] hls: Opening 'https://v7.kkphimplayer7.com/20260712/VyM0LcAY/3500kb/hls/C7O4XSkk.ts' for reading
+[  13.726][d][ffmpeg] tcp: Starting connection attempt to 85.149.232.26 port 443
+[  13.776][d][ffmpeg] tcp: Successfully connected to 85.149.232.26 port 443
+[  14.298][d][ffmpeg/demuxer] hls: HLS request for url 'https://v7.kkphimplayer7.com/20260712/VyM0LcAY/3500kb/hls/7uFctWMP.ts', offset 0, playlist 0
+[  14.299][v][ffmpeg] https: Opening 'https://v7.kkphimplayer7.com/20260712/VyM0LcAY/3500kb/hls/7uFctWMP.ts' for reading
+[  14.841][d][ffmpeg/demuxer] hls: HLS request for url 'https://v7.kkphimplayer7.com/20260712/VyM0LcAY/3500kb/hls/91Nrj7ci.ts', offset 0, playlist 0
+[  14.841][v][ffmpeg] https: Opening 'https://v7.kkphimplayer7.com/20260712/VyM0LcAY/3500kb/hls/91Nrj7ci.ts' for reading
+[  15.020][d][ffmpeg/demuxer] hls: HLS request for url 'https://v7.kkphimplayer7.com/20260712/VyM0LcAY/3500kb/hls/grhEJA6r.ts', offset 0, playlist 0
+[  15.020][v][ffmpeg] https: Opening 'https://v7.kkphimplayer7.com/20260712/VyM0LcAY/3500kb/hls/grhEJA6r.ts' for reading
+[  15.126][d][ffmpeg/demuxer] hls: HLS request for url 'https://v7.kkphimplayer7.com/20260712/VyM0LcAY/3500kb/hls/k1DmGfES.ts', offset 0, playlist 0
+[  15.126][v][ffmpeg] https: Opening 'https://v7.kkphimplayer7.com/20260712/VyM0LcAY/3500kb/hls/k1DmGfES.ts' for reading
+[  15.384][d][cplayer] Run command: seek, flags=64, args=[target="3359.440000", flags="absolute", legacy="unused"]
+[  15.385][v][lavf] queuing seek to 3360.920000
+[  15.385][v][lavf] cached range 0: 1.480000 <-> 5.440000 (bof=1, eof=0)
+[  15.385][v][lavf] cached range 1: 3382.360000 <-> 3494.720000 (bof=0, eof=0)
+[  15.401][v][cplayer] hr-seek, skipping to 3359.440000 (no framedrop)
+[  15.439][v][lavf] execute seek (to 3360.920000 flags 32)
+[  15.440][d][ffmpeg] AVIOContext: Statistics: 2154160 bytes read, 0 seeks
+[  15.441][d][ffmpeg] AVIOContext: Statistics: 1479936 bytes read, 0 seeks
+[  15.441][v][lavf] seek done
+[  15.441][w][ffmpeg/demuxer] hls: The m3u8 list sequence may have been wrapped.
+[  15.441][d][ffmpeg/demuxer] hls: HLS request for url 'https://v7.kkphimplayer7.com/20260712/VyM0LcAY/3500kb/hls/VfGw2IzI.ts', offset 0, playlist 0
+[  15.441][v][ffmpeg/demuxer] hls: Opening 'https://v7.kkphimplayer7.com/20260712/VyM0LcAY/3500kb/hls/VfGw2IzI.ts' for reading
+[  15.449][d][ffmpeg] tcp: Starting connection attempt to 85.149.232.26 port 443
+[  15.531][d][ffmpeg] tcp: Successfully connected to 85.149.232.26 port 443
+[  15.888][d][ffmpeg/demuxer] hls: HLS request for url 'https://v7.kkphimplayer7.com/20260712/VyM0LcAY/3500kb/hls/WnutRjtI.ts', offset 0, playlist 0
+[  15.888][v][ffmpeg/demuxer] hls: Opening 'https://v7.kkphimplayer7.com/20260712/VyM0LcAY/3500kb/hls/WnutRjtI.ts' for reading
+[  15.898][d][ffmpeg] tcp: Starting connection attempt to 85.149.232.26 port 443
+[  15.936][d][ffmpeg] tcp: Successfully connected to 85.149.232.26 port 443
+[  16.145][d][lavf] stream 1: resize index to 128
+[  16.187][v][vd] Decoder format: 1920x1080 nv12 bt.709/bt.709/bt.1886/limited/auto CL=mpeg2/4/h264 crop=1920x1080+0+0
+[  16.202][v][cplayer] first video frame after restart shown
+[  16.206][v][cplayer] audio ready
+[  16.206][d][cplayer] starting video playback
+[  16.206][v][cplayer] starting audio playback
+[  16.214][d][lavf] stream 0: resize index to 128
+[  16.214][v][lavf] going to join ranges 3382.360000-3384.511289 + 3382.360000-3494.720000
+[  16.214][v][lavf] ranges joined!
+[  16.214][v][lavf] execute seek (to 3493.720000 flags 32)
+[  16.214][d][ffmpeg] AVIOContext: Statistics: 524288 bytes read, 0 seeks
+[  16.215][d][ffmpeg] AVIOContext: Statistics: 0 bytes read, 0 seeks
+[  16.215][v][lavf] seek done
+[  16.216][d][ffmpeg/demuxer] hls: HLS request for url 'https://v7.kkphimplayer7.com/20260712/VyM0LcAY/3500kb/hls/Y3ivFkX1.ts', offset 0, playlist 0
+[  16.216][v][ffmpeg/demuxer] hls: Opening 'https://v7.kkphimplayer7.com/20260712/VyM0LcAY/3500kb/hls/Y3ivFkX1.ts' for reading
+[  16.217][v][cplayer] playback restart complete @ 3380.880000, audio=playing, video=playing
+[  16.225][d][ffmpeg] tcp: Starting connection attempt to 85.149.232.26 port 443
+[  16.281][d][ffmpeg] tcp: Successfully connected to 85.149.232.26 port 443
+[  16.619][d][ffmpeg/demuxer] hls: HLS request for url 'https://v7.kkphimplayer7.com/20260712/VyM0LcAY/3500kb/hls/8XnQspVH.ts', offset 0, playlist 0
+[  16.619][v][ffmpeg/demuxer] hls: Opening 'https://v7.kkphimplayer7.com/20260712/VyM0LcAY/3500kb/hls/8XnQspVH.ts' for reading
+[  16.624][d][ffmpeg] tcp: Starting connection attempt to 85.149.232.26 port 443
+[  16.656][d][ffmpeg] tcp: Successfully connected to 85.149.232.26 port 443
+[  16.934][d][ffmpeg/demuxer] hls: HLS request for url 'https://v7.kkphimplayer7.com/20260712/VyM0LcAY/3500kb/hls/QBwZBgx6.ts', offset 0, playlist 0
+[  16.934][v][ffmpeg] https: Opening 'https://v7.kkphimplayer7.com/20260712/VyM0LcAY/3500kb/hls/QBwZBgx6.ts' for reading
+[  17.405][d][ffmpeg/demuxer] hls: HLS request for url 'https://v7.kkphimplayer7.com/20260712/VyM0LcAY/3500kb/hls/Sk8fh5MZ.ts', offset 0, playlist 0
+[  17.405][v][ffmpeg] https: Opening 'https://v7.kkphimplayer7.com/20260712/VyM0LcAY/3500kb/hls/Sk8fh5MZ.ts' for reading
+[  17.583][d][ffmpeg/demuxer] hls: HLS request for url 'https://v7.kkphimplayer7.com/20260712/VyM0LcAY/3500kb/hls/mmJUOibL.ts', offset 0, playlist 0
+[  17.583][v][ffmpeg] https: Opening 'https://v7.kkphimplayer7.com/20260712/VyM0LcAY/3500kb/hls/mmJUOibL.ts' for reading
+[  17.705][d][ffmpeg/demuxer] hls: HLS request for url 'https://v7.kkphimplayer7.com/20260712/VyM0LcAY/3500kb/hls/4XDGdSJZ.ts', offset 0, playlist 0
+[  17.705][v][ffmpeg] https: Opening 'https://v7.kkphimplayer7.com/20260712/VyM0LcAY/3500kb/hls/4XDGdSJZ.ts' for reading
+[  17.989][d][ffmpeg/demuxer] hls: HLS request for url 'https://v7.kkphimplayer7.com/20260712/VyM0LcAY/3500kb/hls/1U1vMvCs.ts', offset 0, playlist 0
+[  17.989][v][ffmpeg] https: Opening 'https://v7.kkphimplayer7.com/20260712/VyM0LcAY/3500kb/hls/1U1vMvCs.ts' for reading
+[  18.132][d][ffmpeg/demuxer] hls: HLS request for url 'https://v7.kkphimplayer7.com/20260712/VyM0LcAY/3500kb/hls/6MP1UFpp.ts', offset 0, playlist 0
+[  18.133][v][ffmpeg] https: Opening 'https://v7.kkphimplayer7.com/20260712/VyM0LcAY/3500kb/hls/6MP1UFpp.ts' for reading
+[  18.144][d][cplayer] Run command: seek, flags=64, args=[target="3359.440000", flags="absolute", legacy="unused"]
+[  18.144][v][lavf] queuing seek to 3360.920000
+[  18.144][v][lavf] cached range 0: 1.480000 <-> 5.440000 (bof=1, eof=0)
+[  18.144][v][lavf] cached range 1: 3382.360000 <-> 3534.120000 (bof=0, eof=0)
+[  18.160][v][cplayer] hr-seek, skipping to 3359.440000 (no framedrop)
+[  18.173][v][lavf] execute seek (to 3360.920000 flags 32)
+[  18.173][d][ffmpeg] AVIOContext: Statistics: 2052076 bytes read, 0 seeks
+[  18.174][d][ffmpeg] AVIOContext: Statistics: 2086612 bytes read, 0 seeks
+[  18.174][v][lavf] seek done
+[  18.174][w][ffmpeg/demuxer] hls: The m3u8 list sequence may have been wrapped.
+[  18.174][d][ffmpeg/demuxer] hls: HLS request for url 'https://v7.kkphimplayer7.com/20260712/VyM0LcAY/3500kb/hls/VfGw2IzI.ts', offset 0, playlist 0
+[  18.174][v][ffmpeg/demuxer] hls: Opening 'https://v7.kkphimplayer7.com/20260712/VyM0LcAY/3500kb/hls/VfGw2IzI.ts' for reading
+[  18.180][d][ffmpeg] tcp: Starting connection attempt to 85.149.232.26 port 443
+[  18.381][d][ffmpeg] tcp: Starting connection attempt to 85.149.233.170 port 443
+[  18.455][d][ffmpeg] tcp: Successfully connected to 85.149.232.26 port 443
+[  18.652][d][ffmpeg/demuxer] hls: HLS request for url 'https://v7.kkphimplayer7.com/20260712/VyM0LcAY/3500kb/hls/WnutRjtI.ts', offset 0, playlist 0
+[  18.652][v][ffmpeg/demuxer] hls: Opening 'https://v7.kkphimplayer7.com/20260712/VyM0LcAY/3500kb/hls/WnutRjtI.ts' for reading
+[  18.659][d][ffmpeg] tcp: Starting connection attempt to 85.149.232.26 port 443
+[  18.691][d][ffmpeg] tcp: Successfully connected to 85.149.232.26 port 443
+[  19.043][d][lavf] stream 1: resize index to 128
+[  19.088][v][vd] Decoder format: 1920x1080 nv12 bt.709/bt.709/bt.1886/limited/auto CL=mpeg2/4/h264 crop=1920x1080+0+0
+[  19.100][d][lavf] stream 0: resize index to 128
+[  19.100][v][lavf] going to join ranges 3382.360000-3384.511289 + 3382.360000-3534.120000
+[  19.101][v][lavf] ranges joined!
+[  19.101][v][lavf] execute seek (to 3533.120000 flags 32)
+[  19.101][d][ffmpeg] AVIOContext: Statistics: 524288 bytes read, 0 seeks
+[  19.102][d][ffmpeg] AVIOContext: Statistics: 0 bytes read, 0 seeks
+[  19.102][v][lavf] seek done
+[  19.103][d][ffmpeg/demuxer] hls: HLS request for url 'https://v7.kkphimplayer7.com/20260712/VyM0LcAY/3500kb/hls/dMWmKgHo.ts', offset 0, playlist 0
+[  19.103][v][ffmpeg/demuxer] hls: Opening 'https://v7.kkphimplayer7.com/20260712/VyM0LcAY/3500kb/hls/dMWmKgHo.ts' for reading
+[  19.104][v][cplayer] first video frame after restart shown
+[  19.108][v][cplayer] audio ready
+[  19.108][d][cplayer] starting video playback
+[  19.108][v][cplayer] starting audio playback
+[  19.108][d][ffmpeg] tcp: Starting connection attempt to 85.149.232.26 port 443
+[  19.111][v][cplayer] playback restart complete @ 3380.880000, audio=playing, video=playing
+[  19.154][d][ffmpeg] tcp: Successfully connected to 85.149.232.26 port 443
+[  19.361][d][ffmpeg/demuxer] hls: HLS request for url 'https://v7.kkphimplayer7.com/20260712/VyM0LcAY/3500kb/hls/3VxQPZLD.ts', offset 0, playlist 0
+[  19.361][v][ffmpeg/demuxer] hls: Opening 'https://v7.kkphimplayer7.com/20260712/VyM0LcAY/3500kb/hls/3VxQPZLD.ts' for reading
+[  19.365][d][ffmpeg] tcp: Starting connection attempt to 85.149.232.26 port 443
+[  19.404][d][ffmpeg] tcp: Successfully connected to 85.149.232.26 port 443
+[  19.944][d][ffmpeg/demuxer] hls: HLS request for url 'https://v7.kkphimplayer7.com/20260712/VyM0LcAY/3500kb/hls/VxPBmFwM.ts', offset 0, playlist 0
+[  19.945][v][ffmpeg] https: Opening 'https://v7.kkphimplayer7.com/20260712/VyM0LcAY/3500kb/hls/VxPBmFwM.ts' for reading
+[  20.409][d][ffmpeg/demuxer] hls: HLS request for url 'https://v7.kkphimplayer7.com/20260712/VyM0LcAY/3500kb/hls/vl1h5K2R.ts', offset 0, playlist 0
+[  20.409][v][ffmpeg] https: Opening 'https://v7.kkphimplayer7.com/20260712/VyM0LcAY/3500kb/hls/vl1h5K2R.ts' for reading
+[  20.547][d][ffmpeg/demuxer] hls: HLS request for url 'https://v7.kkphimplayer7.com/20260712/VyM0LcAY/3500kb/hls/0FTWfhK3.ts', offset 0, playlist 0
+[  20.547][v][ffmpeg] https: Opening 'https://v7.kkphimplayer7.com/20260712/VyM0LcAY/3500kb/hls/0FTWfhK3.ts' for reading
+[  20.776][d][ffmpeg/demuxer] hls: HLS request for url 'https://v7.kkphimplayer7.com/20260712/VyM0LcAY/3500kb/hls/iKikn0a0.ts', offset 0, playlist 0
+[  20.776][v][ffmpeg] https: Opening 'https://v7.kkphimplayer7.com/20260712/VyM0LcAY/3500kb/hls/iKikn0a0.ts' for reading
+[  20.790][d][cplayer] Run command: seek, flags=64, args=[target="3359.440000", flags="absolute", legacy="unused"]
+[  20.790][v][lavf] queuing seek to 3360.920000
+[  20.790][v][lavf] cached range 0: 1.480000 <-> 5.440000 (bof=1, eof=0)
+[  20.790][v][lavf] cached range 1: 3382.360000 <-> 3563.960000 (bof=0, eof=0)
+[  20.809][v][cplayer] hr-seek, skipping to 3359.440000 (no framedrop)
+[  20.867][v][lavf] execute seek (to 3360.920000 flags 32)
+[  20.867][d][ffmpeg] AVIOContext: Statistics: 1969356 bytes read, 0 seeks
+[  20.867][d][ffmpeg] AVIOContext: Statistics: 1751972 bytes read, 0 seeks
+[  20.868][v][lavf] seek done
+[  20.868][w][ffmpeg/demuxer] hls: The m3u8 list sequence may have been wrapped.
+[  20.868][d][ffmpeg/demuxer] hls: HLS request for url 'https://v7.kkphimplayer7.com/20260712/VyM0LcAY/3500kb/hls/VfGw2IzI.ts', offset 0, playlist 0
+[  20.868][v][ffmpeg/demuxer] hls: Opening 'https://v7.kkphimplayer7.com/20260712/VyM0LcAY/3500kb/hls/VfGw2IzI.ts' for reading
+[  20.873][d][ffmpeg] tcp: Starting connection attempt to 85.149.232.26 port 443
+[  21.075][d][ffmpeg] tcp: Starting connection attempt to 85.149.233.170 port 443
+[  21.079][d][ffmpeg] tcp: Successfully connected to 85.149.232.26 port 443
+[  21.342][d][ffmpeg/demuxer] hls: HLS request for url 'https://v7.kkphimplayer7.com/20260712/VyM0LcAY/3500kb/hls/WnutRjtI.ts', offset 0, playlist 0
+[  21.342][v][ffmpeg/demuxer] hls: Opening 'https://v7.kkphimplayer7.com/20260712/VyM0LcAY/3500kb/hls/WnutRjtI.ts' for reading
+[  21.347][d][ffmpeg] tcp: Starting connection attempt to 85.149.232.26 port 443
+[  21.385][d][ffmpeg] tcp: Successfully connected to 85.149.232.26 port 443
+[  21.783][d][lavf] stream 1: resize index to 128
+[  21.819][v][vd] Decoder format: 1920x1080 nv12 bt.709/bt.709/bt.1886/limited/auto CL=mpeg2/4/h264 crop=1920x1080+0+0
+[  21.833][v][cplayer] first video frame after restart shown
+[  21.836][v][cplayer] audio ready
+[  21.836][d][cplayer] starting video playback
+[  21.836][v][cplayer] starting audio playback
+[  21.841][v][cplayer] playback restart complete @ 3380.880000, audio=playing, video=playing
+[  21.905][d][lavf] stream 0: resize index to 128
+[  21.905][v][lavf] going to join ranges 3382.360000-3384.511289 + 3382.360000-3563.960000
+[  21.906][v][lavf] ranges joined!
+[  21.906][v][lavf] execute seek (to 3562.960000 flags 32)
+[  21.906][d][ffmpeg] AVIOContext: Statistics: 524288 bytes read, 0 seeks
+[  21.906][d][ffmpeg] AVIOContext: Statistics: 0 bytes read, 0 seeks
+[  21.907][v][lavf] seek done
+[  21.907][d][ffmpeg/demuxer] hls: HLS request for url 'https://v7.kkphimplayer7.com/20260712/VyM0LcAY/3500kb/hls/MKNjkZBh.ts', offset 0, playlist 0
+[  21.907][v][ffmpeg/demuxer] hls: Opening 'https://v7.kkphimplayer7.com/20260712/VyM0LcAY/3500kb/hls/MKNjkZBh.ts' for reading
+[  21.914][d][ffmpeg] tcp: Starting connection attempt to 85.149.232.26 port 443
+[  21.977][d][ffmpeg] tcp: Successfully connected to 85.149.232.26 port 443
+[  22.263][d][ffmpeg/demuxer] hls: HLS request for url 'https://v7.kkphimplayer7.com/20260712/VyM0LcAY/3500kb/hls/z0LMf7fM.ts', offset 0, playlist 0
+[  22.263][v][ffmpeg/demuxer] hls: Opening 'https://v7.kkphimplayer7.com/20260712/VyM0LcAY/3500kb/hls/z0LMf7fM.ts' for reading
+[  22.268][d][ffmpeg] tcp: Starting connection attempt to 85.149.232.26 port 443
+[  22.303][d][ffmpeg] tcp: Successfully connected to 85.149.232.26 port 443
+[  22.582][d][ffmpeg/demuxer] hls: HLS request for url 'https://v7.kkphimplayer7.com/20260712/VyM0LcAY/3500kb/hls/ED2vWsdb.ts', offset 0, playlist 0
+[  22.582][v][ffmpeg] https: Opening 'https://v7.kkphimplayer7.com/20260712/VyM0LcAY/3500kb/hls/ED2vWsdb.ts' for reading
+[  23.006][d][ffmpeg/demuxer] hls: HLS request for url 'https://v7.kkphimplayer7.com/20260712/VyM0LcAY/3500kb/hls/tQ0zT21Q.ts', offset 0, playlist 0
+[  23.006][v][ffmpeg] https: Opening 'https://v7.kkphimplayer7.com/20260712/VyM0LcAY/3500kb/hls/tQ0zT21Q.ts' for reading
+[  23.126][d][ffmpeg/demuxer] hls: HLS request for url 'https://v7.kkphimplayer7.com/20260712/VyM0LcAY/3500kb/hls/1mq9awer.ts', offset 0, playlist 0
+[  23.126][v][ffmpeg] https: Opening 'https://v7.kkphimplayer7.com/20260712/VyM0LcAY/3500kb/hls/1mq9awer.ts' for reading
+[  23.319][d][ffmpeg/demuxer] hls: HLS request for url 'https://v7.kkphimplayer7.com/20260712/VyM0LcAY/3500kb/hls/FRSPraxB.ts', offset 0, playlist 0
+[  23.320][v][ffmpeg] https: Opening 'https://v7.kkphimplayer7.com/20260712/VyM0LcAY/3500kb/hls/FRSPraxB.ts' for reading
+[  23.451][d][ffmpeg/demuxer] hls: HLS request for url 'https://v7.kkphimplayer7.com/20260712/VyM0LcAY/3500kb/hls/ZJcgqRaZ.ts', offset 0, playlist 0
+[  23.451][v][ffmpeg] https: Opening 'https://v7.kkphimplayer7.com/20260712/VyM0LcAY/3500kb/hls/ZJcgqRaZ.ts' for reading
+[  23.703][d][cplayer] Run command: seek, flags=64, args=[target="3359.440000", flags="absolute", legacy="unused"]
+[  23.703][v][lavf] queuing seek to 3360.920000
+[  23.703][v][lavf] cached range 0: 1.480000 <-> 5.440000 (bof=1, eof=0)
+[  23.703][v][lavf] cached range 1: 3382.360000 <-> 3602.880000 (bof=0, eof=0)
+[  23.713][v][lavf] execute seek (to 3360.920000 flags 32)
+[  23.714][d][ffmpeg] AVIOContext: Statistics: 1360100 bytes read, 0 seeks
+[  23.714][d][ffmpeg] AVIOContext: Statistics: 1998440 bytes read, 0 seeks
+[  23.714][v][lavf] seek done
+[  23.716][v][cplayer] hr-seek, skipping to 3359.440000 (no framedrop)
+[  23.717][w][ffmpeg/demuxer] hls: The m3u8 list sequence may have been wrapped.
+[  23.717][d][ffmpeg/demuxer] hls: HLS request for url 'https://v7.kkphimplayer7.com/20260712/VyM0LcAY/3500kb/hls/VfGw2IzI.ts', offset 0, playlist 0
+[  23.717][v][ffmpeg/demuxer] hls: Opening 'https://v7.kkphimplayer7.com/20260712/VyM0LcAY/3500kb/hls/VfGw2IzI.ts' for reading
+[  23.725][d][ffmpeg] tcp: Starting connection attempt to 85.149.232.26 port 443
+[  23.849][d][ffmpeg] tcp: Successfully connected to 85.149.232.26 port 443
+[  24.205][d][ffmpeg/demuxer] hls: HLS request for url 'https://v7.kkphimplayer7.com/20260712/VyM0LcAY/3500kb/hls/WnutRjtI.ts', offset 0, playlist 0
+[  24.205][v][ffmpeg/demuxer] hls: Opening 'https://v7.kkphimplayer7.com/20260712/VyM0LcAY/3500kb/hls/WnutRjtI.ts' for reading
+[  24.210][d][ffmpeg] tcp: Starting connection attempt to 85.149.232.26 port 443
+[  24.256][d][ffmpeg] tcp: Successfully connected to 85.149.232.26 port 443
+[  24.619][d][lavf] stream 1: resize index to 128
+[  24.648][v][vd] Decoder format: 1920x1080 nv12 bt.709/bt.709/bt.1886/limited/auto CL=mpeg2/4/h264 crop=1920x1080+0+0
+[  24.656][v][cplayer] first video frame after restart shown
+[  24.661][v][cplayer] audio ready
+[  24.661][d][cplayer] starting video playback
+[  24.661][v][cplayer] starting audio playback
+[  24.665][v][cplayer] playback restart complete @ 3380.880000, audio=playing, video=playing
+[  24.675][d][lavf] stream 0: resize index to 128
+[  24.675][v][lavf] going to join ranges 3382.360000-3384.511289 + 3382.360000-3602.880000
+[  24.676][v][lavf] ranges joined!
+[  24.676][v][lavf] execute seek (to 3601.880000 flags 32)
+[  24.676][d][ffmpeg] AVIOContext: Statistics: 524288 bytes read, 0 seeks
+[  24.677][d][ffmpeg] AVIOContext: Statistics: 0 bytes read, 0 seeks
+[  24.677][v][lavf] seek done
+[  24.677][d][ffmpeg/demuxer] hls: HLS request for url 'https://v7.kkphimplayer7.com/20260712/VyM0LcAY/3500kb/hls/tkq8XSwR.ts', offset 0, playlist 0
+[  24.677][v][ffmpeg/demuxer] hls: Opening 'https://v7.kkphimplayer7.com/20260712/VyM0LcAY/3500kb/hls/tkq8XSwR.ts' for reading
+[  24.682][d][ffmpeg] tcp: Starting connection attempt to 85.149.232.26 port 443
+[  24.872][d][ffmpeg] tcp: Successfully connected to 85.149.232.26 port 443
+[  25.063][d][ffmpeg/demuxer] hls: HLS request for url 'https://v7.kkphimplayer7.com/20260712/VyM0LcAY/3500kb/hls/Wix8SDXA.ts', offset 0, playlist 0
+[  25.063][v][ffmpeg/demuxer] hls: Opening 'https://v7.kkphimplayer7.com/20260712/VyM0LcAY/3500kb/hls/Wix8SDXA.ts' for reading
+[  25.068][d][ffmpeg] tcp: Starting connection attempt to 85.149.232.26 port 443
+[  25.101][d][ffmpeg] tcp: Successfully connected to 85.149.232.26 port 443
+[  25.582][d][ffmpeg/demuxer] hls: HLS request for url 'https://v7.kkphimplayer7.com/20260712/VyM0LcAY/3500kb/hls/qPjvjgGi.ts', offset 0, playlist 0
+[  25.582][v][ffmpeg] https: Opening 'https://v7.kkphimplayer7.com/20260712/VyM0LcAY/3500kb/hls/qPjvjgGi.ts' for reading
+[  26.117][d][ffmpeg/demuxer] hls: HLS request for url 'https://v7.kkphimplayer7.com/20260712/VyM0LcAY/3500kb/hls/rIroa4FL.ts', offset 0, playlist 0
+[  26.117][v][ffmpeg] https: Opening 'https://v7.kkphimplayer7.com/20260712/VyM0LcAY/3500kb/hls/rIroa4FL.ts' for reading
+[  26.288][d][ffmpeg/demuxer] hls: HLS request for url 'https://v7.kkphimplayer7.com/20260712/VyM0LcAY/3500kb/hls/aFP3fNkg.ts', offset 0, playlist 0
+[  26.288][v][ffmpeg] https: Opening 'https://v7.kkphimplayer7.com/20260712/VyM0LcAY/3500kb/hls/aFP3fNkg.ts' for reading
+[  26.433][d][lavf] stream 1: resize index to 256
+[  26.773][d][ffmpeg/demuxer] hls: HLS request for url 'https://v7.kkphimplayer7.com/20260712/VyM0LcAY/3500kb/hls/whoGISsu.ts', offset 0, playlist 0
+[  26.774][v][ffmpeg] https: Opening 'https://v7.kkphimplayer7.com/20260712/VyM0LcAY/3500kb/hls/whoGISsu.ts' for reading
+[  26.898][d][ffmpeg/demuxer] hls: HLS request for url 'https://v7.kkphimplayer7.com/20260712/VyM0LcAY/3500kb/hls/VXhEtjx1.ts', offset 0, playlist 0
+[  26.898][v][ffmpeg] https: Opening 'https://v7.kkphimplayer7.com/20260712/VyM0LcAY/3500kb/hls/VXhEtjx1.ts' for reading
+[  27.753][d][ffmpeg/demuxer] hls: HLS request for url 'https://v7.kkphimplayer7.com/20260712/VyM0LcAY/3500kb/hls/zkY0FpIe.ts', offset 0, playlist 0
+[  27.754][v][ffmpeg] https: Opening 'https://v7.kkphimplayer7.com/20260712/VyM0LcAY/3500kb/hls/zkY0FpIe.ts' for reading
+[  27.940][d][ffmpeg/demuxer] hls: HLS request for url 'https://v7.kkphimplayer7.com/20260712/VyM0LcAY/3500kb/hls/14pDBpYU.ts', offset 0, playlist 0
+[  27.940][v][ffmpeg] https: Opening 'https://v7.kkphimplayer7.com/20260712/VyM0LcAY/3500kb/hls/14pDBpYU.ts' for reading
+[  28.524][d][ffmpeg/demuxer] hls: HLS request for url 'https://v7.kkphimplayer7.com/20260712/VyM0LcAY/3500kb/hls/Bv3YovU2.ts', offset 0, playlist 0
+[  28.524][v][ffmpeg] https: Opening 'https://v7.kkphimplayer7.com/20260712/VyM0LcAY/3500kb/hls/Bv3YovU2.ts' for reading
+[  28.773][d][ffmpeg/demuxer] hls: HLS request for url 'https://v7.kkphimplayer7.com/20260712/VyM0LcAY/3500kb/hls/JhVuqWUi.ts', offset 0, playlist 0
+[  28.773][v][ffmpeg] https: Opening 'https://v7.kkphimplayer7.com/20260712/VyM0LcAY/3500kb/hls/JhVuqWUi.ts' for reading
+[  29.669][d][ffmpeg/demuxer] hls: HLS request for url 'https://v7.kkphimplayer7.com/20260712/VyM0LcAY/3500kb/hls/TYFUakVk.ts', offset 0, playlist 0
+[  29.669][v][ffmpeg] https: Opening 'https://v7.kkphimplayer7.com/20260712/VyM0LcAY/3500kb/hls/TYFUakVk.ts' for reading
+[  29.799][d][ffmpeg/demuxer] hls: HLS request for url 'https://v7.kkphimplayer7.com/20260712/VyM0LcAY/3500kb/hls/uiAK61O5.ts', offset 0, playlist 0
+[  29.799][v][ffmpeg] https: Opening 'https://v7.kkphimplayer7.com/20260712/VyM0LcAY/3500kb/hls/uiAK61O5.ts' for reading
+[  30.077][d][ffmpeg/demuxer] hls: HLS request for url 'https://v7.kkphimplayer7.com/20260712/VyM0LcAY/3500kb/hls/rMhDIFmq.ts', offset 0, playlist 0
+[  30.077][v][ffmpeg] https: Opening 'https://v7.kkphimplayer7.com/20260712/VyM0LcAY/3500kb/hls/rMhDIFmq.ts' for reading
+[  30.244][d][ffmpeg/demuxer] hls: HLS request for url 'https://v7.kkphimplayer7.com/20260712/VyM0LcAY/3500kb/hls/jKD2FxqZ.ts', offset 0, playlist 0
+[  30.244][v][ffmpeg] https: Opening 'https://v7.kkphimplayer7.com/20260712/VyM0LcAY/3500kb/hls/jKD2FxqZ.ts' for reading
+[  30.831][d][ffmpeg/demuxer] hls: HLS request for url 'https://v7.kkphimplayer7.com/20260712/VyM0LcAY/3500kb/hls/TTO6IL7Y.ts', offset 0, playlist 0
+[  30.831][v][ffmpeg] https: Opening 'https://v7.kkphimplayer7.com/20260712/VyM0LcAY/3500kb/hls/TTO6IL7Y.ts' for reading
+[  31.009][d][ffmpeg/demuxer] hls: HLS request for url 'https://v7.kkphimplayer7.com/20260712/VyM0LcAY/3500kb/hls/RlQCgKOD.ts', offset 0, playlist 0
+[  31.009][v][ffmpeg] https: Opening 'https://v7.kkphimplayer7.com/20260712/VyM0LcAY/3500kb/hls/RlQCgKOD.ts' for reading
+[  31.342][d][ffmpeg/demuxer] hls: HLS request for url 'https://v7.kkphimplayer7.com/20260712/VyM0LcAY/3500kb/hls/73yytLdM.ts', offset 0, playlist 0
+[  31.343][v][ffmpeg] https: Opening 'https://v7.kkphimplayer7.com/20260712/VyM0LcAY/3500kb/hls/73yytLdM.ts' for reading
+[  31.611][d][ffmpeg/demuxer] hls: HLS request for url 'https://v7.kkphimplayer7.com/20260712/VyM0LcAY/3500kb/hls/avOb0uh8.ts', offset 0, playlist 0
+[  31.611][v][ffmpeg] https: Opening 'https://v7.kkphimplayer7.com/20260712/VyM0LcAY/3500kb/hls/avOb0uh8.ts' for reading
+[  32.537][d][ffmpeg/demuxer] hls: HLS request for url 'https://v7.kkphimplayer7.com/20260712/VyM0LcAY/3500kb/hls/Pq5nZwN5.ts', offset 0, playlist 0
+[  32.537][v][ffmpeg] https: Opening 'https://v7.kkphimplayer7.com/20260712/VyM0LcAY/3500kb/hls/Pq5nZwN5.ts' for reading
+[  32.712][d][ffmpeg/demuxer] hls: HLS request for url 'https://v7.kkphimplayer7.com/20260712/VyM0LcAY/3500kb/hls/wuuwPK8A.ts', offset 0, playlist 0
+[  32.712][v][ffmpeg] https: Opening 'https://v7.kkphimplayer7.com/20260712/VyM0LcAY/3500kb/hls/wuuwPK8A.ts' for reading
+[  32.816][d][ffmpeg/demuxer] hls: HLS request for url 'https://v7.kkphimplayer7.com/20260712/VyM0LcAY/3500kb/hls/g2R8GLRG.ts', offset 0, playlist 0
+[  32.816][v][ffmpeg] https: Opening 'https://v7.kkphimplayer7.com/20260712/VyM0LcAY/3500kb/hls/g2R8GLRG.ts' for reading
+[  33.562][d][ffmpeg/demuxer] hls: HLS request for url 'https://v7.kkphimplayer7.com/20260712/VyM0LcAY/3500kb/hls/DvnIzSg1.ts', offset 0, playlist 0
+[  33.562][v][ffmpeg] https: Opening 'https://v7.kkphimplayer7.com/20260712/VyM0LcAY/3500kb/hls/DvnIzSg1.ts' for reading
+[  33.933][d][ffmpeg/demuxer] hls: HLS request for url 'https://v7.kkphimplayer7.com/20260712/VyM0LcAY/3500kb/hls/xVkqFgQm.ts', offset 0, playlist 0
+[  33.934][v][ffmpeg] https: Opening 'https://v7.kkphimplayer7.com/20260712/VyM0LcAY/3500kb/hls/xVkqFgQm.ts' for reading
+[  34.092][d][ffmpeg/demuxer] hls: HLS request for url 'https://v7.kkphimplayer7.com/20260712/VyM0LcAY/3500kb/hls/NwQh8zHg.ts', offset 0, playlist 0
+[  34.092][v][ffmpeg] https: Opening 'https://v7.kkphimplayer7.com/20260712/VyM0LcAY/3500kb/hls/NwQh8zHg.ts' for reading
+[  34.654][d][ffmpeg/demuxer] hls: HLS request for url 'https://v7.kkphimplayer7.com/20260712/VyM0LcAY/3500kb/hls/vNKfDlCQ.ts', offset 0, playlist 0
+[  34.654][v][ffmpeg] https: Opening 'https://v7.kkphimplayer7.com/20260712/VyM0LcAY/3500kb/hls/vNKfDlCQ.ts' for reading
+[  34.899][d][ffmpeg/demuxer] hls: HLS request for url 'https://v7.kkphimplayer7.com/20260712/VyM0LcAY/3500kb/hls/NqQAsURj.ts', offset 0, playlist 0
+[  34.899][v][ffmpeg] https: Opening 'https://v7.kkphimplayer7.com/20260712/VyM0LcAY/3500kb/hls/NqQAsURj.ts' for reading
+[  35.356][d][ffmpeg/demuxer] hls: HLS request for url 'https://v7.kkphimplayer7.com/20260712/VyM0LcAY/3500kb/hls/7OLjRcQd.ts', offset 0, playlist 0
+[  35.356][v][ffmpeg] https: Opening 'https://v7.kkphimplayer7.com/20260712/VyM0LcAY/3500kb/hls/7OLjRcQd.ts' for reading
+[  35.734][d][ffmpeg/demuxer] hls: HLS request for url 'https://v7.kkphimplayer7.com/20260712/VyM0LcAY/3500kb/hls/rGIFLKLP.ts', offset 0, playlist 0
+[  35.734][v][ffmpeg] https: Opening 'https://v7.kkphimplayer7.com/20260712/VyM0LcAY/3500kb/hls/rGIFLKLP.ts' for reading
+[  35.999][d][ffmpeg/demuxer] hls: HLS request for url 'https://v7.kkphimplayer7.com/20260712/VyM0LcAY/3500kb/hls/HqNNFfl0.ts', offset 0, playlist 0
+[  36.000][v][ffmpeg] https: Opening 'https://v7.kkphimplayer7.com/20260712/VyM0LcAY/3500kb/hls/HqNNFfl0.ts' for reading
+[  36.558][d][ffmpeg/demuxer] hls: HLS request for url 'https://v7.kkphimplayer7.com/20260712/VyM0LcAY/3500kb/hls/SJdnzyWl.ts', offset 0, playlist 0
+[  36.558][v][ffmpeg] https: Opening 'https://v7.kkphimplayer7.com/20260712/VyM0LcAY/3500kb/hls/SJdnzyWl.ts' for reading
+[  36.767][d][ffmpeg/demuxer] hls: HLS request for url 'https://v7.kkphimplayer7.com/20260712/VyM0LcAY/3500kb/hls/qta3txxI.ts', offset 0, playlist 0
+[  36.767][v][ffmpeg] https: Opening 'https://v7.kkphimplayer7.com/20260712/VyM0LcAY/3500kb/hls/qta3txxI.ts' for reading
+[  37.286][d][ffmpeg/demuxer] hls: HLS request for url 'https://v7.kkphimplayer7.com/20260712/VyM0LcAY/3500kb/hls/w0crmsk4.ts', offset 0, playlist 0
+[  37.286][v][ffmpeg] https: Opening 'https://v7.kkphimplayer7.com/20260712/VyM0LcAY/3500kb/hls/w0crmsk4.ts' for reading
+[  37.840][d][ffmpeg/demuxer] hls: HLS request for url 'https://v7.kkphimplayer7.com/20260712/VyM0LcAY/3500kb/hls/V3VR1ZA3.ts', offset 0, playlist 0
+[  37.840][v][ffmpeg] https: Opening 'https://v7.kkphimplayer7.com/20260712/VyM0LcAY/3500kb/hls/V3VR1ZA3.ts' for reading
+[  38.030][d][ffmpeg/demuxer] hls: HLS request for url 'https://v7.kkphimplayer7.com/20260712/VyM0LcAY/3500kb/hls/PhldsdeV.ts', offset 0, playlist 0
+[  38.030][v][ffmpeg] https: Opening 'https://v7.kkphimplayer7.com/20260712/VyM0LcAY/3500kb/hls/PhldsdeV.ts' for reading
+[  38.963][d][ffmpeg/demuxer] hls: HLS request for url 'https://v7.kkphimplayer7.com/20260712/VyM0LcAY/3500kb/hls/m2UodFZA.ts', offset 0, playlist 0
+[  38.963][v][ffmpeg] https: Opening 'https://v7.kkphimplayer7.com/20260712/VyM0LcAY/3500kb/hls/m2UodFZA.ts' for reading
+[  39.171][d][ffmpeg/demuxer] hls: HLS request for url 'https://v7.kkphimplayer7.com/20260712/VyM0LcAY/3500kb/hls/G6L9IoRl.ts', offset 0, playlist 0
+[  39.171][v][ffmpeg] https: Opening 'https://v7.kkphimplayer7.com/20260712/VyM0LcAY/3500kb/hls/G6L9IoRl.ts' for reading
+[  39.817][d][ffmpeg/demuxer] hls: HLS request for url 'https://v7.kkphimplayer7.com/20260712/VyM0LcAY/3500kb/hls/kdxTwfTq.ts', offset 0, playlist 0
+[  39.817][v][ffmpeg] https: Opening 'https://v7.kkphimplayer7.com/20260712/VyM0LcAY/3500kb/hls/kdxTwfTq.ts' for reading
+[  39.923][d][lavf] stream 1: resize index to 512
+[  40.380][w][ad] Invalid audio PTS: 3396.893606 -> 3416.746667
+[  40.383][w][cplayer] Reset playback due to audio timestamp reset.
+[  40.393][d][ffmpeg/demuxer] hls: HLS request for url 'https://v7.kkphimplayer7.com/20260712/VyM0LcAY/3500kb/hls/RvQfSwgH.ts', offset 0, playlist 0
+[  40.393][v][ffmpeg] https: Opening 'https://v7.kkphimplayer7.com/20260712/VyM0LcAY/3500kb/hls/RvQfSwgH.ts' for reading
+[  40.403][v][cplayer] blocked, waiting for old audio to play
+[  40.403][v][cplayer] audio ready
+[  40.433][v][vd] Decoder format: 1920x1080 nv12 bt.709/bt.709/bt.1886/limited/auto CL=mpeg2/4/h264 crop=1920x1080+0+0
+[  40.444][v][cplayer] first video frame after restart shown
+[  40.444][d][cplayer] starting video playback
+[  40.444][v][cplayer] starting audio playback
+[  40.445][v][cplayer] playback restart complete @ 3397.000000, audio=playing, video=playing
+[  40.836][d][ffmpeg/demuxer] hls: HLS request for url 'https://v7.kkphimplayer7.com/20260712/VyM0LcAY/3500kb/hls/6QlxMlqz.ts', offset 0, playlist 0
+[  40.836][v][ffmpeg] https: Opening 'https://v7.kkphimplayer7.com/20260712/VyM0LcAY/3500kb/hls/6QlxMlqz.ts' for reading
+[  40.970][w][cplayer] 
+[  40.970][w][cplayer] Audio/Video desynchronisation detected! Possible reasons include too slow
+[  40.970][w][cplayer] hardware, temporary CPU spikes, broken drivers, and broken files. Audio
+[  40.970][w][cplayer] position will not match to the video (see A-V status field).
+[  40.970][w][cplayer] Consider trying `--profile=fast` and/or `--hwdec=auto-safe` as they may help.
+[  40.970][w][cplayer] 
+[  40.970][w][cplayer] Invalid video timestamp: 3397.120000 -> 3416.840000
+[  41.081][d][ffmpeg/demuxer] hls: HLS request for url 'https://v7.kkphimplayer7.com/20260712/VyM0LcAY/3500kb/hls/nRI7WQmA.ts', offset 0, playlist 0
+[  41.082][v][ffmpeg] https: Opening 'https://v7.kkphimplayer7.com/20260712/VyM0LcAY/3500kb/hls/nRI7WQmA.ts' for reading
+[  41.481][d][ffmpeg/demuxer] hls: HLS request for url 'https://v7.kkphimplayer7.com/20260712/VyM0LcAY/3500kb/hls/AJRPrLn2.ts', offset 0, playlist 0
+[  41.481][v][ffmpeg] https: Opening 'https://v7.kkphimplayer7.com/20260712/VyM0LcAY/3500kb/hls/AJRPrLn2.ts' for reading
+[  41.675][d][ffmpeg/demuxer] hls: HLS request for url 'https://v7.kkphimplayer7.com/20260712/VyM0LcAY/3500kb/hls/s35Fikcs.ts', offset 0, playlist 0
+[  41.675][v][ffmpeg] https: Opening 'https://v7.kkphimplayer7.com/20260712/VyM0LcAY/3500kb/hls/s35Fikcs.ts' for reading
+[  42.300][d][ffmpeg/demuxer] hls: HLS request for url 'https://v7.kkphimplayer7.com/20260712/VyM0LcAY/3500kb/hls/FPx2JBck.ts', offset 0, playlist 0
+[  42.300][v][ffmpeg] https: Opening 'https://v7.kkphimplayer7.com/20260712/VyM0LcAY/3500kb/hls/FPx2JBck.ts' for reading
+[  42.477][d][ffmpeg/demuxer] hls: HLS request for url 'https://v7.kkphimplayer7.com/20260712/VyM0LcAY/3500kb/hls/sSZog47C.ts', offset 0, playlist 0
+[  42.477][v][ffmpeg] https: Opening 'https://v7.kkphimplayer7.com/20260712/VyM0LcAY/3500kb/hls/sSZog47C.ts' for reading

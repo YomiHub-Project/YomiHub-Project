@@ -1,0 +1,5 @@
+C [0,0][1080,2220] Bỏ qua
+- [168,879][912,963] Sẵn sàng thay thế thư viện
+- [168,1005][912,1215] Thao tác này xóa toàn bộ thư viện hiện tại (0 bộ) và thay bằng 4490 bộ từ bản sao lưu. Chỉ có thể hoàn tác bằng cách khôi phục lại.
+C [537,1278][705,1404] Hủy
+C [705,1278][912,1404] Thay thế

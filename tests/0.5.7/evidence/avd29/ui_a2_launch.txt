@@ -1,0 +1,10 @@
+- [42,221][660,294] Truyện tranh
+C [702,194][828,320] 
+C [828,194][954,320] 
+C [954,194][1080,320] Hiển thị menu
+- [418,1144][662,1197] Thư viện trống
+C [0,2010][216,2220] Thư viện Tab 1 trong tổng số 5
+C [216,2010][432,2220] Booru Tab 2 trong tổng số 5
+C [432,2010][648,2220] Cập nhật Tab 3 trong tổng số 5
+C [648,2010][864,2220] Duyệt Tab 4 trong tổng số 5
+C [864,2010][1080,2220] Thêm Tab 5 trong tổng số 5

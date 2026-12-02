@@ -1,0 +1,11 @@
+C [14,98][182,266] Quay lại
+- [252,128][1384,236] Bật/Tắt tính năng & Nguồn mở rộng
+- [56,322][1384,469] Truyện tranh
+C [56,469][1384,1355] Quản lý danh sách kho Truyện tranh
+C [70,483][1370,784] Tính năng Truyện tranh Thư viện truyện tranh, lịch sử đọc và trình đọc truyện
+C [70,788][1370,1103] Nguồn mở rộng Truyện tranh 10 kho đang bật / 10 tổng số
+- [56,1425][1384,1572] Phim & Điện ảnh
+C [56,1572][1384,2625] Quản lý danh sách kho Phim & Điện ảnh
+C [70,1586][1370,2055] Tính năng Phim & Điện ảnh Thư viện phim ảnh, anime, danh sách xem và trình phát video
+C [70,2058][1370,2373] Nguồn mở rộng Phim & Điện ảnh 8 kho đang bật / 8 tổng số
+- [56,2695][1384,2792] Tiểu thuyết

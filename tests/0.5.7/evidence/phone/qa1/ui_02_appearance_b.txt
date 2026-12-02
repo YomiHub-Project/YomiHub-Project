@@ -1,0 +1,14 @@
+C [14,98][182,266] Quay lại
+- [252,128][606,236] Giao diện
+- [0,280][1440,426] Giao diện ứng dụng Cũ – bố cục YomiHub: Lịch sử nằm trong Thêm, tab con của Thư Viện ở phía trên
+C [56,426][330,594] Cũ
+C [330,426][603,594] Mới
+C [0,622][1440,923] Liquid Glass Hiệu ứng kính mờ cho toàn bộ giao diện
+- [0,923][1440,1392] Tỉ lệ giao diện Phóng to hoặc thu nhỏ giao diện cho phù hợp với màn hình và khoảng cách xem. (100%)
+C [570,1196][738,1364] 38%, 100%
+C [0,1392][1440,1644] Ngôn ngữ ứng dụng Tiếng Việt
+C [0,1644][1440,1896] Phông chữ Mặc định
+C [0,1896][1440,2148] Tùy chỉnh thanh điều hướng Sắp xếp và bật/tắt từng mục điều hướng theo nhu cầu.
+- [53,2183][356,2253] Dấu thời gian
+C [0,2253][1440,2505] Thời gian tương đối Dài (Ngắn+, n ngày trước)
+C [0,2505][1440,2757] Định dạng ngày M/d/y (11/14/2026)

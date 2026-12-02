@@ -1,0 +1,354 @@
+--------- beginning of main
+
+11-12 21:47:57.094 I/art     ( 1966): Background partial concurrent mark sweep GC freed 47688(3MB) AllocSpace objects, 0(0B) LOS objects, 17% free, 18MB/22MB, paused 2.443ms total 121.289ms
+
+11-12 21:47:57.163 I/Icing   ( 2384): IndexChimeraService.getServiceInterface callingPackage=com.google.android.googlequicksearchbox componentName=null serviceId=36
+
+--------- beginning of system
+
+11-12 21:47:57.179 W/ActivityManager( 1622): Unable to start service Intent { act=com.google.android.gms.auth.key.retrieval.service.START pkg=com.google.android.gms } U=0: not found
+
+11-12 21:47:57.180 W/ActivityManager( 1622): Unbind failed: could not find connection for android.os.BinderProxy@b2047a6
+
+11-12 21:47:57.180 E/GmsClient( 2384): unable to connect to service: com.google.android.gms.auth.key.retrieval.service.START on com.google.android.gms
+
+11-12 21:47:57.281 I/Icing   ( 2384): IndexChimeraService.getServiceInterface callingPackage=com.google.android.gms componentName=AppsCorpus serviceId=36
+
+11-12 21:47:57.292 W/Icing   ( 2384): No valid account for uploading user actions
+
+11-12 21:47:57.326 I/Icing   ( 2384): Usage reports ok 0, Failed Usage reports 0, indexed 0, rejected 0
+
+11-12 21:47:57.329 W/Icing   ( 2384): No valid account for uploading user actions
+
+11-12 21:47:57.330 I/UpdateIcingCorporaServi( 2099): UpdateCorporaTask done [took 327 ms] updated apps [took 327 ms] 
+
+11-12 21:47:57.331 I/Icing   ( 2384): IndexChimeraService.getServiceInterface callingPackage=com.google.android.gms componentName=null serviceId=30
+
+11-12 21:47:57.343 I/Icing   ( 2384): Usage reports ok 0, Failed Usage reports 0, indexed 0, rejected 0
+
+11-12 21:47:57.346 W/Icing   ( 2384): No valid account for uploading user actions
+
+11-12 21:47:57.351 D/AndroidRuntime( 5106): >>>>>> START com.android.internal.os.RuntimeInit uid 0 <<<<<<
+
+11-12 21:47:57.353 I/Icing   ( 2384): Usage reports ok 0, Failed Usage reports 0, indexed 0, rejected 0
+
+11-12 21:47:57.353 D/AndroidRuntime( 5106): CheckJNI is OFF
+
+11-12 21:47:57.366 D/ICU     ( 5106): No timezone override file found: /data/misc/zoneinfo/current/icu/icu_tzdata.dat
+
+11-12 21:47:57.386 E/memtrack( 5106): Couldn't load memtrack module (No such file or directory)
+
+11-12 21:47:57.386 E/android.os.Debug( 5106): failed to load memtrack module: -2
+
+11-12 21:47:57.387 I/Radio-JNI( 5106): register_android_hardware_Radio DONE
+
+11-12 21:47:57.394 D/AndroidRuntime( 5106): Calling main entry com.android.commands.input.Input
+
+11-12 21:47:57.398 I/Input   ( 5106): injectKeyEvent: KeyEvent { action=ACTION_DOWN, keyCode=KEYCODE_WAKEUP, scanCode=0, metaState=0, flags=0x0, repeatCount=0, eventTime=1905152, downTime=1905152, deviceId=-1, source=0x101 }
+
+11-12 21:47:57.399 I/PowerManagerService( 1622): Waking up from sleep (uid 1000)...
+
+11-12 21:47:57.400 V/KeyguardServiceDelegate( 1622): onStartedWakingUp()
+
+11-12 21:47:57.400 I/DisplayPowerController( 1622): Blocking screen on until initial contents have been drawn.
+
+11-12 21:47:57.408 I/Input   ( 5106): injectKeyEvent: KeyEvent { action=ACTION_UP, keyCode=KEYCODE_WAKEUP, scanCode=0, metaState=0, flags=0x0, repeatCount=0, eventTime=1905152, downTime=1905152, deviceId=-1, source=0x101 }
+
+11-12 21:47:57.410 V/KeyguardServiceDelegate( 1622): onScreenTurnedOn(showListener = com.android.server.policy.PhoneWindowManager$2@6b3f5e0)
+
+11-12 21:47:57.416 E/WifiStateMachine( 1622):  Fail to set up pno, want false now false
+
+11-12 21:47:57.417 I/DisplayManagerService( 1622): Display device changed state: "Built-in Screen", ON
+
+11-12 21:47:57.419 D/SurfaceFlinger( 1270): Set power mode=2, type=0 flinger=0x7fca4b903c00
+
+11-12 21:47:57.424 D/AndroidRuntime( 5106): Shutting down VM
+
+11-12 21:47:57.434 D/hwcomposer( 1270): hw_composer sent 27 syncs in 314s
+
+11-12 21:47:57.451 V/KeyguardServiceDelegate( 1622): **** SHOWN CALLED ****
+
+11-12 21:47:57.470 W/OpenGLRenderer( 1997): Incorrectly called buildLayer on View: ShortcutAndWidgetContainer, destroying layer...
+
+11-12 21:47:57.470 W/OpenGLRenderer( 1997): Incorrectly called buildLayer on View: ShortcutAndWidgetContainer, destroying layer...
+
+11-12 21:47:57.539 I/Vision  ( 2384): Requesting optional module download of ocr.
+
+11-12 21:47:57.539 I/Vision  ( 2384): Exceeded maximum feature download tries for ocr
+
+11-12 21:47:57.539 W/Vision  ( 2384): Request of optional module download of ocr failed.
+
+11-12 21:47:57.540 I/Vision  ( 2384): Checking for download completion for 1915296 -- ocr
+
+11-12 21:47:57.580 I/DisplayPowerController( 1622): Unblocked screen on after 179 ms
+
+11-12 21:47:57.588 V/KeyguardServiceDelegate( 1622): onScreenTurnedOn()
+
+11-12 21:47:57.689 I/CastDatabase( 2384): Opening the database
+
+11-12 21:47:57.705 I/DiscoveryManager( 2384): WifiGuestModeDeviceScanner enabled.
+
+11-12 21:47:57.708 I/SQLiteCastStore( 2384): 0 CastNetworkInfo instances loaded, 0 CastDeviceInfo instances loaded, 0 paired guest mode devices loaded.
+
+11-12 21:47:57.926 D/AndroidRuntime( 5115): >>>>>> START com.android.internal.os.RuntimeInit uid 0 <<<<<<
+
+11-12 21:47:57.928 D/AndroidRuntime( 5115): CheckJNI is OFF
+
+11-12 21:47:57.938 D/ICU     ( 5115): No timezone override file found: /data/misc/zoneinfo/current/icu/icu_tzdata.dat
+
+11-12 21:47:57.957 E/memtrack( 5115): Couldn't load memtrack module (No such file or directory)
+
+11-12 21:47:57.957 E/android.os.Debug( 5115): failed to load memtrack module: -2
+
+11-12 21:47:57.958 I/Radio-JNI( 5115): register_android_hardware_Radio DONE
+
+11-12 21:47:57.965 D/AndroidRuntime( 5115): Calling main entry com.android.commands.input.Input
+
+11-12 21:47:57.969 I/Input   ( 5115): injectKeyEvent: KeyEvent { action=ACTION_DOWN, keyCode=KEYCODE_MENU, scanCode=0, metaState=0, flags=0x0, repeatCount=0, eventTime=1905722, downTime=1905722, deviceId=-1, source=0x101 }
+
+11-12 21:47:57.973 I/Input   ( 5115): injectKeyEvent: KeyEvent { action=ACTION_UP, keyCode=KEYCODE_MENU, scanCode=0, metaState=0, flags=0x0, repeatCount=0, eventTime=1905722, downTime=1905722, deviceId=-1, source=0x101 }
+
+11-12 21:47:57.974 D/AndroidRuntime( 5115): Shutting down VM
+
+11-12 21:47:58.332 I/Icing   ( 2384): Indexing com.google.android.googlequicksearchbox-applications_uri from com.google.android.googlequicksearchbox
+
+11-12 21:47:58.432 I/Icing   ( 2384): Indexing done com.google.android.googlequicksearchbox-applications_uri
+
+11-12 21:47:58.435 I/Icing   ( 2384): Indexing com.google.android.gms-apps from com.google.android.gms
+
+11-12 21:47:58.463 I/Icing   ( 2384): Indexing com.google.android.gms-internal.3p:MobileApplication from com.google.android.gms
+
+11-12 21:47:58.471 I/Icing   ( 2384): Indexing done com.google.android.gms-apps
+
+11-12 21:47:58.475 I/Icing   ( 2384): Indexing done com.google.android.gms-internal.3p:MobileApplication
+
+11-12 21:47:58.570 D/AndroidRuntime( 5124): >>>>>> START com.android.internal.os.RuntimeInit uid 0 <<<<<<
+
+11-12 21:47:58.571 D/AndroidRuntime( 5124): CheckJNI is OFF
+
+11-12 21:47:58.588 D/ICU     ( 5124): No timezone override file found: /data/misc/zoneinfo/current/icu/icu_tzdata.dat
+
+11-12 21:47:58.609 E/memtrack( 5124): Couldn't load memtrack module (No such file or directory)
+
+11-12 21:47:58.609 E/android.os.Debug( 5124): failed to load memtrack module: -2
+
+11-12 21:47:58.610 I/Radio-JNI( 5124): register_android_hardware_Radio DONE
+
+11-12 21:47:58.617 D/AndroidRuntime( 5124): Calling main entry com.android.commands.am.Am
+
+11-12 21:47:58.621 I/ActivityManager( 1622): START u0 {flg=0x10000000 cmp=com.yomihub.app/com.kodjodevf.mangayomi.MainActivity} from uid 0 on display 0
+
+11-12 21:47:58.634 D/AndroidRuntime( 5124): Shutting down VM
+
+11-12 21:47:58.645 I/ActivityManager( 1622): Start proc 5133:com.yomihub.app/u0a74 for activity com.yomihub.app/com.kodjodevf.mangayomi.MainActivity
+
+11-12 21:47:58.678 D/gralloc_ranchu( 1270): gralloc_alloc: Creating ashmem region of size 8294400
+
+11-12 21:47:58.744 D/EGL_emulation( 1997): eglMakeCurrent: 0x7f779eda1d20: ver 2 0 (tinfo 0x7f779ed828e0)
+
+11-12 21:47:58.748 E/Surface ( 1997): getSlotFromBufferLocked: unknown buffer: 0x7f77918f23c0
+
+11-12 21:47:58.863 D/skia    ( 5133): [SkFontMgr Android Parser] '/product/etc/fonts_customization.xml' could not be opened
+
+11-12 21:47:58.909 I/flutter ( 5133): [IMPORTANT:flutter/shell/common/shell.cc(528)] [Action Required]: Impeller opt-out deprecated.
+
+11-12 21:47:58.909 I/flutter ( 5133):     The application opted out of Impeller by either using the
+
+11-12 21:47:58.909 I/flutter ( 5133):     `--no-enable-impeller` flag or the
+
+11-12 21:47:58.909 I/flutter ( 5133):     `io.flutter.embedding.android.EnableImpeller` `AndroidManifest.xml` entry.
+
+11-12 21:47:58.909 I/flutter ( 5133):     These options are going to go away in an upcoming Flutter release. Remove
+
+11-12 21:47:58.909 I/flutter ( 5133):     the explicit opt-out. If you need to opt-out, please report a bug describing
+
+11-12 21:47:58.909 I/flutter ( 5133):     the issue.
+
+11-12 21:47:58.909 I/flutter ( 5133): 
+
+11-12 21:47:58.909 I/flutter ( 5133):     https://github.com/flutter/flutter/issues/new?template=02_bug.yml
+
+11-12 21:47:58.909 I/flutter ( 5133): 
+
+11-12 21:47:58.910 D/        ( 5133): HostConnection::get() New Host Connection established 0x7f778afb25a0, tid 5133
+
+11-12 21:47:58.914 D/EGL_emulation( 5133): eglCreateContext: 0x7f779b1cc2e0: maj 2 min 0 rcv 2
+
+11-12 21:47:58.917 D/EGL_emulation( 5133): eglCreateContext: 0x7f779b1cc9c0: maj 2 min 0 rcv 2
+
+11-12 21:47:58.922 D/        ( 5133): HostConnection::get() New Host Connection established 0x7f778afb27e0, tid 5149
+
+11-12 21:47:58.932 D/EGL_emulation( 5133): eglMakeCurrent: 0x7f779b1cc9c0: ver 2 0 (tinfo 0x7f778b03f760)
+
+11-12 21:47:59.073 I/TextToSpeech( 5133): Sucessfully bound to com.svox.pico
+
+11-12 21:47:59.079 V/SynthProxy( 3280): About to load libttspico.so, applyFilter=true
+
+11-12 21:47:59.092 I/media_kit( 5133): package:media_kit_libs_android_video attached.
+
+11-12 21:47:59.093 D/media_kit( 5133): Android
+
+11-12 21:47:59.093 D/media_kit( 5133): generic_x86_64
+
+11-12 21:47:59.093 D/media_kit( 5133): Android/sdk_google_phone_x86_64/generic_x86_64:6.0/MASTER/6695544:userdebug/test-keys
+
+11-12 21:47:59.093 D/media_kit( 5133): ranchu
+
+11-12 21:47:59.093 D/media_kit( 5133): Android SDK built for x86_64
+
+11-12 21:47:59.093 D/media_kit( 5133): unknown
+
+11-12 21:47:59.093 D/media_kit( 5133): sdk_google_phone_x86_64
+
+11-12 21:47:59.093 I/media_kit( 5133): Saved application context.
+
+11-12 21:47:59.100 I/SVOX Pico Engine( 3280): loaded en-US successfully
+
+11-12 21:47:59.264 E/SurfaceFlinger( 1270): ro.sf.lcd_density must be defined as a build property
+
+11-12 21:47:59.266 D/OpenGLRenderer( 5133): Use EGL_SWAP_BEHAVIOR_PRESERVED: true
+
+11-12 21:47:59.303 I/TextToSpeech( 5133): Connected to ComponentInfo{com.svox.pico/com.svox.pico.PicoService}
+
+11-12 21:47:59.306 I/TextToSpeech( 5133): Set up connection to ComponentInfo{com.svox.pico/com.svox.pico.PicoService}
+
+11-12 21:47:59.312 I/art     ( 5133): Rejecting re-init on previously-failed class java.lang.Class<androidx.window.layout.adapter.sidecar.DistinctElementSidecarCallback>
+
+11-12 21:47:59.312 I/art     ( 5133): Rejecting re-init on previously-failed class java.lang.Class<androidx.window.layout.adapter.sidecar.DistinctElementSidecarCallback>
+
+11-12 21:47:59.312 I/art     ( 5133): Rejecting re-init on previously-failed class java.lang.Class<androidx.window.layout.adapter.sidecar.SidecarCompat$TranslatingCallback>
+
+11-12 21:47:59.312 I/art     ( 5133): Rejecting re-init on previously-failed class java.lang.Class<androidx.window.layout.adapter.sidecar.SidecarCompat$TranslatingCallback>
+
+11-12 21:47:59.371 I/OpenGLRenderer( 5133): Initialized EGL, version 1.4
+
+11-12 21:47:59.371 D/        ( 5133): HostConnection::get() New Host Connection established 0x7f7786c32060, tid 5156
+
+11-12 21:47:59.382 D/EGL_emulation( 5133): eglCreateContext: 0x7f7786c3a0a0: maj 2 min 0 rcv 2
+
+11-12 21:47:59.385 D/EGL_emulation( 5133): eglMakeCurrent: 0x7f7786c3a0a0: ver 2 0 (tinfo 0x7f779eacbe60)
+
+11-12 21:47:59.407 D/EGL_emulation( 5133): eglMakeCurrent: 0x7f7786c3a0a0: ver 2 0 (tinfo 0x7f779eacbe60)
+
+11-12 21:47:59.429 D/        ( 5133): HostConnection::get() New Host Connection established 0x7f778afb35c0, tid 5148
+
+11-12 21:47:59.436 D/EGL_emulation( 5133): eglMakeCurrent: 0x7f779b1cc2e0: ver 2 0 (tinfo 0x7f77a3723400)
+
+11-12 21:47:59.452 D/EGL_emulation( 5133): eglCreateContext: 0x7f779eda2040: maj 2 min 0 rcv 2
+
+11-12 21:47:59.452 D/EGL_emulation( 5133): eglMakeCurrent: 0x7f779eda2040: ver 2 0 (tinfo 0x7f77a3723400)
+
+11-12 21:47:59.453 D/EGL_emulation( 5133): eglMakeCurrent: 0x7f779b1cc2e0: ver 2 0 (tinfo 0x7f77a3723400)
+
+11-12 21:47:59.461 D/EGL_emulation( 5133): eglMakeCurrent: 0x7f779b1cc2e0: ver 2 0 (tinfo 0x7f77a3723400)
+
+11-12 21:47:59.474 I/flutter ( 5133): IsarCore using libmdbx: v0.13.8-temp-upstream-fix
+
+11-12 21:47:59.627 D/permissions_handler( 5133): No permissions found in manifest for: []22
+
+11-12 21:47:59.634 D/permissions_handler( 5133): No permissions found in manifest for: []22
+
+11-12 21:48:00.985 I/ActivityManager( 1622): Displayed com.yomihub.app/com.kodjodevf.mangayomi.MainActivity: +2s352ms
+
+11-12 21:48:01.019 W/PathParser( 1734): Points are too far apart 4.030360828967057
+
+11-12 21:48:01.019 W/PathParser( 1734): Points are too far apart 4.030360538880159
+
+11-12 21:48:01.039 W/PathParser( 1734): Points are too far apart 4.030360828967057
+
+11-12 21:48:01.039 W/PathParser( 1734): Points are too far apart 4.030360538880159
+
+11-12 21:48:01.054 W/PathParser( 1734): Points are too far apart 4.030360828967057
+
+11-12 21:48:01.055 W/PathParser( 1734): Points are too far apart 4.030360538880159
+
+11-12 21:48:01.072 W/PathParser( 1734): Points are too far apart 4.030360828967057
+
+11-12 21:48:01.073 W/PathParser( 1734): Points are too far apart 4.030360538880159
+
+11-12 21:48:01.103 W/PathParser( 1734): Points are too far apart 4.030360828967057
+
+11-12 21:48:01.104 W/PathParser( 1734): Points are too far apart 4.030360538880159
+
+11-12 21:48:01.161 W/PathParser( 1734): Points are too far apart 4.030360828967057
+
+11-12 21:48:01.161 W/PathParser( 1734): Points are too far apart 4.030360538880159
+
+11-12 21:48:01.597 I/flutter ( 5133): [LocalLibraryScanner] _scanDirectory start: name=local, path=/storage/emulated/0/YomiHub/local, platform=android, platformVersion=sdk_google_phone_x86_64-userdebug 6.0 MASTER 6695544 test-keys, configuredFolders=1
+
+11-12 21:48:01.597 I/flutter ( 5133): [LocalLibraryScanner] configured local folders: name=local, path=/storage/emulated/0/YomiHub/local
+
+11-12 21:48:01.601 I/flutter ( 5133): [LocalLibraryScanner] _scanDirectory directory probe [initial]: path=/storage/emulated/0/YomiHub/local, absolutePath=/storage/emulated/0/YomiHub/local, normalizedPath=/storage/emulated/0/YomiHub/local, parent=/storage/emulated/0/YomiHub, exists=false, parentExists=false, statType=notFound, statMode=---------, modified=1970-01-01T00:00:00.000Z
+
+11-12 21:48:01.601 D/permissions_handler( 5133): No permissions found in manifest for: []22
+
+11-12 21:48:01.602 D/permissions_handler( 5133): No permissions found in manifest for: []22
+
+11-12 21:48:01.602 I/flutter ( 5133): [LocalLibraryScanner] _scanDirectory Android storage permission retry: granted=false, path=/storage/emulated/0/YomiHub/local
+
+11-12 21:48:01.602 I/flutter ( 5133): [LocalLibraryScanner] _scanDirectory direct Android candidates: <none>
+
+11-12 21:48:01.630 D/VoldConnector( 1622): SND -> {9 volume mkdirs /storage/emulated/0/Android/data/com.yomihub.app/files/}
+
+11-12 21:48:01.643 D/VoldConnector( 1622): RCV <- {200 9 Command succeeded}
+
+11-12 21:48:01.650 I/flutter ( 5133): [LocalLibraryScanner] external_path roots: /storage/emulated/0 | /storage/emulated/0/Documents | /storage/emulated/0/Download
+
+11-12 21:48:01.650 I/flutter ( 5133): [LocalLibraryScanner] _scanDirectory external_path candidates: /storage/emulated/0/0/YomiHub/local | /storage/emulated/0/local | /storage/emulated/0/Documents/0/YomiHub/local | /storage/emulated/0/Documents/local | /storage/emulated/0/Download/0/YomiHub/local | /storage/emulated/0/Download/local
+
+11-12 21:48:01.653 I/flutter ( 5133): [LocalLibraryScanner] _scanDirectory directory probe [external_path-candidate]: path=/storage/emulated/0/0/YomiHub/local, absolutePath=/storage/emulated/0/0/YomiHub/local, normalizedPath=/storage/emulated/0/0/YomiHub/local, parent=/storage/emulated/0/0/YomiHub, exists=false, parentExists=false, statType=notFound, statMode=---------, modified=1970-01-01T00:00:00.000Z
+
+11-12 21:48:01.656 I/flutter ( 5133): [LocalLibraryScanner] _scanDirectory directory probe [external_path-candidate]: path=/storage/emulated/0/local, absolutePath=/storage/emulated/0/local, normalizedPath=/storage/emulated/0/local, parent=/storage/emulated/0, exists=false, parentExists=true, statType=notFound, statMode=---------, modified=1970-01-01T00:00:00.000Z
+
+11-12 21:48:01.659 I/flutter ( 5133): [LocalLibraryScanner] _scanDirectory directory probe [external_path-candidate]: path=/storage/emulated/0/Documents/0/YomiHub/local, absolutePath=/storage/emulated/0/Documents/0/YomiHub/local, normalizedPath=/storage/emulated/0/Documents/0/YomiHub/local, parent=/storage/emulated/0/Documents/0/YomiHub, exists=false, parentExists=false, statType=notFound, statMode=---------, modified=1970-01-01T00:00:00.000Z
+
+11-12 21:48:01.661 I/flutter ( 5133): [LocalLibraryScanner] _scanDirectory directory probe [external_path-candidate]: path=/storage/emulated/0/Documents/local, absolutePath=/storage/emulated/0/Documents/local, normalizedPath=/storage/emulated/0/Documents/local, parent=/storage/emulated/0/Documents, exists=false, parentExists=false, statType=notFound, statMode=---------, modified=1970-01-01T00:00:00.000Z
+
+11-12 21:48:01.665 I/flutter ( 5133): [LocalLibraryScanner] _scanDirectory directory probe [external_path-candidate]: path=/storage/emulated/0/Download/0/YomiHub/local, absolutePath=/storage/emulated/0/Download/0/YomiHub/local, normalizedPath=/storage/emulated/0/Download/0/YomiHub/local, parent=/storage/emulated/0/Download/0/YomiHub, exists=false, parentExists=false, statType=notFound, statMode=---------, modified=1970-01-01T00:00:00.000Z
+
+11-12 21:48:01.667 I/flutter ( 5133): [LocalLibraryScanner] _scanDirectory directory probe [external_path-candidate]: path=/storage/emulated/0/Download/local, absolutePath=/storage/emulated/0/Download/local, normalizedPath=/storage/emulated/0/Download/local, parent=/storage/emulated/0/Download, exists=false, parentExists=true, statType=notFound, statMode=---------, modified=1970-01-01T00:00:00.000Z
+
+11-12 21:48:01.667 I/flutter ( 5133): [LocalLibraryScanner] _scanDirectory skipped: directory does not exist or is not accessible: /storage/emulated/0/YomiHub/local
+
+11-12 21:48:07.406 W/art     ( 5133): Native thread exiting without having called DetachCurrentThread (maybe it's going to use a pthread_key_create destructor?): Thread[15,tid=5164,Native,Thread*=0x7f7741959400,peer=0x132540a0,"Thread-172"]
+
+11-12 21:48:07.623 I/AccountManagerService( 1622): getTypesVisibleToCaller: isPermitted? true
+
+11-12 21:48:07.628 I/Vision  ( 2384): Requesting optional module download of ocr.
+
+11-12 21:48:07.628 I/AccountManagerService( 1622): getTypesVisibleToCaller: isPermitted? true
+
+11-12 21:48:07.629 I/AccountManagerService( 1622): getTypesVisibleToCaller: isPermitted? true
+
+11-12 21:48:07.631 I/AccountManagerService( 1622): getTypesVisibleToCaller: isPermitted? true
+
+11-12 21:48:07.637 I/Vision  ( 2384): Checking for download completion for 1925393 -- ocr
+
+11-12 21:48:07.657 I/ChimeraConfigurator( 2384): Starting update, reason: 4 urgentFeatures: vision.ocr:-1
+
+11-12 21:48:07.690 I/AccountManagerService( 1622): getTypesVisibleToCaller: isPermitted? true
+
+11-12 21:48:10.937 E/SurfaceFlinger( 1270): ro.sf.lcd_density must be defined as a build property
+
+11-12 21:48:10.939 D/gralloc_ranchu( 1270): gralloc_alloc: Creating ashmem region of size 8294400
+
+11-12 21:48:10.941 D/        ( 5173): HostConnection::get() New Host Connection established 0x7fb313452480, tid 5173
+
+11-12 21:48:11.260 D/AndroidRuntime( 5178): >>>>>> START com.android.internal.os.RuntimeInit uid 0 <<<<<<
+
+11-12 21:48:11.262 D/AndroidRuntime( 5178): CheckJNI is OFF
+
+11-12 21:48:11.273 D/ICU     ( 5178): No timezone override file found: /data/misc/zoneinfo/current/icu/icu_tzdata.dat
+
+11-12 21:48:11.290 E/memtrack( 5178): Couldn't load memtrack module (No such file or directory)
+
+11-12 21:48:11.290 E/android.os.Debug( 5178): failed to load memtrack module: -2
+
+11-12 21:48:11.291 I/Radio-JNI( 5178): register_android_hardware_Radio DONE
+
+11-12 21:48:11.296 D/AndroidRuntime( 5178): Calling main entry com.android.commands.am.Am
+
+11-12 21:48:11.315 D/MediaScannerReceiver( 1768): action: android.intent.action.MEDIA_SCANNER_SCAN_FILE path: /storage/emulated/0/q.png
+
+11-12 21:48:11.318 D/AndroidRuntime( 5178): Shutting down VM
+

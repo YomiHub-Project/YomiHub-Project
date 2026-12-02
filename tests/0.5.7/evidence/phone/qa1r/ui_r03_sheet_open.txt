@@ -1,0 +1,17 @@
+C [0,245][1440,2512] 
+C [0,986][480,1154] Bộ lọc Tab 1 trong tổng số 3
+C [480,986][960,1154] Sắp xếp Tab 2 trong tổng số 3
+C [960,986][1440,1154] Hiển thị Tab 3 trong tổng số 3
+C [0,1154][1440,1322] Đã tải
+C [0,1322][1440,1490] Chưa đọc
+C [0,1490][1440,1658] Đã bắt đầu
+C [0,1658][1440,1826] Đã đánh dấu
+C [0,1826][1440,1994] Hoàn thành
+C [0,1994][1440,2162] Đã theo dõi
+C [63,2162][1377,2330] Bộ lọc Tiện ích Truyện tranh
+C [0,2330][1440,2498] Thể loại
+C [0,2512][288,2792] Thư viện Tab 1 trong tổng số 5
+C [288,2512][576,2792] Booru Tab 2 trong tổng số 5
+C [576,2512][864,2792] 123 Cập nhật Tab 3 trong tổng số 5
+C [864,2512][1152,2792] 187 Duyệt Tab 4 trong tổng số 5
+C [1152,2512][1440,2792] Thêm Tab 5 trong tổng số 5

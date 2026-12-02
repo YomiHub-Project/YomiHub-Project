@@ -1,0 +1,21 @@
+C [0,0][1440,104] Hàng đợi tải xuống
+C [0,104][1440,300] Trình duyệt
+C [0,300][1440,496] Ebook & PDF
+C [0,496][1440,692] AirDrop & Quicksharing
+C [0,692][1440,888] Hợp nhất tiện ích
+C [0,888][1440,1084] VPN & DNS
+C [0,1084][1440,1280] Danh mục
+C [0,1280][1440,1476] Thống kê
+C [0,1476][1440,1672] Lịch
+C [0,1672][1440,1868] Sao Lưu & Đồng Bộ
+C [0,1868][1440,2064] Dữ liệu và bộ nhớ
+C [0,2120][1440,2316] Cài đặt
+C [0,2316][1440,2512] Giới thiệu
+- [0,2288][1440,2512] Phát hiện 18 nhóm tiện ích trùng tên miền. Nên hợp nhất?
+C [938,2316][1216,2484] Xem
+C [1265,2316][1433,2484] Đóng
+C [0,2512][288,2792] Thư viện Tab 1 trong tổng số 5
+C [288,2512][576,2792] Booru Tab 2 trong tổng số 5
+C [576,2512][864,2792] 123 Cập nhật Tab 3 trong tổng số 5
+C [864,2512][1152,2792] 187 Duyệt Tab 4 trong tổng số 5
+C [1152,2512][1440,2792] Thêm Tab 5 trong tổng số 5

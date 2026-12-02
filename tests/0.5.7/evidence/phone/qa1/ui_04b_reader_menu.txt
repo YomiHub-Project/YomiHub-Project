@@ -1,0 +1,33 @@
+C [14,98][182,266] Quay lại
+C [936,98][1104,266] Tải xuống
+C [1104,98][1272,266] 
+C [1272,98][1440,266] Hiển thị menu
+- [0,280][1440,2062] okinosuke Đang tiến hành • Comick (VI) 110 chương
+C [46,367][387,890] 
+C [432,280][1440,823] "Ano Toki Tasukete Itadaita Monster Musume desu." Isekai Ossan Kyoushi Totsuzen no Moteki ni Konwaku suru
+C [0,977][360,1180] Trong thư viện
+C [360,994][720,1162] N/A
+C [720,994][1080,1162] Theo dõi
+C [1080,994][1440,1162] Webview
+C [35,1194][1292,1453] ★★★★☆ 8.33 Some 20 years have passed since the protagonist
+C [1260,1355][1344,1453] …
+C [49,1337][1391,1442] 
+C [49,1470][341,1575] Manga
+C [355,1470][645,1575] Seinen
+C [659,1470][945,1575] Drama
+C [959,1470][1223,1575] Ecchi
+C [1237,1470][1398,1575] Fantasy
+C [32,1649][718,1873] Đề xuất
+C [722,1649][1409,1873] Liên quan
+C [0,2062][1440,2289] Chapter 40 8/10/2025 • KappaBeast
+C [1111,2105][1251,2245] Chia sẻ
+C [1265,2114][1388,2237] 100
+C [0,2289][1440,2517] Chapter 39 7/16/2025 • KappaBeast
+C [1111,2333][1251,2473] Chia sẻ
+C [1265,2342][1388,2464] 100
+C [0,2517][1440,2744] Chapter 38 7/4/2025 • KappaBeast
+C [1111,2560][1251,2700] Chia sẻ
+C [1265,2569][1388,2692] 100
+C [0,2744][1440,2792] Chapter 37 6/12/2025 • KappaBeast
+C [1111,2788][1251,2792] Chia sẻ
+C [1188,2540][1384,2736] 

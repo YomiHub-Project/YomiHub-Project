@@ -1,0 +1,10 @@
+C [51,283][1349,2380] 
+C [1384,283][1397,2380] 
+C [0,0][1440,2792] 
+C [343,368][1096,561] Appstore
+C [1022,706][1141,823] Thêm ứng dụng vào thư mục
+C [1186,706][1305,823] Chọn Màu thư mục, Đóng
+C [106,918][413,1341] APKPure APKPure
+C [413,918][720,1341] Aptoide Aptoide
+C [720,918][1027,1341] Cửa hàng Play Cửa hàng Play
+C [1027,918][1333,1341] Trình tải lên Aptoide Trình tải lên Aptoide

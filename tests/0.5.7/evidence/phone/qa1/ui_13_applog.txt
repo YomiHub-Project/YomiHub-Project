@@ -1,0 +1,14 @@
+C [14,98][182,266] Quay lại
+- [252,128][880,236] Nhật ký ứng dụng
+C [936,98][1104,266] Sao chép
+C [1104,98][1272,266] Làm mới
+C [1272,98][1440,266] Xoá nhật ký
+C [42,308][1103,483] 
+C [1131,312][1398,480] Chỉ lỗi
+- [42,525][1398,966] [14/11/2026 22:50:33][WARNING] [Kho tiện ích] Không tải được kho https://kohiden.xyz/Kohi-den/extensions/raw/branch/main/index.min.json: HandshakeException: Handshake error in client (OS Error: CERTIFICATE_VERIFY_FAILED: unable to get local issuer certificate(handshake.cc:320))
+- [42,1008][1398,1134] [14/11/2026 22:50:12][INFO] ===== Logger initialized (phiên mới) =====
+- [42,1176][1398,1617] [14/11/2026 22:49:08][WARNING] [Kho tiện ích] Không tải được kho https://kohiden.xyz/Kohi-den/extensions/raw/branch/main/index.min.json: HandshakeException: Handshake error in client (OS Error: CERTIFICATE_VERIFY_FAILED: unable to get local issuer certificate(handshake.cc:320))
+- [42,1659][1398,1785] [14/11/2026 22:48:46][INFO] ===== Logger initialized (phiên mới) =====
+- [42,1827][1398,2268] [14/11/2026 22:47:53][WARNING] [Kho tiện ích] Không tải được kho https://kohiden.xyz/Kohi-den/extensions/raw/branch/main/index.min.json: HandshakeException: Handshake error in client (OS Error: CERTIFICATE_VERIFY_FAILED: unable to get local issuer certificate(handshake.cc:320))
+- [42,2310][1398,2436] [14/11/2026 22:47:31][INFO] ===== Logger initialized (phiên mới) =====
+- [42,2478][1398,2792] [14/11/2026 22:46:04][WARNING] [Kho tiện ích] Không tải được kho https://kohiden.xyz/Kohi-den/extensions/raw/branch/main/index.min.json: HandshakeException: Handshake error in client (OS Error: CERTIFICATE_VERIFY_FAILED: unable to get local issuer certificate(handshake.cc:320))

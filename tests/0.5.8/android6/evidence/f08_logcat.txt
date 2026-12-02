@@ -1,0 +1,266 @@
+--------- beginning of main
+
+11-13 02:42:54.089 D/AndroidRuntime( 5866): Shutting down VM
+
+11-13 02:42:54.451 D/AndroidRuntime( 5877): >>>>>> START com.android.internal.os.RuntimeInit uid 0 <<<<<<
+
+11-13 02:42:54.451 D/AndroidRuntime( 5877): CheckJNI is OFF
+
+11-13 02:42:54.458 D/ICU     ( 5877): No timezone override file found: /data/misc/zoneinfo/current/icu/icu_tzdata.dat
+
+11-13 02:42:54.471 E/memtrack( 5877): Couldn't load memtrack module (No such file or directory)
+
+11-13 02:42:54.471 E/android.os.Debug( 5877): failed to load memtrack module: -2
+
+11-13 02:42:54.471 I/Radio-JNI( 5877): register_android_hardware_Radio DONE
+
+11-13 02:42:54.475 D/AndroidRuntime( 5877): Calling main entry com.android.commands.input.Input
+
+11-13 02:42:54.477 I/Input   ( 5877): injectMotionEvent: MotionEvent { action=ACTION_DOWN, actionButton=0, id[0]=0, x[0]=194.0, y[0]=415.0, toolType[0]=TOOL_TYPE_UNKNOWN, buttonState=0, metaState=0, flags=0x0, edgeFlags=0x0, pointerCount=1, historySize=0, eventTime=659888, downTime=659888, deviceId=0, source=0x1002 }
+
+11-13 02:42:54.480 I/Input   ( 5877): injectMotionEvent: MotionEvent { action=ACTION_UP, actionButton=0, id[0]=0, x[0]=194.0, y[0]=415.0, toolType[0]=TOOL_TYPE_UNKNOWN, buttonState=0, metaState=0, flags=0x0, edgeFlags=0x0, pointerCount=1, historySize=0, eventTime=659888, downTime=659888, deviceId=0, source=0x1002 }
+
+11-13 02:42:54.481 D/AndroidRuntime( 5877): Shutting down VM
+
+11-13 02:42:54.482 W/art     ( 5877): No such thread id for suspend: 7
+
+11-13 02:42:57.631 W/audio_hw_generic( 1343): Not supplying enough data to HAL, expected position 2456452 , only wrote 2320110
+
+11-13 02:42:57.828 D/AndroidRuntime( 5886): >>>>>> START com.android.internal.os.RuntimeInit uid 0 <<<<<<
+
+11-13 02:42:57.829 D/AndroidRuntime( 5886): CheckJNI is OFF
+
+11-13 02:42:57.835 D/ICU     ( 5886): No timezone override file found: /data/misc/zoneinfo/current/icu/icu_tzdata.dat
+
+11-13 02:42:57.847 E/memtrack( 5886): Couldn't load memtrack module (No such file or directory)
+
+11-13 02:42:57.847 E/android.os.Debug( 5886): failed to load memtrack module: -2
+
+11-13 02:42:57.849 I/Radio-JNI( 5886): register_android_hardware_Radio DONE
+
+11-13 02:42:57.852 D/AndroidRuntime( 5886): Calling main entry com.android.commands.input.Input
+
+11-13 02:42:57.855 I/Input   ( 5886): injectMotionEvent: MotionEvent { action=ACTION_DOWN, actionButton=0, id[0]=0, x[0]=300.0, y[0]=1240.0, toolType[0]=TOOL_TYPE_UNKNOWN, buttonState=0, metaState=0, flags=0x0, edgeFlags=0x0, pointerCount=1, historySize=0, eventTime=663267, downTime=663267, deviceId=0, source=0x1002 }
+
+11-13 02:42:57.858 I/Input   ( 5886): injectMotionEvent: MotionEvent { action=ACTION_UP, actionButton=0, id[0]=0, x[0]=300.0, y[0]=1240.0, toolType[0]=TOOL_TYPE_UNKNOWN, buttonState=0, metaState=0, flags=0x0, edgeFlags=0x0, pointerCount=1, historySize=0, eventTime=663267, downTime=663267, deviceId=0, source=0x1002 }
+
+11-13 02:42:57.860 D/AndroidRuntime( 5886): Shutting down VM
+
+11-13 02:42:57.909 D/AudioFlinger( 1343): mixer(0xf42c0000) throttle end: throttle time(11)
+
+11-13 02:42:57.928 D/hwcomposer( 1276): hw_composer sent 411 syncs in 62s
+
+11-13 02:43:01.009 W/audio_hw_generic( 1343): Not supplying enough data to HAL, expected position 2594774 , only wrote 2458259
+
+11-13 02:43:03.030 I/GmscoreIpa( 2369): how are you::
+
+11-13 02:43:08.196 D/AndroidRuntime( 5899): >>>>>> START com.android.internal.os.RuntimeInit uid 0 <<<<<<
+
+11-13 02:43:08.196 D/AndroidRuntime( 5899): CheckJNI is OFF
+
+11-13 02:43:08.204 D/ICU     ( 5899): No timezone override file found: /data/misc/zoneinfo/current/icu/icu_tzdata.dat
+
+11-13 02:43:08.219 E/memtrack( 5899): Couldn't load memtrack module (No such file or directory)
+
+11-13 02:43:08.219 E/android.os.Debug( 5899): failed to load memtrack module: -2
+
+11-13 02:43:08.219 I/Radio-JNI( 5899): register_android_hardware_Radio DONE
+
+11-13 02:43:08.223 D/AndroidRuntime( 5899): Calling main entry com.android.commands.uiautomator.Launcher
+
+11-13 02:43:09.268 W/AccessibilityNodeInfoDumper( 5899): Fetch time: 2ms
+
+--------- beginning of system
+
+11-13 02:43:09.269 W/WindowManager( 1620): Attempted to remove non-existing token: [DA-AN]
+
+11-13 02:43:09.282 D/AndroidRuntime( 5899): Shutting down VM
+
+11-13 02:43:09.726 D/AndroidRuntime( 5913): >>>>>> START com.android.internal.os.RuntimeInit uid 0 <<<<<<
+
+11-13 02:43:09.726 D/AndroidRuntime( 5913): CheckJNI is OFF
+
+11-13 02:43:09.733 D/ICU     ( 5913): No timezone override file found: /data/misc/zoneinfo/current/icu/icu_tzdata.dat
+
+11-13 02:43:09.748 E/memtrack( 5913): Couldn't load memtrack module (No such file or directory)
+
+11-13 02:43:09.748 E/android.os.Debug( 5913): failed to load memtrack module: -2
+
+11-13 02:43:09.749 I/Radio-JNI( 5913): register_android_hardware_Radio DONE
+
+11-13 02:43:09.753 D/AndroidRuntime( 5913): Calling main entry com.android.commands.uiautomator.Launcher
+
+11-13 02:43:10.813 W/AccessibilityNodeInfoDumper( 5913): Fetch time: 2ms
+
+11-13 02:43:10.813 W/WindowManager( 1620): Attempted to remove non-existing token: [DA-AN]
+
+11-13 02:43:10.826 D/AndroidRuntime( 5913): Shutting down VM
+
+11-13 02:43:11.203 D/AndroidRuntime( 5925): >>>>>> START com.android.internal.os.RuntimeInit uid 0 <<<<<<
+
+11-13 02:43:11.204 D/AndroidRuntime( 5925): CheckJNI is OFF
+
+11-13 02:43:11.211 D/ICU     ( 5925): No timezone override file found: /data/misc/zoneinfo/current/icu/icu_tzdata.dat
+
+11-13 02:43:11.225 E/memtrack( 5925): Couldn't load memtrack module (No such file or directory)
+
+11-13 02:43:11.225 E/android.os.Debug( 5925): failed to load memtrack module: -2
+
+11-13 02:43:11.225 I/Radio-JNI( 5925): register_android_hardware_Radio DONE
+
+11-13 02:43:11.229 D/AndroidRuntime( 5925): Calling main entry com.android.commands.input.Input
+
+11-13 02:43:11.233 I/Input   ( 5925): injectMotionEvent: MotionEvent { action=ACTION_DOWN, actionButton=0, id[0]=0, x[0]=270.0, y[0]=808.0, toolType[0]=TOOL_TYPE_UNKNOWN, buttonState=0, metaState=0, flags=0x0, edgeFlags=0x0, pointerCount=1, historySize=0, eventTime=676644, downTime=676644, deviceId=0, source=0x1002 }
+
+11-13 02:43:11.235 I/Input   ( 5925): injectMotionEvent: MotionEvent { action=ACTION_UP, actionButton=0, id[0]=0, x[0]=270.0, y[0]=808.0, toolType[0]=TOOL_TYPE_UNKNOWN, buttonState=0, metaState=0, flags=0x0, edgeFlags=0x0, pointerCount=1, historySize=0, eventTime=676644, downTime=676644, deviceId=0, source=0x1002 }
+
+11-13 02:43:11.236 D/AndroidRuntime( 5925): Shutting down VM
+
+11-13 02:43:14.414 W/audio_hw_generic( 1343): Not supplying enough data to HAL, expected position 2735589 , only wrote 2597730
+
+11-13 02:43:17.594 D/AndroidRuntime( 5935): >>>>>> START com.android.internal.os.RuntimeInit uid 0 <<<<<<
+
+11-13 02:43:17.595 D/AndroidRuntime( 5935): CheckJNI is OFF
+
+11-13 02:43:17.603 D/ICU     ( 5935): No timezone override file found: /data/misc/zoneinfo/current/icu/icu_tzdata.dat
+
+11-13 02:43:17.617 E/memtrack( 5935): Couldn't load memtrack module (No such file or directory)
+
+11-13 02:43:17.617 E/android.os.Debug( 5935): failed to load memtrack module: -2
+
+11-13 02:43:17.618 I/Radio-JNI( 5935): register_android_hardware_Radio DONE
+
+11-13 02:43:17.622 D/AndroidRuntime( 5935): Calling main entry com.android.commands.uiautomator.Launcher
+
+11-13 02:43:18.682 W/AccessibilityNodeInfoDumper( 5935): Fetch time: 2ms
+
+11-13 02:43:18.683 W/WindowManager( 1620): Attempted to remove non-existing token: [DA-AN]
+
+11-13 02:43:18.695 D/AndroidRuntime( 5935): Shutting down VM
+
+11-13 02:43:19.126 D/AndroidRuntime( 5947): >>>>>> START com.android.internal.os.RuntimeInit uid 0 <<<<<<
+
+11-13 02:43:19.127 D/AndroidRuntime( 5947): CheckJNI is OFF
+
+11-13 02:43:19.133 D/ICU     ( 5947): No timezone override file found: /data/misc/zoneinfo/current/icu/icu_tzdata.dat
+
+11-13 02:43:19.147 E/memtrack( 5947): Couldn't load memtrack module (No such file or directory)
+
+11-13 02:43:19.147 E/android.os.Debug( 5947): failed to load memtrack module: -2
+
+11-13 02:43:19.148 I/Radio-JNI( 5947): register_android_hardware_Radio DONE
+
+11-13 02:43:19.152 D/AndroidRuntime( 5947): Calling main entry com.android.commands.uiautomator.Launcher
+
+11-13 02:43:20.202 W/AccessibilityNodeInfoDumper( 5947): Fetch time: 3ms
+
+11-13 02:43:20.203 W/WindowManager( 1620): Attempted to remove non-existing token: [DA-AN]
+
+11-13 02:43:20.213 D/AndroidRuntime( 5947): Shutting down VM
+
+11-13 02:43:20.664 D/AndroidRuntime( 5962): >>>>>> START com.android.internal.os.RuntimeInit uid 0 <<<<<<
+
+11-13 02:43:20.665 D/AndroidRuntime( 5962): CheckJNI is OFF
+
+11-13 02:43:20.672 D/ICU     ( 5962): No timezone override file found: /data/misc/zoneinfo/current/icu/icu_tzdata.dat
+
+11-13 02:43:20.686 E/memtrack( 5962): Couldn't load memtrack module (No such file or directory)
+
+11-13 02:43:20.686 E/android.os.Debug( 5962): failed to load memtrack module: -2
+
+11-13 02:43:20.687 I/Radio-JNI( 5962): register_android_hardware_Radio DONE
+
+11-13 02:43:20.692 D/AndroidRuntime( 5962): Calling main entry com.android.commands.input.Input
+
+11-13 02:43:20.696 I/Input   ( 5962): injectMotionEvent: MotionEvent { action=ACTION_DOWN, actionButton=0, id[0]=0, x[0]=540.0, y[0]=1505.0, toolType[0]=TOOL_TYPE_UNKNOWN, buttonState=0, metaState=0, flags=0x0, edgeFlags=0x0, pointerCount=1, historySize=0, eventTime=686107, downTime=686107, deviceId=0, source=0x1002 }
+
+11-13 02:43:20.698 I/Input   ( 5962): injectMotionEvent: MotionEvent { action=ACTION_UP, actionButton=0, id[0]=0, x[0]=540.0, y[0]=1505.0, toolType[0]=TOOL_TYPE_UNKNOWN, buttonState=0, metaState=0, flags=0x0, edgeFlags=0x0, pointerCount=1, historySize=0, eventTime=686107, downTime=686107, deviceId=0, source=0x1002 }
+
+11-13 02:43:20.701 D/AndroidRuntime( 5962): Shutting down VM
+
+11-13 02:43:20.732 I/flutter ( 3203): [LocalLibraryScanner] resolveLocalArchivePath directory probe [initial]: path=/storage/emulated/0/YomiHub/local, absolutePath=/storage/emulated/0/YomiHub/local, normalizedPath=/storage/emulated/0/YomiHub/local, parent=/storage/emulated/0/YomiHub, exists=true, parentExists=true, statType=directory, statMode=rwxrwx---, modified=2026-11-13T02:32:38.731
+
+11-13 02:43:20.886 I/VideoOutputManager( 3203): com.alexmercerind.media_kit_video.VideoOutputManager.create: 140663395739216
+
+11-13 02:43:20.889 I/VideoOutput( 3203): onSurfaceAvailable
+
+11-13 02:43:20.889 I/VideoOutput( 3203): newGlobalRef: object = Surface(name=android.graphics.SurfaceTexture@a4f458b)/@0xf732668
+
+11-13 02:43:20.894 I/flutter ( 3203): VideoOutput.Resize
+
+11-13 02:43:20.894 I/flutter ( 3203): {rect: {height: 1, width: 1, top: 0, left: 0}, wid: 1050162, id: 0, handle: 140663395739216}
+
+11-13 02:43:21.042 W/VideoCapabilities( 3203): Unrecognized profile/level 0/0 for video/mpeg2
+
+11-13 02:43:21.042 W/VideoCapabilities( 3203): Unrecognized profile/level 0/2 for video/mpeg2
+
+11-13 02:43:21.042 W/VideoCapabilities( 3203): Unrecognized profile/level 0/3 for video/mpeg2
+
+11-13 02:43:21.056 I/VideoCapabilities( 3203): Unsupported profile 4 for video/mp4v-es
+
+11-13 02:43:21.051 W/Thread-176( 5972): type=1400 audit(0.0:18): avc: denied { read } for name="/" dev="tmpfs" ino=3073 scontext=u:r:untrusted_app:s0:c512,c768 tcontext=u:object_r:device:s0 tclass=dir permissive=0
+
+11-13 02:43:21.157 I/VideoOutputManager( 3203): com.alexmercerind.media_kit_video.VideoOutputManager.setSurfaceSize: 140663395739216 640 360
+
+11-13 02:43:21.157 I/VideoOutput( 3203): onSurfaceAvailable
+
+11-13 02:43:21.157 I/VideoOutput( 3203): newGlobalRef: object = Surface(name=android.graphics.SurfaceTexture@a4f458b)/@0xf732668
+
+11-13 02:43:21.157 I/flutter ( 3203): VideoOutput.Resize
+
+11-13 02:43:21.157 I/flutter ( 3203): {rect: {height: 360, width: 640, top: 0, left: 0}, wid: 1638, id: 0, handle: 140663395739216}
+
+11-13 02:43:21.205 D/        ( 3203): HostConnection::get() New Host Connection established 0x7feeb76676e0, tid 5994
+
+11-13 02:43:21.211 D/EGL_emulation( 3203): eglCreateContext: 0x7feeb9361660: maj 2 min 0 rcv 2
+
+11-13 02:43:21.221 D/EGL_emulation( 3203): eglMakeCurrent: 0x7feeb9361660: ver 2 0 (tinfo 0x7feeba8ff640)
+
+11-13 02:43:21.271 W/com.yomihub.app( 3203): type=1400 audit(0.0:19): avc: denied { read } for name="/" dev="tmpfs" ino=3073 scontext=u:r:untrusted_app:s0:c512,c768 tcontext=u:object_r:device:s0 tclass=dir permissive=0
+
+11-13 02:43:23.847 W/audio_hw_generic( 1343): Not supplying enough data to HAL, expected position 2872168 , only wrote 2735879
+
+11-13 02:43:36.051 E/SurfaceFlinger( 1276): ro.sf.lcd_density must be defined as a build property
+
+11-13 02:43:36.051 D/gralloc_ranchu( 1276): gralloc_alloc: Creating ashmem region of size 8294400
+
+11-13 02:43:36.053 D/        ( 6003): HostConnection::get() New Host Connection established 0x7f9341892480, tid 6003
+
+11-13 02:43:36.372 D/AndroidRuntime( 6008): >>>>>> START com.android.internal.os.RuntimeInit uid 0 <<<<<<
+
+11-13 02:43:36.373 D/AndroidRuntime( 6008): CheckJNI is OFF
+
+11-13 02:43:36.384 D/ICU     ( 6008): No timezone override file found: /data/misc/zoneinfo/current/icu/icu_tzdata.dat
+
+11-13 02:43:36.400 E/memtrack( 6008): Couldn't load memtrack module (No such file or directory)
+
+11-13 02:43:36.400 E/android.os.Debug( 6008): failed to load memtrack module: -2
+
+11-13 02:43:36.402 I/Radio-JNI( 6008): register_android_hardware_Radio DONE
+
+11-13 02:43:36.409 D/AndroidRuntime( 6008): Calling main entry com.android.commands.am.Am
+
+11-13 02:43:36.418 D/MediaScannerReceiver( 1742): action: android.intent.action.MEDIA_SCANNER_SCAN_FILE path: /storage/emulated/0/q.png
+
+11-13 02:43:36.420 D/AndroidRuntime( 6008): Shutting down VM
+
+11-13 02:43:36.875 D/AndroidRuntime( 6018): >>>>>> START com.android.internal.os.RuntimeInit uid 0 <<<<<<
+
+11-13 02:43:36.875 D/AndroidRuntime( 6018): CheckJNI is OFF
+
+11-13 02:43:36.881 D/ICU     ( 6018): No timezone override file found: /data/misc/zoneinfo/current/icu/icu_tzdata.dat
+
+11-13 02:43:36.897 E/memtrack( 6018): Couldn't load memtrack module (No such file or directory)
+
+11-13 02:43:36.897 E/android.os.Debug( 6018): failed to load memtrack module: -2
+
+11-13 02:43:36.897 I/Radio-JNI( 6018): register_android_hardware_Radio DONE
+
+11-13 02:43:36.901 D/AndroidRuntime( 6018): Calling main entry com.android.commands.uiautomator.Launcher
+
+11-13 02:43:37.944 W/AccessibilityNodeInfoDumper( 6018): Fetch time: 1ms
+
+11-13 02:43:37.945 W/WindowManager( 1620): Attempted to remove non-existing token: [DA-AN]
+
+11-13 02:43:37.958 D/AndroidRuntime( 6018): Shutting down VM
+

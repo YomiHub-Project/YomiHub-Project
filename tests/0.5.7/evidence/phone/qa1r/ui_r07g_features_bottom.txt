@@ -1,0 +1,11 @@
+C [14,98][182,266] Quay lại
+- [252,128][1384,236] Bật/Tắt tính năng & Nguồn mở rộng
+C [56,280][1384,755] Quản lý danh sách kho Tiểu thuyết
+C [70,280][1370,503] Nguồn mở rộng Tiểu thuyết 3 kho đang bật / 3 tổng số
+- [56,839][1384,986] Tính năng khác
+C [70,1000][1370,1378] Google Play Books Đang bật – tích hợp 18 dự án mở và giao diện đọc sách Google Play Books
+C [1027,1105][1237,1273] 
+C [70,1382][1370,1837] Booru App Đang bật – duyệt ảnh từ Danbooru, Safebooru, Gelbooru, Yande.re, Konachan, e621…
+C [1027,1525][1237,1693] 
+C [70,1949][1370,2341] Tất cả kho nguồn tiện ích (Extensions Repo) Xem và quản lý tất cả kho nguồn tiện ích tập trung
+C [70,2344][1370,2736] Tùy chỉnh thứ tự thanh điều hướng Sắp xếp và ẩn/hiện các tab trên thanh điều hướng chính

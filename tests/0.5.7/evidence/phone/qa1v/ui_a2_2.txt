@@ -1,0 +1,18 @@
+C [14,98][182,266] Quay lại
+- [252,128][526,236] Lịch sử
+C [1104,98][1272,266] 
+C [1272,98][1440,266] 
+C [0,280][480,448] Truyện tranh Tab 1 trong tổng số 3
+C [480,280][960,448] Phim & Điện ảnh Tab 2 trong tổng số 3
+C [960,280][1440,448] Tiểu thuyết Tab 3 trong tổng số 3
+C [0,448][720,604] Chương 30.2 • 0:32 Chillin Different World Life Of The Ex-Brave Candidate Was Cheat From Lv2
+C [720,448][1440,604] Chương 17.2 • 0:32 Cheat Kusushi No Slow Life: Isekai Ni Tsukurou Drugstore
+C [0,604][720,1648] Chương 2.2 • 0:28 Biên Niên Sử Anh Hùng Harem Dị Giới: Những Nữ Chiến Binh Xinh Đẹp Không Thể Cự Tuyệt Yêu Cầu Quái Đản Của Vị Quân Sư Ngông Cuồng
+C [720,604][1440,1648] Chương 44.1 • 0:28 Ane Naru Mono
+C [0,1648][720,2512] Chương 167 • 8:00 Aharen-San Wa Hakarenai
+C [720,1648][1440,2512] Chương 2.5 • 8:00 A Brave Man Trained By The Worst Demon King, Unrivaled In The School Of Returnees From Another World
+C [0,2512][288,2792] Thư viện Tab 1 trong tổng số 5
+C [288,2512][576,2792] Booru Tab 2 trong tổng số 5
+C [576,2512][864,2792] 123 Cập nhật Tab 3 trong tổng số 5
+C [864,2512][1152,2792] 187 Duyệt Tab 4 trong tổng số 5
+C [1152,2512][1440,2792] Thêm Tab 5 trong tổng số 5

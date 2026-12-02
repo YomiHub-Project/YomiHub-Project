@@ -1,0 +1,10 @@
+C [14,98][182,266] Quay lại
+- [252,128][607,236] Giới thiệu
+C [0,966][1440,1218] Phiên bản Beta (0.5.7)
+C [0,1218][1440,1456] Kiểm tra cập nhật ứng dụng khi khởi động
+C [0,1456][1440,1652] Kiểm tra cập nhật
+C [0,1652][1440,1953] Dự án GitHub đã sử dụng Danh sách mọi dự án mã nguồn mở được tích hợp hoặc tham khảo trong YomiHub
+C [0,1953][1440,2205] Báo cáo lỗi Các lỗi ứng dụng đã ghi lại và cách báo cáo 2
+C [0,2205][1440,2401] Bật ghi nhật ký
+C [0,2401][1440,2702] Nhật ký ứng dụng Mọi báo cáo lỗi đều được ghi vào đây (bật "Ghi nhật ký" để ghi thêm chi tiết)
+C [0,2702][1440,2792] Chia sẻ nhật ký ứng dụng

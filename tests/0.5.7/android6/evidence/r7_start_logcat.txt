@@ -1,0 +1,440 @@
+--------- beginning of main
+
+11-13 01:00:43.662 I/Icing   ( 2371): Indexing done com.google.android.gms-internal.3p:MobileApplication
+
+11-13 01:00:43.994 D/AndroidRuntime( 3195): >>>>>> START com.android.internal.os.RuntimeInit uid 0 <<<<<<
+
+11-13 01:00:43.995 D/AndroidRuntime( 3195): CheckJNI is OFF
+
+11-13 01:00:44.003 D/ICU     ( 3195): No timezone override file found: /data/misc/zoneinfo/current/icu/icu_tzdata.dat
+
+11-13 01:00:44.019 E/memtrack( 3195): Couldn't load memtrack module (No such file or directory)
+
+11-13 01:00:44.019 E/android.os.Debug( 3195): failed to load memtrack module: -2
+
+11-13 01:00:44.020 I/Radio-JNI( 3195): register_android_hardware_Radio DONE
+
+11-13 01:00:44.024 D/AndroidRuntime( 3195): Calling main entry com.android.commands.input.Input
+
+11-13 01:00:44.029 I/Input   ( 3195): injectKeyEvent: KeyEvent { action=ACTION_DOWN, keyCode=KEYCODE_WAKEUP, scanCode=0, metaState=0, flags=0x0, repeatCount=0, eventTime=63936, downTime=63936, deviceId=-1, source=0x101 }
+
+11-13 01:00:44.033 I/Input   ( 3195): injectKeyEvent: KeyEvent { action=ACTION_UP, keyCode=KEYCODE_WAKEUP, scanCode=0, metaState=0, flags=0x0, repeatCount=0, eventTime=63936, downTime=63936, deviceId=-1, source=0x101 }
+
+11-13 01:00:44.034 D/AndroidRuntime( 3195): Shutting down VM
+
+11-13 01:00:44.420 D/AndroidRuntime( 3204): >>>>>> START com.android.internal.os.RuntimeInit uid 0 <<<<<<
+
+11-13 01:00:44.421 D/AndroidRuntime( 3204): CheckJNI is OFF
+
+11-13 01:00:44.431 D/ICU     ( 3204): No timezone override file found: /data/misc/zoneinfo/current/icu/icu_tzdata.dat
+
+11-13 01:00:44.452 E/memtrack( 3204): Couldn't load memtrack module (No such file or directory)
+
+11-13 01:00:44.452 E/android.os.Debug( 3204): failed to load memtrack module: -2
+
+11-13 01:00:44.452 I/Radio-JNI( 3204): register_android_hardware_Radio DONE
+
+11-13 01:00:44.456 D/AndroidRuntime( 3204): Calling main entry com.android.commands.input.Input
+
+11-13 01:00:44.460 I/Input   ( 3204): injectKeyEvent: KeyEvent { action=ACTION_DOWN, keyCode=KEYCODE_MENU, scanCode=0, metaState=0, flags=0x0, repeatCount=0, eventTime=64368, downTime=64368, deviceId=-1, source=0x101 }
+
+11-13 01:00:44.500 I/Input   ( 3204): injectKeyEvent: KeyEvent { action=ACTION_UP, keyCode=KEYCODE_MENU, scanCode=0, metaState=0, flags=0x0, repeatCount=0, eventTime=64368, downTime=64368, deviceId=-1, source=0x101 }
+
+11-13 01:00:44.501 D/AndroidRuntime( 3204): Shutting down VM
+
+11-13 01:00:45.073 D/AndroidRuntime( 3213): >>>>>> START com.android.internal.os.RuntimeInit uid 0 <<<<<<
+
+11-13 01:00:45.074 D/AndroidRuntime( 3213): CheckJNI is OFF
+
+11-13 01:00:45.089 D/ICU     ( 3213): No timezone override file found: /data/misc/zoneinfo/current/icu/icu_tzdata.dat
+
+11-13 01:00:45.118 E/memtrack( 3213): Couldn't load memtrack module (No such file or directory)
+
+11-13 01:00:45.118 E/android.os.Debug( 3213): failed to load memtrack module: -2
+
+11-13 01:00:45.119 I/Radio-JNI( 3213): register_android_hardware_Radio DONE
+
+11-13 01:00:45.129 D/AndroidRuntime( 3213): Calling main entry com.android.commands.am.Am
+
+--------- beginning of system
+
+11-13 01:00:45.138 I/ActivityManager( 1623): START u0 {flg=0x10000000 cmp=com.yomihub.app/com.kodjodevf.mangayomi.MainActivity} from uid 0 on display 0
+
+11-13 01:00:45.178 D/AndroidRuntime( 3213): Shutting down VM
+
+11-13 01:00:45.191 I/ActivityManager( 1623): Start proc 3222:com.yomihub.app/u0a76 for activity com.yomihub.app/com.kodjodevf.mangayomi.MainActivity
+
+11-13 01:00:45.216 D/gralloc_ranchu( 1267): gralloc_alloc: Creating ashmem region of size 8294400
+
+11-13 01:00:45.282 D/EGL_emulation( 2000): eglMakeCurrent: 0x7fc471de1d20: ver 2 0 (tinfo 0x7fc471dc28c0)
+
+11-13 01:00:45.291 E/Surface ( 2000): getSlotFromBufferLocked: unknown buffer: 0x7fc46fc663a0
+
+11-13 01:00:45.551 E/FlutterLoader( 3222): Flutter initialization failed.
+
+11-13 01:00:45.551 E/FlutterLoader( 3222): java.util.concurrent.ExecutionException: java.lang.UnsatisfiedLinkError: dlopen failed: invalid ELF file "/data/data/com.yomihub.app/app_lib/libflutter.so" load segment[8]: p_offset (0xc72620) + p_filesz (0x2640) ( = 0xc74c60) past end of file (0xc74c60)
+
+11-13 01:00:45.551 E/FlutterLoader( 3222): 	at java.util.concurrent.FutureTask.report(FutureTask.java:94)
+
+11-13 01:00:45.551 E/FlutterLoader( 3222): 	at java.util.concurrent.FutureTask.get(FutureTask.java:164)
+
+11-13 01:00:45.551 E/FlutterLoader( 3222): 	at ns.a(r8-map-id-431666da5d796ee119fed8a60002d091d00fbca8bbb8f92614cfd00df50da7ff:41)
+
+11-13 01:00:45.551 E/FlutterLoader( 3222): 	at tr.<init>(r8-map-id-431666da5d796ee119fed8a60002d091d00fbca8bbb8f92614cfd00df50da7ff:32)
+
+11-13 01:00:45.551 E/FlutterLoader( 3222): 	at fr.e(r8-map-id-431666da5d796ee119fed8a60002d091d00fbca8bbb8f92614cfd00df50da7ff:267)
+
+11-13 01:00:45.551 E/FlutterLoader( 3222): 	at bs.onAttach(r8-map-id-431666da5d796ee119fed8a60002d091d00fbca8bbb8f92614cfd00df50da7ff:16)
+
+11-13 01:00:45.551 E/FlutterLoader( 3222): 	at androidx.fragment.app.Fragment.performAttach(r8-map-id-431666da5d796ee119fed8a60002d091d00fbca8bbb8f92614cfd00df50da7ff:50)
+
+11-13 01:00:45.551 E/FlutterLoader( 3222): 	at androidx.fragment.app.FragmentStateManager.attach(r8-map-id-431666da5d796ee119fed8a60002d091d00fbca8bbb8f92614cfd00df50da7ff:168)
+
+11-13 01:00:45.551 E/FlutterLoader( 3222): 	at androidx.fragment.app.FragmentStateManager.moveToExpectedState(r8-map-id-431666da5d796ee119fed8a60002d091d00fbca8bbb8f92614cfd00df50da7ff:135)
+
+11-13 01:00:45.551 E/FlutterLoader( 3222): 	at androidx.fragment.app.FragmentManager.executeOpsTogether(r8-map-id-431666da5d796ee119fed8a60002d091d00fbca8bbb8f92614cfd00df50da7ff:348)
+
+11-13 01:00:45.551 E/FlutterLoader( 3222): 	at androidx.fragment.app.FragmentManager.removeRedundantOperationsAndExecute(r8-map-id-431666da5d796ee119fed8a60002d091d00fbca8bbb8f92614cfd00df50da7ff:82)
+
+11-13 01:00:45.551 E/FlutterLoader( 3222): 	at androidx.fragment.app.FragmentManager.execPendingActions(r8-map-id-431666da5d796ee119fed8a60002d091d00fbca8bbb8f92614cfd00df50da7ff:115)
+
+11-13 01:00:45.551 E/FlutterLoader( 3222): 	at androidx.fragment.app.FragmentManager.dispatchStateChange(r8-map-id-431666da5d796ee119fed8a60002d091d00fbca8bbb8f92614cfd00df50da7ff:41)
+
+11-13 01:00:45.551 E/FlutterLoader( 3222): 	at androidx.fragment.app.FragmentManager.dispatchActivityCreated(r8-map-id-431666da5d796ee119fed8a60002d091d00fbca8bbb8f92614cfd00df50da7ff:12)
+
+11-13 01:00:45.551 E/FlutterLoader( 3222): 	at androidx.fragment.app.FragmentController.dispatchActivityCreated(r8-map-id-431666da5d796ee119fed8a60002d091d00fbca8bbb8f92614cfd00df50da7ff:7)
+
+11-13 01:00:45.551 E/FlutterLoader( 3222): 	at androidx.fragment.app.FragmentActivity.onStart(r8-map-id-431666da5d796ee119fed8a60002d091d00fbca8bbb8f92614cfd00df50da7ff:21)
+
+11-13 01:00:45.551 E/FlutterLoader( 3222): 	at android.app.Instrumentation.callActivityOnStart(Instrumentation.java:1237)
+
+11-13 01:00:45.551 E/FlutterLoader( 3222): 	at android.app.Activity.performStart(Activity.java:6253)
+
+11-13 01:00:45.551 E/FlutterLoader( 3222): 	at android.app.ActivityThread.performLaunchActivity(ActivityThread.java:2379)
+
+11-13 01:00:45.551 E/FlutterLoader( 3222): 	at android.app.ActivityThread.handleLaunchActivity(ActivityThread.java:2476)
+
+11-13 01:00:45.551 E/FlutterLoader( 3222): 	at android.app.ActivityThread.-wrap11(ActivityThread.java)
+
+11-13 01:00:45.551 E/FlutterLoader( 3222): 	at android.app.ActivityThread$H.handleMessage(ActivityThread.java:1344)
+
+11-13 01:00:45.551 E/FlutterLoader( 3222): 	at android.os.Handler.dispatchMessage(Handler.java:102)
+
+11-13 01:00:45.551 E/FlutterLoader( 3222): 	at android.os.Looper.loop(Looper.java:148)
+
+11-13 01:00:45.551 E/FlutterLoader( 3222): 	at android.app.ActivityThread.main(ActivityThread.java:5417)
+
+11-13 01:00:45.551 E/FlutterLoader( 3222): 	at java.lang.reflect.Method.invoke(Native Method)
+
+11-13 01:00:45.551 E/FlutterLoader( 3222): 	at com.android.internal.os.ZygoteInit$MethodAndArgsCaller.run(ZygoteInit.java:726)
+
+11-13 01:00:45.551 E/FlutterLoader( 3222): 	at com.android.internal.os.ZygoteInit.main(ZygoteInit.java:616)
+
+11-13 01:00:45.551 E/FlutterLoader( 3222): Caused by: java.lang.UnsatisfiedLinkError: dlopen failed: invalid ELF file "/data/data/com.yomihub.app/app_lib/libflutter.so" load segment[8]: p_offset (0xc72620) + p_filesz (0x2640) ( = 0xc74c60) past end of file (0xc74c60)
+
+11-13 01:00:45.551 E/FlutterLoader( 3222): 	at java.lang.Runtime.load(Runtime.java:332)
+
+11-13 01:00:45.551 E/FlutterLoader( 3222): 	at java.lang.System.load(System.java:1069)
+
+11-13 01:00:45.551 E/FlutterLoader( 3222): 	at io.flutter.embedding.engine.FlutterJNI.loadLibrary(r8-map-id-431666da5d796ee119fed8a60002d091d00fbca8bbb8f92614cfd00df50da7ff:468)
+
+11-13 01:00:45.551 E/FlutterLoader( 3222): 	at ls.call(r8-map-id-431666da5d796ee119fed8a60002d091d00fbca8bbb8f92614cfd00df50da7ff:19)
+
+11-13 01:00:45.551 E/FlutterLoader( 3222): 	at java.util.concurrent.FutureTask.run(FutureTask.java:237)
+
+11-13 01:00:45.551 E/FlutterLoader( 3222): 	at java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1113)
+
+11-13 01:00:45.551 E/FlutterLoader( 3222): 	at java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:588)
+
+11-13 01:00:45.551 E/FlutterLoader( 3222): 	at java.lang.Thread.run(Thread.java:818)
+
+11-13 01:00:45.551 D/AndroidRuntime( 3222): Shutting down VM
+
+--------- beginning of crash
+
+11-13 01:00:45.551 E/AndroidRuntime( 3222): FATAL EXCEPTION: main
+
+11-13 01:00:45.551 E/AndroidRuntime( 3222): Process: com.yomihub.app, PID: 3222
+
+11-13 01:00:45.551 E/AndroidRuntime( 3222): java.lang.RuntimeException: Unable to start activity ComponentInfo{com.yomihub.app/com.kodjodevf.mangayomi.MainActivity}: java.lang.RuntimeException: java.util.concurrent.ExecutionException: java.lang.UnsatisfiedLinkError: dlopen failed: invalid ELF file "/data/data/com.yomihub.app/app_lib/libflutter.so" load segment[8]: p_offset (0xc72620) + p_filesz (0x2640) ( = 0xc74c60) past end of file (0xc74c60)
+
+11-13 01:00:45.551 E/AndroidRuntime( 3222): 	at android.app.ActivityThread.performLaunchActivity(ActivityThread.java:2416)
+
+11-13 01:00:45.551 E/AndroidRuntime( 3222): 	at android.app.ActivityThread.handleLaunchActivity(ActivityThread.java:2476)
+
+11-13 01:00:45.551 E/AndroidRuntime( 3222): 	at android.app.ActivityThread.-wrap11(ActivityThread.java)
+
+11-13 01:00:45.551 E/AndroidRuntime( 3222): 	at android.app.ActivityThread$H.handleMessage(ActivityThread.java:1344)
+
+11-13 01:00:45.551 E/AndroidRuntime( 3222): 	at android.os.Handler.dispatchMessage(Handler.java:102)
+
+11-13 01:00:45.551 E/AndroidRuntime( 3222): 	at android.os.Looper.loop(Looper.java:148)
+
+11-13 01:00:45.551 E/AndroidRuntime( 3222): 	at android.app.ActivityThread.main(ActivityThread.java:5417)
+
+11-13 01:00:45.551 E/AndroidRuntime( 3222): 	at java.lang.reflect.Method.invoke(Native Method)
+
+11-13 01:00:45.551 E/AndroidRuntime( 3222): 	at com.android.internal.os.ZygoteInit$MethodAndArgsCaller.run(ZygoteInit.java:726)
+
+11-13 01:00:45.551 E/AndroidRuntime( 3222): 	at com.android.internal.os.ZygoteInit.main(ZygoteInit.java:616)
+
+11-13 01:00:45.551 E/AndroidRuntime( 3222): Caused by: java.lang.RuntimeException: java.util.concurrent.ExecutionException: java.lang.UnsatisfiedLinkError: dlopen failed: invalid ELF file "/data/data/com.yomihub.app/app_lib/libflutter.so" load segment[8]: p_offset (0xc72620) + p_filesz (0x2640) ( = 0xc74c60) past end of file (0xc74c60)
+
+11-13 01:00:45.551 E/AndroidRuntime( 3222): 	at lw.g(r8-map-id-431666da5d796ee119fed8a60002d091d00fbca8bbb8f92614cfd00df50da7ff:3)
+
+11-13 01:00:45.551 E/AndroidRuntime( 3222): 	at ns.a(r8-map-id-431666da5d796ee119fed8a60002d091d00fbca8bbb8f92614cfd00df50da7ff:794)
+
+11-13 01:00:45.551 E/AndroidRuntime( 3222): 	at tr.<init>(r8-map-id-431666da5d796ee119fed8a60002d091d00fbca8bbb8f92614cfd00df50da7ff:32)
+
+11-13 01:00:45.551 E/AndroidRuntime( 3222): 	at fr.e(r8-map-id-431666da5d796ee119fed8a60002d091d00fbca8bbb8f92614cfd00df50da7ff:267)
+
+11-13 01:00:45.551 E/AndroidRuntime( 3222): 	at bs.onAttach(r8-map-id-431666da5d796ee119fed8a60002d091d00fbca8bbb8f92614cfd00df50da7ff:16)
+
+11-13 01:00:45.551 E/AndroidRuntime( 3222): 	at androidx.fragment.app.Fragment.performAttach(r8-map-id-431666da5d796ee119fed8a60002d091d00fbca8bbb8f92614cfd00df50da7ff:50)
+
+11-13 01:00:45.551 E/AndroidRuntime( 3222): 	at androidx.fragment.app.FragmentStateManager.attach(r8-map-id-431666da5d796ee119fed8a60002d091d00fbca8bbb8f92614cfd00df50da7ff:168)
+
+11-13 01:00:45.551 E/AndroidRuntime( 3222): 	at androidx.fragment.app.FragmentStateManager.moveToExpectedState(r8-map-id-431666da5d796ee119fed8a60002d091d00fbca8bbb8f92614cfd00df50da7ff:135)
+
+11-13 01:00:45.551 E/AndroidRuntime( 3222): 	at androidx.fragment.app.FragmentManager.executeOpsTogether(r8-map-id-431666da5d796ee119fed8a60002d091d00fbca8bbb8f92614cfd00df50da7ff:348)
+
+11-13 01:00:45.551 E/AndroidRuntime( 3222): 	at androidx.fragment.app.FragmentManager.removeRedundantOperationsAndExecute(r8-map-id-431666da5d796ee119fed8a60002d091d00fbca8bbb8f92614cfd00df50da7ff:82)
+
+11-13 01:00:45.551 E/AndroidRuntime( 3222): 	at androidx.fragment.app.FragmentManager.execPendingActions(r8-map-id-431666da5d796ee119fed8a60002d091d00fbca8bbb8f92614cfd00df50da7ff:115)
+
+11-13 01:00:45.551 E/AndroidRuntime( 3222): 	at androidx.fragment.app.FragmentManager.dispatchStateChange(r8-map-id-431666da5d796ee119fed8a60002d091d00fbca8bbb8f92614cfd00df50da7ff:41)
+
+11-13 01:00:45.551 E/AndroidRuntime( 3222): 	at androidx.fragment.app.FragmentManager.dispatchActivityCreated(r8-map-id-431666da5d796ee119fed8a60002d091d00fbca8bbb8f92614cfd00df50da7ff:12)
+
+11-13 01:00:45.551 E/AndroidRuntime( 3222): 	at androidx.fragment.app.FragmentController.dispatchActivityCreated(r8-map-id-431666da5d796ee119fed8a60002d091d00fbca8bbb8f92614cfd00df50da7ff:7)
+
+11-13 01:00:45.551 E/AndroidRuntime( 3222): 	at androidx.fragment.app.FragmentActivity.onStart(r8-map-id-431666da5d796ee119fed8a60002d091d00fbca8bbb8f92614cfd00df50da7ff:21)
+
+11-13 01:00:45.551 E/AndroidRuntime( 3222): 	at android.app.Instrumentation.callActivityOnStart(Instrumentation.java:1237)
+
+11-13 01:00:45.551 E/AndroidRuntime( 3222): 	at android.app.Activity.performStart(Activity.java:6253)
+
+11-13 01:00:45.551 E/AndroidRuntime( 3222): 	at android.app.ActivityThread.performLaunchActivity(ActivityThread.java:2379)
+
+11-13 01:00:45.551 E/AndroidRuntime( 3222): 	... 9 more
+
+11-13 01:00:45.551 E/AndroidRuntime( 3222): Caused by: java.util.concurrent.ExecutionException: java.lang.UnsatisfiedLinkError: dlopen failed: invalid ELF file "/data/data/com.yomihub.app/app_lib/libflutter.so" load segment[8]: p_offset (0xc72620) + p_filesz (0x2640) ( = 0xc74c60) past end of file (0xc74c60)
+
+11-13 01:00:45.551 E/AndroidRuntime( 3222): 	at java.util.concurrent.FutureTask.report(FutureTask.java:94)
+
+11-13 01:00:45.551 E/AndroidRuntime( 3222): 	at java.util.concurrent.FutureTask.get(FutureTask.java:164)
+
+11-13 01:00:45.551 E/AndroidRuntime( 3222): 	at ns.a(r8-map-id-431666da5d796ee119fed8a60002d091d00fbca8bbb8f92614cfd00df50da7ff:41)
+
+11-13 01:00:45.551 E/AndroidRuntime( 3222): 	... 25 more
+
+11-13 01:00:45.551 E/AndroidRuntime( 3222): Caused by: java.lang.UnsatisfiedLinkError: dlopen failed: invalid 
+
+11-13 01:00:45.586 W/ActivityManager( 1623):   Force finishing activity com.yomihub.app/com.kodjodevf.mangayomi.MainActivity
+
+11-13 01:00:45.600 D/gralloc_ranchu( 1267): gralloc_alloc: Creating ashmem region of size 1019904
+
+11-13 01:00:45.605 D/        ( 1623): HostConnection::get() New Host Connection established 0x7fc45ff94180, tid 2043
+
+11-13 01:00:45.686 E/SurfaceFlinger( 1267): ro.sf.lcd_density must be defined as a build property
+
+11-13 01:00:45.686 D/OpenGLRenderer( 1623): Use EGL_SWAP_BEHAVIOR_PRESERVED: true
+
+11-13 01:00:45.754 I/AccountManagerService( 1623): getTypesVisibleToCaller: isPermitted? true
+
+11-13 01:00:45.812 D/        ( 1623): HostConnection::get() New Host Connection established 0x7fc46147a420, tid 3237
+
+11-13 01:00:45.815 I/OpenGLRenderer( 1623): Initialized EGL, version 1.4
+
+11-13 01:00:45.821 D/EGL_emulation( 1623): eglCreateContext: 0x7fc45cb4bf60: maj 2 min 0 rcv 2
+
+11-13 01:00:45.822 D/EGL_emulation( 1623): eglMakeCurrent: 0x7fc45cb4bf60: ver 2 0 (tinfo 0x7fc45ee37f60)
+
+11-13 01:00:45.829 D/EGL_emulation( 1623): eglMakeCurrent: 0x7fc45cb4bf60: ver 2 0 (tinfo 0x7fc45ee37f60)
+
+11-13 01:00:46.164 W/ActivityManager( 1623): Activity pause timeout for ActivityRecord{336b8a9 u0 com.yomihub.app/com.kodjodevf.mangayomi.MainActivity t28 f}
+
+11-13 01:00:46.219 D/EGL_emulation( 2000): eglMakeCurrent: 0x7fc471de1d20: ver 2 0 (tinfo 0x7fc471dc28c0)
+
+11-13 01:00:46.276 I/ActivityManager( 1623): Killing 2469:com.android.messaging/u0a52 (adj 15): empty #17
+
+11-13 01:00:47.076 I/ActivityManager( 1623): Killing 2417:com.google.android.calendar/u0a22 (adj 15): empty #17
+
+11-13 01:00:47.215 I/AccountManagerService( 1623): getTypesVisibleToCaller: isPermitted? true
+
+11-13 01:00:48.905 W/ChimeraConfigurator( 2371): Error syncing flags: qoq: COMMIT_TIMEOUT
+
+11-13 01:00:48.905 I/ChmraDebugLogger( 2371): [79] COMMIT_TIMEOUT
+
+11-13 01:00:48.920 I/ChmraDebugLogger( 2371): [52] null
+
+11-13 01:00:48.932 W/ChimeraConfigService( 2371): Retry attempt was throttled.
+
+11-13 01:00:52.303 I/Vision  ( 2371): Requesting optional module download of ocr.
+
+11-13 01:00:52.303 I/Vision  ( 2371): Exceeded maximum feature download tries for ocr
+
+11-13 01:00:52.303 W/Vision  ( 2371): Request of optional module download of ocr failed.
+
+11-13 01:00:52.321 I/Vision  ( 2371): Checking for download completion for 82230 -- ocr
+
+11-13 01:00:54.066 I/MediaFocusControl( 1623):  AudioFocus  abandonAudioFocus() from [email-da-an]$3@80600f5
+
+11-13 01:00:54.069 I/ActivityManager( 1623): Killing 2135:com.android.music/u0a40 (adj 15): empty #17
+
+11-13 01:00:55.463 E/SurfaceFlinger( 1267): ro.sf.lcd_density must be defined as a build property
+
+11-13 01:00:55.465 D/gralloc_ranchu( 1267): gralloc_alloc: Creating ashmem region of size 8294400
+
+11-13 01:00:55.472 D/        ( 3244): HostConnection::get() New Host Connection established 0x7f23a9292480, tid 3244
+
+11-13 01:00:55.651 D/AndroidRuntime( 3249): >>>>>> START com.android.internal.os.RuntimeInit uid 0 <<<<<<
+
+11-13 01:00:55.652 D/AndroidRuntime( 3249): CheckJNI is OFF
+
+11-13 01:00:55.659 D/ICU     ( 3249): No timezone override file found: /data/misc/zoneinfo/current/icu/icu_tzdata.dat
+
+11-13 01:00:55.673 E/memtrack( 3249): Couldn't load memtrack module (No such file or directory)
+
+11-13 01:00:55.673 E/android.os.Debug( 3249): failed to load memtrack module: -2
+
+11-13 01:00:55.674 I/Radio-JNI( 3249): register_android_hardware_Radio DONE
+
+11-13 01:00:55.677 D/AndroidRuntime( 3249): Calling main entry com.android.commands.am.Am
+
+11-13 01:00:55.684 D/MediaScannerReceiver( 1762): action: android.intent.action.MEDIA_SCANNER_SCAN_FILE path: /storage/emulated/0/q.png
+
+11-13 01:00:55.687 D/AndroidRuntime( 3249): Shutting down VM
+
+11-13 01:00:56.338 W/ActivityManager( 1623): Activity destroy timeout for ActivityRecord{336b8a9 u0 com.yomihub.app/com.kodjodevf.mangayomi.MainActivity t28 f}
+
+11-13 01:00:59.369 I/ActivityManager( 1623): Killing 2354:com.android.deskclock/u0a26 (adj 15): empty #17
+
+11-13 01:01:02.332 I/Vision  ( 2371): Requesting optional module download of ocr.
+
+11-13 01:01:02.335 I/Vision  ( 2371): Checking for download completion for 92244 -- ocr
+
+11-13 01:01:02.341 I/ChimeraConfigurator( 2371): Starting update, reason: 4 urgentFeatures: vision.ocr:-1
+
+11-13 01:01:11.024 E/SurfaceFlinger( 1267): ro.sf.lcd_density must be defined as a build property
+
+11-13 01:01:11.026 D/gralloc_ranchu( 1267): gralloc_alloc: Creating ashmem region of size 8294400
+
+11-13 01:01:11.027 D/        ( 3262): HostConnection::get() New Host Connection established 0x7f2239f52480, tid 3262
+
+11-13 01:01:11.208 D/AndroidRuntime( 3267): >>>>>> START com.android.internal.os.RuntimeInit uid 0 <<<<<<
+
+11-13 01:01:11.209 D/AndroidRuntime( 3267): CheckJNI is OFF
+
+11-13 01:01:11.217 D/ICU     ( 3267): No timezone override file found: /data/misc/zoneinfo/current/icu/icu_tzdata.dat
+
+11-13 01:01:11.231 E/memtrack( 3267): Couldn't load memtrack module (No such file or directory)
+
+11-13 01:01:11.231 E/android.os.Debug( 3267): failed to load memtrack module: -2
+
+11-13 01:01:11.231 I/Radio-JNI( 3267): register_android_hardware_Radio DONE
+
+11-13 01:01:11.235 D/AndroidRuntime( 3267): Calling main entry com.android.commands.am.Am
+
+11-13 01:01:11.243 D/MediaScannerReceiver( 1762): action: android.intent.action.MEDIA_SCANNER_SCAN_FILE path: /storage/emulated/0/q.png
+
+11-13 01:01:11.244 D/AndroidRuntime( 3267): Shutting down VM
+
+11-13 01:01:11.497 I/TelephonySpam( 2371): TelephonySpamChimeraService - Running Telephony Spam Chimera Service
+
+11-13 01:01:11.593 I/AccountManagerService( 1623): getTypesVisibleToCaller: isPermitted? true
+
+11-13 01:01:11.818 W/Conscrypt( 1967): Could not set socket write timeout: java.net.SocketException: Socket closed
+
+11-13 01:01:11.818 E/art     ( 1967): invalid stream - problem with parameter iterator in /system/priv-app/PrebuiltGmsCore/PrebuiltGmsCore.apk:classes3.dex for method void com.google.android.gms.org.conscrypt.ConscryptFileDescriptorSocket.setSoWriteTimeout(int)
+
+11-13 01:01:11.819 W/Conscrypt( 1967): 	at com.google.android.gms.org.conscrypt.Platform.setSocketWriteTimeout(:com.google.android.gms@202414023@20.24.14 (040800-319035315):2)
+
+11-13 01:01:11.819 W/Conscrypt( 1967): 	at com.google.android.gms.org.conscrypt.ConscryptFileDescriptorSocket.setSoWriteTimeout(:com.google.android.gms@202414023@20.24.14 (040800-319035315))
+
+11-13 01:01:11.902 D/AndroidRuntime( 3288): >>>>>> START com.android.internal.os.RuntimeInit uid 0 <<<<<<
+
+11-13 01:01:11.903 D/AndroidRuntime( 3288): CheckJNI is OFF
+
+11-13 01:01:11.905 W/Conscrypt( 1967): Could not set socket write timeout: java.net.SocketException: Socket closed
+
+11-13 01:01:11.906 E/art     ( 1967): invalid stream - problem with parameter iterator in /system/priv-app/PrebuiltGmsCore/PrebuiltGmsCore.apk:classes3.dex for method void com.google.android.gms.org.conscrypt.ConscryptFileDescriptorSocket.setSoWriteTimeout(int)
+
+11-13 01:01:11.906 W/Conscrypt( 1967): 	at com.google.android.gms.org.conscrypt.Platform.setSocketWriteTimeout(:com.google.android.gms@202414023@20.24.14 (040800-319035315):2)
+
+11-13 01:01:11.906 W/Conscrypt( 1967): 	at com.google.android.gms.org.conscrypt.ConscryptFileDescriptorSocket.setSoWriteTimeout(:com.google.android.gms@202414023@20.24.14 (040800-319035315))
+
+11-13 01:01:11.910 D/ICU     ( 3288): No timezone override file found: /data/misc/zoneinfo/current/icu/icu_tzdata.dat
+
+11-13 01:01:11.927 E/memtrack( 3288): Couldn't load memtrack module (No such file or directory)
+
+11-13 01:01:11.927 E/android.os.Debug( 3288): failed to load memtrack module: -2
+
+11-13 01:01:11.927 I/Radio-JNI( 3288): register_android_hardware_Radio DONE
+
+11-13 01:01:11.931 D/AndroidRuntime( 3288): Calling main entry com.android.commands.uiautomator.Launcher
+
+11-13 01:01:11.994 I/AccountManagerService( 1623): getTypesVisibleToCaller: isPermitted? true
+
+11-13 01:01:11.996 I/AccountManagerService( 1623): getTypesVisibleToCaller: isPermitted? true
+
+11-13 01:01:11.998 I/AccountManagerService( 1623): getTypesVisibleToCaller: isPermitted? true
+
+11-13 01:01:12.000 I/AccountManagerService( 1623): getTypesVisibleToCaller: isPermitted? true
+
+11-13 01:01:12.002 I/AccountManagerService( 1623): getTypesVisibleToCaller: isPermitted? true
+
+11-13 01:01:12.004 I/AccountManagerService( 1623): getTypesVisibleToCaller: isPermitted? true
+
+11-13 01:01:12.006 I/AccountManagerService( 1623): getTypesVisibleToCaller: isPermitted? true
+
+11-13 01:01:12.008 I/AccountManagerService( 1623): getTypesVisibleToCaller: isPermitted? true
+
+11-13 01:01:12.010 I/AccountManagerService( 1623): getTypesVisibleToCaller: isPermitted? true
+
+11-13 01:01:12.011 I/AccountManagerService( 1623): getTypesVisibleToCaller: isPermitted? true
+
+11-13 01:01:12.013 I/AccountManagerService( 1623): getTypesVisibleToCaller: isPermitted? true
+
+11-13 01:01:12.014 I/AccountManagerService( 1623): getTypesVisibleToCaller: isPermitted? true
+
+11-13 01:01:12.017 I/AccountManagerService( 1623): getTypesVisibleToCaller: isPermitted? true
+
+11-13 01:01:12.019 I/AccountManagerService( 1623): getTypesVisibleToCaller: isPermitted? true
+
+11-13 01:01:12.021 I/AccountManagerService( 1623): getTypesVisibleToCaller: isPermitted? true
+
+11-13 01:01:12.023 I/AccountManagerService( 1623): getTypesVisibleToCaller: isPermitted? true
+
+11-13 01:01:12.024 I/AccountManagerService( 1623): getTypesVisibleToCaller: isPermitted? true
+
+11-13 01:01:12.026 I/AccountManagerService( 1623): getTypesVisibleToCaller: isPermitted? true
+
+11-13 01:01:12.028 I/AccountManagerService( 1623): getTypesVisibleToCaller: isPermitted? true
+
+11-13 01:01:12.033 I/AccountManagerService( 1623): getTypesVisibleToCaller: isPermitted? true
+
+11-13 01:01:12.035 I/AccountManagerService( 1623): getTypesVisibleToCaller: isPermitted? true
+
+11-13 01:01:12.037 I/AccountManagerService( 1623): getTypesVisibleToCaller: isPermitted? true
+
+11-13 01:01:12.039 I/AccountManagerService( 1623): getTypesVisibleToCaller: isPermitted? true
+
+11-13 01:01:12.040 I/AccountManagerService( 1623): getTypesVisibleToCaller: isPermitted? true
+
+11-13 01:01:12.042 I/AccountManagerService( 1623): getTypesVisibleToCaller: isPermitted? true
+
+11-13 01:01:12.044 I/AccountManagerService( 1623): getTypesVisibleToCaller: isPermitted? true
+
+11-13 01:01:12.046 I/AccountManagerService( 1623): getTypesVisibleToCaller: isPermitted? true
+
+11-13 01:01:12.339 I/Vision  ( 2371): Requesting optional module download of ocr.
+
+11-13 01:01:12.340 I/Vision  ( 2371): Checking for download completion for 102249 -- ocr
+
+11-13 01:01:12.968 W/AccessibilityNodeInfoDumper( 3288): Fetch time: 3ms
+
+11-13 01:01:12.968 W/WindowManager( 1623): Attempted to remove non-existing token: [DA-AN]
+
+11-13 01:01:12.981 D/AndroidRuntime( 3288): Shutting down VM
+

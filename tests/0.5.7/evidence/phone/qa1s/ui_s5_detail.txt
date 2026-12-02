@@ -1,0 +1,33 @@
+C [14,98][182,266] Quay lại
+C [936,98][1104,266] Tải xuống
+C [1104,98][1272,266] 
+C [1272,98][1440,266] Hiển thị menu
+- [0,280][1440,2025] Mori Kaoru Tạm ngưng • MangaDex (VI) 12 chương
+C [46,350][387,873] 
+C [432,480][990,589] Shirley Madison
+C [0,943][360,1146] Thêm vào thư viện
+C [360,961][720,1129] 1 ngày
+C [720,961][1080,1129] Theo dõi
+C [1080,961][1440,1129] Webview
+C [35,1164][1313,1416] The original five chapters of Shirley, as well as the oneshots about Nelly and Mary Banks, were first published as doujinshi around 2000-2001. In 2003,
+C [1278,1318][1362,1416] …
+C [49,1300][1391,1405] 
+C [49,1433][394,1538] Historical
+C [408,1433][726,1538] Comedy
+C [740,1433][1127,1538] Slice of Life
+C [1141,1433][1398,1538] Cooking
+C [32,1612][718,1836] Đề xuất
+C [722,1612][1409,1836] Liên quan
+C [0,2025][1440,2252] Vol.2 Ch.11 Trông Nhà Hôm qua • ThesimpsNaJung Translation
+C [1111,2069][1251,2209] Chia sẻ
+C [1265,2077][1388,2200] 100
+C [0,2252][1440,2480] Vol.2 Ch.10 Tiền Lương Hôm qua • ThesimpsNaJung Translation
+C [1111,2296][1251,2436] Chia sẻ
+C [1265,2305][1388,2427] 100
+C [0,2480][1440,2707] Vol.2 Ch.9 Gió Táp 5 ngày trước • ThesimpsNaJung Translation
+C [1111,2524][1251,2664] Chia sẻ
+C [1265,2532][1388,2655] 100
+C [0,2707][1440,2792] Vol.2 Ch.8 Khiêu vũ 6 ngày trước • ThesimpsNaJung Translation
+C [1111,2751][1251,2792] Chia sẻ
+C [1265,2760][1388,2792] 100
+C [1188,2540][1384,2736] 

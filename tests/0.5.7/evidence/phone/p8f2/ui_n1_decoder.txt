@@ -1,0 +1,7 @@
+C [14,98][182,266] Quay lại
+- [252,128][650,236] Bộ giải mã
+C [0,280][1440,532] Tăng tốc phần cứng Bật/tắt nếu bạn gặp lỗi hoặc ứng dụng bị thoát
+C [0,532][1440,784] Bộ giải mã phần cứng auto
+C [0,784][1440,1036] Bật gpu-next (chỉ Android) Backend hiển thị video mới
+C [0,1036][1440,1288] Khử dải màu none
+C [0,1288][1440,1554] Dùng định dạng điểm ảnh YUV420P Có thể sửa lỗi màn hình đen với một số codec, cũng có thể tăng hiệu năng nhưng giảm chất lượng

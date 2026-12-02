@@ -1,0 +1,443 @@
+**********************
+Windows PowerShell transcript start
+Start time: 20261117152443
+Username: KIRITOKMN_LAP\nguye
+RunAs User: KIRITOKMN_LAP\nguye
+Configuration Name: 
+Machine: KIRITOKMN_LAP (Microsoft Windows NT 10.0.26300.0)
+Host Application: C:\Windows\System32\WindowsPowerShell\v1.0\powershell.exe -NoProfile -ExecutionPolicy Bypass -File D:\Claude A.I\run_058_main.ps1
+Process ID: 33612
+PSVersion: 5.1.26100.9818
+PSEdition: Desktop
+PSCompatibleVersions: 1.0, 2.0, 3.0, 4.0, 5.0, 5.1.26100.9818
+BuildVersion: 10.0.26100.9818
+CLRVersion: 4.0.30319.42000
+WSManStackVersion: 3.0
+PSRemotingProtocolVersion: 2.3
+SerializationVersion: 1.1.0.1
+**********************
+17/11 15:24:44 === BAT DAU dung bo goi chinh 0.5.8 ===
+17/11 15:24:46 --> buoc sync
+Đã tạo lại D:\Claude A.I\audit-0.5.8\release\changed_files_058.txt (17 tệp)
+=== Bắt đầu đồng bộ YomiHub 0.5.8 ===
+Lượt chạy: 20261117_152451
+Tổng số tệp overlay cần đồng bộ: 17
+[android] Đã đồng bộ: android/app/src/main/kotlin/com/kodjodevf/mangayomi/YomiHealth.kt
+[windows] Đã đồng bộ: android/app/src/main/kotlin/com/kodjodevf/mangayomi/YomiHealth.kt
+[android] Đã đồng bộ: lib/modules/manga/detail/providers/update_manga_detail_providers.dart
+[windows] Đã đồng bộ: lib/modules/manga/detail/providers/update_manga_detail_providers.dart
+[android] Đã đồng bộ: lib/modules/widgets/custom_extended_image_provider.dart
+[windows] Đã đồng bộ: lib/modules/widgets/custom_extended_image_provider.dart
+[android] Đã đồng bộ: lib/utils/log/logger.dart
+[windows] Đã đồng bộ: lib/utils/log/logger.dart
+[android] Đã đồng bộ: lib/yomihub/backup/yomi_backup_extras.dart
+[windows] Đã đồng bộ: lib/yomihub/backup/yomi_backup_extras.dart
+[android] Đã đồng bộ: lib/yomihub/booru/booru_store.dart
+[windows] Đã đồng bộ: lib/yomihub/booru/booru_store.dart
+[android] Đã đồng bộ: lib/yomihub/extensions/ext_errors.dart
+[windows] Đã đồng bộ: lib/yomihub/extensions/ext_errors.dart
+[android] Đã đồng bộ: lib/yomihub/extensions/url_override.dart
+[windows] Đã đồng bộ: lib/yomihub/extensions/url_override.dart
+[android] Đã đồng bộ: lib/yomihub/health/health_connect_screen.dart
+[windows] Đã đồng bộ: lib/yomihub/health/health_connect_screen.dart
+[android] Đã đồng bộ: lib/yomihub/merge/extension_merge_screen.dart
+[windows] Đã đồng bộ: lib/yomihub/merge/extension_merge_screen.dart
+[android] Đã đồng bộ: lib/yomihub/net/chunk_proxy.dart
+[windows] Đã đồng bộ: lib/yomihub/net/chunk_proxy.dart
+[android] Đã đồng bộ: lib/yomihub/player/player_net.dart
+[windows] Đã đồng bộ: lib/yomihub/player/player_net.dart
+[android] Đã đồng bộ: lib/yomihub/splash/yomi_splash.dart
+[windows] Đã đồng bộ: lib/yomihub/splash/yomi_splash.dart
+[android] Đã đồng bộ: lib/yomihub/update/drive_update.dart
+[windows] Đã đồng bộ: lib/yomihub/update/drive_update.dart
+[android] Đã đồng bộ: pubspec.yaml
+[windows] Đã đồng bộ: pubspec.yaml
+[android] Đã đồng bộ: test/yh_058_core_test.dart
+[windows] Đã đồng bộ: test/yh_058_core_test.dart
+[android] Đã đồng bộ: test/yh_058_ui_features_test.dart
+[windows] Đã đồng bộ: test/yh_058_ui_features_test.dart
+=== Hoàn tất đồng bộ YomiHub 0.5.8 ===
+Tổng số lượt copy: 34
+Manifest SHA256 đã lưu tại: D:\Claude A.I\audit-0.5.8\release\overlay_manifest_058.txt
+17/11 15:24:53 <-- buoc sync exit=0 (0 phut)
+17/11 15:24:53 --> buoc test
+[15:24:54] === BẮT ĐẦU QUY TRÌNH BUILD YOMIHUB 0.5.8 (step=test, ver=0.5.8, build=51) ===
+[15:24:55] Đã giữ BUILD_LOCK
+[15:24:55] > flutter.bat pub get --offline
+
+[15:25:37] > flutter.bat gen-l10n
+
+[15:25:41] > dart.bat analyze --no-fatal-warnings lib/modules/widgets/custom_extended_image_provider.dart lib/yomihub/extensions/url_override.dart lib/utils/log/logger.dart
+
+[15:31:15] Chạy bộ kiểm thử tự động toàn diện...
+[15:31:15] > flutter.bat test --no-pub
+
+PS>TerminatingError(): "flutter.bat thất bại (exit 1) - xem chi tiết tại logs\b058_test.txt"
+[15:49:40] LỖI NGHIÊM TRỌNG: flutter.bat thất bại (exit 1) - xem chi tiết tại logs\b058_test.txt
+[15:49:40] Đã trả BUILD_LOCK
+17/11 15:49:40 <-- buoc test exit=1 (25 phut)
+17/11 15:49:40 DUNG vi buoc test loi
+**********************
+Windows PowerShell transcript end
+End time: 20261117154940
+**********************
+**********************
+Windows PowerShell transcript start
+Start time: 20261117160010
+Username: KIRITOKMN_LAP\nguye
+RunAs User: KIRITOKMN_LAP\nguye
+Configuration Name: 
+Machine: KIRITOKMN_LAP (Microsoft Windows NT 10.0.26300.0)
+Host Application: C:\Windows\System32\WindowsPowerShell\v1.0\powershell.exe -NoProfile -ExecutionPolicy Bypass -File D:\Claude A.I\run_058_main.ps1
+Process ID: 9396
+PSVersion: 5.1.26100.9818
+PSEdition: Desktop
+PSCompatibleVersions: 1.0, 2.0, 3.0, 4.0, 5.0, 5.1.26100.9818
+BuildVersion: 10.0.26100.9818
+CLRVersion: 4.0.30319.42000
+WSManStackVersion: 3.0
+PSRemotingProtocolVersion: 2.3
+SerializationVersion: 1.1.0.1
+**********************
+17/11 16:00:10 === BAT DAU dung bo goi chinh 0.5.8 ===
+17/11 16:00:10 --> buoc sync
+Đã tạo lại D:\Claude A.I\audit-0.5.8\release\changed_files_058.txt (18 tệp)
+=== Bắt đầu đồng bộ YomiHub 0.5.8 ===
+Lượt chạy: 20261117_160011
+Tổng số tệp overlay cần đồng bộ: 18
+[android] Đã đồng bộ: android/app/src/main/kotlin/com/kodjodevf/mangayomi/YomiHealth.kt
+[windows] Đã đồng bộ: android/app/src/main/kotlin/com/kodjodevf/mangayomi/YomiHealth.kt
+[android] Đã đồng bộ: lib/modules/manga/detail/providers/update_manga_detail_providers.dart
+[windows] Đã đồng bộ: lib/modules/manga/detail/providers/update_manga_detail_providers.dart
+[android] Đã đồng bộ: lib/modules/widgets/custom_extended_image_provider.dart
+[windows] Đã đồng bộ: lib/modules/widgets/custom_extended_image_provider.dart
+[android] Đã đồng bộ: lib/utils/log/logger.dart
+[windows] Đã đồng bộ: lib/utils/log/logger.dart
+[android] Đã đồng bộ: lib/yomihub/backup/yomi_backup_extras.dart
+[windows] Đã đồng bộ: lib/yomihub/backup/yomi_backup_extras.dart
+[android] Đã đồng bộ: lib/yomihub/booru/booru_store.dart
+[windows] Đã đồng bộ: lib/yomihub/booru/booru_store.dart
+[android] Đã đồng bộ: lib/yomihub/extensions/ext_errors.dart
+[windows] Đã đồng bộ: lib/yomihub/extensions/ext_errors.dart
+[android] Đã đồng bộ: lib/yomihub/extensions/url_override.dart
+[windows] Đã đồng bộ: lib/yomihub/extensions/url_override.dart
+[android] Đã đồng bộ: lib/yomihub/health/health_connect_screen.dart
+[windows] Đã đồng bộ: lib/yomihub/health/health_connect_screen.dart
+[android] Đã đồng bộ: lib/yomihub/merge/extension_merge_screen.dart
+[windows] Đã đồng bộ: lib/yomihub/merge/extension_merge_screen.dart
+[android] Đã đồng bộ: lib/yomihub/net/chunk_proxy.dart
+[windows] Đã đồng bộ: lib/yomihub/net/chunk_proxy.dart
+[android] Đã đồng bộ: lib/yomihub/player/player_net.dart
+[windows] Đã đồng bộ: lib/yomihub/player/player_net.dart
+[android] Đã đồng bộ: lib/yomihub/splash/yomi_splash.dart
+[windows] Đã đồng bộ: lib/yomihub/splash/yomi_splash.dart
+[android] Đã đồng bộ: lib/yomihub/update/drive_update.dart
+[windows] Đã đồng bộ: lib/yomihub/update/drive_update.dart
+[android] Đã đồng bộ: pubspec.yaml
+[windows] Đã đồng bộ: pubspec.yaml
+[android] Đã đồng bộ: test/yh_054_test.dart
+[windows] Đã đồng bộ: test/yh_054_test.dart
+[android] Đã đồng bộ: test/yh_058_core_test.dart
+[windows] Đã đồng bộ: test/yh_058_core_test.dart
+[android] Đã đồng bộ: test/yh_058_ui_features_test.dart
+[windows] Đã đồng bộ: test/yh_058_ui_features_test.dart
+=== Hoàn tất đồng bộ YomiHub 0.5.8 ===
+Tổng số lượt copy: 36
+Manifest SHA256 đã lưu tại: D:\Claude A.I\audit-0.5.8\release\overlay_manifest_058.txt
+17/11 16:00:11 <-- buoc sync exit=0 (0 phut)
+17/11 16:00:11 --> buoc test
+[16:00:12] === BẮT ĐẦU QUY TRÌNH BUILD YOMIHUB 0.5.8 (step=test, ver=0.5.8, build=51) ===
+[16:00:12] Đã giữ BUILD_LOCK
+[16:00:12] > flutter.bat pub get --offline
+
+[16:00:47] > flutter.bat gen-l10n
+
+[16:00:50] > dart.bat analyze --no-fatal-warnings lib/modules/widgets/custom_extended_image_provider.dart lib/yomihub/extensions/url_override.dart lib/utils/log/logger.dart
+
+[16:05:28] Chạy bộ kiểm thử tự động toàn diện...
+[16:05:29] > flutter.bat test --no-pub
+
+[16:11:50] === QUY TRÌNH BUILD YOMIHUB 0.5.8 (ANDROID) HOÀN TẤT THÀNH CÔNG (step=test) ===
+[16:11:50] Đã trả BUILD_LOCK
+17/11 16:11:51 <-- buoc test exit=0 (12 phut)
+17/11 16:11:51 --> buoc apk
+[16:11:51] === BẮT ĐẦU QUY TRÌNH BUILD YOMIHUB 0.5.8 (step=apk, ver=0.5.8, build=51) ===
+[16:11:51] Đã giữ BUILD_LOCK
+[16:11:51] app_name = YomiHub
+[16:11:51] > flutter.bat build apk --no-pub --release --split-per-abi --target-platform android-arm,android-arm64,android-x64 --build-name 0.5.8 --build-number 51 --split-debug-info D:\yh\symbols
+
+[16:47:46] --- Kiểm tra toàn diện APK: YomiHub-0.5.8-arm64-v8a.apk ---
+[16:47:48] Nội dung thực APK hợp lệ: libapp.so (32.8 MB), libflutter.so (11.2 MB), 63 assets
+[16:47:49] XÁC MINH NÂNG CẤP ABI HỢP LỆ: arm64-v8a (0.5.7 code=2050 -> 0.5.8 code=2051)
+[16:47:49] Kiểm tra chữ ký số bằng apksigner...
+[16:47:54] XÁC MINH THÀNH CÔNG: YomiHub-0.5.8-arm64-v8a.apk | Label: YomiHub | ABI: arm64-v8a | Ver: 0.5.8 (2051) | Chữ ký: HỢP LỆ (168.9 MB)
+[16:47:56] --- Kiểm tra toàn diện APK: YomiHub-0.5.8-armeabi-v7a.apk ---
+[16:47:56] Nội dung thực APK hợp lệ: libapp.so (34.8 MB), libflutter.so (8.2 MB), 63 assets
+[16:47:57] XÁC MINH NÂNG CẤP ABI HỢP LỆ: armeabi-v7a (0.5.7 code=1050 -> 0.5.8 code=1051)
+[16:47:57] Kiểm tra chữ ký số bằng apksigner...
+[16:47:58] XÁC MINH THÀNH CÔNG: YomiHub-0.5.8-armeabi-v7a.apk | Label: YomiHub | ABI: armeabi-v7a | Ver: 0.5.8 (1051) | Chữ ký: HỢP LỆ (165.8 MB)
+[16:48:02] --- Kiểm tra toàn diện APK: YomiHub-0.5.8-x86_64.apk ---
+[16:48:02] Nội dung thực APK hợp lệ: libapp.so (34.1 MB), libflutter.so (12.4 MB), 63 assets
+[16:48:03] XÁC MINH NÂNG CẤP ABI HỢP LỆ: x86_64 (0.5.7 code=4050 -> 0.5.8 code=4051)
+[16:48:03] Kiểm tra chữ ký số bằng apksigner...
+[16:48:04] XÁC MINH THÀNH CÔNG: YomiHub-0.5.8-x86_64.apk | Label: YomiHub | ABI: x86_64 | Ver: 0.5.8 (4051) | Chữ ký: HỢP LỆ (178.3 MB)
+[16:48:04] === QUY TRÌNH BUILD YOMIHUB 0.5.8 (ANDROID) HOÀN TẤT THÀNH CÔNG (step=apk) ===
+[16:48:04] Đã trả BUILD_LOCK
+17/11 16:48:04 <-- buoc apk exit=0 (36 phut)
+17/11 16:48:04 --> buoc tv
+[16:48:05] === BẮT ĐẦU QUY TRÌNH BUILD YOMIHUB 0.5.8 (step=tv, ver=0.5.8, build=51) ===
+[16:48:05] Đã giữ BUILD_LOCK
+[16:48:05] app_name = YumiHub Android TV
+[16:48:05] > flutter.bat build apk --no-pub --release --split-per-abi --target-platform android-arm,android-arm64,android-x64 --build-name 0.5.8 --build-number 51 --split-debug-info D:\yh\symbols_tv --dart-define=IS_TV_BUILD=true --dart-define=APP_NAME=YumiHub Android TV
+
+[17:19:55] --- Kiểm tra toàn diện APK: YumiHub-Android-TV-0.5.8-arm64-v8a.apk ---
+[17:19:58] Nội dung thực APK hợp lệ: libapp.so (32.4 MB), libflutter.so (11.2 MB), 63 assets
+[17:19:59] XÁC MINH NÂNG CẤP ABI HỢP LỆ: arm64-v8a (0.5.7 code=2050 -> 0.5.8 code=2051)
+[17:19:59] Kiểm tra chữ ký số bằng apksigner...
+[17:20:03] XÁC MINH THÀNH CÔNG: YumiHub-Android-TV-0.5.8-arm64-v8a.apk | Label: YumiHub Android TV | ABI: arm64-v8a | Ver: 0.5.8 (2051) | Chữ ký: HỢP LỆ (168.8 MB)
+[17:20:07] --- Kiểm tra toàn diện APK: YumiHub-Android-TV-0.5.8-armeabi-v7a.apk ---
+[17:20:07] Nội dung thực APK hợp lệ: libapp.so (34.4 MB), libflutter.so (8.2 MB), 63 assets
+[17:20:08] XÁC MINH NÂNG CẤP ABI HỢP LỆ: armeabi-v7a (0.5.7 code=1050 -> 0.5.8 code=1051)
+[17:20:08] Kiểm tra chữ ký số bằng apksigner...
+[17:20:09] XÁC MINH THÀNH CÔNG: YumiHub-Android-TV-0.5.8-armeabi-v7a.apk | Label: YumiHub Android TV | ABI: armeabi-v7a | Ver: 0.5.8 (1051) | Chữ ký: HỢP LỆ (165.6 MB)
+[17:20:11] --- Kiểm tra toàn diện APK: YumiHub-Android-TV-0.5.8-x86_64.apk ---
+[17:20:11] Nội dung thực APK hợp lệ: libapp.so (33.7 MB), libflutter.so (12.4 MB), 63 assets
+[17:20:12] XÁC MINH NÂNG CẤP ABI HỢP LỆ: x86_64 (0.5.7 code=4050 -> 0.5.8 code=4051)
+[17:20:12] Kiểm tra chữ ký số bằng apksigner...
+[17:20:13] XÁC MINH THÀNH CÔNG: YumiHub-Android-TV-0.5.8-x86_64.apk | Label: YumiHub Android TV | ABI: x86_64 | Ver: 0.5.8 (4051) | Chữ ký: HỢP LỆ (178.1 MB)
+[17:20:13] app_name = YomiHub
+[17:20:13] === QUY TRÌNH BUILD YOMIHUB 0.5.8 (ANDROID) HOÀN TẤT THÀNH CÔNG (step=tv) ===
+[17:20:13] Đã trả BUILD_LOCK
+17/11 17:20:13 <-- buoc tv exit=0 (32 phut)
+17/11 17:20:13 --> buoc wintest
+[17:20:14] === BẮT ĐẦU QUY TRÌNH BUILD YOMIHUB 0.5.8 (step=test, ver=0.5.8, build=51) ===
+[17:20:14] Đã giữ BUILD_LOCK
+[17:20:14] Chạy kiểm thử đơn vị hồi quy 0.5.8...
+[17:20:14] > flutter.bat test --no-pub --reporter expanded test/yh_058_core_test.dart test/yh_0561_vpn_resume_test.dart test/yh_057_vpn_test.dart test/yh_055_test.dart test/yh_054_test.dart
+
+[17:26:09] === QUY TRÌNH BUILD YOMIHUB 0.5.8 HOÀN TẤT THÀNH CÔNG ===
+[17:26:10] Đã trả BUILD_LOCK
+17/11 17:26:10 <-- buoc wintest exit=0 (6 phut)
+17/11 17:26:10 --> buoc win
+[17:26:10] === BẮT ĐẦU QUY TRÌNH BUILD YOMIHUB 0.5.8 (step=win, ver=0.5.8, build=51) ===
+[17:26:10] Đã giữ BUILD_LOCK
+[17:26:10] > flutter.bat pub get --offline
+
+[17:27:02] > flutter.bat gen-l10n
+
+[17:27:07] > flutter.bat build windows --no-pub --release --build-name 0.5.8 --build-number 51
+
+[17:40:42] VC++ runtime bundled từ C:\Program Files (x86)\Microsoft Visual Studio\2022\BuildTools\VC\Redist\MSVC\14.44.35112\x64\Microsoft.VC143.CRT
+[17:40:46] yomihub_bin: xray + tor đã được tích hợp
+[17:40:46] Đã tạo version.json: {"app_name":"YomiHub","version":"0.5.8","build_number":"51","package_name":"com.kodjodevf.mangayomi"}
+[17:41:25] TẠO THÀNH CÔNG: YomiHub-0.5.8-windows-x64.zip (119.5 MB)
+[17:42:26] TẠO THÀNH CÔNG FULL: YomiHub-0.5.8-windows-x64-full.zip (247.4 MB)
+[17:42:26] === QUY TRÌNH BUILD YOMIHUB 0.5.8 HOÀN TẤT THÀNH CÔNG ===
+[17:42:27] Đã trả BUILD_LOCK
+17/11 17:42:27 <-- buoc win exit=0 (16 phut)
+17/11 17:42:27 --> buoc pack
+[17:42:27] === BẮT ĐẦU QUY TRÌNH BUILD YOMIHUB 0.5.8 (step=pack, ver=0.5.8, build=51) ===
+[17:42:27] Đã giữ BUILD_LOCK
+[17:42:27] Installer payload: YomiHub-0.5.8-windows-x64-full.zip
+[17:42:33] Đang thực thi make_installer_exe_058.ps1...
+
+[17:42:39] make_installer_exe_058.ps1 hoàn tất thành công ({0:N1} MB)
+[17:42:39] Đang thực thi make_appxbundle_058.ps1...
+
+[17:43:57] LỖI BUILD 0.5.8: LỖI ĐÓNG GÓI: make_appxbundle_058.ps1 kết thúc với mã lỗi 1
+[17:43:57] Đã trả BUILD_LOCK
+PS>TerminatingError(): "LỖI ĐÓNG GÓI: make_appxbundle_058.ps1 kết thúc với mã lỗi 1"
+>> TerminatingError(): "LỖI ĐÓNG GÓI: make_appxbundle_058.ps1 kết thúc với mã lỗi 1"
+17/11 17:43:57 NGOAI LE buoc pack: LỖI ĐÓNG GÓI: make_appxbundle_058.ps1 kết thúc với mã lỗi 1
+17/11 17:43:57 <-- buoc pack exit=99 (2 phut)
+17/11 17:43:57 DUNG vi buoc pack loi
+**********************
+Windows PowerShell transcript end
+End time: 20261117174357
+**********************
+**********************
+Windows PowerShell transcript start
+Start time: 20261117181242
+Username: KIRITOKMN_LAP\nguye
+RunAs User: KIRITOKMN_LAP\nguye
+Configuration Name: 
+Machine: KIRITOKMN_LAP (Microsoft Windows NT 10.0.26300.0)
+Host Application: C:\Windows\System32\WindowsPowerShell\v1.0\powershell.exe -NoProfile -ExecutionPolicy Bypass -File D:\Claude A.I\run_058_main.ps1 -RunSteps pack,a6build,a6copy,verify
+Process ID: 28040
+PSVersion: 5.1.26100.9818
+PSEdition: Desktop
+PSCompatibleVersions: 1.0, 2.0, 3.0, 4.0, 5.0, 5.1.26100.9818
+BuildVersion: 10.0.26100.9818
+CLRVersion: 4.0.30319.42000
+WSManStackVersion: 3.0
+PSRemotingProtocolVersion: 2.3
+SerializationVersion: 1.1.0.1
+**********************
+17/11 18:12:42 Loc buoc theo RunSteps:
+17/11 18:12:42 === BAT DAU dung bo goi chinh 0.5.8 ===
+17/11 18:12:42 === XONG bo goi chinh 0.5.8 (gom APK android6 + verify) ===
+**********************
+Windows PowerShell transcript end
+End time: 20261117181242
+**********************
+**********************
+Windows PowerShell transcript start
+Start time: 20261117181352
+Username: KIRITOKMN_LAP\nguye
+RunAs User: KIRITOKMN_LAP\nguye
+Configuration Name: 
+Machine: KIRITOKMN_LAP (Microsoft Windows NT 10.0.26300.0)
+Host Application: C:\Windows\System32\WindowsPowerShell\v1.0\powershell.exe -NoProfile -ExecutionPolicy Bypass -Command & 'D:\Claude A.I\run_058_main.ps1' -RunSteps 'test' | Out-Null; Get-Content 'D:\Claude A.I\audit-0.5.8\release\main_build_status_058.txt' -Tail 5
+Process ID: 16884
+PSVersion: 5.1.26100.9818
+PSEdition: Desktop
+PSCompatibleVersions: 1.0, 2.0, 3.0, 4.0, 5.0, 5.1.26100.9818
+BuildVersion: 10.0.26100.9818
+CLRVersion: 4.0.30319.42000
+WSManStackVersion: 3.0
+PSRemotingProtocolVersion: 2.3
+SerializationVersion: 1.1.0.1
+**********************
+17/11 18:13:52 Loc buoc theo RunSteps: test
+17/11 18:13:52 === BAT DAU dung bo goi chinh 0.5.8 ===
+17/11 18:13:53 --> buoc test
+[18:13:53] === BẮT ĐẦU QUY TRÌNH BUILD YOMIHUB 0.5.8 (step=test, ver=0.5.8, build=51) ===
+[18:13:53] Đã giữ BUILD_LOCK
+[18:13:53] > flutter.bat pub get --offline
+**********************
+Windows PowerShell transcript start
+Start time: 20261117181529
+Username: KIRITOKMN_LAP\nguye
+RunAs User: KIRITOKMN_LAP\nguye
+Configuration Name: 
+Machine: KIRITOKMN_LAP (Microsoft Windows NT 10.0.26300.0)
+Host Application: C:\Windows\System32\WindowsPowerShell\v1.0\powershell.exe -NoProfile -ExecutionPolicy Bypass -File D:\Claude A.I\run_058_main.ps1 -RunSteps pack,a6build,a6copy,verify
+Process ID: 39876
+PSVersion: 5.1.26100.9818
+PSEdition: Desktop
+PSCompatibleVersions: 1.0, 2.0, 3.0, 4.0, 5.0, 5.1.26100.9818
+BuildVersion: 10.0.26100.9818
+CLRVersion: 4.0.30319.42000
+WSManStackVersion: 3.0
+PSRemotingProtocolVersion: 2.3
+SerializationVersion: 1.1.0.1
+**********************
+17/11 18:15:29 Loc buoc theo RunSteps: pack, a6build, a6copy, verify
+17/11 18:15:29 === BAT DAU dung bo goi chinh 0.5.8 ===
+17/11 18:15:29 --> buoc pack
+[18:15:29] === BẮT ĐẦU QUY TRÌNH BUILD YOMIHUB 0.5.8 (step=pack, ver=0.5.8, build=51) ===
+[18:15:30] Đã giữ BUILD_LOCK
+[18:15:30] Installer payload: YomiHub-0.5.8-windows-x64-full.zip
+[18:15:38] Đang thực thi make_installer_exe_058.ps1...
+
+[18:15:47] make_installer_exe_058.ps1 hoàn tất thành công ({0:N1} MB)
+[18:15:47] Đang thực thi make_appxbundle_058.ps1...
+
+[18:20:28] make_appxbundle_058.ps1 hoàn tất thành công ({0:N1} MB)
+[18:20:37] Di chuyển artifact thành công: YomiHub-0.5.8-windows-x64-Setup.exe -> D:\Claude A.I\output\0.5.8
+[18:20:45] Di chuyển artifact thành công: YomiHub-0.5.8-windows-x64.appxbundle -> D:\Claude A.I\output\0.5.8
+[18:20:46] Di chuyển artifact thành công: YomiHub-RootCA.cer -> D:\Claude A.I\output\0.5.8
+[18:20:46] Di chuyển artifact thành công: Install-YomiHub.bat -> D:\Claude A.I\output\0.5.8
+[18:20:46] Di chuyển artifact thành công: Install-YomiHub.ps1 -> D:\Claude A.I\output\0.5.8
+[18:20:46] CẢNH BÁO: Bộ phát hành 0.5.8 còn thiếu 3 tệp: YomiHub-0.5.8-android6-arm64-v8a.apk, YomiHub-0.5.8-android6-armeabi-v7a.apk, YomiHub-0.5.8-android6-x86_64.apk
+[18:20:46] --- Tạo bảng băm SHA256SUMS-0.5.8.txt ---
+[18:26:23] Đã xuất bảng băm D:\Claude A.I\output\0.5.8\SHA256SUMS-0.5.8.txt với 14 tệp (UTF-8 No-BOM, Unix LF)
+[18:26:23] --- Xác minh nội dung chi tiết các gói Windows ---
+[18:26:24] Xác minh Portable ZIP thành công: Đầy đủ tệp thực thi và tài nguyên (119.5 MB)
+[18:26:24] Xác minh Full ZIP thành công: Đầy đủ MExtensionServer và nhúng JRE (247.4 MB)
+[18:26:24] Xác minh Setup.exe thành công: PE header MZ hợp lệ (119.6 MB)
+[18:26:24] Xác minh AppxBundle thành công: Manifest và payload (251.8 MB)
+[18:26:24] === QUY TRÌNH BUILD YOMIHUB 0.5.8 HOÀN TẤT THÀNH CÔNG ===
+[18:26:24] Đã trả BUILD_LOCK
+17/11 18:26:24 <-- buoc pack exit=0 (11 phut)
+17/11 18:26:25 --> buoc a6build
+[18:26:30] Đầu vào hợp lệ: engine 692136cb6582dbfc5af3fb33c2515a069f2f66d0, 16 thư viện đã vá, embedding yh23
+[18:26:30] === YomiHub 0.5.8 Android 6.0 (step=all, abi=arm64-v8a,armeabi-v7a,x86_64)
+[18:26:30] Đã giữ BUILD_LOCK
+[18:26:30] Đồng bộ D:\yh\build\mangayomi -> D:\yh\build23\mangayomi
+   Bytes :  653.01 m    2.58 m  650.43 m         0         0  197.87 m
+   Times :   0:01:07   0:00:15                       0:00:00   0:00:09
+
+
+   Speed :             171.555 Bytes/sec.
+   Speed :               9,816 MegaBytes/min.
+   Ended : 17 Tháng Mười Một 2026 6:26:55 CH
+
+[18:26:55] Vá build23 cho API 23
+[18:26:56]   vá strings.xml: 1 chỗ
+[18:26:56]   vá build.gradle: 1 chỗ
+[18:26:56]   vá build.gradle: thêm khối A6
+[18:26:56]   .flutter-plugins-dependencies -> build23
+[18:26:56]   xóa .dart_tool\flutter_build (dựng lại Dart từ mã build23)
+[18:26:56]   vá AndroidManifest.xml: 1 chỗ
+[18:26:57]   vá build.gradle: 1 chỗ
+[18:26:57]   vá build.gradle: 1 chỗ
+[18:26:57]   vá build.gradle: 1 chỗ
+[18:26:57]   vá YomiVpn.kt: 1 chỗ
+[18:26:58]   vá YomiTunnels.kt: 1 chỗ
+[18:26:58]   vá build.gradle: 1 chỗ
+[18:26:58]   vá YomiVpn.kt: 1 chỗ
+[18:26:59]   vá main.dart: 1 chỗ
+[18:26:59]   vá download_isolate_pool.dart: 1 chỗ
+[18:26:59]   vá isolate_service.dart: 1 chỗ
+[18:27:00]   vá MainActivity.kt: 1 chỗ
+[18:27:00]   vá MainActivity.kt: 1 chỗ
+[18:27:00]   jniLibs\arm64-v8a : libflutter.so, libisar.so, librust_lib_mangayomi.so, libtor.so, libyhcompat.so
+[18:27:01]   jniLibs\armeabi-v7a : libflutter.so, libisar.so, libmpv.so, librust_lib_mangayomi.so, libtor.so, libyhcompat.so
+[18:27:03]   jniLibs\x86_64 : libflutter.so, libisar.so, librust_lib_mangayomi.so, libtor.so, libyhcompat.so
+[18:27:03] Dựng APK (flutter build apk)
+
+Font asset "CupertinoIcons.ttf" was tree-shaken, reducing it from 257628 to 1348 bytes (99.5% reduction). Tree-shaking can be disabled by providing the --no-tree-shake-icons flag when building your app.
+Font asset "MaterialIcons-Regular.otf" was tree-shaken, reducing it from 1645184 to 66656 bytes (95.9% reduction). Tree-shaking can be disabled by providing the --no-tree-shake-icons flag when building your app.
+Running Gradle task 'assembleRelease'...                         6912,7s
+âˆš Built build\app\outputs\flutter-apk\app-arm64-v8a-release.apk (177.7MB)
+âˆš Built build\app\outputs\flutter-apk\app-armeabi-v7a-release.apk (166.4MB)
+âˆš Built build\app\outputs\flutter-apk\app-x86_64-release.apk (188.0MB)
+[20:25:09] Đã trả BUILD_LOCK
+[20:25:14] Đã chép YomiHub-0.5.8-android6-arm64-v8a.apk
+[20:25:21] Đã chép YomiHub-0.5.8-android6-armeabi-v7a.apk
+[20:25:26] Đã chép YomiHub-0.5.8-android6-x86_64.apk
+[20:26:07] ĐẠT YomiHub-0.5.8-android6-arm64-v8a.apk: versionCode='2051' versionName='0.5.8' platformBuildVersionName='17' platformBuildVersionCode='37' compileSdkVersion='37' compileSdkVersionCodename='17' | sdkVersion 23 | native-code: 'arm64-v8a' | thư viện vá khớp sha | chứng chỉ = APK chính (177.7 MB)
+[20:26:17] ĐẠT YomiHub-0.5.8-android6-armeabi-v7a.apk: versionCode='1051' versionName='0.5.8' platformBuildVersionName='17' platformBuildVersionCode='37' compileSdkVersion='37' compileSdkVersionCodename='17' | sdkVersion 23 | native-code: 'armeabi-v7a' | thư viện vá khớp sha | chứng chỉ = APK chính (166.4 MB)
+[20:26:26] ĐẠT YomiHub-0.5.8-android6-x86_64.apk: versionCode='4051' versionName='0.5.8' platformBuildVersionName='17' platformBuildVersionCode='37' compileSdkVersion='37' compileSdkVersionCodename='17' | sdkVersion 23 | native-code: 'x86_64' | thư viện vá khớp sha | chứng chỉ = APK chính (188.0 MB)
+[20:26:51] SHA256SUMS-0.5.8-android6.txt đã ghi
+[20:26:51] === HOÀN TẤT (step=all)
+17/11 20:26:51 <-- buoc a6build exit=0 (120 phut)
+17/11 20:26:51 --> buoc a6copy
+[20:26:52] === BẮT ĐẦU QUY TRÌNH BUILD YOMIHUB 0.5.8 (step=a6, ver=0.5.8, build=51) ===
+[20:26:52] --- Kiểm tra toàn diện APK: YomiHub-0.5.8-android6-arm64-v8a.apk ---
+[20:26:52] Nội dung thực APK hợp lệ: libapp.so (33.3 MB), libflutter.so (11.2 MB), 63 assets
+[20:26:53] XÁC MINH NÂNG CẤP ABI HỢP LỆ: arm64-v8a (0.5.7 code=2050 -> 0.5.8 code=2051)
+[20:26:53] Kiểm tra chữ ký số bằng apksigner...
+[20:27:00] XÁC MINH THÀNH CÔNG: YomiHub-0.5.8-android6-arm64-v8a.apk | Label: YomiHub | ABI: arm64-v8a | Ver: 0.5.8 (2051) | Chữ ký: HỢP LỆ (177.7 MB)
+[20:27:03] Đã chép YomiHub-0.5.8-android6-arm64-v8a.apk (177.7 MB)
+[20:27:03] --- Kiểm tra toàn diện APK: YomiHub-0.5.8-android6-armeabi-v7a.apk ---
+[20:27:04] Nội dung thực APK hợp lệ: libapp.so (35.2 MB), libflutter.so (8.2 MB), 63 assets
+[20:27:06] XÁC MINH NÂNG CẤP ABI HỢP LỆ: armeabi-v7a (0.5.7 code=1050 -> 0.5.8 code=1051)
+[20:27:06] Kiểm tra chữ ký số bằng apksigner...
+[20:27:13] XÁC MINH THÀNH CÔNG: YomiHub-0.5.8-android6-armeabi-v7a.apk | Label: YomiHub | ABI: armeabi-v7a | Ver: 0.5.8 (1051) | Chữ ký: HỢP LỆ (166.4 MB)
+[20:27:14] Đã chép YomiHub-0.5.8-android6-armeabi-v7a.apk (166.4 MB)
+[20:27:14] --- Kiểm tra toàn diện APK: YomiHub-0.5.8-android6-x86_64.apk ---
+[20:27:15] Nội dung thực APK hợp lệ: libapp.so (34.5 MB), libflutter.so (12.5 MB), 63 assets
+[20:27:16] XÁC MINH NÂNG CẤP ABI HỢP LỆ: x86_64 (0.5.7 code=4050 -> 0.5.8 code=4051)
+[20:27:16] Kiểm tra chữ ký số bằng apksigner...
+[20:27:22] XÁC MINH THÀNH CÔNG: YomiHub-0.5.8-android6-x86_64.apk | Label: YomiHub | ABI: x86_64 | Ver: 0.5.8 (4051) | Chữ ký: HỢP LỆ (188.0 MB)
+[20:27:23] Đã chép YomiHub-0.5.8-android6-x86_64.apk (188.0 MB)
+[20:27:23] === QUY TRÌNH BUILD YOMIHUB 0.5.8 (ANDROID) HOÀN TẤT THÀNH CÔNG (step=a6) ===
+17/11 20:27:23 <-- buoc a6copy exit=0 (1 phut)
+17/11 20:27:23 --> buoc verify
+[20:27:24] === BẮT ĐẦU QUY TRÌNH BUILD YOMIHUB 0.5.8 (step=verify, ver=0.5.8, build=51) ===
+[20:27:24] --- Tạo bảng băm SHA256SUMS-0.5.8.txt ---
+[20:31:11] Đã xuất bảng băm D:\Claude A.I\output\0.5.8\SHA256SUMS-0.5.8.txt với 17 tệp (UTF-8 No-BOM, Unix LF)
+[20:31:11] --- Xác minh nội dung chi tiết các gói Windows ---
+[20:31:11] Xác minh Portable ZIP thành công: Đầy đủ tệp thực thi và tài nguyên (119.5 MB)
+[20:31:11] Xác minh Full ZIP thành công: Đầy đủ MExtensionServer và nhúng JRE (247.4 MB)
+[20:31:11] Xác minh Setup.exe thành công: PE header MZ hợp lệ (119.6 MB)
+[20:31:11] Xác minh AppxBundle thành công: Manifest và payload (251.8 MB)
+[20:31:11] === QUY TRÌNH BUILD YOMIHUB 0.5.8 HOÀN TẤT THÀNH CÔNG ===
+17/11 20:31:11 <-- buoc verify exit=0 (4 phut)
+17/11 20:31:11 === XONG bo goi chinh 0.5.8 (gom APK android6 + verify) ===
+**********************
+Windows PowerShell transcript end
+End time: 20261117203111
+**********************

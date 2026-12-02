@@ -1,0 +1,7 @@
+C [0,95][1440,270] 
+C [0,98][168,266] 
+C [0,280][1440,504] Goc Truyen Tranh Vui Tiếng Việt
+C [0,504][574,1470] Chưởng Môn Khiêm Tốn Chút
+C [574,504][1148,1470] Đại Tượng Vô Hình
+C [1148,504][1440,1470] Yêu Thần Ký
+C [0,1470][1440,1638] MANGA Plus by SHUEISHA Tiếng Việt

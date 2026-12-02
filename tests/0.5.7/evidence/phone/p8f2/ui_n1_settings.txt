@@ -1,0 +1,14 @@
+C [14,98][182,266] Quay lại
+- [252,128][519,236] Cài đặt
+C [0,280][1440,476] Chung
+C [0,476][1440,672] Giao diện
+C [0,672][1440,938] Bật/Tắt tính năng & Nguồn mở rộng Bật/tắt tính năng và kho nguồn mở rộng Truyện tranh, Phim & Điện ảnh, Tiểu thuyết
+C [0,938][1440,1134] Trình đọc
+C [0,1134][1440,1330] Tiểu thuyết Trình đọc
+C [0,1330][1440,1526] Trình phát
+C [0,1526][1440,1722] Tải xuống
+C [0,1722][1440,1918] Cài đặt vượt Cloudflare
+C [0,1918][1440,2114] Theo dõi
+C [0,2114][1440,2380] Sao Lưu & Đồng Bộ Tạo / khôi phục sao lưu, tần suất, mức nén, vị trí, sao lưu đám mây, đồng bộ, Booru App
+C [0,2380][1440,2576] Duyệt
+C [0,2576][1440,2792] VPN & DNS Dịch vụ VPN, phạm vi, ứng dụng ngoài, quốc gia, DNS

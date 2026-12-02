@@ -1,0 +1,14 @@
+C [0,0][1440,2792] 
+C [0,558][480,726] Chế độ đọc Tab 1 trong tổng số 3
+C [480,558][960,726] Chung Tab 2 trong tổng số 3
+C [960,558][1440,726] Bộ lọc tùy chỉnh Tab 3 trong tổng số 3
+C [0,831][1440,915] Chế độ đọc Dọc
+C [0,950][1440,1146] Cắt viền
+C [0,1146][1440,1398] Điều hướng để kéo ảnh Di chuyển ảnh đang phóng to trước khi lật trang
+C [0,1398][1440,1594] Tách trang rộng
+C [0,1594][1440,1790] Xoay cho vừa
+C [0,1790][1440,2042] Trang đầu đơn Hiện riêng trang đầu tiên ở chế độ trang đôi
+C [0,2042][1440,2294] Tự động trang đôi Tự chuyển sang trang đôi khi xoay ngang
+C [0,2294][1440,2490] Tự phóng to khi xoay ngang
+C [0,2490][1440,2686] Dùng vùng chạm chuyển trang
+C [0,2686][1440,2792] Giữ màn hình luôn sáng

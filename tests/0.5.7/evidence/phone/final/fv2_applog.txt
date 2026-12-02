@@ -1,0 +1,8 @@
+[15/11/2026 15:17:24][WARNING] [Kho tiß╗çn ├¡ch] Kh├┤ng tß║úi ─æ╞░ß╗úc kho https://kohiden.xyz/Kohi-den/extensions/raw/branch/main/index.min.json: HandshakeException: Handshake error in client (OS Error: 
+	CERTIFICATE_VERIFY_FAILED: unable to get local issuer certificate(handshake.cc:320))
+[15/11/2026 15:18:05][WARNING] Tß║úi ß║únh tß╗½ i.hinhgg.com vß║½n lß╗ùi: th├¬m 11 lß║ºn trong 1 ph├║t qua
+[15/11/2026 15:20:13][INFO] ===== Logger initialized (phi├¬n mß╗¢i) =====
+[15/11/2026 15:20:16][WARNING] Kh├┤ng tß║úi ─æ╞░ß╗úc ß║únh tß╗½ i.hinhgg.com: M├íy chß╗º i.hinhgg.com tß╗½ chß╗æi hoß║╖c trß║ú lß╗ùi
+[15/11/2026 15:20:35][WARNING] [Kho tiß╗çn ├¡ch] Kh├┤ng tß║úi ─æ╞░ß╗úc kho https://kohiden.xyz/Kohi-den/extensions/raw/branch/main/index.min.json: HandshakeException: Handshake error in client (OS Error: 
+	CERTIFICATE_VERIFY_FAILED: unable to get local issuer certificate(handshake.cc:320))
+[15/11/2026 15:21:16][WARNING] Tß║úi ß║únh tß╗½ i.hinhgg.com vß║½n lß╗ùi: th├¬m 11 lß║ºn trong 1 ph├║t qua

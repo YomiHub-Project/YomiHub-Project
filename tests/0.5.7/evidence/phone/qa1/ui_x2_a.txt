@@ -1,0 +1,13 @@
+- [56,317][880,425] Truyện tranh
+C [936,287][1104,455] 
+C [1104,287][1272,455] 
+C [1272,287][1440,455] Hiển thị menu
+C [0,515][720,1558] 110 "Ano Toki Tasukete Itadaita Monster Musume desu." Isekai Ossan Kyoushi Totsuzen no Moteki ni Konwaku suru
+C [720,515][1440,1558] "Meromero" Shite Inai Misoji Hitozuma
+C [0,1558][720,2547] 5 "Osananajimi Ga Hoshii" To Tsubuyaitara Yoku Issho Ni Asobu Onna Tomodachi No Yousu Ga Hen Ni Nattanda Ga
+C [720,1558][1440,2547] "Sabitsuita Ken" Wo Tameshi Ni Kyoukashite Mitara, Tondemonai Maken Ni
+C [60,2551][324,2747] Thư viện Thư viện
+C [324,2551][588,2747] Booru Booru
+C [588,2551][852,2747] Hoạt động 123 Hoạt động
+C [852,2551][1116,2747] Duyệt 187 Duyệt
+C [1116,2551][1381,2747] Thêm Thêm

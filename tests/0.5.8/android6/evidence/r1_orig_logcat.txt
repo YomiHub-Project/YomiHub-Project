@@ -1,0 +1,342 @@
+--------- beginning of system
+
+11-12 21:17:43.417 I/ActivityManager( 1622): Start proc 3280:com.svox.pico/u0a45 for broadcast com.svox.pico/.VoiceDataInstallerReceiver
+
+--------- beginning of main
+
+11-12 21:17:43.464 I/AccountManagerService( 1622): getTypesVisibleToCaller: isPermitted? true
+
+11-12 21:17:43.468 W/ActivityManager( 1622): Unable to start service Intent { act=com.google.android.gms.auth.key.retrieval.service.START pkg=com.google.android.gms } U=0: not found
+
+11-12 21:17:43.477 I/ChromeSync( 2384): [Persistence,AffiliationManager] One of affiliation or grouping data for android://K8QEmxhpK6NiTfS3uNDRZKNjqM8Ljmc5yhPSmKO8jR4DSz46ZFqgJEDdaUsVRLXGtyY2TkSVwIclZ2ZLezqZQw==@com.yomihub.app/ was not found. Marking affiliation data as stale...
+
+11-12 21:17:43.483 W/ActivityManager( 1622): Unbind failed: could not find connection for android.os.BinderProxy@880bb8c
+
+11-12 21:17:43.483 E/GmsClient( 2384): unable to connect to service: com.google.android.gms.auth.key.retrieval.service.START on com.google.android.gms
+
+11-12 21:17:43.497 I/AccountManagerService( 1622): getTypesVisibleToCaller: isPermitted? true
+
+11-12 21:17:43.560 I/AccountManagerService( 1622): getTypesVisibleToCaller: isPermitted? true
+
+11-12 21:17:43.598 I/Vision  ( 2384): Requesting optional module download of ocr.
+
+11-12 21:17:43.675 I/Vision  ( 2384): Checking for download completion for 101430 -- ocr
+
+11-12 21:17:43.679 I/ChimeraConfigurator( 2384): Starting update, reason: 4 urgentFeatures: vision.ocr:-1
+
+11-12 21:17:43.759 I/Icing   ( 2384): IndexChimeraService.getServiceInterface callingPackage=com.google.android.googlequicksearchbox componentName=null serviceId=36
+
+11-12 21:17:43.779 I/Icing   ( 2384): IndexChimeraService.getServiceInterface callingPackage=com.google.android.gms componentName=AppsCorpus serviceId=36
+
+11-12 21:17:43.793 W/Icing   ( 2384): No valid account for uploading user actions
+
+11-12 21:17:43.835 I/Icing   ( 2384): IndexChimeraService.getServiceInterface callingPackage=com.google.android.gms componentName=null serviceId=30
+
+11-12 21:17:43.879 I/Icing   ( 2384): Usage reports ok 0, Failed Usage reports 0, indexed 0, rejected 0
+
+11-12 21:17:43.880 I/UpdateIcingCorporaServi( 2099): UpdateCorporaTask done [took 476 ms] updated apps [took 476 ms] 
+
+11-12 21:17:43.883 W/Icing   ( 2384): No valid account for uploading user actions
+
+11-12 21:17:43.889 I/Icing   ( 2384): Usage reports ok 0, Failed Usage reports 0, indexed 0, rejected 0
+
+11-12 21:17:43.894 W/Icing   ( 2384): No valid account for uploading user actions
+
+11-12 21:17:43.919 I/Icing   ( 2384): Usage reports ok 0, Failed Usage reports 0, indexed 0, rejected 0
+
+11-12 21:17:43.921 D/AndroidRuntime( 3299): >>>>>> START com.android.internal.os.RuntimeInit uid 0 <<<<<<
+
+11-12 21:17:43.925 D/AndroidRuntime( 3299): CheckJNI is OFF
+
+11-12 21:17:44.036 D/ICU     ( 3299): No timezone override file found: /data/misc/zoneinfo/current/icu/icu_tzdata.dat
+
+11-12 21:17:44.222 E/memtrack( 3299): Couldn't load memtrack module (No such file or directory)
+
+11-12 21:17:44.222 E/android.os.Debug( 3299): failed to load memtrack module: -2
+
+11-12 21:17:44.222 I/Radio-JNI( 3299): register_android_hardware_Radio DONE
+
+11-12 21:17:44.326 D/AndroidRuntime( 3299): Calling main entry com.android.commands.am.Am
+
+11-12 21:17:44.330 I/ActivityManager( 1622): START u0 {flg=0x10000000 cmp=com.yomihub.app/com.kodjodevf.mangayomi.MainActivity} from uid 0 on display 0
+
+11-12 21:17:44.348 I/ActivityManager( 1622): Start proc 3315:com.yomihub.app/u0a71 for activity com.yomihub.app/com.kodjodevf.mangayomi.MainActivity
+
+11-12 21:17:44.353 D/AndroidRuntime( 3299): Shutting down VM
+
+11-12 21:17:44.474 D/EGL_emulation( 1997): eglMakeCurrent: 0x7f779eda1d20: ver 2 0 (tinfo 0x7f779ed828e0)
+
+11-12 21:17:44.475 E/Surface ( 1997): getSlotFromBufferLocked: unknown buffer: 0x7f779eda2c20
+
+11-12 21:17:44.684 D/skia    ( 3315): [SkFontMgr Android Parser] '/product/etc/fonts_customization.xml' could not be opened
+
+11-12 21:17:44.725 I/flutter ( 3315): [IMPORTANT:flutter/shell/common/shell.cc(528)] [Action Required]: Impeller opt-out deprecated.
+
+11-12 21:17:44.725 I/flutter ( 3315):     The application opted out of Impeller by either using the
+
+11-12 21:17:44.725 I/flutter ( 3315):     `--no-enable-impeller` flag or the
+
+11-12 21:17:44.725 I/flutter ( 3315):     `io.flutter.embedding.android.EnableImpeller` `AndroidManifest.xml` entry.
+
+11-12 21:17:44.725 I/flutter ( 3315):     These options are going to go away in an upcoming Flutter release. Remove
+
+11-12 21:17:44.725 I/flutter ( 3315):     the explicit opt-out. If you need to opt-out, please report a bug describing
+
+11-12 21:17:44.725 I/flutter ( 3315):     the issue.
+
+11-12 21:17:44.725 I/flutter ( 3315): 
+
+11-12 21:17:44.725 I/flutter ( 3315):     https://github.com/flutter/flutter/issues/new?template=02_bug.yml
+
+11-12 21:17:44.725 I/flutter ( 3315): 
+
+11-12 21:17:44.795 D/        ( 3315): HostConnection::get() New Host Connection established 0x7f779aa49060, tid 3315
+
+11-12 21:17:44.798 D/EGL_emulation( 3315): eglCreateContext: 0x7f779b1cc560: maj 2 min 0 rcv 2
+
+11-12 21:17:44.801 D/EGL_emulation( 3315): eglCreateContext: 0x7f779b1ccc40: maj 2 min 0 rcv 2
+
+11-12 21:17:44.803 D/        ( 3315): HostConnection::get() New Host Connection established 0x7f779aa492a0, tid 3331
+
+11-12 21:17:44.803 D/EGL_emulation( 3315): eglMakeCurrent: 0x7f779b1ccc40: ver 2 0 (tinfo 0x7f77a393be40)
+
+11-12 21:17:44.868 W/ActivityManager( 1622): Activity pause timeout for ActivityRecord{a82764a u0 com.yomihub.app/com.kodjodevf.mangayomi.MainActivity t20}
+
+11-12 21:17:44.881 I/Icing   ( 2384): Indexing com.google.android.googlequicksearchbox-applications_uri from com.google.android.googlequicksearchbox
+
+11-12 21:17:45.016 I/TextToSpeech( 3315): Sucessfully bound to com.svox.pico
+
+11-12 21:17:45.031 V/SynthProxy( 3280): About to load libttspico.so, applyFilter=true
+
+11-12 21:17:45.056 I/SVOX Pico Engine( 3280): loaded en-US successfully
+
+11-12 21:17:45.066 I/Icing   ( 2384): Indexing done com.google.android.googlequicksearchbox-applications_uri
+
+11-12 21:17:45.067 I/Icing   ( 2384): Indexing com.google.android.gms-apps from com.google.android.gms
+
+11-12 21:17:45.076 I/media_kit( 3315): package:media_kit_libs_android_video attached.
+
+11-12 21:17:45.078 D/media_kit( 3315): Android
+
+11-12 21:17:45.078 D/media_kit( 3315): generic_x86_64
+
+11-12 21:17:45.078 D/media_kit( 3315): Android/sdk_google_phone_x86_64/generic_x86_64:6.0/MASTER/6695544:userdebug/test-keys
+
+11-12 21:17:45.078 D/media_kit( 3315): ranchu
+
+11-12 21:17:45.078 D/media_kit( 3315): Android SDK built for x86_64
+
+11-12 21:17:45.078 D/media_kit( 3315): unknown
+
+11-12 21:17:45.078 D/media_kit( 3315): sdk_google_phone_x86_64
+
+11-12 21:17:45.078 I/media_kit( 3315): Saved application context.
+
+11-12 21:17:45.078 I/Icing   ( 2384): Indexing com.google.android.gms-internal.3p:MobileApplication from com.google.android.gms
+
+11-12 21:17:45.084 I/Icing   ( 2384): Indexing done com.google.android.gms-apps
+
+11-12 21:17:45.085 I/Icing   ( 2384): Indexing done com.google.android.gms-internal.3p:MobileApplication
+
+11-12 21:17:45.320 E/SurfaceFlinger( 1270): ro.sf.lcd_density must be defined as a build property
+
+11-12 21:17:45.321 D/OpenGLRenderer( 3315): Use EGL_SWAP_BEHAVIOR_PRESERVED: true
+
+11-12 21:17:45.354 I/TextToSpeech( 3315): Connected to ComponentInfo{com.svox.pico/com.svox.pico.PicoService}
+
+11-12 21:17:45.361 I/art     ( 3315): Rejecting re-init on previously-failed class java.lang.Class<androidx.window.layout.adapter.sidecar.DistinctElementSidecarCallback>
+
+11-12 21:17:45.361 I/art     ( 3315): Rejecting re-init on previously-failed class java.lang.Class<androidx.window.layout.adapter.sidecar.DistinctElementSidecarCallback>
+
+11-12 21:17:45.361 I/art     ( 3315): Rejecting re-init on previously-failed class java.lang.Class<androidx.window.layout.adapter.sidecar.SidecarCompat$TranslatingCallback>
+
+11-12 21:17:45.361 I/art     ( 3315): Rejecting re-init on previously-failed class java.lang.Class<androidx.window.layout.adapter.sidecar.SidecarCompat$TranslatingCallback>
+
+11-12 21:17:45.375 I/OpenGLRenderer( 3315): Initialized EGL, version 1.4
+
+11-12 21:17:45.375 D/        ( 3315): HostConnection::get() New Host Connection established 0x7f7786c37060, tid 3338
+
+11-12 21:17:45.378 D/EGL_emulation( 3315): eglCreateContext: 0x7f7786c320a0: maj 2 min 0 rcv 2
+
+11-12 21:17:45.380 D/EGL_emulation( 3315): eglMakeCurrent: 0x7f7786c320a0: ver 2 0 (tinfo 0x7f77a391d300)
+
+11-12 21:17:45.384 D/EGL_emulation( 3315): eglMakeCurrent: 0x7f7786c320a0: ver 2 0 (tinfo 0x7f77a391d300)
+
+11-12 21:17:45.393 I/flutter ( 3315): IsarCore using libmdbx: v0.13.8-temp-upstream-fix
+
+11-12 21:17:45.407 I/TextToSpeech( 3315): Set up connection to ComponentInfo{com.svox.pico/com.svox.pico.PicoService}
+
+11-12 21:17:47.369 W/WindowManager( 1622): Window freeze timeout expired.
+
+11-12 21:17:47.370 W/WindowManager( 1622): Force clearing orientation change: Window{ab9e669 u0 com.yomihub.app/com.kodjodevf.mangayomi.MainActivity}
+
+11-12 21:17:48.216 I/AccountManagerService( 1622): getTypesVisibleToCaller: isPermitted? true
+
+11-12 21:17:50.702 E/SurfaceFlinger( 1270): ro.sf.lcd_density must be defined as a build property
+
+11-12 21:17:50.714 D/gralloc_ranchu( 1270): gralloc_alloc: Creating ashmem region of size 8294400
+
+11-12 21:17:50.719 D/        ( 3348): HostConnection::get() New Host Connection established 0x7ff201a12480, tid 3348
+
+11-12 21:17:50.929 D/AndroidRuntime( 3353): >>>>>> START com.android.internal.os.RuntimeInit uid 0 <<<<<<
+
+11-12 21:17:50.929 D/AndroidRuntime( 3353): CheckJNI is OFF
+
+11-12 21:17:50.936 D/ICU     ( 3353): No timezone override file found: /data/misc/zoneinfo/current/icu/icu_tzdata.dat
+
+11-12 21:17:50.953 E/memtrack( 3353): Couldn't load memtrack module (No such file or directory)
+
+11-12 21:17:50.953 E/android.os.Debug( 3353): failed to load memtrack module: -2
+
+11-12 21:17:50.954 I/Radio-JNI( 3353): register_android_hardware_Radio DONE
+
+11-12 21:17:50.960 D/AndroidRuntime( 3353): Calling main entry com.android.commands.am.Am
+
+11-12 21:17:50.971 D/MediaScannerReceiver( 1768): action: android.intent.action.MEDIA_SCANNER_SCAN_FILE path: /storage/emulated/0/q.png
+
+11-12 21:17:50.973 D/AndroidRuntime( 3353): Shutting down VM
+
+11-12 21:17:51.298 I/TelephonySpam( 2384): TelephonySpamChimeraService - Running Telephony Spam Chimera Service
+
+11-12 21:17:51.519 I/AccountManagerService( 1622): getTypesVisibleToCaller: isPermitted? true
+
+11-12 21:17:51.724 W/Conscrypt( 1966): Could not set socket write timeout: java.net.SocketException: Socket closed
+
+11-12 21:17:51.724 E/art     ( 1966): invalid stream - problem with parameter iterator in /system/priv-app/PrebuiltGmsCore/PrebuiltGmsCore.apk:classes3.dex for method void com.google.android.gms.org.conscrypt.ConscryptFileDescriptorSocket.setSoWriteTimeout(int)
+
+11-12 21:17:51.725 W/Conscrypt( 1966): 	at com.google.android.gms.org.conscrypt.Platform.setSocketWriteTimeout(:com.google.android.gms@202414023@20.24.14 (040800-319035315):2)
+
+11-12 21:17:51.725 W/Conscrypt( 1966): 	at com.google.android.gms.org.conscrypt.ConscryptFileDescriptorSocket.setSoWriteTimeout(:com.google.android.gms@202414023@20.24.14 (040800-319035315))
+
+11-12 21:17:51.800 W/Conscrypt( 1966): Could not set socket write timeout: java.net.SocketException: Socket closed
+
+11-12 21:17:51.800 E/art     ( 1966): invalid stream - problem with parameter iterator in /system/priv-app/PrebuiltGmsCore/PrebuiltGmsCore.apk:classes3.dex for method void com.google.android.gms.org.conscrypt.ConscryptFileDescriptorSocket.setSoWriteTimeout(int)
+
+11-12 21:17:51.800 W/Conscrypt( 1966): 	at com.google.android.gms.org.conscrypt.Platform.setSocketWriteTimeout(:com.google.android.gms@202414023@20.24.14 (040800-319035315):2)
+
+11-12 21:17:51.800 W/Conscrypt( 1966): 	at com.google.android.gms.org.conscrypt.ConscryptFileDescriptorSocket.setSoWriteTimeout(:com.google.android.gms@202414023@20.24.14 (040800-319035315))
+
+11-12 21:17:52.083 I/AccountManagerService( 1622): getTypesVisibleToCaller: isPermitted? true
+
+11-12 21:17:52.090 I/AccountManagerService( 1622): getTypesVisibleToCaller: isPermitted? true
+
+11-12 21:17:52.093 I/AccountManagerService( 1622): getTypesVisibleToCaller: isPermitted? true
+
+11-12 21:17:52.096 I/AccountManagerService( 1622): getTypesVisibleToCaller: isPermitted? true
+
+11-12 21:17:52.099 I/AccountManagerService( 1622): getTypesVisibleToCaller: isPermitted? true
+
+11-12 21:17:52.102 I/AccountManagerService( 1622): getTypesVisibleToCaller: isPermitted? true
+
+11-12 21:17:52.104 I/AccountManagerService( 1622): getTypesVisibleToCaller: isPermitted? true
+
+11-12 21:17:52.107 I/AccountManagerService( 1622): getTypesVisibleToCaller: isPermitted? true
+
+11-12 21:17:52.110 I/AccountManagerService( 1622): getTypesVisibleToCaller: isPermitted? true
+
+11-12 21:17:52.113 I/AccountManagerService( 1622): getTypesVisibleToCaller: isPermitted? true
+
+11-12 21:17:52.116 I/AccountManagerService( 1622): getTypesVisibleToCaller: isPermitted? true
+
+11-12 21:17:52.998 I/AccountManagerService( 1622): getTypesVisibleToCaller: isPermitted? true
+
+11-12 21:17:53.001 I/AccountManagerService( 1622): getTypesVisibleToCaller: isPermitted? true
+
+11-12 21:17:53.005 I/AccountManagerService( 1622): getTypesVisibleToCaller: isPermitted? true
+
+11-12 21:17:53.007 I/AccountManagerService( 1622): getTypesVisibleToCaller: isPermitted? true
+
+11-12 21:17:53.013 I/AccountManagerService( 1622): getTypesVisibleToCaller: isPermitted? true
+
+11-12 21:17:53.016 I/AccountManagerService( 1622): getTypesVisibleToCaller: isPermitted? true
+
+11-12 21:17:53.020 I/AccountManagerService( 1622): getTypesVisibleToCaller: isPermitted? true
+
+11-12 21:17:53.024 I/AccountManagerService( 1622): getTypesVisibleToCaller: isPermitted? true
+
+11-12 21:17:53.033 I/AccountManagerService( 1622): getTypesVisibleToCaller: isPermitted? true
+
+11-12 21:17:53.047 I/AccountManagerService( 1622): getTypesVisibleToCaller: isPermitted? true
+
+11-12 21:17:53.051 I/AccountManagerService( 1622): getTypesVisibleToCaller: isPermitted? true
+
+11-12 21:17:53.056 I/AccountManagerService( 1622): getTypesVisibleToCaller: isPermitted? true
+
+11-12 21:17:53.061 I/AccountManagerService( 1622): getTypesVisibleToCaller: isPermitted? true
+
+11-12 21:17:53.070 I/AccountManagerService( 1622): getTypesVisibleToCaller: isPermitted? true
+
+11-12 21:17:53.076 I/AccountManagerService( 1622): getTypesVisibleToCaller: isPermitted? true
+
+11-12 21:17:53.089 I/AccountManagerService( 1622): getTypesVisibleToCaller: isPermitted? true
+
+11-12 21:17:53.095 I/AccountManagerService( 1622): getTypesVisibleToCaller: isPermitted? true
+
+11-12 21:17:53.106 I/AccountManagerService( 1622): getTypesVisibleToCaller: isPermitted? true
+
+11-12 21:17:53.111 I/AccountManagerService( 1622): getTypesVisibleToCaller: isPermitted? true
+
+11-12 21:17:53.117 I/AccountManagerService( 1622): getTypesVisibleToCaller: isPermitted? true
+
+11-12 21:17:53.123 I/AccountManagerService( 1622): getTypesVisibleToCaller: isPermitted? true
+
+11-12 21:17:53.127 I/AccountManagerService( 1622): getTypesVisibleToCaller: isPermitted? true
+
+11-12 21:17:53.132 I/AccountManagerService( 1622): getTypesVisibleToCaller: isPermitted? true
+
+11-12 21:17:53.874 I/AccountManagerService( 1622): getTypesVisibleToCaller: isPermitted? true
+
+11-12 21:17:53.941 W/Conscrypt( 1966): Could not set socket write timeout: java.net.SocketException: Socket closed
+
+11-12 21:17:53.941 E/art     ( 1966): invalid stream - problem with parameter iterator in /system/priv-app/PrebuiltGmsCore/PrebuiltGmsCore.apk:classes3.dex for method void com.google.android.gms.org.conscrypt.ConscryptFileDescriptorSocket.setSoWriteTimeout(int)
+
+11-12 21:17:53.942 W/Conscrypt( 1966): 	at com.google.android.gms.org.conscrypt.Platform.setSocketWriteTimeout(:com.google.android.gms@202414023@20.24.14 (040800-319035315):2)
+
+11-12 21:17:53.942 W/Conscrypt( 1966): 	at com.google.android.gms.org.conscrypt.ConscryptFileDescriptorSocket.setSoWriteTimeout(:com.google.android.gms@202414023@20.24.14 (040800-319035315))
+
+11-12 21:17:54.022 W/Conscrypt( 1966): Could not set socket write timeout: java.net.SocketException: Socket closed
+
+11-12 21:17:54.022 E/art     ( 1966): invalid stream - problem with parameter iterator in /system/priv-app/PrebuiltGmsCore/PrebuiltGmsCore.apk:classes3.dex for method void com.google.android.gms.org.conscrypt.ConscryptFileDescriptorSocket.setSoWriteTimeout(int)
+
+11-12 21:17:54.022 W/Conscrypt( 1966): 	at com.google.android.gms.org.conscrypt.Platform.setSocketWriteTimeout(:com.google.android.gms@202414023@20.24.14 (040800-319035315):2)
+
+11-12 21:17:54.022 W/Conscrypt( 1966): 	at com.google.android.gms.org.conscrypt.ConscryptFileDescriptorSocket.setSoWriteTimeout(:com.google.android.gms@202414023@20.24.14 (040800-319035315))
+
+11-12 21:17:54.302 I/AccountManagerService( 1622): getTypesVisibleToCaller: isPermitted? true
+
+11-12 21:17:54.306 I/AccountManagerService( 1622): getTypesVisibleToCaller: isPermitted? true
+
+11-12 21:17:54.310 I/AccountManagerService( 1622): getTypesVisibleToCaller: isPermitted? true
+
+11-12 21:17:54.312 I/AccountManagerService( 1622): getTypesVisibleToCaller: isPermitted? true
+
+11-12 21:17:54.315 I/AccountManagerService( 1622): getTypesVisibleToCaller: isPermitted? true
+
+11-12 21:18:05.493 E/SurfaceFlinger( 1270): ro.sf.lcd_density must be defined as a build property
+
+11-12 21:18:05.495 D/gralloc_ranchu( 1270): gralloc_alloc: Creating ashmem region of size 8294400
+
+11-12 21:18:05.501 D/        ( 3371): HostConnection::get() New Host Connection established 0x7f201ccd2480, tid 3371
+
+11-12 21:18:05.794 I/CastDatabase( 2384): Saving the database
+
+11-12 21:18:05.807 I/SQLiteCastStore( 2384): [CastNetworkInfo] saved: 0, skipped: 0, [CastDeviceInfo]: saved 0, skipped 0, [Paired Guest Mode DeviceInfo] saved: 0, skipped: 0. [ProbedNetworks]: saved 0, skipped: 0, [ProbedSocketAddress]: saved 0, skipped: 0, [Network-Device pairs]: saved: 0
+
+11-12 21:18:05.850 D/AndroidRuntime( 3376): >>>>>> START com.android.internal.os.RuntimeInit uid 0 <<<<<<
+
+11-12 21:18:05.851 D/AndroidRuntime( 3376): CheckJNI is OFF
+
+11-12 21:18:05.861 D/ICU     ( 3376): No timezone override file found: /data/misc/zoneinfo/current/icu/icu_tzdata.dat
+
+11-12 21:18:05.895 E/memtrack( 3376): Couldn't load memtrack module (No such file or directory)
+
+11-12 21:18:05.895 E/android.os.Debug( 3376): failed to load memtrack module: -2
+
+11-12 21:18:05.896 I/Radio-JNI( 3376): register_android_hardware_Radio DONE
+
+11-12 21:18:05.902 D/AndroidRuntime( 3376): Calling main entry com.android.commands.am.Am
+
+11-12 21:18:05.912 D/MediaScannerReceiver( 1768): action: android.intent.action.MEDIA_SCANNER_SCAN_FILE path: /storage/emulated/0/q.png
+
+11-12 21:18:05.915 D/AndroidRuntime( 3376): Shutting down VM
+

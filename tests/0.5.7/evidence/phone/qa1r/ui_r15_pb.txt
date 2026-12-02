@@ -1,0 +1,15 @@
+C [189,305][1062,396] 
+C [1062,266][1230,434] Cài đặt Play Books
+C [1230,266][1398,434] Hiển thị menu
+C [0,448][720,578] Sách điện tử
+C [720,448][1440,578] Sách nói
+C [0,588][1439,2302] 
+C [0,2302][360,2512] Trang chủ Tab 1 trong tổng số 4
+C [360,2302][720,2512] Thư viện Tab 2 trong tổng số 4
+C [720,2302][1080,2512] Danh sách yêu thích Tab 3 trong tổng số 4
+C [1080,2302][1440,2512] Cửa hàng Tab 4 trong tổng số 4
+C [0,2512][288,2792] Thư viện Tab 1 trong tổng số 5
+C [288,2512][576,2792] Booru Tab 2 trong tổng số 5
+C [576,2512][864,2792] 123 Cập nhật Tab 3 trong tổng số 5
+C [864,2512][1152,2792] 187 Duyệt Tab 4 trong tổng số 5
+C [1152,2512][1440,2792] Thêm Tab 5 trong tổng số 5

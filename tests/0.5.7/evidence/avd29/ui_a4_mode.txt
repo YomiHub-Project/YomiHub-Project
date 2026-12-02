@@ -1,0 +1,6 @@
+C [0,0][1080,2220] Bỏ qua
+- [168,714][912,798] Nhập theo cách nào?
+- [168,840][912,929] Chọn gộp bản sao lưu này vào thư viện hiện tại, hoặc thay thế toàn bộ thư viện bằng nó.
+C [168,981][912,1170] Gộp Thêm bộ mới và cập nhật bộ trùng. Không xóa gì trong thư viện hiện tại.
+C [168,1191][912,1380] Thay thế Xóa toàn bộ thư viện hiện tại và thay bằng bản sao lưu này.
+C [744,1443][912,1569] Hủy

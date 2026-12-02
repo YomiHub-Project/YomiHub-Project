@@ -1,0 +1,18 @@
+C [14,98][182,266] Quay lại
+- [252,128][526,236] Lịch sử
+C [1104,98][1272,266] 
+C [1272,98][1440,266] 
+C [0,280][480,448] Truyện tranh Tab 1 trong tổng số 3
+C [480,280][960,448] Phim & Điện ảnh Tab 2 trong tổng số 3
+C [960,280][1440,448] Tiểu thuyết Tab 3 trong tổng số 3
+C [0,448][720,807] Chương 12.5 • 8:00 Yuusha-Kun Wa Tabidatenai
+C [720,448][1440,807] Chương 2.1 • 0:30 Yuusha Party O Oida Sareta Kiyou Binbou
+C [0,807][720,1850] Chương 10.1 • 0:30 Yuusha Party No Kawaii Ko Ga Ita No De, Kokuhaku Shite Mita
+C [720,807][1440,1850] Chương 6.1 • 0:30 Wagamama Oujo Ni Tsukaeta Bannoushitsuji, Tonari No Teikoku De Saikyou No Gunjin Ni Nariagari Musous
+C [0,1850][720,2512] Chương 1.2 • 0:30 Vì Thánh Nữ Sắp Đến Nên Ta Không Yêu Nàng, Nhưng Hóa Ra Thánh Nữ Mới 5 Tuổi Nên Ta Sẽ Cưng Chiều Hết Mực!!
+C [720,1850][1440,2512] Chương 19 • 8:00 Vì Bị Coi Là Kẻ Ăn Bám, Tôi Quyết Định Chuyển Đến Đế Quốc Để Thăng Tiến Sự Nghiệp.
+C [0,2512][288,2792] Thư viện Tab 1 trong tổng số 5
+C [288,2512][576,2792] Booru Tab 2 trong tổng số 5
+C [576,2512][864,2792] 123 Cập nhật Tab 3 trong tổng số 5
+C [864,2512][1152,2792] 187 Duyệt Tab 4 trong tổng số 5
+C [1152,2512][1440,2792] Thêm Tab 5 trong tổng số 5

@@ -1,0 +1,968 @@
+--------- beginning of main
+
+11-13 02:38:43.103 D/AndroidRuntime( 5439): Shutting down VM
+
+11-13 02:38:43.465 D/AndroidRuntime( 5450): >>>>>> START com.android.internal.os.RuntimeInit uid 0 <<<<<<
+
+11-13 02:38:43.465 D/AndroidRuntime( 5450): CheckJNI is OFF
+
+11-13 02:38:43.472 D/ICU     ( 5450): No timezone override file found: /data/misc/zoneinfo/current/icu/icu_tzdata.dat
+
+11-13 02:38:43.484 E/memtrack( 5450): Couldn't load memtrack module (No such file or directory)
+
+11-13 02:38:43.484 E/android.os.Debug( 5450): failed to load memtrack module: -2
+
+11-13 02:38:43.485 I/Radio-JNI( 5450): register_android_hardware_Radio DONE
+
+11-13 02:38:43.489 D/AndroidRuntime( 5450): Calling main entry com.android.commands.input.Input
+
+11-13 02:38:43.493 I/Input   ( 5450): injectMotionEvent: MotionEvent { action=ACTION_DOWN, actionButton=0, id[0]=0, x[0]=270.0, y[0]=770.0, toolType[0]=TOOL_TYPE_UNKNOWN, buttonState=0, metaState=0, flags=0x0, edgeFlags=0x0, pointerCount=1, historySize=0, eventTime=408904, downTime=408904, deviceId=0, source=0x1002 }
+
+11-13 02:38:43.494 I/Input   ( 5450): injectMotionEvent: MotionEvent { action=ACTION_UP, actionButton=0, id[0]=0, x[0]=270.0, y[0]=770.0, toolType[0]=TOOL_TYPE_UNKNOWN, buttonState=0, metaState=0, flags=0x0, edgeFlags=0x0, pointerCount=1, historySize=0, eventTime=408904, downTime=408904, deviceId=0, source=0x1002 }
+
+11-13 02:38:43.495 D/AndroidRuntime( 5450): Shutting down VM
+
+11-13 02:38:46.644 W/audio_hw_generic( 1343): Not supplying enough data to HAL, expected position 1347324 , only wrote 1210952
+
+11-13 02:38:46.793 E/SurfaceFlinger( 1276): ro.sf.lcd_density must be defined as a build property
+
+11-13 02:38:46.794 D/gralloc_ranchu( 1276): gralloc_alloc: Creating ashmem region of size 8294400
+
+11-13 02:38:46.795 D/        ( 5462): HostConnection::get() New Host Connection established 0x7f633dd52480, tid 5462
+
+11-13 02:38:46.964 D/AndroidRuntime( 5467): >>>>>> START com.android.internal.os.RuntimeInit uid 0 <<<<<<
+
+11-13 02:38:46.964 D/AndroidRuntime( 5467): CheckJNI is OFF
+
+11-13 02:38:46.971 D/ICU     ( 5467): No timezone override file found: /data/misc/zoneinfo/current/icu/icu_tzdata.dat
+
+11-13 02:38:46.984 E/memtrack( 5467): Couldn't load memtrack module (No such file or directory)
+
+11-13 02:38:46.985 E/android.os.Debug( 5467): failed to load memtrack module: -2
+
+11-13 02:38:46.986 I/Radio-JNI( 5467): register_android_hardware_Radio DONE
+
+11-13 02:38:46.990 D/AndroidRuntime( 5467): Calling main entry com.android.commands.am.Am
+
+11-13 02:38:46.996 D/MediaScannerReceiver( 1742): action: android.intent.action.MEDIA_SCANNER_SCAN_FILE path: /storage/emulated/0/q.png
+
+11-13 02:38:46.998 D/AndroidRuntime( 5467): Shutting down VM
+
+11-13 02:38:47.395 D/AndroidRuntime( 5477): >>>>>> START com.android.internal.os.RuntimeInit uid 0 <<<<<<
+
+11-13 02:38:47.396 D/AndroidRuntime( 5477): CheckJNI is OFF
+
+11-13 02:38:47.404 D/ICU     ( 5477): No timezone override file found: /data/misc/zoneinfo/current/icu/icu_tzdata.dat
+
+11-13 02:38:47.417 E/memtrack( 5477): Couldn't load memtrack module (No such file or directory)
+
+11-13 02:38:47.417 E/android.os.Debug( 5477): failed to load memtrack module: -2
+
+11-13 02:38:47.418 I/Radio-JNI( 5477): register_android_hardware_Radio DONE
+
+11-13 02:38:47.423 D/AndroidRuntime( 5477): Calling main entry com.android.commands.input.Input
+
+11-13 02:38:47.426 I/Input   ( 5477): injectMotionEvent: MotionEvent { action=ACTION_DOWN, actionButton=0, id[0]=0, x[0]=540.0, y[0]=1505.0, toolType[0]=TOOL_TYPE_UNKNOWN, buttonState=0, metaState=0, flags=0x0, edgeFlags=0x0, pointerCount=1, historySize=0, eventTime=412837, downTime=412837, deviceId=0, source=0x1002 }
+
+11-13 02:38:47.427 I/Input   ( 5477): injectMotionEvent: MotionEvent { action=ACTION_UP, actionButton=0, id[0]=0, x[0]=540.0, y[0]=1505.0, toolType[0]=TOOL_TYPE_UNKNOWN, buttonState=0, metaState=0, flags=0x0, edgeFlags=0x0, pointerCount=1, historySize=0, eventTime=412837, downTime=412837, deviceId=0, source=0x1002 }
+
+11-13 02:38:47.428 D/AndroidRuntime( 5477): Shutting down VM
+
+11-13 02:38:47.469 I/flutter ( 3203): [LocalLibraryScanner] resolveLocalArchivePath directory probe [initial]: path=/storage/emulated/0/YomiHub/local, absolutePath=/storage/emulated/0/YomiHub/local, normalizedPath=/storage/emulated/0/YomiHub/local, parent=/storage/emulated/0/YomiHub, exists=true, parentExists=true, statType=directory, statMode=rwxrwx---, modified=2026-11-13T02:32:38.731
+
+11-13 02:38:47.477 D/AudioFlinger( 1343): mixer(0xf42c0000) throttle end: throttle time(11)
+
+11-13 02:38:50.559 I/Vision  ( 2369): Requesting optional module download of ocr.
+
+11-13 02:38:50.559 I/Vision  ( 2369): Exceeded maximum feature download tries for ocr
+
+11-13 02:38:50.559 W/Vision  ( 2369): Request of optional module download of ocr failed.
+
+11-13 02:38:50.560 I/Vision  ( 2369): Checking for download completion for 425973 -- ocr
+
+11-13 02:38:50.578 W/audio_hw_generic( 1343): Not supplying enough data to HAL, expected position 1485582 , only wrote 1349101
+
+11-13 02:38:52.146 D/hwcomposer( 1276): hw_composer sent 139 syncs in 60s
+
+11-13 02:38:55.744 E/SurfaceFlinger( 1276): ro.sf.lcd_density must be defined as a build property
+
+11-13 02:38:55.746 D/gralloc_ranchu( 1276): gralloc_alloc: Creating ashmem region of size 8294400
+
+11-13 02:38:55.748 D/        ( 5496): HostConnection::get() New Host Connection established 0x7ffb67112480, tid 5496
+
+11-13 02:38:55.911 D/AndroidRuntime( 5501): >>>>>> START com.android.internal.os.RuntimeInit uid 0 <<<<<<
+
+11-13 02:38:55.911 D/AndroidRuntime( 5501): CheckJNI is OFF
+
+11-13 02:38:55.918 D/ICU     ( 5501): No timezone override file found: /data/misc/zoneinfo/current/icu/icu_tzdata.dat
+
+11-13 02:38:55.931 E/memtrack( 5501): Couldn't load memtrack module (No such file or directory)
+
+11-13 02:38:55.931 E/android.os.Debug( 5501): failed to load memtrack module: -2
+
+11-13 02:38:55.931 I/Radio-JNI( 5501): register_android_hardware_Radio DONE
+
+11-13 02:38:55.935 D/AndroidRuntime( 5501): Calling main entry com.android.commands.am.Am
+
+11-13 02:38:55.943 D/MediaScannerReceiver( 1742): action: android.intent.action.MEDIA_SCANNER_SCAN_FILE path: /storage/emulated/0/q.png
+
+11-13 02:38:55.946 D/AndroidRuntime( 5501): Shutting down VM
+
+11-13 02:38:56.330 D/AndroidRuntime( 5511): >>>>>> START com.android.internal.os.RuntimeInit uid 0 <<<<<<
+
+11-13 02:38:56.331 D/AndroidRuntime( 5511): CheckJNI is OFF
+
+11-13 02:38:56.341 D/ICU     ( 5511): No timezone override file found: /data/misc/zoneinfo/current/icu/icu_tzdata.dat
+
+11-13 02:38:56.356 E/memtrack( 5511): Couldn't load memtrack module (No such file or directory)
+
+11-13 02:38:56.356 E/android.os.Debug( 5511): failed to load memtrack module: -2
+
+11-13 02:38:56.357 I/Radio-JNI( 5511): register_android_hardware_Radio DONE
+
+11-13 02:38:56.361 D/AndroidRuntime( 5511): Calling main entry com.android.commands.uiautomator.Launcher
+
+11-13 02:38:57.417 W/AccessibilityNodeInfoDumper( 5511): Fetch time: 3ms
+
+--------- beginning of system
+
+11-13 02:38:57.418 W/WindowManager( 1620): Attempted to remove non-existing token: [DA-AN]
+
+11-13 02:38:57.431 D/AndroidRuntime( 5511): Shutting down VM
+
+11-13 02:38:57.846 D/AndroidRuntime( 5523): >>>>>> START com.android.internal.os.RuntimeInit uid 0 <<<<<<
+
+11-13 02:38:57.846 D/AndroidRuntime( 5523): CheckJNI is OFF
+
+11-13 02:38:57.853 D/ICU     ( 5523): No timezone override file found: /data/misc/zoneinfo/current/icu/icu_tzdata.dat
+
+11-13 02:38:57.866 E/memtrack( 5523): Couldn't load memtrack module (No such file or directory)
+
+11-13 02:38:57.866 E/android.os.Debug( 5523): failed to load memtrack module: -2
+
+11-13 02:38:57.867 I/Radio-JNI( 5523): register_android_hardware_Radio DONE
+
+11-13 02:38:57.871 D/AndroidRuntime( 5523): Calling main entry com.android.commands.input.Input
+
+11-13 02:38:57.873 I/Input   ( 5523): injectMotionEvent: MotionEvent { action=ACTION_DOWN, actionButton=0, id[0]=0, x[0]=900.0, y[0]=1000.0, toolType[0]=TOOL_TYPE_UNKNOWN, buttonState=0, metaState=0, flags=0x0, edgeFlags=0x0, pointerCount=1, historySize=0, eventTime=423285, downTime=423285, deviceId=0, source=0x1002 }
+
+11-13 02:38:57.876 I/Input   ( 5523): injectMotionEvent: MotionEvent { action=ACTION_MOVE, actionButton=0, id[0]=0, x[0]=900.0, y[0]=1000.0, toolType[0]=TOOL_TYPE_UNKNOWN, buttonState=0, metaState=0, flags=0x0, edgeFlags=0x0, pointerCount=1, historySize=0, eventTime=423285, downTime=423285, deviceId=0, source=0x1002 }
+
+11-13 02:38:57.878 I/Input   ( 5523): injectMotionEvent: MotionEvent { action=ACTION_MOVE, actionButton=0, id[0]=0, x[0]=885.0, y[0]=1000.0, toolType[0]=TOOL_TYPE_UNKNOWN, buttonState=0, metaState=0, flags=0x0, edgeFlags=0x0, pointerCount=1, historySize=0, eventTime=423291, downTime=423291, deviceId=0, source=0x1002 }
+
+11-13 02:38:57.879 I/Input   ( 5523): injectMotionEvent: MotionEvent { action=ACTION_MOVE, actionButton=0, id[0]=0, x[0]=882.5, y[0]=1000.0, toolType[0]=TOOL_TYPE_UNKNOWN, buttonState=0, metaState=0, flags=0x0, edgeFlags=0x0, pointerCount=1, historySize=0, eventTime=423292, downTime=423292, deviceId=0, source=0x1002 }
+
+11-13 02:38:57.879 I/Input   ( 5523): injectMotionEvent: MotionEvent { action=ACTION_MOVE, actionButton=0, id[0]=0, x[0]=882.5, y[0]=1000.0, toolType[0]=TOOL_TYPE_UNKNOWN, buttonState=0, metaState=0, flags=0x0, edgeFlags=0x0, pointerCount=1, historySize=0, eventTime=423292, downTime=423292, deviceId=0, source=0x1002 }
+
+11-13 02:38:57.880 I/Input   ( 5523): injectMotionEvent: MotionEvent { action=ACTION_MOVE, actionButton=0, id[0]=0, x[0]=880.0, y[0]=1000.0, toolType[0]=TOOL_TYPE_UNKNOWN, buttonState=0, metaState=0, flags=0x0, edgeFlags=0x0, pointerCount=1, historySize=0, eventTime=423293, downTime=423293, deviceId=0, source=0x1002 }
+
+11-13 02:38:57.881 I/Input   ( 5523): injectMotionEvent: MotionEvent { action=ACTION_MOVE, actionButton=0, id[0]=0, x[0]=877.5, y[0]=1000.0, toolType[0]=TOOL_TYPE_UNKNOWN, buttonState=0, metaState=0, flags=0x0, edgeFlags=0x0, pointerCount=1, historySize=0, eventTime=423294, downTime=423294, deviceId=0, source=0x1002 }
+
+11-13 02:38:57.882 I/Input   ( 5523): injectMotionEvent: MotionEvent { action=ACTION_MOVE, actionButton=0, id[0]=0, x[0]=875.0, y[0]=1000.0, toolType[0]=TOOL_TYPE_UNKNOWN, buttonState=0, metaState=0, flags=0x0, edgeFlags=0x0, pointerCount=1, historySize=0, eventTime=423295, downTime=423295, deviceId=0, source=0x1002 }
+
+11-13 02:38:57.882 I/Input   ( 5523): injectMotionEvent: MotionEvent { action=ACTION_MOVE, actionButton=0, id[0]=0, x[0]=875.0, y[0]=1000.0, toolType[0]=TOOL_TYPE_UNKNOWN, buttonState=0, metaState=0, flags=0x0, edgeFlags=0x0, pointerCount=1, historySize=0, eventTime=423295, downTime=423295, deviceId=0, source=0x1002 }
+
+11-13 02:38:57.883 I/Input   ( 5523): injectMotionEvent: MotionEvent { action=ACTION_MOVE, actionButton=0, id[0]=0, x[0]=872.5, y[0]=1000.0, toolType[0]=TOOL_TYPE_UNKNOWN, buttonState=0, metaState=0, flags=0x0, edgeFlags=0x0, pointerCount=1, historySize=0, eventTime=423296, downTime=423296, deviceId=0, source=0x1002 }
+
+11-13 02:38:57.884 I/Input   ( 5523): injectMotionEvent: MotionEvent { action=ACTION_MOVE, actionButton=0, id[0]=0, x[0]=870.0, y[0]=1000.0, toolType[0]=TOOL_TYPE_UNKNOWN, buttonState=0, metaState=0, flags=0x0, edgeFlags=0x0, pointerCount=1, historySize=0, eventTime=423297, downTime=423297, deviceId=0, source=0x1002 }
+
+11-13 02:38:57.885 I/Input   ( 5523): injectMotionEvent: MotionEvent { action=ACTION_MOVE, actionButton=0, id[0]=0, x[0]=867.5, y[0]=1000.0, toolType[0]=TOOL_TYPE_UNKNOWN, buttonState=0, metaState=0, flags=0x0, edgeFlags=0x0, pointerCount=1, historySize=0, eventTime=423298, downTime=423298, deviceId=0, source=0x1002 }
+
+11-13 02:38:57.886 I/Input   ( 5523): injectMotionEvent: MotionEvent { action=ACTION_MOVE, actionButton=0, id[0]=0, x[0]=865.0, y[0]=1000.0, toolType[0]=TOOL_TYPE_UNKNOWN, buttonState=0, metaState=0, flags=0x0, edgeFlags=0x0, pointerCount=1, historySize=0, eventTime=423299, downTime=423299, deviceId=0, source=0x1002 }
+
+11-13 02:38:57.887 I/Input   ( 5523): injectMotionEvent: MotionEvent { action=ACTION_MOVE, actionButton=0, id[0]=0, x[0]=862.5, y[0]=1000.0, toolType[0]=TOOL_TYPE_UNKNOWN, buttonState=0, metaState=0, flags=0x0, edgeFlags=0x0, pointerCount=1, historySize=0, eventTime=423300, downTime=423300, deviceId=0, source=0x1002 }
+
+11-13 02:38:57.888 I/Input   ( 5523): injectMotionEvent: MotionEvent { action=ACTION_MOVE, actionButton=0, id[0]=0, x[0]=860.0, y[0]=1000.0, toolType[0]=TOOL_TYPE_UNKNOWN, buttonState=0, metaState=0, flags=0x0, edgeFlags=0x0, pointerCount=1, historySize=0, eventTime=423301, downTime=423301, deviceId=0, source=0x1002 }
+
+11-13 02:38:57.889 I/Input   ( 5523): injectMotionEvent: MotionEvent { action=ACTION_MOVE, actionButton=0, id[0]=0, x[0]=857.5, y[0]=1000.0, toolType[0]=TOOL_TYPE_UNKNOWN, buttonState=0, metaState=0, flags=0x0, edgeFlags=0x0, pointerCount=1, historySize=0, eventTime=423302, downTime=423302, deviceId=0, source=0x1002 }
+
+11-13 02:38:57.891 I/Input   ( 5523): injectMotionEvent: MotionEvent { action=ACTION_MOVE, actionButton=0, id[0]=0, x[0]=852.5, y[0]=1000.0, toolType[0]=TOOL_TYPE_UNKNOWN, buttonState=0, metaState=0, flags=0x0, edgeFlags=0x0, pointerCount=1, historySize=0, eventTime=423304, downTime=423304, deviceId=0, source=0x1002 }
+
+11-13 02:38:57.892 I/Input   ( 5523): injectMotionEvent: MotionEvent { action=ACTION_MOVE, actionButton=0, id[0]=0, x[0]=850.0, y[0]=1000.0, toolType[0]=TOOL_TYPE_UNKNOWN, buttonState=0, metaState=0, flags=0x0, edgeFlags=0x0, pointerCount=1, historySize=0, eventTime=423305, downTime=423305, deviceId=0, source=0x1002 }
+
+11-13 02:38:57.893 I/Input   ( 5523): injectMotionEvent: MotionEvent { action=ACTION_MOVE, actionButton=0, id[0]=0, x[0]=847.5, y[0]=1000.0, toolType[0]=TOOL_TYPE_UNKNOWN, buttonState=0, metaState=0, flags=0x0, edgeFlags=0x0, pointerCount=1, historySize=0, eventTime=423306, downTime=423306, deviceId=0, source=0x1002 }
+
+11-13 02:38:57.894 I/Input   ( 5523): injectMotionEvent: MotionEvent { action=ACTION_MOVE, actionButton=0, id[0]=0, x[0]=845.0, y[0]=1000.0, toolType[0]=TOOL_TYPE_UNKNOWN, buttonState=0, metaState=0, flags=0x0, edgeFlags=0x0, pointerCount=1, historySize=0, eventTime=423307, downTime=423307, deviceId=0, source=0x1002 }
+
+11-13 02:38:57.894 I/Input   ( 5523): injectMotionEvent: MotionEvent { action=ACTION_MOVE, actionButton=0, id[0]=0, x[0]=845.0, y[0]=1000.0, toolType[0]=TOOL_TYPE_UNKNOWN, buttonState=0, metaState=0, flags=0x0, edgeFlags=0x0, pointerCount=1, historySize=0, eventTime=423307, downTime=423307, deviceId=0, source=0x1002 }
+
+11-13 02:38:57.895 I/Input   ( 5523): injectMotionEvent: MotionEvent { action=ACTION_MOVE, actionButton=0, id[0]=0, x[0]=842.5, y[0]=1000.0, toolType[0]=TOOL_TYPE_UNKNOWN, buttonState=0, metaState=0, flags=0x0, edgeFlags=0x0, pointerCount=1, historySize=0, eventTime=423308, downTime=423308, deviceId=0, source=0x1002 }
+
+11-13 02:38:57.896 I/Input   ( 5523): injectMotionEvent: MotionEvent { action=ACTION_MOVE, actionButton=0, id[0]=0, x[0]=840.0, y[0]=1000.0, toolType[0]=TOOL_TYPE_UNKNOWN, buttonState=0, metaState=0, flags=0x0, edgeFlags=0x0, pointerCount=1, historySize=0, eventTime=423309, downTime=423309, deviceId=0, source=0x1002 }
+
+11-13 02:38:57.897 I/Input   ( 5523): injectMotionEvent: MotionEvent { action=ACTION_MOVE, actionButton=0, id[0]=0, x[0]=837.5, y[0]=1000.0, toolType[0]=TOOL_TYPE_UNKNOWN, buttonState=0, metaState=0, flags=0x0, edgeFlags=0x0, pointerCount=1, historySize=0, eventTime=423310, downTime=423310, deviceId=0, source=0x1002 }
+
+11-13 02:38:57.897 I/Input   ( 5523): injectMotionEvent: MotionEvent { action=ACTION_MOVE, actionButton=0, id[0]=0, x[0]=837.5, y[0]=1000.0, toolType[0]=TOOL_TYPE_UNKNOWN, buttonState=0, metaState=0, flags=0x0, edgeFlags=0x0, pointerCount=1, historySize=0, eventTime=423310, downTime=423310, deviceId=0, source=0x1002 }
+
+11-13 02:38:57.898 I/Input   ( 5523): injectMotionEvent: MotionEvent { action=ACTION_MOVE, actionButton=0, id[0]=0, x[0]=835.0, y[0]=1000.0, toolType[0]=TOOL_TYPE_UNKNOWN, buttonState=0, metaState=0, flags=0x0, edgeFlags=0x0, pointerCount=1, historySize=0, eventTime=423311, downTime=423311, deviceId=0, source=0x1002 }
+
+11-13 02:38:57.898 I/Input   ( 5523): injectMotionEvent: MotionEvent { action=ACTION_MOVE, actionButton=0, id[0]=0, x[0]=835.0, y[0]=1000.0, toolType[0]=TOOL_TYPE_UNKNOWN, buttonState=0, metaState=0, flags=0x0, edgeFlags=0x0, pointerCount=1, historySize=0, eventTime=423311, downTime=423311, deviceId=0, source=0x1002 }
+
+11-13 02:38:57.899 I/Input   ( 5523): injectMotionEvent: MotionEvent { action=ACTION_MOVE, actionButton=0, id[0]=0, x[0]=832.5, y[0]=1000.0, toolType[0]=TOOL_TYPE_UNKNOWN, buttonState=0, metaState=0, flags=0x0, edgeFlags=0x0, pointerCount=1, historySize=0, eventTime=423312, downTime=423312, deviceId=0, source=0x1002 }
+
+11-13 02:38:57.900 I/Input   ( 5523): injectMotionEvent: MotionEvent { action=ACTION_MOVE, actionButton=0, id[0]=0, x[0]=830.0, y[0]=1000.0, toolType[0]=TOOL_TYPE_UNKNOWN, buttonState=0, metaState=0, flags=0x0, edgeFlags=0x0, pointerCount=1, historySize=0, eventTime=423313, downTime=423313, deviceId=0, source=0x1002 }
+
+11-13 02:38:57.901 I/Input   ( 5523): injectMotionEvent: MotionEvent { action=ACTION_MOVE, actionButton=0, id[0]=0, x[0]=827.5, y[0]=1000.0, toolType[0]=TOOL_TYPE_UNKNOWN, buttonState=0, metaState=0, flags=0x0, edgeFlags=0x0, pointerCount=1, historySize=0, eventTime=423314, downTime=423314, deviceId=0, source=0x1002 }
+
+11-13 02:38:57.901 I/Input   ( 5523): injectMotionEvent: MotionEvent { action=ACTION_MOVE, actionButton=0, id[0]=0, x[0]=827.5, y[0]=1000.0, toolType[0]=TOOL_TYPE_UNKNOWN, buttonState=0, metaState=0, flags=0x0, edgeFlags=0x0, pointerCount=1, historySize=0, eventTime=423314, downTime=423314, deviceId=0, source=0x1002 }
+
+11-13 02:38:57.902 I/Input   ( 5523): injectMotionEvent: MotionEvent { action=ACTION_MOVE, actionButton=0, id[0]=0, x[0]=825.0, y[0]=1000.0, toolType[0]=TOOL_TYPE_UNKNOWN, buttonState=0, metaState=0, flags=0x0, edgeFlags=0x0, pointerCount=1, historySize=0, eventTime=423315, downTime=423315, deviceId=0, source=0x1002 }
+
+11-13 02:38:57.903 I/Input   ( 5523): injectMotionEvent: MotionEvent { action=ACTION_MOVE, actionButton=0, id[0]=0, x[0]=822.5, y[0]=1000.0, toolType[0]=TOOL_TYPE_UNKNOWN, buttonState=0, metaState=0, flags=0x0, edgeFlags=0x0, pointerCount=1, historySize=0, eventTime=423316, downTime=423316, deviceId=0, source=0x1002 }
+
+11-13 02:38:57.904 I/Input   ( 5523): injectMotionEvent: MotionEvent { action=ACTION_MOVE, actionButton=0, id[0]=0, x[0]=820.0, y[0]=1000.0, toolType[0]=TOOL_TYPE_UNKNOWN, buttonState=0, metaState=0, flags=0x0, edgeFlags=0x0, pointerCount=1, historySize=0, eventTime=423317, downTime=423317, deviceId=0, source=0x1002 }
+
+11-13 02:38:57.904 I/Input   ( 5523): injectMotionEvent: MotionEvent { action=ACTION_MOVE, actionButton=0, id[0]=0, x[0]=820.0, y[0]=1000.0, toolType[0]=TOOL_TYPE_UNKNOWN, buttonState=0, metaState=0, flags=0x0, edgeFlags=0x0, pointerCount=1, historySize=0, eventTime=423317, downTime=423317, deviceId=0, source=0x1002 }
+
+11-13 02:38:57.905 I/Input   ( 5523): injectMotionEvent: MotionEvent { action=ACTION_MOVE, actionButton=0, id[0]=0, x[0]=817.5, y[0]=1000.0, toolType[0]=TOOL_TYPE_UNKNOWN, buttonState=0, metaState=0, flags=0x0, edgeFlags=0x0, pointerCount=1, historySize=0, eventTime=423318, downTime=423318, deviceId=0, source=0x1002 }
+
+11-13 02:38:57.905 I/Input   ( 5523): injectMotionEvent: MotionEvent { action=ACTION_MOVE, actionButton=0, id[0]=0, x[0]=817.5, y[0]=1000.0, toolType[0]=TOOL_TYPE_UNKNOWN, buttonState=0, metaState=0, flags=0x0, edgeFlags=0x0, pointerCount=1, historySize=0, eventTime=423318, downTime=423318, deviceId=0, source=0x1002 }
+
+11-13 02:38:57.906 I/Input   ( 5523): injectMotionEvent: MotionEvent { action=ACTION_MOVE, actionButton=0, id[0]=0, x[0]=815.0, y[0]=1000.0, toolType[0]=TOOL_TYPE_UNKNOWN, buttonState=0, metaState=0, flags=0x0, edgeFlags=0x0, pointerCount=1, historySize=0, eventTime=423319, downTime=423319, deviceId=0, source=0x1002 }
+
+11-13 02:38:57.906 I/Input   ( 5523): injectMotionEvent: MotionEvent { action=ACTION_MOVE, actionButton=0, id[0]=0, x[0]=815.0, y[0]=1000.0, toolType[0]=TOOL_TYPE_UNKNOWN, buttonState=0, metaState=0, flags=0x0, edgeFlags=0x0, pointerCount=1, historySize=0, eventTime=423319, downTime=423319, deviceId=0, source=0x1002 }
+
+11-13 02:38:57.907 I/Input   ( 5523): injectMotionEvent: MotionEvent { action=ACTION_MOVE, actionButton=0, id[0]=0, x[0]=812.5, y[0]=1000.0, toolType[0]=TOOL_TYPE_UNKNOWN, buttonState=0, metaState=0, flags=0x0, edgeFlags=0x0, pointerCount=1, historySize=0, eventTime=423320, downTime=423320, deviceId=0, source=0x1002 }
+
+11-13 02:38:57.908 I/Input   ( 5523): injectMotionEvent: MotionEvent { action=ACTION_MOVE, actionButton=0, id[0]=0, x[0]=810.0, y[0]=1000.0, toolType[0]=TOOL_TYPE_UNKNOWN, buttonState=0, metaState=0, flags=0x0, edgeFlags=0x0, pointerCount=1, historySize=0, eventTime=423321, downTime=423321, deviceId=0, source=0x1002 }
+
+11-13 02:38:57.908 I/Input   ( 5523): injectMotionEvent: MotionEvent { action=ACTION_MOVE, actionButton=0, id[0]=0, x[0]=810.0, y[0]=1000.0, toolType[0]=TOOL_TYPE_UNKNOWN, buttonState=0, metaState=0, flags=0x0, edgeFlags=0x0, pointerCount=1, historySize=0, eventTime=423321, downTime=423321, deviceId=0, source=0x1002 }
+
+11-13 02:38:57.908 I/Input   ( 5523): injectMotionEvent: MotionEvent { action=ACTION_MOVE, actionButton=0, id[0]=0, x[0]=810.0, y[0]=1000.0, toolType[0]=TOOL_TYPE_UNKNOWN, buttonState=0, metaState=0, flags=0x0, edgeFlags=0x0, pointerCount=1, historySize=0, eventTime=423321, downTime=423321, deviceId=0, source=0x1002 }
+
+11-13 02:38:57.909 I/Input   ( 5523): injectMotionEvent: MotionEvent { action=ACTION_MOVE, actionButton=0, id[0]=0, x[0]=807.5, y[0]=1000.0, toolType[0]=TOOL_TYPE_UNKNOWN, buttonState=0, metaState=0, flags=0x0, edgeFlags=0x0, pointerCount=1, historySize=0, eventTime=423322, downTime=423322, deviceId=0, source=0x1002 }
+
+11-13 02:38:57.910 I/Input   ( 5523): injectMotionEvent: MotionEvent { action=ACTION_MOVE, actionButton=0, id[0]=0, x[0]=805.0, y[0]=1000.0, toolType[0]=TOOL_TYPE_UNKNOWN, buttonState=0, metaState=0, flags=0x0, edgeFlags=0x0, pointerCount=1, historySize=0, eventTime=423323, downTime=423323, deviceId=0, source=0x1002 }
+
+11-13 02:38:57.911 I/Input   ( 5523): injectMotionEvent: MotionEvent { action=ACTION_MOVE, actionButton=0, id[0]=0, x[0]=802.5, y[0]=1000.0, toolType[0]=TOOL_TYPE_UNKNOWN, buttonState=0, metaState=0, flags=0x0, edgeFlags=0x0, pointerCount=1, historySize=0, eventTime=423324, downTime=423324, deviceId=0, source=0x1002 }
+
+11-13 02:38:57.911 I/Input   ( 5523): injectMotionEvent: MotionEvent { action=ACTION_MOVE, actionButton=0, id[0]=0, x[0]=800.0, y[0]=1000.0, toolType[0]=TOOL_TYPE_UNKNOWN, buttonState=0, metaState=0, flags=0x0, edgeFlags=0x0, pointerCount=1, historySize=0, eventTime=423325, downTime=423325, deviceId=0, source=0x1002 }
+
+11-13 02:38:57.912 I/Input   ( 5523): injectMotionEvent: MotionEvent { action=ACTION_MOVE, actionButton=0, id[0]=0, x[0]=800.0, y[0]=1000.0, toolType[0]=TOOL_TYPE_UNKNOWN, buttonState=0, metaState=0, flags=0x0, edgeFlags=0x0, pointerCount=1, historySize=0, eventTime=423325, downTime=423325, deviceId=0, source=0x1002 }
+
+11-13 02:38:57.913 I/Input   ( 5523): injectMotionEvent: MotionEvent { action=ACTION_MOVE, actionButton=0, id[0]=0, x[0]=797.5, y[0]=1000.0, toolType[0]=TOOL_TYPE_UNKNOWN, buttonState=0, metaState=0, flags=0x0, edgeFlags=0x0, pointerCount=1, historySize=0, eventTime=423326, downTime=423326, deviceId=0, source=0x1002 }
+
+11-13 02:38:57.914 I/Input   ( 5523): injectMotionEvent: MotionEvent { action=ACTION_MOVE, actionButton=0, id[0]=0, x[0]=795.0, y[0]=1000.0, toolType[0]=TOOL_TYPE_UNKNOWN, buttonState=0, metaState=0, flags=0x0, edgeFlags=0x0, pointerCount=1, historySize=0, eventTime=423327, downTime=423327, deviceId=0, source=0x1002 }
+
+11-13 02:38:57.914 I/Input   ( 5523): injectMotionEvent: MotionEvent { action=ACTION_MOVE, actionButton=0, id[0]=0, x[0]=795.0, y[0]=1000.0, toolType[0]=TOOL_TYPE_UNKNOWN, buttonState=0, metaState=0, flags=0x0, edgeFlags=0x0, pointerCount=1, historySize=0, eventTime=423327, downTime=423327, deviceId=0, source=0x1002 }
+
+11-13 02:38:57.915 I/Input   ( 5523): injectMotionEvent: MotionEvent { action=ACTION_MOVE, actionButton=0, id[0]=0, x[0]=792.5, y[0]=1000.0, toolType[0]=TOOL_TYPE_UNKNOWN, buttonState=0, metaState=0, flags=0x0, edgeFlags=0x0, pointerCount=1, historySize=0, eventTime=423328, downTime=423328, deviceId=0, source=0x1002 }
+
+11-13 02:38:57.915 I/Input   ( 5523): injectMotionEvent: MotionEvent { action=ACTION_MOVE, actionButton=0, id[0]=0, x[0]=790.0, y[0]=1000.0, toolType[0]=TOOL_TYPE_UNKNOWN, buttonState=0, metaState=0, flags=0x0, edgeFlags=0x0, pointerCount=1, historySize=0, eventTime=423329, downTime=423329, deviceId=0, source=0x1002 }
+
+11-13 02:38:57.916 I/Input   ( 5523): injectMotionEvent: MotionEvent { action=ACTION_MOVE, actionButton=0, id[0]=0, x[0]=787.5, y[0]=1000.0, toolType[0]=TOOL_TYPE_UNKNOWN, buttonState=0, metaState=0, flags=0x0, edgeFlags=0x0, pointerCount=1, historySize=0, eventTime=423330, downTime=423330, deviceId=0, source=0x1002 }
+
+11-13 02:38:57.917 I/Input   ( 5523): injectMotionEvent: MotionEvent { action=ACTION_MOVE, actionButton=0, id[0]=0, x[0]=787.5, y[0]=1000.0, toolType[0]=TOOL_TYPE_UNKNOWN, buttonState=0, metaState=0, flags=0x0, edgeFlags=0x0, pointerCount=1, historySize=0, eventTime=423330, downTime=423330, deviceId=0, source=0x1002 }
+
+11-13 02:38:57.918 I/Input   ( 5523): injectMotionEvent: MotionEvent { action=ACTION_MOVE, actionButton=0, id[0]=0, x[0]=785.0, y[0]=1000.0, toolType[0]=TOOL_TYPE_UNKNOWN, buttonState=0, metaState=0, flags=0x0, edgeFlags=0x0, pointerCount=1, historySize=0, eventTime=423331, downTime=423331, deviceId=0, source=0x1002 }
+
+11-13 02:38:57.918 I/Input   ( 5523): injectMotionEvent: MotionEvent { action=ACTION_MOVE, actionButton=0, id[0]=0, x[0]=785.0, y[0]=1000.0, toolType[0]=TOOL_TYPE_UNKNOWN, buttonState=0, metaState=0, flags=0x0, edgeFlags=0x0, pointerCount=1, historySize=0, eventTime=423331, downTime=423331, deviceId=0, source=0x1002 }
+
+11-13 02:38:57.919 I/Input   ( 5523): injectMotionEvent: MotionEvent { action=ACTION_MOVE, actionButton=0, id[0]=0, x[0]=782.5, y[0]=1000.0, toolType[0]=TOOL_TYPE_UNKNOWN, buttonState=0, metaState=0, flags=0x0, edgeFlags=0x0, pointerCount=1, historySize=0, eventTime=423332, downTime=423332, deviceId=0, source=0x1002 }
+
+11-13 02:38:57.919 I/Input   ( 5523): injectMotionEvent: MotionEvent { action=ACTION_MOVE, actionButton=0, id[0]=0, x[0]=782.5, y[0]=1000.0, toolType[0]=TOOL_TYPE_UNKNOWN, buttonState=0, metaState=0, flags=0x0, edgeFlags=0x0, pointerCount=1, historySize=0, eventTime=423332, downTime=423332, deviceId=0, source=0x1002 }
+
+11-13 02:38:57.920 I/Input   ( 5523): injectMotionEvent: MotionEvent { action=ACTION_MOVE, actionButton=0, id[0]=0, x[0]=780.0, y[0]=1000.0, toolType[0]=TOOL_TYPE_UNKNOWN, buttonState=0, metaState=0, flags=0x0, edgeFlags=0x0, pointerCount=1, historySize=0, eventTime=423333, downTime=423333, deviceId=0, source=0x1002 }
+
+11-13 02:38:57.921 I/Input   ( 5523): injectMotionEvent: MotionEvent { action=ACTION_MOVE, actionButton=0, id[0]=0, x[0]=777.5, y[0]=1000.0, toolType[0]=TOOL_TYPE_UNKNOWN, buttonState=0, metaState=0, flags=0x0, edgeFlags=0x0, pointerCount=1, historySize=0, eventTime=423334, downTime=423334, deviceId=0, source=0x1002 }
+
+11-13 02:38:57.922 I/Input   ( 5523): injectMotionEvent: MotionEvent { action=ACTION_MOVE, actionButton=0, id[0]=0, x[0]=775.0, y[0]=1000.0, toolType[0]=TOOL_TYPE_UNKNOWN, buttonState=0, metaState=0, flags=0x0, edgeFlags=0x0, pointerCount=1, historySize=0, eventTime=423335, downTime=423335, deviceId=0, source=0x1002 }
+
+11-13 02:38:57.923 I/Input   ( 5523): injectMotionEvent: MotionEvent { action=ACTION_MOVE, actionButton=0, id[0]=0, x[0]=772.5, y[0]=1000.0, toolType[0]=TOOL_TYPE_UNKNOWN, buttonState=0, metaState=0, flags=0x0, edgeFlags=0x0, pointerCount=1, historySize=0, eventTime=423336, downTime=423336, deviceId=0, source=0x1002 }
+
+11-13 02:38:57.924 I/Input   ( 5523): injectMotionEvent: MotionEvent { action=ACTION_MOVE, actionButton=0, id[0]=0, x[0]=770.0, y[0]=1000.0, toolType[0]=TOOL_TYPE_UNKNOWN, buttonState=0, metaState=0, flags=0x0, edgeFlags=0x0, pointerCount=1, historySize=0, eventTime=423337, downTime=423337, deviceId=0, source=0x1002 }
+
+11-13 02:38:57.924 I/Input   ( 5523): injectMotionEvent: MotionEvent { action=ACTION_MOVE, actionButton=0, id[0]=0, x[0]=770.0, y[0]=1000.0, toolType[0]=TOOL_TYPE_UNKNOWN, buttonState=0, metaState=0, flags=0x0, edgeFlags=0x0, pointerCount=1, historySize=0, eventTime=423337, downTime=423337, deviceId=0, source=0x1002 }
+
+11-13 02:38:57.925 I/Input   ( 5523): injectMotionEvent: MotionEvent { action=ACTION_MOVE, actionButton=0, id[0]=0, x[0]=767.5, y[0]=1000.0, toolType[0]=TOOL_TYPE_UNKNOWN, buttonState=0, metaState=0, flags=0x0, edgeFlags=0x0, pointerCount=1, historySize=0, eventTime=423338, downTime=423338, deviceId=0, source=0x1002 }
+
+11-13 02:38:57.926 I/Input   ( 5523): injectMotionEvent: MotionEvent { action=ACTION_MOVE, actionButton=0, id[0]=0, x[0]=765.0, y[0]=1000.0, toolType[0]=TOOL_TYPE_UNKNOWN, buttonState=0, metaState=0, flags=0x0, edgeFlags=0x0, pointerCount=1, historySize=0, eventTime=423339, downTime=423339, deviceId=0, source=0x1002 }
+
+11-13 02:38:57.926 I/Input   ( 5523): injectMotionEvent: MotionEvent { action=ACTION_MOVE, actionButton=0, id[0]=0, x[0]=765.0, y[0]=1000.0, toolType[0]=TOOL_TYPE_UNKNOWN, buttonState=0, metaState=0, flags=0x0, edgeFlags=0x0, pointerCount=1, historySize=0, eventTime=423339, downTime=423339, deviceId=0, source=0x1002 }
+
+11-13 02:38:57.927 I/Input   ( 5523): injectMotionEvent: MotionEvent { action=ACTION_MOVE, actionButton=0, id[0]=0, x[0]=762.5, y[0]=1000.0, toolType[0]=TOOL_TYPE_UNKNOWN, buttonState=0, metaState=0, flags=0x0, edgeFlags=0x0, pointerCount=1, historySize=0, eventTime=423340, downTime=423340, deviceId=0, source=0x1002 }
+
+11-13 02:38:57.928 I/Input   ( 5523): injectMotionEvent: MotionEvent { action=ACTION_MOVE, actionButton=0, id[0]=0, x[0]=760.0, y[0]=1000.0, toolType[0]=TOOL_TYPE_UNKNOWN, buttonState=0, metaState=0, flags=0x0, edgeFlags=0x0, pointerCount=1, historySize=0, eventTime=423341, downTime=423341, deviceId=0, source=0x1002 }
+
+11-13 02:38:57.929 I/Input   ( 5523): injectMotionEvent: MotionEvent { action=ACTION_MOVE, actionButton=0, id[0]=0, x[0]=757.5, y[0]=1000.0, toolType[0]=TOOL_TYPE_UNKNOWN, buttonState=0, metaState=0, flags=0x0, edgeFlags=0x0, pointerCount=1, historySize=0, eventTime=423342, downTime=423342, deviceId=0, source=0x1002 }
+
+11-13 02:38:57.929 I/Input   ( 5523): injectMotionEvent: MotionEvent { action=ACTION_MOVE, actionButton=0, id[0]=0, x[0]=757.5, y[0]=1000.0, toolType[0]=TOOL_TYPE_UNKNOWN, buttonState=0, metaState=0, flags=0x0, edgeFlags=0x0, pointerCount=1, historySize=0, eventTime=423342, downTime=423342, deviceId=0, source=0x1002 }
+
+11-13 02:38:57.930 I/Input   ( 5523): injectMotionEvent: MotionEvent { action=ACTION_MOVE, actionButton=0, id[0]=0, x[0]=755.0, y[0]=1000.0, toolType[0]=TOOL_TYPE_UNKNOWN, buttonState=0, metaState=0, flags=0x0, edgeFlags=0x0, pointerCount=1, historySize=0, eventTime=423343, downTime=423343, deviceId=0, source=0x1002 }
+
+11-13 02:38:57.931 I/Input   ( 5523): injectMotionEvent: MotionEvent { action=ACTION_MOVE, actionButton=0, id[0]=0, x[0]=752.5, y[0]=1000.0, toolType[0]=TOOL_TYPE_UNKNOWN, buttonState=0, metaState=0, flags=0x0, edgeFlags=0x0, pointerCount=1, historySize=0, eventTime=423344, downTime=423344, deviceId=0, source=0x1002 }
+
+11-13 02:38:57.932 I/Input   ( 5523): injectMotionEvent: MotionEvent { action=ACTION_MOVE, actionButton=0, id[0]=0, x[0]=750.0, y[0]=1000.0, toolType[0]=TOOL_TYPE_UNKNOWN, buttonState=0, metaState=0, flags=0x0, edgeFlags=0x0, pointerCount=1, historySize=0, eventTime=423345, downTime=423345, deviceId=0, source=0x1002 }
+
+11-13 02:38:57.932 I/Input   ( 5523): injectMotionEvent: MotionEvent { action=ACTION_MOVE, actionButton=0, id[0]=0, x[0]=747.5, y[0]=1000.0, toolType[0]=TOOL_TYPE_UNKNOWN, buttonState=0, metaState=0, flags=0x0, edgeFlags=0x0, pointerCount=1, historySize=0, eventTime=423346, downTime=423346, deviceId=0, source=0x1002 }
+
+11-13 02:38:57.933 I/Input   ( 5523): injectMotionEvent: MotionEvent { action=ACTION_MOVE, actionButton=0, id[0]=0, x[0]=747.5, y[0]=1000.0, toolType[0]=TOOL_TYPE_UNKNOWN, buttonState=0, metaState=0, flags=0x0, edgeFlags=0x0, pointerCount=1, historySize=0, eventTime=423346, downTime=423346, deviceId=0, source=0x1002 }
+
+11-13 02:38:57.934 I/Input   ( 5523): injectMotionEvent: MotionEvent { action=ACTION_MOVE, actionButton=0, id[0]=0, x[0]=745.0, y[0]=1000.0, toolType[0]=TOOL_TYPE_UNKNOWN, buttonState=0, metaState=0, flags=0x0, edgeFlags=0x0, pointerCount=1, historySize=0, eventTime=423347, downTime=423347, deviceId=0, source=0x1002 }
+
+11-13 02:38:57.935 I/Input   ( 5523): injectMotionEvent: MotionEvent { action=ACTION_MOVE, actionButton=0, id[0]=0, x[0]=742.5, y[0]=1000.0, toolType[0]=TOOL_TYPE_UNKNOWN, buttonState=0, metaState=0, flags=0x0, edgeFlags=0x0, pointerCount=1, historySize=0, eventTime=423348, downTime=423348, deviceId=0, source=0x1002 }
+
+11-13 02:38:57.935 I/Input   ( 5523): injectMotionEvent: MotionEvent { action=ACTION_MOVE, actionButton=0, id[0]=0, x[0]=742.5, y[0]=1000.0, toolType[0]=TOOL_TYPE_UNKNOWN, buttonState=0, metaState=0, flags=0x0, edgeFlags=0x0, pointerCount=1, historySize=0, eventTime=423348, downTime=423348, deviceId=0, source=0x1002 }
+
+11-13 02:38:57.936 I/Input   ( 5523): injectMotionEvent: MotionEvent { action=ACTION_MOVE, actionButton=0, id[0]=0, x[0]=740.0, y[0]=1000.0, toolType[0]=TOOL_TYPE_UNKNOWN, buttonState=0, metaState=0, flags=0x0, edgeFlags=0x0, pointerCount=1, historySize=0, eventTime=423349, downTime=423349, deviceId=0, source=0x1002 }
+
+11-13 02:38:57.937 I/Input   ( 5523): injectMotionEvent: MotionEvent { action=ACTION_MOVE, actionButton=0, id[0]=0, x[0]=737.5, y[0]=1000.0, toolType[0]=TOOL_TYPE_UNKNOWN, buttonState=0, metaState=0, flags=0x0, edgeFlags=0x0, pointerCount=1, historySize=0, eventTime=423350, downTime=423350, deviceId=0, source=0x1002 }
+
+11-13 02:38:57.937 I/Input   ( 5523): injectMotionEvent: MotionEvent { action=ACTION_MOVE, actionButton=0, id[0]=0, x[0]=737.5, y[0]=1000.0, toolType[0]=TOOL_TYPE_UNKNOWN, buttonState=0, metaState=0, flags=0x0, edgeFlags=0x0, pointerCount=1, historySize=0, eventTime=423350, downTime=423350, deviceId=0, source=0x1002 }
+
+11-13 02:38:57.938 I/Input   ( 5523): injectMotionEvent: MotionEvent { action=ACTION_MOVE, actionButton=0, id[0]=0, x[0]=735.0, y[0]=1000.0, toolType[0]=TOOL_TYPE_UNKNOWN, buttonState=0, metaState=0, flags=0x0, edgeFlags=0x0, pointerCount=1, historySize=0, eventTime=423351, downTime=423351, deviceId=0, source=0x1002 }
+
+11-13 02:38:57.939 I/Input   ( 5523): injectMotionEvent: MotionEvent { action=ACTION_MOVE, actionButton=0, id[0]=0, x[0]=732.5, y[0]=1000.0, toolType[0]=TOOL_TYPE_UNKNOWN, buttonState=0, metaState=0, flags=0x0, edgeFlags=0x0, pointerCount=1, historySize=0, eventTime=423352, downTime=423352, deviceId=0, source=0x1002 }
+
+11-13 02:38:57.939 I/Input   ( 5523): injectMotionEvent: MotionEvent { action=ACTION_MOVE, actionButton=0, id[0]=0, x[0]=732.5, y[0]=1000.0, toolType[0]=TOOL_TYPE_UNKNOWN, buttonState=0, metaState=0, flags=0x0, edgeFlags=0x0, pointerCount=1, historySize=0, eventTime=423352, downTime=423352, deviceId=0, source=0x1002 }
+
+11-13 02:38:57.940 I/Input   ( 5523): injectMotionEvent: MotionEvent { action=ACTION_MOVE, actionButton=0, id[0]=0, x[0]=730.0, y[0]=1000.0, toolType[0]=TOOL_TYPE_UNKNOWN, buttonState=0, metaState=0, flags=0x0, edgeFlags=0x0, pointerCount=1, historySize=0, eventTime=423353, downTime=423353, deviceId=0, source=0x1002 }
+
+11-13 02:38:57.941 I/Input   ( 5523): injectMotionEvent: MotionEvent { action=ACTION_MOVE, actionButton=0, id[0]=0, x[0]=727.5, y[0]=1000.0, toolType[0]=TOOL_TYPE_UNKNOWN, buttonState=0, metaState=0, flags=0x0, edgeFlags=0x0, pointerCount=1, historySize=0, eventTime=423354, downTime=423354, deviceId=0, source=0x1002 }
+
+11-13 02:38:57.941 I/Input   ( 5523): injectMotionEvent: MotionEvent { action=ACTION_MOVE, actionButton=0, id[0]=0, x[0]=727.5, y[0]=1000.0, toolType[0]=TOOL_TYPE_UNKNOWN, buttonState=0, metaState=0, flags=0x0, edgeFlags=0x0, pointerCount=1, historySize=0, eventTime=423354, downTime=423354, deviceId=0, source=0x1002 }
+
+11-13 02:38:57.942 I/Input   ( 5523): injectMotionEvent: MotionEvent { action=ACTION_MOVE, actionButton=0, id[0]=0, x[0]=725.0, y[0]=1000.0, toolType[0]=TOOL_TYPE_UNKNOWN, buttonState=0, metaState=0, flags=0x0, edgeFlags=0x0, pointerCount=1, historySize=0, eventTime=423355, downTime=423355, deviceId=0, source=0x1002 }
+
+11-13 02:38:57.943 I/Input   ( 5523): injectMotionEvent: MotionEvent { action=ACTION_MOVE, actionButton=0, id[0]=0, x[0]=722.5, y[0]=1000.0, toolType[0]=TOOL_TYPE_UNKNOWN, buttonState=0, metaState=0, flags=0x0, edgeFlags=0x0, pointerCount=1, historySize=0, eventTime=423356, downTime=423356, deviceId=0, source=0x1002 }
+
+11-13 02:38:57.943 I/Input   ( 5523): injectMotionEvent: MotionEvent { action=ACTION_MOVE, actionButton=0, id[0]=0, x[0]=722.5, y[0]=1000.0, toolType[0]=TOOL_TYPE_UNKNOWN, buttonState=0, metaState=0, flags=0x0, edgeFlags=0x0, pointerCount=1, historySize=0, eventTime=423356, downTime=423356, deviceId=0, source=0x1002 }
+
+11-13 02:38:57.944 I/Input   ( 5523): injectMotionEvent: MotionEvent { action=ACTION_MOVE, actionButton=0, id[0]=0, x[0]=720.0, y[0]=1000.0, toolType[0]=TOOL_TYPE_UNKNOWN, buttonState=0, metaState=0, flags=0x0, edgeFlags=0x0, pointerCount=1, historySize=0, eventTime=423357, downTime=423357, deviceId=0, source=0x1002 }
+
+11-13 02:38:57.945 I/Input   ( 5523): injectMotionEvent: MotionEvent { action=ACTION_MOVE, actionButton=0, id[0]=0, x[0]=717.5, y[0]=1000.0, toolType[0]=TOOL_TYPE_UNKNOWN, buttonState=0, metaState=0, flags=0x0, edgeFlags=0x0, pointerCount=1, historySize=0, eventTime=423358, downTime=423358, deviceId=0, source=0x1002 }
+
+11-13 02:38:57.945 I/Input   ( 5523): injectMotionEvent: MotionEvent { action=ACTION_MOVE, actionButton=0, id[0]=0, x[0]=717.5, y[0]=1000.0, toolType[0]=TOOL_TYPE_UNKNOWN, buttonState=0, metaState=0, flags=0x0, edgeFlags=0x0, pointerCount=1, historySize=0, eventTime=423358, downTime=423358, deviceId=0, source=0x1002 }
+
+11-13 02:38:57.946 I/Input   ( 5523): injectMotionEvent: MotionEvent { action=ACTION_MOVE, actionButton=0, id[0]=0, x[0]=715.0, y[0]=1000.0, toolType[0]=TOOL_TYPE_UNKNOWN, buttonState=0, metaState=0, flags=0x0, edgeFlags=0x0, pointerCount=1, historySize=0, eventTime=423359, downTime=423359, deviceId=0, source=0x1002 }
+
+11-13 02:38:57.947 I/Input   ( 5523): injectMotionEvent: MotionEvent { action=ACTION_MOVE, actionButton=0, id[0]=0, x[0]=712.5, y[0]=1000.0, toolType[0]=TOOL_TYPE_UNKNOWN, buttonState=0, metaState=0, flags=0x0, edgeFlags=0x0, pointerCount=1, historySize=0, eventTime=423360, downTime=423360, deviceId=0, source=0x1002 }
+
+11-13 02:38:57.948 I/Input   ( 5523): injectMotionEvent: MotionEvent { action=ACTION_MOVE, actionButton=0, id[0]=0, x[0]=710.0, y[0]=1000.0, toolType[0]=TOOL_TYPE_UNKNOWN, buttonState=0, metaState=0, flags=0x0, edgeFlags=0x0, pointerCount=1, historySize=0, eventTime=423361, downTime=423361, deviceId=0, source=0x1002 }
+
+11-13 02:38:57.949 I/Input   ( 5523): injectMotionEvent: MotionEvent { action=ACTION_MOVE, actionButton=0, id[0]=0, x[0]=707.5, y[0]=1000.0, toolType[0]=TOOL_TYPE_UNKNOWN, buttonState=0, metaState=0, flags=0x0, edgeFlags=0x0, pointerCount=1, historySize=0, eventTime=423362, downTime=423362, deviceId=0, source=0x1002 }
+
+11-13 02:38:57.949 I/Input   ( 5523): injectMotionEvent: MotionEvent { action=ACTION_MOVE, actionButton=0, id[0]=0, x[0]=707.5, y[0]=1000.0, toolType[0]=TOOL_TYPE_UNKNOWN, buttonState=0, metaState=0, flags=0x0, edgeFlags=0x0, pointerCount=1, historySize=0, eventTime=423362, downTime=423362, deviceId=0, source=0x1002 }
+
+11-13 02:38:57.950 I/Input   ( 5523): injectMotionEvent: MotionEvent { action=ACTION_MOVE, actionButton=0, id[0]=0, x[0]=705.0, y[0]=1000.0, toolType[0]=TOOL_TYPE_UNKNOWN, buttonState=0, metaState=0, flags=0x0, edgeFlags=0x0, pointerCount=1, historySize=0, eventTime=423363, downTime=423363, deviceId=0, source=0x1002 }
+
+11-13 02:38:57.950 I/Input   ( 5523): injectMotionEvent: MotionEvent { action=ACTION_MOVE, actionButton=0, id[0]=0, x[0]=702.5, y[0]=1000.0, toolType[0]=TOOL_TYPE_UNKNOWN, buttonState=0, metaState=0, flags=0x0, edgeFlags=0x0, pointerCount=1, historySize=0, eventTime=423364, downTime=423364, deviceId=0, source=0x1002 }
+
+11-13 02:38:57.951 I/Input   ( 5523): injectMotionEvent: MotionEvent { action=ACTION_MOVE, actionButton=0, id[0]=0, x[0]=702.5, y[0]=1000.0, toolType[0]=TOOL_TYPE_UNKNOWN, buttonState=0, metaState=0, flags=0x0, edgeFlags=0x0, pointerCount=1, historySize=0, eventTime=423364, downTime=423364, deviceId=0, source=0x1002 }
+
+11-13 02:38:57.952 I/Input   ( 5523): injectMotionEvent: MotionEvent { action=ACTION_MOVE, actionButton=0, id[0]=0, x[0]=700.0, y[0]=1000.0, toolType[0]=TOOL_TYPE_UNKNOWN, buttonState=0, metaState=0, flags=0x0, edgeFlags=0x0, pointerCount=1, historySize=0, eventTime=423365, downTime=423365, deviceId=0, source=0x1002 }
+
+11-13 02:38:57.952 I/Input   ( 5523): injectMotionEvent: MotionEvent { action=ACTION_MOVE, actionButton=0, id[0]=0, x[0]=697.5, y[0]=1000.0, toolType[0]=TOOL_TYPE_UNKNOWN, buttonState=0, metaState=0, flags=0x0, edgeFlags=0x0, pointerCount=1, historySize=0, eventTime=423366, downTime=423366, deviceId=0, source=0x1002 }
+
+11-13 02:38:57.953 I/Input   ( 5523): injectMotionEvent: MotionEvent { action=ACTION_MOVE, actionButton=0, id[0]=0, x[0]=697.5, y[0]=1000.0, toolType[0]=TOOL_TYPE_UNKNOWN, buttonState=0, metaState=0, flags=0x0, edgeFlags=0x0, pointerCount=1, historySize=0, eventTime=423366, downTime=423366, deviceId=0, source=0x1002 }
+
+11-13 02:38:57.954 I/Input   ( 5523): injectMotionEvent: MotionEvent { action=ACTION_MOVE, actionButton=0, id[0]=0, x[0]=695.0, y[0]=1000.0, toolType[0]=TOOL_TYPE_UNKNOWN, buttonState=0, metaState=0, flags=0x0, edgeFlags=0x0, pointerCount=1, historySize=0, eventTime=423367, downTime=423367, deviceId=0, source=0x1002 }
+
+11-13 02:38:57.955 I/Input   ( 5523): injectMotionEvent: MotionEvent { action=ACTION_MOVE, actionButton=0, id[0]=0, x[0]=692.5, y[0]=1000.0, toolType[0]=TOOL_TYPE_UNKNOWN, buttonState=0, metaState=0, flags=0x0, edgeFlags=0x0, pointerCount=1, historySize=0, eventTime=423368, downTime=423368, deviceId=0, source=0x1002 }
+
+11-13 02:38:57.956 I/Input   ( 5523): injectMotionEvent: MotionEvent { action=ACTION_MOVE, actionButton=0, id[0]=0, x[0]=690.0, y[0]=1000.0, toolType[0]=TOOL_TYPE_UNKNOWN, buttonState=0, metaState=0, flags=0x0, edgeFlags=0x0, pointerCount=1, historySize=0, eventTime=423369, downTime=423369, deviceId=0, source=0x1002 }
+
+11-13 02:38:57.956 I/Input   ( 5523): injectMotionEvent: MotionEvent { action=ACTION_MOVE, actionButton=0, id[0]=0, x[0]=690.0, y[0]=1000.0, toolType[0]=TOOL_TYPE_UNKNOWN, buttonState=0, metaState=0, flags=0x0, edgeFlags=0x0, pointerCount=1, historySize=0, eventTime=423369, downTime=423369, deviceId=0, source=0x1002 }
+
+11-13 02:38:57.957 I/Input   ( 5523): injectMotionEvent: MotionEvent { action=ACTION_MOVE, actionButton=0, id[0]=0, x[0]=687.5, y[0]=1000.0, toolType[0]=TOOL_TYPE_UNKNOWN, buttonState=0, metaState=0, flags=0x0, edgeFlags=0x0, pointerCount=1, historySize=0, eventTime=423370, downTime=423370, deviceId=0, source=0x1002 }
+
+11-13 02:38:57.958 I/Input   ( 5523): injectMotionEvent: MotionEvent { action=ACTION_MOVE, actionButton=0, id[0]=0, x[0]=685.0, y[0]=1000.0, toolType[0]=TOOL_TYPE_UNKNOWN, buttonState=0, metaState=0, flags=0x0, edgeFlags=0x0, pointerCount=1, historySize=0, eventTime=423371, downTime=423371, deviceId=0, source=0x1002 }
+
+11-13 02:38:57.958 I/Input   ( 5523): injectMotionEvent: MotionEvent { action=ACTION_MOVE, actionButton=0, id[0]=0, x[0]=685.0, y[0]=1000.0, toolType[0]=TOOL_TYPE_UNKNOWN, buttonState=0, metaState=0, flags=0x0, edgeFlags=0x0, pointerCount=1, historySize=0, eventTime=423371, downTime=423371, deviceId=0, source=0x1002 }
+
+11-13 02:38:57.959 I/Input   ( 5523): injectMotionEvent: MotionEvent { action=ACTION_MOVE, actionButton=0, id[0]=0, x[0]=682.5, y[0]=1000.0, toolType[0]=TOOL_TYPE_UNKNOWN, buttonState=0, metaState=0, flags=0x0, edgeFlags=0x0, pointerCount=1, historySize=0, eventTime=423372, downTime=423372, deviceId=0, source=0x1002 }
+
+11-13 02:38:57.960 I/Input   ( 5523): injectMotionEvent: MotionEvent { action=ACTION_MOVE, actionButton=0, id[0]=0, x[0]=680.0, y[0]=1000.0, toolType[0]=TOOL_TYPE_UNKNOWN, buttonState=0, metaState=0, flags=0x0, edgeFlags=0x0, pointerCount=1, historySize=0, eventTime=423373, downTime=423373, deviceId=0, source=0x1002 }
+
+11-13 02:38:57.961 I/Input   ( 5523): injectMotionEvent: MotionEvent { action=ACTION_MOVE, actionButton=0, id[0]=0, x[0]=677.5, y[0]=1000.0, toolType[0]=TOOL_TYPE_UNKNOWN, buttonState=0, metaState=0, flags=0x0, edgeFlags=0x0, pointerCount=1, historySize=0, eventTime=423374, downTime=423374, deviceId=0, source=0x1002 }
+
+11-13 02:38:57.961 I/Input   ( 5523): injectMotionEvent: MotionEvent { action=ACTION_MOVE, actionButton=0, id[0]=0, x[0]=677.5, y[0]=1000.0, toolType[0]=TOOL_TYPE_UNKNOWN, buttonState=0, metaState=0, flags=0x0, edgeFlags=0x0, pointerCount=1, historySize=0, eventTime=423374, downTime=423374, deviceId=0, source=0x1002 }
+
+11-13 02:38:57.962 I/Input   ( 5523): injectMotionEvent: MotionEvent { action=ACTION_MOVE, actionButton=0, id[0]=0, x[0]=675.0, y[0]=1000.0, toolType[0]=TOOL_TYPE_UNKNOWN, buttonState=0, metaState=0, flags=0x0, edgeFlags=0x0, pointerCount=1, historySize=0, eventTime=423375, downTime=423375, deviceId=0, source=0x1002 }
+
+11-13 02:38:57.963 I/Input   ( 5523): injectMotionEvent: MotionEvent { action=ACTION_MOVE, actionButton=0, id[0]=0, x[0]=672.5, y[0]=1000.0, toolType[0]=TOOL_TYPE_UNKNOWN, buttonState=0, metaState=0, flags=0x0, edgeFlags=0x0, pointerCount=1, historySize=0, eventTime=423376, downTime=423376, deviceId=0, source=0x1002 }
+
+11-13 02:38:57.964 I/Input   ( 5523): injectMotionEvent: MotionEvent { action=ACTION_MOVE, actionButton=0, id[0]=0, x[0]=670.0, y[0]=1000.0, toolType[0]=TOOL_TYPE_UNKNOWN, buttonState=0, metaState=0, flags=0x0, edgeFlags=0x0, pointerCount=1, historySize=0, eventTime=423377, downTime=423377, deviceId=0, source=0x1002 }
+
+11-13 02:38:57.964 I/Input   ( 5523): injectMotionEvent: MotionEvent { action=ACTION_MOVE, actionButton=0, id[0]=0, x[0]=670.0, y[0]=1000.0, toolType[0]=TOOL_TYPE_UNKNOWN, buttonState=0, metaState=0, flags=0x0, edgeFlags=0x0, pointerCount=1, historySize=0, eventTime=423377, downTime=423377, deviceId=0, source=0x1002 }
+
+11-13 02:38:57.965 I/Input   ( 5523): injectMotionEvent: MotionEvent { action=ACTION_MOVE, actionButton=0, id[0]=0, x[0]=667.5, y[0]=1000.0, toolType[0]=TOOL_TYPE_UNKNOWN, buttonState=0, metaState=0, flags=0x0, edgeFlags=0x0, pointerCount=1, historySize=0, eventTime=423378, downTime=423378, deviceId=0, source=0x1002 }
+
+11-13 02:38:57.966 I/Input   ( 5523): injectMotionEvent: MotionEvent { action=ACTION_MOVE, actionButton=0, id[0]=0, x[0]=665.0, y[0]=1000.0, toolType[0]=TOOL_TYPE_UNKNOWN, buttonState=0, metaState=0, flags=0x0, edgeFlags=0x0, pointerCount=1, historySize=0, eventTime=423379, downTime=423379, deviceId=0, source=0x1002 }
+
+11-13 02:38:57.966 I/Input   ( 5523): injectMotionEvent: MotionEvent { action=ACTION_MOVE, actionButton=0, id[0]=0, x[0]=665.0, y[0]=1000.0, toolType[0]=TOOL_TYPE_UNKNOWN, buttonState=0, metaState=0, flags=0x0, edgeFlags=0x0, pointerCount=1, historySize=0, eventTime=423379, downTime=423379, deviceId=0, source=0x1002 }
+
+11-13 02:38:57.967 I/Input   ( 5523): injectMotionEvent: MotionEvent { action=ACTION_MOVE, actionButton=0, id[0]=0, x[0]=662.5, y[0]=1000.0, toolType[0]=TOOL_TYPE_UNKNOWN, buttonState=0, metaState=0, flags=0x0, edgeFlags=0x0, pointerCount=1, historySize=0, eventTime=423380, downTime=423380, deviceId=0, source=0x1002 }
+
+11-13 02:38:57.968 I/Input   ( 5523): injectMotionEvent: MotionEvent { action=ACTION_MOVE, actionButton=0, id[0]=0, x[0]=660.0, y[0]=1000.0, toolType[0]=TOOL_TYPE_UNKNOWN, buttonState=0, metaState=0, flags=0x0, edgeFlags=0x0, pointerCount=1, historySize=0, eventTime=423381, downTime=423381, deviceId=0, source=0x1002 }
+
+11-13 02:38:57.968 I/Input   ( 5523): injectMotionEvent: MotionEvent { action=ACTION_MOVE, actionButton=0, id[0]=0, x[0]=660.0, y[0]=1000.0, toolType[0]=TOOL_TYPE_UNKNOWN, buttonState=0, metaState=0, flags=0x0, edgeFlags=0x0, pointerCount=1, historySize=0, eventTime=423381, downTime=423381, deviceId=0, source=0x1002 }
+
+11-13 02:38:57.969 I/Input   ( 5523): injectMotionEvent: MotionEvent { action=ACTION_MOVE, actionButton=0, id[0]=0, x[0]=657.5, y[0]=1000.0, toolType[0]=TOOL_TYPE_UNKNOWN, buttonState=0, metaState=0, flags=0x0, edgeFlags=0x0, pointerCount=1, historySize=0, eventTime=423382, downTime=423382, deviceId=0, source=0x1002 }
+
+11-13 02:38:57.970 I/Input   ( 5523): injectMotionEvent: MotionEvent { action=ACTION_MOVE, actionButton=0, id[0]=0, x[0]=655.0, y[0]=1000.0, toolType[0]=TOOL_TYPE_UNKNOWN, buttonState=0, metaState=0, flags=0x0, edgeFlags=0x0, pointerCount=1, historySize=0, eventTime=423383, downTime=423383, deviceId=0, source=0x1002 }
+
+11-13 02:38:57.970 I/Input   ( 5523): injectMotionEvent: MotionEvent { action=ACTION_MOVE, actionButton=0, id[0]=0, x[0]=655.0, y[0]=1000.0, toolType[0]=TOOL_TYPE_UNKNOWN, buttonState=0, metaState=0, flags=0x0, edgeFlags=0x0, pointerCount=1, historySize=0, eventTime=423383, downTime=423383, deviceId=0, source=0x1002 }
+
+11-13 02:38:57.971 I/Input   ( 5523): injectMotionEvent: MotionEvent { action=ACTION_MOVE, actionButton=0, id[0]=0, x[0]=652.5, y[0]=1000.0, toolType[0]=TOOL_TYPE_UNKNOWN, buttonState=0, metaState=0, flags=0x0, edgeFlags=0x0, pointerCount=1, historySize=0, eventTime=423384, downTime=423384, deviceId=0, source=0x1002 }
+
+11-13 02:38:57.972 I/Input   ( 5523): injectMotionEvent: MotionEvent { action=ACTION_MOVE, actionButton=0, id[0]=0, x[0]=650.0, y[0]=1000.0, toolType[0]=TOOL_TYPE_UNKNOWN, buttonState=0, metaState=0, flags=0x0, edgeFlags=0x0, pointerCount=1, historySize=0, eventTime=423385, downTime=423385, deviceId=0, source=0x1002 }
+
+11-13 02:38:57.972 I/Input   ( 5523): injectMotionEvent: MotionEvent { action=ACTION_MOVE, actionButton=0, id[0]=0, x[0]=650.0, y[0]=1000.0, toolType[0]=TOOL_TYPE_UNKNOWN, buttonState=0, metaState=0, flags=0x0, edgeFlags=0x0, pointerCount=1, historySize=0, eventTime=423385, downTime=423385, deviceId=0, source=0x1002 }
+
+11-13 02:38:57.973 I/Input   ( 5523): injectMotionEvent: MotionEvent { action=ACTION_MOVE, actionButton=0, id[0]=0, x[0]=647.5, y[0]=1000.0, toolType[0]=TOOL_TYPE_UNKNOWN, buttonState=0, metaState=0, flags=0x0, edgeFlags=0x0, pointerCount=1, historySize=0, eventTime=423386, downTime=423386, deviceId=0, source=0x1002 }
+
+11-13 02:38:57.973 I/Input   ( 5523): injectMotionEvent: MotionEvent { action=ACTION_MOVE, actionButton=0, id[0]=0, x[0]=645.0, y[0]=1000.0, toolType[0]=TOOL_TYPE_UNKNOWN, buttonState=0, metaState=0, flags=0x0, edgeFlags=0x0, pointerCount=1, historySize=0, eventTime=423387, downTime=423387, deviceId=0, source=0x1002 }
+
+11-13 02:38:57.974 I/Input   ( 5523): injectMotionEvent: MotionEvent { action=ACTION_MOVE, actionButton=0, id[0]=0, x[0]=645.0, y[0]=1000.0, toolType[0]=TOOL_TYPE_UNKNOWN, buttonState=0, metaState=0, flags=0x0, edgeFlags=0x0, pointerCount=1, historySize=0, eventTime=423387, downTime=423387, deviceId=0, source=0x1002 }
+
+11-13 02:38:57.975 I/Input   ( 5523): injectMotionEvent: MotionEvent { action=ACTION_MOVE, actionButton=0, id[0]=0, x[0]=642.5, y[0]=1000.0, toolType[0]=TOOL_TYPE_UNKNOWN, buttonState=0, metaState=0, flags=0x0, edgeFlags=0x0, pointerCount=1, historySize=0, eventTime=423388, downTime=423388, deviceId=0, source=0x1002 }
+
+11-13 02:38:57.976 I/Input   ( 5523): injectMotionEvent: MotionEvent { action=ACTION_MOVE, actionButton=0, id[0]=0, x[0]=640.0, y[0]=1000.0, toolType[0]=TOOL_TYPE_UNKNOWN, buttonState=0, metaState=0, flags=0x0, edgeFlags=0x0, pointerCount=1, historySize=0, eventTime=423389, downTime=423389, deviceId=0, source=0x1002 }
+
+11-13 02:38:57.976 I/Input   ( 5523): injectMotionEvent: MotionEvent { action=ACTION_MOVE, actionButton=0, id[0]=0, x[0]=640.0, y[0]=1000.0, toolType[0]=TOOL_TYPE_UNKNOWN, buttonState=0, metaState=0, flags=0x0, edgeFlags=0x0, pointerCount=1, historySize=0, eventTime=423389, downTime=423389, deviceId=0, source=0x1002 }
+
+11-13 02:38:57.977 I/Input   ( 5523): injectMotionEvent: MotionEvent { action=ACTION_MOVE, actionButton=0, id[0]=0, x[0]=637.5, y[0]=1000.0, toolType[0]=TOOL_TYPE_UNKNOWN, buttonState=0, metaState=0, flags=0x0, edgeFlags=0x0, pointerCount=1, historySize=0, eventTime=423390, downTime=423390, deviceId=0, source=0x1002 }
+
+11-13 02:38:57.978 I/Input   ( 5523): injectMotionEvent: MotionEvent { action=ACTION_MOVE, actionButton=0, id[0]=0, x[0]=635.0, y[0]=1000.0, toolType[0]=TOOL_TYPE_UNKNOWN, buttonState=0, metaState=0, flags=0x0, edgeFlags=0x0, pointerCount=1, historySize=0, eventTime=423391, downTime=423391, deviceId=0, source=0x1002 }
+
+11-13 02:38:57.980 I/Input   ( 5523): injectMotionEvent: MotionEvent { action=ACTION_MOVE, actionButton=0, id[0]=0, x[0]=630.0, y[0]=1000.0, toolType[0]=TOOL_TYPE_UNKNOWN, buttonState=0, metaState=0, flags=0x0, edgeFlags=0x0, pointerCount=1, historySize=0, eventTime=423393, downTime=423393, deviceId=0, source=0x1002 }
+
+11-13 02:38:57.981 I/Input   ( 5523): injectMotionEvent: MotionEvent { action=ACTION_MOVE, actionButton=0, id[0]=0, x[0]=627.5, y[0]=1000.0, toolType[0]=TOOL_TYPE_UNKNOWN, buttonState=0, metaState=0, flags=0x0, edgeFlags=0x0, pointerCount=1, historySize=0, eventTime=423394, downTime=423394, deviceId=0, source=0x1002 }
+
+11-13 02:38:57.982 I/Input   ( 5523): injectMotionEvent: MotionEvent { action=ACTION_MOVE, actionButton=0, id[0]=0, x[0]=625.0, y[0]=1000.0, toolType[0]=TOOL_TYPE_UNKNOWN, buttonState=0, metaState=0, flags=0x0, edgeFlags=0x0, pointerCount=1, historySize=0, eventTime=423395, downTime=423395, deviceId=0, source=0x1002 }
+
+11-13 02:38:57.982 I/Input   ( 5523): injectMotionEvent: MotionEvent { action=ACTION_MOVE, actionButton=0, id[0]=0, x[0]=625.0, y[0]=1000.0, toolType[0]=TOOL_TYPE_UNKNOWN, buttonState=0, metaState=0, flags=0x0, edgeFlags=0x0, pointerCount=1, historySize=0, eventTime=423395, downTime=423395, deviceId=0, source=0x1002 }
+
+11-13 02:38:57.983 I/Input   ( 5523): injectMotionEvent: MotionEvent { action=ACTION_MOVE, actionButton=0, id[0]=0, x[0]=622.5, y[0]=1000.0, toolType[0]=TOOL_TYPE_UNKNOWN, buttonState=0, metaState=0, flags=0x0, edgeFlags=0x0, pointerCount=1, historySize=0, eventTime=423396, downTime=423396, deviceId=0, source=0x1002 }
+
+11-13 02:38:57.984 I/Input   ( 5523): injectMotionEvent: MotionEvent { action=ACTION_MOVE, actionButton=0, id[0]=0, x[0]=620.0, y[0]=1000.0, toolType[0]=TOOL_TYPE_UNKNOWN, buttonState=0, metaState=0, flags=0x0, edgeFlags=0x0, pointerCount=1, historySize=0, eventTime=423397, downTime=423397, deviceId=0, source=0x1002 }
+
+11-13 02:38:57.985 I/Input   ( 5523): injectMotionEvent: MotionEvent { action=ACTION_MOVE, actionButton=0, id[0]=0, x[0]=617.5, y[0]=1000.0, toolType[0]=TOOL_TYPE_UNKNOWN, buttonState=0, metaState=0, flags=0x0, edgeFlags=0x0, pointerCount=1, historySize=0, eventTime=423398, downTime=423398, deviceId=0, source=0x1002 }
+
+11-13 02:38:57.986 I/Input   ( 5523): injectMotionEvent: MotionEvent { action=ACTION_MOVE, actionButton=0, id[0]=0, x[0]=615.0, y[0]=1000.0, toolType[0]=TOOL_TYPE_UNKNOWN, buttonState=0, metaState=0, flags=0x0, edgeFlags=0x0, pointerCount=1, historySize=0, eventTime=423399, downTime=423399, deviceId=0, source=0x1002 }
+
+11-13 02:38:57.987 I/Input   ( 5523): injectMotionEvent: MotionEvent { action=ACTION_MOVE, actionButton=0, id[0]=0, x[0]=612.5, y[0]=1000.0, toolType[0]=TOOL_TYPE_UNKNOWN, buttonState=0, metaState=0, flags=0x0, edgeFlags=0x0, pointerCount=1, historySize=0, eventTime=423400, downTime=423400, deviceId=0, source=0x1002 }
+
+11-13 02:38:57.987 I/Input   ( 5523): injectMotionEvent: MotionEvent { action=ACTION_MOVE, actionButton=0, id[0]=0, x[0]=612.5, y[0]=1000.0, toolType[0]=TOOL_TYPE_UNKNOWN, buttonState=0, metaState=0, flags=0x0, edgeFlags=0x0, pointerCount=1, historySize=0, eventTime=423400, downTime=423400, deviceId=0, source=0x1002 }
+
+11-13 02:38:57.988 I/Input   ( 5523): injectMotionEvent: MotionEvent { action=ACTION_MOVE, actionButton=0, id[0]=0, x[0]=610.0, y[0]=1000.0, toolType[0]=TOOL_TYPE_UNKNOWN, buttonState=0, metaState=0, flags=0x0, edgeFlags=0x0, pointerCount=1, historySize=0, eventTime=423401, downTime=423401, deviceId=0, source=0x1002 }
+
+11-13 02:38:57.989 I/Input   ( 5523): injectMotionEvent: MotionEvent { action=ACTION_MOVE, actionButton=0, id[0]=0, x[0]=607.5, y[0]=1000.0, toolType[0]=TOOL_TYPE_UNKNOWN, buttonState=0, metaState=0, flags=0x0, edgeFlags=0x0, pointerCount=1, historySize=0, eventTime=423402, downTime=423402, deviceId=0, source=0x1002 }
+
+11-13 02:38:57.990 I/Input   ( 5523): injectMotionEvent: MotionEvent { action=ACTION_MOVE, actionButton=0, id[0]=0, x[0]=605.0, y[0]=1000.0, toolType[0]=TOOL_TYPE_UNKNOWN, buttonState=0, metaState=0, flags=0x0, edgeFlags=0x0, pointerCount=1, historySize=0, eventTime=423403, downTime=423403, deviceId=0, source=0x1002 }
+
+11-13 02:38:57.991 I/Input   ( 5523): injectMotionEvent: MotionEvent { action=ACTION_MOVE, actionButton=0, id[0]=0, x[0]=602.5, y[0]=1000.0, toolType[0]=TOOL_TYPE_UNKNOWN, buttonState=0, metaState=0, flags=0x0, edgeFlags=0x0, pointerCount=1, historySize=0, eventTime=423404, downTime=423404, deviceId=0, source=0x1002 }
+
+11-13 02:38:57.992 I/Input   ( 5523): injectMotionEvent: MotionEvent { action=ACTION_MOVE, actionButton=0, id[0]=0, x[0]=600.0, y[0]=1000.0, toolType[0]=TOOL_TYPE_UNKNOWN, buttonState=0, metaState=0, flags=0x0, edgeFlags=0x0, pointerCount=1, historySize=0, eventTime=423405, downTime=423405, deviceId=0, source=0x1002 }
+
+11-13 02:38:57.992 I/Input   ( 5523): injectMotionEvent: MotionEvent { action=ACTION_MOVE, actionButton=0, id[0]=0, x[0]=597.5, y[0]=1000.0, toolType[0]=TOOL_TYPE_UNKNOWN, buttonState=0, metaState=0, flags=0x0, edgeFlags=0x0, pointerCount=1, historySize=0, eventTime=423406, downTime=423406, deviceId=0, source=0x1002 }
+
+11-13 02:38:57.993 I/Input   ( 5523): injectMotionEvent: MotionEvent { action=ACTION_MOVE, actionButton=0, id[0]=0, x[0]=597.5, y[0]=1000.0, toolType[0]=TOOL_TYPE_UNKNOWN, buttonState=0, metaState=0, flags=0x0, edgeFlags=0x0, pointerCount=1, historySize=0, eventTime=423406, downTime=423406, deviceId=0, source=0x1002 }
+
+11-13 02:38:57.994 I/Input   ( 5523): injectMotionEvent: MotionEvent { action=ACTION_MOVE, actionButton=0, id[0]=0, x[0]=595.0, y[0]=1000.0, toolType[0]=TOOL_TYPE_UNKNOWN, buttonState=0, metaState=0, flags=0x0, edgeFlags=0x0, pointerCount=1, historySize=0, eventTime=423407, downTime=423407, deviceId=0, source=0x1002 }
+
+11-13 02:38:57.994 I/Input   ( 5523): injectMotionEvent: MotionEvent { action=ACTION_MOVE, actionButton=0, id[0]=0, x[0]=592.5, y[0]=1000.0, toolType[0]=TOOL_TYPE_UNKNOWN, buttonState=0, metaState=0, flags=0x0, edgeFlags=0x0, pointerCount=1, historySize=0, eventTime=423408, downTime=423408, deviceId=0, source=0x1002 }
+
+11-13 02:38:57.995 I/Input   ( 5523): injectMotionEvent: MotionEvent { action=ACTION_MOVE, actionButton=0, id[0]=0, x[0]=590.0, y[0]=1000.0, toolType[0]=TOOL_TYPE_UNKNOWN, buttonState=0, metaState=0, flags=0x0, edgeFlags=0x0, pointerCount=1, historySize=0, eventTime=423409, downTime=423409, deviceId=0, source=0x1002 }
+
+11-13 02:38:57.996 I/Input   ( 5523): injectMotionEvent: MotionEvent { action=ACTION_MOVE, actionButton=0, id[0]=0, x[0]=590.0, y[0]=1000.0, toolType[0]=TOOL_TYPE_UNKNOWN, buttonState=0, metaState=0, flags=0x0, edgeFlags=0x0, pointerCount=1, historySize=0, eventTime=423409, downTime=423409, deviceId=0, source=0x1002 }
+
+11-13 02:38:57.997 I/Input   ( 5523): injectMotionEvent: MotionEvent { action=ACTION_MOVE, actionButton=0, id[0]=0, x[0]=587.5, y[0]=1000.0, toolType[0]=TOOL_TYPE_UNKNOWN, buttonState=0, metaState=0, flags=0x0, edgeFlags=0x0, pointerCount=1, historySize=0, eventTime=423410, downTime=423410, deviceId=0, source=0x1002 }
+
+11-13 02:38:57.998 I/Input   ( 5523): injectMotionEvent: MotionEvent { action=ACTION_MOVE, actionButton=0, id[0]=0, x[0]=585.0, y[0]=1000.0, toolType[0]=TOOL_TYPE_UNKNOWN, buttonState=0, metaState=0, flags=0x0, edgeFlags=0x0, pointerCount=1, historySize=0, eventTime=423411, downTime=423411, deviceId=0, source=0x1002 }
+
+11-13 02:38:57.999 I/Input   ( 5523): injectMotionEvent: MotionEvent { action=ACTION_MOVE, actionButton=0, id[0]=0, x[0]=582.5, y[0]=1000.0, toolType[0]=TOOL_TYPE_UNKNOWN, buttonState=0, metaState=0, flags=0x0, edgeFlags=0x0, pointerCount=1, historySize=0, eventTime=423412, downTime=423412, deviceId=0, source=0x1002 }
+
+11-13 02:38:57.999 I/Input   ( 5523): injectMotionEvent: MotionEvent { action=ACTION_MOVE, actionButton=0, id[0]=0, x[0]=582.5, y[0]=1000.0, toolType[0]=TOOL_TYPE_UNKNOWN, buttonState=0, metaState=0, flags=0x0, edgeFlags=0x0, pointerCount=1, historySize=0, eventTime=423412, downTime=423412, deviceId=0, source=0x1002 }
+
+11-13 02:38:58.000 I/Input   ( 5523): injectMotionEvent: MotionEvent { action=ACTION_MOVE, actionButton=0, id[0]=0, x[0]=580.0, y[0]=1000.0, toolType[0]=TOOL_TYPE_UNKNOWN, buttonState=0, metaState=0, flags=0x0, edgeFlags=0x0, pointerCount=1, historySize=0, eventTime=423413, downTime=423413, deviceId=0, source=0x1002 }
+
+11-13 02:38:58.001 I/Input   ( 5523): injectMotionEvent: MotionEvent { action=ACTION_MOVE, actionButton=0, id[0]=0, x[0]=577.5, y[0]=1000.0, toolType[0]=TOOL_TYPE_UNKNOWN, buttonState=0, metaState=0, flags=0x0, edgeFlags=0x0, pointerCount=1, historySize=0, eventTime=423414, downTime=423414, deviceId=0, source=0x1002 }
+
+11-13 02:38:58.001 I/Input   ( 5523): injectMotionEvent: MotionEvent { action=ACTION_MOVE, actionButton=0, id[0]=0, x[0]=577.5, y[0]=1000.0, toolType[0]=TOOL_TYPE_UNKNOWN, buttonState=0, metaState=0, flags=0x0, edgeFlags=0x0, pointerCount=1, historySize=0, eventTime=423414, downTime=423414, deviceId=0, source=0x1002 }
+
+11-13 02:38:58.002 I/Input   ( 5523): injectMotionEvent: MotionEvent { action=ACTION_MOVE, actionButton=0, id[0]=0, x[0]=575.0, y[0]=1000.0, toolType[0]=TOOL_TYPE_UNKNOWN, buttonState=0, metaState=0, flags=0x0, edgeFlags=0x0, pointerCount=1, historySize=0, eventTime=423415, downTime=423415, deviceId=0, source=0x1002 }
+
+11-13 02:38:58.003 I/Input   ( 5523): injectMotionEvent: MotionEvent { action=ACTION_MOVE, actionButton=0, id[0]=0, x[0]=572.5, y[0]=1000.0, toolType[0]=TOOL_TYPE_UNKNOWN, buttonState=0, metaState=0, flags=0x0, edgeFlags=0x0, pointerCount=1, historySize=0, eventTime=423416, downTime=423416, deviceId=0, source=0x1002 }
+
+11-13 02:38:58.003 I/Input   ( 5523): injectMotionEvent: MotionEvent { action=ACTION_MOVE, actionButton=0, id[0]=0, x[0]=572.5, y[0]=1000.0, toolType[0]=TOOL_TYPE_UNKNOWN, buttonState=0, metaState=0, flags=0x0, edgeFlags=0x0, pointerCount=1, historySize=0, eventTime=423416, downTime=423416, deviceId=0, source=0x1002 }
+
+11-13 02:38:58.004 I/Input   ( 5523): injectMotionEvent: MotionEvent { action=ACTION_MOVE, actionButton=0, id[0]=0, x[0]=570.0, y[0]=1000.0, toolType[0]=TOOL_TYPE_UNKNOWN, buttonState=0, metaState=0, flags=0x0, edgeFlags=0x0, pointerCount=1, historySize=0, eventTime=423417, downTime=423417, deviceId=0, source=0x1002 }
+
+11-13 02:38:58.005 I/Input   ( 5523): injectMotionEvent: MotionEvent { action=ACTION_MOVE, actionButton=0, id[0]=0, x[0]=567.5, y[0]=1000.0, toolType[0]=TOOL_TYPE_UNKNOWN, buttonState=0, metaState=0, flags=0x0, edgeFlags=0x0, pointerCount=1, historySize=0, eventTime=423418, downTime=423418, deviceId=0, source=0x1002 }
+
+11-13 02:38:58.005 I/Input   ( 5523): injectMotionEvent: MotionEvent { action=ACTION_MOVE, actionButton=0, id[0]=0, x[0]=567.5, y[0]=1000.0, toolType[0]=TOOL_TYPE_UNKNOWN, buttonState=0, metaState=0, flags=0x0, edgeFlags=0x0, pointerCount=1, historySize=0, eventTime=423418, downTime=423418, deviceId=0, source=0x1002 }
+
+11-13 02:38:58.006 I/Input   ( 5523): injectMotionEvent: MotionEvent { action=ACTION_MOVE, actionButton=0, id[0]=0, x[0]=565.0, y[0]=1000.0, toolType[0]=TOOL_TYPE_UNKNOWN, buttonState=0, metaState=0, flags=0x0, edgeFlags=0x0, pointerCount=1, historySize=0, eventTime=423419, downTime=423419, deviceId=0, source=0x1002 }
+
+11-13 02:38:58.007 I/Input   ( 5523): injectMotionEvent: MotionEvent { action=ACTION_MOVE, actionButton=0, id[0]=0, x[0]=562.5, y[0]=1000.0, toolType[0]=TOOL_TYPE_UNKNOWN, buttonState=0, metaState=0, flags=0x0, edgeFlags=0x0, pointerCount=1, historySize=0, eventTime=423420, downTime=423420, deviceId=0, source=0x1002 }
+
+11-13 02:38:58.007 I/Input   ( 5523): injectMotionEvent: MotionEvent { action=ACTION_MOVE, actionButton=0, id[0]=0, x[0]=560.0, y[0]=1000.0, toolType[0]=TOOL_TYPE_UNKNOWN, buttonState=0, metaState=0, flags=0x0, edgeFlags=0x0, pointerCount=1, historySize=0, eventTime=423421, downTime=423421, deviceId=0, source=0x1002 }
+
+11-13 02:38:58.009 I/Input   ( 5523): injectMotionEvent: MotionEvent { action=ACTION_MOVE, actionButton=0, id[0]=0, x[0]=557.5, y[0]=1000.0, toolType[0]=TOOL_TYPE_UNKNOWN, buttonState=0, metaState=0, flags=0x0, edgeFlags=0x0, pointerCount=1, historySize=0, eventTime=423422, downTime=423422, deviceId=0, source=0x1002 }
+
+11-13 02:38:58.009 I/Input   ( 5523): injectMotionEvent: MotionEvent { action=ACTION_MOVE, actionButton=0, id[0]=0, x[0]=557.5, y[0]=1000.0, toolType[0]=TOOL_TYPE_UNKNOWN, buttonState=0, metaState=0, flags=0x0, edgeFlags=0x0, pointerCount=1, historySize=0, eventTime=423422, downTime=423422, deviceId=0, source=0x1002 }
+
+11-13 02:38:58.010 I/Input   ( 5523): injectMotionEvent: MotionEvent { action=ACTION_MOVE, actionButton=0, id[0]=0, x[0]=555.0, y[0]=1000.0, toolType[0]=TOOL_TYPE_UNKNOWN, buttonState=0, metaState=0, flags=0x0, edgeFlags=0x0, pointerCount=1, historySize=0, eventTime=423423, downTime=423423, deviceId=0, source=0x1002 }
+
+11-13 02:38:58.010 I/Input   ( 5523): injectMotionEvent: MotionEvent { action=ACTION_MOVE, actionButton=0, id[0]=0, x[0]=552.5, y[0]=1000.0, toolType[0]=TOOL_TYPE_UNKNOWN, buttonState=0, metaState=0, flags=0x0, edgeFlags=0x0, pointerCount=1, historySize=0, eventTime=423424, downTime=423424, deviceId=0, source=0x1002 }
+
+11-13 02:38:58.011 I/Input   ( 5523): injectMotionEvent: MotionEvent { action=ACTION_MOVE, actionButton=0, id[0]=0, x[0]=552.5, y[0]=1000.0, toolType[0]=TOOL_TYPE_UNKNOWN, buttonState=0, metaState=0, flags=0x0, edgeFlags=0x0, pointerCount=1, historySize=0, eventTime=423424, downTime=423424, deviceId=0, source=0x1002 }
+
+11-13 02:38:58.012 I/Input   ( 5523): injectMotionEvent: MotionEvent { action=ACTION_MOVE, actionButton=0, id[0]=0, x[0]=550.0, y[0]=1000.0, toolType[0]=TOOL_TYPE_UNKNOWN, buttonState=0, metaState=0, flags=0x0, edgeFlags=0x0, pointerCount=1, historySize=0, eventTime=423425, downTime=423425, deviceId=0, source=0x1002 }
+
+11-13 02:38:58.012 I/Input   ( 5523): injectMotionEvent: MotionEvent { action=ACTION_MOVE, actionButton=0, id[0]=0, x[0]=550.0, y[0]=1000.0, toolType[0]=TOOL_TYPE_UNKNOWN, buttonState=0, metaState=0, flags=0x0, edgeFlags=0x0, pointerCount=1, historySize=0, eventTime=423425, downTime=423425, deviceId=0, source=0x1002 }
+
+11-13 02:38:58.013 I/Input   ( 5523): injectMotionEvent: MotionEvent { action=ACTION_MOVE, actionButton=0, id[0]=0, x[0]=547.5, y[0]=1000.0, toolType[0]=TOOL_TYPE_UNKNOWN, buttonState=0, metaState=0, flags=0x0, edgeFlags=0x0, pointerCount=1, historySize=0, eventTime=423426, downTime=423426, deviceId=0, source=0x1002 }
+
+11-13 02:38:58.014 I/Input   ( 5523): injectMotionEvent: MotionEvent { action=ACTION_MOVE, actionButton=0, id[0]=0, x[0]=545.0, y[0]=1000.0, toolType[0]=TOOL_TYPE_UNKNOWN, buttonState=0, metaState=0, flags=0x0, edgeFlags=0x0, pointerCount=1, historySize=0, eventTime=423427, downTime=423427, deviceId=0, source=0x1002 }
+
+11-13 02:38:58.015 I/Input   ( 5523): injectMotionEvent: MotionEvent { action=ACTION_MOVE, actionButton=0, id[0]=0, x[0]=542.5, y[0]=1000.0, toolType[0]=TOOL_TYPE_UNKNOWN, buttonState=0, metaState=0, flags=0x0, edgeFlags=0x0, pointerCount=1, historySize=0, eventTime=423428, downTime=423428, deviceId=0, source=0x1002 }
+
+11-13 02:38:58.015 I/Input   ( 5523): injectMotionEvent: MotionEvent { action=ACTION_MOVE, actionButton=0, id[0]=0, x[0]=542.5, y[0]=1000.0, toolType[0]=TOOL_TYPE_UNKNOWN, buttonState=0, metaState=0, flags=0x0, edgeFlags=0x0, pointerCount=1, historySize=0, eventTime=423428, downTime=423428, deviceId=0, source=0x1002 }
+
+11-13 02:38:58.016 I/Input   ( 5523): injectMotionEvent: MotionEvent { action=ACTION_MOVE, actionButton=0, id[0]=0, x[0]=540.0, y[0]=1000.0, toolType[0]=TOOL_TYPE_UNKNOWN, buttonState=0, metaState=0, flags=0x0, edgeFlags=0x0, pointerCount=1, historySize=0, eventTime=423429, downTime=423429, deviceId=0, source=0x1002 }
+
+11-13 02:38:58.017 I/Input   ( 5523): injectMotionEvent: MotionEvent { action=ACTION_MOVE, actionButton=0, id[0]=0, x[0]=537.5, y[0]=1000.0, toolType[0]=TOOL_TYPE_UNKNOWN, buttonState=0, metaState=0, flags=0x0, edgeFlags=0x0, pointerCount=1, historySize=0, eventTime=423430, downTime=423430, deviceId=0, source=0x1002 }
+
+11-13 02:38:58.017 I/Input   ( 5523): injectMotionEvent: MotionEvent { action=ACTION_MOVE, actionButton=0, id[0]=0, x[0]=537.5, y[0]=1000.0, toolType[0]=TOOL_TYPE_UNKNOWN, buttonState=0, metaState=0, flags=0x0, edgeFlags=0x0, pointerCount=1, historySize=0, eventTime=423430, downTime=423430, deviceId=0, source=0x1002 }
+
+11-13 02:38:58.018 I/Input   ( 5523): injectMotionEvent: MotionEvent { action=ACTION_MOVE, actionButton=0, id[0]=0, x[0]=535.0, y[0]=1000.0, toolType[0]=TOOL_TYPE_UNKNOWN, buttonState=0, metaState=0, flags=0x0, edgeFlags=0x0, pointerCount=1, historySize=0, eventTime=423431, downTime=423431, deviceId=0, source=0x1002 }
+
+11-13 02:38:58.019 I/Input   ( 5523): injectMotionEvent: MotionEvent { action=ACTION_MOVE, actionButton=0, id[0]=0, x[0]=532.5, y[0]=1000.0, toolType[0]=TOOL_TYPE_UNKNOWN, buttonState=0, metaState=0, flags=0x0, edgeFlags=0x0, pointerCount=1, historySize=0, eventTime=423432, downTime=423432, deviceId=0, source=0x1002 }
+
+11-13 02:38:58.019 I/Input   ( 5523): injectMotionEvent: MotionEvent { action=ACTION_MOVE, actionButton=0, id[0]=0, x[0]=532.5, y[0]=1000.0, toolType[0]=TOOL_TYPE_UNKNOWN, buttonState=0, metaState=0, flags=0x0, edgeFlags=0x0, pointerCount=1, historySize=0, eventTime=423432, downTime=423432, deviceId=0, source=0x1002 }
+
+11-13 02:38:58.020 I/Input   ( 5523): injectMotionEvent: MotionEvent { action=ACTION_MOVE, actionButton=0, id[0]=0, x[0]=530.0, y[0]=1000.0, toolType[0]=TOOL_TYPE_UNKNOWN, buttonState=0, metaState=0, flags=0x0, edgeFlags=0x0, pointerCount=1, historySize=0, eventTime=423433, downTime=423433, deviceId=0, source=0x1002 }
+
+11-13 02:38:58.020 I/Input   ( 5523): injectMotionEvent: MotionEvent { action=ACTION_MOVE, actionButton=0, id[0]=0, x[0]=530.0, y[0]=1000.0, toolType[0]=TOOL_TYPE_UNKNOWN, buttonState=0, metaState=0, flags=0x0, edgeFlags=0x0, pointerCount=1, historySize=0, eventTime=423433, downTime=423433, deviceId=0, source=0x1002 }
+
+11-13 02:38:58.021 I/Input   ( 5523): injectMotionEvent: MotionEvent { action=ACTION_MOVE, actionButton=0, id[0]=0, x[0]=527.5, y[0]=1000.0, toolType[0]=TOOL_TYPE_UNKNOWN, buttonState=0, metaState=0, flags=0x0, edgeFlags=0x0, pointerCount=1, historySize=0, eventTime=423434, downTime=423434, deviceId=0, source=0x1002 }
+
+11-13 02:38:58.022 I/Input   ( 5523): injectMotionEvent: MotionEvent { action=ACTION_MOVE, actionButton=0, id[0]=0, x[0]=525.0, y[0]=1000.0, toolType[0]=TOOL_TYPE_UNKNOWN, buttonState=0, metaState=0, flags=0x0, edgeFlags=0x0, pointerCount=1, historySize=0, eventTime=423435, downTime=423435, deviceId=0, source=0x1002 }
+
+11-13 02:38:58.023 I/Input   ( 5523): injectMotionEvent: MotionEvent { action=ACTION_MOVE, actionButton=0, id[0]=0, x[0]=522.5, y[0]=1000.0, toolType[0]=TOOL_TYPE_UNKNOWN, buttonState=0, metaState=0, flags=0x0, edgeFlags=0x0, pointerCount=1, historySize=0, eventTime=423436, downTime=423436, deviceId=0, source=0x1002 }
+
+11-13 02:38:58.023 I/Input   ( 5523): injectMotionEvent: MotionEvent { action=ACTION_MOVE, actionButton=0, id[0]=0, x[0]=522.5, y[0]=1000.0, toolType[0]=TOOL_TYPE_UNKNOWN, buttonState=0, metaState=0, flags=0x0, edgeFlags=0x0, pointerCount=1, historySize=0, eventTime=423436, downTime=423436, deviceId=0, source=0x1002 }
+
+11-13 02:38:58.024 I/Input   ( 5523): injectMotionEvent: MotionEvent { action=ACTION_MOVE, actionButton=0, id[0]=0, x[0]=520.0, y[0]=1000.0, toolType[0]=TOOL_TYPE_UNKNOWN, buttonState=0, metaState=0, flags=0x0, edgeFlags=0x0, pointerCount=1, historySize=0, eventTime=423437, downTime=423437, deviceId=0, source=0x1002 }
+
+11-13 02:38:58.025 I/Input   ( 5523): injectMotionEvent: MotionEvent { action=ACTION_MOVE, actionButton=0, id[0]=0, x[0]=517.5, y[0]=1000.0, toolType[0]=TOOL_TYPE_UNKNOWN, buttonState=0, metaState=0, flags=0x0, edgeFlags=0x0, pointerCount=1, historySize=0, eventTime=423438, downTime=423438, deviceId=0, source=0x1002 }
+
+11-13 02:38:58.025 I/Input   ( 5523): injectMotionEvent: MotionEvent { action=ACTION_MOVE, actionButton=0, id[0]=0, x[0]=517.5, y[0]=1000.0, toolType[0]=TOOL_TYPE_UNKNOWN, buttonState=0, metaState=0, flags=0x0, edgeFlags=0x0, pointerCount=1, historySize=0, eventTime=423438, downTime=423438, deviceId=0, source=0x1002 }
+
+11-13 02:38:58.026 I/Input   ( 5523): injectMotionEvent: MotionEvent { action=ACTION_MOVE, actionButton=0, id[0]=0, x[0]=515.0, y[0]=1000.0, toolType[0]=TOOL_TYPE_UNKNOWN, buttonState=0, metaState=0, flags=0x0, edgeFlags=0x0, pointerCount=1, historySize=0, eventTime=423439, downTime=423439, deviceId=0, source=0x1002 }
+
+11-13 02:38:58.027 I/Input   ( 5523): injectMotionEvent: MotionEvent { action=ACTION_MOVE, actionButton=0, id[0]=0, x[0]=512.5, y[0]=1000.0, toolType[0]=TOOL_TYPE_UNKNOWN, buttonState=0, metaState=0, flags=0x0, edgeFlags=0x0, pointerCount=1, historySize=0, eventTime=423440, downTime=423440, deviceId=0, source=0x1002 }
+
+11-13 02:38:58.027 I/Input   ( 5523): injectMotionEvent: MotionEvent { action=ACTION_MOVE, actionButton=0, id[0]=0, x[0]=512.5, y[0]=1000.0, toolType[0]=TOOL_TYPE_UNKNOWN, buttonState=0, metaState=0, flags=0x0, edgeFlags=0x0, pointerCount=1, historySize=0, eventTime=423440, downTime=423440, deviceId=0, source=0x1002 }
+
+11-13 02:38:58.028 I/Input   ( 5523): injectMotionEvent: MotionEvent { action=ACTION_MOVE, actionButton=0, id[0]=0, x[0]=510.0, y[0]=1000.0, toolType[0]=TOOL_TYPE_UNKNOWN, buttonState=0, metaState=0, flags=0x0, edgeFlags=0x0, pointerCount=1, historySize=0, eventTime=423441, downTime=423441, deviceId=0, source=0x1002 }
+
+11-13 02:38:58.028 I/Input   ( 5523): injectMotionEvent: MotionEvent { action=ACTION_MOVE, actionButton=0, id[0]=0, x[0]=507.50003, y[0]=1000.0, toolType[0]=TOOL_TYPE_UNKNOWN, buttonState=0, metaState=0, flags=0x0, edgeFlags=0x0, pointerCount=1, historySize=0, eventTime=423442, downTime=423442, deviceId=0, source=0x1002 }
+
+11-13 02:38:58.029 I/Input   ( 5523): injectMotionEvent: MotionEvent { action=ACTION_MOVE, actionButton=0, id[0]=0, x[0]=507.50003, y[0]=1000.0, toolType[0]=TOOL_TYPE_UNKNOWN, buttonState=0, metaState=0, flags=0x0, edgeFlags=0x0, pointerCount=1, historySize=0, eventTime=423442, downTime=423442, deviceId=0, source=0x1002 }
+
+11-13 02:38:58.030 I/Input   ( 5523): injectMotionEvent: MotionEvent { action=ACTION_MOVE, actionButton=0, id[0]=0, x[0]=505.00003, y[0]=1000.0, toolType[0]=TOOL_TYPE_UNKNOWN, buttonState=0, metaState=0, flags=0x0, edgeFlags=0x0, pointerCount=1, historySize=0, eventTime=423443, downTime=423443, deviceId=0, source=0x1002 }
+
+11-13 02:38:58.030 I/Input   ( 5523): injectMotionEvent: MotionEvent { action=ACTION_MOVE, actionButton=0, id[0]=0, x[0]=505.00003, y[0]=1000.0, toolType[0]=TOOL_TYPE_UNKNOWN, buttonState=0, metaState=0, flags=0x0, edgeFlags=0x0, pointerCount=1, historySize=0, eventTime=423443, downTime=423443, deviceId=0, source=0x1002 }
+
+11-13 02:38:58.031 I/Input   ( 5523): injectMotionEvent: MotionEvent { action=ACTION_MOVE, actionButton=0, id[0]=0, x[0]=502.50003, y[0]=1000.0, toolType[0]=TOOL_TYPE_UNKNOWN, buttonState=0, metaState=0, flags=0x0, edgeFlags=0x0, pointerCount=1, historySize=0, eventTime=423444, downTime=423444, deviceId=0, source=0x1002 }
+
+11-13 02:38:58.032 I/Input   ( 5523): injectMotionEvent: MotionEvent { action=ACTION_MOVE, actionButton=0, id[0]=0, x[0]=499.99997, y[0]=1000.0, toolType[0]=TOOL_TYPE_UNKNOWN, buttonState=0, metaState=0, flags=0x0, edgeFlags=0x0, pointerCount=1, historySize=0, eventTime=423445, downTime=423445, deviceId=0, source=0x1002 }
+
+11-13 02:38:58.032 I/Input   ( 5523): injectMotionEvent: MotionEvent { action=ACTION_MOVE, actionButton=0, id[0]=0, x[0]=499.99997, y[0]=1000.0, toolType[0]=TOOL_TYPE_UNKNOWN, buttonState=0, metaState=0, flags=0x0, edgeFlags=0x0, pointerCount=1, historySize=0, eventTime=423445, downTime=423445, deviceId=0, source=0x1002 }
+
+11-13 02:38:58.033 I/Input   ( 5523): injectMotionEvent: MotionEvent { action=ACTION_MOVE, actionButton=0, id[0]=0, x[0]=497.49997, y[0]=1000.0, toolType[0]=TOOL_TYPE_UNKNOWN, buttonState=0, metaState=0, flags=0x0, edgeFlags=0x0, pointerCount=1, historySize=0, eventTime=423446, downTime=423446, deviceId=0, source=0x1002 }
+
+11-13 02:38:58.034 I/Input   ( 5523): injectMotionEvent: MotionEvent { action=ACTION_MOVE, actionButton=0, id[0]=0, x[0]=494.99997, y[0]=1000.0, toolType[0]=TOOL_TYPE_UNKNOWN, buttonState=0, metaState=0, flags=0x0, edgeFlags=0x0, pointerCount=1, historySize=0, eventTime=423447, downTime=423447, deviceId=0, source=0x1002 }
+
+11-13 02:38:58.035 I/Input   ( 5523): injectMotionEvent: MotionEvent { action=ACTION_MOVE, actionButton=0, id[0]=0, x[0]=492.5, y[0]=1000.0, toolType[0]=TOOL_TYPE_UNKNOWN, buttonState=0, metaState=0, flags=0x0, edgeFlags=0x0, pointerCount=1, historySize=0, eventTime=423448, downTime=423448, deviceId=0, source=0x1002 }
+
+11-13 02:38:58.036 I/Input   ( 5523): injectMotionEvent: MotionEvent { action=ACTION_MOVE, actionButton=0, id[0]=0, x[0]=490.0, y[0]=1000.0, toolType[0]=TOOL_TYPE_UNKNOWN, buttonState=0, metaState=0, flags=0x0, edgeFlags=0x0, pointerCount=1, historySize=0, eventTime=423449, downTime=423449, deviceId=0, source=0x1002 }
+
+11-13 02:38:58.036 I/Input   ( 5523): injectMotionEvent: MotionEvent { action=ACTION_MOVE, actionButton=0, id[0]=0, x[0]=490.0, y[0]=1000.0, toolType[0]=TOOL_TYPE_UNKNOWN, buttonState=0, metaState=0, flags=0x0, edgeFlags=0x0, pointerCount=1, historySize=0, eventTime=423449, downTime=423449, deviceId=0, source=0x1002 }
+
+11-13 02:38:58.037 I/Input   ( 5523): injectMotionEvent: MotionEvent { action=ACTION_MOVE, actionButton=0, id[0]=0, x[0]=487.5, y[0]=1000.0, toolType[0]=TOOL_TYPE_UNKNOWN, buttonState=0, metaState=0, flags=0x0, edgeFlags=0x0, pointerCount=1, historySize=0, eventTime=423450, downTime=423450, deviceId=0, source=0x1002 }
+
+11-13 02:38:58.038 I/Input   ( 5523): injectMotionEvent: MotionEvent { action=ACTION_MOVE, actionButton=0, id[0]=0, x[0]=485.0, y[0]=1000.0, toolType[0]=TOOL_TYPE_UNKNOWN, buttonState=0, metaState=0, flags=0x0, edgeFlags=0x0, pointerCount=1, historySize=0, eventTime=423451, downTime=423451, deviceId=0, source=0x1002 }
+
+11-13 02:38:58.039 I/Input   ( 5523): injectMotionEvent: MotionEvent { action=ACTION_MOVE, actionButton=0, id[0]=0, x[0]=482.5, y[0]=1000.0, toolType[0]=TOOL_TYPE_UNKNOWN, buttonState=0, metaState=0, flags=0x0, edgeFlags=0x0, pointerCount=1, historySize=0, eventTime=423452, downTime=423452, deviceId=0, source=0x1002 }
+
+11-13 02:38:58.040 I/Input   ( 5523): injectMotionEvent: MotionEvent { action=ACTION_MOVE, actionButton=0, id[0]=0, x[0]=480.0, y[0]=1000.0, toolType[0]=TOOL_TYPE_UNKNOWN, buttonState=0, metaState=0, flags=0x0, edgeFlags=0x0, pointerCount=1, historySize=0, eventTime=423453, downTime=423453, deviceId=0, source=0x1002 }
+
+11-13 02:38:58.040 I/Input   ( 5523): injectMotionEvent: MotionEvent { action=ACTION_MOVE, actionButton=0, id[0]=0, x[0]=477.5, y[0]=1000.0, toolType[0]=TOOL_TYPE_UNKNOWN, buttonState=0, metaState=0, flags=0x0, edgeFlags=0x0, pointerCount=1, historySize=0, eventTime=423454, downTime=423454, deviceId=0, source=0x1002 }
+
+11-13 02:38:58.041 I/Input   ( 5523): injectMotionEvent: MotionEvent { action=ACTION_MOVE, actionButton=0, id[0]=0, x[0]=477.5, y[0]=1000.0, toolType[0]=TOOL_TYPE_UNKNOWN, buttonState=0, metaState=0, flags=0x0, edgeFlags=0x0, pointerCount=1, historySize=0, eventTime=423454, downTime=423454, deviceId=0, source=0x1002 }
+
+11-13 02:38:58.042 I/Input   ( 5523): injectMotionEvent: MotionEvent { action=ACTION_MOVE, actionButton=0, id[0]=0, x[0]=475.0, y[0]=1000.0, toolType[0]=TOOL_TYPE_UNKNOWN, buttonState=0, metaState=0, flags=0x0, edgeFlags=0x0, pointerCount=1, historySize=0, eventTime=423455, downTime=423455, deviceId=0, source=0x1002 }
+
+11-13 02:38:58.043 I/Input   ( 5523): injectMotionEvent: MotionEvent { action=ACTION_MOVE, actionButton=0, id[0]=0, x[0]=472.5, y[0]=1000.0, toolType[0]=TOOL_TYPE_UNKNOWN, buttonState=0, metaState=0, flags=0x0, edgeFlags=0x0, pointerCount=1, historySize=0, eventTime=423456, downTime=423456, deviceId=0, source=0x1002 }
+
+11-13 02:38:58.044 I/Input   ( 5523): injectMotionEvent: MotionEvent { action=ACTION_MOVE, actionButton=0, id[0]=0, x[0]=470.0, y[0]=1000.0, toolType[0]=TOOL_TYPE_UNKNOWN, buttonState=0, metaState=0, flags=0x0, edgeFlags=0x0, pointerCount=1, historySize=0, eventTime=423457, downTime=423457, deviceId=0, source=0x1002 }
+
+11-13 02:38:58.044 I/Input   ( 5523): injectMotionEvent: MotionEvent { action=ACTION_MOVE, actionButton=0, id[0]=0, x[0]=470.0, y[0]=1000.0, toolType[0]=TOOL_TYPE_UNKNOWN, buttonState=0, metaState=0, flags=0x0, edgeFlags=0x0, pointerCount=1, historySize=0, eventTime=423457, downTime=423457, deviceId=0, source=0x1002 }
+
+11-13 02:38:58.045 I/Input   ( 5523): injectMotionEvent: MotionEvent { action=ACTION_MOVE, actionButton=0, id[0]=0, x[0]=467.5, y[0]=1000.0, toolType[0]=TOOL_TYPE_UNKNOWN, buttonState=0, metaState=0, flags=0x0, edgeFlags=0x0, pointerCount=1, historySize=0, eventTime=423458, downTime=423458, deviceId=0, source=0x1002 }
+
+11-13 02:38:58.046 I/Input   ( 5523): injectMotionEvent: MotionEvent { action=ACTION_MOVE, actionButton=0, id[0]=0, x[0]=465.0, y[0]=1000.0, toolType[0]=TOOL_TYPE_UNKNOWN, buttonState=0, metaState=0, flags=0x0, edgeFlags=0x0, pointerCount=1, historySize=0, eventTime=423459, downTime=423459, deviceId=0, source=0x1002 }
+
+11-13 02:38:58.047 I/Input   ( 5523): injectMotionEvent: MotionEvent { action=ACTION_MOVE, actionButton=0, id[0]=0, x[0]=462.5, y[0]=1000.0, toolType[0]=TOOL_TYPE_UNKNOWN, buttonState=0, metaState=0, flags=0x0, edgeFlags=0x0, pointerCount=1, historySize=0, eventTime=423460, downTime=423460, deviceId=0, source=0x1002 }
+
+11-13 02:38:58.048 I/Input   ( 5523): injectMotionEvent: MotionEvent { action=ACTION_MOVE, actionButton=0, id[0]=0, x[0]=460.00003, y[0]=1000.0, toolType[0]=TOOL_TYPE_UNKNOWN, buttonState=0, metaState=0, flags=0x0, edgeFlags=0x0, pointerCount=1, historySize=0, eventTime=423461, downTime=423461, deviceId=0, source=0x1002 }
+
+11-13 02:38:58.049 I/Input   ( 5523): injectMotionEvent: MotionEvent { action=ACTION_MOVE, actionButton=0, id[0]=0, x[0]=457.50003, y[0]=1000.0, toolType[0]=TOOL_TYPE_UNKNOWN, buttonState=0, metaState=0, flags=0x0, edgeFlags=0x0, pointerCount=1, historySize=0, eventTime=423462, downTime=423462, deviceId=0, source=0x1002 }
+
+11-13 02:38:58.050 I/Input   ( 5523): injectMotionEvent: MotionEvent { action=ACTION_MOVE, actionButton=0, id[0]=0, x[0]=455.00003, y[0]=1000.0, toolType[0]=TOOL_TYPE_UNKNOWN, buttonState=0, metaState=0, flags=0x0, edgeFlags=0x0, pointerCount=1, historySize=0, eventTime=423463, downTime=423463, deviceId=0, source=0x1002 }
+
+11-13 02:38:58.051 I/Input   ( 5523): injectMotionEvent: MotionEvent { action=ACTION_MOVE, actionButton=0, id[0]=0, x[0]=452.49997, y[0]=1000.0, toolType[0]=TOOL_TYPE_UNKNOWN, buttonState=0, metaState=0, flags=0x0, edgeFlags=0x0, pointerCount=1, historySize=0, eventTime=423464, downTime=423464, deviceId=0, source=0x1002 }
+
+11-13 02:38:58.052 I/Input   ( 5523): injectMotionEvent: MotionEvent { action=ACTION_MOVE, actionButton=0, id[0]=0, x[0]=449.99997, y[0]=1000.0, toolType[0]=TOOL_TYPE_UNKNOWN, buttonState=0, metaState=0, flags=0x0, edgeFlags=0x0, pointerCount=1, historySize=0, eventTime=423465, downTime=423465, deviceId=0, source=0x1002 }
+
+11-13 02:38:58.053 I/Input   ( 5523): injectMotionEvent: MotionEvent { action=ACTION_MOVE, actionButton=0, id[0]=0, x[0]=447.49997, y[0]=1000.0, toolType[0]=TOOL_TYPE_UNKNOWN, buttonState=0, metaState=0, flags=0x0, edgeFlags=0x0, pointerCount=1, historySize=0, eventTime=423466, downTime=423466, deviceId=0, source=0x1002 }
+
+11-13 02:38:58.054 I/Input   ( 5523): injectMotionEvent: MotionEvent { action=ACTION_MOVE, actionButton=0, id[0]=0, x[0]=445.0, y[0]=1000.0, toolType[0]=TOOL_TYPE_UNKNOWN, buttonState=0, metaState=0, flags=0x0, edgeFlags=0x0, pointerCount=1, historySize=0, eventTime=423467, downTime=423467, deviceId=0, source=0x1002 }
+
+11-13 02:38:58.055 I/Input   ( 5523): injectMotionEvent: MotionEvent { action=ACTION_MOVE, actionButton=0, id[0]=0, x[0]=442.5, y[0]=1000.0, toolType[0]=TOOL_TYPE_UNKNOWN, buttonState=0, metaState=0, flags=0x0, edgeFlags=0x0, pointerCount=1, historySize=0, eventTime=423468, downTime=423468, deviceId=0, source=0x1002 }
+
+11-13 02:38:58.056 I/Input   ( 5523): injectMotionEvent: MotionEvent { action=ACTION_MOVE, actionButton=0, id[0]=0, x[0]=440.0, y[0]=1000.0, toolType[0]=TOOL_TYPE_UNKNOWN, buttonState=0, metaState=0, flags=0x0, edgeFlags=0x0, pointerCount=1, historySize=0, eventTime=423469, downTime=423469, deviceId=0, source=0x1002 }
+
+11-13 02:38:58.057 I/Input   ( 5523): injectMotionEvent: MotionEvent { action=ACTION_MOVE, actionButton=0, id[0]=0, x[0]=437.5, y[0]=1000.0, toolType[0]=TOOL_TYPE_UNKNOWN, buttonState=0, metaState=0, flags=0x0, edgeFlags=0x0, pointerCount=1, historySize=0, eventTime=423470, downTime=423470, deviceId=0, source=0x1002 }
+
+11-13 02:38:58.057 I/Input   ( 5523): injectMotionEvent: MotionEvent { action=ACTION_MOVE, actionButton=0, id[0]=0, x[0]=435.0, y[0]=1000.0, toolType[0]=TOOL_TYPE_UNKNOWN, buttonState=0, metaState=0, flags=0x0, edgeFlags=0x0, pointerCount=1, historySize=0, eventTime=423471, downTime=423471, deviceId=0, source=0x1002 }
+
+11-13 02:38:58.058 I/Input   ( 5523): injectMotionEvent: MotionEvent { action=ACTION_MOVE, actionButton=0, id[0]=0, x[0]=435.0, y[0]=1000.0, toolType[0]=TOOL_TYPE_UNKNOWN, buttonState=0, metaState=0, flags=0x0, edgeFlags=0x0, pointerCount=1, historySize=0, eventTime=423471, downTime=423471, deviceId=0, source=0x1002 }
+
+11-13 02:38:58.059 I/Input   ( 5523): injectMotionEvent: MotionEvent { action=ACTION_MOVE, actionButton=0, id[0]=0, x[0]=432.5, y[0]=1000.0, toolType[0]=TOOL_TYPE_UNKNOWN, buttonState=0, metaState=0, flags=0x0, edgeFlags=0x0, pointerCount=1, historySize=0, eventTime=423472, downTime=423472, deviceId=0, source=0x1002 }
+
+11-13 02:38:58.060 I/Input   ( 5523): injectMotionEvent: MotionEvent { action=ACTION_MOVE, actionButton=0, id[0]=0, x[0]=430.0, y[0]=1000.0, toolType[0]=TOOL_TYPE_UNKNOWN, buttonState=0, metaState=0, flags=0x0, edgeFlags=0x0, pointerCount=1, historySize=0, eventTime=423473, downTime=423473, deviceId=0, source=0x1002 }
+
+11-13 02:38:58.062 I/Input   ( 5523): injectMotionEvent: MotionEvent { action=ACTION_MOVE, actionButton=0, id[0]=0, x[0]=425.0, y[0]=1000.0, toolType[0]=TOOL_TYPE_UNKNOWN, buttonState=0, metaState=0, flags=0x0, edgeFlags=0x0, pointerCount=1, historySize=0, eventTime=423475, downTime=423475, deviceId=0, source=0x1002 }
+
+11-13 02:38:58.062 I/Input   ( 5523): injectMotionEvent: MotionEvent { action=ACTION_MOVE, actionButton=0, id[0]=0, x[0]=425.0, y[0]=1000.0, toolType[0]=TOOL_TYPE_UNKNOWN, buttonState=0, metaState=0, flags=0x0, edgeFlags=0x0, pointerCount=1, historySize=0, eventTime=423475, downTime=423475, deviceId=0, source=0x1002 }
+
+11-13 02:38:58.063 I/Input   ( 5523): injectMotionEvent: MotionEvent { action=ACTION_MOVE, actionButton=0, id[0]=0, x[0]=422.5, y[0]=1000.0, toolType[0]=TOOL_TYPE_UNKNOWN, buttonState=0, metaState=0, flags=0x0, edgeFlags=0x0, pointerCount=1, historySize=0, eventTime=423476, downTime=423476, deviceId=0, source=0x1002 }
+
+11-13 02:38:58.064 I/Input   ( 5523): injectMotionEvent: MotionEvent { action=ACTION_MOVE, actionButton=0, id[0]=0, x[0]=420.0, y[0]=1000.0, toolType[0]=TOOL_TYPE_UNKNOWN, buttonState=0, metaState=0, flags=0x0, edgeFlags=0x0, pointerCount=1, historySize=0, eventTime=423477, downTime=423477, deviceId=0, source=0x1002 }
+
+11-13 02:38:58.065 I/Input   ( 5523): injectMotionEvent: MotionEvent { action=ACTION_MOVE, actionButton=0, id[0]=0, x[0]=417.5, y[0]=1000.0, toolType[0]=TOOL_TYPE_UNKNOWN, buttonState=0, metaState=0, flags=0x0, edgeFlags=0x0, pointerCount=1, historySize=0, eventTime=423478, downTime=423478, deviceId=0, source=0x1002 }
+
+11-13 02:38:58.066 I/Input   ( 5523): injectMotionEvent: MotionEvent { action=ACTION_MOVE, actionButton=0, id[0]=0, x[0]=415.00003, y[0]=1000.0, toolType[0]=TOOL_TYPE_UNKNOWN, buttonState=0, metaState=0, flags=0x0, edgeFlags=0x0, pointerCount=1, historySize=0, eventTime=423479, downTime=423479, deviceId=0, source=0x1002 }
+
+11-13 02:38:58.067 I/Input   ( 5523): injectMotionEvent: MotionEvent { action=ACTION_MOVE, actionButton=0, id[0]=0, x[0]=412.50003, y[0]=1000.0, toolType[0]=TOOL_TYPE_UNKNOWN, buttonState=0, metaState=0, flags=0x0, edgeFlags=0x0, pointerCount=1, historySize=0, eventTime=423480, downTime=423480, deviceId=0, source=0x1002 }
+
+11-13 02:38:58.068 I/Input   ( 5523): injectMotionEvent: MotionEvent { action=ACTION_MOVE, actionButton=0, id[0]=0, x[0]=410.00003, y[0]=1000.0, toolType[0]=TOOL_TYPE_UNKNOWN, buttonState=0, metaState=0, flags=0x0, edgeFlags=0x0, pointerCount=1, historySize=0, eventTime=423481, downTime=423481, deviceId=0, source=0x1002 }
+
+11-13 02:38:58.069 I/Input   ( 5523): injectMotionEvent: MotionEvent { action=ACTION_MOVE, actionButton=0, id[0]=0, x[0]=407.49997, y[0]=1000.0, toolType[0]=TOOL_TYPE_UNKNOWN, buttonState=0, metaState=0, flags=0x0, edgeFlags=0x0, pointerCount=1, historySize=0, eventTime=423482, downTime=423482, deviceId=0, source=0x1002 }
+
+11-13 02:38:58.070 I/Input   ( 5523): injectMotionEvent: MotionEvent { action=ACTION_MOVE, actionButton=0, id[0]=0, x[0]=404.99997, y[0]=1000.0, toolType[0]=TOOL_TYPE_UNKNOWN, buttonState=0, metaState=0, flags=0x0, edgeFlags=0x0, pointerCount=1, historySize=0, eventTime=423483, downTime=423483, deviceId=0, source=0x1002 }
+
+11-13 02:38:58.071 I/Input   ( 5523): injectMotionEvent: MotionEvent { action=ACTION_MOVE, actionButton=0, id[0]=0, x[0]=402.49997, y[0]=1000.0, toolType[0]=TOOL_TYPE_UNKNOWN, buttonState=0, metaState=0, flags=0x0, edgeFlags=0x0, pointerCount=1, historySize=0, eventTime=423484, downTime=423484, deviceId=0, source=0x1002 }
+
+11-13 02:38:58.071 I/Input   ( 5523): injectMotionEvent: MotionEvent { action=ACTION_MOVE, actionButton=0, id[0]=0, x[0]=400.0, y[0]=1000.0, toolType[0]=TOOL_TYPE_UNKNOWN, buttonState=0, metaState=0, flags=0x0, edgeFlags=0x0, pointerCount=1, historySize=0, eventTime=423485, downTime=423485, deviceId=0, source=0x1002 }
+
+11-13 02:38:58.072 I/Input   ( 5523): injectMotionEvent: MotionEvent { action=ACTION_MOVE, actionButton=0, id[0]=0, x[0]=400.0, y[0]=1000.0, toolType[0]=TOOL_TYPE_UNKNOWN, buttonState=0, metaState=0, flags=0x0, edgeFlags=0x0, pointerCount=1, historySize=0, eventTime=423485, downTime=423485, deviceId=0, source=0x1002 }
+
+11-13 02:38:58.073 I/Input   ( 5523): injectMotionEvent: MotionEvent { action=ACTION_MOVE, actionButton=0, id[0]=0, x[0]=397.5, y[0]=1000.0, toolType[0]=TOOL_TYPE_UNKNOWN, buttonState=0, metaState=0, flags=0x0, edgeFlags=0x0, pointerCount=1, historySize=0, eventTime=423486, downTime=423486, deviceId=0, source=0x1002 }
+
+11-13 02:38:58.074 I/Input   ( 5523): injectMotionEvent: MotionEvent { action=ACTION_MOVE, actionButton=0, id[0]=0, x[0]=395.0, y[0]=1000.0, toolType[0]=TOOL_TYPE_UNKNOWN, buttonState=0, metaState=0, flags=0x0, edgeFlags=0x0, pointerCount=1, historySize=0, eventTime=423487, downTime=423487, deviceId=0, source=0x1002 }
+
+11-13 02:38:58.075 I/Input   ( 5523): injectMotionEvent: MotionEvent { action=ACTION_MOVE, actionButton=0, id[0]=0, x[0]=392.5, y[0]=1000.0, toolType[0]=TOOL_TYPE_UNKNOWN, buttonState=0, metaState=0, flags=0x0, edgeFlags=0x0, pointerCount=1, historySize=0, eventTime=423488, downTime=423488, deviceId=0, source=0x1002 }
+
+11-13 02:38:58.076 I/Input   ( 5523): injectMotionEvent: MotionEvent { action=ACTION_MOVE, actionButton=0, id[0]=0, x[0]=390.0, y[0]=1000.0, toolType[0]=TOOL_TYPE_UNKNOWN, buttonState=0, metaState=0, flags=0x0, edgeFlags=0x0, pointerCount=1, historySize=0, eventTime=423489, downTime=423489, deviceId=0, source=0x1002 }
+
+11-13 02:38:58.077 I/Input   ( 5523): injectMotionEvent: MotionEvent { action=ACTION_MOVE, actionButton=0, id[0]=0, x[0]=387.5, y[0]=1000.0, toolType[0]=TOOL_TYPE_UNKNOWN, buttonState=0, metaState=0, flags=0x0, edgeFlags=0x0, pointerCount=1, historySize=0, eventTime=423490, downTime=423490, deviceId=0, source=0x1002 }
+
+11-13 02:38:58.078 I/Input   ( 5523): injectMotionEvent: MotionEvent { action=ACTION_MOVE, actionButton=0, id[0]=0, x[0]=385.0, y[0]=1000.0, toolType[0]=TOOL_TYPE_UNKNOWN, buttonState=0, metaState=0, flags=0x0, edgeFlags=0x0, pointerCount=1, historySize=0, eventTime=423491, downTime=423491, deviceId=0, source=0x1002 }
+
+11-13 02:38:58.079 I/Input   ( 5523): injectMotionEvent: MotionEvent { action=ACTION_MOVE, actionButton=0, id[0]=0, x[0]=382.5, y[0]=1000.0, toolType[0]=TOOL_TYPE_UNKNOWN, buttonState=0, metaState=0, flags=0x0, edgeFlags=0x0, pointerCount=1, historySize=0, eventTime=423492, downTime=423492, deviceId=0, source=0x1002 }
+
+11-13 02:38:58.079 I/Input   ( 5523): injectMotionEvent: MotionEvent { action=ACTION_MOVE, actionButton=0, id[0]=0, x[0]=382.5, y[0]=1000.0, toolType[0]=TOOL_TYPE_UNKNOWN, buttonState=0, metaState=0, flags=0x0, edgeFlags=0x0, pointerCount=1, historySize=0, eventTime=423492, downTime=423492, deviceId=0, source=0x1002 }
+
+11-13 02:38:58.080 I/Input   ( 5523): injectMotionEvent: MotionEvent { action=ACTION_MOVE, actionButton=0, id[0]=0, x[0]=380.0, y[0]=1000.0, toolType[0]=TOOL_TYPE_UNKNOWN, buttonState=0, metaState=0, flags=0x0, edgeFlags=0x0, pointerCount=1, historySize=0, eventTime=423493, downTime=423493, deviceId=0, source=0x1002 }
+
+11-13 02:38:58.081 I/Input   ( 5523): injectMotionEvent: MotionEvent { action=ACTION_MOVE, actionButton=0, id[0]=0, x[0]=377.5, y[0]=1000.0, toolType[0]=TOOL_TYPE_UNKNOWN, buttonState=0, metaState=0, flags=0x0, edgeFlags=0x0, pointerCount=1, historySize=0, eventTime=423494, downTime=423494, deviceId=0, source=0x1002 }
+
+11-13 02:38:58.082 I/Input   ( 5523): injectMotionEvent: MotionEvent { action=ACTION_MOVE, actionButton=0, id[0]=0, x[0]=375.0, y[0]=1000.0, toolType[0]=TOOL_TYPE_UNKNOWN, buttonState=0, metaState=0, flags=0x0, edgeFlags=0x0, pointerCount=1, historySize=0, eventTime=423495, downTime=423495, deviceId=0, source=0x1002 }
+
+11-13 02:38:58.083 I/Input   ( 5523): injectMotionEvent: MotionEvent { action=ACTION_MOVE, actionButton=0, id[0]=0, x[0]=372.5, y[0]=1000.0, toolType[0]=TOOL_TYPE_UNKNOWN, buttonState=0, metaState=0, flags=0x0, edgeFlags=0x0, pointerCount=1, historySize=0, eventTime=423496, downTime=423496, deviceId=0, source=0x1002 }
+
+11-13 02:38:58.083 I/Input   ( 5523): injectMotionEvent: MotionEvent { action=ACTION_MOVE, actionButton=0, id[0]=0, x[0]=372.5, y[0]=1000.0, toolType[0]=TOOL_TYPE_UNKNOWN, buttonState=0, metaState=0, flags=0x0, edgeFlags=0x0, pointerCount=1, historySize=0, eventTime=423496, downTime=423496, deviceId=0, source=0x1002 }
+
+11-13 02:38:58.084 I/Input   ( 5523): injectMotionEvent: MotionEvent { action=ACTION_MOVE, actionButton=0, id[0]=0, x[0]=370.0, y[0]=1000.0, toolType[0]=TOOL_TYPE_UNKNOWN, buttonState=0, metaState=0, flags=0x0, edgeFlags=0x0, pointerCount=1, historySize=0, eventTime=423497, downTime=423497, deviceId=0, source=0x1002 }
+
+11-13 02:38:58.085 I/Input   ( 5523): injectMotionEvent: MotionEvent { action=ACTION_MOVE, actionButton=0, id[0]=0, x[0]=365.0, y[0]=1000.0, toolType[0]=TOOL_TYPE_UNKNOWN, buttonState=0, metaState=0, flags=0x0, edgeFlags=0x0, pointerCount=1, historySize=0, eventTime=423499, downTime=423499, deviceId=0, source=0x1002 }
+
+11-13 02:38:58.086 I/Input   ( 5523): injectMotionEvent: MotionEvent { action=ACTION_MOVE, actionButton=0, id[0]=0, x[0]=365.0, y[0]=1000.0, toolType[0]=TOOL_TYPE_UNKNOWN, buttonState=0, metaState=0, flags=0x0, edgeFlags=0x0, pointerCount=1, historySize=0, eventTime=423499, downTime=423499, deviceId=0, source=0x1002 }
+
+11-13 02:38:58.087 I/Input   ( 5523): injectMotionEvent: MotionEvent { action=ACTION_MOVE, actionButton=0, id[0]=0, x[0]=362.5, y[0]=1000.0, toolType[0]=TOOL_TYPE_UNKNOWN, buttonState=0, metaState=0, flags=0x0, edgeFlags=0x0, pointerCount=1, historySize=0, eventTime=423500, downTime=423500, deviceId=0, source=0x1002 }
+
+11-13 02:38:58.088 I/Input   ( 5523): injectMotionEvent: MotionEvent { action=ACTION_MOVE, actionButton=0, id[0]=0, x[0]=357.5, y[0]=1000.0, toolType[0]=TOOL_TYPE_UNKNOWN, buttonState=0, metaState=0, flags=0x0, edgeFlags=0x0, pointerCount=1, historySize=0, eventTime=423502, downTime=423502, deviceId=0, source=0x1002 }
+
+11-13 02:38:58.090 I/Input   ( 5523): injectMotionEvent: MotionEvent { action=ACTION_MOVE, actionButton=0, id[0]=0, x[0]=355.0, y[0]=1000.0, toolType[0]=TOOL_TYPE_UNKNOWN, buttonState=0, metaState=0, flags=0x0, edgeFlags=0x0, pointerCount=1, historySize=0, eventTime=423503, downTime=423503, deviceId=0, source=0x1002 }
+
+11-13 02:38:58.090 I/Input   ( 5523): injectMotionEvent: MotionEvent { action=ACTION_MOVE, actionButton=0, id[0]=0, x[0]=352.5, y[0]=1000.0, toolType[0]=TOOL_TYPE_UNKNOWN, buttonState=0, metaState=0, flags=0x0, edgeFlags=0x0, pointerCount=1, historySize=0, eventTime=423504, downTime=423504, deviceId=0, source=0x1002 }
+
+11-13 02:38:58.091 I/Input   ( 5523): injectMotionEvent: MotionEvent { action=ACTION_MOVE, actionButton=0, id[0]=0, x[0]=352.5, y[0]=1000.0, toolType[0]=TOOL_TYPE_UNKNOWN, buttonState=0, metaState=0, flags=0x0, edgeFlags=0x0, pointerCount=1, historySize=0, eventTime=423504, downTime=423504, deviceId=0, source=0x1002 }
+
+11-13 02:38:58.092 I/Input   ( 5523): injectMotionEvent: MotionEvent { action=ACTION_MOVE, actionButton=0, id[0]=0, x[0]=350.0, y[0]=1000.0, toolType[0]=TOOL_TYPE_UNKNOWN, buttonState=0, metaState=0, flags=0x0, edgeFlags=0x0, pointerCount=1, historySize=0, eventTime=423505, downTime=423505, deviceId=0, source=0x1002 }
+
+11-13 02:38:58.093 I/Input   ( 5523): injectMotionEvent: MotionEvent { action=ACTION_MOVE, actionButton=0, id[0]=0, x[0]=347.5, y[0]=1000.0, toolType[0]=TOOL_TYPE_UNKNOWN, buttonState=0, metaState=0, flags=0x0, edgeFlags=0x0, pointerCount=1, historySize=0, eventTime=423506, downTime=423506, deviceId=0, source=0x1002 }
+
+11-13 02:38:58.094 I/Input   ( 5523): injectMotionEvent: MotionEvent { action=ACTION_MOVE, actionButton=0, id[0]=0, x[0]=345.0, y[0]=1000.0, toolType[0]=TOOL_TYPE_UNKNOWN, buttonState=0, metaState=0, flags=0x0, edgeFlags=0x0, pointerCount=1, historySize=0, eventTime=423507, downTime=423507, deviceId=0, source=0x1002 }
+
+11-13 02:38:58.094 I/Input   ( 5523): injectMotionEvent: MotionEvent { action=ACTION_MOVE, actionButton=0, id[0]=0, x[0]=342.5, y[0]=1000.0, toolType[0]=TOOL_TYPE_UNKNOWN, buttonState=0, metaState=0, flags=0x0, edgeFlags=0x0, pointerCount=1, historySize=0, eventTime=423508, downTime=423508, deviceId=0, source=0x1002 }
+
+11-13 02:38:58.095 I/Input   ( 5523): injectMotionEvent: MotionEvent { action=ACTION_MOVE, actionButton=0, id[0]=0, x[0]=342.5, y[0]=1000.0, toolType[0]=TOOL_TYPE_UNKNOWN, buttonState=0, metaState=0, flags=0x0, edgeFlags=0x0, pointerCount=1, historySize=0, eventTime=423508, downTime=423508, deviceId=0, source=0x1002 }
+
+11-13 02:38:58.096 I/Input   ( 5523): injectMotionEvent: MotionEvent { action=ACTION_MOVE, actionButton=0, id[0]=0, x[0]=340.0, y[0]=1000.0, toolType[0]=TOOL_TYPE_UNKNOWN, buttonState=0, metaState=0, flags=0x0, edgeFlags=0x0, pointerCount=1, historySize=0, eventTime=423509, downTime=423509, deviceId=0, source=0x1002 }
+
+11-13 02:38:58.097 I/Input   ( 5523): injectMotionEvent: MotionEvent { action=ACTION_MOVE, actionButton=0, id[0]=0, x[0]=337.5, y[0]=1000.0, toolType[0]=TOOL_TYPE_UNKNOWN, buttonState=0, metaState=0, flags=0x0, edgeFlags=0x0, pointerCount=1, historySize=0, eventTime=423510, downTime=423510, deviceId=0, source=0x1002 }
+
+11-13 02:38:58.098 I/Input   ( 5523): injectMotionEvent: MotionEvent { action=ACTION_MOVE, actionButton=0, id[0]=0, x[0]=335.0, y[0]=1000.0, toolType[0]=TOOL_TYPE_UNKNOWN, buttonState=0, metaState=0, flags=0x0, edgeFlags=0x0, pointerCount=1, historySize=0, eventTime=423511, downTime=423511, deviceId=0, source=0x1002 }
+
+11-13 02:38:58.099 I/Input   ( 5523): injectMotionEvent: MotionEvent { action=ACTION_MOVE, actionButton=0, id[0]=0, x[0]=332.5, y[0]=1000.0, toolType[0]=TOOL_TYPE_UNKNOWN, buttonState=0, metaState=0, flags=0x0, edgeFlags=0x0, pointerCount=1, historySize=0, eventTime=423512, downTime=423512, deviceId=0, source=0x1002 }
+
+11-13 02:38:58.099 I/Input   ( 5523): injectMotionEvent: MotionEvent { action=ACTION_MOVE, actionButton=0, id[0]=0, x[0]=332.5, y[0]=1000.0, toolType[0]=TOOL_TYPE_UNKNOWN, buttonState=0, metaState=0, flags=0x0, edgeFlags=0x0, pointerCount=1, historySize=0, eventTime=423512, downTime=423512, deviceId=0, source=0x1002 }
+
+11-13 02:38:58.100 I/Input   ( 5523): injectMotionEvent: MotionEvent { action=ACTION_MOVE, actionButton=0, id[0]=0, x[0]=330.0, y[0]=1000.0, toolType[0]=TOOL_TYPE_UNKNOWN, buttonState=0, metaState=0, flags=0x0, edgeFlags=0x0, pointerCount=1, historySize=0, eventTime=423513, downTime=423513, deviceId=0, source=0x1002 }
+
+11-13 02:38:58.101 I/Input   ( 5523): injectMotionEvent: MotionEvent { action=ACTION_MOVE, actionButton=0, id[0]=0, x[0]=327.5, y[0]=1000.0, toolType[0]=TOOL_TYPE_UNKNOWN, buttonState=0, metaState=0, flags=0x0, edgeFlags=0x0, pointerCount=1, historySize=0, eventTime=423514, downTime=423514, deviceId=0, source=0x1002 }
+
+11-13 02:38:58.102 I/Input   ( 5523): injectMotionEvent: MotionEvent { action=ACTION_MOVE, actionButton=0, id[0]=0, x[0]=325.0, y[0]=1000.0, toolType[0]=TOOL_TYPE_UNKNOWN, buttonState=0, metaState=0, flags=0x0, edgeFlags=0x0, pointerCount=1, historySize=0, eventTime=423515, downTime=423515, deviceId=0, source=0x1002 }
+
+11-13 02:38:58.102 I/Input   ( 5523): injectMotionEvent: MotionEvent { action=ACTION_MOVE, actionButton=0, id[0]=0, x[0]=325.0, y[0]=1000.0, toolType[0]=TOOL_TYPE_UNKNOWN, buttonState=0, metaState=0, flags=0x0, edgeFlags=0x0, pointerCount=1, historySize=0, eventTime=423515, downTime=423515, deviceId=0, source=0x1002 }
+
+11-13 02:38:58.103 I/Input   ( 5523): injectMotionEvent: MotionEvent { action=ACTION_MOVE, actionButton=0, id[0]=0, x[0]=322.5, y[0]=1000.0, toolType[0]=TOOL_TYPE_UNKNOWN, buttonState=0, metaState=0, flags=0x0, edgeFlags=0x0, pointerCount=1, historySize=0, eventTime=423516, downTime=423516, deviceId=0, source=0x1002 }
+
+11-13 02:38:58.104 I/Input   ( 5523): injectMotionEvent: MotionEvent { action=ACTION_MOVE, actionButton=0, id[0]=0, x[0]=320.0, y[0]=1000.0, toolType[0]=TOOL_TYPE_UNKNOWN, buttonState=0, metaState=0, flags=0x0, edgeFlags=0x0, pointerCount=1, historySize=0, eventTime=423517, downTime=423517, deviceId=0, source=0x1002 }
+
+11-13 02:38:58.104 I/Input   ( 5523): injectMotionEvent: MotionEvent { action=ACTION_MOVE, actionButton=0, id[0]=0, x[0]=320.0, y[0]=1000.0, toolType[0]=TOOL_TYPE_UNKNOWN, buttonState=0, metaState=0, flags=0x0, edgeFlags=0x0, pointerCount=1, historySize=0, eventTime=423517, downTime=423517, deviceId=0, source=0x1002 }
+
+11-13 02:38:58.105 I/Input   ( 5523): injectMotionEvent: MotionEvent { action=ACTION_MOVE, actionButton=0, id[0]=0, x[0]=317.5, y[0]=1000.0, toolType[0]=TOOL_TYPE_UNKNOWN, buttonState=0, metaState=0, flags=0x0, edgeFlags=0x0, pointerCount=1, historySize=0, eventTime=423518, downTime=423518, deviceId=0, source=0x1002 }
+
+11-13 02:38:58.106 I/Input   ( 5523): injectMotionEvent: MotionEvent { action=ACTION_MOVE, actionButton=0, id[0]=0, x[0]=315.0, y[0]=1000.0, toolType[0]=TOOL_TYPE_UNKNOWN, buttonState=0, metaState=0, flags=0x0, edgeFlags=0x0, pointerCount=1, historySize=0, eventTime=423519, downTime=423519, deviceId=0, source=0x1002 }
+
+11-13 02:38:58.107 I/Input   ( 5523): injectMotionEvent: MotionEvent { action=ACTION_MOVE, actionButton=0, id[0]=0, x[0]=312.5, y[0]=1000.0, toolType[0]=TOOL_TYPE_UNKNOWN, buttonState=0, metaState=0, flags=0x0, edgeFlags=0x0, pointerCount=1, historySize=0, eventTime=423520, downTime=423520, deviceId=0, source=0x1002 }
+
+11-13 02:38:58.108 I/Input   ( 5523): injectMotionEvent: MotionEvent { action=ACTION_MOVE, actionButton=0, id[0]=0, x[0]=310.0, y[0]=1000.0, toolType[0]=TOOL_TYPE_UNKNOWN, buttonState=0, metaState=0, flags=0x0, edgeFlags=0x0, pointerCount=1, historySize=0, eventTime=423521, downTime=423521, deviceId=0, source=0x1002 }
+
+11-13 02:38:58.109 I/Input   ( 5523): injectMotionEvent: MotionEvent { action=ACTION_MOVE, actionButton=0, id[0]=0, x[0]=307.5, y[0]=1000.0, toolType[0]=TOOL_TYPE_UNKNOWN, buttonState=0, metaState=0, flags=0x0, edgeFlags=0x0, pointerCount=1, historySize=0, eventTime=423522, downTime=423522, deviceId=0, source=0x1002 }
+
+11-13 02:38:58.109 I/Input   ( 5523): injectMotionEvent: MotionEvent { action=ACTION_MOVE, actionButton=0, id[0]=0, x[0]=307.5, y[0]=1000.0, toolType[0]=TOOL_TYPE_UNKNOWN, buttonState=0, metaState=0, flags=0x0, edgeFlags=0x0, pointerCount=1, historySize=0, eventTime=423522, downTime=423522, deviceId=0, source=0x1002 }
+
+11-13 02:38:58.110 I/Input   ( 5523): injectMotionEvent: MotionEvent { action=ACTION_MOVE, actionButton=0, id[0]=0, x[0]=305.0, y[0]=1000.0, toolType[0]=TOOL_TYPE_UNKNOWN, buttonState=0, metaState=0, flags=0x0, edgeFlags=0x0, pointerCount=1, historySize=0, eventTime=423523, downTime=423523, deviceId=0, source=0x1002 }
+
+11-13 02:38:58.111 I/Input   ( 5523): injectMotionEvent: MotionEvent { action=ACTION_MOVE, actionButton=0, id[0]=0, x[0]=302.5, y[0]=1000.0, toolType[0]=TOOL_TYPE_UNKNOWN, buttonState=0, metaState=0, flags=0x0, edgeFlags=0x0, pointerCount=1, historySize=0, eventTime=423524, downTime=423524, deviceId=0, source=0x1002 }
+
+11-13 02:38:58.112 I/Input   ( 5523): injectMotionEvent: MotionEvent { action=ACTION_MOVE, actionButton=0, id[0]=0, x[0]=300.0, y[0]=1000.0, toolType[0]=TOOL_TYPE_UNKNOWN, buttonState=0, metaState=0, flags=0x0, edgeFlags=0x0, pointerCount=1, historySize=0, eventTime=423525, downTime=423525, deviceId=0, source=0x1002 }
+
+11-13 02:38:58.112 I/Input   ( 5523): injectMotionEvent: MotionEvent { action=ACTION_MOVE, actionButton=0, id[0]=0, x[0]=300.0, y[0]=1000.0, toolType[0]=TOOL_TYPE_UNKNOWN, buttonState=0, metaState=0, flags=0x0, edgeFlags=0x0, pointerCount=1, historySize=0, eventTime=423525, downTime=423525, deviceId=0, source=0x1002 }
+
+11-13 02:38:58.113 I/Input   ( 5523): injectMotionEvent: MotionEvent { action=ACTION_MOVE, actionButton=0, id[0]=0, x[0]=297.5, y[0]=1000.0, toolType[0]=TOOL_TYPE_UNKNOWN, buttonState=0, metaState=0, flags=0x0, edgeFlags=0x0, pointerCount=1, historySize=0, eventTime=423526, downTime=423526, deviceId=0, source=0x1002 }
+
+11-13 02:38:58.114 I/Input   ( 5523): injectMotionEvent: MotionEvent { action=ACTION_MOVE, actionButton=0, id[0]=0, x[0]=295.0, y[0]=1000.0, toolType[0]=TOOL_TYPE_UNKNOWN, buttonState=0, metaState=0, flags=0x0, edgeFlags=0x0, pointerCount=1, historySize=0, eventTime=423527, downTime=423527, deviceId=0, source=0x1002 }
+
+11-13 02:38:58.114 I/Input   ( 5523): injectMotionEvent: MotionEvent { action=ACTION_MOVE, actionButton=0, id[0]=0, x[0]=295.0, y[0]=1000.0, toolType[0]=TOOL_TYPE_UNKNOWN, buttonState=0, metaState=0, flags=0x0, edgeFlags=0x0, pointerCount=1, historySize=0, eventTime=423527, downTime=423527, deviceId=0, source=0x1002 }
+
+11-13 02:38:58.115 I/Input   ( 5523): injectMotionEvent: MotionEvent { action=ACTION_MOVE, actionButton=0, id[0]=0, x[0]=292.5, y[0]=1000.0, toolType[0]=TOOL_TYPE_UNKNOWN, buttonState=0, metaState=0, flags=0x0, edgeFlags=0x0, pointerCount=1, historySize=0, eventTime=423528, downTime=423528, deviceId=0, source=0x1002 }
+
+11-13 02:38:58.116 I/Input   ( 5523): injectMotionEvent: MotionEvent { action=ACTION_MOVE, actionButton=0, id[0]=0, x[0]=290.0, y[0]=1000.0, toolType[0]=TOOL_TYPE_UNKNOWN, buttonState=0, metaState=0, flags=0x0, edgeFlags=0x0, pointerCount=1, historySize=0, eventTime=423529, downTime=423529, deviceId=0, source=0x1002 }
+
+11-13 02:38:58.117 I/Input   ( 5523): injectMotionEvent: MotionEvent { action=ACTION_MOVE, actionButton=0, id[0]=0, x[0]=287.5, y[0]=1000.0, toolType[0]=TOOL_TYPE_UNKNOWN, buttonState=0, metaState=0, flags=0x0, edgeFlags=0x0, pointerCount=1, historySize=0, eventTime=423530, downTime=423530, deviceId=0, source=0x1002 }
+
+11-13 02:38:58.117 I/Input   ( 5523): injectMotionEvent: MotionEvent { action=ACTION_MOVE, actionButton=0, id[0]=0, x[0]=285.0, y[0]=1000.0, toolType[0]=TOOL_TYPE_UNKNOWN, buttonState=0, metaState=0, flags=0x0, edgeFlags=0x0, pointerCount=1, historySize=0, eventTime=423531, downTime=423531, deviceId=0, source=0x1002 }
+
+11-13 02:38:58.118 I/Input   ( 5523): injectMotionEvent: MotionEvent { action=ACTION_MOVE, actionButton=0, id[0]=0, x[0]=285.0, y[0]=1000.0, toolType[0]=TOOL_TYPE_UNKNOWN, buttonState=0, metaState=0, flags=0x0, edgeFlags=0x0, pointerCount=1, historySize=0, eventTime=423531, downTime=423531, deviceId=0, source=0x1002 }
+
+11-13 02:38:58.119 I/Input   ( 5523): injectMotionEvent: MotionEvent { action=ACTION_MOVE, actionButton=0, id[0]=0, x[0]=282.5, y[0]=1000.0, toolType[0]=TOOL_TYPE_UNKNOWN, buttonState=0, metaState=0, flags=0x0, edgeFlags=0x0, pointerCount=1, historySize=0, eventTime=423532, downTime=423532, deviceId=0, source=0x1002 }
+
+11-13 02:38:58.120 I/Input   ( 5523): injectMotionEvent: MotionEvent { action=ACTION_MOVE, actionButton=0, id[0]=0, x[0]=280.0, y[0]=1000.0, toolType[0]=TOOL_TYPE_UNKNOWN, buttonState=0, metaState=0, flags=0x0, edgeFlags=0x0, pointerCount=1, historySize=0, eventTime=423533, downTime=423533, deviceId=0, source=0x1002 }
+
+11-13 02:38:58.120 I/Input   ( 5523): injectMotionEvent: MotionEvent { action=ACTION_MOVE, actionButton=0, id[0]=0, x[0]=277.5, y[0]=1000.0, toolType[0]=TOOL_TYPE_UNKNOWN, buttonState=0, metaState=0, flags=0x0, edgeFlags=0x0, pointerCount=1, historySize=0, eventTime=423534, downTime=423534, deviceId=0, source=0x1002 }
+
+11-13 02:38:58.121 I/Input   ( 5523): injectMotionEvent: MotionEvent { action=ACTION_MOVE, actionButton=0, id[0]=0, x[0]=277.5, y[0]=1000.0, toolType[0]=TOOL_TYPE_UNKNOWN, buttonState=0, metaState=0, flags=0x0, edgeFlags=0x0, pointerCount=1, historySize=0, eventTime=423534, downTime=423534, deviceId=0, source=0x1002 }
+
+11-13 02:38:58.122 I/Input   ( 5523): injectMotionEvent: MotionEvent { action=ACTION_MOVE, actionButton=0, id[0]=0, x[0]=275.0, y[0]=1000.0, toolType[0]=TOOL_TYPE_UNKNOWN, buttonState=0, metaState=0, flags=0x0, edgeFlags=0x0, pointerCount=1, historySize=0, eventTime=423535, downTime=423535, deviceId=0, source=0x1002 }
+
+11-13 02:38:58.123 I/Input   ( 5523): injectMotionEvent: MotionEvent { action=ACTION_MOVE, actionButton=0, id[0]=0, x[0]=272.5, y[0]=1000.0, toolType[0]=TOOL_TYPE_UNKNOWN, buttonState=0, metaState=0, flags=0x0, edgeFlags=0x0, pointerCount=1, historySize=0, eventTime=423536, downTime=423536, deviceId=0, source=0x1002 }
+
+11-13 02:38:58.124 I/Input   ( 5523): injectMotionEvent: MotionEvent { action=ACTION_MOVE, actionButton=0, id[0]=0, x[0]=270.0, y[0]=1000.0, toolType[0]=TOOL_TYPE_UNKNOWN, buttonState=0, metaState=0, flags=0x0, edgeFlags=0x0, pointerCount=1, historySize=0, eventTime=423537, downTime=423537, deviceId=0, source=0x1002 }
+
+11-13 02:38:58.124 I/Input   ( 5523): injectMotionEvent: MotionEvent { action=ACTION_MOVE, actionButton=0, id[0]=0, x[0]=270.0, y[0]=1000.0, toolType[0]=TOOL_TYPE_UNKNOWN, buttonState=0, metaState=0, flags=0x0, edgeFlags=0x0, pointerCount=1, historySize=0, eventTime=423537, downTime=423537, deviceId=0, source=0x1002 }
+
+11-13 02:38:58.125 I/Input   ( 5523): injectMotionEvent: MotionEvent { action=ACTION_MOVE, actionButton=0, id[0]=0, x[0]=267.5, y[0]=1000.0, toolType[0]=TOOL_TYPE_UNKNOWN, buttonState=0, metaState=0, flags=0x0, edgeFlags=0x0, pointerCount=1, historySize=0, eventTime=423538, downTime=423538, deviceId=0, source=0x1002 }
+
+11-13 02:38:58.126 I/Input   ( 5523): injectMotionEvent: MotionEvent { action=ACTION_MOVE, actionButton=0, id[0]=0, x[0]=265.0, y[0]=1000.0, toolType[0]=TOOL_TYPE_UNKNOWN, buttonState=0, metaState=0, flags=0x0, edgeFlags=0x0, pointerCount=1, historySize=0, eventTime=423539, downTime=423539, deviceId=0, source=0x1002 }
+
+11-13 02:38:58.127 I/Input   ( 5523): injectMotionEvent: MotionEvent { action=ACTION_MOVE, actionButton=0, id[0]=0, x[0]=262.5, y[0]=1000.0, toolType[0]=TOOL_TYPE_UNKNOWN, buttonState=0, metaState=0, flags=0x0, edgeFlags=0x0, pointerCount=1, historySize=0, eventTime=423540, downTime=423540, deviceId=0, source=0x1002 }
+
+11-13 02:38:58.127 I/Input   ( 5523): injectMotionEvent: MotionEvent { action=ACTION_MOVE, actionButton=0, id[0]=0, x[0]=262.5, y[0]=1000.0, toolType[0]=TOOL_TYPE_UNKNOWN, buttonState=0, metaState=0, flags=0x0, edgeFlags=0x0, pointerCount=1, historySize=0, eventTime=423540, downTime=423540, deviceId=0, source=0x1002 }
+
+11-13 02:38:58.128 I/Input   ( 5523): injectMotionEvent: MotionEvent { action=ACTION_MOVE, actionButton=0, id[0]=0, x[0]=260.0, y[0]=1000.0, toolType[0]=TOOL_TYPE_UNKNOWN, buttonState=0, metaState=0, flags=0x0, edgeFlags=0x0, pointerCount=1, historySize=0, eventTime=423541, downTime=423541, deviceId=0, source=0x1002 }
+
+11-13 02:38:58.129 I/Input   ( 5523): injectMotionEvent: MotionEvent { action=ACTION_MOVE, actionButton=0, id[0]=0, x[0]=257.5, y[0]=1000.0, toolType[0]=TOOL_TYPE_UNKNOWN, buttonState=0, metaState=0, flags=0x0, edgeFlags=0x0, pointerCount=1, historySize=0, eventTime=423542, downTime=423542, deviceId=0, source=0x1002 }
+
+11-13 02:38:58.130 I/Input   ( 5523): injectMotionEvent: MotionEvent { action=ACTION_MOVE, actionButton=0, id[0]=0, x[0]=255.0, y[0]=1000.0, toolType[0]=TOOL_TYPE_UNKNOWN, buttonState=0, metaState=0, flags=0x0, edgeFlags=0x0, pointerCount=1, historySize=0, eventTime=423543, downTime=423543, deviceId=0, source=0x1002 }
+
+11-13 02:38:58.131 I/Input   ( 5523): injectMotionEvent: MotionEvent { action=ACTION_MOVE, actionButton=0, id[0]=0, x[0]=252.5, y[0]=1000.0, toolType[0]=TOOL_TYPE_UNKNOWN, buttonState=0, metaState=0, flags=0x0, edgeFlags=0x0, pointerCount=1, historySize=0, eventTime=423544, downTime=423544, deviceId=0, source=0x1002 }
+
+11-13 02:38:58.132 I/Input   ( 5523): injectMotionEvent: MotionEvent { action=ACTION_MOVE, actionButton=0, id[0]=0, x[0]=250.0, y[0]=1000.0, toolType[0]=TOOL_TYPE_UNKNOWN, buttonState=0, metaState=0, flags=0x0, edgeFlags=0x0, pointerCount=1, historySize=0, eventTime=423545, downTime=423545, deviceId=0, source=0x1002 }
+
+11-13 02:38:58.132 I/Input   ( 5523): injectMotionEvent: MotionEvent { action=ACTION_MOVE, actionButton=0, id[0]=0, x[0]=250.0, y[0]=1000.0, toolType[0]=TOOL_TYPE_UNKNOWN, buttonState=0, metaState=0, flags=0x0, edgeFlags=0x0, pointerCount=1, historySize=0, eventTime=423545, downTime=423545, deviceId=0, source=0x1002 }
+
+11-13 02:38:58.133 I/Input   ( 5523): injectMotionEvent: MotionEvent { action=ACTION_MOVE, actionButton=0, id[0]=0, x[0]=247.5, y[0]=1000.0, toolType[0]=TOOL_TYPE_UNKNOWN, buttonState=0, metaState=0, flags=0x0, edgeFlags=0x0, pointerCount=1, historySize=0, eventTime=423546, downTime=423546, deviceId=0, source=0x1002 }
+
+11-13 02:38:58.134 I/Input   ( 5523): injectMotionEvent: MotionEvent { action=ACTION_MOVE, actionButton=0, id[0]=0, x[0]=245.0, y[0]=1000.0, toolType[0]=TOOL_TYPE_UNKNOWN, buttonState=0, metaState=0, flags=0x0, edgeFlags=0x0, pointerCount=1, historySize=0, eventTime=423547, downTime=423547, deviceId=0, source=0x1002 }
+
+11-13 02:38:58.135 I/Input   ( 5523): injectMotionEvent: MotionEvent { action=ACTION_MOVE, actionButton=0, id[0]=0, x[0]=242.5, y[0]=1000.0, toolType[0]=TOOL_TYPE_UNKNOWN, buttonState=0, metaState=0, flags=0x0, edgeFlags=0x0, pointerCount=1, historySize=0, eventTime=423548, downTime=423548, deviceId=0, source=0x1002 }
+
+11-13 02:38:58.136 I/Input   ( 5523): injectMotionEvent: MotionEvent { action=ACTION_MOVE, actionButton=0, id[0]=0, x[0]=240.0, y[0]=1000.0, toolType[0]=TOOL_TYPE_UNKNOWN, buttonState=0, metaState=0, flags=0x0, edgeFlags=0x0, pointerCount=1, historySize=0, eventTime=423549, downTime=423549, deviceId=0, source=0x1002 }
+
+11-13 02:38:58.136 I/Input   ( 5523): injectMotionEvent: MotionEvent { action=ACTION_MOVE, actionButton=0, id[0]=0, x[0]=240.0, y[0]=1000.0, toolType[0]=TOOL_TYPE_UNKNOWN, buttonState=0, metaState=0, flags=0x0, edgeFlags=0x0, pointerCount=1, historySize=0, eventTime=423549, downTime=423549, deviceId=0, source=0x1002 }
+
+11-13 02:38:58.137 I/Input   ( 5523): injectMotionEvent: MotionEvent { action=ACTION_MOVE, actionButton=0, id[0]=0, x[0]=237.5, y[0]=1000.0, toolType[0]=TOOL_TYPE_UNKNOWN, buttonState=0, metaState=0, flags=0x0, edgeFlags=0x0, pointerCount=1, historySize=0, eventTime=423550, downTime=423550, deviceId=0, source=0x1002 }
+
+11-13 02:38:58.138 I/Input   ( 5523): injectMotionEvent: MotionEvent { action=ACTION_MOVE, actionButton=0, id[0]=0, x[0]=235.0, y[0]=1000.0, toolType[0]=TOOL_TYPE_UNKNOWN, buttonState=0, metaState=0, flags=0x0, edgeFlags=0x0, pointerCount=1, historySize=0, eventTime=423551, downTime=423551, deviceId=0, source=0x1002 }
+
+11-13 02:38:58.139 I/Input   ( 5523): injectMotionEvent: MotionEvent { action=ACTION_MOVE, actionButton=0, id[0]=0, x[0]=232.5, y[0]=1000.0, toolType[0]=TOOL_TYPE_UNKNOWN, buttonState=0, metaState=0, flags=0x0, edgeFlags=0x0, pointerCount=1, historySize=0, eventTime=423552, downTime=423552, deviceId=0, source=0x1002 }
+
+11-13 02:38:58.139 I/Input   ( 5523): injectMotionEvent: MotionEvent { action=ACTION_MOVE, actionButton=0, id[0]=0, x[0]=232.5, y[0]=1000.0, toolType[0]=TOOL_TYPE_UNKNOWN, buttonState=0, metaState=0, flags=0x0, edgeFlags=0x0, pointerCount=1, historySize=0, eventTime=423552, downTime=423552, deviceId=0, source=0x1002 }
+
+11-13 02:38:58.140 I/Input   ( 5523): injectMotionEvent: MotionEvent { action=ACTION_MOVE, actionButton=0, id[0]=0, x[0]=230.0, y[0]=1000.0, toolType[0]=TOOL_TYPE_UNKNOWN, buttonState=0, metaState=0, flags=0x0, edgeFlags=0x0, pointerCount=1, historySize=0, eventTime=423553, downTime=423553, deviceId=0, source=0x1002 }
+
+11-13 02:38:58.141 I/Input   ( 5523): injectMotionEvent: MotionEvent { action=ACTION_MOVE, actionButton=0, id[0]=0, x[0]=227.5, y[0]=1000.0, toolType[0]=TOOL_TYPE_UNKNOWN, buttonState=0, metaState=0, flags=0x0, edgeFlags=0x0, pointerCount=1, historySize=0, eventTime=423554, downTime=423554, deviceId=0, source=0x1002 }
+
+11-13 02:38:58.141 I/Input   ( 5523): injectMotionEvent: MotionEvent { action=ACTION_MOVE, actionButton=0, id[0]=0, x[0]=227.5, y[0]=1000.0, toolType[0]=TOOL_TYPE_UNKNOWN, buttonState=0, metaState=0, flags=0x0, edgeFlags=0x0, pointerCount=1, historySize=0, eventTime=423554, downTime=423554, deviceId=0, source=0x1002 }
+
+11-13 02:38:58.142 I/Input   ( 5523): injectMotionEvent: MotionEvent { action=ACTION_MOVE, actionButton=0, id[0]=0, x[0]=225.0, y[0]=1000.0, toolType[0]=TOOL_TYPE_UNKNOWN, buttonState=0, metaState=0, flags=0x0, edgeFlags=0x0, pointerCount=1, historySize=0, eventTime=423555, downTime=423555, deviceId=0, source=0x1002 }
+
+11-13 02:38:58.143 I/Input   ( 5523): injectMotionEvent: MotionEvent { action=ACTION_MOVE, actionButton=0, id[0]=0, x[0]=222.5, y[0]=1000.0, toolType[0]=TOOL_TYPE_UNKNOWN, buttonState=0, metaState=0, flags=0x0, edgeFlags=0x0, pointerCount=1, historySize=0, eventTime=423556, downTime=423556, deviceId=0, source=0x1002 }
+
+11-13 02:38:58.143 I/Input   ( 5523): injectMotionEvent: MotionEvent { action=ACTION_MOVE, actionButton=0, id[0]=0, x[0]=222.5, y[0]=1000.0, toolType[0]=TOOL_TYPE_UNKNOWN, buttonState=0, metaState=0, flags=0x0, edgeFlags=0x0, pointerCount=1, historySize=0, eventTime=423556, downTime=423556, deviceId=0, source=0x1002 }
+
+11-13 02:38:58.144 I/Input   ( 5523): injectMotionEvent: MotionEvent { action=ACTION_MOVE, actionButton=0, id[0]=0, x[0]=220.0, y[0]=1000.0, toolType[0]=TOOL_TYPE_UNKNOWN, buttonState=0, metaState=0, flags=0x0, edgeFlags=0x0, pointerCount=1, historySize=0, eventTime=423557, downTime=423557, deviceId=0, source=0x1002 }
+
+11-13 02:38:58.145 I/Input   ( 5523): injectMotionEvent: MotionEvent { action=ACTION_MOVE, actionButton=0, id[0]=0, x[0]=217.5, y[0]=1000.0, toolType[0]=TOOL_TYPE_UNKNOWN, buttonState=0, metaState=0, flags=0x0, edgeFlags=0x0, pointerCount=1, historySize=0, eventTime=423558, downTime=423558, deviceId=0, source=0x1002 }
+
+11-13 02:38:58.146 I/Input   ( 5523): injectMotionEvent: MotionEvent { action=ACTION_MOVE, actionButton=0, id[0]=0, x[0]=215.0, y[0]=1000.0, toolType[0]=TOOL_TYPE_UNKNOWN, buttonState=0, metaState=0, flags=0x0, edgeFlags=0x0, pointerCount=1, historySize=0, eventTime=423559, downTime=423559, deviceId=0, source=0x1002 }
+
+11-13 02:38:58.147 I/Input   ( 5523): injectMotionEvent: MotionEvent { action=ACTION_MOVE, actionButton=0, id[0]=0, x[0]=212.5, y[0]=1000.0, toolType[0]=TOOL_TYPE_UNKNOWN, buttonState=0, metaState=0, flags=0x0, edgeFlags=0x0, pointerCount=1, historySize=0, eventTime=423560, downTime=423560, deviceId=0, source=0x1002 }
+
+11-13 02:38:58.148 I/Input   ( 5523): injectMotionEvent: MotionEvent { action=ACTION_MOVE, actionButton=0, id[0]=0, x[0]=210.0, y[0]=1000.0, toolType[0]=TOOL_TYPE_UNKNOWN, buttonState=0, metaState=0, flags=0x0, edgeFlags=0x0, pointerCount=1, historySize=0, eventTime=423561, downTime=423561, deviceId=0, source=0x1002 }
+
+11-13 02:38:58.148 I/Input   ( 5523): injectMotionEvent: MotionEvent { action=ACTION_MOVE, actionButton=0, id[0]=0, x[0]=210.0, y[0]=1000.0, toolType[0]=TOOL_TYPE_UNKNOWN, buttonState=0, metaState=0, flags=0x0, edgeFlags=0x0, pointerCount=1, historySize=0, eventTime=423561, downTime=423561, deviceId=0, source=0x1002 }
+
+11-13 02:38:58.149 I/Input   ( 5523): injectMotionEvent: MotionEvent { action=ACTION_MOVE, actionButton=0, id[0]=0, x[0]=207.5, y[0]=1000.0, toolType[0]=TOOL_TYPE_UNKNOWN, buttonState=0, metaState=0, flags=0x0, edgeFlags=0x0, pointerCount=1, historySize=0, eventTime=423562, downTime=423562, deviceId=0, source=0x1002 }
+
+11-13 02:38:58.150 I/Input   ( 5523): injectMotionEvent: MotionEvent { action=ACTION_MOVE, actionButton=0, id[0]=0, x[0]=205.0, y[0]=1000.0, toolType[0]=TOOL_TYPE_UNKNOWN, buttonState=0, metaState=0, flags=0x0, edgeFlags=0x0, pointerCount=1, historySize=0, eventTime=423563, downTime=423563, deviceId=0, source=0x1002 }
+
+11-13 02:38:58.150 I/Input   ( 5523): injectMotionEvent: MotionEvent { action=ACTION_MOVE, actionButton=0, id[0]=0, x[0]=205.0, y[0]=1000.0, toolType[0]=TOOL_TYPE_UNKNOWN, buttonState=0, metaState=0, flags=0x0, edgeFlags=0x0, pointerCount=1, historySize=0, eventTime=423563, downTime=423563, deviceId=0, source=0x1002 }
+
+11-13 02:38:58.151 I/Input   ( 5523): injectMotionEvent: MotionEvent { action=ACTION_MOVE, actionButton=0, id[0]=0, x[0]=202.5, y[0]=1000.0, toolType[0]=TOOL_TYPE_UNKNOWN, buttonState=0, metaState=0, flags=0x0, edgeFlags=0x0, pointerCount=1, historySize=0, eventTime=423564, downTime=423564, deviceId=0, source=0x1002 }
+
+11-13 02:38:58.152 I/Input   ( 5523): injectMotionEvent: MotionEvent { action=ACTION_MOVE, actionButton=0, id[0]=0, x[0]=200.0, y[0]=1000.0, toolType[0]=TOOL_TYPE_UNKNOWN, buttonState=0, metaState=0, flags=0x0, edgeFlags=0x0, pointerCount=1, historySize=0, eventTime=423565, downTime=423565, deviceId=0, source=0x1002 }
+
+11-13 02:38:58.153 I/Input   ( 5523): injectMotionEvent: MotionEvent { action=ACTION_MOVE, actionButton=0, id[0]=0, x[0]=197.5, y[0]=1000.0, toolType[0]=TOOL_TYPE_UNKNOWN, buttonState=0, metaState=0, flags=0x0, edgeFlags=0x0, pointerCount=1, historySize=0, eventTime=423566, downTime=423566, deviceId=0, source=0x1002 }
+
+11-13 02:38:58.154 I/Input   ( 5523): injectMotionEvent: MotionEvent { action=ACTION_MOVE, actionButton=0, id[0]=0, x[0]=195.0, y[0]=1000.0, toolType[0]=TOOL_TYPE_UNKNOWN, buttonState=0, metaState=0, flags=0x0, edgeFlags=0x0, pointerCount=1, historySize=0, eventTime=423567, downTime=423567, deviceId=0, source=0x1002 }
+
+11-13 02:38:58.154 I/Input   ( 5523): injectMotionEvent: MotionEvent { action=ACTION_MOVE, actionButton=0, id[0]=0, x[0]=195.0, y[0]=1000.0, toolType[0]=TOOL_TYPE_UNKNOWN, buttonState=0, metaState=0, flags=0x0, edgeFlags=0x0, pointerCount=1, historySize=0, eventTime=423567, downTime=423567, deviceId=0, source=0x1002 }
+
+11-13 02:38:58.155 I/Input   ( 5523): injectMotionEvent: MotionEvent { action=ACTION_MOVE, actionButton=0, id[0]=0, x[0]=192.5, y[0]=1000.0, toolType[0]=TOOL_TYPE_UNKNOWN, buttonState=0, metaState=0, flags=0x0, edgeFlags=0x0, pointerCount=1, historySize=0, eventTime=423568, downTime=423568, deviceId=0, source=0x1002 }
+
+11-13 02:38:58.156 I/Input   ( 5523): injectMotionEvent: MotionEvent { action=ACTION_MOVE, actionButton=0, id[0]=0, x[0]=190.0, y[0]=1000.0, toolType[0]=TOOL_TYPE_UNKNOWN, buttonState=0, metaState=0, flags=0x0, edgeFlags=0x0, pointerCount=1, historySize=0, eventTime=423569, downTime=423569, deviceId=0, source=0x1002 }
+
+11-13 02:38:58.156 I/Input   ( 5523): injectMotionEvent: MotionEvent { action=ACTION_MOVE, actionButton=0, id[0]=0, x[0]=187.5, y[0]=1000.0, toolType[0]=TOOL_TYPE_UNKNOWN, buttonState=0, metaState=0, flags=0x0, edgeFlags=0x0, pointerCount=1, historySize=0, eventTime=423570, downTime=423570, deviceId=0, source=0x1002 }
+
+11-13 02:38:58.157 I/Input   ( 5523): injectMotionEvent: MotionEvent { action=ACTION_MOVE, actionButton=0, id[0]=0, x[0]=187.5, y[0]=1000.0, toolType[0]=TOOL_TYPE_UNKNOWN, buttonState=0, metaState=0, flags=0x0, edgeFlags=0x0, pointerCount=1, historySize=0, eventTime=423570, downTime=423570, deviceId=0, source=0x1002 }
+
+11-13 02:38:58.158 I/Input   ( 5523): injectMotionEvent: MotionEvent { action=ACTION_MOVE, actionButton=0, id[0]=0, x[0]=185.0, y[0]=1000.0, toolType[0]=TOOL_TYPE_UNKNOWN, buttonState=0, metaState=0, flags=0x0, edgeFlags=0x0, pointerCount=1, historySize=0, eventTime=423571, downTime=423571, deviceId=0, source=0x1002 }
+
+11-13 02:38:58.158 I/Input   ( 5523): injectMotionEvent: MotionEvent { action=ACTION_MOVE, actionButton=0, id[0]=0, x[0]=182.5, y[0]=1000.0, toolType[0]=TOOL_TYPE_UNKNOWN, buttonState=0, metaState=0, flags=0x0, edgeFlags=0x0, pointerCount=1, historySize=0, eventTime=423572, downTime=423572, deviceId=0, source=0x1002 }
+
+11-13 02:38:58.159 I/Input   ( 5523): injectMotionEvent: MotionEvent { action=ACTION_MOVE, actionButton=0, id[0]=0, x[0]=182.5, y[0]=1000.0, toolType[0]=TOOL_TYPE_UNKNOWN, buttonState=0, metaState=0, flags=0x0, edgeFlags=0x0, pointerCount=1, historySize=0, eventTime=423572, downTime=423572, deviceId=0, source=0x1002 }
+
+11-13 02:38:58.160 I/Input   ( 5523): injectMotionEvent: MotionEvent { action=ACTION_MOVE, actionButton=0, id[0]=0, x[0]=180.0, y[0]=1000.0, toolType[0]=TOOL_TYPE_UNKNOWN, buttonState=0, metaState=0, flags=0x0, edgeFlags=0x0, pointerCount=1, historySize=0, eventTime=423573, downTime=423573, deviceId=0, source=0x1002 }
+
+11-13 02:38:58.161 I/Input   ( 5523): injectMotionEvent: MotionEvent { action=ACTION_MOVE, actionButton=0, id[0]=0, x[0]=177.5, y[0]=1000.0, toolType[0]=TOOL_TYPE_UNKNOWN, buttonState=0, metaState=0, flags=0x0, edgeFlags=0x0, pointerCount=1, historySize=0, eventTime=423574, downTime=423574, deviceId=0, source=0x1002 }
+
+11-13 02:38:58.162 I/Input   ( 5523): injectMotionEvent: MotionEvent { action=ACTION_MOVE, actionButton=0, id[0]=0, x[0]=175.0, y[0]=1000.0, toolType[0]=TOOL_TYPE_UNKNOWN, buttonState=0, metaState=0, flags=0x0, edgeFlags=0x0, pointerCount=1, historySize=0, eventTime=423575, downTime=423575, deviceId=0, source=0x1002 }
+
+11-13 02:38:58.163 I/Input   ( 5523): injectMotionEvent: MotionEvent { action=ACTION_MOVE, actionButton=0, id[0]=0, x[0]=172.5, y[0]=1000.0, toolType[0]=TOOL_TYPE_UNKNOWN, buttonState=0, metaState=0, flags=0x0, edgeFlags=0x0, pointerCount=1, historySize=0, eventTime=423576, downTime=423576, deviceId=0, source=0x1002 }
+
+11-13 02:38:58.164 I/Input   ( 5523): injectMotionEvent: MotionEvent { action=ACTION_MOVE, actionButton=0, id[0]=0, x[0]=170.0, y[0]=1000.0, toolType[0]=TOOL_TYPE_UNKNOWN, buttonState=0, metaState=0, flags=0x0, edgeFlags=0x0, pointerCount=1, historySize=0, eventTime=423577, downTime=423577, deviceId=0, source=0x1002 }
+
+11-13 02:38:58.165 I/Input   ( 5523): injectMotionEvent: MotionEvent { action=ACTION_MOVE, actionButton=0, id[0]=0, x[0]=167.5, y[0]=1000.0, toolType[0]=TOOL_TYPE_UNKNOWN, buttonState=0, metaState=0, flags=0x0, edgeFlags=0x0, pointerCount=1, historySize=0, eventTime=423578, downTime=423578, deviceId=0, source=0x1002 }
+
+11-13 02:38:58.165 I/Input   ( 5523): injectMotionEvent: MotionEvent { action=ACTION_MOVE, actionButton=0, id[0]=0, x[0]=165.0, y[0]=1000.0, toolType[0]=TOOL_TYPE_UNKNOWN, buttonState=0, metaState=0, flags=0x0, edgeFlags=0x0, pointerCount=1, historySize=0, eventTime=423579, downTime=423579, deviceId=0, source=0x1002 }
+
+11-13 02:38:58.166 I/Input   ( 5523): injectMotionEvent: MotionEvent { action=ACTION_MOVE, actionButton=0, id[0]=0, x[0]=165.0, y[0]=1000.0, toolType[0]=TOOL_TYPE_UNKNOWN, buttonState=0, metaState=0, flags=0x0, edgeFlags=0x0, pointerCount=1, historySize=0, eventTime=423579, downTime=423579, deviceId=0, source=0x1002 }
+
+11-13 02:38:58.167 I/Input   ( 5523): injectMotionEvent: MotionEvent { action=ACTION_MOVE, actionButton=0, id[0]=0, x[0]=162.5, y[0]=1000.0, toolType[0]=TOOL_TYPE_UNKNOWN, buttonState=0, metaState=0, flags=0x0, edgeFlags=0x0, pointerCount=1, historySize=0, eventTime=423580, downTime=423580, deviceId=0, source=0x1002 }
+
+11-13 02:38:58.168 I/Input   ( 5523): injectMotionEvent: MotionEvent { action=ACTION_MOVE, actionButton=0, id[0]=0, x[0]=160.0, y[0]=1000.0, toolType[0]=TOOL_TYPE_UNKNOWN, buttonState=0, metaState=0, flags=0x0, edgeFlags=0x0, pointerCount=1, historySize=0, eventTime=423581, downTime=423581, deviceId=0, source=0x1002 }
+
+11-13 02:38:58.169 I/Input   ( 5523): injectMotionEvent: MotionEvent { action=ACTION_MOVE, actionButton=0, id[0]=0, x[0]=157.5, y[0]=1000.0, toolType[0]=TOOL_TYPE_UNKNOWN, buttonState=0, metaState=0, flags=0x0, edgeFlags=0x0, pointerCount=1, historySize=0, eventTime=423582, downTime=423582, deviceId=0, source=0x1002 }
+
+11-13 02:38:58.170 I/Input   ( 5523): injectMotionEvent: MotionEvent { action=ACTION_MOVE, actionButton=0, id[0]=0, x[0]=155.0, y[0]=1000.0, toolType[0]=TOOL_TYPE_UNKNOWN, buttonState=0, metaState=0, flags=0x0, edgeFlags=0x0, pointerCount=1, historySize=0, eventTime=423583, downTime=423583, deviceId=0, source=0x1002 }
+
+11-13 02:38:58.170 I/Input   ( 5523): injectMotionEvent: MotionEvent { action=ACTION_MOVE, actionButton=0, id[0]=0, x[0]=155.0, y[0]=1000.0, toolType[0]=TOOL_TYPE_UNKNOWN, buttonState=0, metaState=0, flags=0x0, edgeFlags=0x0, pointerCount=1, historySize=0, eventTime=423583, downTime=423583, deviceId=0, source=0x1002 }
+
+11-13 02:38:58.171 I/Input   ( 5523): injectMotionEvent: MotionEvent { action=ACTION_MOVE, actionButton=0, id[0]=0, x[0]=152.5, y[0]=1000.0, toolType[0]=TOOL_TYPE_UNKNOWN, buttonState=0, metaState=0, flags=0x0, edgeFlags=0x0, pointerCount=1, historySize=0, eventTime=423584, downTime=423584, deviceId=0, source=0x1002 }
+
+11-13 02:38:58.172 I/Input   ( 5523): injectMotionEvent: MotionEvent { action=ACTION_UP, actionButton=0, id[0]=0, x[0]=150.0, y[0]=1000.0, toolType[0]=TOOL_TYPE_UNKNOWN, buttonState=0, metaState=0, flags=0x0, edgeFlags=0x0, pointerCount=1, historySize=0, eventTime=423585, downTime=423585, deviceId=0, source=0x1002 }
+
+11-13 02:38:58.172 D/AndroidRuntime( 5523): Shutting down VM
+
+11-13 02:39:00.569 I/Vision  ( 2369): Requesting optional module download of ocr.
+
+11-13 02:39:00.574 I/Vision  ( 2369): Checking for download completion for 435987 -- ocr
+
+11-13 02:39:00.583 I/ChimeraConfigurator( 2369): Starting update, reason: 4 urgentFeatures: vision.ocr:-1
+
+11-13 02:39:01.511 D/AndroidRuntime( 5534): >>>>>> START com.android.internal.os.RuntimeInit uid 0 <<<<<<
+
+11-13 02:39:01.512 D/AndroidRuntime( 5534): CheckJNI is OFF
+
+11-13 02:39:01.518 D/ICU     ( 5534): No timezone override file found: /data/misc/zoneinfo/current/icu/icu_tzdata.dat
+
+11-13 02:39:01.530 E/memtrack( 5534): Couldn't load memtrack module (No such file or directory)
+
+11-13 02:39:01.530 E/android.os.Debug( 5534): failed to load memtrack module: -2
+
+11-13 02:39:01.531 I/Radio-JNI( 5534): register_android_hardware_Radio DONE
+
+11-13 02:39:01.534 D/AndroidRuntime( 5534): Calling main entry com.android.commands.input.Input
+
+11-13 02:39:01.538 I/Input   ( 5534): injectMotionEvent: MotionEvent { action=ACTION_DOWN, actionButton=0, id[0]=0, x[0]=540.0, y[0]=960.0, toolType[0]=TOOL_TYPE_UNKNOWN, buttonState=0, metaState=0, flags=0x0, edgeFlags=0x0, pointerCount=1, historySize=0, eventTime=426947, downTime=426947, deviceId=0, source=0x1002 }
+
+11-13 02:39:01.539 I/Input   ( 5534): injectMotionEvent: MotionEvent { action=ACTION_UP, actionButton=0, id[0]=0, x[0]=540.0, y[0]=960.0, toolType[0]=TOOL_TYPE_UNKNOWN, buttonState=0, metaState=0, flags=0x0, edgeFlags=0x0, pointerCount=1, historySize=0, eventTime=426947, downTime=426947, deviceId=0, source=0x1002 }
+
+11-13 02:39:01.541 D/AndroidRuntime( 5534): Shutting down VM
+
+11-13 02:39:03.842 E/SurfaceFlinger( 1276): ro.sf.lcd_density must be defined as a build property
+
+11-13 02:39:03.844 D/gralloc_ranchu( 1276): gralloc_alloc: Creating ashmem region of size 8294400
+
+11-13 02:39:03.846 D/        ( 5543): HostConnection::get() New Host Connection established 0x7fb763312480, tid 5543
+
+11-13 02:39:04.012 D/AndroidRuntime( 5548): >>>>>> START com.android.internal.os.RuntimeInit uid 0 <<<<<<
+
+11-13 02:39:04.013 D/AndroidRuntime( 5548): CheckJNI is OFF
+
+11-13 02:39:04.020 D/ICU     ( 5548): No timezone override file found: /data/misc/zoneinfo/current/icu/icu_tzdata.dat
+
+11-13 02:39:04.034 E/memtrack( 5548): Couldn't load memtrack module (No such file or directory)
+
+11-13 02:39:04.034 E/android.os.Debug( 5548): failed to load memtrack module: -2
+
+11-13 02:39:04.034 I/Radio-JNI( 5548): register_android_hardware_Radio DONE
+
+11-13 02:39:04.039 D/AndroidRuntime( 5548): Calling main entry com.android.commands.am.Am
+
+11-13 02:39:04.048 D/MediaScannerReceiver( 1742): action: android.intent.action.MEDIA_SCANNER_SCAN_FILE path: /storage/emulated/0/q.png
+
+11-13 02:39:04.050 D/AndroidRuntime( 5548): Shutting down VM
+

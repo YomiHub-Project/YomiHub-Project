@@ -1,0 +1,1042 @@
+--------- beginning of main
+11-15 14:00:53.025   949  1912 D InputDispatcher: Focus entered window (1715): 95a046d in display 0 0
+11-15 14:00:53.026   949  2933 V WindowManager: Relayout Window{9212f8d u0 StatusBar}: viewVisibility=0 req=1440x84
+11-15 14:00:53.026  2782  4472 D KnoxHelper: getActivityList callingUserId: 0, target user: 0
+11-15 14:00:53.027   949  2933 V WindowManager: Relayout 1432: mAttrs={(0,0)(fillx84) gr=TOP CENTER_VERTICAL sim={adjust=resize} layoutInDisplayCutoutMode=always ty=STATUS_BAR fmt=TRANSLUCENT
+11-15 14:00:53.027   949  2933 V WindowManager:   fl=81840048
+11-15 14:00:53.027   949  2933 V WindowManager:   pfl=1000000 dimAmount=0.0 naviIconColor=0
+11-15 14:00:53.027   949  2933 V WindowManager:   sfl=40000}, display=0
+11-15 14:00:53.027  2782  4472 D KnoxHelper: getActivityList callingUserId: 0, target user: 0
+11-15 14:00:53.028  1432  1432 I ViewRootImpl@487a8f1[StatusBar]: Relayout returned: old=(0,0,1440,84) new=(0,0,1440,84) req=(1440,84)0 dur=13 res=0x1 s={true 490792615936} ch=false
+11-15 14:00:53.028  1432  1432 D SystemUIWallpaper: onApplyWindowInsets
+11-15 14:00:53.028  1432  1432 E [IndicatorGarden]Presenter: onGardenApplyWindowInsets() New DisplayCutout is NULL!!
+11-15 14:00:53.029  1432  1432 D KeyguardBottomAreaShortcutView: mIndicationArea margin start : 207, end : 207, bottom : 211
+11-15 14:00:53.030  1432  1432 D LockIcon: mCurrentState = 6, mLastState = 6, mLastDozing = false, mDozing = false, mLastPulsing = false, mPulsing = false, mLastBouncerVisible = false, mBouncerVisible = false,  force = true
+11-15 14:00:53.031  2782  4472 D KnoxHelper: getActivityList callingUserId: 0, target user: 0
+11-15 14:00:53.033  2782  4472 D KnoxHelper: getActivityList callingUserId: 0, target user: 0
+11-15 14:00:53.034 18567 18567 D InputMethodService: checkDisplayOfStartInputAndUpdateKeyboard display Id 0last 0
+11-15 14:00:53.034  2782  4472 D KnoxHelper: getActivityList callingUserId: 0, target user: 0
+11-15 14:00:53.035  2782  4472 D KnoxHelper: getActivityList callingUserId: 0, target user: 0
+11-15 14:00:53.036  1432  1432 D WallpaperService: updateSurface forceRelayout=false forceReport=false redrawNeeded=false myWidth=1440 myHeight=2960 fixedSize=true x = 0 y = 0 mWidth=1440 mHeight=2960 mIsSleepMode=false
+11-15 14:00:53.036  1432  1432 I ImageWallpaper:  onVisibilityChanged true
+11-15 14:00:53.036  1432  1432 D WallpaperService: reportVisibility onVisibilityChanged visible: true
+11-15 14:00:53.037  1432  1432 D LightBarController: onSystemUiVisibilityChanged fullVis=2000 mask=ffffffff oldFullVal=0 newFullVal=2000 fullDiff=2000 mFullscreenLight=true isLight(Full)=true  mLastStatusBarMode=4 newBarMode=4 
+11-15 14:00:53.037  1432  1432 D LightBarController: onNavigationVisibilityChanged : vis = a718, nbModeChanged = false navigationBarMode = 4, navbarColorManagedByIme = false
+11-15 14:00:53.038  2782  4472 D KnoxHelper: getActivityList callingUserId: 0, target user: 0
+11-15 14:00:53.040  2782  4472 D KnoxHelper: getActivityList callingUserId: 0, target user: 0
+11-15 14:00:53.043   526   526 I SurfaceFlinger: Display 0 HWC layers:
+11-15 14:00:53.043   526   526 I SurfaceFlinger:     type    |    handle    | flag |  format   |   source crop (l,t,r,b)    |         frame       | name 
+11-15 14:00:53.043   526   526 I SurfaceFlinger: ------------+--------------+------+-----------+----------------------------+---------------------+------
+11-15 14:00:53.043   526   526 I SurfaceFlinger:      DEVICE | 0x77c5eaccc0 | 0002 | RGBA_8888 |   0.0    0.0 1440.0 2960.0 |    0    0 1440 2960 | com.android.systemui.ImageWallpaper$_1432#0
+11-15 14:00:53.043   526   526 I SurfaceFlinger:      DEVICE | 0x77c5eae700 | 0000 | RGBA_8888 |   0.0    0.0 1440.0 2960.0 |    0    0 1440 2960 | com.sec.android.app.launcher/com.sec[...].activities.LauncherActivity$_1715#0
+11-15 14:00:53.043   526   526 I SurfaceFlinger:      DEVICE | 0x77c5eaf240 | 0000 | RGBA_8888 |   0.0    0.0 1440.0   84.0 |    0    0 1440   84 | StatusBar$_1432#0
+11-15 14:00:53.043   526   526 I SurfaceFlinger:      DEVICE | 0x77c5ead940 | 0000 | RGBA_8888 |   0.0    0.0   67.0  605.0 | 1373 2112 1440 2717 | com.samsung.android.app.cocktailbars[...]arservice.CocktailBarService$_7024#0
+11-15 14:00:53.043   526   526 I SurfaceFlinger:      DEVICE | 0x77c5ead1c0 | 0000 | RGBA_8888 |   0.0    0.0 1440.0  168.0 |    0 2792 1440 2960 | NavigationBar0$_1432#0
+11-15 14:00:53.043   526   526 I SurfaceFlinger: 
+11-15 14:00:53.043  2782  4472 D KnoxHelper: getActivityList callingUserId: 0, target user: 0
+11-15 14:00:53.044  1432  1432 E [IndicatorGarden]Presenter: onGardenApplyWindowInsets() New DisplayCutout is NULL!!
+11-15 14:00:53.044  1432  1432 D LightBarController: updateStatus() LightBarModel- NeedDarkFontOfLockIndicator:true, FullscreenLight:true, DockedLight:false, HasDockedStack:false, white_lockscreen_statusbar:true, StatusBarState:SHD, LIGHT_STATUS_BAR_FLAG:false
+11-15 14:00:53.045  2782  4472 D KnoxHelper: getActivityList callingUserId: 0, target user: 0
+11-15 14:00:53.045  1432  1432 D StatusBarWindowController: setLightStatusBarFlag(dark:true)
+11-15 14:00:53.047  2782  4472 D KnoxHelper: getActivityList callingUserId: 0, target user: 0
+11-15 14:00:53.048   949  1656 V WindowManager: Relayout Window{9212f8d u0 StatusBar}: viewVisibility=0 req=1440x84
+11-15 14:00:53.049  2782  4472 D KnoxHelper: getActivityList callingUserId: 0, target user: 0
+11-15 14:00:53.050  2782  4472 D KnoxHelper: getActivityList callingUserId: 0, target user: 0
+11-15 14:00:53.050   949  1656 V WindowManager: Relayout 1432: mAttrs={(0,0)(fillx84) gr=TOP CENTER_VERTICAL sim={adjust=resize} layoutInDisplayCutoutMode=always ty=STATUS_BAR fmt=TRANSLUCENT
+11-15 14:00:53.050   949  1656 V WindowManager:   fl=81840048
+11-15 14:00:53.050   949  1656 V WindowManager:   pfl=1000000
+11-15 14:00:53.050   949  1656 V WindowManager:   vsysui=2000 dimAmount=0.0 naviIconColor=0
+11-15 14:00:53.050   949  1656 V WindowManager:   sfl=40000}, display=0
+11-15 14:00:53.051  1432  1432 I ViewRootImpl@487a8f1[StatusBar]: Relayout returned: old=(0,0,1440,84) new=(0,0,1440,84) req=(1440,84)0 dur=4 res=0x1 s={true 490792615936} ch=false
+11-15 14:00:53.051  1432  1432 D SystemUIWallpaper: onApplyWindowInsets
+11-15 14:00:53.051  1432  1432 E [IndicatorGarden]Presenter: onGardenApplyWindowInsets() New DisplayCutout is NULL!!
+11-15 14:00:53.051   949  2885 D InputTransport: Input channel destroyed: 'ClientS', fd=645
+11-15 14:00:53.051   526   582 I SurfaceFlinger: id=4475 Removed com.yomihub.app/com.kodjodevf.mangayomi.MainActivity$_9741#0 (72)
+11-15 14:00:53.052   526   582 I SurfaceFlinger: id=4476 Removed Bounds for - com.yomihub.app/com.kodjodevf.mangayomi.MainActivity@0#0 (72)
+11-15 14:00:53.052   526   582 I SurfaceFlinger: id=4477 Removed SurfaceView - com.yomihub.app/com.kodjodevf.mangayomi.MainActivity@1924b1e@0#0 (72)
+11-15 14:00:53.052   526   582 I SurfaceFlinger: id=4478 Removed Background for -SurfaceView - com.yomihub.app/com.kodjodevf.mangayomi.MainActivity@1924b1e@0#0 (72)
+--------- beginning of system
+11-15 14:00:53.052   771 27357 W ContextImpl: Calling a method in the system process without a qualified user: android.app.ContextImpl.sendBroadcast:1088 android.content.ContextWrapper.sendBroadcast:454 android.speech.tts.TextToSpeechService$SynthThread.broadcastTtsQueueProcessingCompleted:454 android.speech.tts.TextToSpeechService$SynthThread.queueIdle:446 android.os.MessageQueue.next:405 
+11-15 14:00:53.052 18567 18567 D InputTransport: Input channel destroyed: 'ClientS', fd=127
+11-15 14:00:53.052   949  1057 W ActivityManager: setHasOverlayUi called on unknown pid: 9741
+11-15 14:00:53.053  1432  1432 D KeyguardBottomAreaShortcutView: mIndicationArea margin start : 207, end : 207, bottom : 211
+11-15 14:00:53.053  1432  1432 D LockIcon: mCurrentState = 6, mLastState = 6, mLastDozing = false, mDozing = false, mLastPulsing = false, mPulsing = false, mLastBouncerVisible = false, mBouncerVisible = false,  force = true
+11-15 14:00:53.053  2782  4472 D KnoxHelper: getActivityList callingUserId: 0, target user: 0
+11-15 14:00:53.054   738   738 I Zygote  : Process 9741 exited due to signal 9 (Killed)
+11-15 14:00:53.055  2782  4472 D KnoxHelper: getActivityList callingUserId: 0, target user: 0
+11-15 14:00:53.056  2782  4472 I chatty  : uid=10141(com.google.android.as) aiai-app-predic identical 1 line
+11-15 14:00:53.058   949  1065 I libprocessgroup: Successfully killed process cgroup uid 10313 pid 9741 in 159ms
+11-15 14:00:53.058  2782  4472 D KnoxHelper: getActivityList callingUserId: 0, target user: 0
+11-15 14:00:53.059  2782  4472 D KnoxHelper: getActivityList callingUserId: 0, target user: 0
+11-15 14:00:53.060   526   526 I SurfaceFlinger: Display 0 HWC layers:
+11-15 14:00:53.060   526   526 I SurfaceFlinger:     type    |    handle    | flag |  format   |   source crop (l,t,r,b)    |         frame       | name 
+11-15 14:00:53.060   526   526 I SurfaceFlinger: ------------+--------------+------+-----------+----------------------------+---------------------+------
+11-15 14:00:53.060   526   526 I SurfaceFlinger:      DEVICE | 0x77c5eaccc0 | 0002 | RGBA_8888 |   0.0    0.0 1440.0 2960.0 |    0    0 1440 2960 | com.android.systemui.ImageWallpaper$_1432#0
+11-15 14:00:53.060   526   526 I SurfaceFlinger:      DEVICE | 0x77c5eacf40 | 0000 | RGBA_8888 |   0.0    0.0 1440.0 2960.0 |    0    0 1440 2960 | com.sec.android.app.launcher/com.sec[...].activities.LauncherActivity$_1715#0
+11-15 14:00:53.060   526   526 I SurfaceFlinger:      DEVICE | 0x77a598b000 | 0000 | RGBA_8888 |   0.0    0.0 1440.0   84.0 |    0    0 1440   84 | StatusBar$_1432#0
+11-15 14:00:53.060   526   526 I SurfaceFlinger:      DEVICE | 0x77c5ead940 | 0000 | RGBA_8888 |   0.0    0.0   67.0  605.0 | 1373 2112 1440 2717 | com.samsung.android.app.cocktailbars[...]arservice.CocktailBarService$_7024#0
+11-15 14:00:53.060   526   526 I SurfaceFlinger:      DEVICE | 0x77c5ead1c0 | 0000 | RGBA_8888 |   0.0    0.0 1440.0  168.0 |    0 2792 1440 2960 | NavigationBar0$_1432#0
+11-15 14:00:53.060   526   526 I SurfaceFlinger:      DEVICE | 0x77c5eadf80 | 0000 | RGBA_8888 |   0.0  
+11-15 14:00:53.060   526   526 I SurfaceFlinger:   0.0  695.0   84.0 |  372 2876 1067 2960 | com.samsung.android.spay.pay.HintService$_19090#0
+11-15 14:00:53.060   526   526 I SurfaceFlinger: 
+11-15 14:00:53.060   526   526 I Layer   : id=4475[1] Destroyed com.yomihub.app/com.kodjodevf.mangayomi.MainActivity$_9741#0
+11-15 14:00:53.060   526   526 I Layer   : id=4476[1] Destroyed Bounds for - com.yomihub.app/com.kodjodevf.mangayomi.MainActivity@0#0
+11-15 14:00:53.060   526   526 I Layer   : id=4477[1] Destroyed SurfaceView - com.yomihub.app/com.kodjodevf.mangayomi.MainActivity@1924b1e@0#0
+11-15 14:00:53.060   526   526 I Layer   : id=4478[1] Destroyed Background for -SurfaceView - com.yomihub.app/com.kodjodevf.mangayomi.MainActivity@1924b1e@0#0
+11-15 14:00:53.061  2782  4472 D KnoxHelper: getActivityList callingUserId: 0, target user: 0
+11-15 14:00:53.062  2782  4472 I chatty  : uid=10141(com.google.android.as) aiai-app-predic identical 1 line
+11-15 14:00:53.063  2782  4472 D KnoxHelper: getActivityList callingUserId: 0, target user: 0
+11-15 14:00:53.063  1432  1432 E [IndicatorGarden]Presenter: onGardenApplyWindowInsets() New DisplayCutout is NULL!!
+11-15 14:00:53.064  2782  4472 D KnoxHelper: getActivityList callingUserId: 0, target user: 0
+11-15 14:00:53.116   949  1063 D CustomFrequencyManagerService: acquireDVFSLockLocked : type : DVFS_MIN_LIMIT  frequency : 1794000  uid : 1000  pid : 949  pkgName : APP_LAUNCH@CPU_MIN@81
+11-15 14:00:53.118   949  1458 I ActivityTaskManager: START u0 {flg=0x10000000 cmp=com.yomihub.app/com.kodjodevf.mangayomi.MainActivity (has extras)} from uid 2000
+11-15 14:00:53.120  2782  4472 I chatty  : uid=10141(com.google.android.as) aiai-app-predic identical 37 lines
+11-15 14:00:53.120   949  1458 D CustomFrequencyManagerService: acquireDVFSLockLocked : type : DVFS_MIN_LIMIT  frequency : 1794000  uid : 1000  pid : 949  pkgName : AMS_APP_SWITCH@CPU_MIN@36
+11-15 14:00:53.120   949  1458 D ActivityManagerPerformance: AMP_acquire() APP_SWITCH
+11-15 14:00:53.121   949  1458 D ActivityTaskManager: MultiTaskingTaskLaunchParamsModifier:task=null display-id=0 display-windowing-mode=1
+11-15 14:00:53.121   949  1458 D ActivityTaskManager: MultiTaskingTaskLaunchParamsModifier:task=null display-id=0 display-windowing-mode=1 non-freeform-display maximized-bounds
+11-15 14:00:53.121  2782  4472 D KnoxHelper: getActivityList callingUserId: 0, target user: 0
+11-15 14:00:53.122   526  2508 I SurfaceFlinger: id=4484 createSurf (0x0),-1 flag=80004, Stack=102#0
+11-15 14:00:53.122   526  2508 I SurfaceFlinger: id=4485 createSurf (0x0),-1 flag=20004, animation background stackId=102#0
+11-15 14:00:53.123  2782  4472 D KnoxHelper: getActivityList callingUserId: 0, target user: 0
+11-15 14:00:53.123   949  1458 D ActivityTaskManager: MultiTaskingTaskLaunchParamsModifier:tid=591 display-from-task=0 display-id=0 display-windowing-mode=1 non-freeform-display maximized-bounds
+11-15 14:00:53.124   526  2508 I SurfaceFlinger: id=4486 createSurf (0x0),-1 flag=80004, Task=591#0
+11-15 14:00:53.124  2782  4472 D KnoxHelper: getActivityList callingUserId: 0, target user: 0
+11-15 14:00:53.124   949  1458 D ActivityTaskManager: updateMinimizedState: unknown notifyReason=2
+11-15 14:00:53.125   526   716 I SurfaceFlinger: id=4487 createSurf (0x0),-1 flag=80004, AppWindowToken{464e40b token=[DA-AN] ActivityRecord{7154d85 u0 com.yomihub.app/com.kodjodevf.mangayomi.MainActivity t591}}}#0
+11-15 14:00:53.126  2782  4472 D KnoxHelper: getActivityList callingUserId: 0, target user: 0
+11-15 14:00:53.127   949  1458 V WindowManager: Prepare app transition: transit=TRANSIT_TASK_OPEN mNextAppTransition=TRANSIT_UNSET alwaysKeepCurrent=false displayId=0 Callers=com.android.server.wm.DisplayContent.prepareAppTransition:6356 com.android.server.wm.DisplayContent.prepareAppTransition:6350 com.android.server.wm.ActivityStack.startActivityLocked:4001 com.android.server.wm.ActivityStarter.startActivityUnchecked:2928 com.android.server.wm.ActivityStarter.startActivity:2184 
+11-15 14:00:53.127  2782  4472 D KnoxHelper: getActivityList callingUserId: 0, target user: 0
+11-15 14:00:53.129   949  1057 D WindowManager: focusedDisplayId : 0
+11-15 14:00:53.129   949  1057 D WindowManager: w is invisible : 14dd8c6 com.android.settings/com.android.settings.Settings
+11-15 14:00:53.129   949  1057 D WindowManager: w is invisible : 2df4a25 com.samsung.android.app.spage
+11-15 14:00:53.129   949  1057 D WindowManager: w is invisible : d49f30e DockedStackDivider
+11-15 14:00:53.129   949  1057 D WindowManager: w is invisible : 3af213a AssistPreviewPanel
+11-15 14:00:53.129   949  1057 D WindowManager: w is invisible : ebb47af Bouncer
+11-15 14:00:53.129   949  1057 D WindowManager: w is invisible : 338f5d8 InputMethod
+11-15 14:00:53.130   949  1057 D WindowManager: w is invisible : 3e74258 com.android.systemui.ImageWallpaper
+11-15 14:00:53.130   949  1057 D WindowManager: w is invisible : 14dd8c6 com.android.settings/com.android.settings.Settings
+11-15 14:00:53.130   949  1057 D WindowManager: w is invisible : 95a046d com.sec.android.app.launcher/com.sec.android.app.launcher.activities.LauncherActivity
+11-15 14:00:53.130   949  1057 D WindowManager: w is invisible : 2df4a25 com.samsung.android.app.spage
+11-15 14:00:53.130   949  1057 D WindowManager: w is invisible : d49f30e DockedStackDivider
+11-15 14:00:53.130  2782  4472 D KnoxHelper: getActivityList callingUserId: 0, target user: 0
+11-15 14:00:53.130   949  1057 D WindowManager: w is invisible : 3af213a AssistPreviewPanel
+11-15 14:00:53.130   949  1057 D WindowManager: w is invisible : 9212f8d StatusBar
+11-15 14:00:53.130   949  1057 D WindowManager: w is invisible : a3a66f0 com.samsung.android.app.cocktailbarservice/com.samsung.android.app.cocktailbarservice.CocktailBarService
+11-15 14:00:53.130   949  1057 D WindowManager: w is invisible : ebb47af Bouncer
+11-15 14:00:53.130   949  1057 D WindowManager: w is invisible : 9bd2764 NavigationBar0
+11-15 14:00:53.130   949  1057 D WindowManager: w is invisible : fe47024 com.samsung.android.spay.pay.HintService
+11-15 14:00:53.130   949  1057 D WindowManager: w is invisible : 338f5d8 InputMethod
+11-15 14:00:53.130   949  1057 D WindowManager: windowMattersToAccessibility, check : fe47024 com.samsung.android.spay.pay.HintService
+11-15 14:00:53.130   949  1057 D WindowManager: windowMattersToAccessibility, check : 9bd2764 NavigationBar0
+11-15 14:00:53.130   949  1057 D WindowManager: windowMattersToAccessibility, check : a3a66f0 com.samsung.android.app.cocktailbarservice/com.samsung.android.app.cocktailbarservice.CocktailBarService
+11-15 14:00:53.130   949  1057 D WindowManager: windowMattersToAccessibility, check : 9212f8d StatusBar
+11-15 14:00:53.130   949  1057 D WindowManager: windowMattersToAccessibility, check : 95a046d com.sec.android.app.launcher/com.sec.android.app.launcher.activities.LauncherActivity
+11-15 14:00:53.131  2782  4472 D KnoxHelper: getActivityList callingUserId: 0, target user: 0
+11-15 14:00:53.131  1715  1715 D PageOverlayMover: updateActivityLifecycleState : 3
+11-15 14:00:53.132 17069 17086 I PageOverlayServiceImpl: [FROM HOME] updateActivityLifecycleState : [3] : onPaused
+11-15 14:00:53.132   949  1656 D WindowManager: notifyMovementBoundsChanged: insetRect(56, 140 - 1384, 2736), normalRect(712, 2358 - 1384, 2736), animatingRect(712, 2358 - 1384, 2736), fromIme=false, fromShelftrue, rot=0
+11-15 14:00:53.132  1715  1715 D SPayUpdater: updateSpayHandler launcher activity is paused false
+11-15 14:00:53.132   949  1057 D MdnieScenarioControlService: MultiWindowState : false , mode : 0
+11-15 14:00:53.132   949  1465 D MdnieScenarioControlService:  packageName : com.yomihub.app    className : com.kodjodevf.mangayomi.MainActivity
+11-15 14:00:53.133   949  1057 D GameSDK@LifeCycle: onFocusedStackChanged(): focusedStackInfo: Stack id=102 bounds=[0,0][1440,2960] displayId=0 userId=0
+11-15 14:00:53.133   949  1057 D GameSDK@LifeCycle:  configuration={1.1 ?mcc?mnc [vi_VN,en_US] ldltr sw411dp w411dp h773dp 560dpi nrml long hdr port night finger -keyb/v/h -nav/h winConfig={ mBounds=Rect(0, 0 - 1440, 2960) mAppBounds=Rect(0, 0 - 1440, 2792) mWindowingMode=fullscreen mDisplayWindowingMode=fullscreen mActivityType=standard mAlwaysOnTop=undefined mRotation=ROTATION_0} s.1167 desktop/d ?dc bts=0 ff=0 bf=0 themeSeq=0}
+11-15 14:00:53.133   949  1057 D GameSDK@LifeCycle:   taskId=591: com.yomihub.app/com.kodjodevf.mangayomi.MainActivity bounds=[0,0][1440,2960] userId=0 visible=true topActivity=ComponentInfo{com.yomihub.app/com.kodjodevf.mangayomi.MainActivity}
+11-15 14:00:53.133   949  1465 V MdnieScenarioControlService: setUIMode from UI function(3)
+11-15 14:00:53.133   949  1656 V WindowManager: Prepare app transition: transit=TRANSIT_TASK_OPEN mNextAppTransition=TRANSIT_TASK_OPEN alwaysKeepCurrent=false displayId=0 Callers=com.android.server.wm.DisplayContent.prepareAppTransition:6356 com.android.server.wm.DisplayContent.prepareAppTransition:6350 com.android.server.wm.ActivityStack.resumeTopActivityInnerLocked:3556 com.android.server.wm.ActivityStack.resumeTopActivityUncheckedLocked:3156 com.android.server.wm.RootActivityContainer.resumeFocusedStacksTopActivities:1246 
+11-15 14:00:53.133  2782  4472 D KnoxHelper: getActivityList callingUserId: 0, target user: 0
+11-15 14:00:53.133   949  1656 V WindowManager: rotationForOrientation(orient=-1, last=0); user=0 
+11-15 14:00:53.133   949  1656 V WindowOrientationListener: getProposedRotation: -1
+11-15 14:00:53.134   949  1656 V WindowManager: Computed rotation=0 for display id=0 based on lastOrientation=-1 and oldRotation=0, caller=com.android.server.wm.DisplayContent.updateOrientationFromAppTokens:1553 com.android.server.wm.DisplayContent.updateOrientationFromAppTokens:1507 com.android.server.wm.DisplayContent.onDescendantOrientationChanged:1448 com.android.server.wm.WindowContainer.onDescendantOrientationChanged:742 com.android.server.wm.WindowContainer.onDescendantOrientationChanged:742 com.android.server.wm.WindowContainer.onDescendantOrientationChanged:742 
+11-15 14:00:53.134   949  1656 D TspStateManagerInternal: updateDefaultValue customSetting=null
+11-15 14:00:53.134  2782  4472 D KnoxHelper: getActivityList callingUserId: 0, target user: 0
+11-15 14:00:53.136  2782  4472 D KnoxHelper: getActivityList callingUserId: 0, target user: 0
+11-15 14:00:53.137   949  1058 D PhoneWindow: forceLight changed to true [Splash Screen com.yomihub.app] from com.android.internal.policy.PhoneWindow.updateForceLightNavigationBar:4274 com.android.internal.policy.DecorView.updateColorViews:1547 com.android.internal.policy.PhoneWindow.dispatchWindowAttributesChanged:3252 android.view.Window.setFlags:1153 com.android.internal.policy.PhoneWindow.generateLayout:2474 
+11-15 14:00:53.137  2782  4472 D KnoxHelper: getActivityList callingUserId: 0, target user: 0
+11-15 14:00:53.138   949  1057 D GameSDK@LifeCycle: onFocusedPackageChanged(): newPkgName: com.yomihub.app, newPid: -999
+11-15 14:00:53.138   949  1057 D GameManagerService: MultiWindowEventListener.onFocusedStackChanged()
+11-15 14:00:53.138   949  1058 D InputTransport: Input channel constructed: 'd301030', fd=549
+11-15 14:00:53.138   949  1058 D InputTransport: Input channel constructed: 'd301030', fd=551
+11-15 14:00:53.139   526  2435 I SurfaceFlinger: id=4488 createSurf (0x0),-1 flag=80004, d301030 Splash Screen com.yomihub.app#0
+11-15 14:00:53.139  2782  4472 D KnoxHelper: getActivityList callingUserId: 0, target user: 0
+11-15 14:00:53.139   949  1057 D GameManagerService: getForegroundPair(), state=0, bounds=[0,0][1440,2960], displayId=0, userId=0, taskName=com.yomihub.app/com.kodjodevf.mangayomi.MainActivity
+11-15 14:00:53.139   949  1058 D WindowManager: focusedDisplayId : 0
+11-15 14:00:53.139   949  1057 D GameManagerService: sendPauseConditionally() - mPrevNotiPackage: (unknown)
+11-15 14:00:53.139   949  1057 D GameManagerService: MultiWindowEventListener.onFocusedStackChanged(), pkgName: com.yomihub.app, clsName: com.kodjodevf.mangayomi.MainActivity, fgActivityName:com.yomihub.app/com.kodjodevf.mangayomi.MainActivity, userID:0
+11-15 14:00:53.139   949  1058 D WindowManager: w is invisible : 14dd8c6 com.android.settings/com.android.settings.Settings
+11-15 14:00:53.139   949  1058 D WindowManager: w is invisible : 2df4a25 com.samsung.android.app.spage
+11-15 14:00:53.139   949  1058 D WindowManager: w is invisible : d301030 Splash Screen com.yomihub.app
+11-15 14:00:53.139   949  1058 D WindowManager: w is invisible : d49f30e DockedStackDivider
+11-15 14:00:53.139   949  1058 D WindowManager: w is invisible : 3af213a AssistPreviewPanel
+11-15 14:00:53.139   949  1364 D GameManagerService: onLooperPrepared(), msg: { when=0 what=10000 obj=ComponentInfo{com.yomihub.app/com.kodjodevf.mangayomi.MainActivity} target=com.samsung.android.game.GameManagerService$FgCheckThread$1 }
+11-15 14:00:53.139   949  1058 D WindowManager: w is invisible : ebb47af Bouncer
+11-15 14:00:53.139   949  1058 D WindowManager: w is invisible : 338f5d8 InputMethod
+11-15 14:00:53.139   949  1058 D WindowManager: w is invisible : 3e74258 com.android.systemui.ImageWallpaper
+11-15 14:00:53.139   949  1058 D WindowManager: w is invisible : 14dd8c6 com.android.settings/com.android.settings.Settings
+11-15 14:00:53.139   949  1058 D WindowManager: w is invisible : 95a046d com.sec.android.app.launcher/com.sec.android.app.launcher.activities.LauncherActivity
+11-15 14:00:53.139   949  1364 D GameManagerService: sendPauseConditionally() - mPrevNotiPackage: (unknown)
+11-15 14:00:53.139   949  1058 D WindowManager: w is invisible : 2df4a25 com.samsung.android.app.spage
+11-15 14:00:53.140   949  1058 D WindowManager: w is invisible : d301030 Splash Screen com.yomihub.app
+11-15 14:00:53.140   949  1364 D GameManagerService: notifyResumePause(). of pkg: com.yomihub.app, type: 4, isMinimized: false, isTunableApp: false
+11-15 14:00:53.140   949  1058 D WindowManager: w is invisible : d49f30e DockedStackDivider
+11-15 14:00:53.140   949  1058 D WindowManager: w is invisible : 3af213a AssistPreviewPanel
+11-15 14:00:53.140   949  1364 D GameManagerService:   notifyResumePause(). unexpected mPrevNotiType: -1
+11-15 14:00:53.140   949  1058 D WindowManager: w is invisible : 9212f8d StatusBar
+11-15 14:00:53.140   949  1364 D GameManagerService:NetworkLimit: callRelease
+11-15 14:00:53.140   949  1058 D WindowManager: w is invisible : a3a66f0 com.samsung.android.app.cocktailbarservice/com.samsung.android.app.cocktailbarservice.CocktailBarService
+11-15 14:00:53.140   949  1058 D WindowManager: w is invisible : ebb47af Bouncer
+11-15 14:00:53.140   949  1058 D WindowManager: w is invisible : 9bd2764 NavigationBar0
+11-15 14:00:53.140   949  1058 D WindowManager: w is invisible : fe47024 com.samsung.android.spay.pay.HintService
+11-15 14:00:53.140   949  1058 D WindowManager: w is invisible : 338f5d8 InputMethod
+11-15 14:00:53.140   949  1058 D WindowManager: windowMattersToAccessibility, check : fe47024 com.samsung.android.spay.pay.HintService
+11-15 14:00:53.140   949  1058 D WindowManager: windowMattersToAccessibility, check : 9bd2764 NavigationBar0
+11-15 14:00:53.140   949  1058 D WindowManager: windowMattersToAccessibility, check : a3a66f0 com.samsung.android.app.cocktailbarservice/com.samsung.android.app.cocktailbarservice.CocktailBarService
+11-15 14:00:53.140   949  1058 D WindowManager: windowMattersToAccessibility, check : 9212f8d StatusBar
+11-15 14:00:53.140   949  1058 D WindowManager: windowMattersToAccessibility, check : 95a046d com.sec.android.app.launcher/com.sec.android.app.launcher.activities.LauncherActivity
+11-15 14:00:53.140   949  1058 I ViewRootImpl@79b41e2[app]: setView = com.android.internal.policy.DecorView@7d9b548 TM=true MM=false
+11-15 14:00:53.140  2782  4472 D KnoxHelper: getActivityList callingUserId: 0, target user: 0
+11-15 14:00:53.141   949  2933 V WindowManager: Relayout Window{95a046d u0 com.sec.android.app.launcher/com.sec.android.app.launcher.activities.LauncherActivity}: viewVisibility=0 req=1440x2960
+11-15 14:00:53.142  2782  4472 D KnoxHelper: getActivityList callingUserId: 0, target user: 0
+11-15 14:00:53.144  2782  4472 D KnoxHelper: getActivityList callingUserId: 0, target user: 0
+11-15 14:00:53.145   949  2933 V WindowManager: Relayout 1715: mAttrs={(0,0)(fillxfill) sim={adjust=nothing} layoutInDisplayCutoutMode=always ty=BASE_APPLICATION fmt=TRANSPARENT wanim=0x10302f1
+11-15 14:00:53.145   949  2933 V WindowManager:   fl=81910100
+11-15 14:00:53.145   949  2933 V WindowManager:   pfl=20000
+11-15 14:00:53.145   949  2933 V WindowManager:   vsysui=2710 dimAmount=0.15 dimDuration=350 naviIconColor=0}, display=0
+11-15 14:00:53.145   949  1058 V WindowManager: Relayout Window{d301030 u0 Splash Screen com.yomihub.app}: viewVisibility=0 req=1440x2960
+11-15 14:00:53.145   949  1334 I System.out: (HTTPLog)-Static: isSBSettingEnabled false
+11-15 14:00:53.145   949  1334 I System.out: (HTTPLog)-Static: isSBSettingEnabled false
+11-15 14:00:53.146  1715  1715 I ViewRootImpl@e31e8cd[LauncherActivity]: Relayout returned: old=(0,0,1440,2960) new=(0,0,1440,2960) req=(1440,2960)0 dur=6 res=0x1 s={true 488395358208} ch=false
+11-15 14:00:53.146   794   862 D EnterpriseController: netId is 0
+11-15 14:00:53.146   794   862 E Netd    : getNetworkForDns: getNetId from enterpriseCtrl is netid 0
+11-15 14:00:53.146   794   862 D DnsProxyListener: DNSDBG::dns addrinfo af 0 - 1000
+11-15 14:00:53.147  1432  1432 D DividerPanelController: showDividerPanelView - isVisible : false, isAnimate : false, isTransient : false
+11-15 14:00:53.147   526  2508 I SurfaceFlinger: id=4489 createSurf (1440x2960),1 flag=4, Splash Screen com.yomihub.app#0
+11-15 14:00:53.147  1432  1432 D DividerPanelView: updateDividerPanelVisibility - isVisible : false
+11-15 14:00:53.148  2782  4472 D KnoxHelper: getActivityList callingUserId: 0, target user: 0
+11-15 14:00:53.148   949  1058 D WindowManager: makeSurface duration=1 name=Splash Screen com.yomihub.app
+11-15 14:00:53.148   949  1058 V WindowManager: Changing focus from Window{95a046d u0 com.sec.android.app.launcher/com.sec.android.app.launcher.activities.LauncherActivity} to null displayId=0 Callers=com.android.server.wm.RootWindowContainer.updateFocusedWindowLocked:204 com.android.server.wm.WindowManagerService.updateFocusedWindowLocked:6458 com.android.server.wm.WindowManagerService.relayoutWindow:2618 com.android.server.wm.Session.relayout:202 android.view.ViewRootImpl.relayoutWindow:8245 android.view.ViewRootImpl.performTraversals:2806 
+11-15 14:00:53.149   949  1057 D GameManagerService: notePauseComponent(), received paused-component: com.sec.android.app.launcher
+11-15 14:00:53.149   949  1058 V WindowManager: Relayout 949: mAttrs={(0,0)(fillxfill) sim={adjust=pan} layoutInDisplayCutoutMode=always ty=APPLICATION_STARTING fmt=TRANSLUCENT wanim=0x1030001
+11-15 14:00:53.149   949  1058 V WindowManager:   fl=1830118
+11-15 14:00:53.149   949  1058 V WindowManager:   pfl=10020011
+11-15 14:00:53.149   949  1058 V WindowManager:   vsysui=10 naviIconColor=0}, display=0
+11-15 14:00:53.149   949  1058 I ViewRootImpl@79b41e2[app]: Relayout returned: old=(0,0,1440,2960) new=(0,0,1440,2960) req=(1440,2960)0 dur=4 res=0x7 s={true 488151130112} ch=true
+11-15 14:00:53.150   949  1057 I ApplicationPolicy: isApplicationExternalStorageWhitelisted:com.yomihub.app user:0
+11-15 14:00:53.150   949  1057 D ApplicationPolicy: isApplicationExternalStorageWhitelisted: DO is not enabled on user 0. Allowed.
+11-15 14:00:53.150   949  1057 D ActivityManager: package  com.yomihub.app, user - 0 is SDcard whitelisted
+11-15 14:00:53.151   949  1057 I ApplicationPolicy: isApplicationExternalStorageBlacklisted:com.yomihub.app user:0
+11-15 14:00:53.151   949  1057 D ApplicationPolicy: isApplicationExternalStorageBlacklisted: DO is not enabled on user 0. Allowed.
+11-15 14:00:53.151   949  1057 I ApplicationPolicy: isApplicationExternalStorageBlacklisted:com.yomihub.app user:0
+11-15 14:00:53.151   949  1057 D ApplicationPolicy: isApplicationExternalStorageBlacklisted: DO is not enabled on user 0. Allowed.
+11-15 14:00:53.152   949  1057 D PowerManagerService: [api] setScreenDimDurationOverrideFromWindowManagerInternal: timeoutMillis: -1
+11-15 14:00:53.152   949  1057 I WindowManager: Focus moving from Window{95a046d u0 com.sec.android.app.launcher/com.sec.android.app.launcher.activities.LauncherActivity} to null displayId=0
+11-15 14:00:53.152  2782  4472 D KnoxHelper: getActivityList callingUserId: 0, target user: 0
+11-15 14:00:53.153   949  1057 D WindowManager: focusedDisplayId : 0
+11-15 14:00:53.153   949  1057 D WindowManager: display doesn't have focus
+11-15 14:00:53.153   949  1057 I WindowManager: Losing focus: Window{95a046d u0 com.sec.android.app.launcher/com.sec.android.app.launcher.activities.LauncherActivity}
+11-15 14:00:53.153  1715  1715 I ViewRootImpl@e31e8cd[LauncherActivity]: MSG_WINDOW_FOCUS_CHANGED 0 1
+11-15 14:00:53.153  1715  1715 D InputMethodManager: prepareNavigationBarInfo() DecorView@7ccbbc[LauncherActivity]
+11-15 14:00:53.153  1715  1715 D InputMethodManager: getNavigationBarColor() 0
+11-15 14:00:53.153  1715  1715 D PageOverlayMover: isMoving : false
+11-15 14:00:53.156  2782  4472 D KnoxHelper: getActivityList callingUserId: 0, target user: 0
+11-15 14:00:53.159 10388 10388 E Zygote  : isWhitelistProcess - Process is Whitelisted
+11-15 14:00:53.159   949  1458 D InputDispatcher: Focus left window (1715): 95a046d in display 0 0
+11-15 14:00:53.159 10388 10388 E Zygote  : accessInfo : 1
+11-15 14:00:53.161   949  1058 E DecorView: mWindow.mActivityCurrentConfig is null
+11-15 14:00:53.164   949  1064 I ActivityManager: Start proc 10388:com.yomihub.app/u0a313 for activity {com.yomihub.app/com.kodjodevf.mangayomi.MainActivity}
+11-15 14:00:53.166   949  1058 D WindowManager: finishDrawingWindow: Window{d301030 u0 Splash Screen com.yomihub.app} mDrawState=DRAW_PENDING
+11-15 14:00:53.166  1715 13052 I OpenGLRenderer: doUpdatePositionAsync is called and callVoidMethod
+11-15 14:00:53.169  2782  4472 D KnoxHelper: getActivityList callingUserId: 0, target user: 0
+11-15 14:00:53.170   949  1058 V WindowManager: performShow on Window{d301030 u0 Splash Screen com.yomihub.app}: mDrawState=READY_TO_SHOW readyForDisplay=false starting=true during animation: policyVis=true parentHidden=false tok.hiddenRequested=false tok.hidden=true animating=true tok animating=true Callers=com.android.server.wm.WindowState.performShowLocked:4819 com.android.server.wm.WindowStateAnimator.commitFinishDrawingLocked:415 com.android.server.wm.DisplayContent.lambda$new$8$DisplayContent:1026 com.android.server.wm.-$$Lambda$DisplayContent$qxt4izS31fb0LF2uo_OF9DMa7gc.accept:4 
+11-15 14:00:53.171   949  1058 I ViewRootImpl@79b41e2[app]: MSG_RESIZED: frame=(0,0,1440,2960) ci=(0,84,0,168) vi=(0,84,0,168) or=1
+11-15 14:00:53.171 10388 10388 E com.yomihub.ap: Not starting debugger since process cannot load the jdwp agent.
+11-15 14:00:53.179 10388 10388 D ActivityThread: setConscryptValidator
+11-15 14:00:53.179 10388 10388 D ActivityThread: setConscryptValidator - put
+11-15 14:00:53.182   949  1656 I ActivityManager: DSS OFF for com.yomihub.app
+11-15 14:00:53.184   949  1656 V WindowManager: rotationForOrientation(orient=-1, last=0); user=0 
+11-15 14:00:53.184   949  1656 V WindowOrientationListener: getProposedRotation: -1
+11-15 14:00:53.184   949  1656 V WindowManager: Computed rotation=0 for display id=0 based on lastOrientation=-1 and oldRotation=0, caller=com.android.server.wm.DisplayContent.updateOrientationFromAppTokens:1553 com.android.server.wm.DisplayContent.updateOrientationFromAppTokens:1507 com.android.server.wm.RootActivityContainer.ensureVisibilityAndConfig:688 com.android.server.wm.ActivityStackSupervisor.realStartActivityLocked:1009 com.android.server.wm.RootActivityContainer.attachApplication:828 com.android.server.wm.ActivityTaskManagerService$LocalService.attachApplication:8652 
+11-15 14:00:53.184   949  1656 D TspStateManagerInternal: updateDefaultValue customSetting=null
+11-15 14:00:53.188   949  1656 V WindowManager: performShow on Window{d301030 u0 Splash Screen com.yomihub.app}: mDrawState=READY_TO_SHOW readyForDisplay=false starting=true during animation: policyVis=true parentHidden=false tok.hiddenRequested=false tok.hidden=true animating=true tok animating=true Callers=com.android.server.wm.WindowState.performShowLocked:4819 com.android.server.wm.WindowStateAnimator.commitFinishDrawingLocked:415 com.android.server.wm.DisplayContent.lambda$new$8$DisplayContent:1026 com.android.server.wm.-$$Lambda$DisplayContent$qxt4izS31fb0LF2uo_OF9DMa7gc.accept:4 
+11-15 14:00:53.189   949  1656 D TspStateManagerInternal: updateDefaultValue customSetting=null
+11-15 14:00:53.189   949  1656 D GamePkgDataHelper: notifyAppCreate(), pkgName: com.yomihub.app, sendRet: true
+11-15 14:00:53.189   949  1364 D GameManagerService: onLooperPrepared(), msg: { when=0 what=10010 obj=com.yomihub.app target=com.samsung.android.game.GameManagerService$FgCheckThread$1 }
+11-15 14:00:53.189   949  1364 D GameManagerService: handleMessage(), received MSG_APP_CREATE of pkgName: com.yomihub.app
+11-15 14:00:53.190   949  1656 D InputDispatcher: Focused application set to (0): 464e40b
+11-15 14:00:53.191   949  1656 D TspStateManagerInternal: updateDefaultValue customSetting=null
+11-15 14:00:53.191   949  1656 D MARsPolicyManager: onPackageResumedFG pkgName = com.yomihub.app, userId = 0
+11-15 14:00:53.192   949  1656 W WindowManager: Execute app transition: mNextAppTransition=TRANSIT_TASK_OPEN, displayId: 0 Callers=com.android.server.wm.RootActivityContainer.executeAppTransitionForAllDisplay:1154 com.android.server.wm.ActivityStackSupervisor.reportResumedActivityLocked:2692 com.android.server.wm.ActivityRecord.completeResumeLocked:2704 com.android.server.wm.ActivityStack.minimalResumeActivityLocked:1830 com.android.server.wm.ActivityStackSupervisor.realStartActivityLocked:1214 
+11-15 14:00:53.195   949  1058 V WindowManager: performShow on Window{d301030 u0 Splash Screen com.yomihub.app}: mDrawState=READY_TO_SHOW readyForDisplay=false starting=true during animation: policyVis=true parentHidden=false tok.hiddenRequested=false tok.hidden=true animating=true tok animating=true Callers=com.android.server.wm.WindowState.performShowLocked:4819 com.android.server.wm.WindowStateAnimator.commitFinishDrawingLocked:415 com.android.server.wm.DisplayContent.lambda$new$8$DisplayContent:1026 com.android.server.wm.-$$Lambda$DisplayContent$qxt4izS31fb0LF2uo_OF9DMa7gc.accept:4 
+11-15 14:00:53.196   949  1058 I WindowManager: Cancelling animation restarting=true, leash=Surface(name=Surface(name=AppWindowToken{4ee2573 token=[DA-AN] ActivityRecord{65f46ad u0 com.sec.android.app.launcher/.activities.LauncherActivity t494}}})/@0x5e63fbe - animation-leash)/@0xaa6e4f6
+11-15 14:00:53.196   949  1058 I WindowManager: Reparenting to original parent: Surface(name=Task=494)/@0xd0c208a, destroyLeash=false, surface=Surface(name=AppWindowToken{4ee2573 token=[DA-AN] ActivityRecord{65f46ad u0 com.sec.android.app.launcher/.activities.LauncherActivity t494}}})/@0x5e63fbe
+11-15 14:00:53.196   949  1058 I WindowManager: Reparenting to leash, surface=Surface(name=AppWindowToken{4ee2573 token=[DA-AN] ActivityRecord{65f46ad u0 com.sec.android.app.launcher/.activities.LauncherActivity t494}}})/@0x5e63fbe
+11-15 14:00:53.196   526   581 I SurfaceFlinger: id=4490 createSurf (0x0),-1 flag=80004, Surface(name=AppWindowToken{4ee2573 token=[DA-AN] ActivityRecord{65f46ad u0 com.sec.android.app.launcher/.activities.LauncherActivity t494}}})/@0x5e63fbe - animation-leash#1
+11-15 14:00:53.196   949  1058 D WindowManager: makeSurface duration=0 leash=Surface(name=Surface(name=AppWindowToken{4ee2573 token=[DA-AN] ActivityRecord{65f46ad u0 com.sec.android.app.launcher/.activities.LauncherActivity t494}}})/@0x5e63fbe - animation-leash)/@0x30c66b9
+11-15 14:00:53.197   526   581 I SurfaceFlinger: id=4491 createSurf (0x0),-1 flag=80004, Surface(name=AppWindowToken{4ee2573 token=[DA-AN] ActivityRecord{65f46ad u0 com.sec.android.app.launcher/.activities.LauncherActivity t494}}})/@0x5e63fbe - animation-bounds#1
+11-15 14:00:53.198   949  1058 I WindowManager: Reparenting to leash, surface=Surface(name=AppWindowToken{464e40b token=[DA-AN] ActivityRecord{7154d85 u0 com.yomihub.app/com.kodjodevf.mangayomi.MainActivity t591}}})/@0xa865f98
+11-15 14:00:53.198   526   581 I SurfaceFlinger: id=4492 createSurf (0x0),-1 flag=80004, Surface(name=AppWindowToken{464e40b token=[DA-AN] ActivityRecord{7154d85 u0 com.yomihub.app/com.kodjodevf.mangayomi.MainActivity t591}}})/@0xa865f98 - animation-leash#0
+11-15 14:00:53.198   949  1058 D WindowManager: makeSurface duration=0 leash=Surface(name=Surface(name=AppWindowToken{464e40b token=[DA-AN] ActivityRecord{7154d85 u0 com.yomihub.app/com.kodjodevf.mangayomi.MainActivity t591}}})/@0xa865f98 - animation-leash)/@0x3e733f1
+11-15 14:00:53.198   526   581 I SurfaceFlinger: id=4493 createSurf (0x0),-1 flag=80004, Surface(name=AppWindowToken{464e40b token=[DA-AN] ActivityRecord{7154d85 u0 com.yomihub.app/com.kodjodevf.mangayomi.MainActivity t591}}})/@0xa865f98 - animation-bounds#0
+11-15 14:00:53.199   949  1058 D TspStateManagerInternal: updateDefaultValue customSetting=null
+11-15 14:00:53.200   949  1055 D WindowManager: setSystemUiVisibility: displayId=0, vis=0x8018, fullVis=0x0, dockVis=0x0, win=Window{d301030 u0 Splash Screen com.yomihub.app}
+11-15 14:00:53.200  1432  1432 D LightBarController: onSystemUiVisibilityChanged fullVis=0 mask=ffffffff oldFullVal=2000 newFullVal=0 fullDiff=2000 mFullscreenLight=false isLight(Full)=false  mLastStatusBarMode=4 newBarMode=4 
+11-15 14:00:53.201   526   581 I Layer   : id=4482 removeFromCurrentState Surface(name=AppWindowToken{4ee2573 token=[DA-AN] ActivityRecord{65f46ad u0 com.sec.android.app.launcher/.activities.LauncherActivity t494}}})/@0x5e63fbe - animation-leash#0 (78)
+11-15 14:00:53.201   526   581 I Layer   : id=4483 removeFromCurrentState Surface(name=AppWindowToken{4ee2573 token=[DA-AN] ActivityRecord{65f46ad u0 com.sec.android.app.launcher/.activities.LauncherActivity t494}}})/@0x5e63fbe - animation-bounds#0 (78)
+11-15 14:00:53.201   526   581 I SurfaceFlinger: id=4482 Removed Surface(name=AppWindowToken{4ee2573 token=[DA-AN] ActivityRecord{65f46ad u0 com.sec.android.app.launcher/.activities.LauncherActivity t494}}})/@0x5e63fbe - animation-leash#0 (78)
+11-15 14:00:53.201   526   716 I SurfaceFlinger: id=4483 Removed Surface(name=AppWindowToken{4ee2573 token=[DA-AN] ActivityRecord{65f46ad u0 com.sec.android.app.launcher/.activities.LauncherActivity t494}}})/@0x5e63fbe - animation-bounds#0 (78)
+11-15 14:00:53.201  1432  1432 D LightBarController: onNavigationVisibilityChanged : vis = 8018, nbModeChanged = false navigationBarMode = 4, navbarColorManagedByIme = false
+11-15 14:00:53.201  1432  1432 D LightBarController: updateStatus() LightBarModel- NeedDarkFontOfLockIndicator:true, FullscreenLight:false, DockedLight:false, HasDockedStack:false, white_lockscreen_statusbar:true, StatusBarState:SHD, LIGHT_STATUS_BAR_FLAG:true
+11-15 14:00:53.201  1432  1432 D StatusBarWindowController: setLightStatusBarFlag(dark:false)
+11-15 14:00:53.201   949  1458 D WindowManager: adjustSystemUiVisibilityLw: displayId=0, vis=0x8018, resetVis=0x0, clearVis=0x0
+11-15 14:00:53.201   949  1458 D InputManager-JNI: setSystemUiVisibility dexmode: false changed: true displayid: 0 visibility: 0x8018 DD: 0x8018 OD: 0x8708
+11-15 14:00:53.202  7024  7024 I TrayStateController: onSystemUiVisibilityChange : 32792 0
+11-15 14:00:53.208   949  1057 D GameManagerService: identifyGamePackage. com.yomihub.app, mCurrentUserId: 0, callerUserId: 0
+11-15 14:00:53.208   949  1057 D GamePkgDataHelper: getGamePkgData(). com.yomihub.app
+11-15 14:00:53.208   526   526 I Layer   : id=4483[1] Destroyed Surface(name=AppWindowToken{4ee2573 token=[DA-AN] ActivityRecord{65f46ad u0 com.sec.android.app.launcher/.activities.LauncherActivity t494}}})/@0x5e63fbe - animation-bounds#0
+11-15 14:00:53.208   526   526 I Layer   : id=4482[1] Destroyed Surface(name=AppWindowToken{4ee2573 token=[DA-AN] ActivityRecord{65f46ad u0 com.sec.android.app.launcher/.activities.LauncherActivity t494}}})/@0x5e63fbe - animation-leash#0
+11-15 14:00:53.208   949 14817 D WifiLowLatency.LlHandler: MSG_TRAFFIC_POLL_ENABLE 1
+11-15 14:00:53.210   949  1458 V WindowManager: Relayout Window{9212f8d u0 StatusBar}: viewVisibility=0 req=1440x84
+11-15 14:00:53.210   949  1057 D GamePkgDataHelper: getSosPolicy(). com.yomihub.app
+11-15 14:00:53.210   949  1656 D GamePkgDataHelper: getSosPolicy(). com.yomihub.app
+11-15 14:00:53.211   949  1057 D GameManagerService: identifyGamePackage. com.yomihub.app, mCurrentUserId: 0, callerUserId: 0
+11-15 14:00:53.211   949  1057 D GamePkgDataHelper: getGamePkgData(). com.yomihub.app
+11-15 14:00:53.211  2934  3077 D va      : limitGPUFreq:: freq = -1
+11-15 14:00:53.211  2934  3077 D va      : limitCPUFreq:: freq = -1
+11-15 14:00:53.213   949  1458 V WindowManager: Relayout 1432: mAttrs={(0,0)(fillx84) gr=TOP CENTER_VERTICAL sim={adjust=resize} layoutInDisplayCutoutMode=always ty=STATUS_BAR fmt=TRANSLUCENT
+11-15 14:00:53.213   949  1458 V WindowManager:   fl=81840048
+11-15 14:00:53.213   949  1458 V WindowManager:   pfl=1000000 dimAmount=0.0 naviIconColor=0
+11-15 14:00:53.213   949  1458 V WindowManager:   sfl=40000}, display=0
+11-15 14:00:53.213   949  1057 D GameManagerService: noteResumeComponent(), received resumed-component: com.yomihub.app
+11-15 14:00:53.213   949  1364 D GameManagerService: onLooperPrepared(), msg: { when=0 what=10000 obj=ComponentInfo{com.yomihub.app/com.kodjodevf.mangayomi.MainActivity} target=com.samsung.android.game.GameManagerService$FgCheckThread$1 }
+11-15 14:00:53.214 19090  4069 I SAMSUNGWALLET: [Hint_ProcessStatusChange] fg Change, pid : 10388 , isNotify : true , isForeground : true , fg list : [1715, 10388]
+11-15 14:00:53.214   949  1364 D GameManagerService: sendPauseConditionally() - mPrevNotiPackage: (unknown)
+11-15 14:00:53.214  1432  1432 I ViewRootImpl@487a8f1[StatusBar]: Relayout returned: old=(0,0,1440,84) new=(0,0,1440,84) req=(1440,84)0 dur=5 res=0x1 s={true 490792615936} ch=false
+11-15 14:00:53.214   949  1364 D GameManagerService: notifyResumePause(). of pkg: com.yomihub.app, type: 4, isMinimized: false, isTunableApp: false
+11-15 14:00:53.214   949  1364 D GameManagerService:   notifyResumePause(). unexpected mPrevNotiType: -1
+11-15 14:00:53.214   949  1364 D GameManagerService:NetworkLimit: callRelease
+11-15 14:00:53.214  1432  1432 D SystemUIWallpaper: onApplyWindowInsets
+11-15 14:00:53.214  1432  1432 E [IndicatorGarden]Presenter: onGardenApplyWindowInsets() New DisplayCutout is NULL!!
+11-15 14:00:53.216   759  1486 I Rubin   : [18196] LoggingEventHelper.notifyUpdatedWithValue(LoggingEventHelper.java:58) : Notify AppUsageLogger's database is updated.
+11-15 14:00:53.216 19090 19748 I SAMSUNGWALLET: [Hint_SimpleHintProcessMonitor] isHomePackageRunning topPkgName = com.yomihub.app, topClsName = com.kodjodevf.mangayomi.MainActivity, return false , se : false
+11-15 14:00:53.217   949  1055 D CodecSolution: isMaxAspectPackageEx: com.yomihub.app : true(2)
+11-15 14:00:53.217   949  1300 D PkgPredictorService: com.yomihub.app go to foreground!
+11-15 14:00:53.217   949  1300 E PkgPredictorService-Collector: record changed bt=1  wifi=1 screen=0
+11-15 14:00:53.217   949  1300 D PkgPredictorService: previous pkgs: com.yomihub.app,com.yomihub.app,com.yomihub.app running pkg: com.yomihub.app, uid: 0 is system: false
+11-15 14:00:53.217   949  1300 D PkgPredictorService-Collector: save record...
+11-15 14:00:53.217   949  1300 D PkgPredictorService-Collector:  (hour:14 day:1 previous:[com.yomihub.app, com.yomihub.app, com.yomihub.app] activityName:unknown running:com.yomihub.app userId:0 screenOrientation:0 wifi:1 bt:1 predictTime:1 apkVersion:0.5.7 consumeTime:-1 preloaded:false>)
+11-15 14:00:53.217 19090 19090 I SAMSUNGWALLET: [Hint_IntroHintService] Hint Status - HIDE : Home Package Not Running
+11-15 14:00:53.217   949  1300 D PkgPredictorService-NapPreloadController: User using: com.yomihub.app
+11-15 14:00:53.217   949  1300 I PkgPredictorService-NapClassifier: RF predict version:1794682804932
+11-15 14:00:53.217 19090 19090 I SAMSUNGWALLET: [Hint_IntroHintService] getWindowLayoutParams
+11-15 14:00:53.217 19090 19090 I SAMSUNGWALLET: [Hint_IntroHintService] Under R
+11-15 14:00:53.217   949  1300 D PkgPredictorService-NapClassifier: Predict result: 196.0,16.0,131.0, - [0_&_com.yomihub.app, 0_&_com.sec.android.app.sbrowser, 0_&_com.microsoft.emmx]
+11-15 14:00:53.218  1432  1432 D KeyguardBottomAreaShortcutView: mIndicationArea margin start : 207, end : 207, bottom : 211
+11-15 14:00:53.218   949  1300 D PkgPredictorService-NapPreloadController: preloadWithUid pkg: [com.yomihub.app] Uid: [0]
+11-15 14:00:53.218  1432  1432 D LockIcon: mCurrentState = 6, mLastState = 6, mLastDozing = false, mDozing = false, mLastPulsing = false, mPulsing = false, mLastBouncerVisible = false, mBouncerVisible = false,  force = true
+11-15 14:00:53.218   949  1458 D GameManagerService: identifyForegroundApp. com.yomihub.app, mCurrentUserId: 0, callerUserId: 0
+11-15 14:00:53.218   949  1458 D GamePkgDataHelper: getGamePkgData(). com.yomihub.app
+11-15 14:00:53.220   949  1458 D GameManagerService: identifyGamePackage. com.yomihub.app, mCurrentUserId: 0, callerUserId: 0
+11-15 14:00:53.220   949  1458 D GamePkgDataHelper: getGamePkgData(). com.yomihub.app
+11-15 14:00:53.222   759  1486 I Rubin   : [18196] ExercisingWithCmhMonitor.isSatisfiedByCmh(ExercisingWithCmhMonitor.java:119) : isSatisfiedByCmh is false
+11-15 14:00:53.224 19090 19757 I mali_egl: eglDestroySurface() in
+11-15 14:00:53.224  1432  1432 E [IndicatorGarden]Presenter: onGardenApplyWindowInsets() New DisplayCutout is NULL!!
+11-15 14:00:53.225 19090 19757 I mali_winsys: delete_surface() [695x84] return
+11-15 14:00:53.225 19090 19757 I mali_egl: eglDestroySurface() out
+11-15 14:00:53.225   526   716 E BufferQueueProducer: [com.samsung.android.spay.pay.HintService$_19090#0] disconnect: not connected (req=1)
+11-15 14:00:53.225 19090 19757 W libEGL  : EGLNativeWindowType 0x71a8843f50 disconnect failed
+11-15 14:00:53.226   949  1458 V WindowManager: Relayout Window{fe47024 u0 com.samsung.android.spay.pay.HintService}: viewVisibility=8 req=695x84
+11-15 14:00:53.226   949  1458 E WindowManager: win=Window{fe47024 u0 com.samsung.android.spay.pay.HintService} destroySurfaces: appStopped=true win.mWindowRemovalAllowed=false win.mRemoveOnExit=false win.mViewVisibility=8 caller=com.android.server.wm.WindowManagerService.tryStartExitingAnimation:2815 com.android.server.wm.WindowManagerService.relayoutWindow:2548 com.android.server.wm.Session.relayout:202 android.view.IWindowSession$Stub.onTransact:716 com.android.server.wm.Session.onTransact:142 android.os.Binder.execTransactInternal:1056 android.os.Binder.execTransact:1029 
+11-15 14:00:53.226   949  1458 I WindowManager: Destroying surface Surface(name=com.samsung.android.spay.pay.HintService$_19090)/@0x67d6fae called by com.android.server.wm.WindowStateAnimator.destroySurface:1834 com.android.server.wm.WindowStateAnimator.destroySurfaceLocked:733 com.android.server.wm.WindowState.destroySurfaceUnchecked:3649 com.android.server.wm.WindowState.destroySurface:3623 com.android.server.wm.WindowManagerService.tryStartExitingAnimation:2815 com.android.server.wm.WindowManagerService.relayoutWindow:2548 com.android.server.wm.Session.relayout:202 android.view.IWindowSession$Stub.onTransact:716 
+11-15 14:00:53.226   526   582 I Layer   : id=4481 removeFromCurrentState com.samsung.android.spay.pay.HintService$_19090#0 (76)
+11-15 14:00:53.228   949  1458 V WindowManager: Relayout 19090: mAttrs={(0,0)(695x84) gr=BOTTOM CENTER sim={adjust=pan} layoutInDisplayCutoutMode=always ty=NAVIGATION_BAR_PANEL fmt=TRANSLUCENT
+11-15 14:00:53.228   949  1458 V WindowManager:   fl=1800308 naviIconColor=0}, display=0
+11-15 14:00:53.229   526   716 I SurfaceFlinger: id=4481 Removed com.samsung.android.spay.pay.HintService$_19090#0 (76)
+11-15 14:00:53.229 19090 19090 I ViewRootImpl@4cf4c08[HintService]: Relayout returned: old=(372,2876,1067,2960) new=(372,2876,1067,2960) req=(695,84)8 dur=3 res=0x5 s={false 0} ch=true
+11-15 14:00:53.243   526   526 I Layer   : id=4481[1] Destroyed com.samsung.android.spay.pay.HintService$_19090#0
+11-15 14:00:53.255   949  3261 I GenerationRegistry: mBackingStore.isClosed() : false
+11-15 14:00:53.259   526   526 I SurfaceFlinger: Display 0 HWC layers:
+11-15 14:00:53.259   526   526 I SurfaceFlinger:     type    |    handle    | flag |  format   |   source crop (l,t,r,b)    |         frame       | name 
+11-15 14:00:53.259   526   526 I SurfaceFlinger: ------------+--------------+------+-----------+----------------------------+---------------------+------
+11-15 14:00:53.259   526   526 I SurfaceFlinger:      DEVICE | 0x77c5eaccc0 | 0002 | RGBA_8888 |   0.0    0.0 1440.0 2960.0 |    0    0 1440 2960 | com.android.systemui.ImageWallpaper$_1432#0
+11-15 14:00:53.259   526   526 I SurfaceFlinger:      DEVICE | 0x77c5eaf100 | 0000 | RGBA_8888 |   0.0    0.0 1440.0 2960.0 |    0    0 1440 2960 | com.sec.android.app.launcher/com.sec[...].activities.LauncherActivity$_1715#0
+11-15 14:00:53.259   526   526 I SurfaceFlinger:      DEVICE | 0x77c5eaf880 | 0000 | RGBA_8888 |   0.0    0.0 1440.0 2960.0 |  100  207 1340 2753 | Splash Screen com.yomihub.app#0
+11-15 14:00:53.259   526   526 I SurfaceFlinger:      DEVICE | 0x77c5eaf240 | 0000 | RGBA_8888 |   0.0    0.0 1440.0   84.0 |    0    0 1440   84 | StatusBar$_1432#0
+11-15 14:00:53.259   526   526 I SurfaceFlinger:      DEVICE | 0x77c5ead940 | 0000 | RGBA_8888 |   0.0    0.0   67.0  605.0 | 1373 2112 1440 2717 | com.samsung.android.app.cocktailbars[...]arservice.CocktailBarService$_7024#0
+11-15 14:00:53.259   526   526 I SurfaceFlinger:      DEVICE | 0x77a598c7c0 | 0000 | RGBA_8888 
+11-15 14:00:53.259   526   526 I SurfaceFlinger: |   0.0    0.0 1440.0  168.0 |    0 2792 1440 2960 | NavigationBar0$_1432#0
+11-15 14:00:53.259   526   526 I SurfaceFlinger: 
+11-15 14:00:53.268 10388 11141 D libEGL  : loaded /vendor/lib64/egl/libGLES_mali.so
+11-15 14:00:53.270   949  3261 I GenerationRegistry: mBackingStore.isClosed() : false
+11-15 14:00:53.271 10388 10388 E com.yomihub.ap: Invalid ID 0x00000000.
+11-15 14:00:53.272   949  1057 D WindowManager: focusedDisplayId : 0
+11-15 14:00:53.272   949  1057 D WindowManager: display doesn't have focus
+11-15 14:00:53.278 10388 10388 D PhoneWindow: forceLight changed to true [] from com.android.internal.policy.PhoneWindow.updateForceLightNavigationBar:4274 com.android.internal.policy.DecorView.updateColorViews:1547 com.android.internal.policy.PhoneWindow.dispatchWindowAttributesChanged:3252 android.view.Window.setFlags:1153 com.android.internal.policy.PhoneWindow.generateLayout:2474 
+11-15 14:00:53.278 10388 10388 I MultiWindowDecorSupport: [INFO] isPopOver = false
+11-15 14:00:53.278 10388 10388 I MultiWindowDecorSupport: updateCaptionType >> DecorView@fa60f6f[], isFloating: false, isApplication: true, hasWindowDecorCaption: false, hasWindowControllerCallback: true
+11-15 14:00:53.278 10388 10388 D MultiWindowDecorSupport: setCaptionType = 0, DecorView = DecorView@fa60f6f[]
+11-15 14:00:53.296 10388 11143 D skia    : [SkFontMgr Android Parser] '/product/etc/fonts_customization.xml' could not be opened
+11-15 14:00:53.303   752   752 E audit   : type=1400 audit(1794726053.298:3576): avc:  denied  { read } for  pid=10388 comm="com.yomihub.app" name="max_map_count" dev="proc" ino=2937538 scontext=u:r:untrusted_app:s0:c57,c257,c512,c768 tcontext=u:object_r:proc_max_map_count:s0 tclass=file permissive=0 SEPF_SM-N960N_10_0030 audit_filtered
+11-15 14:00:53.310   526  2456 E NativeSemDvfsGpuManager: acquire:: Start
+11-15 14:00:53.310   526  2456 E NativeSemDvfsGpuManager: acquire:: timeout = 1000 mIsAcquired = 1  mTagName : SurfaceFlinger 
+11-15 14:00:53.310   526  2456 E NativeCustomFrequencyManager: [NativeCFMS] BpCustomFrequencyManager::requestGPU() 
+11-15 14:00:53.310   526  2456 E NativeSemDvfsGpuManager: acquire:: End
+11-15 14:00:53.311 10388 10388 I flutter : [IMPORTANT:flutter/shell/common/shell.cc(528)] [Action Required]: Impeller opt-out deprecated.
+11-15 14:00:53.311 10388 10388 I flutter :     The application opted out of Impeller by either using the
+11-15 14:00:53.311 10388 10388 I flutter :     `--no-enable-impeller` flag or the
+11-15 14:00:53.311 10388 10388 I flutter :     `io.flutter.embedding.android.EnableImpeller` `AndroidManifest.xml` entry.
+11-15 14:00:53.311 10388 10388 I flutter :     These options are going to go away in an upcoming Flutter release. Remove
+11-15 14:00:53.311 10388 10388 I flutter :     the explicit opt-out. If you need to opt-out, please report a bug describing
+11-15 14:00:53.311 10388 10388 I flutter :     the issue.
+11-15 14:00:53.311 10388 10388 I flutter : 
+11-15 14:00:53.311 10388 10388 I flutter :     https://github.com/flutter/flutter/issues/new?template=02_bug.yml
+11-15 14:00:53.311 10388 10388 I flutter : 
+11-15 14:00:53.347   949  1465 D MdnieScenarioControlService:  packageName : com.yomihub.app    className : com.kodjodevf.mangayomi.MainActivity
+11-15 14:00:53.347   949  1465 V MdnieScenarioControlService: setUIMode from UI function(3)
+11-15 14:00:53.379   949  3261 I GenerationRegistry: mBackingStore.isClosed() : false
+11-15 14:00:53.392 10388 10388 I TextToSpeech: Sucessfully bound to com.samsung.SMT
+11-15 14:00:53.399 10388 10388 I media_kit: package:media_kit_libs_android_video attached.
+11-15 14:00:53.400 10388 10388 D media_kit: samsung
+11-15 14:00:53.400 10388 10388 D media_kit: crownlteks
+11-15 14:00:53.400 10388 10388 D media_kit: samsung/crownlteks/crownlteks:10/QP1A.190711.020/N960NKSU3FVG4:user/release-keys
+11-15 14:00:53.400 10388 10388 D media_kit: samsungexynos9810
+11-15 14:00:53.400 10388 10388 D media_kit: SM-N960N
+11-15 14:00:53.400 10388 10388 D media_kit: samsung
+11-15 14:00:53.400 10388 10388 D media_kit: crownlteks
+11-15 14:00:53.401 10388 10388 I media_kit: Saved application context.
+11-15 14:00:53.415 10388 10388 D openvpn : Loading openvpn native library $id$ compiled on Jun 23 2020 13:36:40
+11-15 14:00:53.423 10388 10388 W com.yomihub.ap: Accessing hidden method Landroid/view/WindowInsets$Type;->systemBars()I (blacklist, linking, denied)
+11-15 14:00:53.424 10388 10388 I chatty  : uid=10313(com.yomihub.app) identical 1 line
+11-15 14:00:53.424 10388 10388 W com.yomihub.ap: Accessing hidden method Landroid/view/WindowInsets$Type;->systemBars()I (blacklist, linking, denied)
+11-15 14:00:53.441   949  3261 E WindowManager: App trying to use insecure INPUT_FEATURE_NO_INPUT_CHANNEL flag. Ignoring
+11-15 14:00:53.442   949  3261 D InputTransport: Input channel constructed: 'c097ed1', fd=646
+11-15 14:00:53.442   949  3261 D InputTransport: Input channel constructed: 'c097ed1', fd=647
+11-15 14:00:53.442   526   582 I SurfaceFlinger: id=4494 createSurf (0x0),-1 flag=80004, c097ed1 com.yomihub.app/com.kodjodevf.mangayomi.MainActivity#0
+11-15 14:00:53.443   949  3261 D InputTransport: Input channel destroyed: 'c097ed1', fd=647
+11-15 14:00:53.444   949  3261 D WindowManager: focusedDisplayId : 0
+11-15 14:00:53.444   949  3261 D WindowManager: display doesn't have focus
+11-15 14:00:53.444 10388 10388 I ViewRootImpl@59c8ca3[MainActivity]: setView = com.android.internal.policy.DecorView@fa60f6f TM=true MM=false
+11-15 14:00:53.459 10388 10388 I SurfaceView: onWindowVisibilityChanged(0) true io.flutter.embedding.android.FlutterSurfaceView{5614fff V.E...... ......I. 0,0-0,0} of ViewRootImpl@59c8ca3[MainActivity]
+11-15 14:00:53.460   949  3261 V WindowManager: Relayout Window{c097ed1 u0 com.yomihub.app/com.kodjodevf.mangayomi.MainActivity}: viewVisibility=0 req=1440x2960
+11-15 14:00:53.461   949  3261 W WindowManager: preserveSurfaceLocked: failed, no surface, w=Window{c097ed1 u0 com.yomihub.app/com.kodjodevf.mangayomi.MainActivity}
+11-15 14:00:53.462   526  2435 I SurfaceFlinger: id=4495 createSurf (1440x2960),1 flag=4, com.yomihub.app/com.kodjodevf.mangayomi.MainActivity$_10388#0
+11-15 14:00:53.462   949  3261 D WindowManager: makeSurface duration=1 name=com.yomihub.app/com.kodjodevf.mangayomi.MainActivity$_10388
+11-15 14:00:53.463   949  3261 V WindowManager: Changing focus from null to Window{c097ed1 u0 com.yomihub.app/com.kodjodevf.mangayomi.MainActivity} displayId=0 Callers=com.android.server.wm.RootWindowContainer.updateFocusedWindowLocked:204 com.android.server.wm.WindowManagerService.updateFocusedWindowLocked:6458 com.android.server.wm.WindowManagerService.relayoutWindow:2618 com.android.server.wm.Session.relayout:202 android.view.IWindowSession$Stub.onTransact:716 com.android.server.wm.Session.onTransact:142 
+11-15 14:00:53.463   949  3261 D StatusBarManagerService: notifyRequestedSystemKey recent=false home=false
+11-15 14:00:53.463   949  1055 D WindowManager: setSystemUiVisibility: displayId=0, vis=0x8518, fullVis=0x0, dockVis=0x0, win=Window{c097ed1 u0 com.yomihub.app/com.kodjodevf.mangayomi.MainActivity}
+11-15 14:00:53.463   949  1057 I WindowManager: Focus moving from null to Window{c097ed1 u0 com.yomihub.app/com.kodjodevf.mangayomi.MainActivity} displayId=0
+11-15 14:00:53.463   949  3261 V WindowManager: Relayout 10388: mAttrs={(0,0)(fillxfill) sim={adjust=resize forwardNavigation} layoutInDisplayCutoutMode=always ty=BASE_APPLICATION fmt=TRANSLUCENT wanim=0x1030001
+11-15 14:00:53.463   949  3261 V WindowManager:   fl=81810100
+11-15 14:00:53.463   949  3261 V WindowManager:   pfl=10020000
+11-15 14:00:53.463   949  3261 V WindowManager:   vsysui=510 naviIconColor=0}, display=0
+11-15 14:00:53.464   949  1057 D WindowManager: focusedDisplayId : 0
+11-15 14:00:53.464   949  1057 D WindowManager: w is invisible : 14dd8c6 com.android.settings/com.android.settings.Settings
+11-15 14:00:53.464   949  1057 D WindowManager: w is invisible : 2df4a25 com.samsung.android.app.spage
+11-15 14:00:53.464   949  1057 D WindowManager: w is invisible : d49f30e DockedStackDivider
+11-15 14:00:53.464   949  1057 D WindowManager: w is invisible : 3af213a AssistPreviewPanel
+11-15 14:00:53.464   949  1057 D WindowManager: w is invisible : ebb47af Bouncer
+11-15 14:00:53.464   949  1057 D WindowManager: w is invisible : fe47024 com.samsung.android.spay.pay.HintService
+11-15 14:00:53.464   949  1057 D WindowManager: w is invisible : 338f5d8 InputMethod
+11-15 14:00:53.464   949  1057 D WindowManager: w is invisible : 3e74258 com.android.systemui.ImageWallpaper
+11-15 14:00:53.464   949  1057 D WindowManager: w is invisible : 14dd8c6 com.android.settings/com.android.settings.Settings
+11-15 14:00:53.464   949  1057 D WindowManager: w is invisible : 95a046d com.sec.android.app.launcher/com.sec.android.app.launcher.activities.LauncherActivity
+11-15 14:00:53.464   949  1057 D WindowManager: w is invisible : 2df4a25 com.samsung.android.app.spage
+11-15 14:00:53.464   949  1057 D WindowManager: w is invisible : c097ed1 com.yomihub.app/com.kodjodevf.mangayomi.MainActivity
+11-15 14:00:53.464   949  1057 D WindowManager: w is invisible : d301030 Splash Screen com.yomihub.app
+11-15 14:00:53.464   949  1057 D WindowManager: w is invisible : d49f30e DockedStackDivider
+11-15 14:00:53.464  1432  1432 D LightBarController: onNavigationVisibilityChanged : vis = 8518, nbModeChanged = false navigationBarMode = 4, navbarColorManagedByIme = false
+11-15 14:00:53.464   949  1057 D WindowManager: w is invisible : 3af213a AssistPreviewPanel
+11-15 14:00:53.464   949  1057 D WindowManager: w is invisible : 9212f8d StatusBar
+11-15 14:00:53.464   949  1057 D WindowManager: w is invisible : a3a66f0 com.samsung.android.app.cocktailbarservice/com.samsung.android.app.cocktailbarservice.CocktailBarService
+11-15 14:00:53.464   949  1057 D WindowManager: w is invisible : ebb47af Bouncer
+11-15 14:00:53.464   949  1057 D WindowManager: w is invisible : 9bd2764 NavigationBar0
+11-15 14:00:53.464   949  1057 D WindowManager: w is invisible : fe47024 com.samsung.android.spay.pay.HintService
+11-15 14:00:53.464   949  1057 D WindowManager: w is invisible : 338f5d8 InputMethod
+11-15 14:00:53.464   949  1057 D WindowManager: windowMattersToAccessibility, check : 9bd2764 NavigationBar0
+11-15 14:00:53.464   949  1057 D WindowManager: windowMattersToAccessibility, check : a3a66f0 com.samsung.android.app.cocktailbarservice/com.samsung.android.app.cocktailbarservice.CocktailBarService
+11-15 14:00:53.464   949  1057 D WindowManager: windowMattersToAccessibility, check : 9212f8d StatusBar
+11-15 14:00:53.464   949  1057 D WindowManager: windowMattersToAccessibility, check : d301030 Splash Screen com.yomihub.app
+11-15 14:00:53.464   949  1057 D WindowManager: windowMattersToAccessibility : d301030 Splash Screen com.yomihub.app
+11-15 14:00:53.464   949  1057 D WindowManager: windowMattersToAccessibility, check : c097ed1 com.yomihub.app/com.kodjodevf.mangayomi.MainActivity
+11-15 14:00:53.465   949  2933 D WindowManager: adjustSystemUiVisibilityLw: displayId=0, vis=0x8518, resetVis=0x0, clearVis=0x0
+11-15 14:00:53.465   949  2933 D InputManager-JNI: setSystemUiVisibility dexmode: false changed: true displayid: 0 visibility: 0x8518 DD: 0x8518 OD: 0x8708
+11-15 14:00:53.465   949  1057 I WindowManager: Gaining focus: Window{c097ed1 u0 com.yomihub.app/com.kodjodevf.mangayomi.MainActivity}
+11-15 14:00:53.465  7024  7024 I TrayStateController: onSystemUiVisibilityChange : 34072 0
+11-15 14:00:53.465 10388 10388 I ViewRootImpl@59c8ca3[MainActivity]: Relayout returned: old=(0,0,1440,2960) new=(0,0,1440,2960) req=(1440,2960)0 dur=5 res=0x7 s={true 486364352512} ch=true
+11-15 14:00:53.467   526  2435 I SurfaceFlinger: id=4496 createSurf (0x0),2 flag=4, Bounds for - com.yomihub.app/com.kodjodevf.mangayomi.MainActivity@0#0
+11-15 14:00:53.467   526  2435 I SurfaceFlinger: id=4497 createSurf (1440x2792),4 flag=404, SurfaceView - com.yomihub.app/com.kodjodevf.mangayomi.MainActivity@5614fff@0#0
+11-15 14:00:53.468   526  2435 I SurfaceFlinger: id=4498 createSurf (0x0),-1 flag=20404, Background for -SurfaceView - com.yomihub.app/com.kodjodevf.mangayomi.MainActivity@5614fff@0#0
+11-15 14:00:53.468 10388 10388 I SurfaceView: surfaceCreated 1 #8 io.flutter.embedding.android.FlutterSurfaceView{5614fff V.E...... ......ID 0,0-1440,2792}
+11-15 14:00:53.469 10388 11144 I mali_winsys: new_window_surface() [1440x2792] return: 0x3000
+11-15 14:00:53.472 10388 11139 I mali_winsys: new_window_surface() [1440x2960] return: 0x3000
+11-15 14:00:53.476 10388 10388 I SurfaceView: surfaceChanged (1440,2792) 1 #8 io.flutter.embedding.android.FlutterSurfaceView{5614fff V.E...... ......ID 0,0-1440,2792}
+11-15 14:00:53.476 10388 10388 I TextToSpeech: Connected to ComponentInfo{com.samsung.SMT/com.samsung.SMT.SamsungTTSService}
+11-15 14:00:53.478   949  3261 V WindowManager: Relayout Window{c097ed1 u0 com.yomihub.app/com.kodjodevf.mangayomi.MainActivity}: viewVisibility=0 req=1440x2960
+11-15 14:00:53.478   771  2719 I SamsungTTS: [IsAvailable] eng-USA-null is LANG_COUNTRY_AVAILABLE
+11-15 14:00:53.479   771  2719 D SamsungTTS: onGetDefaultVoiceNameFor : eng-USA-default = en-US-default
+11-15 14:00:53.479 10388 11162 I TextToSpeech: Set up connection to ComponentInfo{com.samsung.SMT/com.samsung.SMT.SamsungTTSService}
+11-15 14:00:53.480   949  3261 V WindowManager: Relayout 10388: mAttrs={(0,0)(fillxfill) sim={adjust=resize forwardNavigation} layoutInDisplayCutoutMode=always ty=BASE_APPLICATION fmt=TRANSLUCENT wanim=0x1030001
+11-15 14:00:53.480   949  3261 V WindowManager:   fl=81810100
+11-15 14:00:53.480   949  3261 V WindowManager:   pfl=10020000
+11-15 14:00:53.480   949  3261 V WindowManager:   vsysui=510 naviIconColor=0}, display=0
+11-15 14:00:53.480 10388 10388 I ViewRootImpl@59c8ca3[MainActivity]: Relayout returned: old=(0,0,1440,2960) new=(0,0,1440,2960) req=(1440,2960)0 dur=3 res=0x3 s={true 486364352512} ch=false
+11-15 14:00:53.485 10388 10388 I flutter : IsarCore using libmdbx: v0.13.8-temp-upstream-fix
+11-15 14:00:53.490   752   752 E audit   : type=1400 audit(1794726053.486:3577): avc:  denied  { getattr } for  pid=10388 comm="isarworker" path="/cpefs" dev="sdd1" ino=2 scontext=u:r:untrusted_app:s0:c57,c257,c512,c768 tcontext=u:object_r:sec_efs_file:s0 tclass=dir permissive=0 SEPF_SM-N960N_10_0030 audit_filtered
+11-15 14:00:53.494   752   752 E audit   : type=1400 audit(1794726053.490:3578): avc:  denied  { getattr } for  pid=10388 comm="isarworker" path="/cpefs" dev="sdd1" ino=2 scontext=u:r:untrusted_app:s0:c57,c257,c512,c768 tcontext=u:object_r:sec_efs_file:s0 tclass=dir permissive=0 SEPF_SM-N960N_10_0030 audit_filtered
+11-15 14:00:53.496 10388 10388 I ViewRootImpl@59c8ca3[MainActivity]: MSG_WINDOW_FOCUS_CHANGED 1 1
+11-15 14:00:53.496 10388 10388 D InputMethodManager: prepareNavigationBarInfo() DecorView@fa60f6f[MainActivity]
+11-15 14:00:53.496 10388 10388 D InputMethodManager: getNavigationBarColor() -855310
+11-15 14:00:53.497 10388 10388 D InputMethodManager: prepareNavigationBarInfo() DecorView@fa60f6f[MainActivity]
+11-15 14:00:53.497 10388 10388 D InputMethodManager: getNavigationBarColor() -855310
+11-15 14:00:53.497 10388 10388 V InputMethodManager: Starting input: tba=com.yomihub.app ic=null mNaviBarColor -855310 mIsGetNaviBarColorSuccess true , NavVisible : true , NavTrans : false
+11-15 14:00:53.497 10388 10388 D InputMethodManager: startInputInner - Id : 0
+11-15 14:00:53.497 10388 10388 I InputMethodManager: startInputInner - mService.startInputOrWindowGainedFocus
+11-15 14:00:53.497   949  3261 D InputMethodManagerService: mSecureKeypadEnabled = false
+11-15 14:00:53.498   949  3261 V InputMethodManagerService: startInputOrWindowGainedFocusInternalLocked: reason=WINDOW_FOCUS_GAIN client=android.os.BinderProxy@36094e3 inputContext=null missingMethods= attribute=android.view.inputmethod.EditorInfo@c4cd437 startInputFlags=FIRST_WINDOW_FOCUS_GAIN|INITIAL_CONNECTION softInputMode=STATE_UNSPECIFIED|ADJUST_RESIZE|IS_FORWARD_NAVIGATION windowFlags=#81810100 unverifiedTargetSdkVersion=36
+11-15 14:00:53.498   949  3261 V InputMethodManagerService: IME PreRendering MASTER flag: false, LowRam: false
+11-15 14:00:53.498   949  3261 V InputMethodManagerService: Unspecified window will hide input
+11-15 14:00:53.498   949  3261 V InputMethodManagerService: hideCurrentInputLocked : shouldHideSoftInput is false
+11-15 14:00:53.498   949  3261 D InputMethodManagerService: DESKTOP MODE! : 2
+11-15 14:00:53.498   949  3261 D InputMethodManagerService: NOT IN KNOX DESKTOP MODE!
+11-15 14:00:53.498   949  3261 V InputMethodManagerService: getDisplayIdOfInputMethodWindowToBeAdded : 0
+11-15 14:00:53.498   949  3261 V InputMethodManagerService: unbindCurrentInputLocked: client=android.os.BinderProxy@f4c6d37
+11-15 14:00:53.498   949  3261 D InputMethodManagerService: IME window vis: 0 active: 0 inv: 0 displayId: 0
+11-15 14:00:53.498   949  3261 D SamsungIMMSHWKeyboard: isConnectedDexOnPC false
+11-15 14:00:53.498   949  3261 D InputMethodManagerService: isImeSwitcherDisabledPackage : false
+11-15 14:00:53.498   949  3261 V InputMethodManagerService: switching to client: client=android.os.BinderProxy@36094e3 keyguard=false
+11-15 14:00:53.498  1715  1715 D InputTransport: Input channel destroyed: 'ClientS', fd=145
+11-15 14:00:53.498   949  3261 V InputMethodManagerService: Creating new session for client ClientState{ee94da4 uid=10313 pid=10388 displayId=0}
+11-15 14:00:53.499   949  3261 D InputTransport: Input channel constructed: 'ClientS', fd=647
+11-15 14:00:53.499   949  3261 D InputTransport: Input channel constructed: 'ClientS', fd=650
+11-15 14:00:53.499   949  3261 D InputTransport: Input channel destroyed: 'ClientS', fd=650
+11-15 14:00:53.501   949  3261 V InputMethodManagerService: Disabling: SessionState{uid 10153 pid 1715 method 2bddfc0 session bd9bc2f channel ClientState{eac5d88 uid=10153 pid=1715 displayId=0} (server)}
+11-15 14:00:53.501   949  3261 V InputMethodManagerService: Enabling: SessionState{uid 10313 pid 10388 method 2bddfc0 session 40996c2 channel ClientState{ee94da4 uid=10313 pid=10388 displayId=0} (server)}
+11-15 14:00:53.501   949  3261 D InputMethodManagerService: checkDisplayOfStartInputAndUpdateKeyboard display Id 0last 0
+11-15 14:00:53.501   949  3261 D InputTransport: Input channel constructed: 'ClientS', fd=650
+11-15 14:00:53.501   949  3261 D InputTransport: Input channel destroyed: 'ClientS', fd=650
+11-15 14:00:53.502   771  2719 I SamsungTTS: [IsAvailable] eng-USA-null is LANG_COUNTRY_AVAILABLE
+11-15 14:00:53.502   771  2719 I SamsungTTS: [IsAvailable] eng-USA-null is LANG_COUNTRY_AVAILABLE
+11-15 14:00:53.502   771  2719 D SamsungTTS: onGetDefaultVoiceNameFor : eng-USA-default = en-US-default
+11-15 14:00:53.505 18567 18567 D InputMethodService: checkDisplayOfStartInputAndUpdateKeyboard display Id 0last 0
+11-15 14:00:53.505   771  2719 I SamsungTTS: [IsAvailable] eng-USA-default is LANG_COUNTRY_AVAILABLE
+11-15 14:00:53.505   771  2719 I chatty  : uid=1000(system) Binder:771_4 identical 1 line
+11-15 14:00:53.506   771  2719 I SamsungTTS: [IsAvailable] eng-USA-default is LANG_COUNTRY_AVAILABLE
+11-15 14:00:53.506   771  2719 D SamsungTTS: onGetDefaultVoiceNameFor : eng-USA-default = en-US-default
+11-15 14:00:53.506   771 27357 I SamsungTTS: [IsAvailable] eng-USA-default is LANG_COUNTRY_AVAILABLE
+11-15 14:00:53.507   771 27357 W ContextImpl: Calling a method in the system process without a qualified user: android.app.ContextImpl.sendBroadcast:1088 android.content.ContextWrapper.sendBroadcast:454 android.speech.tts.TextToSpeechService$SynthThread.broadcastTtsQueueProcessingCompleted:454 android.speech.tts.TextToSpeechService$SynthThread.queueIdle:446 android.os.MessageQueue.next:405 
+11-15 14:00:53.509 10388 10388 I ViewRootImpl@59c8ca3[MainActivity]: MSG_RESIZED_REPORT: frame=(0,0,1440,2960) ci=(0,84,0,168) vi=(0,84,0,168) or=1
+11-15 14:00:53.511 10388 10388 D InputMethodManager: prepareNavigationBarInfo() DecorView@fa60f6f[MainActivity]
+11-15 14:00:53.511 10388 10388 D InputMethodManager: getNavigationBarColor() -855310
+11-15 14:00:53.511 10388 10388 V InputMethodManager: Starting input: tba=com.yomihub.app ic=null mNaviBarColor -855310 mIsGetNaviBarColorSuccess true , NavVisible : true , NavTrans : false
+11-15 14:00:53.511 10388 10388 D InputMethodManager: startInputInner - Id : 0
+11-15 14:00:53.533 15814 15814 I bqwu    : onPause
+11-15 14:00:53.533 15814 15814 I bqwu    : onStop
+11-15 14:00:53.543   949  1058 I WindowManager: Reparenting to original parent: Surface(name=Task=494)/@0xd0c208a, destroyLeash=true, surface=Surface(name=AppWindowToken{4ee2573 token=[DA-AN] ActivityRecord{65f46ad u0 com.sec.android.app.launcher/.activities.LauncherActivity t494}}})/@0x5e63fbe
+11-15 14:00:53.543   949  1058 V WindowManager: Setting visibility of Window{2df4a25 u0 com.samsung.android.app.spage}: false, caller=com.android.server.wm.WindowContainer.sendAppVisibilityToClients:644 com.android.server.wm.WindowState.sendAppVisibilityToClients:3530 com.android.server.wm.WindowContainer.sendAppVisibilityToClients:644 com.android.server.wm.AppWindowToken.setClientHidden:632 com.android.server.wm.AppWindowToken.onAnimationFinished:3913 
+11-15 14:00:53.544   949  1058 V WindowManager: Setting visibility of Window{95a046d u0 com.sec.android.app.launcher/com.sec.android.app.launcher.activities.LauncherActivity}: false, caller=com.android.server.wm.WindowContainer.sendAppVisibilityToClients:644 com.android.server.wm.AppWindowToken.setClientHidden:632 com.android.server.wm.AppWindowToken.onAnimationFinished:3913 com.android.server.wm.-$$Lambda$yVRF8YoeNdTa8GR1wDStVsHu8xM.run:2 com.android.server.wm.SurfaceAnimator.lambda$getFinishedCallback$0$SurfaceAnimator:100 
+11-15 14:00:53.544   949  1058 I WindowManager: Reparenting to original parent: Surface(name=Task=591)/@0x93c3709, destroyLeash=true, surface=Surface(name=AppWindowToken{464e40b token=[DA-AN] ActivityRecord{7154d85 u0 com.yomihub.app/com.kodjodevf.mangayomi.MainActivity t591}}})/@0xa865f98
+11-15 14:00:53.545  1432  2421 D WallpaperService: dispatchAppVisibility onVisibilityChanged(): false
+11-15 14:00:53.546   526   716 I Layer   : id=4491 removeFromCurrentState Surface(name=AppWindowToken{4ee2573 token=[DA-AN] ActivityRecord{65f46ad u0 com.sec.android.app.launcher/.activities.LauncherActivity t494}}})/@0x5e63fbe - animation-bounds#1 (80)
+11-15 14:00:53.546   526   716 I Layer   : id=4490 removeFromCurrentState Surface(name=AppWindowToken{4ee2573 token=[DA-AN] ActivityRecord{65f46ad u0 com.sec.android.app.launcher/.activities.LauncherActivity t494}}})/@0x5e63fbe - animation-leash#1 (80)
+11-15 14:00:53.546   526   716 I Layer   : id=4490 removeFromCurrentState Surface(name=AppWindowToken{4ee2573 token=[DA-AN] ActivityRecord{65f46ad u0 com.sec.android.app.launcher/.activities.LauncherActivity t494}}})/@0x5e63fbe - animation-leash#1 (80)
+11-15 14:00:53.546   526   716 I Layer   : id=4492 removeFromCurrentState Surface(name=AppWindowToken{464e40b token=[DA-AN] ActivityRecord{7154d85 u0 com.yomihub.app/com.kodjodevf.mangayomi.MainActivity t591}}})/@0xa865f98 - animation-leash#0 (80)
+11-15 14:00:53.546   526   716 I Layer   : id=4493 removeFromCurrentState Surface(name=AppWindowToken{464e40b token=[DA-AN] ActivityRecord{7154d85 u0 com.yomihub.app/com.kodjodevf.mangayomi.MainActivity t591}}})/@0xa865f98 - animation-bounds#0 (80)
+11-15 14:00:53.546  1432  1432 I ImageWallpaper:  onVisibilityChanged false
+11-15 14:00:53.546  1432  1432 D WallpaperService: reportVisibility onVisibilityChanged visible: false
+11-15 14:00:53.546   526   716 I SurfaceFlinger: id=4491 Removed Surface(name=AppWindowToken{4ee2573 token=[DA-AN] ActivityRecord{65f46ad u0 com.sec.android.app.launcher/.activities.LauncherActivity t494}}})/@0x5e63fbe - animation-bounds#1 (80)
+11-15 14:00:53.546   526  2508 I SurfaceFlinger: id=4493 Removed Surface(name=AppWindowToken{464e40b token=[DA-AN] ActivityRecord{7154d85 u0 com.yomihub.app/com.kodjodevf.mangayomi.MainActivity t591}}})/@0xa865f98 - animation-bounds#0 (80)
+11-15 14:00:53.554   949  1334 W WifiTransportLayerUtils: getApplicationCategory - IOException com.yomihub.app
+11-15 14:00:53.559   526   526 I Layer   : id=4491[1] Destroyed Surface(name=AppWindowToken{4ee2573 token=[DA-AN] ActivityRecord{65f46ad u0 com.sec.android.app.launcher/.activities.LauncherActivity t494}}})/@0x5e63fbe - animation-bounds#1
+11-15 14:00:53.559   526   526 I Layer   : id=4493[1] Destroyed Surface(name=AppWindowToken{464e40b token=[DA-AN] ActivityRecord{7154d85 u0 com.yomihub.app/com.kodjodevf.mangayomi.MainActivity t591}}})/@0xa865f98 - animation-bounds#0
+11-15 14:00:53.559   526   582 I SurfaceFlinger: id=4492 Removed Surface(name=AppWindowToken{464e40b token=[DA-AN] ActivityRecord{7154d85 u0 com.yomihub.app/com.kodjodevf.mangayomi.MainActivity t591}}})/@0xa865f98 - animation-leash#0 (78)
+11-15 14:00:53.559   526  2508 I SurfaceFlinger: id=4490 Removed Surface(name=AppWindowToken{4ee2573 token=[DA-AN] ActivityRecord{65f46ad u0 com.sec.android.app.launcher/.activities.LauncherActivity t494}}})/@0x5e63fbe - animation-leash#1 (78)
+11-15 14:00:53.560  1715  3078 I mali_egl: eglDestroySurface() in
+11-15 14:00:53.562  1715  3078 I mali_winsys: delete_surface() [1440x2960] return
+11-15 14:00:53.562  1715  3078 I mali_egl: eglDestroySurface() out
+11-15 14:00:53.562   526  2508 E BufferQueueProducer: [com.sec.android.app.launcher/com.sec.android.app.launcher.activities.LauncherActivity$_1715#0] disconnect: not connected (req=1)
+11-15 14:00:53.562  1715  3078 W libEGL  : EGLNativeWindowType 0x71b2cd6190 disconnect failed
+11-15 14:00:53.563   949  2933 V WindowManager: Relayout Window{95a046d u0 com.sec.android.app.launcher/com.sec.android.app.launcher.activities.LauncherActivity}: viewVisibility=8 req=1440x2960
+11-15 14:00:53.565   949  2933 V WindowManager: Relayout 1715: mAttrs={(0,0)(fillxfill) sim={adjust=nothing} layoutInDisplayCutoutMode=always ty=BASE_APPLICATION fmt=TRANSPARENT wanim=0x10302f1
+11-15 14:00:53.565   949  2933 V WindowManager:   fl=81910100
+11-15 14:00:53.565   949  2933 V WindowManager:   pfl=20000
+11-15 14:00:53.565   949  2933 V WindowManager:   vsysui=2710 dimAmount=0.15 dimDuration=350 naviIconColor=0}, display=0
+11-15 14:00:53.566  1715  1715 I ViewRootImpl@e31e8cd[LauncherActivity]: Relayout returned: old=(0,0,1440,2960) new=(0,0,1440,2960) req=(1440,2960)8 dur=4 res=0x5 s={false 0} ch=true
+11-15 14:00:53.578   526   526 I SurfaceFlinger: Display 0 HWC layers:
+11-15 14:00:53.578   526   526 I SurfaceFlinger:     type    |    handle    | flag |  format   |   source crop (l,t,r,b)    |         frame       | name 
+11-15 14:00:53.578   526   526 I SurfaceFlinger: ------------+--------------+------+-----------+----------------------------+---------------------+------
+11-15 14:00:53.578   526   526 I SurfaceFlinger:      DEVICE | 0x77c5eaf880 | 0000 | RGBA_8888 |   0.0    0.0 1440.0 2960.0 |    0    0 1440 2960 | Splash Screen com.yomihub.app#0
+11-15 14:00:53.578   526   526 I SurfaceFlinger:      DEVICE | 0x77c5eafd80 | 0000 | RGBA_8888 |   0.0    0.0 1440.0   84.0 |    0    0 1440   84 | StatusBar$_1432#0
+11-15 14:00:53.578   526   526 I SurfaceFlinger:      DEVICE | 0x77c5ead940 | 0000 | RGBA_8888 |   0.0    0.0   67.0  605.0 | 1373 2112 1440 2717 | com.samsung.android.app.cocktailbars[...]arservice.CocktailBarService$_7024#0
+11-15 14:00:53.578   526   526 I SurfaceFlinger:      DEVICE | 0x77a598c7c0 | 0000 | RGBA_8888 |   0.0    0.0 1440.0  168.0 |    0 2792 1440 2960 | NavigationBar0$_1432#0
+11-15 14:00:53.578   526   526 I SurfaceFlinger: 
+11-15 14:00:53.579   526   526 I Layer   : id=4492[1] Destroyed Surface(name=AppWindowToken{464e40b token=[DA-AN] ActivityRecord{7154d85 u0 com.yomihub.app/com.kodjodevf.mangayomi.MainActivity t591}}})/@0xa865f98 - animation-leash#0
+11-15 14:00:53.579   526   526 I Layer   : id=4490[1] Destroyed Surface(name=AppWindowToken{4ee2573 token=[DA-AN] ActivityRecord{65f46ad u0 com.sec.android.app.launcher/.activities.LauncherActivity t494}}})/@0x5e63fbe - animation-leash#1
+11-15 14:00:53.579   949  1057 D WindowManager: focusedDisplayId : 0
+11-15 14:00:53.580   949  1057 D WindowManager: w is invisible : 3e74258 com.android.systemui.ImageWallpaper
+11-15 14:00:53.580   949  1057 D WindowManager: w is invisible : 14dd8c6 com.android.settings/com.android.settings.Settings
+11-15 14:00:53.580   949  1057 D WindowManager: w is invisible : 95a046d com.sec.android.app.launcher/com.sec.android.app.launcher.activities.LauncherActivity
+11-15 14:00:53.580   949  1057 D WindowManager: w is invisible : 2df4a25 com.samsung.android.app.spage
+11-15 14:00:53.580   949  1057 D WindowManager: w is invisible : d49f30e DockedStackDivider
+11-15 14:00:53.580   949  1057 D WindowManager: w is invisible : 3af213a AssistPreviewPanel
+11-15 14:00:53.580   949  1057 D WindowManager: w is invisible : ebb47af Bouncer
+11-15 14:00:53.580   949  1057 D WindowManager: w is invisible : fe47024 com.samsung.android.spay.pay.HintService
+11-15 14:00:53.580   949  1057 D WindowManager: w is invisible : 338f5d8 InputMethod
+11-15 14:00:53.580   949  1057 D WindowManager: w is invisible : 3e74258 com.android.systemui.ImageWallpaper
+11-15 14:00:53.580   949  1057 D WindowManager: w is invisible : 14dd8c6 com.android.settings/com.android.settings.Settings
+11-15 14:00:53.580   949  1057 D WindowManager: w is invisible : 95a046d com.sec.android.app.launcher/com.sec.android.app.launcher.activities.LauncherActivity
+11-15 14:00:53.580   949  1057 D WindowManager: w is invisible : 2df4a25 com.samsung.android.app.spage
+11-15 14:00:53.580   949  1057 D WindowManager: w is invisible : c097ed1 com.yomihub.app/com.kodjodevf.mangayomi.MainActivity
+11-15 14:00:53.580   949  1057 D WindowManager: w is invisible : d301030 Splash Screen com.yomihub.app
+11-15 14:00:53.580   949  1057 D WindowManager: w is invisible : d49f30e DockedStackDivider
+11-15 14:00:53.580   949  1057 D WindowManager: w is invisible : 3af213a AssistPreviewPanel
+11-15 14:00:53.580   949  1057 D WindowManager: w is invisible : 9212f8d StatusBar
+11-15 14:00:53.580   949  1057 D WindowManager: w is invisible : a3a66f0 com.samsung.android.app.cocktailbarservice/com.samsung.android.app.cocktailbarservice.CocktailBarService
+11-15 14:00:53.580   949  1057 D WindowManager: w is invisible : ebb47af Bouncer
+11-15 14:00:53.580   949  1057 D WindowManager: w is invisible : 9bd2764 NavigationBar0
+11-15 14:00:53.580   949  1057 D WindowManager: w is invisible : fe47024 com.samsung.android.spay.pay.HintService
+11-15 14:00:53.580   949  1057 D WindowManager: w is invisible : 338f5d8 InputMethod
+11-15 14:00:53.580   949  1057 D WindowManager: windowMattersToAccessibility, check : 9bd2764 NavigationBar0
+11-15 14:00:53.580   949  1057 D WindowManager: windowMattersToAccessibility, check : a3a66f0 com.samsung.android.app.cocktailbarservice/com.samsung.android.app.cocktailbarservice.CocktailBarService
+11-15 14:00:53.580   949  1057 D WindowManager: windowMattersToAccessibility, check : 9212f8d StatusBar
+11-15 14:00:53.580   949  1057 D WindowManager: windowMattersToAccessibility, check : d301030 Splash Screen com.yomihub.app
+11-15 14:00:53.580   949  1057 D WindowManager: windowMattersToAccessibility : d301030 Splash Screen com.yomihub.app
+11-15 14:00:53.580   949  1057 D WindowManager: windowMattersToAccessibility, check : c097ed1 com.yomihub.app/com.kodjodevf.mangayomi.MainActivity
+11-15 14:00:53.588   386   386 I hwservicemanager: getTransport: Cannot find entry android.hardware.graphics.mapper@3.0::IMapper/default in either framework or device manifest.
+11-15 14:00:53.588 10388 11144 W Gralloc3: mapper 3.x is not supported
+11-15 14:00:53.593 10388 11144 I gralloc : Arm Module v1.0
+11-15 14:00:53.720 10388 10388 D PhoneWindow: forceLight changed to false [com.yomihub.app/com.kodjodevf.mangayomi.MainActivity] from com.android.internal.policy.PhoneWindow.updateForceLightNavigationBar:4280 com.android.internal.policy.PhoneWindow.setNavigationBarColor:4102 oh0.a:127 zg0.onMethodCall:282 w8.b:26 
+11-15 14:00:53.733   949  3261 D NtpTrustedTime: currentTimeMillis() cache hit
+11-15 14:00:53.738   794  1248 I netd    : tetherGetStats() <2.51ms>
+11-15 14:00:53.739   949   949 D CustomFrequencyManagerService: FrequencyrequestList.getNextMaxCPUCoreRequest, index: 2
+11-15 14:00:53.740   949  3261 D NtpTrustedTime: currentTimeMillis() cache hit
+11-15 14:00:53.741   949  1257 D NtpTrustedTime: currentTimeMillis() cache hit
+11-15 14:00:53.743   949   949 D CustomFrequencyManagerService: releaseDVFSLockLocked : Getting Lock type frm List : DVFS_MIN_LIMIT  frequency : 1794000  uid : 1000  pid : 949  tag : AMS_APP_HOME@CPU_MIN@42
+11-15 14:00:53.743   949  3261 D NtpTrustedTime: currentTimeMillis() cache hit
+11-15 14:00:53.748   794  1248 I netd    : tetherGetStats() <2.08ms>
+11-15 14:00:53.750   949  3261 D NtpTrustedTime: currentTimeMillis() cache hit
+11-15 14:00:53.751   949  1257 D NtpTrustedTime: currentTimeMillis() cache hit
+11-15 14:00:53.826   526  2456 E NativeSemDvfsGpuManager: acquire:: Start
+11-15 14:00:53.826   526  2456 E NativeSemDvfsGpuManager: acquire:: timeout = 1000 mIsAcquired = 1  mTagName : SurfaceFlinger 
+11-15 14:00:53.827   526  2456 E NativeCustomFrequencyManager: [NativeCFMS] BpCustomFrequencyManager::requestGPU() 
+11-15 14:00:53.827   526  2456 E NativeSemDvfsGpuManager: acquire:: End
+11-15 14:00:53.838   949  3261 V WindowManager: Relayout Window{c097ed1 u0 com.yomihub.app/com.kodjodevf.mangayomi.MainActivity}: viewVisibility=0 req=1440x2960
+11-15 14:00:53.839   949  1055 D WindowManager: setSystemUiVisibility: displayId=0, vis=0xa518, fullVis=0x0, dockVis=0x0, win=Window{c097ed1 u0 com.yomihub.app/com.kodjodevf.mangayomi.MainActivity}
+11-15 14:00:53.840  1432  1432 D LightBarController: onNavigationVisibilityChanged : vis = a518, nbModeChanged = false navigationBarMode = 4, navbarColorManagedByIme = false
+11-15 14:00:53.841   949  1656 D WindowManager: adjustSystemUiVisibilityLw: displayId=0, vis=0xa518, resetVis=0x0, clearVis=0x0
+11-15 14:00:53.841   949  1656 D InputManager-JNI: setSystemUiVisibility dexmode: false changed: true displayid: 0 visibility: 0xa518 DD: 0xa518 OD: 0x8708
+11-15 14:00:53.841  7024  7024 I TrayStateController: onSystemUiVisibilityChange : 42264 0
+11-15 14:00:53.841   949  3261 V WindowManager: Relayout 10388: mAttrs={(0,0)(fillxfill) sim={adjust=resize} layoutInDisplayCutoutMode=always ty=BASE_APPLICATION fmt=TRANSLUCENT wanim=0x1030001
+11-15 14:00:53.841   949  3261 V WindowManager:   fl=81810100
+11-15 14:00:53.841   949  3261 V WindowManager:   pfl=20000
+11-15 14:00:53.841   949  3261 V WindowManager:   vsysui=2500 naviIconColor=0}, display=0
+11-15 14:00:53.842 10388 10388 I ViewRootImpl@59c8ca3[MainActivity]: Relayout returned: old=(0,0,1440,2960) new=(0,0,1440,2960) req=(1440,2960)0 dur=5 res=0x3 s={true 486364352512} ch=false
+11-15 14:00:53.844 10388 11182 I OpenGLRenderer: doUpdatePositionAsync is called and callVoidMethod
+11-15 14:00:53.858   949  3261 D WindowManager: finishDrawingWindow: Window{c097ed1 u0 com.yomihub.app/com.kodjodevf.mangayomi.MainActivity} mDrawState=DRAW_PENDING
+11-15 14:00:53.861   949  1058 D PkgPredictorService: pkg:com.yomihub.app activity:com.kodjodevf.mangayomi.MainActivity thisTime:744
+11-15 14:00:53.861   949  1058 D PkgPredictorService-Collector: update activity launch time: MainActivity : 744
+11-15 14:00:53.862   949  1058 D CustomFrequencyManagerService: acquireDVFSLockLocked : type : DVFS_MIN_LIMIT  frequency : 1794000  uid : 1000  pid : 949  pkgName : AMS_RESUME_TAIL@CPU_MIN@27
+11-15 14:00:53.862   949  1058 D ActivityManagerPerformance: AMP_acquire() TAIL
+11-15 14:00:53.863   949  1058 D CustomFrequencyManagerService: releaseDVFSLockLocked : Getting Lock type frm List : DVFS_MIN_LIMIT  frequency : 1794000  uid : 1000  pid : 949  tag : AMS_APP_SWITCH@CPU_MIN@36
+11-15 14:00:53.863   949  1058 D ActivityManagerPerformance: AMP_release() APP_SWITCH
+11-15 14:00:53.869  1413  2832 W BtGatt.GattService: unfreezeScan() - No AppScanStats found with uid: 10061
+11-15 14:00:53.871   949  1058 I ViewRootImpl@79b41e2[app]: dispatchDetachedFromWindow
+11-15 14:00:53.872   949  1058 D InputTransport: Input channel destroyed: 'd301030', fd=549
+11-15 14:00:53.872   949  1058 I WindowManager: Reparenting to leash, surface=Surface(name=d301030 Splash Screen com.yomihub.app)/@0x839799c
+11-15 14:00:53.873   526  2508 I SurfaceFlinger: id=4499 createSurf (0x0),-1 flag=80004, Surface(name=d301030 Splash Screen com.yomihub.app)/@0x839799c - animation-leash#0
+11-15 14:00:53.873   949  1058 D WindowManager: makeSurface duration=1 leash=Surface(name=Surface(name=d301030 Splash Screen com.yomihub.app)/@0x839799c - animation-leash)/@0x7329388
+11-15 14:00:53.875   949  1058 D InputTransport: Input channel destroyed: 'd301030', fd=551
+11-15 14:00:53.876   949  1656 D InputDispatcher: Focus entered window (10388): c097ed1 in display 0 0
+11-15 14:00:53.878   949  2933 V WindowManager: Relayout Window{2df4a25 u0 com.samsung.android.app.spage}: viewVisibility=8 req=0x2960
+11-15 14:00:53.880   949  2933 V WindowManager: Relayout 17069: mAttrs={(0,0)(0xfill) sim={adjust=pan} ty=APPLICATION_PANEL fmt=RGBA_8888
+11-15 14:00:53.880   949  2933 V WindowManager:   fl=1000018
+11-15 14:00:53.880   949  2933 V WindowManager:   pfl=40 naviIconColor=0}, display=0
+11-15 14:00:53.880 17069 17069 I ViewRootImpl@40b3285[]: Relayout returned: old=(720,0,720,2960) new=(720,0,720,2960) req=(0,2960)8 dur=3 res=0x1 s={false 0} ch=false
+11-15 14:00:53.886  3588 13158 D [AirCmd]_CallbackRepeater: stopRepeat : isWorking=false
+11-15 14:00:53.886  3588 13158 D [AirCmd]_NotRecognizedGestureGuidePanelTrigger: updateState
+11-15 14:00:53.886  3588 13158 D [AirCmd]_NotSpenActionScreenGuidePanelTrigger: updateState
+11-15 14:00:53.886  3588 13158 D [AirCmd]_MediaControlStateMonitor: isForegroundAppSupportsMediaButton : mediaSession is empty
+11-15 14:00:53.886  3588 13158 D [AirCmd]_MediaControlStateMonitor: active Notification List is null
+11-15 14:00:53.886  3588 13158 D [AirCmd]_RemoteSpenMainController: hasGeneralAction : packageName is com.yomihub.app, activityName is com.kodjodevf.mangayomi.MainActivity, hasActions is false
+11-15 14:00:53.886  3588 13158 D [AirCmd]_CameraAvailabilityMonitor: isCameraPreviewOn : mIsCameraPreviewOn is false
+11-15 14:00:53.887  1391 27500 I Telephony: SamsungPhoneInterfaceManagerCallHelper: isVideoCall: false
+11-15 14:00:53.887  3588 13158 D [AirCmd]_CameraAvailabilityMonitor: isCameraPreviewOn : mIsCameraPreviewOn is false
+11-15 14:00:53.888  1391 27500 I Telephony: SamsungPhoneInterfaceManagerCallHelper: isVideoCall: false
+11-15 14:00:53.892  3588 13158 D [AirCmd]_MediaControlStateMonitor: isForegroundAppSupportsMediaButton : mediaSession is empty
+11-15 14:00:53.893  3588 13158 D [AirCmd]_MediaControlStateMonitor: active Notification List is null
+11-15 14:00:53.893  3588 13158 D [AirCmd]_PenActionRule: getAction : get default action data from remote action because pen action data is null.
+11-15 14:00:53.893  3588 13158 D [AirCmd]_RemoteSpenMainController: onSwitch : has double click action = true
+11-15 14:00:53.893  3588 13158 D [AirCmd]_BleSpenButtonActionDetector: enableDoubleClickDetection: enabled=true, doubleClickWaitInterval=300
+11-15 14:00:53.893  3588 13158 D [AirCmd]_RemoteSpenMainController: onSwitch : package is com.yomihub.app   and activity is com.kodjodevf.mangayomi.MainActivity and isBleConnected is true and hasActions is false
+11-15 14:00:53.893  3588  3588 D AC:FloatingIconController: onBleFloatingIconStateChanged isEnabled : false, delay : 250
+11-15 14:00:53.893   949  1062 I ActivityTaskManager: Displayed com.yomihub.app/com.kodjodevf.mangayomi.MainActivity: +744ms
+11-15 14:00:53.895   526   526 I SurfaceFlinger: Display 0 HWC layers:
+11-15 14:00:53.895   526   526 I SurfaceFlinger:     type    |    handle    | flag |  format   |   source crop (l,t,r,b)    |         frame       | name 
+11-15 14:00:53.895   526   526 I SurfaceFlinger: ------------+--------------+------+-----------+----------------------------+---------------------+------
+11-15 14:00:53.895   526   526 I SurfaceFlinger:      DEVICE | 0x77c5eaeac0 | 0002 | RGBA_8888 |   0.0    0.0 1440.0 2792.0 |    0    0 1440 2792 | SurfaceView - com.yomihub.app/com.ko[...]f.mangayomi.MainActivity@5614fff@0#0
+11-15 14:00:53.895   526   526 I SurfaceFlinger:      DEVICE | 0x77a598cf40 | 0000 | RGBA_8888 |   0.0    0.0 1440.0 2960.0 |    0    0 1440 2960 | com.yomihub.app/com.kodjodevf.mangayomi.MainActivity$_10388#0
+11-15 14:00:53.895   526   526 I SurfaceFlinger:      DEVICE | 0x77c5eaf880 | 0000 | RGBA_8888 |   0.0    0.0 1440.0 2960.0 |    0    0 1440 2960 | Splash Screen com.yomihub.app#0
+11-15 14:00:53.895   526   526 I SurfaceFlinger:      DEVICE | 0x77c5eafd80 | 0000 | RGBA_8888 |   0.0    0.0 1440.0   84.0 |    0    0 1440   84 | StatusBar$_1432#0
+11-15 14:00:53.895   526   526 I SurfaceFlinger:      DEVICE | 0x77c5ead940 | 0000 | RGBA_8888 |   0.0    0.0   67.0  605.0 | 1373 2112 1440 2717 | com.samsung.android.app.cocktailbars[...]arservice.CocktailBarService$_7024#0
+11-15 14:00:53.895   526   526 I SurfaceFlinger:      DEVICE | 0x77a598c540 |
+11-15 14:00:53.895   526   526 I SurfaceFlinger:  0000 | RGBA_8888 |   0.0    0.0 1440.0  168.0 |    0 2792 1440 2960 | NavigationBar0$_1432#0
+11-15 14:00:53.895   526   526 I SurfaceFlinger: 
+11-15 14:00:53.898   949  2501 I PowerManagerService: [PWL] SetWakeLockEnableDisable uid = 10061 , disable= false
+11-15 14:00:53.898   949  2501 I PowerManagerService: [PWL] can not change uid =  10061
+11-15 14:00:53.926   949  1058 I WindowManager: Reparenting to original parent: Surface(name=AppWindowToken{464e40b token=[DA-AN] ActivityRecord{7154d85 u0 com.yomihub.app/com.kodjodevf.mangayomi.MainActivity t591}}})/@0xa865f98, destroyLeash=true, surface=Surface(name=d301030 Splash Screen com.yomihub.app)/@0x839799c
+11-15 14:00:53.927   949  1058 E WindowManager: win=Window{d301030 u0 Splash Screen com.yomihub.app EXITING} destroySurfaces: appStopped=false win.mWindowRemovalAllowed=true win.mRemoveOnExit=true win.mViewVisibility=0 caller=com.android.server.wm.AppWindowToken.destroySurfaces:1249 com.android.server.wm.AppWindowToken.destroySurfaces:1230 com.android.server.wm.WindowState.onExitAnimationDone:5189 com.android.server.wm.WindowStateAnimator.onAnimationFinished:320 com.android.server.wm.WindowState.onAnimationFinished:5630 com.android.server.wm.-$$Lambda$yVRF8YoeNdTa8GR1wDStVsHu8xM.run:2 com.android.server.wm.SurfaceAnimator.lambda$getFinishedCallback$0$SurfaceAnimator:100 
+11-15 14:00:53.927   949  1058 I WindowManager: Destroying surface Surface(name=Splash Screen com.yomihub.app)/@0x8936954 called by com.android.server.wm.WindowStateAnimator.destroySurface:1834 com.android.server.wm.WindowStateAnimator.destroySurfaceLocked:733 com.android.server.wm.WindowState.destroySurfaceUnchecked:3649 com.android.server.wm.WindowState.destroySurface:3623 com.android.server.wm.AppWindowToken.destroySurfaces:1249 com.android.server.wm.AppWindowToken.destroySurfaces:1230 com.android.server.wm.WindowState.onExitAnimationDone:5189 com.android.server.wm.WindowStateAnimator.onAnimationFinished:320 
+11-15 14:00:53.928   526   716 I Layer   : id=4489 removeFromCurrentState Splash Screen com.yomihub.app#0 (77)
+11-15 14:00:53.930   949  1055 D WindowManager: setSystemUiVisibility: displayId=0, vis=0xa508, fullVis=0x2000, dockVis=0x0, win=Window{c097ed1 u0 com.yomihub.app/com.kodjodevf.mangayomi.MainActivity}
+11-15 14:00:53.931  1432  1432 D LightBarController: onSystemUiVisibilityChanged fullVis=2000 mask=ffffffff oldFullVal=0 newFullVal=2000 fullDiff=2000 mFullscreenLight=true isLight(Full)=true  mLastStatusBarMode=4 newBarMode=4 
+11-15 14:00:53.931  1432  1432 D LightBarController: onNavigationVisibilityChanged : vis = a508, nbModeChanged = false navigationBarMode = 4, navbarColorManagedByIme = false
+11-15 14:00:53.931  1432  1432 V NavBarStoreImpl: handleEvent [EventType] GET_BOOL_TINT_CONTROLLER_ENABLED [Module] LightBarController
+11-15 14:00:53.931  1432  1432 V NavBarStoreImpl: --[Band]COLOR_PACK_GET_TINT_SAMPLING_ENABLED
+11-15 14:00:53.931  1432  1432 V NavBarStoreImpl: ----apply(SET_TINT_SAMPLING_ENABLED)
+11-15 14:00:53.931  1432  1432 V NavBarStoreImpl: getResult(GET_BOOL_TINT_CONTROLLER_ENABLED)=false
+11-15 14:00:53.932   526   716 I Layer   : id=4488 removeFromCurrentState d301030 Splash Screen com.yomihub.app#0 (77)
+11-15 14:00:53.932   526   716 I Layer   : id=4499 removeFromCurrentState Surface(name=d301030 Splash Screen com.yomihub.app)/@0x839799c - animation-leash#0 (77)
+11-15 14:00:53.932  1432  1432 D LightBarController: updateStatus() LightBarModel- NeedDarkFontOfLockIndicator:true, FullscreenLight:true, DockedLight:false, HasDockedStack:false, white_lockscreen_statusbar:true, StatusBarState:SHD, LIGHT_STATUS_BAR_FLAG:false
+11-15 14:00:53.932  1432  1432 D StatusBarWindowController: setLightStatusBarFlag(dark:true)
+11-15 14:00:53.933   526   716 I SurfaceFlinger: id=4488 Removed d301030 Splash Screen com.yomihub.app#0 (77)
+11-15 14:00:53.933   526   716 I SurfaceFlinger: id=4499 Removed Surface(name=d301030 Splash Screen com.yomihub.app)/@0x839799c - animation-leash#0 (77)
+11-15 14:00:53.933   526   716 I SurfaceFlinger: id=4489 Removed Splash Screen com.yomihub.app#0 (77)
+11-15 14:00:53.934   949  3261 D WindowManager: adjustSystemUiVisibilityLw: displayId=0, vis=0xa508, resetVis=0x0, clearVis=0x0
+11-15 14:00:53.934   949  3261 D InputManager-JNI: setSystemUiVisibility dexmode: false changed: true displayid: 0 visibility: 0xa508 DD: 0xa508 OD: 0x8708
+11-15 14:00:53.935  7024  7024 I TrayStateController: onSystemUiVisibilityChange : 42248 0
+11-15 14:00:53.945   526   526 I Layer   : id=4499[1] Destroyed Surface(name=d301030 Splash Screen com.yomihub.app)/@0x839799c - animation-leash#0
+11-15 14:00:53.945   526   526 I Layer   : id=4488[1] Destroyed d301030 Splash Screen com.yomihub.app#0
+11-15 14:00:53.947   526   526 I Layer   : id=4489[1] Destroyed Splash Screen com.yomihub.app#0
+11-15 14:00:53.960   526   526 I SurfaceFlinger: Display 0 HWC layers:
+11-15 14:00:53.960   526   526 I SurfaceFlinger:     type    |    handle    | flag |  format   |   source crop (l,t,r,b)    |         frame       | name 
+11-15 14:00:53.960   526   526 I SurfaceFlinger: ------------+--------------+------+-----------+----------------------------+---------------------+------
+11-15 14:00:53.960   526   526 I SurfaceFlinger:      DEVICE | 0x77c5eaeac0 | 0002 | RGBA_8888 |   0.0    0.0 1440.0 2792.0 |    0    0 1440 2792 | SurfaceView - com.yomihub.app/com.ko[...]f.mangayomi.MainActivity@5614fff@0#0
+11-15 14:00:53.960   526   526 I SurfaceFlinger:      DEVICE | 0x77a598cf40 | 0000 | RGBA_8888 |   0.0    0.0 1440.0 2960.0 |    0    0 1440 2960 | com.yomihub.app/com.kodjodevf.mangayomi.MainActivity$_10388#0
+11-15 14:00:53.960   526   526 I SurfaceFlinger:      DEVICE | 0x77c5eafd80 | 0000 | RGBA_8888 |   0.0    0.0 1440.0   84.0 |    0    0 1440   84 | StatusBar$_1432#0
+11-15 14:00:53.960   526   526 I SurfaceFlinger:      DEVICE | 0x77c5ead940 | 0000 | RGBA_8888 |   0.0    0.0   67.0  605.0 | 1373 2112 1440 2717 | com.samsung.android.app.cocktailbars[...]arservice.CocktailBarService$_7024#0
+11-15 14:00:53.960   526   526 I SurfaceFlinger:      DEVICE | 0x77a598c540 | 0000 | RGBA_8888 |   0.0    0.0 1440.0  168.0 |    0 2792 1440 2960 | NavigationBar0$_1432#0
+11-15 14:00:53.960   526   526 I SurfaceFlinger: 
+11-15 14:00:53.965   949  3261 V WindowManager: Relayout Window{9212f8d u0 StatusBar}: viewVisibility=0 req=1440x84
+11-15 14:00:53.969   949  3261 V WindowManager: Relayout 1432: mAttrs={(0,0)(fillx84) gr=TOP CENTER_VERTICAL sim={adjust=resize} layoutInDisplayCutoutMode=always ty=STATUS_BAR fmt=TRANSLUCENT
+11-15 14:00:53.969   949  3261 V WindowManager:   fl=81840048
+11-15 14:00:53.969   949  3261 V WindowManager:   pfl=1000000
+11-15 14:00:53.969   949  3261 V WindowManager:   vsysui=2000 dimAmount=0.0 naviIconColor=0
+11-15 14:00:53.969   949  3261 V WindowManager:   sfl=40000}, display=0
+11-15 14:00:53.970  1432  1432 I ViewRootImpl@487a8f1[StatusBar]: Relayout returned: old=(0,0,1440,84) new=(0,0,1440,84) req=(1440,84)0 dur=20 res=0x1 s={true 490792615936} ch=false
+11-15 14:00:53.970  1432  1432 D SystemUIWallpaper: onApplyWindowInsets
+11-15 14:00:53.970  1432  1432 E [IndicatorGarden]Presenter: onGardenApplyWindowInsets() New DisplayCutout is NULL!!
+11-15 14:00:53.972  1432  1432 D KeyguardBottomAreaShortcutView: mIndicationArea margin start : 207, end : 207, bottom : 211
+11-15 14:00:53.974   949  1057 D WindowManager: focusedDisplayId : 0
+11-15 14:00:53.974   949  1057 D WindowManager: w is invisible : 3e74258 com.android.systemui.ImageWallpaper
+11-15 14:00:53.974   949  1057 D WindowManager: w is invisible : 14dd8c6 com.android.settings/com.android.settings.Settings
+11-15 14:00:53.974   949  1057 D WindowManager: w is invisible : 95a046d com.sec.android.app.launcher/com.sec.android.app.launcher.activities.LauncherActivity
+11-15 14:00:53.974   949  1057 D WindowManager: w is invisible : 2df4a25 com.samsung.android.app.spage
+11-15 14:00:53.974   949  1057 D WindowManager: w is invisible : d49f30e DockedStackDivider
+11-15 14:00:53.974   949  1057 D WindowManager: w is invisible : 3af213a AssistPreviewPanel
+11-15 14:00:53.974   949  1057 D WindowManager: w is invisible : ebb47af Bouncer
+11-15 14:00:53.974   949  1057 D WindowManager: w is invisible : fe47024 com.samsung.android.spay.pay.HintService
+11-15 14:00:53.974   949  1057 D WindowManager: w is invisible : 338f5d8 InputMethod
+11-15 14:00:53.974   949  1057 D WindowManager: w is invisible : 3e74258 com.android.systemui.ImageWallpaper
+11-15 14:00:53.974  1432  1432 D LockIcon: mCurrentState = 6, mLastState = 6, mLastDozing = false, mDozing = false, mLastPulsing = false, mPulsing = false, mLastBouncerVisible = false, mBouncerVisible = false,  force = true
+11-15 14:00:53.974   949  1057 D WindowManager: w is invisible : 14dd8c6 com.android.settings/com.android.settings.Settings
+11-15 14:00:53.974   949  1057 D WindowManager: w is invisible : 95a046d com.sec.android.app.launcher/com.sec.android.app.launcher.activities.LauncherActivity
+11-15 14:00:53.974   949  1057 D WindowManager: w is invisible : 2df4a25 com.samsung.android.app.spage
+11-15 14:00:53.974   949  1057 D WindowManager: w is invisible : c097ed1 com.yomihub.app/com.kodjodevf.mangayomi.MainActivity
+11-15 14:00:53.974   949  1057 D WindowManager: w is invisible : d49f30e DockedStackDivider
+11-15 14:00:53.974   949  1057 D WindowManager: w is invisible : 3af213a AssistPreviewPanel
+11-15 14:00:53.974   949  1057 D WindowManager: w is invisible : 9212f8d StatusBar
+11-15 14:00:53.974   949  1057 D WindowManager: w is invisible : a3a66f0 com.samsung.android.app.cocktailbarservice/com.samsung.android.app.cocktailbarservice.CocktailBarService
+11-15 14:00:53.974   949  1057 D WindowManager: w is invisible : ebb47af Bouncer
+11-15 14:00:53.974   949  1057 D WindowManager: w is invisible : 9bd2764 NavigationBar0
+11-15 14:00:53.974   949  1057 D WindowManager: w is invisible : fe47024 com.samsung.android.spay.pay.HintService
+11-15 14:00:53.974   949  1057 D WindowManager: w is invisible : 338f5d8 InputMethod
+11-15 14:00:53.974   949  1057 D WindowManager: windowMattersToAccessibility, check : 9bd2764 NavigationBar0
+11-15 14:00:53.974   949  1057 D WindowManager: windowMattersToAccessibility, check : a3a66f0 com.samsung.android.app.cocktailbarservice/com.samsung.android.app.cocktailbarservice.CocktailBarService
+11-15 14:00:53.974   949  1057 D WindowManager: windowMattersToAccessibility, check : 9212f8d StatusBar
+11-15 14:00:53.975   949  1057 D WindowManager: windowMattersToAccessibility, check : c097ed1 com.yomihub.app/com.kodjodevf.mangayomi.MainActivity
+11-15 14:00:53.977   526   582 I SurfaceFlinger: id=4464 Removed Stack=101#0 (74)
+11-15 14:00:53.978   949   977 W System  : A resource failed to call end. 
+11-15 14:00:53.980   949   977 W System  : A resource failed to call end. 
+11-15 14:00:53.986  1432  1432 E [IndicatorGarden]Presenter: onGardenApplyWindowInsets() New DisplayCutout is NULL!!
+11-15 14:00:53.987   949 13212 D GameManagerService: identifyGamePackage. com.yomihub.app, mCurrentUserId: 0, callerUserId: 0
+11-15 14:00:53.987   949 13212 D GamePkgDataHelper: getGamePkgData(). com.yomihub.app
+11-15 14:00:53.992   949  1656 D SamsungAlarmManager: Cancel Alarm calling from uid:5010 pid :759 / op:PendingIntent{bd3a0fd: PendingIntentRecord{3e61a1c com.samsung.android.rubin.app broadcastIntent}}
+11-15 14:00:53.993   526   526 I Layer   : id=4464[1] Destroyed Stack=101#0
+11-15 14:00:54.115   949   949 D CustomFrequencyManagerService: FrequencyrequestList.getNextMaxCPUCoreRequest, index: 2
+11-15 14:00:54.116   949   949 D CustomFrequencyManagerService: releaseDVFSLockLocked : Getting Lock type frm List : DVFS_MIN_LIMIT  frequency : 1794000  uid : 1000  pid : 949  tag : APP_LAUNCH@CPU_MIN@81
+11-15 14:00:54.163   949   949 D CustomFrequencyManagerService: releaseDVFSLockLocked : Getting Lock type frm List : DVFS_MIN_LIMIT  frequency : 1794000  uid : 1000  pid : 949  tag : AMS_RESUME_TAIL@CPU_MIN@27
+11-15 14:00:54.230   949  1656 D SamsungAlarmManager: Cancel Alarm calling from uid:5010 pid :759 / op:PendingIntent{27c1b3e: PendingIntentRecord{3e61a1c com.samsung.android.rubin.app broadcastIntent}}
+11-15 14:00:54.457   752   752 E audit   : type=1400 audit(1794726054.454:3579): avc:  denied  { read } for  pid=10388 comm="com.yomihub.app" name="cpu.cfs_quota_us" dev="cgroup" ino=9 scontext=u:r:untrusted_app:s0:c57,c257,c512,c768 tcontext=u:object_r:cgroup:s0 tclass=file permissive=0 SEPF_SM-N960N_10_0030 audit_filtered
+11-15 14:00:54.457   752   752 E audit   : type=1400 audit(1794726054.454:3580): avc:  denied  { read } for  pid=10388 comm="com.yomihub.app" name="cpu.cfs_period_us" dev="cgroup" ino=10 scontext=u:r:untrusted_app:s0:c57,c257,c512,c768 tcontext=u:object_r:cgroup:s0 tclass=file permissive=0 SEPF_SM-N960N_10_0030 audit_filtered
+11-15 14:00:54.471 19422 28511 I FontLog : (REDACTED) Received query %s, URI %s
+11-15 14:00:54.471 19422 28511 I FontLog : (REDACTED) Query [%s] resolved to %s
+11-15 14:00:54.472 19422 28511 I FontLog : (REDACTED) Fetch %s end status %s
+11-15 14:00:54.474   794   862 D EnterpriseController: netId is 0
+11-15 14:00:54.474   794   862 E Netd    : getNetworkForDns: getNetId from enterpriseCtrl is netid 0
+11-15 14:00:54.474   794   862 D DnsProxyListener: DNSDBG::dns addrinfo af 0 - 10313
+11-15 14:00:54.475 19422 28511 I FontLog : (REDACTED) Pulling font file for id = %d, cache size = %d
+11-15 14:00:54.482 19422 28511 I FontLog : (REDACTED) Pulling font file for id = %d, cache size = %d
+11-15 14:00:54.501  1715  1715 I ViewRootImpl@e31e8cd[LauncherActivity]: stopped(true) old=false
+11-15 14:00:54.501  1715  1715 D UserEvent: 
+11-15 14:00:54.501  1715  1715 D UserEvent: -----------------------------------------------------
+11-15 14:00:54.501  1715  1715 D UserEvent: action:STOP
+11-15 14:00:54.501  1715  1715 D UserEvent:  Source child:WORKSPACE id=0
+11-15 14:00:54.501  1715  1715 D UserEvent:  Elapsed container 1517 ms, session 1517 ms, action 0 ms
+11-15 14:00:54.501  1715  1715 D UserEvent: 
+11-15 14:00:54.501  1715  1715 D LauncherAppWidgetHost: setListenIfResumed, mFlags = 7
+11-15 14:00:54.501   949  1656 I AppWidgetServiceImpl: stopListening callbacks : null
+11-15 14:00:54.501  1715  1715 D Launcher.NotificationListener: removeNotificationsChangedListener
+11-15 14:00:54.501  1715  1715 D BadgeCountUpdaterImpl: onNotificationsChangedDisConnected
+11-15 14:00:54.501  1715  1715 D Launcher.NotificationListener: unregisterObserver, this is not notificationService!!
+11-15 14:00:54.502  1715  1715 V SettingsHelper: *** unregister listener for com.android.launcher3.notification.-$$Lambda$NotificationListener$TPumyTwU0XeoXYvudWsC9Oq4HgU@f058a00
+11-15 14:00:54.502  1715  1715 V SettingsHelper: *** unregister listener for com.android.launcher3.notification.-$$Lambda$NotificationListener$rJMoivvsqzlKdmqkNLlyopK1Us8@167f239
+11-15 14:00:54.502  1715  1715 I StateManager: goToState isInState com.android.launcher3.LauncherState@7254d0e
+11-15 14:00:54.502  1715  1715 D PageOverlayMover: updateActivityLifecycleState : 4
+11-15 14:00:54.502 17069 17086 I PageOverlayServiceImpl: [FROM HOME] updateActivityLifecycleState : [4] : onStopped
+11-15 14:00:54.503 17069 17069 I PageOverlayCoordinator: onUiStopped
+11-15 14:00:54.503 17069 17069 I PageOverlayRootLayout: onUiStopped
+11-15 14:00:54.503 17069 17069 I PageOverlay-LM: mState : 2, toState : 2
+11-15 14:00:54.512   949  1656 E WindowManager: win=Window{95a046d u0 com.sec.android.app.launcher/com.sec.android.app.launcher.activities.LauncherActivity} destroySurfaces: appStopped=true win.mWindowRemovalAllowed=false win.mRemoveOnExit=false win.mViewVisibility=8 caller=com.android.server.wm.AppWindowToken.destroySurfaces:1249 com.android.server.wm.AppWindowToken.destroySurfaces:1230 com.android.server.wm.AppWindowToken.notifyAppStopped:1285 com.android.server.wm.ActivityRecord.activityStoppedLocked:2776 com.android.server.wm.ActivityTaskManagerService.activityStopped:2512 android.app.IActivityTaskManager$Stub.onTransact:2280 android.os.Binder.execTransactInternal:1056 
+11-15 14:00:54.513   949  1656 I WindowManager: Destroying surface Surface(name=com.sec.android.app.launcher/com.sec.android.app.launcher.activities.LauncherActivity$_1715)/@0xa628eec called by com.android.server.wm.WindowStateAnimator.destroySurface:1834 com.android.server.wm.WindowStateAnimator.destroySurfaceLocked:733 com.android.server.wm.WindowState.destroySurfaceUnchecked:3649 com.android.server.wm.WindowState.destroySurface:3623 com.android.server.wm.AppWindowToken.destroySurfaces:1249 com.android.server.wm.AppWindowToken.destroySurfaces:1230 com.android.server.wm.AppWindowToken.notifyAppStopped:1285 com.android.server.wm.ActivityRecord.activityStoppedLocked:2776 
+11-15 14:00:54.513   526   582 I Layer   : id=4480 removeFromCurrentState com.sec.android.app.launcher/com.sec.android.app.launcher.activities.LauncherActivity$_1715#0 (73)
+11-15 14:00:54.514   526  2435 I SurfaceFlinger: id=4480 Removed com.sec.android.app.launcher/com.sec.android.app.launcher.activities.LauncherActivity$_1715#0 (73)
+11-15 14:00:54.518 19090  4069 I SAMSUNGWALLET: [Hint_ProcessStatusChange] fg Change, pid : 1715 , isNotify : true , isForeground : false , fg list : [10388]
+11-15 14:00:54.519   949  1055 D CodecSolution: isMaxAspectPackageEx: com.yomihub.app : true(2)
+11-15 14:00:54.520 19090 19748 I SAMSUNGWALLET: [Hint_SimpleHintProcessMonitor] isHomePackageRunning topPkgName = com.yomihub.app, topClsName = com.kodjodevf.mangayomi.MainActivity, return false , se : false
+11-15 14:00:54.520 19090 19090 I SAMSUNGWALLET: [Hint_IntroHintService] Hint Status - already invisible, skip hide : Home Package Not Running
+11-15 14:00:54.528 10388 10388 D TcpOptimizer: TcpOptimizer-ON
+11-15 14:00:54.528   526   526 I Layer   : id=4480[1] Destroyed com.sec.android.app.launcher/com.sec.android.app.launcher.activities.LauncherActivity$_1715#0
+11-15 14:00:54.530   526  2456 E NativeSemDvfsGpuManager: acquire:: Start
+11-15 14:00:54.530   526  2456 E NativeSemDvfsGpuManager: acquire:: timeout = 1000 mIsAcquired = 1  mTagName : SurfaceFlinger 
+11-15 14:00:54.531   526  2456 E NativeCustomFrequencyManager: [NativeCFMS] BpCustomFrequencyManager::requestGPU() 
+11-15 14:00:54.531   526  2456 E NativeSemDvfsGpuManager: acquire:: End
+11-15 14:00:54.649   949  1465 D MdnieScenarioControlService:  packageName : com.yomihub.app    className : com.kodjodevf.mangayomi.MainActivity
+11-15 14:00:54.649   949  1465 V MdnieScenarioControlService: setUIMode from UI function(3)
+11-15 14:00:55.047   526  2456 E NativeSemDvfsGpuManager: acquire:: Start
+11-15 14:00:55.047   526  2456 E NativeSemDvfsGpuManager: acquire:: timeout = 1000 mIsAcquired = 1  mTagName : SurfaceFlinger 
+11-15 14:00:55.049   526  2456 E NativeCustomFrequencyManager: [NativeCFMS] BpCustomFrequencyManager::requestGPU() 
+11-15 14:00:55.049   526  2456 E NativeSemDvfsGpuManager: acquire:: End
+11-15 14:00:55.215 10388 11132 W System  : A resource failed to call end. 
+11-15 14:00:55.548   526  2456 E NativeSemDvfsGpuManager: acquire:: Start
+11-15 14:00:55.548   526  2456 E NativeSemDvfsGpuManager: acquire:: timeout = 1000 mIsAcquired = 1  mTagName : SurfaceFlinger 
+11-15 14:00:55.549   526  2456 E NativeCustomFrequencyManager: [NativeCFMS] BpCustomFrequencyManager::requestGPU() 
+11-15 14:00:55.549   526  2456 E NativeSemDvfsGpuManager: acquire:: End
+11-15 14:00:55.570 10388 10388 I flutter : [LocalLibraryScanner] _scanDirectory start: name=local, path=/storage/emulated/0/YomiHub/local, platform=android, platformVersion=QP1A.190711.020.N960NKSU3FVG4, configuredFolders=6
+11-15 14:00:55.570 10388 10388 I flutter : [LocalLibraryScanner] configured local folders: name=local, path=/storage/emulated/0/YomiHub/local | name=autobackup, path=/storage/7563-670C/Backup & Sync/Backup Yomi Apps/autobackup | name=downloads, path=/storage/7563-670C/Backup & Sync/Backup Yomi Apps/downloads | name=Local, path=/storage/7563-670C/Backup & Sync/Backup Yomi Apps/local | name=localanime, path=/storage/7563-670C/Backup & Sync/Backup Yomi Apps/localanime | name=localnovel, path=/storage/7563-670C/Backup & Sync/Backup Yomi Apps/localnovel
+11-15 14:00:55.572 10388 10388 I flutter : [LocalLibraryScanner] _scanDirectory directory probe [initial]: path=/storage/emulated/0/YomiHub/local, absolutePath=/storage/emulated/0/YomiHub/local, normalizedPath=/storage/emulated/0/YomiHub/local, parent=/storage/emulated/0/YomiHub, exists=false, parentExists=true, statType=notFound, statMode=---------, modified=1970-01-01T00:00:00.000Z
+11-15 14:00:55.581 10388 10388 I flutter : [LocalLibraryScanner] _scanDirectory Android storage permission retry: granted=true, path=/storage/emulated/0/YomiHub/local
+11-15 14:00:55.585 10388 10388 I flutter : [LocalLibraryScanner] _scanDirectory directory probe [after-permission]: path=/storage/emulated/0/YomiHub/local, absolutePath=/storage/emulated/0/YomiHub/local, normalizedPath=/storage/emulated/0/YomiHub/local, parent=/storage/emulated/0/YomiHub, exists=false, parentExists=true, statType=notFound, statMode=---------, modified=1970-01-01T00:00:00.000Z
+11-15 14:00:55.585 10388 10388 I flutter : [LocalLibraryScanner] _scanDirectory direct Android candidates: <none>
+11-15 14:00:55.589 10388 10388 I flutter : [LocalLibraryScanner] external_path roots: /storage/emulated/0 | /storage/emulated/0/Documents | /storage/emulated/0/Download
+11-15 14:00:55.590 10388 10388 I flutter : [LocalLibraryScanner] _scanDirectory external_path candidates: /storage/emulated/0/0/YomiHub/local | /storage/emulated/0/local | /storage/emulated/0/Documents/0/YomiHub/local | /storage/emulated/0/Documents/local | /storage/emulated/0/Download/0/YomiHub/local | /storage/emulated/0/Download/local
+11-15 14:00:55.592 10388 10388 I flutter : [LocalLibraryScanner] _scanDirectory directory probe [external_path-candidate]: path=/storage/emulated/0/0/YomiHub/local, absolutePath=/storage/emulated/0/0/YomiHub/local, normalizedPath=/storage/emulated/0/0/YomiHub/local, parent=/storage/emulated/0/0/YomiHub, exists=false, parentExists=false, statType=notFound, statMode=---------, modified=1970-01-01T00:00:00.000Z
+11-15 14:00:55.594 10388 10388 I flutter : [LocalLibraryScanner] _scanDirectory directory probe [external_path-candidate]: path=/storage/emulated/0/local, absolutePath=/storage/emulated/0/local, normalizedPath=/storage/emulated/0/local, parent=/storage/emulated/0, exists=false, parentExists=true, statType=notFound, statMode=---------, modified=1970-01-01T00:00:00.000Z
+11-15 14:00:55.597 10388 10388 I flutter : [LocalLibraryScanner] _scanDirectory directory probe [external_path-candidate]: path=/storage/emulated/0/Documents/0/YomiHub/local, absolutePath=/storage/emulated/0/Documents/0/YomiHub/local, normalizedPath=/storage/emulated/0/Documents/0/YomiHub/local, parent=/storage/emulated/0/Documents/0/YomiHub, exists=false, parentExists=false, statType=notFound, statMode=---------, modified=1970-01-01T00:00:00.000Z
+11-15 14:00:55.601 10388 10388 I flutter : [LocalLibraryScanner] _scanDirectory directory probe [external_path-candidate]: path=/storage/emulated/0/Documents/local, absolutePath=/storage/emulated/0/Documents/local, normalizedPath=/storage/emulated/0/Documents/local, parent=/storage/emulated/0/Documents, exists=false, parentExists=true, statType=notFound, statMode=---------, modified=1970-01-01T00:00:00.000Z
+11-15 14:00:55.605 10388 10388 I flutter : [LocalLibraryScanner] _scanDirectory directory probe [external_path-candidate]: path=/storage/emulated/0/Download/0/YomiHub/local, absolutePath=/storage/emulated/0/Download/0/YomiHub/local, normalizedPath=/storage/emulated/0/Download/0/YomiHub/local, parent=/storage/emulated/0/Download/0/YomiHub, exists=false, parentExists=false, statType=notFound, statMode=---------, modified=1970-01-01T00:00:00.000Z
+11-15 14:00:55.607 10388 10388 I flutter : [LocalLibraryScanner] _scanDirectory directory probe [external_path-candidate]: path=/storage/emulated/0/Download/local, absolutePath=/storage/emulated/0/Download/local, normalizedPath=/storage/emulated/0/Download/local, parent=/storage/emulated/0/Download, exists=false, parentExists=true, statType=notFound, statMode=---------, modified=1970-01-01T00:00:00.000Z
+11-15 14:00:55.607 10388 10388 I flutter : [LocalLibraryScanner] _scanDirectory skipped: directory does not exist or is not accessible: /storage/emulated/0/YomiHub/local
+11-15 14:00:55.607 10388 10388 I flutter : [LocalLibraryScanner] _scanDirectory start: name=autobackup, path=/storage/7563-670C/Backup & Sync/Backup Yomi Apps/autobackup, platform=android, platformVersion=QP1A.190711.020.N960NKSU3FVG4, configuredFolders=6
+11-15 14:00:55.608 10388 10388 I flutter : [LocalLibraryScanner] configured local folders: name=local, path=/storage/emulated/0/YomiHub/local | name=autobackup, path=/storage/7563-670C/Backup & Sync/Backup Yomi Apps/autobackup | name=downloads, path=/storage/7563-670C/Backup & Sync/Backup Yomi Apps/downloads | name=Local, path=/storage/7563-670C/Backup & Sync/Backup Yomi Apps/local | name=localanime, path=/storage/7563-670C/Backup & Sync/Backup Yomi Apps/localanime | name=localnovel, path=/storage/7563-670C/Backup & Sync/Backup Yomi Apps/localnovel
+11-15 14:00:55.609 10388 10388 I flutter : [LocalLibraryScanner] _scanDirectory directory probe [initial]: path=/storage/7563-670C/Backup & Sync/Backup Yomi Apps/autobackup, absolutePath=/storage/7563-670C/Backup & Sync/Backup Yomi Apps/autobackup, normalizedPath=/storage/7563-670C/Backup & Sync/Backup Yomi Apps/autobackup, parent=/storage/7563-670C/Backup & Sync/Backup Yomi Apps, exists=false, parentExists=false, statType=notFound, statMode=---------, modified=1970-01-01T00:00:00.000Z
+11-15 14:00:55.613 10388 10388 I flutter : [LocalLibraryScanner] _scanDirectory Android storage permission retry: granted=true, path=/storage/7563-670C/Backup & Sync/Backup Yomi Apps/autobackup
+11-15 14:00:55.616 10388 10388 I flutter : [LocalLibraryScanner] _scanDirectory directory probe [after-permission]: path=/storage/7563-670C/Backup & Sync/Backup Yomi Apps/autobackup, absolutePath=/storage/7563-670C/Backup & Sync/Backup Yomi Apps/autobackup, normalizedPath=/storage/7563-670C/Backup & Sync/Backup Yomi Apps/autobackup, parent=/storage/7563-670C/Backup & Sync/Backup Yomi Apps, exists=false, parentExists=false, statType=notFound, statMode=---------, modified=1970-01-01T00:00:00.000Z
+11-15 14:00:55.616 10388 10388 I flutter : [LocalLibraryScanner] _scanDirectory direct Android candidates: /mnt/media_rw/7563-670C/Backup & Sync/Backup Yomi Apps/autobackup | /mnt/runtime/default/7563-670C/Backup & Sync/Backup Yomi Apps/autobackup | /mnt/runtime/read/7563-670C/Backup & Sync/Backup Yomi Apps/autobackup | /mnt/runtime/write/7563-670C/Backup & Sync/Backup Yomi Apps/autobackup
+11-15 14:00:55.618 10388 10388 I flutter : [LocalLibraryScanner] _scanDirectory directory probe [direct-android-candidate]: path=/mnt/media_rw/7563-670C/Backup & Sync/Backup Yomi Apps/autobackup, absolutePath=/mnt/media_rw/7563-670C/Backup & Sync/Backup Yomi Apps/autobackup, normalizedPath=/mnt/media_rw/7563-670C/Backup & Sync/Backup Yomi Apps/autobackup, parent=/mnt/media_rw/7563-670C/Backup & Sync/Backup Yomi Apps, exists=false, parentExists=false, statType=notFound, statMode=---------, modified=1970-01-01T00:00:00.000Z
+11-15 14:00:55.618 10388 10388 I flutter : [LocalLibraryScanner] _scanDirectory directory probe errors [direct-android-candidate]: existsError=PathAccessException: Exists failed, path = '/mnt/media_rw/7563-670C/Backup & Sync/Backup Yomi Apps/autobackup' (OS Error: Permission denied, errno = 13), parentExistsError=PathAccessException: Exists failed, path = '/mnt/media_rw/7563-670C/Backup & Sync/Backup Yomi Apps' (OS Error: Permission denied, errno = 13), statError=null
+11-15 14:00:55.619 10388 10388 I flutter : [LocalLibraryScanner] _scanDirectory directory probe [direct-android-candidate]: path=/mnt/runtime/default/7563-670C/Backup & Sync/Backup Yomi Apps/autobackup, absolutePath=/mnt/runtime/default/7563-670C/Backup & Sync/Backup Yomi Apps/autobackup, normalizedPath=/mnt/runtime/default/7563-670C/Backup & Sync/Backup Yomi Apps/autobackup, parent=/mnt/runtime/default/7563-670C/Backup & Sync/Backup Yomi Apps, exists=false, parentExists=false, statType=notFound, statMode=---------, modified=1970-01-01T00:00:00.000Z
+11-15 14:00:55.620 10388 10388 I flutter : [LocalLibraryScanner] _scanDirectory directory probe errors [direct-android-candidate]: existsError=PathAccessException: Exists failed, path = '/mnt/runtime/default/7563-670C/Backup & Sync/Backup Yomi Apps/autobackup' (OS Error: Permission denied, errno = 13), parentExistsError=PathAccessException: Exists failed, path = '/mnt/runtime/default/7563-670C/Backup & Sync/Backup Yomi Apps' (OS Error: Permission denied, errno = 13), statError=null
+11-15 14:00:55.621 10388 10388 I flutter : [LocalLibraryScanner] _scanDirectory directory probe [direct-android-candidate]: path=/mnt/runtime/read/7563-670C/Backup & Sync/Backup Yomi Apps/autobackup, absolutePath=/mnt/runtime/read/7563-670C/Backup & Sync/Backup Yomi Apps/autobackup, normalizedPath=/mnt/runtime/read/7563-670C/Backup & Sync/Backup Yomi Apps/autobackup, parent=/mnt/runtime/read/7563-670C/Backup & Sync/Backup Yomi Apps, exists=false, parentExists=false, statType=notFound, statMode=---------, modified=1970-01-01T00:00:00.000Z
+11-15 14:00:55.621 10388 10388 I flutter : [LocalLibraryScanner] _scanDirectory directory probe errors [direct-android-candidate]: existsError=PathAccessException: Exists failed, path = '/mnt/runtime/read/7563-670C/Backup & Sync/Backup Yomi Apps/autobackup' (OS Error: Permission denied, errno = 13), parentExistsError=PathAccessException: Exists failed, path = '/mnt/runtime/read/7563-670C/Backup & Sync/Backup Yomi Apps' (OS Error: Permission denied, errno = 13), statError=null
+11-15 14:00:55.622 10388 10388 I flutter : [LocalLibraryScanner] _scanDirectory directory probe [direct-android-candidate]: path=/mnt/runtime/write/7563-670C/Backup & Sync/Backup Yomi Apps/autobackup, absolutePath=/mnt/runtime/write/7563-670C/Backup & Sync/Backup Yomi Apps/autobackup, normalizedPath=/mnt/runtime/write/7563-670C/Backup & Sync/Backup Yomi Apps/autobackup, parent=/mnt/runtime/write/7563-670C/Backup & Sync/Backup Yomi Apps, exists=false, parentExists=false, statType=notFound, statMode=---------, modified=1970-01-01T00:00:00.000Z
+11-15 14:00:55.622 10388 10388 I flutter : [LocalLibraryScanner] _scanDirectory directory probe errors [direct-android-candidate]: existsError=PathAccessException: Exists failed, path = '/mnt/runtime/write/7563-670C/Backup & Sync/Backup Yomi Apps/autobackup' (OS Error: Permission denied, errno = 13), parentExistsError=PathAccessException: Exists failed, path = '/mnt/runtime/write/7563-670C/Backup & Sync/Backup Yomi Apps' (OS Error: Permission denied, errno = 13), statError=null
+11-15 14:00:55.626 10388 10388 I flutter : [LocalLibraryScanner] external_path roots: /storage/emulated/0 | /storage/emulated/0/Documents | /storage/emulated/0/Download
+11-15 14:00:55.626 10388 10388 I flutter : [LocalLibraryScanner] _scanDirectory external_path candidates: /storage/emulated/0/Backup & Sync/Backup Yomi Apps/autobackup | /storage/emulated/0/autobackup | /storage/emulated/0/Documents/Backup & Sync/Backup Yomi Apps/autobackup | /storage/emulated/0/Documents/autobackup | /storage/emulated/0/Download/Backup & Sync/Backup Yomi Apps/autobackup | /storage/emulated/0/Download/autobackup
+11-15 14:00:55.629 10388 10388 I flutter : [LocalLibraryScanner] _scanDirectory directory probe [external_path-candidate]: path=/storage/emulated/0/Backup & Sync/Backup Yomi Apps/autobackup, absolutePath=/storage/emulated/0/Backup & Sync/Backup Yomi Apps/autobackup, normalizedPath=/storage/emulated/0/Backup & Sync/Backup Yomi Apps/autobackup, parent=/storage/emulated/0/Backup & Sync/Backup Yomi Apps, exists=false, parentExists=false, statType=notFound, statMode=---------, modified=1970-01-01T00:00:00.000Z
+11-15 14:00:55.633 10388 10388 I flutter : [LocalLibraryScanner] _scanDirectory directory probe [external_path-candidate]: path=/storage/emulated/0/autobackup, absolutePath=/storage/emulated/0/autobackup, normalizedPath=/storage/emulated/0/autobackup, parent=/storage/emulated/0, exists=false, parentExists=true, statType=notFound, statMode=---------, modified=1970-01-01T00:00:00.000Z
+11-15 14:00:55.634 10388 10388 I flutter : [LocalLibraryScanner] _scanDirectory directory probe [external_path-candidate]: path=/storage/emulated/0/Documents/Backup & Sync/Backup Yomi Apps/autobackup, absolutePath=/storage/emulated/0/Documents/Backup & Sync/Backup Yomi Apps/autobackup, normalizedPath=/storage/emulated/0/Documents/Backup & Sync/Backup Yomi Apps/autobackup, parent=/storage/emulated/0/Documents/Backup & Sync/Backup Yomi Apps, exists=false, parentExists=false, statType=notFound, statMode=---------, modified=1970-01-01T00:00:00.000Z
+11-15 14:00:55.636 10388 10388 I flutter : [LocalLibraryScanner] _scanDirectory directory probe [external_path-candidate]: path=/storage/emulated/0/Documents/autobackup, absolutePath=/storage/emulated/0/Documents/autobackup, normalizedPath=/storage/emulated/0/Documents/autobackup, parent=/storage/emulated/0/Documents, exists=false, parentExists=true, statType=notFound, statMode=---------, modified=1970-01-01T00:00:00.000Z
+11-15 14:00:56.100   526  2456 E NativeSemDvfsGpuManager: acquire:: Start
+11-15 14:00:56.100   526  2456 E NativeSemDvfsGpuManager: acquire:: timeout = 1000 mIsAcquired = 1  mTagName : SurfaceFlinger 
+11-15 14:00:56.101   526  2456 E NativeCustomFrequencyManager: [NativeCFMS] BpCustomFrequencyManager::requestGPU() 
+11-15 14:00:56.101   526  2456 E NativeSemDvfsGpuManager: acquire:: End
+11-15 14:00:56.156   738   738 I zygote  : Delayed USAP Pool refill. New USAPs: 1
+11-15 14:00:56.173   738   738 D Zygote  : Forked child process 11238
+11-15 14:00:56.206   794   862 D EnterpriseController: netId is 0
+11-15 14:00:56.206   794   862 E Netd    : getNetworkForDns: getNetId from enterpriseCtrl is netid 0
+11-15 14:00:56.206   794   862 D DnsProxyListener: DNSDBG::dns addrinfo af 2 - 10313
+11-15 14:00:56.217   794   862 D EnterpriseController: netId is 0
+11-15 14:00:56.217   794   862 E Netd    : getNetworkForDns: getNetId from enterpriseCtrl is netid 0
+11-15 14:00:56.217   794   862 D DnsProxyListener: DNSDBG::dns addrinfo af 10 - 10313
+11-15 14:00:56.595   794   862 D EnterpriseController: netId is 0
+11-15 14:00:56.595   794   862 E Netd    : getNetworkForDns: getNetId from enterpriseCtrl is netid 0
+11-15 14:00:56.595   794   862 D DnsProxyListener: DNSDBG::dns addrinfo af 0 - 10313
+11-15 14:00:56.603   526  2456 E NativeSemDvfsGpuManager: acquire:: Start
+11-15 14:00:56.603   526  2456 E NativeSemDvfsGpuManager: acquire:: timeout = 1000 mIsAcquired = 1  mTagName : SurfaceFlinger 
+11-15 14:00:56.604   526  2456 E NativeCustomFrequencyManager: [NativeCFMS] BpCustomFrequencyManager::requestGPU() 
+11-15 14:00:56.604   526  2456 E NativeSemDvfsGpuManager: acquire:: End
+11-15 14:00:56.641 10388 10388 I flutter : [LocalLibraryScanner] _scanDirectory directory probe [external_path-candidate]: path=/storage/emulated/0/Download/Backup & Sync/Backup Yomi Apps/autobackup, absolutePath=/storage/emulated/0/Download/Backup & Sync/Backup Yomi Apps/autobackup, normalizedPath=/storage/emulated/0/Download/Backup & Sync/Backup Yomi Apps/autobackup, parent=/storage/emulated/0/Download/Backup & Sync/Backup Yomi Apps, exists=false, parentExists=false, statType=notFound, statMode=---------, modified=1970-01-01T00:00:00.000Z
+11-15 14:00:56.641 10388 10388 I flutter : [LocalLibraryScanner] _scanDirectory directory probe [external_path-candidate]: path=/storage/emulated/0/Download/autobackup, absolutePath=/storage/emulated/0/Download/autobackup, normalizedPath=/storage/emulated/0/Download/autobackup, parent=/storage/emulated/0/Download, exists=false, parentExists=true, statType=notFound, statMode=---------, modified=1970-01-01T00:00:00.000Z
+11-15 14:00:56.641 10388 10388 I flutter : [LocalLibraryScanner] _scanDirectory skipped: directory does not exist or is not accessible: /storage/7563-670C/Backup & Sync/Backup Yomi Apps/autobackup
+11-15 14:00:56.641 10388 10388 I flutter : [LocalLibraryScanner] _scanDirectory start: name=downloads, path=/storage/7563-670C/Backup & Sync/Backup Yomi Apps/downloads, platform=android, platformVersion=QP1A.190711.020.N960NKSU3FVG4, configuredFolders=6
+11-15 14:00:56.641 10388 10388 I flutter : [LocalLibraryScanner] configured local folders: name=local, path=/storage/emulated/0/YomiHub/local | name=autobackup, path=/storage/7563-670C/Backup & Sync/Backup Yomi Apps/autobackup | name=downloads, path=/storage/7563-670C/Backup & Sync/Backup Yomi Apps/downloads | name=Local, path=/storage/7563-670C/Backup & Sync/Backup Yomi Apps/local | name=localanime, path=/storage/7563-670C/Backup & Sync/Backup Yomi Apps/localanime | name=localnovel, path=/storage/7563-670C/Backup & Sync/Backup Yomi Apps/localnovel
+11-15 14:00:56.641 10388 10388 I flutter : [LocalLibraryScanner] _scanDirectory directory probe [initial]: path=/storage/7563-670C/Backup & Sync/Backup Yomi Apps/downloads, absolutePath=/storage/7563-670C/Backup & Sync/Backup Yomi Apps/downloads, normalizedPath=/storage/7563-670C/Backup & Sync/Backup Yomi Apps/downloads, parent=/storage/7563-670C/Backup & Sync/Backup Yomi Apps, exists=false, parentExists=false, statType=notFound, statMode=---------, modified=1970-01-01T00:00:00.000Z
+11-15 14:00:56.641 10388 10388 I flutter : [LocalLibraryScanner] _scanDirectory Android storage permission retry: granted=true, path=/storage/7563-670C/Backup & Sync/Backup Yomi Apps/downloads
+11-15 14:00:56.641 10388 10388 I flutter : [LocalLibraryScanner] _scanDirectory directory probe [after-permission]: path=/storage/7563-670C/Backup & Sync/Backup Yomi Apps/downloads, absolutePath=/storage/7563-670C/Backup & Sync/Backup Yomi Apps/downloads, normalizedPath=/storage/7563-670C/Backup & Sync/Backup Yomi Apps/downloads, parent=/storage/7563-670C/Backup & Sync/Backup Yomi Apps, exists=false, parentExists=false, statType=notFound, statMode=---------, modified=1970-01-01T00:00:00.000Z
+11-15 14:00:56.641 10388 10388 I flutter : [LocalLibraryScanner] _scanDirectory direct Android candidates: /mnt/media_rw/7563-670C/Backup & Sync/Backup Yomi Apps/downloads | /mnt/runtime/default/7563-670C/Backup & Sync/Backup Yomi Apps/downloads | /mnt/runtime/read/7563-670C/Backup & Sync/Backup Yomi Apps/downloads | /mnt/runtime/write/7563-670C/Backup & Sync/Backup Yomi Apps/downloads
+11-15 14:00:56.641 10388 10388 I flutter : [LocalLibraryScanner] _scanDirectory directory probe [direct-android-candidate]: path=/mnt/media_rw/7563-670C/Backup & Sync/Backup Yomi Apps/downloads, absolutePath=/mnt/media_rw/7563-670C/Backup & Sync/Backup Yomi Apps/downloads, normalizedPath=/mnt/media_rw/7563-670C/Backup & Sync/Backup Yomi Apps/downloads, parent=/mnt/media_rw/7563-670C/Backup & Sync/Backup Yomi Apps, exists=false, parentExists=false, statType=notFound, statMode=---------, modified=1970-01-01T00:00:00.000Z
+11-15 14:00:56.641 10388 10388 I flutter : [LocalLibraryScanner] _scanDirectory directory probe errors [direct-android-candidate]: existsError=PathAccessException: Exists failed, path = '/mnt/media_rw/7563-670C/Backup & Sync/Backup Yomi Apps/downloads' (OS Error: Permission denied, errno = 13), parentExistsError=PathAccessException: Exists failed, path = '/mnt/media_rw/7563-670C/Backup & Sync/Backup Yomi Apps' (OS Error: Permission denied, errno = 13), statError=null
+11-15 14:00:56.641 10388 10388 I flutter : [LocalLibraryScanner] _scanDirectory directory probe [direct-android-candidate]: path=/mnt/runtime/default/7563-670C/Backup & Sync/Backup Yomi Apps/downloads, absolutePath=/mnt/runtime/default/7563-670C/Backup & Sync/Backup Yomi Apps/downloads, normalizedPath=/mnt/runtime/default/7563-670C/Backup & Sync/Backup Yomi Apps/downloads, parent=/mnt/runtime/default/7563-670C/Backup & Sync/Backup Yomi Apps, exists=false, parentExists=false, statType=notFound, statMode=---------, modified=1970-01-01T00:00:00.000Z
+11-15 14:00:56.641 10388 10388 I flutter : [LocalLibraryScanner] _scanDirectory directory probe errors [direct-android-candidate]: existsError=PathAccessException: Exists failed, path = '/mnt/runtime/default/7563-670C/Backup & Sync/Backup Yomi Apps/downloads' (OS Error: Permission denied, errno = 13), parentExistsError=PathAccessException: Exists failed, path = '/mnt/runtime/default/7563-670C/Backup & Sync/Backup Yomi Apps' (OS Error: Permission denied, errno = 13), statError=null
+11-15 14:00:56.641 10388 10388 I flutter : [LocalLibraryScanner] _scanDirectory directory probe [direct-android-candidate]: path=/mnt/runtime/read/7563-670C/Backup & Sync/Backup Yomi Apps/downloads, absolutePath=/mnt/runtime/read/7563-670C/Backup & Sync/Backup Yomi Apps/downloads, normalizedPath=/mnt/runtime/read/7563-670C/Backup & Sync/Backup Yomi Apps/downloads, parent=/mnt/runtime/read/7563-670C/Backup & Sync/Backup Yomi Apps, exists=false, parentExists=false, statType=notFound, statMode=---------, modified=1970-01-01T00:00:00.000Z
+11-15 14:00:56.641 10388 10388 I flutter : [LocalLibraryScanner] _scanDirectory directory probe errors [direct-android-candidate]: existsError=PathAccessException: Exists failed, path = '/mnt/runtime/read/7563-670C/Backup & Sync/Backup Yomi Apps/downloads' (OS Error: Permission denied, errno = 13), parentExistsError=PathAccessException: Exists failed, path = '/mnt/runtime/read/7563-670C/Backup & Sync/Backup Yomi Apps' (OS Error: Permission denied, errno = 13), statError=null
+11-15 14:00:56.641 10388 10388 I flutter : [LocalLibraryScanner] _scanDirectory directory probe [direct-android-candidate]: path=/mnt/runtime/write/7563-670C/Backup & Sync/Backup Yomi Apps/downloads, absolutePath=/mnt/runtime/write/7563-670C/Backup & Sync/Backup Yomi Apps/downloads, normalizedPath=/mnt/runtime/write/7563-670C/Backup & Sync/Backup Yomi Apps/downloads, parent=/mnt/runtime/write/7563-670C/Backup & Sync/Backup Yomi Apps, exists=false, parentExists=false, statType=notFound, statMode=---------, modified=1970-01-01T00:00:00.000Z
+11-15 14:00:56.641 10388 10388 I flutter : [LocalLibraryScanner] _scanDirectory directory probe errors [direct-android-candidate]: existsError=PathAccessException: Exists failed, path = '/mnt/runtime/write/7563-670C/Backup & Sync/Backup Yomi Apps/downloads' (OS Error: Permission denied, errno = 13), parentExistsError=PathAccessException: Exists failed, path = '/mnt/runtime/write/7563-670C/Backup & Sync/Backup Yomi Apps' (OS Error: Permission denied, errno = 13), statError=null
+11-15 14:00:56.642 10388 10388 I flutter : [LocalLibraryScanner] external_path roots: /storage/emulated/0 | /storage/emulated/0/Documents | /storage/emulated/0/Download
+11-15 14:00:56.642 10388 10388 I flutter : [LocalLibraryScanner] _scanDirectory external_path candidates: /storage/emulated/0/Backup & Sync/Backup Yomi Apps/downloads | /storage/emulated/0/downloads | /storage/emulated/0/Documents/Backup & Sync/Backup Yomi Apps/downloads | /storage/emulated/0/Documents/downloads | /storage/emulated/0/Download/Backup & Sync/Backup Yomi Apps/downloads | /storage/emulated/0/Download/downloads
+11-15 14:00:56.642 10388 10388 I flutter : [LocalLibraryScanner] _scanDirectory directory probe [external_path-candidate]: path=/storage/emulated/0/Backup & Sync/Backup Yomi Apps/downloads, absolutePath=/storage/emulated/0/Backup & Sync/Backup Yomi Apps/downloads, normalizedPath=/storage/emulated/0/Backup & Sync/Backup Yomi Apps/downloads, parent=/storage/emulated/0/Backup & Sync/Backup Yomi Apps, exists=false, parentExists=false, statType=notFound, statMode=---------, modified=1970-01-01T00:00:00.000Z
+11-15 14:00:56.642 10388 10388 I flutter : [LocalLibraryScanner] _scanDirectory directory probe [external_path-candidate]: path=/storage/emulated/0/downloads, absolutePath=/storage/emulated/0/downloads, normalizedPath=/storage/emulated/0/downloads, parent=/storage/emulated/0, exists=false, parentExists=true, statType=notFound, statMode=---------, modified=1970-01-01T00:00:00.000Z
+11-15 14:00:56.642 10388 10388 I flutter : [LocalLibraryScanner] _scanDirectory directory probe [external_path-candidate]: path=/storage/emulated/0/Documents/Backup & Sync/Backup Yomi Apps/downloads, absolutePath=/storage/emulated/0/Documents/Backup & Sync/Backup Yomi Apps/downloads, normalizedPath=/storage/emulated/0/Documents/Backup & Sync/Backup Yomi Apps/downloads, parent=/storage/emulated/0/Documents/Backup & Sync/Backup Yomi Apps, exists=false, parentExists=false, statType=notFound, statMode=---------, modified=1970-01-01T00:00:00.000Z
+11-15 14:00:56.642 10388 10388 I flutter : [LocalLibraryScanner] _scanDirectory directory probe [external_path-candidate]: path=/storage/emulated/0/Documents/downloads, absolutePath=/storage/emulated/0/Documents/downloads, normalizedPath=/storage/emulated/0/Documents/downloads, parent=/storage/emulated/0/Documents, exists=false, parentExists=true, statType=notFound, statMode=---------, modified=1970-01-01T00:00:00.000Z
+11-15 14:00:56.642 10388 10388 I flutter : [LocalLibraryScanner] _scanDirectory directory probe [external_path-candidate]: path=/storage/emulated/0/Download/Backup & Sync/Backup Yomi Apps/downloads, absolutePath=/storage/emulated/0/Download/Backup & Sync/Backup Yomi Apps/downloads, normalizedPath=/storage/emulated/0/Download/Backup & Sync/Backup Yomi Apps/downloads, parent=/storage/emulated/0/Download/Backup & Sync/Backup Yomi Apps, exists=false, parentExists=false, statType=notFound, statMode=---------, modified=1970-01-01T00:00:00.000Z
+11-15 14:00:56.642 10388 10388 I flutter : [LocalLibraryScanner] _scanDirectory directory probe [external_path-candidate]: path=/storage/emulated/0/Download/downloads, absolutePath=/storage/emulated/0/Download/downloads, normalizedPath=/storage/emulated/0/Download/downloads, parent=/storage/emulated/0/Download, exists=false, parentExists=true, statType=notFound, statMode=---------, modified=1970-01-01T00:00:00.000Z
+11-15 14:00:56.642 10388 10388 I flutter : [LocalLibraryScanner] _scanDirectory skipped: directory does not exist or is not accessible: /storage/7563-670C/Backup & Sync/Backup Yomi Apps/downloads
+11-15 14:00:56.642 10388 10388 I flutter : [LocalLibraryScanner] _scanDirectory start: name=Local, path=/storage/7563-670C/Backup & Sync/Backup Yomi Apps/local, platform=android, platformVersion=QP1A.190711.020.N960NKSU3FVG4, configuredFolders=6
+11-15 14:00:56.642 10388 10388 I flutter : [LocalLibraryScanner] configured local folders: name=local, path=/storage/emulated/0/YomiHub/local | name=autobackup, path=/storage/7563-670C/Backup & Sync/Backup Yomi Apps/autobackup | name=downloads, path=/storage/7563-670C/Backup & Sync/Backup Yomi Apps/downloads | name=Local, path=/storage/7563-670C/Backup & Sync/Backup Yomi Apps/local | name=localanime, path=/storage/7563-670C/Backup & Sync/Backup Yomi Apps/localanime | name=localnovel, path=/storage/7563-670C/Backup & Sync/Backup Yomi Apps/localnovel
+11-15 14:00:56.642 10388 10388 I flutter : [LocalLibraryScanner] _scanDirectory directory probe [initial]: path=/storage/7563-670C/Backup & Sync/Backup Yomi Apps/local, absolutePath=/storage/7563-670C/Backup & Sync/Backup Yomi Apps/local, normalizedPath=/storage/7563-670C/Backup & Sync/Backup Yomi Apps/local, parent=/storage/7563-670C/Backup & Sync/Backup Yomi Apps, exists=false, parentExists=false, statType=notFound, statMode=---------, modified=1970-01-01T00:00:00.000Z
+11-15 14:00:56.642 10388 10388 I flutter : [LocalLibraryScanner] _scanDirectory Android storage permission retry: granted=true, path=/storage/7563-670C/Backup & Sync/Backup Yomi Apps/local
+11-15 14:00:56.642 10388 10388 I flutter : [LocalLibraryScanner] _scanDirectory directory probe [after-permission]: path=/storage/7563-670C/Backup & Sync/Backup Yomi Apps/local, absolutePath=/storage/7563-670C/Backup & Sync/Backup Yomi Apps/local, normalizedPath=/storage/7563-670C/Backup & Sync/Backup Yomi Apps/local, parent=/storage/7563-670C/Backup & Sync/Backup Yomi Apps, exists=false, parentExists=false, statType=notFound, statMode=---------, modified=1970-01-01T00:00:00.000Z
+11-15 14:00:56.642 10388 10388 I flutter : [LocalLibraryScanner] _scanDirectory direct Android candidates: /mnt/media_rw/7563-670C/Backup & Sync/Backup Yomi Apps/local | /mnt/runtime/default/7563-670C/Backup & Sync/Backup Yomi Apps/local | /mnt/runtime/read/7563-670C/Backup & Sync/Backup Yomi Apps/local | /mnt/runtime/write/7563-670C/Backup & Sync/Backup Yomi Apps/local
+11-15 14:00:56.642 10388 10388 I flutter : [LocalLibraryScanner] _scanDirectory directory probe [direct-android-candidate]: path=/mnt/media_rw/7563-670C/Backup & Sync/Backup Yomi Apps/local, absolutePath=/mnt/media_rw/7563-670C/Backup & Sync/Backup Yomi Apps/local, normalizedPath=/mnt/media_rw/7563-670C/Backup & Sync/Backup Yomi Apps/local, parent=/mnt/media_rw/7563-670C/Backup & Sync/Backup Yomi Apps, exists=false, parentExists=false, statType=notFound, statMode=---------, modified=1970-01-01T00:00:00.000Z
+11-15 14:00:56.800   526   526 I SurfaceFlinger: SFWD update time=112357672708096
+11-15 14:00:57.203   526  2456 E NativeSemDvfsGpuManager: acquire:: Start
+11-15 14:00:57.203   526  2456 E NativeSemDvfsGpuManager: acquire:: timeout = 1000 mIsAcquired = 1  mTagName : SurfaceFlinger 
+11-15 14:00:57.203   526  2456 E NativeCustomFrequencyManager: [NativeCFMS] BpCustomFrequencyManager::requestGPU() 
+11-15 14:00:57.203   526  2456 E NativeSemDvfsGpuManager: acquire:: End
+11-15 14:00:57.386   794   862 D EnterpriseController: netId is 0
+11-15 14:00:57.386   794   862 E Netd    : getNetworkForDns: getNetId from enterpriseCtrl is netid 0
+11-15 14:00:57.386   794   862 D DnsProxyListener: DNSDBG::dns addrinfo af 0 - 10313
+11-15 14:00:57.387   794 11251 E ResolverController: No valid NAT64 prefix (604, <unspecified>/0)
+11-15 14:00:57.490  2506  2506 I io_stats: !@   8,0 r 3888194 157031196 w 1491491 46918200 d 203425 44414192 f 274252 276383 iot 2195052 1964870 th 102400 0 0 pt 0 inp 0 0 112358.362
+11-15 14:00:57.643 10388 10388 I flutter : [LocalLibraryScanner] _scanDirectory directory probe errors [direct-android-candidate]: existsError=PathAccessException: Exists failed, path = '/mnt/media_rw/7563-670C/Backup & Sync/Backup Yomi Apps/local' (OS Error: Permission denied, errno = 13), parentExistsError=PathAccessException: Exists failed, path = '/mnt/media_rw/7563-670C/Backup & Sync/Backup Yomi Apps' (OS Error: Permission denied, errno = 13), statError=null
+11-15 14:00:57.643 10388 10388 I flutter : [LocalLibraryScanner] _scanDirectory directory probe [direct-android-candidate]: path=/mnt/runtime/default/7563-670C/Backup & Sync/Backup Yomi Apps/local, absolutePath=/mnt/runtime/default/7563-670C/Backup & Sync/Backup Yomi Apps/local, normalizedPath=/mnt/runtime/default/7563-670C/Backup & Sync/Backup Yomi Apps/local, parent=/mnt/runtime/default/7563-670C/Backup & Sync/Backup Yomi Apps, exists=false, parentExists=false, statType=notFound, statMode=---------, modified=1970-01-01T00:00:00.000Z
+11-15 14:00:57.643 10388 10388 I flutter : [LocalLibraryScanner] _scanDirectory directory probe errors [direct-android-candidate]: existsError=PathAccessException: Exists failed, path = '/mnt/runtime/default/7563-670C/Backup & Sync/Backup Yomi Apps/local' (OS Error: Permission denied, errno = 13), parentExistsError=PathAccessException: Exists failed, path = '/mnt/runtime/default/7563-670C/Backup & Sync/Backup Yomi Apps' (OS Error: Permission denied, errno = 13), statError=null
+11-15 14:00:57.643 10388 10388 I flutter : [LocalLibraryScanner] _scanDirectory directory probe [direct-android-candidate]: path=/mnt/runtime/read/7563-670C/Backup & Sync/Backup Yomi Apps/local, absolutePath=/mnt/runtime/read/7563-670C/Backup & Sync/Backup Yomi Apps/local, normalizedPath=/mnt/runtime/read/7563-670C/Backup & Sync/Backup Yomi Apps/local, parent=/mnt/runtime/read/7563-670C/Backup & Sync/Backup Yomi Apps, exists=false, parentExists=false, statType=notFound, statMode=---------, modified=1970-01-01T00:00:00.000Z
+11-15 14:00:57.643 10388 10388 I flutter : [LocalLibraryScanner] _scanDirectory directory probe errors [direct-android-candidate]: existsError=PathAccessException: Exists failed, path = '/mnt/runtime/read/7563-670C/Backup & Sync/Backup Yomi Apps/local' (OS Error: Permission denied, errno = 13), parentExistsError=PathAccessException: Exists failed, path = '/mnt/runtime/read/7563-670C/Backup & Sync/Backup Yomi Apps' (OS Error: Permission denied, errno = 13), statError=null
+11-15 14:00:57.643 10388 10388 I flutter : [LocalLibraryScanner] _scanDirectory directory probe [direct-android-candidate]: path=/mnt/runtime/write/7563-670C/Backup & Sync/Backup Yomi Apps/local, absolutePath=/mnt/runtime/write/7563-670C/Backup & Sync/Backup Yomi Apps/local, normalizedPath=/mnt/runtime/write/7563-670C/Backup & Sync/Backup Yomi Apps/local, parent=/mnt/runtime/write/7563-670C/Backup & Sync/Backup Yomi Apps, exists=false, parentExists=false, statType=notFound, statMode=---------, modified=1970-01-01T00:00:00.000Z
+11-15 14:00:57.643 10388 10388 I flutter : [LocalLibraryScanner] _scanDirectory directory probe errors [direct-android-candidate]: existsError=PathAccessException: Exists failed, path = '/mnt/runtime/write/7563-670C/Backup & Sync/Backup Yomi Apps/local' (OS Error: Permission denied, errno = 13), parentExistsError=PathAccessException: Exists failed, path = '/mnt/runtime/write/7563-670C/Backup & Sync/Backup Yomi Apps' (OS Error: Permission denied, errno = 13), statError=null
+11-15 14:00:57.643 10388 10388 I flutter : [LocalLibraryScanner] external_path roots: /storage/emulated/0 | /storage/emulated/0/Documents | /storage/emulated/0/Download
+11-15 14:00:57.643 10388 10388 I flutter : [LocalLibraryScanner] _scanDirectory external_path candidates: /storage/emulated/0/Backup & Sync/Backup Yomi Apps/local | /storage/emulated/0/local | /storage/emulated/0/Documents/Backup & Sync/Backup Yomi Apps/local | /storage/emulated/0/Documents/local | /storage/emulated/0/Download/Backup & Sync/Backup Yomi Apps/local | /storage/emulated/0/Download/local
+11-15 14:00:57.643 10388 10388 I flutter : [LocalLibraryScanner] _scanDirectory directory probe [external_path-candidate]: path=/storage/emulated/0/Backup & Sync/Backup Yomi Apps/local, absolutePath=/storage/emulated/0/Backup & Sync/Backup Yomi Apps/local, normalizedPath=/storage/emulated/0/Backup & Sync/Backup Yomi Apps/local, parent=/storage/emulated/0/Backup & Sync/Backup Yomi Apps, exists=false, parentExists=false, statType=notFound, statMode=---------, modified=1970-01-01T00:00:00.000Z
+11-15 14:00:57.643 10388 10388 I flutter : [LocalLibraryScanner] _scanDirectory directory probe [external_path-candidate]: path=/storage/emulated/0/local, absolutePath=/storage/emulated/0/local, normalizedPath=/storage/emulated/0/local, parent=/storage/emulated/0, exists=false, parentExists=true, statType=notFound, statMode=---------, modified=1970-01-01T00:00:00.000Z
+11-15 14:00:57.643 10388 10388 I flutter : [LocalLibraryScanner] _scanDirectory directory probe [external_path-candidate]: path=/storage/emulated/0/Documents/Backup & Sync/Backup Yomi Apps/local, absolutePath=/storage/emulated/0/Documents/Backup & Sync/Backup Yomi Apps/local, normalizedPath=/storage/emulated/0/Documents/Backup & Sync/Backup Yomi Apps/local, parent=/storage/emulated/0/Documents/Backup & Sync/Backup Yomi Apps, exists=false, parentExists=false, statType=notFound, statMode=---------, modified=1970-01-01T00:00:00.000Z
+11-15 14:00:57.643 10388 10388 I flutter : [LocalLibraryScanner] _scanDirectory directory probe [external_path-candidate]: path=/storage/emulated/0/Documents/local, absolutePath=/storage/emulated/0/Documents/local, normalizedPath=/storage/emulated/0/Documents/local, parent=/storage/emulated/0/Documents, exists=false, parentExists=true, statType=notFound, statMode=---------, modified=1970-01-01T00:00:00.000Z
+11-15 14:00:57.643 10388 10388 I flutter : [LocalLibraryScanner] _scanDirectory directory probe [external_path-candidate]: path=/storage/emulated/0/Download/Backup & Sync/Backup Yomi Apps/local, absolutePath=/storage/emulated/0/Download/Backup & Sync/Backup Yomi Apps/local, normalizedPath=/storage/emulated/0/Download/Backup & Sync/Backup Yomi Apps/local, parent=/storage/emulated/0/Download/Backup & Sync/Backup Yomi Apps, exists=false, parentExists=false, statType=notFound, statMode=---------, modified=1970-01-01T00:00:00.000Z
+11-15 14:00:57.643 10388 10388 I flutter : [LocalLibraryScanner] _scanDirectory directory probe [external_path-candidate]: path=/storage/emulated/0/Download/local, absolutePath=/storage/emulated/0/Download/local, normalizedPath=/storage/emulated/0/Download/local, parent=/storage/emulated/0/Download, exists=false, parentExists=true, statType=notFound, statMode=---------, modified=1970-01-01T00:00:00.000Z
+11-15 14:00:57.643 10388 10388 I flutter : [LocalLibraryScanner] _scanDirectory skipped: directory does not exist or is not accessible: /storage/7563-670C/Backup & Sync/Backup Yomi Apps/local
+11-15 14:00:57.643 10388 10388 I flutter : [LocalLibraryScanner] _scanDirectory start: name=localanime, path=/storage/7563-670C/Backup & Sync/Backup Yomi Apps/localanime, platform=android, platformVersion=QP1A.190711.020.N960NKSU3FVG4, configuredFolders=6
+11-15 14:00:57.643 10388 10388 I flutter : [LocalLibraryScanner] configured local folders: name=local, path=/storage/emulated/0/YomiHub/local | name=autobackup, path=/storage/7563-670C/Backup & Sync/Backup Yomi Apps/autobackup | name=downloads, path=/storage/7563-670C/Backup & Sync/Backup Yomi Apps/downloads | name=Local, path=/storage/7563-670C/Backup & Sync/Backup Yomi Apps/local | name=localanime, path=/storage/7563-670C/Backup & Sync/Backup Yomi Apps/localanime | name=localnovel, path=/storage/7563-670C/Backup & Sync/Backup Yomi Apps/localnovel
+11-15 14:00:57.643 10388 10388 I flutter : [LocalLibraryScanner] _scanDirectory directory probe [initial]: path=/storage/7563-670C/Backup & Sync/Backup Yomi Apps/localanime, absolutePath=/storage/7563-670C/Backup & Sync/Backup Yomi Apps/localanime, normalizedPath=/storage/7563-670C/Backup & Sync/Backup Yomi Apps/localanime, parent=/storage/7563-670C/Backup & Sync/Backup Yomi Apps, exists=false, parentExists=false, statType=notFound, statMode=---------, modified=1970-01-01T00:00:00.000Z
+11-15 14:00:57.643 10388 10388 I flutter : [LocalLibraryScanner] _scanDirectory Android storage permission retry: granted=true, path=/storage/7563-670C/Backup & Sync/Backup Yomi Apps/localanime
+11-15 14:00:57.643 10388 10388 I flutter : [LocalLibraryScanner] _scanDirectory directory probe [after-permission]: path=/storage/7563-670C/Backup & Sync/Backup Yomi Apps/localanime, absolutePath=/storage/7563-670C/Backup & Sync/Backup Yomi Apps/localanime, normalizedPath=/storage/7563-670C/Backup & Sync/Backup Yomi Apps/localanime, parent=/storage/7563-670C/Backup & Sync/Backup Yomi Apps, exists=false, parentExists=false, statType=notFound, statMode=---------, modified=1970-01-01T00:00:00.000Z
+11-15 14:00:57.643 10388 10388 I flutter : [LocalLibraryScanner] _scanDirectory direct Android candidates: /mnt/media_rw/7563-670C/Backup & Sync/Backup Yomi Apps/localanime | /mnt/runtime/default/7563-670C/Backup & Sync/Backup Yomi Apps/localanime | /mnt/runtime/read/7563-670C/Backup & Sync/Backup Yomi Apps/localanime | /mnt/runtime/write/7563-670C/Backup & Sync/Backup Yomi Apps/localanime
+11-15 14:00:57.644 10388 10388 I flutter : [LocalLibraryScanner] _scanDirectory directory probe [direct-android-candidate]: path=/mnt/media_rw/7563-670C/Backup & Sync/Backup Yomi Apps/localanime, absolutePath=/mnt/media_rw/7563-670C/Backup & Sync/Backup Yomi Apps/localanime, normalizedPath=/mnt/media_rw/7563-670C/Backup & Sync/Backup Yomi Apps/localanime, parent=/mnt/media_rw/7563-670C/Backup & Sync/Backup Yomi Apps, exists=false, parentExists=false, statType=notFound, statMode=---------, modified=1970-01-01T00:00:00.000Z
+11-15 14:00:57.644 10388 10388 I flutter : [LocalLibraryScanner] _scanDirectory directory probe errors [direct-android-candidate]: existsError=PathAccessException: Exists failed, path = '/mnt/media_rw/7563-670C/Backup & Sync/Backup Yomi Apps/localanime' (OS Error: Permission denied, errno = 13), parentExistsError=PathAccessException: Exists failed, path = '/mnt/media_rw/7563-670C/Backup & Sync/Backup Yomi Apps' (OS Error: Permission denied, errno = 13), statError=null
+11-15 14:00:57.644 10388 10388 I flutter : [LocalLibraryScanner] _scanDirectory directory probe [direct-android-candidate]: path=/mnt/runtime/default/7563-670C/Backup & Sync/Backup Yomi Apps/localanime, absolutePath=/mnt/runtime/default/7563-670C/Backup & Sync/Backup Yomi Apps/localanime, normalizedPath=/mnt/runtime/default/7563-670C/Backup & Sync/Backup Yomi Apps/localanime, parent=/mnt/runtime/default/7563-670C/Backup & Sync/Backup Yomi Apps, exists=false, parentExists=false, statType=notFound, statMode=---------, modified=1970-01-01T00:00:00.000Z
+11-15 14:00:57.644 10388 10388 I flutter : [LocalLibraryScanner] _scanDirectory directory probe errors [direct-android-candidate]: existsError=PathAccessException: Exists failed, path = '/mnt/runtime/default/7563-670C/Backup & Sync/Backup Yomi Apps/localanime' (OS Error: Permission denied, errno = 13), parentExistsError=PathAccessException: Exists failed, path = '/mnt/runtime/default/7563-670C/Backup & Sync/Backup Yomi Apps' (OS Error: Permission denied, errno = 13), statError=null
+11-15 14:00:57.644 10388 10388 I flutter : [LocalLibraryScanner] _scanDirectory directory probe [direct-android-candidate]: path=/mnt/runtime/read/7563-670C/Backup & Sync/Backup Yomi Apps/localanime, absolutePath=/mnt/runtime/read/7563-670C/Backup & Sync/Backup Yomi Apps/localanime, normalizedPath=/mnt/runtime/read/7563-670C/Backup & Sync/Backup Yomi Apps/localanime, parent=/mnt/runtime/read/7563-670C/Backup & Sync/Backup Yomi Apps, exists=false, parentExists=false, statType=notFound, statMode=---------, modified=1970-01-01T00:00:00.000Z
+11-15 14:00:57.644 10388 10388 I flutter : [LocalLibraryScanner] _scanDirectory directory probe errors [direct-android-candidate]: existsError=PathAccessException: Exists failed, path = '/mnt/runtime/read/7563-670C/Backup & Sync/Backup Yomi Apps/localanime' (OS Error: Permission denied, errno = 13), parentExistsError=PathAccessException: Exists failed, path = '/mnt/runtime/read/7563-670C/Backup & Sync/Backup Yomi Apps' (OS Error: Permission denied, errno = 13), statError=null
+11-15 14:00:57.644 10388 10388 I flutter : [LocalLibraryScanner] _scanDirectory directory probe [direct-android-candidate]: path=/mnt/runtime/write/7563-670C/Backup & Sync/Backup Yomi Apps/localanime, absolutePath=/mnt/runtime/write/7563-670C/Backup & Sync/Backup Yomi Apps/localanime, normalizedPath=/mnt/runtime/write/7563-670C/Backup & Sync/Backup Yomi Apps/localanime, parent=/mnt/runtime/write/7563-670C/Backup & Sync/Backup Yomi Apps, exists=false, parentExists=false, statType=notFound, statMode=---------, modified=1970-01-01T00:00:00.000Z
+11-15 14:00:57.644 10388 10388 I flutter : [LocalLibraryScanner] _scanDirectory directory probe errors [direct-android-candidate]: existsError=PathAccessException: Exists failed, path = '/mnt/runtime/write/7563-670C/Backup & Sync/Backup Yomi Apps/localanime' (OS Error: Permission denied, errno = 13), parentExistsError=PathAccessException: Exists failed, path = '/mnt/runtime/write/7563-670C/Backup & Sync/Backup Yomi Apps' (OS Error: Permission denied, errno = 13), statError=null
+11-15 14:00:57.644 10388 10388 I flutter : [LocalLibraryScanner] external_path roots: /storage/emulated/0 | /storage/emulated/0/Documents | /storage/emulated/0/Download
+11-15 14:00:57.705   526  2456 E NativeSemDvfsGpuManager: acquire:: Start
+11-15 14:00:57.705   526  2456 E NativeSemDvfsGpuManager: acquire:: timeout = 1000 mIsAcquired = 1  mTagName : SurfaceFlinger 
+11-15 14:00:57.705   526  2456 E NativeCustomFrequencyManager: [NativeCFMS] BpCustomFrequencyManager::requestGPU() 
+11-15 14:00:57.705   526  2456 E NativeSemDvfsGpuManager: acquire:: End
+11-15 14:00:57.880  2934  3041 D va      : limitGPUFreq:: freq = 338000
+11-15 14:00:57.881  2934  3041 D va      : limitCPUFreq:: freq = 1170000
+11-15 14:00:57.883   949  3261 D CustomFrequencyManagerService: acquireDVFSLockLocked : type : DVFS_MAX_LIMIT  frequency : 1170000  uid : 1000  pid : 949  pkgName : SIOP_ARM_MAX@3
+11-15 14:00:57.883   949  3261 D CustomFrequencyManagerService: acquireDVFSLockLocked : new is min = 1170000
+11-15 14:00:58.221   949  1300 D PkgPredictorService-NapPreloadController: preload pkg: [] type: ml
+11-15 14:00:58.224   949  1300 D PkgPredictorService-NapPreloadController: Sent pkg = com.yomihub.app type: ml
+11-15 14:00:58.225   949  1792 D ActivityManager: [ML] packageName : com.yomihub.app uid : 0 type : ml
+11-15 14:00:58.225   949  1792 D ActivityManager: [ML] This Package is on the Memory 
+11-15 14:00:58.702 10388 10388 I flutter : [LocalLibraryScanner] _scanDirectory external_path candidates: /storage/emulated/0/Backup & Sync/Backup Yomi Apps/localanime | /storage/emulated/0/localanime | /storage/emulated/0/Documents/Backup & Sync/Backup Yomi Apps/localanime | /storage/emulated/0/Documents/localanime | /storage/emulated/0/Download/Backup & Sync/Backup Yomi Apps/localanime | /storage/emulated/0/Download/localanime
+11-15 14:00:58.702 10388 10388 I flutter : [LocalLibraryScanner] _scanDirectory directory probe [external_path-candidate]: path=/storage/emulated/0/Backup & Sync/Backup Yomi Apps/localanime, absolutePath=/storage/emulated/0/Backup & Sync/Backup Yomi Apps/localanime, normalizedPath=/storage/emulated/0/Backup & Sync/Backup Yomi Apps/localanime, parent=/storage/emulated/0/Backup & Sync/Backup Yomi Apps, exists=false, parentExists=false, statType=notFound, statMode=---------, modified=1970-01-01T00:00:00.000Z
+11-15 14:00:58.702 10388 10388 I flutter : [LocalLibraryScanner] _scanDirectory directory probe [external_path-candidate]: path=/storage/emulated/0/localanime, absolutePath=/storage/emulated/0/localanime, normalizedPath=/storage/emulated/0/localanime, parent=/storage/emulated/0, exists=false, parentExists=true, statType=notFound, statMode=---------, modified=1970-01-01T00:00:00.000Z
+11-15 14:00:58.702 10388 10388 I flutter : [LocalLibraryScanner] _scanDirectory directory probe [external_path-candidate]: path=/storage/emulated/0/Documents/Backup & Sync/Backup Yomi Apps/localanime, absolutePath=/storage/emulated/0/Documents/Backup & Sync/Backup Yomi Apps/localanime, normalizedPath=/storage/emulated/0/Documents/Backup & Sync/Backup Yomi Apps/localanime, parent=/storage/emulated/0/Documents/Backup & Sync/Backup Yomi Apps, exists=false, parentExists=false, statType=notFound, statMode=---------, modified=1970-01-01T00:00:00.000Z
+11-15 14:00:58.702 10388 10388 I flutter : [LocalLibraryScanner] _scanDirectory directory probe [external_path-candidate]: path=/storage/emulated/0/Documents/localanime, absolutePath=/storage/emulated/0/Documents/localanime, normalizedPath=/storage/emulated/0/Documents/localanime, parent=/storage/emulated/0/Documents, exists=false, parentExists=true, statType=notFound, statMode=---------, modified=1970-01-01T00:00:00.000Z
+11-15 14:00:58.702 10388 10388 I flutter : [LocalLibraryScanner] _scanDirectory directory probe [external_path-candidate]: path=/storage/emulated/0/Download/Backup & Sync/Backup Yomi Apps/localanime, absolutePath=/storage/emulated/0/Download/Backup & Sync/Backup Yomi Apps/localanime, normalizedPath=/storage/emulated/0/Download/Backup & Sync/Backup Yomi Apps/localanime, parent=/storage/emulated/0/Download/Backup & Sync/Backup Yomi Apps, exists=false, parentExists=false, statType=notFound, statMode=---------, modified=1970-01-01T00:00:00.000Z
+11-15 14:00:58.702 10388 10388 I flutter : [LocalLibraryScanner] _scanDirectory directory probe [external_path-candidate]: path=/storage/emulated/0/Download/localanime, absolutePath=/storage/emulated/0/Download/localanime, normalizedPath=/storage/emulated/0/Download/localanime, parent=/storage/emulated/0/Download, exists=false, parentExists=true, statType=notFound, statMode=---------, modified=1970-01-01T00:00:00.000Z
+11-15 14:00:58.702 10388 10388 I flutter : [LocalLibraryScanner] _scanDirectory skipped: directory does not exist or is not accessible: /storage/7563-670C/Backup & Sync/Backup Yomi Apps/localanime
+11-15 14:00:58.702 10388 10388 I flutter : [LocalLibraryScanner] _scanDirectory start: name=localnovel, path=/storage/7563-670C/Backup & Sync/Backup Yomi Apps/localnovel, platform=android, platformVersion=QP1A.190711.020.N960NKSU3FVG4, configuredFolders=6
+11-15 14:00:58.702 10388 10388 I flutter : [LocalLibraryScanner] configured local folders: name=local, path=/storage/emulated/0/YomiHub/local | name=autobackup, path=/storage/7563-670C/Backup & Sync/Backup Yomi Apps/autobackup | name=downloads, path=/storage/7563-670C/Backup & Sync/Backup Yomi Apps/downloads | name=Local, path=/storage/7563-670C/Backup & Sync/Backup Yomi Apps/local | name=localanime, path=/storage/7563-670C/Backup & Sync/Backup Yomi Apps/localanime | name=localnovel, path=/storage/7563-670C/Backup & Sync/Backup Yomi Apps/localnovel
+11-15 14:00:58.702 10388 10388 I flutter : [LocalLibraryScanner] _scanDirectory directory probe [initial]: path=/storage/7563-670C/Backup & Sync/Backup Yomi Apps/localnovel, absolutePath=/storage/7563-670C/Backup & Sync/Backup Yomi Apps/localnovel, normalizedPath=/storage/7563-670C/Backup & Sync/Backup Yomi Apps/localnovel, parent=/storage/7563-670C/Backup & Sync/Backup Yomi Apps, exists=false, parentExists=false, statType=notFound, statMode=---------, modified=1970-01-01T00:00:00.000Z
+11-15 14:00:58.702 10388 10388 I flutter : [LocalLibraryScanner] _scanDirectory Android storage permission retry: granted=true, path=/storage/7563-670C/Backup & Sync/Backup Yomi Apps/localnovel
+11-15 14:00:58.702 10388 10388 I flutter : [LocalLibraryScanner] _scanDirectory directory probe [after-permission]: path=/storage/7563-670C/Backup & Sync/Backup Yomi Apps/localnovel, absolutePath=/storage/7563-670C/Backup & Sync/Backup Yomi Apps/localnovel, normalizedPath=/storage/7563-670C/Backup & Sync/Backup Yomi Apps/localnovel, parent=/storage/7563-670C/Backup & Sync/Backup Yomi Apps, exists=false, parentExists=false, statType=notFound, statMode=---------, modified=1970-01-01T00:00:00.000Z
+11-15 14:00:58.702 10388 10388 I flutter : [LocalLibraryScanner] _scanDirectory direct Android candidates: /mnt/media_rw/7563-670C/Backup & Sync/Backup Yomi Apps/localnovel | /mnt/runtime/default/7563-670C/Backup & Sync/Backup Yomi Apps/localnovel | /mnt/runtime/read/7563-670C/Backup & Sync/Backup Yomi Apps/localnovel | /mnt/runtime/write/7563-670C/Backup & Sync/Backup Yomi Apps/localnovel
+11-15 14:00:58.702 10388 10388 I flutter : [LocalLibraryScanner] _scanDirectory directory probe [direct-android-candidate]: path=/mnt/media_rw/7563-670C/Backup & Sync/Backup Yomi Apps/localnovel, absolutePath=/mnt/media_rw/7563-670C/Backup & Sync/Backup Yomi Apps/localnovel, normalizedPath=/mnt/media_rw/7563-670C/Backup & Sync/Backup Yomi Apps/localnovel, parent=/mnt/media_rw/7563-670C/Backup & Sync/Backup Yomi Apps, exists=false, parentExists=false, statType=notFound, statMode=---------, modified=1970-01-01T00:00:00.000Z
+11-15 14:00:58.702 10388 10388 I flutter : [LocalLibraryScanner] _scanDirectory directory probe errors [direct-android-candidate]: existsError=PathAccessException: Exists failed, path = '/mnt/media_rw/7563-670C/Backup & Sync/Backup Yomi Apps/localnovel' (OS Error: Permission denied, errno = 13), parentExistsError=PathAccessException: Exists failed, path = '/mnt/media_rw/7563-670C/Backup & Sync/Backup Yomi Apps' (OS Error: Permission denied, errno = 13), statError=null
+11-15 14:00:58.702 10388 10388 I flutter : [LocalLibraryScanner] _scanDirectory directory probe [direct-android-candidate]: path=/mnt/runtime/default/7563-670C/Backup & Sync/Backup Yomi Apps/localnovel, absolutePath=/mnt/runtime/default/7563-670C/Backup & Sync/Backup Yomi Apps/localnovel, normalizedPath=/mnt/runtime/default/7563-670C/Backup & Sync/Backup Yomi Apps/localnovel, parent=/mnt/runtime/default/7563-670C/Backup & Sync/Backup Yomi Apps, exists=false, parentExists=false, statType=notFound, statMode=---------, modified=1970-01-01T00:00:00.000Z
+11-15 14:00:58.702 10388 10388 I flutter : [LocalLibraryScanner] _scanDirectory directory probe errors [direct-android-candidate]: existsError=PathAccessException: Exists failed, path = '/mnt/runtime/default/7563-670C/Backup & Sync/Backup Yomi Apps/localnovel' (OS Error: Permission denied, errno = 13), parentExistsError=PathAccessException: Exists failed, path = '/mnt/runtime/default/7563-670C/Backup & Sync/Backup Yomi Apps' (OS Error: Permission denied, errno = 13), statError=null
+11-15 14:00:58.702 10388 10388 I flutter : [LocalLibraryScanner] _scanDirectory directory probe [direct-android-candidate]: path=/mnt/runtime/read/7563-670C/Backup & Sync/Backup Yomi Apps/localnovel, absolutePath=/mnt/runtime/read/7563-670C/Backup & Sync/Backup Yomi Apps/localnovel, normalizedPath=/mnt/runtime/read/7563-670C/Backup & Sync/Backup Yomi Apps/localnovel, parent=/mnt/runtime/read/7563-670C/Backup & Sync/Backup Yomi Apps, exists=false, parentExists=false, statType=notFound, statMode=---------, modified=1970-01-01T00:00:00.000Z
+11-15 14:00:58.702 10388 10388 I flutter : [LocalLibraryScanner] _scanDirectory directory probe errors [direct-android-candidate]: existsError=PathAccessException: Exists failed, path = '/mnt/runtime/read/7563-670C/Backup & Sync/Backup Yomi Apps/localnovel' (OS Error: Permission denied, errno = 13), parentExistsError=PathAccessException: Exists failed, path = '/mnt/runtime/read/7563-670C/Backup & Sync/Backup Yomi Apps' (OS Error: Permission denied, errno = 13), statError=null
+11-15 14:00:58.702 10388 10388 I flutter : [LocalLibraryScanner] _scanDirectory directory probe [direct-android-candidate]: path=/mnt/runtime/write/7563-670C/Backup & Sync/Backup Yomi Apps/localnovel, absolutePath=/mnt/runtime/write/7563-670C/Backup & Sync/Backup Yomi Apps/localnovel, normalizedPath=/mnt/runtime/write/7563-670C/Backup & Sync/Backup Yomi Apps/localnovel, parent=/mnt/runtime/write/7563-670C/Backup & Sync/Backup Yomi Apps, exists=false, parentExists=false, statType=notFound, statMode=---------, modified=1970-01-01T00:00:00.000Z
+11-15 14:00:58.702 10388 10388 I flutter : [LocalLibraryScanner] _scanDirectory directory probe errors [direct-android-candidate]: existsError=PathAccessException: Exists failed, path = '/mnt/runtime/write/7563-670C/Backup & Sync/Backup Yomi Apps/localnovel' (OS Error: Permission denied, errno = 13), parentExistsError=PathAccessException: Exists failed, path = '/mnt/runtime/write/7563-670C/Backup & Sync/Backup Yomi Apps' (OS Error: Permission denied, errno = 13), statError=null
+11-15 14:00:58.702 10388 10388 I flutter : [LocalLibraryScanner] external_path roots: /storage/emulated/0 | /storage/emulated/0/Documents | /storage/emulated/0/Download
+11-15 14:00:58.702 10388 10388 I flutter : [LocalLibraryScanner] _scanDirectory external_path candidates: /storage/emulated/0/Backup & Sync/Backup Yomi Apps/localnovel | /storage/emulated/0/localnovel | /storage/emulated/0/Documents/Backup & Sync/Backup Yomi Apps/localnovel | /storage/emulated/0/Documents/localnovel | /storage/emulated/0/Download/Backup & Sync/Backup Yomi Apps/localnovel | /storage/emulated/0/Download/localnovel
+11-15 14:00:58.702 10388 10388 I flutter : [LocalLibraryScanner] _scanDirectory directory probe [external_path-candidate]: path=/storage/emulated/0/Backup & Sync/Backup Yomi Apps/localnovel, absolutePath=/storage/emulated/0/Backup & Sync/Backup Yomi Apps/localnovel, normalizedPath=/storage/emulated/0/Backup & Sync/Backup Yomi Apps/localnovel, parent=/storage/emulated/0/Backup & Sync/Backup Yomi Apps, exists=false, parentExists=false, statType=notFound, statMode=---------, modified=1970-01-01T00:00:00.000Z
+11-15 14:00:58.702 10388 10388 I flutter : [LocalLibraryScanner] _scanDirectory directory probe [external_path-candidate]: path=/storage/emulated/0/localnovel, absolutePath=/storage/emulated/0/localnovel, normalizedPath=/storage/emulated/0/localnovel, parent=/storage/emulated/0, exists=false, parentExists=true, statType=notFound, statMode=---------, modified=1970-01-01T00:00:00.000Z
+11-15 14:00:58.702 10388 10388 I flutter : [LocalLibraryScanner] _scanDirectory directory probe [external_path-candidate]: path=/storage/emulated/0/Documents/Backup & Sync/Backup Yomi Apps/localnovel, absolutePath=/storage/emulated/0/Documents/Backup & Sync/Backup Yomi Apps/localnovel, normalizedPath=/storage/emulated/0/Documents/Backup & Sync/Backup Yomi Apps/localnovel, parent=/storage/emulated/0/Documents/Backup & Sync/Backup Yomi Apps, exists=false, parentExists=false, statType=notFound, statMode=---------, modified=1970-01-01T00:00:00.000Z
+11-15 14:00:58.702 10388 10388 I flutter : [LocalLibraryScanner] _scanDirectory directory probe [external_path-candidate]: path=/storage/emulated/0/Documents/localnovel, absolutePath=/storage/emulated/0/Documents/localnovel, normalizedPath=/storage/emulated/0/Documents/localnovel, parent=/storage/emulated/0/Documents, exists=false, parentExists=true, statType=notFound, statMode=---------, modified=1970-01-01T00:00:00.000Z
+11-15 14:00:58.702 10388 10388 I flutter : [LocalLibraryScanner] _scanDirectory directory probe [external_path-candidate]: path=/storage/emulated/0/Download/Backup & Sync/Backup Yomi Apps/localnovel, absolutePath=/storage/emulated/0/Download/Backup & Sync/Backup Yomi Apps/localnovel, normalizedPath=/storage/emulated/0/Download/Backup & Sync/Backup Yomi Apps/localnovel, parent=/storage/emulated/0/Download/Backup & Sync/Backup Yomi Apps, exists=false, parentExists=false, statType=notFound, statMode=---------, modified=1970-01-01T00:00:00.000Z
+11-15 14:00:58.702 10388 10388 I flutter : [LocalLibraryScanner] _scanDirectory directory probe [external_path-candidate]: path=/storage/emulated/0/Download/localnovel, absolutePath=/storage/emulated/0/Download/localnovel, normalizedPath=/storage/emulated/0/Download/localnovel, parent=/storage/emulated/0/Download, exists=false, parentExists=true, statType=notFound, statMode=---------, modified=1970-01-01T00:00:00.000Z
+11-15 14:00:58.702 10388 10388 I flutter : [LocalLibraryScanner] _scanDirectory skipped: directory does not exist or is not accessible: /storage/7563-670C/Backup & Sync/Backup Yomi Apps/localnovel
+11-15 14:00:58.705   794   862 D EnterpriseController: netId is 0
+11-15 14:00:58.705   794   862 E Netd    : getNetworkForDns: getNetId from enterpriseCtrl is netid 0
+11-15 14:00:58.705   794   862 D DnsProxyListener: DNSDBG::dns addrinfo af 0 - 10313
+11-15 14:00:58.705   794   862 D EnterpriseController: netId is 0
+11-15 14:00:58.705   794   862 E Netd    : getNetworkForDns: getNetId from enterpriseCtrl is netid 0
+11-15 14:00:58.705   794   862 D DnsProxyListener: DNSDBG::dns addrinfo af 0 - 10313
+11-15 14:00:58.706   794   862 D EnterpriseController: netId is 0
+11-15 14:00:58.706   794   862 E Netd    : getNetworkForDns: getNetId from enterpriseCtrl is netid 0
+11-15 14:00:58.706   794   862 D DnsProxyListener: DNSDBG::dns addrinfo af 0 - 10313
+11-15 14:00:58.707   526  2455 E NativeSemDvfsGpuManager: release:: Start
+11-15 14:00:58.707   526  2455 E NativeSemDvfsGpuManager: release():: mIsAcquired = 1 , mName = GPU  , mTagName : SurfaceFlinger 
+11-15 14:00:58.708   794 11269 E ResolverController: No valid NAT64 prefix (604, <unspecified>/0)
+11-15 14:00:58.708   526  2455 E NativeCustomFrequencyManager: [NativeCFMS] BpCustomFrequencyManager::releaseGPU() 
+11-15 14:00:58.709   526  2455 E NativeSemDvfsGpuManager: release:: End
+11-15 14:00:58.711   794 11270 E ResolverController: No valid NAT64 prefix (604, <unspecified>/0)
+11-15 14:00:58.930   526  2456 E NativeSemDvfsGpuManager: acquire:: Start
+11-15 14:00:58.930   526  2456 E NativeSemDvfsGpuManager: acquire:: timeout = 1000 mIsAcquired = 0  mTagName : SurfaceFlinger 
+11-15 14:00:58.935   526  2456 E NativeCustomFrequencyManager: [NativeCFMS] BpCustomFrequencyManager::requestGPU() 
+11-15 14:00:58.939   526  2456 E NativeSemDvfsGpuManager: acquire:: End
+11-15 14:00:59.054 10388 11279 D ProfileInstaller: Skipping profile installation for com.yomihub.app
+11-15 14:00:59.676   526  2456 E NativeSemDvfsGpuManager: acquire:: Start
+11-15 14:00:59.676   526  2456 E NativeSemDvfsGpuManager: acquire:: timeout = 1000 mIsAcquired = 1  mTagName : SurfaceFlinger 
+11-15 14:00:59.677   526  2456 E NativeCustomFrequencyManager: [NativeCFMS] BpCustomFrequencyManager::requestGPU() 
+11-15 14:00:59.677   526  2456 E NativeSemDvfsGpuManager: acquire:: End
+11-15 14:00:59.819  2934  3472 D SDHMS:com.sec.android.sdhms.thermal.siop.B: SIOP:: AP:378(476,100) BAT:386(386,0) CHG:436(436,0) USB:386(386,0) WIFI:349(397,50) PA:352(402,50) LRF:-888(-888) LRB:-888(-888) 
+11-15 14:00:59.858  2934  2953 W System  : A resource failed to call close. 
+11-15 14:00:59.859  2934  2953 W System  : A resource failed to call close. 
+11-15 14:00:59.999   949  1201 D SamsungAlarmManager: Expired : 8
+11-15 14:01:00.000   949  1201 V SamsungAlarmManager: Sending to uid : 1000 listener=com.android.server.AlarmManagerService$2@9a196f5 alarm=Alarm{37da520 type 3 when 149271476 android}
+11-15 14:01:00.002   949  1201 D SamsungAlarmManager: setExact Listener (T:3/F:1/AC:false) 20261115T140200 - CU:1000/CP:949
+11-15 14:01:00.002   949  1201 I SamsungAlarmManager: setLocked to kernel - T:2 / 20261115T140410, SetElapsed=149462476, nowELAPSED=149271479
+11-15 14:01:00.005   949  1201 I SamsungAlarmManager: setLocked to kernel - T:3 / 20261115T140124, SetElapsed=149295977, nowELAPSED=149271482
+11-15 14:01:00.008  1432  1432 D KeyguardUpdateMonitor: received broadcast android.intent.action.TIME_TICK
+11-15 14:01:00.009  1432  1432 D KeyguardUpdateMonitor: handleTimeUpdate
+11-15 14:01:00.009  1432  1432 D FaceWidgetPagesController: onTimeChanged()
+11-15 14:01:00.010  1432  1432 D QSClockBellTower: He is ready to ring the bell. (((timeText:02:01, skipUpdateForDemo:false, dateText:CN, 15 th├íng 11, shortenDateText = CN, 15 Th11)))
+11-15 14:01:00.011  1432  1432 D QSClock : status_bar_clock notifyTimeChanged(currentTime:02:01) mClockVisibleByPolicy:true, mClockVisibleByUser:true, visible?true, parent:android.widget.LinearLayout{5435944 V.E...... ......ID 0,0-133,84 #7f0a0395 app:id/left_clock_container}
+11-15 14:01:00.011  1432  1432 D QSClockBellTower: Everyone heard the bell. run(currentTime:1794726060009,   getTime():Sun Nov 15 14:01:00 GMT+07:00 2026,   getTimeZone():libcore.util.ZoneInfo[id="Asia/Ho_Chi_Minh",mRawOffset=25200000,mEarliestRawOffset=25590000,mUseDst=false,mDstSavings=0,transitions=9])
+11-15 14:01:00.012   949  1201 I SamsungAlarmManager: setLocked to kernel - T:2 / 20261115T140411, SetElapsed=149462476, nowELAPSED=149271488
+11-15 14:01:00.012   949  1201 I SamsungAlarmManager: setLocked to kernel - T:3 / 20261115T140124, SetElapsed=149295977, nowELAPSED=149271489
+11-15 14:01:00.026  1432  1432 D QSContainerImpl: getDisplayHeight portrait? true  displayHeight= 2960
+11-15 14:01:00.262   526  2456 E NativeSemDvfsGpuManager: acquire:: Start
+11-15 14:01:00.262   526  2456 E NativeSemDvfsGpuManager: acquire:: timeout = 1000 mIsAcquired = 1  mTagName : SurfaceFlinger 
+11-15 14:01:00.264   526  2456 E NativeCustomFrequencyManager: [NativeCFMS] BpCustomFrequencyManager::requestGPU() 
+11-15 14:01:00.265   526  2456 E NativeSemDvfsGpuManager: acquire:: End
+11-15 14:01:00.912   526   526 I SurfaceFlinger: SFWD update time=112361784708554
+11-15 14:01:00.916   526  2456 E NativeSemDvfsGpuManager: acquire:: Start
+11-15 14:01:00.916   526  2456 E NativeSemDvfsGpuManager: acquire:: timeout = 1000 mIsAcquired = 1  mTagName : SurfaceFlinger 
+11-15 14:01:00.917   526  2456 E NativeCustomFrequencyManager: [NativeCFMS] BpCustomFrequencyManager::requestGPU() 
+11-15 14:01:00.918   526  2456 E NativeSemDvfsGpuManager: acquire:: End

@@ -1,0 +1,13 @@
+mdbx_chk v0.13.8-temp-upstream-fix-0-g924581b (2025-09-18T09:21:46+03:00, T-2c4205d50730b9d43090da71b465e9bb126b631c)
+Running for db.isar in 'read-only' mode with verbosity level 1 (of 0..9)...
+   open-MADV_DONTNEED 174..256
+   readahead ON 0..174
+ - Taking lock... done
+   dxb-id 8da1066b7a19dc86-33faaaa999354df5
+ - Peek the meta-pages... transactions: recent 78, latter reader 78, lag 0
+ - Traversal B-Trees by txn#78... done
+ - Processing @GC by txn#78... done
+ - Page allocation: upto 262144 pages, backed 256 (0.1%), allocated 174 (0.1%), available 261982 (99.9%)
+ - Processing @MAIN... done
+ - Processing table(s) by txn#78... done
+No error is detected, elapsed 0.002 seconds.

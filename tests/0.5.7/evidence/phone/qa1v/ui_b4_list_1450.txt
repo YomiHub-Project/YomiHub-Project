@@ -1,0 +1,14 @@
+C [14,97][182,265] Quay lại
+- [252,127][712,235] Comick
+C [768,97][936,265] Đã tải & cục bộ
+C [936,97][1104,265] 
+C [1104,97][1272,265] Hiển thị menu
+C [1272,97][1440,265] Hiển thị menu
+C [28,306][405,408] Phổ biến
+C [461,306][838,408] Mới nhất
+C [894,306][1208,408] Bộ lọc
+C [491,1338][659,1506] 
+C [779,1338][947,1506] 
+- [467,1506][683,1583] Làm mới
+- [753,1506][973,1583] Webview
+- [28,1663][1412,1915] [RhttpConnectionException] Connection error. URL: https://api.comick.fun/v1.0/search?sort=follow&page=1&tachiyomi=true (hyper_util::client::legacy::Error(Connect, ConnectError("tcp connect error", Custom { kind: NotConnected, error: "Network unreachable" }))) *** *** *** *** *** *** *** *** *** *** *** *** *** *** *** *** pid: 28922, tid: 490814369512, name 1.ui os: android arch: arm64 comp: yes sim: no build_id: '27cfb40bd15ee9f424764f5ae823d9c3' isolate_dso_base: 714cbc2000, vm_dso_base: 0 isolate_instructions: 714d3c2000, vm_instructions: 0 #00 abs 000000714e195a4b virt 00000000015d3a4b _kDartSnapshotText+0xdd3a4b #01 abs 000000714e192f23 virt 00000000015d0f23 _kDartSnapshotText+0xdd0f23 #02 abs 000000714e19598f virt 00000000015d398f _kDartSnapshotText+0xdd398f #03 abs 000000714d756f7b virt 0000000000b94f7b _kDartSnapshotText+0x394f7b #04 abs 000000714d425d7f virt 0000000000863d7f _kDartSnapshotText+0x63d7f #05 abs 000000714d3c6ccf virt 0000000000804ccf _kDartSnapshotText+0x4ccf #06 abs 000000714d3c6b87 virt 0000000000804b87 _kDartSnapshotText+0x4b87 #07 abs 000000714e195207 virt 00000000015d3207 _kDartSnapshotText+0xdd3207 #08 abs 000000714e931dbb virt 0000000001d6fdbb _kDartSnapshotText+0x156fdbb #09 abs 000000714e194c17 virt 00000000015d2c17 _kDartSnapshotText+0xdd2c17 #10 abs 000000714e9b88f7 virt 0000000001df68f7 _kDartSnapshotText+0x15f68f7 #11 abs 000000714d3d110f virt 000000000080f10f _kDartSnapshotText+0xf10f #12 abs 000000714e9b8767 virt 0000000001df6767 _kDartSnapshotText+0x15f6767 #13 abs 000000714e9b8323 virt 0000000001df6323 _kDartSnapshotText+0x15f6323 #14 abs 000000714d3cfecf virt 000000000080decf _kDartSnapshotText+0xdecf #15 abs 000000714d3cfb13 virt 000000000080db13 _kDartSnapshotText+0xdb13 #16 abs 000000714d3d0523 virt 000000000080e523 _kDartSnapshotText+0xe523 #17 abs 000000714e9b0fdb virt 0000000001deefdb _kDartSnapshotText+0x15eefdb <asynchronous suspension>

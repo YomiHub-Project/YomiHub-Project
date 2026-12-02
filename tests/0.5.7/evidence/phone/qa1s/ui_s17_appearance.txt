@@ -1,0 +1,16 @@
+C [14,98][182,266] Quay lại
+- [252,128][606,236] Giao diện
+- [53,280][214,350] Chủ đề
+C [0,350][1440,602] Theo chủ đề hệ thống Tắt
+C [0,602][1440,854] Chế độ tối Tắt
+C [28,854][557,1309] Nút chọn chế độ màu giao diện Material 2 default
+C [557,854][1085,1309] Nút chọn chế độ màu giao diện Material high contrast
+C [1085,854][1440,1309] Nút chọn chế độ màu giao diện Blue delight
+- [63,1309][403,1386] Mức pha màu
+C [330,1386][498,1554] 26%
+- [53,1589][269,1659] Giao diện
+- [0,1659][1440,2037] Giao diện ứng dụng Mới – điều hướng kiểu Mangayomi 0.9.95: Cập nhật và Lịch sử gộp thành mục Hoạt động, bộ chọn tab dạng viên
+C [56,2037][330,2205] Cũ
+C [330,2037][603,2205] Mới
+C [0,2233][1440,2534] Liquid Glass Hiệu ứng kính mờ cho toàn bộ giao diện
+- [0,2534][1440,2792] Tỉ lệ giao diện Phóng to hoặc thu nhỏ giao diện cho phù hợp với màn hình và khoảng cách xem. (100%)

@@ -1,0 +1,6 @@
+C [14,98][182,266] Quay lại
+- [252,140][880,224] Lúc Đó Tôi Đã Chuyển Sinh Thành Slime
+C [936,98][1104,266] Tải xuống
+C [1104,98][1272,266] 
+C [1272,98][1440,266] Hiển thị menu
+- [0,280][1440,2792] Fuse Đang tiến hành • MangaDex (VI) 0 chương

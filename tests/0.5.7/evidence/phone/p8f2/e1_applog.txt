@@ -1,0 +1,6 @@
+[15/11/2026 13:52:38][INFO] ===== Logger initialized (phi├¬n mß╗¢i) =====
+[15/11/2026 13:52:42][WARNING] Kh├┤ng tß║úi ─æ╞░ß╗úc ß║únh tß╗½ i.hinhgg.com: M├íy chß╗º i.hinhgg.com tß╗½ chß╗æi hoß║╖c trß║ú lß╗ùi
+[15/11/2026 13:53:02][WARNING] [Kho tiß╗çn ├¡ch] Kh├┤ng tß║úi ─æ╞░ß╗úc kho https://kohiden.xyz/Kohi-den/extensions/raw/branch/main/index.min.json: HandshakeException: Handshake error in client (OS Error: 
+	CERTIFICATE_VERIFY_FAILED: unable to get local issuer certificate(handshake.cc:320))
+[15/11/2026 13:53:36][WARNING] [Tr├¼nh ph├ít] Tr├¼nh ph├ít video kh├┤ng l╞░u ─æ├║ng vß╗ï tr├¡ ─æ├ú xem: kh├┤ng ph├ít tiß║┐p ─æ╞░ß╗úc tß║íi 47:03 sau 8 lß║ºn tua (tß║¡p "Xem phim"), ph├ít tß╗½ vß╗ï tr├¡ hiß╗çn tß║íi 47:27
+[15/11/2026 13:53:42][WARNING] Tß║úi ß║únh tß╗½ i.hinhgg.com vß║½n lß╗ùi: th├¬m 11 lß║ºn trong 1 ph├║t qua

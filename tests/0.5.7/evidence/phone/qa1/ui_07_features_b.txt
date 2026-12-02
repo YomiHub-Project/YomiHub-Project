@@ -1,0 +1,13 @@
+C [14,98][182,266] Quay lại
+- [252,128][1384,236] Bật/Tắt tính năng & Nguồn mở rộng
+C [56,280][1384,821] Quản lý danh sách kho Phim & Điện ảnh
+C [70,280][1370,569] Nguồn mở rộng Phim & Điện ảnh 8 kho đang bật / 8 tổng số
+- [56,891][1384,1038] Tiểu thuyết
+C [56,1038][1384,1923] Quản lý danh sách kho Tiểu thuyết
+C [70,1052][1370,1353] Tính năng Tiểu thuyết Thư viện tiểu thuyết, light novel và trình đọc text
+C [70,1356][1370,1671] Nguồn mở rộng Tiểu thuyết 3 kho đang bật / 3 tổng số
+- [56,2007][1384,2154] Tính năng khác
+C [70,2168][1370,2546] Google Play Books Đang bật – tích hợp 18 dự án mở và giao diện đọc sách Google Play Books
+C [1027,2273][1237,2441] 
+C [70,2550][1370,2792] Booru App Đang bật – duyệt ảnh từ Danbooru, Safebooru, Gelbooru, Yande.re, Konachan, e621…
+C [1027,2693][1237,2792] 
