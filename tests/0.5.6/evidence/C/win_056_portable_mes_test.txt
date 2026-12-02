@@ -1,0 +1,21 @@
+=== KIỂM THỬ GÓI PORTABLE FULL X64 (KÈM JRE & MES) ===
+Thời gian: 2026-11-11 02:46:50
+Tệp kiểm tra: D:\A.I Project\A.I Project - YomiHub Project\YomiHub-Project\output\0.5.6\YomiHub-0.5.6-windows-x64-full.zip
+Kích thước ZIP: 247.24 MB
+YomiHub.exe tồn tại: True
+Phiên bản YomiHub.exe: 0.5.6+48
+MExtensionServer JAR: C:\Users\nguye\AppData\Local\Temp\yh_portable_test_1188355401\yomihub_bin\mes\MExtensionServer-v1.0.8-r1.jar
+Kích thước JAR: 101148.77 KB
+Java JRE nhúng: C:\Users\nguye\AppData\Local\Temp\yh_portable_test_1188355401\yomihub_bin\mes\jre\jre\bin\java.exe
+Java Version Output:
+java.exe : openjdk version "21.0.12.1" 2026-08-18 LTS
+At C:\Users\nguye\.gemini\antigravity\brain\420d566f-a3b5-4ebd-ad22-12689388acfe\scratch\test_win_portable.ps1:30 
+char:20
++         $javaVer = & $java.FullName -version 2>&1
++                    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (openjdk version... 2026-08-18 LTS:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+OpenJDK Runtime Environment Temurin-21.0.12.1+1 (build 21.0.12.1+1-LTS)
+OpenJDK 64-Bit Server VM Temurin-21.0.12.1+1 (build 21.0.12.1+1-LTS, mixed mode)
+KẾT QUẢ: ĐẠT 100% — Gói Portable Full sẵn sàng hoạt động độc lập.

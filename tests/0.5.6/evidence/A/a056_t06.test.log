@@ -1,0 +1,69 @@
+== flutter test 2026-11-11T05:11:10
+00:00 +0: loading D:/yh/build/mangayomi/test/yh_056_a_test.dart
+00:00 +0: D:/yh/build/mangayomi/test/yh_056_a_test.dart: (setUpAll)
+00:00 +0: D:/yh/build/mangayomi/test/yh_056_a_test.dart: A1 / U13 – Thư Viện (Library) hub rules the four libraries collapse into one entry, order kept
+00:00 +1: D:/yh/build/mangayomi/test/yh_056_a_test.dart: A1 / U13 – Thư Viện (Library) hub rules the hub sits where the first library was in the user order
+00:00 +2: D:/yh/build/mangayomi/test/yh_056_a_test.dart: A1 / U13 – Thư Viện (Library) hub rules sub-tabs follow the navigation order
+00:00 +3: D:/yh/build/mangayomi/test/yh_056_a_test.dart: A1 / U13 – Thư Viện (Library) hub rules a feature switched off hides its tab (case-insensitive)
+00:00 +4: D:/yh/build/mangayomi/test/yh_056_a_test.dart: A1 / U13 – Thư Viện (Library) hub rules a saved order missing a library still shows its tab
+00:00 +5: D:/yh/build/mangayomi/test/yh_056_a_test.dart: A1 / U13 – Thư Viện (Library) hub rules Android TV: Thư Viện keeps only Film & Movie, no Booru
+00:00 +6: D:/yh/build/mangayomi/test/yh_056_a_test.dart: A1 / U13 – Thư Viện (Library) hub rules Android TV with Film & Movie switched off: no hub entry
+00:00 +7: D:/yh/build/mangayomi/test/yh_056_a_test.dart: A1 / U13 – Thư Viện (Library) hub rules every library switched off: no hub entry, other tabs stay
+00:00 +8: D:/yh/build/mangayomi/test/yh_056_a_test.dart: A1 / U13 – Thư Viện (Library) hub rules location → navigation entry
+00:00 +9: D:/yh/build/mangayomi/test/yh_056_a_test.dart: A1 / U13 – Thư Viện (Library) hub rules tapping the hub opens the last library, else the first
+00:00 +10: D:/yh/build/mangayomi/test/yh_056_a_test.dart: A1 / U13 – Thư Viện (Library) hub rules YomiLibraryHub remembers the library and resolves the entry
+00:00 +11: D:/yh/build/mangayomi/test/yh_056_a_test.dart: A1 / U13 – Thư Viện (Library) hub rules strip: shown for a library only with two or more tabs
+00:00 +12: D:/yh/build/mangayomi/test/yh_056_a_test.dart: A1 / U13 – LibraryHubTabBar widget shows one tab per library and reports taps
+00:01 +13: D:/yh/build/mangayomi/test/yh_056_a_test.dart: A1 / U13 – LibraryHubTabBar widget a hidden feature has no tab
+00:01 +14: D:/yh/build/mangayomi/test/yh_056_a_test.dart: A1 / U13 – LibraryHubTabBar widget D-pad: arrows move focus between tabs, select activates
+00:01 +15: D:/yh/build/mangayomi/test/yh_056_a_test.dart: A1 / U13 – LibraryHubTabBar widget four tabs fit a narrow phone without overflow
+00:01 +16: D:/yh/build/mangayomi/test/yh_056_a_test.dart: A1 / U13 – sideways swipe between libraries (Mangayomi 0.9.95) neighbours of the current tab
+00:01 +17: D:/yh/build/mangayomi/test/yh_056_a_test.dart: A1 / U13 – sideways swipe between libraries (Mangayomi 0.9.95) a long swipe goes to the next / previous library
+00:01 +18: D:/yh/build/mangayomi/test/yh_056_a_test.dart: A1 / U13 – sideways swipe between libraries (Mangayomi 0.9.95) no swipe at the ends of the group
+00:01 +19: D:/yh/build/mangayomi/test/yh_056_a_test.dart: A1 / U13 – sideways swipe between libraries (Mangayomi 0.9.95) category pages keep their swipe; only the pull past the last page changes library
+00:02 +20: D:/yh/build/mangayomi/test/yh_056_a_test.dart: A1 / U13 – sideways swipe between libraries (Mangayomi 0.9.95) inactive (no callbacks): the tree is the same and nothing fires
+00:02 +21: D:/yh/build/mangayomi/test/yh_056_a_test.dart: A2 / U12 – Giao diện ứng dụng: Cũ / Mới upgraders (no stored value) get the classic layout
+00:02 +22: D:/yh/build/mangayomi/test/yh_056_a_test.dart: A2 / U12 – Giao diện ứng dụng: Cũ / Mới the choice is stored, notifies at once, and is part of the backup
+00:02 +23: D:/yh/build/mangayomi/test/yh_056_a_test.dart: A2 / U12 – Giao diện ứng dụng: Cũ / Mới classic: no History tab; modern: Updates + History → Activity
+00:02 +24: D:/yh/build/mangayomi/test/yh_056_a_test.dart: A2 / U12 – Giao diện ứng dụng: Cũ / Mới modern: a group needs two visible members (Mangayomi rule)
+00:02 +25: D:/yh/build/mangayomi/test/yh_056_a_test.dart: A2 / U12 – Giao diện ứng dụng: Cũ / Mới modern: Activity opens the member used last and shows its strip
+00:02 +26: D:/yh/build/mangayomi/test/yh_056_a_test.dart: A2 / U12 – Giao diện ứng dụng: Cũ / Mới settings tile switches the layout without a restart
+00:02 +27: D:/yh/build/mangayomi/test/yh_056_a_test.dart: A2 / U12 – Giao diện ứng dụng: Cũ / Mới every new text is translated into all app languages
+00:03 +27: D:/yh/build/mangayomi/test/yh_054_test.dart: (setUpAll)
+IsarCore using libmdbx: v0.13.8-temp-upstream-fix
+00:03 +27: D:/yh/build/mangayomi/test/yh_056_a_test.dart: A2 / U12 – Giao diện ứng dụng: Cũ / Mới every new text is translated into all app languages
+00:03 +28: D:/yh/build/mangayomi/test/yh_056_a_test.dart: A2 / U12 – Giao diện ứng dụng: Cũ / Mới every new text is translated into all app languages
+00:03 +29: D:/yh/build/mangayomi/test/yh_056_a_test.dart: A2 / U12 – Giao diện ứng dụng: Cũ / Mới every new text is translated into all app languages
+00:03 +30: D:/yh/build/mangayomi/test/yh_056_a_test.dart: A2 / U12 – Giao diện ứng dụng: Cũ / Mới every new text is translated into all app languages
+00:03 +31: D:/yh/build/mangayomi/test/yh_054_test.dart: YomiHub 0.5.4 real Isar concurrent interleaved writes and close/reopen persistence
+00:03 +32: D:/yh/build/mangayomi/test/yh_054_test.dart: YomiHub 0.5.4 real Isar concurrent interleaved writes and close/reopen persistence
+00:03 +33: D:/yh/build/mangayomi/test/yh_054_test.dart: YomiHub 0.5.4 real Isar concurrent interleaved writes and close/reopen persistence
+00:03 +34: D:/yh/build/mangayomi/test/yh_054_test.dart: YomiHub 0.5.4 real Isar concurrent interleaved writes and close/reopen persistence
+00:03 +35: D:/yh/build/mangayomi/test/yh_054_test.dart: YomiHub 0.5.4 real Isar concurrent interleaved writes and close/reopen persistence
+00:03 +36: D:/yh/build/mangayomi/test/yh_054_test.dart: YomiHub 0.5.4 real Isar concurrent interleaved writes and close/reopen persistence
+00:03 +37: D:/yh/build/mangayomi/test/yh_054_test.dart: YomiHub 0.5.4 real Isar concurrent interleaved writes and close/reopen persistence
+00:03 +38: D:/yh/build/mangayomi/test/yh_054_test.dart: YomiHub 0.5.4 real Isar concurrent interleaved writes and close/reopen persistence
+00:03 +39: D:/yh/build/mangayomi/test/yh_054_test.dart: YomiHub 0.5.4 real Isar concurrent interleaved writes and close/reopen persistence
+00:03 +40: D:/yh/build/mangayomi/test/yh_056_a_test.dart: A4 / U10 – DbWriteQueue: detached work, nesting, no deadlock detached work that fires while its own task still runs is nested
+00:03 +41: D:/yh/build/mangayomi/test/yh_054_test.dart: YomiHub 0.5.4 real Isar transaction conflict: sync error propagation, async bounded retry and no infinite spin
+00:03 +42: D:/yh/build/mangayomi/test/yh_054_test.dart: YomiHub 0.5.4 real Isar transaction conflict: sync error propagation, async bounded retry and no infinite spin
+00:03 +43: D:/yh/build/mangayomi/test/yh_056_a_test.dart: A4 / U10 – DbWriteQueue: detached work, nesting, no deadlock no deadlock: a task that awaits a queued task is released after the stall timeout instead of hanging for ever
+00:03 +43: D:/yh/build/mangayomi/test/yh_055_test.dart: (setUpAll)
+IsarCore using libmdbx: v0.13.8-temp-upstream-fix
+00:03 +43: D:/yh/build/mangayomi/test/yh_056_a_test.dart: A4 / U10 – DbWriteQueue: detached work, nesting, no deadlock no deadlock: a task that awaits a queued task is released after the stall timeout instead of hanging for ever
+00:03 +44: D:/yh/build/mangayomi/test/yh_056_a_test.dart: A4 / U10 – DbWriteQueue: detached work, nesting, no deadlock no deadlock: a task that awaits a queued task is released after the stall timeout instead of hanging for ever
+00:03 +45: D:/yh/build/mangayomi/test/yh_056_a_test.dart: A4 / U10 – DbWriteQueue: detached work, nesting, no deadlock no deadlock: a task that awaits a queued task is released after the stall timeout instead of hanging for ever
+00:03 +46: D:/yh/build/mangayomi/test/yh_056_a_test.dart: A4 / U10 – DbWriteQueue: detached work, nesting, no deadlock no deadlock: a task that awaits a queued task is released after the stall timeout instead of hanging for ever
+00:03 +47: D:/yh/build/mangayomi/test/yh_056_a_test.dart: A4 / U10 – DbWriteQueue: detached work, nesting, no deadlock no deadlock: a task that awaits a queued task is released after the stall timeout instead of hanging for ever
+00:03 +48: D:/yh/build/mangayomi/test/yh_056_a_test.dart: A4 / U10 – DbWriteQueue: detached work, nesting, no deadlock no deadlock: a task that awaits a queued task is released after the stall timeout instead of hanging for ever
+00:03 +49: D:/yh/build/mangayomi/test/yh_056_a_test.dart: A4 / U10 – DbWriteQueue: detached work, nesting, no deadlock no deadlock: a task that awaits a queued task is released after the stall timeout instead of hanging for ever
+00:03 +50: D:/yh/build/mangayomi/test/yh_055_test.dart: YomiHub 0.5.5 Core & Database Integrity Case 1: Callback with side effect only executes once when acquiring transaction conflicts
+00:04 +51: D:/yh/build/mangayomi/test/yh_056_a_test.dart: A4 / U10 – DbWriteQueue: detached work, nesting, no deadlock a long task is not disturbed before the stall timeout
+00:04 +52: D:/yh/build/mangayomi/test/yh_056_a_test.dart: A4 / U10 – DbWriteQueue: detached work, nesting, no deadlock a long task is not disturbed before the stall timeout
+00:04 +53: D:/yh/build/mangayomi/test/yh_056_a_test.dart: A4 / U10 – DbWriteQueue: detached work, nesting, no deadlock a long task is not disturbed before the stall timeout
+00:04 +54: D:/yh/build/mangayomi/test/yh_056_a_test.dart: A4 / U10 – DbWriteQueue: detached work, nesting, no deadlock a long task is not disturbed before the stall timeout
+00:04 +55: D:/yh/build/mangayomi/test/yh_056_a_test.dart: A4 / U10 – DbWriteQueue: detached work, nesting, no deadlock real Isar: async / sync writes, nested and detached, all land without "async write transaction already in progress"
+IsarCore using libmdbx: v0.13.8-temp-upstream-fix
+00:05 +56: D:/yh/build/mangayomi/test/yh_056_a_test.dart: (tearDownAll)
+00:05 +56: All tests passed!
+test exit 0

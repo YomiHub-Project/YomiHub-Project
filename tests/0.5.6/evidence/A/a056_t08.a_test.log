@@ -1,0 +1,67 @@
+== flutter test yh_056_a 2026-11-11T07:37:11
+Microsoft (R) C/C++ Optimizing Compiler Version 19.44.35229 for x64
+Copyright (C) Microsoft Corporation.  All rights reserved.
+
+
+
+Microsoft (R) C/C++ Optimizing Compiler Version 19.44.35229 for x64
+Copyright (C) Microsoft Corporation.  All rights reserved.
+
+
+
+00:00 +0: loading D:/yh/build/mangayomi/test/yh_056_a_test.dart
+00:00 +0: (setUpAll)
+00:00 +0: A1 / U13 – Thư Viện (Library) hub rules the four libraries collapse into one entry, order kept
+00:00 +1: A1 / U13 – Thư Viện (Library) hub rules the hub sits where the first library was in the user order
+00:00 +2: A1 / U13 – Thư Viện (Library) hub rules sub-tabs follow the navigation order
+00:00 +3: A1 / U13 – Thư Viện (Library) hub rules a feature switched off hides its tab (case-insensitive)
+00:00 +4: A1 / U13 – Thư Viện (Library) hub rules a saved order missing a library still shows its tab
+00:00 +5: A1 / U13 – Thư Viện (Library) hub rules Android TV: Thư Viện keeps only Film & Movie, no Booru
+00:00 +6: A1 / U13 – Thư Viện (Library) hub rules Android TV with Film & Movie switched off: no hub entry
+00:00 +7: A1 / U13 – Thư Viện (Library) hub rules every library switched off: no hub entry, other tabs stay
+00:00 +8: A1 / U13 – Thư Viện (Library) hub rules location → navigation entry
+00:00 +9: A1 / U13 – Thư Viện (Library) hub rules tapping the hub opens the last library, else the first
+00:00 +10: A1 / U13 – Thư Viện (Library) hub rules YomiLibraryHub remembers the library and resolves the entry
+00:00 +11: A1 / U13 – Thư Viện (Library) hub rules strip: shown for a library only with two or more tabs
+00:00 +12: A1 / U13 – LibraryHubTabBar widget shows one tab per library and reports taps
+00:01 +13: A1 / U13 – LibraryHubTabBar widget a hidden feature has no tab
+00:01 +14: A1 / U13 – LibraryHubTabBar widget D-pad: arrows move focus between tabs, select activates
+00:01 +15: A1 / U13 – LibraryHubTabBar widget four tabs fit a narrow phone without overflow
+00:01 +16: A1 / U13 – sideways swipe between libraries (Mangayomi 0.9.95) neighbours of the current tab
+00:01 +17: A1 / U13 – sideways swipe between libraries (Mangayomi 0.9.95) a long swipe goes to the next / previous library
+00:01 +18: A1 / U13 – sideways swipe between libraries (Mangayomi 0.9.95) no swipe at the ends of the group
+00:01 +19: A1 / U13 – sideways swipe between libraries (Mangayomi 0.9.95) category pages keep their swipe; only the pull past the last page changes library
+00:02 +20: A1 / U13 – sideways swipe between libraries (Mangayomi 0.9.95) inactive (no callbacks): the tree is the same and nothing fires
+00:02 +21: A2 / U12 – Giao diện ứng dụng: Cũ / Mới upgraders (no stored value) get the classic layout
+00:02 +22: A2 / U12 – Giao diện ứng dụng: Cũ / Mới the choice is stored, notifies at once, and is part of the backup
+00:02 +23: A2 / U12 – Giao diện ứng dụng: Cũ / Mới classic: no History tab; modern: Updates + History → Activity
+00:02 +24: A2 / U12 – Giao diện ứng dụng: Cũ / Mới modern: a group needs two visible members (Mangayomi rule)
+00:02 +25: A2 / U12 – Giao diện ứng dụng: Cũ / Mới modern: Activity opens the member used last and shows its strip
+00:02 +26: A2 / U12 – Giao diện ứng dụng: Cũ / Mới settings tile switches the layout without a restart
+00:02 +27: A2 / U12 – Giao diện ứng dụng: Cũ / Mới every new text is translated into all app languages
+00:03 +28: A2 / U12 – Giao diện ứng dụng: Cũ / Mới R14: the "Play Books" tab label goes through tr() and exists in all app languages
+00:03 +29: A3 / U5 – Kotatsu bridge health check ("Cầu nối Kotatsu chưa chạy") only loopback bridge URLs are intercepted
+00:03 +30: A3 / U5 – Kotatsu bridge health check ("Cầu nối Kotatsu chưa chạy") a bridge that does not answer is started, then trusted for a while
+00:03 +31: A3 / U5 – Kotatsu bridge health check ("Cầu nối Kotatsu chưa chạy") a running bridge is not restarted
+00:03 +32: A3 / U5 – Kotatsu bridge health check ("Cầu nối Kotatsu chưa chạy") after the TTL, or after a failed request, the bridge is checked again and restarted when it died
+00:03 +33: A3 / U5 – Kotatsu bridge health check ("Cầu nối Kotatsu chưa chạy") concurrent callers share one restart
+00:03 +34: A3 / U5 – Kotatsu bridge health check ("Cầu nối Kotatsu chưa chạy") a bridge that cannot start reports false (no fake success)
+00:03 +35: A4 / U10 – DbWriteQueue: detached work, nesting, no deadlock nested run inside a running task executes at once, in order
+00:03 +36: A4 / U10 – DbWriteQueue: detached work, nesting, no deadlock work a task left behind does not skip the queue once the task has finished (0.5.5 ran it in the middle of the next task)
+00:04 +37: A4 / U10 – DbWriteQueue: detached work, nesting, no deadlock detached work that fires while its own task still runs is nested
+00:04 +38: A4 / U10 – DbWriteQueue: detached work, nesting, no deadlock FIFO order and error isolation are unchanged
+00:04 +39: A4 / U10 – DbWriteQueue: detached work, nesting, no deadlock no deadlock: a task that awaits a queued task is released after the stall timeout instead of hanging for ever
+00:04 +40: A4 / U10 – DbWriteQueue: detached work, nesting, no deadlock a long task is not disturbed before the stall timeout
+00:04 +41: A4 / U10 – DbWriteQueue: detached work, nesting, no deadlock R15: restore-like task (one long synchronous transaction, longer than the stall timeout) – waiting writes keep their turn
+00:05 +42: A4 / U10 – DbWriteQueue: detached work, nesting, no deadlock R15: a task marked longRunning may hold the queue far beyond the stall timeout without anything being run out of turn
+00:06 +43: A4 / U10 – DbWriteQueue: detached work, nesting, no deadlock R15: longRunning nested inside an ordinary task protects the surrounding task while it lasts
+00:06 +44: A4 / U10 – DbWriteQueue: detached work, nesting, no deadlock R15: an unmarked task that keeps making progress (nested writes, reportProgress) is not interrupted either
+00:07 +45: A4 / U10 – DbWriteQueue: detached work, nesting, no deadlock R15: no deadlock even for a longRunning holder – a wait cycle is broken after longStallTimeout
+00:08 +46: A4 / U10 – DbWriteQueue: detached work, nesting, no deadlock R15: wait cycle on a task that is not first in line – waiters are released oldest first, each runs exactly once
+00:08 +47: A4 / U10 – DbWriteQueue: detached work, nesting, no deadlock R15: a task started out of turn that is still running when its turn comes keeps the queue; the next task waits for it
+00:08 +48: A4 / U10 – DbWriteQueue: detached work, nesting, no deadlock R15: restore / import go through the queue marked longRunning
+00:08 +49: A4 / U10 – DbWriteQueue: detached work, nesting, no deadlock real Isar: async / sync writes, nested and detached, all land without "async write transaction already in progress"
+IsarCore using libmdbx: v0.13.8-temp-upstream-fix
+00:10 +50: (tearDownAll)
+00:10 +50: All tests passed!
+test exit 0

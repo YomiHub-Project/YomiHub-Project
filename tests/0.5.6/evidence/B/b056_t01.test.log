@@ -1,0 +1,12 @@
+== flutter test 2026-11-10T23:01:44
+00:00 +0: loading D:/yh/build/mangayomi/test/yh_056_test.dart
+00:00 +0: a mirror receives only headers appropriate to a public CDN
+00:00 +1: an unrecognized video extension can expose its Shorts search filter
+00:00 +2: Telegram validates an empty destination before opening the backup
+00:00 +3: GitHub refs/heads links resolve to the same CDN file as raw links
+00:00 +4: a retry replaces stale clearance and preserves the extension cookies
+00:00 +5: rejected seek recognizes the mpv stream diagnostic without logging media URLs
+00:00 +6: rejected seek recognizes shorter and force-seekable diagnostics
+00:00 +7: rejected seek leaves decoder and network failures to their own handlers
+00:00 +8: All tests passed!
+test exit 0

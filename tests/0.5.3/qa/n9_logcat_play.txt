@@ -1,0 +1,450 @@
+--------- beginning of main
+11-06 16:03:00.798  7413 20820 I MediaContentSyncLocation: [#CMH#] Location Count MP :  671, CMH : 671
+11-06 16:03:00.798  7413 20820 I MediaContentSyncTask: [#CMH#] Total Sync Time :  310
+11-06 16:03:00.798  7413 20820 I BaseThreadPoolExecutor: [#CMH#] afterExecute FutureTask
+11-06 16:03:00.798  7413 20820 I ControllerEventHandler: [#CMH#] New Task for wait content sync job 
+11-06 16:03:00.798  7413 20820 I BaseThreadPoolExecutor: [#CMH#] Task com.samsung.cmh.database.MediaContentSyncTask@c80853c is submitted
+11-06 16:03:00.857  7413 20820 I MediaContentSyncTask: [#CMH#] No of Row (SEC MP :  3720, Max Id : 2147499421) (CMH : 3720, Max Id : 2147499421) - Time :58
+11-06 16:03:00.931  7413 20820 I MediaContentSyncTask: [#CMH#] Update ITEM :  0
+11-06 16:03:00.951   894  1856 I EDMNativeHelperService: isScreenCaptureEnabled
+--------- beginning of system
+11-06 16:03:00.952   894  1856 D RestrictionPolicy: isScreenCaptureEnabled : ret=true userId=0
+11-06 16:03:00.966   388   388 I hwservicemanager: getTransport: Cannot find entry android.hardware.graphics.mapper@3.0::IMapper/default in either framework or device manifest.
+11-06 16:03:00.967 28527 28527 W Gralloc3: mapper 3.x is not supported
+11-06 16:03:00.979 28527 28527 I gralloc : Arm Module v1.0
+11-06 16:03:01.035  7413 20820 I MediaContentSyncLocation: [#CMH#] Location Count MP :  671, CMH : 671
+11-06 16:03:01.035  7413 20820 I MediaContentSyncTask: [#CMH#] Total Sync Time :  236
+11-06 16:03:01.035  7413 20820 I BaseThreadPoolExecutor: [#CMH#] afterExecute FutureTask
+11-06 16:03:01.036  7413 20820 I ControllerEventHandler: [#CMH#]  mCustomPolicyIgnoredCalled status:  false ignoring check
+11-06 16:03:01.057  7413  7470 I ControllerEventHandler: [#CMH#] POI pending item is null 
+11-06 16:03:01.105   519 25241 V APM_AudioPolicyManager: setAppState(uid:5386, state:2)
+11-06 16:03:01.117 26377 26436 I BSL@BixbySearch: (BaseCollector:: GALLERY) doBackOff: source count: very first = 3720, previous = 3720, current = 3720
+11-06 16:03:01.118 26377 26436 I BSL@BixbySearch: (BaseCollector:: GALLERY) [handler:GALLERY] entering in findChanges():  
+11-06 16:03:01.177 26377 26436 I BSL@BixbySearch: (BaseCollector:: GALLERY) performOnChange(): mLastSyncId :2147499421, mSyncCount :3720
+11-06 16:03:01.217 26377 26436 I BSL@BixbySearch: (BaseCollector:: GALLERY) checkDeleteItems(): performOnChange: sqlSyncCount: 3720
+11-06 16:03:01.232 26377 26436 I BSL@BixbySearch: (BaseCollector:: GALLERY) checkUpdatedItems(): query with selection: _id <= 2147499421 AND ( timestamp > 1793955779140 OR (timestamp = 1793955779140 AND _id > 2147499419 ))
+11-06 16:03:01.248  3302 28535 I MediaProvider: Begin Intent { act=android.intent.action.MEDIA_SCANNER_SCAN_FILE dat=file:///sdcard/yh_rec.png flg=0x1400010 cmp=com.android.providers.media/.MediaService }
+11-06 16:03:01.250 26377 26436 I BSL@BixbySearch: (BaseCollector:: GALLERY) checkUpdatedItems(): info: update: 1
+11-06 16:03:01.255 26377 26436 I BSL@BixbySearch: (BaseCollector:: GALLERY) performOnChange(): Any change ? true Duration: 112 ms.
+11-06 16:03:01.255 26377 26436 I BSL@BixbySearch: (BaseCollector:: GALLERY) findChanges: changeFound= true, added= 0, modified= 1, removed= 0 mNeedToClearData= false
+11-06 16:03:01.259   524   524 E DispSync: No present times for model error.
+11-06 16:03:01.262 26377 26428 D SamsungAnalytics605026: SendLog Result = 3
+11-06 16:03:01.263  3302 28535 W ExifInterface: Invalid image: ExifInterface got an unsupported image format file(ExifInterface supports JPEG and some RAW image formats only) or a corrupted JPEG file to ExifInterface.
+11-06 16:03:01.263  3302 28535 W ExifInterface: java.io.IOException: Invalid byte order: ffff8950
+11-06 16:03:01.263  3302 28535 W ExifInterface: 	at android.media.ExifInterface.readByteOrder(ExifInterface.java:3164)
+11-06 16:03:01.263  3302 28535 W ExifInterface: 	at android.media.ExifInterface.isOrfFormat(ExifInterface.java:2457)
+11-06 16:03:01.263  3302 28535 W ExifInterface: 	at android.media.ExifInterface.getMimeType(ExifInterface.java:2335)
+11-06 16:03:01.263  3302 28535 W ExifInterface: 	at android.media.ExifInterface.loadAttributes(ExifInterface.java:1761)
+11-06 16:03:01.263  3302 28535 W ExifInterface: 	at android.media.ExifInterface.<init>(ExifInterface.java:1455)
+11-06 16:03:01.263  3302 28535 W ExifInterface: 	at com.android.providers.media.scan.ModernMediaScanner.scanItemImage(ModernMediaScanner.java:1066)
+11-06 16:03:01.263  3302 28535 W ExifInterface: 	at com.android.providers.media.scan.ModernMediaScanner.scanItem(ModernMediaScanner.java:704)
+11-06 16:03:01.263  3302 28535 W ExifInterface: 	at com.android.providers.media.scan.ModernMediaScanner.access$600(ModernMediaScanner.java:141)
+11-06 16:03:01.263  3302 28535 W ExifInterface: 	at com.android.providers.media.scan.ModernMediaScanner$Scan.visitFile(ModernMediaScanner.java:525)
+11-06 16:03:01.263  3302 28535 W ExifInterface: 	at com.android.providers.media.scan.ModernMediaScanner$Scan.visitFile(ModernMediaScanner.java:268)
+11-06 16:03:01.263  3302 28535 W ExifInterface: 	at java.nio.file.Files.walkFileTree(Files.java:2670)
+11-06 16:03:01.263  3302 28535 W ExifInterface: 	at java.nio.file.Files.walkFileTree(Files.java:2742)
+11-06 16:03:01.263  3302 28535 W ExifInterface: 	at com.android.providers.media.scan.ModernMediaScanner$Scan.walkFileTree(ModernMediaScanner.java:346)
+11-06 16:03:01.263  3302 28535 W ExifInterface: 	at com.android.providers.media.scan.ModernMediaScanner$Scan.run(ModernMediaScanner.java:324)
+11-06 16:03:01.263  3302 28535 W ExifInterface: 	at com.android.providers.media.scan.ModernMediaScanner.scanFile(ModernMediaScanner.java:226)
+11-06 16:03:01.263  3302 28535 W ExifInterface: 	at com.android.providers.media.MediaProvider.scanFile(MediaProvider.java:1125)
+11-06 16:03:01.263  3302 28535 W ExifInterface: 	at com.android.providers.media.MediaService.onScanFile(MediaService.java:202)
+11-06 16:03:01.263  3302 28535 W ExifInterface: 	at com.android.providers.media.MediaService.onHandleIntent(MediaService.java:110)
+11-06 16:03:01.263  3302 28535 W ExifInterface: 	at android.app.IntentService$ServiceHandler.handleMessage(IntentService.java:78)
+11-06 16:03:01.263  3302 28535 W ExifInterface: 	at android.os.Handler.dispatchMessage(Handler.java:107)
+11-06 16:03:01.263  3302 28535 W ExifInterface: 	at android.os.Looper.loop(Looper.java:237)
+11-06 16:03:01.263  3302 28535 W ExifInterface: 	at android.os.HandlerThread.run(HandlerThread.java:67)
+11-06 16:03:01.273   894   922 D SyncManager: userId - 0 auto - true
+11-06 16:03:01.276  3302 28535 I MediaProvider: End Intent { act=android.intent.action.MEDIA_SCANNER_SCAN_FILE dat=file:///sdcard/yh_rec.png flg=0x1400010 cmp=com.android.providers.media/.MediaService }
+11-06 16:03:01.280   894   922 D SyncManager: userId - 0 auto - true
+11-06 16:03:01.282   894   922 D SyncManager: userId - 0 auto - true
+11-06 16:03:01.283   894  2757 D SyncManager: userId - 0 auto - true
+11-06 16:03:01.289   894   922 D SyncManager: userId - 0 auto - true
+11-06 16:03:01.291   894  2757 D SyncManager: userId - 0 auto - true
+11-06 16:03:01.294   894  2757 D SyncManager: userId - 0 auto - true
+11-06 16:03:01.330 26377 26436 I BSL@BixbySearch: (IndexManager) [handler:GALLERY] entering in updateIndex():  
+11-06 16:03:01.330 26377 26436 I BSL@BixbySearch: (IndexManager) Update index for package : com.sec.android.gallery3d Docs size = 1
+11-06 16:03:01.330 26377 26436 I BSL@BixbySearch: (IndexManager) [UPDATE] pkgName=[com.sec.android.gallery3d], luceneDocument=[2147499419]
+11-06 16:03:01.331 26377 26436 I BSL@BixbySearch: (IndexManager) [handler:GALLERY] entering in updateDocumentList():  packageName: com.sec.android.gallery3d updateList.size():1
+11-06 16:03:01.331 26377 26436 I BSL@BixbySearch: (IndexManager) Facet support: true pkg: com.sec.android.gallery3d
+11-06 16:03:01.331 26377 26436 I BSL@BixbySearch: (IndexManager) getTaxonomyWriter: NIOFSDirectory@/data/data/com.samsung.android.bixby.service/files/bixbysearch/indexes/com.sec.android.gallery3d/facet lockFactory=org.apache.lucene.store.NativeFSLockFactory@d00107f
+11-06 16:03:01.332 26377 26436 D BixbySearchDirectoryTaxonomyWriter: Creating index writer config for directory taxonomy writer
+11-06 16:03:01.346  3302  3076 W ExifInterface: Invalid image: ExifInterface got an unsupported image format file(ExifInterface supports JPEG and some RAW image formats only) or a corrupted JPEG file to ExifInterface.
+11-06 16:03:01.346  3302  3076 W ExifInterface: java.io.IOException: Invalid byte order: ffff8950
+11-06 16:03:01.346  3302  3076 W ExifInterface: 	at android.media.ExifInterface.readByteOrder(ExifInterface.java:3164)
+11-06 16:03:01.346  3302  3076 W ExifInterface: 	at android.media.ExifInterface.isOrfFormat(ExifInterface.java:2457)
+11-06 16:03:01.346  3302  3076 W ExifInterface: 	at android.media.ExifInterface.getMimeType(ExifInterface.java:2335)
+11-06 16:03:01.346  3302  3076 W ExifInterface: 	at android.media.ExifInterface.loadAttributes(ExifInterface.java:1761)
+11-06 16:03:01.346  3302  3076 W ExifInterface: 	at android.media.ExifInterface.<init>(ExifInterface.java:1455)
+11-06 16:03:01.346  3302  3076 W ExifInterface: 	at com.samsung.android.providers.media.scan.ScanWork.extractImage(ScanWork.java:208)
+11-06 16:03:01.346  3302  3076 W ExifInterface: 	at com.samsung.android.providers.media.scan.ScanWork.runInternal(ScanWork.java:95)
+11-06 16:03:01.346  3302  3076 W ExifInterface: 	at com.samsung.android.providers.media.scan.ScanWork.run(ScanWork.java:82)
+11-06 16:03:01.346  3302  3076 W ExifInterface: 	at java.util.concurrent.Executors$RunnableAdapter.call(Executors.java:462)
+11-06 16:03:01.346  3302  3076 W ExifInterface: 	at java.util.concurrent.FutureTask.run(FutureTask.java:266)
+11-06 16:03:01.346  3302  3076 W ExifInterface: 	at java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1167)
+11-06 16:03:01.346  3302  3076 W ExifInterface: 	at java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:641)
+11-06 16:03:01.346  3302  3076 W ExifInterface: 	at java.lang.Thread.run(Thread.java:919)
+11-06 16:03:01.346  3302  3562 D MediaSync: loaded: 72ms, 1
+11-06 16:03:01.348   894  2757 D SyncManager: userId - 0 auto - true
+11-06 16:03:01.348  7413  7477 I BaseThreadPoolExecutor: [#CMH#] Task com.samsung.cmh.database.MediaContentSyncTask@c80853c is submitted
+11-06 16:03:01.350   894  2757 D SyncManager: userId - 0 auto - true
+11-06 16:03:01.352  7413  7477 I ControllerEventHandler: [#CMH#] Skip for wait content sync job 
+11-06 16:03:01.353   894   922 D SyncManager: userId - 0 auto - true
+11-06 16:03:01.354   894  2757 D SyncManager: userId - 0 auto - true
+11-06 16:03:01.358   894  1856 D SyncManager: userId - 0 auto - true
+11-06 16:03:01.383 26377 26428 D SamsungAnalytics605026: SendLog Result = 3
+11-06 16:03:01.418   524   524 I SurfaceFlinger: SFWD update time=437049201026513
+11-06 16:03:01.439 26377 26436 I BSL@BixbySearch: (IndexManager) initIndexWriter(): packageName com.sec.android.gallery3d
+11-06 16:03:01.449  7413 20820 I MediaContentSyncTask: [#CMH#] No of Row (SEC MP :  3720, Max Id : 2147499421) (CMH : 3720, Max Id : 2147499421) - Time :101
+11-06 16:03:01.510 26377 26436 I BSL@BixbySearch: (IndexManager) [UPDATE] Done pkgName: com.sec.android.gallery3d updateList.size():1
+11-06 16:03:01.512 26377 26436 I BSL@BixbySearch: (IndexManager) [handler:GALLERY] entering in closeIndexWriter():  
+11-06 16:03:01.568  3302 25914 D MediaSync: force scan: 144ms 
+11-06 16:03:01.584 26210 26210 D BoundBrokerSvc: onRebind: Intent { act=com.google.android.gms.libs.gmscorelogger.service.START dat=chimera-action: cmp=com.google.android.gms/.chimera.PersistentDirectBootAwareApiService }
+11-06 16:03:01.591  7413 20820 I MediaContentSyncTask: [#CMH#] MP time stamp :  1793955781342, CMH time stamp : 1793955780482
+11-06 16:03:01.617  7413 20820 I MediaContentSyncTask: [#CMH#] Update ITEM :  1
+11-06 16:03:01.678 26377 26436 I BSL@BixbySearch: (IndexSearcherManager) [handler:GALLERY] entering in refreshSearcherManager():  refreshSearcherManager for pkg com.sec.android.gallery3d
+11-06 16:03:01.678 26377 26436 I BSL@BixbySearch: (IndexManager) [handler:GALLERY] leaving from closeIndexWriter():  
+11-06 16:03:01.678 26377 26436 I BSL@BixbySearch: (IndexManager) [handler:GALLERY] leaving from updateIndex():  
+11-06 16:03:01.684 26377 26436 I BSL@BixbySearch: (BaseCollector:: GALLERY) receiveAck: 0
+11-06 16:03:01.711 26377 26436 I BSL@BixbySearch: (BaseCollector:: GALLERY) fetch: fetching took  456 ms
+11-06 16:03:01.711 26377 26436 I BSL@BixbySearch: (BaseCollector:: GALLERY) notifyIndexChange
+11-06 16:03:01.714 26377 26428 D SamsungAnalytics605026: SendLog Result = 3
+11-06 16:03:01.746 28166 20972 D BufferPoolAccessor: bufferpool2 0xe7efe710 : 5(20480 size) total buffers - 4(16384 size) used buffers - 0/5 (recycle/alloc) - 4/12242729 (fetch/transfer)
+11-06 16:03:01.773  7413 20820 I MediaContentSyncLocation: [#CMH#] Location Count MP :  671, CMH : 671
+11-06 16:03:01.773  7413 20820 I MediaContentSyncTask: [#CMH#] Total Sync Time :  425
+11-06 16:03:01.773  7413 20820 I BaseThreadPoolExecutor: [#CMH#] afterExecute FutureTask
+11-06 16:03:01.773  7413 20820 I ControllerEventHandler: [#CMH#] New Task for wait content sync job 
+11-06 16:03:01.773  7413 20820 I BaseThreadPoolExecutor: [#CMH#] Task com.samsung.cmh.database.MediaContentSyncTask@c80853c is submitted
+11-06 16:03:01.831  7413 20820 I MediaContentSyncTask: [#CMH#] No of Row (SEC MP :  3720, Max Id : 2147499421) (CMH : 3720, Max Id : 2147499421) - Time :58
+11-06 16:03:01.916  1432  1555 D NetworkController.MobileSignalController(0/2147483647): onSignalStrengthsChanged signalStrength=SignalStrength:{mCdma=Invalid,mGsm=Invalid,mWcdma=CellSignalStrengthWcdma: ss=-71 ber=99 rscp=-67 ecno=0 level=4,mTdscdma=Invalid,mLte=Invalid,mNr=Invalid,SignalBarInfo{ wcdmaLevel=4 },rat=3,primary=CellSignalStrengthWcdma} level=4
+11-06 16:03:01.916  1432  1555 D NetworkController.MobileSignalController(0/2147483647): getMobileIconGroup(): 0
+11-06 16:03:01.918  7413 20820 I MediaContentSyncTask: [#CMH#] Update ITEM :  0
+11-06 16:03:02.018   894  2757 I EDMNativeHelperService: isScreenCaptureEnabled
+11-06 16:03:02.019   894  2757 D RestrictionPolicy: isScreenCaptureEnabled : ret=true userId=0
+11-06 16:03:02.027  7413 20820 I MediaContentSyncLocation: [#CMH#] Location Count MP :  671, CMH : 671
+11-06 16:03:02.027  7413 20820 I MediaContentSyncTask: [#CMH#] Total Sync Time :  254
+11-06 16:03:02.027  7413 20820 I BaseThreadPoolExecutor: [#CMH#] afterExecute FutureTask
+11-06 16:03:02.027  7413 20820 I ControllerEventHandler: [#CMH#]  mCustomPolicyIgnoredCalled status:  false ignoring check
+11-06 16:03:02.033   388   388 I hwservicemanager: getTransport: Cannot find entry android.hardware.graphics.mapper@3.0::IMapper/default in either framework or device manifest.
+11-06 16:03:02.035 28539 28539 W Gralloc3: mapper 3.x is not supported
+11-06 16:03:02.046 28539 28539 I gralloc : Arm Module v1.0
+11-06 16:03:02.048  7413  7470 I ControllerEventHandler: [#CMH#] POI pending item is null 
+11-06 16:03:02.108   815 20976 D BufferPoolAccessor: bufferpool2 0x2c3f946830 : 2(12288 size) total buffers - 1(6144 size) used buffers - 3060698/3060700 (recycle/alloc) - 4/3060699 (fetch/transfer)
+11-06 16:03:02.189   894  1260 D NtpTrustedTime: currentTimeMillis() cache hit
+11-06 16:03:02.197   802  1256 I netd    : tetherGetStats() <3.41ms>
+11-06 16:03:02.212   894  1260 D NtpTrustedTime: currentTimeMillis() cache hit
+11-06 16:03:02.215   894  1261 D NtpTrustedTime: currentTimeMillis() cache hit
+11-06 16:03:02.215   802  1256 I netd    : bandwidthSetGlobalAlert(52428800) <0.52ms>
+11-06 16:03:02.278  3302 28548 I MediaProvider: Begin Intent { act=android.intent.action.MEDIA_SCANNER_SCAN_FILE dat=file:///sdcard/yh_rec.png flg=0x1400010 cmp=com.android.providers.media/.MediaService }
+11-06 16:03:02.294  3302 28548 W ExifInterface: Invalid image: ExifInterface got an unsupported image format file(ExifInterface supports JPEG and some RAW image formats only) or a corrupted JPEG file to ExifInterface.
+11-06 16:03:02.294  3302 28548 W ExifInterface: java.io.IOException: Invalid byte order: ffff8950
+11-06 16:03:02.294  3302 28548 W ExifInterface: 	at android.media.ExifInterface.readByteOrder(ExifInterface.java:3164)
+11-06 16:03:02.294  3302 28548 W ExifInterface: 	at android.media.ExifInterface.isOrfFormat(ExifInterface.java:2457)
+11-06 16:03:02.294  3302 28548 W ExifInterface: 	at android.media.ExifInterface.getMimeType(ExifInterface.java:2335)
+11-06 16:03:02.294  3302 28548 W ExifInterface: 	at android.media.ExifInterface.loadAttributes(ExifInterface.java:1761)
+11-06 16:03:02.294  3302 28548 W ExifInterface: 	at android.media.ExifInterface.<init>(ExifInterface.java:1455)
+11-06 16:03:02.294  3302 28548 W ExifInterface: 	at com.android.providers.media.scan.ModernMediaScanner.scanItemImage(ModernMediaScanner.java:1066)
+11-06 16:03:02.294  3302 28548 W ExifInterface: 	at com.android.providers.media.scan.ModernMediaScanner.scanItem(ModernMediaScanner.java:704)
+11-06 16:03:02.294  3302 28548 W ExifInterface: 	at com.android.providers.media.scan.ModernMediaScanner.access$600(ModernMediaScanner.java:141)
+11-06 16:03:02.294  3302 28548 W ExifInterface: 	at com.android.providers.media.scan.ModernMediaScanner$Scan.visitFile(ModernMediaScanner.java:525)
+11-06 16:03:02.294  3302 28548 W ExifInterface: 	at com.android.providers.media.scan.ModernMediaScanner$Scan.visitFile(ModernMediaScanner.java:268)
+11-06 16:03:02.294  3302 28548 W ExifInterface: 	at java.nio.file.Files.walkFileTree(Files.java:2670)
+11-06 16:03:02.294  3302 28548 W ExifInterface: 	at java.nio.file.Files.walkFileTree(Files.java:2742)
+11-06 16:03:02.294  3302 28548 W ExifInterface: 	at com.android.providers.media.scan.ModernMediaScanner$Scan.walkFileTree(ModernMediaScanner.java:346)
+11-06 16:03:02.294  3302 28548 W ExifInterface: 	at com.android.providers.media.scan.ModernMediaScanner$Scan.run(ModernMediaScanner.java:324)
+11-06 16:03:02.294  3302 28548 W ExifInterface: 	at com.android.providers.media.scan.ModernMediaScanner.scanFile(ModernMediaScanner.java:226)
+11-06 16:03:02.294  3302 28548 W ExifInterface: 	at com.android.providers.media.MediaProvider.scanFile(MediaProvider.java:1125)
+11-06 16:03:02.294  3302 28548 W ExifInterface: 	at com.android.providers.media.MediaService.onScanFile(MediaService.java:202)
+11-06 16:03:02.294  3302 28548 W ExifInterface: 	at com.android.providers.media.MediaService.onHandleIntent(MediaService.java:110)
+11-06 16:03:02.294  3302 28548 W ExifInterface: 	at android.app.IntentService$ServiceHandler.handleMessage(IntentService.java:78)
+11-06 16:03:02.294  3302 28548 W ExifInterface: 	at android.os.Handler.dispatchMessage(Handler.java:107)
+11-06 16:03:02.294  3302 28548 W ExifInterface: 	at android.os.Looper.loop(Looper.java:237)
+11-06 16:03:02.294  3302 28548 W ExifInterface: 	at android.os.HandlerThread.run(HandlerThread.java:67)
+11-06 16:03:02.304   894  1856 D SyncManager: userId - 0 auto - true
+11-06 16:03:02.307  3302 28548 I MediaProvider: End Intent { act=android.intent.action.MEDIA_SCANNER_SCAN_FILE dat=file:///sdcard/yh_rec.png flg=0x1400010 cmp=com.android.providers.media/.MediaService }
+11-06 16:03:02.315   894  1856 D SyncManager: userId - 0 auto - true
+11-06 16:03:02.319   894  2757 D SyncManager: userId - 0 auto - true
+11-06 16:03:02.325   894  2757 I chatty  : uid=1000(system) Binder:894_12 identical 3 lines
+11-06 16:03:02.327   894  2757 D SyncManager: userId - 0 auto - true
+11-06 16:03:02.335   519 25241 V APM_AudioPolicyManager: setAppState(uid:5386, state:2)
+11-06 16:03:02.336 24215 24215 I LPService: [#MLP#] onTrimMemory called and level =  80
+11-06 16:03:02.395  3302  1937 W ExifInterface: Invalid image: ExifInterface got an unsupported image format file(ExifInterface supports JPEG and some RAW image formats only) or a corrupted JPEG file to ExifInterface.
+11-06 16:03:02.395  3302  1937 W ExifInterface: java.io.IOException: Invalid byte order: ffff8950
+11-06 16:03:02.395  3302  1937 W ExifInterface: 	at android.media.ExifInterface.readByteOrder(ExifInterface.java:3164)
+11-06 16:03:02.395  3302  1937 W ExifInterface: 	at android.media.ExifInterface.isOrfFormat(ExifInterface.java:2457)
+11-06 16:03:02.395  3302  1937 W ExifInterface: 	at android.media.ExifInterface.getMimeType(ExifInterface.java:2335)
+11-06 16:03:02.395  3302  1937 W ExifInterface: 	at android.media.ExifInterface.loadAttributes(ExifInterface.java:1761)
+11-06 16:03:02.395  3302  1937 W ExifInterface: 	at android.media.ExifInterface.<init>(ExifInterface.java:1455)
+11-06 16:03:02.395  3302  1937 W ExifInterface: 	at com.samsung.android.providers.media.scan.ScanWork.extractImage(ScanWork.java:208)
+11-06 16:03:02.395  3302  1937 W ExifInterface: 	at com.samsung.android.providers.media.scan.ScanWork.runInternal(ScanWork.java:95)
+11-06 16:03:02.395  3302  1937 W ExifInterface: 	at com.samsung.android.providers.media.scan.ScanWork.run(ScanWork.java:82)
+11-06 16:03:02.395  3302  1937 W ExifInterface: 	at java.util.concurrent.Executors$RunnableAdapter.call(Executors.java:462)
+11-06 16:03:02.395  3302  1937 W ExifInterface: 	at java.util.concurrent.FutureTask.run(FutureTask.java:266)
+11-06 16:03:02.395  3302  1937 W ExifInterface: 	at java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1167)
+11-06 16:03:02.395  3302  1937 W ExifInterface: 	at java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:641)
+11-06 16:03:02.395  3302  1937 W ExifInterface: 	at java.lang.Thread.run(Thread.java:919)
+11-06 16:03:02.400   894  1206 D SamsungAlarmManager: Expired : 8
+11-06 16:03:02.400  3302  3562 D MediaSync: loaded: 96ms, 1
+11-06 16:03:02.400   894  1206 V SamsungAlarmManager: Sending to uid : 10153 action=com.samsung.action.EVERY_MINUTE_CLOCK_UPDATE alarm=Alarm{2236b0 type 1 when 1793955780000 com.sec.android.app.launcher}
+11-06 16:03:02.402   894  1206 V SamsungAlarmManager: Sending to uid : 1000 listener=android.app.AlarmManager$ListenerWrapper@22a64ae alarm=Alarm{34e124f type 3 when 454991346 android}
+11-06 16:03:02.402  1601  1601 I LiveIconUpdateEventHandler: onReceive: com.samsung.action.EVERY_MINUTE_CLOCK_UPDATE
+11-06 16:03:02.402  1601  1601 D LiveIconUpdateEventHandler: updateClockLiveIcon
+11-06 16:03:02.402   894  1206 I SamsungAlarmManager: setLocked to kernel - T:2 / 20261106T160516, SetElapsed=455125161, nowELAPSED=454991348
+11-06 16:03:02.403  1601  1601 D LiveIconViewUpdater: onUpdateLiveIcon -1
+11-06 16:03:02.403   894  2757 D SyncManager: userId - 0 auto - true
+11-06 16:03:02.403  1601  1601 E libprocessgroup: set_timerslack_ns write failed: Operation not permitted
+11-06 16:03:02.403   894  1206 I SamsungAlarmManager: setLocked to kernel - T:3 / 20261106T160339, SetElapsed=455028817, nowELAPSED=454991349
+11-06 16:03:02.403  7413  7477 I BaseThreadPoolExecutor: [#CMH#] Task com.samsung.cmh.database.MediaContentSyncTask@c80853c is submitted
+11-06 16:03:02.404  1601  1601 D LiveIconUpdateEventHandler: cancelMinuteChangeAlarm
+11-06 16:03:02.404  1601  2830 W BaseIconCache: cacheLocked (entry icon is null): componentName : {com.sec.android.app.clockpackage/com.sec.android.app.clockpackage.ClockPackage}usePackageIcon : true useLowResIcon : false
+11-06 16:03:02.405   894  2757 D SamsungAlarmManager: Cancel Alarm calling from uid:10153 pid :1601 / op:PendingIntent{9ec0ddc: PendingIntentRecord{8d57761 com.sec.android.app.launcher broadcastIntent}}
+11-06 16:03:02.406  1601  1601 D LiveIconUpdateEventHandler: setMinuteChangeAlarm
+11-06 16:03:02.406   894  1856 D SyncManager: userId - 0 auto - true
+11-06 16:03:02.406  7413  7477 I ControllerEventHandler: [#CMH#] Skip for wait content sync job 
+11-06 16:03:02.408  1601  2830 I ApplicationPackageManager: we has com.sec.android.app.clockpackage class. reuse it 
+11-06 16:03:02.408  1601  2830 I LiveIconUtil: getLiveIcon was called in ClockPackage
+11-06 16:03:02.408   894   922 D SamsungAlarmManager: setInexact Intent (T:1/F:0/AC:false) 20261106T160400 - CU:10153/CP:1601
+11-06 16:03:02.408   894   922 I SamsungAlarmManager: setLocked to kernel - T:2 / 20261106T160516, SetElapsed=455125161, nowELAPSED=454991354
+11-06 16:03:02.408   894   922 I SamsungAlarmManager: setLocked to kernel - T:3 / 20261106T160339, SetElapsed=455028817, nowELAPSED=454991354
+11-06 16:03:02.412   894   922 D SyncManager: userId - 0 auto - true
+11-06 16:03:02.412  1601  2830 I LiveIconUtil: getLiveIcon res = com.sec.android.app.clockpackage
+11-06 16:03:02.414  1601  2830 I LiveIconUtil: stdIconSize : 168 , targetIconSize : 203
+11-06 16:03:02.414  1601  2830 I LiveIconUtil: mIconDpi : 720 , mTargetIconDpi : 560
+11-06 16:03:02.415   894   894 D SamsungAlarmManager: setInexact Listener (T:3/F:0/AC:false) 20261106T160424 - CU:1000/CP:894
+11-06 16:03:02.415   894   894 I SamsungAlarmManager: setLocked to kernel - T:2 / 20261106T160516, SetElapsed=455125161, nowELAPSED=454991361
+11-06 16:03:02.415   894   894 I SamsungAlarmManager: setLocked to kernel - T:3 / 20261106T160339, SetElapsed=455028817, nowELAPSED=454991361
+11-06 16:03:02.415   894  2757 D SyncManager: userId - 0 auto - true
+11-06 16:03:02.431  1601  2830 I AppIconSolution: load= live icon for com.sec.android.app.clockpackage, from overlay = false
+11-06 16:03:02.431  1601  2830 I LauncherActivityInfo: Load live icon for com.sec.android.app.clockpackage
+11-06 16:03:02.431  1601  2830 I LauncherActivityInfo: packageName: com.sec.android.app.clockpackage, useThemeIcon: false, height: 144, width: 144, density: 640
+11-06 16:03:02.432   894  2757 D SyncManager: userId - 0 auto - true
+11-06 16:03:02.435  1601  1601 E libprocessgroup: set_timerslack_ns write failed: Operation not permitted
+11-06 16:03:02.478  7413 20820 I MediaContentSyncTask: [#CMH#] No of Row (SEC MP :  3720, Max Id : 2147499421) (CMH : 3720, Max Id : 2147499421) - Time :75
+11-06 16:03:02.482   802   868 D EnterpriseController: netId is 0
+11-06 16:03:02.483   802   868 E Netd    : getNetworkForDns: getNetId from enterpriseCtrl is netid 0
+11-06 16:03:02.483   802   868 D DnsProxyListener: DNSDBG::dns addrinfo af 2 - 10278
+11-06 16:03:02.552  7413 20820 I MediaContentSyncTask: [#CMH#] MP time stamp :  1793955782391, CMH time stamp : 1793955781342
+11-06 16:03:02.557  3302 25914 D MediaSync: force scan: 92ms 
+11-06 16:03:02.577  7413 20820 I MediaContentSyncTask: [#CMH#] Update ITEM :  1
+11-06 16:03:02.688  7413 20820 I MediaContentSyncLocation: [#CMH#] Location Count MP :  671, CMH : 671
+11-06 16:03:02.688  7413 20820 I MediaContentSyncTask: [#CMH#] Total Sync Time :  285
+11-06 16:03:02.688  7413 20820 I BaseThreadPoolExecutor: [#CMH#] afterExecute FutureTask
+11-06 16:03:02.688  7413 20820 I ControllerEventHandler: [#CMH#] New Task for wait content sync job 
+11-06 16:03:02.688  7413 20820 I BaseThreadPoolExecutor: [#CMH#] Task com.samsung.cmh.database.MediaContentSyncTask@c80853c is submitted
+11-06 16:03:02.718   519 20841 V APM_AudioPolicyManager: setAppState(uid:5386, state:2)
+11-06 16:03:02.751 26377 26436 I BSL@BixbySearch: (BaseCollector:: GALLERY) doBackOff: source count: very first = 3720, previous = 3720, current = 3720
+11-06 16:03:02.751 26377 26436 I BSL@BixbySearch: (BaseCollector:: GALLERY) [handler:GALLERY] entering in findChanges():  
+11-06 16:03:02.757  7413 20820 I MediaContentSyncTask: [#CMH#] No of Row (SEC MP :  3720, Max Id : 2147499421) (CMH : 3720, Max Id : 2147499421) - Time :69
+11-06 16:03:02.786 30990 12453 E ActivityThread: Failed to find provider info for com.vng.laban.zavatar.provider.UserProvider
+11-06 16:03:02.806   894  1539 D JobServiceContext: sendStopMessageLocked stop reason: cancel() called by app, callingUid=10278 uid=10278 jobId=9001
+11-06 16:03:02.829 26377 26436 I BSL@BixbySearch: (BaseCollector:: GALLERY) performOnChange(): mLastSyncId :2147499421, mSyncCount :3720
+11-06 16:03:02.861  7413 20820 I MediaContentSyncTask: [#CMH#] Update ITEM :  0
+11-06 16:03:02.876 26377 26436 I BSL@BixbySearch: (BaseCollector:: GALLERY) checkDeleteItems(): performOnChange: sqlSyncCount: 3720
+11-06 16:03:02.894   894   922 I EDMNativeHelperService: isScreenCaptureEnabled
+11-06 16:03:02.895   894   922 D RestrictionPolicy: isScreenCaptureEnabled : ret=true userId=0
+11-06 16:03:02.897 26377 26436 I BSL@BixbySearch: (BaseCollector:: GALLERY) checkUpdatedItems(): query with selection: _id <= 2147499421 AND ( timestamp > 1793955780482 OR (timestamp = 1793955780482 AND _id > 2147499419 ))
+11-06 16:03:02.917 26377 26436 I BSL@BixbySearch: (BaseCollector:: GALLERY) checkUpdatedItems(): info: update: 1
+11-06 16:03:02.923 26377 26436 I BSL@BixbySearch: (BaseCollector:: GALLERY) performOnChange(): Any change ? true Duration: 138 ms.
+11-06 16:03:02.924 26377 26436 I BSL@BixbySearch: (BaseCollector:: GALLERY) findChanges: changeFound= true, added= 0, modified= 1, removed= 0 mNeedToClearData= false
+11-06 16:03:02.927 26377 26428 D SamsungAnalytics605026: SendLog Result = 3
+11-06 16:03:02.934   388   388 I hwservicemanager: getTransport: Cannot find entry android.hardware.graphics.mapper@3.0::IMapper/default in either framework or device manifest.
+11-06 16:03:02.935 28558 28558 W Gralloc3: mapper 3.x is not supported
+11-06 16:03:02.947 28558 28558 I gralloc : Arm Module v1.0
+11-06 16:03:02.972  7413 20820 I MediaContentSyncLocation: [#CMH#] Location Count MP :  671, CMH : 671
+11-06 16:03:02.973  7413 20820 I MediaContentSyncTask: [#CMH#] Total Sync Time :  285
+11-06 16:03:02.973  7413 20820 I BaseThreadPoolExecutor: [#CMH#] afterExecute FutureTask
+11-06 16:03:02.976  7413 20820 I ControllerEventHandler: [#CMH#]  mCustomPolicyIgnoredCalled status:  false ignoring check
+11-06 16:03:03.000  7413  7470 I ControllerEventHandler: [#CMH#] POI pending item is null 
+11-06 16:03:03.001 26377 26436 I BSL@BixbySearch: (IndexManager) [handler:GALLERY] entering in updateIndex():  
+11-06 16:03:03.001 26377 26436 I BSL@BixbySearch: (IndexManager) Update index for package : com.sec.android.gallery3d Docs size = 1
+11-06 16:03:03.001 26377 26436 I BSL@BixbySearch: (IndexManager) [UPDATE] pkgName=[com.sec.android.gallery3d], luceneDocument=[2147499419]
+11-06 16:03:03.002 26377 26436 I BSL@BixbySearch: (IndexManager) [handler:GALLERY] entering in updateDocumentList():  packageName: com.sec.android.gallery3d updateList.size():1
+11-06 16:03:03.002 26377 26436 I BSL@BixbySearch: (IndexManager) Facet support: true pkg: com.sec.android.gallery3d
+11-06 16:03:03.002 26377 26436 I BSL@BixbySearch: (IndexManager) getTaxonomyWriter: NIOFSDirectory@/data/data/com.samsung.android.bixby.service/files/bixbysearch/indexes/com.sec.android.gallery3d/facet lockFactory=org.apache.lucene.store.NativeFSLockFactory@d00107f
+11-06 16:03:03.002 26377 26436 D BixbySearchDirectoryTaxonomyWriter: Creating index writer config for directory taxonomy writer
+11-06 16:03:03.003 26377 26428 D SamsungAnalytics605026: SendLog Result = 3
+11-06 16:03:03.045 26377 26436 I BSL@BixbySearch: (IndexManager) initIndexWriter(): packageName com.sec.android.gallery3d
+11-06 16:03:03.068 26377 26436 I BSL@BixbySearch: (IndexManager) [UPDATE] Done pkgName: com.sec.android.gallery3d updateList.size():1
+11-06 16:03:03.069 26377 26436 I BSL@BixbySearch: (IndexManager) [handler:GALLERY] entering in closeIndexWriter():  
+11-06 16:03:03.180 26377 26436 I BSL@BixbySearch: (IndexSearcherManager) [handler:GALLERY] entering in refreshSearcherManager():  refreshSearcherManager for pkg com.sec.android.gallery3d
+11-06 16:03:03.180 26377 26436 I BSL@BixbySearch: (IndexManager) [handler:GALLERY] leaving from closeIndexWriter():  
+11-06 16:03:03.181 26377 26436 I BSL@BixbySearch: (IndexManager) [handler:GALLERY] leaving from updateIndex():  
+11-06 16:03:03.181 26377 26436 I BSL@BixbySearch: (BaseCollector:: GALLERY) receiveAck: 0
+11-06 16:03:03.187 26377 26428 D SamsungAnalytics605026: SendLog Result = 3
+11-06 16:03:03.208  3302 28577 I MediaProvider: Begin Intent { act=android.intent.action.MEDIA_SCANNER_SCAN_FILE dat=file:///sdcard/yh_rec.png flg=0x1400010 cmp=com.android.providers.media/.MediaService }
+11-06 16:03:03.209 26377 26436 I BSL@BixbySearch: (BaseCollector:: GALLERY) fetch: fetching took  285 ms
+11-06 16:03:03.209 26377 26436 I BSL@BixbySearch: (BaseCollector:: GALLERY) notifyIndexChange
+11-06 16:03:03.222  3302 28577 W ExifInterface: Invalid image: ExifInterface got an unsupported image format file(ExifInterface supports JPEG and some RAW image formats only) or a corrupted JPEG file to ExifInterface.
+11-06 16:03:03.222  3302 28577 W ExifInterface: java.io.IOException: Invalid byte order: ffff8950
+11-06 16:03:03.222  3302 28577 W ExifInterface: 	at android.media.ExifInterface.readByteOrder(ExifInterface.java:3164)
+11-06 16:03:03.222  3302 28577 W ExifInterface: 	at android.media.ExifInterface.isOrfFormat(ExifInterface.java:2457)
+11-06 16:03:03.222  3302 28577 W ExifInterface: 	at android.media.ExifInterface.getMimeType(ExifInterface.java:2335)
+11-06 16:03:03.222  3302 28577 W ExifInterface: 	at android.media.ExifInterface.loadAttributes(ExifInterface.java:1761)
+11-06 16:03:03.222  3302 28577 W ExifInterface: 	at android.media.ExifInterface.<init>(ExifInterface.java:1455)
+11-06 16:03:03.222  3302 28577 W ExifInterface: 	at com.android.providers.media.scan.ModernMediaScanner.scanItemImage(ModernMediaScanner.java:1066)
+11-06 16:03:03.222  3302 28577 W ExifInterface: 	at com.android.providers.media.scan.ModernMediaScanner.scanItem(ModernMediaScanner.java:704)
+11-06 16:03:03.222  3302 28577 W ExifInterface: 	at com.android.providers.media.scan.ModernMediaScanner.access$600(ModernMediaScanner.java:141)
+11-06 16:03:03.222  3302 28577 W ExifInterface: 	at com.android.providers.media.scan.ModernMediaScanner$Scan.visitFile(ModernMediaScanner.java:525)
+11-06 16:03:03.222  3302 28577 W ExifInterface: 	at com.android.providers.media.scan.ModernMediaScanner$Scan.visitFile(ModernMediaScanner.java:268)
+11-06 16:03:03.222  3302 28577 W ExifInterface: 	at java.nio.file.Files.walkFileTree(Files.java:2670)
+11-06 16:03:03.222  3302 28577 W ExifInterface: 	at java.nio.file.Files.walkFileTree(Files.java:2742)
+11-06 16:03:03.222  3302 28577 W ExifInterface: 	at com.android.providers.media.scan.ModernMediaScanner$Scan.walkFileTree(ModernMediaScanner.java:346)
+11-06 16:03:03.222  3302 28577 W ExifInterface: 	at com.android.providers.media.scan.ModernMediaScanner$Scan.run(ModernMediaScanner.java:324)
+11-06 16:03:03.222  3302 28577 W ExifInterface: 	at com.android.providers.media.scan.ModernMediaScanner.scanFile(ModernMediaScanner.java:226)
+11-06 16:03:03.222  3302 28577 W ExifInterface: 	at com.android.providers.media.MediaProvider.scanFile(MediaProvider.java:1125)
+11-06 16:03:03.222  3302 28577 W ExifInterface: 	at com.android.providers.media.MediaService.onScanFile(MediaService.java:202)
+11-06 16:03:03.222  3302 28577 W ExifInterface: 	at com.android.providers.media.MediaService.onHandleIntent(MediaService.java:110)
+11-06 16:03:03.222  3302 28577 W ExifInterface: 	at android.app.IntentService$ServiceHandler.handleMessage(IntentService.java:78)
+11-06 16:03:03.222  3302 28577 W ExifInterface: 	at android.os.Handler.dispatchMessage(Handler.java:107)
+11-06 16:03:03.222  3302 28577 W ExifInterface: 	at android.os.Looper.loop(Looper.java:237)
+11-06 16:03:03.222  3302 28577 W ExifInterface: 	at android.os.HandlerThread.run(HandlerThread.java:67)
+11-06 16:03:03.231   894   922 D SyncManager: userId - 0 auto - true
+11-06 16:03:03.239  3302 28577 I MediaProvider: End Intent { act=android.intent.action.MEDIA_SCANNER_SCAN_FILE dat=file:///sdcard/yh_rec.png flg=0x1400010 cmp=com.android.providers.media/.MediaService }
+11-06 16:03:03.246   894   922 D SyncManager: userId - 0 auto - true
+11-06 16:03:03.253   894   922 I chatty  : uid=1000(system) Binder:894_2 identical 4 lines
+11-06 16:03:03.255   894   922 D SyncManager: userId - 0 auto - true
+11-06 16:03:03.312  3302  2978 W ExifInterface: Invalid image: ExifInterface got an unsupported image format file(ExifInterface supports JPEG and some RAW image formats only) or a corrupted JPEG file to ExifInterface.
+11-06 16:03:03.312  3302  2978 W ExifInterface: java.io.IOException: Invalid byte order: ffff8950
+11-06 16:03:03.312  3302  2978 W ExifInterface: 	at android.media.ExifInterface.readByteOrder(ExifInterface.java:3164)
+11-06 16:03:03.312  3302  2978 W ExifInterface: 	at android.media.ExifInterface.isOrfFormat(ExifInterface.java:2457)
+11-06 16:03:03.312  3302  2978 W ExifInterface: 	at android.media.ExifInterface.getMimeType(ExifInterface.java:2335)
+11-06 16:03:03.312  3302  2978 W ExifInterface: 	at android.media.ExifInterface.loadAttributes(ExifInterface.java:1761)
+11-06 16:03:03.312  3302  2978 W ExifInterface: 	at android.media.ExifInterface.<init>(ExifInterface.java:1455)
+11-06 16:03:03.312  3302  2978 W ExifInterface: 	at com.samsung.android.providers.media.scan.ScanWork.extractImage(ScanWork.java:208)
+11-06 16:03:03.312  3302  2978 W ExifInterface: 	at com.samsung.android.providers.media.scan.ScanWork.runInternal(ScanWork.java:95)
+11-06 16:03:03.312  3302  2978 W ExifInterface: 	at com.samsung.android.providers.media.scan.ScanWork.run(ScanWork.java:82)
+11-06 16:03:03.312  3302  2978 W ExifInterface: 	at java.util.concurrent.Executors$RunnableAdapter.call(Executors.java:462)
+11-06 16:03:03.312  3302  2978 W ExifInterface: 	at java.util.concurrent.FutureTask.run(FutureTask.java:266)
+11-06 16:03:03.312  3302  2978 W ExifInterface: 	at java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1167)
+11-06 16:03:03.312  3302  2978 W ExifInterface: 	at java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:641)
+11-06 16:03:03.312  3302  2978 W ExifInterface: 	at java.lang.Thread.run(Thread.java:919)
+11-06 16:03:03.312  3302  3562 D MediaSync: loaded: 80ms, 1
+11-06 16:03:03.314   894   922 D SyncManager: userId - 0 auto - true
+11-06 16:03:03.315  7413  7477 I BaseThreadPoolExecutor: [#CMH#] Task com.samsung.cmh.database.MediaContentSyncTask@c80853c is submitted
+11-06 16:03:03.315   894   922 D SyncManager: userId - 0 auto - true
+11-06 16:03:03.316  7413  7477 I ControllerEventHandler: [#CMH#] Skip for wait content sync job 
+11-06 16:03:03.318   894  2757 D SyncManager: userId - 0 auto - true
+11-06 16:03:03.329   894  2757 I chatty  : uid=1000(system) Binder:894_12 identical 1 line
+11-06 16:03:03.331   894  2757 D SyncManager: userId - 0 auto - true
+11-06 16:03:03.389  7413 20820 I MediaContentSyncTask: [#CMH#] No of Row (SEC MP :  3720, Max Id : 2147499421) (CMH : 3720, Max Id : 2147499421) - Time :74
+11-06 16:03:03.476  3302 25914 D MediaSync: force scan: 103ms 
+11-06 16:03:03.485  7413 20820 I MediaContentSyncTask: [#CMH#] MP time stamp :  1793955783309, CMH time stamp : 1793955782391
+11-06 16:03:03.507  7413 20820 I MediaContentSyncTask: [#CMH#] Update ITEM :  1
+11-06 16:03:03.638  7413 20820 I MediaContentSyncLocation: [#CMH#] Location Count MP :  671, CMH : 671
+11-06 16:03:03.638  7413 20820 I MediaContentSyncTask: [#CMH#] Total Sync Time :  323
+11-06 16:03:03.638  7413 20820 I BaseThreadPoolExecutor: [#CMH#] afterExecute FutureTask
+11-06 16:03:03.639  7413 20820 I ControllerEventHandler: [#CMH#] New Task for wait content sync job 
+11-06 16:03:03.639  7413 20820 I BaseThreadPoolExecutor: [#CMH#] Task com.samsung.cmh.database.MediaContentSyncTask@c80853c is submitted
+11-06 16:03:03.689  7413 20820 I MediaContentSyncTask: [#CMH#] No of Row (SEC MP :  3720, Max Id : 2147499421) (CMH : 3720, Max Id : 2147499421) - Time :50
+11-06 16:03:03.761  7413 20820 I MediaContentSyncTask: [#CMH#] Update ITEM :  0
+11-06 16:03:03.766   894  2757 I EDMNativeHelperService: isScreenCaptureEnabled
+11-06 16:03:03.766   894  2757 D RestrictionPolicy: isScreenCaptureEnabled : ret=true userId=0
+11-06 16:03:03.781   388   388 I hwservicemanager: getTransport: Cannot find entry android.hardware.graphics.mapper@3.0::IMapper/default in either framework or device manifest.
+11-06 16:03:03.781 28581 28581 W Gralloc3: mapper 3.x is not supported
+11-06 16:03:03.793 28581 28581 I gralloc : Arm Module v1.0
+11-06 16:03:03.822   524   524 E DispSync: No present times for model error.
+11-06 16:03:03.847  2392  2392 I io_stats: !@   8,0 r 13836421 566276708 w 4285986 123935668 d 430376 89517540 f 954520 963099 iot 6882868 6066935 th 102400 0 0 pt 0 inp 0 0 437051.630
+11-06 16:03:03.857  7413 20820 I MediaContentSyncLocation: [#CMH#] Location Count MP :  671, CMH : 671
+11-06 16:03:03.857  7413 20820 I MediaContentSyncTask: [#CMH#] Total Sync Time :  218
+11-06 16:03:03.857  7413 20820 I BaseThreadPoolExecutor: [#CMH#] afterExecute FutureTask
+11-06 16:03:03.857  7413 20820 I ControllerEventHandler: [#CMH#]  mCustomPolicyIgnoredCalled status:  false ignoring check
+11-06 16:03:03.877  7413  7470 I ControllerEventHandler: [#CMH#] POI pending item is null 
+11-06 16:03:04.004 24215 24215 I LPService: [#MLP#] onTrimMemory called and level =  80
+11-06 16:03:04.007   519 20841 V APM_AudioPolicyManager: setAppState(uid:5386, state:2)
+11-06 16:03:04.013  3302 28590 I MediaProvider: Begin Intent { act=android.intent.action.MEDIA_SCANNER_SCAN_FILE dat=file:///sdcard/yh_rec.png flg=0x1400010 cmp=com.android.providers.media/.MediaService }
+11-06 16:03:04.024  3302 28590 W ExifInterface: Invalid image: ExifInterface got an unsupported image format file(ExifInterface supports JPEG and some RAW image formats only) or a corrupted JPEG file to ExifInterface.
+11-06 16:03:04.024  3302 28590 W ExifInterface: java.io.IOException: Invalid byte order: ffff8950
+11-06 16:03:04.024  3302 28590 W ExifInterface: 	at android.media.ExifInterface.readByteOrder(ExifInterface.java:3164)
+11-06 16:03:04.024  3302 28590 W ExifInterface: 	at android.media.ExifInterface.isOrfFormat(ExifInterface.java:2457)
+11-06 16:03:04.024  3302 28590 W ExifInterface: 	at android.media.ExifInterface.getMimeType(ExifInterface.java:2335)
+11-06 16:03:04.024  3302 28590 W ExifInterface: 	at android.media.ExifInterface.loadAttributes(ExifInterface.java:1761)
+11-06 16:03:04.024  3302 28590 W ExifInterface: 	at android.media.ExifInterface.<init>(ExifInterface.java:1455)
+11-06 16:03:04.024  3302 28590 W ExifInterface: 	at com.android.providers.media.scan.ModernMediaScanner.scanItemImage(ModernMediaScanner.java:1066)
+11-06 16:03:04.024  3302 28590 W ExifInterface: 	at com.android.providers.media.scan.ModernMediaScanner.scanItem(ModernMediaScanner.java:704)
+11-06 16:03:04.024  3302 28590 W ExifInterface: 	at com.android.providers.media.scan.ModernMediaScanner.access$600(ModernMediaScanner.java:141)
+11-06 16:03:04.024  3302 28590 W ExifInterface: 	at com.android.providers.media.scan.ModernMediaScanner$Scan.visitFile(ModernMediaScanner.java:525)
+11-06 16:03:04.024  3302 28590 W ExifInterface: 	at com.android.providers.media.scan.ModernMediaScanner$Scan.visitFile(ModernMediaScanner.java:268)
+11-06 16:03:04.024  3302 28590 W ExifInterface: 	at java.nio.file.Files.walkFileTree(Files.java:2670)
+11-06 16:03:04.024  3302 28590 W ExifInterface: 	at java.nio.file.Files.walkFileTree(Files.java:2742)
+11-06 16:03:04.024  3302 28590 W ExifInterface: 	at com.android.providers.media.scan.ModernMediaScanner$Scan.walkFileTree(ModernMediaScanner.java:346)
+11-06 16:03:04.024  3302 28590 W ExifInterface: 	at com.android.providers.media.scan.ModernMediaScanner$Scan.run(ModernMediaScanner.java:324)
+11-06 16:03:04.024  3302 28590 W ExifInterface: 	at com.android.providers.media.scan.ModernMediaScanner.scanFile(ModernMediaScanner.java:226)
+11-06 16:03:04.024  3302 28590 W ExifInterface: 	at com.android.providers.media.MediaProvider.scanFile(MediaProvider.java:1125)
+11-06 16:03:04.024  3302 28590 W ExifInterface: 	at com.android.providers.media.MediaService.onScanFile(MediaService.java:202)
+11-06 16:03:04.024  3302 28590 W ExifInterface: 	at com.android.providers.media.MediaService.onHandleIntent(MediaService.java:110)
+11-06 16:03:04.024  3302 28590 W ExifInterface: 	at android.app.IntentService$ServiceHandler.handleMessage(IntentService.java:78)
+11-06 16:03:04.024  3302 28590 W ExifInterface: 	at android.os.Handler.dispatchMessage(Handler.java:107)
+11-06 16:03:04.024  3302 28590 W ExifInterface: 	at android.os.Looper.loop(Looper.java:237)
+11-06 16:03:04.024  3302 28590 W ExifInterface: 	at android.os.HandlerThread.run(HandlerThread.java:67)
+11-06 16:03:04.031   894   922 D SyncManager: userId - 0 auto - true
+11-06 16:03:04.033  3302 28590 I MediaProvider: End Intent { act=android.intent.action.MEDIA_SCANNER_SCAN_FILE dat=file:///sdcard/yh_rec.png flg=0x1400010 cmp=com.android.providers.media/.MediaService }
+11-06 16:03:04.040   894  2757 D SyncManager: userId - 0 auto - true
+11-06 16:03:04.044   894  2757 I chatty  : uid=1000(system) Binder:894_12 identical 4 lines
+11-06 16:03:04.045   894  2757 D SyncManager: userId - 0 auto - true
+11-06 16:03:04.093  3302  1811 W ExifInterface: Invalid image: ExifInterface got an unsupported image format file(ExifInterface supports JPEG and some RAW image formats only) or a corrupted JPEG file to ExifInterface.
+11-06 16:03:04.093  3302  1811 W ExifInterface: java.io.IOException: Invalid byte order: ffff8950
+11-06 16:03:04.093  3302  1811 W ExifInterface: 	at android.media.ExifInterface.readByteOrder(ExifInterface.java:3164)
+11-06 16:03:04.093  3302  1811 W ExifInterface: 	at android.media.ExifInterface.isOrfFormat(ExifInterface.java:2457)
+11-06 16:03:04.093  3302  1811 W ExifInterface: 	at android.media.ExifInterface.getMimeType(ExifInterface.java:2335)
+11-06 16:03:04.093  3302  1811 W ExifInterface: 	at android.media.ExifInterface.loadAttributes(ExifInterface.java:1761)
+11-06 16:03:04.093  3302  1811 W ExifInterface: 	at android.media.ExifInterface.<init>(ExifInterface.java:1455)
+11-06 16:03:04.093  3302  1811 W ExifInterface: 	at com.samsung.android.providers.media.scan.ScanWork.extractImage(ScanWork.java:208)
+11-06 16:03:04.093  3302  1811 W ExifInterface: 	at com.samsung.android.providers.media.scan.ScanWork.runInternal(ScanWork.java:95)
+11-06 16:03:04.093  3302  1811 W ExifInterface: 	at com.samsung.android.providers.media.scan.ScanWork.run(ScanWork.java:82)
+11-06 16:03:04.093  3302  1811 W ExifInterface: 	at java.util.concurrent.Executors$RunnableAdapter.call(Executors.java:462)
+11-06 16:03:04.093  3302  1811 W ExifInterface: 	at java.util.concurrent.FutureTask.run(FutureTask.java:266)
+11-06 16:03:04.093  3302  1811 W ExifInterface: 	at java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1167)
+11-06 16:03:04.093  3302  1811 W ExifInterface: 	at java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:641)
+11-06 16:03:04.093  3302  1811 W ExifInterface: 	at java.lang.Thread.run(Thread.java:919)
+11-06 16:03:04.094  3302  3562 D MediaSync: loaded: 63ms, 1
+11-06 16:03:04.095   894  2757 D SyncManager: userId - 0 auto - true
+11-06 16:03:04.095  7413  7477 I BaseThreadPoolExecutor: [#CMH#] Task com.samsung.cmh.database.MediaContentSyncTask@c80853c is submitted
+11-06 16:03:04.098   894   922 D SyncManager: userId - 0 auto - true
+11-06 16:03:04.098  7413  7477 I ControllerEventHandler: [#CMH#] Skip for wait content sync job 
+11-06 16:03:04.099   894   922 D SyncManager: userId - 0 auto - true
+11-06 16:03:04.101   894  2757 D SyncManager: userId - 0 auto - true
+11-06 16:03:04.102   894  2757 D SyncManager: userId - 0 auto - true
+11-06 16:03:04.150  7413 20820 I MediaContentSyncTask: [#CMH#] No of Row (SEC MP :  3720, Max Id : 2147499421) (CMH : 3720, Max Id : 2147499421) - Time :54
+11-06 16:03:04.220  7413 20820 I MediaContentSyncTask: [#CMH#] MP time stamp :  1793955784091, CMH time stamp : 1793955783309
+11-06 16:03:04.234 26377 26436 I BSL@BixbySearch: (BaseCollector:: GALLERY) doBackOff: source count: very first = 3720, previous = 3720, current = 3720
+11-06 16:03:04.235 26377 26436 I BSL@BixbySearch: (BaseCollector:: GALLERY) [handler:GALLERY] entering in findChanges():  
+11-06 16:03:04.240  7413 20820 I MediaContentSyncTask: [#CMH#] Update ITEM :  1
+11-06 16:03:04.247  3302 25914 D MediaSync: force scan: 108ms 
+11-06 16:03:04.311 26377 26436 I BSL@BixbySearch: (BaseCollector:: GALLERY) performOnChange(): mLastSyncId :2147499421, mSyncCount :3720
+11-06 16:03:04.342  7413 20820 I MediaContentSyncLocation: [#CMH#] Location Count MP :  671, CMH : 671
+11-06 16:03:04.342  7413 20820 I MediaContentSyncTask: [#CMH#] Total Sync Time :  246
+11-06 16:03:04.342  7413 20820 I BaseThreadPoolExecutor: [#CMH#] afterExecute FutureTask
+11-06 16:03:04.342  7413 20820 I ControllerEventHandler: [#CMH#] New Task for wait content sync job 
+11-06 16:03:04.342  7413 20820 I BaseThreadPoolExecutor: [#CMH#] Task com.samsung.cmh.database.MediaContentSyncTask@c80853c is submitted
+11-06 16:03:04.355 26377 26436 I BSL@BixbySearch: (BaseCollector:: GALLERY) checkDeleteItems(): performOnChange: sqlSyncCount: 3720
+11-06 16:03:04.372 26377 26436 I BSL@BixbySearch: (BaseCollector:: GALLERY) checkUpdatedItems(): query with selection: _id <= 2147499421 AND ( timestamp > 1793955782391 OR (timestamp = 1793955782391 AND _id > 2147499419 ))
+11-06 16:03:04.390 26377 26436 I BSL@BixbySearch: (BaseCollector:: GALLERY) checkUpdatedItems(): info: update: 1
+11-06 16:03:04.393 26377 26436 I BSL@BixbySearch: (BaseCollector:: GALLERY) performOnChange(): Any change ? true Duration: 127 ms.
+11-06 16:03:04.393 26377 26436 I BSL@BixbySearch: (BaseCollector:: GALLERY) findChanges: changeFound= true, added= 0, modified= 1, removed= 0 mNeedToClearData= false
+11-06 16:03:04.401 26377 26428 D SamsungAnalytics605026: SendLog Result = 3
+11-06 16:03:04.411  7413 20820 I MediaContentSyncTask: [#CMH#] No of Row (SEC MP :  3720, Max Id : 2147499421) (CMH : 3720, Max Id : 2147499421) - Time :69
+11-06 16:03:04.456 26377 26436 I BSL@BixbySearch: (IndexManager) [handler:GALLERY] entering in updateIndex():  
+11-06 16:03:04.456 26377 26436 I BSL@BixbySearch: (IndexManager) Update index for package : com.sec.android.gallery3d Docs size = 1
+11-06 16:03:04.456 26377 26436 I BSL@BixbySearch: (IndexManager) [UPDATE] pkgName=[com.sec.android.gallery3d], luceneDocument=[2147499419]
+11-06 16:03:04.457 26377 26436 I BSL@BixbySearch: (IndexManager) [handler:GALLERY] entering in updateDocumentList():  packageName: com.sec.android.gallery3d updateList.size():1
+11-06 16:03:04.457 26377 26436 I BSL@BixbySearch: (IndexManager) Facet support: true pkg: com.sec.android.gallery3d
+11-06 16:03:04.458 26377 26436 I BSL@BixbySearch: (IndexManager) getTaxonomyWriter: NIOFSDirectory@/data/data/com.samsung.android.bixby.service/files/bixbysearch/indexes/com.sec.android.gallery3d/facet lockFactory=org.apache.lucene.store.NativeFSLockFactory@d00107f
+11-06 16:03:04.458 26377 26436 D BixbySearchDirectoryTaxonomyWriter: Creating index writer config for directory taxonomy writer
+11-06 16:03:04.472  1432  1555 D NetworkController.MobileSignalController(0/2147483647): onSignalStrengthsChanged signalStrength=SignalStrength:{mCdma=Invalid,mGsm=Invalid,mWcdma=CellSignalStrengthWcdma: ss=-73 ber=99 rscp=-69 ecno=0 level=4,mTdscdma=Invalid,mLte=Invalid,mNr=Invalid,SignalBarInfo{ wcdmaLevel=4 },rat=3,primary=CellSignalStrengthWcdma} level=4
+11-06 16:03:04.473  1432  1555 D NetworkController.MobileSignalController(0/2147483647): getMobileIconGroup(): 0
+11-06 16:03:04.482  7413 20820 I MediaContentSyncTask: [#CMH#] Update ITEM :  0
+11-06 16:03:04.484 26377 26428 D SamsungAnalytics605026: SendLog Result = 3
+11-06 16:03:04.522 26377 26436 I BSL@BixbySearch: (IndexManager) initIndexWriter(): packageName com.sec.android.gallery3d
+11-06 16:03:04.559 26377 26436 I BSL@BixbySearch: (IndexManager) [UPDATE] Done pkgName: com.sec.android.gallery3d updateList.size():1
+11-06 16:03:04.560 26377 26436 I BSL@BixbySearch: (IndexManager) [handler:GALLERY] entering in closeIndexWriter():  
+11-06 16:03:04.619  7413 20820 I MediaContentSyncLocation: [#CMH#] Location Count MP :  671, CMH : 671
+11-06 16:03:04.619  7413 20820 I MediaContentSyncTask: [#CMH#] Total Sync Time :  277
+11-06 16:03:04.619  7413 20820 I BaseThreadPoolExecutor: [#CMH#] afterExecute FutureTask
+11-06 16:03:04.619  7413 20820 I ControllerEventHandler: [#CMH#]  mCustomPolicyIgnoredCalled status:  false ignoring check
+11-06 16:03:04.644  7413  7470 I ControllerEventHandler: [#CMH#] POI pending item is null 
+11-06 16:03:04.672 26377 26436 I BSL@BixbySearch: (IndexSearcherManager) [handler:GALLERY] entering in refreshSearcherManager():  refreshSearcherManager for pkg com.sec.android.gallery3d
+11-06 16:03:04.672 26377 26436 I BSL@BixbySearch: (IndexManager) [handler:GALLERY] leaving from closeIndexWriter():  
+11-06 16:03:04.672 26377 26436 I BSL@BixbySearch: (IndexManager) [handler:GALLERY] leaving from updateIndex():  
+11-06 16:03:04.672 26377 26436 I BSL@BixbySearch: (BaseCollector:: GALLERY) receiveAck: 0
+11-06 16:03:04.679 26377 26428 D SamsungAnalytics605026: SendLog Result = 3
+11-06 16:03:04.688 26377 26436 I BSL@BixbySearch: (BaseCollector:: GALLERY) fetch: fetching took  294 ms
+11-06 16:03:04.688 26377 26436 I BSL@BixbySearch: (BaseCollector:: GALLERY) notifyIndexChange

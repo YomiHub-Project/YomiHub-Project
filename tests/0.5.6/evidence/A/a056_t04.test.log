@@ -1,0 +1,104 @@
+== flutter test 2026-11-11T05:03:55
+00:00 +0: loading D:/yh/build/mangayomi/test/yh_056_a_test.dart
+test/yh_056_a_test.dart:317:40: Error: 'Size' is imported from both 'dart:ffi' and 'dart:ui'.
+      tester.view.physicalSize = const Size(320, 640);
+                                       ^^^^
+00:00 +0 -1: loading D:/yh/build/mangayomi/test/yh_056_a_test.dart [E]
+  Failed to load "D:/yh/build/mangayomi/test/yh_056_a_test.dart":
+  Compilation failed for testPath=D:/yh/build/mangayomi/test/yh_056_a_test.dart: test/yh_056_a_test.dart:317:40: Error: 'Size' is imported from both 'dart:ffi' and 'dart:ui'.
+        tester.view.physicalSize = const Size(320, 640);
+                                         ^^^^
+  .
+  Error: The Dart compiler exited unexpectedly.
+  package:flutter_tools/src/base/common.dart 34:3  throwToolExit
+  package:flutter_tools/src/compile.dart 1024:11   DefaultResidentCompiler._compile.<fn>
+  dart:async/zone_root.dart 48:47                  _rootRunUnary
+  dart:async/zone.dart 816:35                      _CustomZone.runUnary
+  dart:async/future_impl.dart 948:45               Future._propagateToListeners.handleValueCallback
+  dart:async/future_impl.dart 977:13               Future._propagateToListeners
+  dart:async/future_impl.dart 862:9                Future._propagateToListeners
+  dart:async/future_impl.dart 720:5                Future._completeWithValue
+  dart:async/future_impl.dart 804:7                Future._asyncCompleteWithValue.<fn>
+  dart:async/zone_root.dart 35:13                  _rootRun
+  dart:async/zone.dart 810:35                      _CustomZone.run
+  dart:async/zone.dart 702:7                       _CustomZone.runGuarded
+  dart:async/zone.dart 743:23                      _CustomZone.bindCallbackGuarded.<fn>
+  dart:async/schedule_microtask.dart 40:35         _microtaskLoop
+  dart:async/schedule_microtask.dart 49:5          _startMicrotaskLoop
+  dart:isolate-patch/isolate_patch.dart 127:13     _runPendingImmediateCallback
+  dart:isolate-patch/isolate_patch.dart 193:5      _RawReceivePort._handleMessage
+  
+00:00 +0 -1: D:/yh/build/mangayomi/test/yh_049_test.dart: 0.4.9: version / user agent
+00:00 +1 -1: D:/yh/build/mangayomi/test/yh_049_test.dart: DbWriteQueue (logs_6: async write transaction already in progress) runs writes in order, one at a time
+00:00 +2 -1: D:/yh/build/mangayomi/test/yh_049_test.dart: DbWriteQueue (logs_6: async write transaction already in progress) is re-entrant (nested write does not deadlock)
+00:00 +3 -1: D:/yh/build/mangayomi/test/yh_049_test.dart: DbWriteQueue (logs_6: async write transaction already in progress) an error does not block the next write
+00:00 +4 -1: D:/yh/build/mangayomi/test/yh_049_test.dart: vBook bridge recognises a vBook repository index
+00:00 +5 -1: D:/yh/build/mangayomi/test/yh_049_test.dart: vBook bridge maps entries to sources (type, language, relative paths, engines skipped)
+00:00 +6 -1: D:/yh/build/mangayomi/test/yh_049_test.dart: vBook bridge builds the extension script from plugin.zip
+00:00 +7 -1: D:/yh/build/mangayomi/test/yh_049_test.dart: vBook bridge refuses encrypted extensions with a clear message
+00:00 +8 -1: D:/yh/build/mangayomi/test/yh_049_test.dart: vBook bridge runtime asset contains the transpiler and the adapter
+00:00 +9 -1: D:/yh/build/mangayomi/test/yh_049_test.dart: Telegram backup (logs_6: chat_id is empty / chat not found) bot token never reaches the log
+00:00 +10 -1: D:/yh/build/mangayomi/test/yh_049_test.dart: Telegram backup (logs_6: chat_id is empty / chat not found) Chat ID is optional (auto-detected from getUpdates)
+00:00 +11 -1: D:/yh/build/mangayomi/test/yh_049_test.dart: update sources follow the "Website Update Apps" sheet order
+00:00 +12 -1: D:/yh/build/mangayomi/test/yh_049_test.dart: GitHub projects of 0.4.9 are listed in About
+00:00 +13 -1: D:/yh/build/mangayomi/test/yh_049_test.dart: no Anime47 account is shipped inside the extension
+00:00 +14 -1: D:/yh/build/mangayomi/test/yh_049_test.dart: every tr() text has an English translation
+00:04 +14 -1: D:/yh/build/mangayomi/test/yh_054_test.dart: (setUpAll)
+IsarCore using libmdbx: v0.13.8-temp-upstream-fix
+00:04 +14 -1: D:/yh/build/mangayomi/test/yh_049_test.dart: every tr() text has an English translation
+00:04 +15 -1: D:/yh/build/mangayomi/test/yh_049_test.dart: every tr() text has an English translation
+00:04 +16 -1: D:/yh/build/mangayomi/test/yh_049_test.dart: every tr() text has an English translation
+00:04 +17 -1: D:/yh/build/mangayomi/test/yh_049_test.dart: every tr() text has an English translation
+00:06 +18 -1: D:/yh/build/mangayomi/test/yh_049_test.dart: every tr() text has an English translation
+00:06 +19 -1: D:/yh/build/mangayomi/test/yh_049_test.dart: every tr() text has an English translation
+00:07 +20 -1: D:/yh/build/mangayomi/test/yh_049_test.dart: every tr() text has an English translation
+00:07 +21 -1: D:/yh/build/mangayomi/test/yh_049_test.dart: every tr() text has an English translation
+00:07 +22 -1: D:/yh/build/mangayomi/test/yh_049_test.dart: every tr() text has an English translation
+00:07 +23 -1: D:/yh/build/mangayomi/test/yh_049_test.dart: every tr() text has an English translation
+00:07 +24 -1: D:/yh/build/mangayomi/test/yh_049_test.dart: every tr() text has an English translation
+00:08 +24 -1: D:/yh/build/mangayomi/test/yh_055_test.dart: (setUpAll)
+IsarCore using libmdbx: v0.13.8-temp-upstream-fix
+00:08 +24 -1: D:/yh/build/mangayomi/test/yh_049_test.dart: every tr() text has an English translation
+00:08 +25 -1: D:/yh/build/mangayomi/test/yh_049_test.dart: every tr() text has an English translation
+00:08 +26 -1: D:/yh/build/mangayomi/test/yh_049_test.dart: every tr() text has an English translation
+00:08 +27 -1: D:/yh/build/mangayomi/test/yh_049_test.dart: every tr() text has an English translation
+00:08 +28 -1: D:/yh/build/mangayomi/test/yh_049_test.dart: every tr() text has an English translation
+00:08 +29 -1: D:/yh/build/mangayomi/test/yh_049_test.dart: every tr() text has an English translation
+00:13 +29 -2: D:/yh/build/mangayomi/test/yh_049_test.dart: every tr() text has an English translation [E]
+  Expected: empty
+    Actual: [
+              'Kiểm Tra Cập Nhật',
+              'Đang kiểm tra cập nhật tiện ích…',
+              'Đã kiểm tra cập nhật tiện ích hoàn tất.',
+              'Lỗi kiểm tra cập nhật: {p0}',
+              'Số lượng bản sao lưu',
+              'Không giới hạn',
+              '{p0} bản gần nhất (tự động dọn dẹp các bản cũ hơn)',
+              'Số lượng bản sao lưu',
+              'Không giới hạn',
+              '{p0} bản gần nhất',
+              'Tối ưu hóa cấu hình cho AMD Ryzen / CPU đa luồng',
+              'Tự động cấu hình giải mã Direct3D 11 an toàn (auto-safe) và tối ưu luồng xử lý isolate tránh giật lag hoặc thiếu tính năng trên chip AMD Ryzen.',
+              'Tối ưu'
+            ]
+  Kiểm Tra Cập Nhật
+  Đang kiểm tra cập nhật tiện ích…
+  Đã kiểm tra cập nhật tiện ích hoàn tất.
+  Lỗi kiểm tra cập nhật: {p0}
+  Số lượng bản sao lưu
+  Không giới hạn
+  {p0} bản gần nhất (tự động dọn dẹp các bản cũ hơn)
+  Số lượng bản sao lưu
+  Không giới hạn
+  {p0} bản gần nhất
+  
+  package:matcher                                     expect
+  package:flutter_test/src/widget_tester.dart 473:18  expect
+  test\yh_049_test.dart 197:5                         main.<fn>
+  
+00:13 +29 -2: Some tests failed.
+
+Failing tests:
+  D:/yh/build/mangayomi/test/yh_049_test.dart: every tr() text has an English translation
+  D:/yh/build/mangayomi/test/yh_056_a_test.dart: loading D:/yh/build/mangayomi/test/yh_056_a_test.dart
+test exit 1

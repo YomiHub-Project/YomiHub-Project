@@ -1,0 +1,30 @@
+00:00 +0: loading D:/yh/build/mangayomi/test/widgets/onboarding_screen_test.dart
+00:00 +0: on a TV the url field takes focus, so OK opens the keyboard
+══╡ EXCEPTION CAUGHT BY FLUTTER TEST FRAMEWORK ╞════════════════════════════════════════════════════
+The following TestFailure was thrown running a test:
+Expected: true
+  Actual: <false>
+
+When the exception was thrown, this was the stack:
+#4      main.<anonymous closure>.<anonymous closure> (file:///D:/yh/build/mangayomi/test/widgets/onboarding_screen_test.dart:566:7)
+<asynchronous suspension>
+#5      testWidgets.<anonymous closure>.<anonymous closure> (package:flutter_test/src/widget_tester.dart:192:15)
+<asynchronous suspension>
+#6      TestWidgetsFlutterBinding._runTestBody (package:flutter_test/src/binding.dart:1953:5)
+<asynchronous suspension>
+<asynchronous suspension>
+(elided one frame from package:stack_trace)
+
+This was caught by the test expectation on the following line:
+  file:///D:/yh/build/mangayomi/test/widgets/onboarding_screen_test.dart line 566
+The test description was:
+  the url field takes focus, so OK opens the keyboard
+════════════════════════════════════════════════════════════════════════════════════════════════════
+00:03 +0 -1: on a TV the url field takes focus, so OK opens the keyboard [E]
+  Test failed. See exception logs above.
+  The test description was: the url field takes focus, so OK opens the keyboard
+  
+00:04 +0 -1: Some tests failed.
+
+Failing tests:
+  D:/yh/build/mangayomi/test/widgets/onboarding_screen_test.dart: on a TV the url field takes focus, so OK opens the keyboard

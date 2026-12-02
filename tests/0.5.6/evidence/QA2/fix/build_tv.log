@@ -1,0 +1,20 @@
+[16:45:42] === Bß║«T ─Éß║ªU QUY TR├îNH BUILD YOMIHUB 0.5.6 (step=tv, ver=0.5.6+48) ===
+[16:45:42] app_name = YumiHub Android TV
+[16:45:42] > flutter.bat build apk --no-pub --release --split-per-abi --target-platform android-arm,android-arm64,android-x64 --split-debug-info D:\yh\symbols_tv --dart-define=IS_TV_BUILD=true --dart-define=APP_NAME=YumiHub Android TV
+[17:04:53] --- Kiß╗âm tra to├án diß╗çn APK: YumiHub-Android-TV-0.5.6-arm64-v8a.apk ---
+[17:04:59] Nß╗Öi dung thß╗▒c APK hß╗úp lß╗ç: libapp.so (32.3 MB), libflutter.so (11.2 MB), 63 assets
+[17:05:03] X├üC MINH N├éNG Cß║ñP ABI Hß╗óP Lß╗å: arm64-v8a (0.5.4 code=2046 -> 0.5.6 code=2048)
+[17:05:03] Kiß╗âm tra chß╗» k├╜ sß╗æ bß║▒ng apksigner...
+[17:05:08] X├üC MINH TH├ÇNH C├öNG: YumiHub-Android-TV-0.5.6-arm64-v8a.apk | Label: YumiHub Android TV | ABI: arm64-v8a | Ver: 0.5.6 (2048) | Chß╗» k├╜: Hß╗óP Lß╗å (168.7 MB)
+[17:05:08] --- Kiß╗âm tra to├án diß╗çn APK: YumiHub-Android-TV-0.5.6-armeabi-v7a.apk ---
+[17:05:08] Nß╗Öi dung thß╗▒c APK hß╗úp lß╗ç: libapp.so (34.2 MB), libflutter.so (8.2 MB), 63 assets
+[17:05:12] X├üC MINH N├éNG Cß║ñP ABI Hß╗óP Lß╗å: armeabi-v7a (0.5.4 code=1046 -> 0.5.6 code=1048)
+[17:05:12] Kiß╗âm tra chß╗» k├╜ sß╗æ bß║▒ng apksigner...
+[17:05:13] X├üC MINH TH├ÇNH C├öNG: YumiHub-Android-TV-0.5.6-armeabi-v7a.apk | Label: YumiHub Android TV | ABI: armeabi-v7a | Ver: 0.5.6 (1048) | Chß╗» k├╜: Hß╗óP Lß╗å (165.5 MB)
+[17:05:13] --- Kiß╗âm tra to├án diß╗çn APK: YumiHub-Android-TV-0.5.6-x86_64.apk ---
+[17:05:13] Nß╗Öi dung thß╗▒c APK hß╗úp lß╗ç: libapp.so (33.6 MB), libflutter.so (12.4 MB), 63 assets
+[17:05:16] X├üC MINH N├éNG Cß║ñP ABI Hß╗óP Lß╗å: x86_64 (0.5.4 code=4046 -> 0.5.6 code=4048)
+[17:05:16] Kiß╗âm tra chß╗» k├╜ sß╗æ bß║▒ng apksigner...
+[17:05:16] X├üC MINH TH├ÇNH C├öNG: YumiHub-Android-TV-0.5.6-x86_64.apk | Label: YumiHub Android TV | ABI: x86_64 | Ver: 0.5.6 (4048) | Chß╗» k├╜: Hß╗óP Lß╗å (178.0 MB)
+[17:05:17] app_name = YomiHub
+[17:05:17] === QUY TR├îNH BUILD YOMIHUB 0.5.6 HO├ÇN Tß║ñT TH├ÇNH C├öNG (step=tv) ===

@@ -1,0 +1,22 @@
+== build_056_android.ps1 -step tv
+[21:49:42] === Bß║«T ─Éß║ªU QUY TR├îNH BUILD YOMIHUB 0.5.6 (step=tv, ver=0.5.6+48) ===
+[21:49:42] app_name = YumiHub Android TV
+[21:49:42] > flutter.bat build apk --no-pub --release --split-per-abi --target-platform android-arm,android-arm64,android-x64 --split-debug-info D:\yh\symbols_tv --dart-define=IS_TV_BUILD=true --dart-define=APP_NAME=YumiHub Android TV
+[22:04:19] --- Kiß╗âm tra to├án diß╗çn APK: YumiHub-Android-TV-0.5.6-arm64-v8a.apk ---
+[22:04:23] Nß╗Öi dung thß╗▒c APK hß╗úp lß╗ç: libapp.so (32.3 MB), libflutter.so (11.2 MB), 63 assets
+[22:04:26] X├üC MINH N├éNG Cß║ñP ABI Hß╗óP Lß╗å: arm64-v8a (0.5.4 code=2046 -> 0.5.6 code=2048)
+[22:04:26] Kiß╗âm tra chß╗» k├╜ sß╗æ bß║▒ng apksigner...
+[22:04:31] X├üC MINH TH├ÇNH C├öNG: YumiHub-Android-TV-0.5.6-arm64-v8a.apk | Label: YumiHub Android TV | ABI: arm64-v8a | Ver: 0.5.6 (2048) | Chß╗» k├╜: Hß╗óP Lß╗å (168.7 MB)
+[22:04:33] --- Kiß╗âm tra to├án diß╗çn APK: YumiHub-Android-TV-0.5.6-armeabi-v7a.apk ---
+[22:04:34] Nß╗Öi dung thß╗▒c APK hß╗úp lß╗ç: libapp.so (34.2 MB), libflutter.so (8.2 MB), 63 assets
+[22:04:36] X├üC MINH N├éNG Cß║ñP ABI Hß╗óP Lß╗å: armeabi-v7a (0.5.4 code=1046 -> 0.5.6 code=1048)
+[22:04:36] Kiß╗âm tra chß╗» k├╜ sß╗æ bß║▒ng apksigner...
+[22:04:37] X├üC MINH TH├ÇNH C├öNG: YumiHub-Android-TV-0.5.6-armeabi-v7a.apk | Label: YumiHub Android TV | ABI: armeabi-v7a | Ver: 0.5.6 (1048) | Chß╗» k├╜: Hß╗óP Lß╗å (165.5 MB)
+[22:04:39] --- Kiß╗âm tra to├án diß╗çn APK: YumiHub-Android-TV-0.5.6-x86_64.apk ---
+[22:04:41] Nß╗Öi dung thß╗▒c APK hß╗úp lß╗ç: libapp.so (33.6 MB), libflutter.so (12.4 MB), 63 assets
+[22:04:42] X├üC MINH N├éNG Cß║ñP ABI Hß╗óP Lß╗å: x86_64 (0.5.4 code=4046 -> 0.5.6 code=4048)
+[22:04:42] Kiß╗âm tra chß╗» k├╜ sß╗æ bß║▒ng apksigner...
+[22:04:45] X├üC MINH TH├ÇNH C├öNG: YumiHub-Android-TV-0.5.6-x86_64.apk | Label: YumiHub Android TV | ABI: x86_64 | Ver: 0.5.6 (4048) | Chß╗» k├╜: Hß╗óP Lß╗å (178.0 MB)
+[22:04:45] app_name = YomiHub
+[22:04:45] === QUY TR├îNH BUILD YOMIHUB 0.5.6 HO├ÇN Tß║ñT TH├ÇNH C├öNG (step=tv) ===
+2026-11-11T22:04:46 tv exit=0

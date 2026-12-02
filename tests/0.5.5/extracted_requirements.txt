@@ -1,0 +1,60 @@
+=================== SHEET: Feature Check ===================
+[1] STT: Android GitHub Project: YomiHub - Feature Check - Kiểm Tra Tính Năng | VI: 
+[2] STT: STT | VI: Yêu Cầu Cần Thực Hiện, Kiểm Tra
+[3] STT: 1 | VI: Kiểm tra cập nhật, tính năng mới, đồng thời tiến hành tối ưu hoá code rồi bổ sung vào ứng dụng các tính năng mới, các cập nhật mới các hạng mục, các project có trong sheet Project GitHub.
+[4] STT: 2 | VI: Nâng cấp ứng dụng, bắt buộc tối ưu hoá tất cả các đoạn code với 1 vài cập nhật mới, yêu cầu mới của các project Github và các yêu cầu sửa đổi được đưa ra trong sheet YomiHub Update, sau đó tích hợp thẳng vào ứng dụng (lưu ý toàn bộ yêu cầu trong sheet YomiHub Update là bắt buộc)
+[5] STT: 3 | VI: Đọc file nhật ký hoạt động của ứng dụng và khắc phục lỗi ghi trong đó.
+[6] STT: 4 | VI: Kiểm tra tính tương thích, độ đồng nhất, ngôn ngữ thiết kế của bộ giao diện giữa các phiên bản ứng dụng Android và Windows.
+[7] STT: 5 | VI: Khả năng đồng bộ với các thư viện khác, đặc biệt là lỗi không đồng bộ Extension Repo của các project GitHub trên, đặc biệt là Aniyomi, Nekoyomi, Kotatsu, Ireader, Aidoku và LNReader
+[8] STT: 6 | VI: Khả năng tương thích của các Extension Repo có sẵn với ứng dụng; sử dụng các extension repo được cung cấp sẵn trong sheet Extension Repo để kiểm chứng.
+[9] STT: 7 | VI: Khả năng tải xuống ổn định, đầy đủ của các Extension; Khả năng tương thích và hoạt động ổn định, đầy đủ của bộ lọc với các Extension
+[10] STT: 8 | VI: Khả năng tương thích, check lỗi kỹ thuật của bộ giao diện; Kiểm tra các tính năng, độ ổn định của Liquid Glass
+[11] STT: 9 | VI: Khả năng tương thích của các extension với ứng dụng.
+[12] STT: 10 | VI: Độ ổn định của tính năng Mangayomi Extension Server, Mangayomi ApkBridge, MiHon Extension Server.
+[13] STT: 11 | VI: Mức độ ổn định của trình duyệt, cập nhật dựa trên nhân Chromium và Firefox.
+[14] STT: 12 | VI: Khả năng hoạt động, tính ổn định và cập nhật các tính năng VPN & DNS, AdBlock có trong mục Project GitHub.
+[15] STT: 13 | VI: Kiểm tra lỗi không load được chương và không load được hình của các extension Novel và Comic, kiểm tra tính năng cuộn vô hạn của các extension Comic và Novel.
+[16] STT: 14 | VI: Độ ổn định, check lỗi các tính năng đọc file ebook và PDF
+[17] STT: 15 | VI: Độ ổn định, check lỗi tính năng Picture-in-Picture (PiP); Kiểm tra tính năng PiP đối với các extension trong sheet Website Extension.
+[18] STT: 16 | VI: Độ ổn định, cập nhật bộ tính năng Web Scanner.
+[19] STT: 17 | VI: Kiểm tra, check lỗi tính năng đổi URL, tên miền và cưỡng chế đổi URL, tên miền của ứng dụng đối với extension; check xem sau khi đổi tên miền hoặc cưỡng chế đổi tên miền thì tiện ích có hoạt động bình thường không.
+[20] STT: 18 | VI: Đối chiếu và thống nhất ngôn ngữ, cách bố trí của bộ giao diện ứng dụng bản Windows và Android.
+[21] STT: 19 | VI: Kiểm tra độ ổn định, check lỗi của tính năng Cloudflare và Cloudflare Bypass.
+[22] STT: 20 | VI: Kiểm tra tính năng Check For Update, đối với các đường dẫn có trong sheet 'Website Update Apps'
+[23] STT: 21 | VI: Khi mở ứng dụng, hãy quét thông tin về các Extension Repo trên các website có trong sheet Website Scan - Extension Repo , khi người dùng vào mục Extension Repo thì sẽ tự động gợi ý các Extension Repo có sẵn trên các website đó, nếu Extension Repo đó đã có sẵn thì thôi không hiển thị nữa.
+[24] STT: 22 | VI: Kiểm tra độ ổn định và tiến hành vá lỗi, sửa đổi tính năng Thư mục cục bộ nằm trong mục Tải Xuống, cho phép thêm nhiều thư mục cục bộ khác nhau.
+[25] STT: 23 | VI: Kiểm tra, tối ưu hóa bộ giao diện loading khi mở ứng dụng, thiết kế logo trong giao diện loading thành logo bo tròn, thêm hiệu ứng animation giữa lúc chuyển từ màn hình logo ứng dụng sang giao diện loading, cụ thể là hiệu ứng từ hình vuông bo lại thành hình tròn, vẫn giữ thời gian giao diện loading dài 5 giây.
+[26] STT: 24 | VI: Kiểm tra khả năng hoạt động, độ ổn định của tính năng AirDrop & Quicksharing, bao gồm khả năng chuyển file giữa các thiết bị với nhau, khả năng chuyển file giữa điện thoại với điện thoại, điện thoại với máy tính và giữa máy tính với máy tính.
+[27] STT: 25 | VI: Kiểm tra khả năng hoạt động, độ ổn định của tính năng trình theo dõi (tracker) trong ứng dụng.
+[28] STT: 26 | VI: Kiểm tra tính năng Short Video & Video Short Scroll.
+[29] STT: 27 | VI: Kiểm tra và biên dịch các văn bản trong ứng dụng sang mọi ngôn ngữ mà ứng dụng này hỗ trợ.
+[30] STT: 28 | VI: Kiểm tra, viết lại, tối ưu hóa code để hoạt động hiệu quả, đúng yêu cầu; đồng thời tối ưu hóa dung lượng, tốc độ xử lý, độ mượt của ứng dụng.
+[31] STT: 29 | VI: Kiểm tra bộ tính năng Image Translation của ứng dụng.
+[32] STT: 30 | VI: Kiểm tra xem có đoạn văn bản nào trong ứng dụng chưa tiến hành phiên dịch ra các ngôn ngữ khác thì tiến hành phiên dịch.
+[33] STT: 31 | VI: Kiểm tra danh sách dự án mã nguồn mở trong Project GitHub, đối chiếu với danh sách Dự Án GitHub đã sử dụng, dự án nào chưa được thêm vào thì hãy bổ sung vào.
+[34] STT: 32 | VI: Kiểm tra bộ tính năng ghi lỗi vào Nhật Ký Ứng Dụng; bắt buộc phải ghi vào Nhật Ký Ứng Dụng các lỗi phát sinh trong quá trình sử dụng ứng dụng, đặc biệt nhưng không giới hạn ở các tính năng: Extension không load được nội dung, Giải CloudFlare thất bại, Giải CloudFlare thành công nhưng extension vẫn không load được ứng dụng, Tải xuống không thành công, Video không tải được, Video không thoát được, Trình phát video không lưu đúng vị trí đã xem, Tính năng quét bộ lọc không hoạt động, Không thể truy cập vào cài đặt Wifi thiết bị, Không thể tải nội dung trong tiện ích,...
+[35] STT: 33 | VI: Kiểm tra bộ tính năng hợp nhất tiện ích.
+[36] STT: 34 | VI: Kiểm tra và cập nhật lại các cài đặt ngôn ngữ và NSFW của các Extension trong sheet Website Extension.
+[37] STT: 35 | VI: Kiểm tra hoạt động ổn định của bộ tính năng Health Connect tích hợp trong ứng dụng.
+[38] STT: 36 | VI: Kiểm tra hoạt động ổn định và check lại bộ giao diện dựa trên sheet Google Play Books Screenshot của bộ tính năng Google Play Books tích hợp trong ứng dụng.
+[39] STT: 37 | VI: Kiểm tra giao diện sau khi hợp nhất của các bộ theo hướng dẫn ở trong sheet Merge, hãy tiến hành thử nghiệm bằng các extension ở trong các extension repo được cung cấp sẵn trong sheet Extension Repo, thêm ký hiệu để đánh dấu bộ nào đã hợp nhất.
+[40] STT: 38 | VI: Kiểm tra hoạt động của tính năng Hợp nhất tiện ích, kiểm tra xem người dùng có thể thêm cài đặt tự chọn các tiện ích để hợp nhất với nhau; đưa toàn bộ tính năng này vào cài đặt Hợp Nhất Tiện Ích.
+[41] STT: 39 | VI: Kiểm tra xem còn lỗi không lưu lại vị trí video đã xem trước đó để lần sau vào xem tiếp bắt đầu xem ngay từ vị trí đó, nếu chưa khắc phục được thì hãy quét các project Aniyomi, Nekoyomi, Mangayomi và Resume A Video để khắc phục lỗi này.
+[42] STT: 40 | VI: Kiểm tra khả năng hoạt động đầy đủ của tính năng Booru App; nếu có lỗi phát sinh thì tối ưu hóa code của bộ project Booru Project để vá lỗi.
+[43] STT: 41 | VI: Kiểm tra khả năng hoạt động ổn định của cài đặt cho phép bật tắt các bộ tính năng, extension repo của Truyện, Phim & Điện Ảnh, Tiểu Thuyết.
+[44] STT: 42 | VI: Kiểm tra lỗi của tính năng sao lưu bằng Telegram, nếu vẫn lỗi thì tối ưu hóa, tích hợp toàn bộ code của bộ project "Telegram Bot Project", đồng thời tham khảo project Kotatsu để khắc phục.
+[45] STT: 43 | VI: Kiểm tra hoạt động tổng thể của ứng dụng xem có lỗi giật lag nào không, đặc biệt là các cập nhật của ứng dụng nêu ra trong sheet YomiHub Update và sheet Feature Check; nếu có hãy khắc phục; Yêu cầu quay video lại và chụp ảnh màn hình quá trình kiểm tra. Lưu Ý: Chắc chắn phải kiểm tra tất cả tính năng và các Website Extension của ứng dụng, và phải chắc chắn rằng mọi quá trình kiểm tra, quay video, chụp ảnh màn hình phải đúng tính năng, đúng cài đặt, và chắc chắn là tiến hành trong ứng dụng.
+
+=================== SHEET: YomiHub Update ===================
+[1] C1: Android GitHub Project: YomiHub Update
+[2] C1: Đọc file nhật ký hoạt động của ứng dụng và khắc phục lỗi và các cảnh báo ghi trong đó; tối ưu code để ứng dụng chạy mượt hơn.
+[3] C1: Kiểm tra xem còn project GitHub nào chưa bổ sung vào mục Dự Án GitHub đã sử dụng thì bổ sung vào.
+[4] C1: Chuyển tất cả các cài đặt Tạo Bản Sao Lưu, Khôi Phục Sao Lưu, Tần Suất Sao Lưu, Mức Nén Sao Lưu, Vị Trí Sao Lưu, Sao Lưu Đám Mây, Đồng Bộ, Các cài đặt sao lưu của Booru App vào chung 1 mục cài đặt tên là "Sao Lưu & Đồng Bộ", đặt mục này trong menu Cài Đặt và menu Thêm.
+[5] C1: Đưa các cài đặt bật tắt tính năng Google Play Books và Booru App vào chung bộ tính năng Bật/Tắt tính năng & Nguồn mở rộng.
+[6] C1: Quét mã nguồn của các bộ project Yomikiru, Yomihon, Zenshin, Nyora, Nuvio và Mangayomi Server, tối ưu hóa và tích hợp toàn bộ các tính năng của các bộ project vào trong ứng dụng.
+[7] C1: Quét mã nguồn của bộ project Frank Yomik, Browser Fingerprint, Anti-bot Signature Project trong sheet Project GitHub, tối ưu hóa code và tích hợp đầy đủ bộ tính năng vào trong ứng dụng.
+[8] C1: Tính năng Resume A Video, phát video từ vị trí thoát trước đó hiện bị lỗi, hãy quét mã của các bộ project Resume A Video, Aniyomi, Nekoyomi, Mangayomi để khắc phục lỗi này.
+[9] C1: Thêm nút 'Kiểm Tra Cập Nhật' vào mục Tiện Ích trong mục Duyệt ngoài màn hình chính ứng dụng.
+[10] C1: Quét mã nguồn bộ project Video Short Scroll, kết hợp với các cài đặt tính năng Short Video có sẵn trong ứng dụng, mở khoá toàn bộ tính năng Short Video cho tất cả các extension bên ngoài có hỗ trợ bộ tính năng này.
+[11] C1: Ứng dụng rất hay bị treo, lag, bị văng trong quá trình sử dụng, hãy sửa lại lỗi này.
+[12] C1: Ứng dụng trên phiên bản Windows, đặc biệt là AMD Ryzen 9 bị lỗi không có đầy đủ tính năng, hãy khắc phục.

@@ -1,0 +1,3 @@
+manga=500 chapters=50000 history=500 write_ms=767
+manga=2000 chapters=200000 history=2000 write_ms=3658
+manga=5000 chapters=500000 history=5000 write_ms=9453

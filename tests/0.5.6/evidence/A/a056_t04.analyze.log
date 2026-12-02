@@ -1,0 +1,7 @@
+== dart analyze 2026-11-11T05:00:14
+Analyzing repositories, yh_056_a_test.dart...
+
+  error - D:\A.I Project\yh\build\mangayomi\test\yh_056_a_test.dart:317:40 - The name 'Size' is defined in the libraries 'dart:ffi' and 'dart:ui (via 'package:flutter/material.dart' and 'package:flutter/services.dart')'. Try using 'as prefix' for one of the import directives, or hiding the name from all but one of the imports. - ambiguous_import
+
+1 issue found.
+analyze exit 3

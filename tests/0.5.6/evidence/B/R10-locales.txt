@@ -1,0 +1,25 @@
+R10 locale verification
+Date: 2026-11-11 10:02 Asia/Saigon
+Locale files: 18
+Keys checked: 10 pending keys in each locale; all present.
+Placeholder validation: {p0}/{p1} placeholders match pending templates for all affected strings.
+Play Books validation: existing localized key retained in all 18 locale files.
+
+ar: 10/10 pending keys; Play Books = كتب Play
+as: 10/10 pending keys; Play Books = প্লে বুক
+de: 10/10 pending keys; Play Books = Play Books
+en: 10/10 pending keys; Play Books = Play Books
+es_419: 10/10 pending keys; Play Books = Play Libros
+es: 10/10 pending keys; Play Books = Play Libros
+fr: 10/10 pending keys; Play Books = Play Livres
+hi: 10/10 pending keys; Play Books = Play पुस्तकें
+id: 10/10 pending keys; Play Books = Play Buku
+it: 10/10 pending keys; Play Books = Play Libri
+ja: 10/10 pending keys; Play Books = Play ブックス
+ko: 10/10 pending keys; Play Books = Play 북
+pt_BR: 10/10 pending keys; Play Books = Play Livros
+pt: 10/10 pending keys; Play Books = Play Livros
+ru: 10/10 pending keys; Play Books = Play Книги
+th: 10/10 pending keys; Play Books = Play หนังสือ
+tr: 10/10 pending keys; Play Books = Play Kitaplar
+zh: 10/10 pending keys; Play Books = Play 图书

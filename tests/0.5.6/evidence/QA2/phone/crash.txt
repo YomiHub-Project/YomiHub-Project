@@ -1,0 +1,275 @@
+--------- beginning of crash
+10-31 13:54:28.482  1557 20738 I meow_lib: mtk-brm-commit-id:858052f1d0c344753541b21331c8063267b2218e
+10-31 13:54:28.482  1557 20738 I meow_lib: mtk-brm-change-id:I8f1714af0c8f09e69f657b1cd28e5836cb35e02f
+10-31 13:54:28.482  1557 20738 I meow_lib: mtk-brm-merge-id:none
+10-31 22:35:15.206  1942 15183 I meow_lib: mtk-brm-commit-id:858052f1d0c344753541b21331c8063267b2218e
+10-31 22:35:15.206  1942 15183 I meow_lib: mtk-brm-change-id:I8f1714af0c8f09e69f657b1cd28e5836cb35e02f
+10-31 22:35:15.206  1942 15183 I meow_lib: mtk-brm-merge-id:none
+11-01 19:37:26.374  4029 23722 E AndroidRuntime: FATAL EXCEPTION: OkHttp Dispatcher
+11-01 19:37:26.374  4029 23722 E AndroidRuntime: Process: com.yomihub.app, PID: 4029
+11-01 19:37:26.374  4029 23722 E AndroidRuntime: eu.kanade.tachiyomi.network.HttpException: HTTP error 403
+11-01 19:37:26.374  4029 23722 E AndroidRuntime: 	at q1.n(r8-map-id-e220b8c5ce91f74deda744d1048a85d59f75e841fe64212eebde1369c6b2135c:225)
+11-01 19:37:26.374  4029 23722 E AndroidRuntime: 	at e1.invokeSuspend(r8-map-id-e220b8c5ce91f74deda744d1048a85d59f75e841fe64212eebde1369c6b2135c:35)
+11-01 19:37:26.374  4029 23722 E AndroidRuntime: 	at kotlin.coroutines.jvm.internal.BaseContinuationImpl.resumeWith(r8-map-id-72d5e6e1eceed6e553a971b96affd6c64eaee007ab531bc944a67ab98c056132:11)
+11-01 19:37:26.374  4029 23722 E AndroidRuntime: 	at kotlinx.coroutines.DispatchedTask.run(r8-map-id-72d5e6e1eceed6e553a971b96affd6c64eaee007ab531bc944a67ab98c056132:127)
+11-01 19:37:26.374  4029 23722 E AndroidRuntime: 	at kotlinx.coroutines.EventLoopImplBase.processNextEvent(r8-map-id-72d5e6e1eceed6e553a971b96affd6c64eaee007ab531bc944a67ab98c056132:19)
+11-01 19:37:26.374  4029 23722 E AndroidRuntime: 	at kotlinx.coroutines.BlockingCoroutine.joinBlocking(r8-map-id-72d5e6e1eceed6e553a971b96affd6c64eaee007ab531bc944a67ab98c056132:24)
+11-01 19:37:26.374  4029 23722 E AndroidRuntime: 	at kotlinx.coroutines.BuildersKt__BuildersKt.runBlockingImpl(r8-map-id-72d5e6e1eceed6e553a971b96affd6c64eaee007ab531bc944a67ab98c056132:15)
+11-01 19:37:26.374  4029 23722 E AndroidRuntime: 	at kotlinx.coroutines.BuildersKt.runBlockingImpl(dex-id-e72acf06c323b9eee8a9cc0e21005b9a96217c3f-31207:1)
+11-01 19:37:26.374  4029 23722 E AndroidRuntime: 	at kotlinx.coroutines.BuildersKt__Builders_concurrentKt.runBlockingK(r8-map-id-72d5e6e1eceed6e553a971b96affd6c64eaee007ab531bc944a67ab98c056132:40)
+11-01 19:37:26.374  4029 23722 E AndroidRuntime: 	at kotlinx.coroutines.BuildersKt.runBlockingK(dex-id-e72acf06c323b9eee8a9cc0e21005b9a96217c3f-31208:1)
+11-01 19:37:26.374  4029 23722 E AndroidRuntime: 	at kotlinx.coroutines.BuildersKt__Builders_concurrentKt.runBlockingK$default(r8-map-id-72d5e6e1eceed6e553a971b96affd6c64eaee007ab531bc944a67ab98c056132:7)
+11-01 19:37:26.374  4029 23722 E AndroidRuntime: 	at kotlinx.coroutines.BuildersKt.runBlockingK$default(dex-id-e72acf06c323b9eee8a9cc0e21005b9a96217c3f-31209:1)
+11-01 19:37:26.374  4029 23722 E AndroidRuntime: 	at i.intercept(r8-map-id-e220b8c5ce91f74deda744d1048a85d59f75e841fe64212eebde1369c6b2135c:118)
+11-01 19:37:26.374  4029 23722 E AndroidRuntime: 	at okhttp3.internal.http.RealInterceptorChain.proceed(r8-map-id-72d5e6e1eceed6e553a971b96affd6c64eaee007ab531bc944a67ab98c056132:107)
+11-01 19:37:26.374  4029 23722 E AndroidRuntime: 	at j.intercept(r8-map-id-e220b8c5ce91f74deda744d1048a85d59f75e841fe64212eebde1369c6b2135c:2)
+11-01 19:37:26.374  4029 23722 E AndroidRuntime: 	at okhttp3.internal.http.RealInterceptorChain.proceed(r8-map-id-72d5e6e1eceed6e553a971b96affd6c64eaee007ab531bc944a67ab98c056132:107)
+11-01 19:37:26.374  4029 23722 E AndroidRuntime: 	at okhttp3.CompressionInterceptor.intercept(r8-map-id-72d5e6e1eceed6e553a971b96affd6c64eaee007ab531bc944a67ab98c056132:44)
+11-01 19:37:26.374  4029 23722 E AndroidRuntime: 	at okhttp3.internal.http.RealInterceptorChain.proceed(r8-map-id-72d5e6e1eceed6e553a971b96affd6c64eaee007ab531bc944a67ab98c056132:107)
+11-01 19:37:26.374  4029 23722 E AndroidRuntime: 	at eu.kanade.tachiyomi.network.interceptor.IgnoreGzipInterceptor.intercept(r8-map-id-72d5e6e1eceed6e553a971b96affd6c64eaee007ab531bc944a67ab98c056132:34)
+11-01 19:37:26.374  4029 23722 E AndroidRuntime: 	at okhttp3.internal.http.RealInterceptorChain.proceed(r8-map-id-72d5e6e1eceed6e553a971b96affd6c64eaee007ab531bc944a67ab98c056132:107)
+11-01 19:37:26.374  4029 23722 E AndroidRuntime: 	at okhttp3.logging.HttpLoggingInterceptor.intercept(r8-map-id-72d5e6e1eceed6e553a971b96affd6c64eaee007ab531bc944a67ab98c056132:18)
+11-01 19:37:26.374  4029 23722 E AndroidRuntime: 	at okhttp3.internal.http.RealInterceptorChain.proceed(r8-map-id-72d5e6e1eceed6e553a971b96affd6c64eaee007ab531bc944a67ab98c056132:107)
+11-01 19:37:26.374  4029 23722 E AndroidRuntime: 	at eu.kanade.tachiyomi.network.interceptor.UserAgentInterceptor.intercept(r8-map-id-72d5e6e1eceed6e553a971b96affd6c64eaee007ab531bc944a67ab98c056132:44)
+11-01 19:37:26.374  4029 23722 E AndroidRuntime: 	at okhttp3.internal.http.RealInterceptorChain.proceed(r8-map-id-72d5e6e1eceed6e553a971b96affd6c64eaee007ab531bc944a67ab98c056132:107)
+11-01 19:37:26.374  4029 23722 E AndroidRuntime: 	at eu.kanade.tachiyomi.network.interceptor.UncaughtExceptionInterceptor.intercept(r8-map-id-72d5e6e1eceed6e553a971b96affd6c64eaee007ab531bc944a67ab98c056132:8)
+11-01 19:37:26.374  4029 23722 E AndroidRuntime: 	at okhttp3.internal.http.RealInterceptorChain.proceed(r8-map-id-72d5e6e1eceed6e553a971b96affd6c64eaee007ab531bc944a67ab98c056132:107)
+11-01 19:37:26.374  4029 23722 E AndroidRuntime: 	at eu.kanade.tachiyomi.network.YomiNet.rewriteInterceptor$lambda$0(r8-map-id-72d5e6e1eceed6e553a971b96affd6c64eaee007ab531bc944a67ab98c056132:43)
+11-01 19:37:26.374  4029 23722 E AndroidRuntime: 	at eu.kanade.tachiyomi.network.YomiNet.a(r8-map-id-72d5e6e1eceed6e553a971b96affd6c64eaee007ab531bc944a67ab98c056132:1)
+11-01 19:37:26.374  4029 23722 E AndroidRuntime: 	at q41.intercept(r8-map-id-72d5e6e1eceed6e553a971b96affd6c64eaee007ab531bc944a67ab98c056132:1)
+11-01 19:37:26.374  4029 23722 E AndroidRuntime: 	at okhttp3.internal.http.RealInterceptorChain.proceed(r8-map-id-72d5e6e1eceed6e553a971b96affd6c64eaee007ab531bc944a67ab98c056132:107)
+11-01 19:37:26.374  4029 23722 E AndroidRuntime: 	at okhttp3.internal.connection.RealCall.getResponseWithInterceptorChain$okhttp(r8-map-id-72d5e6e1eceed6e553a971b96affd6c64eaee007ab531bc944a67ab98c056132:108)
+11-01 19:37:26.374  4029 23722 E AndroidRuntime: 	at okhttp3.internal.connection.RealCall$AsyncCall.run(r8-map-id-72d5e6e1eceed6e553a971b96affd6c64eaee007ab531bc944a67ab98c056132:46)
+11-01 19:37:26.374  4029 23722 E AndroidRuntime: 	at java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1100)
+11-01 19:37:26.374  4029 23722 E AndroidRuntime: 	at java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:624)
+11-01 19:37:26.374  4029 23722 E AndroidRuntime: 	at java.lang.Thread.run(Thread.java:1571)
+11-02 16:43:02.954 17541 17541 F libc    : Fatal signal 11 (SIGSEGV), code 1 (SEGV_MAPERR), fault addr 0x7795353890 in tid 17541 (CombinedTP161), pid 17541 (CombinedTP161)
+11-02 16:43:04.163 17673 17673 F DEBUG   : *** *** *** *** *** *** *** *** *** *** *** *** *** *** *** ***
+11-02 16:43:04.163 17673 17673 F DEBUG   : Build fingerprint: 'Xiaomi/goya_global/goya:16/BP2A.250605.031.A3/OS3.0.303.0.WOEMIXM:user/release-keys'
+11-02 16:43:04.163 17673 17673 F DEBUG   : Revision: '0'
+11-02 16:43:04.163 17673 17673 F DEBUG   : ABI: 'arm64'
+11-02 16:43:04.163 17673 17673 F DEBUG   : Timestamp: 2026-11-02 16:43:03.368139568+0700
+11-02 16:43:04.163 17673 17673 F DEBUG   : Process uptime: 14s
+11-02 16:43:04.163 17673 17673 F DEBUG   : Cmdline: com.facebook.orca
+11-02 16:43:04.163 17673 17673 F DEBUG   : pid: 17541, tid: 17541, name: CombinedTP161  >>> com.facebook.orca <<<
+11-02 16:43:04.163 17673 17673 F DEBUG   : uid: 10333
+11-02 16:43:04.163 17673 17673 F DEBUG   : tagged_addr_ctrl: 0000000000000001 (PR_TAGGED_ADDR_ENABLE)
+11-02 16:43:04.163 17673 17673 F DEBUG   : pac_enabled_keys: 000000000000000f (PR_PAC_APIAKEY, PR_PAC_APIBKEY, PR_PAC_APDAKEY, PR_PAC_APDBKEY)
+11-02 16:43:04.163 17673 17673 F DEBUG   : signal 11 (SIGSEGV), code 1 (SEGV_MAPERR), fault addr 0x0000007795353890
+11-02 16:43:04.164 17673 17673 F DEBUG   :     x0  0000007795353890  x1  000000004842a890  x2  b400007911323f18  x3  b400007911323f60
+11-02 16:43:04.164 17673 17673 F DEBUG   :     x4  0000000000000000  x5  0000000000000000  x6  0000000000000000  x7  0007fff80007fffe
+11-02 16:43:04.164 17673 17673 F DEBUG   :     x8  0000000000007890  x9  000000779534c000  x10 ad56551a0d839b42  x11 ad56551a0d839b42
+11-02 16:43:04.164 17673 17673 F DEBUG   :     x12 0000000000000002  x13 b40000790176f460  x14 b40000790176f460  x15 00000000000b3e4d
+11-02 16:43:04.164 17673 17673 F DEBUG   :     x16 0000000000000001  x17 00000077c9314b94  x18 000000767e180000  x19 b400007911323d50
+11-02 16:43:04.164 17673 17673 F DEBUG   :     x20 b400007882fbe2b0  x21 b4000079b132b840  x22 0000007795353890  x23 b4000078a148a860
+11-02 16:43:04.164 17673 17673 F DEBUG   :     x24 0000007712cce740  x25 0000000000000001  x26 0000000000000002  x27 000000000000001b
+11-02 16:43:04.164 17673 17673 F DEBUG   :     x28 0000000000000002  x29 0000007712ccc590
+11-02 16:43:04.164 17673 17673 F DEBUG   :     lr  00000077c931444c  sp  0000007712ccc560  pc  00000077c93144e0  pst 0000000060001000
+11-02 16:43:04.164 17673 17673 F DEBUG   : 7 total frames
+11-02 16:43:04.164 17673 17673 F DEBUG   : backtrace:
+11-02 16:43:04.164 17673 17673 F DEBUG   :   NOTE: Function names and BuildId information is missing for some frames due
+11-02 16:43:04.164 17673 17673 F DEBUG   :   NOTE: to unreadable libraries. For unwinds of apps, only shared libraries
+11-02 16:43:04.164 17673 17673 F DEBUG   :   NOTE: found under the lib/ directory are readable.
+11-02 16:43:04.164 17673 17673 F DEBUG   :   NOTE: On this device, run setenforce 0 to make the libraries readable.
+11-02 16:43:04.164 17673 17673 F DEBUG   :   NOTE: Unreadable libraries:
+11-02 16:43:04.164 17673 17673 F DEBUG   :   NOTE:   /data/data/com.facebook.orca/lib-compressed/libcore.so
+11-02 16:43:04.164 17673 17673 F DEBUG   :       #00 pc 000000000022a4e0  /apex/com.android.art/lib64/libart.so (art::jit::JitCodeCache::VisitBcpRoots(art::RootVisitor*, art::VisitRootFlags)+540) (BuildId: 3cbf3abf381359e1b115f3319c1ca145)
+11-02 16:43:04.164 17673 17673 F DEBUG   :       #01 pc 0000000000229c60  /apex/com.android.art/lib64/libart.so (art::Runtime::VisitConcurrentRoots(art::RootVisitor*, art::VisitRootFlags)+352) (BuildId: 3cbf3abf381359e1b115f3319c1ca145)
+11-02 16:43:04.164 17673 17673 F DEBUG   :       #02 pc 0000000000685c9c  /apex/com.android.art/lib64/libart.so (art::hprof::Hprof::ProcessBody()+224) (BuildId: 3cbf3abf381359e1b115f3319c1ca145)
+11-02 16:43:04.165 17673 17673 F DEBUG   :       #03 pc 00000000008b490c  /apex/com.android.art/lib64/libart.so (art::hprof::Hprof::ProcessHeap(bool)+60) (BuildId: 3cbf3abf381359e1b115f3319c1ca145)
+11-02 16:43:04.165 17673 17673 F DEBUG   :       #04 pc 00000000008b3ab8  /apex/com.android.art/lib64/libart.so (art::hprof::Hprof::Dump()+180) (BuildId: 3cbf3abf381359e1b115f3319c1ca145)
+11-02 16:43:04.165 17673 17673 F DEBUG   :       #05 pc 00000000008b3318  /apex/com.android.art/lib64/libart.so (art::hprof::DumpHeap(char const*, int, bool)+176) (BuildId: 3cbf3abf381359e1b115f3319c1ca145)
+11-02 16:43:04.165 17673 17673 F DEBUG   :       #06 pc 00000000003785d4  /data/data/com.facebook.orca/lib-compressed/libcore.so
+11-02 17:46:50.914 20271 20271 E AndroidRuntime: FATAL EXCEPTION: main
+11-02 17:46:50.914 20271 20271 E AndroidRuntime: Process: com.sec.android.app.samsungapps, PID: 20271
+11-02 17:46:50.914 20271 20271 E AndroidRuntime: java.lang.RuntimeException: Unable to create application com.sec.android.app.samsungapps.SamsungApps: java.lang.SecurityException: com.sec.android.app.samsungapps was not granted  this permission: android.permission.WRITE_SETTINGS.
+11-02 17:46:50.914 20271 20271 E AndroidRuntime: 	at android.app.ActivityThread.handleBindApplication(ActivityThread.java:8773)
+11-02 17:46:50.914 20271 20271 E AndroidRuntime: 	at android.app.ActivityThread.-$$Nest$mhandleBindApplication(ActivityThread.java:0)
+11-02 17:46:50.914 20271 20271 E AndroidRuntime: 	at android.app.ActivityThread$H.handleMessage(ActivityThread.java:2826)
+11-02 17:46:50.914 20271 20271 E AndroidRuntime: 	at android.os.Handler.dispatchMessage(Handler.java:114)
+11-02 17:46:50.914 20271 20271 E AndroidRuntime: 	at android.os.Looper.loopOnce(Looper.java:274)
+11-02 17:46:50.914 20271 20271 E AndroidRuntime: 	at android.os.Looper.loop(Looper.java:369)
+11-02 17:46:50.914 20271 20271 E AndroidRuntime: 	at android.app.ActivityThread.main(ActivityThread.java:10089)
+11-02 17:46:50.914 20271 20271 E AndroidRuntime: 	at java.lang.reflect.Method.invoke(Native Method)
+11-02 17:46:50.914 20271 20271 E AndroidRuntime: 	at com.android.internal.os.RuntimeInit$MethodAndArgsCaller.run(RuntimeInit.java:616)
+11-02 17:46:50.914 20271 20271 E AndroidRuntime: 	at com.android.internal.os.ZygoteInit.main(ZygoteInit.java:1137)
+11-02 17:46:50.914 20271 20271 E AndroidRuntime: Caused by: java.lang.SecurityException: com.sec.android.app.samsungapps was not granted  this permission: android.permission.WRITE_SETTINGS.
+11-02 17:46:50.914 20271 20271 E AndroidRuntime: 	at android.os.Parcel.createExceptionOrNull(Parcel.java:3361)
+11-02 17:46:50.914 20271 20271 E AndroidRuntime: 	at android.os.Parcel.createException(Parcel.java:3345)
+11-02 17:46:50.914 20271 20271 E AndroidRuntime: 	at android.os.Parcel.readException(Parcel.java:3328)
+11-02 17:46:50.914 20271 20271 E AndroidRuntime: 	at android.database.DatabaseUtils.readExceptionFromParcel(DatabaseUtils.java:201)
+11-02 17:46:50.914 20271 20271 E AndroidRuntime: 	at android.database.DatabaseUtils.readExceptionFromParcel(DatabaseUtils.java:153)
+11-02 17:46:50.914 20271 20271 E AndroidRuntime: 	at android.content.ContentProviderProxy.call(ContentProviderNative.java:782)
+11-02 17:46:50.914 20271 20271 E AndroidRuntime: 	at android.provider.Settings$NameValueCache.putStringForUser(Settings.java:3560)
+11-02 17:46:50.914 20271 20271 E AndroidRuntime: 	at android.provider.Settings$System.putStringForUser(Settings.java:4424)
+11-02 17:46:50.914 20271 20271 E AndroidRuntime: 	at android.provider.Settings$System.putStringForUser(Settings.java:4399)
+11-02 17:46:50.914 20271 20271 E AndroidRuntime: 	at android.provider.Settings$System.putStringForUser(Settings.java:4393)
+11-02 17:46:50.914 20271 20271 E AndroidRuntime: 	at android.provider.Settings$System.putIntForUser(Settings.java:4580)
+11-02 17:46:50.914 20271 20271 E AndroidRuntime: 	at android.provider.Settings$System.putInt(Settings.java:4573)
+11-02 17:46:50.914 20271 20271 E AndroidRuntime: 	at com.sec.android.app.samsungapps.d.h(ProGuard:33)
+11-02 17:46:50.914 20271 20271 E AndroidRuntime: 	at com.sec.android.app.samsungapps.d.onCreate(ProGuard:7)
+11-02 17:46:50.914 20271 20271 E AndroidRuntime: 	at com.sec.android.app.samsungapps.SamsungApps.onCreate(ProGuard:8)
+11-02 17:46:50.914 20271 20271 E AndroidRuntime: 	at android.app.Instrumentation.callApplicationOnCreate(Instrumentation.java:1392)
+11-02 17:46:50.914 20271 20271 E AndroidRuntime: 	at android.app.ActivityThread.handleBindApplication(ActivityThread.java:8765)
+11-02 17:46:50.914 20271 20271 E AndroidRuntime: 	... 9 more
+11-02 23:13:43.404   580   580 F libc    : Unwind request: crash_dump helper failed to exec, or was killed
+11-02 23:13:46.702   746   746 F libc    : Unwind request: crash_dump helper failed to exec, or was killed
+11-03 19:04:30.261 26123 25220 F libc    : fdsan: failed to exchange ownership of file descriptor: fd 361 is owned by Parcel 0x7790381ef0, was expected to be unowned
+11-03 22:18:45.375 21709  6869 F libc    : Unwind request: crash_dump helper crashed or stopped
+11-05 05:53:36.798 19907 20475 E AndroidRuntime: FATAL EXCEPTION: DefaultDispatcher-worker-9
+11-05 05:53:36.798 19907 20475 E AndroidRuntime: Process: com.microsoft.office.officehubrow:remote, PID: 19907
+11-05 05:53:36.798 19907 20475 E AndroidRuntime: java.lang.UnsatisfiedLinkError: No implementation found for long com.microsoft.office.officemobile.tml.TelemetryNamespaces$Office$OfficeMobile$AppActivation.getNamespaceHandleNative() (tried Java_com_microsoft_office_officemobile_tml_TelemetryNamespaces_00024Office_00024OfficeMobile_00024AppActivation_getNamespaceHandleNative and Java_com_microsoft_office_officemobile_tml_TelemetryNamespaces_00024Office_00024OfficeMobile_00024AppActivation_getNamespaceHandleNative__) - is the library loaded, e.g. System.loadLibrary?
+11-05 05:53:36.798 19907 20475 E AndroidRuntime: 	at com.microsoft.office.officemobile.tml.TelemetryNamespaces$Office$OfficeMobile$AppActivation.getNamespaceHandleNative(Native Method)
+11-05 05:53:36.798 19907 20475 E AndroidRuntime: 	at com.microsoft.office.officemobile.tml.TelemetryNamespaces$Office$OfficeMobile$AppActivation.a(SourceFile:8)
+11-05 05:53:36.798 19907 20475 E AndroidRuntime: 	at com.microsoft.office.officemobile.q.A(SourceFile:267)
+11-05 05:53:36.798 19907 20475 E AndroidRuntime: 	at com.microsoft.office.officemobile.telemetry.b.invoke(SourceFile:13)
+11-05 05:53:36.798 19907 20475 E AndroidRuntime: 	at com.microsoft.office.officemobile.telemetry.c.invokeSuspend(SourceFile:7)
+11-05 05:53:36.798 19907 20475 E AndroidRuntime: 	at kotlin.coroutines.jvm.internal.a.resumeWith(SourceFile:7)
+11-05 05:53:36.798 19907 20475 E AndroidRuntime: 	at kotlinx.coroutines.k0.run(SourceFile:112)
+11-05 05:53:36.798 19907 20475 E AndroidRuntime: 	at androidx.work.impl.background.greedy.a.e(SourceFile:5)
+11-05 05:53:36.798 19907 20475 E AndroidRuntime: 	at androidx.work.impl.background.greedy.a.run(SourceFile:27)
+11-05 05:53:36.798 19907 20475 E AndroidRuntime: 	at kotlinx.coroutines.scheduling.k.run(SourceFile:2)
+11-05 05:53:36.798 19907 20475 E AndroidRuntime: 	at kotlinx.coroutines.scheduling.b.run(SourceFile:92)
+11-05 05:53:36.798 19907 20475 E AndroidRuntime: 	Suppressed: kotlinx.coroutines.internal.DiagnosticCoroutineContextException: [w1{Cancelling}@c131f62, Dispatchers.IO.limitedParallelism(1)]
+11-06 06:05:26.287 21184 21425 E AndroidRuntime: FATAL EXCEPTION: DefaultDispatcher-worker-9
+11-06 06:05:26.287 21184 21425 E AndroidRuntime: Process: com.microsoft.office.officehubrow:remote, PID: 21184
+11-06 06:05:26.287 21184 21425 E AndroidRuntime: java.lang.UnsatisfiedLinkError: No implementation found for long com.microsoft.office.officemobile.tml.TelemetryNamespaces$Office$OfficeMobile$AppActivation.getNamespaceHandleNative() (tried Java_com_microsoft_office_officemobile_tml_TelemetryNamespaces_00024Office_00024OfficeMobile_00024AppActivation_getNamespaceHandleNative and Java_com_microsoft_office_officemobile_tml_TelemetryNamespaces_00024Office_00024OfficeMobile_00024AppActivation_getNamespaceHandleNative__) - is the library loaded, e.g. System.loadLibrary?
+11-06 06:05:26.287 21184 21425 E AndroidRuntime: 	at com.microsoft.office.officemobile.tml.TelemetryNamespaces$Office$OfficeMobile$AppActivation.getNamespaceHandleNative(Native Method)
+11-06 06:05:26.287 21184 21425 E AndroidRuntime: 	at com.microsoft.office.officemobile.tml.TelemetryNamespaces$Office$OfficeMobile$AppActivation.a(SourceFile:8)
+11-06 06:05:26.287 21184 21425 E AndroidRuntime: 	at com.microsoft.office.officemobile.q.A(SourceFile:267)
+11-06 06:05:26.287 21184 21425 E AndroidRuntime: 	at com.microsoft.office.officemobile.telemetry.b.invoke(SourceFile:13)
+11-06 06:05:26.287 21184 21425 E AndroidRuntime: 	at com.microsoft.office.officemobile.telemetry.c.invokeSuspend(SourceFile:7)
+11-06 06:05:26.287 21184 21425 E AndroidRuntime: 	at kotlin.coroutines.jvm.internal.a.resumeWith(SourceFile:7)
+11-06 06:05:26.287 21184 21425 E AndroidRuntime: 	at kotlinx.coroutines.k0.run(SourceFile:112)
+11-06 06:05:26.287 21184 21425 E AndroidRuntime: 	at androidx.work.impl.background.greedy.a.e(SourceFile:5)
+11-06 06:05:26.287 21184 21425 E AndroidRuntime: 	at androidx.work.impl.background.greedy.a.run(SourceFile:27)
+11-06 06:05:26.287 21184 21425 E AndroidRuntime: 	at kotlinx.coroutines.scheduling.k.run(SourceFile:2)
+11-06 06:05:26.287 21184 21425 E AndroidRuntime: 	at kotlinx.coroutines.scheduling.b.run(SourceFile:92)
+11-06 06:05:26.287 21184 21425 E AndroidRuntime: 	Suppressed: kotlinx.coroutines.internal.DiagnosticCoroutineContextException: [w1{Cancelling}@ac9b3c5, Dispatchers.IO.limitedParallelism(1)]
+11-06 13:34:30.025   580   580 F libc    : Unwind request: crash_dump helper failed to exec, or was killed
+11-06 13:34:33.505   746   746 F libc    : Unwind request: crash_dump helper failed to exec, or was killed
+11-06 22:21:47.338   580   580 F libc    : Unwind request: crash_dump helper failed to exec, or was killed
+11-06 22:21:52.517   746   746 F libc    : Unwind request: crash_dump helper failed to exec, or was killed
+11-07 03:56:30.179 23783 24009 E AndroidRuntime: FATAL EXCEPTION: DefaultDispatcher-worker-7
+11-07 03:56:30.179 23783 24009 E AndroidRuntime: Process: com.microsoft.office.officehubrow:remote, PID: 23783
+11-07 03:56:30.179 23783 24009 E AndroidRuntime: java.lang.UnsatisfiedLinkError: No implementation found for long com.microsoft.office.officemobile.tml.TelemetryNamespaces$Office$OfficeMobile$AppActivation.getNamespaceHandleNative() (tried Java_com_microsoft_office_officemobile_tml_TelemetryNamespaces_00024Office_00024OfficeMobile_00024AppActivation_getNamespaceHandleNative and Java_com_microsoft_office_officemobile_tml_TelemetryNamespaces_00024Office_00024OfficeMobile_00024AppActivation_getNamespaceHandleNative__) - is the library loaded, e.g. System.loadLibrary?
+11-07 03:56:30.179 23783 24009 E AndroidRuntime: 	at com.microsoft.office.officemobile.tml.TelemetryNamespaces$Office$OfficeMobile$AppActivation.getNamespaceHandleNative(Native Method)
+11-07 03:56:30.179 23783 24009 E AndroidRuntime: 	at com.microsoft.office.officemobile.tml.TelemetryNamespaces$Office$OfficeMobile$AppActivation.a(SourceFile:8)
+11-07 03:56:30.179 23783 24009 E AndroidRuntime: 	at com.microsoft.office.officemobile.q.A(SourceFile:267)
+11-07 03:56:30.179 23783 24009 E AndroidRuntime: 	at com.microsoft.office.officemobile.telemetry.b.invoke(SourceFile:13)
+11-07 03:56:30.179 23783 24009 E AndroidRuntime: 	at com.microsoft.office.officemobile.telemetry.c.invokeSuspend(SourceFile:7)
+11-07 03:56:30.179 23783 24009 E AndroidRuntime: 	at kotlin.coroutines.jvm.internal.a.resumeWith(SourceFile:7)
+11-07 03:56:30.179 23783 24009 E AndroidRuntime: 	at kotlinx.coroutines.k0.run(SourceFile:112)
+11-07 03:56:30.179 23783 24009 E AndroidRuntime: 	at androidx.work.impl.background.greedy.a.e(SourceFile:5)
+11-07 03:56:30.179 23783 24009 E AndroidRuntime: 	at androidx.work.impl.background.greedy.a.run(SourceFile:27)
+11-07 03:56:30.179 23783 24009 E AndroidRuntime: 	at kotlinx.coroutines.scheduling.k.run(SourceFile:2)
+11-07 03:56:30.179 23783 24009 E AndroidRuntime: 	at kotlinx.coroutines.scheduling.b.run(SourceFile:92)
+11-07 03:56:30.179 23783 24009 E AndroidRuntime: 	Suppressed: kotlinx.coroutines.internal.DiagnosticCoroutineContextException: [w1{Cancelling}@c133181, Dispatchers.IO.limitedParallelism(1)]
+11-08 06:14:50.233  3291  4003 E AndroidRuntime: FATAL EXCEPTION: DefaultDispatcher-worker-14
+11-08 06:14:50.233  3291  4003 E AndroidRuntime: Process: com.microsoft.office.officehubrow:remote, PID: 3291
+11-08 06:14:50.233  3291  4003 E AndroidRuntime: java.lang.UnsatisfiedLinkError: No implementation found for long com.microsoft.office.officemobile.tml.TelemetryNamespaces$Office$OfficeMobile$AppActivation.getNamespaceHandleNative() (tried Java_com_microsoft_office_officemobile_tml_TelemetryNamespaces_00024Office_00024OfficeMobile_00024AppActivation_getNamespaceHandleNative and Java_com_microsoft_office_officemobile_tml_TelemetryNamespaces_00024Office_00024OfficeMobile_00024AppActivation_getNamespaceHandleNative__) - is the library loaded, e.g. System.loadLibrary?
+11-08 06:14:50.233  3291  4003 E AndroidRuntime: 	at com.microsoft.office.officemobile.tml.TelemetryNamespaces$Office$OfficeMobile$AppActivation.getNamespaceHandleNative(Native Method)
+11-08 06:14:50.233  3291  4003 E AndroidRuntime: 	at com.microsoft.office.officemobile.tml.TelemetryNamespaces$Office$OfficeMobile$AppActivation.a(SourceFile:8)
+11-08 06:14:50.233  3291  4003 E AndroidRuntime: 	at com.microsoft.office.officemobile.q.A(SourceFile:267)
+11-08 06:14:50.233  3291  4003 E AndroidRuntime: 	at com.microsoft.office.officemobile.telemetry.b.invoke(SourceFile:13)
+11-08 06:14:50.233  3291  4003 E AndroidRuntime: 	at com.microsoft.office.officemobile.telemetry.c.invokeSuspend(SourceFile:7)
+11-08 06:14:50.233  3291  4003 E AndroidRuntime: 	at kotlin.coroutines.jvm.internal.a.resumeWith(SourceFile:7)
+11-08 06:14:50.233  3291  4003 E AndroidRuntime: 	at kotlinx.coroutines.k0.run(SourceFile:112)
+11-08 06:14:50.233  3291  4003 E AndroidRuntime: 	at androidx.work.impl.background.greedy.a.e(SourceFile:5)
+11-08 06:14:50.233  3291  4003 E AndroidRuntime: 	at androidx.work.impl.background.greedy.a.run(SourceFile:27)
+11-08 06:14:50.233  3291  4003 E AndroidRuntime: 	at kotlinx.coroutines.scheduling.k.run(SourceFile:2)
+11-08 06:14:50.233  3291  4003 E AndroidRuntime: 	at kotlinx.coroutines.scheduling.b.run(SourceFile:92)
+11-08 06:14:50.233  3291  4003 E AndroidRuntime: 	Suppressed: kotlinx.coroutines.internal.DiagnosticCoroutineContextException: [w1{Cancelling}@56e6a3c, Dispatchers.IO.limitedParallelism(1)]
+11-10 05:59:11.748 25083 25448 E AndroidRuntime: FATAL EXCEPTION: DefaultDispatcher-worker-2
+11-10 05:59:11.748 25083 25448 E AndroidRuntime: Process: com.microsoft.office.officehubrow:remote, PID: 25083
+11-10 05:59:11.748 25083 25448 E AndroidRuntime: java.lang.UnsatisfiedLinkError: No implementation found for long com.microsoft.office.officemobile.tml.TelemetryNamespaces$Office$OfficeMobile$AppActivation.getNamespaceHandleNative() (tried Java_com_microsoft_office_officemobile_tml_TelemetryNamespaces_00024Office_00024OfficeMobile_00024AppActivation_getNamespaceHandleNative and Java_com_microsoft_office_officemobile_tml_TelemetryNamespaces_00024Office_00024OfficeMobile_00024AppActivation_getNamespaceHandleNative__) - is the library loaded, e.g. System.loadLibrary?
+11-10 05:59:11.748 25083 25448 E AndroidRuntime: 	at com.microsoft.office.officemobile.tml.TelemetryNamespaces$Office$OfficeMobile$AppActivation.getNamespaceHandleNative(Native Method)
+11-10 05:59:11.748 25083 25448 E AndroidRuntime: 	at com.microsoft.office.officemobile.tml.TelemetryNamespaces$Office$OfficeMobile$AppActivation.a(SourceFile:8)
+11-10 05:59:11.748 25083 25448 E AndroidRuntime: 	at com.microsoft.office.officemobile.q.A(SourceFile:267)
+11-10 05:59:11.748 25083 25448 E AndroidRuntime: 	at com.microsoft.office.officemobile.telemetry.b.invoke(SourceFile:13)
+11-10 05:59:11.748 25083 25448 E AndroidRuntime: 	at com.microsoft.office.officemobile.telemetry.c.invokeSuspend(SourceFile:7)
+11-10 05:59:11.748 25083 25448 E AndroidRuntime: 	at kotlin.coroutines.jvm.internal.a.resumeWith(SourceFile:7)
+11-10 05:59:11.748 25083 25448 E AndroidRuntime: 	at kotlinx.coroutines.k0.run(SourceFile:112)
+11-10 05:59:11.748 25083 25448 E AndroidRuntime: 	at androidx.work.impl.background.greedy.a.e(SourceFile:5)
+11-10 05:59:11.748 25083 25448 E AndroidRuntime: 	at androidx.work.impl.background.greedy.a.run(SourceFile:27)
+11-10 05:59:11.748 25083 25448 E AndroidRuntime: 	at kotlinx.coroutines.scheduling.k.run(SourceFile:2)
+11-10 05:59:11.748 25083 25448 E AndroidRuntime: 	at kotlinx.coroutines.scheduling.b.run(SourceFile:92)
+11-10 05:59:11.748 25083 25448 E AndroidRuntime: 	Suppressed: kotlinx.coroutines.internal.DiagnosticCoroutineContextException: [w1{Cancelling}@d912563, Dispatchers.IO.limitedParallelism(1)]
+11-10 13:47:40.458 30667  8457 E AndroidRuntime: FATAL EXCEPTION: OkHttp Dispatcher
+11-10 13:47:40.458 30667  8457 E AndroidRuntime: Process: com.kodjodevf.mangayomi, PID: 30667
+11-10 13:47:40.458 30667  8457 E AndroidRuntime: java.lang.NoClassDefFoundError: Failed resolution of: Lkotlinx/serialization/protobuf/ProtoNumber;
+11-10 13:47:40.458 30667  8457 E AndroidRuntime: 	at dalvik.system.DexFile.defineClassNative(Native Method)
+11-10 13:47:40.458 30667  8457 E AndroidRuntime: 	at dalvik.system.DexFile.defineClass(DexFile.java:326)
+11-10 13:47:40.458 30667  8457 E AndroidRuntime: 	at dalvik.system.DexFile.loadClassBinaryName(DexFile.java:319)
+11-10 13:47:40.458 30667  8457 E AndroidRuntime: 	at dalvik.system.DexPathList$Element.findClass(DexPathList.java:807)
+11-10 13:47:40.458 30667  8457 E AndroidRuntime: 	at dalvik.system.DexPathList.findClass(DexPathList.java:550)
+11-10 13:47:40.458 30667  8457 E AndroidRuntime: 	at dalvik.system.BaseDexClassLoader.findClass(BaseDexClassLoader.java:265)
+11-10 13:47:40.458 30667  8457 E AndroidRuntime: 	at eu.kanade.tachiyomi.util.system.ChildFirstPathClassLoader.loadClass(r8-map-id-d84718721082468d9f365bc1d50129005a2867368af62f0b08696089b2f5d3f6:17)
+11-10 13:47:40.458 30667  8457 E AndroidRuntime: 	at java.lang.ClassLoader.loadClass(ClassLoader.java:580)
+11-10 13:47:40.458 30667  8457 E AndroidRuntime: 	at i3.serializer(r8-map-id-2ad66cb734630a97dfca0f9ef8892a680c61ff1a9cfb341778237fc6ffa70a2b:1)
+11-10 13:47:40.458 30667  8457 E AndroidRuntime: 	at q1.n(r8-map-id-2ad66cb734630a97dfca0f9ef8892a680c61ff1a9cfb341778237fc6ffa70a2b:245)
+11-10 13:47:40.458 30667  8457 E AndroidRuntime: 	at o1.invokeSuspend(r8-map-id-2ad66cb734630a97dfca0f9ef8892a680c61ff1a9cfb341778237fc6ffa70a2b:13)
+11-10 13:47:40.458 30667  8457 E AndroidRuntime: 	at kotlin.coroutines.jvm.internal.BaseContinuationImpl.resumeWith(r8-map-id-d84718721082468d9f365bc1d50129005a2867368af62f0b08696089b2f5d3f6:11)
+11-10 13:47:40.458 30667  8457 E AndroidRuntime: 	at kotlinx.coroutines.DispatchedTask.run(r8-map-id-d84718721082468d9f365bc1d50129005a2867368af62f0b08696089b2f5d3f6:127)
+11-10 13:47:40.458 30667  8457 E AndroidRuntime: 	at kotlinx.coroutines.EventLoopImplBase.processNextEvent(r8-map-id-d84718721082468d9f365bc1d50129005a2867368af62f0b08696089b2f5d3f6:19)
+11-10 13:47:40.458 30667  8457 E AndroidRuntime: 	at kotlinx.coroutines.BlockingCoroutine.joinBlocking(r8-map-id-d84718721082468d9f365bc1d50129005a2867368af62f0b08696089b2f5d3f6:24)
+11-10 13:47:40.458 30667  8457 E AndroidRuntime: 	at kotlinx.coroutines.BuildersKt__BuildersKt.runBlockingImpl(r8-map-id-d84718721082468d9f365bc1d50129005a2867368af62f0b08696089b2f5d3f6:15)
+11-10 13:47:40.458 30667  8457 E AndroidRuntime: 	at kotlinx.coroutines.BuildersKt.runBlockingImpl(dex-id-3b8ff1f33ee9c2af98880908ad294348d2b05aca-24890:1)
+11-10 13:47:40.458 30667  8457 E AndroidRuntime: 	at kotlinx.coroutines.BuildersKt__Builders_concurrentKt.runBlockingK(r8-map-id-d84718721082468d9f365bc1d50129005a2867368af62f0b08696089b2f5d3f6:40)
+11-10 13:47:40.458 30667  8457 E AndroidRuntime: 	at kotlinx.coroutines.BuildersKt.runBlockingK(dex-id-3b8ff1f33ee9c2af98880908ad294348d2b05aca-24891:1)
+11-10 13:47:40.458 30667  8457 E AndroidRuntime: 	at kotlinx.coroutines.BuildersKt__Builders_concurrentKt.runBlockingK$default(r8-map-id-d84718721082468d9f365bc1d50129005a2867368af62f0b08696089b2f5d3f6:7)
+11-10 13:47:40.458 30667  8457 E AndroidRuntime: 	at kotlinx.coroutines.BuildersKt.runBlockingK$default(dex-id-3b8ff1f33ee9c2af98880908ad294348d2b05aca-24892:1)
+11-10 13:47:40.458 30667  8457 E AndroidRuntime: 	at i.intercept(r8-map-id-2ad66cb734630a97dfca0f9ef8892a680c61ff1a9cfb341778237fc6ffa70a2b:118)
+11-10 13:47:40.458 30667  8457 E AndroidRuntime: 	at okhttp3.internal.http.RealInterceptorChain.proceed(r8-map-id-d84718721082468d9f365bc1d50129005a2867368af62f0b08696089b2f5d3f6:107)
+11-10 13:47:40.458 30667  8457 E AndroidRuntime: 	at j.intercept(r8-map-id-2ad66cb734630a97dfca0f9ef8892a680c61ff1a9cfb341778237fc6ffa70a2b:2)
+11-10 13:47:40.458 30667  8457 E AndroidRuntime: 	at okhttp3.internal.http.RealInterceptorChain.proceed(r8-map-id-d84718721082468d9f365bc1d50129005a2867368af62f0b08696089b2f5d3f6:107)
+11-10 13:47:40.458 30667  8457 E AndroidRuntime: 	at okhttp3.CompressionInterceptor.intercept(r8-map-id-d84718721082468d9f365bc1d50129005a2867368af62f0b08696089b2f5d3f6:44)
+11-10 13:47:40.458 30667  8457 E AndroidRuntime: 	at okhttp3.internal.http.RealInterceptorChain.proceed(r8-map-id-d84718721082468d9f365bc1d50129005a2867368af62f0b08696089b2f5d3f6:107)
+11-10 13:47:40.458 30667  8457 E AndroidRuntime: 	at eu.kanade.tachiyomi.network.interceptor.IgnoreGzipInterceptor.intercept(r8-map-id-d84718721082468d9f365bc1d50129005a2867368af62f0b08696089b2f5d3f6:34)
+11-10 13:47:40.458 30667  8457 E AndroidRuntime: 	at okhttp3.internal.http.RealInterceptorChain.proceed(r8-map-id-d84718721082468d9f365bc1d50129005a2867368af62f0b08696089b2f5d3f6:107)
+11-10 13:47:40.458 30667  8457 E AndroidRuntime: 	at okhttp3.logging.HttpLoggingInterceptor.intercept(r8-map-id-d84718721082468d9f365bc1d50129005a2867368af62f0b08696089b2f5d3f6:620)
+11-10 13:47:40.458 30667  8457 E AndroidRuntime: 	at okhttp3.internal.http.RealInterceptorChain.proceed(r8-map-id-d84718721082468d9f365bc1d50129005a2867368af62f0b08696089b2f5d3f6:107)
+11-10 13:47:40.458 30667  8457 E AndroidRuntime: 	at eu.kanade.tachiyomi.network.interceptor.UserAgentInterceptor.intercept(r8-map-id-d84718721082468d9f365bc1d50129005a2867368af62f0b08696089b2f5d3f6:44)
+11-10 13:47:40.458 30667  8457 E AndroidRuntime: 	at okhttp3.internal.http.RealInterceptorChain.proceed(r8-map-id-d84718721082468d9f365bc1d50129005a2867368af62f0b08696089b2f5d3f6:107)
+11-10 13:47:40.459 30667  8457 E AndroidRuntime: 	at eu.kanade.tachiyomi.network.interceptor.UncaughtExceptionInterceptor.intercept(r8-map-id-d84718721082468d9f365bc1d50129005a2867368af62f0b08696089b2f5d3f6:8)
+11-10 13:47:40.459 30667  8457 E AndroidRuntime: 	at okhttp3.internal.http.RealInterceptorChain.proceed(r8-map-id-d84718721082468d9f365bc1d50129005a2867368af62f0b08696089b2f5d3f6:107)
+11-10 13:47:40.459 30667  8457 E AndroidRuntime: 	at okhttp3.internal.connection.RealCall.getResponseWithInterceptorChain$okhttp(r8-map-id-d84718721082468d9f365bc1d50129005a2867368af62f0b08696089b2f5d3f6:108)
+11-10 13:47:40.459 30667  8457 E AndroidRuntime: 	at okhttp3.internal.connection.RealCall$AsyncCall.run(r8-map-id-d84718721082468d9f365bc1d50129005a2867368af62f0b08696089b2f5d3f6:46)
+11-10 13:47:40.459 30667  8457 E AndroidRuntime: 	at java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1100)
+11-10 13:47:40.459 30667  8457 E AndroidRuntime: 	at java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:624)
+11-10 13:47:40.459 30667  8457 E AndroidRuntime: 	at java.lang.Thread.run(Thread.java:1571)
+11-10 13:47:40.459 30667  8457 E AndroidRuntime: Caused by: java.lang.ClassNotFoundException: Didn't find class "kotlinx.serialization.protobuf.ProtoNumber" on path: DexPathList[[zip file "/data/user/0/com.kodjodevf.mangayomi/cache/ext-7684770275317976196.apk"],nativeLibraryDirectories=[/system/lib64, /system_ext/lib64]]
+11-10 13:47:40.459 30667  8457 E AndroidRuntime: 	at dalvik.system.BaseDexClassLoader.findClass(BaseDexClassLoader.java:279)
+11-10 13:47:40.459 30667  8457 E AndroidRuntime: 	at java.lang.ClassLoader.loadClass(ClassLoader.java:644)
+11-10 13:47:40.459 30667  8457 E AndroidRuntime: 	at eu.kanade.tachiyomi.util.system.ChildFirstPathClassLoader.loadClass(r8-map-id-d84718721082468d9f365bc1d50129005a2867368af62f0b08696089b2f5d3f6:23)
+11-10 13:47:40.459 30667  8457 E AndroidRuntime: 	at java.lang.ClassLoader.loadClass(ClassLoader.java:580)
+11-10 13:47:40.459 30667  8457 E AndroidRuntime: 	... 40 more
+11-10 13:47:49.465  2654 11475 E AndroidRuntime: FATAL EXCEPTION: DefaultDispatcher-worker-2
+11-10 13:47:49.465  2654 11475 E AndroidRuntime: Process: com.kodjodevf.mangayomi, PID: 2654
+11-10 13:47:49.465  2654 11475 E AndroidRuntime: java.lang.NoClassDefFoundError: Failed resolution of: Lkotlinx/serialization/protobuf/ProtoNumber;
+11-10 13:47:49.465  2654 11475 E AndroidRuntime: 	at dalvik.system.DexFile.defineClassNative(Native Method)
+11-10 13:47:49.465  2654 11475 E AndroidRuntime: 	at dalvik.system.DexFile.defineClass(DexFile.java:326)
+11-10 13:47:49.465  2654 11475 E AndroidRuntime: 	at dalvik.system.DexFile.loadClassBinaryName(DexFile.java:319)
+11-10 13:47:49.465  2654 11475 E AndroidRuntime: 	at dalvik.system.DexPathList$Element.findClass(DexPathList.java:807)
+11-10 13:47:49.465  2654 11475 E AndroidRuntime: 	at dalvik.system.DexPathList.findClass(DexPathList.java:550)
+11-10 13:47:49.465  2654 11475 E AndroidRuntime: 	at dalvik.system.BaseDexClassLoader.findClass(BaseDexClassLoader.java:265)
+11-10 13:47:49.465  2654 11475 E AndroidRuntime: 	at eu.kanade.tachiyomi.util.system.ChildFirstPathClassLoader.loadClass(r8-map-id-d84718721082468d9f365bc1d50129005a2867368af62f0b08696089b2f5d3f6:17)
+11-10 13:47:49.465  2654 11475 E AndroidRuntime: 	at java.lang.ClassLoader.loadClass(ClassLoader.java:580)
+11-10 13:47:49.465  2654 11475 E AndroidRuntime: 	at z1.serializer(r8-map-id-1d964a169c0312acc6b6ec5efb2241d63d5526d1141f198416abd0fc83f5273c:1)
+11-10 13:47:49.465  2654 11475 E AndroidRuntime: 	at o0.c(r8-map-id-1d964a169c0312acc6b6ec5efb2241d63d5526d1141f198416abd0fc83f5273c:96)
+11-10 13:47:49.465  2654 11475 E AndroidRuntime: 	at i1.invokeSuspend(r8-map-id-1d964a169c0312acc6b6ec5efb2241d63d5526d1141f198416abd0fc83f5273c:12)
+11-10 13:47:49.465  2654 11475 E AndroidRuntime: 	at kotlin.coroutines.jvm.internal.BaseContinuationImpl.resumeWith(r8-map-id-d84718721082468d9f365bc1d50129005a2867368af62f0b08696089b2f5d3f6:11)
+11-10 13:47:49.465  2654 11475 E AndroidRuntime: 	at kotlinx.coroutines.DispatchedTask.run(r8-map-id-d84718721082468d9f365bc1d50129005a2867368af62f0b08696089b2f5d3f6:127)
+11-10 13:47:49.465  2654 11475 E AndroidRuntime: 	at kotlinx.coroutines.internal.LimitedDispatcher$Worker.run(r8-map-id-d84718721082468d9f365bc1d50129005a2867368af62f0b08696089b2f5d3f6:4)
+11-10 13:47:49.465  2654 11475 E AndroidRuntime: 	at kotlinx.coroutines.scheduling.TaskImpl.run(r8-map-id-d84718721082468d9f365bc1d50129005a2867368af62f0b08696089b2f5d3f6:3)
+11-10 13:47:49.465  2654 11475 E AndroidRuntime: 	at kotlinx.coroutines.scheduling.CoroutineScheduler.runSafely(r8-map-id-d84718721082468d9f365bc1d50129005a2867368af62f0b08696089b2f5d3f6:1)
+11-10 13:47:49.465  2654 11475 E AndroidRuntime: 	at kotlinx.coroutines.scheduling.CoroutineScheduler$Worker.executeTask(r8-map-id-d84718721082468d9f365bc1d50129005a2867368af62f0b08696089b2f5d3f6:34)
+11-10 13:47:49.465  2654 11475 E AndroidRuntime: 	at kotlinx.coroutines.scheduling.CoroutineScheduler$Worker.runWorker(r8-map-id-d84718721082468d9f365bc1d50129005a2867368af62f0b08696089b2f5d3f6:29)
+11-10 13:47:49.465  2654 11475 E AndroidRuntime: 	at kotlinx.coroutines.scheduling.CoroutineScheduler$Worker.run(r8-map-id-d84718721082468d9f365bc1d50129005a2867368af62f0b08696089b2f5d3f6:1)
+11-10 13:47:49.465  2654 11475 E AndroidRuntime: 	Suppressed: kotlinx.coroutines.internal.DiagnosticCoroutineContextException: [StandaloneCoroutine{Cancelling}@ac9b3c5, Dispatchers.IO]
+11-10 13:47:49.465  2654 11475 E AndroidRuntime: Caused by: java.lang.ClassNotFoundException: Didn't find class "kotlinx.serialization.protobuf.ProtoNumber" on path: DexPathList[[zip file "/data/user/0/com.kodjodevf.mangayomi/cache/ext-1755529469060020658.apk"],nativeLibraryDirectories=[/system/lib64, /system_ext/lib64]]
+11-10 13:47:49.465  2654 11475 E AndroidRuntime: 	at dalvik.system.BaseDexClassLoader.findClass(BaseDexClassLoader.java:279)
+11-10 13:47:49.465  2654 11475 E AndroidRuntime: 	at java.lang.ClassLoader.loadClass(ClassLoader.java:644)
+11-10 13:47:49.465  2654 11475 E AndroidRuntime: 	at eu.kanade.tachiyomi.util.system.ChildFirstPathClassLoader.loadClass(r8-map-id-d84718721082468d9f365bc1d50129005a2867368af62f0b08696089b2f5d3f6:23)
+11-10 13:47:49.465  2654 11475 E AndroidRuntime: 	at java.lang.ClassLoader.loadClass(ClassLoader.java:580)
+11-10 13:47:49.465  2654 11475 E AndroidRuntime: 	... 19 more

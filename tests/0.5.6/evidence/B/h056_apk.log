@@ -1,0 +1,48 @@
+== H056 APK job start
+2026-11-11T11:09:55 == sync by SHA256 (sync_056 not used)
+2026-11-11T11:09:55 sync check: total=39 copied=0 missing=0
+2026-11-11T11:09:55 == build_056_android.ps1 -step apk
+[11:09:56] === Bß║«T ─Éß║ªU QUY TR├îNH BUILD YOMIHUB 0.5.6 (step=apk, ver=0.5.6+48) ===
+[11:09:56] app_name = YomiHub
+[11:09:56] > flutter.bat build apk --no-pub --release --split-per-abi --target-platform android-arm,android-arm64,android-x64 --split-debug-info D:\yh\symbols
+[11:50:32] --- Kiß╗âm tra to├án diß╗çn APK: YomiHub-0.5.6-arm64-v8a.apk ---
+[11:50:34] Nß╗Öi dung thß╗▒c APK hß╗úp lß╗ç: libapp.so (32.7 MB), libflutter.so (11.2 MB), 63 assets
+[11:50:35] X├üC MINH N├éNG Cß║ñP ABI Hß╗óP Lß╗å: arm64-v8a (0.5.4 code=2046 -> 0.5.6 code=2048)
+[11:50:35] Kiß╗âm tra chß╗» k├╜ sß╗æ bß║▒ng apksigner...
+[11:50:39] X├üC MINH TH├ÇNH C├öNG: YomiHub-0.5.6-arm64-v8a.apk | Label: YomiHub | ABI: arm64-v8a | Ver: 0.5.6 (2048) | Chß╗» k├╜: Hß╗óP Lß╗å (168.8 MB)
+[11:50:43] --- Kiß╗âm tra to├án diß╗çn APK: YomiHub-0.5.6-armeabi-v7a.apk ---
+[11:50:44] Nß╗Öi dung thß╗▒c APK hß╗úp lß╗ç: libapp.so (34.7 MB), libflutter.so (8.2 MB), 63 assets
+[11:50:45] X├üC MINH N├éNG Cß║ñP ABI Hß╗óP Lß╗å: armeabi-v7a (0.5.4 code=1046 -> 0.5.6 code=1048)
+[11:50:45] Kiß╗âm tra chß╗» k├╜ sß╗æ bß║▒ng apksigner...
+[11:50:46] X├üC MINH TH├ÇNH C├öNG: YomiHub-0.5.6-armeabi-v7a.apk | Label: YomiHub | ABI: armeabi-v7a | Ver: 0.5.6 (1048) | Chß╗» k├╜: Hß╗óP Lß╗å (165.6 MB)
+[11:50:51] --- Kiß╗âm tra to├án diß╗çn APK: YomiHub-0.5.6-x86_64.apk ---
+[11:50:51] Nß╗Öi dung thß╗▒c APK hß╗úp lß╗ç: libapp.so (34.0 MB), libflutter.so (12.4 MB), 63 assets
+[11:50:52] X├üC MINH N├éNG Cß║ñP ABI Hß╗óP Lß╗å: x86_64 (0.5.4 code=4046 -> 0.5.6 code=4048)
+[11:50:52] Kiß╗âm tra chß╗» k├╜ sß╗æ bß║▒ng apksigner...
+[11:50:54] X├üC MINH TH├ÇNH C├öNG: YomiHub-0.5.6-x86_64.apk | Label: YomiHub | ABI: x86_64 | Ver: 0.5.6 (4048) | Chß╗» k├╜: Hß╗óP Lß╗å (178.1 MB)
+[11:50:54] === QUY TR├îNH BUILD YOMIHUB 0.5.6 HO├ÇN Tß║ñT TH├ÇNH C├öNG (step=apk) ===
+2026-11-11T11:50:54 apk exit=0
+2026-11-11T11:50:54 == build_056_android.ps1 -step tv
+[11:50:55] === Bß║«T ─Éß║ªU QUY TR├îNH BUILD YOMIHUB 0.5.6 (step=tv, ver=0.5.6+48) ===
+[11:50:56] app_name = YumiHub Android TV
+[11:50:56] > flutter.bat build apk --no-pub --release --split-per-abi --target-platform android-arm,android-arm64,android-x64 --split-debug-info D:\yh\symbols_tv --dart-define=IS_TV_BUILD=true --dart-define=APP_NAME=YumiHub Android TV
+[12:11:25] --- Kiß╗âm tra to├án diß╗çn APK: YumiHub-Android-TV-0.5.6-arm64-v8a.apk ---
+[12:11:29] Nß╗Öi dung thß╗▒c APK hß╗úp lß╗ç: libapp.so (32.3 MB), libflutter.so (11.2 MB), 63 assets
+[12:11:33] X├üC MINH N├éNG Cß║ñP ABI Hß╗óP Lß╗å: arm64-v8a (0.5.4 code=2046 -> 0.5.6 code=2048)
+[12:11:33] Kiß╗âm tra chß╗» k├╜ sß╗æ bß║▒ng apksigner...
+[12:11:37] X├üC MINH TH├ÇNH C├öNG: YumiHub-Android-TV-0.5.6-arm64-v8a.apk | Label: YumiHub Android TV | ABI: arm64-v8a | Ver: 0.5.6 (2048) | Chß╗» k├╜: Hß╗óP Lß╗å (168.7 MB)
+[12:11:38] --- Kiß╗âm tra to├án diß╗çn APK: YumiHub-Android-TV-0.5.6-armeabi-v7a.apk ---
+[12:11:39] Nß╗Öi dung thß╗▒c APK hß╗úp lß╗ç: libapp.so (34.2 MB), libflutter.so (8.2 MB), 63 assets
+[12:11:40] X├üC MINH N├éNG Cß║ñP ABI Hß╗óP Lß╗å: armeabi-v7a (0.5.4 code=1046 -> 0.5.6 code=1048)
+[12:11:40] Kiß╗âm tra chß╗» k├╜ sß╗æ bß║▒ng apksigner...
+[12:11:42] X├üC MINH TH├ÇNH C├öNG: YumiHub-Android-TV-0.5.6-armeabi-v7a.apk | Label: YumiHub Android TV | ABI: armeabi-v7a | Ver: 0.5.6 (1048) | Chß╗» k├╜: Hß╗óP Lß╗å (165.5 MB)
+[12:11:44] --- Kiß╗âm tra to├án diß╗çn APK: YumiHub-Android-TV-0.5.6-x86_64.apk ---
+[12:11:46] Nß╗Öi dung thß╗▒c APK hß╗úp lß╗ç: libapp.so (33.6 MB), libflutter.so (12.4 MB), 63 assets
+[12:11:50] X├üC MINH N├éNG Cß║ñP ABI Hß╗óP Lß╗å: x86_64 (0.5.4 code=4046 -> 0.5.6 code=4048)
+[12:11:50] Kiß╗âm tra chß╗» k├╜ sß╗æ bß║▒ng apksigner...
+[12:11:51] X├üC MINH TH├ÇNH C├öNG: YumiHub-Android-TV-0.5.6-x86_64.apk | Label: YumiHub Android TV | ABI: x86_64 | Ver: 0.5.6 (4048) | Chß╗» k├╜: Hß╗óP Lß╗å (178.0 MB)
+[12:11:51] app_name = YomiHub
+[12:11:51] === QUY TR├îNH BUILD YOMIHUB 0.5.6 HO├ÇN Tß║ñT TH├ÇNH C├öNG (step=tv) ===
+2026-11-11T12:11:52 tv exit=0
+2026-11-11T12:11:52 new apk count=6 of 6
+2026-11-11T12:11:52 == END ok=True

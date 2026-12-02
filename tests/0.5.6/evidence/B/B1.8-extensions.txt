@@ -1,0 +1,3 @@
+PASS FikFap persisted post URL
+PASS Anime47 persisted canonical path
+PASS Hako base64 chapter

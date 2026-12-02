@@ -1,0 +1,38 @@
+[19:11:36] Release v0.5.3 exists (id 436434689)
+[19:11:37] Uploading 17 files, 1,985.6 MB
+[19:11:37] [1/17] Install-YomiHub.bat already uploaded (0.0 MB) - 0%
+[19:11:37] [2/17] Install-YomiHub.ps1 already uploaded (0.0 MB) - 0%
+[19:11:39] [3/17] SHA256SUMS-0.5.3.txt 0.0 MB -> HTTP 201 in 1s - total 0%
+[19:11:39] [4/17] YomiHub-0.5.3-arm64-v8a.apk already uploaded (168.8 MB) - 9%
+[19:11:39] [5/17] YomiHub-0.5.3-armeabi-v7a.apk already uploaded (165.6 MB) - 17%
+[19:11:41] [6/17] YomiHub-0.5.3-changelog.md 0.0 MB -> HTTP 201 in 1s - total 17%
+[19:11:41] [7/17] YomiHub-0.5.3-windows-x64.appxbundle already uploaded (271.6 MB) - 31%
+[19:11:41] [8/17] YomiHub-0.5.3-windows-x64.zip already uploaded (139.2 MB) - 38%
+[19:11:41] [9/17] YomiHub-0.5.3-windows-x64-full.zip already uploaded (267.1 MB) - 51%
+[19:11:41] [10/17] YomiHub-0.5.3-windows-x64-Setup.exe already uploaded (267.2 MB) - 64%
+[19:11:41] [11/17] YomiHub-0.5.3-x86_64.apk already uploaded (178.1 MB) - 73%
+[19:11:41] [12/17] YomiHub-RootCA.cer already uploaded (0.0 MB) - 73%
+[19:11:41] [13/17] YumiHub-Android-TV-0.5.3-arm64-v8a.apk already uploaded (168.6 MB) - 82%
+[19:12:05] [14/17] YumiHub-Android-TV-0.5.3-armeabi-v7a.apk 165.4 MB -> HTTP 201 in 23s - total 90%
+[19:12:52] [15/17] YumiHub-Android-TV-0.5.3-x86_64.apk 178.0 MB -> HTTP 201 in 47s - total 99%
+[19:12:53] [16/17] TECHNICAL_UPDATE_NOTES.md 0.3 MB -> HTTP 201 in 1s - total 99%
+[19:12:59] [17/17] YomiHub-0.5.3-QA-screenshots.zip 15.8 MB -> HTTP 201 in 6s - total 100%
+[19:13:01] VERIFY Install-YomiHub.bat                           local         1094 remote         1094 OK download=200
+[19:13:02] VERIFY Install-YomiHub.ps1                           local         1189 remote         1189 OK download=200
+[19:13:02] VERIFY SHA256SUMS-0.5.3.txt                          local         1007 remote         1007 OK download=200
+[19:13:03] VERIFY YomiHub-0.5.3-arm64-v8a.apk                   local    176974771 remote    176974771 OK download=200
+[19:13:04] VERIFY YomiHub-0.5.3-armeabi-v7a.apk                 local    173642101 remote    173642101 OK download=200
+[19:13:04] VERIFY YomiHub-0.5.3-changelog.md                    local         5677 remote         5677 OK download=200
+[19:13:05] VERIFY YomiHub-0.5.3-windows-x64.appxbundle          local    284747444 remote    284747444 OK download=200
+[19:13:06] VERIFY YomiHub-0.5.3-windows-x64.zip                 local    145972231 remote    145972231 OK download=200
+[19:13:07] VERIFY YomiHub-0.5.3-windows-x64-full.zip            local    280061217 remote    280061217 OK download=200
+[19:13:07] VERIFY YomiHub-0.5.3-windows-x64-Setup.exe           local    280136704 remote    280136704 OK download=200
+[19:13:08] VERIFY YomiHub-0.5.3-x86_64.apk                      local    186756412 remote    186756412 OK download=200
+[19:13:09] VERIFY YomiHub-RootCA.cer                            local          822 remote          822 OK download=200
+[19:13:10] VERIFY YumiHub-Android-TV-0.5.3-arm64-v8a.apk        local    176811551 remote    176811551 OK download=200
+[19:13:10] VERIFY YumiHub-Android-TV-0.5.3-armeabi-v7a.apk      local    173469661 remote    173469661 OK download=200
+[19:13:11] VERIFY YumiHub-Android-TV-0.5.3-x86_64.apk           local    186596656 remote    186596656 OK download=200
+[19:13:12] VERIFY TECHNICAL_UPDATE_NOTES.md                     local       364088 remote       364088 OK download=200
+[19:13:12] VERIFY YomiHub-0.5.3-QA-screenshots.zip              local     16518529 remote     16518529 OK download=200
+[19:13:13] releases/latest = v0.5.3; assets on release: 17; problems: 0
+[19:13:13] URL: https://github.com/kiritokmn1403/YomiHub-Project/releases/tag/v0.5.3

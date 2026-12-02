@@ -1,0 +1,99 @@
+cmd.exe : Microsoft (R) C/C++ Optimizing Compiler Version 19.44.35229 for x64
+At C:\Users\nguye\.gemini\antigravity\brain\420d566f-a3b5-4ebd-ad22-12689388acfe\scratch\test_all_056.ps1:11 char:1
++ cmd.exe /c "flutter test --no-pub --reporter expanded test/yh_056_tes ...
++ ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (Microsoft (R) C...4.35229 for x64:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+Copyright (C) Microsoft Corporation.  All rights reserved.
+
+
+
+Microsoft (R) C/C++ Optimizing Compiler Version 19.44.35229 for x64
+Copyright (C) Microsoft Corporation.  All rights reserved.
+
+
+
+00:00 +0: loading D:/yh/buildwin/mangayomi/test/yh_056_test.dart
+00:00 +0: D:/yh/buildwin/mangayomi/test/yh_056_test.dart: a mirror receives only headers appropriate to a public CDN
+00:00 +1: D:/yh/buildwin/mangayomi/test/yh_056_test.dart: an unrecognized video extension can expose its Shorts search filter
+00:00 +2: D:/yh/buildwin/mangayomi/test/yh_056_test.dart: Telegram validates an empty destination before opening the backup
+00:00 +3: D:/yh/buildwin/mangayomi/test/yh_056_test.dart: GitHub refs/heads links resolve to the same CDN file as raw links
+00:01 +4: D:/yh/buildwin/mangayomi/test/yh_056_test.dart: a retry replaces stale clearance and preserves the extension cookies
+00:01 +5: D:/yh/buildwin/mangayomi/test/yh_056_test.dart: rejected seek recognizes the mpv stream diagnostic without logging media URLs
+00:01 +6: D:/yh/buildwin/mangayomi/test/yh_056_test.dart: rejected seek recognizes shorter and force-seekable diagnostics
+00:01 +7: D:/yh/buildwin/mangayomi/test/yh_056_test.dart: rejected seek leaves decoder and network failures to their own handlers
+00:04 +8: D:/yh/buildwin/mangayomi/test/yh_056_a_test.dart: (setUpAll)
+00:04 +8: D:/yh/buildwin/mangayomi/test/yh_056_a_test.dart: A1 / U13 – Thư Viện (Library) hub rules the four libraries collapse into one entry, order kept
+00:04 +9: D:/yh/buildwin/mangayomi/test/yh_056_a_test.dart: A1 / U13 – Thư Viện (Library) hub rules the hub sits where the first library was in the user order
+00:04 +10: D:/yh/buildwin/mangayomi/test/yh_056_a_test.dart: A1 / U13 – Thư Viện (Library) hub rules sub-tabs follow the navigation order
+00:04 +11: D:/yh/buildwin/mangayomi/test/yh_056_a_test.dart: A1 / U13 – Thư Viện (Library) hub rules a feature switched off hides its tab (case-insensitive)
+00:04 +12: D:/yh/buildwin/mangayomi/test/yh_056_a_test.dart: A1 / U13 – Thư Viện (Library) hub rules a saved order missing a library still shows its tab
+00:04 +13: D:/yh/buildwin/mangayomi/test/yh_056_a_test.dart: A1 / U13 – Thư Viện (Library) hub rules Android TV: Thư Viện keeps only Film & Movie, no Booru
+00:04 +14: D:/yh/buildwin/mangayomi/test/yh_056_a_test.dart: A1 / U13 – Thư Viện (Library) hub rules Android TV with Film & Movie switched off: no hub entry
+00:04 +15: D:/yh/buildwin/mangayomi/test/yh_056_a_test.dart: A1 / U13 – Thư Viện (Library) hub rules every library switched off: no hub entry, other tabs stay
+00:04 +16: D:/yh/buildwin/mangayomi/test/yh_056_a_test.dart: A1 / U13 – Thư Viện (Library) hub rules location → navigation entry
+00:04 +17: D:/yh/buildwin/mangayomi/test/yh_056_a_test.dart: A1 / U13 – Thư Viện (Library) hub rules tapping the hub opens the last library, else the first
+00:04 +18: D:/yh/buildwin/mangayomi/test/yh_056_a_test.dart: A1 / U13 – Thư Viện (Library) hub rules YomiLibraryHub remembers the library and resolves the entry
+00:04 +19: D:/yh/buildwin/mangayomi/test/yh_056_a_test.dart: A1 / U13 – Thư Viện (Library) hub rules strip: shown for a library only with two or more tabs
+00:04 +20: D:/yh/buildwin/mangayomi/test/yh_056_a_test.dart: A1 / U13 – LibraryHubTabBar widget shows one tab per library and reports taps
+00:06 +21: D:/yh/buildwin/mangayomi/test/yh_056_a_test.dart: A1 / U13 – LibraryHubTabBar widget a hidden feature has no tab
+00:06 +22: D:/yh/buildwin/mangayomi/test/yh_056_a_test.dart: A1 / U13 – LibraryHubTabBar widget D-pad: arrows move focus between tabs, select activates
+00:06 +23: D:/yh/buildwin/mangayomi/test/yh_056_a_test.dart: A1 / U13 – LibraryHubTabBar widget D-pad: arrows move focus between tabs, select activates
+00:06 +24: D:/yh/buildwin/mangayomi/test/yh_056_a_test.dart: A1 / U13 – LibraryHubTabBar widget D-pad: arrows move focus between tabs, select activates
+00:06 +25: D:/yh/buildwin/mangayomi/test/yh_056_a_test.dart: A1 / U13 – LibraryHubTabBar widget D-pad: arrows move focus between tabs, select activates
+00:06 +26: D:/yh/buildwin/mangayomi/test/yh_056_a_test.dart: A1 / U13 – LibraryHubTabBar widget D-pad: arrows move focus between tabs, select activates
+00:06 +27: D:/yh/buildwin/mangayomi/test/yh_056_a_test.dart: A1 / U13 – LibraryHubTabBar widget D-pad: arrows move focus between tabs, select activates
+00:06 +28: D:/yh/buildwin/mangayomi/test/yh_056_a_test.dart: A1 / U13 – LibraryHubTabBar widget D-pad: arrows move focus between tabs, select activates
+00:06 +29: D:/yh/buildwin/mangayomi/test/yh_056_a_test.dart: A1 / U13 – LibraryHubTabBar widget D-pad: arrows move focus between tabs, select activates
+00:06 +30: D:/yh/buildwin/mangayomi/test/yh_056_a_test.dart: A1 / U13 – LibraryHubTabBar widget D-pad: arrows move focus between tabs, select activates
+00:06 +31: D:/yh/buildwin/mangayomi/test/yh_056_a_test.dart: A1 / U13 – LibraryHubTabBar widget D-pad: arrows move focus between tabs, select activates
+00:06 +32: D:/yh/buildwin/mangayomi/test/yh_056_a_test.dart: A1 / U13 – LibraryHubTabBar widget D-pad: arrows move focus between tabs, select activates
+00:06 +33: D:/yh/buildwin/mangayomi/test/yh_056_a_test.dart: A1 / U13 – LibraryHubTabBar widget D-pad: arrows move focus between tabs, select activates
+00:06 +34: D:/yh/buildwin/mangayomi/test/yh_056_a_test.dart: A1 / U13 – LibraryHubTabBar widget D-pad: arrows move focus between tabs, select activates
+00:06 +35: D:/yh/buildwin/mangayomi/test/yh_056_a_test.dart: A1 / U13 – LibraryHubTabBar widget D-pad: arrows move focus between tabs, select activates
+00:06 +36: D:/yh/buildwin/mangayomi/test/yh_056_a_test.dart: A1 / U13 – LibraryHubTabBar widget D-pad: arrows move focus between tabs, select activates
+00:06 +37: D:/yh/buildwin/mangayomi/test/yh_056_a_test.dart: A1 / U13 – LibraryHubTabBar widget D-pad: arrows move focus between tabs, select activates
+00:06 +38: D:/yh/buildwin/mangayomi/test/yh_056_a_test.dart: A1 / U13 – LibraryHubTabBar widget D-pad: arrows move focus between tabs, select activates
+00:06 +39: D:/yh/buildwin/mangayomi/test/yh_056_a_test.dart: A1 / U13 – LibraryHubTabBar widget four tabs fit a narrow phone without overflow
+00:06 +40: D:/yh/buildwin/mangayomi/test/yh_056_a_test.dart: A1 / U13 – sideways swipe between libraries (Mangayomi 0.9.95) neighbours of the current tab
+00:06 +41: D:/yh/buildwin/mangayomi/test/yh_056_a_test.dart: A1 / U13 – sideways swipe between libraries (Mangayomi 0.9.95) a long swipe goes to the next / previous library
+00:06 +42: D:/yh/buildwin/mangayomi/test/yh_056_a_test.dart: A1 / U13 – sideways swipe between libraries (Mangayomi 0.9.95) no swipe at the ends of the group
+00:06 +43: D:/yh/buildwin/mangayomi/test/yh_056_a_test.dart: A1 / U13 – sideways swipe between libraries (Mangayomi 0.9.95) category pages keep their swipe; only the pull past the last page changes library
+00:07 +44: D:/yh/buildwin/mangayomi/test/yh_056_a_test.dart: A1 / U13 – sideways swipe between libraries (Mangayomi 0.9.95) inactive (no callbacks): the tree is the same and nothing fires
+00:07 +45: D:/yh/buildwin/mangayomi/test/yh_056_a_test.dart: A2 / U12 – Giao diện ứng dụng: Cũ / Mới upgraders (no stored value) get the classic layout
+00:07 +46: D:/yh/buildwin/mangayomi/test/yh_056_a_test.dart: A2 / U12 – Giao diện ứng dụng: Cũ / Mới the choice is stored, notifies at once, and is part of the backup
+00:07 +47: D:/yh/buildwin/mangayomi/test/yh_056_a_test.dart: A2 / U12 – Giao diện ứng dụng: Cũ / Mới classic: no History tab; modern: Updates + History → Activity
+00:07 +48: D:/yh/buildwin/mangayomi/test/yh_056_a_test.dart: A2 / U12 – Giao diện ứng dụng: Cũ / Mới modern: a group needs two visible members (Mangayomi rule)
+00:07 +49: D:/yh/buildwin/mangayomi/test/yh_056_a_test.dart: A2 / U12 – Giao diện ứng dụng: Cũ / Mới modern: Activity opens the member used last and shows its strip
+00:07 +50: D:/yh/buildwin/mangayomi/test/yh_056_a_test.dart: A2 / U12 – Giao diện ứng dụng: Cũ / Mới settings tile switches the layout without a restart
+00:07 +51: D:/yh/buildwin/mangayomi/test/yh_056_a_test.dart: A2 / U12 – Giao diện ứng dụng: Cũ / Mới every new text is translated into all app languages
+00:10 +51: D:/yh/buildwin/mangayomi/test/yh_055_test.dart: (setUpAll)
+IsarCore using libmdbx: v0.13.8-temp-upstream-fix
+00:10 +51: D:/yh/buildwin/mangayomi/test/yh_056_a_test.dart: A2 / U12 – Giao diện ứng dụng: Cũ / Mới every new text is translated into all app languages
+00:10 +52: D:/yh/buildwin/mangayomi/test/yh_056_a_test.dart: A2 / U12 – Giao diện ứng dụng: Cũ / Mới every new text is translated into all app languages
+00:10 +53: D:/yh/buildwin/mangayomi/test/yh_055_test.dart: YomiHub 0.5.5 Core & Database Integrity Case 1: Callback with side effect only executes once when acquiring transaction conflicts
+00:10 +54: D:/yh/buildwin/mangayomi/test/yh_055_test.dart: YomiHub 0.5.5 Core & Database Integrity Case 1: Callback with side effect only executes once when acquiring transaction conflicts
+00:10 +55: D:/yh/buildwin/mangayomi/test/yh_055_test.dart: YomiHub 0.5.5 Core & Database Integrity Case 1: Callback with side effect only executes once when acquiring transaction conflicts
+00:10 +56: D:/yh/buildwin/mangayomi/test/yh_055_test.dart: YomiHub 0.5.5 Core & Database Integrity Case 1: Callback with side effect only executes once when acquiring transaction conflicts
+00:10 +57: D:/yh/buildwin/mangayomi/test/yh_055_test.dart: YomiHub 0.5.5 Core & Database Integrity Case 1: Callback with side effect only executes once when acquiring transaction conflicts
+00:10 +58: D:/yh/buildwin/mangayomi/test/yh_055_test.dart: YomiHub 0.5.5 Core & Database Integrity Case 1: Callback with side effect only executes once when acquiring transaction conflicts
+00:10 +59: D:/yh/buildwin/mangayomi/test/yh_055_test.dart: YomiHub 0.5.5 Core & Database Integrity Case 1: Callback with side effect only executes once when acquiring transaction conflicts
+00:10 +60: D:/yh/buildwin/mangayomi/test/yh_055_test.dart: YomiHub 0.5.5 Core & Database Integrity Case 2: Callback exception (even with conflict message) is returned to caller and never retried
+00:10 +61: D:/yh/buildwin/mangayomi/test/yh_055_test.dart: YomiHub 0.5.5 Core & Database Integrity Case 3: FIFO order and flush continue processing tasks after an earlier task fails
+00:10 +62: D:/yh/buildwin/mangayomi/test/yh_055_test.dart: YomiHub 0.5.5 Core & Database Integrity Case 4: CategoryRepository & ChapterRepository safe sync deferral under external txn
+00:10 +63: D:/yh/buildwin/mangayomi/test/yh_055_test.dart: (tearDownAll)
+00:11 +63: D:/yh/buildwin/mangayomi/test/yh_054_test.dart: (setUpAll)
+IsarCore using libmdbx: v0.13.8-temp-upstream-fix
+00:11 +63: D:/yh/buildwin/mangayomi/test/yh_054_test.dart: YomiHub 0.5.4 version / user agent
+00:11 +64: D:/yh/buildwin/mangayomi/test/yh_054_test.dart: YomiHub 0.5.4 error classification categories and negative tests
+00:11 +65: D:/yh/buildwin/mangayomi/test/yh_054_test.dart: YomiHub 0.5.4 dbWriteQueue FIFO serialization and flush
+00:11 +66: D:/yh/buildwin/mangayomi/test/yh_054_test.dart: YomiHub 0.5.4 real Isar concurrent interleaved writes and close/reopen persistence
+00:12 +67: D:/yh/buildwin/mangayomi/test/yh_054_test.dart: YomiHub 0.5.4 real Isar transaction conflict: sync error propagation, async bounded retry and no infinite spin
+00:12 +68: D:/yh/buildwin/mangayomi/test/yh_054_test.dart: YomiHub 0.5.4 session & token coordinator behavior: Live stream DVR, first-time live, slow VOD, and A->B switch
+00:12 +69: D:/yh/buildwin/mangayomi/test/yh_054_test.dart: YomiHub 0.5.4 video player seek capability and live stream protection
+00:12 +70: D:/yh/buildwin/mangayomi/test/yh_054_test.dart: YomiHub 0.5.4 safe Isar write queue and chapter save synchronization
+00:12 +71: D:/yh/buildwin/mangayomi/test/yh_054_test.dart: YomiHub 0.5.4 Windows CPU architecture and AMD Ryzen recognition with fallback
+00:12 +72: D:/yh/buildwin/mangayomi/test/yh_054_test.dart: YomiHub 0.5.4 Frame timing measurement watchdog registration
+00:12 +73: D:/yh/buildwin/mangayomi/test/yh_054_test.dart: (tearDownAll)
+00:12 +73: All tests passed!

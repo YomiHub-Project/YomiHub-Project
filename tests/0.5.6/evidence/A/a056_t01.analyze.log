@@ -1,0 +1,7 @@
+== dart analyze 2026-11-10T22:44:51
+Analyzing main_screen.dart, appearance_screen.dart, library, ui_style.dart, yh_056_a_test.dart...
+
+warning - D:\A.I Project\yh\build\mangayomi\lib\modules\more\settings\appearance\appearance_screen.dart:80:38 - The '!' will have no effect because the receiver can't be null. Try removing the '!' operator. - unnecessary_non_null_assertion
+
+1 issue found.
+analyze exit 2

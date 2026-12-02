@@ -1,0 +1,72 @@
+== R25 win+pack job start
+2026-11-11T21:32:31 job1 status: status: FAIL
+== build_056.ps1 -step win
+powershell.exe : At D:\A.I Project\A.I Project - YomiHub Project\YomiHub-Project\build_056.ps1:113 char:34
+At D:\A.I Project\A.I Project - YomiHub Project\YomiHub-Project\jobs\pending\h056_r25_win.ps1:30 char:3
++   & powershell -NoProfile -ExecutionPolicy Bypass -File "$root\build_ ...
++   ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (At D:\A.I Proje...ps1:113 char:34:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
++             throw "Lá»-I ABI KHA"NG KHá»sP: $apkPath cA3 $nativeLine  ...
++                                  ~~
+Unexpected token 'NG' in expression or statement.
+At D:\A.I Project\A.I Project - YomiHub Project\YomiHub-Project\build_056.ps1:147 char:107
++ ... ng: Ä?áºy Ä`á» tá»╪p thá»±c thi vA  tA i nguyAªn ({0:N1} MB)" -f (( ...
++                                                                ~~
+Unexpected token 'MB' in expression or statement.
+At D:\A.I Project\A.I Project - YomiHub Project\YomiHub-Project\build_056.ps1:147 char:106
++ ... cA'ng: Ä?áºy Ä`á» tá»╪p thá»±c thi vA  tA i nguyAªn ({0:N1} MB)" -f ...
++                                                                  ~
+Missing closing ')' in expression.
+At D:\A.I Project\A.I Project - YomiHub Project\YomiHub-Project\build_056.ps1:112 char:53
++         if ($nativeLine -notmatch "'$expectedAbi'") {
++                                                     ~
+Missing closing '}' in statement block or type definition.
+At D:\A.I Project\A.I Project - YomiHub Project\YomiHub-Project\build_056.ps1:89 char:41
++     if ($aapt2 -and (Test-Path $aapt2)) {
++                                         ~
+Missing closing '}' in statement block or type definition.
+At D:\A.I Project\A.I Project - YomiHub Project\YomiHub-Project\build_056.ps1:78 char:137
++ ...  [string]$expectedAbi, [string]$expectedVer, [string]$expectedCode) {
++                                                                         ~
+Missing closing '}' in statement block or type definition.
+At D:\A.I Project\A.I Project - YomiHub Project\YomiHub-Project\build_056.ps1:147 char:109
++ ... g: Ä?áºy Ä`á» tá»╪p thá»±c thi vA  tA i nguyAªn ({0:N1} MB)" -f ((G ...
++                                                                 ~
+Unexpected token ')' in expression or statement.
+At D:\A.I Project\A.I Project - YomiHub Project\YomiHub-Project\build_056.ps1:154 char:21
++     $fullZipPath = "$outDir\YomiHub-$ver-windows-x64-full.zip"
++                     ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+Unexpected token '$outDir\YomiHub-$ver-windows-x64-full.zip"
+    if (Test-Path $fullZipPath) {
+        $fullZip = [System.IO.Compression.ZipFile]::OpenRead($fullZipPath)
+        try {
+            $hasJar = ($fullZip.Entries | Where-Object { $_.FullName -like "*yomihub_bin/mes/*.jar*" -or $_.FullName 
+-like "*yomihub_bin\mes\*.jar*" }).Count -gt 0
+            $hasJava = ($fullZip.Entries | Where-Object { $_.FullName -like "*yomihub_bin/mes/jre*java.exe*" -or 
+$_.FullName -like "*yomihub_bin\mes\jre*java.exe*" }).Count -gt 0
+            Say ("XA¡c' in expression or statement.
+At D:\A.I Project\A.I Project - YomiHub Project\YomiHub-Project\build_056.ps1:154 char:28
++     $fullZipPath = "$outDir\YomiHub-$ver-windows-x64-full.zip"
++                            ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+Unexpected token '\YomiHub-$ver-windows-x64-full.zip"
+    if (Test-Path $fullZipPath) {
+        $fullZip = [System.IO.Compression.ZipFile]::OpenRead($fullZipPath)
+        try {
+            $hasJar = ($fullZip.Entries | Where-Object { $_.FullName -like "*yomihub_bin/mes/*.jar*" -or $_.FullName 
+-like "*yomihub_bin\mes\*.jar*" }).Count -gt 0
+            $hasJava = ($fullZip.Entries | Where-Object { $_.FullName -like "*yomihub_bin/mes/jre*java.exe*" -or 
+$_.FullName -like "*yomihub_bin\mes\jre*java.exe*" }).Count -gt 0
+            Say ("XA¡c' in expression or statement.
+At D:\A.I Project\A.I Project - YomiHub Project\YomiHub-Project\build_056.ps1:209 char:60
++ $verMatch = [regex]::Match($pubspecRaw, '(?m)^version:\s*([0-9\.]+)\+ ...
++                                                            ~
+Missing type name after '['.
+Not all parse errors were reported.  Correct the reported errors and try again.
+    + CategoryInfo          : ParserError: (:) [], ParentContainsErrorRecordException
+    + FullyQualifiedErrorId : UnexpectedToken
+ 
+2026-11-11T21:32:31 win exit=1
+2026-11-11T21:32:31 EXCEPTION: win failed rc=1
+2026-11-11T21:32:32 == END FAIL

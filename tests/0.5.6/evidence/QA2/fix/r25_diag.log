@@ -1,0 +1,12 @@
+== diag
+pwsh: False
+PSVersion: 5.1.26100.9818
+PARSE build_056.ps1 errors=20
+PARSE build_056_android.ps1 errors=0
+PARSE common.ps1 errors=0
+EXISTS True D:\yh\tools\flutter\bin\flutter.bat
+EXISTS True D:\yh\tools\flutter\bin\dart.bat
+EXISTS True D:\yh\tools\mingw64\bin
+EXISTS True D:\yh\build\mangayomi\pubspec.yaml
+EXISTS True D:\yh\buildwin\mangayomi\pubspec.yaml
+== END

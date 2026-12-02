@@ -1,0 +1,2 @@
+R8: 6/6 project entries mark prototypes as not integrated. NOTES_C.md records all seven files.
+R9: the Windows diagnostics action and unused tuning key are absent. R12: legacy test helper absent.

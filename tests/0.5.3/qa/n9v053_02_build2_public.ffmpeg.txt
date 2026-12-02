@@ -1,0 +1,3 @@
+[libx264 @ 000001d95c5a5a40] Weighted P-Frames: Y:0.1% UV:0.1%
+[libx264 @ 000001d95c5a5a40] kb/s:17.95
+frames=834 sec=477 fps=1.748

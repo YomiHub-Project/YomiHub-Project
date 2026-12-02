@@ -1,0 +1,341 @@
+checked 2026-11-10T22:23:28
+--- pubspec version on main
+
+version: 0.9.95+128
+
+
+--- latest release
+
+{"url":"https://api.github.com/repos/kodjodevf/mangayomi/releases/430664787","assets_url":"https://api.github.com/repos
+/kodjodevf/mangayomi/releases/430664787/assets","upload_url":"https://uploads.github.com/repos/kodjodevf/mangayomi/rele
+ases/430664787/assets{?name,label}","html_url":"https://github.com/kodjodevf/mangayomi/releases/tag/v0.9.95","id":43066
+4787,"author":{"login":"kodjodevf","id":107993382,"node_id":"U_kgDOBm_ZJg","avatar_url":"https://avatars.githubusercont
+ent.com/u/107993382?v=4","gravatar_id":"","url":"https://api.github.com/users/kodjodevf","html_url":"https://github.com
+/kodjodevf","followers_url":"https://api.github.com/users/kodjodevf/followers","following_url":"https://api.github.com/
+users/kodjodevf/following{/other_user}","gists_url":"https://api.github.com/users/kodjodevf/gists{/gist_id}","starred_u
+rl":"https://api.github.com/users/kodjodevf/starred{/owner}{/repo}","subscriptions_url":"https://api.github.com/users/k
+odjodevf/subscriptions","organizations_url":"https://api.github.com/users/kodjodevf/orgs","repos_url":"https://api.gith
+ub.com/users/kodjodevf/repos","events_url":"https://api.github.com/users/kodjodevf/events{/privacy}","received_events_u
+rl":"https://api.github.com/users/kodjodevf/received_events","type":"User","user_view_type":"public","site_admin":false
+},"node_id":"RE_kwDOJSDBL84Zq2xT","tag_name":"v0.9.95","target_commitish":"main","name":"v0.9.95","draft":false,"immuta
+ble":false,"prerelease":false,"created_at":"2026-11-01T15:15:38Z","updated_at":"2026-11-01T15:43:46Z","published_at":"2
+026-11-01T15:17:25Z","assets":[{"url":"https://api.github.com/repos/kodjodevf/mangayomi/releases/assets/698744609","id"
+:698744609,"node_id":"RA_kwDOJSDBL84ppf8h","name":"Mangayomi-v0.9.95-android-arm64-v8a.apk","label":"","uploader":{"log
+in":"github-actions[bot]","id":41898282,"node_id":"MDM6Qm90NDE4OTgyODI=","avatar_url":"https://avatars.githubuserconten
+t.com/in/15368?v=4","gravatar_id":"","url":"https://api.github.com/users/github-actions%5Bbot%5D","html_url":"https://g
+ithub.com/apps/github-actions","followers_url":"https://api.github.com/users/github-actions%5Bbot%5D/followers","follow
+ing_url":"https://api.github.com/users/github-actions%5Bbot%5D/following{/other_user}","gists_url":"https://api.github.
+com/users/github-actions%5Bbot%5D/gists{/gist_id}","starred_url":"https://api.github.com/users/github-actions%5Bbot%5D/
+starred{/owner}{/repo}","subscriptions_url":"https://api.github.com/users/github-actions%5Bbot%5D/subscriptions","organ
+izations_url":"https://api.github.com/users/github-actions%5Bbot%5D/orgs","repos_url":"https://api.github.com/users/git
+hub-actions%5Bbot%5D/repos","events_url":"https://api.github.com/users/github-actions%5Bbot%5D/events{/privacy}","recei
+ved_events_url":"https://api.github.com/users/github-actions%5Bbot%5D/received_events","type":"Bot","user_view_type":"p
+ublic","site_admin":false},"content_type":"application/vnd.android.package-archive","state":"uploaded","size":56130721,
+"digest":"sha256:04e5bfe6a0183336d5f67599cab473d726e006714d88ac998cff5d4c3cfedfaa","download_count":5086,"created_at":"
+2026-11-01T15:42:26Z","updated_at":"2026-11-01T15:42:30Z","browser_download_url":"https://github.com/kodjodevf/mangayom
+i/releases/download/v0.9.95/Mangayomi-v0.9.95-android-arm64-v8a.apk"},{"url":"https://api.github.com/repos/kodjodevf/ma
+ngayomi/releases/assets/698744492","id":698744492,"node_id":"RA_kwDOJSDBL84ppf6s","name":"Mangayomi-v0.9.95-android-arm
+eabi-v7a.apk","label":"","uploader":{"login":"github-actions[bot]","id":41898282,"node_id":"MDM6Qm90NDE4OTgyODI=","avat
+ar_url":"https://avatars.githubusercontent.com/in/15368?v=4","gravatar_id":"","url":"https://api.github.com/users/githu
+b-actions%5Bbot%5D","html_url":"https://github.com/apps/github-actions","followers_url":"https://api.github.com/users/g
+ithub-actions%5Bbot%5D/followers","following_url":"https://api.github.com/users/github-actions%5Bbot%5D/following{/othe
+r_user}","gists_url":"https://api.github.com/users/github-actions%5Bbot%5D/gists{/gist_id}","starred_url":"https://api.
+github.com/users/github-actions%5Bbot%5D/starred{/owner}{/repo}","subscriptions_url":"https://api.github.com/users/gith
+ub-actions%5Bbot%5D/subscriptions","organizations_url":"https://api.github.com/users/github-actions%5Bbot%5D/orgs","rep
+os_url":"https://api.github.com/users/github-actions%5Bbot%5D/repos","events_url":"https://api.github.com/users/github-
+actions%5Bbot%5D/events{/privacy}","received_events_url":"https://api.github.com/users/github-actions%5Bbot%5D/received
+_events","type":"Bot","user_view_type":"public","site_admin":false},"content_type":"application/vnd.android.package-arc
+hive","state":"uploaded","size":55473629,"digest":"sha256:6186acf966e359ab6dfd7f986c09b5f61a6a030d4d1e2a7b388f5c62c5071
+79e","download_count":257,"created_at":"2026-11-01T15:42:23Z","updated_at":"2026-11-01T15:42:26Z","browser_download_url
+":"https://github.com/kodjodevf/mangayomi/releases/download/v0.9.95/Mangayomi-v0.9.95-android-armeabi-v7a.apk"},{"url":
+"https://api.github.com/repos/kodjodevf/mangayomi/releases/assets/698744418","id":698744418,"node_id":"RA_kwDOJSDBL84pp
+f5i","name":"Mangayomi-v0.9.95-android-tv-arm64-v8a.apk","label":"","uploader":{"login":"github-actions[bot]","id":4189
+8282,"node_id":"MDM6Qm90NDE4OTgyODI=","avatar_url":"https://avatars.githubusercontent.com/in/15368?v=4","gravatar_id":"
+","url":"https://api.github.com/users/github-actions%5Bbot%5D","html_url":"https://github.com/apps/github-actions","fol
+lowers_url":"https://api.github.com/users/github-actions%5Bbot%5D/followers","following_url":"https://api.github.com/us
+ers/github-actions%5Bbot%5D/following{/other_user}","gists_url":"https://api.github.com/users/github-actions%5Bbot%5D/g
+ists{/gist_id}","starred_url":"https://api.github.com/users/github-actions%5Bbot%5D/starred{/owner}{/repo}","subscripti
+ons_url":"https://api.github.com/users/github-actions%5Bbot%5D/subscriptions","organizations_url":"https://api.github.c
+om/users/github-actions%5Bbot%5D/orgs","repos_url":"https://api.github.com/users/github-actions%5Bbot%5D/repos","events
+_url":"https://api.github.com/users/github-actions%5Bbot%5D/events{/privacy}","received_events_url":"https://api.github
+.com/users/github-actions%5Bbot%5D/received_events","type":"Bot","user_view_type":"public","site_admin":false},"content
+_type":"application/vnd.android.package-archive","state":"uploaded","size":56149893,"digest":"sha256:7f96c4df9579bc22c3
+3da585dd1aee5567127535775bf0e9fabff7e316f2df23","download_count":292,"created_at":"2026-11-01T15:42:20Z","updated_at":"
+2026-11-01T15:42:22Z","browser_download_url":"https://github.com/kodjodevf/mangayomi/releases/download/v0.9.95/Mangayom
+i-v0.9.95-android-tv-arm64-v8a.apk"},{"url":"https://api.github.com/repos/kodjodevf/mangayomi/releases/assets/698744361
+","id":698744361,"node_id":"RA_kwDOJSDBL84ppf4p","name":"Mangayomi-v0.9.95-android-tv-armeabi-v7a.apk","label":"","uplo
+ader":{"login":"github-actions[bot]","id":41898282,"node_id":"MDM6Qm90NDE4OTgyODI=","avatar_url":"https://avatars.githu
+busercontent.com/in/15368?v=4","gravatar_id":"","url":"https://api.github.com/users/github-actions%5Bbot%5D","html_url"
+:"https://github.com/apps/github-actions","followers_url":"https://api.github.com/users/github-actions%5Bbot%5D/followe
+rs","following_url":"https://api.github.com/users/github-actions%5Bbot%5D/following{/other_user}","gists_url":"https://
+api.github.com/users/github-actions%5Bbot%5D/gists{/gist_id}","starred_url":"https://api.github.com/users/github-action
+s%5Bbot%5D/starred{/owner}{/repo}","subscriptions_url":"https://api.github.com/users/github-actions%5Bbot%5D/subscripti
+ons","organizations_url":"https://api.github.com/users/github-actions%5Bbot%5D/orgs","repos_url":"https://api.github.co
+m/users/github-actions%5Bbot%5D/repos","events_url":"https://api.github.com/users/github-actions%5Bbot%5D/events{/priva
+cy}","received_events_url":"https://api.github.com/users/github-actions%5Bbot%5D/received_events","type":"Bot","user_vi
+ew_type":"public","site_admin":false},"content_type":"application/vnd.android.package-archive","state":"uploaded","size
+":55492801,"digest":"sha256:12c13a3b8f32a410922df1fd227ccef1c9c10f9b3c2c7041138206d529de9098","download_count":105,"cre
+ated_at":"2026-11-01T15:42:18Z","updated_at":"2026-11-01T15:42:20Z","browser_download_url":"https://github.com/kodjodev
+f/mangayomi/releases/download/v0.9.95/Mangayomi-v0.9.95-android-tv-armeabi-v7a.apk"},{"url":"https://api.github.com/rep
+os/kodjodevf/mangayomi/releases/assets/698744303","id":698744303,"node_id":"RA_kwDOJSDBL84ppf3v","name":"Mangayomi-v0.9
+.95-android-tv-x86_64.apk","label":"","uploader":{"login":"github-actions[bot]","id":41898282,"node_id":"MDM6Qm90NDE4OT
+gyODI=","avatar_url":"https://avatars.githubusercontent.com/in/15368?v=4","gravatar_id":"","url":"https://api.github.co
+m/users/github-actions%5Bbot%5D","html_url":"https://github.com/apps/github-actions","followers_url":"https://api.githu
+b.com/users/github-actions%5Bbot%5D/followers","following_url":"https://api.github.com/users/github-actions%5Bbot%5D/fo
+llowing{/other_user}","gists_url":"https://api.github.com/users/github-actions%5Bbot%5D/gists{/gist_id}","starred_url":
+"https://api.github.com/users/github-actions%5Bbot%5D/starred{/owner}{/repo}","subscriptions_url":"https://api.github.c
+om/users/github-actions%5Bbot%5D/subscriptions","organizations_url":"https://api.github.com/users/github-actions%5Bbot%
+5D/orgs","repos_url":"https://api.github.com/users/github-actions%5Bbot%5D/repos","events_url":"https://api.github.com/
+users/github-actions%5Bbot%5D/events{/privacy}","received_events_url":"https://api.github.com/users/github-actions%5Bbo
+t%5D/received_events","type":"Bot","user_view_type":"public","site_admin":false},"content_type":"application/vnd.androi
+d.package-archive","state":"uploaded","size":58238149,"digest":"sha256:4f62c285278fbd1386c1bb4286b391d8d9497f6e1c215f07
+51adefe243922998","download_count":130,"created_at":"2026-11-01T15:42:16Z","updated_at":"2026-11-01T15:42:18Z","browser
+_download_url":"https://github.com/kodjodevf/mangayomi/releases/download/v0.9.95/Mangayomi-v0.9.95-android-tv-x86_64.ap
+k"},{"url":"https://api.github.com/repos/kodjodevf/mangayomi/releases/assets/698744229","id":698744229,"node_id":"RA_kw
+DOJSDBL84ppf2l","name":"Mangayomi-v0.9.95-android-x86_64.apk","label":"","uploader":{"login":"github-actions[bot]","id"
+:41898282,"node_id":"MDM6Qm90NDE4OTgyODI=","avatar_url":"https://avatars.githubusercontent.com/in/15368?v=4","gravatar_
+id":"","url":"https://api.github.com/users/github-actions%5Bbot%5D","html_url":"https://github.com/apps/github-actions"
+,"followers_url":"https://api.github.com/users/github-actions%5Bbot%5D/followers","following_url":"https://api.github.c
+om/users/github-actions%5Bbot%5D/following{/other_user}","gists_url":"https://api.github.com/users/github-actions%5Bbot
+%5D/gists{/gist_id}","starred_url":"https://api.github.com/users/github-actions%5Bbot%5D/starred{/owner}{/repo}","subsc
+riptions_url":"https://api.github.com/users/github-actions%5Bbot%5D/subscriptions","organizations_url":"https://api.git
+hub.com/users/github-actions%5Bbot%5D/orgs","repos_url":"https://api.github.com/users/github-actions%5Bbot%5D/repos","e
+vents_url":"https://api.github.com/users/github-actions%5Bbot%5D/events{/privacy}","received_events_url":"https://api.g
+ithub.com/users/github-actions%5Bbot%5D/received_events","type":"Bot","user_view_type":"public","site_admin":false},"co
+ntent_type":"application/vnd.android.package-archive","state":"uploaded","size":58218977,"digest":"sha256:0c14d7e0b8c85
+2ac8168c81f2349175367b50e0bc1cc2de020b18489e9d7974a","download_count":230,"created_at":"2026-11-01T15:42:14Z","updated_
+at":"2026-11-01T15:42:16Z","browser_download_url":"https://github.com/kodjodevf/mangayomi/releases/download/v0.9.95/Man
+gayomi-v0.9.95-android-x86_64.apk"},{"url":"https://api.github.com/repos/kodjodevf/mangayomi/releases/assets/698744128"
+,"id":698744128,"node_id":"RA_kwDOJSDBL84ppf1A","name":"Mangayomi-v0.9.95-ios.ipa","label":"","uploader":{"login":"gith
+ub-actions[bot]","id":41898282,"node_id":"MDM6Qm90NDE4OTgyODI=","avatar_url":"https://avatars.githubusercontent.com/in/
+15368?v=4","gravatar_id":"","url":"https://api.github.com/users/github-actions%5Bbot%5D","html_url":"https://github.com
+/apps/github-actions","followers_url":"https://api.github.com/users/github-actions%5Bbot%5D/followers","following_url":
+"https://api.github.com/users/github-actions%5Bbot%5D/following{/other_user}","gists_url":"https://api.github.com/users
+/github-actions%5Bbot%5D/gists{/gist_id}","starred_url":"https://api.github.com/users/github-actions%5Bbot%5D/starred{/
+owner}{/repo}","subscriptions_url":"https://api.github.com/users/github-actions%5Bbot%5D/subscriptions","organizations_
+url":"https://api.github.com/users/github-actions%5Bbot%5D/orgs","repos_url":"https://api.github.com/users/github-actio
+ns%5Bbot%5D/repos","events_url":"https://api.github.com/users/github-actions%5Bbot%5D/events{/privacy}","received_event
+s_url":"https://api.github.com/users/github-actions%5Bbot%5D/received_events","type":"Bot","user_view_type":"public","s
+ite_admin":false},"content_type":"raw","state":"uploaded","size":115450399,"digest":"sha256:da0fd7eb5989dce528d6ba2a2b1
+2ec4b6c43dec5e1e600cd9036085498a2cb96","download_count":1590,"created_at":"2026-11-01T15:42:11Z","updated_at":"2026-11-
+01T15:42:14Z","browser_download_url":"https://github.com/kodjodevf/mangayomi/releases/download/v0.9.95/Mangayomi-v0.9.9
+5-ios.ipa"},{"url":"https://api.github.com/repos/kodjodevf/mangayomi/releases/assets/698743932","id":698743932,"node_id
+":"RA_kwDOJSDBL84ppfx8","name":"Mangayomi-v0.9.95-linux.AppImage","label":"","uploader":{"login":"github-actions[bot]",
+"id":41898282,"node_id":"MDM6Qm90NDE4OTgyODI=","avatar_url":"https://avatars.githubusercontent.com/in/15368?v=4","grava
+tar_id":"","url":"https://api.github.com/users/github-actions%5Bbot%5D","html_url":"https://github.com/apps/github-acti
+ons","followers_url":"https://api.github.com/users/github-actions%5Bbot%5D/followers","following_url":"https://api.gith
+ub.com/users/github-actions%5Bbot%5D/following{/other_user}","gists_url":"https://api.github.com/users/github-actions%5
+Bbot%5D/gists{/gist_id}","starred_url":"https://api.github.com/users/github-actions%5Bbot%5D/starred{/owner}{/repo}","s
+ubscriptions_url":"https://api.github.com/users/github-actions%5Bbot%5D/subscriptions","organizations_url":"https://api
+.github.com/users/github-actions%5Bbot%5D/orgs","repos_url":"https://api.github.com/users/github-actions%5Bbot%5D/repos
+","events_url":"https://api.github.com/users/github-actions%5Bbot%5D/events{/privacy}","received_events_url":"https://a
+pi.github.com/users/github-actions%5Bbot%5D/received_events","type":"Bot","user_view_type":"public","site_admin":false}
+,"content_type":"raw","state":"uploaded","size":184973816,"digest":"sha256:39c81b181da634eb6ba5049912a398021e9a76cd7cad
+00bb79b23f2897efad9d","download_count":300,"created_at":"2026-11-01T15:42:05Z","updated_at":"2026-11-01T15:42:10Z","bro
+wser_download_url":"https://github.com/kodjodevf/mangayomi/releases/download/v0.9.95/Mangayomi-v0.9.95-linux.AppImage"}
+,{"url":"https://api.github.com/repos/kodjodevf/mangayomi/releases/assets/698743885","id":698743885,"node_id":"RA_kwDOJ
+SDBL84ppfxN","name":"Mangayomi-v0.9.95-linux.deb","label":"","uploader":{"login":"github-actions[bot]","id":41898282,"n
+ode_id":"MDM6Qm90NDE4OTgyODI=","avatar_url":"https://avatars.githubusercontent.com/in/15368?v=4","gravatar_id":"","url"
+:"https://api.github.com/users/github-actions%5Bbot%5D","html_url":"https://github.com/apps/github-actions","followers_
+url":"https://api.github.com/users/github-actions%5Bbot%5D/followers","following_url":"https://api.github.com/users/git
+hub-actions%5Bbot%5D/following{/other_user}","gists_url":"https://api.github.com/users/github-actions%5Bbot%5D/gists{/g
+ist_id}","starred_url":"https://api.github.com/users/github-actions%5Bbot%5D/starred{/owner}{/repo}","subscriptions_url
+":"https://api.github.com/users/github-actions%5Bbot%5D/subscriptions","organizations_url":"https://api.github.com/user
+s/github-actions%5Bbot%5D/orgs","repos_url":"https://api.github.com/users/github-actions%5Bbot%5D/repos","events_url":"
+https://api.github.com/users/github-actions%5Bbot%5D/events{/privacy}","received_events_url":"https://api.github.com/us
+ers/github-actions%5Bbot%5D/received_events","type":"Bot","user_view_type":"public","site_admin":false},"content_type":
+"raw","state":"uploaded","size":35344966,"digest":"sha256:292d09259f17ee40f1cb806a47381c8896673c6eea1e9922026fdd1d5dea4
+142","download_count":82,"created_at":"2026-11-01T15:42:04Z","updated_at":"2026-11-01T15:42:05Z","browser_download_url"
+:"https://github.com/kodjodevf/mangayomi/releases/download/v0.9.95/Mangayomi-v0.9.95-linux.deb"},{"url":"https://api.gi
+thub.com/repos/kodjodevf/mangayomi/releases/assets/698743783","id":698743783,"node_id":"RA_kwDOJSDBL84ppfvn","name":"Ma
+ngayomi-v0.9.95-linux.rpm","label":"","uploader":{"login":"github-actions[bot]","id":41898282,"node_id":"MDM6Qm90NDE4OT
+gyODI=","avatar_url":"https://avatars.githubusercontent.com/in/15368?v=4","gravatar_id":"","url":"https://api.github.co
+m/users/github-actions%5Bbot%5D","html_url":"https://github.com/apps/github-actions","followers_url":"https://api.githu
+b.com/users/github-actions%5Bbot%5D/followers","following_url":"https://api.github.com/users/github-actions%5Bbot%5D/fo
+llowing{/other_user}","gists_url":"https://api.github.com/users/github-actions%5Bbot%5D/gists{/gist_id}","starred_url":
+"https://api.github.com/users/github-actions%5Bbot%5D/starred{/owner}{/repo}","subscriptions_url":"https://api.github.c
+om/users/github-actions%5Bbot%5D/subscriptions","organizations_url":"https://api.github.com/users/github-actions%5Bbot%
+5D/orgs","repos_url":"https://api.github.com/users/github-actions%5Bbot%5D/repos","events_url":"https://api.github.com/
+users/github-actions%5Bbot%5D/events{/privacy}","received_events_url":"https://api.github.com/users/github-actions%5Bbo
+t%5D/received_events","type":"Bot","user_view_type":"public","site_admin":false},"content_type":"raw","state":"uploaded
+","size":43079104,"digest":"sha256:00f31be2b7b2771d9e103721f99f2cf336f58ae46857d019546c77d1a830456e","download_count":6
+0,"created_at":"2026-11-01T15:42:02Z","updated_at":"2026-11-01T15:42:04Z","browser_download_url":"https://github.com/ko
+djodevf/mangayomi/releases/download/v0.9.95/Mangayomi-v0.9.95-linux.rpm"},{"url":"https://api.github.com/repos/kodjodev
+f/mangayomi/releases/assets/698743706","id":698743706,"node_id":"RA_kwDOJSDBL84ppfua","name":"Mangayomi-v0.9.95-linux.z
+ip","label":"","uploader":{"login":"github-actions[bot]","id":41898282,"node_id":"MDM6Qm90NDE4OTgyODI=","avatar_url":"h
+ttps://avatars.githubusercontent.com/in/15368?v=4","gravatar_id":"","url":"https://api.github.com/users/github-actions%
+5Bbot%5D","html_url":"https://github.com/apps/github-actions","followers_url":"https://api.github.com/users/github-acti
+ons%5Bbot%5D/followers","following_url":"https://api.github.com/users/github-actions%5Bbot%5D/following{/other_user}","
+gists_url":"https://api.github.com/users/github-actions%5Bbot%5D/gists{/gist_id}","starred_url":"https://api.github.com
+/users/github-actions%5Bbot%5D/starred{/owner}{/repo}","subscriptions_url":"https://api.github.com/users/github-actions
+%5Bbot%5D/subscriptions","organizations_url":"https://api.github.com/users/github-actions%5Bbot%5D/orgs","repos_url":"h
+ttps://api.github.com/users/github-actions%5Bbot%5D/repos","events_url":"https://api.github.com/users/github-actions%5B
+bot%5D/events{/privacy}","received_events_url":"https://api.github.com/users/github-actions%5Bbot%5D/received_events","
+type":"Bot","user_view_type":"public","site_admin":false},"content_type":"raw","state":"uploaded","size":43299206,"dige
+st":"sha256:63fa9984e3e3eb7306c42992e59933fa0927cd6bace53d72d4431308d685bfd1","download_count":176,"created_at":"2026-1
+1-01T15:42:00Z","updated_at":"2026-11-01T15:42:02Z","browser_download_url":"https://github.com/kodjodevf/mangayomi/rele
+ases/download/v0.9.95/Mangayomi-v0.9.95-linux.zip"},{"url":"https://api.github.com/repos/kodjodevf/mangayomi/releases/a
+ssets/698743576","id":698743576,"node_id":"RA_kwDOJSDBL84ppfsY","name":"Mangayomi-v0.9.95-macos.dmg","label":"","upload
+er":{"login":"github-actions[bot]","id":41898282,"node_id":"MDM6Qm90NDE4OTgyODI=","avatar_url":"https://avatars.githubu
+sercontent.com/in/15368?v=4","gravatar_id":"","url":"https://api.github.com/users/github-actions%5Bbot%5D","html_url":"
+https://github.com/apps/github-actions","followers_url":"https://api.github.com/users/github-actions%5Bbot%5D/followers
+","following_url":"https://api.github.com/users/github-actions%5Bbot%5D/following{/other_user}","gists_url":"https://ap
+i.github.com/users/github-actions%5Bbot%5D/gists{/gist_id}","starred_url":"https://api.github.com/users/github-actions%
+5Bbot%5D/starred{/owner}{/repo}","subscriptions_url":"https://api.github.com/users/github-actions%5Bbot%5D/subscription
+s","organizations_url":"https://api.github.com/users/github-actions%5Bbot%5D/orgs","repos_url":"https://api.github.com/
+users/github-actions%5Bbot%5D/repos","events_url":"https://api.github.com/users/github-actions%5Bbot%5D/events{/privacy
+}","received_events_url":"https://api.github.com/users/github-actions%5Bbot%5D/received_events","type":"Bot","user_view
+_type":"public","site_admin":false},"content_type":"raw","state":"uploaded","size":123886187,"digest":"sha256:655f1b6f8
+062859c05fbed51997fdaf7bd8a8b47916d452962ac84c39a373899","download_count":300,"created_at":"2026-11-01T15:41:57Z","upda
+ted_at":"2026-11-01T15:42:00Z","browser_download_url":"https://github.com/kodjodevf/mangayomi/releases/download/v0.9.95
+/Mangayomi-v0.9.95-macos.dmg"},{"url":"https://api.github.com/repos/kodjodevf/mangayomi/releases/assets/698743492","id"
+:698743492,"node_id":"RA_kwDOJSDBL84ppfrE","name":"Mangayomi-v0.9.95-windows.exe","label":"","uploader":{"login":"githu
+b-actions[bot]","id":41898282,"node_id":"MDM6Qm90NDE4OTgyODI=","avatar_url":"https://avatars.githubusercontent.com/in/1
+5368?v=4","gravatar_id":"","url":"https://api.github.com/users/github-actions%5Bbot%5D","html_url":"https://github.com/
+apps/github-actions","followers_url":"https://api.github.com/users/github-actions%5Bbot%5D/followers","following_url":"
+https://api.github.com/users/github-actions%5Bbot%5D/following{/other_user}","gists_url":"https://api.github.com/users/
+github-actions%5Bbot%5D/gists{/gist_id}","starred_url":"https://api.github.com/users/github-actions%5Bbot%5D/starred{/o
+wner}{/repo}","subscriptions_url":"https://api.github.com/users/github-actions%5Bbot%5D/subscriptions","organizations_u
+rl":"https://api.github.com/users/github-actions%5Bbot%5D/orgs","repos_url":"https://api.github.com/users/github-action
+s%5Bbot%5D/repos","events_url":"https://api.github.com/users/github-actions%5Bbot%5D/events{/privacy}","received_events
+_url":"https://api.github.com/users/github-actions%5Bbot%5D/received_events","type":"Bot","user_view_type":"public","si
+te_admin":false},"content_type":"raw","state":"uploaded","size":72249366,"digest":"sha256:ec9dbc76726233baae9689a76d657
+26b6ced0d2fad36cee8dac0dd37349ffb70","download_count":1254,"created_at":"2026-11-01T15:41:54Z","updated_at":"2026-11-01
+T15:41:56Z","browser_download_url":"https://github.com/kodjodevf/mangayomi/releases/download/v0.9.95/Mangayomi-v0.9.95-
+windows.exe"},{"url":"https://api.github.com/repos/kodjodevf/mangayomi/releases/assets/698743412","id":698743412,"node_
+id":"RA_kwDOJSDBL84ppfp0","name":"Mangayomi-v0.9.95-windows.zip","label":"","uploader":{"login":"github-actions[bot]","
+id":41898282,"node_id":"MDM6Qm90NDE4OTgyODI=","avatar_url":"https://avatars.githubusercontent.com/in/15368?v=4","gravat
+ar_id":"","url":"https://api.github.com/users/github-actions%5Bbot%5D","html_url":"https://github.com/apps/github-actio
+ns","followers_url":"https://api.github.com/users/github-actions%5Bbot%5D/followers","following_url":"https://api.githu
+b.com/users/github-actions%5Bbot%5D/following{/other_user}","gists_url":"https://api.github.com/users/github-actions%5B
+bot%5D/gists{/gist_id}","starred_url":"https://api.github.com/users/github-actions%5Bbot%5D/starred{/owner}{/repo}","su
+bscriptions_url":"https://api.github.com/users/github-actions%5Bbot%5D/subscriptions","organizations_url":"https://api.
+github.com/users/github-actions%5Bbot%5D/orgs","repos_url":"https://api.github.com/users/github-actions%5Bbot%5D/repos"
+,"events_url":"https://api.github.com/users/github-actions%5Bbot%5D/events{/privacy}","received_events_url":"https://ap
+i.github.com/users/github-actions%5Bbot%5D/received_events","type":"Bot","user_view_type":"public","site_admin":false},
+"content_type":"raw","state":"uploaded","size":99348438,"digest":"sha256:b284fce1eb75dab8c50965ab6d35c6d9a261c0f30f0a4d
+fe7009d3b4a05d3a1c","download_count":486,"created_at":"2026-11-01T15:41:51Z","updated_at":"2026-11-01T15:41:54Z","brows
+er_download_url":"https://github.com/kodjodevf/mangayomi/releases/download/v0.9.95/Mangayomi-v0.9.95-windows.zip"}],"ta
+rball_url":"https://api.github.com/repos/kodjodevf/mangayomi/tarball/v0.9.95","zipball_url":"https://api.github.com/rep
+os/kodjodevf/mangayomi/zipball/v0.9.95","body":"## Why 0.9.95 and not 1.0.0?\r\n\r\nThis release has almost everything 
+planned for 1.0.0: a new design, a rebuilt player and hundreds of fixes. But so much has changed that it needs testing 
+on more devices and libraries than we can cover ourselves.\r\n\r\nSo 0.9.95 is the last step before 1.0.0. The goal 
+now is stability, not new features. If something breaks or looks wrong, please [open an 
+issue](https://github.com/kodjodevf/mangayomi/issues) with your device and app version. 1.0.0 will come once this 
+version has proven solid.\r\n\r\n## Highlights\r\n\r\n* **Shiori, a new design for the whole app:** every screen has 
+been redrawn on one design system, with new navigation, transitions and an ergonomic pass throughout (#1077).\r\n* **A 
+rebuilt video player:** new controls on phone, desktop and TV, plus video filters, audio delay, and volume, brightness 
+and fit kept between episodes.\r\n* **A tracker with no account:** follow your status, progress, score and dates on 
+the device alone (#1121).\r\n* **Work that keeps going on Android:** downloads, library updates, restores and syncs 
+continue in the background, under one notification (#1092).\r\n* **More control over downloads and updates:** download 
+ahead while reading, download new chapters automatically, and choose which series a library update skips 
+(#1091).\r\n\r\n**Before updating:** this is a large release that also touches how your library is stored, so make a 
+backup first (More > Backup and restore).\r\n\r\n## Reader\r\n\r\n* Zoom with Ctrl (Γîÿ on macOS) and the mouse wheel; 
+the wheel alone moves a zoomed page.\r\n* With \"Navigate to pan\" on, tall pages are read row by row before the page 
+turns.\r\n* Split tall images into slices in webtoon mode.\r\n* Choose which chapters next and previous skip: read, 
+filtered or duplicate.\r\n* Rebind the reader's keyboard shortcuts.\r\n* Separate icons for crop borders on and 
+off.\r\n* Pages and zooms follow your finger more closely, and the webtoon strip glides after a fling.\r\n* Decoded 
+images now have a memory limit, so long chapters no longer keep growing in memory.\r\n* Fixed: lost decoded pages for 
+the next chapter when closing the reader, and chapter list rows with a scanlator failing to lay out.\r\n\r\n## Video 
+player\r\n\r\n* New controls on phone, desktop and TV, with episodes reachable from the top bar and lock and skip 
+under the timeline on mobile.\r\n* **Video filters:** brightness, contrast, saturation, gamma and hue, kept for the 
+next episodes. Gamma is hidden where the video output cannot apply it.\r\n* **Audio delay:** from -5 to +5 
+seconds.\r\n* Remember volume and brightness between episodes, and keep the fit from one episode to the next.\r\n* New 
+\"Turn subtitles on\" switch, so episodes can start without subtitles.\r\n* \"Use my subtitle style\" now really gives 
+the default style back when turned off.\r\n* VAAPI and VDPAU hardware decoding on Linux.\r\n* Rebind the player's 
+keyboard shortcuts.\r\n* Fixed: a freeze in the player's event handling, crashes when chapter marks change, previous 
+and next buttons on mobile, and controls under the camera cutout in landscape.\r\n\r\n## Library and browsing\r\n\r\n* 
+Swipe sideways to switch between Manga, Anime and Novels, in the library and in Browse.\r\n* Select everything between 
+two entries, in the library and in chapter lists.\r\n* Skip completed series, series with unread chapters or series 
+not started in library updates. The categories' \"Skip updates\" option now takes effect too.\r\n* The Updates badge 
+counts what was found since you last opened Updates, and clears when you visit.\r\n* Hidden media types are respected 
+everywhere: Browse, Updates, History and the tracker library.\r\n* Browse remembers the Sources or Extensions page 
+picked for each media.\r\n* Recommendation cards use the available space and no longer show HTML tags.\r\n* Fixed: 
+opening Updates and History with orphan chapters, and an empty random entry.\r\n\r\n## Downloads\r\n\r\n* Download the 
+next 2, 3, 5 or 10 unread chapters while reading.\r\n* Download new chapters after a library update.\r\n* \"Delete 
+download after reading\" can remove a chapter 1 to 4 back instead, and keeps bookmarked chapters.\r\n* Failed 
+downloads wait before retrying, and follow what a server asks after a 429 or 503.\r\n* Fixed: complete downloads being 
+held back by the series cover, and resumed archives not finishing.\r\n\r\n## Tracking\r\n\r\n* New on-device tracker, 
+with its own shelf in the tracker library.\r\n* Redrawn tracking card.\r\n* Progress now reaches trackers even if you 
+leave the screen first.\r\n\r\n## Extensions\r\n\r\n* Updates are found in every repository, and the app says which 
+one they come from. An update from another repository asks for confirmation before it is installed.\r\n* Extension 
+WebViews are hosted for the extension server, including network and media capture.\r\n* Faster extension 
+installs.\r\n* Repositories with empty source lists are supported.\r\n* Fixed: sources that read a setting in their 
+headers failing to install, and video qualities lost with multiple hosters.\r\n\r\n## Backup, restore and 
+sync\r\n\r\n* Reading time and last-read dates are kept when restoring backups from other apps.\r\n* Anime is kept 
+from backups of unrecognised forks.\r\n* Local archive favorites are included in backups.\r\n* A backup password is 
+only requested when the password is really the problem.\r\n* Refreshing a catalog keeps your reading state, and 
+duplicate chapters are merged safely.\r\n* Fixed: logging in to the sync server on macOS.\r\n\r\n## Security and 
+privacy\r\n\r\n* **Secure screen:** keep the app out of screenshots and the recent apps preview, always or only in 
+incognito mode.\r\n* **Lock after:** ask to authenticate after 1, 2, 5 or 10 minutes away, or only when the app 
+starts.\r\n\r\n## Updates and first launch\r\n\r\n* Onboarding starts by asking for your language.\r\n* Clearer update 
+dialog: installed and new version, date, size, sorted notes and what happens next. You will see it from the next 
+update onwards.\r\n* Pre-releases are now ordered correctly when checking for updates.\r\n* New open source licenses 
+screen in About.\r\n* New Persian translation, and the missing strings translated in every language.\r\n\r\n## 
+Platforms\r\n\r\n* **Android:** fixed a crash where all files access cannot be granted.\r\n* **Android TV:** fixed the 
+Player settings in the anime-only layout, and the repository added on the welcome screen is filed under anime.\r\n* 
+**iOS:** local files stay inside their folder.\r\n* **macOS:** the app icon now fits the system's icon grid.\r\n* 
+**Windows:** sharper 256 px icon, used by the installer too, and more readable crash reports.\r\n* **Linux:** choose 
+which browser opens external links; JPEG is read whichever libjpeg version is installed; fixed webview window 
+crashes.\r\n\r\n## Stability and performance\r\n\r\n* Faster database queries and lower memory use.\r\n* The next 
+chapter preloads on a new page rather than on every frame.\r\n* A page that lost its data now offers a way back 
+instead of crashing.\r\n* The startup error screen says what to do when the database cannot open.\r\n* Handled errors 
+are now recorded, and developer mode shows them with their details.\r\n\r\n## Contributors\r\n\r\nThanks to everyone 
+who contributed to this release: @adobex, @aliafshany, @itsyaba, @Lukas-DS, @matsukiender-star, @MenaHere, @NBA2K1 and 
+@Totara-thib.\r\n\r\n**Full Changelog**: https://github.com/kodjodevf/mangayomi/compare/v0.9.9...v0.9.95\r\n","reaction
+s":{"url":"https://api.github.com/repos/kodjodevf/mangayomi/releases/430664787/reactions","total_count":11,"+1":6,"-1":
+0,"laugh":0,"hooray":2,"confused":0,"heart":0,"rocket":2,"eyes":1},"mentions_count":8}
+
+
+--- last 40 commits on main (date | first line)
+2026-11-06T19:59:32Z | Merge pull request #1141 from kodjodevf/fix/migration-search-requests
+2026-11-06T15:37:41Z | fix(migrate): search a few sources at a time and open the dialog at once
+2026-11-03T11:17:10Z | Merge pull request #1132 from kodjodevf/fix/js-client-http-verbs
+2026-11-03T11:01:25Z | Merge pull request #1131 from Lukas-DS/main
+2026-11-03T10:59:05Z | fix(js): send PUT, DELETE and PATCH from the extension client
+2026-11-02T18:46:27Z | fix library select between option
+2026-11-02T14:05:26Z | Merge pull request #1129 from kodjodevf/fix/genre-chip-search
+2026-11-02T13:42:29Z | fix(library): search a genre on the library's own tab
+2026-11-02T13:42:28Z | fix(browse): browse a genre in the source from its chip
+2026-11-02T10:08:22Z | Merge pull request #1127 from kodjodevf/fix/restore-app-font
+2026-11-02T09:36:51Z | fix(appearance): bring back the app-wide Google Fonts picker
+2026-11-01T15:42:59Z | source update: v0.9.95
+2026-11-01T15:15:38Z | v0.9.95
+2026-11-01T15:02:06Z | feat(update): make the update dialog say what it offers and what comes next
+2026-11-01T14:37:30Z | fix(update): order pre-releases before their final version
+2026-11-01T14:13:09Z | chore(l10n): translate the missing strings in every language
+2026-11-01T14:13:09Z | fix(ui): move what follows a collapsing title along with it
+2026-11-01T13:55:52Z | fix(player): make the video filters work on a software output
+2026-11-01T13:42:20Z | fix(player): turning the subtitle style off gives mpv's defaults back
+2026-11-01T12:44:41Z | fix
+2026-11-01T12:27:05Z | fix
+2026-11-01T12:10:45Z | Merge pull request #1123 from kodjodevf/fix/extension-update-source
+2026-11-01T10:07:18Z | fix(extensions): find updates in every repository, and say where they come from
+2026-11-01T10:07:18Z | fix(library): open Updates and History with orphan chapters
+2026-11-01T05:14:18Z | Merge pull request #1121 from kodjodevf/feat/local-tracker-52
+2026-10-31T23:29:29Z | feat(tracking): redraw the tracking card on Shiori
+2026-10-31T22:43:44Z | feat(tracking): keep a tracker on the device, with no account
+2026-10-31T22:36:15Z | Merge pull request #1120 from kodjodevf/fix/wheel-zoom-macos-icon-529-481-652
+2026-10-31T18:31:16Z | fix(startup): say what to do when the database cannot open
+2026-10-31T18:31:16Z | fix(macos): draw the app icon on the system's icon grid
+2026-10-31T18:31:16Z | feat(reader): zoom with Ctrl and the wheel, scroll a zoomed page
+2026-10-31T18:21:18Z | Merge pull request #1118 from kodjodevf/fix/tv-onboarding-downloads-1069-1087
+2026-10-31T17:17:44Z | fix(downloads): wait before retrying, as long as a 429 asks
+2026-10-31T17:17:43Z | fix(tv): keep the Player settings in the anime-only layout
+2026-10-31T17:17:43Z | fix(tv): file the repository added on the welcome screen under anime
+2026-10-31T17:09:59Z | Merge pull request #1117 from kodjodevf/fix/player-reader-options-627-996-615-120
+2026-10-31T17:01:07Z | fix(reader): drop the fit page button shown over a zoomed page
+2026-10-31T17:01:07Z | fix(player): turning the ASS override off gives the track its style back
+2026-10-31T16:34:01Z | feat(reader): read a tall page row by row before turning it
+2026-10-31T16:24:09Z | feat(player): keep the fit between episodes, let subtitles start off
+--- main_screen.dart on main: size + merge/library markers
+lines: 348
+
+    final mergeLibraryNavMobile = ref.watch(mergeLibraryNavMobileStateProvider);
+              } else if (mergeLibraryNavMobile &&
+                        return "_enableLibSwitch";
+                    mergeLibraryNavMobile &&
+                    "_enableLibSwitch",
+                                  if (destination == "_enableLibSwitch") {
+
+

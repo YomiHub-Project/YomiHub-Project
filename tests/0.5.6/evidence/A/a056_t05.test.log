@@ -1,0 +1,131 @@
+== flutter test 2026-11-11T05:08:14
+00:00 +0: loading D:/yh/build/mangayomi/test/yh_056_a_test.dart
+00:00 +0: D:/yh/build/mangayomi/test/yh_056_a_test.dart: (setUpAll)
+00:00 +0: D:/yh/build/mangayomi/test/yh_056_a_test.dart: A1 / U13 – Thư Viện (Library) hub rules the four libraries collapse into one entry, order kept
+00:00 +1: D:/yh/build/mangayomi/test/yh_056_a_test.dart: A1 / U13 – Thư Viện (Library) hub rules the hub sits where the first library was in the user order
+00:00 +2: D:/yh/build/mangayomi/test/yh_056_a_test.dart: A1 / U13 – Thư Viện (Library) hub rules sub-tabs follow the navigation order
+00:00 +3: D:/yh/build/mangayomi/test/yh_056_a_test.dart: A1 / U13 – Thư Viện (Library) hub rules a feature switched off hides its tab (case-insensitive)
+00:00 +4: D:/yh/build/mangayomi/test/yh_056_a_test.dart: A1 / U13 – Thư Viện (Library) hub rules a saved order missing a library still shows its tab
+00:00 +5: D:/yh/build/mangayomi/test/yh_056_a_test.dart: A1 / U13 – Thư Viện (Library) hub rules Android TV: Thư Viện keeps only Film & Movie, no Booru
+00:00 +6: D:/yh/build/mangayomi/test/yh_056_a_test.dart: A1 / U13 – Thư Viện (Library) hub rules Android TV with Film & Movie switched off: no hub entry
+00:00 +7: D:/yh/build/mangayomi/test/yh_056_a_test.dart: A1 / U13 – Thư Viện (Library) hub rules every library switched off: no hub entry, other tabs stay
+00:00 +8: D:/yh/build/mangayomi/test/yh_056_a_test.dart: A1 / U13 – Thư Viện (Library) hub rules location → navigation entry
+00:00 +9: D:/yh/build/mangayomi/test/yh_056_a_test.dart: A1 / U13 – Thư Viện (Library) hub rules tapping the hub opens the last library, else the first
+00:00 +10: D:/yh/build/mangayomi/test/yh_056_a_test.dart: A1 / U13 – Thư Viện (Library) hub rules YomiLibraryHub remembers the library and resolves the entry
+00:00 +11: D:/yh/build/mangayomi/test/yh_056_a_test.dart: A1 / U13 – Thư Viện (Library) hub rules strip: shown for a library only with two or more tabs
+00:00 +12: D:/yh/build/mangayomi/test/yh_056_a_test.dart: A1 / U13 – LibraryHubTabBar widget shows one tab per library and reports taps
+00:01 +13: D:/yh/build/mangayomi/test/yh_056_a_test.dart: A1 / U13 – LibraryHubTabBar widget a hidden feature has no tab
+00:02 +14: D:/yh/build/mangayomi/test/yh_056_a_test.dart: A1 / U13 – LibraryHubTabBar widget D-pad: arrows move focus between tabs, select activates
+00:02 +15: D:/yh/build/mangayomi/test/yh_056_a_test.dart: A1 / U13 – LibraryHubTabBar widget four tabs fit a narrow phone without overflow
+00:02 +16: D:/yh/build/mangayomi/test/yh_056_a_test.dart: A1 / U13 – LibraryHubTabBar widget four tabs fit a narrow phone without overflow
+00:02 +17: D:/yh/build/mangayomi/test/yh_056_a_test.dart: A1 / U13 – LibraryHubTabBar widget four tabs fit a narrow phone without overflow
+00:02 +18: D:/yh/build/mangayomi/test/yh_056_a_test.dart: A1 / U13 – LibraryHubTabBar widget four tabs fit a narrow phone without overflow
+00:02 +19: D:/yh/build/mangayomi/test/yh_056_a_test.dart: A1 / U13 – LibraryHubTabBar widget four tabs fit a narrow phone without overflow
+00:02 +20: D:/yh/build/mangayomi/test/yh_049_test.dart: vBook bridge recognises a vBook repository index
+00:02 +21: D:/yh/build/mangayomi/test/yh_056_a_test.dart: A1 / U13 – sideways swipe between libraries (Mangayomi 0.9.95) neighbours of the current tab
+00:02 +22: D:/yh/build/mangayomi/test/yh_049_test.dart: vBook bridge maps entries to sources (type, language, relative paths, engines skipped)
+00:02 +23: D:/yh/build/mangayomi/test/yh_049_test.dart: vBook bridge builds the extension script from plugin.zip
+00:02 +24: D:/yh/build/mangayomi/test/yh_056_a_test.dart: A1 / U13 – sideways swipe between libraries (Mangayomi 0.9.95) a long swipe goes to the next / previous library
+00:02 +25: D:/yh/build/mangayomi/test/yh_056_a_test.dart: A1 / U13 – sideways swipe between libraries (Mangayomi 0.9.95) a long swipe goes to the next / previous library
+00:02 +26: D:/yh/build/mangayomi/test/yh_056_a_test.dart: A1 / U13 – sideways swipe between libraries (Mangayomi 0.9.95) a long swipe goes to the next / previous library
+00:02 +27: D:/yh/build/mangayomi/test/yh_056_a_test.dart: A1 / U13 – sideways swipe between libraries (Mangayomi 0.9.95) a long swipe goes to the next / previous library
+00:02 +28: D:/yh/build/mangayomi/test/yh_056_a_test.dart: A1 / U13 – sideways swipe between libraries (Mangayomi 0.9.95) a long swipe goes to the next / previous library
+00:02 +29: D:/yh/build/mangayomi/test/yh_056_a_test.dart: A1 / U13 – sideways swipe between libraries (Mangayomi 0.9.95) a long swipe goes to the next / previous library
+00:02 +30: D:/yh/build/mangayomi/test/yh_056_a_test.dart: A1 / U13 – sideways swipe between libraries (Mangayomi 0.9.95) a long swipe goes to the next / previous library
+00:02 +31: D:/yh/build/mangayomi/test/yh_049_test.dart: no Anime47 account is shipped inside the extension
+00:02 +32: D:/yh/build/mangayomi/test/yh_049_test.dart: every tr() text has an English translation
+00:02 +33: D:/yh/build/mangayomi/test/yh_049_test.dart: every tr() text has an English translation
+00:03 +34: D:/yh/build/mangayomi/test/yh_049_test.dart: every tr() text has an English translation
+00:03 +35: D:/yh/build/mangayomi/test/yh_049_test.dart: every tr() text has an English translation
+00:03 +36: D:/yh/build/mangayomi/test/yh_049_test.dart: every tr() text has an English translation
+00:03 +37: D:/yh/build/mangayomi/test/yh_049_test.dart: every tr() text has an English translation
+00:03 +38: D:/yh/build/mangayomi/test/yh_049_test.dart: every tr() text has an English translation
+00:03 +39: D:/yh/build/mangayomi/test/yh_049_test.dart: every tr() text has an English translation
+00:03 +40: D:/yh/build/mangayomi/test/yh_049_test.dart: every tr() text has an English translation
+00:03 +40: D:/yh/build/mangayomi/test/yh_054_test.dart: (setUpAll)
+IsarCore using libmdbx: v0.13.8-temp-upstream-fix
+00:03 +40: D:/yh/build/mangayomi/test/yh_049_test.dart: every tr() text has an English translation
+00:03 +41: D:/yh/build/mangayomi/test/yh_049_test.dart: every tr() text has an English translation
+00:03 +42: D:/yh/build/mangayomi/test/yh_049_test.dart: every tr() text has an English translation
+00:03 +43: D:/yh/build/mangayomi/test/yh_049_test.dart: every tr() text has an English translation
+00:04 +44: D:/yh/build/mangayomi/test/yh_049_test.dart: every tr() text has an English translation
+00:04 +45: D:/yh/build/mangayomi/test/yh_049_test.dart: every tr() text has an English translation
+00:05 +46: D:/yh/build/mangayomi/test/yh_049_test.dart: every tr() text has an English translation
+00:05 +47: D:/yh/build/mangayomi/test/yh_049_test.dart: every tr() text has an English translation
+00:05 +48: D:/yh/build/mangayomi/test/yh_049_test.dart: every tr() text has an English translation
+00:05 +49: D:/yh/build/mangayomi/test/yh_049_test.dart: every tr() text has an English translation
+00:05 +50: D:/yh/build/mangayomi/test/yh_049_test.dart: every tr() text has an English translation
+00:05 +51: D:/yh/build/mangayomi/test/yh_049_test.dart: every tr() text has an English translation
+00:05 +51: D:/yh/build/mangayomi/test/yh_055_test.dart: (setUpAll)
+IsarCore using libmdbx: v0.13.8-temp-upstream-fix
+00:05 +51: D:/yh/build/mangayomi/test/yh_049_test.dart: every tr() text has an English translation
+00:05 +52: D:/yh/build/mangayomi/test/yh_049_test.dart: every tr() text has an English translation
+00:05 +53: D:/yh/build/mangayomi/test/yh_049_test.dart: every tr() text has an English translation
+00:05 +54: D:/yh/build/mangayomi/test/yh_049_test.dart: every tr() text has an English translation
+00:05 +55: D:/yh/build/mangayomi/test/yh_049_test.dart: every tr() text has an English translation
+00:05 +56: D:/yh/build/mangayomi/test/yh_049_test.dart: every tr() text has an English translation
+00:05 +57: D:/yh/build/mangayomi/test/yh_049_test.dart: every tr() text has an English translation
+00:05 +58: D:/yh/build/mangayomi/test/yh_049_test.dart: every tr() text has an English translation
+00:05 +59: D:/yh/build/mangayomi/test/yh_049_test.dart: every tr() text has an English translation
+00:05 +60: D:/yh/build/mangayomi/test/yh_049_test.dart: every tr() text has an English translation
+00:05 +61: D:/yh/build/mangayomi/test/yh_049_test.dart: every tr() text has an English translation
+00:05 +62: D:/yh/build/mangayomi/test/yh_049_test.dart: every tr() text has an English translation
+00:05 +63: D:/yh/build/mangayomi/test/yh_049_test.dart: every tr() text has an English translation
+00:06 +64: D:/yh/build/mangayomi/test/yh_049_test.dart: every tr() text has an English translation
+00:06 +65: D:/yh/build/mangayomi/test/yh_049_test.dart: every tr() text has an English translation
+00:06 +66: D:/yh/build/mangayomi/test/yh_049_test.dart: every tr() text has an English translation
+00:06 +67: D:/yh/build/mangayomi/test/yh_049_test.dart: every tr() text has an English translation
+00:06 +68: D:/yh/build/mangayomi/test/yh_049_test.dart: every tr() text has an English translation
+00:06 +69: D:/yh/build/mangayomi/test/yh_049_test.dart: every tr() text has an English translation
+00:06 +69: D:/yh/build/mangayomi/test/yh_056_a_test.dart: A4 / U10 – DbWriteQueue: detached work, nesting, no deadlock real Isar: async / sync writes, nested and detached, all land without "async write transaction already in progress"
+IsarCore using libmdbx: v0.13.8-temp-upstream-fix
+00:07 +69 -1: D:/yh/build/mangayomi/test/yh_049_test.dart: every tr() text has an English translation
+00:07 +69 -1: D:/yh/build/mangayomi/test/yh_056_a_test.dart: A4 / U10 – DbWriteQueue: detached work, nesting, no deadlock real Isar: async / sync writes, nested and detached, all land without "async write transaction already in progress" [E]
+  Expected: empty
+    Actual: [
+              IsarError:IsarError: Cannot perform this operation from within an active transaction. Isar does not support nesting transactions.
+            ]
+  
+  package:matcher                                     expect
+  package:flutter_test/src/widget_tester.dart 473:18  expect
+  test\yh_056_a_test.dart 887:9                       main.<fn>.<fn>
+  
+00:07 +69 -1: D:/yh/build/mangayomi/test/yh_049_test.dart: every tr() text has an English translation
+00:17 +69 -2: D:/yh/build/mangayomi/test/yh_049_test.dart: every tr() text has an English translation [E]
+  Expected: empty
+    Actual: [
+              'Kiểm Tra Cập Nhật',
+              'Đang kiểm tra cập nhật tiện ích…',
+              'Đã kiểm tra cập nhật tiện ích hoàn tất.',
+              'Lỗi kiểm tra cập nhật: {p0}',
+              'Số lượng bản sao lưu',
+              'Không giới hạn',
+              '{p0} bản gần nhất (tự động dọn dẹp các bản cũ hơn)',
+              'Số lượng bản sao lưu',
+              'Không giới hạn',
+              '{p0} bản gần nhất',
+              'Tối ưu hóa cấu hình cho AMD Ryzen / CPU đa luồng',
+              'Tự động cấu hình giải mã Direct3D 11 an toàn (auto-safe) và tối ưu luồng xử lý isolate tránh giật lag hoặc thiếu tính năng trên chip AMD Ryzen.',
+              'Tối ưu'
+            ]
+  Kiểm Tra Cập Nhật
+  Đang kiểm tra cập nhật tiện ích…
+  Đã kiểm tra cập nhật tiện ích hoàn tất.
+  Lỗi kiểm tra cập nhật: {p0}
+  Số lượng bản sao lưu
+  Không giới hạn
+  {p0} bản gần nhất (tự động dọn dẹp các bản cũ hơn)
+  Số lượng bản sao lưu
+  Không giới hạn
+  {p0} bản gần nhất
+  
+  package:matcher                                     expect
+  package:flutter_test/src/widget_tester.dart 473:18  expect
+  test\yh_049_test.dart 197:5                         main.<fn>
+  
+00:17 +69 -2: Some tests failed.
+
+Failing tests:
+  D:/yh/build/mangayomi/test/yh_049_test.dart: every tr() text has an English translation
+  D:/yh/build/mangayomi/test/yh_056_a_test.dart: A4 / U10 – DbWriteQueue: detached work, nesting, no deadlock real Isar: async / sync writes, nested and detached, all land without "async write transaction already in progress"
+test exit 1

@@ -1,0 +1,9 @@
+== bench 2026-11-11T07:38:35
+00:00 +0: loading D:/yh/build/mangayomi/test/zz_a056_restore_bench_test.dart
+00:00 +0: R15 measurement: restore write step on a temporary database
+IsarCore using libmdbx: v0.13.8-temp-upstream-fix
+manga=500 chapters=50000 history=500 write_ms=767
+manga=2000 chapters=200000 history=2000 write_ms=3658
+manga=5000 chapters=500000 history=5000 write_ms=9453
+00:14 +1: All tests passed!
+bench exit 0

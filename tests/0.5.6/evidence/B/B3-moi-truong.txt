@@ -1,0 +1,5 @@
+List of devices attached
+
+Medium_Phone_API_37.0
+OOS_Android6_API23
+YomiHub_TV_API34

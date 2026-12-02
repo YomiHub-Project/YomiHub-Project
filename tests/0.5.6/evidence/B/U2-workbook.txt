@@ -1,0 +1,2 @@
+Workbook: Project GitHub (2026-11-10 22h).xlsx sha256 d914048b01651062c3ffdf2f6259f5dce3ea41a9dcd1566bbb3eb5b24cad1aa6
+Complete single-URL cells, unique: 637 found in app: 637 missing: 0

@@ -1,0 +1,32 @@
+akitaonrails/FrankYomik e9818a36002e78b5327f3b995f48c3a17d6fdacf
+client/lib/screens/reader_screen.dart (2005 lines) 667 chapter: meta?.chapter, | 681 chapter: meta?.chapter,
+server/__init__.py (0 lines) 
+
+anonympins/fingerprint 49b2fd1210e69a7392b7f16454614be8a11e2878
+src/js/fingerprint.utils.js (491 lines) 
+src/js/fingerprint.client.js (1785 lines) 422 host.style.position = 'absolute'; | 436 position: absolute;
+
+fingerprintjs/fingerprintjs 7a738d0e9920c7431b34aff24b345a21f9054855
+src/utils/browser.ts (439 lines) 215 // CompositionEvent.locale property - removed in Firefox 143 (Bug 1700969) | 216 !('locale' in CompositionEvent.prototype),
+src/sources/user_agent_data.ts (87 lines) 
+
+apivideo/resumeAVideo 4ba1beb303e022a1a8e9f1465621c63cd76782b9
+src/index.js (227 lines) 
+public/index.html (62 lines) 
+
+riteshkumar072/ShortStream 3a7c4795864e321f822d45bcec4ba266edfbfa30
+backend/src/utils/videoHelper.js (41 lines) 
+frontend/src/components/ShotFeed.jsx (95 lines) 49 video.play().catch(() => { /* ignore autoplay errors */ }) | 51 video.pause()
+
+aniyomiorg/aniyomi 97414446b8a95994c72dd33c41c971a89d4d25b8
+app/src/main/java/eu/kanade/tachiyomi/ui/player/PlayerActivity.kt (1413 lines) 50 import androidx.compose.ui.layout.onGloballyPositioned | 65 import eu.kanade.tachiyomi.animesource.model.ChapterType
+app/src/main/java/aniyomi/util/DataSaver.kt (170 lines) 
+
+kodjodevf/mangayomi 91bda20a9235b64ba2fa5559b1e8fa1205a83988
+lib/modules/anime/anime_player_view.dart (1293 lines) 11 import 'package:mangayomi/repositories/chapter_repository.dart'; | 12 import 'package:mangayomi/models/chapter.dart';
+lib/main.dart (928 lines) 60 import 'package:mangayomi/repositories/chapter_repository.dart'; | 61 import 'package:mangayomi/utils/extensions/chapter_extensions.dart';
+Seguaz/Nekoyomi 680e243e3d3410fdc75d038c15abeacee7d61069 app/src/main/java/eu/kanade/tachiyomi/ui/player/PlayerViewModel.kt
+!episode.seen &&
+seen = episode.seen,
+lastSecondSeen = episode.last_second_seen,
+if (!episode.seen) return

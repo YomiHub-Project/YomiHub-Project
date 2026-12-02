@@ -1,0 +1,79 @@
+probe 2026-11-10T22:47:53
+--- system-images
+--- avd dirs (D:\yh\avd, ~\.android\avd)
+D:\yh\avd\YomiHub039QA.avd
+D:\yh\avd\YomiHub039QA.ini
+C:\Users\nguye\.android\avd\Medium_Phone.avd
+C:\Users\nguye\.android\avd\OOS_Android6_API23.avd
+C:\Users\nguye\.android\avd\YomiHub_TV_API34.avd
+C:\Users\nguye\.android\avd\Medium_Phone_API_37.0.ini
+C:\Users\nguye\.android\avd\OOS_Android6_API23.ini
+C:\Users\nguye\.android\avd\YomiHub_TV_API34.ini
+## YomiHub039QA.ini
+avd.ini.encoding=UTF-8
+path=D:\A.I Project\yh\avd\YomiHub039QA.avd
+target=android-37.0
+## Medium_Phone_API_37.0.ini
+avd.ini.encoding=UTF-8
+path=C:\Users\nguye\.android\avd\Medium_Phone.avd
+path.rel=avd\Medium_Phone.avd
+target=android-37.0
+## OOS_Android6_API23.ini
+avd.ini.encoding=UTF-8
+path=C:\Users\nguye\.android\avd\OOS_Android6_API23.avd
+path.rel=avd\OOS_Android6_API23.avd
+target=android-23
+## YomiHub_TV_API34.ini
+avd.ini.encoding=UTF-8
+path=C:\Users\nguye\.android\avd\YomiHub_TV_API34.avd
+path.rel=avd\YomiHub_TV_API34.avd
+target=android-34
+--- isar in pubspec.lock (build dir)
+
+> D:\yh\build\mangayomi\pubspec.lock:974:  isar_community:
+  D:\yh\build\mangayomi\pubspec.lock:975:    dependency: "direct main"
+  D:\yh\build\mangayomi\pubspec.lock:976:    description:
+> D:\yh\build\mangayomi\pubspec.lock:977:      name: isar_community
+  D:\yh\build\mangayomi\pubspec.lock:978:      sha256: 
+"683fd093956eac3a660776afb70d65d50a3391b3587b40b89e3d12586b8cc47f"
+  D:\yh\build\mangayomi\pubspec.lock:979:      url: "https://pub.dev"
+  D:\yh\build\mangayomi\pubspec.lock:980:    source: hosted
+  D:\yh\build\mangayomi\pubspec.lock:981:    version: "3.3.2"
+> D:\yh\build\mangayomi\pubspec.lock:982:  isar_community_flutter_libs:
+  D:\yh\build\mangayomi\pubspec.lock:983:    dependency: "direct main"
+  D:\yh\build\mangayomi\pubspec.lock:984:    description:
+> D:\yh\build\mangayomi\pubspec.lock:985:      name: isar_community_flutter_libs
+  D:\yh\build\mangayomi\pubspec.lock:986:      sha256: c44340fa38c81ef16d924202d443bbe799cde4826be9a31a9dc92ee612e1966f
+  D:\yh\build\mangayomi\pubspec.lock:987:      url: "https://pub.dev"
+  D:\yh\build\mangayomi\pubspec.lock:988:    source: hosted
+  D:\yh\build\mangayomi\pubspec.lock:989:    version: "3.3.2"
+> D:\yh\build\mangayomi\pubspec.lock:990:  isar_community_generator:
+  D:\yh\build\mangayomi\pubspec.lock:991:    dependency: "direct dev"
+  D:\yh\build\mangayomi\pubspec.lock:992:    description:
+  D:\yh\build\mangayomi\pubspec.lock:993:      path: "."
+  D:\yh\build\mangayomi\pubspec.lock:994:      ref: v3
+  D:\yh\build\mangayomi\pubspec.lock:995:      resolved-ref: "3e0a12223e13075faa16dd9afff9a5e252fcd79a"
+> D:\yh\build\mangayomi\pubspec.lock:996:      url: "https://github.com/kodjodevf/isar-community-generator.git"
+  D:\yh\build\mangayomi\pubspec.lock:997:    source: git
+  D:\yh\build\mangayomi\pubspec.lock:998:    version: "3.3.0"
+  D:\yh\build\mangayomi\pubspec.lock:999:  isolate_contactor:
+  D:\yh\build\mangayomi\pubspec.lock:1000:    dependency: transitive
+  D:\yh\build\mangayomi\pubspec.lock:1001:    description:
+  D:\yh\build\mangayomi\pubspec.lock:1002:      name: isolate_contactor
+  D:\yh\build\mangayomi\pubspec.lock:1003:      sha256: 
+"6ba8434ceb58238a1389d6365111a3efe7baa1c68a66f4db6d63d351cf6c3a0f"
+  D:\yh\build\mangayomi\pubspec.lock:1004:      url: "https://pub.dev"
+
+
+--- isar android libs in pub-cache
+isar_community-3.3.2
+isar_community_flutter_libs-3.3.2
+1125672  BEB34E2075197B07  D:\yh\pub-cache\hosted\pub.dev\isar_community_flutter_libs-3.3.2\android\src\main\jniLibs\arm64-v8a\libisar.so
+914472  B0B6F4D28A416728  D:\yh\pub-cache\hosted\pub.dev\isar_community_flutter_libs-3.3.2\android\src\main\jniLibs\armeabi-v7a\libisar.so
+1271520  00A6BA13E7F66FEA  D:\yh\pub-cache\hosted\pub.dev\isar_community_flutter_libs-3.3.2\android\src\main\jniLibs\x86\libisar.so
+1258088  9A478070D8E24484  D:\yh\pub-cache\hosted\pub.dev\isar_community_flutter_libs-3.3.2\android\src\main\jniLibs\x86_64\libisar.so
+1287024  142421FBCC62A1FB  D:\yh\pub-cache\hosted\pub.dev\isar_community_flutter_libs-3.3.2\linux\libisar.so
+--- adb devices
+List of devices attached
+
+--- BUILD_LOCK

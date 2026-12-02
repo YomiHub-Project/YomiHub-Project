@@ -1,0 +1,15 @@
+[18:43:29] Created release v0.5.3 (id 436434689)
+[18:43:30] Uploading 17 files, 1,985.6 MB
+[18:43:31] [1/17] Install-YomiHub.bat 0.0 MB -> HTTP 201 in 1s - total 0%
+[18:43:33] [2/17] Install-YomiHub.ps1 0.0 MB -> HTTP 201 in 1s - total 0%
+[18:43:35] [3/17] SHA256SUMS-0.5.3.txt 0.0 MB -> HTTP 201 in 2s - total 0%
+[18:46:31] [4/17] YomiHub-0.5.3-arm64-v8a.apk 168.8 MB -> HTTP 201 in 176s - total 9%
+[18:48:51] [5/17] YomiHub-0.5.3-armeabi-v7a.apk 165.6 MB -> HTTP 201 in 140s - total 17%
+[18:48:52] [6/17] YomiHub-0.5.3-changelog.md 0.0 MB -> HTTP 201 in 2s - total 17%
+[18:52:06] [7/17] YomiHub-0.5.3-windows-x64.appxbundle 271.6 MB -> HTTP 201 in 194s - total 31%
+[18:54:07] [8/17] YomiHub-0.5.3-windows-x64.zip 139.2 MB -> HTTP 201 in 121s - total 38%
+[18:57:23] [9/17] YomiHub-0.5.3-windows-x64-full.zip 267.1 MB -> HTTP 201 in 195s - total 51%
+[19:00:44] [10/17] YomiHub-0.5.3-windows-x64-Setup.exe 267.2 MB -> HTTP 201 in 202s - total 64%
+[19:02:43] [11/17] YomiHub-0.5.3-x86_64.apk 178.1 MB -> HTTP 201 in 119s - total 73%
+[19:02:45] [12/17] YomiHub-RootCA.cer 0.0 MB -> HTTP 201 in 1s - total 73%
+[19:04:48] [13/17] YumiHub-Android-TV-0.5.3-arm64-v8a.apk 168.6 MB -> HTTP 201 in 124s - total 82%

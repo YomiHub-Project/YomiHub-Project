@@ -1,0 +1,3 @@
+c4_saoluu rect 10,10 responding=True: white=0% colors=402 size=1280x720
+c6_freeze_check rect 10,10 responding=True: white=0% colors=429 size=1280x720
+c6_after rect 10,10 responding=True: white=10% colors=549 size=1280x720

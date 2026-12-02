@@ -1,0 +1,2 @@
+YomiHub-Project/overlay/pubspec.yaml:5:version: 0.5.6+48
+YomiHub-Project/overlay/lib/yomihub/app_identity.dart:33:  static const userAgent = 'YomiHub/0.5.6';

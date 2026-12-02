@@ -1,0 +1,521 @@
+
+11-11 21:29:47.316 10471 10471 I flutter : [LocalLibraryScanner] _scanDirectory title scan: title=Tr╞░ß╗¥ng Hß╗ìc 
+Kiß╗âm So├ít Bß╗ƒi ─É├án ├öng ─Éß╗Öc Th├ón, relativePath=downloads/Truyß╗çn Hentai 18+ (VI)/Tr╞░ß╗¥ng Hß╗ìc Kiß╗âm 
+So├ít Bß╗ƒi ─É├án ├öng ─Éß╗Öc Th├ón, children=1, folders=0, files=1, imageFolders=0, archives=true, videos=false, 
+epubs=false, preview=_File:One Shot.cbz
+11-11 21:29:47.316 10471 10471 I flutter : [LocalLibraryScanner] _scanDirectory title scan: title=T├┤i Bß╗ï Noa H╞░ 
+Hß╗Ång Dß╗Ñ Dß╗ù V├á C├íi Kß║┐t Kh├┤ng Thß╗â C╞░ß╗íng Lß║áI!, relativePath=downloads/Truyß╗çn Hentai 18+ (VI)/T├┤i 
+Bß╗ï Noa H╞░ Hß╗Ång Dß╗Ñ Dß╗ù V├á C├íi Kß║┐t Kh├┤ng Thß╗â C╞░ß╗íng Lß║áI!, children=1, folders=1, files=0, 
+imageFolders=0, archives=false, videos=false, epubs=false, preview=_Directory:Noa Nß╗ò D├íi Aaa_tmp
+11-11 21:29:47.316 10471 10471 I flutter : [LocalLibraryScanner] _scanDirectory title scan: title=T├┤i Trß╗ƒ N├¬n H╞░ 
+Hß╗Ång ß╗₧ Thß║┐ Giß╗¢i Kh├íc, relativePath=downloads/Truyß╗çn Hentai 18+ (VI)/T├┤i Trß╗ƒ N├¬n H╞░ Hß╗Ång ß╗₧ Thß║┐ 
+Giß╗¢i Kh├íc, children=1, folders=1, files=0, imageFolders=0, archives=false, videos=false, epubs=false, 
+preview=_Directory:One Shot_tmp
+11-11 21:29:47.316 10471 10471 I flutter : [LocalLibraryScanner] _scanDirectory title scan: title=Tß║íi Sao Vß╗ú T├┤i 
+Lß║íi ─Éß╗â T├│c ─Éu├┤i Ngß╗▒a, relativePath=downloads/Truyß╗çn Hentai 18+ (VI)/Tß║íi Sao Vß╗ú T├┤i Lß║íi ─Éß╗â T├│c 
+─Éu├┤i Ngß╗▒a, children=3, folders=0, files=3, imageFolders=0, archives=true, videos=false, epubs=false, 
+preview=_File:Chapter 1.cbz, _File:Chapter 2.cbz, _File:Chapter 3 END.cbz
+11-11 21:29:47.316 10471 10471 I flutter : [LocalLibraryScanner] _scanDirectory title scan: title=Vß╗ú T├┤i ─É├ú Bß║»t 
+─Éß║ºu Thß╗¡ Nghiß╗çm, relativePath=downloads/Truyß╗çn Hentai 18+ (VI)/Vß╗ú T├┤i ─É├ú Bß║»t ─Éß║ºu Thß╗¡ Nghiß╗çm, 
+children=4, folders=0, files=4, imageFolders=0, archives=true, videos=false, epubs=false, preview=_File:Chapter 1.cbz, 
+_File:Chapter 2.cbz, _File:Chapter 3.cbz, _File:Chapter 4 END.cbz
+11-11 21:29:47.316 10471 10471 I flutter : [LocalLibraryScanner] _scanDirectory title scan: title=Working You Hard, 
+relativePath=downloads/Truyß╗çn Hentai 18+ (VI)/Working You Hard, children=4, folders=0, files=4, imageFolders=0, 
+archives=true, videos=false, epubs=false, preview=_File:One Shot.cbz, _File:Chapter 2.cbz, _File:Chapter 3.cbz, 
+_File:Chapter 4.cbz
+11-11 21:29:47.316 10471 10471 I flutter : [LocalLibraryScanner] _scanDirectory title scan: title=─Éiß╗üu D╞░ß╗íng Vui 
+Vß║╗ Vß╗¢i Shirasaki, relativePath=downloads/Truyß╗çn Hentai 18+ (VI)/─Éiß╗üu D╞░ß╗íng Vui Vß║╗ Vß╗¢i Shirasaki, 
+children=2, folders=0, files=2, imageFolders=0, archives=true, videos=false, epubs=false, preview=_File:Chapter 1.cbz, 
+_File:Chapter 2_ Maid Service By Miss Shirasaki.cbz
+11-11 21:29:47.316 10471 10471 I flutter : [LocalLibraryScanner] _scanDirectory title scan: title=─Éiß╗üu Trß╗ï Bß║▒ng 
+Thuß╗æc G├óy M├¬, relativePath=downloads/Truyß╗çn Hentai 18+ (VI)/─Éiß╗üu Trß╗ï Bß║▒ng Thuß╗æc G├óy M├¬, children=3, 
+folders=3, files=0, imageFolders=0, archives=false, videos=false, epubs=false, preview=_Directory:7.0_tmp, 
+_Directory:8.0_tmp, _Directory:9.0_tmp
+11-11 21:29:47.316 10471 10471 I flutter : [LocalLibraryScanner] _scanDirectory title scan: title=ß╗¿ng Dß╗Ñng Thao 
+T├║ng T├óm Tr├¡, relativePath=downloads/Truyß╗çn Hentai 18+ (VI)/ß╗¿ng Dß╗Ñng Thao T├║ng T├óm Tr├¡, children=4, 
+folders=0, files=4, imageFolders=0, archives=true, videos=false, epubs=false, preview=_File:Chapter 1.cbz, 
+_File:Chapter 2.cbz, _File:Chapter 3.cbz, _File:Chapter 4 END.cbz
+11-11 21:29:47.317 10471 10471 I flutter : [LocalLibraryScanner] _scanDirectory title scan: title=Saimin SEX Dorei 
+-Mesu Tonteishoku Oomori, relativePath=downloads/ViHentai (VI)/Saimin SEX Dorei -Mesu Tonteishoku Oomori, children=5, 
+folders=0, files=5, imageFolders=0, archives=true, videos=false, epubs=false, preview=_File:Chap 1.cbz, _File:Chap 
+2.cbz, _File:Chap 3.cbz, _File:Chap 4.cbz, _File:Chapter 4 END.cbz
+11-11 21:29:47.317 10471 10471 I flutter : [LocalLibraryScanner] _scanDirectory title scan: title=Anh h├╣ng chuyß╗ân 
+giß╗¢i sa ─æoß║í v├áo c├íi ├íc [TSσïçΦÇàµé¬σáòπüí], relativePath=downloads/VinaHentai (VI)/Anh h├╣ng chuyß╗ân giß╗¢i 
+sa ─æoß║í v├áo c├íi ├íc [TSσïçΦÇàµé¬σáòπüí], children=1, folders=0, files=1, imageFolders=0, archives=true, 
+videos=false, epubs=false, preview=_File:Oneshot.cbz
+11-11 21:29:47.317 10471 10471 I flutter : [LocalLibraryScanner] _scanDirectory title scan: title=Saimin Appli de! 
+~Tsukiatte 3-kagetsu Hatsu Ecchi Mokuzen no Couple ni Ecchi no Shikata o Oshiete Mita~, 
+relativePath=downloads/VinaHentai (VI)/Saimin Appli de! ~Tsukiatte 3-kagetsu Hatsu Ecchi Mokuzen no Couple ni Ecchi no 
+Shikata o Oshiete Mita~, children=1, folders=0, files=1, imageFolders=0, archives=true, videos=false, epubs=false, 
+preview=_File:Chap 1.cbz
+11-11 21:29:47.317 10471 10471 I flutter : [LocalLibraryScanner] _scanDirectory title scan: title=S Rank Boukensha de 
+aru Ore no Musume-tachi wa Juudo no Father Con deshita, relativePath=downloads/XBatCat (VI)/S Rank Boukensha de aru 
+Ore no Musume-tachi wa Juudo no Father Con deshita, children=1, folders=1, files=0, imageFolders=0, archives=false, 
+videos=false, epubs=false, preview=_Directory:NguoiLuongThien_Chapter 48_tmp
+11-11 21:29:47.317 10471 10471 I flutter : [LocalLibraryScanner] _scanDirectory title scan: title=Deep Anal Massage 56 
+sec1080p, relativePath=downloads/Xvideos (ALL)/Deep Anal Massage 56 sec1080p, children=1, folders=1, files=0, 
+imageFolders=0, archives=false, videos=true, epubs=false, preview=_Directory:Video
+11-11 21:29:47.317 10471 10471 I flutter : [LocalLibraryScanner] _scanDirectory title scan: title=True Asian Anal Vol 
+59 7 min1080p, relativePath=downloads/Xvideos (ALL)/True Asian Anal Vol 59 7 min1080p, children=1, folders=1, files=0, 
+imageFolders=0, archives=false, videos=true, epubs=false, preview=_Directory:Video
+11-11 21:29:47.317 10471 10471 I flutter : [LocalLibraryScanner] _scanDirectory title scan: title=AVSub ΓÇô 
+AnimeVietsub (VI), relativePath=downloads/downloads/Anime/AVSub ΓÇô AnimeVietsub (VI), children=1, folders=1, files=0, 
+imageFolders=1, archives=false, videos=false, epubs=false, preview=_Directory:Ta Muß╗æn Trß╗ƒ Th├ánh Ch├║a Tß╗â B├│ng 
+Tß╗æi!
+11-11 21:29:47.317 10471 10471 I flutter : [LocalLibraryScanner] _scanDirectory title scan: title=Kwiky (18+) (ALL), 
+relativePath=downloads/downloads/Anime/Kwiky (18+) (ALL), children=1, folders=1, files=0, imageFolders=1, 
+archives=false, videos=false, epubs=false, preview=_Directory:SusanaCrox ΓÇô wanna lick this yummy peach_
+11-11 21:29:47.317 10471 10471 I flutter : [LocalLibraryScanner] _scanDirectory title scan: title=Pornhub (18+) (ALL), 
+relativePath=downloads/downloads/Anime/Pornhub (18+) (ALL), children=3, folders=3, files=0, imageFolders=3, 
+archives=false, videos=false, epubs=false, preview=_Directory:Anisyia livejasmin schoolgirl outfit dancing tease, 
+_Directory:I Get Fucked Doggy as He Spreads My Oiled Cheeks Wide [4_00], _Directory:In-Home Massage Therapist fucked 
+me hard [14_15]
+11-11 21:29:47.317 10471 10471 I flutter : [LocalLibraryScanner] _scanDirectory title scan: title=RoPhim (VI), 
+relativePath=downloads/downloads/Anime/RoPhim (VI), children=3, folders=3, files=0, imageFolders=3, archives=false, 
+videos=false, epubs=false, preview=_Directory:Kß╗╖ Niß╗çm 10 N─âm Phim Goblin, _Directory:Chim ╞»ng V├á Chiß║┐n Binh 
+M├╣a ─É├┤ng, _Directory:T├¬n Cß║¡u L├á G├¼_
+11-11 21:29:47.317 10471 10471 I flutter : [LocalLibraryScanner] _scanDirectory title scan: title=Rule34Video (EN), 
+relativePath=downloads/downloads/Anime/Rule34Video (EN), children=1, folders=1, files=0, imageFolders=1, 
+archives=false, videos=false, epubs=false, preview=_Directory:frieren x himmel hentai 4K
+11-11 21:29:47.317 10471 10471 I flutter : [LocalLibraryScanner] _scanDirectory title scan: title=SexVietTop (18+) 
+(VI), relativePath=downloads/downloads/Anime/SexVietTop (18+) (VI), children=2, folders=2, files=0, imageFolders=2, 
+archives=false, videos=false, epubs=false, preview=_Directory:Web sex tiktoker xin tiß╗ün mua ├┤ t├┤ mß╗¢i, 
+_Directory:Giß║¡n ng╞░ß╗¥i y├¬u n├¬n cho bß║ín th├ón ─æß╗ït cho thß╗Åa
+11-11 21:29:47.317 10471 10471 I flutter : [LocalLibraryScanner] _scanDirectory title scan: title=CBHentai (VI), 
+relativePath=downloads/downloads/Manga/CBHentai (VI), children=2, folders=2, files=0, imageFolders=2, archives=false, 
+videos=false, epubs=false, preview=_Directory:Nß╗» sinh xinh ─æß║╣p bß╗ï thß║ºy gi├ío c╞░ß╗íng hiß║┐p hß║┐t lß║ºn n├áy 
+─æß║┐n lß║ºn kh├íc, _Directory:Thß║Ñy em g├íi khß╗Åa th├ón chß╗ë mß║╖c mß╗ùi tß║íp dß╗ü
+11-11 21:29:47.317 10471 10471 I flutter : [LocalLibraryScanner] _scanDirectory title scan: title=HentaiVN.plus (VI), 
+relativePath=downloads/downloads/Manga/HentaiVN.plus (VI), children=4, folders=4, files=0, imageFolders=1, 
+archives=false, videos=false, epubs=false, preview=_Directory:C├íi chai m├á t├┤i ─æang t├¼m kiß║┐m, 
+_Directory:Takabisha na Seitokaichou o Appli de Juujun Choukyou, _Directory:Sono Bisque Doll Wa H O Suru, 
+_Directory:Enjoy Saimin Appli!
+11-11 21:29:47.317 10471 10471 I flutter : [LocalLibraryScanner] _scanDirectory title scan: title=MeHentai (VI), 
+relativePath=downloads/downloads/Manga/MeHentai (VI), children=1, folders=1, files=0, imageFolders=1, archives=false, 
+videos=false, epubs=false, preview=_Directory:Asuna - Nishida 2
+11-11 21:29:47.317 10471 10471 I flutter : [LocalLibraryScanner] _scanDirectory title scan: title=MiMi (VI), 
+relativePath=downloads/downloads/Manga/MiMi (VI), children=1, folders=1, files=0, imageFolders=1, archives=false, 
+videos=false, epubs=false, preview=_Directory:Giß║Ñc Ngß╗º Say Cß╗ºa C├┤ Em G├íi B╞░ß╗¢ng Bß╗ënh
+11-11 21:29:47.337 30410 26301 I RecoverableKeyStoreGms: (REDACTED) [GetSyncStatusOperation] GetSyncStatusOperation: %s
+11-11 21:29:47.360  2210  3045 I RecoverableAppKeyStore: Get 
+0/10160/com.google.android.gms.auth.folsom/v1/1793037377933/F4CC5BFA304E9D79B11DE72DA172BCF6
+11-11 21:29:47.366  2210  3514 I RecoverableAppKeyStore: Get 
+0/10160/com.google.android.gms.auth.folsom/v1/1790352651434/FB831CF60F98E5C0464D6F6CE8782355
+11-11 21:29:47.370 30410 26301 I RecoverableKeyStoreGms: [FolsomSyncManager] Checking if synced for event: 
+GET_SYNC_STATUS
+11-11 21:29:47.403   765   765 E TEEC    : invoke, command=0x00000004, result=0x00000000, oresult=0x00000004, 
+res=0x00000000
+11-11 21:29:47.403   765   765 E TEEC    : 
+11-11 21:29:47.404   765   765 I [MITEE] : mitee_keymaster_call 231 12
+11-11 21:29:47.404   765   765 E [MITEE] : Request: 516 Max size: 131072
+11-11 21:29:48.318 10471 10471 I flutter : [LocalLibraryScanner] _scanDirectory title scan: title=SayHentai (Kotatsu) 
+(VI), relativePath=downloads/downloads/Manga/SayHentai (Kotatsu) (VI), children=5, folders=5, files=0, imageFolders=5, 
+archives=false, videos=false, epubs=false, preview=_Directory:Trß║ú th├╣ hß║í cß║Ñp c├┤ gi├ío bß║▒ng app th├┤i mi├¬n, 
+_Directory:Th├┤i mi├¬n mß╗Öt gia ─æ├¼nh, _Directory:Sono Bisque Doll wa Ayatsuri Ningyou ni Naru, _Directory:Th├┤i 
+mi├¬n ng╞░ß╗¥i vß╗ú v├║ bß╗▒ n├áy th├ánh sextoy cß╗ºa t├┤i, _Directory:C├┤ vß╗ú bß╗ï l├úo h├áng x├│m th├┤i mi├¬n v├á 
+l├ám c├│ thai
+11-11 21:29:48.319 10471 10471 I flutter : [LocalLibraryScanner] _scanDirectory title scan: title=TruyenHentaivn (VI), 
+relativePath=downloads/downloads/Manga/TruyenHentaivn (VI), children=1, folders=1, files=0, imageFolders=1, 
+archives=false, videos=false, epubs=false, preview=_Directory:Kanojo wa Mou ...Onii-chan... to wa Yonde Kurenai... 
+(Sword Art Online)
+11-11 21:29:48.319 10471 10471 I flutter : [LocalLibraryScanner] _scanDirectory title scan: title=ViHentai (VI), 
+relativePath=downloads/downloads/Manga/ViHentai (VI), children=1, folders=1, files=0, imageFolders=1, archives=false, 
+videos=false, epubs=false, preview=_Directory:Huß║Ñn luyß╗çn hß╗Öi tr╞░ß╗ƒng vß╗¢i ß╗⌐ng dß╗Ñng th├┤i mi├¬n. 
+[Takabisha na Seitokaichou o Appli de Juujun Choukyou]
+11-11 21:29:48.319 10471 10471 I flutter : [LocalLibraryScanner] _scanDirectory title scan: title=VinaHentai (VI), 
+relativePath=downloads/downloads/Manga/VinaHentai (VI), children=8, folders=8, files=0, imageFolders=8, 
+archives=false, videos=false, epubs=false, preview=_Directory:Sono Bisque Doll wa Ayatsuri Ningyou ni Naru, 
+_Directory:Kanojo wa Mou ...Onii-chan... to wa Yonde Kurenai... (Sword Art Online), _Directory:InCha Bishoujo wa, 
+Tannin ni Okasarete mo Ikimakuru [Introverted Beauty Gets Raped Over And Over By Her Homeroom Teacher], 
+_Directory:Atarashii Fuuki linchou Wa Kyonyuu Sugiru Ken 3, _Directory:Ore no Aishita Kanojo wa Mou Inai... [My 
+beloved girlfriend no longer exist...], _Directory:Huß║Ñn luyß╗çn hß╗Öi tr╞░ß╗ƒng vß╗¢i ß╗⌐ng dß╗Ñng th├┤i mi├¬n. 
+[Takabisha na Seitokaichou o Appli de Juujun Choukyou], _Directory:Saimin SEX Dorei -Mesu Tonteishoku Oomori, 
+_Directory:TOMO ─É├â NTR
+11-11 21:29:48.319 10471 10471 I flutter : [LocalLibraryScanner] _scanDirectory title scan: title=Hako (Light Novel) 
+(VI), relativePath=downloads/downloads/Novel/Hako (Light Novel) (VI), children=1, folders=1, files=0, imageFolders=1, 
+archives=false, videos=false, epubs=false, preview=_Directory:C├┤ ba╠ún cu╠Çng l╞í╠üp ─æ╞░╞í╠úc y├¬u quy╠ü chi╠ë mi╠ëm 
+c╞░╞í╠Çi v╞í╠üi t├┤i.
+11-11 21:29:48.319 10471 10471 I flutter : [LocalLibraryScanner] _scanDirectory title scan: title=µâàΣ║║τ»ÇΦªÅσèâ 
+Θ¢ÖσÑ│σä¬τ┤äµê░26cmΘ╗æσ╖ºσàïσè¢∩╝êΣ╕è∩╝ë σñÅµÖ┤σ¡É σ¡ƒΦïÑτ╛╜, relativePath=downloads/ΦéëΦªûΘá╗ (ALL)/µâàΣ║║τ»ÇΦªÅσèâ 
+Θ¢ÖσÑ│σä¬τ┤äµê░26cmΘ╗æσ╖ºσàïσè¢∩╝êΣ╕è∩╝ë σñÅµÖ┤σ¡É σ¡ƒΦïÑτ╛╜, children=1, folders=1, files=0, imageFolders=0, 
+archives=false, videos=true, epubs=false, preview=_Directory:cm7i0bcvo0000mu5g73cobea1
+11-11 21:29:51.403  2210  2657 I RoleService: Granting default roles...
+11-11 21:29:51.481 23385 23385 W PreviewDisappear: image view alpha: 1.0
+11-11 21:29:51.481 23385 23385 W PreviewDisappear: image view alpha: 1.0
+11-11 21:29:51.481 23385 23385 W PreviewDisappear: image view alpha: 1.0
+11-11 21:29:51.481 23385 23385 W PreviewDisappear: image view alpha: 1.0
+11-11 21:29:51.481 23385 23385 W PreviewDisappear: image view alpha: 1.0
+11-11 21:29:51.481 23385 23385 W PreviewDisappear: image view alpha: 1.0
+11-11 21:29:51.481 23385 23385 W PreviewDisappear: image view alpha: 1.0
+11-11 21:29:51.481 23385 23385 W PreviewDisappear: image view alpha: 1.0
+11-11 21:29:51.481 23385 23385 W PreviewDisappear: image view alpha: 1.0
+11-11 21:29:51.485  2210  2277 I system_server: AssetManager2(0xb4000078614042d8) locale list changing from [] to 
+[vi-VN]
+11-11 21:29:51.819  2210  2277 I system_server: AssetManager2(0xb4000078614045f8) locale list changing from [] to 
+[vi-VN]
+11-11 21:29:52.403  2210  2277 I system_server: AssetManager2(0xb400007861340dd8) locale list changing from [] to 
+[vi-VN]
+11-11 21:29:54.404 26864 26864 W sh      : type=1400 audit(0.0:2422254): avc:  denied  { read } for  
+name="u:object_r:system_prop:s0" dev="tmpfs" ino=518 scontext=u:r:slad:s0 tcontext=u:object_r:system_prop:s0 
+tclass=file permissive=0
+11-11 21:29:55.275  1645  1645 I BufferQueueProducer: 
+[FramebufferSurface](this:0xb40000707e02d340,id:-1,api:1,p:1645,c:1645) queueBuffer: fps=0.74 dur=4040.76 max=3881.24 
+min=14.11
+11-11 21:29:55.277  1506 17311 I hwcomposer: [HWCDisplay] (0 updateFps():3737), (type:1, mode:2) 
+fps:0.742259,dur:4041.72,max:3882.70,min:13.61  
+11-11 21:30:03.404 23222 23533 E msys    : E[N mns:DGWClient]_LogError(237)=>Failed to resolve using system DNS 
+resolver, getaddrinfo(): No address associated with hostname
+11-11 21:30:07.347  3862  3862 I SidebarCoverView: onTouch : 4
+11-11 21:30:07.348  3862  3862 I SidebarCoverView: fsgState : 0
+11-11 21:30:07.350  3862  3862 I SidebarCoverView: onTouch : 4
+11-11 21:30:07.350  3862  3862 I SidebarCoverView: fsgState : 0
+11-11 21:30:11.403  1506 11315 D libcomposer_ext: DeviceImplAidl::syncPerform(13), client_handle: 1
+11-11 21:30:11.403  1506 11315 D libcomposer_ext: DeviceImplAidl::DeviceClientContextAidl::ParseGetDispDumpEnable()
+11-11 21:30:11.403  1506 11315 I hwcomposer: [HWC] getDispDumpEnable(), client(1), dpy 1, enable 0, (0,0,240,240), 
+(240, 240), 3  
+11-11 21:30:11.403  1506 11315 I hwcomposer: [DISP_DUMP] setEnable(), client(1), dpy(0), enable 0/1, src(0, 0, 240, 
+240), dst(240, 240), fmt 0x3  
+11-11 21:30:11.403  1506 11315 I hwcomposer: [HWC] getDispDumpEnable(), register to client callback with client(1), 
+disp(0)  
+11-11 21:30:11.403  2053 18474 E libsensor-frameBufferManager: frameBufferManager_sensor_debug : getDispDump_Disable 
+ret = 0
+11-11 21:30:14.629 22789 22789 D WM-WorkerWrapper: Starting work for 
+com.whatsapp.stickers.stickerpack.FetchDiscoveryPackWorker
+11-11 21:30:14.964 22789 22982 I WM-WorkerWrapper: Worker result SUCCESS for Work [ 
+id=03078f76-3ff9-4d2c-b292-c6996cade354, tags={ com.whatsapp.stickers.stickerpack.FetchDiscoveryPackWorker } ]
+11-11 21:30:15.403  2053  2692 D libsensor-parseRGB: the value of RGB [13.000000 14.000000 16.000000], powPara: 
+2.113173
+11-11 21:30:25.568 15072 17140 E fb4a.msys: E[N MQTT]onReadError(729)=>Read Error: AsyncSocketException: recv() failed 
+(peer=[2a03:2880:f386:90:face:b00c:0:8e]:443), type = Internal error, errno = 103 (Software caused connection abort)
+11-11 21:30:43.480  1645  1645 I BufferQueueProducer: 
+[StatusBar#74565](this:0xb400006f0e50f6d0,id:-1,api:0,p:-1,c:1645) queueBuffer: fps=0.25 dur=4032.14 max=4032.14 
+min=4032.14
+11-11 21:30:43.497  1645  1645 I BufferQueueProducer: 
+[FramebufferSurface](this:0xb40000707e02d340,id:-1,api:1,p:1645,c:1645) queueBuffer: fps=0.74 dur=4034.78 max=3922.70 
+min=16.86
+11-11 21:30:43.498  1506 17311 I hwcomposer: [HWCDisplay] (0 updateFps():3737), (type:1, mode:2) 
+fps:0.743428,dur:4035.36,max:3923.34,min:16.44  
+11-11 21:30:47.529  1645  1645 I BufferQueueProducer: 
+[FramebufferSurface](this:0xb40000707e02d340,id:-1,api:1,p:1645,c:1645) queueBuffer: fps=0.74 dur=4032.14 max=3923.39 
+min=21.62
+11-11 21:30:47.530  1506 17311 I hwcomposer: [HWCDisplay] (0 updateFps():3737), (type:1, mode:2) 
+fps:0.743971,dur:4032.41,max:3924.38,min:20.77  
+11-11 21:30:47.765  2053  2698 D libsensor-displayalgo: brightness:9092.000000,flat_mode:0.000000,R1:225.920305,G1:264.
+220845,B1:350.359668,R2:225.920305,G2:264.220845,B2:350.359668,R3:225.920305,G3:264.220845,B3:350.359668,R4:359.152769,
+G4:404.107657,B4:488.361209,EVENT ALS:13120.000000,IR:1159.000000, lux: 152.730087 
+11-11 21:30:48.765  2053  2698 D libsensor-displayalgo: brightness:9092.000000,flat_mode:0.000000,R1:225.920305,G1:264.
+220845,B1:350.359668,R2:225.920305,G2:264.220845,B2:350.359668,R3:225.920305,G3:264.220845,B3:350.359668,R4:359.152769,
+G4:404.107657,B4:488.361209,EVENT ALS:13124.000000,IR:1157.000000, lux: 152.784134 
+11-11 21:30:48.966  2053  2698 D libsensor-displayalgo: brightness:9092.000000,flat_mode:0.000000,R1:225.920305,G1:264.
+220845,B1:350.359668,R2:225.920305,G2:264.220845,B2:350.359668,R3:225.920305,G3:264.220845,B3:350.359668,R4:359.152769,
+G4:404.107657,B4:488.361209,EVENT ALS:13117.000000,IR:1159.000000, lux: 152.694260 
+11-11 21:30:49.166  2053  2698 D libsensor-displayalgo: brightness:9092.000000,flat_mode:0.000000,R1:225.920305,G1:264.
+220845,B1:350.359668,R2:225.920305,G2:264.220845,B2:350.359668,R3:225.920305,G3:264.220845,B3:350.359668,R4:359.152769,
+G4:404.107657,B4:488.361209,EVENT ALS:13117.000000,IR:1161.000000, lux: 152.687988 
+11-11 21:30:49.364  2053  2698 D libsensor-displayalgo: brightness:9092.000000,flat_mode:0.000000,R1:225.920305,G1:264.
+220845,B1:350.359668,R2:225.920305,G2:264.220845,B2:350.359668,R3:225.920305,G3:264.220845,B3:350.359668,R4:359.152769,
+G4:404.107657,B4:488.361209,EVENT ALS:13124.000000,IR:1159.000000, lux: 152.777847 
+11-11 21:30:49.564  2053  2698 D libsensor-displayalgo: brightness:9092.000000,flat_mode:0.000000,R1:225.920305,G1:264.
+220845,B1:350.359668,R2:225.920305,G2:264.220845,B2:350.359668,R3:225.920305,G3:264.220845,B3:350.359668,R4:359.152769,
+G4:404.107657,B4:488.361209,EVENT ALS:13120.000000,IR:1159.000000, lux: 152.730087 
+11-11 21:30:49.765  2053  2698 D libsensor-displayalgo: brightness:9092.000000,flat_mode:0.000000,R1:225.920305,G1:264.
+220845,B1:350.359668,R2:225.920305,G2:264.220845,B2:350.359668,R3:225.920305,G3:264.220845,B3:350.359668,R4:359.152769,
+G4:404.107657,B4:488.361209,EVENT ALS:13111.000000,IR:1159.000000, lux: 152.622620 
+11-11 21:30:49.966  2053  2698 D libsensor-displayalgo: brightness:9092.000000,flat_mode:0.000000,R1:225.920305,G1:264.
+220845,B1:350.359668,R2:225.920305,G2:264.220845,B2:350.359668,R3:225.920305,G3:264.220845,B3:350.359668,R4:359.152769,
+G4:404.107657,B4:488.361209,EVENT ALS:13120.000000,IR:1157.000000, lux: 152.736374 
+11-11 21:30:50.165  2053  2698 D libsensor-displayalgo: brightness:9092.000000,flat_mode:0.000000,R1:225.920305,G1:264.
+220845,B1:350.359668,R2:225.920305,G2:264.220845,B2:350.359668,R3:225.920305,G3:264.220845,B3:350.359668,R4:359.152769,
+G4:404.107657,B4:488.361209,EVENT ALS:13120.000000,IR:1159.000000, lux: 152.730087 
+11-11 21:30:50.365  2053  2698 D libsensor-displayalgo: brightness:9092.000000,flat_mode:0.000000,R1:225.920305,G1:264.
+220845,B1:350.359668,R2:225.920305,G2:264.220845,B2:350.359668,R3:225.920305,G3:264.220845,B3:350.359668,R4:359.152769,
+G4:404.107657,B4:488.361209,EVENT ALS:13113.000000,IR:1157.000000, lux: 152.652786 
+11-11 21:30:50.564  2053  2698 D libsensor-displayalgo: brightness:9092.000000,flat_mode:0.000000,R1:225.920305,G1:264.
+220845,B1:350.359668,R2:225.920305,G2:264.220845,B2:350.359668,R3:225.920305,G3:264.220845,B3:350.359668,R4:359.152769,
+G4:404.107657,B4:488.361209,EVENT ALS:13126.000000,IR:1157.000000, lux: 152.808014 
+11-11 21:30:50.765  2053  2698 D libsensor-displayalgo: brightness:9092.000000,flat_mode:0.000000,R1:225.920305,G1:264.
+220845,B1:350.359668,R2:225.920305,G2:264.220845,B2:350.359668,R3:225.920305,G3:264.220845,B3:350.359668,R4:359.152769,
+G4:404.107657,B4:488.361209,EVENT ALS:13120.000000,IR:1159.000000, lux: 152.730087 
+11-11 21:30:50.964  2053  2698 D libsensor-displayalgo: brightness:9092.000000,flat_mode:0.000000,R1:225.920305,G1:264.
+220845,B1:350.359668,R2:225.920305,G2:264.220845,B2:350.359668,R3:225.920305,G3:264.220845,B3:350.359668,R4:359.152769,
+G4:404.107657,B4:488.361209,EVENT ALS:13115.000000,IR:1157.000000, lux: 152.676666 
+11-11 21:30:51.165  2053  2698 D libsensor-displayalgo: brightness:9092.000000,flat_mode:0.000000,R1:225.920305,G1:264.
+220845,B1:350.359668,R2:225.920305,G2:264.220845,B2:350.359668,R3:225.920305,G3:264.220845,B3:350.359668,R4:359.152769,
+G4:404.107657,B4:488.361209,EVENT ALS:13122.000000,IR:1159.000000, lux: 152.753967 
+11-11 21:30:51.364  2053  2698 D libsensor-displayalgo: brightness:9092.000000,flat_mode:0.000000,R1:225.920305,G1:264.
+220845,B1:350.359668,R2:225.920305,G2:264.220845,B2:350.359668,R3:225.920305,G3:264.220845,B3:350.359668,R4:359.152769,
+G4:404.107657,B4:488.361209,EVENT ALS:13126.000000,IR:1155.000000, lux: 152.814301 
+11-11 21:30:52.347 21026 21197 E msgr.msys: E[C mem_persistence_store]MEBLog(66)=>Error occurred with otid: 
+7526290354992281782, threadId: 100040474866943, backupAction: noop
+11-11 21:30:53.403  6184  6735 V JavaheapMonitor: Check java heap usage finished! Next check delay: 300000
+11-11 21:30:54.632 12138 27666 D nativeloader: Load /data/app/~~6e4rCz4NgonLRMTN-fFIYA==/com.discord-laA8n3Qq3Lhr359Aql
+a9dQ==/split_config.arm64_v8a.apk!/lib/arm64-v8a/libimagepipeline.so using class loader ns clns-10 
+(caller=/data/app/~~6e4rCz4NgonLRMTN-fFIYA==/com.discord-laA8n3Qq3Lhr359Aqla9dQ==/base.apk): ok
+11-11 21:30:54.635 12138 27676 W HWUI    : Image decoding logging dropped!
+11-11 21:30:54.635 12138 27677 W HWUI    : Image decoding logging dropped!
+11-11 21:30:55.553  1645  1645 I BufferQueueProducer: 
+[StatusBar#74565](this:0xb400006f0e50f6d0,id:-1,api:0,p:-1,c:1645) queueBuffer: fps=0.25 dur=4030.64 max=4030.64 
+min=4030.64
+11-11 21:31:00.001 21026 21197 E msgr.msys: E[C mem_persistence_store]MEBLog(66)=>Error occurred with otid: 
+7526290387070284033, threadId: 100064345502490, backupAction: noop
+11-11 21:31:03.605  1645  1645 I BufferQueueProducer: 
+[StatusBar#74565](this:0xb400006f0e50f6d0,id:-1,api:0,p:-1,c:1645) queueBuffer: fps=0.50 dur=4030.94 max=3538.43 
+min=492.51
+11-11 21:31:03.623  1645  1645 I BufferQueueProducer: 
+[FramebufferSurface](this:0xb40000707e02d340,id:-1,api:1,p:1645,c:1645) queueBuffer: fps=1.49 dur=4034.93 max=3431.80 
+min=20.88
+11-11 21:31:03.624  1506 17311 I hwcomposer: [HWCDisplay] (0 updateFps():3737), (type:1, mode:2) 
+fps:1.487006,dur:4034.95,max:3432.01,min:20.62  
+11-11 21:31:15.682  1645  1645 I BufferQueueProducer: 
+[StatusBar#74565](this:0xb400006f0e50f6d0,id:-1,api:0,p:-1,c:1645) queueBuffer: fps=0.25 dur=4033.51 max=4033.51 
+min=4033.51
+11-11 21:31:15.697  1645  1645 I BufferQueueProducer: 
+[FramebufferSurface](this:0xb40000707e02d340,id:-1,api:1,p:1645,c:1645) queueBuffer: fps=0.74 dur=4031.09 max=3913.17 
+min=16.13
+11-11 21:31:15.698  1506 11315 I hwcomposer: [HWCDisplay] (0 updateFps():3737), (type:1, mode:2) 
+fps:0.744173,dur:4031.32,max:3913.10,min:15.73  
+11-11 21:31:19.403  2210  2874 W ShortcutService: Invalid tag 'capability' found at depth 2
+11-11 21:31:19.403  2210  2874 E ShortcutService: Ignoring excessive intent tag.
+11-11 21:31:19.403  2210  2874 W ShortcutService: Invalid tag 'url-template' found at depth 4
+11-11 21:31:19.403  2210  2874 W ShortcutService: Invalid tag 'parameter' found at depth 4
+11-11 21:31:19.404 23385 27632 W IconCustomizer: Density abnormal: context density=510 systemDensity=520
+11-11 21:31:19.404 23385 27632 W IconCustomizer: Density abnormal: context density=510 systemDensity=520
+11-11 21:31:19.404 23385 27632 W IconCustomizer: Density abnormal: context density=510 systemDensity=520
+11-11 21:31:19.404  2210  3220 I system_server: AssetManager2(0xb4000078613905b8) locale list changing from [] to 
+[vi-VN]
+11-11 21:31:19.430 23385 23385 W PreviewDisappear: image view alpha: 1.0
+11-11 21:31:19.430 23385 23385 W PreviewDisappear: image view alpha: 1.0
+11-11 21:31:19.431 23385 23385 W PreviewDisappear: image view alpha: 1.0
+11-11 21:31:19.431 23385 23385 W PreviewDisappear: image view alpha: 1.0
+11-11 21:31:19.431 23385 23385 W PreviewDisappear: image view alpha: 1.0
+11-11 21:31:19.431 23385 23385 W PreviewDisappear: image view alpha: 1.0
+11-11 21:31:19.431 23385 23385 W PreviewDisappear: image view alpha: 1.0
+11-11 21:31:19.431 23385 23385 W PreviewDisappear: image view alpha: 1.0
+11-11 21:31:19.431 23385 23385 W PreviewDisappear: image view alpha: 1.0
+11-11 21:31:19.457  2210  2277 I system_server: AssetManager2(0xb4000078614042d8) locale list changing from [] to 
+[vi-VN]
+11-11 21:31:19.631  2210  2277 I system_server: AssetManager2(0xb4000078614045f8) locale list changing from [] to 
+[vi-VN]
+11-11 21:31:19.765  2053  2698 D libsensor-displayalgo: brightness:9092.000000,flat_mode:0.000000,R1:80.981456,G1:103.8
+67510,B1:158.724197,R2:162.898585,G2:190.553939,B2:247.016470,R3:170.419080,G3:198.572971,B3:255.161917,R4:220.263879,G
+4:250.133217,B4:303.036317,EVENT ALS:13085.000000,IR:1157.000000, lux: 152.403687 
+11-11 21:31:19.867  2210  3514 I ScnModule: [GameDetection] requestedPermissions1/2:: com.instagram.android:: 
+[android.permission.ACCESS_WIFI_STATE, android.permission.INTERNET, android.permission.ACCESS_NETWORK_STATE, 
+android.permission.WAKE_LOCK, android.permission.AUTHENTICATE_ACCOUNTS, android.permission.MANAGE_ACCOUNTS, 
+android.permission.GET_ACCOUNTS, android.permission.USE_CREDENTIALS, android.permission.RECEIVE_BOOT_COMPLETED, 
+android.permission.VIBRATE, android.permission.FOREGROUND_SERVICE, android.permission.USE_FULL_SCREEN_INTENT, 
+com.google.android.c2dm.permission.RECEIVE, android.permission.BLUETOOTH, android.permission.NFC, 
+android.permission.CAMERA, android.permission.READ_CONTACTS, android.permission.READ_PROFILE, 
+android.permission.ACCESS_FINE_LOCATION, android.permission.NEARBY_WIFI_DEVICES, 
+android.permission.ACCESS_LOCAL_NETWORK, android.permission.RECORD_AUDIO, android.permission.MODIFY_AUDIO_SETTINGS, 
+android.permission.READ_MEDIA_IMAGES, android.permission.READ_MEDIA_VIDEO, 
+android.permission.READ_MEDIA_VISUAL_USER_SELECTED, android.permission.WRITE_EXTERNAL_STORAGE, 
+android.permission.ACCESS_MEDIA_LOCATION, android.permission.POST_NOTIFICATIONS, 
+com.google.android.gms.permission.AD_ID, android.permission.READ_PHONE_STATE, android.permission.READ_PHONE_NUMBERS, 
+android.permission.READ_BASIC_PHONE_STATE, com.android.launcher.permission.INSTALL_SHORTCUT, 
+com.android.launcher.permission.UNINSTALL_SHORTCUT, com.android.systemui.permission.ACCESS_AFFORDANCE, 
+com.instagram.direct.permission.PROTECTED_DEEPLINKING, 
+com.instagram.direct.permission.DIRECT_APP_THREAD_STORE_SERVICE, com.facebook.services.identity.FEO2, 
+com.htc.launcher.permission.READ_SETTINGS, com.htc.launcher.permission.UPDATE_SHORTCUT, 
+com.huawei.android.launcher.permission.CHANGE_BADGE, com.samsung.android.app.smartcapture.permission.PENDING_UPDATE, 
+com.sonyericsson.home.permission.BROADCAST_BADGE, com.sonymobile.home.permission.PROVIDER_INSERT_BADGE, 
+com.motorola.launcher3.permission.UNREAD_BADGE, android.permission.UPDATE_APP_BADGE, 
+android.permission.BLUETOOTH_ADMIN, android.permission.CHANGE_WIFI_STATE, android.permission.WRITE_CALENDAR] 
+11-11 21:31:19.868  2210  3514 I ScnModule: [GameDetection] nativeLibs1/1:: com.instagram.android:: 
+[libarcore_sdk_jni.so, libbreakpad_cpp_helper.so, libsurface_util_jni.so, libarcore_sdk_c.so, libfbunwindstack.so, 
+libart_tooling.so, libunwindstack_binary.so, libimage_processing_util_jni.so, libgraphics-core.so, 
+libsuperpack-jni.so, libdextricks-early.so, libc++_shared.so, libbreakpad.so, libsuperattic.so, 
+libandroidx.graphics.path.so, libhelium_standalone.dex.so, d.libhelium.so, libcrashpad_handler_trampoline.so] 
+11-11 21:31:23.725  1645  1645 I BufferQueueProducer: 
+[FramebufferSurface](this:0xb40000707e02d340,id:-1,api:1,p:1645,c:1645) queueBuffer: fps=0.74 dur=4042.05 max=3939.21 
+min=9.67
+11-11 21:31:23.726  1506 11315 I hwcomposer: [HWCDisplay] (0 updateFps():3737), (type:1, mode:2) 
+fps:0.741948,dur:4043.41,max:3940.58,min:9.70  
+11-11 21:31:23.965  2053  2698 D libsensor-displayalgo: brightness:9092.000000,flat_mode:0.000000,R1:80.981456,G1:103.8
+67510,B1:158.724197,R2:162.898585,G2:190.553939,B2:247.016470,R3:170.419080,G3:198.572971,B3:255.161917,R4:219.770252,G
+4:249.645037,B4:302.524007,EVENT ALS:13085.000000,IR:1157.000000, lux: 152.403641 
+11-11 21:31:27.165  2053  2698 D libsensor-displayalgo: brightness:9092.000000,flat_mode:0.000000,R1:80.981456,G1:103.8
+67510,B1:158.724197,R2:162.898585,G2:190.553939,B2:247.016470,R3:170.419080,G3:198.572971,B3:255.161917,R4:219.770252,G
+4:249.645037,B4:302.524007,EVENT ALS:13085.000000,IR:1157.000000, lux: 152.403641 
+11-11 21:31:31.403  2210  2754 I MdnsReplySender: Sending {MdnsReplyInfo: /[fe80::92ae:b2fe:5fe5:a07a%wlan0]:5353 to 
+/[ff02::fb]:5353, answers: 3, additionalAnswers: 1, knownAnswers: 0, sendDelayMs 104}
+11-11 21:31:47.834  1645  1645 I BufferQueueProducer: 
+[StatusBar#74565](this:0xb400006f0e50f6d0,id:-1,api:0,p:-1,c:1645) queueBuffer: fps=0.25 dur=4034.88 max=4034.88 
+min=4034.88
+11-11 21:31:47.851  1645  1645 I BufferQueueProducer: 
+[FramebufferSurface](this:0xb40000707e02d340,id:-1,api:1,p:1645,c:1645) queueBuffer: fps=0.74 dur=4047.89 max=3950.76 
+min=9.22
+11-11 21:31:47.853  1506 11315 I hwcomposer: [HWCDisplay] (0 updateFps():3737), (type:1, mode:2) 
+fps:0.740969,dur:4048.75,max:3952.03,min:8.76  
+11-11 21:31:52.557 15266 15718 W HWUI    : Image decoding logging dropped!
+11-11 21:31:52.843  2210  3121 I ScnModule: [GameDetection] requestedPermissions2/2:: app.revanced.android.gms:: 
+[android.permission.BLUETOOTH_CONNECT, android.permission.BLUETOOTH_SCAN, 
+app.revanced.android.gms.nearby.exposurenotification.EXPOSURE_CALLBACK, android.permission.INTERACT_ACROSS_PROFILES, 
+android.permission.INTERACT_ACROSS_USERS, android.permission.FAKE_PACKAGE_SIGNATURE, 
+app.revanced.android.gms.permission.AD_ID, app.revanced.android.gms.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION, 
+android.permission.BODY_SENSORS_BACKGROUND, android.permission.health.READ_HEART_RATE, 
+android.permission.health.READ_HEALTH_DATA_IN_BACKGROUND, android.permission.READ_MEDIA_AUDIO, 
+android.permission.READ_MEDIA_VIDEO, android.permission.READ_MEDIA_IMAGES, 
+android.permission.READ_MEDIA_VISUAL_USER_SELECTED] 
+11-11 21:31:52.849  2210  3121 I ScnModule: [GameDetection] nativeLibs1/1:: app.revanced.android.gms:: 
+[libmapbox-gl.so, libconscrypt_gmscore_jni.so, libcronet.102.0.5005.125.so, libopencv_java4.so, libc++_shared.so, 
+libimage_processing_util_jni.so] 
+11-11 21:31:52.859  2210  2210 W Bundle  : 	at com.android.server.notification.NotificationManagerService$NotificationL
+isteners.prepareNotifyPostedLocked(NotificationManagerService.java:14045)
+11-11 21:31:52.956 18318 18551 D HWUI    : ImageDecoder_nDecodeBitmap: width = 72, height = 72, encodedFormat = 4
+11-11 21:31:52.998 18318 18551 W HWUI    : Image decoding logging dropped!
+11-11 21:31:53.035 18318 18551 I NotifySyncService_18318_18551: setUpActions [a: "8b44d979-8488-4f7c-b64c-533c94e33403"
+11-11 21:31:53.044 18318 18551 D HWUI    : ImageDecoder_nDecodeBitmap: width = 72, height = 72, encodedFormat = 4
+11-11 21:31:53.050 18318 18551 W HWUI    : Image decoding logging dropped!
+11-11 21:31:53.054 18318 18551 I NotifySyncService_18318_18551: setUpActions [a: "8b44d979-8488-4f7c-b64c-533c94e33403"
+11-11 21:31:53.142 25397 25397 D HWUI    : ImageDecoder_nDecodeBitmap: width = 72, height = 72, encodedFormat = 4
+11-11 21:31:53.142 25397 25397 W HWUI    : Image decoding logging dropped!
+11-11 21:31:53.148 25397 25665 D HWUI    : ImageDecoder_nDecodeBitmap: width = 72, height = 72, encodedFormat = 4
+11-11 21:31:53.164 25397 25665 W HWUI    : Image decoding logging dropped!
+11-11 21:31:53.175 25397 25665 D HWUI    : ImageDecoder_nDecodeBitmap: width = 72, height = 72, encodedFormat = 4
+11-11 21:31:53.180 25397 25665 W HWUI    : Image decoding logging dropped!
+11-11 21:31:53.182 25397 25665 D HWUI    : ImageDecoder_nDecodeBitmap: width = 72, height = 72, encodedFormat = 4
+11-11 21:31:53.188 25397 25665 W HWUI    : Image decoding logging dropped!
+11-11 21:31:56.215  3214 32478 D IpClient/wlan0: addressUpdated: 2001:ee0:4965:4170:68e8:7eff:fe8f:4404/64 on ifindex 
+37 flags 0x00000100 scope 0 deprecationTime 1262832832 expirationTime 1262832832
+11-11 21:31:57.982 30410 32725 I NearbyDiscovery: FastPair: isDestroyable: Scanner is alive. [CONTEXT service_id=265 ]
+11-11 21:31:57.983 30410 32725 I NearbyDiscovery: DiscoveryService: Skip stopSelf(), fast pair controller is not 
+destroyable. [CONTEXT service_id=265 ]
+11-11 21:32:00.365  2053  2698 D libsensor-displayalgo: brightness:9092.000000,flat_mode:0.000000,R1:80.981456,G1:103.8
+67510,B1:158.724197,R2:162.898585,G2:190.553939,B2:247.016470,R3:170.419080,G3:198.572971,B3:255.161917,R4:214.768106,G
+4:244.304993,B4:297.366490,EVENT ALS:13085.000000,IR:1157.000000, lux: 152.403076 
+11-11 21:32:07.429  2210  3514 E AlarmManager: not align this alarm: Alarm{7877e1e type 2 origWhen 1177704046 
+whenElapsed 1177704046 com.google.android.gms}, reason=0
+11-11 21:32:12.166  2053  2698 D libsensor-displayalgo: brightness:9092.000000,flat_mode:0.000000,R1:80.981456,G1:103.8
+67510,B1:158.724197,R2:162.898585,G2:190.553939,B2:247.016470,R3:170.419080,G3:198.572971,B3:255.161917,R4:219.623607,G
+4:249.377337,B4:302.388017,EVENT ALS:13085.000000,IR:1157.000000, lux: 152.403595 
+11-11 21:32:21.355   776   776 D MiTeeESE-HAL: tApdu to be sent : : 01A4040009A00000015141434C0000
+11-11 21:32:21.403   692   778 I TEES    : dev index 0xffffffff, cmd: 0x00000001, p1: 0x00000000, p2: 00000000
+11-11 21:32:21.403   692   778 I TEES    : dev ioctl off ...
+11-11 21:32:21.403   692   778 I TEES    : is tms chip:0
+11-11 21:32:21.537   776   776 D MiTeeESE-HAL: tApdu to be sent : : 01A4040005A00000006200
+11-11 21:32:21.573   776   776 D MiTeeESE-HAL: tApdu to be sent : : 813060000000FA840258E1870258202D3046D43858F15CC7F6C
+3CA0CADD58E405404C7EB23B9866DF9A99A00D4D8574CA6468EEC6C18E427FBF5B644504AA113E51CEE3E3D7B3F699B18F2B89E83AB1A3000000319
+01001A10000002031A1000000A011A700001F7011A200000014202031A2000000541041A100002BE001A300002C11A000271001A300002C21A00031
+7711A300002CE1A013528251A300002CF1A01352825A0A0A05841040D9535D8BD10220D820EE03DD64A7AD6FE34E450F2096F457872429BD6CA6459
+02ECD2DF85C17C90B889EFC069DA63279D8A8E4305F0969BEE92D3ECA7CE1385A21A10000002031A200000054104860000000000400000
+11-11 21:32:21.796   776   776 D MiTeeESE-HAL: tApdu to be sent : : 81326000000066861B724ED67130A8AE91584D7B2274696D652
+23A2231373934343037353431323130222C2268617368223A227352614A34506F68562D4D6947394864556A4151433141724E777532636F7A665378
+3853563976494D6D49227D408600000000004083000040400000
+11-11 21:32:24.041  1645  1645 I BufferQueueProducer: 
+[FramebufferSurface](this:0xb40000707e02d340,id:-1,api:1,p:1645,c:1645) queueBuffer: fps=0.74 dur=4038.89 max=3921.72 
+min=10.19
+11-11 21:32:24.043  1506 11315 I hwcomposer: [HWCDisplay] (0 updateFps():3737), (type:1, mode:2) 
+fps:0.742529,dur:4040.25,max:3922.54,min:10.05  
+11-11 21:32:26.227 15072 17140 E fb4a.msys: E[N MQTT]onConnectError(636)=>Connect Error: folly::AsyncSocketException: 
+AsyncSocketException: connect failed, type = Socket not open, errno = 103 (Software caused connection abort)
+11-11 21:32:26.246 15072 28943 E fb4a.GraphServiceQueryExecutor: X.0Bdk: TigonError(error=FatalError, 
+errorDomain=TigonLigerErrorDomain, domainErrorCode=20, analyticsDetail="AsyncSocketException: recv() failed 
+(peer=57.144.188.141:443), type = Internal error, errno = 103 (Software caused connection abort)"), 
+queryName=AttestationReceiptGeneration
+11-11 21:32:27.863  2210  2210 I ActivityManager: unbindService com.android.server.am.ActiveServices@bc1a80d 
+conn=android.app.LoadedApk$ServiceDispatcher$InnerConnection@540339e callingPid=2210 callers: 
+com.android.server.job.JobServiceContext.handleFinishedLocked:1412 
+com.android.server.job.JobServiceContext.doCallbackLocked:1288 
+com.android.server.job.JobServiceContext.doJobFinished:848 
+com.android.server.job.JobServiceContext$JobCallback.jobFinished:315 
+android.app.job.JobServiceEngine$JobHandler.handleMessage:198 android.os.Handler.dispatchMessage:114 
+android.os.Looper.loopOnce:274 android.os.Looper.loop:369 com.android.server.SystemServer.run:1207 
+com.android.server.SystemServer.main:796 
+11-11 21:32:28.048  2210  2210 I ActivityManager: unbindService com.android.server.am.ActiveServices@bc1a80d 
+conn=android.app.LoadedApk$ServiceDispatcher$InnerConnection@b27e454 callingPid=2210 callers: 
+com.android.server.job.JobServiceContext.handleServiceBoundLocked:1344 
+com.android.server.job.JobServiceContext.doServiceBoundLocked:1259 
+com.android.server.job.JobServiceContext.onServiceConnected:1116 
+android.app.LoadedApk$ServiceDispatcher.doConnected:2371 
+android.app.LoadedApk$ServiceDispatcher$RunConnection.run:2404 android.os.Handler.handleCallback:1029 
+android.os.Handler.dispatchMessage:107 android.os.Looper.loopOnce:274 android.os.Looper.loop:369 
+com.android.server.SystemServer.run:1207 
+11-11 21:32:28.051  2210  2210 I ActivityManager: unbindService com.android.server.am.ActiveServices@bc1a80d 
+conn=android.app.LoadedApk$ServiceDispatcher$InnerConnection@48f1c0 callingPid=2210 callers: 
+com.android.server.job.JobServiceContext.handleServiceBoundLocked:1344 
+com.android.server.job.JobServiceContext.doServiceBoundLocked:1259 
+com.android.server.job.JobServiceContext.onServiceConnected:1116 
+android.app.LoadedApk$ServiceDispatcher.doConnected:2371 
+android.app.LoadedApk$ServiceDispatcher$RunConnection.run:2404 android.os.Handler.handleCallback:1029 
+android.os.Handler.dispatchMessage:107 android.os.Looper.loopOnce:274 android.os.Looper.loop:369 
+com.android.server.SystemServer.run:1207 
+11-11 21:32:29.611 29130 29130 I AndroidRuntime: Using default boot image
+11-11 21:32:30.969  6184 29146 V PickerDbFacade: Failed to insert picker db media. ContentValues: _user_id=0 
+standard_mime_type_extension=0 size_bytes=209720 orientation=0 height=2772 owner_package_name=com.android.shell 
+date_taken_ms=1794407413000 duration_ms=0 sync_generation=397073 mime_type=image/png width=1280 is_favorite=0 
+local_id=87652 is_visible=1
+11-11 21:32:30.969  6184 29146 V PickerDbFacade: Retrying failed insert as update. ContentValues: _user_id=0 
+standard_mime_type_extension=0 size_bytes=209720 orientation=0 height=2772 owner_package_name=com.android.shell 
+date_taken_ms=1794407413000 duration_ms=0 sync_generation=397073 mime_type=image/png width=1280 is_favorite=0 
+local_id=87652 is_visible=1
+11-11 21:32:31.280  2210  4338 I ScnModule: [GameDetection] requestedPermissions1/1:: com.discord:: 
+[android.permission.ACCESS_NETWORK_STATE, android.permission.BROADCAST_STICKY, android.permission.INTERNET, 
+android.permission.READ_MEDIA_VISUAL_USER_SELECTED, android.permission.READ_MEDIA_IMAGES, 
+android.permission.READ_MEDIA_VIDEO, android.permission.CAMERA, android.permission.FOREGROUND_SERVICE, 
+android.permission.RECORD_AUDIO, android.permission.MODIFY_AUDIO_SETTINGS, 
+android.permission.FOREGROUND_SERVICE_MEDIA_PROJECTION, android.permission.VIBRATE, android.permission.WAKE_LOCK, 
+android.permission.USE_FULL_SCREEN_INTENT, android.permission.SYSTEM_ALERT_WINDOW, android.permission.READ_CONTACTS, 
+com.google.android.gms.permission.AD_ID, android.permission.POST_NOTIFICATIONS, 
+android.permission.FOREGROUND_SERVICE_CAMERA, android.permission.FOREGROUND_SERVICE_DATA_SYNC, 
+android.permission.FOREGROUND_SERVICE_MICROPHONE, android.permission.MANAGE_OWN_CALLS, 
+android.permission.ACCESS_WIFI_STATE, com.android.vending.BILLING, com.google.android.c2dm.permission.RECEIVE, 
+android.permission.ACCESS_ADSERVICES_ATTRIBUTION, com.samsung.android.mapsagent.permission.READ_APP_INFO, 
+com.huawei.appmarket.service.commondata.permission.GET_COMMON_DATA, android.permission.RECEIVE_BOOT_COMPLETED, 
+com.discord.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION, 
+com.google.android.finsky.permission.BIND_GET_INSTALL_REFERRER_SERVICE] 
+11-11 21:32:31.379 29151 29151 W ComponentDiscovery: Class 
+com.google.mlkit.vision.segmentation.internal.SegmentationRegistrar is not an found.
+11-11 21:32:40.092  1645  1645 I BufferQueueProducer: 
+[StatusBar#74565](this:0xb400006f0e50f6d0,id:-1,api:0,p:-1,c:1645) queueBuffer: fps=0.25 dur=4030.21 max=4030.21 
+min=4030.21
+11-11 21:32:40.109  1645  1645 I BufferQueueProducer: 
+[FramebufferSurface](this:0xb40000707e02d340,id:-1,api:1,p:1645,c:1645) queueBuffer: fps=0.74 dur=4036.99 max=3925.03 
+min=28.73
+11-11 21:32:40.110  1506 17311 I hwcomposer: [HWCDisplay] (0 updateFps():3737), (type:1, mode:2) 
+fps:0.743062,dur:4037.35,max:3925.40,min:29.10  
+11-11 21:32:44.404  1598  1598 I vendor.xiaomi.hardware.micharge-service: ReadFilePathValue path = 
+/sys/class/power_supply/battery/charge_control_limit value = 9
+11-11 21:32:45.564  2053  2698 D libsensor-displayalgo: brightness:9092.000000,flat_mode:0.000000,R1:80.981456,G1:103.8
+67510,B1:158.724197,R2:162.898585,G2:190.553939,B2:247.016470,R3:170.419080,G3:198.572971,B3:255.161917,R4:247.944091,G
+4:279.188930,B4:331.727161,EVENT ALS:13094.000000,IR:1157.000000, lux: 152.514404 
+11-11 21:32:48.145  1645  1645 I BufferQueueProducer: 
+[StatusBar#74565](this:0xb400006f0e50f6d0,id:-1,api:0,p:-1,c:1645) queueBuffer: fps=0.25 dur=4033.96 max=4033.96 
+min=4033.96
+11-11 21:32:48.163  1645  1645 I BufferQueueProducer: 
+[FramebufferSurface](this:0xb40000707e02d340,id:-1,api:1,p:1645,c:1645) queueBuffer: fps=0.74 dur=4033.71 max=3874.31 
+min=19.82
+11-11 21:32:48.164  1506 17311 I hwcomposer: [HWCDisplay] (0 updateFps():3737), (type:1, mode:2) 
+fps:0.743680,dur:4033.99,max:3874.78,min:19.42  
+11-11 21:32:49.192 30410 29403 I LocationReportUplIntOp: Uploading owner sightings. [CONTEXT service_id=284 
+ratelimit_period="5 MINUTES" ]
+11-11 21:32:49.192 30410 29403 I GmsCoreXrpcWrapper: (REDACTED) Creating a custom channel provider with 
+trafficStatsTag=%d trafficStatsUid=%d
+11-11 21:32:50.363 30410 29403 I WearableConnManager: Connection state changed: CELLULAR -> WIFI (lazy)
+11-11 21:32:50.363 30410 29403 I WearableConnManager:   Old: NetworkConnectionState(type=CELLULAR, isConnected=true, 
+isMetered=true, isConstrained=false)
+11-11 21:32:50.363 30410 29403 I WearableConnManager:   New: NetworkConnectionState(type=WIFI, isConnected=true, 
+isMetered=false, isConstrained=false)
+11-11 21:32:51.747  1563  1606 I libPowerHal: MTKPOWER_HINT_GAME_MODE cmd:3404200 param:1
+11-11 21:32:53.709 15072 17140 E fb4a.msys: E[N MQTT]onReadError(729)=>Read Error: AsyncSocketException: recv() failed 
+(peer=[2a03:2880:f386:90:face:b00c:0:8e]:443), type = Internal error, errno = 103 (Software caused connection abort)
+11-11 21:32:58.778 30410 29403 I NearbyMediums: No BLE Fast/GATT advertisements found in the latest cycle.
+11-11 21:32:58.778 30410 29403 I NearbyMediums: Current Tracked Scanning Clients are : 
+{NearbyConnections.EnvironmentMonitor, NearbySharing}
+11-11 21:33:01.433  3214 29701 D NetworkMonitor/1007: PROBE_DNS www.google.cn 316ms OK 
+2404:6800:4003:c11::6e,2404:6800:4003:c11::6e,74.125.200.110
+11-11 21:33:02.007  3214 15773 D NetworkMonitor/1007: PROBE_PRIVDNS cb76e7d9-dnsotls-ds.metric.gstatic.com 88ms: 
+[/2404:6800:4003:c01::5e, /74.125.130.94]
+11-11 21:33:04.213  1645  1645 I BufferQueueProducer: 
+[StatusBar#74565](this:0xb400006f0e50f6d0,id:-1,api:0,p:-1,c:1645) queueBuffer: fps=0.48 dur=4154.25 max=4037.58 
+min=116.67
+11-11 21:33:04.232  1645  1645 I BufferQueueProducer: 
+[FramebufferSurface](this:0xb40000707e02d340,id:-1,api:1,p:1645,c:1645) queueBuffer: fps=0.72 dur=4154.47 max=4038.35 
+min=20.48
+11-11 21:33:04.233  1506 11315 I hwcomposer: [HWCDisplay] (0 updateFps():3737), (type:1, mode:2) 
+fps:0.722063,dur:4154.76,max:4038.74,min:20.12  
+11-11 21:33:08.785 30410 29403 I NearbyMediums: No BLE Fast/GATT advertisements found in the latest cycle.
+11-11 21:33:08.786 30410 29403 I NearbyMediums: Current Tracked Scanning Clients are : 
+{NearbyConnections.EnvironmentMonitor, NearbySharing}
+
+

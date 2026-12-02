@@ -1,0 +1,18 @@
+
+  DisplayDeviceInfo{"Màn hình tích hợp": uniqueId="local:0", 1440 x 2960, modeId 1, defaultModeId 1, supportedModes 
+[{id=1, width=1440, height=2960, fps=60.000004}, {id=2, width=1080, height=2220, fps=60.000004}, {id=3, width=720, 
+height=1480, fps=60.000004}], colorMode 0, supportedColorModes [0], HdrCapabilities 
+android.view.Display$HdrCapabilities@78444ca8, density 560, 522.514 x 518.51 dpi, appVsyncOff 0, presDeadline 
+17666666, touch INTERNAL, rotation 0, type BUILT_IN, address {port=0}, state ON, FLAG_DEFAULT_DISPLAY, 
+FLAG_ROTATES_WITH_CONTENT, FLAG_SECURE, FLAG_SUPPORTS_PROTECTED_BUFFERS}
+  DisplayDeviceInfo{"Desktop": uniqueId="virtual:android,1000,Desktop,0", 1920 x 1080, modeId 5, defaultModeId 5, 
+supportedModes [{id=5, width=1920, height=1080, fps=60.0}], colorMode 0, supportedColorModes [0], HdrCapabilities 
+android.view.Display$HdrCapabilities@78444ca8, density 160, 160.0 x 160.0 dpi, appVsyncOff 0, presDeadline 16666666, 
+touch NONE, rotation 0, type VIRTUAL, state ON, owner android (uid 1000), FLAG_SECURE, FLAG_OWN_CONTENT_ONLY, 
+FLAG_DESKTOP_DISPLAY, FLAG_NO_LOCK_PRESENTATION}
+  DisplayDeviceInfo{"DeX Live": uniqueId="wifi:127.0.0.1", 1920 x 1080, modeId 8, defaultModeId 8, supportedModes 
+[{id=8, width=1920, height=1080, fps=60.0}], colorMode 0, supportedColorModes [0], HdrCapabilities null, density 320, 
+320.0 x 320.0 dpi, appVsyncOff 0, presDeadline 16666666, touch EXTERNAL, rotation 0, type WIFI, address 127.0.0.1, 
+state ON, FLAG_OWN_CONTENT_ONLY, FLAG_PC_DEX_DISPLAY, FLAG_WIFI_DISPLAY, FLAG_NO_LOCK_PRESENTATION}
+
+

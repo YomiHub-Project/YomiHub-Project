@@ -1,0 +1,26 @@
+List of devices attached
+
+Medium_Phone_API_37.0
+OOS_Android6_API23
+YomiHub_TV_API34
+AvdId=YomiHub_TV_API34
+abi.type=x86
+avd.ini.displayname=YomiHub TV API 34
+avd.ini.encoding=UTF-8
+disk.dataPartition.size=6G
+hw.cpu.arch=x86
+hw.cpu.ncore=2
+hw.dPad=yes
+hw.keyboard=yes
+hw.lcd.density=320
+hw.lcd.width=1920
+hw.lcd.height=1080
+hw.mainKeys=yes
+hw.ramSize=2048
+hw.gpu.enabled=yes
+hw.gpu.mode=auto
+hw.device.name=tv_1080p
+image.sysdir.1=system-images\android-34\android-tv\x86\
+tag.display=Android TV
+tag.id=android-tv
+showDeviceFrame=no

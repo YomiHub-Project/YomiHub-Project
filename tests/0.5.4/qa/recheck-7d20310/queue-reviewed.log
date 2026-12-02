@@ -1,0 +1,28 @@
+Microsoft (R) C/C++ Optimizing Compiler Version 19.44.35229 for x64
+
+
+Copyright (C) Microsoft Corporation.  All rights reserved.
+
+
+
+Microsoft (R) C/C++ Optimizing Compiler Version 19.44.35229 for x64
+Copyright (C) Microsoft Corporation.  All rights reserved.
+
+
+
+00:00 +0: loading D:/yh/build/mangayomi/test/codex_queue_review_1794211571776_test.dart
+00:00 +0: concurrent unqueued Isar transaction and sync fallback
+IsarCore using libmdbx: v0.13.8-temp-upstream-fix
+PERSISTED COUNT = 0
+00:00 +0 -1: concurrent unqueued Isar transaction and sync fallback [E]
+  Expected: <1>
+    Actual: <0>
+  
+  package:matcher                                       expect
+  package:flutter_test/src/widget_tester.dart 473:18    expect
+  test\codex_queue_review_1794211571776_test.dart 33:7  main.<fn>
+  
+00:00 +0 -1: Some tests failed.
+
+Failing tests:
+  D:/yh/build/mangayomi/test/codex_queue_review_1794211571776_test.dart: concurrent unqueued Isar transaction and sync fallback

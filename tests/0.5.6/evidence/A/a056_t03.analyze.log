@@ -1,0 +1,11 @@
+== dart analyze 2026-11-10T22:53:22
+Analyzing main_view, appearance, library, ui_style.dart, kotatsu, javascript, yh_056_a_test.dart...
+
+warning - D:\A.I Project\yh\build\mangayomi\lib\modules\more\settings\appearance\appearance_screen.dart:80:38 - The '!' will have no effect because the receiver can't be null. Try removing the '!' operator. - unnecessary_non_null_assertion
+warning - D:\A.I Project\yh\build\mangayomi\lib\modules\more\settings\appearance\widgets\blend_level_slider.dart:23:17 - The '!' will have no effect because the receiver can't be null. Try removing the '!' operator. - unnecessary_non_null_assertion
+warning - D:\A.I Project\yh\build\mangayomi\lib\modules\more\settings\appearance\widgets\dark_mode_button.dart:29:23 - The '!' will have no effect because the receiver can't be null. Try removing the '!' operator. - unnecessary_non_null_assertion
+warning - D:\A.I Project\yh\build\mangayomi\lib\modules\more\settings\appearance\widgets\follow_system_theme_button.dart:25:23 - The '!' will have no effect because the receiver can't be null. Try removing the '!' operator. - unnecessary_non_null_assertion
+   info - D:\A.I Project\yh\build\mangayomi\lib\eval\javascript\service.dart:109:137 - Unnecessary escape in string literal. Remove the '\' escape. - unnecessary_string_escapes
+
+5 issues found.
+analyze exit 2

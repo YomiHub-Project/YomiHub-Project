@@ -1,0 +1,19 @@
+[16:23:17] === Bß║«T ─Éß║ªU QUY TR├îNH BUILD YOMIHUB 0.5.6 (step=apk, ver=0.5.6+48) ===
+[16:23:17] app_name = YomiHub
+[16:23:17] > flutter.bat build apk --no-pub --release --split-per-abi --target-platform android-arm,android-arm64,android-x64 --split-debug-info D:\yh\symbols
+[16:45:19] --- Kiß╗âm tra to├án diß╗çn APK: YomiHub-0.5.6-arm64-v8a.apk ---
+[16:45:21] Nß╗Öi dung thß╗▒c APK hß╗úp lß╗ç: libapp.so (32.7 MB), libflutter.so (11.2 MB), 63 assets
+[16:45:23] X├üC MINH N├éNG Cß║ñP ABI Hß╗óP Lß╗å: arm64-v8a (0.5.4 code=2046 -> 0.5.6 code=2048)
+[16:45:23] Kiß╗âm tra chß╗» k├╜ sß╗æ bß║▒ng apksigner...
+[16:45:26] X├üC MINH TH├ÇNH C├öNG: YomiHub-0.5.6-arm64-v8a.apk | Label: YomiHub | ABI: arm64-v8a | Ver: 0.5.6 (2048) | Chß╗» k├╜: Hß╗óP Lß╗å (168.8 MB)
+[16:45:28] --- Kiß╗âm tra to├án diß╗çn APK: YomiHub-0.5.6-armeabi-v7a.apk ---
+[16:45:29] Nß╗Öi dung thß╗▒c APK hß╗úp lß╗ç: libapp.so (34.7 MB), libflutter.so (8.2 MB), 63 assets
+[16:45:32] X├üC MINH N├éNG Cß║ñP ABI Hß╗óP Lß╗å: armeabi-v7a (0.5.4 code=1046 -> 0.5.6 code=1048)
+[16:45:32] Kiß╗âm tra chß╗» k├╜ sß╗æ bß║▒ng apksigner...
+[16:45:33] X├üC MINH TH├ÇNH C├öNG: YomiHub-0.5.6-armeabi-v7a.apk | Label: YomiHub | ABI: armeabi-v7a | Ver: 0.5.6 (1048) | Chß╗» k├╜: Hß╗óP Lß╗å (165.6 MB)
+[16:45:35] --- Kiß╗âm tra to├án diß╗çn APK: YomiHub-0.5.6-x86_64.apk ---
+[16:45:36] Nß╗Öi dung thß╗▒c APK hß╗úp lß╗ç: libapp.so (34.0 MB), libflutter.so (12.4 MB), 63 assets
+[16:45:39] X├üC MINH N├éNG Cß║ñP ABI Hß╗óP Lß╗å: x86_64 (0.5.4 code=4046 -> 0.5.6 code=4048)
+[16:45:39] Kiß╗âm tra chß╗» k├╜ sß╗æ bß║▒ng apksigner...
+[16:45:40] X├üC MINH TH├ÇNH C├öNG: YomiHub-0.5.6-x86_64.apk | Label: YomiHub | ABI: x86_64 | Ver: 0.5.6 (4048) | Chß╗» k├╜: Hß╗óP Lß╗å (178.1 MB)
+[16:45:40] === QUY TR├îNH BUILD YOMIHUB 0.5.6 HO├ÇN Tß║ñT TH├ÇNH C├öNG (step=apk) ===

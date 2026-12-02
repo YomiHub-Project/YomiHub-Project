@@ -1,0 +1,16 @@
+== R25 win2+pack job start
+2026-11-11T22:12:54 same lib\yomihub\ui\shiori\shiori_nav_bar.dart
+2026-11-11T22:12:54 same test\yh_056_c2_ui_test.dart
+== build_056.ps1 -step win
+[22:12:55] === Bß║«T ─Éß║ªU QUY TR├îNH BUILD YOMIHUB 0.5.6 (step=win, ver=0.5.6+48) ===
+[22:12:55] > flutter.bat pub get --offline
+[22:14:03] > flutter.bat gen-l10n
+[22:14:06] > flutter.bat build windows --no-pub --release
+[22:27:07] VC++ runtime bundled tß╗½ C:\Program Files (x86)\Microsoft Visual Studio\2022\BuildTools\VC\Redist\MSVC\14.44.35112\x64\Microsoft.VC143.CRT
+[22:27:09] yomihub_bin: xray + tor ─æ├ú ─æ╞░ß╗úc t├¡ch hß╗úp
+[22:27:09] ─É├ú tß║ío version.json: {"app_name":"YomiHub","version":"0.5.6","build_number":"48","package_name":"com.kodjodevf.mangayomi"}
+[22:27:43] Tß║áO TH├ÇNH C├öNG: YomiHub-0.5.6-windows-x64.zip (119.4 MB)
+[22:28:38] Tß║áO TH├ÇNH C├öNG FULL: YomiHub-0.5.6-windows-x64-full.zip (247.3 MB)
+[22:28:38] === QUY TR├îNH BUILD YOMIHUB 0.5.6 HO├ÇN Tß║ñT TH├ÇNH C├öNG ===
+2026-11-11T22:28:38 win exit=0
+2026-11-11T22:30:35 == END win=0 pack=0

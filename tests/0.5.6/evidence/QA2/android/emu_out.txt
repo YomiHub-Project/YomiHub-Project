@@ -1,0 +1,8 @@
+INFO         | Android emulator version 37.2.12.0 (build_id 16428233) (CL:N/A)
+INFO         | Graphics backend: gfxstream
+INFO         | AVD YomiHub056_Phone_API34 has path C:\Users\nguye/.android/avd/YomiHub056_Phone_API34.avd
+INFO         | trying to check whether D:\yh\tools\android-sdk is a valid sdk root
+WARNING      | D:\yh\tools\android-sdk\system-images\android-34\google_apis\x86_64\ is not a valid directory.
+WARNING      | emulator has searched the above paths but found no valid sdk root directory.
+FATAL        | Broken AVD system path. Check your ANDROID_SDK_ROOT value [D:\yh\tools\android-sdk]!
+

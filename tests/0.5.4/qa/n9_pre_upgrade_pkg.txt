@@ -1,0 +1,420 @@
+Activity Resolver Table:
+  Schemes:
+      anikku:
+        839a5c2 com.yomihub.app/com.kodjodevf.mangayomi.MainActivity filter 2e75d56
+          Action: "android.intent.action.VIEW"
+          Category: "android.intent.category.DEFAULT"
+          Category: "android.intent.category.BROWSABLE"
+          Scheme: "anikku"
+          Authority: "add-repo": -1
+          Authority: "extension-store": -1
+      tachiyomi:
+        839a5c2 com.yomihub.app/com.kodjodevf.mangayomi.MainActivity filter 909a28a
+          Action: "android.intent.action.VIEW"
+          Category: "android.intent.category.DEFAULT"
+          Category: "android.intent.category.BROWSABLE"
+          Scheme: "tachiyomi"
+          Authority: "add-repo": -1
+          Authority: "extension-store": -1
+      yomihub:
+        839a5c2 com.yomihub.app/com.kodjodevf.mangayomi.MainActivity filter 73374f5
+          Action: "android.intent.action.VIEW"
+          Category: "android.intent.category.DEFAULT"
+          Category: "android.intent.category.BROWSABLE"
+          Scheme: "yomihub"
+          Authority: "add-repo": -1
+          Authority: "extension-store": -1
+          Authority: "open": -1
+      aniyomi:
+        839a5c2 com.yomihub.app/com.kodjodevf.mangayomi.MainActivity filter 3eac518
+          Action: "android.intent.action.VIEW"
+          Category: "android.intent.category.DEFAULT"
+          Category: "android.intent.category.BROWSABLE"
+          Scheme: "aniyomi"
+          Authority: "add-repo": -1
+          Authority: "extension-store": -1
+      komikku:
+        839a5c2 com.yomihub.app/com.kodjodevf.mangayomi.MainActivity filter b936b71
+          Action: "android.intent.action.VIEW"
+          Category: "android.intent.category.DEFAULT"
+          Category: "android.intent.category.BROWSABLE"
+          Scheme: "komikku"
+          Authority: "add-repo": -1
+          Authority: "extension-store": -1
+      mangayomi:
+        839a5c2 com.yomihub.app/com.kodjodevf.mangayomi.MainActivity filter d3e55df
+          Action: "android.intent.action.VIEW"
+          Category: "android.intent.category.DEFAULT"
+          Category: "android.intent.category.BROWSABLE"
+          Scheme: "mangayomi"
+          Authority: "add-repo": -1
+        839a5c2 com.yomihub.app/com.kodjodevf.mangayomi.MainActivity filter f531ac4
+          Action: "android.intent.action.VIEW"
+          Category: "android.intent.category.DEFAULT"
+          Category: "android.intent.category.BROWSABLE"
+          Scheme: "mangayomi"
+          Authority: "add-button": -1
+        718dfd3 com.yomihub.app/com.linusu.flutter_web_auth_2.CallbackActivity filter 6220473
+          Action: "android.intent.action.VIEW"
+          Category: "android.intent.category.DEFAULT"
+          Category: "android.intent.category.BROWSABLE"
+          Scheme: "mangayomi"
+      mihon:
+        839a5c2 com.yomihub.app/com.kodjodevf.mangayomi.MainActivity filter 95c70fb
+          Action: "android.intent.action.VIEW"
+          Category: "android.intent.category.DEFAULT"
+          Category: "android.intent.category.BROWSABLE"
+          Scheme: "mihon"
+          Authority: "add-repo": -1
+          Authority: "extension-store": -1
+      nekoyomi:
+        839a5c2 com.yomihub.app/com.kodjodevf.mangayomi.MainActivity filter 17721d7
+          Action: "android.intent.action.VIEW"
+          Category: "android.intent.category.DEFAULT"
+          Category: "android.intent.category.BROWSABLE"
+          Scheme: "nekoyomi"
+          Authority: "add-repo": -1
+          Authority: "extension-store": -1
+      lnreader:
+        839a5c2 com.yomihub.app/com.kodjodevf.mangayomi.MainActivity filter b2eb22c
+          Action: "android.intent.action.VIEW"
+          Category: "android.intent.category.DEFAULT"
+          Category: "android.intent.category.BROWSABLE"
+          Scheme: "lnreader"
+          Authority: "repo": -1
+
+  Non-Data Actions:
+      android.intent.action.MAIN:
+        839a5c2 com.yomihub.app/com.kodjodevf.mangayomi.MainActivity filter c172e39
+          Action: "android.intent.action.MAIN"
+          Category: "android.intent.category.LAUNCHER"
+        839a5c2 com.yomihub.app/com.kodjodevf.mangayomi.MainActivity filter f0a3c7e
+          Action: "android.intent.action.MAIN"
+          Category: "android.intent.category.LEANBACK_LAUNCHER"
+        9fbc710 com.yomihub.app/de.blinkt.openvpn.LaunchVPN filter dc91f30
+          Action: "android.intent.action.MAIN"
+          Category: "android.intent.category.DEFAULT"
+      androidx.health.ACTION_SHOW_PERMISSIONS_RATIONALE:
+        d3ad209 com.yomihub.app/com.kodjodevf.mangayomi.YomiHealthRationaleLegacy filter 313f8e2
+          Action: "androidx.health.ACTION_SHOW_PERMISSIONS_RATIONALE"
+      android.intent.action.VIEW_PERMISSION_USAGE:
+        a005c0e com.yomihub.app/com.kodjodevf.mangayomi.YomiHealthRationale filter 224dad
+          Action: "android.intent.action.VIEW_PERMISSION_USAGE"
+          Category: "android.intent.category.HEALTH_PERMISSIONS"
+
+Receiver Resolver Table:
+  Non-Data Actions:
+      androidx.profileinstaller.action.SAVE_PROFILE:
+        f07a62f com.yomihub.app/androidx.profileinstaller.ProfileInstallReceiver filter 258fe5c
+          Action: "androidx.profileinstaller.action.SAVE_PROFILE"
+      EXTRA_CHOSEN_COMPONENT:
+        23e443c com.yomihub.app/dev.fluttercommunity.plus.share.SharePlusPendingIntent filter 54317a9
+          Action: "EXTRA_CHOSEN_COMPONENT"
+      androidx.profileinstaller.action.INSTALL_PROFILE:
+        f07a62f com.yomihub.app/androidx.profileinstaller.ProfileInstallReceiver filter 47cc12e
+          Action: "androidx.profileinstaller.action.INSTALL_PROFILE"
+      androidx.profileinstaller.action.SKIP_FILE:
+        f07a62f com.yomihub.app/androidx.profileinstaller.ProfileInstallReceiver filter 38e74cf
+          Action: "androidx.profileinstaller.action.SKIP_FILE"
+      androidx.profileinstaller.action.BENCHMARK_OPERATION:
+        f07a62f com.yomihub.app/androidx.profileinstaller.ProfileInstallReceiver filter 48c8565
+          Action: "androidx.profileinstaller.action.BENCHMARK_OPERATION"
+
+Service Resolver Table:
+  Non-Data Actions:
+      android.net.VpnService:
+        fb585c5 com.yomihub.app/de.blinkt.openvpn.core.OpenVPNService filter 197c23a permission android.permission.BIND_VPN_SERVICE
+          Action: "android.net.VpnService"
+        a6a2b1a com.yomihub.app/com.kodjodevf.mangayomi.YomiTorVpnService filter da78eeb permission android.permission.BIND_VPN_SERVICE
+          Action: "android.net.VpnService"
+        872764b com.yomihub.app/com.wireguard.android.backend.GoBackend$VpnService filter 2a5a448 permission android.permission.BIND_VPN_SERVICE
+          Action: "android.net.VpnService"
+
+Permissions:
+  Permission [com.yomihub.app.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION] (1c96828):
+    sourcePackage=com.yomihub.app
+    uid=10313 gids=null type=0 prot=signature
+    perm=Permission{76db941 com.yomihub.app.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION}
+    packageSetting=PackageSetting{16fdee6 com.yomihub.app/10313}
+
+Registered ContentProviders:
+  com.yomihub.app/androidx.startup.InitializationProvider:
+    Provider{e702c27 com.yomihub.app/androidx.startup.InitializationProvider}
+  com.yomihub.app/dev.fluttercommunity.plus.share.ShareFileProvider:
+    Provider{60ded4 com.yomihub.app/dev.fluttercommunity.plus.share.ShareFileProvider}
+  com.yomihub.app/org.mozilla.gecko.GeckoClipboardContentProvider:
+    Provider{91ba87d com.yomihub.app/org.mozilla.gecko.GeckoClipboardContentProvider}
+  com.yomihub.app/androidx.core.content.FileProvider:
+    Provider{bcb0372 com.yomihub.app/androidx.core.content.FileProvider}
+  com.yomihub.app/com.google.mlkit.common.internal.MlKitInitProvider:
+    Provider{ca963c3 com.yomihub.app/com.google.mlkit.common.internal.MlKitInitProvider}
+
+ContentProvider Authorities:
+  [com.yomihub.app.mlkitinitprovider]:
+    Provider{ca963c3 com.yomihub.app/com.google.mlkit.common.internal.MlKitInitProvider}
+      applicationInfo=ApplicationInfo{c571440 com.yomihub.app}
+  [com.yomihub.app.clipboard]:
+    Provider{91ba87d com.yomihub.app/org.mozilla.gecko.GeckoClipboardContentProvider}
+      applicationInfo=ApplicationInfo{c571440 com.yomihub.app}
+  [com.yomihub.app.fileprovider]:
+    Provider{bcb0372 com.yomihub.app/androidx.core.content.FileProvider}
+      applicationInfo=ApplicationInfo{c571440 com.yomihub.app}
+  [com.yomihub.app.androidx-startup]:
+    Provider{e702c27 com.yomihub.app/androidx.startup.InitializationProvider}
+      applicationInfo=ApplicationInfo{c571440 com.yomihub.app}
+  [com.yomihub.app.flutter.share_provider]:
+    Provider{60ded4 com.yomihub.app/dev.fluttercommunity.plus.share.ShareFileProvider}
+      applicationInfo=ApplicationInfo{c571440 com.yomihub.app}
+
+Key Set Manager:
+  [com.yomihub.app]
+      Signing KeySets: 237
+
+Packages:
+  Package [com.yomihub.app] (16fdee6):
+    userId=10313
+    pkg=Package{e59eec7 com.yomihub.app}
+    codePath=/data/app/com.yomihub.app-POcxmmPqQMkyH7wuJYYhxg==
+    resourcePath=/data/app/com.yomihub.app-POcxmmPqQMkyH7wuJYYhxg==
+    legacyNativeLibraryDir=/data/app/com.yomihub.app-POcxmmPqQMkyH7wuJYYhxg==/lib
+    primaryCpuAbi=arm64-v8a
+    secondaryCpuAbi=null
+    versionCode=2045 minSdk=24 targetSdk=36
+    versionName=0.5.3
+    splits=[base]
+    apkSigningVersion=2
+    applicationInfo=ApplicationInfo{c571440 com.yomihub.app}
+    flags=[ HAS_CODE ALLOW_CLEAR_USER_DATA ALLOW_BACKUP ]
+    privateFlags=[ PRIVATE_FLAG_ACTIVITIES_RESIZE_MODE_RESIZEABLE_VIA_SDK_VERSION ALLOW_AUDIO_PLAYBACK_CAPTURE PRIVATE_FLAG_REQUEST_LEGACY_EXTERNAL_STORAGE PARTIALLY_DIRECT_BOOT_AWARE ]
+    dataDir=/data/user/0/com.yomihub.app
+    supportsScreens=[small, medium, large, xlarge, resizeable, anyDensity]
+    usesOptionalLibraries:
+      androidx.window.extensions
+      androidx.window.sidecar
+    timeStamp=2026-11-06 17:06:09
+    firstInstallTime=2026-11-01 11:39:02
+    lastUpdateTime=2026-11-06 17:06:42
+    signatures=PackageSignatures{641e4be version:2, signatures:[ddfc60a7], past signatures:[]}
+    installPermissionsFixed=true
+    pkgFlags=[ HAS_CODE ALLOW_CLEAR_USER_DATA ALLOW_BACKUP ]
+    declared permissions:
+      com.yomihub.app.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION: prot=signature, INSTALLED
+    requested permissions:
+      android.permission.FOREGROUND_SERVICE
+      android.permission.FOREGROUND_SERVICE_SYSTEM_EXEMPTED
+      android.permission.POST_NOTIFICATIONS
+      android.permission.INTERNET
+      android.permission.USE_BIOMETRIC
+      android.permission.READ_EXTERNAL_STORAGE: restricted=true
+      android.permission.WRITE_EXTERNAL_STORAGE: restricted=true
+      android.permission.MANAGE_EXTERNAL_STORAGE
+      android.permission.REQUEST_INSTALL_PACKAGES
+      android.permission.ACCESS_NETWORK_STATE
+      android.permission.ACCESS_WIFI_STATE
+      android.permission.CAMERA
+      android.permission.SYSTEM_ALERT_WINDOW
+      android.permission.QUERY_ALL_PACKAGES
+      android.permission.CHANGE_WIFI_MULTICAST_STATE
+      android.permission.BLUETOOTH
+      android.permission.BLUETOOTH_ADMIN
+      android.permission.BLUETOOTH_CONNECT
+      android.permission.BLUETOOTH_SCAN
+      android.permission.BLUETOOTH_ADVERTISE
+      android.permission.health.WRITE_MINDFULNESS
+      android.permission.WAKE_LOCK
+      android.permission.MODIFY_AUDIO_SETTINGS
+      android.permission.USE_FINGERPRINT
+      android.permission.REQUEST_DELETE_PACKAGES
+      com.yomihub.app.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION
+    install permissions:
+      android.permission.MODIFY_AUDIO_SETTINGS: granted=true
+      android.permission.FOREGROUND_SERVICE: granted=true
+      android.permission.BLUETOOTH: granted=true
+      android.permission.CHANGE_WIFI_MULTICAST_STATE: granted=true
+      android.permission.INTERNET: granted=true
+      android.permission.BLUETOOTH_ADMIN: granted=true
+      android.permission.ACCESS_NETWORK_STATE: granted=true
+      com.yomihub.app.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION: granted=true
+      android.permission.USE_FINGERPRINT: granted=true
+      android.permission.REQUEST_DELETE_PACKAGES: granted=true
+      android.permission.ACCESS_WIFI_STATE: granted=true
+      android.permission.USE_BIOMETRIC: granted=true
+      android.permission.WAKE_LOCK: granted=true
+    User 0: ceDataInode=1679793 installed=true hidden=false suspended=false stopped=false notLaunched=false enabled=0 instant=false virtual=false
+    overlay paths:
+      /vendor/overlay/NavigationBarMode3Button/NavigationBarMode3ButtonOverlay.apk
+      gids=[3002, 3003, 3001]
+      runtime permissions:
+        android.permission.READ_EXTERNAL_STORAGE: granted=true, flags=[ USER_SENSITIVE_WHEN_GRANTED|USER_SENSITIVE_WHEN_DENIED|RESTRICTION_INSTALLER_EXEMPT]
+        android.permission.CAMERA: granted=false, flags=[ USER_SENSITIVE_WHEN_GRANTED|USER_SENSITIVE_WHEN_DENIED]
+        android.permission.WRITE_EXTERNAL_STORAGE: granted=true, flags=[ USER_SENSITIVE_WHEN_GRANTED|USER_SENSITIVE_WHEN_DENIED|RESTRICTION_INSTALLER_EXEMPT]
+
+SkippingApks:
+  name : (eBay)_idapk-1.0.0.26-2-DE-CS.apk
+  name : 100Game_MOVISTAR_4x3_KU84_2009_2.0.9.apk
+  name : 207_companion-release.apk
+  name : Adalyst_v2.1_9_23.apk
+  name : AmazonMDIP-Android-1.0.200119.0-release-signed-UK-112019.apk
+  name : AmazonMDIP-Android-1.0.51.0-release-signed-Sh-DE.apk
+  name : CLAROAPPS_STUB_1_0_0.apk
+  name : CLiP.apk
+  name : ClaroContenedor_Stub.apk
+  name : ClaroJuegos_Stub.apk
+  name : CnnPanel.apk
+  name : Ebay_Carrier_ID_AT_TR.apk
+  name : Ebay_Carrier_ID_DE_CS.apk
+  name : EweMBMSServer_TEL.apk
+  name : FBAppManager_NS.apk
+  name : FBInstagram_stub.apk
+  name : FBInstaller_NS.apk
+  name : FBMessenger_stub.apk
+  name : FBServices.apk
+  name : Facebook_stub.apk
+  name : Fast.apk
+  name : Ignite-globeIgniteAgent_7.1.196-5368_release.apk
+  name : Ignite-singtelIgniteAgent_6.1.037-4944_release.apk
+  name : KT114Provider2.apk
+  name : KTCustomerService.apk
+  name : KTHiddenMenu.apk
+  name : KTOneStore.apk
+  name : KTPushNotiService.apk
+  name : KTServiceAgent.apk
+  name : KTServiceMenu.apk
+  name : LGUGPSnWPS.apk
+  name : LGUHiddenMenu.apk
+  name : LGUMiniCustomerCenter.apk
+  name : LGUOZStore.apk
+  name : LGUSetting.apk
+  name : LGUplusTsmProxy.apk
+  name : LinkedIn_SamsungStub.apk
+  name : MeinVodafone-7.2-signed.apk
+  name : MiClaro_CDR_v5.1.apk
+  name : MiClaro_CENAM_v2.0.1.apk
+  name : MiClaro_CTI_v1.2.0-111.apk
+  name : MiClaro_ECO_v3.6.1.apk
+  name : MiClaro_PCT_v1.5.3_build67.apk
+  name : Mi_Vodafone_4.3.0_(162).apk
+  name : MinhaClaro_v5.0.3-28.apk
+  name : MundoTigoRRO_07122016.apk
+  name : MundoTigo_v2.3.apk
+  name : MyApps-1.6.1-logoff-obson-prodMyAppsRelease.apk
+  name : MyGalaxy.apk
+  name : MyGalaxy_NEBANGS.apk
+  name : MySingtel_v7.5.apk
+  name : MyVodafone-production-R6.11B20.apk
+  name : MyVodafoneIE_releasenotes_mCareAnd_4.12.apk
+  name : MyVodafone_9.5.0_prod_store.apk
+  name : My_Vodafone_3.10.0.apk
+  name : OPENMarketHiddenMenu.apk
+  name : Omc.apk
+  name : OnStartNotification_v20.apk
+  name : Portal_Stub.apk
+  name : RRO_AMX_stk1.apk
+  name : RRO_AMX_stk2.apk
+  name : SFRJeux-8.0.4-logoff-obson-sfrjeuxRelease.apk
+  name : SamsungClub_CTP_v1.0.apk
+  name : SamsungConcierge_stub.apk
+  name : SmartcardService.apk
+  name : TelcelContenedorStub.apk
+  name : UWT_STK_RRO_v1.1_20160113.apk
+  name : Upday.apk
+  name : UserManual.apk
+  name : Vivo_Apps_Clube-v1.19.112-263-release.apk
+  name : WhatsAppDownloader.apk
+  name : Yandex_Search_10.51.apk
+  name : ZVV_STK2_RRO.apk
+  name : ZVV_STK_RRO.apk
+  name : appcloud_oobe_hutchison-release_V3.20.1.0.apk
+  name : apps_brasil_signed_aligned.apk
+  name : apt_Vodafone_StartOne_Katniss_v12.2.6_PROD_Samsung_signed.apk
+  name : com.zentity.vodafone-2.15(20171128).apk
+  name : downloadsvivo-1-10-10-1.apk
+  name : eBayAttribution-1.0.0.2-1.apk
+  name : idapk-1.0.0.43-92.apk
+  name : instagram-stub.apk
+  name : miClaroPeru_Stub.apk
+  name : miClaro_COM_Stub.apk
+  name : miTelcel_Stub.apk
+  name : myvodafone_1_0_1.apk
+  name : nfcagent-prodRelease-1.2.7.apk
+  name : samsung_club_uy_access_release_v1_3.apk
+  name : signatureClub.apk
+  name : ubank_samsung.apk
+  name : vfgr-myvf-android_4.5.0.23_LiveRelease.apk
+  name : vivo-maisapps-2.5.9.apk
+  name : wapp-2_0_0-33-unsigned-signed.apk
+  name : SearchSelector.apk
+
+Package Changes:
+  Sequence number=1233
+  User 0:
+    seq=11, package=com.android.settings
+    seq=20, package=com.google.android.gms
+    seq=22, package=com.skt.t_smart_charge
+    seq=23, package=com.google.android.apps.nbu.files
+    seq=25, package=com.samsung.android.voc
+    seq=30, package=com.vitotechnology.StarWalk2Free
+    seq=31, package=pi.browser
+    seq=39, package=com.google.android.apps.books
+    seq=198, package=eu.kanade.tachiyomi.animeextension.all.kiritokmn
+    seq=199, package=eu.kanade.tachiyomi.animeextension.all.kiritokmn.nsfw
+    seq=200, package=eu.kanade.tachiyomi.extension.all.kiritokmn
+    seq=201, package=eu.kanade.tachiyomi.extension.all.kiritokmn.nsfw
+    seq=496, package=com.android.vending
+    seq=502, package=com.google.android.apps.walletnfcrel
+    seq=504, package=com.cloudflare.onedotonedotonedotone
+    seq=514, package=com.google.android.apps.messaging
+    seq=1193, package=com.teamviewer.quicksupport.addon.universal
+    seq=1204, package=com.samsung.android.forest
+    seq=1205, package=com.instagram.android
+    seq=1230, package=com.sec.android.app.desktoplauncher
+    seq=1231, package=com.sec.android.desktopmode.uiservice
+    seq=1232, package=com.android.nfc
+
+
+Dexopt state:
+  [com.yomihub.app]
+    path: /data/app/com.yomihub.app-POcxmmPqQMkyH7wuJYYhxg==/base.apk
+      arm64: [status=speed-profile] [reason=install-dm-spqr]
+
+
+Compiler stats:
+  [com.yomihub.app]
+     base.apk - 13715
+
+Active APEX packages:
+
+
+Inactive APEX packages:
+
+
+Factory APEX packages:
+
+
+  APEX session state:
+
+Historical install Logging info(9/10):
+  [com.google.android.apps.messaging]
+    1794124401209: "Ver":"326833063", "Session":"0", "Write":"3489", "Write":"861", "Write":"403", "Write":"1020", "Writ
+    e":"409", "Write":"46895", "Commit":"39225", "Stage":"14", "Init":"1385", "Verified(Unknown)":"2481", "Verified(Unkn
+    own)":"67492", "Copy":"46", "Sign":"3", "DexOpt":"345", 
+  [eu.kanade.tachiyomi.animeextension.all.kiritokmn.nsfw]
+    1794116384006: "Ver":"3", "Session":"0", "Write":"7", "Commit":"292", "Stage":"2", "Init":"289", "Verified(Unknown)"
+    :"4212", "Verified(Unknown)":"1986", "Copy":"16", "Sign":"5", "DexOpt":"73", 
+  [com.google.android.apps.walletnfcrel]
+    1794124376985: "Ver":"934004786", "Session":"0", "Write":"3332", "Write":"342", "Write":"368", "Write":"7299", "Comm
+    it":"589", "Stage":"9", "Init":"294", "Verified(Unknown)":"683", "Verified(Unknown)":"61699", "Copy":"46", "Sign":"9
+    ", "DexOpt":"229", 
+  [eu.kanade.tachiyomi.extension.all.kiritokmn]
+    1794116394073: "Ver":"3", "Session":"0", "Write":"10", "Commit":"263", "Stage":"2", "Init":"223", "Verified(Unknown)
+    ":"4215", "Verified(Unknown)":"3016", "Copy":"12", "Sign":"4", "DexOpt":"78", 
+  [eu.kanade.tachiyomi.animeextension.all.kiritokmn]
+    1794116370484: "Ver":"3", "Session":"0", "Write":"8", "Commit":"188", "Stage":"5", "Init":"199", "Verified(Unknown)"
+    :"6991", "Verified(Unknown)":"2561", "Copy":"30", "Sign":"8", "DexOpt":"83", 
+  [com.cloudflare.onedotonedotonedotone]
+    1794124389223: "Ver":"5722", "Session":"0", "Write":"3573", "Write":"297", "Write":"306", "Write":"5089", "Write":"2
+    91", "Write":"1483", "Commit":"69313", "Stage":"481", "Init":"444", "Verified(Unknown)":"2243", "Verified(Unknown)":
+    "10071", "Copy":"32", "Sign":"3", "DexOpt":"102", 
+  [eu.kanade.tachiyomi.extension.all.kiritokmn.nsfw]
+    1794116405058: "Ver":"3", "Session":"0", "Write":"4", "Commit":"271", "Stage":"2", "Init":"234", "Verified(Unknown)"
+    :"4273", "Verified(Unknown)":"1774", "Copy":"8", "Sign":"5", "DexOpt":"92", 
