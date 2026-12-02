@@ -1,0 +1,121 @@
+================================================================================
+                    YOMIHUB / YUMIHUB RELEASE CHANGELOG v0.3.7
+                                (Build 29 - 2026-10-25)
+================================================================================
+
+1. TỔNG QUAN PHIÊN BẢN (VERSION OVERVIEW)
+- Phiên bản ứng dụng: 0.3.7 (Build Number: 29)
+- Định danh User-Agent: YomiHub/0.3.7
+- Nâng cấp đồng bộ toàn diện trên cả 3 hệ sinh thái: Android Mobile, Android TV và Windows Desktop.
+- Tương thích nền tảng:
+  + Android Mobile: Android 6.0 (API 23) trở lên, xuất xưởng 3 gói APK tối ưu theo kiến trúc CPU (arm64-v8a, armeabi-v7a, x86_64).
+  + Android TV: Tất cả dòng thiết bị Android TV / Google TV, xuất xưởng 3 gói APK riêng biệt "YumiHub Android TV" (loại bỏ hoàn toàn Comic & Novel, tối ưu D-pad remote).
+  + Windows: Windows 7 SP1, Windows 8, Windows 8.1, Windows 10, Windows 11 (x64) với đầy đủ 4 gói phát hành:
+    * Bản cài đặt tự động dạng .exe (Setup Wizard có giao diện, tạo shortcut desktop & start menu)
+    * Bản cài đặt đóng gói .appxbundle (Sideload / Store package đi kèm chứng chỉ số YomiHub-RootCA.cer và kịch bản cài đặt tự động)
+    * Bản Portable ZIP tiêu chuẩn không cần cài đặt
+    * Bản Portable ZIP Full tích hợp sẵn M-Extension-Server JRE + Tor + Xray.
+
+--------------------------------------------------------------------------------
+2. DANH SÁCH TỆP TIN XUẤT XƯỞNG & MÃ BĂM TOÀN VẸN (DELIVERABLES & CHECKSUMS)
+--------------------------------------------------------------------------------
+[Android Mobile APKs - YomiHub 0.3.7]
+* YomiHub-0.3.7-arm64-v8a.apk
+  - Dung lượng: 163.25 MB (171,180,493 bytes)
+  - MD5:    44D10CD534226F3F416B0D4322FD87C4
+  - SHA256: DD6BA6F7E5E26B0452F5482562116F7C6AC9E18F70F98CD5DEF1C58C12E5CC1E
+
+* YomiHub-0.3.7-armeabi-v7a.apk
+  - Dung lượng: 159.21 MB (166,939,081 bytes)
+  - MD5:    D8FE9E36A3CDCC9C52047B52EC30333D
+  - SHA256: 42E2A31374639A55EA30BF5AB25016401047666DE71D7379BA15E05FF3FE352D
+
+* YomiHub-0.3.7-x86_64.apk
+  - Dung lượng: 168.22 MB (176,387,721 bytes)
+  - MD5:    00818E02A535E98BFB4D53FB29AD8D46
+  - SHA256: F051009FE87F9BE7FD27E2A884AC3DAA6A7F153B6D99AD80424F1F88B44D98D8
+
+[Android TV APKs - YumiHub Android TV 0.3.7]
+* YumiHub-Android-TV-0.3.7-arm64-v8a.apk
+  - Dung lượng: 163.20 MB (171,129,125 bytes)
+  - MD5:    9BB68513FA075BD5FB4FFA414C0C146E
+  - SHA256: 46018F8988FA4F39ED6F146654A833454821E8DB3942FA7560372086078FCB58
+
+* YumiHub-Android-TV-0.3.7-armeabi-v7a.apk
+  - Dung lượng: 159.16 MB (166,892,717 bytes)
+  - MD5:    FD2160AFA5091D9202F1804B8A91BE09
+  - SHA256: 95C2B8ECA55ADF2B940A8BC4011F030CF533409BE6527FD32DC0C032C11C3EC4
+
+* YumiHub-Android-TV-0.3.7-x86_64.apk
+  - Dung lượng: 168.18 MB (176,351,509 bytes)
+  - MD5:    BF494432B3BE172BF192C3E45159B525
+  - SHA256: 03D317B80BA7F290EFEC7530DE7D057F0CE0D784BBF4E6CA849924A0C2109425
+
+[Windows Packages - YomiHub 0.3.7 x64]
+* YomiHub-0.3.7-windows-x64-Setup.exe (Bản cài đặt tự động)
+  - Dung lượng: 138.13 MB (144,836,096 bytes)
+  - MD5:    0B0E7096A5B1EA1E45D5C67A393FB5DC
+  - SHA256: 256CC87C678AD915F346670B9CC8E149F29FF83418A1D617368AE79F41493827
+
+* YomiHub-0.3.7-windows-x64.appxbundle (Bản Windows Store / Sideload có chứng chỉ số)
+  - Dung lượng: 270.36 MB (283,487,862 bytes)
+  - MD5:    CCBC958F2661EE8199E8B49D4623E45D
+  - SHA256: DC58A64D21FE8936AE9A749F299FA1C37FBE414DFC596652D33F911E0877F4CF
+
+* YomiHub-0.3.7-windows-x64.zip (Bản Portable tiêu chuẩn không cần cài đặt)
+  - Dung lượng: 138.05 MB (144,760,078 bytes)
+  - MD5:    B95B9DE00B080635C7C55AECF1D2B850
+  - SHA256: BEE0BFCA5959D2E3E3C82C1C0A8CA2A2E039982D642CAFDE1A359183B4D49130
+
+* YomiHub-0.3.7-windows-x64-full.zip (Bản Portable tích hợp sẵn M-Extension-Server JRE + Tor + Xray)
+  - Dung lượng: 265.93 MB (278,849,064 bytes)
+  - MD5:    41F3E1A6CBA9EC0C5D3D11AFE17C9B1D
+  - SHA256: F99C694D3AA6223F5E89EF9229EE50A35ADCD5D8C47B88CEF7CF0627FEB34524
+
+--------------------------------------------------------------------------------
+3. CHI TIẾT CÁC TÍNH NĂNG MỚI VÀ VÁ LỖI (NEW FEATURES & BUG FIXES IN v0.3.7)
+--------------------------------------------------------------------------------
+1. Vá triệt để lỗi "relative URL without a base" ([RhttpUnknownException]):
+   - Tối ưu hóa lớp mạng tầng giao vận trong `lib/services/http/m_client.dart` (`_PooledClientWrapper`) và cầu nối JavaScript `lib/eval/javascript/http.dart`.
+   - Bổ sung cơ chế tự động phát hiện đường dẫn tương đối (relative URL như `/phim/...`, `chapter-12`) và tự động giải quyết (resolve) chuẩn xác với `_baseUrl` của nguồn hoặc `Referer` header trong bối cảnh request.
+   - Loại trừ hoàn toàn ngoại lệ rhttp crash làm gián đoạn tải danh sách phim, chương truyện hay tập video.
+
+2. Khắc phục sự cố trích xuất danh sách chương Madara & CBHentai:
+   - Sửa lỗi chuyển hướng bài viết (post ID redirection) khi truy cập các URL dạng `/read/` và `/manga/`.
+   - Mở rộng tập quy tắc biểu thức chính quy (regex patterns): nhận diện đầy đủ các thuộc tính HTML đa dạng (`data-id`, `data-post`, `post_id`, `rating-post-id`, `manga-chapters-holder`, `name="manga_id"`).
+   - Tải danh sách chương đầy đủ, chính xác 100% không bị treo hoặc rỗng dữ liệu.
+
+3. Khắc phục triệt để lỗi phân giải Anime47:
+   - Cấu hình tự động thông tin xác thực phiên người dùng mặc định (`[DA-AN]` / `[DA-AN]`).
+   - Cải tiến logic trích xuất luồng video stream và cookie xác thực người dùng, giúp nguồn phim hoạt hình Anime47 hoạt động liên tục, không bị ngắt quãng giữa chừng.
+
+4. Nâng cấp các tiện ích phim và đồng bộ phiên bản 0.3.7:
+   - Cập nhật các tiện ích mở rộng Phimmoi, MotPhim, HiHiPhim, PhimMoiHD lên phiên bản 0.3.7 đồng bộ với ứng dụng.
+   - Nâng cấp bộ giải mã stream HLS/m3u8 và MP4 cho tốc độ tải luồng mượt mà hơn.
+
+5. Vá lỗi Null Check Crash trong MangaLibraryScreen:
+   - Bổ sung kiểm tra an toàn và giá trị dự phòng mặc định (fallback to `Locale('vi')` / `Locale('en')`) trong `lib/providers/l10n_providers.dart` (`l10nLocalizations` và `currentLocale`).
+   - Ngăn chặn triệt để lỗi `Null check operator used on a null value` xảy ra khi hệ thống khởi động hoặc thay đổi cấu hình đa ngôn ngữ lúc render thư viện truyện.
+
+6. Bổ sung chế độ xem Lưới (Grid View / Cover View) cho Tab Lịch sử:
+   - Nâng cấp giao diện Tab Lịch sử (`lib/modules/history/history_screen.dart`), hỗ trợ chuyển đổi linh hoạt giữa dạng Danh sách (List View) và dạng Lưới (Grid View/Cover View).
+   - Hiển thị ảnh bìa nổi bật, nhãn phân loại (Truyện tranh / Phim / Tiểu thuyết), thanh tiến độ đọc/xem và mốc thời gian truy cập rõ ràng.
+
+7. Khắc phục lỗi Video Resume Overwrite (Ghi đè tiến độ xem về 0 giây):
+   - Bổ sung cờ bảo vệ `_initialResumeTarget` và `_hasResumeTargetCompleted` trong trình phát video (`lib/modules/anime/anime_player_view.dart`).
+   - Ngăn chặn sự kiện bộ đệm ban đầu (buffer = 0s) ghi đè lên mốc thời gian đã xem trước đó của người dùng, đảm bảo luôn khôi phục chính xác thời điểm xem dở dang.
+
+8. Tối ưu hóa hiệu năng Màn hình Gộp nội dung (Content Merge Screen):
+   - Thêm cơ chế xử lý bất đồng bộ chia lô (chunked async processing với `Future.delayed(Duration.zero)` mỗi 30 mục) tại `lib/yomihub/merge/content_merge_screen.dart`.
+   - Triệt tiêu hoàn toàn độ trễ giật khung hình (khắc phục hiện tượng treo ứng dụng từ 3 đến 31 giây khi gộp danh mục lớn).
+
+9. Nâng cấp phiên bản toàn diện lên v0.3.7 (Build 29):
+   - Chuẩn hóa chuỗi định danh HTTP Client: userAgent = 'YomiHub/0.3.7' trên toàn hệ thống mạng.
+   - Đồng bộ hóa phiên bản trong pubspec.yaml (0.3.7+29), app_identity.dart, và toàn bộ các tiện ích mở rộng tích hợp.
+
+10. Chuyên biệt hóa phiên bản Android TV (YumiHub Android TV 0.3.7):
+   - Đặt tên hiển thị ứng dụng chuẩn xác: "YumiHub Android TV".
+   - Loại bỏ hoàn toàn 2 phân hệ Truyện tranh và Tiểu thuyết, tập trung 100% vào Phim, Hoạt hình và Truyền hình.
+   - Tối ưu hóa điều hướng D-pad Remote, phản hồi nhanh nhạy trên màn hình TV lớn.
+
+================================================================================

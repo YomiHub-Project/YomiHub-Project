@@ -1,0 +1,13 @@
+[21:28:58] INSTALLER BUILD START: Compiling YomiHub 0.3.9 Setup (.exe)
+[21:28:58] Compiling D:\A.I Project\A.I Project - YomiHub Project\output\YomiHub-0.3.9-windows-x64-Setup.exe via csc.exe
+[21:28:59] Embedding application archive (D:\A.I Project\A.I Project - YomiHub Project\output\YomiHub-0.3.9-windows-x64.zip) into installer...
+Microsoft (R) Visual C# Compiler version 14.8.10001.0
+
+for C# 5
+Copyright (C) Microsoft Corporation. All rights reserved.
+
+
+
+This compiler is provided as part of the Microsoft (R) .NET Framework, but only supports language versions up to C# 5, which is no longer the latest version. For compilers that support newer versions of the C# programming language, see http://go.microsoft.com/fwlink/?LinkID=533240
+
+[21:29:22] INSTALLER EXE DONE: YomiHub-0.3.9-windows-x64-Setup.exe (266,0 MB)

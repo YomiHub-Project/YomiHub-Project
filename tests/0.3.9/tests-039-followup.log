@@ -1,0 +1,38 @@
+Microsoft (R) C/C++ Optimizing Compiler Version 19.44.35229 for x64
+Copyright (C) Microsoft Corporation.  All rights reserved.
+
+
+
+Microsoft (R) C/C++ Optimizing Compiler Version 19.44.35229 for x64
+Copyright (C) Microsoft Corporation.  All rights reserved.
+
+
+
+00:00 +0: loading D:/A.I Project/yh/build/mangayomi/test/yh_repos_test.dart
+00:00 +0: D:/A.I Project/yh/build/mangayomi/test/yh_039_test.dart: duplicate search preserves Unicode titles and media types
+00:00 +1: D:/A.I Project/yh/build/mangayomi/test/yh_repos_test.dart: repos
+00:00 +2: D:/A.I Project/yh/build/mangayomi/test/yh_repos_test.dart: repos
+00:00 +3: D:/A.I Project/yh/build/mangayomi/test/yh_repos_test.dart: repos
+00:00 +4: D:/A.I Project/yh/build/mangayomi/test/yh_repos_test.dart: repos
+00:00 +5: D:/A.I Project/yh/build/mangayomi/test/yh_repos_test.dart: repos
+00:00 +6: D:/A.I Project/yh/build/mangayomi/test/yh_repos_test.dart: repos
+00:00 +7: D:/A.I Project/yh/build/mangayomi/test/yh_repos_test.dart: repos
+YH| 254 | Aidoku Community Sources | idx=https://aidoku-community.github.io/sources/index.min.json | {manga/aidoku: 254} | vi=17 | 3asq [2.0.0] https://aidoku-community.github.io/sources/sources/ar.aasq-v2.aix ; Aqua Manga [2.0.0] https://aidoku-community.github.io/sources/sources/en.aquamanga-v2.aix | https://aidoku-community.github.io/sources/index.min.json
+YH| 3 | Kavita Extension Repo | idx=https://raw.githubusercontent.com/Kareadita/tach-extension/repo/index.min.json | {manga/mihon: 3} | vi=0 | Kavita (1) [1.4.27] https://raw.githubusercontent.com/Kareadita/tach-extension/repo/apk/tachiyomi-all.kavita-v1.4.27.apk ; Kavita (2) [1.4.27] https://raw.githubusercontent.com/Kareadita/tach-extension/repo/apk/tachiyomi-all.kavita-v1.4.27.apk | https://raw.githubusercontent.com/Kareadita/tach-extension/repo/index.min.json
+YH| 145 | IReader-extensions | idx=https://raw.githubusercontent.com/IReaderorg/IReader-extensions/repov2/index.min.json | {novel/javascript: 145} | vi=0 | AllNovel [2.1] https://raw.githubusercontent.com/IReaderorg/IReader-extensions/repov2/apk/ireader-en-allnovel-v2.1.apk ; AllNovelFull [2.1] https://raw.githubusercontent.com/IReaderorg/IReader-extensions/repov2/apk/ireader-en-allnovelfull-v2.1.apk | https://raw.githubusercontent.com/IReaderorg/IReader-extensions/repov2/index.min.json
+YH| 326 | Mangayomi extensions (m2k3a) | idx=https://raw.githubusercontent.com/m2k3a/mangayomi-extensions/refs/heads/main/index.json | {manga/dart: 251, manga/javascript: 75} | vi=1 | 1st Kiss-Manga (unoriginal) [0.1.3] https://raw.githubusercontent.com/m2k3a/mangayomi-extensions/main/dart/manga/multisrc/madara/madara.dart ; Akuma no Tenshi [0.1.3] https://raw.githubusercontent.com/m2k3a/mangayomi-extensions/main/dart/manga/multisrc/madara/madara.dart | https://raw.githubusercontent.com/m2k3a/mangayomi-extensions/refs/heads/main/index.json
+YH| 64 | Mangayomi extensions (m2k3a) | idx=https://raw.githubusercontent.com/m2k3a/mangayomi-extensions/refs/heads/main/anime_index.json | {anime/dart: 40, anime/javascript: 24} | vi=0 | Gogoanime [0.1.2] https://raw.githubusercontent.com/m2k3a/mangayomi-extensions/main/dart/anime/src/en/gogoanime/gogoanime.dart ; FrAnime [0.0.8] https://raw.githubusercontent.com/m2k3a/mangayomi-extensions/main/dart/anime/src/fr/franime/franime.dart | https://raw.githubusercontent.com/m2k3a/mangayomi-extensions/refs/heads/main/anime_index.json
+YH| 8 | Mangayomi extensions (m2k3a) | idx=https://raw.githubusercontent.com/m2k3a/mangayomi-extensions/refs/heads/main/novel_index.json | {novel/dart: 1, novel/javascript: 7} | vi=0 | RoyalRoad [0.0.1] https://raw.githubusercontent.com/m2k3a/mangayomi-extensions/main/dart/novel/src/en/royalroad/royalroad.dart ; Annas Archive [0.0.2] https://raw.githubusercontent.com/m2k3a/mangayomi-extensions/main/javascript/novel/src/all/annasarchive.js | https://raw.githubusercontent.com/m2k3a/mangayomi-extensions/refs/heads/main/novel_index.json
+YH| 325 | lnreader-plugins | idx=https://raw.githubusercontent.com/LNReader/lnreader-plugins/plugins/v3.0.0/.dist/plugins.min.json | {novel/lnreader: 325} | vi=5 | ArNovel [2.3.0] https://raw.githubusercontent.com/lnreader/lnreader-plugins/plugins/v3.0.0/.js/src/plugins/arabic/ArNovel[madara].js ; Azora [2.3.0] https://raw.githubusercontent.com/lnreader/lnreader-plugins/plugins/v3.0.0/.js/src/plugins/arabic/Azora[madara].js | https://raw.githubusercontent.com/LNReader/lnreader-plugins/plugins/v3.0.0/.dist/plugins.min.json
+00:02 +7: D:/A.I Project/yh/build/mangayomi/test/yh_039_merge_test.dart: (setUpAll)
+IsarCore using libmdbx: v0.13.8-temp-upstream-fix
+00:02 +7: D:/A.I Project/yh/build/mangayomi/test/yh_repos_test.dart: repos
+00:03 +8: D:/A.I Project/yh/build/mangayomi/test/yh_repos_test.dart: repos
+YH| 305 | Yūzōnō | idx=https://raw.githubusercontent.com/yuzono/anime-repo/repo/index.min.json | {anime/mihon: 305} | vi=2 | AnimeOnsen [14.10] https://raw.githubusercontent.com/yuzono/anime-repo/repo/apk/aniyomi-all.animeonsen-v14.10.apk ; AnimeWorld India [14.24] https://raw.githubusercontent.com/yuzono/anime-repo/repo/apk/aniyomi-all.animeworldindia-v14.24.apk | https://raw.githubusercontent.com/yuzono/anime-repo/repo/index.min.json
+00:03 +9: D:/A.I Project/yh/build/mangayomi/test/yh_repos_test.dart: repos
+00:03 +10: D:/A.I Project/yh/build/mangayomi/test/yh_repos_test.dart: repos
+YH| 272 | kegareta-sauces | idx=https://raw.githubusercontent.com/gato404/kegareta-sauces/main/index.json | {manga/dart: 225, manga/javascript: 47} | vi=5 | 1st Manhwa [0.1.15] https://raw.githubusercontent.com/gato404/kegareta-sauces/main/dart/manga/multisrc/madara/madara.dart ; Adult Webtoon [0.1.15] https://raw.githubusercontent.com/gato404/kegareta-sauces/main/dart/manga/multisrc/madara/madara.dart | https://raw.githubusercontent.com/gato404/kegareta-sauces/main/index.json
+YH| 2406 | FelipeGFA | idx=https://github.com/FelipeGFA/extensoes/raw/repo/index.pb | {manga/mihon: 2406} | vi=98 | AHottie [1.6.4] https://github.com/FelipeGFA/extensoes/releases/download/dc65a16-0/tachiyomi-all.ahottie-v1.6.4.apk ; Akuma [1.4.10] https://github.com/FelipeGFA/extensoes/releases/download/dc65a16-0/tachiyomi-all.akuma-v1.4.10.apk | https://raw.githubusercontent.com/FelipeGFA/extensoes/repo/index.min.json
+YH| 2421 | Keiyoushi | idx=https://raw.githubusercontent.com/keiyoushi/extensions/repo/index.pb | {manga/mihon: 2421} | vi=100 | AHottie [1.6.4] https://github.com/keiyoushi/extensions/releases/download/8ef06cd-0/tachiyomi-all.ahottie-v1.6.4.apk ; Akuma [1.6.10] https://github.com/keiyoushi/extensions/releases/download/bdcf84f/tachiyomi-all.akuma-v1.6.10.apk | https://raw.githubusercontent.com/keiyoushi/extensions/repo/index.pb
+YH| 2421 | Keiyoushi | idx=https://github.com/keiyoushi/extensions/raw/repo/index.pb | {manga/mihon: 2421} | vi=100 | AHottie [1.6.4] https://github.com/keiyoushi/extensions/releases/download/8ef06cd-0/tachiyomi-all.ahottie-v1.6.4.apk ; Akuma [1.6.10] https://github.com/keiyoushi/extensions/releases/download/bdcf84f/tachiyomi-all.akuma-v1.6.10.apk | https://raw.githubusercontent.com/keiyoushi/extensions/repo/index.min.json
+00:05 +11: All tests passed!

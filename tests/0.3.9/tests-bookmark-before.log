@@ -1,0 +1,37 @@
+00:00 +0: loading D:/A.I Project/yh/build/mangayomi/test/yh_039_epub_test.dart
+00:00 +0: new bookmark appears without reopening the book
+══╡ EXCEPTION CAUGHT BY FLUTTER TEST FRAMEWORK ╞════════════════════════════════════════════════════
+The following TestFailure was thrown while running async test code:
+Expected: exactly one matching candidate
+  Actual: _TextWidgetFinder:<Found 0 widgets with text "First chapter • 0%": []>
+   Which: means none were found but one was expected
+
+When the exception was thrown, this was the stack:
+#0      fail (package:matcher/src/expect/expect.dart:187:31)
+#1      _expect (package:matcher/src/expect/expect.dart:182:3)
+#2      expect (package:matcher/src/expect/expect.dart:65:3)
+#3      expect (package:flutter_test/src/widget_tester.dart:473:18)
+#4      main.<anonymous closure>.<anonymous closure> (file:///D:/A.I%20Project/yh/build/mangayomi/test/yh_039_epub_test.dart:73:9)
+<asynchronous suspension>
+<asynchronous suspension>
+#6      main.<anonymous closure> (file:///D:/A.I%20Project/yh/build/mangayomi/test/yh_039_epub_test.dart:36:5)
+<asynchronous suspension>
+#7      testWidgets.<anonymous closure>.<anonymous closure> (package:flutter_test/src/widget_tester.dart:192:15)
+<asynchronous suspension>
+#8      TestWidgetsFlutterBinding._runTestBody (package:flutter_test/src/binding.dart:1953:5)
+<asynchronous suspension>
+<asynchronous suspension>
+(elided 2 frames from dart:async and package:stack_trace)
+
+The exception was caught asynchronously.
+════════════════════════════════════════════════════════════════════════════════════════════════════
+00:01 +0 -1: new bookmark appears without reopening the book [E]
+  Test failed. See exception logs above.
+  The test description was: new bookmark appears without reopening the book
+  
+00:01 +0 -1: EPUB 3 resolves titles relative to navigation document
+00:01 +1 -1: EPUB 2 resolves NCX paths and fragments
+00:01 +2 -1: Some tests failed.
+
+Failing tests:
+  D:/A.I Project/yh/build/mangayomi/test/yh_039_epub_test.dart: new bookmark appears without reopening the book

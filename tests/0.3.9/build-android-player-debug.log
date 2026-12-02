@@ -1,0 +1,168 @@
+Running Gradle task 'assembleDebug'...                          
+WARNING: A restricted method in java.lang.System has been called
+WARNING: java.lang.System::load has been called by net.rubygrapefruit.platform.internal.NativeLibraryLoader in an unnamed module (file:/D:/yh/gradle-home/wrapper/dists/gradle-9.3.1-bin/4iwve1s7rrki1gr1kjls8wdz6/gradle-9.3.1/lib/native-platform-0.22-milestone-29.jar)
+WARNING: Use --enable-native-access=ALL-UNNAMED to avoid a warning for callers in this module
+WARNING: Restricted methods will be blocked in a future release unless native access is enabled
+
+WARNING: Your Android app project: app located at: D:\A.I Project\yh\build\mangayomi\android\app\build.gradle
+applies the Kotlin Gradle Plugin, which will cause build failures in future versions of Flutter.
+Please migrate your app to Built-in Kotlin using this guide: https://docs.flutter.dev/release/breaking-changes/migrate-to-built-in-kotlin/for-app-developers
+
+WARNING: Your app uses the following plugins that apply Kotlin Gradle Plugin (KGP): external_path, flutter_qjs, flutter_tts, flutter_web_auth_2, m_extension_server
+Future versions of Flutter will fail to build if your app uses plugins that apply KGP.
+
+Please check the changelogs of these plugins and upgrade to a version that supports Built-in Kotlin.
+If no such version exists, report the issue to the plugin. If necessary, here is a guide on filing
+an issue against a plugin: https://docs.flutter.dev/release/breaking-changes/migrate-to-built-in-kotlin/for-app-developers#report-incompatible-kotlin-gradle-plugin-usage-to-plugin-authors
+
+If you are a plugin author, please migrate your plugin to Built-in Kotlin using this guide: https://docs.flutter.dev/release/breaking-changes/migrate-to-built-in-kotlin/for-plugin-authors
+Note: Some input files use or override a deprecated API.
+Note: Recompile with -Xlint:deprecation for details.
+Note: Some input files use unchecked or unsafe operations.
+Note: Recompile with -Xlint:unchecked for details.
+warning: [options] source value 8 is obsolete and will be removed in a future release
+warning: [options] target value 8 is obsolete and will be removed in a future release
+warning: [options] To suppress warnings about obsolete options, use -Xlint:-options.
+3 warnings
+warning: [options] source value 8 is obsolete and will be removed in a future release
+warning: [options] target value 8 is obsolete and will be removed in a future release
+warning: [options] To suppress warnings about obsolete options, use -Xlint:-options.
+Note: D:\yh\pub-cache\git\media-kit-1a77e57ae35c225dd9d771e212efc96a6779a36d\media_kit_video\android\src\main\java\com\alexmercerind\media_kit_video\MediaKitPictureInPictureManager.java uses or overrides a deprecated API.
+Note: Recompile with -Xlint:deprecation for details.
+3 warnings
+Flutter plugin not found, CargoKit plugin will not be applied.INFO: Precompiled binaries are disabled
+INFO: Building rust_lib_mangayomi for x86_64-linux-android
+SEVERE: ================================================================================
+SEVERE: Cargokit BuildTool failed with error:
+SEVERE: --------------------------------------------------------------------------------
+SEVERE: External Command: rustup "run" "stable" "cargo" "build" "--manifest-path" "D:\A.I Project\yh\build\mangayomi\rust\Cargo.toml" "-p" "rust_lib_mangayomi" "--target" "x86_64-linux-android" "--target-dir" "D:\A.I Project\yh\build\mangayomi\build\rust_lib_mangayomi/build"
+SEVERE: Returned Exit Code: 101
+SEVERE: --------------------------------------------------------------------------------
+SEVERE: STDOUT:
+SEVERE: --------------------------------------------------------------------------------
+SEVERE: STDERR:
+SEVERE: Compiling proc-macro2 v1.0.106
+SEVERE:    Compiling quote v1.0.47
+SEVERE:    Compiling unicode-ident v1.0.12
+SEVERE:    Compiling cfg-if v1.0.0
+SEVERE:    Compiling libc v0.2.177
+SEVERE:    Compiling version_check v0.9.4
+SEVERE:    Compiling memchr v2.7.6
+SEVERE:    Compiling jobserver v0.1.31
+SEVERE:    Compiling find-msvc-tools v0.1.9
+SEVERE:    Compiling shlex v1.3.0
+SEVERE:    Compiling smallvec v1.13.2
+SEVERE:    Compiling typenum v1.20.1
+SEVERE:    Compiling generic-array v0.14.7
+SEVERE: error: linking with `x86_64-w64-mingw32-gcc` failed: exit code: 1
+SEVERE:   |
+SEVERE:   = note: "x86_64-w64-mingw32-gcc" "-fno-use-linker-plugin" "-Wl,--dynamicbase" "-Wl,--disable-auto-image-base" "-m64" "-Wl,--high-entropy-va" "D:\\A.I Project\\yh\\build\\mangayomi\\build\\rust_lib_mangayomi/build\\debug\\build\\libc-92e5cba7cdfeeafa\\rustcHuSXq5\\symbols.o" "<3 object files omitted>" "-Wl,-Bstatic" "<sysroot>\\lib\\rustlib\\x86_64-pc-windows-gnu\\lib/{libstd-*,libpanic_unwind-*,libobject-*,libmemchr-*,libaddr2line-*,libgimli-*,libcfg_if-*,libwindows_link-*,librustc_demangle-*,libstd_detect-*,libhashbrown-*,librustc_std_workspace_alloc-*,libminiz_oxide-*,libadler2-*,libunwind-*,liblibc-*,librustc_std_workspace_core-*,liballoc-*,libcore-*,libcompiler_builtins-*}.rlib" "-Wl,-Bdynamic" "-lkernel32" "-lkernel32" "-lkernel32" "-lntdll" "-luserenv" "-lws2_32" "-ldbghelp" "-lgcc_eh" "-l:libpthread.a" "-lmsvcrt" "-lmingwex" "-lmingw32" "-lgcc" "-lmsvcrt" "-lmingwex" "-luser32" "-lkernel32" "-Wl,--nxcompat" "-o" "D:\\A.I Project\\yh\\build\\mangayomi\\build\\rust_lib_mangayomi/build\\debug\\build\\libc-92e5cba7cdfeeafa\\build_script_build-92e5cba7cdfeeafa.exe" "-Wl,--gc-sections" "-nodefaultlibs"
+SEVERE:   = note: some arguments are omitted. use `--verbose` to show all linker arguments
+SEVERE:   = note: D:/A.I Project/yh/tools/mingw64/bin/../lib/gcc/x86_64-w64-mingw32/16.2.0/../../../../x86_64-w64-mingw32/bin/ld.exe: cannot find D:/A.I: No such file or directory
+SEVERE:           D:/A.I Project/yh/tools/mingw64/bin/../lib/gcc/x86_64-w64-mingw32/16.2.0/../../../../x86_64-w64-mingw32/bin/ld.exe: cannot find Project/yh/tools/mingw64/bin/../lib/gcc/x86_64-w64-mingw32/16.2.0/../../../../x86_64-w64-mingw32/lib/../lib/default-manifest.o: No such file or directory
+SEVERE:           collect2.exe: error: ld returned 1 exit status
+SEVERE:           
+SEVERE: 
+SEVERE: error: linking with `x86_64-w64-mingw32-gcc` failed: exit code: 1
+SEVERE:   |
+SEVERE:   = note: "x86_64-w64-mingw32-gcc" "-fno-use-linker-plugin" "-Wl,--dynamicbase" "-Wl,--disable-auto-image-base" "-m64" "-Wl,--high-entropy-va" "D:\\A.I Project\\yh\\build\\mangayomi\\build\\rust_lib_mangayomi/build\\debug\\build\\proc-macro2-8ea4cf718511e7ea\\rustcAc5PYq\\symbols.o" "<2 object files omitted>" "-Wl,-Bstatic" "<sysroot>\\lib\\rustlib\\x86_64-pc-windows-gnu\\lib/{libstd-*,libpanic_unwind-*,libobject-*,libmemchr-*,libaddr2line-*,libgimli-*,libcfg_if-*,libwindows_link-*,librustc_demangle-*,libstd_detect-*,libhashbrown-*,librustc_std_workspace_alloc-*,libminiz_oxide-*,libadler2-*,libunwind-*,liblibc-*,librustc_std_workspace_core-*,liballoc-*,libcore-*,libcompiler_builtins-*}.rlib" "-Wl,-Bdynamic" "-lkernel32" "-lkernel32" "-lkernel32" "-lntdll" "-luserenv" "-lws2_32" "-ldbghelp" "-lgcc_eh" "-l:libpthread.a" "-lmsvcrt" "-lmingwex" "-lmingw32" "-lgcc" "-lmsvcrt" "-lmingwex" "-luser32" "-lkernel32" "-Wl,--nxcompat" "-o" "D:\\A.I Project\\yh\\build\\mangayomi\\build\\rust_lib_mangayomi/build\\debug\\build\\proc-macro2-8ea4cf718511e7ea\\build_script_build-8ea4cf718511e7ea.exe" "-Wl,--gc-sections" "-nodefaultlibs"
+SEVERE:   = note: some arguments are omitted. use `--verbose` to show all linker arguments
+SEVERE:   = note: D:/A.I Project/yh/tools/mingw64/bin/../lib/gcc/x86_64-w64-mingw32/16.2.0/../../../../x86_64-w64-mingw32/bin/ld.exe: cannot find D:/A.I: No such file or directory
+SEVERE:           D:/A.I Project/yh/tools/mingw64/bin/../lib/gcc/x86_64-w64-mingw32/16.2.0/../../../../x86_64-w64-mingw32/bin/ld.exe: cannot find Project/yh/tools/mingw64/bin/../lib/gcc/x86_64-w64-mingw32/16.2.0/../../../../x86_64-w64-mingw32/lib/../lib/default-manifest.o: No such file or directory
+SEVERE:           collect2.exe: error: ld returned 1 exit status
+SEVERE:           
+SEVERE: 
+SEVERE: error: linking with `x86_64-w64-mingw32-gcc` failed: exit code: 1
+SEVERE:   |
+SEVERE:   = note: "x86_64-w64-mingw32-gcc" "-fno-use-linker-plugin" "-Wl,--dynamicbase" "-Wl,--disable-auto-image-base" "-m64" "-Wl,--high-entropy-va" "D:\\A.I Project\\yh\\build\\mangayomi\\build\\rust_lib_mangayomi/build\\debug\\build\\quote-0a0c0d3975b3c740\\rustcAo4Jmf\\symbols.o" "<2 object files omitted>" "-Wl,-Bstatic" "<sysroot>\\lib\\rustlib\\x86_64-pc-windows-gnu\\lib/{libstd-*,libpanic_unwind-*,libobject-*,libmemchr-*,libaddr2line-*,libgimli-*,libcfg_if-*,libwindows_link-*,librustc_demangle-*,libstd_detect-*,libhashbrown-*,librustc_std_workspace_alloc-*,libminiz_oxide-*,libadler2-*,libunwind-*,liblibc-*,librustc_std_workspace_core-*,liballoc-*,libcore-*,libcompiler_builtins-*}.rlib" "-Wl,-Bdynamic" "-lkernel32" "-lkernel32" "-lkernel32" "-lntdll" "-luserenv" "-lws2_32" "-ldbghelp" "-lgcc_eh" "-l:libpthread.a" "-lmsvcrt" "-lmingwex" "-lmingw32" "-lgcc" "-lmsvcrt" "-lmingwex" "-luser32" "-lkernel32" "-Wl,--nxcompat" "-o" "D:\\A.I Project\\yh\\build\\mangayomi\\build\\rust_lib_mangayomi/build\\debug\\build\\quote-0a0c0d3975b3c740\\build_script_build-0a0c0d3975b3c740.exe" "-Wl,--gc-sections" "-nodefaultlibs"
+SEVERE:   = note: some arguments are omitted. use `--verbose` to show all linker arguments
+SEVERE:   = note: D:/A.I Project/yh/tools/mingw64/bin/../lib/gcc/x86_64-w64-mingw32/16.2.0/../../../../x86_64-w64-mingw32/bin/ld.exe: cannot find D:/A.I: No such file or directory
+SEVERE:           D:/A.I Project/yh/tools/mingw64/bin/../lib/gcc/x86_64-w64-mingw32/16.2.0/../../../../x86_64-w64-mingw32/bin/ld.exe: cannot find Project/yh/tools/mingw64/bin/../lib/gcc/x86_64-w64-mingw32/16.2.0/../../../../x86_64-w64-mingw32/lib/../lib/default-manifest.o: No such file or directory
+SEVERE:           collect2.exe: error: ld returned 1 exit status
+SEVERE:           
+SEVERE: 
+SEVERE: error: linking with `x86_64-w64-mingw32-gcc` failed: exit code: 1
+SEVERE:   |
+SEVERE:   = note: "x86_64-w64-mingw32-gcc" "-fno-use-linker-plugin" "-Wl,--dynamicbase" "-Wl,--disable-auto-image-base" "-m64" "-Wl,--high-entropy-va" "D:\\A.I Project\\yh\\build\\mangayomi\\build\\rust_lib_mangayomi/build\\debug\\build\\generic-array-c6c69b5ba80d3688\\rustcA9qv38\\symbols.o" "<2 object files omitted>" "-Wl,-Bstatic" "D:\\A.I Project\\yh\\build\\mangayomi\\build\\rust_lib_mangayomi\\build\\debug\\deps/libversion_check-7c9d4642600663db.rlib" "<sysroot>\\lib\\rustlib\\x86_64-pc-windows-gnu\\lib/{libstd-*,libpanic_unwind-*,libobject-*,libmemchr-*,libaddr2line-*,libgimli-*,libcfg_if-*,libwindows_link-*,librustc_demangle-*,libstd_detect-*,libhashbrown-*,librustc_std_workspace_alloc-*,libminiz_oxide-*,libadler2-*,libunwind-*,liblibc-*,librustc_std_workspace_core-*,liballoc-*,libcore-*,libcompiler_builtins-*}.rlib" "-Wl,-Bdynamic" "-lkernel32" "-lkernel32" "-lkernel32" "-lntdll" "-luserenv" "-lws2_32" "-ldbghelp" "-lgcc_eh" "-l:libpthread.a" "-lmsvcrt" "-lmingwex" "-lmingw32" "-lgcc" "-lmsvcrt" "-lmingwex" "-luser32" "-lkernel32" "-Wl,--nxcompat" "-o" "D:\\A.I Project\\yh\\build\\mangayomi\\build\\rust_lib_mangayomi/build\\debug\\build\\generic-array-c6c69b5ba80d3688\\build_script_build-c6c69b5ba80d3688.exe" "-Wl,--gc-sections" "-nodefaultlibs"
+SEVERE:   = note: some arguments are omitted. use `--verbose` to show all linker arguments
+SEVERE:   = note: D:/A.I Project/yh/tools/mingw64/bin/../lib/gcc/x86_64-w64-mingw32/16.2.0/../../../../x86_64-w64-mingw32/bin/ld.exe: cannot find D:/A.I: No such file or directory
+SEVERE:           D:/A.I Project/yh/tools/mingw64/bin/../lib/gcc/x86_64-w64-mingw32/16.2.0/../../../../x86_64-w64-mingw32/bin/ld.exe: cannot find Project/yh/tools/mingw64/bin/../lib/gcc/x86_64-w64-mingw32/16.2.0/../../../../x86_64-w64-mingw32/lib/../lib/default-manifest.o: No such file or directory
+SEVERE:           collect2.exe: error: ld returned 1 exit status
+SEVERE:           
+SEVERE: 
+SEVERE:    Compiling autocfg v1.1.0
+SEVERE:    Compiling parking_lot_core v0.9.12
+SEVERE: error: could not compile `quote` (build script) due to 1 previous error
+SEVERE: warning: build failed, waiting for other jobs to finish...
+SEVERE: error: could not compile `proc-macro2` (build script) due to 1 previous error
+SEVERE: error: could not compile `libc` (build script) due to 1 previous error
+SEVERE: error: could not compile `generic-array` (build script) due to 1 previous error
+SEVERE: error: linking with `x86_64-w64-mingw32-gcc` failed: exit code: 1
+SEVERE:   |
+SEVERE:   = note: "x86_64-w64-mingw32-gcc" "-fno-use-linker-plugin" "-Wl,--dynamicbase" "-Wl,--disable-auto-image-base" "-m64" "-Wl,--high-entropy-va" "D:\\A.I Project\\yh\\build\\mangayomi\\build\\rust_lib_mangayomi/build\\debug\\build\\parking_lot_core-a5f98d3516a76fb5\\rustcBpgRiB\\symbols.o" "<2 object files omitted>" "-Wl,-Bstatic" "<sysroot>\\lib\\rustlib\\x86_64-pc-windows-gnu\\lib/{libstd-*,libpanic_unwind-*,libobject-*,libmemchr-*,libaddr2line-*,libgimli-*,libcfg_if-*,libwindows_link-*,librustc_demangle-*,libstd_detect-*,libhashbrown-*,librustc_std_workspace_alloc-*,libminiz_oxide-*,libadler2-*,libunwind-*,liblibc-*,librustc_std_workspace_core-*,liballoc-*,libcore-*,libcompiler_builtins-*}.rlib" "-Wl,-Bdynamic" "-lkernel32" "-lkernel32" "-lkernel32" "-lntdll" "-luserenv" "-lws2_32" "-ldbghelp" "-lgcc_eh" "-l:libpthread.a" "-lmsvcrt" "-lmingwex" "-lmingw32" "-lgcc" "-lmsvcrt" "-lmingwex" "-luser32" "-lkernel32" "-Wl,--nxcompat" "-o" "D:\\A.I Project\\yh\\build\\mangayomi\\build\\rust_lib_mangayomi/build\\debug\\build\\parking_lot_core-a5f98d3516a76fb5\\build_script_build-a5f98d3516a76fb5.exe" "-Wl,--gc-sections" "-nodefaultlibs"
+SEVERE:   = note: some arguments are omitted. use `--verbose` to show all linker arguments
+SEVERE:   = note: D:/A.I Project/yh/tools/mingw64/bin/../lib/gcc/x86_64-w64-mingw32/16.2.0/../../../../x86_64-w64-mingw32/bin/ld.exe: cannot find D:/A.I: No such file or directory
+SEVERE:           D:/A.I Project/yh/tools/mingw64/bin/../lib/gcc/x86_64-w64-mingw32/16.2.0/../../../../x86_64-w64-mingw32/bin/ld.exe: cannot find Project/yh/tools/mingw64/bin/../lib/gcc/x86_64-w64-mingw32/16.2.0/../../../../x86_64-w64-mingw32/lib/../lib/default-manifest.o: No such file or directory
+SEVERE:           collect2.exe: error: ld returned 1 exit status
+SEVERE:           
+SEVERE: 
+SEVERE: error: could not compile `parking_lot_core` (build script) due to 1 previous error
+SEVERE: --------------------------------------------------------------------------------
+SEVERE: #0      runCommand (package:build_tool/src/util.dart:121:5)
+SEVERE: #1      RustBuilder.build (package:build_tool/src/builder.dart:142:5)
+SEVERE: <asynchronous suspension>
+SEVERE: #2      ArtifactProvider.getArtifacts (package:build_tool/src/artifacts_provider.dart:71:25)
+SEVERE: <asynchronous suspension>
+SEVERE: #3      BuildGradle.build (package:build_tool/src/build_gradle.dart:35:23)
+SEVERE: <asynchronous suspension>
+SEVERE: #4      BuildGradleCommand.runBuildCommand (package:build_tool/src/build_tool.dart:65:5)
+SEVERE: <asynchronous suspension>
+SEVERE: #5      BuildCommand.run (package:build_tool/src/build_tool.dart:37:5)
+SEVERE: <asynchronous suspension>
+SEVERE: #6      CommandRunner.runCommand (package:args/command_runner.dart:212:13)
+SEVERE: <asynchronous suspension>
+SEVERE: #7      runMain (package:build_tool/src/build_tool.dart:251:5)
+SEVERE: <asynchronous suspension>
+SEVERE: --------------------------------------------------------------------------------
+SEVERE: BuildTool arguments: [build-gradle]
+SEVERE: ================================================================================
+The message received from the daemon indicates that the daemon has disappeared.
+Build request sent: Build{id=882f9ae9-dc2f-4e67-8679-9dc00ce3d990, currentDir=D:\A.I Project\yh\build\mangayomi\android}
+Attempting to read last messages from the daemon log...
+Daemon pid: 8464
+  log file: D:\A.I Project\yh\gradle-home\daemon\9.3.1\daemon-8464.out.log
+----- Last 20 lines from daemon log file - daemon-8464.out.log -----
+SEVERE: error: could not compile `parking_lot_core` (build script) due to 1 previous error
+SEVERE: --------------------------------------------------------------------------------
+SEVERE: #0      runCommand (package:build_tool/src/util.dart:121:5)
+SEVERE: #1      RustBuilder.build (package:build_tool/src/builder.dart:142:5)
+SEVERE: <asynchronous suspension>
+SEVERE: #2      ArtifactProvider.getArtifacts (package:build_tool/src/artifacts_provider.dart:71:25)
+SEVERE: <asynchronous suspension>
+SEVERE: #3      BuildGradle.build (package:build_tool/src/build_gradle.dart:35:23)
+SEVERE: <asynchronous suspension>
+SEVERE: #4      BuildGradleCommand.runBuildCommand (package:build_tool/src/build_tool.dart:65:5)
+SEVERE: <asynchronous suspension>
+SEVERE: #5      BuildCommand.run (package:build_tool/src/build_tool.dart:37:5)
+SEVERE: <asynchronous suspension>
+SEVERE: #6      CommandRunner.runCommand (package:args/command_runner.dart:212:13)
+SEVERE: <asynchronous suspension>
+SEVERE: #7      runMain (package:build_tool/src/build_tool.dart:251:5)
+SEVERE: <asynchronous suspension>
+SEVERE: --------------------------------------------------------------------------------
+SEVERE: BuildTool arguments: [build-gradle]
+SEVERE: ================================================================================----- End of the daemon log -----
+
+
+FAILURE: Build failed with an exception.
+
+* What went wrong:
+Gradle build daemon disappeared unexpectedly (it may have been killed or may have crashed)
+
+* Try:
+> Run with --stacktrace option to get the stack trace.
+> Run with --info or --debug option to get more log output.
+> Run with --scan to get full insights from a Build Scan (powered by Develocity).
+> Get more help at https://help.gradle.org.
+Running Gradle task 'assembleDebug'...                            647,5s
+Gradle task assembleDebug failed with exit code 1

@@ -1,0 +1,22 @@
+00:00 +0: loading D:/A.I Project/yh/build/mangayomi/test/yh_039_merge_test.dart
+lib/modules/more/data_and_storage/providers/restore.dart:439:84: Error: Expected ':' before this.
+            ? yomiExtras['boxes']?['yomihub_prefs']?['mergedChapterOrigins'] : null;
+                                                                                   ^
+lib/modules/more/data_and_storage/providers/restore.dart:439:84: Error: Expected an identifier, but got ';'.
+Try inserting an identifier before ';'.
+            ? yomiExtras['boxes']?['yomihub_prefs']?['mergedChapterOrigins'] : null;
+                                                                                   ^
+00:00 +0 -1: loading D:/A.I Project/yh/build/mangayomi/test/yh_039_merge_test.dart [E]
+  Failed to load "D:/A.I Project/yh/build/mangayomi/test/yh_039_merge_test.dart":
+  Compilation failed for testPath=D:/A.I Project/yh/build/mangayomi/test/yh_039_merge_test.dart: lib/modules/more/data_and_storage/providers/restore.dart:439:84: Error: Expected ':' before this.
+              ? yomiExtras['boxes']?['yomihub_prefs']?['mergedChapterOrigins'] : null;
+                                                                                     ^
+  lib/modules/more/data_and_storage/providers/restore.dart:439:84: Error: Expected an identifier, but got ';'.
+  Try inserting an identifier before ';'.
+              ? yomiExtras['boxes']?['yomihub_prefs']?['mergedChapterOrigins'] : null;
+                                                                                     ^
+  .
+00:00 +0 -1: Some tests failed.
+
+Failing tests:
+  D:/A.I Project/yh/build/mangayomi/test/yh_039_merge_test.dart: loading D:/A.I Project/yh/build/mangayomi/test/yh_039_merge_test.dart

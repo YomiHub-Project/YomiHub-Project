@@ -1,0 +1,26 @@
+Microsoft (R) C/C++ Optimizing Compiler Version 19.44.35229 for x64
+Copyright (C) Microsoft Corporation.  All rights reserved.
+
+
+
+Microsoft (R) C/C++ Optimizing Compiler Version 19.44.35229 for x64
+
+
+Copyright (C) Microsoft Corporation.  All rights reserved.
+
+
+
+00:00 +0: loading D:/yh/buildwin/mangayomi/test/yh_039_mpv_snapshot_test.dart
+00:00 +0: D:/yh/buildwin/mangayomi/test/yh_039_mpv_snapshot_test.dart: copies string and numeric track IDs beyond event lifetime
+00:00 +1: D:/yh/buildwin/mangayomi/test/yh_039_mpv_snapshot_test.dart: unavailable and empty values remove stale state
+00:00 +2: D:/yh/buildwin/mangayomi/test/yh_039_mpv_snapshot_test.dart: opening another media clears IDs but preserves language preference
+00:00 +3: D:/yh/buildwin/mangayomi/test/yh_039_mpv_snapshot_test.dart: unrelated properties are left to the regular event handler
+00:00 +4: D:/yh/buildwin/mangayomi/test/yh_039_mpv_snapshot_test.dart: copies native language lists in preference order
+00:44 +5: D:/yh/buildwin/mangayomi/test/yh_039_player_test.dart: (setUpAll)
+IsarCore using libmdbx: v0.13.8-temp-upstream-fix
+00:45 +5: D:/yh/buildwin/mangayomi/test/yh_039_player_test.dart: resume retains progress inside the final five percent
+00:45 +6: D:/yh/buildwin/mangayomi/test/yh_039_player_test.dart: a late progress event cannot resurrect a deleted chapter
+00:45 +7: D:/yh/buildwin/mangayomi/test/yh_039_player_test.dart: saving playback progress persists the total duration
+00:45 +8: D:/yh/buildwin/mangayomi/test/yh_039_player_test.dart: completion marks the episode seen and updates history
+00:45 +9: D:/yh/buildwin/mangayomi/test/yh_039_player_test.dart: (tearDownAll)
+00:45 +9: All tests passed!

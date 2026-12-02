@@ -1,0 +1,27 @@
+YomiHub 0.1.8 (06/10/2026) – thay đổi so với 0.1.7
+Android 7.0+ (arm64, armv7, x86_64) · Windows 10/11 x64
+
+TÍNH NĂNG MỚI
+- Duyệt: 3 tab Comic / Film & Movie / Novel Setting Extension, mỗi tab có Nguồn / Tiện ích / Đề xuất (đề xuất theo nhãn bạn hay đọc/xem).
+- Đa ngôn ngữ cho toàn bộ màn hình YomiHub (900 chuỗi, 18 ngôn ngữ); đổi ngôn ngữ là áp dụng ngay.
+- Nhật ký ứng dụng: luôn ghi cảnh báo/lỗi; xem, chia sẻ, xoá trong app.
+- AVSub/web player: tự phát, Hình trong hình (Android + Windows), chặn quảng cáo trong player, lọc quảng cáo chèn trong luồng HLS.
+- AdBlock: thêm AdGuard DNS filter + Annoyances, ẩn phần tử theo từng trang; áp cho trình duyệt, player và WebView tiện ích.
+- Nút Phổ biến / Mới nhất / Bộ lọc luôn có; nút Short cho YouTube & FikFap, màn Short Video vuốt dọc; SponsorBlock bỏ qua đoạn tài trợ.
+- VPN: AdGuard VPN (qua app chính thức / SOCKS5), Urban VPN (nhập .ovpn của bạn, 83 vị trí), xoay vòng máy chủ SoftEther.
+- Kotatsu: cập nhật tên miền, danh mục parser hiện trong Comic › Tiện ích, cài từ thẻ tiện ích.
+- Gộp tiện ích đa ngôn ngữ: chọn ngôn ngữ ngay trong ô nguồn.
+- Đối chiếu thư mục tải xuống với thư viện (6 giờ/lần).
+- Hàng đợi cập nhật tracker khi mất mạng.
+- Cloudflare: tự bấm Turnstile; bộ giải CloakBrowser trên Windows (bạn tự cài CloakBrowser).
+- Trình đọc ebook kiểu FBReader (giao diện màu, phông, giãn dòng, lề, tìm kiếm, dấu trang); dịch chương novel (song ngữ, có cache).
+- Sao lưu Google Drive: tải lên từng phần 8 MB, giữ N bản, tải xuống dạng stream.
+- Web Scanner: thêm kiểm tra CSP, HSTS, CORS, thư viện cũ, form không an toàn…
+- Splash mới 5 giây; Liquid Glass một công tắc; nội dung không bị thanh điều hướng che.
+
+SỬA LỖI
+- Crash khi mở Short Video (go_router extra null).
+- Sao lưu nhận diện theo nội dung (.backup.db) thay vì tên tệp.
+- Windows: M-Extension-Server mở Hive trước khi khởi tạo (HiveError) → cầu tiện ích APK có thể không tự chạy.
+- Lỗi tiện ích/isolate nay được ghi vào nhật ký.
+- Chuỗi còn tiếng Việt khi chọn ngôn ngữ khác; bổ sung 5 chuỗi giao diện thiếu ở mọi ngôn ngữ.

@@ -1,0 +1,118 @@
+================================================================================
+                    YOMIHUB / YUMIHUB RELEASE CHANGELOG v0.3.8
+                                 (Build 30 - 2026-10-25)
+================================================================================
+
+1. TỔNG QUAN PHIÊN BẢN (VERSION OVERVIEW)
+- Phiên bản ứng dụng: 0.3.8 (Build Number: 30)
+- Định danh User-Agent: YomiHub/0.3.8
+- Nâng cấp đồng bộ toàn diện trên cả 3 hệ sinh thái: Android Mobile, Android TV và Windows Desktop.
+- Tương thích nền tảng:
+  + Android Mobile: Android 6.0 (API 23) trở lên, xuất xưởng 3 gói APK tối ưu theo kiến trúc CPU (arm64-v8a, armeabi-v7a, x86_64).
+  + Android TV: Tất cả dòng thiết bị Android TV / Google TV, xuất xưởng 3 gói APK riêng biệt "YumiHub Android TV" (loại bỏ hoàn toàn Comic & Novel, tối ưu D-pad remote).
+  + Windows: Windows 7 SP1, Windows 8, Windows 8.1, Windows 10, Windows 11 (x64) với đầy đủ 4 gói phát hành:
+    * Bản cài đặt tự động dạng .exe (Setup Wizard có giao diện, tạo shortcut desktop & start menu)
+    * Bản cài đặt đóng gói .appxbundle (Sideload / Store package đi kèm chứng chỉ số YomiHub-RootCA.cer và kịch bản cài đặt tự động)
+    * Bản Portable ZIP tiêu chuẩn không cần cài đặt
+    * Bản Portable ZIP Full tích hợp sẵn M-Extension-Server JRE + Tor + Xray.
+
+--------------------------------------------------------------------------------
+2. DANH SÁCH TỆP TIN XUẤT XƯỞNG & MÃ BĂM TOÀN VẸN (DELIVERABLES & CHECKSUMS)
+--------------------------------------------------------------------------------
+[Android Mobile APKs - YomiHub 0.3.8]
+* YomiHub-0.3.8-arm64-v8a.apk
+  - Dung lượng: 163.24 MB (171,173,773 bytes)
+  - MD5:    D34F60E65AA533BC1CB97E4D0B32075E
+  - SHA256: F52DE2C671B525AA76D54ACDDED8715FE2BB6E57C658DF42E867B7A7A542A5A1
+
+* YomiHub-0.3.8-armeabi-v7a.apk
+  - Dung lượng: 159.21 MB (166,944,053 bytes)
+  - MD5:    087722042FB8B5C6F9B9492F4880FF59
+  - SHA256: 7A80A8D390B5B495AE854924B0C5507FFB5BB5897E6FBFBF34D6B01C2088E7BA
+
+* YomiHub-0.3.8-x86_64.apk
+  - Dung lượng: 168.22 MB (176,395,885 bytes)
+  - MD5:    7BE7465CEF828923F0486CE05139EF49
+  - SHA256: F15DE853426AC5C7DF45C70EBDB6AC729C1905E321D7F7C54E4340BD33CD008F
+
+[Android TV APKs - YumiHub Android TV 0.3.8]
+* YumiHub-Android-TV-0.3.8-arm64-v8a.apk
+  - Dung lượng: 163.21 MB (171,137,741 bytes)
+  - MD5:    2B596BFC1820C1A3ED89F87CFCC5AACC
+  - SHA256: D2C5CB829E1CA65D427EECEBEF6E88146ABEBD8DD8800E59513A31D64901E1AA
+
+* YumiHub-Android-TV-0.3.8-armeabi-v7a.apk
+  - Dung lượng: 159.17 MB (166,902,181 bytes)
+  - MD5:    353A2BE3D0D3543B751F8308A5974D15
+  - SHA256: 568EE956A65DD7ABD99B157793BA63D490BA3796648EC933C0C1FA4BCE73068E
+
+* YumiHub-Android-TV-0.3.8-x86_64.apk
+  - Dung lượng: 168.19 MB (176,355,017 bytes)
+  - MD5:    A63047557B4C4F9179483400B0ADFBA5
+  - SHA256: 69F0046DFE3F5A5346E74A094E9508801778C45047624DEC95C170C8BD50A5D5
+
+[Windows Packages - YomiHub 0.3.8 x64]
+* YomiHub-0.3.8-windows-x64-Setup.exe (Bản cài đặt tự động)
+  - Dung lượng: 138.13 MB (144,836,608 bytes)
+  - MD5:    91931E32059FE72EBE8DEF0850C7FAE8
+  - SHA256: 6B454A4CFA4997303B669724A89700D77E9C9B522F0BBECF361D279B097DAA66
+
+* YomiHub-0.3.8-windows-x64.appxbundle (Bản Windows Store / Sideload có chứng chỉ số)
+  - Dung lượng: 270.36 MB (283,488,868 bytes)
+  - MD5:    1B5D48CC5512582F2E1F107F2AA29070
+  - SHA256: 5F18EA0D94EBA804F510D2E801ACC3C3742CFDA8DEFB80460CF5B189DFF3E5BF
+
+* YomiHub-0.3.8-windows-x64.zip (Bản Portable tiêu chuẩn không cần cài đặt)
+  - Dung lượng: 138.05 MB (144,760,443 bytes)
+  - MD5:    D226F28DCEC457BBE8E33F7F33304DBD
+  - SHA256: ECDFF7486A4014AF8BD99BA1CF882B35015A5C7F09C3F6891FC790DA6F92964E
+
+* YomiHub-0.3.8-windows-x64-full.zip (Bản Portable tích hợp sẵn M-Extension-Server JRE + Tor + Xray)
+  - Dung lượng: 265.93 MB (278,849,429 bytes)
+  - MD5:    154414A6C7CDC1CB115E1C33593508A1
+  - SHA256: 4A4B7991C538902CD7C31A4192D9C9504454104C33E88D9366060AABA8F569A3
+
+--------------------------------------------------------------------------------
+3. CHI TIẾT CÁC TÍNH NĂNG MỚI VÀ VÁ LỖI (NEW FEATURES & BUG FIXES IN v0.3.8)
+--------------------------------------------------------------------------------
+1. Tích hợp bộ dự án Browser Fingerprint (theo yêu cầu bổ sung từ GitHub Project Excel):
+   - Bổ sung nhóm "Browser Fingerprint" vào danh mục "Dự án GitHub đã sử dụng" trong Giới thiệu ứng dụng (`lib/yomihub/about/github_projects.dart`) với đầy đủ liên kết và tài liệu:
+     + FingerprintJS / FingerprintJS2 (thư viện nhận diện định danh trình duyệt không cần cookie).
+     + Browser-Fingerprinting & Audio/Canvas/WebGL Fingerprinting research repo.
+     + Cổng kiểm thử vân tay trực tuyến: https://eisman.github.io/fingerprintjs2/
+   - Nâng cấp bộ quét mạng thông minh Web Scanner (`lib/yomihub/scanner/web_scanner.dart`):
+     + Tích hợp bộ nhận diện mã độc/theo dõi Canvas Fingerprint, WebGL Fingerprint, AudioContext Fingerprint và FingerprintJS script tags.
+     + Báo cáo chi tiết các nguy cơ bị theo dõi dấu vết thiết bị cho người dùng khi phân tích URL web.
+   - Nâng cấp Trình duyệt nhúng In-App Browser (`lib/yomihub/browser/browser_screen.dart`):
+     + Tích hợp menu chuyên biệt "Browser Fingerprint – Dấu vân tay".
+     + Hiển thị trạng thái bảo vệ chống theo dõi vân tay thiết bị (Canvas/Audio/WebGL spoofing/anti-tracking).
+     + Nút truy cập nhanh công cụ kiểm tra độ độc nhất của vân tay trình duyệt.
+
+2. Hoàn thiện khắc phục lỗi "relative URL without a base" ([RhttpUnknownException]):
+   - Xử lý triệt để lớp kết nối mạng HTTP Client trong `lib/eval/javascript/http.dart` và `lib/services/http/m_client.dart`.
+   - Cơ chế tự động bù base URL dự phòng thông minh cho các nguồn mở rộng tiếng Việt phổ biến (HentaiVN, TruyenVN, OPhim, Anime47, Hako, v.v.).
+   - Đảm bảo 100% không còn hiện tượng ngoại lệ do URL thiếu tiền tố scheme/host.
+
+3. Khắc phục triệt để lỗi phân giải và nguồn phát Anime47:
+   - Loại bỏ domain mirror đã đóng `anime47.love/api`.
+   - Chuyển hướng ưu tiên sang các cụm máy chủ API dự phòng ổn định `animevui.com/api` và `anime47.best/api`.
+   - Cấu hình tự động thông tin tài khoản phiên làm việc `[DA-AN]` / `[DA-AN]`.
+
+4. Sửa lỗi TypeError trong tiện ích đọc tiểu thuyết Hako (`hako.js`):
+   - Sửa lỗi cú pháp tại dòng 194 khi gọi phương thức `.map` trên tập hợp DOM NodeList `.note-content` vốn không hỗ trợ Array prototype map trực tiếp trong môi trường JS engine.
+   - Thay thế bằng vòng lặp an toàn, giúp đọc các ghi chú và nội dung chương truyện Hako mượt mà, không gặp lỗi runtime.
+
+5. Nâng cấp các tiện ích phim và đồng bộ phiên bản 0.3.8:
+   - Cập nhật các tiện ích mở rộng Phimmoi, MotPhim, HiHiPhim, PhimMoiHD lên phiên bản 0.3.8 đồng bộ với ứng dụng.
+   - Tối ưu hóa bộ giải mã stream HLS/m3u8 và MP4.
+
+6. Nâng cấp phiên bản toàn diện lên v0.3.8 (Build 30):
+   - Đồng bộ hóa chuỗi định danh User-Agent toàn hệ thống: `YomiHub/0.3.8`.
+   - Nâng cấp cấu hình `pubspec.yaml` lên `0.3.8+30`, `app_identity.dart` và toàn bộ các gói cài đặt.
+
+7. Chuyên biệt hóa phiên bản Android TV (YumiHub Android TV 0.3.8):
+   - Tách biệt thành gói APK chuyên dụng với tên ứng dụng chính thức: "YumiHub Android TV".
+   - Loại bỏ hoàn toàn Comic và Novel khỏi giao diện và bộ nhớ, chỉ giữ lại Phim, Hoạt hình và TV Series.
+   - Hỗ trợ toàn diện remote điều khiển D-pad từ xa.
+
+================================================================================

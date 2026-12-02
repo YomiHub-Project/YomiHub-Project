@@ -1,0 +1,10 @@
+00:00 +0: loading D:/A.I Project/yh/build/mangayomi/test/yh_039_merge_test.dart
+00:00 +0: (setUpAll)
+IsarCore using libmdbx: v0.13.8-temp-upstream-fix
+00:00 +0: both merge routes can be constructed
+00:00 +1: merge keeps identical chapter paths from different sources readable
+00:00 +2: backup merge remaps source metadata without overwriting existing IDs
+00:00 +3: moving a chapter restores its parent link and history together
+00:00 +4: merging extension groups removes overlapping hidden primaries
+00:00 +5: (tearDownAll)
+00:00 +5: All tests passed!

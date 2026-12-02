@@ -1,0 +1,37 @@
+YomiHub 0.1.9 – nhật ký thay đổi (so với 0.1.8)
+=================================================
+
+TÍNH NĂNG MỚI
+- Tiện ích IReader chạy trực tiếp trong app (Android 8.0+): kho IReaderorg/IReader-extensions (144 nguồn) hiện trong Novel › Tiện ích, cài/cập nhật bằng nút thường; duyệt, tìm, bộ lọc, chi tiết, danh sách chương, đọc chương.
+- Dịch ảnh trong trình đọc Comic: nút "Dịch ảnh" trên thanh trên cùng; nhận dạng chữ (ML Kit trên Android – Nhật/Hàn/Trung/Latin; Windows.Media.Ocr trên Windows 10/11), dịch Google, viết đè lên ảnh, lưu cache; chọn ngôn ngữ nguồn/đích.
+- Short Video: thứ tự ngẫu nhiên (video đã xem chỉ quay lại 5%), nút Yêu thích (danh mục riêng "Yêu thích (Short Video)"), Thêm vào Thư viện (chọn/tạo danh mục), Tải xuống (vào hàng tải xuống chung).
+- Hình trong hình: bấm phím Quay lại trên thanh điều hướng khi đang xem → video tự thu nhỏ (trình phát YomiHub và trình phát web); bật/tắt trong Cài đặt › PiP.
+- Xem tiếp phim: mọi nguồn Film & Movie lưu vị trí mỗi 15 giây, khi dừng, thoát, tắt app; mở lại xem tiếp (kể cả tập đã xem; tập đã xem hết ≥95% thì phát lại từ đầu). Trình phát web (AVSub, nguồn nhúng…) cũng nhớ vị trí.
+- Bộ lọc theo kiểu ứng dụng gốc: nguồn Kotatsu dùng bộ lọc kiểu Kotatsu (sắp xếp, thể loại bao gồm/loại trừ, tình trạng, phân loại, loại truyện, đối tượng, ngôn ngữ, ngôn ngữ gốc, năm, tác giả); nguồn APK Aniyomi/Nekoyomi dùng bộ lọc kiểu Aniyomi/Nekoyomi (nhóm thu gọn có số mục chọn, ô tìm trong nhóm dài, tri-state).
+- Cloudflare cho nguồn Kotatsu và nguồn APK (Mihon/Aniyomi): tự giải bằng bộ giải của YomiHub rồi thử lại, dùng đúng User-Agent của cf_clearance.
+- Cập nhật ứng dụng: file cập nhật (APK / zip Windows) tự xoá sau khi cài xong (ở lần mở app kế tiếp).
+- Màn hình loading: logo vuông bo dần thành tròn, vẫn 5 giây.
+- Thư mục cục bộ: thêm liên tiếp nhiều thư mục trong một lần.
+- Kho tiện ích: lấy chỉ mục GitHub qua jsDelivr/Statically khi raw.githubusercontent.com bị chặn.
+- Gộp các bản sửa của Mangayomi 0.9.8 (tracker Trakt/AniList, đọc ngày chương, giải mã ảnh, trình đọc…).
+- YomiHub Lite (bản riêng cho Android 5.0/6.0, máy yếu): nhân Mangayomi 0.5.2, ~30 MB, sẵn kho tiện ích Mangayomi.
+- Dịch thêm 57 chuỗi mới sang 18 ngôn ngữ; bọc thêm các chuỗi còn sót (hộp thoại thêm kho, menu thư mục cục bộ, Cloudflare, nhật ký…).
+
+SỬA LỖI (theo logs.txt và kiểm thử)
+- Văng/treo khi làm mới kho: "fetchItemSources: Null check operator" (44 lần) – nguồn thiếu id/phiên bản làm hỏng cả kho.
+- "type '_Map<String, dynamic>' is not a subtype of type 'Source'" (13 lần) – trang mở lại sau khi Android thu hồi app.
+- "Null check operator" khi đổi URL tiện ích rồi thoát trang (setState sau khi đóng).
+- "Suggestions failed: StreamSink is bound to a stream" – lỗi ghi nhật ký đồng thời làm hỏng tính năng Đề xuất.
+- MobileScannerException khi chuyển tab quét QR.
+- ~190 dòng "Failed to load <ảnh>" làm đầy nhật ký → chỉ ghi 1 cảnh báo/máy chủ.
+- "Failed host lookup raw.githubusercontent.com" → dùng mirror, ghi 1 lần.
+- Cảnh báo ChapterRecognition cho video 1 tập ("Xem video", "Video").
+- YouTube mất tiếng: luồng chỉ có hình bị gán âm thanh "no"; thêm kiểm tra tự gắn lại âm thanh; ưu tiên AAC; thêm client ANDROID khi ANDROID_VR bị "LOGIN_REQUIRED".
+- Lag/khởi động chậm: bỏ các lần nạp toàn bộ tiện ích (kèm mã nguồn vài MB) trên luồng giao diện khi mở app.
+- Trình đọc PDF/Ebook, VPN, trình duyệt: không đổi (đã kiểm tra lại).
+
+GIỚI HẠN
+- Bản đầy đủ: Android 7.0+ (IReader cần 8.0+); Windows 10/11 x64. Windows 7, Windows x86 (32-bit) và Windows ARM không build được với Flutter.
+- Bản Lite: Android 5.0+, chỉ có tính năng của Mangayomi 0.5.2 (không VPN, IReader, Kotatsu, dịch ảnh…).
+- Tô màu ảnh đen trắng (pix2pix/CHAN) chưa tích hợp: cần mô hình AI hàng trăm MB, không chạy được trên điện thoại.
+- Anime47: người dùng tự đăng nhập trong WebView (YomiHub không nhập mật khẩu hộ).

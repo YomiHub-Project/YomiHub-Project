@@ -1,0 +1,49 @@
+YomiHub 0.2.3 – nhật ký thay đổi (so với 0.2.2)
+=================================================
+
+TÍNH NĂNG MỚI
+- Tải xuống: mọi lần tải lỗi hoặc không tải được đều ghi "[Tải xuống]" vào Nhật ký ứng dụng.
+  · Mỗi dòng ghi tên chương/tập, tên bộ, nguồn, URL và nguyên nhân.
+  · Các trường hợp được ghi: nguồn không trả trang/video, hết thời gian chuẩn bị, lỗi tải từng trang, lỗi tạo CBZ, hàng chờ không khởi động được, trình tải video Savior lỗi.
+  · Chương truyện chữ tải về rỗng giờ báo lỗi, thay vì đứng mãi ở trạng thái "đang tải".
+- VPN: mọi lỗi khi dùng VPN ghi "[VPN]" vào Nhật ký ứng dụng.
+  · Áp dụng cho Tor, Tor toàn thiết bị, WARP, WireGuard, OpenVPN, SoftEther/VPN Gate, Xray, Mihon Proxy, proxy riêng và nhập cấu hình.
+  · Ghi cả khi đường hầm rơi vào trạng thái lỗi. Chạy trên cả Android và Windows.
+  · Lỗi trùng lặp trong vòng 1 phút chỉ ghi 1 lần.
+- Đọc tiểu thuyết: nhớ chính xác chỗ đang đọc.
+  · Vị trí được lưu 2 giây sau khi ngừng cuộn và ngay khi app bị ẩn (không chỉ khi đóng trình đọc).
+  · App bị Android đóng giữa chừng cũng không mất chỗ đọc.
+  · Khi mở lại, app chờ nội dung chương hiển thị xong rồi mới nhảy đúng vị trí (bỏ hiệu ứng cuộn 1 giây). Nếu bạn tự cuộn trong lúc đó thì app để yên.
+  · Lịch sử ghi chương ngay khi mở, không đợi đóng trình đọc.
+- Chống văng do thiếu RAM: log 4 cho thấy app bị Android đóng ngay sau mỗi lần báo thiếu bộ nhớ.
+  · Khi máy báo thiếu RAM, hoặc khi app chuyển xuống nền, app chủ động giải phóng: bộ nhớ ảnh, các bộ chạy JS/tiện ích đang để sẵn, luồng tiện ích và luồng tải xuống đang rảnh, bộ đệm Kotatsu, bộ nhớ Java.
+  · Các luồng tải xuống chỉ được tạo khi bắt đầu tải (trước đây tạo sẵn lúc mở app, mỗi luồng tốn khoảng 25–40 MB).
+  · Máy RAM ≤ 4 GB dùng bộ đệm ảnh 40 MB thay vì 64 MB.
+  · Bộ đệm Kotatsu có giới hạn (trước đây tăng mãi).
+  · Thử trên trình giả lập: bộ nhớ app giảm từ 254 MB xuống 221 MB sau một lần báo thiếu RAM (riêng Java heap: 24 → 7 MB).
+- Kho tiện ích và tải tệp: trình tải Dart (danh sách kho, tải tiện ích) dùng DNS hệ thống trước, DNS-over-HTTPS khi DNS nhà mạng không phân giải được.
+  · Log 4: x.noz.one và observeroftime.frama.io báo "Failed host lookup" dù hai trang vẫn hoạt động.
+
+SỬA LỖI
+- Treo app (ANR) khi mở trình phát video: app đọc thông số âm thanh/phụ đề từ mpv ngay trên luồng chính trong lúc luồng video còn đang tải. Lần monkey test đầu của bản 0.2.3 tái hiện được lỗi này: app treo hơn 5 giây và Android báo "không phản hồi". Nay chỉ đọc khi video đã tải xong.
+- Lịch sử / nút "Đọc tiếp": chạm vào một chương đã đọc xong mà sau nó không còn chương chưa đọc thì không có gì xảy ra. Nay app mở lại chính chương đó ở vị trí đã lưu. Việc dò chương cũng nhanh hơn với bộ truyện dài (so theo ID thay vì so cả nội dung chương).
+- "[Bộ lọc] Không tải được bộ lọc của MeHentai":
+  · Tiện ích thật sự không có bộ lọc thì không còn bị báo là lỗi.
+  · Khi lỗi thật, nhật ký ghi kèm nguyên nhân (vd. trang nguồn không tải được).
+- Nhật ký bớt rác:
+  · Dòng "Hệ thống báo thiếu bộ nhớ – đã giải phóng 0 MB" lặp nhiều lần nay chỉ ghi tối đa 1 lần mỗi 10 phút và nói rõ đã giải phóng gì.
+  · Ảnh bìa/CDN tải lỗi chỉ được ghi khi bật "Enable logs".
+  · Lỗi kho không truy cập được ghi một dòng ngắn.
+- Bộ chặn cookie: lỗi chuẩn hoá header (log "Cookie interceptor skipped… List<dynamic>") không còn làm mất cookie Cloudflare của yêu cầu.
+
+KIỂM THỬ (Android Emulator API 37 x86_64, bản 0.2.3 versionCode 4014)
+- Đọc tiểu thuyết (Hako – Mushoku Tensei): đọc tới 23% → tắt hẳn app (force-stop) → mở lại cùng chương: đúng vị trí 23%, đúng đoạn văn.
+- Lịch sử → Tiểu thuyết → chạm mục: mở được trình đọc (trước đây không có phản ứng).
+- Giả lập thiếu RAM (send-trim-memory RUNNING_CRITICAL): bộ nhớ app giảm 254 → 221 MB, nhật ký ghi đúng.
+- Monkey test: lượt 3 000 thao tác đầu tìm ra lỗi treo do trình phát (đã sửa ở trên). Kết quả bản cuối xem ghi chú bàn giao.
+- flutter analyze sạch (chỉ còn info).
+
+GIỚI HẠN
+- Anime47: phần cần tài khoản bạn tự đăng nhập trong app; mình không đăng nhập thay bằng mật khẩu.
+- Windows 7 / x86 / ARM: không build được với Flutter (cần Windows 10+ 64-bit; ARM64 cần máy ARM64). Android 6.0: dùng YomiHub Lite.
+- AirDrop/Bluetooth giữa 2 máy thật chưa thử.

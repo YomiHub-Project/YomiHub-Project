@@ -1,0 +1,5 @@
+00:00 +0: loading D:/A.I Project/yh/build/mangayomi/test/yh_039_epub_test.dart
+00:00 +0: new bookmark appears without reopening the book
+00:01 +1: EPUB 3 resolves titles relative to navigation document
+00:01 +2: EPUB 2 resolves NCX paths and fragments
+00:01 +3: All tests passed!

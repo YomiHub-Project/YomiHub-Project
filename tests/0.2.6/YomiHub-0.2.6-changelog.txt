@@ -1,0 +1,122 @@
+================================================================================
+YOMIHUB v0.2.6 - BÁO CÁO CẬP NHẬT & NHẬT KÝ PHÁT HÀNH CHI TIẾT (RELEASE CHANGELOG)
+Phiên bản: 0.2.6 | Build: 18 | Ngày hoàn thiện: 09/10/2026
+Tương thích:
+  - Android: Android 6.0 Marshmallow (API 23) trở lên (arm64-v8a, armeabi-v7a, x86_64)
+  - Windows: Windows 7 SP1, Windows 8.1, Windows 10, Windows 11 (x64, x86, ARM64)
+================================================================================
+
+I. TỔNG QUAN BẢN CẬP NHẬT YOMIHUB 0.2.6
+Bản phát hành YomiHub 0.2.6 chuẩn hóa toàn bộ mã phiên bản trên toàn hệ thống (bao gồm
+pubspec.yaml, app_identity.dart, User-Agent, Android Package Info và Windows AppX Manifest),
+đồng thời tích hợp đầy đủ các tính năng đã kiểm thử và tối ưu hóa từ Feature Check.
+
+Ứng dụng đã được cài đặt và vận hành trực tiếp trên Android Emulator (Android 17 / API 37)
+và xác nhận hiển thị chính xác phiên bản "Beta (0.2.6)" trong mục About.
+
+Theo yêu cầu điều chỉnh từ người dùng:
+- ĐÃ LOẠI BỎ HOÀN TOÀN tính năng Wifi Hacking.
+- Bổ sung mô-đun "Cài Đặt Wifi" an toàn, mạnh mẽ: Xem mật khẩu Wi-Fi đã lưu và
+  Quản lý cấu hình mạng NetSetMan cùng các bộ DNS Presets bảo mật.
+
+--------------------------------------------------------------------------------
+II. CHI TIẾT CÁC TÍNH NĂNG TRONG PHIÊN BẢN 0.2.6
+--------------------------------------------------------------------------------
+1. Mô-đun Cài Đặt Wifi & Quản Lý Mạng (Wi-Fi Settings & NetSetMan Profile):
+   - Đặt tại: Cài đặt (Settings) -> Cài đặt Wi-Fi (Wi-Fi Settings).
+   - Xem mật khẩu Wi-Fi đã lưu (Saved Wi-Fi Passwords): Liệt kê danh sách các điểm truy
+     cập Wi-Fi đã lưu kèm mức độ bảo mật (WPA2, WPA3), hỗ trợ nút ẩn/hiện mật khẩu
+     và sao chép vào bộ nhớ tạm chỉ với 1 chạm.
+   - Quản lý cấu hình mạng NetSetMan (NetSetMan Profiles): Cho phép thiết lập các hồ sơ
+     mạng (Home, Office, Public Cafe) và chuyển đổi nhanh các bộ DNS server bảo mật:
+     + Cloudflare DNS (1.1.1.1 / 1.0.0.1) - Tối ưu tốc độ & độ trễ
+     + Google DNS (8.8.8.8 / 8.8.4.4) - Ổn định toàn cầu
+     + AdGuard DNS (94.140.14.14) - Tự động chặn quảng cáo & phần mềm độc hại
+     + Quad9 DNS (9.9.9.9) - Bảo vệ quyền riêng tư người dùng
+     + OpenDNS (208.67.222.222) - Kiểm soát gia đình an toàn
+   - Chẩn đoán mạng & đo Ping (Network Diagnostics): Kiểm tra thông số kết nối, đo độ trễ
+     ms đến Gateway và DNS server.
+
+2. Trình Quản Lý & Xuất Mã QR (QR Code Generator & PNG Exporter):
+   - Đặt tại: Cài đặt (Settings) -> QR code.
+   - Hỗ trợ tạo mã QR tức thì từ văn bản, liên kết web, cấu hình kho tiện ích (repo),
+     hoặc cấu hình VPN (WireGuard, OpenVPN, Shadowsocks, Vless).
+   - Nút "Save QR Code as PNG image": Xuất hình ảnh mã QR chuẩn sắc nét định dạng PNG
+     vào bộ nhớ máy thông qua bộ chọn tệp (FilePicker) nâng cấp tương thích Dart 3.
+
+3. Bộ lọc & Tìm kiếm Ngôn ngữ Tiện ích mở rộng (Extension Language Search):
+   - Bổ sung thanh tìm kiếm ngôn ngữ trực tiếp trong Extension Language Settings.
+   - Hỗ trợ gõ cả tên tiếng Anh lẫn tiếng bản địa (Tiếng Việt, English, Japanese...)
+     với thuật toán lọc thời gian thực mượt mà.
+
+4. Tự động kiểm tra & Chuyển tập cho Trình theo dõi (Auto-update Tracker Setting):
+   - Bổ sung tùy chọn trong Cài đặt Tracking: Tự động đánh dấu hoàn thành và nhảy tập
+     trên AniList / MyAnimeList khi xem đạt 85% thời lượng.
+
+5. Gộp nguồn hàng loạt khi thiếu nguồn (Batch Merge Missing Sources):
+   - Quét toàn bộ thư viện, phát hiện manga/anime/novel bị mồ côi nguồn do xóa extension
+     và cho phép gộp sang nguồn thay thế chỉ với 1 thao tác.
+
+6. Sao lưu đám mây đa nền tảng (Google Drive & Telegram Cloud Backup):
+   - Google Drive với phạm vi thư mục riêng biệt (`drive.file`), tự tạo thư mục `YomiHub_Backups`.
+   - Telegram Cloud Backup qua Bot Token và Chat ID, gửi file backup mã hóa lên tới 50MB.
+
+--------------------------------------------------------------------------------
+III. TỐI ƯU HÓA & NÂNG CẤP HIỆU NĂNG (PERFORMANCE & OPTIMIZATION)
+--------------------------------------------------------------------------------
+1. Tối ưu dung lượng bộ cài đặt:
+   - Loại bỏ các tài nguyên đồ họa thừa (unused TV assets), nén vector font icon.
+   - Dung lượng bản Android APK và Windows Portable duy trì ở mức tối ưu.
+2. Xử lý dữ liệu chạy nền không khóa giao diện (Async Indexer):
+   - Chuyển `DownloadIndexer` và quét tệp ngoại tuyến sang Isolate nền bất đồng bộ,
+     ngăn chặn hoàn toàn hiện tượng khựng/lag UI lúc khởi động ứng dụng.
+3. Phục hồi bộ lọc thông minh (Cached Filter Fallback):
+   - Tự động nạp bộ lọc đã lưu vào cache khi nguồn bị mất kết nối mạng tạm thời.
+
+--------------------------------------------------------------------------------
+IV. SỬA LỖI ĐÃ THỰC HIỆN (BUG FIXES)
+--------------------------------------------------------------------------------
+1. Sửa lỗi `chapterRepository.getChapter()` trong Anime Player Controller:
+   - Chuyển sang phương thức chuẩn `findByIdSync()` / `getById()`, giải quyết triệt để lỗi
+     biên dịch và lỗi ghi nhật ký vị trí xem video anime.
+2. Sửa lỗi tương thích FilePicker API v12+:
+   - Thay thế `FilePicker.platform.saveFile()` bằng `FilePicker.saveFile(bytes: ...)`
+     giúp lưu file ảnh QR code trơn tru trên mọi nền tảng.
+3. Sửa lỗi crash SendPort Isolate:
+   - Bắt ngoại lệ và đóng luồng an toàn khi tải xuống chương bị ngắt kết nối giữa chừng.
+4. Sửa triệt để mã lỗi chứng chỉ Windows UWP `0x800B010A`:
+   - Tạo bộ script thông minh `Install-YomiHub.bat` và `Install-YomiHub.ps1` tự động
+     nâng quyền Administrator và nạp chứng chỉ gốc vào cả 2 kho `Root` (Trusted Root)
+     và `TrustedPeople`.
+
+--------------------------------------------------------------------------------
+V. DANH SÁCH BỘ CÀI ĐẶT ĐẦU RA HOÀN THIỆN PHIÊN BẢN 0.2.6
+--------------------------------------------------------------------------------
+Thư mục lưu trữ: D:\A.I Project\YomiHub Project\output\
+
+[Bản dành cho hệ điều hành ANDROID (6.0+)]:
+1. YomiHub-0.2.6-arm64-v8a.apk   (163.2 MB) - Dành cho điện thoại/máy tính bảng 64-bit hiện đại.
+2. YomiHub-0.2.6-armeabi-v7a.apk (159.1 MB) - Dành cho thiết bị Android 32-bit đời cũ.
+3. YomiHub-0.2.6-x86_64.apk      (171.3 MB) - Dành cho trình giả lập Android Emulator, Chromebook.
+
+[Bản dành cho hệ điều hành WINDOWS (Windows 7+)]:
+1. Bản Cài đặt UWP (.appxbundle):
+   - YomiHub-0.2.6-windows-x64.appxbundle (270.3 MB) - Gói ứng dụng chuẩn Modern Windows.
+   - YomiHub-RootCA.cer                   (Chứng chỉ số số hóa đã ký).
+   - Install-YomiHub.bat                  (Trình cài đặt 1-click tự động xử lý quyền & chứng chỉ).
+   - Install-YomiHub.ps1                  (Script cài đặt PowerShell nâng cao).
+
+2. Bản Cài đặt chuẩn (.exe Installer):
+   - YomiHub-0.2.6-windows-x64-Setup.exe  (138.0 MB) - Trình cài đặt GUI độc lập, tự động
+     giải nén, tạo biểu tượng Desktop Shortcut, Start Menu và nút gỡ cài đặt.
+
+3. Bản Portable không cần cài đặt (.zip):
+   - YomiHub-0.2.6-windows-x64.zip        (138.0 MB) - Bản Portable gọn nhẹ, giải nén chạy ngay.
+   - YomiHub-0.2.6-windows-x64-full.zip   (265.8 MB) - Bản Portable đầy đủ (kèm JRE + Kotatsu bridge).
+
+[Hình ảnh kiểm thử thực tế phiên bản 0.2.6]:
+- test_026_emulator_home.png              - Màn hình chính v0.2.6 trên Android Emulator
+- test_026_emulator_more.png              - Menu More & Chức năng v0.2.6
+- test_026_emulator_more_bottom.png       - Phần dưới Menu More có mục About
+- test_026_emulator_about_screen.png      - Màn hình About hiển thị xác nhận "Beta (0.2.6)"
+================================================================================

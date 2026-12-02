@@ -1,0 +1,11 @@
+00:00 +0: loading D:/A.I Project/yh/build/mangayomi/test/yh_039_player_test.dart
+00:00 +0: D:/A.I Project/yh/build/mangayomi/test/yh_039_player_test.dart: (setUpAll)
+IsarCore using libmdbx: v0.13.8-temp-upstream-fix
+00:00 +0: D:/A.I Project/yh/build/mangayomi/test/yh_039_player_test.dart: resume retains progress inside the final five percent
+00:00 +1: D:/A.I Project/yh/build/mangayomi/test/yh_039_player_test.dart: a late progress event cannot resurrect a deleted chapter
+00:00 +2: D:/A.I Project/yh/build/mangayomi/test/yh_039_player_test.dart: a late progress event cannot resurrect a deleted chapter
+00:00 +3: D:/A.I Project/yh/build/mangayomi/test/yh_039_player_test.dart: a late progress event cannot resurrect a deleted chapter
+00:00 +4: D:/A.I Project/yh/build/mangayomi/test/yh_039_player_test.dart: saving playback progress persists the total duration
+00:00 +5: D:/A.I Project/yh/build/mangayomi/test/yh_039_player_test.dart: completion marks the episode seen and updates history
+00:00 +6: D:/A.I Project/yh/build/mangayomi/test/yh_039_player_test.dart: (tearDownAll)
+00:00 +6: All tests passed!

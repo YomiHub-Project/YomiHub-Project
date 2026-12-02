@@ -1,0 +1,134 @@
+================================================================================
+                    YOMIHUB / YUMIHUB RELEASE CHANGELOG v0.3.4
+                               (Build 26 - 2026-10-24)
+================================================================================
+
+1. TỔNG QUAN PHIÊN BẢN (VERSION OVERVIEW)
+- Phiên bản ứng dụng: 0.3.4 (Build Number: 26)
+- Tương thích nền tảng:
+  + Android Mobile: Android 6.0 (API 23) trở lên, hỗ trợ đầy đủ arm64-v8a, armeabi-v7a, x86_64.
+  + Android TV: Tất cả các dòng Android TV / Google TV (tách thành file APK riêng mang tên "YumiHub Android TV", loại bỏ hoàn toàn Comic và Novel, tối ưu D-pad).
+  + Windows: Windows 7 SP1, Windows 8, Windows 8.1, Windows 10, Windows 11 (x64, x86, ARM64) với 3 định dạng (.exe Setup, .appxbundle Sideload, .zip Portable).
+
+--------------------------------------------------------------------------------
+2. DANH SÁCH TỆP TIN XUẤT XƯỞNG & MÃ BĂM TOÀN VẸN (DELIVERABLES & CHECKSUMS)
+--------------------------------------------------------------------------------
+[Android Mobile APKs - YomiHub 0.3.4]
+* YomiHub-0.3.4-arm64-v8a.apk
+  - Dung lượng: 163.24 MB (171,165,549 bytes)
+  - MD5:    112364A6BA2C9980C30DA0D7F49F8B49
+  - SHA256: 23E8C40198600BE0A9EE5A0938C5391391FC1C3691E1871EB4F7A744879AF94B
+
+* YomiHub-0.3.4-armeabi-v7a.apk
+  - Dung lượng: 159.20 MB (166,929,629 bytes)
+  - MD5:    CEBB02655B1FD0B13B18F62C756A7FF2
+  - SHA256: F3166C4ACDA5C473B11C54014F99459817FD5CB9B187A15D8AB07D90F8E66675
+
+* YomiHub-0.3.4-x86_64.apk
+  - Dung lượng: 171.43 MB (179,757,701 bytes)
+  - MD5:    AA336F46F467269D5802EB00A9A5367B
+  - SHA256: 4C078AD9D4CA8892D62F5114A7B8CADE979938FEF52120E642E397EC3A014BEB
+
+[Android TV APKs - YumiHub Android TV 0.3.4]
+* YumiHub-Android-TV-0.3.4-arm64-v8a.apk
+  - Dung lượng: 163.20 MB (171,122,709 bytes)
+  - MD5:    699C0D381886175A1D5EBD8CD214C327
+  - SHA256: 9419171198DEEE9C555214D28819298A3D7D14714C9C5B9FBF26C60C7658530B
+
+* YumiHub-Android-TV-0.3.4-armeabi-v7a.apk
+  - Dung lượng: 159.16 MB (166,889,693 bytes)
+  - MD5:    6F9DDDF7BF2E543857ACB511E5603433
+  - SHA256: 3BE28BF0DC2D76B99B2D25D85AA89C1ED028524C72257DA78CE3995C67F509C1
+
+* YumiHub-Android-TV-0.3.4-x86_64.apk
+  - Dung lượng: 171.40 MB (179,727,181 bytes)
+  - MD5:    29B36FC8E665A658A5F0735295DD9E6B
+  - SHA256: 0AED86244ABFDA00B29D7084E30CFE2E1CAF9A9C9257C897D9BBF004FCAAA61E
+
+[Windows Packages - YomiHub 0.3.4 x64]
+* YomiHub-0.3.4-windows-x64-Setup.exe (Bản cài đặt tự động)
+  - Dung lượng: 138.12 MB (144,834,048 bytes)
+  - MD5:    6F2404D0A38DF402891C4C2D41FEA988
+  - SHA256: 49E6DC96BAD9773F10E71DD94F9832E329135002166AC58029255C20CEFD08F8
+
+* YomiHub-0.3.4-windows-x64.appxbundle (Bản Windows Store / Sideload có chứng chỉ)
+  - Dung lượng: 270.35 MB (283,479,434 bytes)
+  - MD5:    3D879779892761B9E0288A8A8FC7EA63
+  - SHA256: 3CD1BC4EB4A78AB4344E31DAE12CD424653EBC692D7C453D3CF707A6E8287BFE
+
+* YomiHub-0.3.4-windows-x64.zip (Bản Portable tiêu chuẩn)
+  - Dung lượng: 138.05 MB (144,757,763 bytes)
+  - MD5:    8C5808E808043BA636F6C17488146045
+  - SHA256: 04AE58129C466DF6B54CDF238CCBBC0F773398F0C795663B050DD9B19586E14B
+
+* YomiHub-0.3.4-windows-x64-full.zip (Bản Portable tích hợp sẵn M-Extension-Server JRE + Tor + Xray)
+  - Dung lượng: 265.93 MB (278,846,749 bytes)
+  - MD5:    9E48D4904F513063316BB1897323F9F8
+  - SHA256: 80EF39034E0970FF2387DAD40C39B29A08FE6B9FC924CEFA4697F77C5A8736A6
+
+--------------------------------------------------------------------------------
+3. CHI TIẾT CÁC TÍNH NĂNG MỚI (NEW FEATURES ADDED)
+--------------------------------------------------------------------------------
+1. Tích hợp 3 Website Extension mới từ bảng Website Extension trong Excel:
+   - MotPhim (ID: 920260027): Hỗ trợ tìm kiếm, phân loại phim bộ, phim lẻ, phim hoạt hình; tự động chuyển đổi dự phòng tên miền (motphimc.my, motphim.website, motchill10.io); trích xuất luồng m3u8 và video embed.
+   - HiHiPhim (ID: 920260028): Tiện ích xem phim HD chất lượng cao tại hihiphim.com với bộ lọc quốc gia, thể loại, tình trạng chiếu và nguồn phát m3u8.
+   - PhimMoiHD (ID: 920260029): Nguồn xem phim mới chuẩn HD tại phimmoihd.online, tối ưu hóa tốc độ tải dữ liệu và phân tích danh sách tập phim.
+   - Cập nhật phiên bản Extension Phimmoi lên 0.3.4 đồng bộ.
+
+2. Cải tiến Tab Thư viện (Library) - Thay "Mặc Định" bằng Lịch Sử:
+   - Thay thế hoàn toàn tab mặc định ("Mặc Định") bằng tab "Lịch Sử Đọc" (cho Truyện tranh và Tiểu thuyết) và "Lịch Sử Xem" (cho Anime và Phim).
+   - Tự động hiển thị danh sách các tác phẩm vừa tương tác gần nhất kèm huy hiệu số lượng động từ hệ thống Lịch sử, giúp người dùng tiếp tục xem/đọc tức thì.
+
+3. Nâng cấp bộ giải mã nội dung Hako (Hako Decryption Engine):
+   - Bổ sung hàm giải mã `hakoDecode(data, scheme, key)` trong tiện ích `hako.js`.
+   - Kết hợp giải mã Base64, phép toán XOR đa byte và bộ chuyển đổi UTF-8 chuẩn, xử lý dứt điểm các trường hợp chương truyện bị mã hóa bảo vệ bản quyền.
+
+4. Bổ sung cơ chế chống chặn kết nối TLS Handshake EOF cho Anime47:
+   - Thêm mảng dự phòng mirror API (`A47_API_MIRRORS`) chuyển tiếp linh hoạt giữa `anime47.best/api` và `anime47.love/api`, loại bỏ hoàn toàn lỗi ngắt kết nối TLS trong quá trình lấy tập phim.
+
+5. Tối ưu hóa bộ truyền dẫn HTTP rhttp (Rust HTTP Bridge):
+   - Chuẩn hóa URL tự động: Bổ sung khả năng xử lý các đường dẫn tương đối (relative URLs không có domain) và các URL scheme `//` bằng cách lấy fallback host từ Header `Referer` hoặc `Host`.
+   - Ngăn chặn triệt để lỗi Rust Native `[RhttpUnknownException] relative URL without a base`.
+
+6. Tách biệt hoàn toàn bản Android TV (YumiHub Android TV):
+   - Đổi tên ứng dụng thành "YumiHub Android TV".
+   - Loại bỏ hoàn toàn tính năng Comic (Truyện tranh) và Novel (Tiểu thuyết) trên bản TV, chỉ tập trung tối đa cho trải nghiệm Xem Anime/Phim Điện ảnh.
+   - Tối ưu giao diện 10-foot, hỗ trợ mượt mà các phím điều hướng D-pad của Remote TV, không còn thanh tab thừa.
+
+7. Tối ưu hóa tính năng lưu vị trí phát video (Resume Playback):
+   - Tự động lưu thời điểm xem phim vào cơ sở dữ liệu Isar theo từng mili-giây và tự động nhảy đến vị trí đang xem dở khi người dùng mở lại tập phim.
+
+8. Bổ sung nhóm dự án "Runtime Native / Hybrid" trong mục Giới thiệu (About):
+   - Liệt kê đầy đủ các công nghệ Rust native bridge, Java bridge và Media framework trong màn hình Giới thiệu ứng dụng.
+
+--------------------------------------------------------------------------------
+4. DANH SÁCH LỖI ĐÃ SỬA SO VỚI BẢN 0.3.3 (BUG FIXES & RESOLUTIONS)
+--------------------------------------------------------------------------------
+1. Sửa lỗi `TypeError: not a function` tại `<eval>:1:8845` trong `hako.js`:
+   - Nguyên nhân: Tiện ích gọi hàm `hakoDecode` nhưng chưa được định nghĩa trong ngữ cảnh JavaScript engine.
+   - Khắc phục: Viết lại hàm `hakoDecode` với thuật toán Base64 + XOR key giải mã an toàn.
+
+2. Sửa lỗi `Null check operator used on a null value` tại `/MangaLibrary`:
+   - Nguyên nhân: Gọi toán tử `!` trên các thuộc tính `entry.name`, `entry.lang`, `category.name` hoặc danh sách danh mục khi cơ sở dữ liệu trả về null.
+   - Khắc phục: Thay thế bằng toán tử null-safety (`?? ''`, `isEmpty ?? true`) trên toàn bộ các widget liên quan trong `modules/library`. Đồng thời loại bỏ `DefaultTabController` dư thừa gây xung đột số lượng tab.
+
+3. Sửa lỗi `[RhttpUnknownException] relative URL without a base`:
+   - Nguyên nhân: Nguồn mở rộng gửi request với URL tương đối (ví dụ `/api/stream/123`) khiến thư viện Rust rhttp ném lỗi nghiêm trọng do thiếu base domain.
+   - Khắc phục: Thêm lớp tiền xử lý tại `request.dart` và `compatible_client.dart` tự động truy vết host gốc từ referer header.
+
+4. Sửa lỗi `[RhttpConnectionException] tls handshake eof` tại Anime47:
+   - Nguyên nhân: Server API chính của Anime47 ngắt kết nối TLS trong một số khung giờ.
+   - Khắc phục: Thêm cơ chế failover tự động thử lại trên mirror API `anime47.love/api`.
+
+5. Sửa lỗi nhảy tab trong Thư viện:
+   - Khắc phục sự lệch pha giữa chỉ mục tab và `TabController` khi lọc danh mục.
+
+--------------------------------------------------------------------------------
+5. HỒ SƠ KIỂM THỬ THỰC TẾ (TESTING ARTIFACTS & EVIDENCE)
+--------------------------------------------------------------------------------
+- Video Walkthrough Mobile: `yomihub_v034_mobile_walkthrough.mp4` (3.3 MB)
+- Video Walkthrough TV:     `yumihub_v034_tv_walkthrough.mp4` (0.5 MB)
+- Video kiểm thử sâu Mobile: `yomihub_v034_deep_mobile_test.mp4` (4.3 MB)
+- Video kiểm thử sâu TV:     `yumihub_tv_v034_deep_test.mp4` (1.2 MB)
+- 74 ảnh chụp màn hình kiểm thử từng tính năng lưu tại thư mục `output\screenshots` và Conversation Artifacts.
+================================================================================

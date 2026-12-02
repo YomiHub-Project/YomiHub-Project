@@ -1,0 +1,27 @@
+[
+  {
+    "file": "YomiHub-0.3.9-arm64-v8a.apk",
+    "bytes": 171319449,
+    "sha256": "12ed31d1d3a1d1b0aeb58868e55569879fdd5230b57ebbe2367eef4474655da8"
+  },
+  {
+    "file": "YomiHub-0.3.9-armeabi-v7a.apk",
+    "bytes": 167095681,
+    "sha256": "c464bb8c60d756c859b27deed2a2746c9961d04f8bbca46eede6e90674c61758"
+  },
+  {
+    "file": "YomiHub-0.3.9-windows-x64-Setup.exe",
+    "bytes": 278881280,
+    "sha256": "144df5ea6c86bf399ee286fe1caf000ea4a11de3a8986b2f0c1622f6d8284c88"
+  },
+  {
+    "file": "YomiHub-0.3.9-windows-x64.zip",
+    "bytes": 278805715,
+    "sha256": "a2c8b6348a1b1da58f598d969e78ebedc1a9a23e13797cf2e628626702cdaf0e"
+  },
+  {
+    "file": "YomiHub-0.3.9-x86_64.apk",
+    "bytes": 176543701,
+    "sha256": "2bb506821f5b5e87d9821bfcf51942462687c0c829d361dddd92c52dba560c45"
+  }
+]

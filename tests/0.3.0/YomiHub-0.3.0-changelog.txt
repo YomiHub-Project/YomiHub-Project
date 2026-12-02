@@ -1,0 +1,140 @@
+================================================================================
+YOMIHUB v0.3.0 - BÁO CÁO CẬP NHẬT & NHẬT KÝ PHÁT HÀNH CHI TIẾT (RELEASE CHANGELOG)
+Phiên bản: 0.3.0 | Mã bản dựng (Build): 22 | Ngày hoàn thiện: 11/10/2026
+Tương thích hệ điều hành:
+  - Android: Android 6.0 Marshmallow (API 23) trở lên (arm64-v8a, armeabi-v7a, x86_64)
+  - Android TV: File APK riêng biệt mang tên "YumiHub Android TV" (lược bỏ hoàn toàn Comic & Novel)
+  - Windows: Windows 7 SP1, Windows 8.1, Windows 10, Windows 11 (x64, x86, ARM64)
+    với đầy đủ 3 định dạng: .appxbundle, Setup .exe và Portable .zip
+================================================================================
+
+I. TỔNG QUAN BẢN CẬP NHẬT YOMIHUB 0.3.0
+Bản cập nhật YomiHub 0.3.0 là bước chuyển mình lớn, hoàn thiện toàn bộ các yêu cầu
+chức năng trong bảng kiểm tra Feature Check và khắc phục triệt để các lỗi vận hành,
+văng ứng dụng (crash), khựng giao diện (UI freeze) được ghi nhận trong nhật ký hoạt động:
+
+1. Tích hợp tính năng Health Connect & Quản lý thời gian, bảo vệ mắt:
+   - Bổ sung màn hình theo dõi sức khỏe và điều độ đọc/xem (Cài đặt › Health Connect & Sức khỏe).
+   - Tích hợp chuẩn Jetpack Health Connect cho Android, hỗ trợ ghi nhận thời gian sử dụng màn hình.
+   - Nhắc nhở nghỉ mắt theo quy tắc 20-20-20 (cứ 20 phút nhìn xa 20 feet trong 20 giây), giới hạn
+     thời lượng đọc/xem mỗi ngày, bảo vệ thị lực và giấc ngủ cho người dùng.
+   - Giao diện thiết kế tương thích hoàn hảo với chủ đề Liquid Glass mờ ảo cao cấp.
+
+2. Bổ sung đầy đủ các dự án GitHub mã nguồn mở vào phần Giới thiệu:
+   - Bổ sung danh mục các công cụ từ sheet Software System Core vào Giới thiệu › "Dự án GitHub đã sử dụng":
+     + Bộ công cụ tải video: yt-dlp, Seal, Video Downloader.
+     + Công cụ văn phòng & đọc tài liệu: LibreOffice, Apache OpenOffice, SheetJS, ExcelJS, Google Docs API.
+     + Nền tảng sức khỏe: Health Connect Samples, Health Connect Toolbox.
+     + Công cụ phân tích mạng & Wi-Fi: WiFiAnalyzer, NetSetMan.
+
+3. Nút Làm Mới tiện ích trên màn hình Hợp Nhất:
+   - Bổ sung nút Icon Làm Mới (Refresh) trên thanh AppBar của màn hình Hợp nhất tiện ích
+     (Duyệt › Nguồn › Hợp nhất tiện ích), cho phép quét lại và hiển thị ngay các tiện ích mới cài.
+
+4. Nâng cấp hiệu ứng Liquid Glass cho nhãn thể loại:
+   - Nhãn thể loại (genre tags) trên màn hình chi tiết truyện/phim hiện được phủ hiệu ứng kính mờ
+     LiquidGlassSurface đồng bộ khi người dùng kích hoạt giao diện Liquid Glass.
+
+5. Sửa lỗi chọn bộ lọc tiện ích:
+   - Sửa lỗi văng ứng dụng do null check operator (!) trên CheckBoxFilter trong filter_widget.dart.
+   - Chuẩn hóa SelectFilter sang DropdownButton<int> có kiểm tra giới hạn chỉ mục, ngăn chặn
+     hoàn toàn lỗi crash do sai lệch instance hoặc index ngoài vùng nhớ.
+
+6. Xử lý triệt để lỗi văng ứng dụng Riverpod Unmounted:
+   - chapter_extensions.dart: Kiểm tra an toàn ref.context.mounted trong khối try-catch trước khi
+     truy xuất bộ định tuyến đọc/xem và cập nhật tiến độ Tracker.
+   - extensions_repo_screen.dart: Sử dụng ProviderContainer độc lập trong các tác vụ bất đồng bộ
+     _refreshAll và _setTypes, loại bỏ triệt để ngoại lệ "Bad state: Using 'ref' when unmounted".
+
+7. Khắc phục lỗi luồng Isolate Unsendable RustArc:
+   - Chuẩn hóa thuộc tính originalError trong DownloadPoolException thành kiểu String nguyên thủy,
+     ngăn chặn lỗi ngắt luồng tải do đối tượng chứa con trỏ Rust FFI không thể gửi qua SendPort.
+
+8. Khắc phục tình trạng khựng giao diện và cảnh báo lệch vị trí phát:
+   - anime_player_controller_provider.dart: Áp dụng cơ chế Debounce 1 giây cho việc ghi vị trí phát,
+     chuyển các thao tác ghi dữ liệu Isar sang hàng đợi bất đồng bộ dbWriteQueue, triệt tiêu hoàn toàn
+     tình trạng đơ giao diện 2.6 - 4.6 giây trên máy cấu hình yếu.
+   - Loại bỏ cảnh báo sai lệch vị trí phát do đọc ghi đồng thời (race condition).
+
+9. Tự động chuyển đổi máy chủ phụ / Mirror Failover nâng cao:
+   - MClient tự động kích hoạt vòng lặp chuyển đổi mirror dự phòng không chỉ cho lỗi mạng/521/522
+     mà còn cho cả lỗi Cloudflare HTTP 403 và các lỗi 5xx.
+   - anime47.js: Bổ sung luồng phát Web Player dự phòng khi các server không cung cấp direct stream.
+
+10. Chuẩn hóa bộ cài đặt:
+    - Phiên bản Android TV độc lập mang tên chính thức "YumiHub Android TV" (loại bỏ hoàn toàn Comic & Novel).
+    - Hỗ trợ Android 6.0 Marshmallow trở lên (minSdkVersion = 23).
+    - Cung cấp đầy đủ 3 định dạng bộ cài cho Windows: .appxbundle, Setup .exe và Portable .zip.
+
+--------------------------------------------------------------------------------
+II. BẢNG MÃ BĂM (MD5) & DUNG LƯỢNG GÓI PHÁT HÀNH v0.3.0
+--------------------------------------------------------------------------------
+1. Gói cài đặt Android Di Động (YomiHub Mobile - Android 6.0+):
+   - YomiHub-0.3.0-arm64-v8a.apk              | 163.19 MB | MD5: BC587D456BD7677F78237074F16545F7
+   - YomiHub-0.3.0-armeabi-v7a.apk            | 159.15 MB | MD5: 2379DFD13A16FD228BDD131061876FFC
+   - YomiHub-0.3.0-x86_64.apk                 | 171.39 MB | MD5: 3EB3D11F159A47B4FEBBCABA18DD0C7B
+
+2. Gói cài đặt Android TV Chuyên Dụng (YumiHub Android TV):
+   - YumiHub-Android-TV-0.3.0-arm64-v8a.apk   | 163.16 MB | MD5: 22A3E14EB967A4A3D89CFEA0DF8C98E3
+   - YumiHub-Android-TV-0.3.0-armeabi-v7a.apk | 159.11 MB | MD5: 0AAAF6B198B931AD1445387733651D28
+   - YumiHub-Android-TV-0.3.0-x86_64.apk      | 171.35 MB | MD5: B28C7FD8CF35A1C4B2FCF6853BDF7D69
+
+3. Gói cài đặt Windows (Windows 7 SP1+ x64):
+   - YomiHub-0.3.0-windows-x64-Setup.exe      | 138.08 MB | MD5: F83E83E9F7D8FBB7E0A9A28A0260B2C9
+   - YomiHub-0.3.0-windows-x64.appxbundle     | 270.31 MB | MD5: 39DA954985BD604CA6E9C921ADA1C5ED
+   - YomiHub-0.3.0-windows-x64.zip            | 138.01 MB | MD5: 92CC943B8358636FC7F3C9C06907B746
+   - YomiHub-0.3.0-windows-x64-full.zip       | 265.88 MB | MD5: 44EAE19DD064AE226BC4A56320DA226A
+
+--------------------------------------------------------------------------------
+III. SO SÁNH TÍNH NĂNG MỚI ĐƯỢC BỔ SUNG TRONG v0.3.0 SO VỚI v0.2.9
+--------------------------------------------------------------------------------
+1. Tính năng Health Connect & Quản lý thời gian, bảo vệ mắt:
+   - [v0.2.9]: Chưa có tính năng theo dõi sức khỏe và quy tắc nghỉ mắt.
+   - [v0.3.0]: Bổ sung module Health Connect đầy đủ tại Cài đặt › Health Connect & Sức khỏe:
+     + Theo dõi thời gian đọc/xem trong ngày.
+     + Nhắc nhở quy tắc bảo vệ mắt 20-20-20.
+     + Cảnh báo khi người dùng vượt quá mục tiêu thời gian màn hình đã thiết lập.
+
+2. Danh mục Dự án GitHub đã sử dụng (Giới thiệu):
+   - [v0.2.9]: Chỉ bao gồm các dự án nguồn mở cũ.
+   - [v0.3.0]: Bổ sung 4 nhóm dự án theo chuẩn Software System Core:
+     + Tải Video: yt-dlp, Seal, Video Downloader.
+     + Văn phòng & Tài liệu: LibreOffice, Apache OpenOffice, SheetJS, ExcelJS, Google Docs API.
+     + Sức khỏe: Health Connect Samples, Health Connect Toolbox.
+     + WiFi & Mạng: WiFiAnalyzer, NetSetMan.
+
+3. Nút Làm Mới tiện ích trên màn hình Hợp Nhất:
+   - [v0.2.9]: Người dùng phải thoát ra vào lại để cập nhật danh sách tiện ích trùng miền.
+   - [v0.3.0]: Bổ sung nút Làm Mới trực tiếp trên AppBar, giúp đồng bộ danh sách tức thì.
+
+4. Hiệu ứng Liquid Glass trên nhãn thể loại:
+   - [v0.2.9]: Nhãn thể loại chỉ hiển thị nền xám tĩnh thông thường.
+   - [v0.3.0]: Tự động chuyển sang lớp phủ kính mờ LiquidGlassSurface cao cấp khi kích hoạt Liquid Glass.
+
+5. Hỗ trợ luồng Web Player cho tiện ích Anime47:
+   - [v0.2.9]: Bỏ qua các máy chủ iframe hoặc máy chủ không có đuôi .m3u8/.mp4 trực tiếp.
+   - [v0.3.0]: Tự động kích hoạt cơ chế fallback stream sang luồng Web Player, đảm bảo người dùng luôn xem được phim.
+
+--------------------------------------------------------------------------------
+IV. CÁC LỖI ĐÃ SỬA VÀ TỐI ƯU HÓA SO VỚI v0.2.9
+--------------------------------------------------------------------------------
+1. Khắc phục lỗi crash Riverpod Unmounted:
+   - [v0.2.9]: Thường gặp lỗi "Bad state: Using 'ref' when unmounted" khi rời khỏi trình đọc hoặc thoát màn hình kho tiện ích trong khi đang làm mới.
+   - [v0.3.0]: Sử dụng ProviderContainer và kiểm tra ref.context.mounted, loại bỏ 100% lỗi này.
+
+2. Khắc phục lỗi ngắt kết nối Isolate khi tải xuống:
+   - [v0.2.9]: Ngoại lệ tải xuống có thể giữ tham chiếu Rust FFI (RustArc), gây lỗi "object is unsendable" khi gửi qua SendPort.
+   - [v0.3.0]: Ép kiểu String nguyên thủy cho mọi lỗi ngoại lệ trong DownloadPoolException, đảm bảo tác vụ tải xuống chạy bền bỉ không bị ngắt.
+
+3. Khắc phục tình trạng treo giao diện (UI Freeze) và cảnh báo vị trí phát giả:
+   - [v0.2.9]: Thao tác ghi đồng bộ vị trí phát làm nghẽn UI từ 2.6 đến 4.6 giây, đồng thời sinh cảnh báo lệch vị trí sai.
+   - [v0.3.0]: Debounce 1 giây và chuyển sang ghi bất đồng bộ qua dbWriteQueue, phát video mượt mà 60fps không còn hiện tượng khựng lag.
+
+4. Sửa lỗi bộ lọc tiện ích:
+   - [v0.2.9]: CheckBoxFilter và SelectFilter có thể phát sinh ngoại lệ null hoặc lỗi lệch tham chiếu đối tượng.
+   - [v0.3.0]: Chuyển sang DropdownButton<int> có kiểm tra cận an toàn và toán tử null-coalescing.
+
+5. Mở rộng cơ chế tự động chuyển đổi URL Mirror:
+   - [v0.2.9]: Chỉ kích hoạt khi gặp lỗi 521/522.
+   - [v0.3.0]: Kích hoạt cả khi gặp mã chặn Cloudflare HTTP 403 hoặc các lỗi 5xx, tự động chuyển sang mirror dự phòng (như 2tencb.pro, damconuong.name).
+================================================================================

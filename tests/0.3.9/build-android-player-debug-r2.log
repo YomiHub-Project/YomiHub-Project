@@ -1,0 +1,46 @@
+Running Gradle task 'assembleDebug'...                          
+WARNING: A restricted method in java.lang.System has been called
+WARNING: java.lang.System::load has been called by net.rubygrapefruit.platform.internal.NativeLibraryLoader in an unnamed module (file:/D:/yh/gradle-home/wrapper/dists/gradle-9.3.1-bin/4iwve1s7rrki1gr1kjls8wdz6/gradle-9.3.1/lib/native-platform-0.22-milestone-29.jar)
+WARNING: Use --enable-native-access=ALL-UNNAMED to avoid a warning for callers in this module
+WARNING: Restricted methods will be blocked in a future release unless native access is enabled
+
+The message received from the daemon indicates that the daemon has disappeared.
+Build request sent: Build{id=0c1117ba-29b5-4718-95da-25804c7ede2f, currentDir=D:\A.I Project\yh\build\mangayomi\android}
+Attempting to read last messages from the daemon log...
+Daemon pid: 9532
+  log file: D:\A.I Project\yh\gradle-home\daemon\9.3.1\daemon-9532.out.log
+----- Last 20 lines from daemon log file - daemon-9532.out.log -----
+2026-10-26T10:28:52.908+0700 [DEBUG] [org.gradle.launcher.daemon.server.SynchronizedDispatchConnection] thread 38: received class org.gradle.launcher.daemon.protocol.Build
+2026-10-26T10:28:52.908+0700 [DEBUG] [org.gradle.launcher.daemon.server.DefaultDaemonConnection] thread 38: Received non-IO message from client: Build{id=0c1117ba-29b5-4718-95da-25804c7ede2f, currentDir=D:\A.I Project\yh\build\mangayomi\android}
+2026-10-26T10:28:52.909+0700 [INFO] [org.gradle.launcher.daemon.server.DefaultIncomingConnectionHandler] Received command: Build{id=0c1117ba-29b5-4718-95da-25804c7ede2f, currentDir=D:\A.I Project\yh\build\mangayomi\android}.
+2026-10-26T10:28:52.909+0700 [DEBUG] [org.gradle.launcher.daemon.server.DefaultIncomingConnectionHandler] Starting executing command: Build{id=0c1117ba-29b5-4718-95da-25804c7ede2f, currentDir=D:\A.I Project\yh\build\mangayomi\android} with connection: socket connection from /127.0.0.1:49894 to /127.0.0.1:49895.
+2026-10-26T10:28:52.911+0700 [DEBUG] [org.gradle.launcher.daemon.server.DaemonStateCoordinator] Command execution: started DaemonCommandExecution[command = Build{id=0c1117ba-29b5-4718-95da-25804c7ede2f, currentDir=D:\A.I Project\yh\build\mangayomi\android}, connection = DefaultDaemonConnection: socket connection from /127.0.0.1:49894 to /127.0.0.1:49895] after 0.0030666666666666668 minutes of idle
+2026-10-26T10:28:52.911+0700 [INFO] [org.gradle.launcher.daemon.server.DaemonRegistryUpdater] Marking the daemon as busy, address: [cc02eedd-cfd1-4021-9571-d020cd5a9179 port:49894, addresses:[localhost/127.0.0.1]]
+2026-10-26T10:28:52.911+0700 [DEBUG] [org.gradle.launcher.daemon.registry.PersistentDaemonRegistry] Marking busy by address: [cc02eedd-cfd1-4021-9571-d020cd5a9179 port:49894, addresses:[localhost/127.0.0.1]]
+2026-10-26T10:28:52.912+0700 [DEBUG] [org.gradle.cache.internal.DefaultFileLockManager] Waiting to acquire exclusive lock on daemon addresses registry.
+2026-10-26T10:28:52.913+0700 [DEBUG] [org.gradle.cache.internal.DefaultFileLockManager] Lock acquired on daemon addresses registry.
+2026-10-26T10:28:52.914+0700 [DEBUG] [org.gradle.cache.internal.DefaultFileLockManager] Releasing lock on daemon addresses registry.
+2026-10-26T10:28:52.915+0700 [DEBUG] [org.gradle.launcher.daemon.server.DaemonStateCoordinator] resetting idle timer
+2026-10-26T10:28:52.915+0700 [DEBUG] [org.gradle.launcher.daemon.server.DaemonStateCoordinator] daemon is running. Sleeping until state changes.
+2026-10-26T10:28:52.916+0700 [INFO] [org.gradle.launcher.daemon.server.exec.StartBuildOrRespondWithBusy] Daemon is about to start building Build{id=0c1117ba-29b5-4718-95da-25804c7ede2f, currentDir=D:\A.I Project\yh\build\mangayomi\android}. Dispatching build started information...
+2026-10-26T10:28:52.916+0700 [DEBUG] [org.gradle.launcher.daemon.server.SynchronizedDispatchConnection] thread 40: dispatching org.gradle.launcher.daemon.protocol.BuildStarted@3a3009eb
+2026-10-26T10:28:52.918+0700 [DEBUG] [org.gradle.launcher.daemon.server.exec.EstablishBuildEnvironment] Configuring env variables: [PATH, BROWSER_USE_ACCESS_VERIFYING_IDENTITY, POWERSHELL_EXECUTABLE, ALLUSERSPROFILE, ANDROID_HOME, GH_PAGER, PROGRAMFILES, COLORTERM, PSMODULEPATH, DIRNAME, USERNAME, CODEX_TASK_WORKSPACE_VERIFYING_IDENTITY, CMD_LINE_ARGS, CARGO_HOME, EXIT_WITH_ERRORLEVEL, PATHEXT, PAGER, SNAPSHOT_PATH, CODEX_WINDOWS_SANDBOX_PACKAGE_FAMILY, HOMEPATH, LC_ALL, PROCESSOR_IDENTIFIER, PUBLIC, ZSH_TMUX_AUTOSTARTED, LC_CTYPE, CACHE_DIR, CODEX_SESSION_ID, ZES_ENABLE_SYSMAN, _SKIP, JAVA_HOME, FLUTTER_TOOLS_DIR, PROMPT, RUST_LOG, PROGRAMFILES(X86), TERM, APPDATA, GRADLE_USER_HOME, CODEX_APPLY_PATCH_PRESERVE_LINE_ENDINGS, JAVA_EXE, CODEX_THREAD_ID, DART, DISABLE_AUTO_UPDATE, COMPUTERNAME, APP_BASE_NAME, ZSH_TMUX_AUTOSTART, =D:, FLUTTER_ALREADY_LOCKED, HOMEDRIVE, CODEX_TECTONIC_PATH, NUMBER_OF_PROCESSORS, USERDOMAIN_ROAMINGPROFILE, PROCESSOR_LEVEL, SYSTEMDRIVE, GIT_PAGER, CODEX_MCP_NODE_PATH, CODEX_SHELL, PROCESSOR_ARCHITECTURE, DRIVERDATA, CODEX_APP_TOOLS_PIPE_PATH, RUSTUP_HOME, PROGRAMDATA, CODEX_APP_RUNTIME_CLI_PATH, CODEX_INTERNAL_ORIGINATOR_OVERRIDE, ONEDRIVE, APP_HOME, CODEX_SAGE_BACKFILL_TRACKER_TAB_REUSE, MINGIT_PATH, CODEX_SANDBOX_NETWORK_DISABLED, SHELL, ONEDRIVECONSUMER, DASH__TOOL, CODEX_PERMISSION_PROFILE, SHARED_BIN, WINDIR, LOG_FORMAT, GIT_CONFIG_GLOBAL, DASH__SUPPRESS_ANALYTICS, LOCALAPPDATA, COMMONPROGRAMFILES(X86), USERDOMAIN, DART_SDK_PATH, LOGONSERVER, FLUTTER_ROOT, LANG, PROGRAMW6432, SYSTEMROOT, NO_COLOR, CODEX_CI, OS, COMMONPROGRAMW6432, COMMONPROGRAMFILES, COMSPEC, CODEX_TOOL_CALL_ID, ANDROID_SDK_ROOT, PROCESSOR_REVISION, PUB_CACHE, CLASSPATH, TEMP, USERPROFILE, TMP, CODEX_VERSION]
+2026-10-26T10:28:52.923+0700 [DEBUG] [org.gradle.launcher.daemon.server.exec.LogToClient] About to start relaying all logs to the client via the connection.
+2026-10-26T10:28:52.923+0700 [INFO] [org.gradle.launcher.daemon.server.exec.LogToClient] The client will now receive all logging from the daemon (pid: 9532). The daemon log file: D:\A.I Project\yh\gradle-home\daemon\9.3.1\daemon-9532.out.log
+2026-10-26T10:28:52.932+0700 [INFO] [org.gradle.launcher.daemon.server.exec.LogAndCheckHealth] Starting build in new daemon [memory: 4 GiB]
+2026-10-26T10:28:52.936+0700 [DEBUG] [org.gradle.launcher.daemon.server.exec.ExecuteBuild] The daemon has started executing the build.
+2026-10-26T10:28:52.936+0700 [DEBUG] [org.gradle.launcher.daemon.server.exec.ExecuteBuild] Executing build with daemon context: DefaultDaemonContext[uid=9002f4a6-923b-4a46-9552-5d76c730b2ee,javaHome=D:\Programs\ADS\jbr,javaVersion=25,javaVendor=JetBrains s.r.o.,daemonRegistryDir=D:\A.I Project\yh\gradle-home\daemon,pid=9532,idleTimeout=10800000,priority=NORMAL,applyInstrumentationAgent=true,nativeServicesMode=ENABLED,daemonOpts=-XX:MaxMetaspaceSize=512m,-XX:+HeapDumpOnOutOfMemoryError,-Xmx4096M,-Dfile.encoding=UTF-8,-Duser.country=US,-Duser.language=en,-Duser.variant]----- End of the daemon log -----
+
+
+FAILURE: Build failed with an exception.
+
+* What went wrong:
+Gradle build daemon disappeared unexpectedly (it may have been killed or may have crashed)
+
+* Try:
+> Run with --stacktrace option to get the stack trace.
+> Run with --info or --debug option to get more log output.
+> Run with --scan to get full insights from a Build Scan (powered by Develocity).
+> Get more help at https://help.gradle.org.
+Running Gradle task 'assembleDebug'...                            138,2s
+Gradle task assembleDebug failed with exit code 1

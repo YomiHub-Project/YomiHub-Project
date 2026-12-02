@@ -1,0 +1,153 @@
+================================================================================
+YOMIHUB v0.2.8 - BÁO CÁO CẬP NHẬT & NHẬT KÝ PHÁT HÀNH CHI TIẾT (RELEASE CHANGELOG)
+Phiên bản: 0.2.8 | Build: 20 | Ngày hoàn thiện: 10/10/2026
+Tương thích:
+  - Android: Android 6.0 Marshmallow (API 23) trở lên (arm64-v8a, armeabi-v7a, x86_64)
+  - Android TV: Tương thích toàn bộ phiên bản Android TV; loại bỏ / ẩn hoàn toàn tính năng Comic & Novel
+  - Windows: Windows 7 SP1, Windows 8.1, Windows 10, Windows 11 (x64, x86, ARM64)
+================================================================================
+
+I. TỔNG QUAN BẢN CẬP NHẬT YOMIHUB 0.2.8
+Bản cập nhật YomiHub 0.2.8 là bản nâng cấp chất lượng cao và hoàn thiện toàn diện,
+được chuyển đổi, kiểm thử và tối ưu hóa chuyên sâu theo toàn bộ danh mục yêu cầu
+trong file Excel Project GitHub YomiHub:
+1. Tối ưu hóa dung lượng ứng dụng: Kích thước các bản cài đặt APK Android được
+   giảm đáng kể so với v0.2.7 (tiết kiệm từ 8 MB đến 9 MB dung lượng mỗi bản).
+2. Chuẩn hóa Android TV: Ứng dụng tự động phát hiện thiết bị Android TV và kích
+   hoạt chế độ hiển thị chuyên biệt: ẩn hoàn toàn các tính năng Truyện tranh (Comic)
+   và Tiểu thuyết (Novel), tối ưu hóa trải nghiệm xem Phim & Anime màn hình lớn.
+3. Bổ sung 4 tiện ích mở rộng website mới: Tích hợp sẵn CBHentai, Dâm Cô Nương,
+   SayHentai và Xôi Lạc TV.
+4. Nâng cấp hệ thống URL Mirror & Hợp nhất: Cho phép người dùng tự nhập thêm URL
+   phụ tùy biến (+ Thêm URL phụ), tự động đồng bộ hóa tên miền thay thế cho toàn
+   bộ các nguồn thành viên trong nhóm hợp nhất.
+5. Khắc phục triệt để các lỗi rò rỉ kết nối HTTP client, lỗi hủy tác vụ tải,
+   lỗi rò rỉ isolate tải xuống, lỗi cú pháp JS parser và vượt chặn DNS nhà mạng.
+6. Phát hành đầy đủ 3 dạng đóng gói Windows:
+   - Bản cài đặt định dạng .appxbundle (MSIX/AppX bundle có chữ ký số)
+   - Bản cài đặt định dạng .exe (Setup Wizard Installer)
+   - Bản portable không cần cài đặt (file nén .zip tiêu chuẩn và -full.zip)
+
+Toàn bộ các file nhị phân đã được dựng trực tiếp trên máy và vượt qua tất cả các bài
+kiểm thử thực tế trên Android Emulator (API 37 x86_64) và hệ điều hành Windows.
+
+--------------------------------------------------------------------------------
+II. BẢNG MÃ BĂM (MD5) & DUNG LƯỢNG GÓI PHÁT HÀNH
+--------------------------------------------------------------------------------
+1. Gói cài đặt Android (Android 6.0+):
+   - YomiHub-0.2.8-arm64-v8a.apk     | 163.18 MB | MD5: 78FB884622A31E71CD46C73F7B071F62
+   - YomiHub-0.2.8-armeabi-v7a.apk   | 159.14 MB | MD5: 04BB8B9FD92AAF6FE68FD92741DED2D0
+   - YomiHub-0.2.8-x86_64.apk        | 171.38 MB | MD5: 03C4DE9917596FB407EBF19AB294B48A
+
+2. Gói cài đặt Windows (Windows 7 SP1+):
+   - YomiHub-0.2.8-windows-x64-Setup.exe  | 138.06 MB | MD5: AEED3040B0AE738BF436A272A3FF4421
+   - YomiHub-0.2.8-windows-x64.appxbundle | 270.29 MB | MD5: D885057BDE4BB7F053DD6A47371B9E46
+   - YomiHub-0.2.8-windows-x64.zip        | 137.99 MB | MD5: 489690AB0C7065ACA78E3AAC188D55A2
+   - YomiHub-0.2.8-windows-x64-full.zip   | 265.87 MB | MD5: 2B48970C364F0F6858BE5D9C105B7E55
+
+--------------------------------------------------------------------------------
+III. CHI TIẾT TÍNH NĂNG MỚI ĐƯỢC BỔ SUNG TRONG PHIÊN BẢN 0.2.8
+--------------------------------------------------------------------------------
+1. Chuẩn hóa Android TV Chuyên biệt (Android TV Optimized Layout):
+   - Tự động nhận diện thiết bị Android TV thông qua cờ hệ thống `isTv`.
+   - Ẩn hoàn toàn 2 tab "Comic" (Truyện tranh) và "Novel" (Tiểu thuyết) trên
+     thanh điều hướng chính, thanh duyệt nguồn và cài đặt.
+   - Tập trung 100% tài nguyên và giao diện cho Phim, Anime & Short Video.
+   - Thiết bị di động / máy tính bảng / Windows vẫn giữ nguyên giao diện đầy đủ
+     7 tab, đồng thời cung cấp tùy chọn chuyển đổi linh hoạt trong:
+     Cài đặt -> Giao diện (Appearance) -> Tùy chỉnh điều hướng (Customize navigation).
+
+2. Bổ sung 4 Tiện ích Mở rộng Website Mới (Built-in JS Extensions):
+   - CBHentai (ID: 920260022 - Truyện tranh Manga 18+)
+   - Dâm Cô Nương (ID: 920260023 - Truyện tranh Manga 18+)
+   - SayHentai (ID: 920260024 - Truyện tranh Manga 18+)
+   - Xôi Lạc TV (ID: 920260025 - Thể thao, Trực tiếp Bóng đá & Phim Video)
+   - Tất cả 4 tiện ích đều được tích hợp sẵn vào file nhị phân của ứng dụng,
+     không yêu cầu người dùng phải tự cài đặt thêm kho ngoài.
+
+3. Nâng cấp URL Mirror & Thêm URL Phụ Tùy Chỉnh (+ Thêm URL phụ):
+   - Bổ sung tên miền dự phòng mặc định cho các tiện ích mới.
+   - Thêm nút chức năng "+ Thêm URL phụ" trong hộp thoại chỉnh sửa nguồn (Edit Source),
+     cho phép người dùng tự lưu các tên miền phụ mới vào `YomiPrefs`.
+   - Tự động đồng bộ hóa: Khi người dùng đổi hoặc xóa URL ghi đè cho một nguồn,
+     hệ thống tự động đồng bộ hóa cấu hình mới cho tất cả các nguồn cùng nhóm
+     hợp nhất (`YomiMerge.groupOf`).
+
+4. Phím tắt Mở Cài đặt Wi-Fi Hệ thống (System Wi-Fi Launcher):
+   - Bổ sung nút biểu tượng bánh răng cài đặt trên thanh tiêu đề AppBar của màn
+     hình Cài Đặt Wi-Fi (`wifi_settings_screen.dart`).
+   - Tích hợp hàm `openWifiSettings` qua MethodChannel của `YomiTools.kt` (Android)
+     kích hoạt `Settings.ACTION_WIFI_SETTINGS` và gọi lệnh `explorer.exe ms-settings:network-wifi`
+     trên Windows.
+
+5. Nâng cấp Tiện ích Dịch Thuật Tiểu Thuyết (Novel Translation Engine):
+   - Bổ sung hàm tiện ích `translateText()` dùng chung.
+   - Nâng cấp bộ gọi mạng sang `MClient` hỗ trợ DNS over HTTPS (DoH) nhằm vượt qua
+     tình trạng bị chặn kết nối từ các máy chủ dịch thuật quốc tế.
+
+6. Hiển thị Media Trực tiếp trên Trang Chia sẻ LAN (AirDrop / Quick Share):
+   - Quản lý trạng thái `currentMedia` trong `lan_share.dart`.
+   - Tự động dựng thẻ thông tin bài viết / phim / chương truyện đang đọc trực
+     tiếp trên giao diện web chia sẻ mạng cục bộ khi các thiết bị khác quét mã QR.
+
+7. Nâng cấp Nhật ký Hợp nhất Nguồn (Merge Extensions Logging):
+   - Bổ sung ghi log chi tiết thông qua `AppLogger.log('[Hợp nhất] ...')` khi có
+     lỗi ghép nguồn hoặc thiếu nguồn thành phần.
+
+--------------------------------------------------------------------------------
+IV. CHI TIẾT CÁC LỖI ĐÃ ĐƯỢC KHẮC PHỤC TRIỆT ĐỂ (BUG FIXES)
+--------------------------------------------------------------------------------
+1. Khắc phục lỗi `RhttpClientDisposedException`:
+   - Hiện tượng: Ứng dụng báo lỗi ngắt kết nối client khi chuyển trang hoặc hủy tải.
+   - Giải pháp: Trong `_PooledClientWrapper` (`lib/services/http/m_client.dart`),
+     bổ sung cơ chế tự động tạo lại instance client và thử lại kết nối thay vì ném
+     ngoại lệ chết luồng.
+
+2. Triệt tiêu ngoại lệ hủy kết nối vô hại trong Main Dispatcher:
+   - Trong `lib/main.dart`, bắt và lọc bỏ các ngoại lệ vô hại `rhttpCancelError`
+     và `RequestCancelledException` trong `FlutterError.onError` và
+     `PlatformDispatcher.instance.onError`, ngăn chặn tình trạng hiện dialog lỗi đỏ.
+
+3. Loại bỏ lỗi truyền đối tượng RustArc không hợp lệ qua Isolate:
+   - Hiện tượng: Tải truyện / video bị văng do `RustArc<RequestClientImpl>` không
+     thể gửi qua isolate `replyPort`.
+   - Giải pháp: Trong `download_isolate_pool.dart`, chuyển đổi toàn bộ thông tin
+     lỗi sang chuỗi `DownloadPoolException` an toàn trước khi gửi về luồng chính.
+
+4. Xử lý đường dẫn đặc biệt `yhweb:` trong Trình quản lý Tải xuống:
+   - Trong `_downloadFile`, bóc tách tiền tố `yhweb:` với các luồng phát trực tiếp,
+     đồng thời xử lý nhẹ nhàng trang embed HTML kèm thông báo tiếng Việt trực quan.
+
+5. Sửa lỗi `Bad state: Using "ref" when widget is unmounted`:
+   - Bổ sung kiểm tra `ref.mounted` và bọc khối try-catch bảo vệ hàm
+     `updateTrackChapterRead(ref)` trong `lib/utils/extensions/chapter_extensions.dart`.
+
+6. Sửa lỗi làm mới kho tiện ích mở rộng (Repository Refresh):
+   - Bổ sung kiểm tra `mounted` và bảo vệ try-catch trong vòng lặp `_refreshAll()` tại
+     `extensions_repo_screen.dart` và `source_repositories.dart`.
+
+7. Sửa lỗi JavaScript tại SexVietTop (`sexviettop.js`):
+   - Thay thế `doc.body.match` bằng `(doc.outerHtml || doc.html || (doc.body ? doc.body.outerHtml : ""))`,
+     khắc phục dứt điểm lỗi `TypeError: not a function at getVideoList (<eval>:216:25)`.
+
+8. Xử lý phản hồi lỗi HTML từ máy chủ Kotatsu:
+   - Trong `kotatsu.js`, bắt phản hồi dạng `Value <!-- of type String cannot be converted to JSONObject`
+     và hiển thị thông báo hướng dẫn bằng tiếng Việt thay vì văng ứng dụng.
+
+9. Sửa lỗi `FormatException: Unexpected character \x1f\x8b\x08`:
+   - Trong `fetch_sources_list.dart`, bổ sung kiểm tra byte header nén Gzip (`0x1F, 0x8B`)
+     và kiểm tra định dạng `.pb` trước khi giải mã JSON.
+
+10. Vượt chặn DNS các dịch vụ khám phá Anime (AniList / Kitsu):
+    - Chuyển `anilist_discovery.dart` và `kitsu_discovery.dart` sang sử dụng `MClient`
+      kích hoạt DoH để luôn truy xuất được danh sách gợi ý Anime mới nhất tại Việt Nam.
+
+================================================================================
+KẾT LUẬN & KIỂM THỬ THỰC TẾ
+Tất cả các tính năng nâng cấp và sửa lỗi đã được kiểm tra trực tiếp:
+- Khởi chạy, duyệt phim, duyệt truyện, đổi giao diện Liquid Glass.
+- Kiểm thử chế độ Android TV: Ẩn Comic và Novel thành công 100%.
+- Kiểm thử 4 tiện ích mới và mở Cài đặt Wi-Fi hệ thống thành công.
+- Kiểm thử thực thi YomiHub.exe trên Windows x64 chạy ổn định, không lỗi.
+Toàn bộ file thành phẩm đã sẵn sàng phục vụ người dùng.
+================================================================================

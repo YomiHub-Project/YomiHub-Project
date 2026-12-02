@@ -1,0 +1,130 @@
+================================================================================
+                    YOMIHUB / YUMIHUB RELEASE CHANGELOG v0.3.5
+                               (Build 27 - 2026-10-24)
+================================================================================
+
+1. TỔNG QUAN PHIÊN BẢN (VERSION OVERVIEW)
+- Phiên bản ứng dụng: 0.3.5 (Build Number: 27)
+- Định danh User-Agent: YomiHub/0.3.5
+- Tương thích nền tảng:
+  + Android Mobile: Android 6.0 (API 23) trở lên, hỗ trợ tách file APK theo từng kiến trúc CPU: arm64-v8a, armeabi-v7a, x86_64.
+  + Android TV: Tất cả các phiên bản Android TV / Google TV (tách thành file APK riêng mang tên "YumiHub Android TV", phiên bản 0.3.5, loại bỏ hoàn toàn tính năng Comic & Novel, tối ưu hoàn hảo cho điều khiển D-pad Remote).
+  + Windows: Windows 7 SP1, Windows 8, Windows 8.1, Windows 10, Windows 11 (x64, x86, ARM64) với đầy đủ 3 định dạng:
+    * Bản cài đặt tự động dạng .exe (Setup Wizard có giao diện, tạo shortcut desktop & start menu)
+    * Bản cài đặt đóng gói .appxbundle (Sideload / Store package đi kèm chứng chỉ YomiHub-RootCA.cer)
+    * Bản Portable ZIP không cần cài đặt (bao gồm bản tiêu chuẩn và bản full tích hợp M-Extension-Server JRE, Tor, Xray).
+
+--------------------------------------------------------------------------------
+2. DANH SÁCH TỆP TIN XUẤT XƯỞNG & MÃ BĂM TOÀN VẸN (DELIVERABLES & CHECKSUMS)
+--------------------------------------------------------------------------------
+[Android Mobile APKs - YomiHub 0.3.5]
+* YomiHub-0.3.5-arm64-v8a.apk
+  - Dung lượng: 163.24 MB (171,167,877 bytes)
+  - MD5:    C65B6D13FAA8922EB6D19C1A44905F3A
+  - SHA256: CA14ECB819178D69D2762921478CB63E5A1C2C1EAA79D246BF035EC50C9CC4B4
+
+* YomiHub-0.3.5-armeabi-v7a.apk
+  - Dung lượng: 159.21 MB (166,939,001 bytes)
+  - MD5:    7CF41EEB7921579326F353C93EF44AE8
+  - SHA256: C1EF72B957CC1A128D092C0EB89053471ECA3DB1AF2CCEA0BB897802D54FF974
+
+* YomiHub-0.3.5-x86_64.apk
+  - Dung lượng: 171.43 MB (179,762,337 bytes)
+  - MD5:    B60BE48DED58D382CF17E95A509D12C1
+  - SHA256: 4BD51225D43A760071D07AD95E8F8D0A0B3A150B72ACE18A984E39F49C8F2E40
+
+[Android TV APKs - YumiHub Android TV 0.3.5]
+* YumiHub-Android-TV-0.3.5-arm64-v8a.apk
+  - Dung lượng: 163.20 MB (171,125,393 bytes)
+  - MD5:    6C0254B10F46333C7238488A693C9565
+  - SHA256: C80EB25556583A2A4E5C58FD43937A31A40A32354FD7FA5979B3C7DA8A7072AC
+
+* YumiHub-Android-TV-0.3.5-armeabi-v7a.apk
+  - Dung lượng: 159.16 MB (166,887,473 bytes)
+  - MD5:    6CF2D05AF6FD9B7A0180F6220906ECD9
+  - SHA256: DF240EE0056C038A35A592DB72DC5E96054686159AFD54E722CC998A4C0121E9
+
+* YumiHub-Android-TV-0.3.5-x86_64.apk
+  - Dung lượng: 171.39 MB (179,719,825 bytes)
+  - MD5:    B6C8359AD75E918873BDFED2C7770336
+  - SHA256: BCB7600E9434FBA4B8B62074B30F0CB79C32283F877FBC8C12F7BAC01EDD3C9C
+
+[Windows Packages - YomiHub 0.3.5 x64 / x86 / ARM64]
+* YomiHub-0.3.5-windows-x64-Setup.exe (Bản cài đặt tự động)
+  - Dung lượng: 138.13 MB (144,839,680 bytes)
+  - MD5:    B07167E318B6CB2F169E968F45C5FD83
+  - SHA256: 5426B3AE65D7A1EB57DFED746136A0BAE6A81702A9AF255D2A754CBFB5D6CC37
+
+* YomiHub-0.3.5-windows-x64.appxbundle (Bản Windows Store / Sideload có chứng chỉ số)
+  - Dung lượng: 270.35 MB (283,484,195 bytes)
+  - MD5:    B1645938844FEB3B66E028454510714B
+  - SHA256: 054B5B28899FB16481114ECEBB88DDC7893C7C8991DFC4CD69F0ED34599FB46D
+
+* YomiHub-0.3.5-windows-x64.zip (Bản Portable tiêu chuẩn không cần cài đặt)
+  - Dung lượng: 138.06 MB (144,763,678 bytes)
+  - MD5:    5FD2F923830966D980DCB8DA91092EEB
+  - SHA256: 8CC8D9A2927779D8EC6BA4E8B6A181A76FA655BC92265A87FF0CFEA547651B80
+
+* YomiHub-0.3.5-windows-x64-full.zip (Bản Portable tích hợp sẵn M-Extension-Server JRE + Tor + Xray)
+  - Dung lượng: 265.93 MB (278,852,664 bytes)
+  - MD5:    E04A2DD8CC559E9F92D03A1168A9AA66
+  - SHA256: 29E7BAAB76FD3CBA618128D05BF1D0FF50783A185405A4C89D47CE3B5A70333F
+
+--------------------------------------------------------------------------------
+3. CHI TIẾT CÁC TÍNH NĂNG MỚI (NEW FEATURES IN v0.3.5)
+--------------------------------------------------------------------------------
+1. Cập nhật đồng bộ các tiện ích mở rộng tích hợp (Built-in Extensions) lên v0.3.5:
+   - Nâng cấp phiên bản của Phimmoi, MotPhim, HiHiPhim, PhimMoiHD lên 0.3.5.
+   - Cơ chế tự động đảo tên miền dự phòng thông minh (Auto Mirror Failover):
+     + Trong hihiphim.js: Khi địa chỉ chính hihiphim.com gặp lỗi phản hồi HTTP hoặc ngắt kết nối mạng, tiện ích sẽ tự động tái thử qua tên miền phụ hihiphim.co và ngược lại, đảm bảo quá trình tải danh sách phim, chi tiết và luồng m3u8 không bị gián đoạn.
+     + Thêm hihiphim.com và hihiphim.co vào danh mục defaultMirrors trong YomiUrlOverride để người dùng có thể chuyển đổi tên miền nhanh chóng.
+
+2. Tối ưu hóa tính năng Tiếp tục phát video (Video Playback Resume Optimization):
+   - Đảm bảo lưu tức thì vị trí phát hiện tại vào cơ sở dữ liệu Isar ngay khi rời màn hình phát video (`dispose()` trong anime_player_view.dart).
+   - Rút ngắn chu kỳ lưu nền từ 5 giây xuống 3 giây.
+   - Giảm ngưỡng nhận diện xem tiếp từ 2000ms xuống 1000ms.
+   - Bổ sung thông báo trực quan (Toast): "Tiếp tục phát từ mm:ss" khi tự động khôi phục vị trí phát.
+
+3. Tái cấu trúc bất đồng bộ màn hình Hợp nhất nội dung (Async Content Merge Dashboard):
+   - Chuyển toàn bộ quá trình quét và đếm chương/tập từ xử lý đồng bộ trong hàm build() sang mô hình dữ liệu bất đồng bộ `_MergedMangaItem`.
+   - Bổ sung biểu tượng tiến trình tải mượt mà (CircularProgressIndicator) và cập nhật tự động sau mỗi thao tác ghép hoặc hủy hợp nhất mà không bao giờ gây đơ giao diện chính.
+
+4. Nâng cấp bộ khởi chạy Cầu nối Kotatsu (Kotatsu Loopback Bridge Resiliency):
+   - Hoàn thiện logic trong `KotatsuBridge.startIfNeeded()`: Quét toàn diện các nguồn được kích hoạt để phát hiện các nguồn có URL hoặc mã nguồn chứa cổng 47350 / Kotatsu, tự động khởi chạy bridge ngay từ lúc mở ứng dụng.
+
+5. Tách biệt hoàn toàn bản Android TV (YumiHub Android TV 0.3.5):
+   - Tên hiển thị chuẩn xác: "YumiHub Android TV".
+   - Triệt để loại bỏ hai phân hệ Truyện tranh (Comic) và Tiểu thuyết (Novel), tập trung tối đa vào trải nghiệm Phim & Hoạt hình.
+   - Giao diện 10-foot điều hướng hoàn hảo với remote D-pad.
+
+--------------------------------------------------------------------------------
+4. CÁC LỖI ĐÃ KHẮC PHỤC (BUGS FIXED IN v0.3.5)
+--------------------------------------------------------------------------------
+1. Khắc phục lỗi Crash nghiêm trọng tại `/MangaLibrary`:
+   - Hiện tượng: Khi mở ứng dụng hoặc chuyển sang tab Thư viện, ứng dụng bị văng với thông báo lỗi:
+     `FlutterError: Null check operator used on a null value`.
+   - Nguyên nhân: Tab Lịch sử (HistoryTab) trong Thư viện sử dụng toán tử ép kiểu không null (!) trực tiếp trên các bản ghi `date`, `chapterById[...]!`, `mangaById[...]!`. Khi gặp bản ghi có ngày null hoặc đã bị xóa khỏi cơ sở dữ liệu, lỗi null assertion xảy ra.
+   - Khắc phục: Đã thay thế toàn bộ bằng null-safe coalescing (`?? ''`), kiểm tra null trước khi so sánh (`itemComparator`), và loại bỏ hoàn toàn các toán tử ! không an toàn.
+
+2. Khắc phục lỗi ngoại lệ mạng Rust Native `[RhttpUnknownException] relative URL without a base`:
+   - Hiện tượng: Một số tiện ích phát sinh lỗi ngoại lệ rhttp khi nhận URL tương đối.
+   - Nguyên nhân: Thư viện rhttp phía Rust yêu cầu URL tuyệt đối có scheme và host; khi gặp relative URL, client không tự động ghép base host.
+   - Khắc phục: Đã bổ sung bộ phân tích header case-insensitive (Host, Referer, Origin) trong compatible_client.dart và request.dart, tự động ghép host hợp lệ và có fallback host an toàn.
+
+3. Khắc phục lỗi SyntaxError: unexpected token: '<' at parse (native) trong Kotatsu Bridge:
+   - Hiện tượng: Khi cầu nối nội bộ loopback trả về trang HTML thông báo lỗi hoặc Cloudflare, bộ phân tích JSON ném ra lỗi cú pháp do gặp ký tự '<'.
+   - Khắc phục: Đã thêm bộ lọc kiểm tra chuỗi trước khi parse JSON: nếu chuỗi bắt đầu bằng '<' hoặc HTTP >= 400, ứng dụng lập tức trả thông báo tiếng Việt rõ ràng thay vì văng ứng dụng.
+
+4. Khắc phục tình trạng đơ UI (Thread Hang) tại Màn hình Hợp nhất nội dung:
+   - Loại bỏ các truy vấn Isar database lặp đồng bộ bên trong ListView/Card build cycle, giúp cuộn và tương tác đạt 60fps mượt mà.
+
+--------------------------------------------------------------------------------
+5. HƯỚNG DẪN CÀI ĐẶT & SỬ DỤNG
+--------------------------------------------------------------------------------
+- Android Mobile: Cài đặt file APK phù hợp với CPU của thiết bị (đa số điện thoại hiện nay dùng bản arm64-v8a).
+- Android TV: Cài đặt file `YumiHub-Android-TV-0.3.5-*.apk` vào Smart TV / TV Box thông qua USB hoặc ứng dụng Send Files to TV.
+- Windows:
+  + Cách 1 (Khuyên dùng): Chạy `YomiHub-0.3.5-windows-x64-Setup.exe` để cài đặt tự động.
+  + Cách 2: Giải nén `YomiHub-0.3.5-windows-x64.zip` vào thư mục bất kỳ và chạy trực tiếp `YomiHub.exe`.
+  + Cách 3: Chạy file `Install-YomiHub.bat` để tự động import chứng chỉ RootCA và cài đặt gói `YomiHub-0.3.5-windows-x64.appxbundle`.
+================================================================================

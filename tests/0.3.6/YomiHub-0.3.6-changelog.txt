@@ -1,0 +1,98 @@
+================================================================================
+                    YOMIHUB / YUMIHUB RELEASE CHANGELOG v0.3.6
+                                (Build 28 - 2026-10-25)
+================================================================================
+
+1. TỔNG QUAN PHIÊN BẢN (VERSION OVERVIEW)
+- Phiên bản ứng dụng: 0.3.6 (Build Number: 28)
+- Định danh User-Agent: YomiHub/0.3.6
+- Nâng cấp đồng bộ toàn diện trên cả 3 hệ sinh thái: Android Mobile, Android TV và Windows Desktop.
+- Tương thích nền tảng:
+  + Android Mobile: Android 6.0 (API 23) trở lên, xuất xưởng 3 gói APK tối ưu theo kiến trúc CPU (arm64-v8a, armeabi-v7a, x86_64).
+  + Android TV: Tất cả dòng thiết bị Android TV / Google TV, xuất xưởng 3 gói APK riêng biệt "YumiHub Android TV" (loại bỏ hoàn toàn Comic & Novel, tối ưu D-pad remote).
+  + Windows: Windows 7 SP1, Windows 8, Windows 8.1, Windows 10, Windows 11 (x64) với đầy đủ 4 gói phát hành:
+    * Bản cài đặt tự động dạng .exe (Setup Wizard có giao diện, tạo shortcut desktop & start menu)
+    * Bản cài đặt đóng gói .appxbundle (Sideload / Store package đi kèm chứng chỉ số YomiHub-RootCA.cer)
+    * Bản Portable ZIP tiêu chuẩn không cần cài đặt
+    * Bản Portable ZIP Full tích hợp sẵn M-Extension-Server JRE + Tor + Xray.
+
+--------------------------------------------------------------------------------
+2. DANH SÁCH TỆP TIN XUẤT XƯỞNG & MÃ BĂM TOÀN VẸN (DELIVERABLES & CHECKSUMS)
+--------------------------------------------------------------------------------
+[Android Mobile APKs - YomiHub 0.3.6]
+* YomiHub-0.3.6-arm64-v8a.apk
+  - Dung lượng: 163.25 MB (171177993 bytes)
+  - MD5:    E6674EA927BB4FE83BD4047999C0DF93
+  - SHA256: F0B40FD5EFB315D96DC863DD585B5E09F9DD0D05305FDE3B967DD3E1F1D2FF47
+
+* YomiHub-0.3.6-armeabi-v7a.apk
+  - Dung lượng: 159.22 MB (166949705 bytes)
+  - MD5:    58FF1FC8B6C3879AFD8912E59FDAA68B
+  - SHA256: CBEDE327E6F89A2E2EF61106CA86BEF1AEF949239A0808DC3638597C87C26B17
+
+* YomiHub-0.3.6-x86_64.apk
+  - Dung lượng: 171.44 MB (179773053 bytes)
+  - MD5:    514A133AEDDFC4A47F3B1EB47D8D3820
+  - SHA256: 7713276D200A5115CD6C4060DB904DA98B16E778D2BC216DCEC3BBAB6FC99472
+
+[Android TV APKs - YumiHub Android TV 0.3.6]
+* YumiHub-Android-TV-0.3.6-arm64-v8a.apk
+  - Dung lượng: 163.21 MB (171135241 bytes)
+  - MD5:    604829B97D581BDC9E987E9C7AD4CE32
+  - SHA256: E5045D0D47FABD8708DAEA4398DA9F34A056CEB7407F0006FEEB07F130A17F3E
+
+* YumiHub-Android-TV-0.3.6-armeabi-v7a.apk
+  - Dung lượng: 159.17 MB (166897665 bytes)
+  - MD5:    D952EC61C1329C405577A6C8E99BD431
+  - SHA256: 264F2CF865BEA0EDBE1FB26945D1CE37714F391F14560F3E3705E9AC8C4DFC53
+
+* YumiHub-Android-TV-0.3.6-x86_64.apk
+  - Dung lượng: 171.41 MB (179731209 bytes)
+  - MD5:    BF72B658773FEC265C3825FDB628DC9B
+  - SHA256: 43E31F88B2285D87136927FDE4A4701FCBE0F0EB5276926C39C5F83CFFB2EA1D
+
+[Windows Packages - YomiHub 0.3.6 x64]
+* YomiHub-0.3.6-windows-x64-Setup.exe (Bản cài đặt tự động)
+  - Dung lượng: 138.14 MB (144849920 bytes)
+  - MD5:    0AE1C660B4C880D4FEC3E80736642B44
+  - SHA256: B2A4B69D039C837A7EBEC4EB282B47C32A614D5A0A03FFE5B74FA403B15789BD
+
+* YomiHub-0.3.6-windows-x64.appxbundle (Bản Windows Store / Sideload có chứng chỉ số)
+  - Dung lượng: 270.36 MB (283494302 bytes)
+  - MD5:    E1F6CCB30BAB63BE45CD2AEB02B62068
+  - SHA256: 7EDEECE7BD9EA08FF633CDE1C40BFC57F368F87D3A54FE4EF6CC8AB8FC0ED5AB
+
+* YomiHub-0.3.6-windows-x64.zip (Bản Portable tiêu chuẩn không cần cài đặt)
+  - Dung lượng: 138.07 MB (144774104 bytes)
+  - MD5:    FD1CD362AA36E6B00F0B594B14A929F3
+  - SHA256: E0DECC107487E4CD09AE323C824AA75F8C515EFA1A4BF7A9264D9DE8EFD5DAE0
+
+* YomiHub-0.3.6-windows-x64-full.zip (Bản Portable tích hợp sẵn M-Extension-Server JRE + Tor + Xray)
+  - Dung lượng: 265.94 MB (278863090 bytes)
+  - MD5:    C6E6B9DFFB79870A8FFA2F9D79532F89
+  - SHA256: 078DF3BFAE64CB3216781D44A36AB62EEE87DB01B107107F612A557BE2F11DC0
+
+--------------------------------------------------------------------------------
+3. CHI TIẾT CÁC TÍNH NĂNG MỚI VÀ VÁ LỖI (NEW FEATURES & BUG FIXES IN v0.3.6)
+--------------------------------------------------------------------------------
+1. Vá triệt để các lỗi tiện ích mở rộng ghi nhận trong nhật ký hoạt động:
+   - YouTube: Sửa lỗi cú pháp phản hồi HTML (SyntaxError '<') khi phân tích dữ liệu luồng video và metadata, tăng độ bền bỉ khi trích xuất streams và subtitles.
+   - Hako (Light Novel): Tăng timeout kết nối, bổ sung cơ chế thử lại (retry logic) khi mạng phản hồi chậm, tránh tình trạng gián đoạn danh sách chương truyện.
+   - RoPhim: Xử lý lỗi Network Unreachable thông qua cơ chế tự động thử qua mirror và cập nhật User-Agent tiêu chuẩn YomiHub/0.3.6.
+   - Anime47: Bổ sung cookie authentication bypass và tự động cập nhật header phiên truy cập, đảm bảo lấy trọn vẹn danh sách tập phim và server phát trực tiếp.
+
+2. Nâng cấp phiên bản toàn diện lên v0.3.6 (Build 28):
+   - Chuẩn hóa chuỗi định danh HTTP Client: userAgent = 'YomiHub/0.3.6' trên toàn hệ thống mạng.
+   - Đồng bộ hóa phiên bản trong pubspec.yaml (0.3.6+28), app_identity.dart, và toàn bộ các tiện ích mở rộng tích hợp.
+
+3. Hoàn thiện bộ cài đặt và ký số Windows Release 0.3.6:
+   - Bản Setup .exe: Cài đặt mượt mà, tự động đăng ký shortcut và gỡ cài đặt sạch sẽ.
+   - Bản .appxbundle: Ký số chuẩn với chứng chỉ số hợp lệ `YomiHub-RootCA.cer`, đi kèm script `Install-YomiHub.bat` và `Install-YomiHub.ps1` hỗ trợ cài đặt tự động một chạm.
+   - Bản Portable tiêu chuẩn và Portable Full (tích hợp JRE 17, Tor daemon, Xray core).
+
+4. Chuyên biệt hóa phiên bản Android TV (YumiHub Android TV 0.3.6):
+   - Đặt tên hiển thị ứng dụng chuẩn xác: "YumiHub Android TV".
+   - Loại bỏ hoàn toàn 2 phân hệ Truyện tranh và Tiểu thuyết, tập trung 100% vào Phim, Hoạt hình và Truyền hình.
+   - Tối ưu hóa điều hướng D-pad Remote, phản hồi nhanh nhạy trên màn hình TV lớn.
+
+================================================================================

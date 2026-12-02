@@ -1,0 +1,77 @@
+YomiHub 0.2.2 – nhật ký thay đổi (so với 0.2.1)
+=================================================
+
+TÍNH NĂNG MỚI
+- SpeedTest (Cài đặt › SpeedTest), dựa trên LibreSpeed (github.com/librespeed/speedtest).
+  · Đo ping, jitter, tốc độ tải xuống và tải lên; hiện IP / nhà mạng.
+  · Máy chủ: Tự động (chọn máy có ping thấp nhất), Cloudflare (máy chủ gần Việt Nam nhất) hoặc danh sách máy chủ LibreSpeed (Tokyo, Los Angeles, Frankfurt…).
+  · Chỉnh được thời gian mỗi bước (5–20 giây); lưu 20 lần đo gần nhất.
+  · Viết bằng Dart, không cần WebView: chạy giống nhau trên Android và Windows.
+- Bộ lọc: bấm Bộ lọc là menu hiện ra ngay. Sau đó app mới tự tải toàn bộ bộ lọc của tiện ích, có thanh tiến trình trong menu.
+  · Áp dụng cho mọi loại tiện ích: APK Mihon/Aniyomi, JS, Dart, Aidoku, LNReader.
+  · Tải không được thì menu báo lỗi và ghi "[Bộ lọc] Không tải được bộ lọc…" vào Nhật ký ứng dụng (kèm tên, ngôn ngữ, loại tiện ích, nguyên nhân).
+- Nguồn cục bộ & tải xuống gắn với tiện ích gốc.
+  · Bộ truyện/phim trong thư mục cục bộ, hoặc bản tải của Mihon/Aniyomi/Mangayomi/Kotatsu tìm thấy trên máy, được nhận ra thuộc tiện ích nào.
+  · Cách nhận: cấu trúc thư mục "<Nguồn (ngôn ngữ)>/<Tên bộ>", tên thư mục trùng tiện ích đã cài, hoặc cùng tên với bộ đã có trong thư viện.
+  · Mỗi tiện ích có nút mới "Đã tải & cục bộ" (biểu tượng ✓ tải xuống trên thanh trên cùng). Nút này liệt kê các bộ đã tải và các bộ cục bộ của tiện ích đó; chạm vào để mở.
+  · Nhận dạng chạy sau khi mở app 25 giây và sau mỗi lần quét thư mục cục bộ. Có nút "Quét lại".
+- Nhãn nguồn khi tải xuống:
+  · Hàng chờ tải xuống hiện nhãn tên tiện ích + ngôn ngữ cạnh tên bộ.
+  · Huy hiệu ở Thư viện ghi kèm nguồn ("↓3 · MangaDex", "Local · Hako").
+- Cloudflare:
+  · Trang chuyển tên miền sau khi xác minh (vd. hentaicube.xyz → hentaicb.help): cookie và User-Agent được lưu cho cả hai tên miền. Nhật ký gợi ý dùng "Đổi URL" sang tên miền mới.
+  · Đã giải xong trên WebView mà tiện ích vẫn bị chặn (Cloudflare kiểm cả dấu vân tay trình duyệt): app tự tải trang qua WebView rồi đưa nội dung cho tiện ích.
+  · Trường hợp trên được ghi lỗi "[Cloudflare] … đã giải xong Cloudflare trên WebView nhưng vẫn bị chặn" vào Nhật ký ứng dụng. Nếu tải qua WebView cũng hỏng thì ghi thêm một dòng lỗi.
+  · Tiện ích APK dùng đúng User-Agent đã giải Cloudflare.
+- AirDrop & Quick Share: mọi lần gửi/nhận lỗi được ghi "[AirDrop & Quick Share]" vào Nhật ký ứng dụng.
+  · Áp dụng cho Wi-Fi/LAN, Quick Share và Bluetooth (Android + Windows).
+  · Mỗi dòng ghi kênh, thao tác, thiết bị đích, tệp, số tệp đã gửi và nguyên nhân.
+  · Gửi Wi-Fi giờ xử lý từng tệp riêng: một tệp lỗi không làm hỏng cả lượt. Có thông báo "Một số tệp gửi lỗi".
+- DNS: mọi yêu cầu của app (tiện ích Dart/JS/Aidoku, ảnh) dùng DNS hệ thống trước. Khi nhà mạng không phân giải được, app tự chuyển sang DNS-over-HTTPS (Cloudflare → Google).
+  · Log 08/10: hentaivn.show và api.fikfap.com bị DNS nhà mạng chặn. Kiểm trên máy tính thì hai tên miền này vẫn tồn tại.
+- Theo dõi hiệu năng:
+  · Ghi "[Hiệu năng] Giao diện bị treo X giây" khi luồng giao diện bị chặn, để phân biệt treo app với mạng chậm.
+  · GPU quá tải thì tự giảm độ mờ Liquid Glass trong phiên đó.
+  · Hệ thống báo thiếu RAM thì giải phóng bộ nhớ ảnh, thay vì để Android đóng app.
+- Giới thiệu › Dự án GitHub đã sử dụng: thêm LibreSpeed (105 dự án).
+- 26 chuỗi mới được dịch sang 17 ngôn ngữ.
+
+SỬA LỖI (theo file logs 3 ngày 08/10/2026 và kiểm thử)
+- MissingPluginException "canGoBack … flutter_inappwebview" ở màn /mangaHome: nút Quay lại hỏi một WebView đã đóng (Google Play Books, trình duyệt, WebView tiện ích).
+  · Mọi lời gọi canGoBack/goBack/canGoForward nay an toàn.
+  · Lỗi loại này không còn bị báo là lỗi app.
+- Cập nhật tiện ích Aidoku (CManga, Cứu Truyện) báo "FileSystemException: Cannot open file, path='UEsDB…'": nội dung gói .aix (base64) bị dùng nhầm làm đường dẫn tệp, che mất lỗi thật.
+  · Nay phân biệt đường dẫn với base64 và giải mã base64 linh hoạt.
+- MangaDex (JS – kho m2k3a và kegareta) báo "ReferenceError: 'DefaultExtension' is not defined" sau khi cập nhật: máy chủ (hoặc bộ lọc nhà mạng/DNS) trả về một nội dung không phải mã tiện ích.
+  · Nay mã tải về được kiểm tra trước khi cài. Sai thì tự thử máy chủ dự phòng jsDelivr/Statically.
+  · Vẫn sai thì giữ nguyên bản đã cài và ghi rõ nội dung nhận được.
+- Nhật ký "8.0.0 → 8.0.0": lần cài lại cùng phiên bản giờ ghi "cài lại 8.0.0".
+  · Lỗi cập nhật không còn bị ghi hai lần (thêm dòng "fetchItemSources: repo fetch failed" với cả stack).
+  · Lỗi mạng không kèm stack dài.
+- Biểu tượng tiện ích kho kegareta-sauces không hiện ("…/bbranchNamee/…"): link mẫu chưa thay tên nhánh. App tự sửa thành /main/, kể cả với tiện ích đã cài.
+- "Cookie interceptor skipped … type 'List<dynamic>' is not a subtype of type 'String'" (AnimeVietsub):
+  · Header từ tiện ích Dart/JS có giá trị dạng danh sách (nhiều cookie) nay được ghép đúng. Không còn ép kiểu lười (cast) gây lỗi.
+- Gợi ý (Suggestions): lỗi mạng/timeout không còn ghi trùng với lỗi của tiện ích. Thời gian chờ mỗi nguồn giảm 20 → 12 giây để màn hình gợi ý nhanh hơn.
+- Nhật ký bớt rác:
+  · ChapterRecognition chỉ ghi 1 dòng cho mỗi bộ (log có 29 dòng cho cùng một bộ).
+  · Ảnh favicon/biểu tượng trang tải lỗi không còn bị ghi.
+- Trình đọc: chạm chuyển trang đúng lúc thoát trình đọc gây lỗi "Bad state: No ProviderScope found".
+  · Lỗi này được phát hiện khi chạy monkey test trên trình giả lập. Đã sửa.
+- Tiện ích Mihon/Aniyomi: không giải được Cloudflare thì ghi lỗi một lần cho mỗi tiện ích, thay vì im lặng.
+
+KIỂM THỬ
+- Android Emulator (Android Studio, API 37, x86_64), bản 0.2.2 (versionCode 4013):
+  · Mở app OK.
+  · SpeedTest: ping 67 ms, ↓31.5 Mbps, ↑41.9 Mbps qua Cloudflare.
+  · Menu Bộ lọc mở ngay (Manga Million).
+  · Màn "Đã tải & cục bộ" hoạt động.
+  · Monkey 1 500 + 3 000 thao tác: không crash, không ANR. Lỗi trình đọc tìm thấy trong lượt monkey đã được sửa.
+- flutter analyze sạch (chỉ còn info).
+- Windows x64: build và chạy bản zip (xem ghi chú bàn giao).
+
+KHÔNG LÀM / GIỚI HẠN
+- Tiện ích "SexVietTop" (top1sexvn.com) trong sheet Website Extension không được thêm: trang có các clip quay lén/bị phát tán và thẻ "nữ sinh"/"teen".
+- Windows 7 và Windows x86 không có bản build (Flutter chỉ hỗ trợ Windows 10+ 64-bit). Windows ARM64 cần build trên máy ARM64.
+- Android 6.0: dùng bản YomiHub Lite (không đổi so với 0.2.1). Bản đầy đủ cần Android 7.0+.
+- Tên miền đã chết thật (vd. cmangax6.com không phân giải ở cả DNS Cloudflare) thì không khôi phục được; dùng "Đổi URL" khi trang có tên miền mới.
+- Anime47 cần bạn tự đăng nhập. AirDrop/Bluetooth giữa 2 máy thật chưa thử.

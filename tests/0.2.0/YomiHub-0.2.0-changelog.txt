@@ -1,0 +1,52 @@
+YomiHub 0.2.0 – nhật ký thay đổi (so với 0.1.9)
+=================================================
+
+TÍNH NĂNG MỚI
+- Extension mới trong Film & Movie, tất cả đều 18+ (ẩn khi NSFW tắt), ngôn ngữ "Tất cả", có Short Video:
+  · Tik.Porn – bảng tin video dọc (đề xuất / ngẫu nhiên), tìm kiếm, thẻ; phát HLS + MP4.
+  · Kwiky (kwiky.com/cams) – clip ngắn của cam model, lọc theo giới tính và thẻ; giữ mã AFNO trong link chia sẻ.
+  · xFree – porn reels dọc, lọc nội dung (straight/gay/trans), tìm kiếm.
+  · FapReel – reels dọc theo chủ đề (Shorts, Amateur, Blonde…), tìm theo chủ đề / người mẫu.
+- PornHub: Short Video lấy video từ pornhub.com/shorties (bộ lọc "Nguồn video" = Shorties).
+- Short Video: thêm nút Chia sẻ link video ngay dưới nút Thêm vào Thư viện; mọi tiện ích có bảng tin dọc tự hiện nút "Short".
+- Nút Chia sẻ cho từng chương / từng tập của mọi extension (link web thật, tính cả Đổi URL / Cưỡng chế đổi URL; link dạng JSON của FikFap, YouTube… được đổi ra link trang).
+- Cài đặt › Chặn quảng cáo (AdBlock): trang riêng trong Cài đặt ứng dụng – bật/tắt, dọn quảng cáo kiểu Tampermonkey, lọc quảng cáo chèn trong video HLS, cập nhật danh sách lọc (uBlock Origin, AdGuard, EasyList, ABPVN…), quy tắc riêng, trang được bỏ qua, user scripts, số quảng cáo đã chặn.
+- Cài đặt › Google Play Books: công tắc bật/tắt; tắt thì ẩn tab Play Books, lối tắt và màn hình Play Books.
+- Cài đặt 18+ của Kotatsu dùng chung công tắc NSFW của ứng dụng (mặc định tắt khi mới cài).
+- VPN & DNS › WireGuard: có sẵn 2 hồ sơ "Cloudflare WARP • YomiHub" và "Cloudflare WARP+ • YomiHub" (từ CloudFlareWARP.conf); vẫn nhập được file .conf của người dùng.
+- AirDrop & Quicksharing › Bluetooth:
+  · Android: Nhận qua Bluetooth / Gửi tới YomiHub qua Bluetooth (điện thoại ↔ điện thoại đã ghép đôi, không cần Wi-Fi, lưu vào Download/YomiHub/Bluetooth); Gửi qua Bluetooth hệ thống (tới máy tính Windows/Mac, điện thoại không có YomiHub); cho máy khác thấy máy này 5 phút.
+  · Windows: Gửi / Nhận tệp qua Bluetooth bằng trình chuyển tệp Bluetooth của Windows (fsquirt).
+- Dịch cụm Comic / Film & Movie / Novel sang cả 18 ngôn ngữ (vd. Truyện tranh / Phim & Điện ảnh / Tiểu thuyết; 漫画 / 影视 / 小说…), cả trong thanh điều hướng, màn hình loading, kho tiện ích, VPN…
+- Quét kho tiện ích khi mở app: thêm 4 trang còn thiếu của sheet "Website Scan" (Kotatsu Multi Parsers, LNReader, IReader-extensions, codeKK); dò thêm cấu trúc kho IReader (repov2) và LNReader (plugins); chỉ gợi ý kho chưa có.
+- Gộp 4 bản sửa mới nhất của Mangayomi sau 0.9.8 (lấy nguồn khi mở chi tiết, id truyện khi mở từ thẻ, tải chương và xử lý lỗi tải).
+- Dịch 55 chuỗi mới sang 18 ngôn ngữ.
+
+SỬA LỖI (theo logs.txt 07/10/2026 và kiểm thử)
+- AVSub – AnimeVietsub: "AVSub không trả về danh sách (HTTP 200/403…)" và "type 'List<dynamic>' is not a subtype of type 'String'":
+  · Nguyên nhân chính: lớp HTTP (rhttp) chỉ giữ dòng Set-Cookie cuối cùng, nên cookie phiên của trang bị mất → 403 mãi. Nay giữ đủ mọi Set-Cookie (sửa luôn cho mọi extension dùng cookie phiên).
+  · AVSub làm mới cookie 2 vòng, bỏ cookie cũ hết hạn, thêm cách đọc danh sách dự phòng khi trang đổi giao diện.
+  · Bộ chặn cookie (MCookieManager) chuẩn hoá header về dạng chuỗi, không còn làm hỏng request.
+- AVSub phát phim: trình phát web hiện "Developer Tools đang mở" → đã che các dấu hiệu dò DevTools, phim phát bình thường.
+- Jellyfin / Google Drive chưa cấu hình: không còn ghi ERROR kèm stack mỗi lần; chỉ 1 cảnh báo "needs setup" và bỏ qua nguồn đó trong Gợi ý.
+- Gợi ý: Xvideos (và nguồn chậm khác) quá 30 giây → giới hạn 20 giây, nguồn bị quá thời gian được bỏ qua 30 phút.
+- Nhật ký: cùng một lỗi của cùng một nguồn trong 60 giây chỉ ghi 1 lần (trước đây AVSub ghi 13 lần trong 12 giây).
+- Aidoku: nguồn đã cài không nhận bản cập nhật vì id nguồn dựa vào String.hashCode (2 cách tính khác nhau, đổi theo phiên bản Dart) → nay dùng id ổn định và giữ id cũ của nguồn đã cài; nguồn "nhiều ngôn ngữ" (vd. XCOMIC 110 ngôn ngữ) không còn tạo 110 mục trống, chỉ giữ các ngôn ngữ đọc phổ biến.
+- Treo / lag / văng: số isolate chạy extension (4 → 2-3) và isolate tải xuống (6 → 2-3) theo cấu hình máy, giảm ~150-250 MB RAM trên điện thoại 2-3 GB; Gợi ý bỏ qua nguồn lỗi / chậm.
+- Extension tích hợp được cập nhật lại khi mã đổi (không cần tăng phiên bản), ngôn ngữ / NSFW theo sheet Website Extension.
+
+KIỂM THỬ (Android Studio Emulator, API 37 x86_64, bản 0.2.0)
+- Mở app: màn hình loading, 4 thư mục cục bộ quét đúng, không văng.
+- Tik.Porn, Kwiky, xFree, FapReel, PornHub: danh sách, chi tiết, link phát; Short Video FapReel và PornHub Shorties phát được, có nút Chia sẻ.
+- AVSub: danh sách (One Piece, Black Clover, Conan…), 1203 tập, phát tập 1180 qua trình phát web.
+- Hako: 266 chương, đọc chương OK, nút chia sẻ từng chương.
+- Chia sẻ tập Tik.Porn → bảng chia sẻ với link https://tik.porn/video/<id>.
+- Cài đặt: AdBlock (97.880 tên miền), tắt Google Play Books → tab biến mất, AirDrop & Quicksharing › Bluetooth (xin quyền, bật chế độ nhận, hiển thị tên máy), WireGuard có 2 hồ sơ WARP.
+- Aidoku Community: nguồn Aidoku hiện trong Comic › Tiện ích và cài được (nguồn XCOMIC thử ở ngôn ngữ trống "ab" không có kết quả – lý do của bản sửa giới hạn ngôn ngữ).
+
+GIỚI HẠN
+- SexVietTop: không làm (loại trang thường đăng clip quay lén / phát tán không có sự đồng ý).
+- 2 file CloudFlareWARP.conf gửi kèm giống hệt nhau → WARP và WARP+ đang cùng cấu hình; thay file WARP+ khi có.
+- Windows 7 / Windows x86: Flutter không hỗ trợ. Windows ARM64: cần build trên máy ARM64. Bản Windows: Windows 10/11 x64.
+- Android 6.0: dùng YomiHub Lite (nhân Mangayomi 0.5.2, ít tính năng hơn); bản chính cần Android 7.0+.
+- Chuyển tệp Bluetooth giữa 2 máy chưa thử thực tế (trình giả lập chỉ có 1 máy); Anime47 cần bạn tự đăng nhập trong Webview.

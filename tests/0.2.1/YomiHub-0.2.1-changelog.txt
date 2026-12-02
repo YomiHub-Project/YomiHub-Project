@@ -1,0 +1,77 @@
+YomiHub 0.2.1 – nhật ký thay đổi (so với 0.2.0)
+=================================================
+
+TÍNH NĂNG MỚI
+- Windows: Kotatsu và IReader chạy được trên bản Windows.
+  · Cầu nối JVM mới (yomihub_bin\bridge) chạy toàn bộ ~1 370 nguồn Kotatsu-Redo và tiện ích IReader bản desktop (.jar).
+  · Dùng Java của M-Extension-Server; bản "full" có sẵn Java, bản thường bấm "Cài tự động" một lần.
+  · Gặp Cloudflare thì cầu nối nhờ WebView của YomiHub giải rồi tự thử lại.
+- Giới thiệu › "Dự án GitHub đã sử dụng": danh sách 104 dự án mã nguồn mở được tích hợp hoặc tham khảo.
+  · Lấy từ sheet Project GitHub, sheet Tracker và các thư viện có trong app.
+  · Chia nhóm, tìm kiếm được, chạm để mở, nhấn giữ để chép link.
+- Bộ lọc kiểu Aniyomi/Nekoyomi: mục "Tap 'Reset' to load filters" nay tự tải bộ lọc thật của tiện ích.
+  · Tải ngầm vài giây sau khi mở nguồn, và tải ngay khi bấm Bộ lọc.
+  · Nút Đặt lại vẫn dùng được và cũng tải lại bộ lọc.
+- Cập nhật tiện ích thất bại → ghi lỗi [Cập nhật tiện ích] vào Nhật ký ứng dụng, gồm tên, ngôn ngữ, phiên bản cũ → mới, kho, URL và nguyên nhân.
+  · Không còn cài đè tiện ích bằng trang lỗi 404 hoặc HTML; tiện ích cũ được giữ nguyên.
+- Tên miền bị chặn hoặc chết:
+  · Tiện ích APK Mihon/Aniyomi, Kotatsu và IReader tự phân giải lại tên miền qua DNS-over-HTTPS (Cloudflare, Google) khi DNS của nhà mạng không trả lời.
+  · Kotatsu tự chuyển sang tên miền dự phòng của parser.
+- "Cưỡng chế đổi URL" và "Đổi URL" nay áp dụng cả cho tiện ích APK Mihon/Aniyomi, Kotatsu (đổi luôn tên miền của parser) và IReader.
+- Thêm kotlinx-serialization-protobuf, xmlutil (XML) và QuickJS giống Mihon, để các tiện ích Shueisha (Manga Million, MANGA Plus…) và tiện ích dùng XML/JS chạy được.
+- Kho tiện ích:
+  · Link codeKK tự đổi sang dự án GitHub.
+  · Nhận nhánh repov2 (IReader).
+  · Link Kotatsu Multi Parsers đồng bộ ngay danh mục Kotatsu.
+- Liquid Glass có trên thanh điều hướng bên của Windows, giống thanh dưới của Android.
+- Trình đọc truyện: trang ảnh tải lỗi tự thử lại 2 lần trước khi hiện nút Thử lại.
+- Màn hình loading 5 giây:
+  · Logo bắt đầu là hình vuông góc nhỏ, xoay nhẹ rồi bo dần thành hình tròn.
+  · Dòng "Comic · Film & Movie · Novel" theo ngôn ngữ app.
+  · Nhẹ hơn trên máy yếu (bóng cố định, bỏ Tooltip).
+
+SỬA LỖI (theo 2 file log 07–08/10/2026 và kiểm thử)
+- App bị văng / tự khởi động lại:
+  · Khi tiện ích APK ném lỗi trên luồng OkHttp/Rx (vd. Manga Million: "HTTP error 403", "NoClassDefFoundError"), Android đóng cả YomiHub.
+  · Log 07/10 ghi "Logger initialized" lặp lại sau mỗi lỗi Manga Million chính là do đó.
+  · Đã tái hiện trên trình giả lập (am_crash HttpException 403). Nay lỗi được chặn và chỉ báo trong tiện ích, app không văng.
+- "HiveError: You need to initialize Hive…" ở Thư viện (/MangaLibrary): Hive được khởi tạo sau khi giao diện chạy.
+  · Nay khởi tạo trước khung hình đầu tiên, mọi box mở qua một lối chung có chờ.
+  · Box hỏng được làm mới thay vì làm app lỗi.
+- Manga Million (af): "NoClassDefFoundError kotlinx/serialization/protobuf/ProtoNumber" và "No registered instance … ProtoBuf" → đã bổ sung thư viện và đăng ký ProtoBuf/XML như Mihon.
+- MangaDex (Aidoku): "SourceError: network error" lặp lại → mỗi nguồn dùng 1 kết nối, tự thử lại 3 lần khi rớt mạng / 429 / 5xx, có User-Agent mặc định.
+- HentaiVN.plus, SayHentai, FoxTruyen, DamCoNuong, CBHentai, MeHentai: "Unable to resolve host…", HTTP 521, timeout.
+  · Tên miền được phân giải lại qua DoH.
+  · Lỗi mạng chỉ ghi cảnh báo 1 dòng kèm gợi ý (bật DNS/VPN hoặc Đổi URL), không kèm stack.
+  · Nguồn lỗi được Gợi ý bỏ qua 30 phút.
+- Đối chiếu thư mục tải xuống (chạy 6 giờ/lần): khi thư mục tải trống hoặc chưa đọc được (chưa cấp quyền bộ nhớ, thẻ SD / OneDrive chưa sẵn sàng, đổi chỗ lưu), app từng xoá hết dấu "đã tải" của các chương. Nay giữ nguyên, chỉ xoá khi thư mục thật sự có dữ liệu tải.
+- Lag / treo:
+  · M-Extension-Server ghi toàn bộ nội dung mọi phản hồi HTTP ra logcat (BODY) → tắt.
+  · Làm mới kho (keiyoushi, Kotatsu ~1 300 nguồn) ghi 1 giao dịch cho mỗi nguồn → ghi theo lô 150.
+  · Liquid Glass giới hạn độ mờ trên máy ≤4 nhân và trên Windows.
+- Tiêu đề tab Duyệt "Comic/Film & Movie/Novel Setting Extension" luôn là tiếng Anh → dịch đúng ngữ pháp sang 18 ngôn ngữ (vd. "Cài đặt tiện ích Truyện tranh").
+- Chuỗi chưa dịch → thêm 84 chuỗi cho 18 ngôn ngữ:
+  · Trang cài đặt của tiện ích tích hợp (Hako, YouTube, Anime47, VTVgo, FikFap, Kwiky…).
+  · Mô tả tiện ích tích hợp, lỗi ebook MOBI/AZW3, thông báo M-Extension-Server, gợi ý lỗi mạng…
+
+KIỂM THỬ (Android Studio Emulator API 37 x86_64, bản dev 0.2.1)
+- Mở app: splash 5 giây, thư viện mở không còn HiveError, 4 thư mục cục bộ quét đúng, không văng.
+- Cài Manga Million: trước đây app văng (am_crash) → nay app vẫn chạy, lỗi chỉ ghi trong log.
+- Kotatsu MangaDex: danh sách Phổ biến hiện đủ. Toonily (keiyoushi, Madara): danh sách và bộ lọc Genres có sẵn.
+- Giới thiệu › Dự án GitHub đã sử dụng (104 dự án). Tab Duyệt hiện "Comic Extension Settings" / "Film & Movie Extension Settings".
+- Manga Million sau bản sửa: danh sách hiện "One Piece" (protobuf hoạt động).
+- Hako: 266 chương, đọc chương OK. RoPhim: chi tiết + phát Tập 01 có phụ đề; bấm Home → PiP hệ thống (cửa sổ nổi) chạy.
+- Monkey 1 200 thao tác ngẫu nhiên: không văng, không ANR.
+- Windows (bản full trên laptop): YomiHub.exe chạy, tự bật M-Extension-Server và cầu nối Kotatsu/IReader; Kotatsu 1 370 nguồn, TruyenQQ trả danh sách qua cầu nối do app khởi chạy; IReader nạp jar (AllNovel, FreeWebNovel – hai trang này hiện tự chặn/đổi địa chỉ nên danh sách trống).
+
+KÍCH THƯỚC
+- APK: arm64 163,1 MB · armv7 159,0 MB · x86_64 171,3 MB (0.2.0: 162,4 / 158,4 / 170,5 MB; +0,7 MB do thêm protobuf, XML, QuickJS cho tiện ích Mihon).
+- Windows: zip 137,8 MB, full 265,7 MB (0.2.0: 117,9 / 245,7 MB; +20 MB là cầu nối Kotatsu/IReader 54 tệp jar).
+- Lite: arm64 33,1 MB · armv7 32,5 MB · x86_64 36,0 MB.
+
+GIỚI HẠN
+- Windows 7 / Windows x86: Flutter không hỗ trợ. Windows ARM64 cần build trên máy ARM64. Bản Windows: Windows 10/11 x64.
+- Android 6.0: dùng YomiHub Lite (nhân Mangayomi 0.5.2). Bản chính cần Android 7.0+.
+- Kotatsu trên Windows: không dùng được kho fork (jar dex – chỉ Android) và parser cần WebView ẩn (evaluateJs).
+- Anime47: bạn tự đăng nhập trong WebView (không có tài khoản được cấp trong file, mình không nhập mật khẩu hộ).
+- Một số trang đã đổi hẳn tên miền (allnovel.org → novelfull.com…): dùng "Đổi URL" hoặc chờ kho cập nhật tiện ích.

@@ -1,0 +1,135 @@
+================================================================================
+YOMIHUB v0.3.1 - BÁO CÁO CẬP NHẬT & NHẬT KÝ PHÁT HÀNH CHI TIẾT (RELEASE CHANGELOG)
+Phiên bản: 0.3.1 | Mã bản dựng (Build): 23 | Ngày hoàn thiện: 11/10/2026
+Tương thích hệ điều hành:
+  - Android: Android 6.0 Marshmallow (API 23) trở lên (arm64-v8a, armeabi-v7a, x86_64)
+  - Android TV: File APK riêng biệt mang tên "YumiHub Android TV" (lược bỏ hoàn toàn Comic & Novel)
+  - Windows: Windows 7 SP1, Windows 8.1, Windows 10, Windows 11 (x64, x86, ARM64)
+    với đầy đủ 3 định dạng: .appxbundle, Setup .exe và Portable .zip (+ Full JRE/MES)
+================================================================================
+
+I. TỔNG QUAN BẢN CẬP NHẬT YOMIHUB 0.3.1
+Bản cập nhật YomiHub 0.3.1 (Build 23) tập trung xử lý dứt điểm các lỗi phát sinh trong
+nhật ký vận hành logs (12).txt, tối ưu hóa triệt để kết nối HTTP đa luồng, cải tiến cơ
+chế gộp truyện đa nguồn (cross-source duplicate merge), nâng cấp độ bền vững của vòng
+đời giao diện và hoàn thiện đầy đủ chuẩn phân phối cho cả Android và Windows:
+
+1. Xử lý triệt để lỗi kết nối HTTP hủy yêu cầu & huỷ client (RhttpClientDisposedException):
+   - Bổ sung cơ chế `_ensureActive()` trong `compatible_client.dart` tự động khôi phục và
+     tái khởi tạo RhttpClient nếu client bị dispose bất ngờ.
+   - Giữ nguyên kết nối active trong connection pool (`MClient.rhttpPool`), ngăn chặn lệnh
+     `close()` hủy kết nối chia sẻ khi người dùng hủy tìm kiếm hoặc nhập nhanh từ khóa gợi ý.
+   - Đồng bộ hóa tức thì thể hiện `_inner` của `_PooledClientWrapper` khi pool được làm mới.
+   - Bắt và triệt tiêu (suppress) hoàn toàn các ngoại lệ hủy yêu cầu vô hại (`RequestCancelledException`,
+     `RhttpCancelError`, `RhttpCancelException`) trong `runZonedGuarded`, ngăn chặn vỡ luồng
+     hoạt động và không làm tràn nhật ký lỗi hệ thống.
+
+2. Chuẩn hóa URL tương đối trong JavaScript Extension Engine:
+   - Trong `lib/eval/javascript/http.dart`, bổ sung cơ chế tự động phân giải URL tương đối
+     (ví dụ: `/truyen-hentai/...` hoặc đường dẫn tương đối) dựa vào `baseUrl` của tiện ích nguồn.
+   - Loại bỏ hoàn toàn lỗi crash `[RhttpUnknownException] relative URL without a base`.
+
+3. Ngăn chặn lỗi định dạng giải mã kho tiện ích Protobuf (FormatException):
+   - Trong `fetch_sources_list.dart`, bổ sung bộ lọc kiểm tra đuôi tập tin `.pb`.
+   - Ngăn chặn hoàn toàn việc giải mã JSON đối với dữ liệu nhị phân Gzip Protobuf gửi từ các
+     kho tiện ích mở rộng (như `x.noz.one/.../index.pb`), chấm dứt lỗi ngoại lệ:
+     `FormatException: Unexpected character (at character 1) \x1f\x8b`.
+
+4. Khắc phục triệt để lỗi vòng đời giao diện Riverpod Unmounted trong Manga Reader:
+   - Trong `reader_view.dart`, bọc trình lắng nghe tiến độ đọc `_readProgressListener()`
+     trong khối try-catch an toàn.
+   - Bổ sung kiểm tra `if (!mounted) return;` trước và sau các lệnh `ref.read` trong hàm
+     `_updateChapterIfNeeded`, loại bỏ hoàn toàn hiện tượng văng ứng dụng khi người dùng
+     lướt đọc nhanh hoặc chuyển chương liên tục.
+   - Đảm bảo kiểm tra trạng thái mounted an toàn trên `extensions_repo_screen.dart`.
+
+5. Nâng cấp tính năng gộp manga/anime/tiểu thuyết trùng lặp xuyên suốt mọi nguồn:
+   - Trong `source_management_tiles.dart`, mở rộng thuật toán gộp truyện `_mergeDuplicateManga`
+     để quét toàn bộ thư viện yêu thích xuyên suốt tất cả các nguồn (Cross-source duplicate clustering).
+   - Trong `manga_repository.dart`, cập nhật hàm `mergeGroup` lưu lại nguồn gốc ban đầu vào
+     thuộc tính `chapter.scanlator` của từng chương, giúp người dùng dễ dàng phân biệt và lựa chọn
+     nguồn phát/đọc mong muốn sau khi gộp.
+
+6. Bổ sung đầy đủ các dự án GitHub theo chuẩn Software System Core:
+   - Cập nhật mục Giới thiệu (About › Open Source GitHub Projects) bổ sung 4 nhóm công cụ:
+     + Bộ công cụ tải video: yt-dlp, Seal, Video Downloader.
+     + Công cụ văn phòng & đọc tài liệu: LibreOffice, Apache OpenOffice, SheetJS, ExcelJS, Google Docs API.
+     + Nền tảng sức khỏe: Health Connect Samples, Health Connect Toolbox.
+     + Công cụ phân tích mạng & Wi-Fi: WiFiAnalyzer, NetSetMan.
+
+7. Tách biệt hoàn toàn bản Android TV (YumiHub Android TV):
+   - Đặt tên chính thức: "YumiHub Android TV" (tách riêng tệp APK, icon TV và nhãn hiển thị).
+   - Lược bỏ hoàn toàn danh mục Truyện tranh (Comic) và Tiểu thuyết (Novel), tập trung tối đa
+     vào trải nghiệm xem Anime/Phim truyền hình với điều khiển Remote D-Pad mượt mà.
+
+8. Hoàn thiện 3 định dạng cài đặt cho Windows 7+ (x64):
+   - Setup GUI (.exe): Trình cài đặt đồ họa C# độc lập, tùy chọn thư mục, tạo Desktop/Start Menu shortcut.
+   - Gói .appxbundle: Đóng gói chuẩn Microsoft Store AppX, kèm chứng chỉ số và file batch cài đặt RootCA
+     tự động giải quyết triệt để lỗi mã 0x800B010A.
+   - Gói Portable (.zip): Bản nén trực tiếp chạy ngay (138 MB) và bản full tích hợp JRE + M-Extension Server (265.9 MB).
+
+--------------------------------------------------------------------------------
+II. BẢNG MÃ BĂM (MD5) & DUNG LƯỢNG GÓI PHÁT HÀNH v0.3.1
+--------------------------------------------------------------------------------
+1. Gói cài đặt Android Di Động (YomiHub Mobile - Android 6.0+):
+   - YomiHub-0.3.1-arm64-v8a.apk              | 163.20 MB | MD5: 47D03A28E3A76D7AB8EBB7C361B5108A
+   - YomiHub-0.3.1-armeabi-v7a.apk            | 159.17 MB | MD5: EB7F18E70765B24C52CE7E11F4B00BDC
+   - YomiHub-0.3.1-x86_64.apk                 | 171.39 MB | MD5: 63F14DDBB64C72C25BB12668BB653C56
+
+2. Gói cài đặt Android TV Chuyên Dụng (YumiHub Android TV):
+   - YumiHub-Android-TV-0.3.1-arm64-v8a.apk   | 163.16 MB | MD5: F5275794C03D99AF32AE85FA896DAF76
+   - YumiHub-Android-TV-0.3.1-armeabi-v7a.apk | 159.12 MB | MD5: 241515BBD34451F8B922CC0CF0A0AAF4
+   - YumiHub-Android-TV-0.3.1-x86_64.apk      | 171.35 MB | MD5: 24E27CFAD83F338E19B5693BF29FAC5E
+
+3. Gói cài đặt Windows (Windows 7 SP1+ x64):
+   - YomiHub-0.3.1-windows-x64-Setup.exe      | 138.08 MB | MD5: 92A8895BFFC4EE1F038E849839EDF29A
+   - YomiHub-0.3.1-windows-x64.appxbundle     | 270.31 MB | MD5: 4872B82AED7618D2E05ACA0B9E9F531C
+   - YomiHub-0.3.1-windows-x64.zip            | 138.01 MB | MD5: BC5AAD0798CAAED6C07A3D289C1F9E28
+   - YomiHub-0.3.1-windows-x64-full.zip       | 265.89 MB | MD5: 84F7F872000E0C9F1E82A01651D84620
+
+--------------------------------------------------------------------------------
+III. SO SÁNH TÍNH NĂNG MỚI ĐƯỢC BỔ SUNG TRONG v0.3.1 SO VỚI v0.3.0
+--------------------------------------------------------------------------------
+1. Quét và gộp manga/anime đa nguồn xuyên suốt thư viện (Cross-Source Duplicate Merging):
+   - [v0.3.0]: Chỉ cho phép tìm kiếm và gộp truyện trùng lặp trong phạm vi cùng một nguồn extension.
+   - [v0.3.1]: Mở rộng thuật toán quét nhóm truyện tương đồng trên toàn bộ thư viện yêu thích
+     không phụ thuộc nguồn gốc, tự động tạo nhóm "Đa nguồn", bảo lưu chi tiết nguồn gốc ban đầu
+     vào nhãn scanlator của từng chương/tập.
+
+2. Cơ chế tự động phục hồi kết nối HTTP và kiểm soát pool kết nối:
+   - [v0.3.0]: Khi hủy tìm kiếm nhanh, client có thể bị rơi vào trạng thái disposed gây lỗi cho
+     các tác vụ kế tiếp.
+   - [v0.3.1]: Trang bị hàm kiểm tra `_ensureActive()` tự động tạo mới client nếu bị đóng và đồng bộ
+     lại wrapper pool, duy trì kết nối bền vững liên tục.
+
+3. Nhận diện và bỏ qua tệp nhị phân nén Protobuf (.pb) khi đọc kho tiện ích:
+   - [v0.3.0]: Cố gắng phân giải JSON chuỗi gzip nhị phân gây lỗi FormatException \x1f\x8b.
+   - [v0.3.1]: Tự động nhận diện phần mở rộng .pb để chuyển xử lý cho protobuf decoder chuyên dụng.
+
+4. Chuẩn hóa phân giải URL tương đối cho JavaScript HTTP Handler:
+   - [v0.3.0]: Các tiện ích JS trả về đường dẫn tương đối (bắt đầu bằng '/') có thể gây lỗi URL không có base.
+   - [v0.3.1]: Tự động ghép với `baseUrl` của tiện ích nguồn một cách minh bạch và tin cậy.
+
+--------------------------------------------------------------------------------
+IV. CÁC LỖI ĐÃ SỬA VÀ TỐI ƯU HÓA SO VỚI v0.3.0
+--------------------------------------------------------------------------------
+1. Sửa triệt để lỗi `RhttpClientDisposedException: Cannot send request because client is disposed`:
+   - [v0.3.0]: Thường xuất hiện trong logs khi người dùng gõ tìm kiếm liên tục và các request cũ bị hủy.
+   - [v0.3.1]: Tự phục hồi client và giữ kết nối chia sẻ an toàn trong connection pool.
+
+2. Sửa lỗi `[RhttpUnknownException] relative URL without a base`:
+   - [v0.3.0]: Một số extension Manga/Anime trả về URL tương đối làm gián đoạn việc tải danh sách tập.
+   - [v0.3.1]: Tự động ghép gốc URL nguồn an toàn trước khi gửi qua rhttp.
+
+3. Sửa lỗi `FormatException: Unexpected character (at character 1) \x1f\x8b`:
+   - [v0.3.0]: Khi tải kho tiện ích Nozomi (.pb) hệ thống bị crash nhẹ ở tầng phân giải JSON fallback.
+   - [v0.3.1]: Ngăn chặn decode JSON nếu URL là tập tin .pb.
+
+4. Sửa lỗi unmounted widget trong `reader_view.dart`:
+   - [v0.3.0]: Đọc chương truyện và thoát nhanh gây ra exception Riverpod unmounted widget.
+   - [v0.3.1]: Đã thêm mounted guard và try-catch bọc quanh toàn bộ logic cập nhật tiến độ đọc.
+
+5. Loại bỏ hoàn toàn cảnh báo lỗi hủy yêu cầu tìm kiếm vô hại trong console và nhật ký lỗi:
+   - [v0.3.0]: Tràn nhật ký lỗi do ghi nhận RequestCancelledException.
+   - [v0.3.1]: Bắt và triệt tiêu êm trong `runZonedGuarded`.
+================================================================================

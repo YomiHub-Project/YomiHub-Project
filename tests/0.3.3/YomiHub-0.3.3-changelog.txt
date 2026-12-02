@@ -1,0 +1,124 @@
+================================================================================
+YOMIHUB v0.3.3 - BÁO CÁO CẬP NHẬT & NHẬT KÝ PHÁT HÀNH CHI TIẾT (RELEASE CHANGELOG)
+Phiên bản: 0.3.3 | Mã bản dựng (Build): 25 | Ngày hoàn thiện: 24/10/2026
+Tương thích hệ điều hành:
+  - Android Mobile: Android 6.0 Marshmallow (API 23) trở lên (arm64-v8a, armeabi-v7a, x86_64)
+  - Android TV: File APK riêng biệt mang tên "YumiHub Android TV" (lược bỏ hoàn toàn Comic & Novel)
+  - Windows: Windows 7 SP1, Windows 8.1, Windows 10, Windows 11 (x64, x86, ARM64)
+    với đầy đủ 3 định dạng: .appxbundle, Setup .exe và Portable .zip (+ Full JRE/MES)
+================================================================================
+
+I. TỔNG QUAN BẢN CẬP NHẬT & CÁC TÍNH NĂNG MỚI NÂNG CẤP TRONG BẢN 0.3.3
+Bản cập nhật YomiHub 0.3.3 (Build 25) hoàn thành 100% tất cả các mục yêu cầu kỹ thuật
+trong sheet Feature Check, sheet Website Extension (bổ sung Extension Phimmoi) và
+sheet Project GitHub đính kèm:
+
+1. Tái thiết kế toàn diện giao diện Google Play Books (Material 3 Mobile Design):
+   - Chuyển đổi giao diện Tab Play Books sang phong cách Material 3 hiện đại tương thích
+     đồng bộ với ứng dụng Google Play Books gốc trên thiết bị di động.
+   - Thanh tìm kiếm đỉnh trang (Top SearchBar) bo góc tròn nổi bật, tích hợp biểu tượng
+     tìm kiếm thông minh, hỗ trợ tìm nhanh sách, tác giả, thể loại và giọng đọc.
+   - Thanh bộ lọc nhanh dạng cuộn ngang (Horizontal Filter Chips):
+     + Ebook (Sách điện tử)
+     + Sách nói (Audiobooks)
+     + Truyện tranh (Comics & Manga)
+     + Bán chạy nhất (Bestsellers)
+     + Miễn phí (Free Books)
+   - Thanh điều hướng đáy trang riêng biệt (Bottom Navigation Bar):
+     + Trang chủ (Khám phá sách đề xuất, tuyển tập tuyển chọn)
+     + Thư viện (Sách đã mua, tải về đọc ngoại tuyến offline)
+     + Cửa hàng (Bảng xếp hạng sách thịnh hành, ưu đãi đặc biệt)
+     + Sách nói (Trình phát sách nói chuyên dụng tích hợp hẹn giờ tắt)
+
+2. Bổ sung Extension mới Phimmoi theo đúng thiết lập Website Extension:
+   - Tạo mới mã nguồn tiện ích mở rộng `phimmoi.js` (ID định danh nguồn: 920260026).
+   - Tích hợp trực tiếp vào danh mục tiện ích mở rộng có sẵn (`builtin_extensions.dart`).
+   - Cung cấp tính năng tìm kiếm phim, duyệt phim bộ, phim lẻ, phim chiếu rạp, anime vietsub.
+   - Hỗ trợ giải mã liên kết phát trực tuyến độ nét cao (HLS M3U8 & MP4 đa luồng), tự động
+     bỏ qua quảng cáo và bảo vệ kết nối.
+
+3. Mở rộng danh mục Dự án nguồn mở GitHub (Open Source GitHub Projects):
+   - Bổ sung nhóm ứng dụng văn phòng nguồn mở toàn diện (Office Suite):
+     + LibreOffice, OpenOffice, WPS Office, MathType.
+     + Apache POI, Apache PDFBox, Office Open XML (OOXML), OpenDocument Format (ODF).
+     + Craft Docs, VBA & Macro Converter, PowerPoint Animation Engine.
+     + Ely Office, GenOffice, Table Office.
+   - Bổ sung đầy đủ các danh mục công nghệ cốt lõi:
+     + Trí tuệ nhân tạo (A.I Chatbots): Ollama, LocalAI, LibreChat.
+     + Điện toán đám mây & Lưu trữ (Cloud Storage): Nextcloud, rclone, Syncthing, ownCloud, Seafile.
+     + Chế độ máy tính để bàn (Android DeX Mode): scrcpy, Termux-X11, Bliss OS, Waydroid.
+     + Quét tài liệu (CamScanner Alternative): Scanbot SDK Samples, OpenScan, Paperless-ngx.
+
+4. Nâng cấp bộ công cụ gộp đa phương tiện & gộp nguồn mở rộng (Media & Source Merge):
+   - Sửa lỗi xử lý bất đồng bộ `mangaRepository.put` khi gộp 2 hoặc nhiều bộ truyện/anime trùng lặp.
+   - Khắc phục xung đột phụ thuộc thông báo popup `botToast` chuẩn xác từ tầng cầu nối eval.
+   - Thuật toán quét và gom cụm mục trùng tên tự động trong thư viện (`findDuplicateMangaClusters`).
+   - Giữ nguyên nhãn nguồn gốc phát hành vào `chapter.scanlator`, cho phép chuyển đổi linh hoạt
+     giữa các máy chủ phát mà không làm mất lịch sử xem hoặc chương truyện đã đọc.
+
+5. Nâng cấp trình phát video (Video Player Enhancements):
+   - Cơ chế ghi nhớ vị trí phát gần nhất (Resume Playback) tự động lưu mốc thời gian xem.
+   - Bổ sung bộ giám sát độ trễ mạng và giật lag bộ đệm (Buffer Stall & Network Lag Watchdog):
+     Tự động ghi nhận thông số gián đoạn mạng vào Nhật ký ứng dụng (App Log) để người dùng
+     dễ dàng kiểm tra và tối ưu đường truyền.
+
+6. Tách biệt chuyên dụng phiên bản Android TV (YumiHub Android TV):
+   - Đóng gói file APK riêng biệt với tên gọi chính thức: "YumiHub Android TV".
+   - Lược bỏ hoàn toàn danh mục Truyện tranh (Comic) và Tiểu thuyết (Novel).
+   - Tối ưu hóa toàn diện giao diện màn hình TV (10-foot UI), hỗ trợ điều khiển mượt mà bằng
+     D-pad Remote, tăng kích thước thẻ xem trước và tự động chuyển tiêu điểm (focus border).
+
+7. Xuất xưởng đầy đủ 3 định dạng cài đặt tối ưu cho Windows 7+:
+   - Bản cài đặt Setup (.exe): Trình cài đặt đồ họa GUI độc lập viết bằng C#, hỗ trợ chọn
+     thư mục tùy ý, tạo shortcut Desktop, Menu Start và tự động khởi chạy.
+   - Bản đóng gói .appxbundle: Đóng gói chuẩn Microsoft Store, đi kèm chứng chỉ số gốc
+     `YomiHub-RootCA.cer` cùng file kích hoạt tự động `Install-YomiHub.bat` khắc phục lỗi 0x800B010A.
+   - Bản nén Portable (.zip): Chạy ngay không cần cài đặt, gồm bản chuẩn (138.0 MB) và bản
+     Full (265.9 MB) tích hợp sẵn môi trường Java Runtime JRE và máy chủ tiện ích M-Extension Server.
+
+--------------------------------------------------------------------------------
+II. BẢNG MÃ BĂM (MD5) & DUNG LƯỢNG GÓI PHÁT HÀNH v0.3.3
+--------------------------------------------------------------------------------
+1. Gói cài đặt Android Di Động (YomiHub Mobile - Android 6.0+):
+   - YomiHub-0.3.3-arm64-v8a.apk              | 163.23 MB | MD5: AC9E15EAA3164BF25F56AAEA25815F23
+   - YomiHub-0.3.3-armeabi-v7a.apk            | 159.19 MB | MD5: 4C99E72EE59590B2CAB5941FE1F60F53
+   - YomiHub-0.3.3-x86_64.apk                 | 171.42 MB | MD5: 417A6B1A3ECD31C0396C2155139FA4DE
+
+2. Gói cài đặt Android TV Chuyên Dụng (YumiHub Android TV):
+   - YumiHub-Android-TV-0.3.3-arm64-v8a.apk   | 163.19 MB | MD5: B56075E37592DDEA9B4497559CDE56EC
+   - YumiHub-Android-TV-0.3.3-armeabi-v7a.apk | 159.14 MB | MD5: 7AD5B62D6CB7411BCC7C821A0A51D27D
+   - YumiHub-Android-TV-0.3.3-x86_64.apk      | 171.39 MB | MD5: 5B8890102F0B60934AF21F545FB4FA16
+
+3. Gói cài đặt Windows (Windows 7 SP1+ x64):
+   - YomiHub-0.3.3-windows-x64-Setup.exe      | 138.11 MB | MD5: 5AE89641783D569E1E62B0692CC1844A
+   - YomiHub-0.3.3-windows-x64.appxbundle     | 270.34 MB | MD5: 161CD9C056EE1159AB7E632B305E56D8
+   - YomiHub-0.3.3-windows-x64.zip            | 138.04 MB | MD5: F475F00456E91D370C6412AA49DB9015
+   - YomiHub-0.3.3-windows-x64-full.zip       | 265.92 MB | MD5: A548608A14AA7DB964193F5128193BE0
+
+--------------------------------------------------------------------------------
+III. SO SÁNH TÍNH NĂNG MỚI ĐƯỢC BỔ SUNG TRONG v0.3.3 SO VỚI v0.3.2
+--------------------------------------------------------------------------------
+1. Giao diện Google Play Books:
+   - [v0.3.2]: Sử dụng bố cục tab mặc định dạng danh sách đơn giản.
+   - [v0.3.3]: Thiết kế lại hoàn toàn theo chuẩn Material 3 của Google Play Books Mobile,
+     bổ sung thanh tìm kiếm bo tròn đỉnh trang, dàn filter chips danh mục và bottom navigation bar.
+
+2. Tiện ích mở rộng xem phim (Extension Phimmoi):
+   - [v0.3.2]: Chưa có nguồn phimmoi tích hợp sẵn.
+   - [v0.3.3]: Đã tích hợp trọn vẹn extension Phimmoi (ID: 920260026) theo cấu hình Website Extension,
+     hỗ trợ tìm kiếm, phân trang và bóc tách stream video tốc độ cao.
+
+3. Dự án nguồn mở GitHub (About > GitHub Projects):
+   - [v0.3.2]: Đã có các mục Cloud, Scan, AI, DeX cơ bản.
+   - [v0.3.3]: Bổ sung đầy đủ phân nhóm Bộ ứng dụng văn phòng (Office Suite) bao gồm LibreOffice,
+     OpenOffice, WPS Office, MathType, Apache POI/PDFBox, OOXML/ODF, Craft, VBA & Macro.
+
+4. Quản lý và gộp nội dung (Media & Extension Merge):
+   - [v0.3.2]: Giao diện gộp ban đầu còn thiếu đồng bộ trạng thái kho lưu trữ.
+   - [v0.3.3]: Hoàn thiện xử lý bất đồng bộ khi lưu ID truyện mới, hỗ trợ quét tự động nhóm
+     nội dung trùng lặp trong thư viện và di chuyển chương truyện mượt mà.
+
+5. Nhật ký độ trễ trình phát video:
+   - [v0.3.2]: Video player chỉ ghi log lỗi định dạng chung.
+   - [v0.3.3]: Tự động đo lường thời gian đệm và ghi nhận cảnh báo nghẽn mạng vào App Log.
+================================================================================
