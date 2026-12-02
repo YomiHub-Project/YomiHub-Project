@@ -66,7 +66,7 @@ $cand = @(& git -C $root ls-files -c -o --exclude-standard -- @($paths | Where-O
 $bad = @($cand | Where-Object { $f = Join-Path $root $_; (Test-Path $f -PathType Leaf) -and ((Split-Path $f -Leaf) -ne 'mangayomi_mpv.zip') -and (((Get-Item $f).Length -gt 50MB) -or ($_ -match '\.(jks|keystore|p12|pfx|apk|zip|exe|appxbundle|mp4)$|keystore-password') -or (($_ -match $heavy) -and ($_ -notmatch '/jnilibs23/MANIFEST\.txt$'))) })
 if ($bad) { Die ("forbidden/oversize files in commit set: " + ($bad -join '; ')) }
 $scan = @($cand | Where-Object { $_ -match '^(audit-0\.5\.7|audit-0\.5\.6/coordination)/.*\.(md|txt|ps1|py|kt|gradle)$|^(README\.md|TECHNICAL_UPDATE_NOTES\.md|release_0561_.*\.ps1|build_0561.*\.ps1|sync_0561\.ps1)$' } | ForEach-Object { Join-Path $root $_ })
-$hits = @(Select-String -Path $scan -Pattern 'ghp_|github_pat_|bot[0-9]{8,}:|[DA-AN]' -List -ErrorAction SilentlyContinue | Where-Object { $_.Path -notmatch 'release_0561_publish\.ps1$' })
+$hits = @(Select-String -Path $scan -Pattern 'ghp_|github_pat_|bot[0-9]{8,}:' -List -ErrorAction SilentlyContinue | Where-Object { $_.Path -notmatch 'release_0561_publish\.ps1$' })
 if ($hits) { Die ("sensitive string in: " + (($hits | ForEach-Object Path) -join '; ')) }
 Log ("Preflight OK (branch main, origin ok, v0.5.6 = {0}, {1} required assets present, {2} files in commit set, no secrets/oversize)" -f $oldTagSha.Substring(0, 8), $mustHave.Count, $cand.Count)
 

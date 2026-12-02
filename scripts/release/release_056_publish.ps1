@@ -36,7 +36,7 @@ foreach ($n in $mustHave) { if (-not (Test-Path (Join-Path $out $n))) { Die "out
 $bad = @()
 foreach ($p in $paths) { $fp = Join-Path $root $p; if (Test-Path $fp) { $bad += Get-ChildItem $fp -Recurse -File -ErrorAction SilentlyContinue | Where-Object { $_.Name -ne 'mangayomi_mpv.zip' -and ($_.Length -gt 50MB -or $_.Name -match '\.(jks|keystore|p12|pfx|apk|zip|exe|appxbundle|mp4)$|keystore-password') } } }
 if ($bad) { Die ("forbidden/oversize files in commit set: " + (($bad | ForEach-Object FullName) -join '; ')) }
-$hits = @(Select-String -Path ((Get-ChildItem (Join-Path $root 'audit-0.5.6\notes'), (Join-Path $root 'audit-0.5.6\coordination'), $rel -Recurse -File | ForEach-Object FullName) + "$root\README.md", "$root\TECHNICAL_UPDATE_NOTES.md") -Pattern 'ghp_|github_pat_|bot[0-9]{8,}:|[DA-AN]' -List -ErrorAction SilentlyContinue)
+$hits = @(Select-String -Path ((Get-ChildItem (Join-Path $root 'audit-0.5.6\notes'), (Join-Path $root 'audit-0.5.6\coordination'), $rel -Recurse -File | ForEach-Object FullName) + "$root\README.md", "$root\TECHNICAL_UPDATE_NOTES.md") -Pattern 'ghp_|github_pat_|bot[0-9]{8,}:' -List -ErrorAction SilentlyContinue)
 if ($hits) { Die ("sensitive string in: " + (($hits | ForEach-Object Path) -join '; ')) }
 Log 'Preflight OK (branch main, origin ok, 13 required assets present, no secrets/oversize in commit set)'
 
