@@ -1,4 +1,5 @@
 import 'package:mangayomi/yomihub/i18n/yomi_tr.dart';
+import 'package:mangayomi/yomihub/plugins/plugin_manager_screen.dart';
 import 'dart:io';
 
 import 'package:file_picker/file_picker.dart';
@@ -207,6 +208,17 @@ class _VpnScreenState extends State<VpnScreen> {
           : ListView(
               children: [
                 if (_busy) const LinearProgressIndicator(),
+                // 0.6.8 (YomiHub Update: Yomi-VPN repo): data of the VPN plugin
+                if (widget.page != 'dns')
+                  ListTile(
+                    leading: const Icon(Icons.extension_rounded),
+                    title: Text(tr('Plugin Yomi-VPN')),
+                    subtitle: Text(tr('Tải / cập nhật cấu hình VPN & DNS từ repo Yomi-VPN')),
+                    trailing: const Icon(Icons.chevron_right),
+                    onTap: () => Navigator.of(context).push(MaterialPageRoute(
+                      builder: (_) => const YomiPluginManagerScreen(only: 'yomi-vpn'),
+                    )),
+                  ),
                 if (vpn.webViewNeedsRestart && widget.page != 'dns')
                   MaterialBanner(
                     leading: Icon(Icons.restart_alt, color: Colors.orange),

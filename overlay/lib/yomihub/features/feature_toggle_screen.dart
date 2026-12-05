@@ -1,3 +1,4 @@
+import 'package:mangayomi/yomihub/plugins/plugin_manager_screen.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
@@ -287,6 +288,19 @@ class FeatureToggleScreen extends ConsumerWidget {
               ),
               child: Column(
                 children: [
+                  // 0.6.8: 7 feature plugins (data download / update / roll back)
+                  ListTile(
+                    leading: const Icon(Icons.extension_rounded),
+                    title: Text(tr('Plugin tính năng')),
+                    subtitle: Text(tr('Tải và cập nhật dữ liệu 7 plugin: Bộ lọc, Truyện tranh, Phim, Tiểu thuyết, Booru, Tủ Sách, VPN')),
+                    trailing: const Icon(Icons.chevron_right),
+                    onTap: () {
+                      Navigator.of(context).push(
+                        MaterialPageRoute(builder: (_) => const YomiPluginManagerScreen()),
+                      );
+                    },
+                  ),
+                  const Divider(height: 1),
                   ListTile(
                     leading: const Icon(Icons.hub_outlined),
                     title: Text(tr('Tất cả kho nguồn tiện ích (Extensions Repo)')),
