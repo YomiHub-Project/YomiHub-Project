@@ -5,13 +5,11 @@ import 'package:http_interceptor/http_interceptor.dart';
 import 'package:mangayomi/services/extension_store_service.dart';
 
 void main() {
+  // 0.6.8: bỏ 3 kho m2k3a (repo đã bị xoá upstream, HTTP 404)
   const urls = [
     'https://aidoku-community.github.io/sources/index.min.json',
     'https://raw.githubusercontent.com/Kareadita/tach-extension/repo/index.min.json',
     'https://raw.githubusercontent.com/IReaderorg/IReader-extensions/repov2/index.min.json',
-    'https://raw.githubusercontent.com/m2k3a/mangayomi-extensions/refs/heads/main/index.json',
-    'https://raw.githubusercontent.com/m2k3a/mangayomi-extensions/refs/heads/main/anime_index.json',
-    'https://raw.githubusercontent.com/m2k3a/mangayomi-extensions/refs/heads/main/novel_index.json',
     'https://raw.githubusercontent.com/LNReader/lnreader-plugins/plugins/v3.0.0/.dist/plugins.min.json',
     'https://raw.githubusercontent.com/yuzono/anime-repo/repo/index.min.json',
     'https://raw.githubusercontent.com/gato404/kegareta-sauces/main/index.json',

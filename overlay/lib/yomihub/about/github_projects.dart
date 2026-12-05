@@ -1786,6 +1786,9 @@ const yomiGithubProjects = <YomiGhGroup>[
       'https://github.com/monbooru/monbooru',
       'https://github.com/onlymash/BooruHubDocs',
     ]),
+  ]),
+  // 0.6.8: Booru Project (sheet Project GitHub 05/12/2026) – nhóm riêng, không gộp vào nhóm 'bổ sung 0.5.9'
+  YomiGhGroup('Booru – bổ sung 0.6.8', [
     YomiGhProject('imgbrd-grabber (0.6.8)', [
       'https://github.com/Bionus/imgbrd-grabber',
       'https://github.com/Bionus/homebrew-imgbrd-grabber',

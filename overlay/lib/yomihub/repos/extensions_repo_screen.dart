@@ -42,18 +42,7 @@ const yomiSuggestedRepos = <YomiSuggestedRepo>[
     'Kavita',
     note: 'Comic • máy chủ Kavita riêng',
   ),
-  YomiSuggestedRepo(
-    'https://raw.githubusercontent.com/m2k3a/mangayomi-extensions/refs/heads/main/index.json',
-    'Mangayomi (m2k3a) – Comic',
-  ),
-  YomiSuggestedRepo(
-    'https://raw.githubusercontent.com/m2k3a/mangayomi-extensions/refs/heads/main/anime_index.json',
-    'Mangayomi (m2k3a) – Film & Movie',
-  ),
-  YomiSuggestedRepo(
-    'https://raw.githubusercontent.com/m2k3a/mangayomi-extensions/refs/heads/main/novel_index.json',
-    'Mangayomi (m2k3a) – Novel',
-  ),
+  // 0.6.8: 3 kho Mangayomi (m2k3a) đã bị xoá upstream (HTTP 404 – log 04–05/12/2026) → gỡ khỏi gợi ý.
   YomiSuggestedRepo(
     'https://raw.githubusercontent.com/LNReader/lnreader-plugins/plugins/v3.0.0/.dist/plugins.min.json',
     'LNReader plugins',
