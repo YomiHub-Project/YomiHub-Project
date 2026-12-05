@@ -9,6 +9,7 @@ import 'package:file_picker/file_picker.dart';
 import 'package:flutter/material.dart';
 import 'package:mangayomi/yomihub/bookshelf/bookshelf_cover_match.dart';
 import 'package:mangayomi/yomihub/bookshelf/bookshelf_feed.dart';
+import 'package:mangayomi/yomihub/bookshelf/bookshelf_models.dart';
 import 'package:mangayomi/yomihub/bookshelf/bookshelf_store.dart';
 import 'package:mangayomi/yomihub/bookshelf/ui/bookshelf_dialogs.dart';
 import 'package:mangayomi/yomihub/i18n/yomi_tr.dart';
