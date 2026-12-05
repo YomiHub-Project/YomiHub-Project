@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- YomiHub 0.6.8: widget background – app banner gradient #5a2cb6 → #2371e1 → #00bda6 -->
+<shape xmlns:android="http://schemas.android.com/apk/res/android" android:shape="rectangle">
+    <corners android:radius="16dp" />
+    <gradient
+        android:angle="0"
+        android:centerColor="#2371E1"
+        android:endColor="#00BDA6"
+        android:startColor="#5A2CB6"
+        android:type="linear" />
+</shape>

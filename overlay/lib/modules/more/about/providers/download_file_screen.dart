@@ -524,6 +524,18 @@ class _DownloadFileScreenState extends ConsumerState<DownloadFileScreen> {
     }
   }
 
+  /// 0.6.8 (YomiHub Update: "trong quá trình cập nhật, ứng dụng sẽ tự động
+  /// đóng lại để chương trình cập nhật chạy ổn định"): Setup.exe and
+  /// .appxbundle used to start while YomiHub kept running, so the installer
+  /// met locked files (YomiHub.exe, flutter_windows.dll, the bundled JRE of
+  /// M-Extension-Server). The installer now starts detached and the app
+  /// closes itself after a short pause (log flushed first).
+  static Future<void> _closeForUpdate() async {
+    AppLogger.log('[Cập nhật] Đã mở trình cài đặt – YomiHub tự đóng để cập nhật');
+    await Future<void>.delayed(const Duration(milliseconds: 1500));
+    exit(0);
+  }
+
   Future<void> _runWindowsInstaller(File installerFile) async {
     final path = installerFile.path;
     final lower = path.toLowerCase();
@@ -535,10 +547,13 @@ class _DownloadFileScreenState extends ConsumerState<DownloadFileScreen> {
         '-ExecutionPolicy',
         'Bypass',
         '-Command',
-        'Add-AppxPackage -Path "$path"',
-      ]);
+        // wait until this process is gone, then install
+        'Start-Sleep -Seconds 3; Add-AppxPackage -ForceApplicationShutdown -Path "$path"',
+      ], mode: ProcessStartMode.detached);
+      await _closeForUpdate();
     } else if (lower.endsWith('.exe')) {
-      await Process.start(path, []);
+      await Process.start(path, [], mode: ProcessStartMode.detached);
+      await _closeForUpdate();
     } else if (lower.endsWith('.zip')) {
       final tempDir = installerFile.parent.path;
       final currentExe = Platform.resolvedExecutable;

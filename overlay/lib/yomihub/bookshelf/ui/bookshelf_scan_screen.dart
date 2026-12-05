@@ -624,6 +624,17 @@ class _BookshelfScanScreenState extends State<BookshelfScanScreen> {
                           decoration: InputDecoration(
                             labelText: tr('Nhà xuất bản'),
                             border: const OutlineInputBorder(),
+                            suffixIcon: IconButton(
+                              tooltip: tr('Chọn từ danh sách NXB Việt Nam'),
+                              icon: const Icon(Icons.menu_book_outlined),
+                              onPressed: () async {
+                                final picked =
+                                    await showBsPublisherPickerDialog(ctx);
+                                if (picked != null && ctx.mounted) {
+                                  setState(() => pubCtrl.text = picked.name);
+                                }
+                              },
+                            ),
                           ),
                         ),
                       ),
@@ -805,6 +816,17 @@ class _BookshelfScanScreenState extends State<BookshelfScanScreen> {
                             decoration: InputDecoration(
                               labelText: tr('3. Nhà xuất bản'),
                               border: const OutlineInputBorder(),
+                              suffixIcon: IconButton(
+                                tooltip: tr('Chọn từ danh sách NXB Việt Nam'),
+                                icon: const Icon(Icons.menu_book_outlined),
+                                onPressed: () async {
+                                  final picked =
+                                      await showBsPublisherPickerDialog(ctx);
+                                  if (picked != null && ctx.mounted) {
+                                    setState(() => pubCtrl.text = picked.name);
+                                  }
+                                },
+                              ),
                             ),
                           ),
                         ),

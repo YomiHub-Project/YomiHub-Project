@@ -11,14 +11,14 @@ import 'package:mangayomi/modules/widgets/progress_center.dart';
 import 'package:mangayomi/providers/l10n_providers.dart';
 import 'package:mangayomi/providers/storage_provider.dart';
 import 'package:mangayomi/services/fetch_subtitles.dart';
-import 'package:mangayomi/services/http/m_client.dart';
-import 'package:mangayomi/services/http/rhttp/src/model/settings.dart';
 import 'package:mangayomi/utils/constant.dart';
 import 'package:mangayomi/utils/extensions/build_context_extensions.dart';
 import 'package:mangayomi/utils/log/logger.dart';
 import 'package:mangayomi/utils/platform_utils.dart';
+import 'package:mangayomi/yomihub/i18n/yomi_tr.dart';
 import 'package:path/path.dart' as path;
 import 'package:super_sliver_list/super_sliver_list.dart';
+import 'package:url_launcher/url_launcher.dart';
 
 class SubtitlesWidgetSearch extends ConsumerStatefulWidget {
   final Chapter chapter;
@@ -36,13 +36,25 @@ class SubtitlesWidgetSearch extends ConsumerStatefulWidget {
 
 class _SubtitlesWidgetSearchState extends ConsumerState<SubtitlesWidgetSearch> {
   late final _controller = TextEditingController(text: query);
+  SubtitleProviderSource _provider = SubtitleProviderSource.imdbMulti;
   List<ImdbTitle> titles = [];
+  List<SubtitleSearchHit> directHits = [];
   List<ImdbEpisode>? episodes;
   List<ImdbSubtitle>? subtitles;
   late String query = widget.chapter.manga.value?.name?.trim() ?? "";
   bool hide = false;
   bool _isLoading = true;
   String? _errorMsg;
+
+  static const _externalSubtitleSites = <(String, String)>[
+    ('SubSource', 'https://subsource.net/'),
+    ('OpenSubtitles (VI)', 'https://www.opensubtitles.org/vi'),
+    ('OpenSubtitles (DL)', 'https://dl.opensubtitles.org/en/search/sublanguageid-all'),
+    ('Subscene', 'https://sub-scene.com/'),
+    ('SubtitleFinder (Hash)', 'https://subtitlefinder.com/'),
+    ('CleanSubtitle', 'https://cleansubtitle.com/tools/subtitle-downloader'),
+    ('Subtitlely', 'https://subtitlely.com/subtitles'),
+  ];
 
   @override
   initState() {
@@ -53,16 +65,82 @@ class _SubtitlesWidgetSearchState extends ConsumerState<SubtitlesWidgetSearch> {
   Future<void> _init() async {
     // Yield to microtask queue so initState completes before async work
     await Future(() {});
+    await _runSearch();
+  }
+
+  Future<void> _runSearch() async {
     try {
-      titles = await fetchImdbTitles(query);
+      switch (_provider) {
+        case SubtitleProviderSource.imdbMulti:
+          titles = await fetchImdbTitles(query);
+          directHits = [];
+        case SubtitleProviderSource.subtitleCat:
+          directHits = await fetchSubtitleCatSearch(query);
+          titles = [];
+        case SubtitleProviderSource.movieSubtitles:
+          directHits = await fetchMovieSubtitlesSearch(query);
+          titles = [];
+        case SubtitleProviderSource.addic7ed:
+          directHits = await fetchAddic7edSearch(query);
+          titles = [];
+      }
     } catch (e) {
       _errorMsg = e.toString();
     }
     if (mounted) {
       setState(() {
         _isLoading = false;
+        hide = false;
       });
     }
+  }
+
+  String _providerLabel(SubtitleProviderSource p) => switch (p) {
+        SubtitleProviderSource.imdbMulti => 'IMDb / Wyzie / SubtitleDB',
+        SubtitleProviderSource.subtitleCat => 'SubtitleCat',
+        SubtitleProviderSource.movieSubtitles => 'MovieSubtitles (.zip)',
+        SubtitleProviderSource.addic7ed => 'Addic7ed',
+      };
+
+  Future<void> _showExternalSitesSheet() async {
+    await showDialog<void>(
+      context: context,
+      builder: (ctx) => AlertDialog(
+        title: Text(tr('Mở trang phụ đề trên trình duyệt')),
+        content: SizedBox(
+          width: 420,
+          child: SingleChildScrollView(
+            child: Column(
+              mainAxisSize: MainAxisSize.min,
+              children: [
+                Text(
+                  tr('Các trang dưới đây có bảo vệ Cloudflare hoặc yêu cầu xác minh/hash video, nên mở bằng trình duyệt ngoài:'),
+                  style: Theme.of(ctx).textTheme.bodySmall,
+                ),
+                const SizedBox(height: 8),
+                for (final (name, url) in _externalSubtitleSites)
+                  ListTile(
+                    dense: true,
+                    leading: const Icon(Icons.open_in_new, size: 18),
+                    title: Text(name),
+                    subtitle: Text(url, maxLines: 1, overflow: TextOverflow.ellipsis),
+                    onTap: () {
+                      final u = Uri.tryParse(url);
+                      if (u != null) launchUrl(u, mode: LaunchMode.externalApplication);
+                    },
+                  ),
+              ],
+            ),
+          ),
+        ),
+        actions: [
+          TextButton(
+            onPressed: () => Navigator.pop(ctx),
+            child: Text(tr('Đóng')),
+          ),
+        ],
+      ),
+    );
   }
 
   @override
@@ -148,19 +226,7 @@ class _SubtitlesWidgetSearchState extends ConsumerState<SubtitlesWidgetSearch> {
                                     subtitles = null;
                                     episodes = null;
                                   });
-                                  try {
-                                    titles = await fetchImdbTitles(query);
-                                  } catch (e) {
-                                    _errorMsg = e.toString();
-                                    hide = false;
-                                  }
-
-                                  if (mounted) {
-                                    setState(() {
-                                      _isLoading = false;
-                                      hide = false;
-                                    });
-                                  }
+                                  await _runSearch();
                                 },
                                 decoration: InputDecoration(
                                   isDense: true,
@@ -194,12 +260,44 @@ class _SubtitlesWidgetSearchState extends ConsumerState<SubtitlesWidgetSearch> {
                               ),
                             ),
                             IconButton(
+                              tooltip: tr('Mở trang phụ đề ngoài'),
+                              onPressed: _showExternalSitesSheet,
+                              icon: const Icon(Icons.public),
+                            ),
+                            IconButton(
                               onPressed: () => Navigator.pop(context),
                               icon: const Icon(Icons.close),
                             ),
                           ],
                         ),
                       ),
+                      SingleChildScrollView(
+                        scrollDirection: Axis.horizontal,
+                        child: Row(
+                          children: [
+                            for (final p in SubtitleProviderSource.values)
+                              Padding(
+                                padding: const EdgeInsets.only(right: 6),
+                                child: ChoiceChip(
+                                  label: Text(_providerLabel(p)),
+                                  selected: _provider == p,
+                                  onSelected: (_) {
+                                    if (_provider == p) return;
+                                    setState(() {
+                                      _provider = p;
+                                      _isLoading = true;
+                                      _errorMsg = null;
+                                      subtitles = null;
+                                      episodes = null;
+                                    });
+                                    _runSearch();
+                                  },
+                                ),
+                              ),
+                          ],
+                        ),
+                      ),
+                      const SizedBox(height: 6),
                       if (_errorMsg != null)
                         Expanded(
                           child: Center(
@@ -220,12 +318,23 @@ class _SubtitlesWidgetSearchState extends ConsumerState<SubtitlesWidgetSearch> {
   }
 
   Widget _showImdbList(BuildContext context) {
+    final isSubtitles = subtitles != null;
+    final isEpisodes = episodes != null;
+    final isDirect = !isSubtitles &&
+        !isEpisodes &&
+        _provider != SubtitleProviderSource.imdbMulti;
+    final count = isSubtitles
+        ? subtitles!.length
+        : isEpisodes
+            ? episodes!.length
+            : isDirect
+                ? directHits.length
+                : titles.length;
+
     return SuperListView.separated(
-      padding: const EdgeInsets.only(top: 20),
-      itemCount: subtitles?.length ?? episodes?.length ?? titles.length,
+      padding: const EdgeInsets.only(top: 12),
+      itemCount: count,
       itemBuilder: (context, index) {
-        final isSubtitles = subtitles != null;
-        final isEpisodes = episodes != null;
         return Padding(
           padding: const EdgeInsets.only(top: 5),
           child: InkWell(
@@ -238,7 +347,18 @@ class _SubtitlesWidgetSearchState extends ConsumerState<SubtitlesWidgetSearch> {
                   _errorMsg = null;
                 });
                 try {
-                  if (isEpisodes) {
+                  if (isDirect) {
+                    final hit = directHits[index];
+                    subtitles = switch (hit.source) {
+                      SubtitleProviderSource.subtitleCat =>
+                        await fetchSubtitleCatSubtitles(hit.url),
+                      SubtitleProviderSource.movieSubtitles =>
+                        await fetchMovieSubtitlesSubtitles(hit.url),
+                      SubtitleProviderSource.addic7ed =>
+                        await fetchAddic7edSubtitles(hit.url),
+                      SubtitleProviderSource.imdbMulti => const [],
+                    };
+                  } else if (isEpisodes) {
                     subtitles = await fetchImdbSubtitles(episodes![index].id);
                   } else {
                     episodes = await fetchImdbEpisodes(titles[index].id);
@@ -261,7 +381,7 @@ class _SubtitlesWidgetSearchState extends ConsumerState<SubtitlesWidgetSearch> {
                 Row(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
-                    if (!isSubtitles && !isEpisodes)
+                    if (!isSubtitles && !isEpisodes && !isDirect)
                       Material(
                         borderRadius: BorderRadius.circular(5),
                         color: Colors.transparent,
@@ -285,14 +405,21 @@ class _SubtitlesWidgetSearchState extends ConsumerState<SubtitlesWidgetSearch> {
                           width: context.width(0.6),
                           child: Text(
                             isSubtitles
-                                ? "${subtitles![index].name} (${subtitles![index].displayLang}) - ${subtitles![index].format?.toUpperCase() ?? "Unknown"} - ${subtitles![index].encoding ?? "Unknown"}"
+                                ? "[${subtitles![index].source}] ${subtitles![index].name} (${subtitles![index].displayLang}) - ${subtitles![index].format?.toUpperCase() ?? "Unknown"} - ${subtitles![index].encoding ?? "Unknown"}"
                                 : isEpisodes
-                                ? "S${episodes![index].season}E${episodes![index].episode}: ${episodes![index].title}"
-                                : titles[index].primaryTitle,
+                                    ? "S${episodes![index].season}E${episodes![index].episode}: ${episodes![index].title}"
+                                    : isDirect
+                                        ? directHits[index].title
+                                        : titles[index].primaryTitle,
                             style: const TextStyle(fontWeight: FontWeight.bold),
                           ),
                         ),
-                        if (!isSubtitles && !isEpisodes)
+                        if (isDirect)
+                          Text(
+                            directHits[index].subtitleText,
+                            style: const TextStyle(fontSize: 12),
+                          ),
+                        if (!isSubtitles && !isEpisodes && !isDirect)
                           Row(
                             children: [
                               const Text(
@@ -311,7 +438,7 @@ class _SubtitlesWidgetSearchState extends ConsumerState<SubtitlesWidgetSearch> {
                               ),
                             ],
                           ),
-                        if (!isSubtitles && !isEpisodes)
+                        if (!isSubtitles && !isEpisodes && !isDirect)
                           Row(
                             children: [
                               const Text(
@@ -327,7 +454,7 @@ class _SubtitlesWidgetSearchState extends ConsumerState<SubtitlesWidgetSearch> {
                               ),
                             ],
                           ),
-                        if (!isSubtitles && !isEpisodes)
+                        if (!isSubtitles && !isEpisodes && !isDirect)
                           Row(
                             children: [
                               const Text(
@@ -382,30 +509,21 @@ class _SubtitlesWidgetSearchState extends ConsumerState<SubtitlesWidgetSearch> {
         widget.chapter,
         mangaMainDirectory: animeDir,
       ))!;
-      final subtitleFile = File(
-        path.join(
-          '${chapterDirectory.path}_subtitles',
-          '${subtitle.language}.srt',
-        ),
+      final targetPath = path.join(
+        '${chapterDirectory.path}_subtitles',
+        '${subtitle.language ?? 'sub'}.srt',
       );
-      final client = MClient.httpClient(
-        settings: const ClientSettings(
-          throwOnStatusCode: false,
-          tlsSettings: TlsSettings(verifyCertificates: false),
-        ),
+      final saved = await _withRetry(
+        () => downloadAndPrepareSubtitle(subtitle, targetFilePath: targetPath),
       );
-      await subtitleFile.create(recursive: true);
-      final response = await _withRetry(
-        () => client.get(Uri.parse(subtitle.url ?? '')),
-      );
-      if (response.statusCode != 200) {
+      if (saved == null) {
         AppLogger.log(
           'Warning: Failed to download subtitle file: ${subtitle.language}',
         );
+        if (mounted) botToast(context.l10n.failed);
         return;
       }
-      AppLogger.log('Subtitle file downloaded: ${subtitle.language}');
-      await subtitleFile.writeAsBytes(response.bodyBytes);
+      AppLogger.log('Subtitle file downloaded: $saved');
       if (mounted) {
         botToast(context.l10n.finished(""));
       }

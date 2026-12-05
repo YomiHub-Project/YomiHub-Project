@@ -8,6 +8,7 @@ import 'package:intl/intl.dart';
 import 'package:mangayomi/utils/cached_network.dart';
 import 'package:mangayomi/yomihub/bookshelf/bookshelf_logic.dart';
 import 'package:mangayomi/yomihub/bookshelf/bookshelf_models.dart';
+import 'package:mangayomi/yomihub/bookshelf/bookshelf_publishers.dart';
 import 'package:mangayomi/yomihub/bookshelf/bookshelf_store.dart';
 import 'package:mangayomi/yomihub/i18n/yomi_tr.dart';
 import 'package:path/path.dart' as p;
@@ -17,9 +18,108 @@ const List<String> kBsCommonPublishers = [
   'NXB Kim Đồng',
   'NXB Trẻ',
   'IPM',
-  'Amak',
-  'Hikari',
+  'Wings Books',
+  'Amak Books',
+  'Hikari Light Novel',
+  'AZ Việt Nam',
+  'Nhã Nam',
 ];
+
+/// Searchable picker over all Vietnamese publishers (`PB-01`..`PB-96`).
+Future<BsPublisherInfo?> showBsPublisherPickerDialog(
+  BuildContext context, {
+  String initialQuery = '',
+  bool onlyWithUrl = false,
+}) async {
+  final searchCtrl = TextEditingController(text: initialQuery);
+  final picked = await showDialog<BsPublisherInfo>(
+    context: context,
+    builder: (ctx) => StatefulBuilder(
+      builder: (ctx, setState) {
+        final list = bsSearchPublishers(searchCtrl.text)
+            .where((p) => !onlyWithUrl || p.url.isNotEmpty)
+            .toList();
+        return AlertDialog(
+          title: Text(tr('Chọn nhà xuất bản ({p0} NXB)', {'p0': list.length})),
+          content: SizedBox(
+            width: 500,
+            height: 440,
+            child: Column(
+              children: [
+                TextField(
+                  controller: searchCtrl,
+                  autofocus: true,
+                  onChanged: (_) => setState(() {}),
+                  decoration: InputDecoration(
+                    isDense: true,
+                    prefixIcon: const Icon(Icons.search),
+                    hintText: tr('Tìm theo tên, viết tắt, mã PB hoặc thể loại'),
+                    border: const OutlineInputBorder(),
+                    suffixIcon: searchCtrl.text.isEmpty
+                        ? null
+                        : IconButton(
+                            icon: const Icon(Icons.clear),
+                            onPressed: () {
+                              searchCtrl.clear();
+                              setState(() {});
+                            },
+                          ),
+                  ),
+                ),
+                const SizedBox(height: 8),
+                Expanded(
+                  child: list.isEmpty
+                      ? Center(child: Text(tr('Không tìm thấy nhà xuất bản phù hợp')))
+                      : ListView.separated(
+                          itemCount: list.length,
+                          separatorBuilder: (_, _) => const Divider(height: 1),
+                          itemBuilder: (_, i) {
+                            final pub = list[i];
+                            return ListTile(
+                              dense: true,
+                              leading: CircleAvatar(
+                                radius: 16,
+                                child: Text(
+                                  pub.id.replaceFirst('PB-', ''),
+                                  style: const TextStyle(fontSize: 11),
+                                ),
+                              ),
+                              title: Text(
+                                pub.shortName.isNotEmpty && pub.shortName != pub.name
+                                    ? '${pub.name} (${pub.shortName})'
+                                    : pub.name,
+                                maxLines: 1,
+                                overflow: TextOverflow.ellipsis,
+                              ),
+                              subtitle: Text(
+                                pub.categories,
+                                maxLines: 1,
+                                overflow: TextOverflow.ellipsis,
+                              ),
+                              trailing: pub.url.isNotEmpty
+                                  ? const Icon(Icons.public, size: 16)
+                                  : null,
+                              onTap: () => Navigator.pop(ctx, pub),
+                            );
+                          },
+                        ),
+                ),
+              ],
+            ),
+          ),
+          actions: [
+            TextButton(
+              onPressed: () => Navigator.pop(ctx),
+              child: Text(tr('Đóng')),
+            ),
+          ],
+        );
+      },
+    ),
+  );
+  searchCtrl.dispose();
+  return picked;
+}
 
 const List<String> kBsCommonPlaces = [
   'Fahasa',
@@ -383,12 +483,29 @@ Future<BsSeries?> showBsSeriesFormDialog(
                   ],
                 ),
                 const SizedBox(height: 10),
-                TextField(
-                  controller: pubCtrl,
-                  decoration: InputDecoration(
-                    labelText: tr('Nhà xuất bản'),
-                    border: const OutlineInputBorder(),
-                  ),
+                Row(
+                  children: [
+                    Expanded(
+                      child: TextField(
+                        controller: pubCtrl,
+                        decoration: InputDecoration(
+                          labelText: tr('Nhà xuất bản'),
+                          border: const OutlineInputBorder(),
+                        ),
+                      ),
+                    ),
+                    const SizedBox(width: 6),
+                    IconButton.filledTonal(
+                      tooltip: tr('Chọn từ danh sách NXB Việt Nam'),
+                      icon: const Icon(Icons.menu_book_outlined),
+                      onPressed: () async {
+                        final picked = await showBsPublisherPickerDialog(ctx);
+                        if (picked != null && ctx.mounted) {
+                          setState(() => pubCtrl.text = picked.name);
+                        }
+                      },
+                    ),
+                  ],
                 ),
                 const SizedBox(height: 6),
                 Wrap(

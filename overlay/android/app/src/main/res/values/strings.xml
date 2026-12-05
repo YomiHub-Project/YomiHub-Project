@@ -12,4 +12,8 @@
     <string name="sc_novel_long">Thư viện Novel</string>
     <string name="sc_downloads_long">Hàng đợi tải xuống</string>
     <string name="sc_browser_long">Trình duyệt trong YomiHub</string>
+    <!-- YomiHub 0.6.8: widget "Tiếp tục đọc / xem" -->
+    <string name="yh_widget_title">Tiếp tục đọc / xem</string>
+    <string name="yh_widget_empty">Chưa có lịch sử – mở YomiHub để đọc hoặc xem.</string>
+    <string name="yh_widget_desc">3 bộ truyện, phim, tiểu thuyết vừa đọc/xem gần nhất trong YomiHub</string>
 </resources>

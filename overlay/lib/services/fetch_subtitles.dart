@@ -1,19 +1,75 @@
 import 'dart:convert';
+import 'dart:io';
 
+import 'package:archive/archive.dart';
+import 'package:flutter/foundation.dart';
+import 'package:html/parser.dart' as html_parser;
 import 'package:mangayomi/services/http/m_client.dart';
 import 'package:mangayomi/utils/constant.dart';
+import 'package:mangayomi/utils/log/logger.dart';
+import 'package:path/path.dart' as path;
+import 'package:path_provider/path_provider.dart';
+
+const _subBrowserUa =
+    'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36';
+
+enum SubtitleProviderSource {
+  imdbMulti,
+  subtitleCat,
+  movieSubtitles,
+  addic7ed,
+}
+
+class SubtitleSearchHit {
+  final String title;
+  final String url;
+  final String subtitleText;
+  final SubtitleProviderSource source;
+
+  const SubtitleSearchHit({
+    required this.title,
+    required this.url,
+    required this.source,
+    this.subtitleText = '',
+  });
+}
+
+/// Top-level function for [compute] so ZIP decoding never blocks the UI thread.
+({Uint8List bytes, String ext})? _extractSubtitleFromZip(Uint8List raw) {
+  try {
+    final archive = ZipDecoder().decodeBytes(raw);
+    for (final file in archive) {
+      if (!file.isFile) continue;
+      final lower = file.name.toLowerCase();
+      if (lower.endsWith('.srt') ||
+          lower.endsWith('.vtt') ||
+          lower.endsWith('.ass') ||
+          lower.endsWith('.ssa')) {
+        final data = file.readBytes() ?? file.content;
+        if (data.isNotEmpty) {
+          final ext = lower.split('.').last;
+          return (bytes: data, ext: ext);
+        }
+      }
+    }
+  } catch (_) {}
+  return null;
+}
 
 Future<List<ImdbTitle>> fetchImdbTitles(String query) async {
   final http = MClient.init(reqcopyWith: {'useDartHttpClient': true});
   try {
-    final url = "https://api.imdbapi.dev/search/titles?query=$query";
-    final res = await http.get(
-      Uri.parse(url),
-      headers: {
-        "Accept": "application/json",
-        "User-Agent": metadataApiUserAgent,
-      },
-    );
+    final url =
+        "https://api.imdbapi.dev/search/titles?query=${Uri.encodeQueryComponent(query)}";
+    final res = await http
+        .get(
+          Uri.parse(url),
+          headers: {
+            "Accept": "application/json",
+            "User-Agent": metadataApiUserAgent,
+          },
+        )
+        .timeout(const Duration(seconds: 12));
     final data = json.decode(res.body) as Map<String, dynamic>;
     return (data["titles"] as List?)
             ?.map((e) => ImdbTitle.fromJson(e))
@@ -28,13 +84,15 @@ Future<List<ImdbEpisode>?> fetchImdbEpisodes(String imdbId) async {
   final http = MClient.init(reqcopyWith: {'useDartHttpClient': true});
   try {
     final url = "https://api.imdbapi.dev/titles/$imdbId/episodes";
-    final res = await http.get(
-      Uri.parse(url),
-      headers: {
-        "Accept": "application/json",
-        "User-Agent": metadataApiUserAgent,
-      },
-    );
+    final res = await http
+        .get(
+          Uri.parse(url),
+          headers: {
+            "Accept": "application/json",
+            "User-Agent": metadataApiUserAgent,
+          },
+        )
+        .timeout(const Duration(seconds: 12));
     final data = json.decode(res.body) as Map<String, dynamic>;
     return (data["episodes"] as List?)
         ?.map((e) => ImdbEpisode.fromJson(e))
@@ -44,23 +102,441 @@ Future<List<ImdbEpisode>?> fetchImdbEpisodes(String imdbId) async {
   }
 }
 
-Future<List<ImdbSubtitle>?> fetchImdbSubtitles(String imdbId) async {
+Future<List<ImdbSubtitle>> _fetchWyzieSubtitles(String imdbId) async {
   final http = MClient.init(reqcopyWith: {'useDartHttpClient': true});
   try {
     final url = "https://wyzie.mangayomi.workers.dev/search?id=$imdbId";
-    final res = await http.get(
-      Uri.parse(url),
-      headers: {
-        "Accept": "application/json",
-        "User-Agent": metadataApiUserAgent,
-      },
-    );
+    final res = await http
+        .get(
+          Uri.parse(url),
+          headers: {
+            "Accept": "application/json",
+            "User-Agent": metadataApiUserAgent,
+          },
+        )
+        .timeout(const Duration(seconds: 12));
+    if (res.statusCode != 200) return const [];
     final data = json.decode(res.body) as List?;
     return data
-        ?.map((e) => ImdbSubtitle.fromJson(e))
-        .where((e) => e.url != null)
-        .toList();
+            ?.map((e) => ImdbSubtitle.fromJson(e))
+            .where((e) => e.url != null)
+            .toList() ??
+        const [];
   } catch (_) {
+    return const [];
+  }
+}
+
+/// Queries TheSubtitleDB public JSON endpoint by IMDb ID (no API key required).
+Future<List<ImdbSubtitle>> fetchTheSubtitleDbByImdb(String imdbId) async {
+  final http = MClient.init(reqcopyWith: {'useDartHttpClient': true});
+  try {
+    final url =
+        "https://api.thesubtitledb.org/app/titles/by-imdb/${Uri.encodeComponent(imdbId)}/subtitles?limit=50";
+    final res = await http
+        .get(
+          Uri.parse(url),
+          headers: const {
+            "Accept": "application/json",
+            "User-Agent": _subBrowserUa,
+          },
+        )
+        .timeout(const Duration(seconds: 12));
+    if (res.statusCode != 200) return const [];
+    final data = json.decode(res.body);
+    if (data is! Map<String, dynamic>) return const [];
+    final list = data["subtitles"] as List? ?? const [];
+    final out = <ImdbSubtitle>[];
+    for (final raw in list) {
+      if (raw is! Map<String, dynamic>) continue;
+      final dl = raw["download_url"]?.toString() ?? '';
+      if (dl.isEmpty) continue;
+      final lang = raw["language"]?.toString() ?? 'unknown';
+      final fmt = raw["format"]?.toString() ?? 'srt';
+      final rel = raw["release_name"]?.toString();
+      final title = raw["title"]?.toString();
+      final epLabel = raw["season"] != null && raw["episode"] != null
+          ? 'S${raw["season"]}E${raw["episode"]}'
+          : (raw["season"] != null ? 'S${raw["season"]}' : '');
+      out.add(
+        ImdbSubtitle(
+          id: 'tsdb_${raw["id"] ?? dl}',
+          url: dl,
+          format: fmt,
+          encoding: raw["encoding"]?.toString() ?? 'utf-8',
+          displayLang: lang.toUpperCase(),
+          language: lang,
+          name: [
+            if (rel != null && rel.isNotEmpty) rel else if (title != null) title,
+            if (epLabel.isNotEmpty && !(rel ?? '').contains(epLabel)) epLabel,
+          ].join(' · '),
+          isHearingImpaired: raw["hearing_impaired"] == true,
+          source: 'TheSubtitleDB',
+        ),
+      );
+    }
+    return out;
+  } catch (e) {
+    AppLogger.log('[Subtitles] TheSubtitleDB error ($imdbId): $e',
+        logLevel: LogLevel.warning);
+    return const [];
+  }
+}
+
+Future<List<ImdbSubtitle>?> fetchImdbSubtitles(String imdbId) async {
+  try {
+    final results = await Future.wait([
+      _fetchWyzieSubtitles(imdbId),
+      fetchTheSubtitleDbByImdb(imdbId),
+    ]);
+    final merged = <ImdbSubtitle>[...results[0], ...results[1]];
+    if (merged.isEmpty) return const [];
+    // Put Vietnamese & English near the top for faster selection.
+    merged.sort((a, b) => _langRank(a.language).compareTo(_langRank(b.language)));
+    return merged;
+  } catch (_) {
+    return null;
+  }
+}
+
+int _langRank(String? lang) {
+  final l = (lang ?? '').toLowerCase();
+  if (l == 'vi' || l == 'vie' || l.contains('vietnam')) return 0;
+  if (l == 'en' || l == 'eng' || l.contains('english')) return 1;
+  return 2;
+}
+
+/// SubtitleCat search (`/index.php?search=...`) returning matching detail pages.
+Future<List<SubtitleSearchHit>> fetchSubtitleCatSearch(String query) async {
+  final http = MClient.init(reqcopyWith: {'useDartHttpClient': true});
+  try {
+    final base = Uri.parse('https://www.subtitlecat.com/');
+    final uri = Uri.parse(
+      'https://www.subtitlecat.com/index.php?search=${Uri.encodeQueryComponent(query)}',
+    );
+    final res = await http
+        .get(uri, headers: const {'User-Agent': _subBrowserUa})
+        .timeout(const Duration(seconds: 12));
+    if (res.statusCode != 200) return const [];
+    final doc = html_parser.parse(res.body);
+    final out = <SubtitleSearchHit>[];
+    final seen = <String>{};
+    for (final a in doc.querySelectorAll('a[href*="subs/"]')) {
+      final href = a.attributes['href'] ?? '';
+      if (!href.endsWith('.html')) continue;
+      final abs = base.resolve(href).toString();
+      if (!seen.add(abs)) continue;
+      final title = a.text.replaceAll(RegExp(r'\s+'), ' ').trim();
+      if (title.isEmpty) continue;
+      out.add(
+        SubtitleSearchHit(
+          title: title,
+          url: abs,
+          subtitleText: 'SubtitleCat',
+          source: SubtitleProviderSource.subtitleCat,
+        ),
+      );
+      if (out.length >= 40) break;
+    }
+    return out;
+  } catch (e) {
+    AppLogger.log('[Subtitles] SubtitleCat search error: $e',
+        logLevel: LogLevel.warning);
+    return const [];
+  }
+}
+
+/// SubtitleCat detail page -> direct `.srt` URLs (multi-language).
+Future<List<ImdbSubtitle>> fetchSubtitleCatSubtitles(String pageUrl) async {
+  final http = MClient.init(reqcopyWith: {'useDartHttpClient': true});
+  try {
+    final base = Uri.parse(pageUrl);
+    final res = await http
+        .get(base, headers: const {'User-Agent': _subBrowserUa})
+        .timeout(const Duration(seconds: 12));
+    if (res.statusCode != 200) return const [];
+    final doc = html_parser.parse(res.body);
+    final pageTitle =
+        doc.querySelector('h1, title')?.text.replaceAll(RegExp(r'\s+'), ' ').trim() ??
+            'SubtitleCat';
+    final out = <ImdbSubtitle>[];
+    final seen = <String>{};
+    for (final a in doc.querySelectorAll('a[href\$=".srt"]')) {
+      final href = a.attributes['href'] ?? '';
+      if (href.isEmpty) continue;
+      final abs = base.resolve(href).toString();
+      if (!seen.add(abs)) continue;
+      final langMatch = RegExp(r'-([a-zA-Z]{2,3}(?:-[A-Z]{2})?)\.srt$').firstMatch(abs);
+      final lang = langMatch?.group(1) ?? 'en';
+      final label = a.parent?.text.replaceAll(RegExp(r'\s+'), ' ').trim() ?? lang;
+      out.add(
+        ImdbSubtitle(
+          id: 'subcat_$abs',
+          url: abs,
+          format: 'srt',
+          encoding: 'utf-8',
+          displayLang: label.isEmpty ? lang.toUpperCase() : label,
+          language: lang,
+          name: pageTitle,
+          isHearingImpaired: false,
+          source: 'SubtitleCat',
+        ),
+      );
+    }
+    out.sort((a, b) => _langRank(a.language).compareTo(_langRank(b.language)));
+    return out;
+  } catch (e) {
+    AppLogger.log('[Subtitles] SubtitleCat detail error: $e',
+        logLevel: LogLevel.warning);
+    return const [];
+  }
+}
+
+/// MovieSubtitles.org search (`POST /search.php` with `q=...`).
+Future<List<SubtitleSearchHit>> fetchMovieSubtitlesSearch(String query) async {
+  final http = MClient.init(reqcopyWith: {'useDartHttpClient': true});
+  try {
+    final base = Uri.parse('https://www.moviesubtitles.org/');
+    final res = await http
+        .post(
+          Uri.parse('https://www.moviesubtitles.org/search.php'),
+          headers: const {
+            'User-Agent': _subBrowserUa,
+            'Content-Type': 'application/x-www-form-urlencoded',
+          },
+          body: 'q=${Uri.encodeQueryComponent(query)}',
+        )
+        .timeout(const Duration(seconds: 12));
+    if (res.statusCode != 200) return const [];
+    final doc = html_parser.parse(res.body);
+    final out = <SubtitleSearchHit>[];
+    final seen = <String>{};
+    for (final a in doc.querySelectorAll('a[href*="/movie-"]')) {
+      final href = a.attributes['href'] ?? '';
+      if (!RegExp(r'/movie-\d+\.html').hasMatch(href)) continue;
+      final abs = base.resolve(href).toString();
+      if (!seen.add(abs)) continue;
+      final title = a.text.replaceAll(RegExp(r'\s+'), ' ').trim();
+      if (title.isEmpty) continue;
+      out.add(
+        SubtitleSearchHit(
+          title: title,
+          url: abs,
+          subtitleText: 'MovieSubtitles.org (.zip)',
+          source: SubtitleProviderSource.movieSubtitles,
+        ),
+      );
+      if (out.length >= 40) break;
+    }
+    return out;
+  } catch (e) {
+    AppLogger.log('[Subtitles] MovieSubtitles search error: $e',
+        logLevel: LogLevel.warning);
+    return const [];
+  }
+}
+
+/// MovieSubtitles.org movie page -> `.zip` subtitle download links (`/download-{id}.html`).
+Future<List<ImdbSubtitle>> fetchMovieSubtitlesSubtitles(String movieUrl) async {
+  final http = MClient.init(reqcopyWith: {'useDartHttpClient': true});
+  try {
+    final base = Uri.parse(movieUrl);
+    final res = await http
+        .get(base, headers: const {'User-Agent': _subBrowserUa})
+        .timeout(const Duration(seconds: 12));
+    if (res.statusCode != 200) return const [];
+    final doc = html_parser.parse(res.body);
+    final out = <ImdbSubtitle>[];
+    final seen = <String>{};
+    for (final a in doc.querySelectorAll('a[href*="/subtitle-"]')) {
+      final href = a.attributes['href'] ?? '';
+      final m = RegExp(r'/subtitle-(\d+)\.html').firstMatch(href);
+      if (m == null) continue;
+      final id = m.group(1)!;
+      final dlUrl = 'https://www.moviesubtitles.org/download-$id.html';
+      if (!seen.add(dlUrl)) continue;
+      final title = a.text.replaceAll(RegExp(r'\s+'), ' ').trim();
+      final rowText = a.parent?.parent?.text ?? '';
+      final langHint = rowText.toLowerCase().contains('vietnam')
+          ? 'vi'
+          : rowText.toLowerCase().contains('english')
+              ? 'en'
+              : 'en';
+      out.add(
+        ImdbSubtitle(
+          id: 'msub_$id',
+          url: dlUrl,
+          format: 'zip',
+          encoding: 'utf-8',
+          displayLang: langHint.toUpperCase(),
+          language: langHint,
+          name: title.isEmpty ? 'MovieSubtitles #$id' : title,
+          isHearingImpaired: false,
+          source: 'MovieSubtitles',
+          referer: movieUrl,
+        ),
+      );
+    }
+    out.sort((a, b) => _langRank(a.language).compareTo(_langRank(b.language)));
+    return out;
+  } catch (e) {
+    AppLogger.log('[Subtitles] MovieSubtitles detail error: $e',
+        logLevel: LogLevel.warning);
+    return const [];
+  }
+}
+
+/// Addic7ed search (`/search.php?search=...&Submit=Search`).
+Future<List<SubtitleSearchHit>> fetchAddic7edSearch(String query) async {
+  final http = MClient.init(reqcopyWith: {'useDartHttpClient': true});
+  try {
+    final base = Uri.parse('https://www.addic7ed.com/');
+    final uri = Uri.parse(
+      'https://www.addic7ed.com/search.php?search=${Uri.encodeQueryComponent(query)}&Submit=Search',
+    );
+    final res = await http
+        .get(uri, headers: const {'User-Agent': _subBrowserUa})
+        .timeout(const Duration(seconds: 12));
+    if (res.statusCode != 200) return const [];
+    final doc = html_parser.parse(res.body);
+    final out = <SubtitleSearchHit>[];
+    final seen = <String>{};
+    for (final a in doc.querySelectorAll('a[href*="serie/"]')) {
+      final href = a.attributes['href'] ?? '';
+      final abs = base.resolve(href).toString();
+      if (!seen.add(abs)) continue;
+      final title = a.text.replaceAll(RegExp(r'\s+'), ' ').trim();
+      if (title.isEmpty) continue;
+      out.add(
+        SubtitleSearchHit(
+          title: title,
+          url: abs,
+          subtitleText: 'Addic7ed.com',
+          source: SubtitleProviderSource.addic7ed,
+        ),
+      );
+      if (out.length >= 40) break;
+    }
+    return out;
+  } catch (e) {
+    AppLogger.log('[Subtitles] Addic7ed search error: $e',
+        logLevel: LogLevel.warning);
+    return const [];
+  }
+}
+
+/// Addic7ed episode page -> `.srt` download links requiring `Referer`.
+Future<List<ImdbSubtitle>> fetchAddic7edSubtitles(String episodeUrl) async {
+  final http = MClient.init(reqcopyWith: {'useDartHttpClient': true});
+  try {
+    final base = Uri.parse(episodeUrl);
+    final res = await http
+        .get(base, headers: const {'User-Agent': _subBrowserUa})
+        .timeout(const Duration(seconds: 12));
+    if (res.statusCode != 200) return const [];
+    final doc = html_parser.parse(res.body);
+    final pageTitle =
+        doc.querySelector('title')?.text.split('-').first.trim() ?? 'Addic7ed';
+    final out = <ImdbSubtitle>[];
+    final seen = <String>{};
+    for (final a in doc.querySelectorAll('a.buttonDownload[href]')) {
+      final href = a.attributes['href'] ?? '';
+      if (!href.startsWith('/original/') && !href.startsWith('/updated/')) {
+        continue;
+      }
+      final abs = base.resolve(href).toString();
+      if (!seen.add(abs)) continue;
+      final table = a.parent?.parent?.parent;
+      final langText =
+          table?.querySelector('td.language')?.text.replaceAll(RegExp(r'\s+'), ' ').trim() ??
+              'English';
+      final lower = langText.toLowerCase();
+      final code = lower.contains('vietnam')
+          ? 'vi'
+          : lower.contains('english')
+              ? 'en'
+              : langText.toLowerCase();
+      out.add(
+        ImdbSubtitle(
+          id: 'addic_$abs',
+          url: abs,
+          format: 'srt',
+          encoding: 'utf-8',
+          displayLang: langText,
+          language: code,
+          name: pageTitle,
+          isHearingImpaired: (table?.text ?? '').toLowerCase().contains('hearing impaired'),
+          source: 'Addic7ed',
+          referer: episodeUrl,
+        ),
+      );
+    }
+    out.sort((a, b) => _langRank(a.language).compareTo(_langRank(b.language)));
+    return out;
+  } catch (e) {
+    AppLogger.log('[Subtitles] Addic7ed detail error: $e',
+        logLevel: LogLevel.warning);
+    return const [];
+  }
+}
+
+/// Downloads [subtitle], extracts `.zip` in a background isolate if needed,
+/// writes to [targetFilePath] or a temp file, and returns the local file path.
+Future<String?> downloadAndPrepareSubtitle(
+  ImdbSubtitle subtitle, {
+  String? targetFilePath,
+}) async {
+  final rawUrl = subtitle.url?.trim() ?? '';
+  if (rawUrl.isEmpty) return null;
+  final http = MClient.init(reqcopyWith: {'useDartHttpClient': true});
+  try {
+    final headers = <String, String>{
+      'User-Agent': _subBrowserUa,
+      if (subtitle.referer != null && subtitle.referer!.isNotEmpty)
+        'Referer': subtitle.referer!,
+    };
+    final res = await http
+        .get(Uri.parse(rawUrl), headers: headers)
+        .timeout(const Duration(seconds: 15));
+    if (res.statusCode != 200 || res.bodyBytes.isEmpty) {
+      AppLogger.log(
+        '[Subtitles] HTTP ${res.statusCode} khi tải phụ đề (${subtitle.source})',
+        logLevel: LogLevel.warning,
+      );
+      return null;
+    }
+    var bytes = res.bodyBytes;
+    var ext = (subtitle.format ?? 'srt').toLowerCase();
+    final isZip = (bytes.length >= 2 && bytes[0] == 0x50 && bytes[1] == 0x4B) ||
+        ext == 'zip';
+    if (isZip) {
+      final extracted = await compute(_extractSubtitleFromZip, bytes);
+      if (extracted == null) {
+        AppLogger.log('[Subtitles] Không tìm thấy tệp phụ đề trong gói ZIP',
+            logLevel: LogLevel.warning);
+        return null;
+      }
+      bytes = extracted.bytes;
+      ext = extracted.ext;
+    } else if (ext != 'vtt' && ext != 'ass' && ext != 'ssa') {
+      ext = 'srt';
+    }
+    late final File outFile;
+    if (targetFilePath != null && targetFilePath.isNotEmpty) {
+      final dir = path.dirname(targetFilePath);
+      final baseName = path.basenameWithoutExtension(targetFilePath);
+      outFile = File(path.join(dir, '$baseName.$ext'));
+    } else {
+      final tmp = await getTemporaryDirectory();
+      final safeId = subtitle.id.replaceAll(RegExp(r'[^a-zA-Z0-9_-]'), '_');
+      outFile = File(path.join(tmp.path, 'yomihub_sub_$safeId.$ext'));
+    }
+    await outFile.create(recursive: true);
+    await outFile.writeAsBytes(bytes);
+    return outFile.path;
+  } catch (e) {
+    AppLogger.log('[Subtitles] Lỗi tải/giải nén phụ đề: $e',
+        logLevel: LogLevel.error);
     return null;
   }
 }
@@ -141,6 +617,8 @@ class ImdbSubtitle {
   final String? language;
   final String? name;
   final bool isHearingImpaired;
+  final String source;
+  final String? referer;
 
   ImdbSubtitle({
     required this.id,
@@ -152,6 +630,8 @@ class ImdbSubtitle {
     this.language,
     this.name,
     required this.isHearingImpaired,
+    this.source = 'Wyzie',
+    this.referer,
   });
 
   factory ImdbSubtitle.fromJson(Map<String, dynamic> json) {
@@ -165,6 +645,7 @@ class ImdbSubtitle {
       language: json["language"],
       name: json["media"],
       isHearingImpaired: json["isHearingImpaired"] ?? false,
+      source: 'Wyzie',
     );
   }
 }

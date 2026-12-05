@@ -1,3 +1,4 @@
+import 'package:mangayomi/yomihub/widget/home_widget_sync.dart';
 import 'package:mangayomi/yomihub/net/extra_roots.dart';
 import 'package:mangayomi/yomihub/perf/perf_watchdog.dart';
 import 'package:mangayomi/yomihub/library/source_attribution.dart';
@@ -358,6 +359,8 @@ Future<void> _postLaunchInit(StorageProvider storage) async {
   }
   // 0.1.8: Kotatsu Multi Parsers listed in Comic › Extensions
   unawaited(Future<void>.delayed(const Duration(seconds: 40), KotatsuBridge.syncCatalogIfDue));
+  // 0.6.8 (Widget Project): first widget snapshot after start-up settled
+  unawaited(Future<void>.delayed(const Duration(seconds: 30), YomiHomeWidget.push));
   unawaited(YomiFilterStore.open());
   unawaited(YomiMes.open());
   unawaited(YomiPip.open());
@@ -468,6 +471,8 @@ class _MyAppState extends ConsumerState<MyApp>
       if (Platform.isLinux) {
         return;
       }
+      // 0.6.8 (Widget Project): refresh the home-screen widget
+      unawaited(YomiHomeWidget.push());
       // Lock the app when going to background (if lock is enabled)
       final lockEnabled = ref.read(appLockEnabledStateProvider);
       if (lockEnabled) {

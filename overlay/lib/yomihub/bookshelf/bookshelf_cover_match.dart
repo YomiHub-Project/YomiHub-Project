@@ -15,6 +15,7 @@ import 'dart:io';
 import 'package:flutter/foundation.dart';
 import 'package:http/http.dart' as http;
 import 'package:image/image.dart' as img;
+import 'package:mangayomi/utils/log/logger.dart';
 import 'package:mangayomi/yomihub/bookshelf/bookshelf_models.dart';
 import 'package:mangayomi/yomihub/bookshelf/bookshelf_store.dart';
 
@@ -25,6 +26,23 @@ class BsCoverCandidate {
 
   /// 0..100 % likeness for the UI.
   int get percent => ((64 - distance) * 100 / 64).round();
+}
+
+/// Result of matching a cover photo uploaded from disk or downloaded from URL (FN-32).
+class BsCoverMatchResult {
+  final String sourceLabel;
+  final String? url;
+  final Uint8List? bytes;
+  final List<BsCoverCandidate> candidates;
+  final String? error;
+
+  const BsCoverMatchResult({
+    required this.sourceLabel,
+    this.url,
+    this.bytes,
+    this.candidates = const [],
+    this.error,
+  });
 }
 
 class BookshelfCoverMatch {
@@ -135,6 +153,42 @@ class BookshelfCoverMatch {
     return out;
   }
 
+  static const maxCoverDownloadBytes = 15 * 1024 * 1024;
+
+  /// FN-32: Parses one or multiple cover image URLs separated by newlines,
+  /// whitespace or commas, keeping unique valid http(s) URLs in input order.
+  static List<String> parseCoverUrls(String raw) {
+    final seen = <String>{};
+    final out = <String>[];
+    for (final part in raw.split(RegExp(r'[\s,;]+'))) {
+      final s = part.trim();
+      if (s.isEmpty) continue;
+      final u = Uri.tryParse(s);
+      if (u == null ||
+          (u.scheme != 'http' && u.scheme != 'https') ||
+          u.host.isEmpty) {
+        continue;
+      }
+      if (seen.add(s)) out.add(s);
+    }
+    return out;
+  }
+
+  /// Candidates for a photo of a cover using precomputed [cached] shelf hashes.
+  static Future<List<BsCoverCandidate>> matchWithCached(
+    Uint8List photo,
+    Map<String, int> cached,
+  ) async {
+    final hs = await compute(hashes, photo);
+    if (hs == null) return const [];
+    final store = BookshelfStore.instance;
+    return [
+      for (final e in rank(hs, cached))
+        if (store.seriesById(e.key) != null)
+          BsCoverCandidate(store.seriesById(e.key)!, e.value),
+    ];
+  }
+
   /// Candidates for a photo of a cover.
   static Future<List<BsCoverCandidate>> match(Uint8List photo, {http.Client? client}) async {
     final hs = await compute(hashes, photo);
@@ -145,5 +199,123 @@ class BookshelfCoverMatch {
       for (final e in rank(hs, cached))
         if (store.seriesById(e.key) != null) BsCoverCandidate(store.seriesById(e.key)!, e.value)
     ];
+  }
+
+  /// FN-32: Downloads and matches one cover image URL against the shelf.
+  static Future<BsCoverMatchResult> matchUrl(
+    String url, {
+    http.Client? client,
+    Map<String, int>? precomputedHashes,
+  }) async {
+    final uri = Uri.tryParse(url.trim());
+    if (uri == null ||
+        (uri.scheme != 'http' && uri.scheme != 'https') ||
+        uri.host.isEmpty) {
+      return BsCoverMatchResult(
+        sourceLabel: url,
+        url: url,
+        error: 'URL không hợp lệ',
+      );
+    }
+    final c = client ?? http.Client();
+    try {
+      final r = await c.get(
+        uri,
+        headers: const {
+          'User-Agent':
+              'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36',
+          'Accept': 'image/avif,image/webp,image/apng,image/*,*/*;q=0.8',
+        },
+      ).timeout(const Duration(seconds: 20));
+      if (r.statusCode != 200) {
+        return BsCoverMatchResult(
+          sourceLabel: url,
+          url: url,
+          error: 'HTTP ${r.statusCode}',
+        );
+      }
+      if (r.bodyBytes.isEmpty || r.bodyBytes.length > maxCoverDownloadBytes) {
+        return BsCoverMatchResult(
+          sourceLabel: url,
+          url: url,
+          error: 'Kích thước ảnh không hợp lệ',
+        );
+      }
+      final hs = await compute(hashes, r.bodyBytes);
+      if (hs == null) {
+        return BsCoverMatchResult(
+          sourceLabel: url,
+          url: url,
+          error: 'Không giải mã được ảnh từ URL',
+        );
+      }
+      final cached = precomputedHashes ?? await coverHashes(client: c);
+      final store = BookshelfStore.instance;
+      final candidates = [
+        for (final e in rank(hs, cached))
+          if (store.seriesById(e.key) != null)
+            BsCoverCandidate(store.seriesById(e.key)!, e.value),
+      ];
+      return BsCoverMatchResult(
+        sourceLabel: url,
+        url: url,
+        bytes: r.bodyBytes,
+        candidates: candidates,
+      );
+    } catch (e) {
+      AppLogger.log('[Tủ Sách] Lỗi tải ảnh bìa từ URL $url: $e',
+          logLevel: LogLevel.warning);
+      return BsCoverMatchResult(
+        sourceLabel: url,
+        url: url,
+        error: '$e',
+      );
+    } finally {
+      if (client == null) c.close();
+    }
+  }
+
+  /// FN-32: Downloads and matches multiple cover image URLs concurrently,
+  /// sharing one [http.Client] and computing shelf cover hashes once.
+  static Future<List<BsCoverMatchResult>> matchUrls(
+    List<String> urls, {
+    http.Client? client,
+  }) async {
+    if (urls.isEmpty) return const [];
+    final c = client ?? http.Client();
+    try {
+      final cached = await coverHashes(client: c);
+      return await Future.wait([
+        for (final u in urls)
+          matchUrl(u, client: c, precomputedHashes: cached),
+      ]);
+    } finally {
+      if (client == null) c.close();
+    }
+  }
+
+  /// FN-32: Saves a recognized cover [coverSource] (URL or local path) to a
+  /// series and caches its dHash if [bytes] are already available.
+  static Future<bool> saveCoverToSeries(
+    String seriesId,
+    String coverSource, {
+    Uint8List? bytes,
+  }) async {
+    final store = BookshelfStore.instance;
+    final s = store.seriesById(seriesId);
+    if (s == null || coverSource.trim().isEmpty) return false;
+    s.cover = coverSource.trim();
+    await store.saveSeries(s);
+    if (bytes != null) {
+      final hs = await compute(hashes, bytes);
+      if (hs != null) {
+        final saved = Map<String, dynamic>.from(
+          (store.raw('coverHashes') as Map?) ?? const {},
+        );
+        saved[s.id] = {'cover': s.cover, 'h': '${hs.first}'};
+        await store.putRaw('coverHashes', saved);
+      }
+    }
+    return true;
   }
 }

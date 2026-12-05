@@ -44,6 +44,7 @@ typedef CloudConfig = Map<String, String>;
 abstract class CloudProvider {
   String get id;
   String get displayName;
+  String get optionLabel => displayName;
   CloudAuthKind get authKind;
 
   /// Fields the user fills in before signing in (client id, server url, ...).
@@ -109,7 +110,10 @@ List<CloudFile> yomiCloudFilesToPrune(List<CloudFile> files, int keep) {
   final backups = files
       .where((f) => f.name.toLowerCase().endsWith('.backup') && f.name.toLowerCase().contains('yomihub'))
       .toList()
-    ..sort((a, b) => (b.modified ?? DateTime(0)).compareTo(a.modified ?? DateTime(0)));
+    ..sort((a, b) {
+      final cmp = (b.modified ?? DateTime(0)).compareTo(a.modified ?? DateTime(0));
+      return cmp != 0 ? cmp : b.name.compareTo(a.name);
+    });
   return backups.length <= keep ? const [] : backups.sublist(keep);
 }
 /// 0.6.6: every request gets a timeout (until the response headers arrive),
@@ -133,6 +137,75 @@ String _safeName(String name) {
 
 String _q(Map<String, String> m) =>
     m.entries.map((e) => '${Uri.encodeQueryComponent(e.key)}=${Uri.encodeQueryComponent(e.value)}').join('&');
+
+Future<bool> _openExternalBrowser(String url) async {
+  try {
+    if (Platform.isWindows) {
+      final r = await Process.run('rundll32', ['url.dll,FileProtocolHandler', url]);
+      return r.exitCode == 0;
+    }
+    if (Platform.isLinux) {
+      final r = await Process.run('xdg-open', [url]);
+      return r.exitCode == 0;
+    }
+    if (Platform.isMacOS) {
+      final r = await Process.run('open', [url]);
+      return r.exitCode == 0;
+    }
+    return false;
+  } catch (_) {
+    return false;
+  }
+}
+
+/// Shared OAuth2 Authorization Code + PKCE loopback session for desktop flows.
+class _PkceLoopbackSession {
+  _PkceLoopbackSession._(this.server, this.redirectUri, this.verifier, this.challenge, this.state);
+
+  final HttpServer server;
+  final String redirectUri;
+  final String verifier;
+  final String challenge;
+  final String state;
+
+  static Future<_PkceLoopbackSession> start({String host = '127.0.0.1', String path = ''}) async {
+    final server = await HttpServer.bind(InternetAddress.loopbackIPv4, 0);
+    final rnd = Random.secure();
+    final verifier = base64UrlEncode(List<int>.generate(48, (_) => rnd.nextInt(256))).replaceAll('=', '');
+    final state = base64UrlEncode(List<int>.generate(16, (_) => rnd.nextInt(256))).replaceAll('=', '');
+    final challenge = base64UrlEncode(sha256.convert(utf8.encode(verifier)).bytes).replaceAll('=', '');
+    final redirectUri = 'http://$host:${server.port}$path';
+    return _PkceLoopbackSession._(server, redirectUri, verifier, challenge, state);
+  }
+
+  Future<String> waitForCode({
+    required String serviceName,
+    required String timeoutMessage,
+    String okHeading = 'YomiHub: đăng nhập thành công',
+    String failHeading = 'YomiHub: đăng nhập không thành công',
+  }) async {
+    try {
+      final req = await server.first.timeout(const Duration(minutes: 5));
+      final q = req.uri.queryParameters;
+      final ok = q['code'] != null && q['state'] == state;
+      req.response
+        ..statusCode = 200
+        ..headers.contentType = ContentType.html
+        ..write('<html><body style="font-family:sans-serif;text-align:center;padding-top:15vh">'
+            '<h2>${ok ? okHeading : failHeading}</h2>'
+            '<p>${ok ? 'Bạn có thể đóng tab này và quay lại ứng dụng.' : 'Hãy thử lại trong ứng dụng.'}</p></body></html>');
+      await req.response.close();
+      if (!ok) throw Exception('$serviceName: ${q['error_description'] ?? q['error'] ?? 'state mismatch'}');
+      return q['code']!;
+    } on TimeoutException {
+      throw Exception(timeoutMessage);
+    } finally {
+      await server.close(force: true);
+    }
+  }
+
+  Future<void> abort() => server.close(force: true);
+}
 
 Map<String, dynamic> _json(http.Response r, String what) {
   // 0.6.1: Client ID riêng chưa bật Google Drive API → câu hướng dẫn rõ ràng
@@ -250,6 +323,8 @@ class GoogleDriveProvider extends CloudProvider with _OAuth {
   @override
   String get displayName => tr('Google Drive – Đăng nhập bằng tài khoản Google');
   @override
+  String get optionLabel => tr('Đăng nhập bằng tài khoản');
+  @override
   String get family => 'gdrive';
   @override
   bool get canDelete => true;
@@ -271,10 +346,7 @@ class GoogleDriveProvider extends CloudProvider with _OAuth {
   String? get accountEmail => config['account_email'];
 
   // 0.5.9: loopback (PKCE) state for the Windows "Sign in with Google" flow.
-  HttpServer? _loopback;
-  String? _verifier;
-  String? _redirect;
-  String? _state;
+  _PkceLoopbackSession? _pkce;
 
   bool get _useLoopback =>
       Platform.isWindows &&
@@ -299,28 +371,26 @@ class GoogleDriveProvider extends CloudProvider with _OAuth {
   @override
   Future<CloudAuthPrompt?> beginAuth() async {
     if (_useLoopback) {
-      await _loopback?.close(force: true);
-      _loopback = await HttpServer.bind(InternetAddress.loopbackIPv4, 0);
-      _redirect = 'http://127.0.0.1:${_loopback!.port}';
-      final rnd = Random.secure();
-      _verifier = base64UrlEncode(List<int>.generate(48, (_) => rnd.nextInt(256))).replaceAll('=', '');
-      _state = base64UrlEncode(List<int>.generate(16, (_) => rnd.nextInt(256))).replaceAll('=', '');
-      final challenge = base64UrlEncode(sha256.convert(utf8.encode(_verifier!)).bytes).replaceAll('=', '');
+      await _pkce?.abort();
+      final pkce = await _PkceLoopbackSession.start(host: '127.0.0.1');
+      _pkce = pkce;
       final url = Uri.https('accounts.google.com', '/o/oauth2/v2/auth', {
         'client_id': YomiGoogleOAuth.desktopClientId,
-        'redirect_uri': _redirect!,
+        'redirect_uri': pkce.redirectUri,
         'response_type': 'code',
         'scope': YomiGoogleOAuth.scopes,
-        'code_challenge': challenge,
+        'code_challenge': pkce.challenge,
         'code_challenge_method': 'S256',
-        'state': _state!,
+        'state': pkce.state,
         'access_type': 'offline',
         'prompt': 'consent',
       });
-      AppLogger.log('[Google Drive] Mở trình duyệt để đăng nhập Google (loopback ${_loopback!.port})');
+      AppLogger.log('[Google Drive] Mở trình duyệt để đăng nhập Google (loopback ${pkce.server.port})');
       // Opened by the shell, so the screen's prompt==null branch goes straight
       // to completeAuth(), which waits for Google's redirect.
-      if (!await _openExternal(url.toString())) {
+      if (!await _openExternalBrowser(url.toString())) {
+        await pkce.abort();
+        _pkce = null;
         throw Exception(tr('Không mở được trình duyệt để đăng nhập Google'));
       }
       return null;
@@ -337,56 +407,35 @@ class GoogleDriveProvider extends CloudProvider with _OAuth {
 
   @override
   Future<void> completeAuth({String? pastedCode}) async {
-    if (_loopback == null) {
+    final pkce = _pkce;
+    if (pkce == null) {
       return _devicePoll({'client_secret': config['client_secret'] ?? ''});
     }
-    final server = _loopback!;
-    try {
-      final req = await server.first.timeout(const Duration(minutes: 5));
-      final q = req.uri.queryParameters;
-      final ok = q['code'] != null && q['state'] == _state;
-      req.response
-        ..statusCode = 200
-        ..headers.contentType = ContentType.html
-        ..write('<html><body style="font-family:sans-serif;text-align:center;padding-top:15vh">'
-            '<h2>${ok ? 'YomiHub: đã đăng nhập Google' : 'YomiHub: đăng nhập không thành công'}</h2>'
-            '<p>${ok ? 'Bạn có thể đóng tab này và quay lại ứng dụng.' : 'Hãy thử lại trong ứng dụng.'}</p></body></html>');
-      await req.response.close();
-      if (!ok) throw Exception('Google: ${q['error'] ?? 'state mismatch'}');
-      final r = await _client.post(
-        Uri.parse(tokenUrl),
-        headers: {'Content-Type': 'application/x-www-form-urlencoded'},
-        body: _q({
-          'grant_type': 'authorization_code',
-          'code': q['code']!,
-          'client_id': YomiGoogleOAuth.desktopClientId,
-          'client_secret': YomiGoogleOAuth.desktopClientSecret,
-          'redirect_uri': _redirect!,
-          'code_verifier': _verifier!,
-        }),
-      );
-      final t = _json(r, 'Google sign-in');
-      // refresh uses the same client as the sign-in
-      config['client_id'] = YomiGoogleOAuth.desktopClientId;
-      config['client_secret'] = YomiGoogleOAuth.desktopClientSecret;
-      config['builtin_client'] = 'desktop';
-      _storeTokens(t);
-      AppLogger.log('[Google Drive] Đã đăng nhập ${config['account_email'] ?? 'Google'}');
-    } on TimeoutException {
-      throw Exception(tr('Google Drive: hết thời gian chờ đăng nhập'));
-    } finally {
-      await server.close(force: true);
-      _loopback = null;
-    }
-  }
-
-  static Future<bool> _openExternal(String url) async {
-    try {
-      final r = await Process.run('rundll32', ['url.dll,FileProtocolHandler', url]);
-      return r.exitCode == 0;
-    } catch (_) {
-      return false;
-    }
+    _pkce = null;
+    final code = await pkce.waitForCode(
+      serviceName: 'Google',
+      timeoutMessage: tr('Google Drive: hết thời gian chờ đăng nhập'),
+      okHeading: 'YomiHub: đã đăng nhập Google',
+    );
+    final r = await _client.post(
+      Uri.parse(tokenUrl),
+      headers: {'Content-Type': 'application/x-www-form-urlencoded'},
+      body: _q({
+        'grant_type': 'authorization_code',
+        'code': code,
+        'client_id': YomiGoogleOAuth.desktopClientId,
+        'client_secret': YomiGoogleOAuth.desktopClientSecret,
+        'redirect_uri': pkce.redirectUri,
+        'code_verifier': pkce.verifier,
+      }),
+    );
+    final t = _json(r, 'Google sign-in');
+    // refresh uses the same client as the sign-in
+    config['client_id'] = YomiGoogleOAuth.desktopClientId;
+    config['client_secret'] = YomiGoogleOAuth.desktopClientSecret;
+    config['builtin_client'] = 'desktop';
+    _storeTokens(t);
+    AppLogger.log('[Google Drive] Đã đăng nhập ${config['account_email'] ?? 'Google'}');
   }
 
   Future<Map<String, String>> _h() async => {'Authorization': 'Bearer ${await accessToken()}'};
@@ -548,6 +597,8 @@ class GoogleDriveClientIdProvider extends GoogleDriveProvider {
   @override
   String get displayName => tr('Google Drive – Client ID');
   @override
+  String get optionLabel => tr('Client ID');
+  @override
   List<CloudField> get fields => [
         CloudField('client_id', 'Client ID'),
         CloudField('client_secret', 'Client secret', secret: true),
@@ -579,6 +630,8 @@ class OneDriveProvider extends CloudProvider with _OAuth {
   @override
   String get displayName => tr('OneDrive – Client ID riêng');
   @override
+  String get optionLabel => tr('Client ID');
+  @override
   String get family => 'onedrive';
   @override
   bool get canDelete => true;
@@ -590,40 +643,173 @@ class OneDriveProvider extends CloudProvider with _OAuth {
   @override
   Map<String, String> get refreshExtra => {'scope': _scope};
   @override
-  List<CloudField> get fields => const [CloudField('client_id', 'Application (client) ID')];
+  List<CloudField> get fields => [
+        const CloudField('client_id', 'Application (client) ID'),
+        CloudField('folder_name', tr('Tên thư mục sao lưu (mặc định YomiHub)'), hint: 'YomiHub'),
+      ];
   @override
   String get help =>
-      tr('portal.azure.com → App registrations → New registration (chọn "Personal Microsoft accounts and organizational accounts") → Authentication → bật "Allow public client flows". API permissions: Files.ReadWrite.AppFolder. Dán Application (client) ID vào đây. Bản sao lưu nằm trong thư mục Apps/YomiHub trên OneDrive.');
+      tr('portal.azure.com → App registrations → New registration (chọn "Personal Microsoft accounts and organizational accounts", Redirect URI loại Mobile & desktop: http://localhost) → Authentication → bật "Allow public client flows" (cho TV/Android). API permissions: Files.ReadWrite.AppFolder. Dán Application (client) ID vào đây. Bản sao lưu nằm trong thư mục Apps/YomiHub trên OneDrive.');
+
+  _PkceLoopbackSession? _pkce;
+
+  bool get _usePkceLoopback => Platform.isWindows || Platform.isLinux || Platform.isMacOS;
+
+  String get _customSubfolder {
+    final f = (config['folder_name'] ?? '').trim();
+    if (f.isEmpty || f.toLowerCase() == _folderName.toLowerCase()) return '';
+    return f.replaceAll(RegExp(r'^/+|/+$'), '');
+  }
+
+  String _itemEndpoint(String fileName) {
+    final encFile = Uri.encodeComponent(fileName);
+    final sub = _customSubfolder;
+    if (sub.isEmpty) return '$_root:/$encFile';
+    return '$_root:/${Uri.encodeComponent(sub)}/$encFile';
+  }
+
+  String _childrenEndpoint() {
+    final sub = _customSubfolder;
+    if (sub.isEmpty) return '$_root/children';
+    return '$_root:/${Uri.encodeComponent(sub)}:/children';
+  }
 
   @override
-  Future<CloudAuthPrompt?> beginAuth() => _deviceStart(
-        'https://login.microsoftonline.com/common/oauth2/v2.0/devicecode',
-        {'client_id': config['client_id'] ?? '', 'scope': _scope},
-      );
+  Future<CloudAuthPrompt?> beginAuth() async {
+    final clientId = (config['client_id'] ?? '').trim();
+    if (clientId.isEmpty) {
+      throw CloudInputError(tr('Hãy nhập Application (client) ID trước khi kết nối'));
+    }
+    config['client_id'] = clientId;
+    if (_usePkceLoopback) {
+      await _pkce?.abort();
+      final pkce = await _PkceLoopbackSession.start(host: 'localhost');
+      _pkce = pkce;
+      final url = Uri.https('login.microsoftonline.com', '/common/oauth2/v2.0/authorize', {
+        'client_id': clientId,
+        'response_type': 'code',
+        'redirect_uri': pkce.redirectUri,
+        'response_mode': 'query',
+        'scope': _scope,
+        'state': pkce.state,
+        'code_challenge': pkce.challenge,
+        'code_challenge_method': 'S256',
+        'prompt': 'select_account',
+      });
+      AppLogger.log('[OneDrive] Mở trình duyệt để đăng nhập Microsoft (PKCE loopback ${pkce.server.port})');
+      if (!await _openExternalBrowser(url.toString())) {
+        await pkce.abort();
+        _pkce = null;
+        throw Exception(tr('Không mở được trình duyệt để đăng nhập Microsoft'));
+      }
+      return null;
+    }
+    return _deviceStart(
+      'https://login.microsoftonline.com/common/oauth2/v2.0/devicecode',
+      {'client_id': clientId, 'scope': _scope},
+    );
+  }
 
   @override
-  Future<void> completeAuth({String? pastedCode}) => _devicePoll({});
+  Future<void> completeAuth({String? pastedCode}) async {
+    final pkce = _pkce;
+    if (pkce == null) {
+      return _devicePoll({});
+    }
+    _pkce = null;
+    final code = await pkce.waitForCode(
+      serviceName: 'OneDrive',
+      timeoutMessage: tr('OneDrive: hết thời gian chờ đăng nhập'),
+      okHeading: 'YomiHub: đã đăng nhập Microsoft',
+    );
+    // Public client + PKCE: never send client_secret.
+    final r = await _client.post(
+      Uri.parse(tokenUrl),
+      headers: {'Content-Type': 'application/x-www-form-urlencoded'},
+      body: _q({
+        'grant_type': 'authorization_code',
+        'client_id': config['client_id'] ?? '',
+        'code': code,
+        'redirect_uri': pkce.redirectUri,
+        'code_verifier': pkce.verifier,
+        'scope': _scope,
+      }),
+    );
+    _storeTokens(_json(r, 'OneDrive sign-in'));
+  }
 
   Future<Map<String, String>> _h() async => {'Authorization': 'Bearer ${await accessToken()}'};
   static const _root = 'https://graph.microsoft.com/v1.0/me/drive/special/approot';
 
   @override
   Future<void> upload(File file) async {
-    final name = Uri.encodeComponent(p.basename(file.path));
-    final r = await _client.put(
-      Uri.parse('$_root:/$name:/content'),
-      headers: {...await _h(), 'Content-Type': 'application/octet-stream'},
-      body: await file.readAsBytes(),
+    final name = p.basename(file.path);
+    final total = await file.length();
+    final itemBase = _itemEndpoint(name);
+    if (total <= 4 * 1024 * 1024) {
+      final r = await _client.put(
+        Uri.parse('$itemBase:/content'),
+        headers: {...await _h(), 'Content-Type': 'application/octet-stream'},
+        body: await file.readAsBytes(),
+      );
+      _json(r, 'OneDrive upload');
+      return;
+    }
+    // Files > 4 MB require a Microsoft Graph upload session (chunk multiple of 320 KiB).
+    final start = await _client.post(
+      Uri.parse('$itemBase:/createUploadSession'),
+      headers: {...await _h(), 'Content-Type': 'application/json'},
+      body: jsonEncode({
+        'item': {'@microsoft.graph.conflictBehavior': 'replace'},
+      }),
     );
-    _json(r, 'OneDrive upload');
+    final uploadUrl = '${_json(start, 'OneDrive upload session')['uploadUrl'] ?? ''}';
+    if (uploadUrl.isEmpty) throw Exception(tr('OneDrive: tải lên thất bại'));
+    final sessionUri = Uri.parse(uploadUrl);
+    const chunk = 8 * 1024 * 1024; // 25 * 320 KiB
+    final raf = await file.open();
+    try {
+      var pos = 0;
+      while (pos < total) {
+        final end = min(pos + chunk, total);
+        await raf.setPosition(pos);
+        final bytes = await raf.read(end - pos);
+        http.Response? r;
+        for (var attempt = 0; attempt < 4; attempt++) {
+          try {
+            r = await _client.put(
+              sessionUri,
+              headers: {
+                'Content-Length': '${bytes.length}',
+                'Content-Range': 'bytes $pos-${end - 1}/$total',
+              },
+              body: bytes,
+            );
+            if (r.statusCode < 500) break;
+          } catch (_) {
+            if (attempt == 3) rethrow;
+          }
+          await Future.delayed(Duration(seconds: 2 << attempt));
+        }
+        if (r == null) throw Exception(tr('OneDrive: tải lên thất bại'));
+        if (r.statusCode == 200 || r.statusCode == 201 || r.statusCode == 202) {
+          pos = end;
+          continue;
+        }
+        _json(r, 'OneDrive upload');
+      }
+    } finally {
+      await raf.close();
+    }
   }
 
   @override
   Future<List<CloudFile>> list() async {
     final r = await _client.get(
-      Uri.parse('$_root/children?\$top=200&\$select=id,name,size,lastModifiedDateTime'),
+      Uri.parse('${_childrenEndpoint()}?\$top=200&\$select=id,name,size,lastModifiedDateTime'),
       headers: await _h(),
     );
+    if (r.statusCode == 404 && _customSubfolder.isNotEmpty) return const [];
     final items = ((_json(r, 'OneDrive list')['value'] as List?) ?? [])
         .map((f) => CloudFile(f['id'], f['name'], (f['size'] as num?)?.toInt() ?? 0,
             DateTime.tryParse('${f['lastModifiedDateTime']}')))
@@ -662,6 +848,8 @@ class DropboxProvider extends CloudProvider with _OAuth {
   @override
   String get displayName => tr('Dropbox – App key riêng');
   @override
+  String get optionLabel => tr('Client ID');
+  @override
   String get family => 'dropbox';
   @override
   bool get canDelete => true;
@@ -670,19 +858,43 @@ class DropboxProvider extends CloudProvider with _OAuth {
   @override
   String get tokenUrl => 'https://api.dropboxapi.com/oauth2/token';
   @override
-  List<CloudField> get fields => const [CloudField('client_id', 'App key')];
+  List<CloudField> get fields => [
+        const CloudField('client_id', 'App key'),
+        CloudField('folder_name', tr('Tên thư mục sao lưu (mặc định YomiHub)'), hint: 'YomiHub'),
+      ];
   @override
   String get help =>
       tr('dropbox.com/developers/apps → Create app → "Scoped access", "App folder". Tab Permissions: bật files.content.write và files.content.read. Dán App key vào đây. Bấm Kết nối, cho phép trên trình duyệt rồi dán mã Dropbox hiển thị vào app.');
 
+  String get _customSubfolder {
+    final f = (config['folder_name'] ?? '').trim();
+    if (f.isEmpty || f.toLowerCase() == _folderName.toLowerCase()) return '';
+    return f.replaceAll(RegExp(r'^/+|/+$'), '');
+  }
+
+  String _remotePath(String fileName) {
+    final sub = _customSubfolder;
+    return sub.isEmpty ? '/$fileName' : '/$sub/$fileName';
+  }
+
+  String _listPath() {
+    final sub = _customSubfolder;
+    return sub.isEmpty ? '' : '/$sub';
+  }
+
   @override
   Future<CloudAuthPrompt?> beginAuth() async {
+    final appKey = (config['client_id'] ?? '').trim();
+    if (appKey.isEmpty) {
+      throw CloudInputError(tr('Hãy nhập App key trước khi kết nối'));
+    }
+    config['client_id'] = appKey;
     final rnd = Random.secure();
     final verifier = base64UrlEncode(List.generate(48, (_) => rnd.nextInt(256))).replaceAll('=', '');
     config['_verifier'] = verifier;
     final challenge = base64UrlEncode(sha256.convert(ascii.encode(verifier)).bytes).replaceAll('=', '');
     final url = 'https://www.dropbox.com/oauth2/authorize?${_q({
-      'client_id': config['client_id'] ?? '',
+      'client_id': appKey,
       'response_type': 'code',
       'code_challenge': challenge,
       'code_challenge_method': 'S256',
@@ -693,6 +905,7 @@ class DropboxProvider extends CloudProvider with _OAuth {
 
   @override
   Future<void> completeAuth({String? pastedCode}) async {
+    // Public PKCE flow: never send client_secret.
     final r = await _client.post(
       Uri.parse(tokenUrl),
       headers: {'Content-Type': 'application/x-www-form-urlencoded'},
@@ -711,16 +924,76 @@ class DropboxProvider extends CloudProvider with _OAuth {
 
   @override
   Future<void> upload(File file) async {
-    final r = await _client.post(
-      Uri.parse('https://content.dropboxapi.com/2/files/upload'),
-      headers: {
-        ...await _h(),
-        'Content-Type': 'application/octet-stream',
-        'Dropbox-API-Arg': jsonEncode({'path': '/${p.basename(file.path)}', 'mode': 'overwrite', 'mute': true}),
-      },
-      body: await file.readAsBytes(),
-    );
-    _json(r, 'Dropbox upload');
+    final targetPath = _remotePath(p.basename(file.path));
+    final total = await file.length();
+    if (total <= 150 * 1024 * 1024) {
+      final r = await _client.post(
+        Uri.parse('https://content.dropboxapi.com/2/files/upload'),
+        headers: {
+          ...await _h(),
+          'Content-Type': 'application/octet-stream',
+          'Dropbox-API-Arg': jsonEncode({'path': targetPath, 'mode': 'overwrite', 'mute': true}),
+        },
+        body: await file.readAsBytes(),
+      );
+      _json(r, 'Dropbox upload');
+      return;
+    }
+    const chunk = 8 * 1024 * 1024;
+    final raf = await file.open();
+    try {
+      await raf.setPosition(0);
+      final first = await raf.read(min(chunk, total));
+      final startRes = await _client.post(
+        Uri.parse('https://content.dropboxapi.com/2/files/upload_session/start'),
+        headers: {
+          ...await _h(),
+          'Content-Type': 'application/octet-stream',
+          'Dropbox-API-Arg': jsonEncode({'close': false}),
+        },
+        body: first,
+      );
+      final sessionId = '${_json(startRes, 'Dropbox session start')['session_id'] ?? ''}';
+      var offset = first.length;
+      while (offset < total) {
+        final nextLen = min(chunk, total - offset);
+        await raf.setPosition(offset);
+        final bytes = await raf.read(nextLen);
+        final isLast = offset + bytes.length >= total;
+        if (!isLast) {
+          final appRes = await _client.post(
+            Uri.parse('https://content.dropboxapi.com/2/files/upload_session/append_v2'),
+            headers: {
+              ...await _h(),
+              'Content-Type': 'application/octet-stream',
+              'Dropbox-API-Arg': jsonEncode({
+                'cursor': {'session_id': sessionId, 'offset': offset},
+                'close': false,
+              }),
+            },
+            body: bytes,
+          );
+          _json(appRes, 'Dropbox session append');
+        } else {
+          final finRes = await _client.post(
+            Uri.parse('https://content.dropboxapi.com/2/files/upload_session/finish'),
+            headers: {
+              ...await _h(),
+              'Content-Type': 'application/octet-stream',
+              'Dropbox-API-Arg': jsonEncode({
+                'cursor': {'session_id': sessionId, 'offset': offset},
+                'commit': {'path': targetPath, 'mode': 'overwrite', 'mute': true},
+              }),
+            },
+            body: bytes,
+          );
+          _json(finRes, 'Dropbox session finish');
+        }
+        offset += bytes.length;
+      }
+    } finally {
+      await raf.close();
+    }
   }
 
   @override
@@ -728,8 +1001,9 @@ class DropboxProvider extends CloudProvider with _OAuth {
     final r = await _client.post(
       Uri.parse('https://api.dropboxapi.com/2/files/list_folder'),
       headers: {...await _h(), 'Content-Type': 'application/json'},
-      body: jsonEncode({'path': '', 'limit': 200}),
+      body: jsonEncode({'path': _listPath(), 'limit': 200}),
     );
+    if (r.statusCode == 409 && _customSubfolder.isNotEmpty) return const [];
     final items = ((_json(r, 'Dropbox list')['entries'] as List?) ?? [])
         .where((e) => e['.tag'] == 'file')
         .map((f) => CloudFile(f['path_lower'], f['name'], (f['size'] as num?)?.toInt() ?? 0,
@@ -769,8 +1043,29 @@ class DropboxProvider extends CloudProvider with _OAuth {
 // shipped (public client + device code / PKCE).
 
 class YomiCloudBuiltIn {
-  static const microsoftClientId = String.fromEnvironment('YH_MS_CLIENT_ID');
-  static const dropboxAppKey = String.fromEnvironment('YH_DROPBOX_APP_KEY');
+  static const _yhMsClientId = String.fromEnvironment('YH_MS_CLIENT_ID');
+  static const _msClientId = String.fromEnvironment('MS_CLIENT_ID');
+  static String get microsoftClientId => _yhMsClientId.isNotEmpty ? _yhMsClientId : _msClientId;
+
+  static const _yhDropboxAppKey = String.fromEnvironment('YH_DROPBOX_APP_KEY');
+  static const _dropboxAppKey = String.fromEnvironment('DROPBOX_APP_KEY');
+  static String get dropboxAppKey => _yhDropboxAppKey.isNotEmpty ? _yhDropboxAppKey : _dropboxAppKey;
+
+  static const _yhTbClientId = String.fromEnvironment('YH_TERABOX_CLIENT_ID');
+  static const _tbClientId = String.fromEnvironment('TERABOX_CLIENT_ID');
+  static String get teraboxClientId => _yhTbClientId.isNotEmpty ? _yhTbClientId : _tbClientId;
+
+  static const _yhTbClientSecret = String.fromEnvironment('YH_TERABOX_CLIENT_SECRET');
+  static const _tbClientSecret = String.fromEnvironment('TERABOX_CLIENT_SECRET');
+  static String get teraboxClientSecret => _yhTbClientSecret.isNotEmpty ? _yhTbClientSecret : _tbClientSecret;
+
+  static const _yhTbPrivateSecret = String.fromEnvironment('YH_TERABOX_PRIVATE_SECRET');
+  static const _tbPrivateSecret = String.fromEnvironment('TERABOX_PRIVATE_SECRET');
+  static String get teraboxPrivateSecret => _yhTbPrivateSecret.isNotEmpty ? _yhTbPrivateSecret : _tbPrivateSecret;
+
+  static const _yhTbRedirectUri = String.fromEnvironment('YH_TERABOX_REDIRECT_URI');
+  static const _tbRedirectUri = String.fromEnvironment('TERABOX_REDIRECT_URI');
+  static String get teraboxRedirectUri => _yhTbRedirectUri.isNotEmpty ? _yhTbRedirectUri : _tbRedirectUri;
 }
 
 class OneDriveAccountProvider extends OneDriveProvider {
@@ -779,9 +1074,14 @@ class OneDriveAccountProvider extends OneDriveProvider {
   @override
   String get displayName => tr('OneDrive – Đăng nhập bằng tài khoản Microsoft');
   @override
-  List<CloudField> get fields => const [];
+  String get optionLabel => tr('Đăng nhập bằng tài khoản');
   @override
-  String get help => tr('Bấm Kết nối, mở trang microsoft.com/devicelogin, nhập mã hiển thị và đăng nhập tài khoản Microsoft. Bản sao lưu nằm trong thư mục Ứng dụng › YomiHub trên OneDrive.');
+  List<CloudField> get fields => [
+        CloudField('folder_name', tr('Tên thư mục sao lưu (mặc định YomiHub)'), hint: 'YomiHub'),
+      ];
+  @override
+  String get help =>
+      tr('Bấm Kết nối để đăng nhập tài khoản Microsoft (trên máy tính: mở trình duyệt rồi tự quay lại app; trên Android/TV: mở microsoft.com/devicelogin và nhập mã hiển thị). Bản sao lưu nằm trong thư mục Ứng dụng › YomiHub trên OneDrive.');
   @override
   Future<CloudAuthPrompt?> beginAuth() {
     if (YomiCloudBuiltIn.microsoftClientId.isEmpty) {
@@ -798,7 +1098,11 @@ class DropboxAccountProvider extends DropboxProvider {
   @override
   String get displayName => tr('Dropbox – Đăng nhập bằng tài khoản Dropbox');
   @override
-  List<CloudField> get fields => const [];
+  String get optionLabel => tr('Đăng nhập bằng tài khoản');
+  @override
+  List<CloudField> get fields => [
+        CloudField('folder_name', tr('Tên thư mục sao lưu (mặc định YomiHub)'), hint: 'YomiHub'),
+      ];
   @override
   String get help => tr('Bấm Kết nối, đăng nhập Dropbox trên trình duyệt, cho phép YomiHub rồi dán mã Dropbox hiển thị vào app. Bản sao lưu nằm trong thư mục Ứng dụng › YomiHub trên Dropbox.');
   @override
@@ -807,6 +1111,333 @@ class DropboxAccountProvider extends DropboxProvider {
       throw CloudInputError(tr('Bản cài này chưa có cấu hình đăng nhập Dropbox – hãy dùng tùy chọn "App key riêng".'));
     }
     config['client_id'] = YomiCloudBuiltIn.dropboxAppKey;
+    return super.beginAuth();
+  }
+}
+
+// ───────────────────────────── TeraBox Open Platform ─────────────────────────────
+
+class TeraBoxProvider extends CloudProvider {
+  @override
+  String get id => 'terabox';
+  @override
+  String get displayName => tr('TeraBox – Client ID riêng');
+  @override
+  String get optionLabel => tr('Client ID');
+  @override
+  String get family => 'terabox';
+  @override
+  bool get canDelete => true;
+  @override
+  CloudAuthKind get authKind => CloudAuthKind.pasteCode;
+  @override
+  List<CloudField> get fields => [
+        const CloudField('client_id', 'Client ID (AppKey)'),
+        const CloudField('client_secret', 'Client Secret (SecretKey)', secret: true),
+        const CloudField('private_secret', 'Private Secret', secret: true),
+        CloudField('redirect_uri', tr('Redirect URI (nếu dùng web OAuth)'), hint: 'https://...'),
+        CloudField('folder_name', tr('Tên thư mục sao lưu (mặc định YomiHub)'), hint: 'YomiHub'),
+      ];
+  @override
+  String get help =>
+      tr('TeraBox Open Platform (terabox.com/open-platform) → tạo ứng dụng để lấy Client ID (AppKey), Client Secret và Private Secret. Bấm Kết nối, đăng nhập và dán mã code. Bản sao lưu lưu trong thư mục YomiHub (mặc định /YomiHub).');
+
+  @override
+  bool get isConnected => (config['refresh_token'] ?? '').isNotEmpty;
+
+  String get _clientId => (config['client_id'] ?? '').trim();
+  String get _clientSecret => (config['client_secret'] ?? '').trim();
+  String get _privateSecret => (config['private_secret'] ?? '').trim();
+  String get _apiDomain {
+    final d = (config['api_domain'] ?? '').trim();
+    return d.isNotEmpty ? d.replaceAll(RegExp(r'/+$'), '') : 'https://www.terabox.com';
+  }
+
+  String get _uploadDomain {
+    final d = (config['upload_domain'] ?? '').trim();
+    return d.isNotEmpty ? d.replaceAll(RegExp(r'/+$'), '') : 'https://d.terabox.com';
+  }
+
+  String get _dir {
+    final raw = (config['folder_name'] ?? '').trim();
+    final name = raw.isEmpty ? _folderName : raw;
+    final norm = name.replaceAll(RegExp(r'/+$'), '');
+    return norm.startsWith('/') ? norm : '/$norm';
+  }
+
+  String _sign(int ts) => md5.convert(utf8.encode('${_clientId}_${ts}_${_clientSecret}_$_privateSecret')).toString();
+
+  Map<String, dynamic> _tbJson(http.Response r, String what, {Set<int> allowErrno = const {}}) {
+    final d = _json(r, 'TeraBox $what');
+    final errno = (d['errno'] as num?)?.toInt() ?? 0;
+    if (errno != 0 && !allowErrno.contains(errno)) {
+      throw Exception('TeraBox $what: errno $errno ${d['errmsg'] ?? d['error_msg'] ?? ''}');
+    }
+    return d;
+  }
+
+  void _storeTokens(Map<String, dynamic> t) {
+    final acc = t['access_token']?.toString() ?? '';
+    if (acc.isEmpty) throw Exception('TeraBox: missing access_token');
+    config['access_token'] = acc;
+    if (t['refresh_token'] != null) config['refresh_token'] = '${t['refresh_token']}';
+    final secs = (t['expires_in'] as num?)?.toInt() ?? 172800;
+    config['expires_at'] = '${DateTime.now().millisecondsSinceEpoch + secs * 1000}';
+  }
+
+  Future<void> _fetchDomains(String tok) async {
+    final r = await _client.get(
+      Uri.parse('https://www.terabox.com/oauth/tokeninfo?${_q({'access_token': tok})}'),
+    );
+    if (r.statusCode == 200 && r.body.isNotEmpty) {
+      final d = jsonDecode(r.body) as Map<String, dynamic>;
+      final api = d['api_domain']?.toString() ?? '';
+      final up = d['upload_domain']?.toString() ?? '';
+      if (api.isNotEmpty) config['api_domain'] = api.startsWith('http') ? api : 'https://$api';
+      if (up.isNotEmpty) config['upload_domain'] = up.startsWith('http') ? up : 'https://$up';
+    }
+  }
+
+  Future<String> accessToken() async {
+    final exp = int.tryParse(config['expires_at'] ?? '') ?? 0;
+    if ((config['access_token'] ?? '').isNotEmpty &&
+        DateTime.now().millisecondsSinceEpoch < exp - 60000) {
+      return config['access_token']!;
+    }
+    final ts = DateTime.now().millisecondsSinceEpoch ~/ 1000;
+    final r = await _client.post(
+      Uri.parse('https://www.terabox.com/oauth/refreshtoken'),
+      headers: {'Content-Type': 'application/x-www-form-urlencoded'},
+      body: _q({
+        'client_id': _clientId,
+        'client_secret': _clientSecret,
+        'refresh_token': config['refresh_token'] ?? '',
+        'timestamp': '$ts',
+        'sign': _sign(ts),
+      }),
+    );
+    _storeTokens(_tbJson(r, 'token refresh'));
+    await _fetchDomains(config['access_token']!);
+    await CloudBackupService.instance.save(this);
+    return config['access_token']!;
+  }
+
+  @override
+  Future<CloudAuthPrompt?> beginAuth() async {
+    if (_clientId.isEmpty || _clientSecret.isEmpty || _privateSecret.isEmpty) {
+      throw CloudInputError(tr('Hãy nhập Client ID, Client Secret và Private Secret trước khi kết nối'));
+    }
+    final redir = (config['redirect_uri'] ?? '').trim();
+    final url = redir.isEmpty
+        ? 'https://www.terabox.com/wap/outside/login?${_q({'clientId': _clientId})}'
+        : 'https://www.terabox.com/oauth/authorize?${_q({
+            'client_id': _clientId,
+            'response_type': 'code',
+            'redirect_uri': redir,
+          })}';
+    return CloudAuthPrompt(
+      url: url,
+      message: tr('Đăng nhập TeraBox trên trình duyệt, cấp quyền cho YomiHub rồi dán mã code (hoặc URL chứa code=) vào đây.'),
+    );
+  }
+
+  @override
+  Future<void> completeAuth({String? pastedCode}) async {
+    final raw = (pastedCode ?? '').trim();
+    final code = Uri.tryParse(raw)?.queryParameters['code'] ?? raw;
+    if (code.isEmpty) {
+      throw CloudInputError(tr('Hãy dán mã xác nhận (hoặc URL chuyển hướng chứa code=)'));
+    }
+    final ts = DateTime.now().millisecondsSinceEpoch ~/ 1000;
+    final r = await _client.post(
+      Uri.parse('https://www.terabox.com/oauth/gettoken'),
+      headers: {'Content-Type': 'application/x-www-form-urlencoded'},
+      body: _q({
+        'client_id': _clientId,
+        'client_secret': _clientSecret,
+        'grant_type': 'authorization_code',
+        'code': code,
+        'timestamp': '$ts',
+        'sign': _sign(ts),
+        if ((config['redirect_uri'] ?? '').trim().isNotEmpty) 'redirect_uri': config['redirect_uri']!.trim(),
+      }),
+    );
+    _storeTokens(_tbJson(r, 'sign-in'));
+    await _fetchDomains(config['access_token']!);
+  }
+
+  Future<void> _ensureDir(String tok) async {
+    final check = await _client.get(
+      Uri.parse('$_apiDomain/openapi/api/list?${_q({'access_tokens': tok, 'dir': _dir, 'path': '1', 'num': '1'})}'),
+    );
+    final d = _tbJson(check, 'mkdir check', allowErrno: {-9});
+    if ((d['errno'] as num?)?.toInt() == -9) {
+      final mk = await _client.post(
+        Uri.parse('$_apiDomain/openapi/api/create?${_q({'access_tokens': tok})}'),
+        headers: {'Content-Type': 'application/x-www-form-urlencoded'},
+        body: _q({'path': _dir, 'isdir': '1', 'rtype': '0'}),
+      );
+      _tbJson(mk, 'mkdir', allowErrno: {-8});
+    }
+  }
+
+  @override
+  Future<void> upload(File file) async {
+    final tok = await accessToken();
+    await _ensureDir(tok);
+    final remotePath = '$_dir/${p.basename(file.path)}';
+    final total = await file.length();
+    const blockSize = 4 * 1024 * 1024;
+    final blockList = <String>[];
+    final raf = await file.open();
+    try {
+      var pos = 0;
+      while (pos < total || (total == 0 && blockList.isEmpty)) {
+        final end = min(pos + blockSize, total);
+        await raf.setPosition(pos);
+        final chunk = await raf.read(end - pos);
+        blockList.add(md5.convert(chunk).toString());
+        pos = end;
+        if (total == 0) break;
+      }
+      final preRes = await _client.post(
+        Uri.parse('$_apiDomain/openapi/api/precreate?${_q({'access_tokens': tok})}'),
+        headers: {'Content-Type': 'application/x-www-form-urlencoded'},
+        body: _q({
+          'path': remotePath,
+          'size': '$total',
+          'isdir': '0',
+          'autoinit': '1',
+          'rtype': '3',
+          'block_list': jsonEncode(blockList),
+        }),
+      );
+      final pre = _tbJson(preRes, 'precreate');
+      if ((pre['return_type'] as num?)?.toInt() == 2) return;
+      final uploadId = '${pre['uploadid'] ?? ''}';
+      for (var i = 0; i < blockList.length; i++) {
+        final start = i * blockSize;
+        final len = min(blockSize, total - start);
+        await raf.setPosition(start);
+        final chunk = await raf.read(len);
+        final req = http.MultipartRequest(
+          'POST',
+          Uri.parse('$_uploadDomain/rest/2.0/pcs/superfile2?${_q({
+            'method': 'upload',
+            'access_tokens': tok,
+            'type': 'tmpfile',
+            'path': remotePath,
+            'uploadid': uploadId,
+            'partseq': '$i',
+          })}'),
+        )..files.add(http.MultipartFile.fromBytes('file', chunk, filename: p.basename(file.path)));
+        final upRes = await http.Response.fromStream(await _client.send(req));
+        _json(upRes, 'TeraBox chunk $i');
+      }
+      final createRes = await _client.post(
+        Uri.parse('$_apiDomain/openapi/api/create?${_q({'access_tokens': tok})}'),
+        headers: {'Content-Type': 'application/x-www-form-urlencoded'},
+        body: _q({
+          'path': remotePath,
+          'size': '$total',
+          'isdir': '0',
+          'uploadid': uploadId,
+          'rtype': '3',
+          'block_list': jsonEncode(blockList),
+        }),
+      );
+      _tbJson(createRes, 'create');
+    } finally {
+      await raf.close();
+    }
+  }
+
+  @override
+  Future<List<CloudFile>> list() async {
+    final tok = await accessToken();
+    final r = await _client.get(
+      Uri.parse('$_apiDomain/openapi/api/list?${_q({'access_tokens': tok, 'dir': _dir, 'path': '1', 'num': '200'})}'),
+    );
+    final d = _tbJson(r, 'list', allowErrno: {-9});
+    if ((d['errno'] as num?)?.toInt() == -9) return const [];
+    final items = <CloudFile>[];
+    for (final f in ((d['list'] as List?) ?? const []).whereType<Map>()) {
+      if ((f['isdir'] as num?)?.toInt() == 1) continue;
+      final mtime = (f['server_mtime'] as num?)?.toInt();
+      items.add(CloudFile(
+        '${f['path'] ?? ''}',
+        '${f['server_filename'] ?? ''}',
+        (f['size'] as num?)?.toInt() ?? 0,
+        mtime != null ? DateTime.fromMillisecondsSinceEpoch(mtime * 1000) : null,
+      ));
+    }
+    items.sort((a, b) => (b.modified ?? DateTime(0)).compareTo(a.modified ?? DateTime(0)));
+    return items;
+  }
+
+  @override
+  Future<void> delete(CloudFile f) async {
+    final tok = await accessToken();
+    final r = await _client.post(
+      Uri.parse('$_apiDomain/openapi/api/filemanager?${_q({'access_tokens': tok, 'opera': 'delete'})}'),
+      headers: {'Content-Type': 'application/x-www-form-urlencoded'},
+      body: _q({'filelist': jsonEncode([f.id])}),
+    );
+    _tbJson(r, 'delete');
+  }
+
+  @override
+  Future<File> download(CloudFile f, Directory into) async {
+    final tok = await accessToken();
+    final metaRes = await _client.get(
+      Uri.parse('$_apiDomain/openapi/api/filemetas?${_q({
+        'access_tokens': tok,
+        'target': jsonEncode([f.id]),
+        'dlink': '1',
+      })}'),
+    );
+    final meta = _tbJson(metaRes, 'filemetas');
+    final list = (meta['list'] as List?) ?? (meta['info'] as List?) ?? const [];
+    final dlink = list.isNotEmpty && list.first is Map ? '${(list.first as Map)['dlink'] ?? ''}' : '';
+    if (dlink.isEmpty) throw Exception('TeraBox download: missing dlink');
+    final dlUri = Uri.parse(dlink);
+    final req = http.Request('GET', dlUri);
+    final r = await _client.send(req);
+    if (r.statusCode != 200) throw Exception('TeraBox download: HTTP ${r.statusCode}');
+    final out = File(p.join(into.path, _safeName(f.name)));
+    await r.stream.pipe(out.openWrite());
+    return out;
+  }
+}
+
+class TeraBoxAccountProvider extends TeraBoxProvider {
+  @override
+  String get id => 'terabox_acc';
+  @override
+  String get displayName => tr('TeraBox – Đăng nhập bằng tài khoản TeraBox');
+  @override
+  String get optionLabel => tr('Đăng nhập bằng tài khoản');
+  @override
+  List<CloudField> get fields => [
+        CloudField('folder_name', tr('Tên thư mục sao lưu (mặc định YomiHub)'), hint: 'YomiHub'),
+      ];
+  @override
+  String get help =>
+      tr('Bấm Kết nối để đăng nhập tài khoản TeraBox trên trình duyệt và dán mã xác nhận. Bản sao lưu nằm trong thư mục YomiHub.');
+  @override
+  Future<CloudAuthPrompt?> beginAuth() {
+    if (YomiCloudBuiltIn.teraboxClientId.isEmpty ||
+        YomiCloudBuiltIn.teraboxClientSecret.isEmpty ||
+        YomiCloudBuiltIn.teraboxPrivateSecret.isEmpty) {
+      throw CloudInputError(
+          tr('Bản cài này chưa có cấu hình đăng nhập TeraBox – hãy dùng tùy chọn "Client ID riêng".'));
+    }
+    config['client_id'] = YomiCloudBuiltIn.teraboxClientId;
+    config['client_secret'] = YomiCloudBuiltIn.teraboxClientSecret;
+    config['private_secret'] = YomiCloudBuiltIn.teraboxPrivateSecret;
+    if (YomiCloudBuiltIn.teraboxRedirectUri.isNotEmpty) {
+      config['redirect_uri'] = YomiCloudBuiltIn.teraboxRedirectUri;
+    }
     return super.beginAuth();
   }
 }
@@ -1555,6 +2186,8 @@ class CloudBackupService {
     OneDriveProvider(),
     DropboxAccountProvider(), // 0.6.5: đăng nhập tài khoản Dropbox
     DropboxProvider(),
+    TeraBoxAccountProvider(), // 0.6.8: đăng nhập tài khoản TeraBox
+    TeraBoxProvider(),
     WebDavProvider(),
     RcloneProvider(), // 0.4.4
     MediaFireProvider(), // 0.4.4
@@ -1612,7 +2245,17 @@ class CloudBackupService {
     return results;
   }
 
-  /// 0.6.5: keeps the newest [yomiCloudKeep] YomiHub backups on [pr].
+  /// 0.6.5 / 0.6.8: keeps the newest [yomiCloudKeep] YomiHub backups on [pr].
+  Future<void> prune(CloudProvider pr) => _prune(pr);
+
+  /// 0.6.8: syncs existing cloud backups on all connected targets with [yomiCloudKeep].
+  Future<void> pruneAllConnected() async {
+    await load();
+    for (final pr in providers.where((e) => e.isConnected && e.canDelete)) {
+      await _prune(pr);
+    }
+  }
+
   Future<void> _prune(CloudProvider pr) async {
     final keep = yomiCloudKeep();
     if (keep <= 0 || !pr.canDelete) return;

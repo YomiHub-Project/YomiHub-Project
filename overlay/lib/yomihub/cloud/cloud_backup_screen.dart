@@ -10,6 +10,7 @@ import 'package:mangayomi/modules/more/data_and_storage/providers/backup.dart';
 import 'package:mangayomi/modules/more/data_and_storage/widgets/unified_restore.dart';
 import 'package:mangayomi/utils/share.dart';
 import 'package:mangayomi/yomihub/cloud/cloud_backup_service.dart';
+import 'package:mangayomi/yomihub/prefs/yomi_prefs.dart';
 import 'package:share_plus/share_plus.dart';
 import 'package:url_launcher/url_launcher.dart';
 
@@ -257,8 +258,21 @@ class _CloudBackupScreenState extends ConsumerState<CloudBackupScreen> {
                       style: Theme.of(context).textTheme.bodySmall,
                     ),
                   ),
-                  // 0.6.5 (YomiHub Update mục 11–13): one entry per service;
-                  // its sign-in options appear when it is opened.
+                  ValueListenableBuilder<int>(
+                    valueListenable: YomiPrefs.changes,
+                    builder: (_, _, _) {
+                      final keep = yomiCloudKeep();
+                      return ListTile(
+                        dense: true,
+                        leading: const Icon(Icons.layers_outlined),
+                        title: Text(keep <= 0
+                            ? tr('Số bản lưu trên đám mây: Không giới hạn (theo Sao Lưu & Đồng Bộ)')
+                            : tr('Số bản lưu trên đám mây: giữ {p0} bản gần nhất (theo Sao Lưu & Đồng Bộ)', {'p0': '$keep'})),
+                      );
+                    },
+                  ),
+                  // 0.6.8: Google Drive, OneDrive, Dropbox, TeraBox each show 1 main
+                  // entry; tapping opens a sheet to pick Account sign-in or Client ID.
                   for (final fam in _families()) fam.length == 1 ? _tile(fam.single) : _familyTile(fam),
                   const Divider(),
                   ListTile(
@@ -298,6 +312,7 @@ class _CloudBackupScreenState extends ConsumerState<CloudBackupScreen> {
     'gdrive': ('Google Drive', 'assets/cloud_icons/google.png'),
     'onedrive': ('Microsoft OneDrive', 'assets/cloud_icons/microsoft.png'),
     'dropbox': ('Dropbox', 'assets/cloud_icons/dropbox.png'),
+    'terabox': ('TeraBox', 'assets/cloud_icons/terabox.png'),
     'mediafire': ('MediaFire', 'assets/cloud_icons/mediafire.png'),
     'telegram': ('Telegram Bot', 'assets/cloud_icons/telegram.png'),
   };
@@ -326,19 +341,117 @@ class _CloudBackupScreenState extends ConsumerState<CloudBackupScreen> {
     );
   }
 
+  Future<void> _uploadSingle(CloudProvider pr) => _guard(() async {
+        final path = await _makeBackup();
+        try {
+          await pr.upload(File(path));
+          await svc.prune(pr);
+          _toast(tr('Đã tải lên {p0}', {'p0': pr.displayName}));
+        } finally {
+          try {
+            await File(path).delete();
+          } catch (_) {}
+        }
+      });
+
   Widget _familyTile(List<CloudProvider> fam) {
     final family = fam.first.family;
     final connected = fam.any((e) => e.isConnected);
     final name = _familyInfo[family]?.$1 ?? fam.first.displayName;
-    return ExpansionTile(
+    final activeLabels = fam.where((e) => e.isConnected).map((e) => e.optionLabel).join(', ');
+    return ListTile(
       key: PageStorageKey('cloud_family_$family'),
       leading: _logo(family, connected),
       title: Text(name),
       subtitle: Text(connected
-          ? tr('Đã kết nối: {p0}', {'p0': fam.where((e) => e.isConnected).map((e) => e.displayName).join(', ')})
+          ? tr('Đã kết nối: {p0}', {'p0': activeLabels})
           : tr('{p0} cách kết nối – bấm để chọn', {'p0': '${fam.length}'})),
-      childrenPadding: const EdgeInsets.only(left: 12),
-      children: [for (final pr in fam) _tile(pr)],
+      trailing: const Icon(Icons.chevron_right),
+      onTap: () => _openFamilySheet(fam, name),
+    );
+  }
+
+  Future<void> _openFamilySheet(List<CloudProvider> fam, String serviceName) async {
+    final family = fam.first.family;
+    await showModalBottomSheet<void>(
+      context: context,
+      isScrollControlled: true,
+      builder: (ctx) => StatefulBuilder(
+        builder: (ctx, setSheet) => SafeArea(
+          child: SingleChildScrollView(
+            child: Column(
+              mainAxisSize: MainAxisSize.min,
+              children: [
+                ListTile(
+                  leading: _logo(family, fam.any((e) => e.isConnected)),
+                  title: Text(tr('Chọn cách kết nối {p0}', {'p0': serviceName})),
+                  subtitle: Text(tr('Một chạm bằng tài khoản hoặc dùng Client ID riêng của bạn')),
+                ),
+                const Divider(height: 1),
+                for (final pr in fam) ...[
+                  if (!pr.isConnected)
+                    ListTile(
+                      leading: const Icon(Icons.link),
+                      title: Text(pr.optionLabel),
+                      subtitle: Text(tr('Chưa kết nối – bấm Kết nối để thiết lập')),
+                      trailing: const Icon(Icons.chevron_right),
+                      onTap: () {
+                        Navigator.pop(ctx);
+                        _connect(pr);
+                      },
+                    )
+                  else ...[
+                    ListTile(
+                      leading: const Icon(Icons.check_circle, color: Colors.green),
+                      title: Text(pr.optionLabel),
+                      subtitle: Text(pr is GoogleDriveProvider && (pr.accountEmail ?? '').isNotEmpty
+                          ? pr.accountEmail!
+                          : tr('Đã kết nối')),
+                    ),
+                    SwitchListTile(
+                      secondary: const Icon(Icons.autorenew),
+                      title: Text(tr('Tự động tải lên khi sao lưu')),
+                      value: svc.autoUpload(pr),
+                      onChanged: (v) async {
+                        await svc.setAutoUpload(pr, v);
+                        setSheet(() {});
+                        if (mounted) setState(() {});
+                      },
+                    ),
+                    ListTile(
+                      leading: const Icon(Icons.upload_file),
+                      title: Text(tr('Tải bản sao lưu mới lên')),
+                      onTap: () {
+                        Navigator.pop(ctx);
+                        _uploadSingle(pr);
+                      },
+                    ),
+                    if (pr.canRestore)
+                      ListTile(
+                        leading: const Icon(Icons.settings_backup_restore),
+                        title: Text(tr('Khôi phục từ đám mây')),
+                        onTap: () {
+                          Navigator.pop(ctx);
+                          _restore(pr);
+                        },
+                      ),
+                    ListTile(
+                      leading: const Icon(Icons.link_off),
+                      title: Text(tr('Ngắt kết nối')),
+                      onTap: () async {
+                        await svc.disconnect(pr);
+                        setSheet(() {});
+                        if (mounted) setState(() {});
+                      },
+                    ),
+                  ],
+                  if (pr != fam.last) const Divider(height: 1),
+                ],
+              ],
+            ),
+          ),
+        ),
+      ),
     );
   }
 
@@ -370,11 +483,7 @@ class _CloudBackupScreenState extends ConsumerState<CloudBackupScreen> {
           ListTile(
             leading: const Icon(Icons.upload_file),
             title: Text(tr('Tải bản sao lưu mới lên')),
-            onTap: () => _guard(() async {
-              final path = await _makeBackup();
-              await pr.upload(File(path));
-              _toast(tr('Đã tải lên {p0}', {'p0': pr.displayName}));
-            }),
+            onTap: () => _uploadSingle(pr),
           ),
           if (pr.canRestore)
             ListTile(

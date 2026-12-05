@@ -186,6 +186,11 @@ class YomiTools(private val activity: Activity, messenger: BinaryMessenger) {
                     // YomiHub 0.6.7: read a local cover (content:// from the
                     // Storage Access Framework) for the image loader – it used
                     // to be sent as an HTTP URL (log 17, 0.6.5).
+                    // YomiHub 0.6.8: home-screen widget snapshot (YomiWidget.kt)
+                    "updateWidget" -> {
+                        YomiWidget.save(activity.applicationContext, call.argument<String>("json") ?: "[]")
+                        result.success(YomiWidget.count(activity.applicationContext))
+                    }
                     "readUri" -> {
                         val uri = Uri.parse(call.argument<String>("uri")!!)
                         require(uri.scheme == "content") { "unsupported URI scheme" }

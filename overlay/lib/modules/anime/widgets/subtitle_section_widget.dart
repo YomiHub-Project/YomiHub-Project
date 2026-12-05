@@ -232,8 +232,18 @@ class _SubtitleSectionWidgetState extends State<SubtitleSectionWidget> {
                   isLocal: widget.isLocal,
                 ) as ImdbSubtitle?;
                 if (subtitle != null && context.mounted) {
+                  var trackUrl = subtitle.url!;
+                  if (subtitle.format == 'zip' ||
+                      (subtitle.referer?.isNotEmpty ?? false) ||
+                      subtitle.source != 'Wyzie') {
+                    final localPath = await downloadAndPrepareSubtitle(subtitle);
+                    if (localPath != null && localPath.isNotEmpty) {
+                      trackUrl = localPath;
+                    }
+                  }
+                  if (!context.mounted) return;
                   final track = SubtitleTrack.uri(
-                    subtitle.url!,
+                    trackUrl,
                     title: subtitle.language,
                     language: subtitle.language,
                   );

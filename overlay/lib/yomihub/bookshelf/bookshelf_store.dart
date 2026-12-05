@@ -287,16 +287,43 @@ class BookshelfStore extends ChangeNotifier {
       _volumes.values.any((v) => v.seriesId == seriesId && v.edition != BsEdition.regular) ||
       _folders.values.any((f) => f.seriesId == seriesId && f.items.isNotEmpty);
 
-  /// FN-01/02/23: instant search – "one piece 105", "jjk", "chu thuat 19".
-  List<BsHit> search(String raw, {int limit = 30}) {
+  /// FN-31: distinct sorted authors present in the shelf (splitting co-authors).
+  List<String> authors() {
+    final byNorm = <String, String>{};
+    for (final s in _series.values) {
+      for (final part in s.author.split(RegExp(r'[,;/]'))) {
+        final trimmed = part.trim();
+        final n = bsNormalize(trimmed);
+        if (n.isNotEmpty) byNorm.putIfAbsent(n, () => trimmed);
+      }
+    }
+    final out = byNorm.values.toList()
+      ..sort((a, b) => bsNormalize(a).compareTo(bsNormalize(b)));
+    return out;
+  }
+
+  /// FN-01/02/23/31: instant search – "one piece 105", "jjk", "chu thuat 19",
+  /// or author name ("oda", "gege akutami"), with optional [authorFilter].
+  List<BsHit> search(String raw, {int limit = 30, String? authorFilter}) {
     final q = bsParseQuery(raw);
+    final authNorm = bsNormalize(authorFilter ?? '');
     final hits = <BsHit>[];
     for (final s in _series.values) {
-      var score = bsMatchScore(q.text, s.title, [s.original, ...s.aliases]);
+      if (authNorm.isNotEmpty && !bsNormalize(s.author).contains(authNorm)) {
+        continue;
+      }
+      final candidates = [
+        s.original,
+        ...s.aliases,
+        if (s.author.trim().isNotEmpty) s.author,
+      ];
+      var score = q.text.isEmpty && authNorm.isNotEmpty
+          ? 100
+          : bsMatchScore(q.text, s.title, candidates);
       var vol = q.volume;
       if (score == 0 && q.volume != null) {
         // the number may belong to the title ("86", "Kaiju No. 8")
-        score = bsMatchScore(bsNormalize(raw), s.title, [s.original, ...s.aliases]);
+        score = bsMatchScore(bsNormalize(raw), s.title, candidates);
         if (score > 0) vol = null;
       }
       if (score == 0) continue;

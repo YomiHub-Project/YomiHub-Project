@@ -227,6 +227,19 @@
             </intent-filter>
         </activity-alias>
 
+        <!-- YomiHub 0.6.8 (YomiHub Update: Widget Project): home-screen widget -->
+        <receiver
+            android:name=".YomiWidget"
+            android:exported="false"
+            android:label="@string/yh_widget_title">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/yomi_widget_info" />
+        </receiver>
+
         <provider
         android:name="androidx.core.content.FileProvider"
         android:authorities="${applicationId}.fileprovider"

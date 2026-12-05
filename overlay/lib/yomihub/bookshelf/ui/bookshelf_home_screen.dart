@@ -41,6 +41,7 @@ class _BookshelfHomeScreenState extends State<BookshelfHomeScreen> {
   _BsTab _tab = _BsTab.home;
   _ShelfFilter _shelfFilter = _ShelfFilter.all;
   _ShelfSort _shelfSort = _ShelfSort.recent;
+  String _authorFilter = '';
   bool _gridMode = true;
   String _query = '';
 
@@ -423,7 +424,7 @@ class _BookshelfHomeScreenState extends State<BookshelfHomeScreen> {
                   decoration: InputDecoration(
                     border: InputBorder.none,
                     prefixIcon: const Icon(Icons.search_rounded),
-                    hintText: tr('Tìm truyện, tên viết tắt hoặc tập (vd: "One Piece 105", "jjk")'),
+                    hintText: tr('Tìm truyện, tác giả, tên viết tắt hoặc tập (vd: "One Piece 105", "jjk")'),
                     suffixIcon: Row(
                       mainAxisSize: MainAxisSize.min,
                       children: [
@@ -651,6 +652,7 @@ class _BookshelfHomeScreenState extends State<BookshelfHomeScreen> {
     final s = hit.series;
     final gaps = _store.gapsOf(s.id);
     final subtitleParts = <String>[
+      if (s.author.isNotEmpty) s.author,
       if (s.publisher.isNotEmpty) s.publisher,
       if (hit.latest != null)
         tr('Mới nhất: Tập {p0}', {'p0': BookshelfStore.fmt(hit.latest)}),
@@ -872,10 +874,84 @@ class _BookshelfHomeScreenState extends State<BookshelfHomeScreen> {
     );
   }
 
-  /// FN-06: Full bookshelf with grid/list toggle + status/gap filters.
+  Future<void> _pickAuthorFilter() async {
+    final authors = _store.authors();
+    final ctrl = TextEditingController();
+    final picked = await showDialog<String>(
+      context: context,
+      builder: (ctx) => StatefulBuilder(
+        builder: (ctx, setDialog) {
+          final q = bsNormalize(ctrl.text);
+          final list = q.isEmpty
+              ? authors
+              : authors.where((a) => bsNormalize(a).contains(q)).toList();
+          return AlertDialog(
+            title: Text(tr('Lọc theo tác giả')),
+            content: SizedBox(
+              width: 400,
+              height: 360,
+              child: Column(
+                children: [
+                  TextField(
+                    controller: ctrl,
+                    autofocus: true,
+                    onChanged: (_) => setDialog(() {}),
+                    decoration: InputDecoration(
+                      isDense: true,
+                      prefixIcon: const Icon(Icons.search),
+                      hintText: tr('Nhập tên tác giả'),
+                      border: const OutlineInputBorder(),
+                    ),
+                  ),
+                  const SizedBox(height: 8),
+                  Expanded(
+                    child: ListView(
+                      children: [
+                        ListTile(
+                          dense: true,
+                          leading: const Icon(Icons.clear_all),
+                          title: Text(tr('Tất cả tác giả')),
+                          selected: _authorFilter.isEmpty,
+                          onTap: () => Navigator.pop(ctx, ''),
+                        ),
+                        for (final a in list)
+                          ListTile(
+                            dense: true,
+                            leading: const Icon(Icons.person_outline),
+                            title: Text(a),
+                            selected: bsNormalize(_authorFilter) == bsNormalize(a),
+                            onTap: () => Navigator.pop(ctx, a),
+                          ),
+                      ],
+                    ),
+                  ),
+                ],
+              ),
+            ),
+            actions: [
+              TextButton(
+                onPressed: () => Navigator.pop(ctx),
+                child: Text(tr('Đóng')),
+              ),
+            ],
+          );
+        },
+      ),
+    );
+    ctrl.dispose();
+    if (picked != null && mounted) {
+      setState(() => _authorFilter = picked);
+    }
+  }
+
+  /// FN-06 / FN-31: Full bookshelf with grid/list toggle + status/gap/author filters.
   Widget _buildShelfTab(double bottomInset) {
     final all = _store.series;
+    final authNorm = bsNormalize(_authorFilter);
     final filtered = all.where((s) {
+      if (authNorm.isNotEmpty && !bsNormalize(s.author).contains(authNorm)) {
+        return false;
+      }
       return switch (_shelfFilter) {
         _ShelfFilter.all => true,
         _ShelfFilter.ongoing => s.status == BsStatus.ongoing,
@@ -939,6 +1015,22 @@ class _BookshelfHomeScreenState extends State<BookshelfHomeScreen> {
                             onSelected: (_) => setState(() => _shelfFilter = f),
                           ),
                         ),
+                      Padding(
+                        padding: const EdgeInsets.only(right: 6),
+                        child: InputChip(
+                          avatar: const Icon(Icons.person_outline, size: 16),
+                          selected: _authorFilter.isNotEmpty,
+                          label: Text(
+                            _authorFilter.isEmpty
+                                ? tr('Tác giả')
+                                : _authorFilter,
+                          ),
+                          onPressed: _pickAuthorFilter,
+                          onDeleted: _authorFilter.isEmpty
+                              ? null
+                              : () => setState(() => _authorFilter = ''),
+                        ),
+                      ),
                     ],
                   ),
                 ),

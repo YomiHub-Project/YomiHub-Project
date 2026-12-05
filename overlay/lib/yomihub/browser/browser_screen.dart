@@ -19,6 +19,7 @@ import 'package:mangayomi/services/http/m_client.dart';
 import 'package:url_launcher/url_launcher.dart';
 import 'package:mangayomi/yomihub/browser/adblock.dart';
 import 'package:mangayomi/yomihub/browser/anti_fingerprint.dart';
+import 'package:mangayomi/yomihub/browser/anti_devtools.dart';
 import 'package:mangayomi/yomihub/browser/userscripts_screen.dart';
 import 'package:mangayomi/yomihub/browser/gecko_view.dart';
 import 'package:mangayomi/yomihub/prefs/yomi_prefs.dart';
@@ -505,6 +506,14 @@ class _BrowserScreenState extends State<BrowserScreen> {
             injectionTime: UserScriptInjectionTime.AT_DOCUMENT_START,
             forMainFrameOnly: false,
           ),
+        // 0.6.8 (YomiHub Update: DevTools Project): sites that blank or
+        // redirect when they "detect devtools" inside the app browser
+        if (YomiAntiDevtools.enabled)
+          UserScript(
+            source: YomiAntiDevtools.scriptOrEmpty(),
+            injectionTime: UserScriptInjectionTime.AT_DOCUMENT_START,
+            forMainFrameOnly: false,
+          ),
       ]),
       onWebViewCreated: (c) {
         t.c = c;
@@ -975,6 +984,20 @@ class _BrowserScreenState extends State<BrowserScreen> {
                       _toast(v ? tr('Đã bật bảo vệ dấu vân tay') : tr('Đã tắt bảo vệ dấu vân tay'));
                       // 0.5.7: the script is set when a tab is created –
                       // reload the open tab so the change applies at once
+                      try {
+                        await _tab.c?.reload();
+                      } catch (_) {}
+                    },
+                  ),
+                  // 0.6.8: DevTools Project
+                  SwitchListTile(
+                    contentPadding: EdgeInsets.zero,
+                    value: YomiAntiDevtools.enabled,
+                    title: Text(tr('Chống trang web phát hiện DevTools')),
+                    subtitle: Text(tr('Vô hiệu bẫy debugger, kiểm tra kích thước cửa sổ và console mà một số trang dùng để chặn hoặc chuyển hướng khi mở trong ứng dụng')),
+                    onChanged: (v) async {
+                      await YomiPrefs.set(YomiAntiDevtools.prefKey, v);
+                      set(() {});
                       try {
                         await _tab.c?.reload();
                       } catch (_) {}

@@ -2,6 +2,7 @@ import 'package:mangayomi/yomihub/prefs/yomi_prefs.dart';
 import 'package:mangayomi/yomihub/library/download_index.dart';
 import 'package:mangayomi/yomihub/i18n/yomi_tr.dart';
 import 'package:bot_toast/bot_toast.dart';
+import 'dart:async';
 import 'dart:io';
 
 import 'package:archive/archive.dart';
@@ -24,6 +25,7 @@ import 'package:mangayomi/utils/extensions/build_context_extensions.dart';
 import 'package:mangayomi/modules/widgets/tv_escapable_slider.dart';
 import 'package:mangayomi/utils/platform_utils.dart';
 import 'package:super_sliver_list/super_sliver_list.dart';
+import 'package:mangayomi/yomihub/cloud/cloud_backup_service.dart';
 import 'package:mangayomi/yomihub/cloud/google_logo.dart';
 
 class DataAndStorage extends ConsumerWidget {
@@ -376,6 +378,7 @@ class DataAndStorage extends ConsumerWidget {
                                   );
                                   await YomiPrefs.set('backupMaxCount', value);
                                   if (dir != null) await pruneOldBackups(dir.path, maxRetentionCount: value);
+                                  unawaited(CloudBackupService.instance.pruneAllConnected());
                                 }
                                 if (context.mounted) Navigator.pop(context);
                               },
@@ -536,7 +539,7 @@ class DataAndStorage extends ConsumerWidget {
               leading: const Icon(Icons.cloud_upload_outlined),
               title: Text(tr('Sao lưu đám mây')),
               subtitle: Text(
-                tr('Google Drive, OneDrive, Dropbox, WebDAV, Rclone, MediaFire, Telegram, gửi sang ứng dụng khác'),
+                tr('Google Drive, OneDrive, Dropbox, TeraBox, WebDAV, Rclone, MediaFire, Telegram, gửi sang ứng dụng khác'),
               ),
               onTap: () => context.push('/cloudBackup'),
             ),
