@@ -71,6 +71,11 @@ class YomiUpdateSources {
         }
       }
       if (errors.length == steps.length) {
+        // 0.6.8: every source failed because the device was offline – the
+        // caller ([_checkWithDnsRetry]) retries once later.
+        if (errors.every((e) => isOfflineError(e))) {
+          throw Exception('Failed host lookup: chưa có mạng (${errors.first})');
+        }
         throw Exception('Không nguồn cập nhật nào trả lời (${errors.first})');
       }
       return null;
@@ -101,17 +106,32 @@ class YomiUpdateSources {
         return null;
       } catch (e) {
         last = e;
-        if ('$e'.contains('Failed host lookup')) break; // offline: retry is useless
+        if (isOfflineError(e)) break; // offline: retry is useless
         if (attempt == 0) await Future<void>.delayed(retryDelay);
       }
     }
     errors.add('$label: $last');
+    // 0.6.8: "Network is unreachable" (errno 101) right after launch (log
+    // 04/12 20:05: 5 warnings, one per source, while Android 16 was still
+    // bringing the network/VPN up) is summarised once by [check] instead.
+    if (last != null && isOfflineError(last)) return null;
     AppLogger.logOnce(
       'upd-src:$label',
       '[Kiểm tra cập nhật] Không đọc được nguồn $label (đã thử lại 1 lần): $last',
       logLevel: LogLevel.warning,
     );
     return null;
+  }
+
+  /// 0.6.8: DNS failure or no route to the network (errno 101 / 113,
+  /// "Network is unreachable", "No route to host").
+  static bool isOfflineError(Object e) {
+    final t = '$e';
+    return t.contains('Failed host lookup') ||
+        t.contains('Network is unreachable') ||
+        t.contains('errno = 101') ||
+        t.contains('No route to host') ||
+        t.contains('chưa có mạng');
   }
 
   /// Exposed for tests.

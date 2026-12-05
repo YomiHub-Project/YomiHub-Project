@@ -96,15 +96,30 @@ class GhMirror {
     Map<String, String>? headers,
     Duration timeout = const Duration(seconds: 25),
   }) async {
-    final first = await get(client, url, headers: headers, timeout: timeout);
-    if (first.statusCode == 200 && isValid(first)) return first;
+    // 0.6.8: a timeout / dropped connection on the primary host (log 05/12:
+    // MotPhim 0.6.7 → 0.6.8 "TimeoutException after 0:00:25" from
+    // raw.githubusercontent.com) used to fail the update without trying the
+    // mirrors at all. Now the mirrors are tried (longer timeout) and the
+    // original error is rethrown only if they fail too.
+    http.Response? first;
+    Object? firstError;
+    StackTrace? firstStack;
+    try {
+      first = await get(client, url, headers: headers, timeout: timeout);
+      if (first.statusCode == 200 && isValid(first)) return first;
+    } catch (e, st) {
+      firstError = e;
+      firstStack = st;
+    }
+    final mirrorTimeout = firstError == null ? timeout : timeout * 2;
     for (final m in mirrorsOf(url)) {
       try {
-        final r = await client.get(m, headers: _mirrorHeaders(headers)).timeout(timeout);
+        final r = await client.get(m, headers: _mirrorHeaders(headers)).timeout(mirrorTimeout);
         if (r.statusCode == 200 && isValid(r)) return r;
       } catch (_) {}
     }
-    return first;
+    if (first != null) return first;
+    Error.throwWithStackTrace(firstError!, firstStack!);
   }
 
   /// Short printable preview of a response body for the app log.

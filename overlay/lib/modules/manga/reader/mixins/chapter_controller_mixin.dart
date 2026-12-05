@@ -52,7 +52,20 @@ mixin ChapterControllerMixin {
   // Chapter / episode navigation
   // ---------------------------------------------------------------------------
 
-  (int, bool) getChapterIndex() => _chapterIndexWithOffset(0);
+  int? _cachedChapterId;
+  (int, bool)? _cachedChapterIndex;
+  int? _cachedFilteredReadingLength;
+
+  void invalidateChapterIndexCache() {
+    _cachedChapterId = null;
+    _cachedChapterIndex = null;
+    _cachedFilteredReadingLength = null;
+  }
+
+  (int, bool) getChapterIndex() =>
+      (_cachedChapterId == chapter.id && _cachedChapterIndex != null)
+      ? _cachedChapterIndex!
+      : _chapterIndexWithOffset(0);
   Chapter getPrevChapter() => _chapterWithOffset(-1);
   Chapter getNextChapter() => _chapterWithOffset(1);
 
@@ -69,11 +82,24 @@ mixin ChapterControllerMixin {
       return null;
     }
 
-    final index = findIn(manga.getChapterListForReading());
-    if (index != null) return (index, true);
+    final readingList = manga.getChapterListForReading();
+    final index = findIn(readingList);
+    if (index != null) {
+      if (offset == 0) {
+        _cachedChapterId = chapter.id;
+        _cachedChapterIndex = (index, true);
+        _cachedFilteredReadingLength = readingList.length;
+      }
+      return (index, true);
+    }
     // Fallback to raw list if chapter was filtered out.
     final all = manga.chapters.toList();
-    return (findIn(all)!, false);
+    final rawIdx = findIn(all)!;
+    if (offset == 0) {
+      _cachedChapterId = chapter.id;
+      _cachedChapterIndex = (rawIdx, false);
+    }
+    return (rawIdx, false);
   }
 
   Chapter _chapterWithOffset(int offset) {
@@ -87,9 +113,16 @@ mixin ChapterControllerMixin {
     return list[idx.$1];
   }
 
-  int getChaptersLength(bool isInFilterList) => isInFilterList
-      ? getManga().getChapterListForReading().length
-      : getManga().chapters.length;
+  int getChaptersLength(bool isInFilterList) {
+    if (isInFilterList) {
+      if (_cachedChapterId == chapter.id &&
+          _cachedFilteredReadingLength != null) {
+        return _cachedFilteredReadingLength!;
+      }
+      return getManga().getChapterListForReading().length;
+    }
+    return getManga().chapters.length;
+  }
 
   // ---------------------------------------------------------------------------
   // History

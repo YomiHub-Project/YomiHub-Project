@@ -1,0 +1,26 @@
+--- overlay/lib/modules/anime/anime_player_view.dart
++++ overlay/lib/modules/anime/anime_player_view.dart
+@@ -2309,13 +2312,16 @@ mp.register_script_message('call_button_${button.id}_long', button${button.id}lo
+       try {
+         final subDir = await getApplicationDocumentsDirectory();
+         final fontPath = path.join(subDir.path, 'subfont.ttf');
+-        final data = await rootBundle.load('assets/fonts/subfont.ttf');
+-        final bytes = data.buffer.asInt8List(
+-          data.offsetInBytes,
+-          data.lengthInBytes,
+-        );
+-        final fontFile = await File(fontPath).create(recursive: true);
+-        await fontFile.writeAsBytes(bytes);
++        final fontFile = File(fontPath);
++        if (!await fontFile.exists() || await fontFile.length() == 0) {
++          final data = await rootBundle.load('assets/fonts/subfont.ttf');
++          final bytes = data.buffer.asInt8List(
++            data.offsetInBytes,
++            data.lengthInBytes,
++          );
++          await fontFile.create(recursive: true);
++          await fontFile.writeAsBytes(bytes);
++        }
+         await (_player.platform as NativePlayer).setProperty(
+           'sub-fonts-dir',
+           subDir.path,

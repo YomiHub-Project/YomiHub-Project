@@ -8,6 +8,7 @@ import 'package:mangayomi/models/manga.dart';
 import 'package:mangayomi/models/settings.dart';
 import 'package:mangayomi/modules/more/settings/browse/providers/browse_state_provider.dart';
 import 'package:mangayomi/repositories/source_repository.dart';
+import 'package:mangayomi/services/extension_store_service.dart';
 import 'package:mangayomi/services/fetch_item_sources.dart';
 import 'package:mangayomi/utils/cached_network.dart';
 import 'package:mangayomi/utils/log/logger.dart';
@@ -268,10 +269,19 @@ class _ExtensionsRepoScreenState extends ConsumerState<ExtensionsRepoScreen> {
     for (final e in _entries()) {
       final total = e.types.fold<int>(0, (sum, t) => sum + _count(e.key, t).total);
       if (total == 0) {
+        // 0.6.8 (log 05/12 07:23: 6 warnings incl. YomiHub's own manga
+        // index, which loads fine): 0 sources here usually means the
+        // extensions of this repo were already added from ANOTHER repo with
+        // the same package id (sources keep the repo that added them first).
+        // Only a repo whose index really failed is a warning.
+        final url = e.repo.jsonUrl ?? '';
+        final fail = ExtensionStoreService.lastFailure[url];
         AppLogger.logOnce(
           'repo_warn:${e.key}',
-          'Kho tiện ích chưa xác minh hoặc 0 tiện ích: ${e.repo.jsonUrl}',
-          logLevel: LogLevel.warning,
+          fail != null
+              ? 'Kho tiện ích không đọc được ($url): ${fail.message}'
+              : 'Kho tiện ích $url: 0 tiện ích riêng (các tiện ích có thể đã được thêm từ một kho khác cùng mã gói)',
+          logLevel: fail != null ? LogLevel.warning : LogLevel.info,
         );
       }
     }

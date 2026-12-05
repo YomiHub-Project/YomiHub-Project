@@ -5,6 +5,8 @@ import 'package:mangayomi/yomihub/vbook/vbook_bridge.dart';
 import 'package:mangayomi/yomihub/net/gh_mirror.dart';
 import 'package:mangayomi/yomihub/mes/yomi_mes.dart';
 import 'package:mangayomi/yomihub/extensions/url_override.dart';
+import 'package:mangayomi/yomihub/repos/dead_repos.dart';
+import 'package:mangayomi/yomihub/repos/lenient_json.dart';
 import 'dart:convert';
 import 'dart:io';
 
@@ -48,6 +50,18 @@ Future<void> fetchSourcesList({
     }
   }
 
+  // 0.6.8: a repo that answered 404/410/451 twice in a row is skipped for
+  // 3 days (log 04–05/12: m2k3a ×4 warned in every session).
+  if (YomiDeadRepos.shouldSkip(url)) {
+    AppLogger.logOnce(
+      'repo-dead-skip:$url',
+      '[Kho tiện ích] Bỏ qua kho $url – đã báo không tồn tại ${YomiDeadRepos.strikes(url)} lần liên tiếp '
+          '(sẽ thử lại sau 3 ngày). Xoá kho trong Duyệt › Kho tiện ích nếu không dùng nữa.',
+      logLevel: LogLevel.info,
+    );
+    throw YomiLoggedError(const HttpException('Repository removed (remembered)'));
+  }
+
   final info = await PackageInfo.fromPlatform();
 
   List<Source> sourceList = [];
@@ -55,6 +69,7 @@ Future<void> fetchSourcesList({
   // Try parsing with ExtensionStoreService (.pb, NetworkExtensionStore JSON, or legacy min.json)
   final storeResult = await ExtensionStoreService.fetchStore(url, http);
   if (storeResult != null && storeResult.sources.isNotEmpty) {
+    if (YomiDeadRepos.strikes(url) > 0) unawaited(YomiDeadRepos.markAlive(url));
     sourceList = storeResult.sources
         .where(
           (source) =>
@@ -109,12 +124,14 @@ Future<void> fetchSourcesList({
           }
         } else {
           try {
-            decoded = jsonDecode(req.body);
+            // 0.6.8: tolerate hand-edited indexes (trailing/missing commas).
+            decoded = YomiLenientJson.decode(req.body);
           } catch (_) {
             decoded = null;
           }
         }
         if (decoded is! List) throw const FormatException('Invalid repository index');
+        if (YomiDeadRepos.strikes(url) > 0) unawaited(YomiDeadRepos.markAlive(url));
         sourceList = decoded
             .expand((e) sync* {
               if (e['id'] is String &&
@@ -176,7 +193,18 @@ Future<void> fetchSourcesList({
               'hãy xoá kho này hoặc thay địa chỉ mới trong Duyệt › Kho tiện ích.',
           logLevel: LogLevel.warning,
         );
+        unawaited(YomiDeadRepos.markGone(url, req.statusCode));
         throw YomiLoggedError(HttpException('Repository removed: HTTP ${req.statusCode}'));
+      } else if (req.statusCode >= 500) {
+        // 0.6.8: a temporary server error (codeberg.org 503, log 04/12 21:17:
+        // ERROR + full Dart stack) is the host's problem, not the app's – one
+        // warning per repo and session, no stack trace.
+        AppLogger.logOnce(
+          'repo-5xx:$url',
+          '[Kho tiện ích] Máy chủ kho $url đang lỗi tạm thời (HTTP ${req.statusCode}) – sẽ thử lại ở lần làm mới sau.',
+          logLevel: LogLevel.warning,
+        );
+        throw YomiLoggedError(HttpException('Repository server error: HTTP ${req.statusCode}'));
       } else {
         throw HttpException('Invalid repository response: HTTP ${req.statusCode}');
       }
@@ -301,6 +329,13 @@ Future<void> fetchSourcesList({
                 ) <
                 0;
         if (!shouldUpdate) continue;
+        // 0.6.8: an author-encrypted vBook plugin already known for this
+        // URL + version is not downloaded again (log 04–05/12: "HHHTQ" warned
+        // in all 6 sessions because the auto-update re-fetched it each start).
+        if (VBookBridge.isKnownEncrypted(source)) {
+          await sourceRepository.save(existingSource..versionLast = source.version);
+          continue;
+        }
         if (autoUpdateExtensions &&
             (source.sourceCodeUrl ?? '').isNotEmpty &&
             !IReaderBridge.isIReaderSource(source)) {

@@ -1117,10 +1117,10 @@ List<Widget> mobilePrimaryButtonBar(
   VideoController controller, {
   FocusNode? playPauseFocus,
 }) {
+  final epIdx = streamController.getEpisodeIndex();
   bool hasPrevEpisode =
-      streamController.getEpisodeIndex().$1 + 1 !=
-      streamController.getEpisodesLength(streamController.getEpisodeIndex().$2);
-  bool hasNextEpisode = streamController.getEpisodeIndex().$1 != 0;
+      epIdx.$1 + 1 != streamController.getEpisodesLength(epIdx.$2);
+  bool hasNextEpisode = epIdx.$1 != 0;
   final isFullScreen = isFullscreen(context);
   return [
     const Spacer(flex: 3),

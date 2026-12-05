@@ -2,6 +2,7 @@ import 'dart:async';
 import 'package:mangayomi/yomihub/ireader/ireader_bridge.dart';
 import 'package:mangayomi/yomihub/vbook/vbook_bridge.dart';
 import 'package:mangayomi/yomihub/net/gh_mirror.dart';
+import 'package:mangayomi/yomihub/repos/lenient_json.dart';
 
 import 'dart:convert';
 import 'dart:io';
@@ -83,19 +84,40 @@ class ExtensionStoreService {
     } catch (e) {
       final t = e.toString().toLowerCase();
       if (t.contains('host lookup')) rethrow; // no network: retrying cannot help
-      if (!(e is TimeoutException || YomiExtErrors.isNetworkError(e) || t.contains('connection'))) rethrow;
+      // 0.6.8: + "Read failed" (transfer cut off mid-body, kegareta-sauces 05/12).
+      if (!(e is TimeoutException || YomiExtErrors.isNetworkError(e) || t.contains('connection') ||
+          t.contains('read failed'))) {
+        rethrow;
+      }
       await Future<void>.delayed(const Duration(milliseconds: 800));
       return await GhMirror.get(client, url, timeout: indexRetryTimeout);
     }
   }
 
   /// 0.4.3: large indexes (keiyoushi, aniyomi…) are decoded off the UI isolate.
-  static Future<dynamic> _decodeJsonBytes(List<int> bytes) {
-    if (bytes.length < 64 * 1024) {
-      return Future.value(jsonDecode(utf8.decode(bytes, allowMalformed: true)));
-    }
+  /// 0.6.8: hand-edited repos with broken JSON (Evamirion `plugin.json`,
+  /// log 04/12: FormatException line 94) are repaired by [YomiLenientJson]
+  /// (trailing / missing commas, comments) instead of dropping the repo with
+  /// an ERROR on every refresh; one warning per repo and session.
+  static Future<dynamic> _decodeJsonBytes(List<int> bytes, [String? url]) async {
     final copy = bytes is Uint8List ? bytes : Uint8List.fromList(bytes);
-    return Isolate.run(() => jsonDecode(utf8.decode(copy, allowMalformed: true)));
+    dynamic run(bool lenient) {
+      final text = utf8.decode(copy, allowMalformed: true);
+      return lenient ? YomiLenientJson.decode(text) : jsonDecode(text);
+    }
+    Future<dynamic> go(bool lenient) =>
+        copy.length < 64 * 1024 ? Future.value(run(lenient)) : Isolate.run(() => run(lenient));
+    try {
+      return await go(false);
+    } on FormatException catch (e) {
+      final out = await go(true); // rethrows the original problem if unrepairable
+      AppLogger.logOnce(
+        'store-json-fixed:${url ?? copy.length}',
+        '[Kho tiện ích] Chỉ mục ${url ?? ''} có lỗi cú pháp JSON (${e.message}) – đã tự sửa (dấu phẩy thừa/thiếu, chú thích) để vẫn dùng được kho này.',
+        logLevel: LogLevel.warning,
+      );
+      return out;
+    }
   }
 
   static List<int> _decompressIfGzipped(List<int> bytes) {
@@ -234,7 +256,7 @@ class ExtensionStoreService {
 
       // 2. JSON object: Starts with '{' (0x7B)
       if (firstByte == 0x7B) {
-        final jsonMap = await _decodeJsonBytes(bytes);
+        final jsonMap = await _decodeJsonBytes(bytes, currentUrl);
         if (jsonMap is Map<String, dynamic>) {
           // Check for index_v2 redirect in legacy repo JSON
           if (jsonMap['index_v2'] != null &&
@@ -281,7 +303,11 @@ class ExtensionStoreService {
         // be written 3× per start-up: store refresh, source list, badge).
         // 0.4.4: a dropped connection (kohiden.xyz "Connection closed before
         // full header", 29/10) is the server's problem: warning, not error.
-        final net = YomiExtErrors.isNetworkError(error) || e.contains('Connection closed');
+        // 0.6.8: "ClientException: Read failed" (gato404/kegareta-sauces,
+        // log 05/12) is a dropped transfer, and an index that is still not
+        // valid JSON after repair is the repo author's mistake – warnings.
+        final net = YomiExtErrors.isNetworkError(error) || e.contains('Connection closed') ||
+            e.contains('Read failed') || error is FormatException;
         AppLogger.logOnce(
           'store-fail:$indexUrl',
           '[Kho tiện ích] Không tải được kho $indexUrl: ${e.length > 200 ? e.substring(0, 200) : e}'

@@ -1428,13 +1428,8 @@ mp.register_script_message('call_button_${button.id}_long', button${button.id}lo
         headers: next.headers,
         isLocal: false,
       );
-      _video.value = prefs;
-      _initialResumeTarget = pos ?? Duration.zero;
-      _hasResumeTargetCompleted = _initialResumeTarget <= Duration.zero;
-      await _player.stop();
+      await _switchRemoteSource(prefs, pos);
       if (!mounted) return;
-      await _openMedia(prefs, pos);
-      _initSubtitleAndAudio = true;
       botToast(
         tr('Tự chuyển server: {p0} ({p1})', {'p0': next.quality, 'p1': reason}),
         second: 3,
@@ -1442,6 +1437,16 @@ mp.register_script_message('call_button_${button.id}_long', button${button.id}lo
     } finally {
       Future.delayed(const Duration(seconds: 4), () => _yhSwitching = false);
     }
+  }
+
+  Future<void> _switchRemoteSource(VideoPrefs prefs, Duration? resume) async {
+    _video.value = prefs;
+    _initialResumeTarget = resume ?? Duration.zero;
+    _hasResumeTargetCompleted = _initialResumeTarget <= Duration.zero;
+    // Player.open() already calls stop(open: true, synchronized: false) without
+    // firing 14 reset events that tear down the Video Texture before re-open.
+    await _openMedia(prefs, resume);
+    if (mounted) _initSubtitleAndAudio = true;
   }
 
   bool _yhSourceNatureResolved = false;
@@ -1642,7 +1647,9 @@ mp.register_script_message('call_button_${button.id}_long', button${button.id}lo
     unawaited(_audioWatchdog());
     unawaited(_yhVideoWatchdog(sessionId));
     _yhSaveTimer ??= Timer.periodic(const Duration(seconds: 3), (_) {
-      if (mounted && _player.state.playing) _setCurrentPosition(true);
+      if (mounted && _player.state.playing) {
+        _setCurrentPosition(true, updateHistory: !_yhHistorySaved);
+      }
     });
     _yhPauseSub ??= _player.stream.playing.listen((p) {
       if (!p && mounted && _currentPosition.value > Duration.zero) {
@@ -1855,6 +1862,7 @@ mp.register_script_message('call_button_${button.id}_long', button${button.id}lo
   // Permission/font setup can pause the route before open(). The initial
   // position event is zero and must not erase the previous session's progress.
   bool _mediaOpenStarted = false;
+  bool _yhHistorySaved = false;
 
   /// YomiHub 0.1.9: "YouTube mất âm thanh". When the stream carries its
   /// sound in a separate track and nothing is audible a few seconds into
@@ -2446,7 +2454,11 @@ mp.register_script_message('call_button_${button.id}_long', button${button.id}lo
     super.dispose();
   }
 
-  void _setCurrentPosition(bool save, {bool saveWatchTime = false}) {
+  void _setCurrentPosition(
+    bool save, {
+    bool saveWatchTime = false,
+    bool updateHistory = true,
+  }) {
     final blocker = YomiResumePolicy.persistBlocker(
       mediaOpenStarted: _mediaOpenStarted,
       live: _yhLiveStream,
@@ -2459,9 +2471,12 @@ mp.register_script_message('call_button_${button.id}_long', button${button.id}lo
     // have no persistent position to resume – only the watch time is recorded.
     // Also protect against saving positions when source nature is not yet resolved.
     if (blocker == 'live' || blocker == 'unresolved') {
-      _streamController.setHistoryUpdate(
-        elapsedSeconds: saveWatchTime ? _watchStopwatch.elapsed.inSeconds : 0,
-      );
+      if (updateHistory || saveWatchTime) {
+        _yhHistorySaved = true;
+        _streamController.setHistoryUpdate(
+          elapsedSeconds: saveWatchTime ? _watchStopwatch.elapsed.inSeconds : 0,
+        );
+      }
       return;
     }
     // A backend can briefly report the seek target and then restart from zero.
@@ -2472,9 +2487,12 @@ mp.register_script_message('call_button_${button.id}_long', button${button.id}lo
       _currentTotalDuration.value,
       save: save,
     );
-    _streamController.setHistoryUpdate(
-      elapsedSeconds: saveWatchTime ? _watchStopwatch.elapsed.inSeconds : 0,
-    );
+    if (updateHistory || saveWatchTime) {
+      _yhHistorySaved = true;
+      _streamController.setHistoryUpdate(
+        elapsedSeconds: saveWatchTime ? _watchStopwatch.elapsed.inSeconds : 0,
+      );
+    }
   }
 
   void _setLandscapeMode(bool state) {
@@ -2506,17 +2524,13 @@ mp.register_script_message('call_button_${button.id}_long', button${button.id}lo
       onSelect: (quality) async {
         final resume = _yhCarryPosition();
         _setCurrentPosition(true);
-        _video.value = quality;
         if (quality.isLocal && widget.isLocal) {
+          _video.value = quality;
           await _player.setVideoTrack(quality.videoTrack!);
+          _initSubtitleAndAudio = true;
         } else {
-          _initialResumeTarget = resume ?? Duration.zero;
-          _hasResumeTargetCompleted = _initialResumeTarget <= Duration.zero;
-          await _player.stop();
-          if (!mounted) return;
-          await _openMedia(quality, resume);
+          await _switchRemoteSource(quality, resume);
         }
-        _initSubtitleAndAudio = true;
       },
       onDone: () => _popSettings(context),
     );
@@ -2862,18 +2876,13 @@ mp.register_script_message('call_button_${button.id}_long', button${button.id}lo
           // 0.5.7 (U7): keep the position across the switch.
           final resume = _yhCarryPosition();
           _setCurrentPosition(true);
-          _video.value = quality;
-          _player.stop();
-          if (quality.isLocal) {
-            if (widget.isLocal) {
-              _player.setVideoTrack(quality.videoTrack!);
-            } else {
-              _openMedia(quality, resume);
-            }
+          if (quality.isLocal && widget.isLocal) {
+            _video.value = quality;
+            unawaited(_player.setVideoTrack(quality.videoTrack!));
+            _initSubtitleAndAudio = true;
           } else {
-            _openMedia(quality, resume);
+            unawaited(_switchRemoteSource(quality, resume));
           }
-          _initSubtitleAndAudio = true;
         },
       );
     }).toList();
@@ -3095,10 +3104,7 @@ mp.register_script_message('call_button_${button.id}_long', button${button.id}lo
             // 0.5.7 (U7): keep the position across the switch.
             final resume = _yhCarryPosition();
             _setCurrentPosition(true);
-            _video.value = prefs;
-            _player.stop();
-            _openMedia(prefs, resume);
-            _initSubtitleAndAudio = true;
+            unawaited(_switchRemoteSource(prefs, resume));
           },
         ),
     ];
@@ -4053,7 +4059,7 @@ mp.register_script_message('call_button_${button.id}_long', button${button.id}lo
                               final file = File(
                                 path.join(dir!.path, "$name.png"),
                               );
-                              file.writeAsBytesSync(imageBytes!);
+                              await file.writeAsBytes(imageBytes!);
                               if (context.mounted) {
                                 botToast(context.l10n.picture_saved, second: 3);
                               }

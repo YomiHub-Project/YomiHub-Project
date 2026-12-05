@@ -55,7 +55,8 @@ Future<UpdateInfo?> _getUpdateIfAvailable() =>
       () => _updateCheckInFlight = null,
     );
 
-bool _isDnsFailure(Object e) => '$e'.contains('Failed host lookup');
+// 0.6.8: also "Network is unreachable" (errno 101) – log 04/12 20:05.
+bool _isDnsFailure(Object e) => YomiUpdateSources.isOfflineError(e);
 
 Future<UpdateInfo?> _checkOnce() async {
   final info = await PackageInfo.fromPlatform();
@@ -84,14 +85,16 @@ Future<UpdateInfo?> _checkWithDnsRetry({
       rethrow;
     }
     AppLogger.log(
-      '[Kiểm tra cập nhật] Chưa phân giải được tên miền (mạng hoặc VPN đang kết nối) – thử lại sau ${retryAfter.inSeconds} giây',
+      '[Kiểm tra cập nhật] Chưa có mạng hoặc chưa phân giải được tên miền (mạng/VPN đang kết nối) – thử lại sau ${retryAfter.inSeconds} giây',
       logLevel: LogLevel.warning,
     );
     await Future<void>.delayed(retryAfter);
     try {
       return await _checkOnce();
     } catch (e2) {
-      AppLogger.log('[Kiểm tra cập nhật] Thất bại: $e2', logLevel: LogLevel.error);
+      // 0.6.8: still offline after the retry → a warning (not an app error).
+      AppLogger.log('[Kiểm tra cập nhật] Thất bại: $e2',
+          logLevel: _isDnsFailure(e2) ? LogLevel.warning : LogLevel.error);
       rethrow;
     }
   }
