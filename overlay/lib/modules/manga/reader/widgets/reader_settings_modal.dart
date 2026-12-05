@@ -12,6 +12,7 @@ import 'package:mangayomi/modules/more/settings/reader/reader_screen.dart';
 import 'package:mangayomi/modules/widgets/custom_draggable_tabbar.dart';
 import 'package:mangayomi/providers/l10n_providers.dart';
 import 'package:mangayomi/utils/platform_utils.dart';
+import 'package:mangayomi/yomihub/reader/page_flip/page_flip_settings_tile.dart';
 
 String _navLayoutName(int index, BuildContext context) {
   final l10n = l10nLocalizations(context)!;
@@ -919,6 +920,16 @@ class _GeneralTab extends ConsumerWidget {
                     .read(animatePageTransitionsStateProvider.notifier)
                     .set(value);
               },
+            ),
+
+            // Page Flip Effect
+            PageFlipSettingTile(
+              isNovel: false,
+              titleStyle: TextStyle(
+                color: Theme.of(context).textTheme.bodyLarge!.color!
+                    .withValues(alpha: 0.9),
+                fontSize: 14,
+              ),
             ),
           ],
         ),

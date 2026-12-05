@@ -17,6 +17,9 @@ import 'package:mangayomi/modules/more/settings/reader/providers/reader_state_pr
 import 'package:mangayomi/modules/more/settings/reader/reader_screen.dart';
 import 'package:mangayomi/providers/l10n_providers.dart';
 import 'package:mangayomi/utils/extensions/build_context_extensions.dart';
+import 'package:mangayomi/yomihub/prefs/yomi_prefs.dart';
+import 'package:mangayomi/yomihub/reader/page_flip/page_flip_effect.dart';
+import 'package:mangayomi/yomihub/reader/page_flip/page_flip_view.dart';
 import 'package:photo_view/photo_view.dart';
 import 'package:super_sliver_list/super_sliver_list.dart';
 
@@ -151,12 +154,12 @@ class ReaderPageContent extends ConsumerWidget {
       );
     }
 
+    final Color resolvedBgColor =
+        getBackgroundColor(backgroundColor) ??
+        Theme.of(context).scaffoldBackgroundColor;
+
     return TweenAnimationBuilder<Color?>(
-      tween: ColorTween(
-        end:
-            getBackgroundColor(backgroundColor) ??
-            Theme.of(context).scaffoldBackgroundColor,
-      ),
+      tween: ColorTween(end: resolvedBgColor),
       duration: const Duration(milliseconds: 300),
       builder: (context, animColor, animChild) {
         return Material(
@@ -165,14 +168,26 @@ class ReaderPageContent extends ConsumerWidget {
           child: animChild,
         );
       },
-      child: (pageMode == PageMode.doublePage && !isHorizontalContinuous)
-          ? PageView.builder(
+      child: ValueListenableBuilder<int>(
+        valueListenable: YomiPrefs.changes,
+        builder: (context, _, _) {
+          final PageFlipEffect flipEffect = readerMode.isHorizontalPaged
+              ? PageFlipHelper.mangaEffect
+              : PageFlipEffect.slide;
+          final ScrollPhysics pagePhysics = isCurrentPageZoomed
+              ? const NeverScrollableScrollPhysics()
+              : const ClampingScrollPhysics();
+
+          if (pageMode == PageMode.doublePage && !isHorizontalContinuous) {
+            return YomiPageFlipView(
+              effect: flipEffect,
               controller: extendedController,
               scrollDirection: scrollDirection,
               reverse: isReverseHorizontal,
-              physics: isCurrentPageZoomed
-                  ? const NeverScrollableScrollPhysics()
-                  : const ClampingScrollPhysics(),
+              physics: pagePhysics,
+              paperColor: resolvedBgColor,
+              itemCount: pageViewPageCount,
+              onPageChanged: onPageChanged,
               itemBuilder: (context, index) {
                 final singleFirst = ref.watch(
                   doublePageSingleFirstPageStateProvider,
@@ -221,37 +236,39 @@ class ReaderPageContent extends ConsumerWidget {
                   },
                 );
               },
-              itemCount: pageViewPageCount,
-              onPageChanged: onPageChanged,
-            )
-          : PageView.builder(
-              controller: extendedController,
-              scrollDirection: scrollDirection,
-              reverse: isReverseHorizontal,
-              physics: isCurrentPageZoomed
-                  ? const NeverScrollableScrollPhysics()
-                  : const ClampingScrollPhysics(),
-              itemBuilder: (BuildContext context, int index) {
-                final page = pages[index];
-                return ReaderPagedItem(
-                  key: ValueKey(
-                    'paged-${page.chapter?.id ?? "trans"}-${page.index ?? index}',
-                  ),
-                  index: index,
-                  page: page,
-                  chapter: chapter,
-                  pageController: extendedController,
-                  controller: pageControllerFor(index),
-                  isVisible: index == currentPageViewIndex,
-                  backgroundColor: backgroundColor,
-                  onFailedToLoadImage: onFailedToLoadImage,
-                  onWidePage: onWidePage,
-                  onWideSinglePageLoaded: onWideSinglePageLoaded,
-                );
-              },
-              itemCount: pages.length,
-              onPageChanged: onPageChanged,
-            ),
+            );
+          }
+
+          return YomiPageFlipView(
+            effect: flipEffect,
+            controller: extendedController,
+            scrollDirection: scrollDirection,
+            reverse: isReverseHorizontal,
+            physics: pagePhysics,
+            paperColor: resolvedBgColor,
+            itemCount: pages.length,
+            onPageChanged: onPageChanged,
+            itemBuilder: (BuildContext context, int index) {
+              final page = pages[index];
+              return ReaderPagedItem(
+                key: ValueKey(
+                  'paged-${page.chapter?.id ?? "trans"}-${page.index ?? index}',
+                ),
+                index: index,
+                page: page,
+                chapter: chapter,
+                pageController: extendedController,
+                controller: pageControllerFor(index),
+                isVisible: index == currentPageViewIndex,
+                backgroundColor: backgroundColor,
+                onFailedToLoadImage: onFailedToLoadImage,
+                onWidePage: onWidePage,
+                onWideSinglePageLoaded: onWideSinglePageLoaded,
+              );
+            },
+          );
+        },
+      ),
     );
   }
 }

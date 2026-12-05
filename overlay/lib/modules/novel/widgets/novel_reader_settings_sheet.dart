@@ -2,6 +2,7 @@ import 'dart:math';
 
 import 'package:flutter/material.dart';
 import 'package:mangayomi/yomihub/reader/novel_translate.dart';
+import 'package:mangayomi/yomihub/reader/page_flip/page_flip_settings_tile.dart';
 import 'package:mangayomi/yomihub/i18n/yomi_tr.dart';
 import 'package:mangayomi/services/get_html_content.dart';
 import 'package:mangayomi/yomihub/prefs/yomi_prefs.dart';
@@ -619,6 +620,11 @@ class _ReaderSettingsTabState extends ConsumerState<ReaderSettingsTab> {
                   ),
                 );
               },
+            ),
+            const SizedBox(height: 10),
+            _SettingSection(
+              title: tr('Hiệu ứng lật trang'),
+              child: const PageFlipChipSelector(isNovel: true),
             ),
           ],
         ],

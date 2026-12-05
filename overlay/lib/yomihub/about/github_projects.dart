@@ -169,6 +169,9 @@ const yomiGithubProjects = <YomiGhGroup>[
       'https://github.com/Nyora-Manga/nyora-ios',
     ]),
     YomiGhProject('Nuvio (0.5.3)', ['https://github.com/NuvioMedia/NuvioMobile']),
+    YomiGhProject('Houdoku (0.6.8)', ['https://github.com/xgi/houdoku']),
+    YomiGhProject('Tiyo (0.6.8)', ['https://github.com/xgi/tiyo']),
+    YomiGhProject('Akat (0.6.8)', ['https://github.com/xgi/akat']),
   ]),
   YomiGhGroup('Trình chặn quảng cáo (AdBlock)', [
     YomiGhProject('AdBlock', ['https://github.com/adblockplus']),
@@ -176,6 +179,13 @@ const yomiGithubProjects = <YomiGhGroup>[
     YomiGhProject('uBlock', ['https://github.com/uBlock-LLC/uBlock']),
     YomiGhProject('Tampermonkey Adblock Script', [
       'https://gist.github.com/DerFichtl/af462414df838ff397603f8bf9db24e3',
+    ]),
+    YomiGhProject('Tampermonkey Project (0.6.8)', [
+      'https://github.com/Tampermonkey/tampermonkey',
+      'https://github.com/scm-repo-mirror/Tampermonkey_tampermonkey',
+      'https://gist.github.com/jasonk/24bd00ff72b686f0b8a098290ef754bf',
+      'https://gist.github.com/churntools/25432be7f0c3f8827d9418571f6b3741',
+      'https://gist.github.com/giladbarnea/302893ad36e9c2c81958543f61ffcf17',
     ]),
     YomiGhProject('AdGuard', ['https://github.com/AdguardTeam']),
   ]),
@@ -304,6 +314,12 @@ const yomiGithubProjects = <YomiGhGroup>[
     YomiGhProject('Qr Code Generator', [
       'https://github.com/nayuki/QR-Code-generator',
     ]),
+    YomiGhProject('Qr Code & Barcode Generator & Scanner Project (0.6.8)', [
+      'https://github.com/Fabi019/hid-barcode-scanner',
+      'https://github.com/LeonZeng919/barcode-generator',
+      'https://github.com/georapbox/barcode-scanner',
+      'https://korbei.github.io/tools/barcode-generator',
+    ]),
     YomiGhProject('Google Lens', [
       'https://gist.github.com/qt-kaneko/d5969bae8c31b306408038581297dd33',
     ]),
@@ -378,6 +394,34 @@ const yomiGithubProjects = <YomiGhGroup>[
       'https://github.com/isar/isar/issues/1068',
       'https://deepwiki.com/isar/isar/5.1-native-implementation',
     ]),
+    YomiGhProject('Page-turning Effect Project (0.6.8)', [
+      'https://github.com/Nodlik/react-pageflip',
+      'https://github.com/tekrajbhatta/booklet',
+      'https://github.com/oleksandrbalan/pagecurl',
+    ]),
+    YomiGhProject('Personal Bookshelf Project (0.6.8)', [
+      'https://github.com/Ritesh2211/Personal-Bookshelf-main',
+      'https://github.com/AndyHazz/bookshelf.koplugin',
+      'https://github.com/Lt0/bookshelf',
+      'https://github.com/AKASH-PRASAD7/Personal-Bookshelf',
+    ]),
+    YomiGhProject('DevTools Project (0.6.8)', [
+      'https://github.com/AEPKILL/devtools-detector',
+      'https://github.com/neokatin/Bypass-DevTools-Detection',
+      'https://github.com/hoainho/react-debugger-extension',
+    ]),
+    YomiGhProject('Rar/Zip Unpack Project (0.6.8)', [
+      'https://github.com/peazip/PeaZip',
+      'https://github.com/mholt/archiver',
+      'https://github.com/libarchive/libarchive',
+      'https://github.com/xevrion/hatchzip',
+      'https://github.com/sarensw/MacPacker',
+      'https://github.com/mxmlnkn/ratarmount',
+      'https://github.com/WirelessAlien/ZipXtract',
+      'https://github.com/ip7z/7zip',
+      'https://gist.github.com/dansmith65/7dd950f183af5f5deaf9650f2ad3226c',
+      'https://github.com/aonez/Keka',
+    ]),
   ]),
   YomiGhGroup('Liquid Glass', [
     YomiGhProject('Liquid Glass', [
@@ -419,6 +463,25 @@ const yomiGithubProjects = <YomiGhGroup>[
     ]),
     YomiGhProject('Frank Yomik', [
       'https://github.com/akitaonrails/FrankYomik',
+    ]),
+  ]),
+  YomiGhGroup('Tìm kiếm bằng hình ảnh', [
+    YomiGhProject('Google Lens Project (0.6.8)', [
+      'https://github.com/marco-beltrame/WinLens',
+      'https://github.com/OSINT-mindset/lingolens',
+      'https://github.com/SamkitJain660/Shotzy',
+      'https://github.com/typeling1578/Search-on-Google-Lens',
+      'https://github.com/TonyJacb/Snap',
+      'https://github.com/SOME-1HING/google-reverse-image-api',
+    ]),
+    YomiGhProject('SauceNAO Project (0.6.8)', [
+      'https://github.com/luk1337/SauceNAO',
+      'https://github.com/nomnoms12/saucenao_api',
+      'https://github.com/Decimation/SmartImage',
+      'https://github.com/WhiteMemory99/saucenaopie',
+      'https://gist.github.com/kakkou/d6b7a9cbce1c34a4135bd602f88c0f3f',
+      'https://lokyoh.github.io/ATRI-LK-docs/service/saucenao.html',
+      'https://github.com/DaRealFreak/saucenao',
     ]),
   ]),
   YomiGhGroup('Tải Video (Video Downloader)', [
@@ -1722,6 +1785,10 @@ const yomiGithubProjects = <YomiGhGroup>[
       'https://github.com/funmaker/Hybooru',
       'https://github.com/monbooru/monbooru',
       'https://github.com/onlymash/BooruHubDocs',
+    ]),
+    YomiGhProject('imgbrd-grabber (0.6.8)', [
+      'https://github.com/Bionus/imgbrd-grabber',
+      'https://github.com/Bionus/homebrew-imgbrd-grabber',
     ]),
   ]),
   // 0.6.3: liên kết còn thiếu so với sheet Project GitHub (20/11/2026); bỏ các liên kết công cụ tấn công (quy tắc 8)

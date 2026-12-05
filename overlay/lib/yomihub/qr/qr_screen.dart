@@ -1,6 +1,7 @@
 import 'package:mangayomi/yomihub/i18n/yomi_tr.dart';
 import 'dart:convert';
 import 'dart:io';
+import 'dart:math' as math;
 import 'dart:typed_data';
 import 'dart:ui' as ui;
 import 'package:flutter/rendering.dart';
@@ -14,11 +15,14 @@ import 'package:path_provider/path_provider.dart';
 import 'package:image/image.dart' as img;
 import 'package:mangayomi/models/manga.dart';
 import 'package:mangayomi/modules/more/settings/browse/providers/browse_state_provider.dart';
+import 'package:mangayomi/utils/share.dart';
 import 'package:mangayomi/yomihub/browser/browser_screen.dart';
+import 'package:mangayomi/yomihub/qr/barcode_encoder.dart';
 import 'package:mangayomi/yomihub/repos/repo_importer.dart';
 import 'package:mangayomi/yomihub/vpn/vpn_tunnels.dart';
 import 'package:mobile_scanner/mobile_scanner.dart';
 import 'package:qr_flutter/qr_flutter.dart';
+import 'package:share_plus/share_plus.dart';
 import 'package:zxing2/qrcode.dart' as zx;
 
 /// YomiHub 0.1.5: Settings › Mã QR — scan (camera on Android, or from an
@@ -37,9 +41,12 @@ class YomiQrScreen extends ConsumerStatefulWidget {
 
 class _YomiQrScreenState extends ConsumerState<YomiQrScreen>
     with SingleTickerProviderStateMixin {
-  late final TabController _tabs = TabController(length: 2, vsync: this);
+  late final TabController _tabs = TabController(length: 3, vsync: this);
   final _text = TextEditingController();
   final _qrBoundaryKey = GlobalKey();
+  final _barcodeText = TextEditingController();
+  final _barcodeBoundaryKey = GlobalKey();
+  YomiBarcodeFormat _barcodeFormat = YomiBarcodeFormat.code128;
   MobileScannerController? _cam;
   bool _handling = false;
   String? _last;
@@ -81,6 +88,7 @@ class _YomiQrScreenState extends ConsumerState<YomiQrScreen>
     _cam?.dispose();
     _tabs.dispose();
     _text.dispose();
+    _barcodeText.dispose();
     super.dispose();
   }
 
@@ -298,15 +306,16 @@ class _YomiQrScreenState extends ConsumerState<YomiQrScreen>
         bottom: TabBar(
           controller: _tabs,
           tabs: [
-            Tab(icon: Icon(Icons.qr_code_scanner), text: tr('Quét mã')),
-            Tab(icon: Icon(Icons.qr_code_2), text: tr('Tạo mã')),
+            Tab(icon: const Icon(Icons.qr_code_scanner), text: tr('Quét mã')),
+            Tab(icon: const Icon(Icons.qr_code_2), text: tr('Tạo mã')),
+            Tab(icon: const Icon(Icons.view_week_outlined), text: tr('Tạo mã vạch')),
           ],
         ),
       ),
       body: TabBarView(
         controller: _tabs,
         physics: const NeverScrollableScrollPhysics(),
-        children: [_scanTab(), _makeTab()],
+        children: [_scanTab(), _makeTab(), _barcodeTab()],
       ),
     );
   }
@@ -457,10 +466,30 @@ class _YomiQrScreenState extends ConsumerState<YomiQrScreen>
                           ),
                         ),
                         const SizedBox(height: 16),
-                        FilledButton.icon(
-                          icon: const Icon(Icons.download_rounded),
-                          label: Text(tr('Lưu mã QR dưới dạng ảnh PNG')),
-                          onPressed: _saveQrPng,
+                        Wrap(
+                          spacing: 12,
+                          runSpacing: 8,
+                          alignment: WrapAlignment.center,
+                          children: [
+                            FilledButton.icon(
+                              icon: const Icon(Icons.download_rounded),
+                              label: Text(tr('Lưu mã QR dưới dạng ảnh PNG')),
+                              onPressed: _saveQrPng,
+                            ),
+                            Builder(
+                              builder: (btnCtx) => OutlinedButton.icon(
+                                icon: const Icon(Icons.share_outlined),
+                                label: Text(tr('Chia sẻ')),
+                                onPressed: () => _shareBoundaryPng(
+                                  _qrBoundaryKey,
+                                  'YomiHub_QR',
+                                  btnCtx,
+                                  renderErrMsg: tr('Không thể kết xuất hình ảnh mã QR'),
+                                  convertErrMsg: tr('Không thể chuyển đổi mã QR thành định dạng PNG'),
+                                ),
+                              ),
+                            ),
+                          ],
                         ),
                       ],
                     ),
@@ -470,25 +499,248 @@ class _YomiQrScreenState extends ConsumerState<YomiQrScreen>
     );
   }
 
-  Future<void> _saveQrPng() async {
+  Widget _barcodeTab() {
+    final theme = Theme.of(context);
+    final raw = _barcodeText.text;
+    final trimmed = raw.trim();
+    final isNumeric =
+        _barcodeFormat == YomiBarcodeFormat.ean13 ||
+        _barcodeFormat == YomiBarcodeFormat.upca ||
+        _barcodeFormat == YomiBarcodeFormat.itf;
+
+    EncodedBarcode? encoded;
+    String? errorMsg;
+    if (trimmed.isNotEmpty) {
+      try {
+        encoded = YomiBarcodeEncoder.encode(_barcodeFormat, raw);
+      } on BarcodeValidationException catch (e) {
+        errorMsg = e.message;
+      }
+    }
+
+    return ListView(
+      padding: const EdgeInsets.all(16),
+      children: [
+        Text(
+          tr('Định dạng mã vạch'),
+          style: theme.textTheme.labelLarge,
+        ),
+        const SizedBox(height: 8),
+        Wrap(
+          spacing: 8,
+          runSpacing: 8,
+          children: [
+            for (final fmt in YomiBarcodeFormat.values)
+              ChoiceChip(
+                label: Text(fmt.label),
+                selected: _barcodeFormat == fmt,
+                onSelected: (_) => setState(() => _barcodeFormat = fmt),
+              ),
+          ],
+        ),
+        const SizedBox(height: 14),
+        TextField(
+          controller: _barcodeText,
+          keyboardType: isNumeric ? TextInputType.number : TextInputType.text,
+          textCapitalization: _barcodeFormat == YomiBarcodeFormat.code39
+              ? TextCapitalization.characters
+              : TextCapitalization.none,
+          onChanged: (_) => setState(() {}),
+          decoration: InputDecoration(
+            labelText: tr('Nội dung mã vạch'),
+            hintText: _barcodeHint(_barcodeFormat),
+            border: const OutlineInputBorder(),
+            suffixIcon: raw.isEmpty
+                ? null
+                : IconButton(
+                    icon: const Icon(Icons.clear),
+                    onPressed: () => setState(() => _barcodeText.clear()),
+                  ),
+          ),
+        ),
+        const SizedBox(height: 8),
+        Wrap(
+          spacing: 8,
+          runSpacing: 8,
+          children: [
+            ActionChip(
+              avatar: const Icon(Icons.content_paste, size: 18),
+              label: Text(tr('Dán')),
+              onPressed: () async {
+                final c = await Clipboard.getData('text/plain');
+                if (c?.text != null) {
+                  setState(() => _barcodeText.text = c!.text!);
+                }
+              },
+            ),
+            ActionChip(
+              avatar: const Icon(Icons.auto_awesome_outlined, size: 18),
+              label: Text(tr('Điền mẫu thử')),
+              onPressed: () => setState(
+                () => _barcodeText.text = _barcodeSample(_barcodeFormat),
+              ),
+            ),
+          ],
+        ),
+        const SizedBox(height: 20),
+        if (errorMsg != null)
+          Container(
+            padding: const EdgeInsets.all(14),
+            decoration: BoxDecoration(
+              color: theme.colorScheme.errorContainer,
+              borderRadius: BorderRadius.circular(12),
+            ),
+            child: Row(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Icon(
+                  Icons.error_outline,
+                  color: theme.colorScheme.onErrorContainer,
+                ),
+                const SizedBox(width: 10),
+                Expanded(
+                  child: Text(
+                    errorMsg,
+                    style: theme.textTheme.bodyMedium?.copyWith(
+                      color: theme.colorScheme.onErrorContainer,
+                    ),
+                  ),
+                ),
+              ],
+            ),
+          )
+        else if (encoded != null) ...[
+          if (encoded.normalizedData != trimmed)
+            Padding(
+              padding: const EdgeInsets.only(bottom: 10),
+              child: Text(
+                tr('Số kiểm tra tự tính: {p0}', {
+                  'p0': encoded.normalizedData,
+                }),
+                textAlign: TextAlign.center,
+                style: theme.textTheme.bodySmall,
+              ),
+            ),
+          Center(
+            child: SingleChildScrollView(
+              scrollDirection: Axis.horizontal,
+              child: RepaintBoundary(
+                key: _barcodeBoundaryKey,
+                child: Container(
+                  color: Colors.white,
+                  padding: const EdgeInsets.symmetric(
+                    horizontal: 12,
+                    vertical: 14,
+                  ),
+                  child: CustomPaint(
+                    size: Size(
+                      math.max(
+                        260.0,
+                        math.min(
+                          900.0,
+                          (encoded.quietZoneLeft +
+                                  encoded.moduleCount +
+                                  encoded.quietZoneRight) *
+                              2.2,
+                        ),
+                      ),
+                      148,
+                    ),
+                    painter: YomiBarcodePainter(encoded),
+                  ),
+                ),
+              ),
+            ),
+          ),
+          const SizedBox(height: 16),
+          Wrap(
+            spacing: 12,
+            runSpacing: 8,
+            alignment: WrapAlignment.center,
+            children: [
+              FilledButton.icon(
+                icon: const Icon(Icons.download_rounded),
+                label: Text(tr('Lưu mã vạch dưới dạng ảnh PNG')),
+                onPressed: _saveBarcodePng,
+              ),
+              Builder(
+                builder: (btnCtx) => OutlinedButton.icon(
+                  icon: const Icon(Icons.share_outlined),
+                  label: Text(tr('Chia sẻ')),
+                  onPressed: () => _shareBoundaryPng(
+                    _barcodeBoundaryKey,
+                    'YomiHub_Barcode_${_barcodeFormat.id}',
+                    btnCtx,
+                    renderErrMsg: tr('Không thể kết xuất hình ảnh mã vạch'),
+                    convertErrMsg: tr('Không thể chuyển đổi mã vạch thành định dạng PNG'),
+                  ),
+                ),
+              ),
+            ],
+          ),
+        ],
+      ],
+    );
+  }
+
+  String _barcodeHint(YomiBarcodeFormat format) => switch (format) {
+    YomiBarcodeFormat.code128 => tr('Nhập ký tự ASCII (chữ, số, ký hiệu…)'),
+    YomiBarcodeFormat.ean13 => tr('Nhập 12 hoặc 13 chữ số (ví dụ 5901234123457)'),
+    YomiBarcodeFormat.upca => tr('Nhập 11 hoặc 12 chữ số (ví dụ 03600029145)'),
+    YomiBarcodeFormat.code39 => tr('Nhập chữ hoa A–Z, số 0–9 và - . / + % khoảng trắng'),
+    YomiBarcodeFormat.itf => tr('Nhập số lượng chữ số chẵn (ví dụ 12345678)'),
+  };
+
+  String _barcodeSample(YomiBarcodeFormat format) => switch (format) {
+    YomiBarcodeFormat.code128 => 'YomiHub-068',
+    YomiBarcodeFormat.ean13 => '5901234123457',
+    YomiBarcodeFormat.upca => '03600029145',
+    YomiBarcodeFormat.code39 => 'YOMIHUB-39',
+    YomiBarcodeFormat.itf => '12345678',
+  };
+
+  Future<Uint8List?> _captureBoundaryPng(
+    GlobalKey boundaryKey, {
+    required String renderErrMsg,
+    required String convertErrMsg,
+  }) async {
+    final boundary =
+        boundaryKey.currentContext?.findRenderObject() as RenderRepaintBoundary?;
+    if (boundary == null) {
+      _snack(renderErrMsg);
+      return null;
+    }
+    final image = await boundary.toImage(pixelRatio: 3.0);
+    final byteData = await image.toByteData(format: ui.ImageByteFormat.png);
+    if (byteData == null) {
+      _snack(convertErrMsg);
+      return null;
+    }
+    return byteData.buffer.asUint8List();
+  }
+
+  Future<void> _savePng({
+    required GlobalKey boundaryKey,
+    required String filePrefix,
+    required String dialogTitle,
+    required String renderErrMsg,
+    required String convertErrMsg,
+    required String Function(String fileName) successMsg,
+    required String Function(Object err) errorMsg,
+  }) async {
     try {
-      final boundary = _qrBoundaryKey.currentContext?.findRenderObject() as RenderRepaintBoundary?;
-      if (boundary == null) {
-        _snack(tr('Không thể kết xuất hình ảnh mã QR'));
-        return;
-      }
-      final image = await boundary.toImage(pixelRatio: 3.0);
-      final byteData = await image.toByteData(format: ui.ImageByteFormat.png);
-      if (byteData == null) {
-        _snack(tr('Không thể chuyển đổi mã QR thành định dạng PNG'));
-        return;
-      }
-      final bytes = byteData.buffer.asUint8List();
-      final defaultName = 'YomiHub_QR_${DateTime.now().millisecondsSinceEpoch}.png';
+      final bytes = await _captureBoundaryPng(
+        boundaryKey,
+        renderErrMsg: renderErrMsg,
+        convertErrMsg: convertErrMsg,
+      );
+      if (bytes == null) return;
+      final defaultName =
+          '${filePrefix}_${DateTime.now().millisecondsSinceEpoch}.png';
 
       if (Platform.isWindows || Platform.isLinux || Platform.isMacOS) {
         final res = await FilePicker.saveFile(
-          dialogTitle: tr('Lưu mã QR dưới dạng ảnh PNG'),
+          dialogTitle: dialogTitle,
           fileName: defaultName,
           bytes: bytes,
           mimeType: 'image/png',
@@ -496,7 +748,7 @@ class _YomiQrScreenState extends ConsumerState<YomiQrScreen>
           allowedExtensions: ['png'],
         );
         if (res != null) {
-          _snack(tr('Đã lưu mã QR thành công: {p0}', {'p0': defaultName}));
+          _snack(successMsg(defaultName));
         }
       } else {
         Directory? dir;
@@ -505,12 +757,64 @@ class _YomiQrScreenState extends ConsumerState<YomiQrScreen>
         } catch (_) {}
         dir ??= await getApplicationDocumentsDirectory();
         final savePath = '${dir.path}/$defaultName';
-        final file = File(savePath);
-        await file.writeAsBytes(bytes);
-        _snack(tr('Đã lưu mã QR thành công: {p0}', {'p0': p.basename(savePath)}));
+        await File(savePath).writeAsBytes(bytes);
+        _snack(successMsg(p.basename(savePath)));
       }
     } catch (e) {
-      _snack(tr('Lỗi khi lưu mã QR: {p0}', {'p0': e}));
+      _snack(errorMsg(e));
     }
   }
+
+  Future<void> _shareBoundaryPng(
+    GlobalKey boundaryKey,
+    String filePrefix,
+    BuildContext anchorContext, {
+    required String renderErrMsg,
+    required String convertErrMsg,
+  }) async {
+    try {
+      final bytes = await _captureBoundaryPng(
+        boundaryKey,
+        renderErrMsg: renderErrMsg,
+        convertErrMsg: convertErrMsg,
+      );
+      if (bytes == null) return;
+      final fileName =
+          '${filePrefix}_${DateTime.now().millisecondsSinceEpoch}.png';
+      final box = anchorContext.findRenderObject() as RenderBox?;
+      await shareOrCopy(
+        ShareParams(
+          files: [
+            XFile.fromData(bytes, name: fileName, mimeType: 'image/png'),
+          ],
+          sharePositionOrigin: box != null
+              ? box.localToGlobal(Offset.zero) & box.size
+              : null,
+        ),
+        fallbackName: fileName,
+      );
+    } catch (e) {
+      _snack(tr('Lỗi khi chia sẻ ảnh: {p0}', {'p0': e}));
+    }
+  }
+
+  Future<void> _saveQrPng() => _savePng(
+    boundaryKey: _qrBoundaryKey,
+    filePrefix: 'YomiHub_QR',
+    dialogTitle: tr('Lưu mã QR dưới dạng ảnh PNG'),
+    renderErrMsg: tr('Không thể kết xuất hình ảnh mã QR'),
+    convertErrMsg: tr('Không thể chuyển đổi mã QR thành định dạng PNG'),
+    successMsg: (name) => tr('Đã lưu mã QR thành công: {p0}', {'p0': name}),
+    errorMsg: (e) => tr('Lỗi khi lưu mã QR: {p0}', {'p0': e}),
+  );
+
+  Future<void> _saveBarcodePng() => _savePng(
+    boundaryKey: _barcodeBoundaryKey,
+    filePrefix: 'YomiHub_Barcode_${_barcodeFormat.id}',
+    dialogTitle: tr('Lưu mã vạch dưới dạng ảnh PNG'),
+    renderErrMsg: tr('Không thể kết xuất hình ảnh mã vạch'),
+    convertErrMsg: tr('Không thể chuyển đổi mã vạch thành định dạng PNG'),
+    successMsg: (name) => tr('Đã lưu mã vạch thành công: {p0}', {'p0': name}),
+    errorMsg: (e) => tr('Lỗi khi lưu mã vạch: {p0}', {'p0': e}),
+  );
 }

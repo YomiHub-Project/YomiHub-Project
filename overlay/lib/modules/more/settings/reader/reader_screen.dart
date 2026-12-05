@@ -8,6 +8,7 @@ import 'package:mangayomi/modules/more/settings/reader/providers/reader_state_pr
 import 'package:super_sliver_list/super_sliver_list.dart';
 import 'package:mangayomi/modules/widgets/tv_escapable_slider.dart';
 import 'package:mangayomi/yomihub/integrations/integration_settings.dart';
+import 'package:mangayomi/yomihub/reader/page_flip/page_flip_settings_tile.dart';
 
 class ReaderScreen extends ConsumerWidget {
   const ReaderScreen({super.key});
@@ -424,6 +425,14 @@ class ReaderScreen extends ConsumerWidget {
                     .read(animatePageTransitionsStateProvider.notifier)
                     .set(value);
               },
+            ),
+
+            PageFlipSettingTile(
+              isNovel: false,
+              subtitleStyle: TextStyle(
+                fontSize: 11,
+                color: context.secondaryColor,
+              ),
             ),
 
             SwitchListTile(

@@ -36,6 +36,8 @@ import 'package:mangayomi/utils/headers.dart';
 import 'package:mangayomi/utils/cached_network.dart';
 import 'package:mangayomi/yomihub/prefs/yomi_prefs.dart';
 import 'package:mangayomi/yomihub/integrations/yomihon_novel_enhancer.dart';
+import 'package:mangayomi/yomihub/reader/page_flip/page_flip_effect.dart';
+import 'package:mangayomi/yomihub/reader/page_flip/page_flip_view.dart';
 import 'dart:convert';
 import 'package:mangayomi/utils/platform_utils.dart';
 import 'package:mangayomi/utils/system_ui.dart';
@@ -512,10 +514,12 @@ class _NovelWebViewState extends ConsumerState<NovelWebView>
         if (_spreadController.hasClients &&
             targetSpread != _currentSpreadIndex) {
           _currentSpreadIndex = targetSpread;
-          _spreadController.animateToPage(
+          PageFlipHelper.animateOrJumpToPage(
+            _spreadController,
             targetSpread,
-            duration: const Duration(milliseconds: 300),
-            curve: Curves.easeInOut,
+            effect: PageFlipHelper.novelEffect,
+            slideDuration: const Duration(milliseconds: 300),
+            slideCurve: Curves.easeInOut,
           );
         }
       }
@@ -998,10 +1002,19 @@ class _NovelWebViewState extends ConsumerState<NovelWebView>
 
                                             return Container(
                                               color: parsedBackgroundColor,
-                                              child: PageView.builder(
-                                                controller: _spreadController,
-                                                itemCount: totalCount +
-                                                    (yhExtraPage ? 1 : 0),
+                                              child: ValueListenableBuilder<int>(
+                                                valueListenable:
+                                                    YomiPrefs.changes,
+                                                builder: (context, _, _) {
+                                                  return YomiPageFlipView(
+                                                    effect: PageFlipHelper
+                                                        .novelEffect,
+                                                    paperColor:
+                                                        parsedBackgroundColor,
+                                                    controller:
+                                                        _spreadController,
+                                                    itemCount: totalCount +
+                                                        (yhExtraPage ? 1 : 0),
                                                 onPageChanged: (pageIndex) {
                                                   if (pageIndex >= totalCount) {
                                                     if (!_yhLeaving) {
@@ -1174,6 +1187,8 @@ class _NovelWebViewState extends ConsumerState<NovelWebView>
                                                       ),
                                                     );
                                                   }
+                                                },
+                                              );
                                                 },
                                               ),
                                             );
@@ -1465,17 +1480,13 @@ class _NovelWebViewState extends ConsumerState<NovelWebView>
   void _onBtnTapped(double value) {
     if (!_readerMode.isContinuous) {
       if (_spreadController.hasClients) {
-        if (value > 0) {
-          _spreadController.nextPage(
-            duration: const Duration(milliseconds: 250),
-            curve: Curves.easeOut,
-          );
-        } else {
-          _spreadController.previousPage(
-            duration: const Duration(milliseconds: 250),
-            curve: Curves.easeOut,
-          );
-        }
+        PageFlipHelper.turnPage(
+          _spreadController,
+          forward: value > 0,
+          effect: PageFlipHelper.novelEffect,
+          slideDuration: const Duration(milliseconds: 250),
+          slideCurve: Curves.easeOut,
+        );
       }
       return;
     }

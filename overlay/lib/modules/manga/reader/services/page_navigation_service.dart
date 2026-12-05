@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:mangayomi/models/settings.dart';
+import 'package:mangayomi/yomihub/reader/page_flip/page_flip_effect.dart';
 import 'package:super_sliver_list/super_sliver_list.dart';
 
 /// Service for handling page navigation in the manga reader.
@@ -34,7 +35,11 @@ class PageNavigationService {
     if (readerMode.isContinuous) {
       _navigateContinuous(index, animate);
     } else {
-      _navigatePaged(index, animate);
+      _navigatePaged(
+        index,
+        animate,
+        isHorizontalPaged: readerMode.isHorizontalPaged,
+      );
     }
   }
 
@@ -119,8 +124,27 @@ class PageNavigationService {
     }
   }
 
-  void _navigatePaged(int index, bool animate) {
+  void _navigatePaged(
+    int index,
+    bool animate, {
+    required bool isHorizontalPaged,
+  }) {
     if (!extendedController.hasClients) return;
+
+    if (isHorizontalPaged) {
+      final effect = PageFlipHelper.mangaEffect;
+      if (effect != PageFlipEffect.slide) {
+        PageFlipHelper.animateOrJumpToPage(
+          extendedController,
+          index,
+          effect: effect,
+          animateSlide: animate,
+          slideDuration: const Duration(milliseconds: 150),
+          slideCurve: Curves.ease,
+        );
+        return;
+      }
+    }
 
     if (animate) {
       extendedController.animateToPage(

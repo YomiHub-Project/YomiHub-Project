@@ -85,4 +85,16 @@ class YomiPrefs {
   /// true = "Bộ lọc mới" (FilterV2Sheet: 9 ô thẻ), false = "Bộ lọc cũ".
   static bool get useNewFilter => get(newFilterKey, true);
   static set useNewFilter(bool v) => set(newFilterKey, v);
+
+  // ───────── Hiệu ứng lật trang (0.6.8) ─────────
+  static const mangaPageFlipKey = 'mangaPageFlipEffect';
+  static const novelPageFlipKey = 'novelPageFlipEffect';
+
+  /// 'none' | 'slide' | 'book3d' | 'curl'
+  static String get mangaPageFlipEffect => get(mangaPageFlipKey, 'slide');
+  static set mangaPageFlipEffect(String v) => set(mangaPageFlipKey, v);
+
+  /// 'none' | 'slide' | 'book3d' | 'curl'
+  static String get novelPageFlipEffect => get(novelPageFlipKey, 'slide');
+  static set novelPageFlipEffect(String v) => set(novelPageFlipKey, v);
 }
