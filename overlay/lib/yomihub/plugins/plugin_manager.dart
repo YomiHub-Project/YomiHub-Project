@@ -72,9 +72,9 @@ class YomiPluginManager {
 
   static const plugins = [
     YomiPluginInfo('yomihub-plugin-filter', 'YomiHub-Plugin-Filter', 'Bộ lọc tiện ích'),
-    YomiPluginInfo('yomihub-plugin-comic-manga', 'YomiHub-Plugin-Comic-Manga', 'Truyện tranh (Comic/Manga)'),
+    YomiPluginInfo('yomihub-plugin-comic-manga', 'YomiHub-Plugin-Comic-Manga', 'Truyện tranh (Manga/Manhwa)'),
     YomiPluginInfo('yomihub-plugin-film-anime', 'YomiHub-Plugin-Film-Anime', 'Phim & Truyền hình (Film/Anime)'),
-    YomiPluginInfo('yomihub-plugin-novel-light-novel', 'YomiHub-Plugin-Novel-Light-Novel', 'Tiểu thuyết (Novel)'),
+    YomiPluginInfo('yomihub-plugin-novel-light-novel', 'YomiHub-Plugin-Novel-Light-Novel', 'Tiểu thuyết (Light Novel)'),
     YomiPluginInfo('yomihub-plugin-booru', 'YomiHub-Plugin-Booru', 'Booru App'),
     YomiPluginInfo('yomihub-plugin-paper-bookcase', 'YomiHub-Plugin-Paper-Bookcase', 'Tủ Sách Cá Nhân'),
     YomiPluginInfo('yomi-vpn', 'Yomi-VPN', 'VPN & DNS'),
