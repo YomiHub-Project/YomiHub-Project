@@ -202,3 +202,15 @@ un_058_main.ps1) cần hỗ trợ tham số lọc bước (-RunSteps) kết hợ
 - **Reviewer của tác nhân ghi "ĐẠT/ngoặc cân bằng" nhưng bản vá vẫn lỗi biên dịch** (`bookshelf_feed_ui.dart` thiếu import `bookshelf_models.dart` → `Undefined class 'BsSeries'`). Luôn chạy `dart analyze` thật sau khi áp.
 - **Log 04–05/12:** kho JSON viết tay sai cú pháp → `YomiLenientJson` (sửa dấu phẩy thừa/thiếu, chú thích, BOM) thay vì bỏ cả kho; kho 404 lặp mọi phiên → `YomiDeadRepos` (2 lần liên tiếp → bỏ qua 3 ngày); `GhMirror.getValid` phải thử gương cả khi lần đầu NÉM lỗi (timeout), không chỉ khi trả mã sai; "Network is unreachable" (errno 101) là offline giống "Failed host lookup"; vBook mã hoá phải kiểm `isKnownEncrypted` TRƯỚC khi tự cập nhật.
 - **Plugin (Phương án A):** Flutter không nạp mã Dart lúc chạy → mã ở repo riêng + dựng chung; app chỉ tải DỮ LIỆU theo `manifest.json` (kích thước + SHA-256, staging → active, giữ backup_prev). Repo plugin của chủ dự án dùng **GPL-3.0** – không ghi đè LICENSE bằng khung Apache của tác nhân.
+
+## 06/12/2026 – Bài học 0.6.8 (kiểm thử thiết bị)
+- `jnilibs23/MANIFEST.txt` chỉ được liệt kê **thư viện đã vá cho API 23** (libflutter, libisar, libtor, libmpv, librust_lib_mangayomi, libyhcompat). Thư viện thường của app (liblyrebird, libhev-socks5-tunnel, libxray) bị Gradle strip → sha khác → bước a6build báo hỏng. Đã chuyển sang `jnilibs23/_app_libs_not_patched/`.
+- Dòng `# timeout: N` của job runner tính bằng **PHÚT**, không phải giây.
+- Tệp job .ps1 viết từ device_bash phải có **BOM UTF-8** (`printf '\xef\xbb\xbf'`) nếu có tiếng Việt, nếu không PowerShell 5 đọc sai dấu → TapText không khớp.
+- PowerShell: `(...) .Substring()` (có dấu cách trước dấu chấm) là lỗi cú pháp → cả job không chạy (EXIT 1 ngay).
+- Note 9 dùng bàn phím **Laban Key (Telex)**: `adb shell input text` bị đổi chữ (Test→Tét, picsum.photos→"pi sum.phốt"). Muốn gõ URL/mã: tạm `ime set com.samsung.android.honeyboard/.service.HoneyBoardService` rồi **trả lại** `com.vng.inputmethod.labankey/.LatinIME`.
+- `TapText` ghép nhãn dạng `"$txt|$cd"` → regex phải là `(^|\|)Nhãn`, không dùng `^Nhãn`. Nhãn con của mục khác có thể khớp ("Nhật ký ứng dụng" khớp "Chia sẻ nhật ký ứng dụng") → neo `($|\|)` hoặc `&#10;`.
+- `YomiTr.sections()` thay "Comic"/"Novel"/"Film & Movie" trong MỌI chuỗi qua `tr()` → tên hiển thị có chữ "Comic"/"Novel" bị dịch lặp; dùng "Manga/Manhwa", "Light Novel" (regex bỏ qua).
+- Chụp màn Windows bằng computer-use: cửa sổ WebView2 và Command Prompt bị che (mask) → dùng job PrintWindow (`jobs/wincap068.ps1`, hàm `CapYomi`). Nút WinForms của Setup.exe không nhận click tự động → `PostMessage(hwnd, BM_CLICK)` qua UI Automation lấy NativeWindowHandle.
+- Thư viện thật trên Note 9/Windows của chủ dự án có nội dung 18+: mọi ảnh chụp Thư viện/Duyệt/log thô đặt tên `PRIVATE_*`, không đưa lên GitHub.
+- Antigravity có thể "ngủ" giữa chừng (cron vẫn chạy nhưng không làm): kiểm `PROGRESS_068_r4.md`; nếu đứng >30 phút, gửi lại `/swarm` với lệnh tiếp tục cụ thể.
