@@ -51,3 +51,4 @@
 - PowerShell trong job: `"... $k: ..."` là lỗi cú pháp (biến có phạm vi) → job thoát ngay EXIT 1 không log; dùng `${k}`.
 - Kiểm Windows portable: job phải tự huỷ nếu `YomiHub.exe` đang chạy (chủ dự án đang dùng) trước khi đổi tên `Documents\YomiHub`/`Mangayomi`.
 - `TapText` trên Note 9: nhãn ghép dạng `text|content-desc` → regex `(^|\|)Thêm($|\|)`, không dùng `^Thêm$`.
+- **0.6.8:** TV Samsung/PC đổi IP theo DHCP – quét LAN cổng 26101 (TcpClient BeginConnect 1..254) trước `sdb connect`; TV đổi sang Developer mode IP mới phải khởi động lại hẳn. `# timeout:` của job tính bằng phút. Note 9 dùng Laban Key (Telex) → tạm `ime set` Samsung Keyboard khi `input text` URL rồi trả lại. Antigravity kiểm TV/A6 trên AVD, Claude kiểm Note 9/Windows; mọi "ĐẠT" của Antigravity Claude mở ảnh kiểm lại. Android 11+ TV không cấp "Truy cập mọi tệp" → kiểm sao lưu khi KHÔNG cấp quyền (appops default).

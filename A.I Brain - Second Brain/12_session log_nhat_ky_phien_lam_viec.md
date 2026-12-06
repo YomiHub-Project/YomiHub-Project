@@ -134,3 +134,9 @@ Mỗi phiên thêm một mục MỚI Ở CUỐI: ngày · phiên bản · tác n
 - 23:00–23:40 Codex r2 (rà mã: 1 Cao + 4 TB) + Antigravity r3 (website 0.6.7, PLAYER_STALL) → Claude sửa/áp, dừng dây chuyền cũ, dựng lại (main3 hỏng yh_054 chuỗi chữ ký, main4 hỏng yh_055 ngẫu nhiên lúc máy cài Tizen, main5 đạt 00:26–03:15).
 - 00:05–00:56 Samsung TV UA55MU6500 (Tizen 3.0): cài Tizen Studio 6.1 + gói Samsung (UAC chủ dự án bấm), chủ dự án tạo chứng chỉ (author + distributor), `tizen install-permit` → cài + mở YumiHub thật. 00:56 chủ dự án yêu cầu đưa `.wgt` lên Release, ghi rõ chỉ cài được trên TV có DUID trong chứng chỉ.
 - 02:41–03:35 AVD TV (lần 2 đạt) + Android 6 đạt, push a6ddf31, Release v0.6.7 (19 tệp), Yomi-Website 64da0da + WordPress 8 trang, README 0.6.7.
+
+### 06/12/2026 (Claude Opus 5.5 + Google Antigravity) – 0.6.8
+- 00:16–09:23 dựng lần 1 (a6build hỏng khâu kiểm MANIFEST jnilibs23 → sửa, verify lại XONG 09:23). 00:28–01:22 Note 9 N9_01–11. 00:30 giao Antigravity r4 (Tizen/TV/A6); Antigravity đứng 00:34–09:22, gửi lại.
+- 09:23–10:58 Windows WIN_01–09; Antigravity tìm 2 lỗi TV; Claude sửa TV + tên plugin + UA; dựng lần 2 (10:58).
+- 11:50 Kiệt đồng ý phát hành. 12:20 Note 9 xác nhận sửa. 12:52 pack hỏng (Setup mở). 13:09 dựng lần 3 + sửa r5 (phụ đề TV, sao lưu không quyền). 13:22 cài .wgt lên TV Samsung thật (IP mới .19). 14:34 dựng XONG; Antigravity r6 ĐẠT.
+- 14:57–15:04 Release v0.6.8 (lần 1 lỗi `$h`), post-release: latest OK, README, Issue #2 đóng. 15:10 tests/0.6.8 lên GitHub. 15:15 xoá output/0.6.7, audit-0.6.7, scratch.

@@ -83,3 +83,9 @@ Danh sách kiểm:
 - Gói Windows trên Release v0.6.6 đã thay bằng 0.6.6+60: Setup.exe / `.zip` / `.appxbundle` đều kèm M-Extension-Server v1.1.1 + JRE 21; bỏ `-full.zip`; sửa cờ JVM `-XX:+UnlockDiagnosticVMOptions` (trước đó máy chủ không khởi động trên Windows từ 0.6.5). APK Android/Android 6/TV vẫn 0.6.6+59 (tag `v0.6.6` = `3556145`); mã hotfix nằm trên `main` sau tag.
 - Quy tắc mới (07): mọi gói cài đặt phải tích hợp sẵn M-Extension-Server và ApkBridge.
 - Còn mở: chuỗi `win_diag_screen.dart` còn nhắc `-full.zip`; chưa chạy thử YomiHub.exe 0.6.6+60 bằng giao diện với tiện ích APK thật (mới kiểm máy chủ kèm gói bằng đúng tham số app) – nhờ chủ dự án cài Setup.exe mới và mở 1 tiện ích Mihon/Aniyomi để xác nhận.
+
+## M. Bàn giao sau 0.6.8 (06/12/2026 15:20)
+- Release **v0.6.8** (id 471002504, 19 tệp) là bản mới nhất; README đã có link tải từng gói; Issue #2 đã đóng. Bằng chứng kiểm thử: `tests/0.6.8/`. Kết quả chi tiết: `audit/audit-0.6.8/release/RESULTS_068_claude.md`, `audit/audit-0.6.8/antigravity/RESULTS_068_r4.md`, `audit/audit-0.6.8/notes/FINDINGS_DEVICE_068.md`.
+- Còn mở cho 0.6.9: xem mục "Còn lại cho 0.6.9" trong TECHNICAL_UPDATE_NOTES (khung đầu Thư viện chậm, Xray Windows, hiển thị vị trí sao lưu, WIN_04 tự đóng khi cập nhật cần bản > 0.6.8 để kiểm, N9_06/N9_08/WIN_06 cần nội dung sạch).
+- 7 repo plugin (YomiHub-Plugin-*, Yomi-VPN) có `source/` mirror của 0.6.8 trước các sửa cuối (plugin_manager visiblePlugins/tiêu đề) – đồng bộ lại khi phát hành bản sau.
+- Thiết bị: Note 9 281038ac31217ece; TV Samsung UA55MU6500 hiện 192.168.1.19; PC 192.168.1.4 (Wi-Fi, DHCP).
