@@ -1927,5 +1927,8 @@
   "Đã cập nhật {p0} lên {p1}": "Zaktualizowano {p0} do {p1}",
   "Đã khôi phục bản trước": "Przywrócono poprzednią wersję",
   "Đã lưu mã vạch thành công: {p0}": "Pomyślnie zapisano kod kreskowy: {p0}",
-  "Định dạng mã vạch": "Format kodu kreskowego"
+  "Định dạng mã vạch": "Format kodu kreskowego",
+  "Truyện tranh (Manga/Manhwa)": "Komiksy (Manga/Manhwa)",
+  "Phim & Truyền hình (Film/Anime)": "Filmy i kino (Film/Anime)",
+  "Tiểu thuyết (Light Novel)": "Powieści (Light Novel)"
 }

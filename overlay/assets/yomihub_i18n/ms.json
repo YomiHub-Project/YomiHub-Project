@@ -1927,5 +1927,8 @@
   "Đã cập nhật {p0} lên {p1}": "{p0} telah dikemas kini kepada {p1}",
   "Đã khôi phục bản trước": "Versi terdahulu telah dipulihkan",
   "Đã lưu mã vạch thành công: {p0}": "Kod bar berjaya disimpan: {p0}",
-  "Định dạng mã vạch": "Format kod bar"
+  "Định dạng mã vạch": "Format kod bar",
+  "Truyện tranh (Manga/Manhwa)": "Komik (Manga/Manhwa)",
+  "Phim & Truyền hình (Film/Anime)": "Filem & Sinema (Film/Anime)",
+  "Tiểu thuyết (Light Novel)": "Novel (Light Novel)"
 }

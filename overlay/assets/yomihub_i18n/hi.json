@@ -2155,5 +2155,8 @@
   "Đã cập nhật {p0} lên {p1}": "{p0} को {p1} पर अपडेट किया गया",
   "Đã khôi phục bản trước": "पिछला संस्करण पुनर्स्थापित किया गया",
   "Đã lưu mã vạch thành công: {p0}": "बारकोड सफलतापूर्वक सहेजा गया: {p0}",
-  "Định dạng mã vạch": "बारकोड फ़ॉर्मेट"
+  "Định dạng mã vạch": "बारकोड फ़ॉर्मेट",
+  "Truyện tranh (Manga/Manhwa)": "कॉमिक्स (Manga/Manhwa)",
+  "Phim & Truyền hình (Film/Anime)": "फ़िल्में और सिनेमा (Film/Anime)",
+  "Tiểu thuyết (Light Novel)": "उपन्यास (Light Novel)"
 }

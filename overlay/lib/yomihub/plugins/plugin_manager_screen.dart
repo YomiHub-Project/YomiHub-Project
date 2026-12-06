@@ -21,7 +21,7 @@ class _YomiPluginManagerScreenState extends State<YomiPluginManagerScreen> {
   final _busy = <String>{};
 
   List<YomiPluginInfo> get _list => [
-        for (final p in YomiPluginManager.plugins)
+        for (final p in YomiPluginManager.visiblePlugins)
           if (widget.only == null || widget.only == p.id) p,
       ];
 

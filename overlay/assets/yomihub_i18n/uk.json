@@ -1927,5 +1927,8 @@
   "Đã cập nhật {p0} lên {p1}": "{p0} оновлено до {p1}",
   "Đã khôi phục bản trước": "Попередню версію відновлено",
   "Đã lưu mã vạch thành công: {p0}": "Штрихкод успішно збережено: {p0}",
-  "Định dạng mã vạch": "Формат штрихкоду"
+  "Định dạng mã vạch": "Формат штрихкоду",
+  "Truyện tranh (Manga/Manhwa)": "Комікси (Manga/Manhwa)",
+  "Phim & Truyền hình (Film/Anime)": "Фільми та кіно (Film/Anime)",
+  "Tiểu thuyết (Light Novel)": "Романи (Light Novel)"
 }

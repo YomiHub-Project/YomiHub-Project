@@ -2155,5 +2155,8 @@
   "Đã cập nhật {p0} lên {p1}": "{p0}을(를) {p1}(으)로 업데이트했습니다",
   "Đã khôi phục bản trước": "이전 버전을 복원했습니다",
   "Đã lưu mã vạch thành công: {p0}": "바코드를 성공적으로 저장했습니다: {p0}",
-  "Định dạng mã vạch": "바코드 형식"
+  "Định dạng mã vạch": "바코드 형식",
+  "Truyện tranh (Manga/Manhwa)": "만화 (Manga/Manhwa)",
+  "Phim & Truyền hình (Film/Anime)": "영화·영상 (Film/Anime)",
+  "Tiểu thuyết (Light Novel)": "소설 (Light Novel)"
 }

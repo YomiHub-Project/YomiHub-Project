@@ -1927,5 +1927,8 @@
   "Đã cập nhật {p0} lên {p1}": "{p0} लाई {p1} मा अपडेट गरियो",
   "Đã khôi phục bản trước": "अघिल्लो संस्करण पुनर्स्थापना गरियो",
   "Đã lưu mã vạch thành công: {p0}": "बारकोड सफलतापूर्वक सुरक्षित गरियो: {p0}",
-  "Định dạng mã vạch": "बारकोड ढाँचा"
+  "Định dạng mã vạch": "बारकोड ढाँचा",
+  "Truyện tranh (Manga/Manhwa)": "कमिक्स (Manga/Manhwa)",
+  "Phim & Truyền hình (Film/Anime)": "चलचित्र र सिनेमा (Film/Anime)",
+  "Tiểu thuyết (Light Novel)": "उपन्यास (Light Novel)"
 }

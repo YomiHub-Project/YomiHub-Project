@@ -1927,5 +1927,8 @@
   "Đã cập nhật {p0} lên {p1}": "{p0} నుండి {p1}కి అప్‌డేట్ చేయబడింది",
   "Đã khôi phục bản trước": "మునుపటి వెర్షన్ పునరుద్ధరించబడింది",
   "Đã lưu mã vạch thành công: {p0}": "బార్‌కోడ్ విజయవంతంగా సేవ్ చేయబడింది: {p0}",
-  "Định dạng mã vạch": "బార్‌కోడ్ ఫార్మాట్"
+  "Định dạng mã vạch": "బార్‌కోడ్ ఫార్మాట్",
+  "Truyện tranh (Manga/Manhwa)": "కామిక్స్ (Manga/Manhwa)",
+  "Phim & Truyền hình (Film/Anime)": "సినిమాలు & చలనచిత్రాలు (Film/Anime)",
+  "Tiểu thuyết (Light Novel)": "నవలలు (Light Novel)"
 }

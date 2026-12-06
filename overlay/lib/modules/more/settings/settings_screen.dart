@@ -100,7 +100,10 @@ class SettingsScreen extends StatelessWidget {
             // 0.5.3: backup, cloud backup and sync are one section
             ListTileWidget(
               title: tr('Sao Lưu & Đồng Bộ'),
-              subtitle: tr('Tạo / khôi phục sao lưu, tần suất, mức nén, vị trí, sao lưu đám mây, đồng bộ, Booru App'),
+              // 0.6.8 (TC068_TV_02): Booru App does not exist on Android TV
+              subtitle: (isTv || kIsTvBuild)
+                  ? tr('Tạo / khôi phục sao lưu, tần suất, mức nén, vị trí, sao lưu đám mây, đồng bộ, Booru App').replaceAll(RegExp(r'[,،、，]\s*Booru App\s*$'), '')
+                  : tr('Tạo / khôi phục sao lưu, tần suất, mức nén, vị trí, sao lưu đám mây, đồng bộ, Booru App'),
               icon: Icons.settings_backup_restore,
               onTap: () => context.push('/backupSync'),
             ),

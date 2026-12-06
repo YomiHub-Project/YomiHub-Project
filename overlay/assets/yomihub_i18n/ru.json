@@ -2155,5 +2155,8 @@
   "Đã cập nhật {p0} lên {p1}": "{p0} обновлён до {p1}",
   "Đã khôi phục bản trước": "Предыдущая версия восстановлена",
   "Đã lưu mã vạch thành công: {p0}": "Штрихкод успешно сохранён: {p0}",
-  "Định dạng mã vạch": "Формат штрихкода"
+  "Định dạng mã vạch": "Формат штрихкода",
+  "Truyện tranh (Manga/Manhwa)": "Комиксы (Manga/Manhwa)",
+  "Phim & Truyền hình (Film/Anime)": "Фильмы и кино (Film/Anime)",
+  "Tiểu thuyết (Light Novel)": "Романы (Light Novel)"
 }

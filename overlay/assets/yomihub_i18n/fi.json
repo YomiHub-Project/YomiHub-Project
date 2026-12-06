@@ -1927,5 +1927,8 @@
   "Đã cập nhật {p0} lên {p1}": "{p0} päivitetty versioon {p1}",
   "Đã khôi phục bản trước": "Edellinen versio palautettu",
   "Đã lưu mã vạch thành công: {p0}": "Viivakoodi tallennettu: {p0}",
-  "Định dạng mã vạch": "Viivakoodimuoto"
+  "Định dạng mã vạch": "Viivakoodimuoto",
+  "Truyện tranh (Manga/Manhwa)": "Sarjakuvat (Manga/Manhwa)",
+  "Phim & Truyền hình (Film/Anime)": "Elokuvat ja sarjat (Film/Anime)",
+  "Tiểu thuyết (Light Novel)": "Romaanit (Light Novel)"
 }

@@ -1927,5 +1927,8 @@
   "Đã cập nhật {p0} lên {p1}": "{p0} {p1} нұсқасына жаңартылды",
   "Đã khôi phục bản trước": "Алдыңғы нұсқа қалпына келтірілді",
   "Đã lưu mã vạch thành công: {p0}": "Штрих-код сәтті сақталды: {p0}",
-  "Định dạng mã vạch": "Штрих-код пішімі"
+  "Định dạng mã vạch": "Штрих-код пішімі",
+  "Truyện tranh (Manga/Manhwa)": "Комикстер (Manga/Manhwa)",
+  "Phim & Truyền hình (Film/Anime)": "Фильмдер мен кино (Film/Anime)",
+  "Tiểu thuyết (Light Novel)": "Романдар (Light Novel)"
 }

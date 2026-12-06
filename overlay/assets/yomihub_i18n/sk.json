@@ -1927,5 +1927,8 @@
   "Đã cập nhật {p0} lên {p1}": "{p0} aktualizované na {p1}",
   "Đã khôi phục bản trước": "Predchádzajúca verzia bola obnovená",
   "Đã lưu mã vạch thành công: {p0}": "Čiarový kód úspešne uložený: {p0}",
-  "Định dạng mã vạch": "Formát čiarového kódu"
+  "Định dạng mã vạch": "Formát čiarového kódu",
+  "Truyện tranh (Manga/Manhwa)": "Komiksy (Manga/Manhwa)",
+  "Phim & Truyền hình (Film/Anime)": "Filmy a kino (Film/Anime)",
+  "Tiểu thuyết (Light Novel)": "Romány (Light Novel)"
 }

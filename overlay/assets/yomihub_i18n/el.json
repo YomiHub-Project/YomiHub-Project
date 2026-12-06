@@ -1927,5 +1927,8 @@
   "Đã cập nhật {p0} lên {p1}": "Ενημερώθηκε το {p0} σε {p1}",
   "Đã khôi phục bản trước": "Επαναφέρθηκε η προηγούμενη έκδοση",
   "Đã lưu mã vạch thành công: {p0}": "Ο γραμμωτός κώδικας αποθηκεύτηκε: {p0}",
-  "Định dạng mã vạch": "Μορφή γραμμωτού κώδικα"
+  "Định dạng mã vạch": "Μορφή γραμμωτού κώδικα",
+  "Truyện tranh (Manga/Manhwa)": "Κόμικς (Manga/Manhwa)",
+  "Phim & Truyền hình (Film/Anime)": "Ταινίες και κινηματογράφος (Film/Anime)",
+  "Tiểu thuyết (Light Novel)": "Μυθιστορήματα (Light Novel)"
 }

@@ -1927,5 +1927,8 @@
   "Đã cập nhật {p0} lên {p1}": "{p0} என்பது {p1}-க்குப் புதுப்பிக்கப்பட்டது",
   "Đã khôi phục bản trước": "முந்தைய பதிப்பு மீட்டெடுக்கப்பட்டது",
   "Đã lưu mã vạch thành công: {p0}": "பார்கோடு வெற்றிகரமாகச் சேமிக்கப்பட்டது: {p0}",
-  "Định dạng mã vạch": "பார்கோடு வடிவம்"
+  "Định dạng mã vạch": "பார்கோடு வடிவம்",
+  "Truyện tranh (Manga/Manhwa)": "காமிக்ஸ் (Manga/Manhwa)",
+  "Phim & Truyền hình (Film/Anime)": "திரைப்படங்கள் & சினிமா (Film/Anime)",
+  "Tiểu thuyết (Light Novel)": "நாவல்கள் (Light Novel)"
 }

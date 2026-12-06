@@ -1927,5 +1927,8 @@
   "Đã cập nhật {p0} lên {p1}": "{p0} aktualizováno na {p1}",
   "Đã khôi phục bản trước": "Předchozí verze obnovena",
   "Đã lưu mã vạch thành công: {p0}": "Čárový kód úspěšně uložen: {p0}",
-  "Định dạng mã vạch": "Formát čárového kódu"
+  "Định dạng mã vạch": "Formát čárového kódu",
+  "Truyện tranh (Manga/Manhwa)": "Komiksy (Manga/Manhwa)",
+  "Phim & Truyền hình (Film/Anime)": "Filmy a kino (Film/Anime)",
+  "Tiểu thuyết (Light Novel)": "Romány (Light Novel)"
 }

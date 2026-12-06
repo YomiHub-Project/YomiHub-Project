@@ -1927,5 +1927,8 @@
   "Đã cập nhật {p0} lên {p1}": "Uppdaterade {p0} till {p1}",
   "Đã khôi phục bản trước": "Föregående version återställd",
   "Đã lưu mã vạch thành công: {p0}": "Streckkod sparad: {p0}",
-  "Định dạng mã vạch": "Streckkodsformat"
+  "Định dạng mã vạch": "Streckkodsformat",
+  "Truyện tranh (Manga/Manhwa)": "Serier (Manga/Manhwa)",
+  "Phim & Truyền hình (Film/Anime)": "Film & bio (Film/Anime)",
+  "Tiểu thuyết (Light Novel)": "Romaner (Light Novel)"
 }

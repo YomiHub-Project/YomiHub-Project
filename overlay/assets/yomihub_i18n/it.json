@@ -2155,5 +2155,8 @@
   "Đã cập nhật {p0} lên {p1}": "{p0} aggiornato a {p1}",
   "Đã khôi phục bản trước": "Versione precedente ripristinata",
   "Đã lưu mã vạch thành công: {p0}": "Codice a barre salvato con successo: {p0}",
-  "Định dạng mã vạch": "Formato codice a barre"
+  "Định dạng mã vạch": "Formato codice a barre",
+  "Truyện tranh (Manga/Manhwa)": "Fumetti (Manga/Manhwa)",
+  "Phim & Truyền hình (Film/Anime)": "Film e cinema (Film/Anime)",
+  "Tiểu thuyết (Light Novel)": "Romanzi (Light Novel)"
 }

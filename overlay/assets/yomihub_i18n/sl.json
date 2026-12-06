@@ -1927,5 +1927,8 @@
   "Đã cập nhật {p0} lên {p1}": "{p0} posodobljeno na {p1}",
   "Đã khôi phục bản trước": "Prejšnja različica obnovljena",
   "Đã lưu mã vạch thành công: {p0}": "Črtna koda uspešno shranjena: {p0}",
-  "Định dạng mã vạch": "Oblika črtne kode"
+  "Định dạng mã vạch": "Oblika črtne kode",
+  "Truyện tranh (Manga/Manhwa)": "Stripi (Manga/Manhwa)",
+  "Phim & Truyền hình (Film/Anime)": "Filmi in kino (Film/Anime)",
+  "Tiểu thuyết (Light Novel)": "Romani (Light Novel)"
 }

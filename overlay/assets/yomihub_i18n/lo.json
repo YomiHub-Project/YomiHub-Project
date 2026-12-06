@@ -1927,5 +1927,8 @@
   "Đã cập nhật {p0} lên {p1}": "ອັບເດດ {p0} ເປັນ {p1} ແລ້ວ",
   "Đã khôi phục bản trước": "ກູ້ຄືນສະບັບກ່ອນໜ້າແລ້ວ",
   "Đã lưu mã vạch thành công: {p0}": "ບັນທຶກບາໂຄດສຳເລັດແລ້ວ: {p0}",
-  "Định dạng mã vạch": "ຮູບແບບບາໂຄດ"
+  "Định dạng mã vạch": "ຮູບແບບບາໂຄດ",
+  "Truyện tranh (Manga/Manhwa)": "ກາຕູນ (Manga/Manhwa)",
+  "Phim & Truyền hình (Film/Anime)": "ຮູບເງົາ ແລະ ໜັງ (Film/Anime)",
+  "Tiểu thuyết (Light Novel)": "ນະວະນິຍາຍ (Light Novel)"
 }

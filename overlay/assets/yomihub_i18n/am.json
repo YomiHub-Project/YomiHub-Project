@@ -1927,5 +1927,8 @@
   "Đã cập nhật {p0} lên {p1}": "{p0} ወደ {p1} ዘምኗል",
   "Đã khôi phục bản trước": "ቀዳሚው ስሪት ተመልሷል",
   "Đã lưu mã vạch thành công: {p0}": "ባርኮዱ በተሳካ ሁኔታ ተቀምጧል: {p0}",
-  "Định dạng mã vạch": "የባርኮድ ቅርጸት"
+  "Định dạng mã vạch": "የባርኮድ ቅርጸት",
+  "Truyện tranh (Manga/Manhwa)": "ኮሚክስ (Manga/Manhwa)",
+  "Phim & Truyền hình (Film/Anime)": "ፊልሞች እና ሲኒማ (Film/Anime)",
+  "Tiểu thuyết (Light Novel)": "ልብ ወለዶች (Light Novel)"
 }

@@ -1927,5 +1927,8 @@
   "Đã cập nhật {p0} lên {p1}": "{p0} განახლდა {p1}-მდე",
   "Đã khôi phục bản trước": "წინა ვერსია აღდგენილია",
   "Đã lưu mã vạch thành công: {p0}": "შტრიხკოდი წარმატებით შეინახა: {p0}",
-  "Định dạng mã vạch": "შტრიხკოდის ფორმატი"
+  "Định dạng mã vạch": "შტრიხკოდის ფორმატი",
+  "Truyện tranh (Manga/Manhwa)": "კომიქსები (Manga/Manhwa)",
+  "Phim & Truyền hình (Film/Anime)": "ფილმები და კინო (Film/Anime)",
+  "Tiểu thuyết (Light Novel)": "რომანები (Light Novel)"
 }

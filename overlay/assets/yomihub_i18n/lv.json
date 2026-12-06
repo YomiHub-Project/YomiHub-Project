@@ -1927,5 +1927,8 @@
   "Đã cập nhật {p0} lên {p1}": "{p0} atjaunināts uz {p1}",
   "Đã khôi phục bản trước": "Iepriekšējā versija atjaunota",
   "Đã lưu mã vạch thành công: {p0}": "Svītrkods veiksmīgi saglabāts: {p0}",
-  "Định dạng mã vạch": "Svītrkoda formāts"
+  "Định dạng mã vạch": "Svītrkoda formāts",
+  "Truyện tranh (Manga/Manhwa)": "Komiksi (Manga/Manhwa)",
+  "Phim & Truyền hình (Film/Anime)": "Filmas un kino (Film/Anime)",
+  "Tiểu thuyết (Light Novel)": "Romāni (Light Novel)"
 }

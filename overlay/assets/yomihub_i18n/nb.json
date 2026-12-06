@@ -1927,5 +1927,8 @@
   "Đã cập nhật {p0} lên {p1}": "Oppdaterte {p0} til {p1}",
   "Đã khôi phục bản trước": "Gjenopprettet tidligere versjon",
   "Đã lưu mã vạch thành công: {p0}": "Strekkode lagret: {p0}",
-  "Định dạng mã vạch": "Strekkodeformat"
+  "Định dạng mã vạch": "Strekkodeformat",
+  "Truyện tranh (Manga/Manhwa)": "Tegneserier (Manga/Manhwa)",
+  "Phim & Truyền hình (Film/Anime)": "Filmer og serier (Film/Anime)",
+  "Tiểu thuyết (Light Novel)": "Romaner (Light Novel)"
 }

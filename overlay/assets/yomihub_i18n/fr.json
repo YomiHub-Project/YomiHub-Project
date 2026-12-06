@@ -2155,5 +2155,8 @@
   "Đã cập nhật {p0} lên {p1}": "{p0} mis à jour vers {p1}",
   "Đã khôi phục bản trước": "Version précédente restaurée",
   "Đã lưu mã vạch thành công: {p0}": "Code-barres enregistré avec succès : {p0}",
-  "Định dạng mã vạch": "Format du code-barres"
+  "Định dạng mã vạch": "Format du code-barres",
+  "Truyện tranh (Manga/Manhwa)": "Bandes dessinées (Manga/Manhwa)",
+  "Phim & Truyền hình (Film/Anime)": "Films & cinéma (Film/Anime)",
+  "Tiểu thuyết (Light Novel)": "Romans (Light Novel)"
 }

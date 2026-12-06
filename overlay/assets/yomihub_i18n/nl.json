@@ -1927,5 +1927,8 @@
   "Đã cập nhật {p0} lên {p1}": "{p0} bijgewerkt naar {p1}",
   "Đã khôi phục bản trước": "Vorige versie hersteld",
   "Đã lưu mã vạch thành công: {p0}": "Streepjescode opgeslagen: {p0}",
-  "Định dạng mã vạch": "Streepjescodeformaat"
+  "Định dạng mã vạch": "Streepjescodeformaat",
+  "Truyện tranh (Manga/Manhwa)": "Strips (Manga/Manhwa)",
+  "Phim & Truyền hình (Film/Anime)": "Films & series (Film/Anime)",
+  "Tiểu thuyết (Light Novel)": "Romans (Light Novel)"
 }

@@ -1927,5 +1927,8 @@
   "Đã cập nhật {p0} lên {p1}": "{p0} আপডেট করে {p1} করা হয়েছে",
   "Đã khôi phục bản trước": "পূর্ববর্তী সংস্করণ পুনরুদ্ধার করা হয়েছে",
   "Đã lưu mã vạch thành công: {p0}": "বারকোড সফলভাবে সংরক্ষিত হয়েছে: {p0}",
-  "Định dạng mã vạch": "বারকোড ফরম্যাট"
+  "Định dạng mã vạch": "বারকোড ফরম্যাট",
+  "Truyện tranh (Manga/Manhwa)": "কমিক্স (Manga/Manhwa)",
+  "Phim & Truyền hình (Film/Anime)": "চলচ্চিত্র ও সিনেমা (Film/Anime)",
+  "Tiểu thuyết (Light Novel)": "উপন্যাস (Light Novel)"
 }

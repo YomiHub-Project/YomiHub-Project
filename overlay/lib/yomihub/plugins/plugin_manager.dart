@@ -8,6 +8,7 @@ import 'package:http/io_client.dart';
 import 'package:mangayomi/services/fetch_sources_list.dart' show compareVersions;
 import 'package:mangayomi/services/http/m_client.dart';
 import 'package:mangayomi/utils/log/logger.dart';
+import 'package:mangayomi/utils/platform_utils.dart';
 import 'package:mangayomi/yomihub/net/gh_mirror.dart';
 import 'package:package_info_plus/package_info_plus.dart';
 import 'package:path/path.dart' as p;
@@ -71,7 +72,7 @@ class YomiPluginManager {
   YomiPluginManager._();
 
   static const plugins = [
-    YomiPluginInfo('yomihub-plugin-filter', 'YomiHub-Plugin-Filter', 'Bộ lọc tiện ích'),
+    YomiPluginInfo('yomihub-plugin-filter', 'YomiHub-Plugin-Filter', 'Bộ lọc của tiện ích'),
     YomiPluginInfo('yomihub-plugin-comic-manga', 'YomiHub-Plugin-Comic-Manga', 'Truyện tranh (Manga/Manhwa)'),
     YomiPluginInfo('yomihub-plugin-film-anime', 'YomiHub-Plugin-Film-Anime', 'Phim & Truyền hình (Film/Anime)'),
     YomiPluginInfo('yomihub-plugin-novel-light-novel', 'YomiHub-Plugin-Novel-Light-Novel', 'Tiểu thuyết (Light Novel)'),
@@ -79,6 +80,15 @@ class YomiPluginManager {
     YomiPluginInfo('yomihub-plugin-paper-bookcase', 'YomiHub-Plugin-Paper-Bookcase', 'Tủ Sách Cá Nhân'),
     YomiPluginInfo('yomi-vpn', 'Yomi-VPN', 'VPN & DNS'),
   ];
+
+  /// 0.6.8 (TC068_TV_02): the Android TV build has no Comic, Novel, Booru or
+  /// Bookshelf features, so only the Filter, Film/Anime and VPN plugins apply.
+  static const tvPluginIds = {'yomihub-plugin-filter', 'yomihub-plugin-film-anime', 'yomi-vpn'};
+
+  /// Plugins shown on this device.
+  static List<YomiPluginInfo> get visiblePlugins => (isTv || kIsTvBuild)
+      ? [for (final p in plugins) if (tvPluginIds.contains(p.id)) p]
+      : plugins;
 
   static final changes = ValueNotifier<int>(0);
 

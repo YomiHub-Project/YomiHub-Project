@@ -1,3 +1,4 @@
+import 'package:mangayomi/yomihub/plugins/plugin_manager.dart';
 import 'package:mangayomi/yomihub/plugins/plugin_manager_screen.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
@@ -74,59 +75,62 @@ class FeatureToggleScreen extends ConsumerWidget {
         child: ListView(
           padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 12),
           children: [
-            // --- COMIC SECTION ---
-            _buildSectionHeader(
-              context,
-              icon: Icons.collections_bookmark_outlined,
-              title: YomiTr.term(0),
-              color: Colors.blueAccent,
-            ),
-            Card(
-              elevation: 0,
-              shape: RoundedRectangleBorder(
-                borderRadius: BorderRadius.circular(12),
-                side: BorderSide(color: Theme.of(context).dividerColor.withValues(alpha: 0.2)),
+            // 0.6.8 (TC068_TV_02): bản Android TV không có Truyện tranh
+            if (!(isTv || kIsTvBuild)) ...[
+              // --- COMIC SECTION ---
+              _buildSectionHeader(
+                context,
+                icon: Icons.collections_bookmark_outlined,
+                title: YomiTr.term(0),
+                color: Colors.blueAccent,
               ),
-              child: Column(
-                children: [
-                  SwitchListTile(
-                    secondary: const Icon(Icons.menu_book),
-                    title: Text(tr('Tính năng Comic')),
-                    subtitle: Text(tr('Thư viện truyện tranh, lịch sử đọc và trình đọc truyện')),
-                    value: comicFeatureOn,
-                    onChanged: (val) => toggleFeature(mangaRoute, val),
-                  ),
-                  const Divider(height: 1),
-                  SwitchListTile(
-                    secondary: const Icon(Icons.extension_outlined),
-                    title: Text(tr('Nguồn mở rộng Comic')),
-                    subtitle: Text(
-                      comicRepos.isEmpty
-                          ? tr('Chưa thêm kho tiện ích Comic')
-                          : tr('{p0} kho đang bật / {p1} tổng số', {
-                              'p0': comicRepos.where((r) => r.hidden != true).length.toString(),
-                              'p1': comicRepos.length.toString(),
-                            }),
+              Card(
+                elevation: 0,
+                shape: RoundedRectangleBorder(
+                  borderRadius: BorderRadius.circular(12),
+                  side: BorderSide(color: Theme.of(context).dividerColor.withValues(alpha: 0.2)),
+                ),
+                child: Column(
+                  children: [
+                    SwitchListTile(
+                      secondary: const Icon(Icons.menu_book),
+                      title: Text(tr('Tính năng Comic')),
+                      subtitle: Text(tr('Thư viện truyện tranh, lịch sử đọc và trình đọc truyện')),
+                      value: comicFeatureOn,
+                      onChanged: (val) => toggleFeature(mangaRoute, val),
                     ),
-                    value: comicReposActive,
-                    onChanged: comicRepos.isEmpty ? null : (val) => toggleAllRepos(ItemType.manga, val),
-                  ),
-                  ListTile(
-                    leading: const Icon(Icons.settings_outlined),
-                    title: Text(tr('Quản lý danh sách kho Comic')),
-                    trailing: const Icon(Icons.chevron_right),
-                    onTap: () {
-                      Navigator.of(context).push(
-                        MaterialPageRoute(
-                          builder: (_) => const SourceRepositories(itemType: ItemType.manga),
-                        ),
-                      );
-                    },
-                  ),
-                ],
+                    const Divider(height: 1),
+                    SwitchListTile(
+                      secondary: const Icon(Icons.extension_outlined),
+                      title: Text(tr('Nguồn mở rộng Comic')),
+                      subtitle: Text(
+                        comicRepos.isEmpty
+                            ? tr('Chưa thêm kho tiện ích Comic')
+                            : tr('{p0} kho đang bật / {p1} tổng số', {
+                                'p0': comicRepos.where((r) => r.hidden != true).length.toString(),
+                                'p1': comicRepos.length.toString(),
+                              }),
+                      ),
+                      value: comicReposActive,
+                      onChanged: comicRepos.isEmpty ? null : (val) => toggleAllRepos(ItemType.manga, val),
+                    ),
+                    ListTile(
+                      leading: const Icon(Icons.settings_outlined),
+                      title: Text(tr('Quản lý danh sách kho Comic')),
+                      trailing: const Icon(Icons.chevron_right),
+                      onTap: () {
+                        Navigator.of(context).push(
+                          MaterialPageRoute(
+                            builder: (_) => const SourceRepositories(itemType: ItemType.manga),
+                          ),
+                        );
+                      },
+                    ),
+                  ],
+                ),
               ),
-            ),
-            const SizedBox(height: 20),
+              const SizedBox(height: 20),
+            ],
 
             // --- FILM & MOVIE SECTION ---
             _buildSectionHeader(
@@ -196,59 +200,62 @@ class FeatureToggleScreen extends ConsumerWidget {
             ),
             const SizedBox(height: 20),
 
-            // --- NOVEL SECTION ---
-            _buildSectionHeader(
-              context,
-              icon: Icons.auto_stories_outlined,
-              title: YomiTr.term(2),
-              color: Colors.greenAccent,
-            ),
-            Card(
-              elevation: 0,
-              shape: RoundedRectangleBorder(
-                borderRadius: BorderRadius.circular(12),
-                side: BorderSide(color: Theme.of(context).dividerColor.withValues(alpha: 0.2)),
+            // 0.6.8 (TC068_TV_02): bản Android TV không có Tiểu thuyết
+            if (!(isTv || kIsTvBuild)) ...[
+              // --- NOVEL SECTION ---
+              _buildSectionHeader(
+                context,
+                icon: Icons.auto_stories_outlined,
+                title: YomiTr.term(2),
+                color: Colors.greenAccent,
               ),
-              child: Column(
-                children: [
-                  SwitchListTile(
-                    secondary: const Icon(Icons.import_contacts_outlined),
-                    title: Text(tr('Tính năng Novel')),
-                    subtitle: Text(tr('Thư viện tiểu thuyết, light novel và trình đọc text')),
-                    value: novelFeatureOn,
-                    onChanged: (val) => toggleFeature(novelRoute, val),
-                  ),
-                  const Divider(height: 1),
-                  SwitchListTile(
-                    secondary: const Icon(Icons.extension_outlined),
-                    title: Text(tr('Nguồn mở rộng Novel')),
-                    subtitle: Text(
-                      novelRepos.isEmpty
-                          ? tr('Chưa thêm kho tiện ích Novel')
-                          : tr('{p0} kho đang bật / {p1} tổng số', {
-                              'p0': novelRepos.where((r) => r.hidden != true).length.toString(),
-                              'p1': novelRepos.length.toString(),
-                            }),
+              Card(
+                elevation: 0,
+                shape: RoundedRectangleBorder(
+                  borderRadius: BorderRadius.circular(12),
+                  side: BorderSide(color: Theme.of(context).dividerColor.withValues(alpha: 0.2)),
+                ),
+                child: Column(
+                  children: [
+                    SwitchListTile(
+                      secondary: const Icon(Icons.import_contacts_outlined),
+                      title: Text(tr('Tính năng Novel')),
+                      subtitle: Text(tr('Thư viện tiểu thuyết, light novel và trình đọc text')),
+                      value: novelFeatureOn,
+                      onChanged: (val) => toggleFeature(novelRoute, val),
                     ),
-                    value: novelReposActive,
-                    onChanged: novelRepos.isEmpty ? null : (val) => toggleAllRepos(ItemType.novel, val),
-                  ),
-                  ListTile(
-                    leading: const Icon(Icons.settings_outlined),
-                    title: Text(tr('Quản lý danh sách kho Novel')),
-                    trailing: const Icon(Icons.chevron_right),
-                    onTap: () {
-                      Navigator.of(context).push(
-                        MaterialPageRoute(
-                          builder: (_) => const SourceRepositories(itemType: ItemType.novel),
-                        ),
-                      );
-                    },
-                  ),
-                ],
+                    const Divider(height: 1),
+                    SwitchListTile(
+                      secondary: const Icon(Icons.extension_outlined),
+                      title: Text(tr('Nguồn mở rộng Novel')),
+                      subtitle: Text(
+                        novelRepos.isEmpty
+                            ? tr('Chưa thêm kho tiện ích Novel')
+                            : tr('{p0} kho đang bật / {p1} tổng số', {
+                                'p0': novelRepos.where((r) => r.hidden != true).length.toString(),
+                                'p1': novelRepos.length.toString(),
+                              }),
+                      ),
+                      value: novelReposActive,
+                      onChanged: novelRepos.isEmpty ? null : (val) => toggleAllRepos(ItemType.novel, val),
+                    ),
+                    ListTile(
+                      leading: const Icon(Icons.settings_outlined),
+                      title: Text(tr('Quản lý danh sách kho Novel')),
+                      trailing: const Icon(Icons.chevron_right),
+                      onTap: () {
+                        Navigator.of(context).push(
+                          MaterialPageRoute(
+                            builder: (_) => const SourceRepositories(itemType: ItemType.novel),
+                          ),
+                        );
+                      },
+                    ),
+                  ],
+                ),
               ),
-            ),
-            const SizedBox(height: 24),
+              const SizedBox(height: 24),
+            ],
 
             // 0.5.3 (YomiHub Update mục 5): Google Play Books and Booru App
             // on/off live here with the other features (not on Android TV)
@@ -292,7 +299,9 @@ class FeatureToggleScreen extends ConsumerWidget {
                   ListTile(
                     leading: const Icon(Icons.extension_rounded),
                     title: Text(tr('Plugin tính năng')),
-                    subtitle: Text(tr('Tải và cập nhật dữ liệu 7 plugin: Bộ lọc, Truyện tranh, Phim, Tiểu thuyết, Booru, Tủ Sách, VPN')),
+                    subtitle: Text((isTv || kIsTvBuild)
+                        ? YomiPluginManager.visiblePlugins.map((p) => tr(p.title)).join(', ')
+                        : tr('Tải và cập nhật dữ liệu 7 plugin: Bộ lọc, Truyện tranh, Phim, Tiểu thuyết, Booru, Tủ Sách, VPN')),
                     trailing: const Icon(Icons.chevron_right),
                     onTap: () {
                       Navigator.of(context).push(

@@ -1927,5 +1927,8 @@
   "Đã cập nhật {p0} lên {p1}": "已將 {p0} 更新至 {p1}",
   "Đã khôi phục bản trước": "已還原上一版本",
   "Đã lưu mã vạch thành công: {p0}": "條碼儲存成功：{p0}",
-  "Định dạng mã vạch": "條碼格式"
+  "Định dạng mã vạch": "條碼格式",
+  "Truyện tranh (Manga/Manhwa)": "漫畫 (Manga/Manhwa)",
+  "Phim & Truyền hình (Film/Anime)": "影視 (Film/Anime)",
+  "Tiểu thuyết (Light Novel)": "小說 (Light Novel)"
 }

@@ -1927,5 +1927,8 @@
   "Đã cập nhật {p0} lên {p1}": "U përditësua {p0} në {p1}",
   "Đã khôi phục bản trước": "Versioni i mëparshëm u rikthye",
   "Đã lưu mã vạch thành công: {p0}": "Barkodi u ruajt me sukses: {p0}",
-  "Định dạng mã vạch": "Formati i barkodit"
+  "Định dạng mã vạch": "Formati i barkodit",
+  "Truyện tranh (Manga/Manhwa)": "Komike (Manga/Manhwa)",
+  "Phim & Truyền hình (Film/Anime)": "Filma dhe kinema (Film/Anime)",
+  "Tiểu thuyết (Light Novel)": "Romane (Light Novel)"
 }

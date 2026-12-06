@@ -1927,5 +1927,8 @@
   "Đã cập nhật {p0} lên {p1}": "{p0} actualizat la {p1}",
   "Đã khôi phục bản trước": "Versiunea anterioară a fost restaurată",
   "Đã lưu mã vạch thành công: {p0}": "Cod de bare salvat cu succes: {p0}",
-  "Định dạng mã vạch": "Format cod de bare"
+  "Định dạng mã vạch": "Format cod de bare",
+  "Truyện tranh (Manga/Manhwa)": "Benzi desenate (Manga/Manhwa)",
+  "Phim & Truyền hình (Film/Anime)": "Filme și cinema (Film/Anime)",
+  "Tiểu thuyết (Light Novel)": "Romane (Light Novel)"
 }

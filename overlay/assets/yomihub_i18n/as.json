@@ -2155,5 +2155,8 @@
   "Đã cập nhật {p0} lên {p1}": "{p0} ক {p1} লৈ আপডেট কৰা হ'ল",
   "Đã khôi phục bản trước": "পূৰ্বৰ সংস্কৰণ পুনৰুদ্ধাৰ কৰা হ'ল",
   "Đã lưu mã vạch thành công: {p0}": "বাৰক'ড সফলতাৰে সংৰক্ষণ কৰা হ'ল: {p0}",
-  "Định dạng mã vạch": "বাৰক'ড ফৰ্মেট"
+  "Định dạng mã vạch": "বাৰক'ড ফৰ্মেট",
+  "Truyện tranh (Manga/Manhwa)": "কমিক (Manga/Manhwa)",
+  "Phim & Truyền hình (Film/Anime)": "চলচ্চিত্ৰ আৰু ছবি (Film/Anime)",
+  "Tiểu thuyết (Light Novel)": "উপন্যাস (Light Novel)"
 }

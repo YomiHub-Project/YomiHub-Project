@@ -1927,5 +1927,8 @@
   "Đã cập nhật {p0} lên {p1}": "{p0} සිට {p1} දක්වා යාවත්කාලීන කළා",
   "Đã khôi phục bản trước": "පෙර අනුවාදය ප්‍රතිසාධනය කළා",
   "Đã lưu mã vạch thành công: {p0}": "බාර්කෝඩය සාර්ථකව සුරැකිණි: {p0}",
-  "Định dạng mã vạch": "බාර්කෝඩ් ආකෘතිය"
+  "Định dạng mã vạch": "බාර්කෝඩ් ආකෘතිය",
+  "Truyện tranh (Manga/Manhwa)": "කොමික්ස් (Manga/Manhwa)",
+  "Phim & Truyền hình (Film/Anime)": "චිත්‍රපට සහ සිනමාව (Film/Anime)",
+  "Tiểu thuyết (Light Novel)": "නවකතා (Light Novel)"
 }

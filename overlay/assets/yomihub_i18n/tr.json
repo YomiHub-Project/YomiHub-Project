@@ -2155,5 +2155,8 @@
   "Đã cập nhật {p0} lên {p1}": "{p0}, {p1} sürümüne güncellendi",
   "Đã khôi phục bản trước": "Önceki sürüm geri yüklendi",
   "Đã lưu mã vạch thành công: {p0}": "Barkod başarıyla kaydedildi: {p0}",
-  "Định dạng mã vạch": "Barkod biçimi"
+  "Định dạng mã vạch": "Barkod biçimi",
+  "Truyện tranh (Manga/Manhwa)": "Çizgi roman (Manga/Manhwa)",
+  "Phim & Truyền hình (Film/Anime)": "Film & Sinema (Film/Anime)",
+  "Tiểu thuyết (Light Novel)": "Romanlar (Light Novel)"
 }

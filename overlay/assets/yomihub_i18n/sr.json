@@ -1927,5 +1927,8 @@
   "Đã cập nhật {p0} lên {p1}": "{p0} ажурирано на {p1}",
   "Đã khôi phục bản trước": "Претходна верзија је враћена",
   "Đã lưu mã vạch thành công: {p0}": "Бар-код је успешно сачуван: {p0}",
-  "Định dạng mã vạch": "Формат бар-кода"
+  "Định dạng mã vạch": "Формат бар-кода",
+  "Truyện tranh (Manga/Manhwa)": "Стрипови (Manga/Manhwa)",
+  "Phim & Truyền hình (Film/Anime)": "Филмови и биоскоп (Film/Anime)",
+  "Tiểu thuyết (Light Novel)": "Романи (Light Novel)"
 }

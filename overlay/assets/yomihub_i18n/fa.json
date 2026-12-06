@@ -1927,5 +1927,8 @@
   "Đã cập nhật {p0} lên {p1}": "{p0} به {p1} به‌روزرسانی شد",
   "Đã khôi phục bản trước": "نسخه قبلی بازیابی شد",
   "Đã lưu mã vạch thành công: {p0}": "بارکد با موفقیت ذخیره شد: {p0}",
-  "Định dạng mã vạch": "قالب بارکد"
+  "Định dạng mã vạch": "قالب بارکد",
+  "Truyện tranh (Manga/Manhwa)": "کمیک‌ها (Manga/Manhwa)",
+  "Phim & Truyền hình (Film/Anime)": "فیلم و سینما (Film/Anime)",
+  "Tiểu thuyết (Light Novel)": "رمان‌ها (Light Novel)"
 }

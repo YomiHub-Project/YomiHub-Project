@@ -2155,5 +2155,8 @@
   "Đã cập nhật {p0} lên {p1}": "{p0} を {p1} に更新しました",
   "Đã khôi phục bản trước": "以前のバージョンを復元しました",
   "Đã lưu mã vạch thành công: {p0}": "バーコードを保存しました: {p0}",
-  "Định dạng mã vạch": "バーコード形式"
+  "Định dạng mã vạch": "バーコード形式",
+  "Truyện tranh (Manga/Manhwa)": "コミック (Manga/Manhwa)",
+  "Phim & Truyền hình (Film/Anime)": "映画・動画 (Film/Anime)",
+  "Tiểu thuyết (Light Novel)": "小説 (Light Novel)"
 }

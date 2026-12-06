@@ -1927,5 +1927,8 @@
   "Đã cập nhật {p0} lên {p1}": "{p0} ažuriran na {p1}",
   "Đã khôi phục bản trước": "Prethodna verzija vraćena",
   "Đã lưu mã vạch thành công: {p0}": "Crtični kod uspješno spremljen: {p0}",
-  "Định dạng mã vạch": "Format crtičnog koda"
+  "Định dạng mã vạch": "Format crtičnog koda",
+  "Truyện tranh (Manga/Manhwa)": "Stripovi (Manga/Manhwa)",
+  "Phim & Truyền hình (Film/Anime)": "Filmovi i kino (Film/Anime)",
+  "Tiểu thuyết (Light Novel)": "Romani (Light Novel)"
 }

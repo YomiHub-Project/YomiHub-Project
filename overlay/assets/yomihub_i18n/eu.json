@@ -1927,5 +1927,8 @@
   "Đã cập nhật {p0} lên {p1}": "{p0} eguneratuta {p1} bertsiora",
   "Đã khôi phục bản trước": "Aurreko bertsioa leheneratu da",
   "Đã lưu mã vạch thành công: {p0}": "Barra-kodea ondo gorde da: {p0}",
-  "Định dạng mã vạch": "Barra-kodearen formatua"
+  "Định dạng mã vạch": "Barra-kodearen formatua",
+  "Truyện tranh (Manga/Manhwa)": "Komikiak (Manga/Manhwa)",
+  "Phim & Truyền hình (Film/Anime)": "Filmak eta zinema (Film/Anime)",
+  "Tiểu thuyết (Light Novel)": "Eleberriak (Light Novel)"
 }

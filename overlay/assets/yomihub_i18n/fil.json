@@ -1927,5 +1927,8 @@
   "Đã cập nhật {p0} lên {p1}": "Na-update ang {p0} sa {p1}",
   "Đã khôi phục bản trước": "Naibalik ang nakaraang bersyon",
   "Đã lưu mã vạch thành công: {p0}": "Matagumpay na na-save ang barcode: {p0}",
-  "Định dạng mã vạch": "Format ng barcode"
+  "Định dạng mã vạch": "Format ng barcode",
+  "Truyện tranh (Manga/Manhwa)": "Komiks (Manga/Manhwa)",
+  "Phim & Truyền hình (Film/Anime)": "Pelikula at Sine (Film/Anime)",
+  "Tiểu thuyết (Light Novel)": "Nobela (Light Novel)"
 }

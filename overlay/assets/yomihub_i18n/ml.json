@@ -1927,5 +1927,8 @@
   "Đã cập nhật {p0} lên {p1}": "{p0} എന്നത് {p1}-ലേക്ക് അപ്‌ഡേറ്റ് ചെയ്തു",
   "Đã khôi phục bản trước": "മുൻ പതിപ്പ് പുനഃസ്ഥാപിച്ചു",
   "Đã lưu mã vạch thành công: {p0}": "ബാർകോഡ് വിജയകരമായി സംരക്ഷിച്ചു: {p0}",
-  "Định dạng mã vạch": "ബാർകോഡ് ഫോർമാറ്റ്"
+  "Định dạng mã vạch": "ബാർകോഡ് ഫോർമാറ്റ്",
+  "Truyện tranh (Manga/Manhwa)": "കോമിക്സ് (Manga/Manhwa)",
+  "Phim & Truyền hình (Film/Anime)": "സിനിമയും ചലച്ചിത്രവും (Film/Anime)",
+  "Tiểu thuyết (Light Novel)": "നോവലുകൾ (Light Novel)"
 }

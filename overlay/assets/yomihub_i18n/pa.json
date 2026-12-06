@@ -1927,5 +1927,8 @@
   "Đã cập nhật {p0} lên {p1}": "{p0} ਨੂੰ {p1} 'ਤੇ ਅੱਪਡੇਟ ਕੀਤਾ ਗਿਆ",
   "Đã khôi phục bản trước": "ਪਿਛਲਾ ਸੰਸਕਰਣ ਬਹਾਲ ਕੀਤਾ ਗਿਆ",
   "Đã lưu mã vạch thành công: {p0}": "ਬਾਰਕੋਡ ਸਫਲਤਾਪੂਰਵਕ ਸੁਰੱਖਿਅਤ ਕੀਤਾ ਗਿਆ: {p0}",
-  "Định dạng mã vạch": "ਬਾਰਕੋਡ ਫਾਰਮੈਟ"
+  "Định dạng mã vạch": "ਬਾਰਕੋਡ ਫਾਰਮੈਟ",
+  "Truyện tranh (Manga/Manhwa)": "ਕਾਮਿਕਸ (Manga/Manhwa)",
+  "Phim & Truyền hình (Film/Anime)": "ਫ਼ਿਲਮਾਂ ਅਤੇ ਸਿਨੇਮਾ (Film/Anime)",
+  "Tiểu thuyết (Light Novel)": "ਨਾਵਲ (Light Novel)"
 }

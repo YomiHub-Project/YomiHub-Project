@@ -1927,5 +1927,8 @@
   "Đã cập nhật {p0} lên {p1}": "{p0} обновено до {p1}",
   "Đã khôi phục bản trước": "Предишната версия е възстановена",
   "Đã lưu mã vạch thành công: {p0}": "Баркодът е запазен успешно: {p0}",
-  "Định dạng mã vạch": "Формат на баркода"
+  "Định dạng mã vạch": "Формат на баркода",
+  "Truyện tranh (Manga/Manhwa)": "Комикси (Manga/Manhwa)",
+  "Phim & Truyền hình (Film/Anime)": "Филми и кино (Film/Anime)",
+  "Tiểu thuyết (Light Novel)": "Романи (Light Novel)"
 }

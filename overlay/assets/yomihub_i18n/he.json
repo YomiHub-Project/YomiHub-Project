@@ -1927,5 +1927,8 @@
   "Đã cập nhật {p0} lên {p1}": "{p0} עודכן אל {p1}",
   "Đã khôi phục bản trước": "הגרסה הקודמת שוחזרה",
   "Đã lưu mã vạch thành công: {p0}": "הברקוד נשמר בהצלחה: {p0}",
-  "Định dạng mã vạch": "פורמט ברקוד"
+  "Định dạng mã vạch": "פורמט ברקוד",
+  "Truyện tranh (Manga/Manhwa)": "קומיקס (Manga/Manhwa)",
+  "Phim & Truyền hình (Film/Anime)": "סרטים וקולנוע (Film/Anime)",
+  "Tiểu thuyết (Light Novel)": "רומנים (Light Novel)"
 }

@@ -1927,5 +1927,8 @@
   "Đã cập nhật {p0} lên {p1}": "{p0} dan {p1} ga yangilandi",
   "Đã khôi phục bản trước": "Oldingi versiya tiklandi",
   "Đã lưu mã vạch thành công: {p0}": "Shtrix-kod muvaffaqiyatli saqlandi: {p0}",
-  "Định dạng mã vạch": "Shtrix-kod formati"
+  "Định dạng mã vạch": "Shtrix-kod formati",
+  "Truyện tranh (Manga/Manhwa)": "Komikslar (Manga/Manhwa)",
+  "Phim & Truyền hình (Film/Anime)": "Filmlar va kino (Film/Anime)",
+  "Tiểu thuyết (Light Novel)": "Romanlar (Light Novel)"
 }

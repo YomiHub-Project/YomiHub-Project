@@ -1927,5 +1927,8 @@
   "Đã cập nhật {p0} lên {p1}": "{p0} frissítve erre: {p1}",
   "Đã khôi phục bản trước": "Előző verzió visszaállítva",
   "Đã lưu mã vạch thành công: {p0}": "Vonalkód sikeresen mentve: {p0}",
-  "Định dạng mã vạch": "Vonalkód formátuma"
+  "Định dạng mã vạch": "Vonalkód formátuma",
+  "Truyện tranh (Manga/Manhwa)": "Képregények (Manga/Manhwa)",
+  "Phim & Truyền hình (Film/Anime)": "Filmek és mozi (Film/Anime)",
+  "Tiểu thuyết (Light Novel)": "Regények (Light Novel)"
 }

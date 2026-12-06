@@ -1927,5 +1927,8 @@
   "Đã cập nhật {p0} lên {p1}": "{p0} ကို {p1} သို့ အပ်ဒိတ်လုပ်ပြီးပါပြီ",
   "Đã khôi phục bản trước": "ယခင်ဗားရှင်းကို ပြန်လည်ရယူပြီးပါပြီ",
   "Đã lưu mã vạch thành công: {p0}": "ဘားကုဒ်ကို အောင်မြင်စွာ သိမ်းဆည်းပြီးပါပြီ: {p0}",
-  "Định dạng mã vạch": "ဘားကုဒ် ပုံစံ"
+  "Định dạng mã vạch": "ဘားကုဒ် ပုံစံ",
+  "Truyện tranh (Manga/Manhwa)": "ရုပ်ပြ (Manga/Manhwa)",
+  "Phim & Truyền hình (Film/Anime)": "ရုပ်ရှင်နှင့် ဗီဒီယို (Film/Anime)",
+  "Tiểu thuyết (Light Novel)": "ဝတ္ထု (Light Novel)"
 }

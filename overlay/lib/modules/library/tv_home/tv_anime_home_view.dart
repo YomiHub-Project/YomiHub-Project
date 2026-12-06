@@ -32,6 +32,7 @@ import 'package:mangayomi/utils/extensions/build_context_extensions.dart';
 import 'package:mangayomi/utils/extensions/chapter_extensions.dart';
 import 'package:mangayomi/utils/extensions/manga_extensions.dart';
 import 'package:super_sliver_list/super_sliver_list.dart';
+import 'package:mangayomi/yomihub/backup/quick_backup.dart';
 import 'package:mangayomi/yomihub/i18n/yomi_tr.dart';
 
 // Poster width per density scale (0 compact · 1 comfortable · 2 large); row
@@ -715,6 +716,9 @@ class _TvHomeTopBar extends StatelessWidget {
           ),
           const SizedBox(width: 12),
           _LibrarySettingsButton(settings: settings, entries: entries),
+          // 0.6.8 (TC068_TV_07): quick backup on the TV library too
+          const SizedBox(width: 8),
+          const YomiQuickBackupButton(),
         ],
       ),
     );

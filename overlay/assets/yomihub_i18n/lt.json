@@ -1927,5 +1927,8 @@
   "Đã cập nhật {p0} lên {p1}": "Atnaujinta {p0} į {p1}",
   "Đã khôi phục bản trước": "Ankstesnė versija atkurta",
   "Đã lưu mã vạch thành công: {p0}": "Brūkšninis kodas sėkmingai išsaugotas: {p0}",
-  "Định dạng mã vạch": "Brūkšninio kodo formatas"
+  "Định dạng mã vạch": "Brūkšninio kodo formatas",
+  "Truyện tranh (Manga/Manhwa)": "Komiksai (Manga/Manhwa)",
+  "Phim & Truyền hình (Film/Anime)": "Filmai ir kinas (Film/Anime)",
+  "Tiểu thuyết (Light Novel)": "Romanai (Light Novel)"
 }

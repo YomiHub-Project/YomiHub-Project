@@ -2155,5 +2155,8 @@
   "Đã cập nhật {p0} lên {p1}": "อัปเดต {p0} เป็น {p1} แล้ว",
   "Đã khôi phục bản trước": "กู้คืนเวอร์ชันก่อนหน้าแล้ว",
   "Đã lưu mã vạch thành công: {p0}": "บันทึกบาร์โค้ดสำเร็จ: {p0}",
-  "Định dạng mã vạch": "รูปแบบบาร์โค้ด"
+  "Định dạng mã vạch": "รูปแบบบาร์โค้ด",
+  "Truyện tranh (Manga/Manhwa)": "การ์ตูน (Manga/Manhwa)",
+  "Phim & Truyền hình (Film/Anime)": "ภาพยนตร์และหนัง (Film/Anime)",
+  "Tiểu thuyết (Light Novel)": "นิยาย (Light Novel)"
 }
