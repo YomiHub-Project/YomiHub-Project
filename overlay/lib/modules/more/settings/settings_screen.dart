@@ -43,7 +43,10 @@ class SettingsScreen extends StatelessWidget {
             ),
             ListTileWidget(
               title: tr('Bật/Tắt tính năng & Nguồn mở rộng'),
-              subtitle: tr('Bật/tắt tính năng và kho nguồn mở rộng Comic, Film & Movie, Novel'),
+              // 0.6.8 (TC068_TV_02 r5): Android TV has only Film & Movie
+              subtitle: (isTv || kIsTvBuild)
+                  ? _tvOnlyFilm(tr('Bật/tắt tính năng và kho nguồn mở rộng Comic, Film & Movie, Novel'))
+                  : tr('Bật/tắt tính năng và kho nguồn mở rộng Comic, Film & Movie, Novel'),
               icon: Icons.toggle_on_outlined,
               onTap: () => context.push('/featureToggle'),
             ),
@@ -239,4 +242,15 @@ class SettingsScreen extends StatelessWidget {
       )),
     );
   }
+}
+
+/// 0.6.8: drops the Comic and Novel section names (as shown in the current
+/// language) from a subtitle on Android TV, which only has Film & Movie.
+String _tvOnlyFilm(String s) {
+  final t = YomiTr.terms[YomiTr.lang];
+  if (t == null) return s;
+  for (final w in [t[0], t[2]]) {
+    s = s.replaceAll('$w, ', '').replaceAll(', $w', '').replaceAll('$w,', '').replaceAll('$w、', '').replaceAll('、$w', '');
+  }
+  return s;
 }
