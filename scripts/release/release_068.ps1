@@ -29,8 +29,8 @@ if (-not (Test-Path $wgtSrc)) { throw "Thieu $wgtSrc" }
 Copy-Item $wgtSrc "$out\YumiHub-SamsungTV-0.6.8.wgt" -Force
 $sums = "$out\SHA256SUMS-0.6.8.txt"
 if ((Test-Path $sums) -and -not (Select-String -Path $sums -Pattern 'YumiHub-SamsungTV-0.6.8.wgt' -Quiet)) {
-    $h = (Get-FileHash "$out\YumiHub-SamsungTV-0.6.8.wgt" -Algorithm SHA256).Hash.ToLower()
-    Add-Content $sums "$h  YumiHub-SamsungTV-0.6.8.wgt" -Encoding ASCII
+    $wgtHash = (Get-FileHash "$out\YumiHub-SamsungTV-0.6.8.wgt" -Algorithm SHA256).Hash.ToLower()
+    Add-Content $sums "$wgtHash  YumiHub-SamsungTV-0.6.8.wgt" -Encoding ASCII
 }
 $files = @(Get-ChildItem $out -File | Sort-Object Name)
 $extra = @("$root\TECHNICAL_UPDATE_NOTES.md")
