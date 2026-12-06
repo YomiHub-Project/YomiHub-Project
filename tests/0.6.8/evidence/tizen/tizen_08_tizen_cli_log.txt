@@ -1,0 +1,4 @@
+﻿== TC068_TIZEN_08 Samsung TV UA55MU6500 check ==
+Timestamp: 2026-12-06 09:25:57
+Test-Connection 192.168.1.7 -Count 2 -Quiet => False
+Status: BỊ CHẶN — Samsung TV UA55MU6500 (192.168.1.7) không phản hồi ping (TV tắt hoặc không cùng mạng).

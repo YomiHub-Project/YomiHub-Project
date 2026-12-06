@@ -1,0 +1,2 @@
+﻿12-06 11:16:32.371 I/flutter ( 8016): [YomiA6Diag] img 3.bp.blogspot.com HTTP 404 fife image/png
+12-06 11:16:33.613 I/flutter ( 8016): [YomiA6Diag] img 3.bp.blogspot.com HTTP 404 fife image/png

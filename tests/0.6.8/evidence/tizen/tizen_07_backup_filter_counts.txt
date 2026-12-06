@@ -1,0 +1,16 @@
+== TC068_TIZEN_07 Backup Filter Verification ==
+
+[1] Legacy .backup (test_legacy.backup: 1 itemType=1/isManga=false, 1 itemType=0, 1 itemType=2)
+status: Đã nhập "test_legacy.backup" [Legacy .backup v1]: giữ 1 Phim & Điện ảnh, 1 danh mục, 1 tập (lọc bỏ 2 mục khác loại).
+movies_imported: 1
+movie_names: Bầu Trời Đêm Cổ Điển (Legacy Film)
+non_film_itemType_0_or_2_in_library: 0
+
+[2] v2 + yomihub extras .backup (test_v2_extras.backup: 2 itemType=1, 1 itemType=0, 1 itemType=2)
+status: Đã nhập "test_v2_extras.backup" [YomiHub v2 + Extras]: giữ 2 Phim & Điện ảnh, 1 danh mục, 2 tập (lọc bỏ 2 mục khác loại).
+movies_imported: 2
+movie_names: Ánh Sáng Phương Bắc (v2 Film 1) | Chuyến Bay Mùa Đông (v2 Film 2)
+non_film_itemType_0_or_2_in_library: 0
+library_cards_rendered: 1 tậpÁnh Sáng Phương Bắc (v2 Film 1)Aurora Pictures | 1 tậpChuyến Bay Mùa Đông (v2 Film 2)Skyline Film
+
+Total Console Errors across session: 1

@@ -1,0 +1,8 @@
+jar=D:\A.I Project\A.I Project - YomiHub Project\YomiHub-Project\audit\audit-0.6.8\scratch\win_portable\yomihub_bin\mes\MExtensionServer-v1.1.1-r1.jar
+javaw=D:\A.I Project\A.I Project - YomiHub Project\YomiHub-Project\audit\audit-0.6.8\scratch\win_portable\yomihub_bin\mes\jre\jre\bin\javaw.exe
+HTTP 200 after 2s
+body: {"mangayomiMihonBridge":1,"sourceFactory":true,"preferenceCallbacks":true,"imageProxy":true,"videoProxy":true,"youtubeResolver":true,"sourceUrls":true,"extensionHandles":true,"extensionInfo":true,"webviewBridge":true,"remoteWebView":1}
+has mangayomiMihonBridge: True
+stderr: 
+### EXIT 0 2026-12-06T09:39:18
+

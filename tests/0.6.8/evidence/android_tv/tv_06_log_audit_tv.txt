@@ -1,0 +1,52 @@
+=== TC068_TV_06 LOG & FILTER AUDIT (0.6.8) ===
+Date: 2026-12-06 09:53:17
+FilterV2Sheet D-pad: OK (YouTube source -> Bộ Lọc -> Sắp Xếp: Ngày tải lên, Danh Mục, Khác -> Bộ Lọc)
+Device /sdcard/YomiHub/YomiHub-log.txt lines=92
+YH 0.6.8 tag hits=5
+[Widget] hits=0
+ScrollPosition hits=0
+ERROR hits=1
+
+--- YomiHub-log.txt head (15) ---
+[29/10/2026 15:14:43][WARNING] 
+
+Logger initialized
+
+
+[30/10/2026 13:58:37][WARNING] 
+
+Logger initialized
+
+
+[30/10/2026 13:59:14][WARNING] [Hiệu năng] Giao diện bị treo 2.8 giây (luồng UI bị chặn)
+[30/10/2026 14:01:57][WARNING] 
+
+Logger initialized
+
+
+--- YomiHub-log.txt tail (25) ---
+
+[06/11/2026 09:13:18][WARNING] 
+
+Logger initialized
+
+
+[06/11/2026 16:28:43][INFO] ===== Logger initialized (phiên mới) =====
+[06/11/2026 16:28:41][INFO] [Tiện ích] 0.5.3: tiện ích website không còn tích hợp sẵn – đã thêm kho "Kiritokmn Extension Repo" vào Truyện tranh / Phim & Điện ảnh / Tiểu thuyết; 29 tiện ích đã cài được chuyển sang nhận cập nhật từ kho này.
+[10/11/2026 00:37:28][INFO] ===== Logger initialized (phiên mới) =====
+[10/11/2026 06:10:36][WARNING] [Hiệu năng] Giao diện bị treo 16.0 giây (luồng UI bị chặn)
+[10/11/2026 07:04:45][INFO] ===== Logger initialized (phiên mới) =====
+[11/11/2026 12:33:58][INFO] ===== Logger initialized (phiên mới) =====
+[11/11/2026 12:40:42][INFO] ===== Logger initialized (phiên mới) =====
+[11/11/2026 12:43:18][INFO][YH 0.6.5 (1058) • Google AOSP TV on x86, Android 14 (SDK 34)] ===== Logger initialized (phiên mới) • Google AOSP TV on x86, Android 14 (SDK 34) • YomiHub 0.6.5 (1058) =====
+[11/11/2026 12:43:15][INFO][YH 0.6.5 (1058) • Google AOSP TV on x86, Android 14 (SDK 34)] [Tiện ích] 0.6.5: kho "Kiritokmn Extension Repo" đã chuyển sang tổ chức YomiHub-Project – cập nhật 3 địa chỉ kho và 29 tiện ích đã cài.
+[11/11/2026 12:43:20][INFO][YH 0.6.5 (1058) • Google AOSP TV on x86, Android 14 (SDK 34)] [VPN] Đã bỏ hồ sơ WireGuard dựng sẵn "Cloudflare WARP/WARP+ • YomiHub" (khoá cũ không còn bắt tay) – dùng mục Cloudflare WARP thay thế
+[25/11/2026 08:28:36][INFO][YH 0.6.5 (1058) • Google AOSP TV on x86, Android 14 (SDK 34)] ===== Logger initialized (phiên mới) • Google AOSP TV on x86, Android 14 (SDK 34) • YomiHub 0.6.5 (1058) =====
+[25/11/2026 08:33:14][INFO][YH 0.6.5 (1058) • Google AOSP TV on x86, Android 14 (SDK 34)] ===== Logger initialized (phiên mới) • Google AOSP TV on x86, Android 14 (SDK 34) • YomiHub 0.6.5 (1058) =====
+[25/11/2026 08:35:32][INFO][YH 0.6.5 (1058) • Google AOSP TV on x86, Android 14 (SDK 34)] ===== Logger initialized (phiên mới) • Google AOSP TV on x86, Android 14 (SDK 34) • YomiHub 0.6.5 (1058) =====
+[06/12/2026 09:49:49][INFO][YH 0.6.8 (1062) • Google AOSP TV on x86, Android 14 (SDK 34)] ===== Logger initialized (phiên mới) • Google AOSP TV on x86, Android 14 (SDK 34) • YomiHub 0.6.8 (1062) =====
+[06/12/2026 09:50:15][INFO][YH 0.6.8 (1062) • Google AOSP TV on x86, Android 14 (SDK 34)] [Hiệu năng] Khung hình chậm: dựng 619ms, vẽ 117ms • màn hình: /browse
+[06/12/2026 09:51:18][INFO][YH 0.6.8 (1062) • Google AOSP TV on x86, Android 14 (SDK 34)] [Hiệu năng] Khung hình chậm: dựng 549ms, vẽ 553ms • màn hình: /browse
+[06/12/2026 09:51:22][INFO][YH 0.6.8 (1062) • Google AOSP TV on x86, Android 14 (SDK 34)] [Hiệu năng] GPU quá tải (≥60 khung hình vẽ chậm trong 10 giây) – tự giảm hiệu ứng làm mờ Liquid Glass
+[06/12/2026 09:52:19][INFO][YH 0.6.8 (1062) • Google AOSP TV on x86, Android 14 (SDK 34)] [Hiệu năng] Khung hình chậm: dựng 606ms, vẽ 105ms • màn hình: /browse
+

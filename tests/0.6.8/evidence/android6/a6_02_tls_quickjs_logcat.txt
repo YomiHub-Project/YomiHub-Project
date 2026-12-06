@@ -1,0 +1,42 @@
+﻿12-06 10:19:31.888 I/flutter ( 3352): [IMPORTANT:flutter/shell/common/shell.cc(528)] [Action Required]: Impeller opt-out deprecated.
+12-06 10:19:31.888 I/flutter ( 3352):     The application opted out of Impeller by either using the
+12-06 10:19:31.888 I/flutter ( 3352):     `--no-enable-impeller` flag or the
+12-06 10:19:31.888 I/flutter ( 3352):     `io.flutter.embedding.android.EnableImpeller` `AndroidManifest.xml` entry.
+12-06 10:19:31.888 I/flutter ( 3352):     These options are going to go away in an upcoming Flutter release. Remove
+12-06 10:19:31.888 I/flutter ( 3352):     the explicit opt-out. If you need to opt-out, please report a bug describing
+12-06 10:19:31.888 I/flutter ( 3352):     the issue.
+12-06 10:19:31.888 I/flutter ( 3352): 
+12-06 10:19:31.888 I/flutter ( 3352):     https://github.com/flutter/flutter/issues/new?template=02_bug.yml
+12-06 10:19:31.888 I/flutter ( 3352): 
+12-06 10:19:32.875 I/YomiA6Tls( 3352): TMPDIR = /data/user/0/com.yomihub.app/cache
+12-06 10:19:33.034 I/YomiA6Tls( 3352): Android 23: thêm 121 CA gốc đóng gói vào kho tin cậy Java
+12-06 10:19:33.880 I/flutter ( 3352): [YomiA6Tls] Dart: them 121 CA goc dong goi (SDK < 24)
+12-06 10:19:33.903 I/flutter ( 3352): [YomiA6Native] thu muc lib = /data/app/com.yomihub.app-2/lib/x86_64; da nap truoc: libqjs.so, libsubsampling_scale_image_view.so
+12-06 10:19:34.823 I/flutter ( 3352): IsarCore using libmdbx: v0.13.8-temp-upstream-fix
+12-06 10:19:40.563 I/flutter ( 3352): [LocalLibraryScanner] _scanDirectory start: name=local, path=/storage/emulated/0/YomiHub/local, platform=android, platformVersion=sdk_google_phone_x86_64-userdebug 6.0 MASTER 6695544 test-keys, configuredFolders=1
+12-06 10:19:40.563 I/flutter ( 3352): [LocalLibraryScanner] configured local folders: name=local, path=/storage/emulated/0/YomiHub/local
+12-06 10:19:40.605 I/flutter ( 3352): [LocalLibraryScanner] _scanDirectory directory probe [initial]: path=/storage/emulated/0/YomiHub/local, absolutePath=/storage/emulated/0/YomiHub/local, normalizedPath=/storage/emulated/0/YomiHub/local, parent=/storage/emulated/0/YomiHub, exists=false, parentExists=true, statType=notFound, statMode=---------, modified=1970-01-01T00:00:00.000Z
+12-06 10:19:40.660 I/flutter ( 3352): [LocalLibraryScanner] _scanDirectory Android storage permission retry: granted=true, path=/storage/emulated/0/YomiHub/local
+12-06 10:19:40.672 I/flutter ( 3352): [LocalLibraryScanner] _scanDirectory directory probe [after-permission]: path=/storage/emulated/0/YomiHub/local, absolutePath=/storage/emulated/0/YomiHub/local, normalizedPath=/storage/emulated/0/YomiHub/local, parent=/storage/emulated/0/YomiHub, exists=false, parentExists=true, statType=notFound, statMode=---------, modified=1970-01-01T00:00:00.000Z
+12-06 10:19:40.672 I/flutter ( 3352): [LocalLibraryScanner] _scanDirectory direct Android candidates: <none>
+12-06 10:19:40.734 I/flutter ( 3352): [LocalLibraryScanner] external_path roots: /storage/emulated/0 | /storage/emulated/0/Documents | /storage/emulated/0/Download
+12-06 10:19:40.734 I/flutter ( 3352): [LocalLibraryScanner] _scanDirectory external_path candidates: /storage/emulated/0/0/YomiHub/local | /storage/emulated/0/local | /storage/emulated/0/Documents/0/YomiHub/local | /storage/emulated/0/Documents/local | /storage/emulated/0/Download/0/YomiHub/local | /storage/emulated/0/Download/local
+12-06 10:19:40.738 I/flutter ( 3352): [LocalLibraryScanner] _scanDirectory directory probe [external_path-candidate]: path=/storage/emulated/0/0/YomiHub/local, absolutePath=/storage/emulated/0/0/YomiHub/local, normalizedPath=/storage/emulated/0/0/YomiHub/local, parent=/storage/emulated/0/0/YomiHub, exists=false, parentExists=false, statType=notFound, statMode=---------, modified=1970-01-01T00:00:00.000Z
+12-06 10:19:40.740 I/flutter ( 3352): [LocalLibraryScanner] _scanDirectory directory probe [external_path-candidate]: path=/storage/emulated/0/local, absolutePath=/storage/emulated/0/local, normalizedPath=/storage/emulated/0/local, parent=/storage/emulated/0, exists=false, parentExists=true, statType=notFound, statMode=---------, modified=1970-01-01T00:00:00.000Z
+12-06 10:19:40.768 I/flutter ( 3352): [LocalLibraryScanner] _scanDirectory directory probe [external_path-candidate]: path=/storage/emulated/0/Documents/0/YomiHub/local, absolutePath=/storage/emulated/0/Documents/0/YomiHub/local, normalizedPath=/storage/emulated/0/Documents/0/YomiHub/local, parent=/storage/emulated/0/Documents/0/YomiHub, exists=false, parentExists=false, statType=notFound, statMode=---------, modified=1970-01-01T00:00:00.000Z
+12-06 10:19:40.783 I/flutter ( 3352): [LocalLibraryScanner] _scanDirectory directory probe [external_path-candidate]: path=/storage/emulated/0/Documents/local, absolutePath=/storage/emulated/0/Documents/local, normalizedPath=/storage/emulated/0/Documents/local, parent=/storage/emulated/0/Documents, exists=false, parentExists=true, statType=notFound, statMode=---------, modified=1970-01-01T00:00:00.000Z
+12-06 10:19:40.798 I/flutter ( 3352): [LocalLibraryScanner] _scanDirectory directory probe [external_path-candidate]: path=/storage/emulated/0/Download/0/YomiHub/local, absolutePath=/storage/emulated/0/Download/0/YomiHub/local, normalizedPath=/storage/emulated/0/Download/0/YomiHub/local, parent=/storage/emulated/0/Download/0/YomiHub, exists=false, parentExists=false, statType=notFound, statMode=---------, modified=1970-01-01T00:00:00.000Z
+12-06 10:19:40.834 I/flutter ( 3352): [LocalLibraryScanner] _scanDirectory directory probe [external_path-candidate]: path=/storage/emulated/0/Download/local, absolutePath=/storage/emulated/0/Download/local, normalizedPath=/storage/emulated/0/Download/local, parent=/storage/emulated/0/Download, exists=false, parentExists=true, statType=notFound, statMode=---------, modified=1970-01-01T00:00:00.000Z
+12-06 10:19:40.834 I/flutter ( 3352): [LocalLibraryScanner] _scanDirectory skipped: directory does not exist or is not accessible: /storage/emulated/0/YomiHub/local
+12-06 10:20:18.456 W/System  ( 3352): ClassLoader referenced unknown path: /system/app/webview/lib/x86_64
+12-06 10:21:37.319 E/X509Util( 3352): Error creating trust manager (com.kodjodevf.mangayomi.YomiA6CompositeTrustManager): java.lang.IllegalArgumentException: tm is an instance of com.kodjodevf.mangayomi.YomiA6CompositeTrustManager which is not a supported type of X509TrustManager
+12-06 10:21:37.319 E/X509Util( 3352): Could not find suitable trust manager
+12-06 10:21:37.321 E/X509Util( 3352): Error creating trust manager (com.kodjodevf.mangayomi.YomiA6CompositeTrustManager): java.lang.IllegalArgumentException: tm is an instance of com.kodjodevf.mangayomi.YomiA6CompositeTrustManager which is not a supported type of X509TrustManager
+12-06 10:21:37.321 E/X509Util( 3352): Could not find suitable trust manager
+12-06 10:21:37.321 E/X509Util( 3352): Error creating trust manager (com.kodjodevf.mangayomi.YomiA6CompositeTrustManager): java.lang.IllegalArgumentException: tm is an instance of com.kodjodevf.mangayomi.YomiA6CompositeTrustManager which is not a supported type of X509TrustManager
+12-06 10:21:37.321 E/X509Util( 3352): Could not find suitable trust manager
+12-06 10:21:37.323 E/X509Util( 3352): Error creating trust manager (com.kodjodevf.mangayomi.YomiA6CompositeTrustManager): java.lang.IllegalArgumentException: tm is an instance of com.kodjodevf.mangayomi.YomiA6CompositeTrustManager which is not a supported type of X509TrustManager
+12-06 10:21:37.323 E/X509Util( 3352): Could not find suitable trust manager
+12-06 10:26:28.506 I/flutter ( 3352): [YomiA6Diag] img 3.bp.blogspot.com HTTP 404 fife image/png
+12-06 10:26:29.876 I/flutter ( 3352): [YomiA6Diag] img 3.bp.blogspot.com HTTP 404 fife image/png
+12-06 10:29:43.930 D/MediaScannerReceiver( 1750): action: android.intent.action.MEDIA_SCANNER_SCAN_FILE path: /storage/emulated/0/a6_02a_quickjs_after_webview.png

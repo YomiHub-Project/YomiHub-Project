@@ -1,0 +1,10 @@
+URL: http://127.0.0.1:57383/index.html
+Viewport: 1920x1080 (scrollWidth=1920)
+Splash check: {"splashHidden":false,"borderRadius":"48.5%","status":"Đang nạp thư viện Phim & Điện ảnh…"}
+Sidebar items (8): Thư viện | Tìm kiếm | Lịch sử | Cập nhật | Duyệt | Cài đặt | Cập nhật & Log | Sao lưu & Thêm
+Version badge: v0.6.8 · ES5 | Pill: Chỉ Phim & Điện ảnh
+Forbidden items found: 0
+Console errors (1):
+[log.error] Failed to load resource: the server responded with a status of 404 (Not Found)
+--- Console messages (1) ---
+[log.error] Failed to load resource: the server responded with a status of 404 (Not Found) (http://127.0.0.1:57383/favicon.ico)

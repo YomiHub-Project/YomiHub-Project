@@ -1,0 +1,24 @@
+# UIAutomator Forbidden-String Audit — Android TV 0.6.8 Đợt r5
+Timestamp: 2026-12-06 12:46:14
+APK: YumiHub-Android-TV-0.6.8-armeabi-v7a.apk (versionName=0.6.8, versionCode=1062, lastUpdateTime=2026-12-06 12:32:34)
+Forbidden terms (case-insensitive): Truyện tranh, Tiểu thuyết, Comic, Novel, Booru, Google Play Books, Tủ Sách
+
+--- File: tv_r5_02_settings.xml (Thêm -> Cài đặt, đầu trang) ---
+  [HIT] 'Truyện tranh' count=1
+  [HIT] 'Tiểu thuyết' count=1
+    -> NODE: Bật/Tắt tính năng & Nguồn mở rộng | Bật/tắt tính năng và kho nguồn mở rộng Truyện tranh, Phim & Điện ảnh, Tiểu thuyết
+
+--- File: tv_r5_02_settings_bot.xml (Thêm -> Cài đặt, cuối trang - scratch) ---
+  [HIT] 'Tiểu thuyết' count=1
+    -> NODE: Hợp Nhất Các Bộ | Gộp truyện, phim, tiểu thuyết cùng tác phẩm từ các nguồn khác nhau, chọn nguồn đọc/xem, hủy hợp nhất
+
+--- File: tv_r5_02_features.xml (Bật/Tắt tính năng & Nguồn mở rộng) ---
+  [CLEAN] 0 forbidden strings found.
+
+--- File: tv_r5_02_plugins.xml (Plugin tính năng) ---
+  [CLEAN] 0 forbidden strings found.
+
+--- File: tv_r5_07_library.xml (Thư viện TV - TvAnimeHomeView) ---
+  [HIT] 'Comic' count=1
+    -> NODE: Big Buck Bunny | Big Buck Bunny  ·  at 0:46  ·  1 new  ·  YouTube (NewPipe · Pure Tuber) | Animation  ·  CGI  ·  Big | Support Blender and open movie productions at https://studio.blender.org |  | Big Buck Bunny tells the story of a giant rabbit with a heart bigger than himself. When one sunny day three rodents rudely harass him, something snaps... and the rabbit ain't no bunny anymore! In the typical cartoon tradition he prepares the nasty rodents a comical revenge. |  | Licensed under the Creative Commons Attribution license. | https://www.bigbuckbunny.org/ |  | 👁 9054361 lượt xem • ⏱ 10 phút • 👍 38509 • 👎 3557 | Xem tiếp
+

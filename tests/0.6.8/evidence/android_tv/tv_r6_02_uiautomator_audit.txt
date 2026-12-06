@@ -1,0 +1,16 @@
+=== YomiHub Android TV 0.6.8 r6 UIAutomator Forbidden-String Audit ===
+Forbidden list (case-insensitive): Truyện tranh, Tiểu thuyết, Comic, Novel, Booru, Google Play Books, Tủ Sách
+
+--- File: tv_r6_02_settings.xml (Thêm -> Cài đặt, đầu trang) ---
+  [CLEAN] 0 forbidden strings found.
+
+--- File: tv_r6_02_settings_bot.xml (Thêm -> Cài đặt, cuối trang) ---
+  [HIT] 'Tiểu thuyết' count=1
+    -> NODE: Hợp Nhất Các Bộ | Gộp truyện, phim, tiểu thuyết cùng tác phẩm từ các nguồn khác nhau, chọn nguồn đọc/xem, hủy hợp nhất
+
+--- File: tv_r6_02_features.xml (Bật/Tắt tính năng & Nguồn mở rộng) ---
+  [CLEAN] 0 forbidden strings found.
+
+--- File: tv_r6_02_plugins.xml (Plugin tính năng) ---
+  [CLEAN] 0 forbidden strings found.
+

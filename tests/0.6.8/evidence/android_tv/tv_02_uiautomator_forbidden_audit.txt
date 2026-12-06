@@ -1,0 +1,22 @@
+﻿=== TC068_TV_02 UIAUTOMATOR FORBIDDEN STRINGS AUDIT (0.6.8) ===
+Date: 2026-12-06 09:41:11
+
+--- File: tv_02_sidebar.xml ---
+  [CLEAN] 0 forbidden strings found.
+--- File: tv_them.xml ---
+  [CLEAN] 0 forbidden strings found.
+--- File: tv_them_bottom.xml ---
+  [CLEAN] 0 forbidden strings found.
+--- File: tv_settings.xml ---
+  [HIT] 'Truyện tranh' count=1
+  [HIT] 'Tiểu thuyết' count=1
+  [HIT] 'Booru' count=1
+--- File: tv_features.xml ---
+  [HIT] 'Truyện tranh' count=5
+  [HIT] 'Tiểu thuyết' count=2
+--- File: tv_features_bot.xml ---
+  [HIT] 'Truyện tranh' count=1
+  [HIT] 'Novel' count=1
+  [HIT] 'Tiểu thuyết' count=6
+  [HIT] 'Booru' count=1
+  [HIT] 'Tủ Sách' count=1

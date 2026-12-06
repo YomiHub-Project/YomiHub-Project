@@ -1,0 +1,15 @@
+=== adb -s emulator-5554 shell appops get com.yomihub.app MANAGE_EXTERNAL_STORAGE (BEFORE) ===
+MANAGE_EXTERNAL_STORAGE: default; time=+1h30m50s861ms ago; rejectTime=+51s340ms ago
+
+=== adb -s emulator-5554 shell appops get com.yomihub.app MANAGE_EXTERNAL_STORAGE (AFTER) ===
+MANAGE_EXTERNAL_STORAGE: default; time=+1h31m9s57ms ago; rejectTime=+1m9s536ms ago
+
+=== adb -s emulator-5554 shell ls -la /storage/emulated/0/Android/data/com.yomihub.app/files/backup/autobackup ===
+total 140
+drwxrws--- 2 u0_a124 ext_data_rw   4096 2026-12-06 14:16 .
+drwxrws--- 3 u0_a124 ext_data_rw   4096 2026-12-06 14:16 ..
+-rw-rw---- 1 u0_a124 ext_data_rw 122460 2026-12-06 14:16 yomihub_2026-12-06_14_16_20.136332.backup
+
+=== adb -s emulator-5554 shell ls -la /sdcard/YomiHub/backup/autobackup ===
+total 124
+-rw-rw---- 1 u0_a101 media_rw 122460 2026-12-06 12:45 yomihub_2026-12-06_12_45_16.343984.backup

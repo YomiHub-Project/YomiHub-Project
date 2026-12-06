@@ -1,0 +1,377 @@
+﻿Activity Resolver Table:
+  Schemes:
+      anikku:
+        5fdedc9 com.yomihub.app/com.kodjodevf.mangayomi.MainActivity filter c0a85e7
+          Action: "android.intent.action.VIEW"
+          Category: "android.intent.category.DEFAULT"
+          Category: "android.intent.category.BROWSABLE"
+          Scheme: "anikku"
+          Authority: "add-repo": -1
+          Authority: "extension-store": -1
+      tachiyomi:
+        5fdedc9 com.yomihub.app/com.kodjodevf.mangayomi.MainActivity filter 5a6b40b
+          Action: "android.intent.action.VIEW"
+          Category: "android.intent.category.DEFAULT"
+          Category: "android.intent.category.BROWSABLE"
+          Scheme: "tachiyomi"
+          Authority: "add-repo": -1
+          Authority: "extension-store": -1
+      yomihub:
+        5fdedc9 com.yomihub.app/com.kodjodevf.mangayomi.MainActivity filter 475c7da
+          Action: "android.intent.action.VIEW"
+          Category: "android.intent.category.DEFAULT"
+          Category: "android.intent.category.BROWSABLE"
+          Scheme: "yomihub"
+          Authority: "add-repo": -1
+          Authority: "extension-store": -1
+          Authority: "open": -1
+      aniyomi:
+        5fdedc9 com.yomihub.app/com.kodjodevf.mangayomi.MainActivity filter 2808d01
+          Action: "android.intent.action.VIEW"
+          Category: "android.intent.category.DEFAULT"
+          Category: "android.intent.category.BROWSABLE"
+          Scheme: "aniyomi"
+          Authority: "add-repo": -1
+          Authority: "extension-store": -1
+      komikku:
+        5fdedc9 com.yomihub.app/com.kodjodevf.mangayomi.MainActivity filter b7887a6
+          Action: "android.intent.action.VIEW"
+          Category: "android.intent.category.DEFAULT"
+          Category: "android.intent.category.BROWSABLE"
+          Scheme: "komikku"
+          Authority: "add-repo": -1
+          Authority: "extension-store": -1
+      mangayomi:
+        5fdedc9 com.yomihub.app/com.kodjodevf.mangayomi.MainActivity filter 951e2fc
+          Action: "android.intent.action.VIEW"
+          Category: "android.intent.category.DEFAULT"
+          Category: "android.intent.category.BROWSABLE"
+          Scheme: "mangayomi"
+          Authority: "add-repo": -1
+        5fdedc9 com.yomihub.app/com.kodjodevf.mangayomi.MainActivity filter 2e7f83d
+          Action: "android.intent.action.VIEW"
+          Category: "android.intent.category.DEFAULT"
+          Category: "android.intent.category.BROWSABLE"
+          Scheme: "mangayomi"
+          Authority: "add-button": -1
+        a1ee57e com.yomihub.app/com.linusu.flutter_web_auth_2.CallbackActivity filter 6884adf
+          Action: "android.intent.action.VIEW"
+          Category: "android.intent.category.DEFAULT"
+          Category: "android.intent.category.BROWSABLE"
+          Scheme: "mangayomi"
+      mihon:
+        5fdedc9 com.yomihub.app/com.kodjodevf.mangayomi.MainActivity filter e5832e8
+          Action: "android.intent.action.VIEW"
+          Category: "android.intent.category.DEFAULT"
+          Category: "android.intent.category.BROWSABLE"
+          Scheme: "mihon"
+          Authority: "add-repo": -1
+          Authority: "extension-store": -1
+      nekoyomi:
+        5fdedc9 com.yomihub.app/com.kodjodevf.mangayomi.MainActivity filter cf19594
+          Action: "android.intent.action.VIEW"
+          Category: "android.intent.category.DEFAULT"
+          Category: "android.intent.category.BROWSABLE"
+          Scheme: "nekoyomi"
+          Authority: "add-repo": -1
+          Authority: "extension-store": -1
+      lnreader:
+        5fdedc9 com.yomihub.app/com.kodjodevf.mangayomi.MainActivity filter 5ee9d85
+          Action: "android.intent.action.VIEW"
+          Category: "android.intent.category.DEFAULT"
+          Category: "android.intent.category.BROWSABLE"
+          Scheme: "lnreader"
+          Authority: "repo": -1
+
+  Non-Data Actions:
+      android.intent.action.MAIN:
+        5fdedc9 com.yomihub.app/com.kodjodevf.mangayomi.MainActivity filter e07acce
+          Action: "android.intent.action.MAIN"
+          Category: "android.intent.category.LAUNCHER"
+        5fdedc9 com.yomihub.app/com.kodjodevf.mangayomi.MainActivity filter 53f87ef
+          Action: "android.intent.action.MAIN"
+          Category: "android.intent.category.LEANBACK_LAUNCHER"
+        652032c com.yomihub.app/de.blinkt.openvpn.LaunchVPN filter deaf1f5
+          Action: "android.intent.action.MAIN"
+          Category: "android.intent.category.DEFAULT"
+      androidx.health.ACTION_SHOW_PERMISSIONS_RATIONALE:
+        6957832 com.yomihub.app/com.kodjodevf.mangayomi.YomiHealthRationaleLegacy filter ef9983
+          Action: "androidx.health.ACTION_SHOW_PERMISSIONS_RATIONALE"
+      android.intent.action.VIEW_PERMISSION_USAGE:
+        51c7700 com.yomihub.app/com.kodjodevf.mangayomi.YomiHealthRationale filter 360db39
+          Action: "android.intent.action.VIEW_PERMISSION_USAGE"
+          Category: "android.intent.category.HEALTH_PERMISSIONS"
+
+Receiver Resolver Table:
+  Non-Data Actions:
+      androidx.profileinstaller.action.SAVE_PROFILE:
+        4c82656 com.yomihub.app/androidx.profileinstaller.ProfileInstallReceiver filter cac6aad
+          Action: "androidx.profileinstaller.action.SAVE_PROFILE"
+      EXTRA_CHOSEN_COMPONENT:
+        c722618 com.yomihub.app/dev.fluttercommunity.plus.share.SharePlusPendingIntent filter 2c5b871
+          Action: "EXTRA_CHOSEN_COMPONENT"
+      androidx.profileinstaller.action.INSTALL_PROFILE:
+        4c82656 com.yomihub.app/androidx.profileinstaller.ProfileInstallReceiver filter 16ab6d7
+          Action: "androidx.profileinstaller.action.INSTALL_PROFILE"
+      androidx.profileinstaller.action.SKIP_FILE:
+        4c82656 com.yomihub.app/androidx.profileinstaller.ProfileInstallReceiver filter f6f8bc4
+          Action: "androidx.profileinstaller.action.SKIP_FILE"
+      androidx.profileinstaller.action.BENCHMARK_OPERATION:
+        4c82656 com.yomihub.app/androidx.profileinstaller.ProfileInstallReceiver filter cb851e2
+          Action: "androidx.profileinstaller.action.BENCHMARK_OPERATION"
+      android.appwidget.action.APPWIDGET_UPDATE:
+        b3fdb8a com.yomihub.app/com.kodjodevf.mangayomi.YomiWidget filter 5d0b5fb
+          Action: "android.appwidget.action.APPWIDGET_UPDATE"
+
+Service Resolver Table:
+  Non-Data Actions:
+      android.net.VpnService:
+        a39e973 com.yomihub.app/de.blinkt.openvpn.core.OpenVPNService filter 1bba030 permission android.permission.BIND_VPN_SERVICE
+          Action: "android.net.VpnService"
+        cd204a9 com.yomihub.app/com.kodjodevf.mangayomi.YomiTorVpnService filter 68daa2e permission android.permission.BIND_VPN_SERVICE
+          Action: "android.net.VpnService"
+        1bfa9cf com.yomihub.app/com.wireguard.android.backend.GoBackend$VpnService filter 9728f5c permission android.permission.BIND_VPN_SERVICE
+          Action: "android.net.VpnService"
+
+Domain verification status:
+
+Permissions:
+  Permission [com.yomihub.app.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION] (825a3c4):
+    sourcePackage=com.yomihub.app
+    uid=10124 gids=[] type=0 prot=signature
+    perm=PermissionInfo{d84a2ad com.yomihub.app.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION}
+    flags=0x0
+
+Registered ContentProviders:
+  com.yomihub.app/androidx.startup.InitializationProvider:
+    Provider{9d829e2 com.yomihub.app/androidx.startup.InitializationProvider}
+  com.yomihub.app/dev.fluttercommunity.plus.share.ShareFileProvider:
+    Provider{498e173 com.yomihub.app/dev.fluttercommunity.plus.share.ShareFileProvider}
+  com.yomihub.app/org.mozilla.gecko.GeckoClipboardContentProvider:
+    Provider{bbb3830 com.yomihub.app/org.mozilla.gecko.GeckoClipboardContentProvider}
+  com.yomihub.app/androidx.core.content.FileProvider:
+    Provider{ef5bca9 com.yomihub.app/androidx.core.content.FileProvider}
+  com.yomihub.app/com.google.mlkit.common.internal.MlKitInitProvider:
+    Provider{1d3022e com.yomihub.app/com.google.mlkit.common.internal.MlKitInitProvider}
+
+ContentProvider Authorities:
+  [com.yomihub.app.mlkitinitprovider]:
+    Provider{1d3022e com.yomihub.app/com.google.mlkit.common.internal.MlKitInitProvider}
+      applicationInfo=ApplicationInfo{f1621cf com.yomihub.app}
+  [com.yomihub.app.clipboard]:
+    Provider{bbb3830 com.yomihub.app/org.mozilla.gecko.GeckoClipboardContentProvider}
+      applicationInfo=ApplicationInfo{ae2bbc0 com.yomihub.app}
+  [com.yomihub.app.fileprovider]:
+    Provider{ef5bca9 com.yomihub.app/androidx.core.content.FileProvider}
+      applicationInfo=ApplicationInfo{e3ea0f9 com.yomihub.app}
+  [com.yomihub.app.androidx-startup]:
+    Provider{9d829e2 com.yomihub.app/androidx.startup.InitializationProvider}
+      applicationInfo=ApplicationInfo{f4c983e com.yomihub.app}
+  [com.yomihub.app.flutter.share_provider]:
+    Provider{498e173 com.yomihub.app/dev.fluttercommunity.plus.share.ShareFileProvider}
+      applicationInfo=ApplicationInfo{7f3e69f com.yomihub.app}
+
+Key Set Manager:
+  [com.yomihub.app]
+      Signing KeySets: 45
+
+Packages:
+  Package [com.yomihub.app] (117d3ec):
+    appId=10124
+    pkg=Package{e3f53b5 com.yomihub.app}
+    codePath=/data/app/~~3ERY_HTcl1Dv_DLYnHXuEQ==/com.yomihub.app-foeO5hL6pnEagwmxnSjkZQ==
+    resourcePath=/data/app/~~3ERY_HTcl1Dv_DLYnHXuEQ==/com.yomihub.app-foeO5hL6pnEagwmxnSjkZQ==
+    legacyNativeLibraryDir=/data/app/~~3ERY_HTcl1Dv_DLYnHXuEQ==/com.yomihub.app-foeO5hL6pnEagwmxnSjkZQ==/lib
+    extractNativeLibs=true
+    primaryCpuAbi=armeabi-v7a
+    secondaryCpuAbi=null
+    cpuAbiOverride=null
+    versionCode=1062 minSdk=24 targetSdk=36
+    minExtensionVersions=[]
+    versionName=0.6.8
+    usesNonSdkApi=false
+    splits=[base]
+    apkSigningVersion=2
+    flags=[ HAS_CODE ALLOW_CLEAR_USER_DATA ALLOW_BACKUP ]
+    privateFlags=[ PRIVATE_FLAG_ACTIVITIES_RESIZE_MODE_RESIZEABLE_VIA_SDK_VERSION ALLOW_AUDIO_PLAYBACK_CAPTURE PRIVATE_FLAG_REQUEST_LEGACY_EXTERNAL_STORAGE PARTIALLY_DIRECT_BOOT_AWARE PRIVATE_FLAG_ALLOW_NATIVE_HEAP_POINTER_TAGGING ]
+    hasPreserveLegacyExternalStorage=true
+    forceQueryable=false
+    queriesIntents=[Intent { act=android.intent.action.MAIN cat=[android.intent.category.LAUNCHER] }, Intent { act=android.intent.action.VIEW cat=[android.intent.category.DEFAULT] dat=content://*/... typ=*/* }, Intent { act=android.intent.action.GET_CONTENT dat=content://*/... typ=*/* }, Intent { act=android.support.customtabs.action.CustomTabsService }]
+    dataDir=/data/user/0/com.yomihub.app
+    supportsScreens=[small, medium, large, xlarge, resizeable, anyDensity]
+    usesOptionalLibraries:
+      androidx.window.extensions
+      androidx.window.sidecar
+    usesLibraryFiles:
+      /system_ext/framework/androidx.window.extensions.jar
+      /system_ext/framework/androidx.window.sidecar.jar
+    timeStamp=2026-12-06 09:31:48
+    lastUpdateTime=2026-12-06 09:32:59
+    installerPackageName=null
+    installerPackageUid=-1
+    initiatingPackageName=com.android.shell
+    originatingPackageName=null
+    packageSource=1
+    appMetadataFilePath=null
+    signatures=PackageSignatures{629b58f version:2, signatures:[ddfc60a7], past signatures:[]}
+    installPermissionsFixed=true
+    pkgFlags=[ HAS_CODE ALLOW_CLEAR_USER_DATA ALLOW_BACKUP ]
+    privatePkgFlags=[ PRIVATE_FLAG_ACTIVITIES_RESIZE_MODE_RESIZEABLE_VIA_SDK_VERSION ALLOW_AUDIO_PLAYBACK_CAPTURE PRIVATE_FLAG_REQUEST_LEGACY_EXTERNAL_STORAGE PARTIALLY_DIRECT_BOOT_AWARE PRIVATE_FLAG_ALLOW_NATIVE_HEAP_POINTER_TAGGING ]
+    apexModuleName=null
+    declared permissions:
+      com.yomihub.app.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION: prot=signature
+    requested permissions:
+      android.permission.FOREGROUND_SERVICE
+      android.permission.FOREGROUND_SERVICE_SYSTEM_EXEMPTED
+      android.permission.POST_NOTIFICATIONS
+      android.permission.INTERNET
+      android.permission.USE_BIOMETRIC
+      android.permission.READ_EXTERNAL_STORAGE
+      android.permission.WRITE_EXTERNAL_STORAGE
+      android.permission.MANAGE_EXTERNAL_STORAGE
+      android.permission.REQUEST_INSTALL_PACKAGES
+      android.permission.ACCESS_NETWORK_STATE
+      android.permission.ACCESS_WIFI_STATE
+      android.permission.CAMERA
+      android.permission.SYSTEM_ALERT_WINDOW
+      android.permission.QUERY_ALL_PACKAGES
+      android.permission.CHANGE_WIFI_MULTICAST_STATE
+      android.permission.BLUETOOTH_CONNECT
+      android.permission.BLUETOOTH_SCAN
+      android.permission.BLUETOOTH_ADVERTISE
+      android.permission.health.WRITE_MINDFULNESS
+      android.permission.WAKE_LOCK
+      android.permission.MODIFY_AUDIO_SETTINGS
+      android.permission.USE_FINGERPRINT
+      android.permission.REQUEST_DELETE_PACKAGES
+      com.yomihub.app.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION
+    install permissions:
+      android.permission.MODIFY_AUDIO_SETTINGS: granted=true
+      android.permission.MANAGE_EXTERNAL_STORAGE: granted=false
+      android.permission.SYSTEM_ALERT_WINDOW: granted=true
+      android.permission.FOREGROUND_SERVICE: granted=true
+      android.permission.CHANGE_WIFI_MULTICAST_STATE: granted=true
+      android.permission.INTERNET: granted=true
+      android.permission.FOREGROUND_SERVICE_SYSTEM_EXEMPTED: granted=true
+      android.permission.ACCESS_NETWORK_STATE: granted=true
+      com.yomihub.app.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION: granted=true
+      android.permission.USE_FINGERPRINT: granted=true
+      android.permission.REQUEST_DELETE_PACKAGES: granted=true
+      android.permission.ACCESS_WIFI_STATE: granted=true
+      android.permission.USE_BIOMETRIC: granted=true
+      android.permission.REQUEST_INSTALL_PACKAGES: granted=false
+      android.permission.QUERY_ALL_PACKAGES: granted=true
+      android.permission.WAKE_LOCK: granted=true
+    User 0: ceDataInode=312252 installed=true hidden=false suspended=false distractionFlags=0 stopped=false notLaunched=false enabled=0 instant=false virtual=false
+      installReason=0
+      firstInstallTime=2026-11-27 03:15:51
+      uninstallReason=0
+      overlay paths:
+        /data/resource-cache/com.android.systemui-neutral-bVK0.frro
+        /data/resource-cache/com.android.systemui-accent-Uo7M.frro
+        /data/resource-cache/com.android.systemui-dynamic-kKm0.frro
+      gids=[3003]
+      runtime permissions:
+        android.permission.POST_NOTIFICATIONS: granted=true, flags=[ USER_SENSITIVE_WHEN_GRANTED|USER_SENSITIVE_WHEN_DENIED]
+        android.permission.BLUETOOTH_CONNECT: granted=true, flags=[ USER_SENSITIVE_WHEN_GRANTED|USER_SENSITIVE_WHEN_DENIED]
+        android.permission.READ_EXTERNAL_STORAGE: granted=true, flags=[ USER_SENSITIVE_WHEN_GRANTED|USER_SENSITIVE_WHEN_DENIED|RESTRICTION_INSTALLER_EXEMPT]
+        android.permission.CAMERA: granted=true, flags=[ USER_SENSITIVE_WHEN_GRANTED|USER_SENSITIVE_WHEN_DENIED]
+        android.permission.BLUETOOTH_ADVERTISE: granted=true, flags=[ USER_SENSITIVE_WHEN_GRANTED|USER_SENSITIVE_WHEN_DENIED]
+        android.permission.WRITE_EXTERNAL_STORAGE: granted=true, flags=[ USER_SENSITIVE_WHEN_GRANTED|USER_SENSITIVE_WHEN_DENIED|RESTRICTION_INSTALLER_EXEMPT]
+        android.permission.BLUETOOTH_SCAN: granted=true, flags=[ USER_SENSITIVE_WHEN_GRANTED|USER_SENSITIVE_WHEN_DENIED]
+
+Queries:
+  system apps queryable: false
+  queries via forceQueryable:
+  queries via package name:
+  queries via component:
+    com.android.settings.intelligence:
+      com.yomihub.app
+    com.android.tv:
+      com.yomihub.app
+    com.google.android.play.games:
+      com.yomihub.app
+    com.google.android.healthconnect.controller:
+      com.yomihub.app
+    com.yomihub.app:
+      com.android.htmlviewer
+      com.android.tv
+      com.google.android.youtube.tvmusic
+      com.google.android.youtube.tv
+  queryable via interaction:
+    User 0:
+  queryable via uses-library:
+
+Dexopt state:
+  [com.yomihub.app]
+    path: /data/app/~~3ERY_HTcl1Dv_DLYnHXuEQ==/com.yomihub.app-foeO5hL6pnEagwmxnSjkZQ==/base.apk
+      x86: [status=verify] [reason=install] [primary-abi]
+        [location is /data/app/~~3ERY_HTcl1Dv_DLYnHXuEQ==/com.yomihub.app-foeO5hL6pnEagwmxnSjkZQ==/oat/x86/base.odex]
+
+Compiler stats:
+  [com.yomihub.app]
+     base.apk - 17434
+
+=== LOGCAT FATAL/ANR/UnsatisfiedLink COUNT: 0 ===
+
+=== LAST 60 com.yomihub.app/flutter LOGCAT LINES ===
+12-06 09:33:37.223   709   766 V WindowManagerShell: Transition requested: android.os.BinderProxy@b9e2389 TransitionRequestInfo { type = OPEN, triggerTask = TaskInfo{userId=0 taskId=450 displayId=0 isRunning=true baseIntent=Intent { flg=0x10000000 cmp=com.yomihub.app/com.kodjodevf.mangayomi.MainActivity } baseActivity=ComponentInfo{com.yomihub.app/com.kodjodevf.mangayomi.MainActivity} topActivity=ComponentInfo{com.yomihub.app/com.kodjodevf.mangayomi.MainActivity} origActivity=null realActivity=ComponentInfo{com.yomihub.app/com.kodjodevf.mangayomi.MainActivity} numActivities=1 lastActiveTime=192957 supportsMultiWindow=false resizeMode=1 isResizeable=true minWidth=-1 minHeight=-1 defaultMinSize=220 token=WCT{android.window.IWindowContainerToken$Stub$Proxy@61f0f8e} topActivityType=1 pictureInPictureParams=null shouldDockBigOverlays=true launchIntoPipHostTaskId=-1 lastParentTaskIdBeforePip=-1 displayCutoutSafeInsets=null topActivityInfo=ActivityInfo{7cb13af com.kodjodevf.mangayomi.MainActivity} launchCookies=[] positionInParent=Point(0, 0) parentTaskId=-1 isFocused=false isVisible=false isVisibleRequested=false isSleeping=false topActivityInSizeCompat=false topActivityEligibleForLetterboxEducation= false topActivityLetterboxed= false isFromDoubleTap= false topActivityLetterboxVerticalPosition= -1 topActivityLetterboxHorizontalPosition= -1 topActivityLetterboxWidth=-1 topActivityLetterboxHeight=-1 locusId=null displayAreaFeatureId=1 cameraCompatControlState=hidden}, remoteTransition = null, displayChange = null }
+12-06 09:33:37.302   508   542 I ActivityManager: Start proc 3447:com.yomihub.app/u0a124 for next-top-activity {com.yomihub.app/com.kodjodevf.mangayomi.MainActivity}
+12-06 09:33:37.465  3447  3447 I com.yomihub.app: Using CollectorTypeCC GC.
+12-06 09:33:37.467  3447  3447 W com.yomihub.app: Unexpected CPU variant for x86: x86.
+12-06 09:33:37.467  3447  3447 W com.yomihub.app: Known variants: atom, sandybridge, silvermont, goldmont, goldmont-plus, tremont, kabylake, default
+12-06 09:33:38.232  3447  3447 E com.yomihub.app: Not starting debugger since process cannot load the jdwp agent.
+12-06 09:33:38.591  3447  3447 I com.yomihub.app: Failed to add image file: Failed to find OatDexFile for DexFile /data/app/~~O54dnAEItwDI5W6ryVr7VQ==/com.yomihub.app-CTESRB8VZWGGqOnJl2pvtA==/base.apk (canonical path /data/app/~~O54dnAEItwDI5W6ryVr7VQ==/com.yomihub.app-CTESRB8VZWGGqOnJl2pvtA==/base.apk) in OatFile /data/app/~~3ERY_HTcl1Dv_DLYnHXuEQ==/com.yomihub.app-foeO5hL6pnEagwmxnSjkZQ==/oat/x86/base.odex
+12-06 09:33:38.592  3447  3447 D nativeloader: Configuring clns-6 for other apk /data/app/~~3ERY_HTcl1Dv_DLYnHXuEQ==/com.yomihub.app-foeO5hL6pnEagwmxnSjkZQ==/base.apk. target_sdk_version=36, uses_libraries=, library_path=/data/app/~~3ERY_HTcl1Dv_DLYnHXuEQ==/com.yomihub.app-foeO5hL6pnEagwmxnSjkZQ==/lib/arm:/data/app/~~3ERY_HTcl1Dv_DLYnHXuEQ==/com.yomihub.app-foeO5hL6pnEagwmxnSjkZQ==/base.apk!/lib/armeabi-v7a, permitted_path=/data:/mnt/expand:/data/user/0/com.yomihub.app
+12-06 09:33:38.756  3447  3447 V GraphicsEnvironment: ANGLE GameManagerService for com.yomihub.app: false
+12-06 09:33:38.756  3447  3447 V GraphicsEnvironment: com.yomihub.app is not listed in per-application setting
+12-06 09:33:39.882  3447  3447 W com.yomihub.app: type=1400 audit(0.0:75): avc:  denied  { getattr } for  path="/proc/sys/vm/max_map_count" dev="proc" ino=39666 scontext=u:r:untrusted_app:s0:c124,c256,c512,c768 tcontext=u:object_r:proc_max_map_count:s0 tclass=file permissive=0 app=com.yomihub.app
+12-06 09:33:39.886  3447  3447 W com.yomihub.app: type=1400 audit(0.0:76): avc:  denied  { read } for  name="max_map_count" dev="proc" ino=39666 scontext=u:r:untrusted_app:s0:c124,c256,c512,c768 tcontext=u:object_r:proc_max_map_count:s0 tclass=file permissive=0 app=com.yomihub.app
+12-06 09:33:40.784  3447  3485 I flutter : [IMPORTANT:flutter/shell/platform/android/android_context_gl_impeller.cc(104)] Using the Impeller rendering backend (OpenGLES).
+12-06 09:33:41.846   508   534 I BLASTSyncEngine: Unfinished container: Task{5850f11 #450 type=standard A=10124:com.yomihub.app}
+12-06 09:33:41.846   508   534 I BLASTSyncEngine: Unfinished container: ActivityRecord{2ec439b u0 com.yomihub.app/com.kodjodevf.mangayomi.MainActivity t450}
+12-06 09:33:41.862   508   531 V WindowManager: Sent Transition #2 createdAt=12-06 09:33:36.843 via request=TransitionRequestInfo { type = OPEN, triggerTask = TaskInfo{userId=0 taskId=450 displayId=0 isRunning=true baseIntent=Intent { flg=0x10000000 cmp=com.yomihub.app/com.kodjodevf.mangayomi.MainActivity } baseActivity=ComponentInfo{com.yomihub.app/com.kodjodevf.mangayomi.MainActivity} topActivity=ComponentInfo{com.yomihub.app/com.kodjodevf.mangayomi.MainActivity} origActivity=null realActivity=ComponentInfo{com.yomihub.app/com.kodjodevf.mangayomi.MainActivity} numActivities=1 lastActiveTime=192957 supportsMultiWindow=false resizeMode=1 isResizeable=true minWidth=-1 minHeight=-1 defaultMinSize=220 token=WCT{RemoteToken{2e387c0 Task{5850f11 #450 type=standard A=10124:com.yomihub.app}}} topActivityType=1 pictureInPictureParams=null shouldDockBigOverlays=true launchIntoPipHostTaskId=-1 lastParentTaskIdBeforePip=-1 displayCutoutSafeInsets=null topActivityInfo=ActivityInfo{cbd7cf9 com.kodjodevf.mangayomi.MainActivity} launchCookies=[] positionInParent=Point(0, 0) parentTaskId=-1 isFocused=false isVisible=false isVisibleRequested=false isSleeping=false topActivityInSizeCompat=false topActivityEligibleForLetterboxEducation= false topActivityLetterboxed= false isFromDoubleTap= false topActivityLetterboxVerticalPosition= -1 topActivityLetterboxHorizontalPosition= -1 topActivityLetterboxWidth=-1 topActivityLetterboxHeight=-1 locusId=null displayAreaFeatureId=1 cameraCompatControlState=hidden}, remoteTransition = null, displayChange = null }
+12-06 09:33:41.873   508   531 V WindowManager:     info={id=2 t=OPEN f=0x0 trk=0 r=[0@Point(0, 0)] c=[{WCT{RemoteToken{2e387c0 Task{5850f11 #450 type=standard A=10124:com.yomihub.app}}} m=OPEN f=NONE leash=Surface(name=Task=450)/@0x2126af2 sb=Rect(0, 0 - 1920, 1080) eb=Rect(0, 0 - 1920, 1080) d=0},{WCT{RemoteToken{a58443e Task{87f2c0e #1 type=home}}} m=TO_BACK f=NONE leash=Surface(name=Task=1)/@0x35d86c3 sb=Rect(0, 0 - 1920, 1080) eb=Rect(0, 0 - 1920, 1080) d=0}]}
+12-06 09:33:44.886   508   527 D CoreBackPreview: Window{d165c77 u0 com.yomihub.app/com.kodjodevf.mangayomi.MainActivity}: Setting back callback OnBackInvokedCallbackInfo{mCallback=android.window.IOnBackInvokedCallback$Stub$Proxy@7bd065f, mPriority=0, mIsAnimationCallback=false}
+12-06 09:33:48.181  3447  3447 I flutter : IsarCore using libmdbx: v0.13.8-temp-upstream-fix
+12-06 09:33:48.794  3447  3447 W isarworker: type=1400 audit(0.0:77): avc:  denied  { getattr } for  path="/metadata" dev="vdd1" ino=2 scontext=u:r:untrusted_app:s0:c124,c256,c512,c768 tcontext=u:object_r:metadata_file:s0 tclass=dir permissive=0 app=com.yomihub.app
+12-06 09:33:48.794  3447  3447 W isarworker: type=1400 audit(0.0:78): avc:  denied  { getattr } for  path="/metadata" dev="vdd1" ino=2 scontext=u:r:untrusted_app:s0:c124,c256,c512,c768 tcontext=u:object_r:metadata_file:s0 tclass=dir permissive=0 app=com.yomihub.app
+12-06 09:33:48.802  3447  3447 W isarworker: type=1400 audit(0.0:79): avc:  denied  { getattr } for  path="/system_dlkm" dev="dm-1" ino=38 scontext=u:r:untrusted_app:s0:c124,c256,c512,c768 tcontext=u:object_r:system_dlkm_file:s0 tclass=dir permissive=0 app=com.yomihub.app
+12-06 09:33:48.802  3447  3447 W isarworker: type=1400 audit(0.0:80): avc:  denied  { getattr } for  path="/system_dlkm" dev="dm-1" ino=38 scontext=u:r:untrusted_app:s0:c124,c256,c512,c768 tcontext=u:object_r:system_dlkm_file:s0 tclass=dir permissive=0 app=com.yomihub.app
+12-06 09:33:48.802  3447  3447 W isarworker: type=1400 audit(0.0:81): avc:  denied  { getattr } for  path="/apex/apex-info-list.xml" dev="tmpfs" ino=71 scontext=u:r:untrusted_app:s0:c124,c256,c512,c768 tcontext=u:object_r:apex_info_file:s0 tclass=file permissive=0 app=com.yomihub.app
+12-06 09:33:48.802  3447  3447 W isarworker: type=1400 audit(0.0:82): avc:  denied  { getattr } for  path="/apex/apex-info-list.xml" dev="tmpfs" ino=71 scontext=u:r:untrusted_app:s0:c124,c256,c512,c768 tcontext=u:object_r:apex_info_file:s0 tclass=file permissive=0 app=com.yomihub.app
+12-06 09:33:48.802  3447  3447 W isarworker: type=1400 audit(0.0:83): avc:  denied  { getattr } for  path="/linkerconfig" dev="tmpfs" ino=3 scontext=u:r:untrusted_app:s0:c124,c256,c512,c768 tcontext=u:object_r:linkerconfig_file:s0 tclass=dir permissive=0 app=com.yomihub.app
+12-06 09:33:49.281  3447  3462 I com.yomihub.app: Background concurrent copying GC freed 118333(6168KB) AllocSpace objects, 1(20KB) LOS objects, 49% free, 3284KB/6568KB, paused 56us,11us total 195.662ms
+12-06 09:33:49.283  3447  3464 W com.yomihub.app: ApkAssets: Deleting an ApkAssets object '<empty> and /data/app/~~pgWcVSlCfR9ttg2KijU-Hw==/com.google.android.tts-9Pq0wJ-7tiOeBSmAurw2xA==/base.apk' with 1 weak references
+12-06 09:33:49.284  3447  3464 W com.yomihub.app: ApkAssets: Deleting an ApkAssets object '<empty> and /data/app/~~pgWcVSlCfR9ttg2KijU-Hw==/com.google.android.tts-9Pq0wJ-7tiOeBSmAurw2xA==/split_config.en.apk' with 1 weak references
+12-06 09:33:49.284  3447  3464 W com.yomihub.app: ApkAssets: Deleting an ApkAssets object '<empty> and /data/app/~~pgWcVSlCfR9ttg2KijU-Hw==/com.google.android.tts-9Pq0wJ-7tiOeBSmAurw2xA==/split_config.x86.apk' with 1 weak references
+12-06 09:33:49.284  3447  3464 W com.yomihub.app: ApkAssets: Deleting an ApkAssets object '<empty> and /data/app/~~pgWcVSlCfR9ttg2KijU-Hw==/com.google.android.tts-9Pq0wJ-7tiOeBSmAurw2xA==/split_config.xhdpi.apk' with 1 weak references
+12-06 09:33:52.687  3447  3540 D ProfileInstaller: Installing profile for com.yomihub.app
+12-06 09:33:54.645  3447  3447 I flutter : [LocalLibraryScanner] _scanDirectory start: name=local, path=/storage/emulated/0/YomiHub/local, platform=android, platformVersion=UTT1.240131.001.F1 dev-keys, configuredFolders=1
+12-06 09:33:54.649  3447  3447 I flutter : [LocalLibraryScanner] configured local folders: name=local, path=/storage/emulated/0/YomiHub/local
+12-06 09:33:55.218   508   531 W system_server: Failed to determine oat file name for dex location /data/app/~~3ERY_HTcl1Dv_DLYnHXuEQ==/com.yomihub.app-foeO5hL6pnEagwmxnSjkZQ==/base.apk: Dalvik cache directory does not exist
+12-06 09:33:55.221   508   531 W ziparchive: Unable to open '/data/app/~~3ERY_HTcl1Dv_DLYnHXuEQ==/com.yomihub.app-foeO5hL6pnEagwmxnSjkZQ==/base.dm': No such file or directory
+12-06 09:33:55.276   508   531 I ActivityTaskManager: Displayed com.yomihub.app/com.kodjodevf.mangayomi.MainActivity for user 0: +18s400ms
+12-06 09:33:56.045  3447  3447 I flutter : [LocalLibraryScanner] _scanDirectory directory probe [initial]: path=/storage/emulated/0/YomiHub/local, absolutePath=/storage/emulated/0/YomiHub/local, normalizedPath=/storage/emulated/0/YomiHub/local, parent=/storage/emulated/0/YomiHub, exists=false, parentExists=true, statType=notFound, statMode=---------, modified=1970-01-01T00:00:00.000Z
+12-06 09:33:56.350   508  2361 I ImeTracker: com.yomihub.app:b76234c7: onRequestHide at ORIGIN_SERVER_HIDE_INPUT reason HIDE_UNSPECIFIED_WINDOW
+12-06 09:33:56.351   508  2361 I ImeTracker: com.yomihub.app:b76234c7: onCancelled at PHASE_SERVER_SHOULD_HIDE
+12-06 09:33:56.603   955   955 I GoogleInputMethodService: GoogleInputMethodService.onStartInput():1446 onStartInput(EditorInfo{EditorInfo{packageName=com.yomihub.app, inputType=0, inputTypeString=NULL, enableLearning=false, autoCorrection=false, autoComplete=false, imeOptions=0, privateImeOptions=null, actionName=UNSPECIFIED, actionLabel=null, initialSelStart=-1, initialSelEnd=-1, initialCapsMode=0, label=null, fieldId=0, fieldName=null, extras=null, hintText=null, hintLocales=[]}}, false)
+12-06 09:33:56.666   508  2361 W PackageConfigPersister: App-specific configuration not found for packageName: com.yomihub.app and userId: 0
+12-06 09:33:57.095  3447  3447 I flutter : [LocalLibraryScanner] _scanDirectory Android storage permission retry: granted=false, path=/storage/emulated/0/YomiHub/local
+12-06 09:33:57.115  3447  3447 I flutter : [LocalLibraryScanner] _scanDirectory direct Android candidates: <none>
+12-06 09:33:59.002  3447  3447 I flutter : [LocalLibraryScanner] external_path roots: /storage/emulated/0 | /storage/emulated/0/Documents | /storage/emulated/0/Download
+12-06 09:33:59.166  3447  3447 I flutter : [LocalLibraryScanner] _scanDirectory external_path candidates: /storage/emulated/0/0/YomiHub/local | /storage/emulated/0/local | /storage/emulated/0/Documents/0/YomiHub/local | /storage/emulated/0/Documents/local | /storage/emulated/0/Download/0/YomiHub/local | /storage/emulated/0/Download/local
+12-06 09:34:01.369  3447  3447 I flutter : [LocalLibraryScanner] _scanDirectory directory probe [external_path-candidate]: path=/storage/emulated/0/0/YomiHub/local, absolutePath=/storage/emulated/0/0/YomiHub/local, normalizedPath=/storage/emulated/0/0/YomiHub/local, parent=/storage/emulated/0/0/YomiHub, exists=false, parentExists=false, statType=notFound, statMode=---------, modified=1970-01-01T00:00:00.000Z
+12-06 09:34:02.530  3447  3447 I flutter : [LocalLibraryScanner] _scanDirectory directory probe [external_path-candidate]: path=/storage/emulated/0/local, absolutePath=/storage/emulated/0/local, normalizedPath=/storage/emulated/0/local, parent=/storage/emulated/0, exists=false, parentExists=true, statType=notFound, statMode=---------, modified=1970-01-01T00:00:00.000Z
+12-06 09:34:02.571  3447  3447 I flutter : [LocalLibraryScanner] _scanDirectory directory probe [external_path-candidate]: path=/storage/emulated/0/Documents/0/YomiHub/local, absolutePath=/storage/emulated/0/Documents/0/YomiHub/local, normalizedPath=/storage/emulated/0/Documents/0/YomiHub/local, parent=/storage/emulated/0/Documents/0/YomiHub, exists=false, parentExists=false, statType=notFound, statMode=---------, modified=1970-01-01T00:00:00.000Z
+12-06 09:34:02.736  3447  3447 I flutter : [LocalLibraryScanner] _scanDirectory directory probe [external_path-candidate]: path=/storage/emulated/0/Documents/local, absolutePath=/storage/emulated/0/Documents/local, normalizedPath=/storage/emulated/0/Documents/local, parent=/storage/emulated/0/Documents, exists=false, parentExists=true, statType=notFound, statMode=---------, modified=1970-01-01T00:00:00.000Z
+12-06 09:34:02.813  3447  3447 I flutter : [LocalLibraryScanner] _scanDirectory directory probe [external_path-candidate]: path=/storage/emulated/0/Download/0/YomiHub/local, absolutePath=/storage/emulated/0/Download/0/YomiHub/local, normalizedPath=/storage/emulated/0/Download/0/YomiHub/local, parent=/storage/emulated/0/Download/0/YomiHub, exists=false, parentExists=false, statType=notFound, statMode=---------, modified=1970-01-01T00:00:00.000Z
+12-06 09:34:03.099  3447  3447 I flutter : [LocalLibraryScanner] _scanDirectory directory probe [external_path-candidate]: path=/storage/emulated/0/Download/local, absolutePath=/storage/emulated/0/Download/local, normalizedPath=/storage/emulated/0/Download/local, parent=/storage/emulated/0/Download, exists=false, parentExists=true, statType=notFound, statMode=---------, modified=1970-01-01T00:00:00.000Z
+12-06 09:34:03.101  3447  3447 I flutter : [LocalLibraryScanner] _scanDirectory skipped: directory does not exist or is not accessible: /storage/emulated/0/YomiHub/local
+12-06 09:34:45.775  3447  3462 I com.yomihub.app: Background young concurrent copying GC freed 61336(1662KB) AllocSpace objects, 27(820KB) LOS objects, 17% free, 5430KB/6568KB, paused 667us,27us total 124.165ms
+12-06 09:34:46.270  3447  4228 I com.yomihub.app: Failed to add image file: Dex cache count and dex file count mismatch while trying to initialize from image
+12-06 09:34:48.306   508   542 I ActivityManager: Start proc 4275:com.google.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:0/u0ai9000 for  {com.yomihub.app/org.chromium.content.app.SandboxedProcessService0:0}
+12-06 09:34:49.946   508  2361 W ProcessStats: Tracking association SourceState{df92f3e com.yomihub.app/10124 BTop #2701} whose proc state 2 is better than process ProcessState{b8fa257 com.google.android.gms/10084 pkg=com.google.android.gms} proc state 3 (2 skipped)
+12-06 09:34:52.559  3447  3462 I com.yomihub.app: Background young concurrent copying GC freed 30475(2952KB) AllocSpace objects, 9(308KB) LOS objects, 39% free, 4368KB/7259KB, paused 113us,264us total 107.606ms
+12-06 09:34:54.012  3447  3462 I com.yomihub.app: Background concurrent copying GC freed 52930(2330KB) AllocSpace objects, 1(20KB) LOS objects, 49% free, 5216KB/10MB, paused 6.472ms,29us total 187.918ms
+12-06 09:35:05.173   508   627 W ProcessStats: Tracking association SourceState{df92f3e com.yomihub.app/10124 BTop #2727} whose proc state 2 is better than process ProcessState{b8fa257 com.google.android.gms/10084 pkg=com.google.android.gms} proc state 3 (11 skipped)

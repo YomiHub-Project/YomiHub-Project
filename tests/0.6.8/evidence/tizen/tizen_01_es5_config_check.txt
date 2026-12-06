@@ -1,0 +1,60 @@
+﻿== sha256 ==
+10b5feab3809832af8a8c0566a5bd5e1c0a6f41a03e0a502de43ab01ba1f6679  YumiHub-SamsungTV-0.6.8.wgt
+computed: 10b5feab3809832af8a8c0566a5bd5e1c0a6f41a03e0a502de43ab01ba1f6679
+size: 745777
+== config.xml ==
+<?xml version="1.0" encoding="UTF-8"?>
+<widget xmlns="http://www.w3.org/ns/widgets" xmlns:tizen="http://tizen.org/ns/widgets" id="https://yomihub.app/tv" version="0.6.8" viewmodes="maximized">
+    <tizen:application id="yomihubTV1.YumiHubTV" package="yomihubTV1" required_version="3.0"/>
+    <content src="index.html"/>
+    <feature name="http://tizen.org/feature/screen.size.normal.1080.1920"/>
+    <icon src="assets/icon-red.png"/>
+    <name>YumiHub Samsung TV</name>
+    <tizen:privilege name="http://tizen.org/privilege/tv.inputdevice"/>
+    <tizen:privilege name="http://tizen.org/privilege/internet"/>
+    <access origin="*" subdomains="true"/>
+    <tizen:allow-navigation>*</tizen:allow-navigation>
+    <tizen:profile name="tv"/>
+    <tizen:setting screen-orientation="landscape" context-menu="disable" background-support="disable" encryption="disable" install-location="auto" hwkey-event="enable"/>
+</widget>
+== check_es5 ==
+[PASS] tizen\js\app.js (ES5 OK)
+[PASS] tizen\js\backup.js (ES5 OK)
+[PASS] tizen\js\i18n.js (ES5 OK)
+[PASS] tizen\js\inflate.js (ES5 OK)
+[PASS] tizen\js\logger.js (ES5 OK)
+[PASS] tizen\js\player.js (ES5 OK)
+[PASS] tizen\js\remote.js (ES5 OK)
+[PASS] tizen\js\sample_data.js (ES5 OK)
+[PASS] tizen\js\splash.js (ES5 OK)
+[PASS] tizen\js\storage.js (ES5 OK)
+[PASS] tizen\js\subtitles.js (ES5 OK)
+[PASS] tizen\js\updater.js (ES5 OK)
+
+ES5 check PASSED: 12 file(s), 0 errors.
+exit=0
+== self-test ==
+[SELF-TEST PASS] 14 ES6+ negative cases rejected, 3 ES5 edge cases passed.
+exit=0
+
+== wgt entries ==
+assets/icon-glyph.png (8767 bytes)
+assets/icon-red.png (379435 bytes)
+assets/sample_trailer.webm (312943 bytes)
+author-signature.xml (9250 bytes)
+config.xml (917 bytes)
+css/style.css (21809 bytes)
+index.html (27465 bytes)
+js/app.js (49434 bytes)
+js/backup.js (10373 bytes)
+js/i18n.js (15242 bytes)
+js/inflate.js (12054 bytes)
+js/logger.js (3727 bytes)
+js/player.js (16589 bytes)
+js/remote.js (8782 bytes)
+js/sample_data.js (13309 bytes)
+js/splash.js (2715 bytes)
+js/storage.js (6488 bytes)
+js/subtitles.js (6364 bytes)
+js/updater.js (3818 bytes)
+signature1.xml (9732 bytes)

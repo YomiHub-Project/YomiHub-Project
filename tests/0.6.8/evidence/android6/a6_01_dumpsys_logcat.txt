@@ -1,0 +1,9 @@
+﻿=== DUMPSYS PACKAGE com.yomihub.app ===
+Package [com.yomihub.app] (18e71db):
+legacyNativeLibraryDir=/data/app/com.yomihub.app-2/lib
+primaryCpuAbi=x86_64
+versionCode=4062 targetSdk=36
+versionName=0.6.8
+
+=== LOGCAT (YomiA6Native|FATAL|ANR|UnsatisfiedLinkError) ===
+12-06 10:19:33.903 I/flutter ( 3352): [YomiA6Native] thu muc lib = /data/app/com.yomihub.app-2/lib/x86_64; da nap truoc: libqjs.so, libsubsampling_scale_image_view.so
