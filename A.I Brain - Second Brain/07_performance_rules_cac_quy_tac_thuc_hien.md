@@ -53,3 +53,10 @@
   - Windows (Setup.exe, `.zip`, `.appxbundle`): `yomihub_bin\mes` có sẵn `MExtensionServer-*.jar` + JRE (`javaw.exe`), tự khởi động khi mở tiện ích APK; ApkBridge (điện thoại chạy YomiHub/ApkBridge trong mạng) dùng làm dự phòng cho tiện ích cần Android.
   - Trước khi phát hành: bước verify phải chặn gói thiếu MES; kiểm thật bằng cách chạy java của gói với đúng tham số app và gọi `/capabilities` (phải có `mangayomiMihonBridge`). Không phát hành gói Windows nào không kèm MES (bài học hotfix 0.6.6+60).
 - **Website (từ 0.6.7, 26/11/2026):** website chính thức nằm ở repo `YomiHub-Project/Yomi-Website` (GitHub Pages `https://yomihub-project.github.io/Yomi-Website/`); `docs/` của repo chính chỉ còn trang tự chuyển hướng (riêng `docs/privacy.html` + `docs/en/privacy.html` giữ nguyên văn + URL cho Google OAuth). Bản sao WordPress.com `https://yomihubproject.wordpress.com/` (gói Free) phải giữ **đúng giao diện GitHub**: sửa HTML/CSS trong Yomi-Website trước → chạy `python3 tools/wp_inline.py . wp-export` → đưa `wp-export/*.html` lên trang WordPress tương ứng (template `template-blank`). Không đưa tên kho cũ "Kiritokmn Extension Repo" lên bất kỳ website nào.
+- **Dừng phiên = dừng TẤT CẢ tác vụ nền liên quan (Kiệt yêu cầu 06/12/2026 15:30):** khi chủ dự án bảo dừng phiên, tác nhân phải tắt hết, không để lại gì chạy ngầm:
+  1. Tự lưu: tạo `jobs/STOP_AUTOSAVE_<ver>` (và kiểm tiến trình `autosave_progress_*.ps1` đã thoát).
+  2. Tác vụ Windows `\YomiHub runners` (ensure_runners mỗi 10 phút) → `Disable-ScheduledTask`; bật lại khi phiên sau cần (`Enable-ScheduledTask`).
+  3. 2 runner job: tạo `jobs/STOP` và `jobs/STOP_FAST` (runner thoát sau job đang chạy); đóng cửa sổ cmd của runner.
+  4. `adb kill-server`, `sdb kill-server`, tắt AVD (`emulator`/`qemu`), Gradle/Kotlin daemon (`gradlew --stop` hoặc dừng java GradleDaemon), `javaw` MES thử nghiệm, cửa sổ Setup.exe đã mở.
+  5. Lịch hẹn của Claude (scheduled tasks / send_later) → xoá hết; Antigravity: dừng swarm/cron đang chạy.
+  6. Ghi vào nhật ký phiên (12) những gì đã tắt; phiên sau đọc mục này để bật lại runner + tác vụ Windows trước khi làm.
