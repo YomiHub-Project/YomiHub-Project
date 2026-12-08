@@ -1,6 +1,8 @@
-/* Pure ES5 Video Player with HTML5 + Safe Samsung TV webapis.avplay Adapter */
+/* Pure ES5 Video Player with HTML5 + webapis.avplay Adapter + Subtitle Sync & Settings */
 (function (root) {
   'use strict';
+
+  var SPEEDS = [0.5, 0.75, 1.0, 1.25, 1.5, 2.0];
 
   function formatTime(seconds) {
     var s = Math.max(0, Math.floor(Number(seconds) || 0));
@@ -9,6 +11,10 @@
     var mStr = mins < 10 ? ('0' + mins) : String(mins);
     var sStr = secs < 10 ? ('0' + secs) : String(secs);
     return mStr + ':' + sStr;
+  }
+
+  function t(key, params) {
+    return root.YumiI18n ? root.YumiI18n.t(key, params) : key;
   }
 
   function ensureWebapisLoaded() {
@@ -43,7 +49,10 @@
     engine: 'HTML5',
     lastSaveTick: 0,
     osdTimer: null,
+    subTimer: null,
     videoEl: null,
+    subTrack: null,
+    subEnabled: true,
     onCloseCallback: null,
     onToast: null
   };
@@ -55,6 +64,57 @@
   function notify(msg) {
     if (typeof state.onToast === 'function') {
       state.onToast(msg);
+    }
+  }
+
+  function getServerLabel(srv) {
+    if (srv === 'primary') return t('srv_primary');
+    if (srv === 'lan') return t('srv_lan');
+    if (srv === 'mirror') return t('srv_mirror');
+    return t('srv_auto');
+  }
+
+  function applySubtitleBoxStyle() {
+    var box = getEl('player-subtitle-box');
+    if (!box) return;
+    var settings = root.YumiStorage.getSettings();
+    var sizeClass = 'sub-' + (settings.subtitleSize || 'medium');
+    box.className = 'player-subtitle-box ' + sizeClass + (state.subEnabled ? '' : ' is-hidden');
+  }
+
+  function renderSubtitleAt(sec) {
+    var box = getEl('player-subtitle-box');
+    if (!box) return;
+    if (!state.subEnabled || !state.subTrack || !state.subTrack.cues || !state.subTrack.cues.length || !root.YumiSubtitles) {
+      box.textContent = '';
+      box.className = 'player-subtitle-box is-hidden';
+      return;
+    }
+    var cueText = root.YumiSubtitles.findCueAt(state.subTrack.cues, sec);
+    if (!cueText) {
+      box.textContent = '';
+      box.className = 'player-subtitle-box is-hidden';
+      return;
+    }
+    var settings = root.YumiStorage.getSettings();
+    box.className = 'player-subtitle-box sub-' + (settings.subtitleSize || 'medium');
+    box.textContent = cueText;
+  }
+
+  function updateSubtitleControlLabels() {
+    var toggleBtn = getEl('btn-player-sub-toggle');
+    var speedBtn = getEl('btn-player-speed');
+    var settings = root.YumiStorage.getSettings();
+
+    if (toggleBtn) {
+      toggleBtn.textContent = state.subEnabled ? t('player_sub_on') : t('player_sub_off');
+    }
+    if (speedBtn) {
+      speedBtn.textContent = t('player_speed', { rate: settings.playbackRate });
+    }
+    var srvBadge = getEl('player-server-badge');
+    if (srvBadge) {
+      srvBadge.textContent = getServerLabel(settings.defaultServer);
     }
   }
 
@@ -88,12 +148,13 @@
     if (totEl) totEl.textContent = formatTime(dur);
     if (fillEl) fillEl.style.width = pct.toFixed(1) + '%';
     if (playBtn) {
-      playBtn.innerHTML = v.paused ? '&#9654; Phát' : '&#10074;&#10074; Tạm dừng';
+      playBtn.innerHTML = v.paused ? t('player_play') : t('player_pause');
     }
+    renderSubtitleAt(cur);
   }
 
   function persistPosition(force, completed) {
-    if (!state.epKey || !state.videoEl) return;
+    if (!state.epKey || !state.videoEl || !state.movie) return;
     var now = Date.now();
     if (!force && (now - state.lastSaveTick) < 1000) return;
     state.lastSaveTick = now;
@@ -101,9 +162,25 @@
     var cur = Number(state.videoEl.currentTime) || 0;
     var dur = (isFinite(state.videoEl.duration) && state.videoEl.duration > 0) ? state.videoEl.duration : 10;
     var saved = root.YumiStorage.saveEpisodeProgress(state.epKey, cur, dur, Boolean(completed));
+    var ep = state.episodes[state.epIndex];
+    if (ep) {
+      root.YumiStorage.recordWatchHistory({
+        epKey: state.epKey,
+        movieId: state.movie.id,
+        movieName: state.movie.name,
+        imageUrl: state.movie.imageUrl,
+        epId: ep.id,
+        epName: ep.name,
+        epIndex: state.epIndex,
+        timeSec: saved ? saved.timeSec : cur,
+        durationSec: saved ? saved.durationSec : dur,
+        completed: saved ? saved.completed : Boolean(completed),
+        watchedAt: now
+      });
+    }
     var badge = getEl('player-saved-badge');
     if (badge && saved) {
-      badge.textContent = 'Đã lưu: ' + formatTime(saved.timeSec);
+      badge.textContent = (root.YumiI18n && root.YumiI18n.getLang() === 'en' ? 'Saved: ' : 'Đã lưu: ') + formatTime(saved.timeSec);
     }
   }
 
@@ -118,6 +195,10 @@
         try {
           if (resumeSec > 0) {
             av.seekTo(resumeSec * 1000);
+          }
+          var settings = root.YumiStorage.getSettings();
+          if (typeof av.setSpeed === 'function' && settings.playbackRate !== 1.0) {
+            try { av.setSpeed(settings.playbackRate); } catch (eSp) {}
           }
           av.play();
         } catch (e2) {}
@@ -142,12 +223,17 @@
     state.videoEl = v;
 
     v.addEventListener('loadedmetadata', function () {
+      var settings = root.YumiStorage.getSettings();
+      try {
+        v.playbackRate = settings.playbackRate || 1.0;
+      } catch (eRate) {}
+
       var saved = root.YumiStorage.getEpisodeProgress(state.epKey);
-      if (saved && saved.timeSec > 0 && !saved.completed) {
+      if (settings.autoResume && saved && saved.timeSec > 0 && !saved.completed) {
         var maxSeek = (isFinite(v.duration) && v.duration > 1) ? (v.duration - 0.5) : saved.timeSec;
         var target = Math.min(saved.timeSec, maxSeek);
         try { v.currentTime = target; } catch (e) {}
-        notify('Tiếp tục phát từ ' + formatTime(target));
+        notify((root.YumiI18n && root.YumiI18n.getLang() === 'en' ? 'Resuming from ' : 'Tiếp tục phát từ ') + formatTime(target));
       }
       updateHud();
     });
@@ -172,8 +258,16 @@
       persistPosition(true, true);
       updateHud();
       showOsd();
-      notify('Đã xem xong tập này');
+      notify(root.YumiI18n && root.YumiI18n.getLang() === 'en' ? 'Episode finished' : 'Đã xem xong tập này');
     });
+  }
+
+  function startSubtitleTimer() {
+    if (state.subTimer) clearInterval(state.subTimer);
+    state.subTimer = setInterval(function () {
+      if (!state.isOpen || !state.videoEl) return;
+      renderSubtitleAt(Number(state.videoEl.currentTime) || 0);
+    }, 150);
   }
 
   function open(movie, episodes, epIndex, onClose, onToast) {
@@ -188,9 +282,23 @@
     var ep = state.episodes[state.epIndex];
     if (!ep) return;
 
+    var settings = root.YumiStorage.getSettings();
+    state.subEnabled = settings.subtitleEnabled;
     state.epKey = root.YumiBackup.episodeKey(movie.id, ep.id, state.epIndex);
     var saved = root.YumiStorage.getEpisodeProgress(state.epKey);
-    var resumeSec = (saved && saved.timeSec > 0 && !saved.completed) ? saved.timeSec : 0;
+    var resumeSec = (settings.autoResume && saved && saved.timeSec > 0 && !saved.completed) ? saved.timeSec : 0;
+
+    if (root.YumiSubtitles) {
+      if (ep.subtitleUrl) {
+        state.subTrack = root.YumiSubtitles.getSampleTrack(settings.lang);
+        root.YumiSubtitles.loadFromUrl(ep.subtitleUrl, function (track) {
+          state.subTrack = track;
+          renderSubtitleAt(state.videoEl ? state.videoEl.currentTime : 0);
+        });
+      } else {
+        state.subTrack = root.YumiSubtitles.getSampleTrack(settings.lang);
+      }
+    }
 
     var overlay = getEl('view-player');
     if (overlay) overlay.className = 'player-overlay';
@@ -204,11 +312,12 @@
     if (mTitle) mTitle.textContent = movie.name || 'Phim';
     if (eTitle) eTitle.textContent = ep.name || ('Tập ' + (state.epIndex + 1));
     if (savedBadge) {
-      savedBadge.textContent = resumeSec > 0 ? ('Khôi phục: ' + formatTime(resumeSec)) : 'Chưa lưu vị trí';
+      savedBadge.textContent = resumeSec > 0
+        ? ((settings.lang === 'en' ? 'Resume: ' : 'Khôi phục: ') + formatTime(resumeSec))
+        : (settings.lang === 'en' ? 'Start 00:00' : 'Chưa lưu vị trí');
     }
 
     var streamUrl = ep.url || 'assets/sample_trailer.webm';
-    // Thu dung Samsung webapis.avplay khi chay tren TV that; fallback sang HTML5 <video>
     var usedAvplay = tryAvplayOpen(streamUrl, resumeSec);
     state.engine = usedAvplay ? 'Samsung AVPlay' : 'HTML5 Video';
     if (engBadge) engBadge.textContent = state.engine;
@@ -216,6 +325,9 @@
     if (!usedAvplay && state.videoEl) {
       state.videoEl.src = streamUrl;
       state.videoEl.load();
+      try {
+        state.videoEl.playbackRate = settings.playbackRate || 1.0;
+      } catch (eRate2) {}
       var playPromise = null;
       try {
         playPromise = state.videoEl.play();
@@ -225,8 +337,76 @@
       }
     }
 
+    root.YumiStorage.recordWatchHistory({
+      epKey: state.epKey,
+      movieId: movie.id,
+      movieName: movie.name,
+      imageUrl: movie.imageUrl,
+      epId: ep.id,
+      epName: ep.name,
+      epIndex: state.epIndex,
+      timeSec: resumeSec,
+      durationSec: saved ? saved.durationSec : 10,
+      completed: saved ? saved.completed : false,
+      watchedAt: Date.now()
+    });
+
+    if (root.YumiLogger) {
+      root.YumiLogger.info('Player opened: "' + movie.name + '" - ' + ep.name + ' (server=' + settings.defaultServer + ', rate=' + settings.playbackRate + 'x)');
+    }
+
+    updateSubtitleControlLabels();
+    applySubtitleBoxStyle();
+    startSubtitleTimer();
     updateHud();
     showOsd();
+  }
+
+  function toggleSubtitles() {
+    state.subEnabled = !state.subEnabled;
+    root.YumiStorage.saveSettings({ subtitleEnabled: state.subEnabled });
+    updateSubtitleControlLabels();
+    renderSubtitleAt(state.videoEl ? state.videoEl.currentTime : 0);
+    showOsd();
+    notify(state.subEnabled ? t('player_sub_on') : t('player_sub_off'));
+  }
+
+  function loadSubtitleFile(file) {
+    if (!root.YumiSubtitles || !file) return;
+    root.YumiSubtitles.loadFromFile(
+      file,
+      function (track) {
+        state.subTrack = track;
+        state.subEnabled = true;
+        root.YumiStorage.saveSettings({ subtitleEnabled: true });
+        updateSubtitleControlLabels();
+        renderSubtitleAt(state.videoEl ? state.videoEl.currentTime : 0);
+        if (root.YumiLogger) {
+          root.YumiLogger.info('Loaded subtitle ' + track.label + ' (' + track.cues.length + ' cues, ' + track.format.toUpperCase() + ')');
+        }
+        notify('Đã nạp phụ đề: ' + track.label + ' (' + track.cues.length + ' dòng)');
+      },
+      function (err) {
+        if (root.YumiLogger) root.YumiLogger.error('Subtitle load error: ' + err);
+        notify('Lỗi phụ đề: ' + err);
+      }
+    );
+  }
+
+  function cyclePlaybackSpeed() {
+    var settings = root.YumiStorage.getSettings();
+    var idx = SPEEDS.indexOf(settings.playbackRate);
+    var nextRate = SPEEDS[(idx + 1) % SPEEDS.length];
+    root.YumiStorage.saveSettings({ playbackRate: nextRate });
+    if (state.videoEl) {
+      try { state.videoEl.playbackRate = nextRate; } catch (e) {}
+    }
+    if (state.engine === 'Samsung AVPlay' && hasAvplay()) {
+      try { root.webapis.avplay.setSpeed(nextRate); } catch (eAv) {}
+    }
+    updateSubtitleControlLabels();
+    showOsd();
+    notify(t('player_speed', { rate: nextRate }));
   }
 
   function togglePlay() {
@@ -288,6 +468,7 @@
     if (!state.isOpen) return;
     persistPosition(true, false);
     if (state.osdTimer) clearTimeout(state.osdTimer);
+    if (state.subTimer) clearInterval(state.subTimer);
     tryAvplayClose();
     if (state.videoEl) {
       try {
@@ -295,6 +476,11 @@
         state.videoEl.removeAttribute('src');
         state.videoEl.load();
       } catch (e) {}
+    }
+    var subBox = getEl('player-subtitle-box');
+    if (subBox) {
+      subBox.textContent = '';
+      subBox.className = 'player-subtitle-box is-hidden';
     }
     var overlay = getEl('view-player');
     if (overlay) overlay.className = 'player-overlay is-hidden';
@@ -316,6 +502,10 @@
     seekBy: seekBy,
     setTimeAndSave: setTimeAndSave,
     stepEpisode: stepEpisode,
+    toggleSubtitles: toggleSubtitles,
+    loadSubtitleFile: loadSubtitleFile,
+    cyclePlaybackSpeed: cyclePlaybackSpeed,
+    applySubtitleBoxStyle: applySubtitleBoxStyle,
     showOsd: showOsd,
     formatTime: formatTime
   };

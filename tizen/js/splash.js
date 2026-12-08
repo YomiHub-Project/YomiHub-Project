@@ -12,10 +12,11 @@
   }
 
   function statusFor(p) {
-    if (p < 0.28) return 'Đang khởi động YumiHub TV…';
-    if (p < 0.55) return 'Đang nạp thư viện Phim & Điện ảnh…';
-    if (p < 0.82) return 'Đang chuẩn bị trình phát & điều khiển TV…';
-    return 'Sẵn sàng';
+    var tr = root.YumiI18n ? root.YumiI18n.t : null;
+    if (p < 0.28) return tr ? tr('splash_s1') : 'Đang khởi động YumiHub TV…';
+    if (p < 0.55) return tr ? tr('splash_s2') : 'Đang nạp thư viện Phim & Điện ảnh…';
+    if (p < 0.82) return tr ? tr('splash_s3') : 'Đang chuẩn bị trình phát & điều khiển TV…';
+    return tr ? tr('splash_s4') : 'Sẵn sàng';
   }
 
   function start(onDone) {
@@ -49,7 +50,6 @@
       var elapsed = Date.now() - startTime;
       var t = Math.min(1, elapsed / DURATION_MS);
 
-      // Morph tu hinh vuong (0px) sang hinh tron (50%) trong khoang t = 0.08..0.45
       var morphT = Math.min(1, Math.max(0, (t - 0.08) / 0.37));
       var eased = easeInOutCubic(morphT);
       if (logoWrap) {

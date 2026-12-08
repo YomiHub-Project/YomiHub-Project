@@ -5,8 +5,11 @@
   var KEYS = {
     library: 'yumihub_tv_library_v1',
     progress: 'yumihub_tv_progress_v1',
-    settings: 'yumihub_tv_settings_v1'
+    settings: 'yumihub_tv_settings_v1',
+    history: 'yumihub_tv_history_v1'
   };
+
+  var MAX_HISTORY = 100;
 
   function safeGet(key, fallback) {
     try {
@@ -37,7 +40,7 @@
         categories: [],
         chapters: [],
         history: [],
-        stats: { totalRawMovies: 0, filteredMovies: 0, ignoredOtherTypes: 0 }
+        stats: { totalRawMovies: 0, filteredMovies: 0, ignoredOtherTypes: 0, formatLabel: '' }
       };
     }
     return data;
@@ -80,9 +83,99 @@
     return Object.keys(map).length;
   }
 
+  function getWatchHistory() {
+    var list = safeGet(KEYS.history, []);
+    return Array.isArray(list) ? list : [];
+  }
+
+  function recordWatchHistory(entry) {
+    if (!entry || !entry.movieId) return [];
+    var list = getWatchHistory();
+    var epKey = entry.epKey || '';
+    var clean = {
+      epKey: epKey,
+      movieId: entry.movieId,
+      movieName: entry.movieName || 'Phim YumiHub',
+      imageUrl: entry.imageUrl || '',
+      epId: entry.epId,
+      epName: entry.epName || 'Tập 1',
+      epIndex: Number(entry.epIndex) || 0,
+      timeSec: Math.max(0, Math.floor(Number(entry.timeSec) || 0)),
+      durationSec: Math.max(0, Math.floor(Number(entry.durationSec) || 0)),
+      completed: Boolean(entry.completed),
+      watchedAt: Number(entry.watchedAt) || Date.now()
+    };
+
+    var out = [clean];
+    var i;
+    for (i = 0; i < list.length; i++) {
+      var item = list[i];
+      if (!item) continue;
+      if (String(item.movieId) === String(clean.movieId) && String(item.epId) === String(clean.epId)) {
+        continue;
+      }
+      out.push(item);
+      if (out.length >= MAX_HISTORY) break;
+    }
+    safeSet(KEYS.history, out);
+    return out;
+  }
+
+  function importWatchHistory(entries) {
+    if (!Array.isArray(entries) || !entries.length) return getWatchHistory();
+    var existing = getWatchHistory();
+    var seen = {};
+    var merged = [];
+    var i;
+    for (i = 0; i < entries.length; i++) {
+      var e = entries[i];
+      if (!e || !e.movieId) continue;
+      var k = String(e.movieId) + '_' + String(e.epId || e.epIndex || 0);
+      if (seen[k]) continue;
+      seen[k] = true;
+      merged.push(e);
+    }
+    for (i = 0; i < existing.length; i++) {
+      var ex = existing[i];
+      if (!ex || !ex.movieId) continue;
+      var ek = String(ex.movieId) + '_' + String(ex.epId || ex.epIndex || 0);
+      if (seen[ek]) continue;
+      seen[ek] = true;
+      merged.push(ex);
+    }
+    merged.sort(function (a, b) {
+      return (Number(b.watchedAt) || 0) - (Number(a.watchedAt) || 0);
+    });
+    if (merged.length > MAX_HISTORY) merged = merged.slice(0, MAX_HISTORY);
+    safeSet(KEYS.history, merged);
+    return merged;
+  }
+
+  function clearWatchHistory() {
+    try {
+      root.localStorage.removeItem(KEYS.history);
+    } catch (e) {}
+  }
+
   function getSettings() {
     var s = safeGet(KEYS.settings, {});
+    var rate = Number(s && s.playbackRate);
+    if (!isFinite(rate) || rate < 0.5 || rate > 2.0) rate = 1.0;
+    var subSize = (s && s.subtitleSize) ? String(s.subtitleSize) : 'medium';
+    if (subSize !== 'small' && subSize !== 'medium' && subSize !== 'large' && subSize !== 'xlarge') {
+      subSize = 'medium';
+    }
+    var srv = (s && s.defaultServer) ? String(s.defaultServer) : 'auto';
+    if (srv !== 'auto' && srv !== 'primary' && srv !== 'lan' && srv !== 'mirror') {
+      srv = 'auto';
+    }
     return {
+      lang: (s && s.lang === 'en') ? 'en' : 'vi',
+      playbackRate: rate,
+      autoResume: (s && typeof s.autoResume === 'boolean') ? s.autoResume : true,
+      subtitleSize: subSize,
+      subtitleEnabled: (s && typeof s.subtitleEnabled === 'boolean') ? s.subtitleEnabled : true,
+      defaultServer: srv,
       bridgeUrl: (s && s.bridgeUrl) ? String(s.bridgeUrl) : '',
       sortBy: (s && s.sortBy) ? String(s.sortBy) : 'recent'
     };
@@ -103,6 +196,7 @@
     try {
       root.localStorage.removeItem(KEYS.library);
       root.localStorage.removeItem(KEYS.progress);
+      root.localStorage.removeItem(KEYS.history);
     } catch (e) {}
   }
 
@@ -114,6 +208,10 @@
     getEpisodeProgress: getEpisodeProgress,
     saveEpisodeProgress: saveEpisodeProgress,
     countSavedProgress: countSavedProgress,
+    getWatchHistory: getWatchHistory,
+    recordWatchHistory: recordWatchHistory,
+    importWatchHistory: importWatchHistory,
+    clearWatchHistory: clearWatchHistory,
     getSettings: getSettings,
     saveSettings: saveSettings,
     clearAll: clearAll
