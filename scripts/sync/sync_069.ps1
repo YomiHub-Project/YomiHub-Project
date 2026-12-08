@@ -36,7 +36,7 @@ $targets = @(
 
 $ps = Get-Content (Join-Path $root "overlay\pubspec.yaml") -Raw
 # 0.6.9 hotfix Windows (26/11): +60 cho bản dựng lại Windows (APK Android vẫn +59)
-if ($ps -notmatch '(?m)^version:\s*0.6.9\+62\s*$') { Write-Error "LỖI: overlay/pubspec.yaml phải là version: 0.6.9+63"; exit 1 }
+if ($ps -notmatch '(?m)^version:\s*0.6.9\+63\s*$') { Write-Error "LỖI: overlay/pubspec.yaml phải là version: 0.6.9+63"; exit 1 }
 if ($list -notcontains 'overlay/pubspec.yaml' -and ($list | Where-Object { $_ -match 'pubspec\.yaml$' }).Count -eq 0) { Write-Error "LỖI: manifest thiếu overlay/pubspec.yaml"; exit 1 }
 
 # 1. PRE-FLIGHT CHECK: Kiểm tra sự tồn tại của toàn bộ tệp overlay trong manifest

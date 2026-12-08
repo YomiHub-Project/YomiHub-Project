@@ -1,3 +1,4 @@
+import 'package:mangayomi/yomihub/library/library_badge_stats.dart';
 import 'dart:ui' as ui;
 
 import 'package:flutter/material.dart';
@@ -317,8 +318,10 @@ class _TvAnimeHomeViewState extends ConsumerState<TvAnimeHomeView> {
               ? sortState.index == 3
                     ? sortByUnreadCount(
                         filtered,
-                        unreadCountOf: (manga) =>
-                            manga.unreadChaptersCount(settings),
+                        // 0.6.9: thống kê nền thay vì nạp chương của mọi bộ trên luồng UI
+                        unreadCountOf: (manga) => libraryUnreadCount(
+                            manga, settings, ref.watch(libraryBadgeStatsProvider).asData?.value,
+                            statsLoading: ref.watch(libraryBadgeStatsProvider).isLoading),
                         descending: true,
                       )
                     : filtered.reversed.toList()

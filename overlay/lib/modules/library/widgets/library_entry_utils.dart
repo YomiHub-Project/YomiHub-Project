@@ -1,4 +1,5 @@
 import 'package:mangayomi/yomihub/library/source_attribution.dart';
+import 'package:mangayomi/yomihub/library/library_badge_stats.dart';
 import 'package:mangayomi/yomihub/merge/chapter_origins.dart';
 import 'dart:typed_data';
 
@@ -168,20 +169,21 @@ class LibraryBadgeWidget extends ConsumerWidget {
     final isLocalArchive = entry.isLocalArchive ?? false;
     final hasLocal = showLocal && isLocalArchive;
 
+    // 0.6.9: số liệu từ thống kê nền (library_badge_stats.dart) – không nạp
+    // entry.chapters trên luồng UI cho mỗi thẻ (Thư viện treo 2–5 s trên Note 9).
+    final statsAsync = ref.watch(libraryBadgeStatsProvider);
+    final st = statsAsync.asData?.value;
+    final loading = statsAsync.isLoading && st == null;
     int downloadCount = 0;
     if (showDownloaded) {
       final downloadedIds =
           ref.watch(downloadedChapterIdsProvider).asData?.value ??
           const <int>{};
-      for (final c in entry.chapters) {
-        if (c.id != null && downloadedIds.contains(c.id)) {
-          downloadCount++;
-        }
-      }
+      downloadCount = libraryDownloadedCount(entry, st, downloadedIds, statsLoading: loading);
     }
 
     // Scanlator-aware: the badge count respects the per-manga scanlator filter.
-    final unreadCount = entry.unreadChaptersCount(settings);
+    final unreadCount = libraryUnreadCount(entry, settings, st, statsLoading: loading);
 
     final isMerged = ChapterOrigins.isMangaMerged(entry.id);
 

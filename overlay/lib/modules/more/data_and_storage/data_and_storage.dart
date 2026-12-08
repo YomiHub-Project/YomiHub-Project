@@ -1,6 +1,7 @@
 import 'package:mangayomi/yomihub/prefs/yomi_prefs.dart';
 import 'package:mangayomi/yomihub/library/download_index.dart';
 import 'package:mangayomi/yomihub/i18n/yomi_tr.dart';
+import 'package:mangayomi/yomihub/backup/foreign_path.dart';
 import 'package:bot_toast/bot_toast.dart';
 import 'dart:async';
 import 'dart:io';
@@ -501,18 +502,16 @@ class DataAndStorage extends ConsumerWidget {
                     // – trước hiện nguyên đường dẫn lạ; nay hiện thư mục mặc định
                     // đang thực sự dùng + ghi chú.
                     final custom = autoBackupLocation.$2;
-                    final foreign = custom.isNotEmpty &&
-                        (Platform.isWindows
-                            ? !RegExp(r'^([A-Za-z]:[\\/]|\\\\)').hasMatch(custom)
-                            : RegExp(r'^[A-Za-z]:[\\/]').hasMatch(custom));
+                    final foreign = isForeignPlatformPath(custom, windows: Platform.isWindows);
                     final missing = custom.isNotEmpty &&
                         !foreign &&
                         !Directory(custom).existsSync();
                     final shown = custom.isEmpty || foreign ? autoBackupLocation.$1 : custom;
+                    // (dùng lại chuỗi đã dịch đủ 66 ngôn ngữ; đường dẫn lạ ghi trong ngoặc)
                     return Text(
                       shown +
                       (foreign
-                          ? '\n${tr('Vị trí đã lưu thuộc thiết bị khác ({p0}) – dùng thư mục mặc định. Chọn lại vị trí sao lưu nếu cần.', {'p0': custom})}'
+                          ? '\n($custom)\n${tr('Thư mục này không còn tồn tại – bản tự sao lưu được lưu vào thư mục mặc định. Chọn lại vị trí sao lưu.')}'
                           : '') +
                       '${missing ? '\n${tr('Thư mục này không còn tồn tại – bản tự sao lưu được lưu vào thư mục mặc định. Chọn lại vị trí sao lưu.')}' : ''}',
                       style: TextStyle(

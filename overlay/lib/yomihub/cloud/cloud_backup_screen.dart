@@ -288,7 +288,7 @@ class _CloudBackupScreenState extends ConsumerState<CloudBackupScreen> {
                         // 0.6.9: Windows/desktop không có 'bảng chia sẻ của Android'
                         Platform.isAndroid
                             ? tr('Telegram, Zalo, TeraBox, Fshare, MediaFire, Gmail… (qua bảng chia sẻ của Android)')
-                            : tr('Telegram, Zalo, TeraBox, Fshare, MediaFire, Gmail… (qua bảng chia sẻ của hệ thống)')),
+                            : tr('Telegram, Zalo, TeraBox, Fshare, MediaFire, Gmail…')),
                     onTap: _shareToApps,
                   ),
                   ValueListenableBuilder(

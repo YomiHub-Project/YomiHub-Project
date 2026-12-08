@@ -99,7 +99,6 @@ int libraryUnreadCount(Manga m, Settings settings, LibraryChapterStats? st, {boo
   final id = m.id;
   if (id != null && st != null && st.covers(id) && !_hasScanlatorFilter(m, settings)) return st.unreadOf(id);
   if (st == null && statsLoading) return 0;
-  if (st != null && id != null && !st.covers(id) && !_hasScanlatorFilter(m, settings)) return 0; // bộ không có chương
   return m.unreadChaptersCount(settings);
 }
 
@@ -108,7 +107,6 @@ int libraryDownloadedCount(Manga m, LibraryChapterStats? st, Set<int> downloaded
   final id = m.id;
   if (id != null && st != null && st.covers(id)) return st.downloaded[id] ?? 0;
   if (st == null && statsLoading) return 0;
-  if (st != null && id != null) return 0;
   var n = 0;
   for (final c in m.chapters) {
     if (c.id != null && downloadedIds.contains(c.id)) n++;

@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:mangayomi/yomihub/library/library_badge_stats.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:mangayomi/models/settings.dart';
 import 'package:mangayomi/modules/library/providers/library_state_provider.dart';
@@ -71,7 +72,12 @@ class _LibraryGridViewWidgetState extends State<LibraryGridViewWidget> {
                     child: Mv2MangaCard(
                       title: entry.name ?? '',
                       image: resolveCoverImage(entry, ref),
-                      unreadCount: entry.unreadChaptersCount(widget.settings),
+                      // 0.6.9: thống kê nền, không nạp entry.chapters trên luồng UI
+                      unreadCount: () {
+                        final sa = ref.watch(libraryBadgeStatsProvider);
+                        return libraryUnreadCount(entry, widget.settings, sa.asData?.value,
+                            statsLoading: sa.isLoading && sa.asData?.value == null);
+                      }(),
                       isLocal: widget.localSource && (entry.isLocalArchive ?? false),
                       languageLabel: widget.language && (entry.lang?.isNotEmpty ?? false)
                           ? entry.lang!.toUpperCase()
