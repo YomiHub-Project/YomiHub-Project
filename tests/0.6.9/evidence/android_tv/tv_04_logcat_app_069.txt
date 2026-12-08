@@ -1,0 +1,1385 @@
+﻿12-09 00:28:07.204 I/com.yomihub.app( 3286): Using CollectorTypeCC GC.
+12-09 00:28:07.205 W/com.yomihub.app( 3286): Unexpected CPU variant for x86: x86.
+12-09 00:28:07.205 W/com.yomihub.app( 3286): Known variants: atom, sandybridge, silvermont, goldmont, goldmont-plus, tremont, kabylake, default
+12-09 00:28:07.207 I/ndk_translation( 3286): Initialized NDK translation (armv7l), version 0.2.3
+12-09 00:28:07.703 E/com.yomihub.app( 3286): Not starting debugger since process cannot load the jdwp agent.
+12-09 00:28:07.739 D/CompatibilityChangeReporter( 3286): Compat change id reported: 171979766; UID 10124; state: ENABLED
+12-09 00:28:07.739 D/CompatibilityChangeReporter( 3286): Compat change id reported: 242716250; UID 10124; state: ENABLED
+12-09 00:28:07.752 D/ApplicationLoaders( 3286): Returning zygote-cached class loader: /system_ext/framework/androidx.window.extensions.jar
+12-09 00:28:07.752 D/ApplicationLoaders( 3286): Returning zygote-cached class loader: /system_ext/framework/androidx.window.sidecar.jar
+12-09 00:28:07.766 I/com.yomihub.app( 3286): Failed to add image file: Failed to find OatDexFile for DexFile /data/app/~~heMEveCjvzV3c8y1-BJhLQ==/com.yomihub.app-AOSeghlSC9nGFtgqtviolA==/base.apk (canonical path /data/app/~~heMEveCjvzV3c8y1-BJhLQ==/com.yomihub.app-AOSeghlSC9nGFtgqtviolA==/base.apk) in OatFile /data/app/~~GKhmvNDDfoZlngdGd4QMWA==/com.yomihub.app-a_ulUbimcN_9D-uOmkbZtA==/oat/x86/base.odex
+12-09 00:28:07.767 D/nativeloader( 3286): Configuring clns-6 for other apk /data/app/~~GKhmvNDDfoZlngdGd4QMWA==/com.yomihub.app-a_ulUbimcN_9D-uOmkbZtA==/base.apk. target_sdk_version=36, uses_libraries=, library_path=/data/app/~~GKhmvNDDfoZlngdGd4QMWA==/com.yomihub.app-a_ulUbimcN_9D-uOmkbZtA==/lib/arm:/data/app/~~GKhmvNDDfoZlngdGd4QMWA==/com.yomihub.app-a_ulUbimcN_9D-uOmkbZtA==/base.apk!/lib/armeabi-v7a, permitted_path=/data:/mnt/expand:/data/user/0/com.yomihub.app
+12-09 00:28:07.828 V/GraphicsEnvironment( 3286): Currently set values for:
+12-09 00:28:07.828 V/GraphicsEnvironment( 3286):   angle_gl_driver_selection_pkgs=[]
+12-09 00:28:07.828 V/GraphicsEnvironment( 3286):   angle_gl_driver_selection_values=[]
+12-09 00:28:07.828 V/GraphicsEnvironment( 3286): ANGLE GameManagerService for com.yomihub.app: false
+12-09 00:28:07.829 V/GraphicsEnvironment( 3286): com.yomihub.app is not listed in per-application setting
+12-09 00:28:07.829 V/GraphicsEnvironment( 3286): Neither updatable production driver nor prerelease driver is supported.
+12-09 00:28:07.953 D/libEGL  ( 3286): loaded /vendor/lib/egl/libEGL_emulation.so
+12-09 00:28:07.993 D/libEGL  ( 3286): loaded /vendor/lib/egl/libGLESv1_CM_emulation.so
+12-09 00:28:08.010 D/libEGL  ( 3286): loaded /vendor/lib/egl/libGLESv2_emulation.so
+12-09 00:28:08.723 W/com.yomihub.app( 3286): type=1400 audit(0.0:72): avc:  denied  { getattr } for  path="/proc/sys/vm/max_map_count" dev="proc" ino=37771 scontext=u:r:untrusted_app:s0:c124,c256,c512,c768 tcontext=u:object_r:proc_max_map_count:s0 tclass=file permissive=0 app=com.yomihub.app
+12-09 00:28:08.731 W/com.yomihub.app( 3286): type=1400 audit(0.0:73): avc:  denied  { read } for  name="max_map_count" dev="proc" ino=37771 scontext=u:r:untrusted_app:s0:c124,c256,c512,c768 tcontext=u:object_r:proc_max_map_count:s0 tclass=file permissive=0 app=com.yomihub.app
+12-09 00:28:09.011 D/skia    ( 3286): [SkFontMgr Android Parser] '/product/etc/fonts_customization.xml' could not be opened
+12-09 00:28:09.316 I/flutter ( 3286): [IMPORTANT:flutter/shell/platform/android/android_context_gl_impeller.cc(104)] Using the Impeller rendering backend (OpenGLES).
+12-09 00:28:10.660 I/TextToSpeech( 3286): Sucessfully bound to com.google.android.tts
+12-09 00:28:10.767 I/media_kit( 3286): package:media_kit_libs_android_video attached.
+12-09 00:28:10.782 D/media_kit( 3286): google
+12-09 00:28:10.782 D/media_kit( 3286): emulator_x86_arm
+12-09 00:28:10.783 D/media_kit( 3286): google/sdk_google_atv_x86/emulator_x86_arm:14/UTT1.240131.001.F1/11825476:user/dev-keys
+12-09 00:28:10.783 D/media_kit( 3286): ranchu
+12-09 00:28:10.791 D/media_kit( 3286): AOSP TV on x86
+12-09 00:28:10.792 D/media_kit( 3286): Google
+12-09 00:28:10.795 D/media_kit( 3286): sdk_google_atv_x86
+12-09 00:28:10.796 I/media_kit( 3286): Saved application context.
+12-09 00:28:10.801 D/CompatibilityChangeReporter( 3286): Compat change id reported: 193247900; UID 10124; state: ENABLED
+12-09 00:28:10.914 D/CompatibilityChangeReporter( 3286): Compat change id reported: 263076149; UID 10124; state: ENABLED
+12-09 00:28:11.133 I/TextToSpeech( 3286): Connected to TTS engine
+12-09 00:28:11.218 D/CompatibilityChangeReporter( 3286): Compat change id reported: 237531167; UID 10124; state: DISABLED
+12-09 00:28:11.224 W/OpenGLRenderer( 3286): Unknown dataspace 0
+12-09 00:28:11.631 E/TextToSpeech( 3286): Error connecting to service, setCallback() failed
+12-09 00:28:11.667 I/TextToSpeech( 3286): Disconnected from TTS engine
+12-09 00:28:11.677 E/TTS     ( 3286): Failed to initialize TextToSpeech with status: -1
+12-09 00:28:11.990 I/Choreographer( 3286): Skipped 245 frames!  The application may be doing too much work on its main thread.
+12-09 00:28:12.117 W/OpenGLRenderer( 3286): Failed to choose config with EGL_SWAP_BEHAVIOR_PRESERVED, retrying without...
+12-09 00:28:12.121 W/OpenGLRenderer( 3286): Failed to initialize 101010-2 format, error = EGL_SUCCESS
+12-09 00:28:12.282 I/Gralloc4( 3286): mapper 4.x is not supported
+12-09 00:28:12.431 E/OpenGLRenderer( 3286): Unable to match the desired swap behavior.
+12-09 00:28:13.605 E/ActivityThread( 3286): Failed to find provider info for com.google.android.gms.fonts
+12-09 00:28:13.759 I/flutter ( 3286): IsarCore using libmdbx: v0.13.8-temp-upstream-fix
+12-09 00:28:13.983 I/Choreographer( 3286): Skipped 113 frames!  The application may be doing too much work on its main thread.
+12-09 00:28:14.256 E/ndk_translation( 3286): Unknown fcntl command: 37
+12-09 00:28:14.271 W/isarworker( 3286): type=1400 audit(0.0:74): avc:  denied  { getattr } for  path="/metadata" dev="vdd1" ino=2 scontext=u:r:untrusted_app:s0:c124,c256,c512,c768 tcontext=u:object_r:metadata_file:s0 tclass=dir permissive=0 app=com.yomihub.app
+12-09 00:28:14.283 W/isarworker( 3286): type=1400 audit(0.0:75): avc:  denied  { getattr } for  path="/metadata" dev="vdd1" ino=2 scontext=u:r:untrusted_app:s0:c124,c256,c512,c768 tcontext=u:object_r:metadata_file:s0 tclass=dir permissive=0 app=com.yomihub.app
+12-09 00:28:14.283 W/isarworker( 3286): type=1400 audit(0.0:76): avc:  denied  { getattr } for  path="/system_dlkm" dev="dm-1" ino=38 scontext=u:r:untrusted_app:s0:c124,c256,c512,c768 tcontext=u:object_r:system_dlkm_file:s0 tclass=dir permissive=0 app=com.yomihub.app
+12-09 00:28:14.283 W/isarworker( 3286): type=1400 audit(0.0:77): avc:  denied  { getattr } for  path="/system_dlkm" dev="dm-1" ino=38 scontext=u:r:untrusted_app:s0:c124,c256,c512,c768 tcontext=u:object_r:system_dlkm_file:s0 tclass=dir permissive=0 app=com.yomihub.app
+12-09 00:28:14.283 W/isarworker( 3286): type=1400 audit(0.0:78): avc:  denied  { getattr } for  path="/apex/apex-info-list.xml" dev="tmpfs" ino=71 scontext=u:r:untrusted_app:s0:c124,c256,c512,c768 tcontext=u:object_r:apex_info_file:s0 tclass=file permissive=0 app=com.yomihub.app
+12-09 00:28:14.283 W/isarworker( 3286): type=1400 audit(0.0:79): avc:  denied  { getattr } for  path="/apex/apex-info-list.xml" dev="tmpfs" ino=71 scontext=u:r:untrusted_app:s0:c124,c256,c512,c768 tcontext=u:object_r:apex_info_file:s0 tclass=file permissive=0 app=com.yomihub.app
+12-09 00:28:14.283 W/isarworker( 3286): type=1400 audit(0.0:80): avc:  denied  { getattr } for  path="/linkerconfig" dev="tmpfs" ino=3 scontext=u:r:untrusted_app:s0:c124,c256,c512,c768 tcontext=u:object_r:linkerconfig_file:s0 tclass=dir permissive=0 app=com.yomihub.app
+12-09 00:28:16.861 I/Choreographer( 3286): Skipped 114 frames!  The application may be doing too much work on its main thread.
+12-09 00:28:18.010 I/Choreographer( 3286): Skipped 68 frames!  The application may be doing too much work on its main thread.
+12-09 00:28:18.615 D/ProfileInstaller( 3286): Installing profile for com.yomihub.app
+12-09 00:28:18.668 I/Choreographer( 3286): Skipped 39 frames!  The application may be doing too much work on its main thread.
+12-09 00:28:18.989 I/flutter ( 3286): [LocalLibraryScanner] _scanDirectory start: name=local, path=/storage/emulated/0/YomiHub/local, platform=android, platformVersion=UTT1.240131.001.F1 dev-keys, configuredFolders=1
+12-09 00:28:18.992 I/flutter ( 3286): [LocalLibraryScanner] configured local folders: name=local, path=/storage/emulated/0/YomiHub/local
+12-09 00:28:21.122 I/flutter ( 3286): [LocalLibraryScanner] _scanDirectory directory probe [initial]: path=/storage/emulated/0/YomiHub/local, absolutePath=/storage/emulated/0/YomiHub/local, normalizedPath=/storage/emulated/0/YomiHub/local, parent=/storage/emulated/0/YomiHub, exists=true, parentExists=true, statType=directory, statMode=(guid) rwxrwx---, modified=2026-12-06T09:45:09.234968
+12-09 00:28:21.812 D/EGL_emulation( 3286): app_time_stats: avg=1519.26ms min=776.18ms max=2019.94ms count=3
+12-09 00:28:23.252 D/EGL_emulation( 3286): app_time_stats: avg=479.84ms min=182.25ms max=932.58ms count=3
+12-09 00:28:23.515 I/flutter ( 3286): [LocalLibraryScanner] _scanDirectory root entries: path=/storage/emulated/0/YomiHub/local, total=1, folders=1, preview=_Directory:TestMovie
+12-09 00:28:24.635 I/flutter ( 3286): [LocalLibraryScanner] title folders: top=1, titles=1
+12-09 00:28:24.772 I/flutter ( 3286): [LocalLibraryScanner] _scanDirectory title scan: title=TestMovie, relativePath=local/TestMovie, children=0, folders=0, files=0, imageFolders=0, archives=false, videos=false, epubs=false, preview=<empty>
+12-09 00:28:24.773 I/flutter ( 3286): [LocalLibraryScanner] _scanDirectory title skipped: no supported local content found for TestMovie
+12-09 00:28:24.774 I/flutter ( 3286): [LocalLibraryScanner] _scanDirectory scan summary: folder=/storage/emulated/0/YomiHub/local, processedMangas=0, newMangas=0, newChapters=0
+12-09 00:28:24.878 D/TrafficStats( 3286): tagSocket(169) with statsTag=0xffffffff, statsUid=-1
+12-09 00:28:24.933 D/TrafficStats( 3286): tagSocket(172) with statsTag=0xffffffff, statsUid=-1
+12-09 00:28:25.565 I/com.yomihub.app( 3286): Background concurrent copying GC freed 72726(2375KB) AllocSpace objects, 27(820KB) LOS objects, 49% free, 2827KB/5654KB, paused 228us,13us total 111.888ms
+12-09 00:28:25.568 W/com.yomihub.app( 3286): ApkAssets: Deleting an ApkAssets object '<empty> and /data/app/~~qitttzePu_I7kUA-raTClQ==/com.google.android.tts-GD0CbZ7H468TmtDxTa7bxg==/base.apk' with 1 weak references
+12-09 00:28:25.569 W/com.yomihub.app( 3286): ApkAssets: Deleting an ApkAssets object '<empty> and /data/app/~~qitttzePu_I7kUA-raTClQ==/com.google.android.tts-GD0CbZ7H468TmtDxTa7bxg==/split_config.en.apk' with 1 weak references
+12-09 00:28:25.569 W/com.yomihub.app( 3286): ApkAssets: Deleting an ApkAssets object '<empty> and /data/app/~~qitttzePu_I7kUA-raTClQ==/com.google.android.tts-GD0CbZ7H468TmtDxTa7bxg==/split_config.x86.apk' with 1 weak references
+12-09 00:28:25.570 W/com.yomihub.app( 3286): ApkAssets: Deleting an ApkAssets object '<empty> and /data/app/~~qitttzePu_I7kUA-raTClQ==/com.google.android.tts-GD0CbZ7H468TmtDxTa7bxg==/split_config.xhdpi.apk' with 1 weak references
+12-09 00:28:25.570 W/System  ( 3286): A resource failed to call end. 
+12-09 00:28:44.968 D/EGL_emulation( 3286): app_time_stats: avg=21716.19ms min=21716.19ms max=21716.19ms count=1
+12-09 00:28:47.062 D/EGL_emulation( 3286): app_time_stats: avg=2093.95ms min=2093.95ms max=2093.95ms count=1
+12-09 00:28:47.237 D/EGL_emulation( 3286): app_time_stats: avg=14556.84ms min=2381.23ms max=26732.45ms count=2
+12-09 00:28:57.786 D/EGL_emulation( 3286): app_time_stats: avg=10549.11ms min=10549.11ms max=10549.11ms count=1
+12-09 00:28:57.889 D/EGL_emulation( 3286): app_time_stats: avg=5413.31ms min=292.01ms max=10534.61ms count=2
+12-09 00:28:59.068 D/EGL_emulation( 3286): app_time_stats: avg=1179.02ms min=1179.02ms max=1179.02ms count=1
+12-09 00:28:59.125 D/EGL_emulation( 3286): app_time_stats: avg=1338.48ms min=1338.48ms max=1338.48ms count=1
+12-09 00:29:04.237 D/EGL_emulation( 3286): app_time_stats: avg=5167.72ms min=5167.72ms max=5167.72ms count=1
+12-09 00:29:06.273 D/EGL_emulation( 3286): app_time_stats: avg=7147.14ms min=7147.14ms max=7147.14ms count=1
+12-09 00:29:06.323 D/EGL_emulation( 3286): app_time_stats: avg=2086.56ms min=2086.56ms max=2086.56ms count=1
+12-09 00:29:07.471 D/EGL_emulation( 3286): app_time_stats: avg=1146.36ms min=1146.36ms max=1146.36ms count=1
+12-09 00:29:07.495 D/EGL_emulation( 3286): app_time_stats: avg=1221.82ms min=1221.82ms max=1221.82ms count=1
+12-09 00:29:14.271 D/EGL_emulation( 3286): app_time_stats: avg=6799.41ms min=6799.41ms max=6799.41ms count=1
+12-09 00:29:18.072 D/EGL_emulation( 3286): app_time_stats: avg=10576.88ms min=10576.88ms max=10576.88ms count=1
+12-09 00:29:18.102 D/EGL_emulation( 3286): app_time_stats: avg=546.15ms min=7.95ms max=3595.85ms count=7
+12-09 00:29:19.204 D/EGL_emulation( 3286): app_time_stats: avg=1102.20ms min=1102.20ms max=1102.20ms count=1
+12-09 00:29:19.232 D/EGL_emulation( 3286): app_time_stats: avg=1159.80ms min=1159.80ms max=1159.80ms count=1
+12-09 00:29:32.578 D/EGL_emulation( 3286): app_time_stats: avg=6687.04ms min=66.49ms max=13307.58ms count=2
+12-09 00:29:35.125 D/EGL_emulation( 3286): app_time_stats: avg=58.64ms min=5.98ms max=1686.50ms count=40
+12-09 00:29:39.045 D/EGL_emulation( 3286): app_time_stats: avg=19813.24ms min=19813.24ms max=19813.24ms count=1
+12-09 00:29:39.052 D/EGL_emulation( 3286): app_time_stats: avg=108.31ms min=7.52ms max=3094.35ms count=35
+12-09 00:29:40.136 D/EGL_emulation( 3286): app_time_stats: avg=1084.10ms min=1084.10ms max=1084.10ms count=1
+12-09 00:29:40.175 D/EGL_emulation( 3286): app_time_stats: avg=1130.32ms min=1130.32ms max=1130.32ms count=1
+12-09 00:30:09.962 D/EGL_emulation( 3286): app_time_stats: avg=29785.98ms min=29785.98ms max=29785.98ms count=1
+12-09 00:30:09.974 D/EGL_emulation( 3286): app_time_stats: avg=14919.19ms min=62.44ms max=29775.94ms count=2
+12-09 00:30:11.078 D/EGL_emulation( 3286): app_time_stats: avg=1103.15ms min=1103.15ms max=1103.15ms count=1
+12-09 00:30:11.090 D/EGL_emulation( 3286): app_time_stats: avg=1128.52ms min=1128.52ms max=1128.52ms count=1
+12-09 00:30:12.605 W/WindowOnBackDispatcher( 3286): OnBackInvokedCallback is not enabled for the application.
+12-09 00:30:12.605 W/WindowOnBackDispatcher( 3286): Set 'android:enableOnBackInvokedCallback="true"' in the application manifest.
+12-09 00:30:12.612 D/EGL_emulation( 3286): app_time_stats: avg=766.97ms min=50.99ms max=1482.95ms count=2
+12-09 00:30:15.676 D/EGL_emulation( 3286): app_time_stats: avg=4585.69ms min=4585.69ms max=4585.69ms count=1
+12-09 00:30:15.690 D/EGL_emulation( 3286): app_time_stats: avg=341.95ms min=12.16ms max=2909.44ms count=9
+12-09 00:30:16.759 D/EGL_emulation( 3286): app_time_stats: avg=1069.00ms min=1069.00ms max=1069.00ms count=1
+12-09 00:30:16.774 D/EGL_emulation( 3286): app_time_stats: avg=1097.55ms min=1097.55ms max=1097.55ms count=1
+12-09 00:30:24.973 D/EGL_emulation( 3286): app_time_stats: avg=8199.08ms min=8199.08ms max=8199.08ms count=1
+12-09 00:30:24.996 D/EGL_emulation( 3286): app_time_stats: avg=4118.76ms min=54.44ms max=8183.08ms count=2
+12-09 00:30:26.060 D/EGL_emulation( 3286): app_time_stats: avg=1063.89ms min=1063.89ms max=1063.89ms count=1
+12-09 00:30:26.071 D/EGL_emulation( 3286): app_time_stats: avg=1098.55ms min=1098.55ms max=1098.55ms count=1
+12-09 00:30:27.502 D/EGL_emulation( 3286): app_time_stats: avg=720.99ms min=34.64ms max=1407.34ms count=2
+12-09 00:30:30.694 D/EGL_emulation( 3286): app_time_stats: avg=4622.07ms min=4622.07ms max=4622.07ms count=1
+12-09 00:30:30.718 D/EGL_emulation( 3286): app_time_stats: avg=1601.91ms min=8.40ms max=3195.42ms count=2
+12-09 00:30:31.793 D/EGL_emulation( 3286): app_time_stats: avg=1099.03ms min=1099.03ms max=1099.03ms count=1
+12-09 00:30:31.794 D/EGL_emulation( 3286): app_time_stats: avg=1075.04ms min=1075.04ms max=1075.04ms count=1
+12-09 00:30:33.045 D/EGL_emulation( 3286): app_time_stats: avg=625.44ms min=36.11ms max=1214.78ms count=2
+12-09 00:30:35.807 D/EGL_emulation( 3286): app_time_stats: avg=4013.87ms min=4013.87ms max=4013.87ms count=1
+12-09 00:30:35.822 D/EGL_emulation( 3286): app_time_stats: avg=73.77ms min=7.25ms max=1966.21ms count=35
+12-09 00:30:36.884 D/EGL_emulation( 3286): app_time_stats: avg=1061.31ms min=1061.31ms max=1061.31ms count=1
+12-09 00:30:36.891 D/EGL_emulation( 3286): app_time_stats: avg=1083.88ms min=1083.88ms max=1083.88ms count=1
+12-09 00:30:38.069 D/EGL_emulation( 3286): app_time_stats: avg=592.66ms min=27.69ms max=1157.63ms count=2
+12-09 00:30:40.855 D/EGL_emulation( 3286): app_time_stats: avg=3963.73ms min=3963.73ms max=3963.73ms count=1
+12-09 00:30:40.870 D/EGL_emulation( 3286): app_time_stats: avg=78.96ms min=7.36ms max=1978.62ms count=33
+12-09 00:30:41.958 D/EGL_emulation( 3286): app_time_stats: avg=1102.24ms min=1102.24ms max=1102.24ms count=1
+12-09 00:30:41.959 D/EGL_emulation( 3286): app_time_stats: avg=1088.48ms min=1088.48ms max=1088.48ms count=1
+12-09 00:30:49.521 D/EGL_emulation( 3286): app_time_stats: avg=3781.03ms min=16.45ms max=7545.61ms count=2
+12-09 00:30:50.536 D/EGL_emulation( 3286): app_time_stats: avg=69.41ms min=7.26ms max=589.73ms count=14
+12-09 00:30:51.883 W/TextToSpeech( 3286): stop failed: not bound to TTS engine
+12-09 00:30:51.883 W/TextToSpeech( 3286): shutdown failed: not bound to TTS engine
+12-09 00:30:51.885 I/media_kit( 3286): package:media_kit_libs_android_video detached.
+12-09 00:30:52.098 W/WindowOnBackDispatcher( 3286): sendCancelIfRunning: isInProgress=falsecallback=android.view.ViewRootImpl$$ExternalSyntheticLambda17@cf7a4ce
+12-09 00:31:39.948 I/flutter ( 3286): [IMPORTANT:flutter/shell/platform/android/android_context_gl_impeller.cc(104)] Using the Impeller rendering backend (OpenGLES).
+12-09 00:31:39.990 I/TextToSpeech( 3286): Sucessfully bound to com.google.android.tts
+12-09 00:31:39.995 I/media_kit( 3286): package:media_kit_libs_android_video attached.
+12-09 00:31:39.996 I/media_kit( 3286): Saved application context.
+12-09 00:31:40.243 W/OpenGLRenderer( 3286): Failed to choose config with EGL_SWAP_BEHAVIOR_PRESERVED, retrying without...
+12-09 00:31:40.243 W/OpenGLRenderer( 3286): Failed to initialize 101010-2 format, error = EGL_SUCCESS
+12-09 00:31:40.458 E/OpenGLRenderer( 3286): Unable to match the desired swap behavior.
+12-09 00:31:40.606 I/TextToSpeech( 3286): Connected to TTS engine
+12-09 00:31:41.573 I/TextToSpeech( 3286): Setting up the connection to TTS engine...
+12-09 00:31:41.668 I/flutter ( 3286): IsarCore using libmdbx: v0.13.8-temp-upstream-fix
+12-09 00:31:41.681 I/Choreographer( 3286): Skipped 92 frames!  The application may be doing too much work on its main thread.
+12-09 00:31:41.687 W/isarworker( 3286): type=1400 audit(0.0:219): avc:  denied  { getattr } for  path="/metadata" dev="vdd1" ino=2 scontext=u:r:untrusted_app:s0:c124,c256,c512,c768 tcontext=u:object_r:metadata_file:s0 tclass=dir permissive=0 app=com.yomihub.app
+12-09 00:31:41.691 W/isarworker( 3286): type=1400 audit(0.0:220): avc:  denied  { getattr } for  path="/metadata" dev="vdd1" ino=2 scontext=u:r:untrusted_app:s0:c124,c256,c512,c768 tcontext=u:object_r:metadata_file:s0 tclass=dir permissive=0 app=com.yomihub.app
+12-09 00:31:41.691 W/isarworker( 3286): type=1400 audit(0.0:221): avc:  denied  { getattr } for  path="/system_dlkm" dev="dm-1" ino=38 scontext=u:r:untrusted_app:s0:c124,c256,c512,c768 tcontext=u:object_r:system_dlkm_file:s0 tclass=dir permissive=0 app=com.yomihub.app
+12-09 00:31:41.691 W/isarworker( 3286): type=1400 audit(0.0:222): avc:  denied  { getattr } for  path="/system_dlkm" dev="dm-1" ino=38 scontext=u:r:untrusted_app:s0:c124,c256,c512,c768 tcontext=u:object_r:system_dlkm_file:s0 tclass=dir permissive=0 app=com.yomihub.app
+12-09 00:31:41.691 W/isarworker( 3286): type=1400 audit(0.0:223): avc:  denied  { getattr } for  path="/apex/apex-info-list.xml" dev="tmpfs" ino=71 scontext=u:r:untrusted_app:s0:c124,c256,c512,c768 tcontext=u:object_r:apex_info_file:s0 tclass=file permissive=0 app=com.yomihub.app
+12-09 00:31:41.691 W/isarworker( 3286): type=1400 audit(0.0:224): avc:  denied  { getattr } for  path="/apex/apex-info-list.xml" dev="tmpfs" ino=71 scontext=u:r:untrusted_app:s0:c124,c256,c512,c768 tcontext=u:object_r:apex_info_file:s0 tclass=file permissive=0 app=com.yomihub.app
+12-09 00:31:41.691 W/isarworker( 3286): type=1400 audit(0.0:225): avc:  denied  { getattr } for  path="/linkerconfig" dev="tmpfs" ino=3 scontext=u:r:untrusted_app:s0:c124,c256,c512,c768 tcontext=u:object_r:linkerconfig_file:s0 tclass=dir permissive=0 app=com.yomihub.app
+12-09 00:31:41.691 W/isarworker( 3286): type=1400 audit(0.0:226): avc:  denied  { getattr } for  path="/linkerconfig" dev="tmpfs" ino=3 scontext=u:r:untrusted_app:s0:c124,c256,c512,c768 tcontext=u:object_r:linkerconfig_file:s0 tclass=dir permissive=0 app=com.yomihub.app
+12-09 00:31:41.691 W/isarworker( 3286): type=1400 audit(0.0:227): avc:  denied  { getattr } for  path="/linkerconfig" dev="tmpfs" ino=3 scontext=u:r:untrusted_app:s0:c124,c256,c512,c768 tcontext=u:object_r:linkerconfig_file:s0 tclass=dir permissive=0 app=com.yomihub.app
+12-09 00:31:43.653 D/EGL_emulation( 3286): app_time_stats: avg=248.10ms min=68.88ms max=668.41ms count=5
+12-09 00:31:43.949 D/TrafficStats( 3286): tagSocket(154) with statsTag=0xffffffff, statsUid=-1
+12-09 00:31:43.976 D/TrafficStats( 3286): tagSocket(160) with statsTag=0xffffffff, statsUid=-1
+12-09 00:31:44.210 I/flutter ( 3286): [LocalLibraryScanner] _scanDirectory start: name=local, path=/storage/emulated/0/YomiHub/local, platform=android, platformVersion=UTT1.240131.001.F1 dev-keys, configuredFolders=1
+12-09 00:31:44.211 I/flutter ( 3286): [LocalLibraryScanner] configured local folders: name=local, path=/storage/emulated/0/YomiHub/local
+12-09 00:31:44.231 I/flutter ( 3286): [LocalLibraryScanner] _scanDirectory directory probe [initial]: path=/storage/emulated/0/YomiHub/local, absolutePath=/storage/emulated/0/YomiHub/local, normalizedPath=/storage/emulated/0/YomiHub/local, parent=/storage/emulated/0/YomiHub, exists=true, parentExists=true, statType=directory, statMode=(guid) rwxrwx---, modified=2026-12-06T09:45:09.234968
+12-09 00:31:44.311 I/flutter ( 3286): [LocalLibraryScanner] _scanDirectory root entries: path=/storage/emulated/0/YomiHub/local, total=1, folders=1, preview=_Directory:TestMovie
+12-09 00:31:44.339 I/flutter ( 3286): [LocalLibraryScanner] title folders: top=1, titles=1
+12-09 00:31:44.398 I/flutter ( 3286): [LocalLibraryScanner] _scanDirectory title scan: title=TestMovie, relativePath=local/TestMovie, children=0, folders=0, files=0, imageFolders=0, archives=false, videos=false, epubs=false, preview=<empty>
+12-09 00:31:44.398 I/flutter ( 3286): [LocalLibraryScanner] _scanDirectory title skipped: no supported local content found for TestMovie
+12-09 00:31:44.398 I/flutter ( 3286): [LocalLibraryScanner] _scanDirectory scan summary: folder=/storage/emulated/0/YomiHub/local, processedMangas=0, newMangas=0, newChapters=0
+12-09 00:31:44.666 D/EGL_emulation( 3286): app_time_stats: avg=34.27ms min=11.05ms max=96.51ms count=28
+12-09 00:31:45.677 D/EGL_emulation( 3286): app_time_stats: avg=25.99ms min=9.17ms max=75.43ms count=38
+12-09 00:31:46.677 D/EGL_emulation( 3286): app_time_stats: avg=28.77ms min=10.32ms max=177.63ms count=33
+12-09 00:31:57.982 D/EGL_emulation( 3286): app_time_stats: avg=538.31ms min=13.91ms max=10667.29ms count=21
+12-09 00:31:57.995 W/WindowOnBackDispatcher( 3286): OnBackInvokedCallback is not enabled for the application.
+12-09 00:31:57.995 W/WindowOnBackDispatcher( 3286): Set 'android:enableOnBackInvokedCallback="true"' in the application manifest.
+12-09 00:31:59.116 D/EGL_emulation( 3286): app_time_stats: avg=116.93ms min=11.77ms max=537.56ms count=9
+12-09 00:32:00.148 D/EGL_emulation( 3286): app_time_stats: avg=53.00ms min=11.70ms max=93.50ms count=18
+12-09 00:32:01.200 D/EGL_emulation( 3286): app_time_stats: avg=34.25ms min=4.70ms max=100.30ms count=26
+12-09 00:32:02.361 D/EGL_emulation( 3286): app_time_stats: avg=37.59ms min=2.48ms max=282.86ms count=28
+12-09 00:32:04.840 D/EGL_emulation( 3286): app_time_stats: avg=129.66ms min=5.89ms max=1479.13ms count=17
+12-09 00:32:05.043 I/VideoOutputManager( 3286): com.alexmercerind.media_kit_video.VideoOutputManager.create: 2687246552
+12-09 00:32:05.044 I/VideoOutput( 3286): onSurfaceAvailable
+12-09 00:32:05.045 D/CompatibilityChangeReporter( 3286): Compat change id reported: 236825255; UID 10124; state: ENABLED
+12-09 00:32:05.064 I/VideoOutput( 3286): newGlobalRef: object = Surface(name=null)/@0xf831499
+12-09 00:32:05.066 I/flutter ( 3286): VideoOutput.Resize
+12-09 00:32:05.071 I/flutter ( 3286): {rect: {top: 0, left: 0, width: 1, height: 1}, wid: 13390, handle: 2687246552, id: 0}
+12-09 00:32:05.958 D/EGL_emulation( 3286): app_time_stats: avg=223.59ms min=73.13ms max=472.82ms count=5
+12-09 00:32:06.101 W/VideoCapabilities( 3286): Unrecognized profile/level 0/3 for video/mpeg2
+12-09 00:32:06.102 W/VideoCapabilities( 3286): Unrecognized profile/level 0/3 for video/mpeg2
+12-09 00:32:06.134 D/CCodec  ( 3286): allocate(c2.goldfish.vp9.decoder)
+12-09 00:32:06.148 I/Codec2Client( 3286): Available Codec2 services: "default" "software"
+12-09 00:32:06.154 I/CCodec  ( 3286): setting up 'default' as default (vendor) store
+12-09 00:32:06.200 I/CCodec  ( 3286): Created component [c2.goldfish.vp9.decoder]
+12-09 00:32:06.201 D/CCodecConfig( 3286): read media type: video/x-vnd.on2.vp9
+12-09 00:32:06.210 D/ReflectedParamUpdater( 3286): extent() != 1 for single value type: algo.buffers.max-count.values
+12-09 00:32:06.211 D/ReflectedParamUpdater( 3286): extent() != 1 for single value type: output.subscribed-indices.values
+12-09 00:32:06.212 D/ReflectedParamUpdater( 3286): extent() != 1 for single value type: input.buffers.allocator-ids.values
+12-09 00:32:06.214 D/ReflectedParamUpdater( 3286): extent() != 1 for single value type: output.buffers.allocator-ids.values
+12-09 00:32:06.215 D/ReflectedParamUpdater( 3286): extent() != 1 for single value type: algo.buffers.allocator-ids.values
+12-09 00:32:06.215 D/ReflectedParamUpdater( 3286): extent() != 1 for single value type: output.buffers.pool-ids.values
+12-09 00:32:06.215 D/ReflectedParamUpdater( 3286): extent() != 1 for single value type: algo.buffers.pool-ids.values
+12-09 00:32:06.221 D/ReflectedParamUpdater( 3286): ignored struct field coded.color-format.locations
+12-09 00:32:06.222 D/CCodecConfig( 3286): ignoring local param raw.size (0xd2001800) as it is already supported
+12-09 00:32:06.222 D/CCodecConfig( 3286): ignoring local param default.color (0x5200180b) as it is already supported
+12-09 00:32:06.222 D/ReflectedParamUpdater( 3286): ignored struct field raw.hdr-static-info.mastering
+12-09 00:32:06.223 I/CCodecConfig( 3286): query failed after returning 11 values (BAD_INDEX)
+12-09 00:32:06.223 D/CCodecConfig( 3286): c2 config diff is Dict {
+12-09 00:32:06.223 D/CCodecConfig( 3286):   c2::u32 coded.pl.level = 28680
+12-09 00:32:06.223 D/CCodecConfig( 3286):   c2::u32 coded.pl.profile = 28672
+12-09 00:32:06.223 D/CCodecConfig( 3286):   c2::u32 default.color.matrix = 0
+12-09 00:32:06.223 D/CCodecConfig( 3286):   c2::u32 default.color.primaries = 0
+12-09 00:32:06.223 D/CCodecConfig( 3286):   c2::u32 default.color.range = 0
+12-09 00:32:06.223 D/CCodecConfig( 3286):   c2::u32 default.color.transfer = 0
+12-09 00:32:06.223 D/CCodecConfig( 3286):   c2::u32 input.buffers.max-size.value = 6291456
+12-09 00:32:06.223 D/CCodecConfig( 3286):   c2::u32 input.delay.value = 0
+12-09 00:32:06.223 D/CCodecConfig( 3286):   Buffer input.hdr10-plus-info.value = {
+12-09 00:32:06.223 D/CCodecConfig( 3286):   }
+12-09 00:32:06.223 D/CCodecConfig( 3286):   string input.media-type.value = "video/x-vnd.on2.vp9"
+12-09 00:32:06.223 D/CCodecConfig( 3286):   Buffer output.hdr10-plus-info.value = {
+12-09 00:32:06.223 D/CCodecConfig( 3286):   }
+12-09 00:32:06.223 D/CCodecConfig( 3286):   string output.media-type.value = "video/raw"
+12-09 00:32:06.223 D/CCodecConfig( 3286):   c2::u32 raw.max-size.height = 240
+12-09 00:32:06.223 D/CCodecConfig( 3286):   c2::u32 raw.max-size.width = 320
+12-09 00:32:06.223 D/CCodecConfig( 3286):   c2::u32 raw.pixel-format.value = 35
+12-09 00:32:06.223 D/CCodecConfig( 3286):   c2::i32 raw.rotation.flip = 0
+12-09 00:32:06.223 D/CCodecConfig( 3286):   c2::i32 raw.rotation.value = 0
+12-09 00:32:06.223 D/CCodecConfig( 3286):   c2::u32 raw.sar.height = 1
+12-09 00:32:06.223 D/CCodecConfig( 3286):   c2::u32 raw.sar.width = 1
+12-09 00:32:06.223 D/CCodecConfig( 3286):   c2::u32 raw.size.height = 240
+12-09 00:32:06.223 D/CCodecConfig( 3286):   c2::u32 raw.size.width = 320
+12-09 00:32:06.223 D/CCodecConfig( 3286):   c2::u32 raw.surface-scaling.value = 1
+12-09 00:32:06.223 D/CCodecConfig( 3286): }
+12-09 00:32:06.224 W/ColorUtils( 3286): expected specified color aspects (0:0:0:0)
+12-09 00:32:06.225 D/MediaCodec( 3286): flushMediametrics
+12-09 00:32:06.225 D/CCodec  ( 3286): [c2.goldfish.vp9.decoder] buffers are bound to CCodec for this session
+12-09 00:32:06.226 D/CCodec  ( 3286): Client requested ByteBuffer mode decoder w/o color format set: using default planar color format
+12-09 00:32:06.226 D/CCodecConfig( 3286): no c2 equivalents for flags
+12-09 00:32:06.227 D/CCodecConfig( 3286): c2 config diff is   c2::u32 raw.size.height = 1080
+12-09 00:32:06.227 D/CCodecConfig( 3286):   c2::u32 raw.size.width = 1920
+12-09 00:32:06.228 W/ColorUtils( 3286): expected specified color aspects (0:0:0:0)
+12-09 00:32:06.228 W/Codec2Client( 3286): query -- param skipped: index = 1107298332.
+12-09 00:32:06.228 D/CCodec  ( 3286): encoding statistics level = 0
+12-09 00:32:06.228 D/CCodec  ( 3286): setup formats input: AMessage(what = 0x00000000) = {
+12-09 00:32:06.228 D/CCodec  ( 3286):   int32_t height = 1080
+12-09 00:32:06.228 D/CCodec  ( 3286):   int32_t level = 256
+12-09 00:32:06.228 D/CCodec  ( 3286):   int32_t max-input-size = 6291456
+12-09 00:32:06.228 D/CCodec  ( 3286):   string mime = "video/x-vnd.on2.vp9"
+12-09 00:32:06.228 D/CCodec  ( 3286):   int32_t profile = 1
+12-09 00:32:06.228 D/CCodec  ( 3286):   int32_t width = 1920
+12-09 00:32:06.228 D/CCodec  ( 3286):   Rect crop(0, 0, 1919, 1079)
+12-09 00:32:06.228 D/CCodec  ( 3286): }
+12-09 00:32:06.228 D/CCodec  ( 3286): setup formats output: AMessage(what = 0x00000000) = {
+12-09 00:32:06.228 D/CCodec  ( 3286):   int32_t android._color-format = 2135033992
+12-09 00:32:06.228 D/CCodec  ( 3286):   int32_t android._video-scaling = 1
+12-09 00:32:06.228 D/CCodec  ( 3286):   Rect crop(0, 0, 1919, 1079)
+12-09 00:32:06.228 D/CCodec  ( 3286):   int32_t color-standard = 0
+12-09 00:32:06.228 D/CCodec  ( 3286):   int32_t color-range = 0
+12-09 00:32:06.228 D/CCodec  ( 3286):   int32_t color-transfer = 0
+12-09 00:32:06.228 D/CCodec  ( 3286):   Buffer hdr10-plus-info = {
+12-09 00:32:06.228 D/CCodec  ( 3286):   }
+12-09 00:32:06.228 D/CCodec  ( 3286):   int32_t height = 1080
+12-09 00:32:06.228 D/CCodec  ( 3286):   int32_t max-height = 240
+12-09 00:32:06.228 D/CCodec  ( 3286):   int32_t max-width = 320
+12-09 00:32:06.228 D/CCodec  ( 3286):   string mime = "video/raw"
+12-09 00:32:06.228 D/CCodec  ( 3286):   int32_t rotation-degrees = 0
+12-09 00:32:06.228 D/CCodec  ( 3286):   int32_t sar-height = 1
+12-09 00:32:06.228 D/CCodec  ( 3286):   int32_t sar-width = 1
+12-09 00:32:06.228 D/CCodec  ( 3286):   int32_t width = 1920
+12-09 00:32:06.228 D/CCodec  ( 3286):   int32_t android._dataspace = 0
+12-09 00:32:06.228 D/CCodec  ( 3286):   int32_t color-format = 19
+12-09 00:32:06.228 D/CCodec  ( 3286): }
+12-09 00:32:06.228 I/CCodecConfig( 3286): query failed after returning 11 values (BAD_INDEX)
+12-09 00:32:06.229 D/CCodecConfig( 3286): c2 config diff is   c2::u32 raw.max-size.height = 1080
+12-09 00:32:06.229 D/CCodecConfig( 3286):   c2::u32 raw.max-size.width = 1920
+12-09 00:32:06.229 W/ColorUtils( 3286): expected specified color aspects (0:0:0:0)
+12-09 00:32:06.231 W/Codec2Client( 3286): query -- param skipped: index = 1342179345.
+12-09 00:32:06.231 W/Codec2Client( 3286): query -- param skipped: index = 2415921170.
+12-09 00:32:06.231 W/Codec2Client( 3286): query -- param skipped: index = 2684356609.
+12-09 00:32:06.231 D/C2Store ( 3286): Using DMABUF Heaps
+12-09 00:32:06.232 D/CCodecBufferChannel( 3286): [c2.goldfish.vp9.decoder#930] Created input block pool with allocatorID 16 => poolID 17 - OK (0)
+12-09 00:32:06.232 D/CCodecBufferChannel( 3286): [c2.goldfish.vp9.decoder#930] Configured output block pool ids 1 => OK
+12-09 00:32:06.235 I/DMABUFHEAPS( 3286): Using DMA-BUF heap named: system
+12-09 00:32:06.262 D/CCodecBufferChannel( 3286): [c2.goldfish.vp9.decoder#930] MediaCodec discarded an unknown buffer
+12-09 00:32:06.262 D/CCodecBufferChannel( 3286): [c2.goldfish.vp9.decoder#930] MediaCodec discarded an unknown buffer
+12-09 00:32:06.263 I/CCodecConfig( 3286): query failed after returning 11 values (BAD_INDEX)
+12-09 00:32:06.265 W/Codec2Client( 3286): query -- param skipped: index = 1342179345.
+12-09 00:32:06.265 W/Codec2Client( 3286): query -- param skipped: index = 2415921170.
+12-09 00:32:06.267 D/CCodecBufferChannel( 3286): [c2.goldfish.vp9.decoder#930] MediaCodec discarded an unknown buffer
+12-09 00:32:06.267 D/CCodecBufferChannel( 3286): [c2.goldfish.vp9.decoder#930] MediaCodec discarded an unknown buffer
+12-09 00:32:06.268 I/CCodecConfig( 3286): query failed after returning 11 values (BAD_INDEX)
+12-09 00:32:06.270 W/Codec2Client( 3286): query -- param skipped: index = 1342179345.
+12-09 00:32:06.270 W/Codec2Client( 3286): query -- param skipped: index = 2415921170.
+12-09 00:32:06.407 D/CCodecConfig( 3286): c2 config diff is   c2::u32 raw.crop.height = 1080
+12-09 00:32:06.407 D/CCodecConfig( 3286):   c2::u32 raw.crop.left = 0
+12-09 00:32:06.407 D/CCodecConfig( 3286):   c2::u32 raw.crop.top = 0
+12-09 00:32:06.407 D/CCodecConfig( 3286):   c2::u32 raw.crop.width = 1920
+12-09 00:32:06.408 W/ColorUtils( 3286): expected specified color aspects (0:0:0:0)
+12-09 00:32:06.413 D/CCodecBuffers( 3286): [c2.goldfish.vp9.decoder#930:2D-BB-Output] updating image-data
+12-09 00:32:06.413 D/CCodecBuffers( 3286): [c2.goldfish.vp9.decoder#930:2D-BB-Output] updating stride = 1920, width: 1920, height: 1080
+12-09 00:32:06.414 D/CCodecBuffers( 3286): [c2.goldfish.vp9.decoder#930:2D-BB-Output] updating vstride = 1080
+12-09 00:32:06.760 I/VideoOutputManager( 3286): com.alexmercerind.media_kit_video.VideoOutputManager.setSurfaceSize: 2687246552 1920 1080
+12-09 00:32:06.760 I/VideoOutput( 3286): onSurfaceAvailable
+12-09 00:32:06.765 I/VideoOutput( 3286): newGlobalRef: object = Surface(name=null)/@0x5d5933f
+12-09 00:32:06.767 I/flutter ( 3286): VideoOutput.Resize
+12-09 00:32:06.767 I/flutter ( 3286): {rect: {top: 0, left: 0, width: 1920, height: 1080}, wid: 13990, handle: 2687246552, id: 0}
+12-09 00:32:06.807 W/System  ( 3286): A resource failed to call end. 
+12-09 00:32:06.865 I/CCodecConfig( 3286): query failed after returning 11 values (BAD_INDEX)
+12-09 00:32:06.867 W/Codec2Client( 3286): query -- param skipped: index = 1342179345.
+12-09 00:32:06.867 W/Codec2Client( 3286): query -- param skipped: index = 2415921170.
+12-09 00:32:06.868 D/CCodecBufferChannel( 3286): [c2.goldfish.vp9.decoder#930] MediaCodec discarded an unknown buffer
+12-09 00:32:06.868 D/CCodecBufferChannel( 3286): [c2.goldfish.vp9.decoder#930] MediaCodec discarded an unknown buffer
+12-09 00:32:06.868 D/CCodecBufferChannel( 3286): [c2.goldfish.vp9.decoder#930] MediaCodec discarded an unknown buffer
+12-09 00:32:06.868 D/CCodecBufferChannel( 3286): [c2.goldfish.vp9.decoder#930] MediaCodec discarded an unknown buffer
+12-09 00:32:06.876 I/hw-BpHwBinder( 3286): onLastStrongRef automatically unlinking death recipients
+12-09 00:32:06.889 D/MediaCodec( 3286): flushMediametrics
+12-09 00:32:06.891 D/MediaCodec( 3286): flushMediametrics
+12-09 00:32:06.891 W/MediaCodec( 3286): no metrics handle found
+12-09 00:32:06.898 E/EGL_emulation( 3286): tid 6393: eglCreateContext(1755): error 0x3004 (EGL_BAD_ATTRIBUTE)
+12-09 00:32:07.088 D/CCodec  ( 3286): allocate(c2.goldfish.vp9.decoder)
+12-09 00:32:07.089 I/CCodec  ( 3286): setting up 'default' as default (vendor) store
+12-09 00:32:07.092 I/CCodec  ( 3286): Created component [c2.goldfish.vp9.decoder]
+12-09 00:32:07.092 D/CCodecConfig( 3286): read media type: video/x-vnd.on2.vp9
+12-09 00:32:07.092 D/ReflectedParamUpdater( 3286): extent() != 1 for single value type: algo.buffers.max-count.values
+12-09 00:32:07.093 D/ReflectedParamUpdater( 3286): extent() != 1 for single value type: output.subscribed-indices.values
+12-09 00:32:07.093 D/ReflectedParamUpdater( 3286): extent() != 1 for single value type: input.buffers.allocator-ids.values
+12-09 00:32:07.093 D/ReflectedParamUpdater( 3286): extent() != 1 for single value type: output.buffers.allocator-ids.values
+12-09 00:32:07.093 D/ReflectedParamUpdater( 3286): extent() != 1 for single value type: algo.buffers.allocator-ids.values
+12-09 00:32:07.093 D/ReflectedParamUpdater( 3286): extent() != 1 for single value type: output.buffers.pool-ids.values
+12-09 00:32:07.093 D/ReflectedParamUpdater( 3286): extent() != 1 for single value type: algo.buffers.pool-ids.values
+12-09 00:32:07.094 D/ReflectedParamUpdater( 3286): ignored struct field coded.color-format.locations
+12-09 00:32:07.095 D/CCodecConfig( 3286): ignoring local param raw.size (0xd2001800) as it is already supported
+12-09 00:32:07.095 D/CCodecConfig( 3286): ignoring local param default.color (0x5200180b) as it is already supported
+12-09 00:32:07.095 D/ReflectedParamUpdater( 3286): ignored struct field raw.hdr-static-info.mastering
+12-09 00:32:07.096 I/CCodecConfig( 3286): query failed after returning 11 values (BAD_INDEX)
+12-09 00:32:07.096 D/CCodecConfig( 3286): c2 config diff is Dict {
+12-09 00:32:07.096 D/CCodecConfig( 3286):   c2::u32 coded.pl.level = 28680
+12-09 00:32:07.096 D/CCodecConfig( 3286):   c2::u32 coded.pl.profile = 28672
+12-09 00:32:07.096 D/CCodecConfig( 3286):   c2::u32 default.color.matrix = 0
+12-09 00:32:07.096 D/CCodecConfig( 3286):   c2::u32 default.color.primaries = 0
+12-09 00:32:07.096 D/CCodecConfig( 3286):   c2::u32 default.color.range = 0
+12-09 00:32:07.096 D/CCodecConfig( 3286):   c2::u32 default.color.transfer = 0
+12-09 00:32:07.096 D/CCodecConfig( 3286):   c2::u32 input.buffers.max-size.value = 6291456
+12-09 00:32:07.096 D/CCodecConfig( 3286):   c2::u32 input.delay.value = 0
+12-09 00:32:07.096 D/CCodecConfig( 3286):   Buffer input.hdr10-plus-info.value = {
+12-09 00:32:07.096 D/CCodecConfig( 3286):   }
+12-09 00:32:07.096 D/CCodecConfig( 3286):   string input.media-type.value = "video/x-vnd.on2.vp9"
+12-09 00:32:07.096 D/CCodecConfig( 3286):   Buffer output.hdr10-plus-info.value = {
+12-09 00:32:07.096 D/CCodecConfig( 3286):   }
+12-09 00:32:07.096 D/CCodecConfig( 3286):   string output.media-type.value = "video/raw"
+12-09 00:32:07.096 D/CCodecConfig( 3286):   c2::u32 raw.max-size.height = 240
+12-09 00:32:07.096 D/CCodecConfig( 3286):   c2::u32 raw.max-size.width = 320
+12-09 00:32:07.096 D/CCodecConfig( 3286):   c2::u32 raw.pixel-format.value = 35
+12-09 00:32:07.096 D/CCodecConfig( 3286):   c2::i32 raw.rotation.flip = 0
+12-09 00:32:07.096 D/CCodecConfig( 3286):   c2::i32 raw.rotation.value = 0
+12-09 00:32:07.096 D/CCodecConfig( 3286):   c2::u32 raw.sar.height = 1
+12-09 00:32:07.096 D/CCodecConfig( 3286):   c2::u32 raw.sar.width = 1
+12-09 00:32:07.096 D/CCodecConfig( 3286):   c2::u32 raw.size.height = 240
+12-09 00:32:07.096 D/CCodecConfig( 3286):   c2::u32 raw.size.width = 320
+12-09 00:32:07.096 D/CCodecConfig( 3286):   c2::u32 raw.surface-scaling.value = 1
+12-09 00:32:07.096 D/CCodecConfig( 3286): }
+12-09 00:32:07.096 W/ColorUtils( 3286): expected specified color aspects (0:0:0:0)
+12-09 00:32:07.098 D/MediaCodec( 3286): flushMediametrics
+12-09 00:32:07.098 D/SurfaceUtils( 3286): connecting to surface 0xa10cfbf8, reason connectToSurface
+12-09 00:32:07.098 I/MediaCodec( 3286): [c2.goldfish.vp9.decoder] setting surface generation to 3364865
+12-09 00:32:07.098 D/SurfaceUtils( 3286): disconnecting from surface 0xa10cfbf8, reason connectToSurface(reconnect)
+12-09 00:32:07.098 D/SurfaceUtils( 3286): connecting to surface 0xa10cfbf8, reason connectToSurface(reconnect)
+12-09 00:32:07.099 D/CCodec  ( 3286): [c2.goldfish.vp9.decoder] buffers are bound to CCodec for this session
+12-09 00:32:07.099 D/CCodecConfig( 3286): no c2 equivalents for native-window
+12-09 00:32:07.099 D/CCodecConfig( 3286): no c2 equivalents for flags
+12-09 00:32:07.099 D/CCodecConfig( 3286): config failed => CORRUPTED
+12-09 00:32:07.099 D/CCodecConfig( 3286): c2 config diff is   c2::u32 raw.size.height = 1080
+12-09 00:32:07.099 D/CCodecConfig( 3286):   c2::u32 raw.size.width = 1920
+12-09 00:32:07.100 W/Codec2Client( 3286): query -- param skipped: index = 1107298332.
+12-09 00:32:07.100 D/CCodec  ( 3286): encoding statistics level = 0
+12-09 00:32:07.100 D/CCodec  ( 3286): setup formats input: AMessage(what = 0x00000000) = {
+12-09 00:32:07.100 D/CCodec  ( 3286):   int32_t height = 1080
+12-09 00:32:07.100 D/CCodec  ( 3286):   int32_t level = 256
+12-09 00:32:07.100 D/CCodec  ( 3286):   int32_t max-input-size = 6291456
+12-09 00:32:07.100 D/CCodec  ( 3286):   string mime = "video/x-vnd.on2.vp9"
+12-09 00:32:07.100 D/CCodec  ( 3286):   int32_t profile = 1
+12-09 00:32:07.100 D/CCodec  ( 3286):   int32_t width = 1920
+12-09 00:32:07.100 D/CCodec  ( 3286):   Rect crop(0, 0, 1919, 1079)
+12-09 00:32:07.100 D/CCodec  ( 3286): }
+12-09 00:32:07.100 D/CCodec  ( 3286): setup formats output: AMessage(what = 0x00000000) = {
+12-09 00:32:07.100 D/CCodec  ( 3286):   int32_t android._color-format = 2135033992
+12-09 00:32:07.100 D/CCodec  ( 3286):   int32_t android._video-scaling = 1
+12-09 00:32:07.100 D/CCodec  ( 3286):   Rect crop(0, 0, 1919, 1079)
+12-09 00:32:07.100 D/CCodec  ( 3286):   int32_t color-standard = 1
+12-09 00:32:07.100 D/CCodec  ( 3286):   int32_t color-range = 2
+12-09 00:32:07.100 D/CCodec  ( 3286):   int32_t color-transfer = 3
+12-09 00:32:07.100 D/CCodec  ( 3286):   Buffer hdr10-plus-info = {
+12-09 00:32:07.100 D/CCodec  ( 3286):   }
+12-09 00:32:07.100 D/CCodec  ( 3286):   int32_t height = 1080
+12-09 00:32:07.100 D/CCodec  ( 3286):   int32_t max-height = 240
+12-09 00:32:07.100 D/CCodec  ( 3286):   int32_t max-width = 320
+12-09 00:32:07.100 D/CCodec  ( 3286):   string mime = "video/raw"
+12-09 00:32:07.100 D/CCodec  ( 3286):   int32_t rotation-degrees = 0
+12-09 00:32:07.100 D/CCodec  ( 3286):   int32_t sar-height = 1
+12-09 00:32:07.100 D/CCodec  ( 3286):   int32_t sar-width = 1
+12-09 00:32:07.100 D/CCodec  ( 3286):   int32_t width = 1920
+12-09 00:32:07.100 D/CCodec  ( 3286):   int32_t android._dataspace = 260
+12-09 00:32:07.100 D/CCodec  ( 3286):   int32_t color-format = 2130708361
+12-09 00:32:07.100 D/CCodec  ( 3286): }
+12-09 00:32:07.100 I/CCodecConfig( 3286): query failed after returning 11 values (BAD_INDEX)
+12-09 00:32:07.100 D/CCodecConfig( 3286): c2 config diff is   c2::u32 raw.max-size.height = 1080
+12-09 00:32:07.100 D/CCodecConfig( 3286):   c2::u32 raw.max-size.width = 1920
+12-09 00:32:07.102 W/Codec2Client( 3286): query -- param skipped: index = 1342179345.
+12-09 00:32:07.102 W/Codec2Client( 3286): query -- param skipped: index = 2415921170.
+12-09 00:32:07.103 W/Codec2Client( 3286): query -- param skipped: index = 2684356609.
+12-09 00:32:07.103 D/CCodecBufferChannel( 3286): [c2.goldfish.vp9.decoder#131] Created input block pool with allocatorID 16 => poolID 18 - OK (0)
+12-09 00:32:07.103 D/CCodecBufferChannel( 3286): [c2.goldfish.vp9.decoder#131] Query output surface allocator returned 0 params => BAD_INDEX (6)
+12-09 00:32:07.103 I/CCodecBufferChannel( 3286): [c2.goldfish.vp9.decoder#131] Created output block pool with allocatorID 18 => poolID 17 - OK
+12-09 00:32:07.103 D/CCodecBufferChannel( 3286): [c2.goldfish.vp9.decoder#131] Configured output block pool ids 17 => OK
+12-09 00:32:07.103 D/Codec2-OutputBufferQueue( 3286): remote graphic buffer migration 0/0
+12-09 00:32:07.103 D/Codec2Client( 3286): setOutputSurface -- failed to set consumer usage (6/BAD_INDEX)
+12-09 00:32:07.103 D/Codec2Client( 3286): setOutputSurface -- generation=3364865 consumer usage=0x900
+12-09 00:32:07.117 D/Codec2Client( 3286): Surface configure completed
+12-09 00:32:07.230 I/CCodecConfig( 3286): query failed after returning 11 values (BAD_INDEX)
+12-09 00:32:07.232 W/Codec2Client( 3286): query -- param skipped: index = 1342179345.
+12-09 00:32:07.232 W/Codec2Client( 3286): query -- param skipped: index = 2415921170.
+12-09 00:32:07.234 D/CCodecBufferChannel( 3286): [c2.goldfish.vp9.decoder#131] MediaCodec discarded an unknown buffer
+12-09 00:32:07.235 I/CCodecConfig( 3286): query failed after returning 11 values (BAD_INDEX)
+12-09 00:32:07.237 W/Codec2Client( 3286): query -- param skipped: index = 1342179345.
+12-09 00:32:07.237 W/Codec2Client( 3286): query -- param skipped: index = 2415921170.
+12-09 00:32:07.316 D/EGL_emulation( 3286): app_time_stats: avg=452.47ms min=126.71ms max=618.43ms count=3
+12-09 00:32:07.814 D/CCodecConfig( 3286): c2 config diff is   c2::u32 raw.crop.height = 1080
+12-09 00:32:07.814 D/CCodecConfig( 3286):   c2::u32 raw.crop.left = 0
+12-09 00:32:07.814 D/CCodecConfig( 3286):   c2::u32 raw.crop.top = 0
+12-09 00:32:07.814 D/CCodecConfig( 3286):   c2::u32 raw.crop.width = 1920
+12-09 00:32:08.425 D/EGL_emulation( 3286): app_time_stats: avg=168.68ms min=14.95ms max=567.19ms count=7
+12-09 00:32:08.437 D/EGL_emulation( 3286): app_time_stats: avg=280.00ms min=85.68ms max=698.11ms count=4
+12-09 00:32:08.794 D/com.yomihub.app( 3286): PlayerBase::PlayerBase()
+12-09 00:32:08.795 D/com.yomihub.app( 3286): TrackPlayerBase::TrackPlayerBase()
+12-09 00:32:08.795 I/libOpenSLES( 3286): Emulating old channel mask behavior (ignoring positional mask 0x3, using default mask 0x3 based on channel count of 2)
+12-09 00:32:08.839 E/libOpenSLES( 3286): Configuration error: unknown key
+12-09 00:32:08.839 W/libOpenSLES( 3286): Leaving AndroidConfiguration::GetConfiguration (SL_RESULT_PARAMETER_INVALID)
+12-09 00:32:08.839 D/com.yomihub.app( 3286): PlayerBase::stop() from IPlayer
+12-09 00:32:08.839 D/AudioTrack( 3286): stop(16): called with 0 frames delivered
+12-09 00:32:08.989 I/CCodecConfig( 3286): query failed after returning 11 values (BAD_INDEX)
+12-09 00:32:08.993 W/Codec2Client( 3286): query -- param skipped: index = 1342179345.
+12-09 00:32:08.993 W/Codec2Client( 3286): query -- param skipped: index = 2415921170.
+12-09 00:32:08.994 D/CCodecBufferChannel( 3286): [c2.goldfish.vp9.decoder#131] MediaCodec discarded an unknown buffer
+12-09 00:32:08.994 D/CCodecBufferChannel( 3286): [c2.goldfish.vp9.decoder#131] MediaCodec discarded an unknown buffer
+12-09 00:32:08.994 D/CCodecBufferChannel( 3286): [c2.goldfish.vp9.decoder#131] MediaCodec discarded an unknown buffer
+12-09 00:32:08.994 D/CCodecBufferChannel( 3286): [c2.goldfish.vp9.decoder#131] MediaCodec discarded an unknown buffer
+12-09 00:32:08.994 I/CCodecConfig( 3286): query failed after returning 11 values (BAD_INDEX)
+12-09 00:32:08.995 W/Codec2Client( 3286): query -- param skipped: index = 1342179345.
+12-09 00:32:08.996 W/Codec2Client( 3286): query -- param skipped: index = 2415921170.
+12-09 00:32:09.058 I/CCodecConfig( 3286): query failed after returning 11 values (BAD_INDEX)
+12-09 00:32:09.065 W/Codec2Client( 3286): query -- param skipped: index = 1342179345.
+12-09 00:32:09.065 W/Codec2Client( 3286): query -- param skipped: index = 2415921170.
+12-09 00:32:09.067 D/CCodecBufferChannel( 3286): [c2.goldfish.vp9.decoder#131] MediaCodec discarded an unknown buffer
+12-09 00:32:09.068 D/CCodecBufferChannel( 3286): [c2.goldfish.vp9.decoder#131] MediaCodec discarded an unknown buffer
+12-09 00:32:09.068 D/CCodecBufferChannel( 3286): [c2.goldfish.vp9.decoder#131] MediaCodec discarded an unknown buffer
+12-09 00:32:09.068 D/CCodecBufferChannel( 3286): [c2.goldfish.vp9.decoder#131] MediaCodec discarded an unknown buffer
+12-09 00:32:09.070 D/SurfaceUtils( 3286): disconnecting from surface 0xa10cfbf8, reason disconnectFromSurface
+12-09 00:32:09.159 D/MediaCodec( 3286): flushMediametrics
+12-09 00:32:09.159 D/MediaCodec( 3286): flushMediametrics
+12-09 00:32:09.159 W/MediaCodec( 3286): no metrics handle found
+12-09 00:32:09.165 I/hw-BpHwBinder( 3286): onLastStrongRef automatically unlinking death recipients
+12-09 00:32:09.711 D/EGL_emulation( 3286): app_time_stats: avg=212.18ms min=47.55ms max=406.71ms count=6
+12-09 00:32:10.532 D/CCodec  ( 3286): allocate(c2.goldfish.h264.decoder)
+12-09 00:32:10.540 I/CCodec  ( 3286): setting up 'default' as default (vendor) store
+12-09 00:32:10.549 I/CCodec  ( 3286): Created component [c2.goldfish.h264.decoder]
+12-09 00:32:10.549 D/CCodecConfig( 3286): read media type: video/avc
+12-09 00:32:10.549 D/ReflectedParamUpdater( 3286): extent() != 1 for single value type: algo.buffers.max-count.values
+12-09 00:32:10.550 D/ReflectedParamUpdater( 3286): extent() != 1 for single value type: output.subscribed-indices.values
+12-09 00:32:10.550 D/ReflectedParamUpdater( 3286): extent() != 1 for single value type: input.buffers.allocator-ids.values
+12-09 00:32:10.550 D/ReflectedParamUpdater( 3286): extent() != 1 for single value type: output.buffers.allocator-ids.values
+12-09 00:32:10.550 D/ReflectedParamUpdater( 3286): extent() != 1 for single value type: algo.buffers.allocator-ids.values
+12-09 00:32:10.550 D/ReflectedParamUpdater( 3286): extent() != 1 for single value type: output.buffers.pool-ids.values
+12-09 00:32:10.550 D/ReflectedParamUpdater( 3286): extent() != 1 for single value type: algo.buffers.pool-ids.values
+12-09 00:32:10.550 D/ReflectedParamUpdater( 3286): ignored struct field coded.color-format.locations
+12-09 00:32:10.551 D/CCodecConfig( 3286): ignoring local param raw.size (0xd2001800) as it is already supported
+12-09 00:32:10.551 D/CCodecConfig( 3286): ignoring local param default.color (0x5200180b) as it is already supported
+12-09 00:32:10.551 D/ReflectedParamUpdater( 3286): ignored struct field raw.hdr-static-info.mastering
+12-09 00:32:10.552 I/CCodecConfig( 3286): query failed after returning 12 values (BAD_INDEX)
+12-09 00:32:10.552 D/CCodecConfig( 3286): c2 config diff is Dict {
+12-09 00:32:10.552 D/CCodecConfig( 3286):   c2::u32 coded.pl.level = 20496
+12-09 00:32:10.552 D/CCodecConfig( 3286):   c2::u32 coded.pl.profile = 20481
+12-09 00:32:10.552 D/CCodecConfig( 3286):   c2::u32 coded.vui.color.matrix = 0
+12-09 00:32:10.552 D/CCodecConfig( 3286):   c2::u32 coded.vui.color.primaries = 0
+12-09 00:32:10.552 D/CCodecConfig( 3286):   c2::u32 coded.vui.color.range = 2
+12-09 00:32:10.552 D/CCodecConfig( 3286):   c2::u32 coded.vui.color.transfer = 0
+12-09 00:32:10.552 D/CCodecConfig( 3286):   c2::u32 default.color.matrix = 0
+12-09 00:32:10.552 D/CCodecConfig( 3286):   c2::u32 default.color.primaries = 0
+12-09 00:32:10.552 D/CCodecConfig( 3286):   c2::u32 default.color.range = 0
+12-09 00:32:10.552 D/CCodecConfig( 3286):   c2::u32 default.color.transfer = 0
+12-09 00:32:10.552 D/CCodecConfig( 3286):   c2::u32 input.buffers.max-size.value = 6291456
+12-09 00:32:10.552 D/CCodecConfig( 3286):   c2::u32 input.delay.value = 0
+12-09 00:32:10.552 D/CCodecConfig( 3286):   string input.media-type.value = "video/avc"
+12-09 00:32:10.552 D/CCodecConfig( 3286):   c2::u32 output.delay.value = 8
+12-09 00:32:10.552 D/CCodecConfig( 3286):   string output.media-type.value = "video/raw"
+12-09 00:32:10.552 D/CCodecConfig( 3286):   c2::u32 raw.color.matrix = 0
+12-09 00:32:10.552 D/CCodecConfig( 3286):   c2::u32 raw.color.primaries = 0
+12-09 00:32:10.552 D/CCodecConfig( 3286):   c2::u32 raw.color.range = 2
+12-09 00:32:10.552 D/CCodecConfig( 3286):   c2::u32 raw.color.transfer = 0
+12-09 00:32:10.552 D/CCodecConfig( 3286):   c2::u32 raw.max-size.height = 240
+12-09 00:32:10.552 D/CCodecConfig( 3286):   c2::u32 raw.max-size.width = 320
+12-09 00:32:10.552 D/CCodecConfig( 3286):   c2::u32 raw.pixel-format.value = 35
+12-09 00:32:10.552 D/CCodecConfig( 3286):   c2::i32 raw.rotation.flip = 0
+12-09 00:32:10.552 D/CCodecConfig( 3286):   c2::i32 raw.rotation.value = 0
+12-09 00:32:10.552 D/CCodecConfig( 3286):   c2::u32 raw.sar.height = 1
+12-09 00:32:10.552 D/CCodecConfig( 3286):   c2::u32 raw.sar.width = 1
+12-09 00:32:10.552 D/CCodecConfig( 3286):   c2::u32 raw.size.height = 240
+12-09 00:32:10.552 D/CCodecConfig( 3286):   c2::u32 raw.size.width = 320
+12-09 00:32:10.552 D/CCodecConfig( 3286):   c2:
+12-09 00:32:10.553 W/ColorUtils( 3286): expected specified color aspects (2:0:0:0)
+12-09 00:32:10.573 D/MediaCodec( 3286): flushMediametrics
+12-09 00:32:10.573 D/SurfaceUtils( 3286): connecting to surface 0xa10cfbf8, reason connectToSurface
+12-09 00:32:10.574 I/MediaCodec( 3286): [c2.goldfish.h264.decoder] setting surface generation to 3364866
+12-09 00:32:10.574 D/SurfaceUtils( 3286): disconnecting from surface 0xa10cfbf8, reason connectToSurface(reconnect)
+12-09 00:32:10.574 D/SurfaceUtils( 3286): connecting to surface 0xa10cfbf8, reason connectToSurface(reconnect)
+12-09 00:32:10.574 D/CCodec  ( 3286): [c2.goldfish.h264.decoder] buffers are bound to CCodec for this session
+12-09 00:32:10.574 D/CCodecConfig( 3286): no c2 equivalents for csd-1
+12-09 00:32:10.574 D/CCodecConfig( 3286): no c2 equivalents for native-window
+12-09 00:32:10.574 D/CCodecConfig( 3286): no c2 equivalents for flags
+12-09 00:32:10.574 D/CCodecConfig( 3286): config failed => CORRUPTED
+12-09 00:32:10.575 D/CCodecConfig( 3286): c2 config diff is   c2::u32 raw.size.height = 720
+12-09 00:32:10.575 D/CCodecConfig( 3286):   c2::u32 raw.size.width = 1280
+12-09 00:32:10.575 W/Codec2Client( 3286): query -- param skipped: index = 1107298332.
+12-09 00:32:10.575 D/CCodec  ( 3286): encoding statistics level = 0
+12-09 00:32:10.575 D/CCodec  ( 3286): setup formats input: AMessage(what = 0x00000000) = {
+12-09 00:32:10.575 D/CCodec  ( 3286):   int32_t height = 720
+12-09 00:32:10.575 D/CCodec  ( 3286):   int32_t level = 65536
+12-09 00:32:10.575 D/CCodec  ( 3286):   int32_t max-input-size = 6291456
+12-09 00:32:10.575 D/CCodec  ( 3286):   string mime = "video/avc"
+12-09 00:32:10.575 D/CCodec  ( 3286):   int32_t profile = 65536
+12-09 00:32:10.575 D/CCodec  ( 3286):   int32_t width = 1280
+12-09 00:32:10.575 D/CCodec  ( 3286):   Rect crop(0, 0, 1279, 719)
+12-09 00:32:10.575 D/CCodec  ( 3286): }
+12-09 00:32:10.575 D/CCodec  ( 3286): setup formats output: AMessage(what = 0x00000000) = {
+12-09 00:32:10.575 D/CCodec  ( 3286):   int32_t android._color-format = 2135033992
+12-09 00:32:10.575 D/CCodec  ( 3286):   int32_t android._video-scaling = 1
+12-09 00:32:10.575 D/CCodec  ( 3286):   int32_t rotation-degrees = 0
+12-09 00:32:10.575 D/CCodec  ( 3286):   int32_t color-standard = 1
+12-09 00:32:10.575 D/CCodec  ( 3286):   int32_t color-range = 2
+12-09 00:32:10.575 D/CCodec  ( 3286):   int32_t color-transfer = 3
+12-09 00:32:10.575 D/CCodec  ( 3286):   int32_t sar-height = 1
+12-09 00:32:10.575 D/CCodec  ( 3286):   int32_t sar-width = 1
+12-09 00:32:10.575 D/CCodec  ( 3286):   Rect crop(0, 0, 1279, 719)
+12-09 00:32:10.575 D/CCodec  ( 3286):   int32_t width = 1280
+12-09 00:32:10.575 D/CCodec  ( 3286):   int32_t height = 720
+12-09 00:32:10.575 D/CCodec  ( 3286):   int32_t max-height = 240
+12-09 00:32:10.575 D/CCodec  ( 3286):   int32_t max-width = 320
+12-09 00:32:10.575 D/CCodec  ( 3286):   string mime = "video/raw"
+12-09 00:32:10.575 D/CCodec  ( 3286):   int32_t android._dataspace = 260
+12-09 00:32:10.575 D/CCodec  ( 3286):   int32_t color-format = 2130708361
+12-09 00:32:10.575 D/CCodec  ( 3286): }
+12-09 00:32:10.575 I/CCodecConfig( 3286): query failed after returning 12 values (BAD_INDEX)
+12-09 00:32:10.575 D/CCodecConfig( 3286): c2 config diff is   c2::u32 raw.max-size.height = 720
+12-09 00:32:10.575 D/CCodecConfig( 3286):   c2::u32 raw.max-size.width = 1280
+12-09 00:32:10.576 W/Codec2Client( 3286): query -- param skipped: index = 1342179345.
+12-09 00:32:10.576 W/Codec2Client( 3286): query -- param skipped: index = 2415921170.
+12-09 00:32:10.576 W/Codec2Client( 3286): query -- param skipped: index = 1610614798.
+12-09 00:32:10.576 W/Codec2Client( 3286): query -- param skipped: index = 2684356609.
+12-09 00:32:10.576 D/CCodecBufferChannel( 3286): [c2.goldfish.h264.decoder#154] Created input block pool with allocatorID 16 => poolID 19 - OK (0)
+12-09 00:32:10.576 D/CCodecBufferChannel( 3286): [c2.goldfish.h264.decoder#154] Query output surface allocator returned 0 params => BAD_INDEX (6)
+12-09 00:32:10.577 I/CCodecBufferChannel( 3286): [c2.goldfish.h264.decoder#154] Created output block pool with allocatorID 18 => poolID 18 - OK
+12-09 00:32:10.577 D/CCodecBufferChannel( 3286): [c2.goldfish.h264.decoder#154] Configured output block pool ids 18 => OK
+12-09 00:32:10.577 D/Codec2-OutputBufferQueue( 3286): remote graphic buffer migration 0/0
+12-09 00:32:10.577 D/Codec2Client( 3286): setOutputSurface -- failed to set consumer usage (6/BAD_INDEX)
+12-09 00:32:10.577 D/Codec2Client( 3286): setOutputSurface -- generation=3364866 consumer usage=0x900
+12-09 00:32:10.599 D/Codec2Client( 3286): Surface configure completed
+12-09 00:32:11.013 D/CCodecBufferChannel( 3286): [c2.goldfish.h264.decoder#154] Ignoring stale input buffer done callback: last flush index = 0, frameIndex = 0
+12-09 00:32:11.028 D/CCodecBufferChannel( 3286): [c2.goldfish.h264.decoder#154] MediaCodec discarded an unknown buffer
+12-09 00:32:11.029 D/CCodecBufferChannel( 3286): [c2.goldfish.h264.decoder#154] MediaCodec discarded an unknown buffer
+12-09 00:32:11.030 D/CCodecBufferChannel( 3286): [c2.goldfish.h264.decoder#154] MediaCodec discarded an unknown buffer
+12-09 00:32:11.035 I/CCodecConfig( 3286): query failed after returning 12 values (BAD_INDEX)
+12-09 00:32:11.050 W/Codec2Client( 3286): query -- param skipped: index = 1342179345.
+12-09 00:32:11.050 W/Codec2Client( 3286): query -- param skipped: index = 2415921170.
+12-09 00:32:11.050 W/Codec2Client( 3286): query -- param skipped: index = 1610614798.
+12-09 00:32:11.060 I/CCodecConfig( 3286): query failed after returning 12 values (BAD_INDEX)
+12-09 00:32:11.066 W/Codec2Client( 3286): query -- param skipped: index = 1342179345.
+12-09 00:32:11.066 W/Codec2Client( 3286): query -- param skipped: index = 2415921170.
+12-09 00:32:11.066 W/Codec2Client( 3286): query -- param skipped: index = 1610614798.
+12-09 00:32:11.319 D/BufferPoolAccessor2.0( 3286): bufferpool2 0xec2dd5c8 : 0(0 size) total buffers - 0(0 size) used buffers - 19/23 (recycle/alloc) - 4/14 (fetch/transfer)
+12-09 00:32:11.319 D/BufferPoolAccessor2.0( 3286): evictor expired: 1, evicted: 1
+12-09 00:32:11.392 D/CCodecBufferChannel( 3286): [c2.goldfish.h264.decoder#154] Ignoring stale input buffer done callback: last flush index = 2, frameIndex = 2
+12-09 00:32:11.467 D/CCodecConfig( 3286): c2 config diff is   c2::u32 raw.color.matrix = 1
+12-09 00:32:11.467 D/CCodecConfig( 3286):   c2::u32 raw.color.primaries = 1
+12-09 00:32:11.467 D/CCodecConfig( 3286):   c2::u32 raw.color.transfer = 3
+12-09 00:32:11.467 D/CCodecConfig( 3286):   c2::u32 raw.crop.height = 720
+12-09 00:32:11.467 D/CCodecConfig( 3286):   c2::u32 raw.crop.left = 0
+12-09 00:32:11.467 D/CCodecConfig( 3286):   c2::u32 raw.crop.top = 0
+12-09 00:32:11.467 D/CCodecConfig( 3286):   c2::u32 raw.crop.width = 1280
+12-09 00:32:11.603 D/EGL_emulation( 3286): app_time_stats: avg=453.97ms min=4.53ms max=2436.33ms count=7
+12-09 00:32:11.635 D/EGL_emulation( 3286): app_time_stats: avg=378.38ms min=13.39ms max=1096.82ms count=5
+12-09 00:32:11.913 I/VideoOutputManager( 3286): com.alexmercerind.media_kit_video.VideoOutputManager.setSurfaceSize: 2687246552 1280 720
+12-09 00:32:11.913 I/VideoOutput( 3286): onSurfaceAvailable
+12-09 00:32:11.914 I/VideoOutput( 3286): newGlobalRef: object = Surface(name=null)/@0xb59d8a4
+12-09 00:32:11.916 I/flutter ( 3286): VideoOutput.Resize
+12-09 00:32:11.917 I/flutter ( 3286): {rect: {top: 0, left: 0, width: 1280, height: 720}, wid: 14058, handle: 2687246552, id: 0}
+12-09 00:32:12.011 I/CCodecConfig( 3286): query failed after returning 12 values (BAD_INDEX)
+12-09 00:32:12.011 D/CCodecConfig( 3286): c2 config diff is   c2::u32 coded.vui.color.matrix = 1
+12-09 00:32:12.011 D/CCodecConfig( 3286):   c2::u32 coded.vui.color.primaries = 1
+12-09 00:32:12.011 D/CCodecConfig( 3286):   c2::u32 coded.vui.color.transfer = 3
+12-09 00:32:12.014 W/Codec2Client( 3286): query -- param skipped: index = 1342179345.
+12-09 00:32:12.014 W/Codec2Client( 3286): query -- param skipped: index = 2415921170.
+12-09 00:32:12.014 W/Codec2Client( 3286): query -- param skipped: index = 1610614798.
+12-09 00:32:12.018 D/CCodecBufferChannel( 3286): [c2.goldfish.h264.decoder#154] MediaCodec discarded an unknown buffer
+12-09 00:32:12.018 D/CCodecBufferChannel( 3286): [c2.goldfish.h264.decoder#154] MediaCodec discarded an unknown buffer
+12-09 00:32:12.018 D/CCodecBufferChannel( 3286): [c2.goldfish.h264.decoder#154] MediaCodec discarded an unknown buffer
+12-09 00:32:12.098 D/CCodecBufferChannel( 3286): [c2.goldfish.h264.decoder#154] MediaCodec discarded an unknown buffer
+12-09 00:32:12.100 D/SurfaceUtils( 3286): disconnecting from surface 0xa10cfbf8, reason disconnectFromSurface
+12-09 00:32:12.157 D/MediaCodec( 3286): flushMediametrics
+12-09 00:32:12.158 I/hw-BpHwBinder( 3286): onLastStrongRef automatically unlinking death recipients
+12-09 00:32:12.177 D/MediaCodec( 3286): flushMediametrics
+12-09 00:32:12.177 W/MediaCodec( 3286): no metrics handle found
+12-09 00:32:12.191 D/CCodec  ( 3286): allocate(c2.goldfish.h264.decoder)
+12-09 00:32:12.196 I/CCodec  ( 3286): setting up 'default' as default (vendor) store
+12-09 00:32:12.202 I/CCodec  ( 3286): Created component [c2.goldfish.h264.decoder]
+12-09 00:32:12.202 D/CCodecConfig( 3286): read media type: video/avc
+12-09 00:32:12.203 D/ReflectedParamUpdater( 3286): extent() != 1 for single value type: algo.buffers.max-count.values
+12-09 00:32:12.203 D/ReflectedParamUpdater( 3286): extent() != 1 for single value type: output.subscribed-indices.values
+12-09 00:32:12.203 D/ReflectedParamUpdater( 3286): extent() != 1 for single value type: input.buffers.allocator-ids.values
+12-09 00:32:12.203 D/ReflectedParamUpdater( 3286): extent() != 1 for single value type: output.buffers.allocator-ids.values
+12-09 00:32:12.203 D/ReflectedParamUpdater( 3286): extent() != 1 for single value type: algo.buffers.allocator-ids.values
+12-09 00:32:12.203 D/ReflectedParamUpdater( 3286): extent() != 1 for single value type: output.buffers.pool-ids.values
+12-09 00:32:12.203 D/ReflectedParamUpdater( 3286): extent() != 1 for single value type: algo.buffers.pool-ids.values
+12-09 00:32:12.204 D/ReflectedParamUpdater( 3286): ignored struct field coded.color-format.locations
+12-09 00:32:12.204 D/CCodecConfig( 3286): ignoring local param raw.size (0xd2001800) as it is already supported
+12-09 00:32:12.204 D/CCodecConfig( 3286): ignoring local param default.color (0x5200180b) as it is already supported
+12-09 00:32:12.204 D/ReflectedParamUpdater( 3286): ignored struct field raw.hdr-static-info.mastering
+12-09 00:32:12.205 I/CCodecConfig( 3286): query failed after returning 12 values (BAD_INDEX)
+12-09 00:32:12.206 D/CCodecConfig( 3286): c2 config diff is Dict {
+12-09 00:32:12.206 D/CCodecConfig( 3286):   c2::u32 coded.pl.level = 20496
+12-09 00:32:12.206 D/CCodecConfig( 3286):   c2::u32 coded.pl.profile = 20481
+12-09 00:32:12.206 D/CCodecConfig( 3286):   c2::u32 coded.vui.color.matrix = 0
+12-09 00:32:12.206 D/CCodecConfig( 3286):   c2::u32 coded.vui.color.primaries = 0
+12-09 00:32:12.206 D/CCodecConfig( 3286):   c2::u32 coded.vui.color.range = 2
+12-09 00:32:12.206 D/CCodecConfig( 3286):   c2::u32 coded.vui.color.transfer = 0
+12-09 00:32:12.206 D/CCodecConfig( 3286):   c2::u32 default.color.matrix = 0
+12-09 00:32:12.206 D/CCodecConfig( 3286):   c2::u32 default.color.primaries = 0
+12-09 00:32:12.206 D/CCodecConfig( 3286):   c2::u32 default.color.range = 0
+12-09 00:32:12.206 D/CCodecConfig( 3286):   c2::u32 default.color.transfer = 0
+12-09 00:32:12.206 D/CCodecConfig( 3286):   c2::u32 input.buffers.max-size.value = 6291456
+12-09 00:32:12.206 D/CCodecConfig( 3286):   c2::u32 input.delay.value = 0
+12-09 00:32:12.206 D/CCodecConfig( 3286):   string input.media-type.value = "video/avc"
+12-09 00:32:12.206 D/CCodecConfig( 3286):   c2::u32 output.delay.value = 8
+12-09 00:32:12.206 D/CCodecConfig( 3286):   string output.media-type.value = "video/raw"
+12-09 00:32:12.206 D/CCodecConfig( 3286):   c2::u32 raw.color.matrix = 0
+12-09 00:32:12.206 D/CCodecConfig( 3286):   c2::u32 raw.color.primaries = 0
+12-09 00:32:12.206 D/CCodecConfig( 3286):   c2::u32 raw.color.range = 2
+12-09 00:32:12.206 D/CCodecConfig( 3286):   c2::u32 raw.color.transfer = 0
+12-09 00:32:12.206 D/CCodecConfig( 3286):   c2::u32 raw.max-size.height = 240
+12-09 00:32:12.206 D/CCodecConfig( 3286):   c2::u32 raw.max-size.width = 320
+12-09 00:32:12.206 D/CCodecConfig( 3286):   c2::u32 raw.pixel-format.value = 35
+12-09 00:32:12.206 D/CCodecConfig( 3286):   c2::i32 raw.rotation.flip = 0
+12-09 00:32:12.206 D/CCodecConfig( 3286):   c2::i32 raw.rotation.value = 0
+12-09 00:32:12.206 D/CCodecConfig( 3286):   c2::u32 raw.sar.height = 1
+12-09 00:32:12.206 D/CCodecConfig( 3286):   c2::u32 raw.sar.width = 1
+12-09 00:32:12.206 D/CCodecConfig( 3286):   c2::u32 raw.size.height = 240
+12-09 00:32:12.206 D/CCodecConfig( 3286):   c2::u32 raw.size.width = 320
+12-09 00:32:12.206 D/CCodecConfig( 3286):   c2:
+12-09 00:32:12.206 W/ColorUtils( 3286): expected specified color aspects (2:0:0:0)
+12-09 00:32:12.208 D/MediaCodec( 3286): flushMediametrics
+12-09 00:32:12.208 D/CCodec  ( 3286): [c2.goldfish.h264.decoder] buffers are bound to CCodec for this session
+12-09 00:32:12.209 D/CCodec  ( 3286): Client requested ByteBuffer mode decoder w/o color format set: using default planar color format
+12-09 00:32:12.209 D/CCodecConfig( 3286): no c2 equivalents for csd-1
+12-09 00:32:12.209 D/CCodecConfig( 3286): no c2 equivalents for flags
+12-09 00:32:12.209 D/CCodecConfig( 3286): c2 config diff is   c2::u32 raw.size.height = 720
+12-09 00:32:12.209 D/CCodecConfig( 3286):   c2::u32 raw.size.width = 1280
+12-09 00:32:12.210 W/ColorUtils( 3286): expected specified color aspects (2:0:0:0)
+12-09 00:32:12.210 W/Codec2Client( 3286): query -- param skipped: index = 1107298332.
+12-09 00:32:12.211 D/CCodec  ( 3286): encoding statistics level = 0
+12-09 00:32:12.211 D/CCodec  ( 3286): setup formats input: AMessage(what = 0x00000000) = {
+12-09 00:32:12.211 D/CCodec  ( 3286):   int32_t height = 720
+12-09 00:32:12.211 D/CCodec  ( 3286):   int32_t level = 65536
+12-09 00:32:12.211 D/CCodec  ( 3286):   int32_t max-input-size = 6291456
+12-09 00:32:12.211 D/CCodec  ( 3286):   string mime = "video/avc"
+12-09 00:32:12.211 D/CCodec  ( 3286):   int32_t profile = 65536
+12-09 00:32:12.211 D/CCodec  ( 3286):   int32_t width = 1280
+12-09 00:32:12.211 D/CCodec  ( 3286):   Rect crop(0, 0, 1279, 719)
+12-09 00:32:12.211 D/CCodec  ( 3286): }
+12-09 00:32:12.211 D/CCodec  ( 3286): setup formats output: AMessage(what = 0x00000000) = {
+12-09 00:32:12.211 D/CCodec  ( 3286):   int32_t android._color-format = 2135033992
+12-09 00:32:12.211 D/CCodec  ( 3286):   int32_t android._video-scaling = 1
+12-09 00:32:12.211 D/CCodec  ( 3286):   int32_t rotation-degrees = 0
+12-09 00:32:12.211 D/CCodec  ( 3286):   int32_t color-standard = 0
+12-09 00:32:12.211 D/CCodec  ( 3286):   int32_t color-range = 2
+12-09 00:32:12.211 D/CCodec  ( 3286):   int32_t color-transfer = 0
+12-09 00:32:12.211 D/CCodec  ( 3286):   int32_t sar-height = 1
+12-09 00:32:12.211 D/CCodec  ( 3286):   int32_t sar-width = 1
+12-09 00:32:12.211 D/CCodec  ( 3286):   Rect crop(0, 0, 1279, 719)
+12-09 00:32:12.211 D/CCodec  ( 3286):   int32_t width = 1280
+12-09 00:32:12.211 D/CCodec  ( 3286):   int32_t height = 720
+12-09 00:32:12.211 D/CCodec  ( 3286):   int32_t max-height = 240
+12-09 00:32:12.211 D/CCodec  ( 3286):   int32_t max-width = 320
+12-09 00:32:12.211 D/CCodec  ( 3286):   string mime = "video/raw"
+12-09 00:32:12.211 D/CCodec  ( 3286):   int32_t android._dataspace = 268435456
+12-09 00:32:12.211 D/CCodec  ( 3286):   int32_t color-format = 19
+12-09 00:32:12.211 D/CCodec  ( 3286): }
+12-09 00:32:12.211 I/CCodecConfig( 3286): query failed after returning 12 values (BAD_INDEX)
+12-09 00:32:12.211 D/CCodecConfig( 3286): c2 config diff is   c2::u32 raw.max-size.height = 720
+12-09 00:32:12.211 D/CCodecConfig( 3286):   c2::u32 raw.max-size.width = 1280
+12-09 00:32:12.212 W/ColorUtils( 3286): expected specified color aspects (2:0:0:0)
+12-09 00:32:12.219 W/Codec2Client( 3286): query -- param skipped: index = 1342179345.
+12-09 00:32:12.219 W/Codec2Client( 3286): query -- param skipped: index = 2415921170.
+12-09 00:32:12.219 W/Codec2Client( 3286): query -- param skipped: index = 1610614798.
+12-09 00:32:12.219 W/Codec2Client( 3286): query -- param skipped: index = 2684356609.
+12-09 00:32:12.220 D/CCodecBufferChannel( 3286): [c2.goldfish.h264.decoder#250] Created input block pool with allocatorID 16 => poolID 20 - OK (0)
+12-09 00:32:12.220 D/CCodecBufferChannel( 3286): [c2.goldfish.h264.decoder#250] Configured output block pool ids 1 => OK
+12-09 00:32:12.225 D/BufferPoolAccessor2.0( 3286): Destruction - bufferpool2 0xec2dd5c8 cached: 0/0M, 0/0% in use; allocs: 23, 83% recycled; transfers: 14, 71% unfetched
+12-09 00:32:12.363 I/CCodecConfig( 3286): query failed after returning 12 values (BAD_INDEX)
+12-09 00:32:12.364 W/Codec2Client( 3286): query -- param skipped: index = 1342179345.
+12-09 00:32:12.364 W/Codec2Client( 3286): query -- param skipped: index = 2415921170.
+12-09 00:32:12.364 W/Codec2Client( 3286): query -- param skipped: index = 1610614798.
+12-09 00:32:12.365 D/CCodecBufferChannel( 3286): [c2.goldfish.h264.decoder#250] MediaCodec discarded an unknown buffer
+12-09 00:32:12.365 D/CCodecBufferChannel( 3286): [c2.goldfish.h264.decoder#250] MediaCodec discarded an unknown buffer
+12-09 00:32:12.366 D/CCodecBufferChannel( 3286): [c2.goldfish.h264.decoder#250] MediaCodec discarded an unknown buffer
+12-09 00:32:12.366 D/CCodecBufferChannel( 3286): [c2.goldfish.h264.decoder#250] MediaCodec discarded an unknown buffer
+12-09 00:32:12.366 I/CCodecConfig( 3286): query failed after returning 12 values (BAD_INDEX)
+12-09 00:32:12.367 W/Codec2Client( 3286): query -- param skipped: index = 1342179345.
+12-09 00:32:12.367 W/Codec2Client( 3286): query -- param skipped: index = 2415921170.
+12-09 00:32:12.367 W/Codec2Client( 3286): query -- param skipped: index = 1610614798.
+12-09 00:32:12.375 D/CCodecBufferChannel( 3286): [c2.goldfish.h264.decoder#250] MediaCodec discarded an unknown buffer
+12-09 00:32:12.376 D/CCodecBufferChannel( 3286): [c2.goldfish.h264.decoder#250] MediaCodec discarded an unknown buffer
+12-09 00:32:12.376 D/CCodecBufferChannel( 3286): [c2.goldfish.h264.decoder#250] MediaCodec discarded an unknown buffer
+12-09 00:32:12.376 D/CCodecBufferChannel( 3286): [c2.goldfish.h264.decoder#250] MediaCodec discarded an unknown buffer
+12-09 00:32:12.376 I/CCodecConfig( 3286): query failed after returning 12 values (BAD_INDEX)
+12-09 00:32:12.378 W/Codec2Client( 3286): query -- param skipped: index = 1342179345.
+12-09 00:32:12.378 W/Codec2Client( 3286): query -- param skipped: index = 2415921170.
+12-09 00:32:12.378 W/Codec2Client( 3286): query -- param skipped: index = 1610614798.
+12-09 00:32:12.381 D/CCodecBufferChannel( 3286): [c2.goldfish.h264.decoder#250] MediaCodec discarded an unknown buffer
+12-09 00:32:12.383 D/CCodecBufferChannel( 3286): [c2.goldfish.h264.decoder#250] MediaCodec discarded an unknown buffer
+12-09 00:32:12.383 D/CCodecBufferChannel( 3286): [c2.goldfish.h264.decoder#250] MediaCodec discarded an unknown buffer
+12-09 00:32:12.383 D/CCodecBufferChannel( 3286): [c2.goldfish.h264.decoder#250] MediaCodec discarded an unknown buffer
+12-09 00:32:12.410 I/hw-BpHwBinder( 3286): onLastStrongRef automatically unlinking death recipients
+12-09 00:32:12.412 D/MediaCodec( 3286): flushMediametrics
+12-09 00:32:12.413 D/MediaCodec( 3286): flushMediametrics
+12-09 00:32:12.414 W/MediaCodec( 3286): no metrics handle found
+12-09 00:32:12.421 E/EGL_emulation( 3286): tid 6502: eglCreateContext(1755): error 0x3004 (EGL_BAD_ATTRIBUTE)
+12-09 00:32:12.551 D/CCodec  ( 3286): allocate(c2.goldfish.h264.decoder)
+12-09 00:32:12.552 I/CCodec  ( 3286): setting up 'default' as default (vendor) store
+12-09 00:32:12.555 I/CCodec  ( 3286): Created component [c2.goldfish.h264.decoder]
+12-09 00:32:12.555 D/CCodecConfig( 3286): read media type: video/avc
+12-09 00:32:12.555 D/ReflectedParamUpdater( 3286): extent() != 1 for single value type: algo.buffers.max-count.values
+12-09 00:32:12.556 D/ReflectedParamUpdater( 3286): extent() != 1 for single value type: output.subscribed-indices.values
+12-09 00:32:12.556 D/ReflectedParamUpdater( 3286): extent() != 1 for single value type: input.buffers.allocator-ids.values
+12-09 00:32:12.556 D/ReflectedParamUpdater( 3286): extent() != 1 for single value type: output.buffers.allocator-ids.values
+12-09 00:32:12.556 D/ReflectedParamUpdater( 3286): extent() != 1 for single value type: algo.buffers.allocator-ids.values
+12-09 00:32:12.556 D/ReflectedParamUpdater( 3286): extent() != 1 for single value type: output.buffers.pool-ids.values
+12-09 00:32:12.556 D/ReflectedParamUpdater( 3286): extent() != 1 for single value type: algo.buffers.pool-ids.values
+12-09 00:32:12.557 D/ReflectedParamUpdater( 3286): ignored struct field coded.color-format.locations
+12-09 00:32:12.558 D/CCodecConfig( 3286): ignoring local param raw.size (0xd2001800) as it is already supported
+12-09 00:32:12.558 D/CCodecConfig( 3286): ignoring local param default.color (0x5200180b) as it is already supported
+12-09 00:32:12.558 D/ReflectedParamUpdater( 3286): ignored struct field raw.hdr-static-info.mastering
+12-09 00:32:12.559 I/CCodecConfig( 3286): query failed after returning 12 values (BAD_INDEX)
+12-09 00:32:12.559 D/CCodecConfig( 3286): c2 config diff is Dict {
+12-09 00:32:12.559 D/CCodecConfig( 3286):   c2::u32 coded.pl.level = 20496
+12-09 00:32:12.559 D/CCodecConfig( 3286):   c2::u32 coded.pl.profile = 20481
+12-09 00:32:12.559 D/CCodecConfig( 3286):   c2::u32 coded.vui.color.matrix = 0
+12-09 00:32:12.559 D/CCodecConfig( 3286):   c2::u32 coded.vui.color.primaries = 0
+12-09 00:32:12.559 D/CCodecConfig( 3286):   c2::u32 coded.vui.color.range = 2
+12-09 00:32:12.559 D/CCodecConfig( 3286):   c2::u32 coded.vui.color.transfer = 0
+12-09 00:32:12.559 D/CCodecConfig( 3286):   c2::u32 default.color.matrix = 0
+12-09 00:32:12.559 D/CCodecConfig( 3286):   c2::u32 default.color.primaries = 0
+12-09 00:32:12.559 D/CCodecConfig( 3286):   c2::u32 default.color.range = 0
+12-09 00:32:12.559 D/CCodecConfig( 3286):   c2::u32 default.color.transfer = 0
+12-09 00:32:12.559 D/CCodecConfig( 3286):   c2::u32 input.buffers.max-size.value = 6291456
+12-09 00:32:12.559 D/CCodecConfig( 3286):   c2::u32 input.delay.value = 0
+12-09 00:32:12.559 D/CCodecConfig( 3286):   string input.media-type.value = "video/avc"
+12-09 00:32:12.559 D/CCodecConfig( 3286):   c2::u32 output.delay.value = 8
+12-09 00:32:12.559 D/CCodecConfig( 3286):   string output.media-type.value = "video/raw"
+12-09 00:32:12.559 D/CCodecConfig( 3286):   c2::u32 raw.color.matrix = 0
+12-09 00:32:12.559 D/CCodecConfig( 3286):   c2::u32 raw.color.primaries = 0
+12-09 00:32:12.559 D/CCodecConfig( 3286):   c2::u32 raw.color.range = 2
+12-09 00:32:12.559 D/CCodecConfig( 3286):   c2::u32 raw.color.transfer = 0
+12-09 00:32:12.559 D/CCodecConfig( 3286):   c2::u32 raw.max-size.height = 240
+12-09 00:32:12.559 D/CCodecConfig( 3286):   c2::u32 raw.max-size.width = 320
+12-09 00:32:12.559 D/CCodecConfig( 3286):   c2::u32 raw.pixel-format.value = 35
+12-09 00:32:12.559 D/CCodecConfig( 3286):   c2::i32 raw.rotation.flip = 0
+12-09 00:32:12.559 D/CCodecConfig( 3286):   c2::i32 raw.rotation.value = 0
+12-09 00:32:12.559 D/CCodecConfig( 3286):   c2::u32 raw.sar.height = 1
+12-09 00:32:12.559 D/CCodecConfig( 3286):   c2::u32 raw.sar.width = 1
+12-09 00:32:12.559 D/CCodecConfig( 3286):   c2::u32 raw.size.height = 240
+12-09 00:32:12.559 D/CCodecConfig( 3286):   c2::u32 raw.size.width = 320
+12-09 00:32:12.559 D/CCodecConfig( 3286):   c2:
+12-09 00:32:12.560 W/ColorUtils( 3286): expected specified color aspects (2:0:0:0)
+12-09 00:32:12.562 D/MediaCodec( 3286): flushMediametrics
+12-09 00:32:12.562 D/SurfaceUtils( 3286): connecting to surface 0xa18ba408, reason connectToSurface
+12-09 00:32:12.562 I/MediaCodec( 3286): [c2.goldfish.h264.decoder] setting surface generation to 3364867
+12-09 00:32:12.562 D/SurfaceUtils( 3286): disconnecting from surface 0xa18ba408, reason connectToSurface(reconnect)
+12-09 00:32:12.562 D/SurfaceUtils( 3286): connecting to surface 0xa18ba408, reason connectToSurface(reconnect)
+12-09 00:32:12.562 D/CCodec  ( 3286): [c2.goldfish.h264.decoder] buffers are bound to CCodec for this session
+12-09 00:32:12.562 D/CCodecConfig( 3286): no c2 equivalents for csd-1
+12-09 00:32:12.562 D/CCodecConfig( 3286): no c2 equivalents for native-window
+12-09 00:32:12.562 D/CCodecConfig( 3286): no c2 equivalents for flags
+12-09 00:32:12.563 D/CCodecConfig( 3286): config failed => CORRUPTED
+12-09 00:32:12.563 D/CCodecConfig( 3286): c2 config diff is   c2::u32 raw.size.height = 720
+12-09 00:32:12.563 D/CCodecConfig( 3286):   c2::u32 raw.size.width = 1280
+12-09 00:32:12.563 W/Codec2Client( 3286): query -- param skipped: index = 1107298332.
+12-09 00:32:12.563 D/CCodec  ( 3286): encoding statistics level = 0
+12-09 00:32:12.563 D/CCodec  ( 3286): setup formats input: AMessage(what = 0x00000000) = {
+12-09 00:32:12.563 D/CCodec  ( 3286):   int32_t height = 720
+12-09 00:32:12.563 D/CCodec  ( 3286):   int32_t level = 65536
+12-09 00:32:12.563 D/CCodec  ( 3286):   int32_t max-input-size = 6291456
+12-09 00:32:12.563 D/CCodec  ( 3286):   string mime = "video/avc"
+12-09 00:32:12.563 D/CCodec  ( 3286):   int32_t profile = 65536
+12-09 00:32:12.563 D/CCodec  ( 3286):   int32_t width = 1280
+12-09 00:32:12.563 D/CCodec  ( 3286):   Rect crop(0, 0, 1279, 719)
+12-09 00:32:12.563 D/CCodec  ( 3286): }
+12-09 00:32:12.563 D/CCodec  ( 3286): setup formats output: AMessage(what = 0x00000000) = {
+12-09 00:32:12.563 D/CCodec  ( 3286):   int32_t android._color-format = 2135033992
+12-09 00:32:12.563 D/CCodec  ( 3286):   int32_t android._video-scaling = 1
+12-09 00:32:12.563 D/CCodec  ( 3286):   int32_t rotation-degrees = 0
+12-09 00:32:12.563 D/CCodec  ( 3286):   int32_t color-standard = 1
+12-09 00:32:12.563 D/CCodec  ( 3286):   int32_t color-range = 2
+12-09 00:32:12.563 D/CCodec  ( 3286):   int32_t color-transfer = 3
+12-09 00:32:12.563 D/CCodec  ( 3286):   int32_t sar-height = 1
+12-09 00:32:12.563 D/CCodec  ( 3286):   int32_t sar-width = 1
+12-09 00:32:12.563 D/CCodec  ( 3286):   Rect crop(0, 0, 1279, 719)
+12-09 00:32:12.563 D/CCodec  ( 3286):   int32_t width = 1280
+12-09 00:32:12.563 D/CCodec  ( 3286):   int32_t height = 720
+12-09 00:32:12.563 D/CCodec  ( 3286):   int32_t max-height = 240
+12-09 00:32:12.563 D/CCodec  ( 3286):   int32_t max-width = 320
+12-09 00:32:12.563 D/CCodec  ( 3286):   string mime = "video/raw"
+12-09 00:32:12.563 D/CCodec  ( 3286):   int32_t android._dataspace = 260
+12-09 00:32:12.563 D/CCodec  ( 3286):   int32_t color-format = 2130708361
+12-09 00:32:12.563 D/CCodec  ( 3286): }
+12-09 00:32:12.563 I/CCodecConfig( 3286): query failed after returning 12 values (BAD_INDEX)
+12-09 00:32:12.564 D/CCodecConfig( 3286): c2 config diff is   c2::u32 raw.max-size.height = 720
+12-09 00:32:12.564 D/CCodecConfig( 3286):   c2::u32 raw.max-size.width = 1280
+12-09 00:32:12.564 W/Codec2Client( 3286): query -- param skipped: index = 1342179345.
+12-09 00:32:12.565 W/Codec2Client( 3286): query -- param skipped: index = 2415921170.
+12-09 00:32:12.565 W/Codec2Client( 3286): query -- param skipped: index = 1610614798.
+12-09 00:32:12.565 W/Codec2Client( 3286): query -- param skipped: index = 2684356609.
+12-09 00:32:12.565 D/CCodecBufferChannel( 3286): [c2.goldfish.h264.decoder#622] Created input block pool with allocatorID 16 => poolID 21 - OK (0)
+12-09 00:32:12.565 D/CCodecBufferChannel( 3286): [c2.goldfish.h264.decoder#622] Query output surface allocator returned 0 params => BAD_INDEX (6)
+12-09 00:32:12.565 I/CCodecBufferChannel( 3286): [c2.goldfish.h264.decoder#622] Created output block pool with allocatorID 18 => poolID 19 - OK
+12-09 00:32:12.565 D/CCodecBufferChannel( 3286): [c2.goldfish.h264.decoder#622] Configured output block pool ids 19 => OK
+12-09 00:32:12.565 D/Codec2-OutputBufferQueue( 3286): remote graphic buffer migration 0/0
+12-09 00:32:12.566 D/Codec2Client( 3286): setOutputSurface -- failed to set consumer usage (6/BAD_INDEX)
+12-09 00:32:12.566 D/Codec2Client( 3286): setOutputSurface -- generation=3364867 consumer usage=0x900
+12-09 00:32:12.570 D/Codec2Client( 3286): Surface configure completed
+12-09 00:32:12.679 D/CCodecBufferChannel( 3286): [c2.goldfish.h264.decoder#622] MediaCodec discarded an unknown buffer
+12-09 00:32:12.684 D/PipelineWatcher( 3286): onInputBufferReleased: frameIndex not found (1); ignored
+12-09 00:32:12.684 D/CCodecBufferChannel( 3286): [c2.goldfish.h264.decoder#622] Ignoring stale input buffer done callback: last flush index = 2, frameIndex = 1
+12-09 00:32:12.690 D/CCodecBufferChannel( 3286): [c2.goldfish.h264.decoder#622] Ignoring stale input buffer done callback: last flush index = 2, frameIndex = 0
+12-09 00:32:12.691 D/CCodecBufferChannel( 3286): [c2.goldfish.h264.decoder#622] flushed work; ignored.
+12-09 00:32:12.691 D/CCodecBufferChannel( 3286): [c2.goldfish.h264.decoder#622] Discard frames from previous generation.
+12-09 00:32:12.691 D/CCodecBufferChannel( 3286): [c2.goldfish.h264.decoder#622] MediaCodec discarded an unknown buffer
+12-09 00:32:12.692 I/CCodecConfig( 3286): query failed after returning 12 values (BAD_INDEX)
+12-09 00:32:12.694 W/Codec2Client( 3286): query -- param skipped: index = 1342179345.
+12-09 00:32:12.694 W/Codec2Client( 3286): query -- param skipped: index = 2415921170.
+12-09 00:32:12.694 W/Codec2Client( 3286): query -- param skipped: index = 1610614798.
+12-09 00:32:12.854 D/CCodecBufferChannel( 3286): [c2.goldfish.h264.decoder#622] Ignoring stale input buffer done callback: last flush index = 2, frameIndex = 2
+12-09 00:32:12.855 D/CCodecBufferChannel( 3286): [c2.goldfish.h264.decoder#622] MediaCodec discarded an unknown buffer
+12-09 00:32:12.855 I/CCodecConfig( 3286): query failed after returning 12 values (BAD_INDEX)
+12-09 00:32:12.855 D/CCodecBufferChannel( 3286): [c2.goldfish.h264.decoder#622] flushed work; ignored.
+12-09 00:32:12.855 D/CCodecBufferChannel( 3286): [c2.goldfish.h264.decoder#622] Discard frames from previous generation.
+12-09 00:32:12.858 W/Codec2Client( 3286): query -- param skipped: index = 1342179345.
+12-09 00:32:12.858 W/Codec2Client( 3286): query -- param skipped: index = 2415921170.
+12-09 00:32:12.858 W/Codec2Client( 3286): query -- param skipped: index = 1610614798.
+12-09 00:32:13.070 D/CCodecBufferChannel( 3286): [c2.goldfish.h264.decoder#622] Ignoring stale input buffer done callback: last flush index = 3, frameIndex = 3
+12-09 00:32:13.081 D/CCodecConfig( 3286): c2 config diff is   c2::u32 raw.color.matrix = 1
+12-09 00:32:13.081 D/CCodecConfig( 3286):   c2::u32 raw.color.primaries = 1
+12-09 00:32:13.081 D/CCodecConfig( 3286):   c2::u32 raw.color.transfer = 3
+12-09 00:32:13.081 D/CCodecConfig( 3286):   c2::u32 raw.crop.height = 720
+12-09 00:32:13.081 D/CCodecConfig( 3286):   c2::u32 raw.crop.left = 0
+12-09 00:32:13.081 D/CCodecConfig( 3286):   c2::u32 raw.crop.top = 0
+12-09 00:32:13.081 D/CCodecConfig( 3286):   c2::u32 raw.crop.width = 1280
+12-09 00:32:13.143 D/EGL_emulation( 3286): app_time_stats: avg=753.99ms min=316.34ms max=1191.64ms count=2
+12-09 00:32:13.192 D/CCodecBufferChannel( 3286): [c2.goldfish.h264.decoder#622] Discard frames from previous generation.
+12-09 00:32:13.192 I/CCodecConfig( 3286): query failed after returning 12 values (BAD_INDEX)
+12-09 00:32:13.193 D/CCodecConfig( 3286): c2 config diff is   c2::u32 coded.vui.color.matrix = 1
+12-09 00:32:13.193 D/CCodecConfig( 3286):   c2::u32 coded.vui.color.primaries = 1
+12-09 00:32:13.193 D/CCodecConfig( 3286):   c2::u32 coded.vui.color.transfer = 3
+12-09 00:32:13.195 W/Codec2Client( 3286): query -- param skipped: index = 1342179345.
+12-09 00:32:13.195 W/Codec2Client( 3286): query -- param skipped: index = 2415921170.
+12-09 00:32:13.195 W/Codec2Client( 3286): query -- param skipped: index = 1610614798.
+12-09 00:32:13.196 I/CCodecConfig( 3286): query failed after returning 12 values (BAD_INDEX)
+12-09 00:32:13.198 W/Codec2Client( 3286): query -- param skipped: index = 1342179345.
+12-09 00:32:13.198 W/Codec2Client( 3286): query -- param skipped: index = 2415921170.
+12-09 00:32:13.198 W/Codec2Client( 3286): query -- param skipped: index = 1610614798.
+12-09 00:32:13.325 D/BufferPoolAccessor2.0( 3286): bufferpool2 0xec2e4448 : 0(0 size) total buffers - 0(0 size) used buffers - 74/78 (recycle/alloc) - 4/108 (fetch/transfer)
+12-09 00:32:13.326 D/BufferPoolAccessor2.0( 3286): evictor expired: 1, evicted: 1
+12-09 00:32:14.176 I/CCodecConfig( 3286): query failed after returning 12 values (BAD_INDEX)
+12-09 00:32:14.179 W/Codec2Client( 3286): query -- param skipped: index = 1342179345.
+12-09 00:32:14.179 W/Codec2Client( 3286): query -- param skipped: index = 2415921170.
+12-09 00:32:14.179 W/Codec2Client( 3286): query -- param skipped: index = 1610614798.
+12-09 00:32:14.180 D/CCodecBufferChannel( 3286): [c2.goldfish.h264.decoder#622] MediaCodec discarded an unknown buffer
+12-09 00:32:14.181 D/CCodecBufferChannel( 3286): [c2.goldfish.h264.decoder#622] MediaCodec discarded an unknown buffer
+12-09 00:32:14.182 D/CCodecBufferChannel( 3286): [c2.goldfish.h264.decoder#622] MediaCodec discarded an unknown buffer
+12-09 00:32:14.182 D/CCodecBufferChannel( 3286): [c2.goldfish.h264.decoder#622] MediaCodec discarded an unknown buffer
+12-09 00:32:14.188 I/CCodecConfig( 3286): query failed after returning 12 values (BAD_INDEX)
+12-09 00:32:14.190 W/Codec2Client( 3286): query -- param skipped: index = 1342179345.
+12-09 00:32:14.191 W/Codec2Client( 3286): query -- param skipped: index = 2415921170.
+12-09 00:32:14.191 W/Codec2Client( 3286): query -- param skipped: index = 1610614798.
+12-09 00:32:14.899 D/CCodecBufferChannel( 3286): [c2.goldfish.h264.decoder#622] Ignoring stale input buffer done callback: last flush index = 13, frameIndex = 13
+12-09 00:32:15.023 D/EGL_emulation( 3286): app_time_stats: avg=626.76ms min=77.09ms max=1647.99ms count=3
+12-09 00:32:17.328 D/BufferPoolAccessor2.0( 3286): bufferpool2 0xec2d6da8 : 0(0 size) total buffers - 0(0 size) used buffers - 24/29 (recycle/alloc) - 5/15 (fetch/transfer)
+12-09 00:32:17.328 D/BufferPoolAccessor2.0( 3286): bufferpool2 0xec2e0158 : 0(0 size) total buffers - 0(0 size) used buffers - 26/31 (recycle/alloc) - 5/15 (fetch/transfer)
+12-09 00:32:17.328 D/BufferPoolAccessor2.0( 3286): evictor expired: 3, evicted: 2
+12-09 00:32:19.328 D/BufferPoolAccessor2.0( 3286): bufferpool2 0xec2dde48 : 5(31457280 size) total buffers - 4(25165824 size) used buffers - 39/44 (recycle/alloc) - 7/20 (fetch/transfer)
+12-09 00:32:19.328 D/BufferPoolAccessor2.0( 3286): evictor expired: 1, evicted: 1
+12-09 00:32:24.192 D/EGL_emulation( 3286): app_time_stats: avg=4584.14ms min=37.36ms max=9130.92ms count=2
+12-09 00:32:24.872 I/CCodecConfig( 3286): query failed after returning 12 values (BAD_INDEX)
+12-09 00:32:24.872 D/BufferPoolAccessor2.0( 3286): bufferpool2 0xec2dde48 : 4(25165824 size) total buffers - 1(6291456 size) used buffers - 40/45 (recycle/alloc) - 7/20 (fetch/transfer)
+12-09 00:32:24.874 W/Codec2Client( 3286): query -- param skipped: index = 1342179345.
+12-09 00:32:24.874 W/Codec2Client( 3286): query -- param skipped: index = 2415921170.
+12-09 00:32:24.874 W/Codec2Client( 3286): query -- param skipped: index = 1610614798.
+12-09 00:32:24.944 D/CCodecBufferChannel( 3286): [c2.goldfish.h264.decoder#622] MediaCodec discarded an unknown buffer
+12-09 00:32:24.945 D/CCodecBufferChannel( 3286): [c2.goldfish.h264.decoder#622] MediaCodec discarded an unknown buffer
+12-09 00:32:24.945 D/CCodecBufferChannel( 3286): [c2.goldfish.h264.decoder#622] MediaCodec discarded an unknown buffer
+12-09 00:32:24.945 D/CCodecBufferChannel( 3286): [c2.goldfish.h264.decoder#622] MediaCodec discarded an unknown buffer
+12-09 00:32:24.946 D/SurfaceUtils( 3286): disconnecting from surface 0xa18ba408, reason disconnectFromSurface
+12-09 00:32:24.986 D/EGL_emulation( 3286): app_time_stats: avg=4138.24ms min=2.23ms max=9989.17ms count=3
+12-09 00:32:25.002 D/MediaCodec( 3286): flushMediametrics
+12-09 00:32:25.005 D/MediaCodec( 3286): flushMediametrics
+12-09 00:32:25.005 W/MediaCodec( 3286): no metrics handle found
+12-09 00:32:25.007 W/AMessage( 3286): failed to deliver message as target handler 16 is gone.
+12-09 00:32:25.016 I/hw-BpHwBinder( 3286): onLastStrongRef automatically unlinking death recipients
+12-09 00:32:25.201 D/EGL_emulation( 3286): app_time_stats: avg=109.28ms min=14.63ms max=637.01ms count=9
+12-09 00:32:25.852 D/CCodec  ( 3286): allocate(c2.goldfish.h264.decoder)
+12-09 00:32:25.855 I/CCodec  ( 3286): setting up 'default' as default (vendor) store
+12-09 00:32:25.857 I/CCodec  ( 3286): Created component [c2.goldfish.h264.decoder]
+12-09 00:32:25.857 D/CCodecConfig( 3286): read media type: video/avc
+12-09 00:32:25.858 D/ReflectedParamUpdater( 3286): extent() != 1 for single value type: algo.buffers.max-count.values
+12-09 00:32:25.858 D/ReflectedParamUpdater( 3286): extent() != 1 for single value type: output.subscribed-indices.values
+12-09 00:32:25.858 D/ReflectedParamUpdater( 3286): extent() != 1 for single value type: input.buffers.allocator-ids.values
+12-09 00:32:25.858 D/ReflectedParamUpdater( 3286): extent() != 1 for single value type: output.buffers.allocator-ids.values
+12-09 00:32:25.858 D/ReflectedParamUpdater( 3286): extent() != 1 for single value type: algo.buffers.allocator-ids.values
+12-09 00:32:25.858 D/ReflectedParamUpdater( 3286): extent() != 1 for single value type: output.buffers.pool-ids.values
+12-09 00:32:25.858 D/ReflectedParamUpdater( 3286): extent() != 1 for single value type: algo.buffers.pool-ids.values
+12-09 00:32:25.859 D/ReflectedParamUpdater( 3286): ignored struct field coded.color-format.locations
+12-09 00:32:25.859 D/CCodecConfig( 3286): ignoring local param raw.size (0xd2001800) as it is already supported
+12-09 00:32:25.859 D/CCodecConfig( 3286): ignoring local param default.color (0x5200180b) as it is already supported
+12-09 00:32:25.859 D/ReflectedParamUpdater( 3286): ignored struct field raw.hdr-static-info.mastering
+12-09 00:32:25.860 I/CCodecConfig( 3286): query failed after returning 12 values (BAD_INDEX)
+12-09 00:32:25.861 D/CCodecConfig( 3286): c2 config diff is Dict {
+12-09 00:32:25.861 D/CCodecConfig( 3286):   c2::u32 coded.pl.level = 20496
+12-09 00:32:25.861 D/CCodecConfig( 3286):   c2::u32 coded.pl.profile = 20481
+12-09 00:32:25.861 D/CCodecConfig( 3286):   c2::u32 coded.vui.color.matrix = 0
+12-09 00:32:25.861 D/CCodecConfig( 3286):   c2::u32 coded.vui.color.primaries = 0
+12-09 00:32:25.861 D/CCodecConfig( 3286):   c2::u32 coded.vui.color.range = 2
+12-09 00:32:25.861 D/CCodecConfig( 3286):   c2::u32 coded.vui.color.transfer = 0
+12-09 00:32:25.861 D/CCodecConfig( 3286):   c2::u32 default.color.matrix = 0
+12-09 00:32:25.861 D/CCodecConfig( 3286):   c2::u32 default.color.primaries = 0
+12-09 00:32:25.861 D/CCodecConfig( 3286):   c2::u32 default.color.range = 0
+12-09 00:32:25.861 D/CCodecConfig( 3286):   c2::u32 default.color.transfer = 0
+12-09 00:32:25.861 D/CCodecConfig( 3286):   c2::u32 input.buffers.max-size.value = 6291456
+12-09 00:32:25.861 D/CCodecConfig( 3286):   c2::u32 input.delay.value = 0
+12-09 00:32:25.861 D/CCodecConfig( 3286):   string input.media-type.value = "video/avc"
+12-09 00:32:25.861 D/CCodecConfig( 3286):   c2::u32 output.delay.value = 8
+12-09 00:32:25.861 D/CCodecConfig( 3286):   string output.media-type.value = "video/raw"
+12-09 00:32:25.861 D/CCodecConfig( 3286):   c2::u32 raw.color.matrix = 0
+12-09 00:32:25.861 D/CCodecConfig( 3286):   c2::u32 raw.color.primaries = 0
+12-09 00:32:25.861 D/CCodecConfig( 3286):   c2::u32 raw.color.range = 2
+12-09 00:32:25.861 D/CCodecConfig( 3286):   c2::u32 raw.color.transfer = 0
+12-09 00:32:25.861 D/CCodecConfig( 3286):   c2::u32 raw.max-size.height = 240
+12-09 00:32:25.861 D/CCodecConfig( 3286):   c2::u32 raw.max-size.width = 320
+12-09 00:32:25.861 D/CCodecConfig( 3286):   c2::u32 raw.pixel-format.value = 35
+12-09 00:32:25.861 D/CCodecConfig( 3286):   c2::i32 raw.rotation.flip = 0
+12-09 00:32:25.861 D/CCodecConfig( 3286):   c2::i32 raw.rotation.value = 0
+12-09 00:32:25.861 D/CCodecConfig( 3286):   c2::u32 raw.sar.height = 1
+12-09 00:32:25.861 D/CCodecConfig( 3286):   c2::u32 raw.sar.width = 1
+12-09 00:32:25.861 D/CCodecConfig( 3286):   c2::u32 raw.size.height = 240
+12-09 00:32:25.861 D/CCodecConfig( 3286):   c2::u32 raw.size.width = 320
+12-09 00:32:25.861 D/CCodecConfig( 3286):   c2:
+12-09 00:32:25.861 W/ColorUtils( 3286): expected specified color aspects (2:0:0:0)
+12-09 00:32:25.863 D/MediaCodec( 3286): flushMediametrics
+12-09 00:32:25.864 D/SurfaceUtils( 3286): connecting to surface 0xa1881948, reason connectToSurface
+12-09 00:32:25.864 I/MediaCodec( 3286): [c2.goldfish.h264.decoder] setting surface generation to 3364868
+12-09 00:32:25.864 D/SurfaceUtils( 3286): disconnecting from surface 0xa1881948, reason connectToSurface(reconnect)
+12-09 00:32:25.864 D/SurfaceUtils( 3286): connecting to surface 0xa1881948, reason connectToSurface(reconnect)
+12-09 00:32:25.864 D/CCodec  ( 3286): [c2.goldfish.h264.decoder] buffers are bound to CCodec for this session
+12-09 00:32:25.864 D/CCodecConfig( 3286): no c2 equivalents for csd-1
+12-09 00:32:25.864 D/CCodecConfig( 3286): no c2 equivalents for native-window
+12-09 00:32:25.864 D/CCodecConfig( 3286): no c2 equivalents for flags
+12-09 00:32:25.865 D/CCodecConfig( 3286): config failed => CORRUPTED
+12-09 00:32:25.865 D/CCodecConfig( 3286): c2 config diff is   c2::u32 raw.size.height = 480
+12-09 00:32:25.865 D/CCodecConfig( 3286):   c2::u32 raw.size.width = 854
+12-09 00:32:25.865 W/Codec2Client( 3286): query -- param skipped: index = 1107298332.
+12-09 00:32:25.865 D/CCodec  ( 3286): encoding statistics level = 0
+12-09 00:32:25.866 D/CCodec  ( 3286): setup formats input: AMessage(what = 0x00000000) = {
+12-09 00:32:25.866 D/CCodec  ( 3286):   int32_t height = 480
+12-09 00:32:25.866 D/CCodec  ( 3286):   int32_t level = 65536
+12-09 00:32:25.866 D/CCodec  ( 3286):   int32_t max-input-size = 6291456
+12-09 00:32:25.866 D/CCodec  ( 3286):   string mime = "video/avc"
+12-09 00:32:25.866 D/CCodec  ( 3286):   int32_t profile = 65536
+12-09 00:32:25.866 D/CCodec  ( 3286):   int32_t width = 854
+12-09 00:32:25.866 D/CCodec  ( 3286):   Rect crop(0, 0, 853, 479)
+12-09 00:32:25.866 D/CCodec  ( 3286): }
+12-09 00:32:25.866 D/CCodec  ( 3286): setup formats output: AMessage(what = 0x00000000) = {
+12-09 00:32:25.866 D/CCodec  ( 3286):   int32_t android._color-format = 2135033992
+12-09 00:32:25.866 D/CCodec  ( 3286):   int32_t android._video-scaling = 1
+12-09 00:32:25.866 D/CCodec  ( 3286):   int32_t rotation-degrees = 0
+12-09 00:32:25.866 D/CCodec  ( 3286):   int32_t color-standard = 1
+12-09 00:32:25.866 D/CCodec  ( 3286):   int32_t color-range = 2
+12-09 00:32:25.866 D/CCodec  ( 3286):   int32_t color-transfer = 3
+12-09 00:32:25.866 D/CCodec  ( 3286):   int32_t sar-height = 1
+12-09 00:32:25.866 D/CCodec  ( 3286):   int32_t sar-width = 1
+12-09 00:32:25.866 D/CCodec  ( 3286):   Rect crop(0, 0, 853, 479)
+12-09 00:32:25.866 D/CCodec  ( 3286):   int32_t width = 854
+12-09 00:32:25.866 D/CCodec  ( 3286):   int32_t height = 480
+12-09 00:32:25.866 D/CCodec  ( 3286):   int32_t max-height = 240
+12-09 00:32:25.866 D/CCodec  ( 3286):   int32_t max-width = 320
+12-09 00:32:25.866 D/CCodec  ( 3286):   string mime = "video/raw"
+12-09 00:32:25.866 D/CCodec  ( 3286):   int32_t android._dataspace = 260
+12-09 00:32:25.866 D/CCodec  ( 3286):   int32_t color-format = 2130708361
+12-09 00:32:25.866 D/CCodec  ( 3286): }
+12-09 00:32:25.870 I/CCodecConfig( 3286): query failed after returning 12 values (BAD_INDEX)
+12-09 00:32:25.870 D/CCodecConfig( 3286): c2 config diff is   c2::u32 raw.max-size.height = 480
+12-09 00:32:25.870 D/CCodecConfig( 3286):   c2::u32 raw.max-size.width = 854
+12-09 00:32:25.871 W/Codec2Client( 3286): query -- param skipped: index = 1342179345.
+12-09 00:32:25.871 W/Codec2Client( 3286): query -- param skipped: index = 2415921170.
+12-09 00:32:25.871 W/Codec2Client( 3286): query -- param skipped: index = 1610614798.
+12-09 00:32:25.871 W/Codec2Client( 3286): query -- param skipped: index = 2684356609.
+12-09 00:32:25.872 D/CCodecBufferChannel( 3286): [c2.goldfish.h264.decoder#391] Created input block pool with allocatorID 16 => poolID 22 - OK (0)
+12-09 00:32:25.872 D/CCodecBufferChannel( 3286): [c2.goldfish.h264.decoder#391] Query output surface allocator returned 0 params => BAD_INDEX (6)
+12-09 00:32:25.872 I/CCodecBufferChannel( 3286): [c2.goldfish.h264.decoder#391] Created output block pool with allocatorID 18 => poolID 20 - OK
+12-09 00:32:25.873 D/CCodecBufferChannel( 3286): [c2.goldfish.h264.decoder#391] Configured output block pool ids 20 => OK
+12-09 00:32:25.873 D/Codec2-OutputBufferQueue( 3286): remote graphic buffer migration 0/0
+12-09 00:32:25.873 D/Codec2Client( 3286): setOutputSurface -- failed to set consumer usage (6/BAD_INDEX)
+12-09 00:32:25.873 D/Codec2Client( 3286): setOutputSurface -- generation=3364868 consumer usage=0x900
+12-09 00:32:25.894 D/Codec2Client( 3286): Surface configure completed
+12-09 00:32:25.904 D/BufferPoolAccessor2.0( 3286): bufferpool2 0xec2e4448 : 0(0 size) total buffers - 0(0 size) used buffers - 74/78 (recycle/alloc) - 4/108 (fetch/transfer)
+12-09 00:32:25.904 D/BufferPoolAccessor2.0( 3286): Destruction - bufferpool2 0xec2e4448 cached: 0/0M, 0/0% in use; allocs: 78, 95% recycled; transfers: 108, 96% unfetched
+12-09 00:32:25.905 D/BufferPoolAccessor2.0( 3286): bufferpool2 0xec2e0158 : 0(0 size) total buffers - 0(0 size) used buffers - 26/31 (recycle/alloc) - 5/15 (fetch/transfer)
+12-09 00:32:25.905 D/BufferPoolAccessor2.0( 3286): Destruction - bufferpool2 0xec2e0158 cached: 0/0M, 0/0% in use; allocs: 31, 84% recycled; transfers: 15, 67% unfetched
+12-09 00:32:25.905 D/BufferPoolAccessor2.0( 3286): bufferpool2 0xec2d6da8 : 0(0 size) total buffers - 0(0 size) used buffers - 24/29 (recycle/alloc) - 5/15 (fetch/transfer)
+12-09 00:32:25.906 D/BufferPoolAccessor2.0( 3286): Destruction - bufferpool2 0xec2d6da8 cached: 0/0M, 0/0% in use; allocs: 29, 83% recycled; transfers: 15, 67% unfetched
+12-09 00:32:26.145 D/CCodecBufferChannel( 3286): [c2.goldfish.h264.decoder#391] MediaCodec discarded an unknown buffer
+12-09 00:32:26.156 D/CCodecBufferChannel( 3286): [c2.goldfish.h264.decoder#391] MediaCodec discarded an unknown buffer
+12-09 00:32:26.156 D/CCodecBufferChannel( 3286): [c2.goldfish.h264.decoder#391] MediaCodec discarded an unknown buffer
+12-09 00:32:26.156 D/CCodecBufferChannel( 3286): [c2.goldfish.h264.decoder#391] MediaCodec discarded an unknown buffer
+12-09 00:32:26.158 I/CCodecConfig( 3286): query failed after returning 12 values (BAD_INDEX)
+12-09 00:32:26.159 W/Codec2Client( 3286): query -- param skipped: index = 1342179345.
+12-09 00:32:26.160 W/Codec2Client( 3286): query -- param skipped: index = 2415921170.
+12-09 00:32:26.160 W/Codec2Client( 3286): query -- param skipped: index = 1610614798.
+12-09 00:32:26.160 D/CCodecBufferChannel( 3286): [c2.goldfish.h264.decoder#391] MediaCodec discarded an unknown buffer
+12-09 00:32:26.160 D/CCodecBufferChannel( 3286): [c2.goldfish.h264.decoder#391] MediaCodec discarded an unknown buffer
+12-09 00:32:26.160 D/CCodecBufferChannel( 3286): [c2.goldfish.h264.decoder#391] MediaCodec discarded an unknown buffer
+12-09 00:32:26.160 D/CCodecBufferChannel( 3286): [c2.goldfish.h264.decoder#391] MediaCodec discarded an unknown buffer
+12-09 00:32:26.160 I/CCodecConfig( 3286): query failed after returning 12 values (BAD_INDEX)
+12-09 00:32:26.169 W/Codec2Client( 3286): query -- param skipped: index = 1342179345.
+12-09 00:32:26.169 W/Codec2Client( 3286): query -- param skipped: index = 2415921170.
+12-09 00:32:26.170 W/Codec2Client( 3286): query -- param skipped: index = 1610614798.
+12-09 00:32:26.408 D/CCodecBufferChannel( 3286): [c2.goldfish.h264.decoder#391] Ignoring stale input buffer done callback: last flush index = 2, frameIndex = 2
+12-09 00:32:26.413 D/CCodecConfig( 3286): c2 config diff is   c2::u32 raw.color.matrix = 1
+12-09 00:32:26.413 D/CCodecConfig( 3286):   c2::u32 raw.color.primaries = 1
+12-09 00:32:26.413 D/CCodecConfig( 3286):   c2::u32 raw.color.transfer = 3
+12-09 00:32:26.413 D/CCodecConfig( 3286):   c2::u32 raw.crop.height = 480
+12-09 00:32:26.413 D/CCodecConfig( 3286):   c2::u32 raw.crop.left = 0
+12-09 00:32:26.413 D/CCodecConfig( 3286):   c2::u32 raw.crop.top = 0
+12-09 00:32:26.413 D/CCodecConfig( 3286):   c2::u32 raw.crop.width = 854
+12-09 00:32:26.488 D/EGL_emulation( 3286): app_time_stats: avg=1483.93ms min=1483.93ms max=1483.93ms count=1
+12-09 00:32:26.504 I/VideoOutputManager( 3286): com.alexmercerind.media_kit_video.VideoOutputManager.setSurfaceSize: 2687246552 854 480
+12-09 00:32:26.504 I/VideoOutput( 3286): onSurfaceAvailable
+12-09 00:32:26.504 I/VideoOutput( 3286): newGlobalRef: object = Surface(name=null)/@0x71492e6
+12-09 00:32:26.509 I/flutter ( 3286): VideoOutput.Resize
+12-09 00:32:26.514 I/flutter ( 3286): {rect: {top: 0, left: 0, width: 854, height: 480}, wid: 14122, handle: 2687246552, id: 0}
+12-09 00:32:26.549 D/EGL_emulation( 3286): app_time_stats: avg=144.14ms min=7.76ms max=414.90ms count=9
+12-09 00:32:26.606 D/CCodecBufferChannel( 3286): [c2.goldfish.h264.decoder#391] MediaCodec discarded an unknown buffer
+12-09 00:32:26.606 D/CCodecBufferChannel( 3286): [c2.goldfish.h264.decoder#391] MediaCodec discarded an unknown buffer
+12-09 00:32:26.606 D/CCodecBufferChannel( 3286): [c2.goldfish.h264.decoder#391] MediaCodec discarded an unknown buffer
+12-09 00:32:26.609 I/CCodecConfig( 3286): query failed after returning 12 values (BAD_INDEX)
+12-09 00:32:26.610 D/CCodecConfig( 3286): c2 config diff is   c2::u32 coded.vui.color.matrix = 1
+12-09 00:32:26.610 D/CCodecConfig( 3286):   c2::u32 coded.vui.color.primaries = 1
+12-09 00:32:26.610 D/CCodecConfig( 3286):   c2::u32 coded.vui.color.transfer = 3
+12-09 00:32:26.614 W/Codec2Client( 3286): query -- param skipped: index = 1342179345.
+12-09 00:32:26.614 W/Codec2Client( 3286): query -- param skipped: index = 2415921170.
+12-09 00:32:26.614 W/Codec2Client( 3286): query -- param skipped: index = 1610614798.
+12-09 00:32:26.615 D/CCodecBufferChannel( 3286): [c2.goldfish.h264.decoder#391] MediaCodec discarded an unknown buffer
+12-09 00:32:26.615 D/CCodecBufferChannel( 3286): [c2.goldfish.h264.decoder#391] MediaCodec discarded an unknown buffer
+12-09 00:32:26.615 D/CCodecBufferChannel( 3286): [c2.goldfish.h264.decoder#391] MediaCodec discarded an unknown buffer
+12-09 00:32:26.615 D/CCodecBufferChannel( 3286): [c2.goldfish.h264.decoder#391] MediaCodec discarded an unknown buffer
+12-09 00:32:26.682 D/SurfaceUtils( 3286): disconnecting from surface 0xa1881948, reason disconnectFromSurface
+12-09 00:32:26.689 I/hw-BpHwBinder( 3286): onLastStrongRef automatically unlinking death recipients
+12-09 00:32:26.700 D/MediaCodec( 3286): flushMediametrics
+12-09 00:32:26.702 D/MediaCodec( 3286): flushMediametrics
+12-09 00:32:26.702 W/MediaCodec( 3286): no metrics handle found
+12-09 00:32:26.728 D/CCodec  ( 3286): allocate(c2.goldfish.h264.decoder)
+12-09 00:32:26.729 I/CCodec  ( 3286): setting up 'default' as default (vendor) store
+12-09 00:32:26.733 I/CCodec  ( 3286): Created component [c2.goldfish.h264.decoder]
+12-09 00:32:26.734 D/CCodecConfig( 3286): read media type: video/avc
+12-09 00:32:26.739 D/ReflectedParamUpdater( 3286): extent() != 1 for single value type: algo.buffers.max-count.values
+12-09 00:32:26.741 D/ReflectedParamUpdater( 3286): extent() != 1 for single value type: output.subscribed-indices.values
+12-09 00:32:26.741 D/ReflectedParamUpdater( 3286): extent() != 1 for single value type: input.buffers.allocator-ids.values
+12-09 00:32:26.742 D/ReflectedParamUpdater( 3286): extent() != 1 for single value type: output.buffers.allocator-ids.values
+12-09 00:32:26.742 D/ReflectedParamUpdater( 3286): extent() != 1 for single value type: algo.buffers.allocator-ids.values
+12-09 00:32:26.742 D/ReflectedParamUpdater( 3286): extent() != 1 for single value type: output.buffers.pool-ids.values
+12-09 00:32:26.742 D/ReflectedParamUpdater( 3286): extent() != 1 for single value type: algo.buffers.pool-ids.values
+12-09 00:32:26.745 D/ReflectedParamUpdater( 3286): ignored struct field coded.color-format.locations
+12-09 00:32:26.746 D/CCodecConfig( 3286): ignoring local param raw.size (0xd2001800) as it is already supported
+12-09 00:32:26.746 D/CCodecConfig( 3286): ignoring local param default.color (0x5200180b) as it is already supported
+12-09 00:32:26.746 D/ReflectedParamUpdater( 3286): ignored struct field raw.hdr-static-info.mastering
+12-09 00:32:26.748 I/CCodecConfig( 3286): query failed after returning 12 values (BAD_INDEX)
+12-09 00:32:26.748 D/CCodecConfig( 3286): c2 config diff is Dict {
+12-09 00:32:26.748 D/CCodecConfig( 3286):   c2::u32 coded.pl.level = 20496
+12-09 00:32:26.748 D/CCodecConfig( 3286):   c2::u32 coded.pl.profile = 20481
+12-09 00:32:26.748 D/CCodecConfig( 3286):   c2::u32 coded.vui.color.matrix = 0
+12-09 00:32:26.748 D/CCodecConfig( 3286):   c2::u32 coded.vui.color.primaries = 0
+12-09 00:32:26.748 D/CCodecConfig( 3286):   c2::u32 coded.vui.color.range = 2
+12-09 00:32:26.748 D/CCodecConfig( 3286):   c2::u32 coded.vui.color.transfer = 0
+12-09 00:32:26.748 D/CCodecConfig( 3286):   c2::u32 default.color.matrix = 0
+12-09 00:32:26.748 D/CCodecConfig( 3286):   c2::u32 default.color.primaries = 0
+12-09 00:32:26.748 D/CCodecConfig( 3286):   c2::u32 default.color.range = 0
+12-09 00:32:26.748 D/CCodecConfig( 3286):   c2::u32 default.color.transfer = 0
+12-09 00:32:26.748 D/CCodecConfig( 3286):   c2::u32 input.buffers.max-size.value = 6291456
+12-09 00:32:26.748 D/CCodecConfig( 3286):   c2::u32 input.delay.value = 0
+12-09 00:32:26.748 D/CCodecConfig( 3286):   string input.media-type.value = "video/avc"
+12-09 00:32:26.748 D/CCodecConfig( 3286):   c2::u32 output.delay.value = 8
+12-09 00:32:26.748 D/CCodecConfig( 3286):   string output.media-type.value = "video/raw"
+12-09 00:32:26.748 D/CCodecConfig( 3286):   c2::u32 raw.color.matrix = 0
+12-09 00:32:26.748 D/CCodecConfig( 3286):   c2::u32 raw.color.primaries = 0
+12-09 00:32:26.748 D/CCodecConfig( 3286):   c2::u32 raw.color.range = 2
+12-09 00:32:26.748 D/CCodecConfig( 3286):   c2::u32 raw.color.transfer = 0
+12-09 00:32:26.748 D/CCodecConfig( 3286):   c2::u32 raw.max-size.height = 240
+12-09 00:32:26.748 D/CCodecConfig( 3286):   c2::u32 raw.max-size.width = 320
+12-09 00:32:26.748 D/CCodecConfig( 3286):   c2::u32 raw.pixel-format.value = 35
+12-09 00:32:26.748 D/CCodecConfig( 3286):   c2::i32 raw.rotation.flip = 0
+12-09 00:32:26.748 D/CCodecConfig( 3286):   c2::i32 raw.rotation.value = 0
+12-09 00:32:26.748 D/CCodecConfig( 3286):   c2::u32 raw.sar.height = 1
+12-09 00:32:26.748 D/CCodecConfig( 3286):   c2::u32 raw.sar.width = 1
+12-09 00:32:26.748 D/CCodecConfig( 3286):   c2::u32 raw.size.height = 240
+12-09 00:32:26.748 D/CCodecConfig( 3286):   c2::u32 raw.size.width = 320
+12-09 00:32:26.748 D/CCodecConfig( 3286):   c2:
+12-09 00:32:26.749 W/ColorUtils( 3286): expected specified color aspects (2:0:0:0)
+12-09 00:32:26.751 D/MediaCodec( 3286): flushMediametrics
+12-09 00:32:26.752 D/CCodec  ( 3286): [c2.goldfish.h264.decoder] buffers are bound to CCodec for this session
+12-09 00:32:26.752 D/CCodec  ( 3286): Client requested ByteBuffer mode decoder w/o color format set: using default planar color format
+12-09 00:32:26.752 D/CCodecConfig( 3286): no c2 equivalents for csd-1
+12-09 00:32:26.753 D/CCodecConfig( 3286): no c2 equivalents for flags
+12-09 00:32:26.753 D/CCodecConfig( 3286): c2 config diff is   c2::u32 raw.size.height = 480
+12-09 00:32:26.753 D/CCodecConfig( 3286):   c2::u32 raw.size.width = 854
+12-09 00:32:26.754 W/ColorUtils( 3286): expected specified color aspects (2:0:0:0)
+12-09 00:32:26.754 W/Codec2Client( 3286): query -- param skipped: index = 1107298332.
+12-09 00:32:26.754 D/CCodec  ( 3286): encoding statistics level = 0
+12-09 00:32:26.754 D/CCodec  ( 3286): setup formats input: AMessage(what = 0x00000000) = {
+12-09 00:32:26.754 D/CCodec  ( 3286):   int32_t height = 480
+12-09 00:32:26.754 D/CCodec  ( 3286):   int32_t level = 65536
+12-09 00:32:26.754 D/CCodec  ( 3286):   int32_t max-input-size = 6291456
+12-09 00:32:26.754 D/CCodec  ( 3286):   string mime = "video/avc"
+12-09 00:32:26.754 D/CCodec  ( 3286):   int32_t profile = 65536
+12-09 00:32:26.754 D/CCodec  ( 3286):   int32_t width = 854
+12-09 00:32:26.754 D/CCodec  ( 3286):   Rect crop(0, 0, 853, 479)
+12-09 00:32:26.754 D/CCodec  ( 3286): }
+12-09 00:32:26.754 D/CCodec  ( 3286): setup formats output: AMessage(what = 0x00000000) = {
+12-09 00:32:26.754 D/CCodec  ( 3286):   int32_t android._color-format = 2135033992
+12-09 00:32:26.754 D/CCodec  ( 3286):   int32_t android._video-scaling = 1
+12-09 00:32:26.754 D/CCodec  ( 3286):   int32_t rotation-degrees = 0
+12-09 00:32:26.754 D/CCodec  ( 3286):   int32_t color-standard = 0
+12-09 00:32:26.754 D/CCodec  ( 3286):   int32_t color-range = 2
+12-09 00:32:26.754 D/CCodec  ( 3286):   int32_t color-transfer = 0
+12-09 00:32:26.754 D/CCodec  ( 3286):   int32_t sar-height = 1
+12-09 00:32:26.754 D/CCodec  ( 3286):   int32_t sar-width = 1
+12-09 00:32:26.754 D/CCodec  ( 3286):   Rect crop(0, 0, 853, 479)
+12-09 00:32:26.754 D/CCodec  ( 3286):   int32_t width = 854
+12-09 00:32:26.754 D/CCodec  ( 3286):   int32_t height = 480
+12-09 00:32:26.754 D/CCodec  ( 3286):   int32_t max-height = 240
+12-09 00:32:26.754 D/CCodec  ( 3286):   int32_t max-width = 320
+12-09 00:32:26.754 D/CCodec  ( 3286):   string mime = "video/raw"
+12-09 00:32:26.754 D/CCodec  ( 3286):   int32_t android._dataspace = 268435456
+12-09 00:32:26.754 D/CCodec  ( 3286):   int32_t color-format = 19
+12-09 00:32:26.754 D/CCodec  ( 3286): }
+12-09 00:32:26.755 I/CCodecConfig( 3286): query failed after returning 12 values (BAD_INDEX)
+12-09 00:32:26.755 D/CCodecConfig( 3286): c2 config diff is   c2::u32 raw.max-size.height = 480
+12-09 00:32:26.755 D/CCodecConfig( 3286):   c2::u32 raw.max-size.width = 854
+12-09 00:32:26.755 W/ColorUtils( 3286): expected specified color aspects (2:0:0:0)
+12-09 00:32:26.757 W/Codec2Client( 3286): query -- param skipped: index = 1342179345.
+12-09 00:32:26.757 W/Codec2Client( 3286): query -- param skipped: index = 2415921170.
+12-09 00:32:26.757 W/Codec2Client( 3286): query -- param skipped: index = 1610614798.
+12-09 00:32:26.758 W/Codec2Client( 3286): query -- param skipped: index = 2684356609.
+12-09 00:32:26.758 D/CCodecBufferChannel( 3286): [c2.goldfish.h264.decoder#959] Created input block pool with allocatorID 16 => poolID 23 - OK (0)
+12-09 00:32:26.758 D/CCodecBufferChannel( 3286): [c2.goldfish.h264.decoder#959] Configured output block pool ids 1 => OK
+12-09 00:32:26.773 D/CCodecBufferChannel( 3286): [c2.goldfish.h264.decoder#959] Ignoring stale input buffer done callback: last flush index = 0, frameIndex = 0
+12-09 00:32:26.773 D/CCodecBufferChannel( 3286): [c2.goldfish.h264.decoder#959] no linear codec config data found
+12-09 00:32:26.773 I/CCodecConfig( 3286): query failed after returning 12 values (BAD_INDEX)
+12-09 00:32:26.775 W/Codec2Client( 3286): query -- param skipped: index = 1342179345.
+12-09 00:32:26.775 W/Codec2Client( 3286): query -- param skipped: index = 2415921170.
+12-09 00:32:26.775 W/Codec2Client( 3286): query -- param skipped: index = 1610614798.
+12-09 00:32:26.775 D/CCodecBufferChannel( 3286): [c2.goldfish.h264.decoder#959] MediaCodec discarded an unknown buffer
+12-09 00:32:26.775 D/CCodecBufferChannel( 3286): [c2.goldfish.h264.decoder#959] MediaCodec discarded an unknown buffer
+12-09 00:32:26.775 D/CCodecBufferChannel( 3286): [c2.goldfish.h264.decoder#959] MediaCodec discarded an unknown buffer
+12-09 00:32:26.775 D/CCodecBufferChannel( 3286): [c2.goldfish.h264.decoder#959] MediaCodec discarded an unknown buffer
+12-09 00:32:26.779 D/MediaCodec( 3286): flushMediametrics
+12-09 00:32:26.779 D/MediaCodec( 3286): flushMediametrics
+12-09 00:32:26.779 W/MediaCodec( 3286): no metrics handle found
+12-09 00:32:26.782 W/AMessage( 3286): failed to deliver message as target handler 22 is gone.
+12-09 00:32:26.788 I/hw-BpHwBinder( 3286): onLastStrongRef automatically unlinking death recipients
+12-09 00:32:26.829 E/EGL_emulation( 3286): tid 6764: eglCreateContext(1755): error 0x3004 (EGL_BAD_ATTRIBUTE)
+12-09 00:32:26.943 D/CCodec  ( 3286): allocate(c2.goldfish.h264.decoder)
+12-09 00:32:26.946 I/CCodec  ( 3286): setting up 'default' as default (vendor) store
+12-09 00:32:26.949 I/CCodec  ( 3286): Created component [c2.goldfish.h264.decoder]
+12-09 00:32:26.951 D/CCodecConfig( 3286): read media type: video/avc
+12-09 00:32:26.957 D/ReflectedParamUpdater( 3286): extent() != 1 for single value type: algo.buffers.max-count.values
+12-09 00:32:26.958 D/ReflectedParamUpdater( 3286): extent() != 1 for single value type: output.subscribed-indices.values
+12-09 00:32:26.958 D/ReflectedParamUpdater( 3286): extent() != 1 for single value type: input.buffers.allocator-ids.values
+12-09 00:32:26.958 D/ReflectedParamUpdater( 3286): extent() != 1 for single value type: output.buffers.allocator-ids.values
+12-09 00:32:26.959 D/ReflectedParamUpdater( 3286): extent() != 1 for single value type: algo.buffers.allocator-ids.values
+12-09 00:32:26.959 D/ReflectedParamUpdater( 3286): extent() != 1 for single value type: output.buffers.pool-ids.values
+12-09 00:32:26.959 D/ReflectedParamUpdater( 3286): extent() != 1 for single value type: algo.buffers.pool-ids.values
+12-09 00:32:26.961 D/ReflectedParamUpdater( 3286): ignored struct field coded.color-format.locations
+12-09 00:32:26.963 D/CCodecConfig( 3286): ignoring local param raw.size (0xd2001800) as it is already supported
+12-09 00:32:26.963 D/CCodecConfig( 3286): ignoring local param default.color (0x5200180b) as it is already supported
+12-09 00:32:26.963 D/ReflectedParamUpdater( 3286): ignored struct field raw.hdr-static-info.mastering
+12-09 00:32:26.964 I/CCodecConfig( 3286): query failed after returning 12 values (BAD_INDEX)
+12-09 00:32:26.964 D/CCodecConfig( 3286): c2 config diff is Dict {
+12-09 00:32:26.964 D/CCodecConfig( 3286):   c2::u32 coded.pl.level = 20496
+12-09 00:32:26.964 D/CCodecConfig( 3286):   c2::u32 coded.pl.profile = 20481
+12-09 00:32:26.964 D/CCodecConfig( 3286):   c2::u32 coded.vui.color.matrix = 0
+12-09 00:32:26.964 D/CCodecConfig( 3286):   c2::u32 coded.vui.color.primaries = 0
+12-09 00:32:26.964 D/CCodecConfig( 3286):   c2::u32 coded.vui.color.range = 2
+12-09 00:32:26.964 D/CCodecConfig( 3286):   c2::u32 coded.vui.color.transfer = 0
+12-09 00:32:26.964 D/CCodecConfig( 3286):   c2::u32 default.color.matrix = 0
+12-09 00:32:26.964 D/CCodecConfig( 3286):   c2::u32 default.color.primaries = 0
+12-09 00:32:26.964 D/CCodecConfig( 3286):   c2::u32 default.color.range = 0
+12-09 00:32:26.964 D/CCodecConfig( 3286):   c2::u32 default.color.transfer = 0
+12-09 00:32:26.964 D/CCodecConfig( 3286):   c2::u32 input.buffers.max-size.value = 6291456
+12-09 00:32:26.964 D/CCodecConfig( 3286):   c2::u32 input.delay.value = 0
+12-09 00:32:26.964 D/CCodecConfig( 3286):   string input.media-type.value = "video/avc"
+12-09 00:32:26.964 D/CCodecConfig( 3286):   c2::u32 output.delay.value = 8
+12-09 00:32:26.964 D/CCodecConfig( 3286):   string output.media-type.value = "video/raw"
+12-09 00:32:26.964 D/CCodecConfig( 3286):   c2::u32 raw.color.matrix = 0
+12-09 00:32:26.964 D/CCodecConfig( 3286):   c2::u32 raw.color.primaries = 0
+12-09 00:32:26.964 D/CCodecConfig( 3286):   c2::u32 raw.color.range = 2
+12-09 00:32:26.964 D/CCodecConfig( 3286):   c2::u32 raw.color.transfer = 0
+12-09 00:32:26.964 D/CCodecConfig( 3286):   c2::u32 raw.max-size.height = 240
+12-09 00:32:26.964 D/CCodecConfig( 3286):   c2::u32 raw.max-size.width = 320
+12-09 00:32:26.964 D/CCodecConfig( 3286):   c2::u32 raw.pixel-format.value = 35
+12-09 00:32:26.964 D/CCodecConfig( 3286):   c2::i32 raw.rotation.flip = 0
+12-09 00:32:26.964 D/CCodecConfig( 3286):   c2::i32 raw.rotation.value = 0
+12-09 00:32:26.964 D/CCodecConfig( 3286):   c2::u32 raw.sar.height = 1
+12-09 00:32:26.964 D/CCodecConfig( 3286):   c2::u32 raw.sar.width = 1
+12-09 00:32:26.964 D/CCodecConfig( 3286):   c2::u32 raw.size.height = 240
+12-09 00:32:26.964 D/CCodecConfig( 3286):   c2::u32 raw.size.width = 320
+12-09 00:32:26.964 D/CCodecConfig( 3286):   c2:
+12-09 00:32:26.965 W/ColorUtils( 3286): expected specified color aspects (2:0:0:0)
+12-09 00:32:26.966 D/MediaCodec( 3286): flushMediametrics
+12-09 00:32:26.966 D/SurfaceUtils( 3286): connecting to surface 0xa1881948, reason connectToSurface
+12-09 00:32:26.966 I/MediaCodec( 3286): [c2.goldfish.h264.decoder] setting surface generation to 3364869
+12-09 00:32:26.966 D/SurfaceUtils( 3286): disconnecting from surface 0xa1881948, reason connectToSurface(reconnect)
+12-09 00:32:26.966 D/SurfaceUtils( 3286): connecting to surface 0xa1881948, reason connectToSurface(reconnect)
+12-09 00:32:26.966 D/CCodec  ( 3286): [c2.goldfish.h264.decoder] buffers are bound to CCodec for this session
+12-09 00:32:26.967 D/CCodecConfig( 3286): no c2 equivalents for csd-1
+12-09 00:32:26.967 D/CCodecConfig( 3286): no c2 equivalents for native-window
+12-09 00:32:26.967 D/CCodecConfig( 3286): no c2 equivalents for flags
+12-09 00:32:26.967 D/CCodecConfig( 3286): config failed => CORRUPTED
+12-09 00:32:26.968 D/CCodecConfig( 3286): c2 config diff is   c2::u32 raw.size.height = 480
+12-09 00:32:26.968 D/CCodecConfig( 3286):   c2::u32 raw.size.width = 854
+12-09 00:32:26.968 W/Codec2Client( 3286): query -- param skipped: index = 1107298332.
+12-09 00:32:26.968 D/CCodec  ( 3286): encoding statistics level = 0
+12-09 00:32:26.968 D/CCodec  ( 3286): setup formats input: AMessage(what = 0x00000000) = {
+12-09 00:32:26.968 D/CCodec  ( 3286):   int32_t height = 480
+12-09 00:32:26.968 D/CCodec  ( 3286):   int32_t level = 65536
+12-09 00:32:26.968 D/CCodec  ( 3286):   int32_t max-input-size = 6291456
+12-09 00:32:26.968 D/CCodec  ( 3286):   string mime = "video/avc"
+12-09 00:32:26.968 D/CCodec  ( 3286):   int32_t profile = 65536
+12-09 00:32:26.968 D/CCodec  ( 3286):   int32_t width = 854
+12-09 00:32:26.968 D/CCodec  ( 3286):   Rect crop(0, 0, 853, 479)
+12-09 00:32:26.968 D/CCodec  ( 3286): }
+12-09 00:32:26.968 D/CCodec  ( 3286): setup formats output: AMessage(what = 0x00000000) = {
+12-09 00:32:26.968 D/CCodec  ( 3286):   int32_t android._color-format = 2135033992
+12-09 00:32:26.968 D/CCodec  ( 3286):   int32_t android._video-scaling = 1
+12-09 00:32:26.968 D/CCodec  ( 3286):   int32_t rotation-degrees = 0
+12-09 00:32:26.968 D/CCodec  ( 3286):   int32_t color-standard = 1
+12-09 00:32:26.968 D/CCodec  ( 3286):   int32_t color-range = 2
+12-09 00:32:26.968 D/CCodec  ( 3286):   int32_t color-transfer = 3
+12-09 00:32:26.968 D/CCodec  ( 3286):   int32_t sar-height = 1
+12-09 00:32:26.968 D/CCodec  ( 3286):   int32_t sar-width = 1
+12-09 00:32:26.968 D/CCodec  ( 3286):   Rect crop(0, 0, 853, 479)
+12-09 00:32:26.968 D/CCodec  ( 3286):   int32_t width = 854
+12-09 00:32:26.968 D/CCodec  ( 3286):   int32_t height = 480
+12-09 00:32:26.968 D/CCodec  ( 3286):   int32_t max-height = 240
+12-09 00:32:26.968 D/CCodec  ( 3286):   int32_t max-width = 320
+12-09 00:32:26.968 D/CCodec  ( 3286):   string mime = "video/raw"
+12-09 00:32:26.968 D/CCodec  ( 3286):   int32_t android._dataspace = 260
+12-09 00:32:26.968 D/CCodec  ( 3286):   int32_t color-format = 2130708361
+12-09 00:32:26.968 D/CCodec  ( 3286): }
+12-09 00:32:26.969 I/CCodecConfig( 3286): query failed after returning 12 values (BAD_INDEX)
+12-09 00:32:26.969 D/CCodecConfig( 3286): c2 config diff is   c2::u32 raw.max-size.height = 480
+12-09 00:32:26.969 D/CCodecConfig( 3286):   c2::u32 raw.max-size.width = 854
+12-09 00:32:26.971 W/Codec2Client( 3286): query -- param skipped: index = 1342179345.
+12-09 00:32:26.971 W/Codec2Client( 3286): query -- param skipped: index = 2415921170.
+12-09 00:32:26.971 W/Codec2Client( 3286): query -- param skipped: index = 1610614798.
+12-09 00:32:26.972 W/Codec2Client( 3286): query -- param skipped: index = 2684356609.
+12-09 00:32:26.972 D/CCodecBufferChannel( 3286): [c2.goldfish.h264.decoder#477] Created input block pool with allocatorID 16 => poolID 24 - OK (0)
+12-09 00:32:26.973 D/CCodecBufferChannel( 3286): [c2.goldfish.h264.decoder#477] Query output surface allocator returned 0 params => BAD_INDEX (6)
+12-09 00:32:26.973 I/CCodecBufferChannel( 3286): [c2.goldfish.h264.decoder#477] Created output block pool with allocatorID 18 => poolID 21 - OK
+12-09 00:32:26.973 D/CCodecBufferChannel( 3286): [c2.goldfish.h264.decoder#477] Configured output block pool ids 21 => OK
+12-09 00:32:26.973 D/Codec2-OutputBufferQueue( 3286): remote graphic buffer migration 0/0
+12-09 00:32:26.974 D/Codec2Client( 3286): setOutputSurface -- failed to set consumer usage (6/BAD_INDEX)
+12-09 00:32:26.974 D/Codec2Client( 3286): setOutputSurface -- generation=3364869 consumer usage=0x900
+12-09 00:32:26.978 D/Codec2Client( 3286): Surface configure completed
+12-09 00:32:27.145 D/CCodecBufferChannel( 3286): [c2.goldfish.h264.decoder#477] Ignoring stale input buffer done callback: last flush index = 0, frameIndex = 0
+12-09 00:32:27.252 D/CCodecConfig( 3286): c2 config diff is   c2::u32 raw.color.matrix = 1
+12-09 00:32:27.252 D/CCodecConfig( 3286):   c2::u32 raw.color.primaries = 1
+12-09 00:32:27.252 D/CCodecConfig( 3286):   c2::u32 raw.color.transfer = 3
+12-09 00:32:27.252 D/CCodecConfig( 3286):   c2::u32 raw.crop.height = 480
+12-09 00:32:27.252 D/CCodecConfig( 3286):   c2::u32 raw.crop.left = 0
+12-09 00:32:27.252 D/CCodecConfig( 3286):   c2::u32 raw.crop.top = 0
+12-09 00:32:27.252 D/CCodecConfig( 3286):   c2::u32 raw.crop.width = 854
+12-09 00:32:27.258 D/CCodecBufferChannel( 3286): [c2.goldfish.h264.decoder#477] Discard frames from previous generation.
+12-09 00:32:27.260 I/CCodecConfig( 3286): query failed after returning 12 values (BAD_INDEX)
+12-09 00:32:27.261 D/CCodecConfig( 3286): c2 config diff is   c2::u32 coded.vui.color.matrix = 1
+12-09 00:32:27.261 D/CCodecConfig( 3286):   c2::u32 coded.vui.color.primaries = 1
+12-09 00:32:27.261 D/CCodecConfig( 3286):   c2::u32 coded.vui.color.transfer = 3
+12-09 00:32:27.264 W/Codec2Client( 3286): query -- param skipped: index = 1342179345.
+12-09 00:32:27.271 W/Codec2Client( 3286): query -- param skipped: index = 2415921170.
+12-09 00:32:27.271 D/CCodecBufferChannel( 3286): [c2.goldfish.h264.decoder#477] Ignoring stale input buffer done callback: last flush index = 13, frameIndex = 12
+12-09 00:32:27.271 W/Codec2Client( 3286): query -- param skipped: index = 1610614798.
+12-09 00:32:27.272 D/CCodecBufferChannel( 3286): [c2.goldfish.h264.decoder#477] flushed work; ignored.
+12-09 00:32:27.273 D/CCodecBufferChannel( 3286): [c2.goldfish.h264.decoder#477] Discard frames from previous generation.
+12-09 00:32:27.273 I/CCodecConfig( 3286): query failed after returning 12 values (BAD_INDEX)
+12-09 00:32:27.275 W/Codec2Client( 3286): query -- param skipped: index = 1342179345.
+12-09 00:32:27.275 W/Codec2Client( 3286): query -- param skipped: index = 2415921170.
+12-09 00:32:27.275 W/Codec2Client( 3286): query -- param skipped: index = 1610614798.
+12-09 00:32:27.464 D/CCodecBufferChannel( 3286): [c2.goldfish.h264.decoder#477] Ignoring stale input buffer done callback: last flush index = 13, frameIndex = 13
+12-09 00:32:27.627 D/EGL_emulation( 3286): app_time_stats: avg=538.96ms min=141.24ms max=936.69ms count=2
+12-09 00:32:28.057 D/CCodecBufferChannel( 3286): [c2.goldfish.h264.decoder#477] MediaCodec discarded an unknown buffer
+12-09 00:32:28.058 D/CCodecBufferChannel( 3286): [c2.goldfish.h264.decoder#477] MediaCodec discarded an unknown buffer
+12-09 00:32:28.058 I/CCodecConfig( 3286): query failed after returning 12 values (BAD_INDEX)
+12-09 00:32:28.060 W/Codec2Client( 3286): query -- param skipped: index = 1342179345.
+12-09 00:32:28.060 W/Codec2Client( 3286): query -- param skipped: index = 2415921170.
+12-09 00:32:28.060 W/Codec2Client( 3286): query -- param skipped: index = 1610614798.
+12-09 00:32:28.062 D/CCodecBufferChannel( 3286): [c2.goldfish.h264.decoder#477] MediaCodec discarded an unknown buffer
+12-09 00:32:28.063 I/CCodecConfig( 3286): query failed after returning 12 values (BAD_INDEX)
+12-09 00:32:28.064 W/Codec2Client( 3286): query -- param skipped: index = 1342179345.
+12-09 00:32:28.064 W/Codec2Client( 3286): query -- param skipped: index = 2415921170.
+12-09 00:32:28.064 W/Codec2Client( 3286): query -- param skipped: index = 1610614798.
+12-09 00:32:28.490 D/CCodecBufferChannel( 3286): [c2.goldfish.h264.decoder#477] MediaCodec discarded an unknown buffer
+12-09 00:32:28.491 D/CCodecBufferChannel( 3286): [c2.goldfish.h264.decoder#477] MediaCodec discarded an unknown buffer
+12-09 00:32:28.491 D/CCodecBufferChannel( 3286): [c2.goldfish.h264.decoder#477] MediaCodec discarded an unknown buffer
+12-09 00:32:28.491 I/CCodecConfig( 3286): query failed after returning 12 values (BAD_INDEX)
+12-09 00:32:28.493 W/Codec2Client( 3286): query -- param skipped: index = 1342179345.
+12-09 00:32:28.493 W/Codec2Client( 3286): query -- param skipped: index = 2415921170.
+12-09 00:32:28.493 W/Codec2Client( 3286): query -- param skipped: index = 1610614798.
+12-09 00:32:28.494 D/CCodecBufferChannel( 3286): [c2.goldfish.h264.decoder#477] MediaCodec discarded an unknown buffer
+12-09 00:32:28.494 D/CCodecBufferChannel( 3286): [c2.goldfish.h264.decoder#477] MediaCodec discarded an unknown buffer
+12-09 00:32:28.494 I/CCodecConfig( 3286): query failed after returning 12 values (BAD_INDEX)
+12-09 00:32:28.495 W/Codec2Client( 3286): query -- param skipped: index = 1342179345.
+12-09 00:32:28.495 W/Codec2Client( 3286): query -- param skipped: index = 2415921170.
+12-09 00:32:28.495 W/Codec2Client( 3286): query -- param skipped: index = 1610614798.
+12-09 00:32:28.719 D/EGL_emulation( 3286): app_time_stats: avg=113.63ms min=5.21ms max=651.20ms count=15
+12-09 00:32:28.764 D/EGL_emulation( 3286): app_time_stats: avg=87.41ms min=44.73ms max=188.80ms count=13
+12-09 00:32:29.876 D/EGL_emulation( 3286): app_time_stats: avg=1111.87ms min=1111.87ms max=1111.87ms count=1
+12-09 00:32:29.897 D/BufferPoolAccessor2.0( 3286): bufferpool2 0xec2dde48 : 0(0 size) total buffers - 0(0 size) used buffers - 43/48 (recycle/alloc) - 7/20 (fetch/transfer)
+12-09 00:32:29.909 D/BufferPoolAccessor2.0( 3286): evictor expired: 1, evicted: 1
+12-09 00:32:30.880 D/EGL_emulation( 3286): app_time_stats: avg=200.83ms min=17.76ms max=836.04ms count=5
+12-09 00:32:30.909 D/BufferPoolAccessor2.0( 3286): bufferpool2 0xec2fd098 : 0(0 size) total buffers - 0(0 size) used buffers - 20/25 (recycle/alloc) - 5/9 (fetch/transfer)
+12-09 00:32:30.909 D/BufferPoolAccessor2.0( 3286): evictor expired: 4, evicted: 1
+12-09 00:32:31.910 D/BufferPoolAccessor2.0( 3286): bufferpool2 0xec2e0f28 : 0(0 size) total buffers - 0(0 size) used buffers - 3/8 (recycle/alloc) - 2/2 (fetch/transfer)
+12-09 00:32:31.910 D/BufferPoolAccessor2.0( 3286): evictor expired: 1, evicted: 1
+12-09 00:32:33.911 D/BufferPoolAccessor2.0( 3286): bufferpool2 0xec2f2cf8 : 5(31457280 size) total buffers - 4(25165824 size) used buffers - 56/61 (recycle/alloc) - 5/36 (fetch/transfer)
+12-09 00:32:33.911 D/BufferPoolAccessor2.0( 3286): evictor expired: 1, evicted: 1
+12-09 00:32:34.680 D/EGL_emulation( 3286): app_time_stats: avg=1266.17ms min=32.51ms max=3723.10ms count=3
+12-09 00:32:40.098 D/CCodecBufferChannel( 3286): [c2.goldfish.h264.decoder#477] MediaCodec discarded an unknown buffer
+12-09 00:32:40.098 D/CCodecBufferChannel( 3286): [c2.goldfish.h264.decoder#477] MediaCodec discarded an unknown buffer
+12-09 00:32:40.099 I/CCodecConfig( 3286): query failed after returning 12 values (BAD_INDEX)
+12-09 00:32:40.099 D/BufferPoolAccessor2.0( 3286): bufferpool2 0xec2f2cf8 : 4(25165824 size) total buffers - 1(6291456 size) used buffers - 57/62 (recycle/alloc) - 5/36 (fetch/transfer)
+12-09 00:32:40.101 W/Codec2Client( 3286): query -- param skipped: index = 1342179345.
+12-09 00:32:40.101 W/Codec2Client( 3286): query -- param skipped: index = 2415921170.
+12-09 00:32:40.101 W/Codec2Client( 3286): query -- param skipped: index = 1610614798.
+12-09 00:32:40.103 D/CCodecBufferChannel( 3286): [c2.goldfish.h264.decoder#477] MediaCodec discarded an unknown buffer
+12-09 00:32:40.103 D/CCodecBufferChannel( 3286): [c2.goldfish.h264.decoder#477] MediaCodec discarded an unknown buffer
+12-09 00:32:40.189 D/CCodecBufferChannel( 3286): [c2.goldfish.h264.decoder#477] MediaCodec discarded an unknown buffer
+12-09 00:32:40.194 D/CCodecBufferChannel( 3286): [c2.goldfish.h264.decoder#477] MediaCodec discarded an unknown buffer
+12-09 00:32:40.195 D/SurfaceUtils( 3286): disconnecting from surface 0xa1881948, reason disconnectFromSurface
+12-09 00:32:40.262 D/EGL_emulation( 3286): app_time_stats: avg=11543.10ms min=11543.10ms max=11543.10ms count=1
+12-09 00:32:40.270 D/EGL_emulation( 3286): app_time_stats: avg=5589.64ms min=5589.64ms max=5589.64ms count=1
+12-09 00:32:40.272 D/MediaCodec( 3286): flushMediametrics
+12-09 00:32:40.273 D/MediaCodec( 3286): flushMediametrics
+12-09 00:32:40.273 W/MediaCodec( 3286): no metrics handle found
+12-09 00:32:40.280 I/hw-BpHwBinder( 3286): onLastStrongRef automatically unlinking death recipients
+12-09 00:32:41.513 D/EGL_emulation( 3286): app_time_stats: avg=1250.35ms min=1250.35ms max=1250.35ms count=1
+12-09 00:32:41.541 D/EGL_emulation( 3286): app_time_stats: avg=125.48ms min=3.86ms max=805.95ms count=10
+12-09 00:32:43.408 D/EGL_emulation( 3286): app_time_stats: avg=1866.77ms min=1866.77ms max=1866.77ms count=1
+12-09 00:32:45.110 D/BufferPoolAccessor2.0( 3286): bufferpool2 0xec2f2cf8 : 0(0 size) total buffers - 0(0 size) used buffers - 60/65 (recycle/alloc) - 5/36 (fetch/transfer)
+12-09 00:32:45.110 D/BufferPoolAccessor2.0( 3286): evictor expired: 1, evicted: 1
+12-09 00:32:52.515 D/EGL_emulation( 3286): app_time_stats: avg=818.99ms min=4.19ms max=8834.36ms count=11
+12-09 00:32:53.012 D/EGL_emulation( 3286): app_time_stats: avg=11497.66ms min=11497.66ms max=11497.66ms count=1
+12-09 00:32:55.514 D/EGL_emulation( 3286): app_time_stats: avg=297.54ms min=10.84ms max=2470.93ms count=10
+12-09 00:33:04.649 D/EGL_emulation( 3286): app_time_stats: avg=697.24ms min=3.58ms max=8879.57ms count=13
+12-09 00:33:07.669 D/EGL_emulation( 3286): app_time_stats: avg=332.55ms min=9.35ms max=2736.99ms count=9
+12-09 00:33:12.468 D/EGL_emulation( 3286): app_time_stats: avg=472.46ms min=3.18ms max=4590.89ms count=10
+12-09 00:33:16.427 D/EGL_emulation( 3286): app_time_stats: avg=488.86ms min=7.96ms max=3802.66ms count=8
+12-09 00:33:19.625 D/EGL_emulation( 3286): app_time_stats: avg=220.77ms min=3.94ms max=2751.27ms count=14
+12-09 00:33:23.129 D/EGL_emulation( 3286): app_time_stats: avg=226.73ms min=4.22ms max=3257.36ms count=15
+12-09 00:33:27.092 D/EGL_emulation( 3286): app_time_stats: avg=438.88ms min=13.53ms max=3814.78ms count=9
+12-09 00:34:10.327 D/EGL_emulation( 3286): app_time_stats: avg=43234.74ms min=43234.74ms max=43234.74ms count=1
+12-09 00:34:14.312 D/EGL_emulation( 3286): app_time_stats: avg=391.72ms min=5.58ms max=3824.61ms count=10

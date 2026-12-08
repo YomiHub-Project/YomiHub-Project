@@ -1,0 +1,195 @@
+﻿12-09 00:21:29.283 I/YomiHub ( 3215): Android <= 10: SurfaceTexture video textures, Impeller off
+12-09 00:21:29.619 D/skia    ( 3215): [SkFontMgr Android Parser] '/product/etc/fonts_customization.xml' could not be opened
+12-09 00:21:29.773 I/flutter ( 3215): [IMPORTANT:flutter/shell/common/shell.cc(528)] [Action Required]: Impeller opt-out deprecated.
+12-09 00:21:29.773 I/flutter ( 3215):     The application opted out of Impeller by either using the
+12-09 00:21:29.773 I/flutter ( 3215):     `--no-enable-impeller` flag or the
+12-09 00:21:29.773 I/flutter ( 3215):     `io.flutter.embedding.android.EnableImpeller` `AndroidManifest.xml` entry.
+12-09 00:21:29.773 I/flutter ( 3215):     These options are going to go away in an upcoming Flutter release. Remove
+12-09 00:21:29.773 I/flutter ( 3215):     the explicit opt-out. If you need to opt-out, please report a bug describing
+12-09 00:21:29.773 I/flutter ( 3215):     the issue.
+12-09 00:21:29.773 I/flutter ( 3215): 
+12-09 00:21:29.773 I/flutter ( 3215):     https://github.com/flutter/flutter/issues/new?template=02_bug.yml
+12-09 00:21:29.773 I/flutter ( 3215): 
+12-09 00:21:29.780 D/        ( 3215): HostConnection::get() New Host Connection established 0x7f0a7c3b4ec0, tid 3215
+12-09 00:21:29.840 D/EGL_emulation( 3215): eglCreateContext: 0x7f0a7c4d0820: maj 2 min 0 rcv 2
+12-09 00:21:29.845 D/EGL_emulation( 3215): eglCreateContext: 0x7f0a7c4d1b80: maj 2 min 0 rcv 2
+12-09 00:21:29.850 D/        ( 3215): HostConnection::get() New Host Connection established 0x7f0a7c3b5160, tid 3292
+12-09 00:21:29.851 D/EGL_emulation( 3215): eglMakeCurrent: 0x7f0a7c4d1b80: ver 2 0 (tinfo 0x7f0a700715a0)
+12-09 00:21:29.963 I/YomiA6Tls( 3215): TMPDIR = /data/user/0/com.yomihub.app/cache
+12-09 00:21:30.041 I/YomiA6Tls( 3215): Android 23: thêm 121 CA gốc đóng gói vào kho tin cậy Java
+12-09 00:21:30.184 I/TextToSpeech( 3215): Sucessfully bound to com.svox.pico
+12-09 00:21:30.257 I/media_kit( 3215): package:media_kit_libs_android_video attached.
+12-09 00:21:30.260 D/media_kit( 3215): Android
+12-09 00:21:30.262 D/media_kit( 3215): generic_x86_64
+12-09 00:21:30.262 D/media_kit( 3215): Android/sdk_google_phone_x86_64/generic_x86_64:6.0/MASTER/6695544:userdebug/test-keys
+12-09 00:21:30.262 D/media_kit( 3215): ranchu
+12-09 00:21:30.262 D/media_kit( 3215): Android SDK built for x86_64
+12-09 00:21:30.262 D/media_kit( 3215): unknown
+12-09 00:21:30.262 D/media_kit( 3215): sdk_google_phone_x86_64
+12-09 00:21:30.262 I/media_kit( 3215): Saved application context.
+12-09 00:21:30.451 D/OpenGLRenderer( 3215): Use EGL_SWAP_BEHAVIOR_PRESERVED: true
+12-09 00:21:30.488 I/flutter ( 3215): [YomiA6Tls] Dart: them 121 CA goc dong goi (SDK < 24)
+12-09 00:21:30.497 W/linker  ( 3215): /data/app/com.yomihub.app-1/lib/x86_64/libsubsampling_scale_image_view.so: unused DT entry: type 0x1d arg 0xac
+12-09 00:21:30.497 I/flutter ( 3215): [YomiA6Native] thu muc lib = /data/app/com.yomihub.app-1/lib/x86_64; da nap truoc: libqjs.so, libsubsampling_scale_image_view.so
+12-09 00:21:30.503 I/TextToSpeech( 3215): Connected to ComponentInfo{com.svox.pico/com.svox.pico.PicoService}
+12-09 00:21:30.511 I/TextToSpeech( 3215): Set up connection to ComponentInfo{com.svox.pico/com.svox.pico.PicoService}
+12-09 00:21:30.513 I/art     ( 3215): Rejecting re-init on previously-failed class java.lang.Class<androidx.window.layout.adapter.sidecar.DistinctElementSidecarCallback>
+12-09 00:21:30.513 I/art     ( 3215): Rejecting re-init on previously-failed class java.lang.Class<androidx.window.layout.adapter.sidecar.DistinctElementSidecarCallback>
+12-09 00:21:30.513 I/art     ( 3215): Rejecting re-init on previously-failed class java.lang.Class<androidx.window.layout.adapter.sidecar.SidecarCompat$TranslatingCallback>
+12-09 00:21:30.513 I/art     ( 3215): Rejecting re-init on previously-failed class java.lang.Class<androidx.window.layout.adapter.sidecar.SidecarCompat$TranslatingCallback>
+12-09 00:21:30.542 I/OpenGLRenderer( 3215): Initialized EGL, version 1.4
+12-09 00:21:30.542 D/        ( 3215): HostConnection::get() New Host Connection established 0x7f0a6c07b060, tid 3318
+12-09 00:21:30.553 D/EGL_emulation( 3215): eglCreateContext: 0x7f0a6c052320: maj 2 min 0 rcv 2
+12-09 00:21:30.557 D/EGL_emulation( 3215): eglMakeCurrent: 0x7f0a6c052320: ver 2 0 (tinfo 0x7f0a6be98c20)
+12-09 00:21:30.569 D/EGL_emulation( 3215): eglMakeCurrent: 0x7f0a6c052320: ver 2 0 (tinfo 0x7f0a6be98c20)
+12-09 00:21:30.672 D/        ( 3215): HostConnection::get() New Host Connection established 0x7f0a84b20c60, tid 3291
+12-09 00:21:30.689 D/EGL_emulation( 3215): eglMakeCurrent: 0x7f0a7c4d0820: ver 2 0 (tinfo 0x7f0a700714a0)
+12-09 00:21:30.698 D/EGL_emulation( 3215): eglCreateContext: 0x7f0a7ffa2040: maj 2 min 0 rcv 2
+12-09 00:21:30.701 D/EGL_emulation( 3215): eglMakeCurrent: 0x7f0a7ffa2040: ver 2 0 (tinfo 0x7f0a700714a0)
+12-09 00:21:30.706 D/EGL_emulation( 3215): eglMakeCurrent: 0x7f0a7c4d0820: ver 2 0 (tinfo 0x7f0a700714a0)
+12-09 00:21:30.746 D/EGL_emulation( 3215): eglMakeCurrent: 0x7f0a7c4d0820: ver 2 0 (tinfo 0x7f0a700714a0)
+12-09 00:21:30.858 I/flutter ( 3215): IsarCore using libmdbx: v0.13.8-temp-upstream-fix
+12-09 00:21:33.058 I/flutter ( 3215): [LocalLibraryScanner] _scanDirectory start: name=local, path=/storage/emulated/0/YomiHub/local, platform=android, platformVersion=sdk_google_phone_x86_64-userdebug 6.0 MASTER 6695544 test-keys, configuredFolders=1
+12-09 00:21:33.058 I/flutter ( 3215): [LocalLibraryScanner] configured local folders: name=local, path=/storage/emulated/0/YomiHub/local
+12-09 00:21:33.068 I/flutter ( 3215): [LocalLibraryScanner] _scanDirectory directory probe [initial]: path=/storage/emulated/0/YomiHub/local, absolutePath=/storage/emulated/0/YomiHub/local, normalizedPath=/storage/emulated/0/YomiHub/local, parent=/storage/emulated/0/YomiHub, exists=true, parentExists=true, statType=directory, statMode=rwxrwx---, modified=2026-12-06T10:30:16.494
+12-09 00:21:33.080 I/flutter ( 3215): [LocalLibraryScanner] _scanDirectory root entries: path=/storage/emulated/0/YomiHub/local, total=1, folders=1, preview=_Directory:TestMangaA6
+12-09 00:21:33.086 I/flutter ( 3215): [LocalLibraryScanner] title folders: top=1, titles=1
+12-09 00:21:33.092 I/flutter ( 3215): [LocalLibraryScanner] _scanDirectory title scan: title=TestMangaA6, relativePath=local/TestMangaA6, children=2, folders=1, files=1, imageFolders=1, archives=true, videos=false, epubs=false, preview=_Directory:Chapter_1, _File:Chapter_1.cbz
+12-09 00:21:33.092 I/flutter ( 3215): [LocalLibraryScanner] _scanDirectory scan summary: folder=/storage/emulated/0/YomiHub/local, processedMangas=1, newMangas=0, newChapters=0
+12-09 00:21:40.567 W/art     ( 3215): Native thread exiting without having called DetachCurrentThread (maybe it's going to use a pthread_key_create destructor?): Thread[15,tid=3332,Native,Thread*=0x7f0a26d91000,peer=0x32e8f2e0,"Thread-150"]
+12-09 00:22:58.007 I/WebViewFactory( 3215): Loading com.android.webview version 44.0.2403.119 (code 246011960)
+12-09 00:22:58.106 W/System  ( 3215): ClassLoader referenced unknown path: /system/app/webview/lib/x86_64
+12-09 00:22:58.177 I/LibraryLoader( 3215): Time to load native libraries: 12 ms (timestamps 810-822)
+12-09 00:22:58.178 I/LibraryLoader( 3215): Expected native library version number "",actual native library version number ""
+12-09 00:22:59.332 V/WebViewChromiumFactoryProvider( 3215): Binding Chromium to main looper Looper (main, tid 1) {94ee8bf}
+12-09 00:22:59.333 I/LibraryLoader( 3215): Expected native library version number "",actual native library version number ""
+12-09 00:22:59.337 I/chromium( 3215): [INFO:library_loader_hooks.cc(120)] Chromium logging enabled: level = 0, default verbosity = 0
+12-09 00:22:59.344 I/BrowserStartupController( 3215): Initializing chromium process, singleProcess=true
+12-09 00:22:59.349 E/SysUtils( 3215): ApplicationContext is null in ApplicationStatus
+12-09 00:22:59.427 W/chromium( 3215): [WARNING:resource_bundle.cc(285)] locale_file_path.empty()
+12-09 00:22:59.434 E/libEGL  ( 3215): validate_display:255 error 3008 (EGL_BAD_DISPLAY)
+12-09 00:22:59.434 E/libEGL  ( 3215): validate_display:255 error 3008 (EGL_BAD_DISPLAY)
+12-09 00:22:59.442 D/EGL_emulation( 3215): eglCreateContext: 0x7f0a267c49e0: maj 2 min 0 rcv 2
+12-09 00:22:59.442 D/EGL_emulation( 3215): eglMakeCurrent: 0x7f0a267c49e0: ver 2 0 (tinfo 0x7f0a70071300)
+12-09 00:22:59.484 E/BluetoothAdapter( 3215): Bluetooth binder is null
+12-09 00:22:59.535 E/DataReductionProxySettingListener( 3215): No DRP key due to exception:java.lang.ClassNotFoundException: com.android.webview.chromium.Drp
+12-09 00:22:59.615 W/AwContents( 3215): onDetachedFromWindow called when already detached. Ignoring
+12-09 00:22:59.632 D/InAppWebView( 3215): Using InAppWebViewClient implementation
+12-09 00:22:59.734 W/chromium( 3215): [WARNING:data_reduction_proxy_config.cc(423)] SPDY proxy OFF at startup
+12-09 00:22:59.758 D/EGL_emulation( 3215): eglMakeCurrent: 0x7f0a7c4d0820: ver 2 0 (tinfo 0x7f0a70071300)
+12-09 00:22:59.775 E/Surface ( 3215): getSlotFromBufferLocked: unknown buffer: 0x7f0a7ffa27c0
+12-09 00:22:59.812 D/EGL_emulation( 3215): eglMakeCurrent: 0x7f0a7c4d0820: ver 2 0 (tinfo 0x7f0a70071300)
+12-09 00:23:00.164 D/        ( 3215): HostConnection::get() New Host Connection established 0x7f0a00169840, tid 4461
+12-09 00:23:00.194 D/EGL_emulation( 3215): eglCreateContext: 0x7f08ddd12300: maj 2 min 0 rcv 2
+12-09 00:23:00.209 D/EGL_emulation( 3215): eglMakeCurrent: 0x7f08ddd12300: ver 2 0 (tinfo 0x7f08ddd3f5a0)
+12-09 00:23:00.288 D/EGL_emulation( 3215): eglCreateContext: 0x7f08ddd13020: maj 2 min 0 rcv 2
+12-09 00:23:00.290 D/EGL_emulation( 3215): eglMakeCurrent: 0x7f08ddd13020: ver 2 0 (tinfo 0x7f08ddd3f5a0)
+12-09 00:23:00.342 I/chromium( 3215): [INFO:CONSOLE(1)] "Uncaught ReferenceError: PerformanceObserver is not defined", source:  (1)
+12-09 00:23:00.372 D/EGL_emulation( 3215): eglMakeCurrent: 0x7f08ddd12300: ver 2 0 (tinfo 0x7f08ddd3f5a0)
+12-09 00:23:00.385 D/EGL_emulation( 3215): eglMakeCurrent: 0x7f08ddd13020: ver 2 0 (tinfo 0x7f08ddd3f5a0)
+12-09 00:23:00.595 E/eglCodecCommon( 3215): glUtilsParamSize: unknow param 0x000085b5
+12-09 00:23:00.704 E/eglCodecCommon( 3215): glUtilsParamSize: unknow param 0x000085b5
+12-09 00:23:00.761 E/eglCodecCommon( 3215): glUtilsParamSize: unknow param 0x000085b5
+12-09 00:23:00.825 E/eglCodecCommon( 3215): glUtilsParamSize: unknow param 0x000085b5
+12-09 00:23:00.871 E/eglCodecCommon( 3215): glUtilsParamSize: unknow param 0x000085b5
+12-09 00:23:00.915 I/chromium( 3215): [INFO:CONSOLE(0)] "The source list for Content Security Policy directive 'script-src' contains an invalid source: ''strict-dynamic''. It will be ignored.", source: https://www.google.com/ (0)
+12-09 00:23:00.915 I/chromium( 3215): [INFO:CONSOLE(0)] "The source list for Content Security Policy directive 'script-src' contains an invalid source: ''report-sample''. It will be ignored.", source: https://www.google.com/ (0)
+12-09 00:23:00.916 W/BindingManager( 3215): Cannot call determinedVisibility() - never saw a connection for the pid: 3215
+12-09 00:23:00.933 E/eglCodecCommon( 3215): glUtilsParamSize: unknow param 0x000085b5
+12-09 00:23:01.003 E/eglCodecCommon( 3215): glUtilsParamSize: unknow param 0x000085b5
+12-09 00:23:01.067 E/eglCodecCommon( 3215): glUtilsParamSize: unknow param 0x000085b5
+12-09 00:23:01.115 E/eglCodecCommon( 3215): glUtilsParamSize: unknow param 0x000085b5
+12-09 00:23:01.254 E/eglCodecCommon( 3215): glUtilsParamSize: unknow param 0x000085b5
+12-09 00:23:01.336 E/eglCodecCommon( 3215): glUtilsParamSize: unknow param 0x000085b5
+12-09 00:23:01.380 E/eglCodecCommon( 3215): glUtilsParamSize: unknow param 0x000085b5
+12-09 00:23:01.456 E/eglCodecCommon( 3215): glUtilsParamSize: unknow param 0x000085b5
+12-09 00:23:01.581 E/eglCodecCommon( 3215): glUtilsParamSize: unknow param 0x000085b5
+12-09 00:23:01.625 E/eglCodecCommon( 3215): glUtilsParamSize: unknow param 0x000085b5
+12-09 00:23:01.732 D/EGL_emulation( 3215): eglMakeCurrent: 0x7f08ddd12300: ver 2 0 (tinfo 0x7f08ddd3f5a0)
+12-09 00:23:01.912 E/eglCodecCommon( 3215): glUtilsParamSize: unknow param 0x000085b5
+12-09 00:23:02.183 E/eglCodecCommon( 3215): glUtilsParamSize: unknow param 0x000085b5
+12-09 00:23:02.284 I/art     ( 3215): Background partial concurrent mark sweep GC freed 4563(419KB) AllocSpace objects, 63(3MB) LOS objects, 19% free, 16MB/20MB, paused 473us total 125.081ms
+12-09 00:23:02.522 E/eglCodecCommon( 3215): glUtilsParamSize: unknow param 0x000085b5
+12-09 00:23:02.907 E/eglCodecCommon( 3215): glUtilsParamSize: unknow param 0x000085b5
+12-09 00:23:02.993 E/eglCodecCommon( 3215): glUtilsParamSize: unknow param 0x000085b5
+12-09 00:23:03.059 E/eglCodecCommon( 3215): glUtilsParamSize: unknow param 0x000085b5
+12-09 00:23:13.753 E/eglCodecCommon( 3215): glUtilsParamSize: unknow param 0x000085b5
+12-09 00:23:13.844 E/eglCodecCommon( 3215): glUtilsParamSize: unknow param 0x000085b5
+12-09 00:23:13.970 E/eglCodecCommon( 3215): glUtilsParamSize: unknow param 0x000085b5
+12-09 00:23:22.940 E/eglCodecCommon( 3215): glUtilsParamSize: unknow param 0x000085b5
+12-09 00:23:22.999 I/art     ( 3215): Background sticky concurrent mark sweep GC freed 1389(342KB) AllocSpace objects, 76(4MB) LOS objects, 18% free, 17MB/21MB, paused 10.854ms total 22.723ms
+12-09 00:23:23.047 W/BindingManager( 3215): Cannot call determinedVisibility() - never saw a connection for the pid: 3215
+12-09 00:23:23.083 E/eglCodecCommon( 3215): glUtilsParamSize: unknow param 0x000085b5
+12-09 00:23:23.152 W/BindingManager( 3215): Cannot call determinedVisibility() - never saw a connection for the pid: 3215
+12-09 00:23:23.153 E/eglCodecCommon( 3215): glUtilsParamSize: unknow param 0x000085b5
+12-09 00:23:23.257 E/eglCodecCommon( 3215): glUtilsParamSize: unknow param 0x000085b5
+12-09 00:23:23.278 I/chromium( 3215): [INFO:CONSOLE(0)] "Not allowed to load local resource: file:///android_asset/webkit/android-weberror.png", source: data:text/html,chromewebdata (0)
+12-09 00:23:23.281 I/chromium( 3215): [INFO:CONSOLE(1)] "Uncaught ReferenceError: PerformanceObserver is not defined", source:  (1)
+12-09 00:23:23.391 E/eglCodecCommon( 3215): glUtilsParamSize: unknow param 0x000085b5
+12-09 00:23:23.463 E/eglCodecCommon( 3215): glUtilsParamSize: unknow param 0x000085b5
+12-09 00:23:23.592 E/eglCodecCommon( 3215): glUtilsParamSize: unknow param 0x000085b5
+12-09 00:23:23.650 E/eglCodecCommon( 3215): glUtilsParamSize: unknow param 0x000085b5
+12-09 00:23:23.723 E/eglCodecCommon( 3215): glUtilsParamSize: unknow param 0x000085b5
+12-09 00:23:23.852 E/eglCodecCommon( 3215): glUtilsParamSize: unknow param 0x000085b5
+12-09 00:23:54.041 E/eglCodecCommon( 3215): glUtilsParamSize: unknow param 0x000085b5
+12-09 00:23:54.143 E/eglCodecCommon( 3215): glUtilsParamSize: unknow param 0x000085b5
+12-09 00:23:54.274 E/eglCodecCommon( 3215): glUtilsParamSize: unknow param 0x000085b5
+12-09 00:24:05.764 E/eglCodecCommon( 3215): glUtilsParamSize: unknow param 0x000085b5
+12-09 00:24:05.878 E/eglCodecCommon( 3215): glUtilsParamSize: unknow param 0x000085b5
+12-09 00:24:05.972 E/eglCodecCommon( 3215): glUtilsParamSize: unknow param 0x000085b5
+12-09 00:24:06.022 E/eglCodecCommon( 3215): glUtilsParamSize: unknow param 0x000085b5
+12-09 00:24:06.087 E/eglCodecCommon( 3215): glUtilsParamSize: unknow param 0x000085b5
+12-09 00:24:06.693 I/chromium( 3215): [INFO:CONSOLE(0)] "Unrecognized Content-Security-Policy directive 'worker-src'.
+12-09 00:24:06.693 I/chromium( 3215): ", source: https://github.com/YomiHub-Project (0)
+12-09 00:24:06.696 W/BindingManager( 3215): Cannot call determinedVisibility() - never saw a connection for the pid: 3215
+12-09 00:24:07.009 E/eglCodecCommon( 3215): glUtilsParamSize: unknow param 0x000085b5
+12-09 00:24:07.095 I/X509Util( 3215): Failed to validate the certificate chain, error: java.security.cert.CertPathValidatorException: Trust anchor for certification path not found.
+12-09 00:24:07.141 I/chromium( 3215): [INFO:CONSOLE(1)] "Uncaught ReferenceError: PerformanceObserver is not defined", source:  (1)
+12-09 00:24:07.246 E/eglCodecCommon( 3215): glUtilsParamSize: unknow param 0x000085b5
+12-09 00:24:07.383 I/art     ( 3215): Background partial concurrent mark sweep GC freed 17441(1023KB) AllocSpace objects, 58(3MB) LOS objects, 19% free, 16MB/20MB, paused 2.922ms total 133.444ms
+12-09 00:24:07.923 E/eglCodecCommon( 3215): glUtilsParamSize: unknow param 0x000085b5
+12-09 00:24:08.011 E/eglCodecCommon( 3215): glUtilsParamSize: unknow param 0x000085b5
+12-09 00:24:08.080 E/eglCodecCommon( 3215): glUtilsParamSize: unknow param 0x000085b5
+12-09 00:24:08.143 E/eglCodecCommon( 3215): glUtilsParamSize: unknow param 0x000085b5
+12-09 00:24:08.208 E/eglCodecCommon( 3215): glUtilsParamSize: unknow param 0x000085b5
+12-09 00:24:08.272 E/eglCodecCommon( 3215): glUtilsParamSize: unknow param 0x000085b5
+12-09 00:24:08.338 E/eglCodecCommon( 3215): glUtilsParamSize: unknow param 0x000085b5
+12-09 00:24:08.400 E/eglCodecCommon( 3215): glUtilsParamSize: unknow param 0x000085b5
+12-09 00:24:08.478 E/eglCodecCommon( 3215): glUtilsParamSize: unknow param 0x000085b5
+12-09 00:24:08.573 E/eglCodecCommon( 3215): glUtilsParamSize: unknow param 0x000085b5
+12-09 00:24:08.629 E/eglCodecCommon( 3215): glUtilsParamSize: unknow param 0x000085b5
+12-09 00:24:08.702 E/eglCodecCommon( 3215): glUtilsParamSize: unknow param 0x000085b5
+12-09 00:24:08.772 E/eglCodecCommon( 3215): glUtilsParamSize: unknow param 0x000085b5
+12-09 00:24:08.822 E/eglCodecCommon( 3215): glUtilsParamSize: unknow param 0x000085b5
+12-09 00:24:08.893 E/eglCodecCommon( 3215): glUtilsParamSize: unknow param 0x000085b5
+12-09 00:24:08.953 E/eglCodecCommon( 3215): glUtilsParamSize: unknow param 0x000085b5
+12-09 00:24:41.795 E/eglCodecCommon( 3215): glUtilsParamSize: unknow param 0x000085b5
+12-09 00:24:41.815 W/BindingManager( 3215): Cannot call determinedVisibility() - never saw a connection for the pid: 3215
+12-09 00:24:41.882 W/BindingManager( 3215): Cannot call determinedVisibility() - never saw a connection for the pid: 3215
+12-09 00:24:41.889 I/chromium( 3215): [INFO:CONSOLE(0)] "Not allowed to load local resource: file:///android_asset/webkit/android-weberror.png", source: data:text/html,chromewebdata (0)
+12-09 00:24:41.898 I/chromium( 3215): [INFO:CONSOLE(1)] "Uncaught ReferenceError: PerformanceObserver is not defined", source:  (1)
+12-09 00:24:41.901 E/eglCodecCommon( 3215): glUtilsParamSize: unknow param 0x000085b5
+12-09 00:24:42.108 E/eglCodecCommon( 3215): glUtilsParamSize: unknow param 0x000085b5
+12-09 00:24:42.183 E/eglCodecCommon( 3215): glUtilsParamSize: unknow param 0x000085b5
+12-09 00:24:42.253 E/eglCodecCommon( 3215): glUtilsParamSize: unknow param 0x000085b5
+12-09 00:24:44.262 I/chromium( 3215): [INFO:CONSOLE(0)] "The source list for Content Security Policy directive 'script-src' contains an invalid source: ''strict-dynamic''. It will be ignored.", source: https://www.google.com/ (0)
+12-09 00:24:44.263 I/chromium( 3215): [INFO:CONSOLE(0)] "The source list for Content Security Policy directive 'script-src' contains an invalid source: ''report-sample''. It will be ignored.", source: https://www.google.com/ (0)
+12-09 00:24:44.265 W/BindingManager( 3215): Cannot call determinedVisibility() - never saw a connection for the pid: 3215
+12-09 00:24:44.297 E/eglCodecCommon( 3215): glUtilsParamSize: unknow param 0x000085b5
+12-09 00:24:44.398 E/eglCodecCommon( 3215): glUtilsParamSize: unknow param 0x000085b5
+12-09 00:24:44.509 E/eglCodecCommon( 3215): glUtilsParamSize: unknow param 0x000085b5
+12-09 00:24:44.547 E/eglCodecCommon( 3215): glUtilsParamSize: unknow param 0x000085b5
+12-09 00:24:44.872 I/chromium( 3215): [INFO:CONSOLE(1)] "Uncaught ReferenceError: PerformanceObserver is not defined", source:  (1)
+12-09 00:24:44.918 E/eglCodecCommon( 3215): glUtilsParamSize: unknow param 0x000085b5
+12-09 00:24:44.962 E/eglCodecCommon( 3215): glUtilsParamSize: unknow param 0x000085b5
+12-09 00:25:08.720 E/eglCodecCommon( 3215): glUtilsParamSize: unknow param 0x000085b5
+12-09 00:25:08.748 D/EGL_emulation( 3215): eglMakeCurrent: 0x7f08ddd13020: ver 2 0 (tinfo 0x7f08ddd3f5a0)
+12-09 00:25:08.757 E/eglCodecCommon( 3215): glUtilsParamSize: unknow param 0x000085b5
+12-09 00:25:08.961 E/Surface ( 3215): getSlotFromBufferLocked: unknown buffer: 0x7f0a7ffa3b20
+12-09 00:25:09.010 D/EGL_emulation( 3215): eglMakeCurrent: 0x7f0a7c4d0820: ver 2 0 (tinfo 0x7f0a70071300)
+12-09 00:25:09.073 W/BindingManager( 3215): Cannot call determinedVisibility() - never saw a connection for the pid: 3215
+12-09 00:25:09.084 W/ScreenOrientationListener( 3215): Removing an inexistent observer!
+12-09 00:25:09.180 D/EGL_emulation( 3215): eglMakeCurrent: 0x7f08ddd12300: ver 2 0 (tinfo 0x7f08ddd3f5a0)
+12-09 00:25:09.197 D/EGL_emulation( 3215): eglMakeCurrent: 0x7f08ddd13020: ver 2 0 (tinfo 0x7f08ddd3f5a0)
+12-09 00:25:09.210 D/EGL_emulation( 3215): eglMakeCurrent: 0x7f08ddd12300: ver 2 0 (tinfo 0x7f08ddd3f5a0)
+12-09 00:25:16.612 D/EGL_emulation( 3215): eglMakeCurrent: 0x7f0a7c4d0820: ver 2 0 (tinfo 0x7f0a700714a0)
