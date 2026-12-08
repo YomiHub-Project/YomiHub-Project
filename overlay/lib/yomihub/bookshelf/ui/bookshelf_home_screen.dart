@@ -1006,15 +1006,7 @@ class _BookshelfHomeScreenState extends State<BookshelfHomeScreen> {
                   scrollDirection: Axis.horizontal,
                   child: Row(
                     children: [
-                      for (final f in _ShelfFilter.values)
-                        Padding(
-                          padding: const EdgeInsets.only(right: 6),
-                          child: FilterChip(
-                            selected: _shelfFilter == f,
-                            label: Text(filterLabel(f)),
-                            onSelected: (_) => setState(() => _shelfFilter = f),
-                          ),
-                        ),
+                      // 0.6.9: chip Tác giả đứng đầu hàng (trước ở cuối, bị khuất khi hàng cuộn)
                       Padding(
                         padding: const EdgeInsets.only(right: 6),
                         child: InputChip(
@@ -1031,6 +1023,15 @@ class _BookshelfHomeScreenState extends State<BookshelfHomeScreen> {
                               : () => setState(() => _authorFilter = ''),
                         ),
                       ),
+                      for (final f in _ShelfFilter.values)
+                        Padding(
+                          padding: const EdgeInsets.only(right: 6),
+                          child: FilterChip(
+                            selected: _shelfFilter == f,
+                            label: Text(filterLabel(f)),
+                            onSelected: (_) => setState(() => _shelfFilter = f),
+                          ),
+                        ),
                     ],
                   ),
                 ),

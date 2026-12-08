@@ -176,6 +176,7 @@ namespace YomiHubUninstaller
                         string full;
                         try { full = Path.GetFullPath(Path.Combine(installDir, rel)); } catch (Exception) { continue; }
                         if (!full.StartsWith(root, StringComparison.OrdinalIgnoreCase)) continue; // chặn ../
+                        if (Path.GetFileName(full).Equals("Uninstall YomiHub.exe", StringComparison.OrdinalIgnoreCase)) continue; // giai đoạn 1 còn giữ tệp -> cmd xoá sau
                         if (File.Exists(full)) { if (!TryDeleteFile(full)) errors++; }
                         string parent = Path.GetDirectoryName(full);
                         if (!dirs.Contains(parent)) dirs.Add(parent);

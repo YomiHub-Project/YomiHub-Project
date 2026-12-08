@@ -1,4 +1,5 @@
 import 'package:mangayomi/yomihub/i18n/yomi_tr.dart';
+import 'package:mangayomi/utils/log/logger.dart';
 import 'dart:convert';
 import 'dart:io';
 import 'dart:math' as math;
@@ -738,7 +739,12 @@ class _YomiQrScreenState extends ConsumerState<YomiQrScreen>
       final defaultName =
           '${filePrefix}_${DateTime.now().millisecondsSinceEpoch}.png';
 
-      if (Platform.isWindows || Platform.isLinux || Platform.isMacOS) {
+      // 0.6.9: Android cũng dùng hộp thoại "Lưu thành" của hệ thống (SAF) để người dùng
+      // chọn Tải xuống/Ảnh – trước đây PNG nằm trong Android/data/<app>/files (khó tìm).
+      // SAF lỗi (máy không có trình chọn tệp, một số Android TV) -> Pictures/YomiHub,
+      // cuối cùng mới tới thư mục của app; thông báo ghi đường dẫn đầy đủ.
+      Object? safError;
+      try {
         final res = await FilePicker.saveFile(
           dialogTitle: dialogTitle,
           fileName: defaultName,
@@ -747,19 +753,34 @@ class _YomiQrScreenState extends ConsumerState<YomiQrScreen>
           type: FileType.custom,
           allowedExtensions: ['png'],
         );
-        if (res != null) {
-          _snack(successMsg(defaultName));
-        }
-      } else {
-        Directory? dir;
+        if (res != null) _snack(successMsg(defaultName));
+        return; // null = người dùng huỷ
+      } catch (e) {
+        safError = e;
+      }
+      if (!Platform.isAndroid) throw safError;
+      AppLogger.logOnce(
+        'qr-saf-save',
+        'QR/mã vạch: hộp thoại lưu của hệ thống lỗi ($safError) – lưu vào Pictures/YomiHub',
+      );
+      Directory? dir;
+      try {
+        final pics = Directory('/storage/emulated/0/Pictures/YomiHub');
+        await pics.create(recursive: true);
+        final probe = File(p.join(pics.path, '.yh_probe'));
+        await probe.writeAsBytes(const [0]);
+        await probe.delete();
+        dir = pics;
+      } catch (_) {}
+      if (dir == null) {
         try {
           dir = await getExternalStorageDirectory();
         } catch (_) {}
-        dir ??= await getApplicationDocumentsDirectory();
-        final savePath = '${dir.path}/$defaultName';
-        await File(savePath).writeAsBytes(bytes);
-        _snack(successMsg(p.basename(savePath)));
       }
+      dir ??= await getApplicationDocumentsDirectory();
+      final savePath = p.join(dir.path, defaultName);
+      await File(savePath).writeAsBytes(bytes);
+      _snack(successMsg(savePath));
     } catch (e) {
       _snack(errorMsg(e));
     }

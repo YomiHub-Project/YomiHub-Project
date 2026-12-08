@@ -496,10 +496,24 @@ class DataAndStorage extends ConsumerWidget {
                 // back to the default folder and the path is shown in red.
                 subtitle: Builder(
                   builder: (context) {
-                    final missing = autoBackupLocation.$2.isNotEmpty &&
-                        !Directory(autoBackupLocation.$2).existsSync();
+                    // 0.6.9: vị trí nhập từ bản sao lưu của nền tảng khác (vd.
+                    // "/storage/emulated/0/..." trên Windows, "D:\..." trên Android)
+                    // – trước hiện nguyên đường dẫn lạ; nay hiện thư mục mặc định
+                    // đang thực sự dùng + ghi chú.
+                    final custom = autoBackupLocation.$2;
+                    final foreign = custom.isNotEmpty &&
+                        (Platform.isWindows
+                            ? !RegExp(r'^([A-Za-z]:[\\/]|\\\\)').hasMatch(custom)
+                            : RegExp(r'^[A-Za-z]:[\\/]').hasMatch(custom));
+                    final missing = custom.isNotEmpty &&
+                        !foreign &&
+                        !Directory(custom).existsSync();
+                    final shown = custom.isEmpty || foreign ? autoBackupLocation.$1 : custom;
                     return Text(
-                      '${autoBackupLocation.$2.isEmpty ? autoBackupLocation.$1 : autoBackupLocation.$2}'
+                      shown +
+                      (foreign
+                          ? '\n${tr('Vị trí đã lưu thuộc thiết bị khác ({p0}) – dùng thư mục mặc định. Chọn lại vị trí sao lưu nếu cần.', {'p0': custom})}'
+                          : '') +
                       '${missing ? '\n${tr('Thư mục này không còn tồn tại – bản tự sao lưu được lưu vào thư mục mặc định. Chọn lại vị trí sao lưu.')}' : ''}',
                       style: TextStyle(
                         fontSize: 11,

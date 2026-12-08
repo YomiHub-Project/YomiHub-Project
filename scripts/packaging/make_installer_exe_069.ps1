@@ -20,18 +20,18 @@ if ($pv -ne "$ver+$pubBuild") {
 }
 
 Say "INSTALLER BUILD START: Compiling YomiHub $ver Setup (.exe) + Uninstall YomiHub.exe"
-# 0.6.9 (08/12/2026): ma nguon C# tach ra scriptspackaginginstaller*.cs (thay __VER__/__BUILD__).
-# Setup ghi khoa HKCU ...UninstallYomiHub (Programs & Features), uninstalliles.txt va trinh go that.
+# 0.6.9 (08/12/2026): ma nguon C# tach ra scripts\packaging\installer\*.cs (thay __VER__/__BUILD__).
+# Setup ghi khoa HKCU ...\Uninstall\YomiHub (Programs & Features), uninstall\files.txt va trinh go that.
 $tplDir = Join-Path $PSScriptRoot 'installer'
 $utf8bom = New-Object System.Text.UTF8Encoding $true
-$csFile = "$YHuildwinInstaller.cs"
-$unFile = "$YHuildwinUninstaller.cs"
-foreach ($pair in @(@("$tplDirYomiHubSetup.cs", $csFile), @("$tplDirYomiHubUninstaller.cs", $unFile))) {
+$csFile = "$YH\buildwin\Installer.cs"
+$unFile = "$YH\buildwin\Uninstaller.cs"
+foreach ($pair in @(@("$tplDir\YomiHubSetup.cs", $csFile), @("$tplDir\YomiHubUninstaller.cs", $unFile))) {
     $t = [IO.File]::ReadAllText($pair[0], [Text.Encoding]::UTF8).Replace('__VER__', $ver).Replace('__BUILD__', $pubBuild)
     [IO.File]::WriteAllText($pair[1], $t, $utf8bom)
 }
-$unExe = "$YHuildwinUninstall YomiHub.exe"
-$icoPath = "$YHuildwinmangayomiwindowsunneresourcesapp_icon.ico"
+$unExe = "$YH\buildwin\Uninstall YomiHub.exe"
+$icoPath = "$YH\buildwin\mangayomi\windows\runner\resources\app_icon.ico"
 $unArgs = @('/nologo', '/codepage:65001', '/target:winexe', '/optimize+', '/platform:x64', '/reference:System.Windows.Forms.dll', '/reference:System.Drawing.dll', '/reference:Microsoft.CSharp.dll')
 if (Test-Path $icoPath) { $unArgs += "/win32icon:$icoPath" }
 $unArgs += "/out:$unExe"; $unArgs += $unFile
