@@ -118,6 +118,34 @@ namespace YomiHubInstaller
             return null;
         }
 
+        static void WaitUnlocked(string file, int maxMs)
+        {
+            if (!File.Exists(file)) return;
+            var sw = Stopwatch.StartNew();
+            while (sw.ElapsedMilliseconds < maxMs)
+            {
+                try { using (File.Open(file, FileMode.Open, FileAccess.ReadWrite, FileShare.None)) { } return; }
+                catch (IOException) { System.Threading.Thread.Sleep(400); }
+                catch (UnauthorizedAccessException) { return; }
+            }
+            Program.Log("tep van bi khoa sau " + maxMs + " ms: " + file);
+        }
+
+        // Tệp đang bị khoá tạm (tiến trình vừa thoát, phần mềm diệt virus quét) -> thử lại tới ~15 s.
+        static void ExtractWithRetry(ZipArchiveEntry entry, string destFile)
+        {
+            for (int i = 0; ; i++)
+            {
+                try { entry.ExtractToFile(destFile, true); return; }
+                catch (IOException)
+                {
+                    if (i >= 30) throw;
+                    if (i == 0) Program.Log("tep dang bi khoa, thu lai: " + destFile);
+                    System.Threading.Thread.Sleep(500);
+                }
+            }
+        }
+
         static void StopProcessesUnder(string root, bool mainOnly)
         {
             int me = Process.GetCurrentProcess().Id;
@@ -168,6 +196,10 @@ namespace YomiHubInstaller
             StopProcessesUnder(root, true);
             System.Threading.Thread.Sleep(500);
             StopProcessesUnder(root, false);
+            // Windows còn giữ ảnh DLL vài giây sau khi tiến trình thoát (log 08/12: app_links_plugin.dll
+            // bị khoá ngay sau khi YomiHub.exe đóng) -> chờ tới 20 s cho tới khi mở độc quyền được.
+            WaitUnlocked(Path.Combine(targetDir, "YomiHub.exe"), 20000);
+            WaitUnlocked(Path.Combine(targetDir, "flutter_windows.dll"), 5000);
 
             P(10, "Đang chuẩn bị thư mục đích...");
             Directory.CreateDirectory(targetDir);
@@ -201,7 +233,7 @@ namespace YomiHubInstaller
                     {
                         string parent = Path.GetDirectoryName(destFile);
                         if (!string.IsNullOrEmpty(parent)) Directory.CreateDirectory(parent);
-                        entry.ExtractToFile(destFile, true);
+                        ExtractWithRetry(entry, destFile);
                         files.Add(cleanName);
                         totalBytes += entry.Length;
                     }
