@@ -509,11 +509,11 @@ class DataAndStorage extends ConsumerWidget {
                     final shown = custom.isEmpty || foreign ? autoBackupLocation.$1 : custom;
                     // (dùng lại chuỗi đã dịch đủ 66 ngôn ngữ; đường dẫn lạ ghi trong ngoặc)
                     return Text(
-                      shown +
-                      (foreign
-                          ? '\n($custom)\n${tr('Thư mục này không còn tồn tại – bản tự sao lưu được lưu vào thư mục mặc định. Chọn lại vị trí sao lưu.')}'
-                          : '') +
-                      '${missing ? '\n${tr('Thư mục này không còn tồn tại – bản tự sao lưu được lưu vào thư mục mặc định. Chọn lại vị trí sao lưu.')}' : ''}',
+                      foreign
+                          ? '$shown\n($custom)\n${tr('Thư mục này không còn tồn tại – bản tự sao lưu được lưu vào thư mục mặc định. Chọn lại vị trí sao lưu.')}'
+                          : missing
+                              ? '$shown\n${tr('Thư mục này không còn tồn tại – bản tự sao lưu được lưu vào thư mục mặc định. Chọn lại vị trí sao lưu.')}'
+                              : shown,
                       style: TextStyle(
                         fontSize: 11,
                         color: missing ? Colors.red : context.secondaryColor,

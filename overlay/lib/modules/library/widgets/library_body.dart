@@ -13,7 +13,6 @@ import 'package:mangayomi/modules/widgets/error_text.dart';
 import 'package:mangayomi/modules/widgets/progress_center.dart';
 import 'package:mangayomi/providers/l10n_providers.dart';
 import 'package:mangayomi/services/library_updater.dart';
-import 'package:mangayomi/utils/extensions/manga_extensions.dart';
 
 /// Displays the library body content for a given category (or uncategorized).
 ///

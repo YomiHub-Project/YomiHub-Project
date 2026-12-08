@@ -136,6 +136,31 @@ namespace YomiHubUninstaller
                     throw new IOException("Thư mục cài đặt không hợp lệ: " + installDir);
                 }
 
+                // 0) Có quyền ghi vào thư mục cài không (vd. cài bằng quyền quản trị vào Program Files)?
+                //    Không có thì xin nâng quyền ngay, thay vì thử xoá từng tệp rồi báo lỗi sau vài phút.
+                if (Directory.Exists(installDir) && !CanWrite(installDir))
+                {
+                    Log("khong co quyen ghi vao " + installDir);
+                    if (quiet) return 5;
+                    try
+                    {
+                        var psi = new ProcessStartInfo
+                        {
+                            FileName = Assembly.GetExecutingAssembly().Location,
+                            Arguments = "/stage2 \"" + installDir + "\"" + (purge ? " /purge" : "") + " /elevated",
+                            UseShellExecute = true,
+                            Verb = "runas"
+                        };
+                        using (var p = Process.Start(psi)) { p.WaitForExit(); return p.ExitCode; }
+                    }
+                    catch (Exception ex)
+                    {
+                        Log("khong nang quyen duoc: " + ex.Message);
+                        MessageBox.Show("Cần quyền quản trị viên để gỡ YomiHub khỏi " + installDir + ".", "Gỡ cài đặt YomiHub", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                        return 5;
+                    }
+                }
+
                 // 1) Dừng tiến trình chạy từ thư mục cài (YomiHub.exe, javaw M-Extension-Server, xray, tor...).
                 foreach (var p in Process.GetProcesses())
                 {

@@ -95,30 +95,74 @@ namespace YomiHubInstaller
             return Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData), "YomiHub");
         }
 
-        // progress: (phần trăm, chữ trạng thái) - null khi cài im lặng.
-        internal static void Install(string targetDir, bool desktop, bool startMenu, Action<int, string> progress)
+        // Thư mục không được cài thẳng vào (gốc ổ đĩa, Windows, hồ sơ người dùng...). Trùng với
+        // kiểm tra trong trình gỡ để bản đã cài luôn gỡ được.
+        internal static string ForbiddenDirReason(string dir)
         {
-            Action<int, string> P = (v, s) => { Program.Log(v + "% " + s); if (progress != null) progress(v, s); };
-            targetDir = Path.GetFullPath(targetDir.Trim()).TrimEnd('\\');
-            string root = targetDir + "\\";
+            string full = Path.GetFullPath(dir).TrimEnd('\\');
+            if (full.Length <= 3 || string.Equals(Path.GetPathRoot(full + "\\").TrimEnd('\\'), full, StringComparison.OrdinalIgnoreCase))
+                return "gốc ổ đĩa";
+            var sf = new[] {
+                Environment.SpecialFolder.Windows, Environment.SpecialFolder.System, Environment.SpecialFolder.UserProfile,
+                Environment.SpecialFolder.Desktop, Environment.SpecialFolder.DesktopDirectory, Environment.SpecialFolder.MyDocuments,
+                Environment.SpecialFolder.ProgramFiles, Environment.SpecialFolder.ProgramFilesX86,
+                Environment.SpecialFolder.LocalApplicationData, Environment.SpecialFolder.ApplicationData,
+                Environment.SpecialFolder.Programs, Environment.SpecialFolder.StartMenu };
+            foreach (var f in sf)
+            {
+                string p = "";
+                try { p = Environment.GetFolderPath(f).TrimEnd('\\'); } catch (Exception) { }
+                if (p.Length > 0 && full.Equals(p, StringComparison.OrdinalIgnoreCase)) return "thư mục hệ thống";
+            }
+            return null;
+        }
 
-            P(5, "Đang kiểm tra và đóng các phiên bản YomiHub đang chạy...");
+        static void StopProcessesUnder(string root, bool mainOnly)
+        {
+            int me = Process.GetCurrentProcess().Id;
             foreach (var running in Process.GetProcesses())
             {
                 using (running)
                 {
+                    if (running.Id == me) continue;
                     string fn = null;
                     try { fn = running.MainModule.FileName; } catch (Exception) { }
                     if (fn == null || !fn.StartsWith(root, StringComparison.OrdinalIgnoreCase)) continue;
-                    if (Path.GetFileName(fn).Equals(Program.UninstName, StringComparison.OrdinalIgnoreCase)) continue;
-                    try { running.CloseMainWindow(); } catch (Exception) { }
-                    if (!running.WaitForExit(5000))
+                    bool isMain = Path.GetFileName(fn).Equals("YomiHub.exe", StringComparison.OrdinalIgnoreCase);
+                    if (mainOnly != isMain) continue;
+                    Program.Log("dung tien trinh " + Path.GetFileName(fn) + " (" + running.Id + ")");
+                    bool hasWindow = false;
+                    try { hasWindow = running.MainWindowHandle != IntPtr.Zero; } catch (Exception) { }
+                    if (hasWindow) { try { running.CloseMainWindow(); } catch (Exception) { } }
+                    bool exited = false;
+                    try { exited = running.WaitForExit(hasWindow ? 5000 : 0); } catch (Exception) { exited = true; }
+                    if (exited) continue;
+                    try { running.Kill(); running.WaitForExit(5000); }
+                    catch (Exception)
                     {
-                        try { running.Kill(); running.WaitForExit(5000); }
-                        catch (Exception) { throw new IOException("Hãy đóng YomiHub (" + Path.GetFileName(fn) + ") rồi thử lại."); }
+                        bool gone = false;
+                        try { gone = running.HasExited; } catch (Exception) { gone = true; }
+                        if (!gone) throw new IOException("Hãy đóng YomiHub (" + Path.GetFileName(fn) + ") rồi thử lại.");
                     }
                 }
             }
+        }
+
+        // progress: (phần trăm, chữ trạng thái) - null khi cài im lặng.
+        internal static void Install(string targetDir, bool desktop, bool startMenu, Action<int, string> progress)
+        {
+            Action<int, string> P = (v, s) => { Program.Log(v + "% " + s); if (progress != null) progress(v, s); };
+            targetDir = Path.GetFullPath(targetDir.Trim().Trim('"').Trim()).TrimEnd('\\');
+            string root = targetDir + "\\";
+            string bad = ForbiddenDirReason(targetDir);
+            if (bad != null) throw new IOException("Không thể cài vào " + targetDir + " (" + bad + "). Hãy chọn một thư mục riêng, ví dụ " + Path.Combine(targetDir, "YomiHub") + ".");
+
+            P(5, "Đang kiểm tra và đóng các phiên bản YomiHub đang chạy...");
+            // Lượt 1: đóng YomiHub.exe (Job Object của nó tự dừng javaw/xray/tor con).
+            // Lượt 2: dừng thẳng tiến trình con còn sót. Bỏ qua chính Setup (R-02).
+            StopProcessesUnder(root, true);
+            System.Threading.Thread.Sleep(500);
+            StopProcessesUnder(root, false);
 
             P(10, "Đang chuẩn bị thư mục đích...");
             Directory.CreateDirectory(targetDir);
@@ -242,6 +286,21 @@ namespace YomiHubInstaller
             try
             {
                 if (!File.Exists(Path.Combine(targetDir, "YomiHub.exe"))) return;
+                // 0.6.9: bản cài trước có danh sách tệp -> xoá đúng các tệp đó (tệp thừa của bản cũ không ở lại).
+                string root = targetDir.TrimEnd('\\') + "\\";
+                string oldList = Path.Combine(targetDir, "uninstall", "files.txt");
+                if (File.Exists(oldList))
+                {
+                    foreach (var line in File.ReadAllLines(oldList))
+                    {
+                        string rel = line.Trim();
+                        if (rel.Length == 0 || rel.StartsWith("#")) continue;
+                        string full;
+                        try { full = Path.GetFullPath(Path.Combine(targetDir, rel)); } catch (Exception) { continue; }
+                        if (!full.StartsWith(root, StringComparison.OrdinalIgnoreCase)) continue;
+                        try { if (File.Exists(full)) { File.SetAttributes(full, FileAttributes.Normal); File.Delete(full); } } catch (Exception) { }
+                    }
+                }
                 if (!File.Exists(Path.Combine(targetDir, "flutter_windows.dll"))) return;
                 foreach (string dll in Directory.GetFiles(targetDir, "*.dll", SearchOption.TopDirectoryOnly))
                 {
@@ -350,15 +409,25 @@ namespace YomiHubInstaller
             this.Controls.Add(btnInstall);
         }
 
+        private bool busy;
+
+        protected override void OnFormClosing(FormClosingEventArgs e)
+        {
+            // Không cho đóng cửa sổ giữa lúc đang giải nén (bản cài dở dang).
+            if (busy && e.CloseReason == CloseReason.UserClosing) { e.Cancel = true; return; }
+            base.OnFormClosing(e);
+        }
+
         private void DoInstall(object sender, EventArgs e)
         {
-            string targetDir = txtPath.Text.Trim();
+            string targetDir = txtPath.Text.Trim().Trim('"').Trim();
             if (string.IsNullOrEmpty(targetDir))
             {
                 MessageBox.Show("Vui lòng chọn thư mục cài đặt hợp lệ.", "Lỗi", MessageBoxButtons.OK, MessageBoxIcon.Error);
                 return;
             }
             btnInstall.Enabled = false; btnBrowse.Enabled = false; txtPath.Enabled = false;
+            busy = true;
             try
             {
                 Program.Log("=== Cai dat YomiHub " + Program.Ver + " vao " + targetDir);
@@ -368,12 +437,14 @@ namespace YomiHubInstaller
                     lblStatus.Text = s;
                     Application.DoEvents();
                 });
+                busy = false;
                 if (chkLaunch.Checked) InstallerCore.Launch(Path.GetFullPath(targetDir));
                 MessageBox.Show("Cài đặt YomiHub v" + Program.Ver + " thành công!\n\nGỡ cài đặt: Cài đặt › Ứng dụng › Ứng dụng đã cài › YomiHub (hoặc Control Panel › Programs and Features).", "Thông báo", MessageBoxButtons.OK, MessageBoxIcon.Information);
                 this.Close();
             }
             catch (Exception ex)
             {
+                busy = false;
                 Program.Log("LOI: " + ex);
                 lblStatus.Text = "Lỗi trong quá trình cài đặt!";
                 MessageBox.Show("Lỗi: " + ex.Message, "Lỗi cài đặt", MessageBoxButtons.OK, MessageBoxIcon.Error);
