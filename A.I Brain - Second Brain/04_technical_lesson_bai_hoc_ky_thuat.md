@@ -214,3 +214,19 @@ un_058_main.ps1) cần hỗ trợ tham số lọc bước (-RunSteps) kết hợ
 - Chụp màn Windows bằng computer-use: cửa sổ WebView2 và Command Prompt bị che (mask) → dùng job PrintWindow (`jobs/wincap068.ps1`, hàm `CapYomi`). Nút WinForms của Setup.exe không nhận click tự động → `PostMessage(hwnd, BM_CLICK)` qua UI Automation lấy NativeWindowHandle.
 - Thư viện thật trên Note 9/Windows của chủ dự án có nội dung 18+: mọi ảnh chụp Thư viện/Duyệt/log thô đặt tên `PRIVATE_*`, không đưa lên GitHub.
 - Antigravity có thể "ngủ" giữa chừng (cron vẫn chạy nhưng không làm): kiểm `PROGRESS_068_r4.md`; nếu đứng >30 phút, gửi lại `/swarm` với lệnh tiếp tục cụ thể.
+
+### 0.6.9 (08/12/2026)
+- **Cẩn thận `Path.GetFullPath` với đường dẫn ổ đĩa:**
+  - `Path.GetFullPath("D:")` (ổ không kèm `\`) trả về THƯ MỤC HIỆN HÀNH của ổ D, không phải gốc ổ.
+  - Vì vậy `TrimEnd('\')` rồi kiểm "gốc ổ" sẽ lọt: Setup 0.6.9 bản đầu cài nhầm vào thư mục làm việc.
+  - Cách đúng: chỉ nhận `X:\…` hoặc `\…`, và chuẩn hoá bằng `GetFullPath(dir.TrimEnd('\') + "\\")`.
+- **Trình gỡ cài đặt tự xoá chính nó:**
+  - Lệnh `cmd /c ping … & del` phải chạy SAU `MessageBox`. Nếu chạy trước, cả 2 tệp còn bị khoá nên del lỗi.
+  - Dùng vòng `for /l %i in (1,1,15) do (…)` để thử lại; đường dẫn truyền qua biến môi trường vì giá trị biến không bị cmd mở rộng lại.
+  - Giai đoạn 1 (`<thư mục cài>\Uninstall YomiHub.exe`) còn khoá tệp đến khi giai đoạn 2 thoát.
+- **Git Bash đổi `/quiet`, `/S`… thành đường dẫn** (`C:/Program Files/Git/quiet`) khi chạy tệp .exe: trình gỡ nhận không đúng tham số và mở hộp thoại ẩn, khiến lệnh treo. Chạy .exe có tham số `/x` qua PowerShell (`Start-Process -ArgumentList '/quiet'`) hoặc đặt `MSYS2_ARG_CONV_EXCL='*'`.
+- **Isar `IsarLinks` (`manga.chapters`) trong `build`:**
+  - Mỗi lần truy cập là một lần nạp ĐỒNG BỘ toàn bộ chương của bộ đó. Với thẻ bìa Thư viện, sắp xếp hoặc huy hiệu, nó nhân lên theo số bộ đang hiển thị, gây treo 2–5 s.
+  - Dùng truy vấn thuộc tính bất đồng bộ (`where().mangaIdProperty().findAll()`) gom theo mangaId, tính lại sau `watchLazy()` (debounce).
+- **Ghi mã nguồn có `\` bằng `node -e`/heredoc dễ mất dấu `\`** (regex Dart `[\/]` thành `[\/]`). Với dòng chứa `\` hoặc `${}` nên dùng công cụ Edit, rồi chạy test để bắt lỗi (0.6.9 bắt được nhờ `yh_069_fixes_test`).
+- **Bản vá của tác tử khác cần đọc nội dung, đừng chỉ kiểm "áp được":** bản vá Tizen r1 thêm bộ chọn 1080p/720p/480p và 4 máy chủ cùng MỘT URL, đổi chất lượng không đổi nguồn (giao diện giả). Tôi đã sửa để chỉ hiện nguồn thật.

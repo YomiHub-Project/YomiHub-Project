@@ -4192,3 +4192,69 @@ Yêu cầu chủ dự án (16:46): log `logs (13).txt` (16–21/11, 3.136 dòng)
 - **Sửa lỗi:** 10 lỗi theo log 04–05/12 (JSON kho, kho 404, 5xx, Read failed, vBook mã hoá, mất mạng, gương jsDelivr, cảnh báo 0 tiện ích, trình phát khựng, bảng lọc xoay ngang) + 8 lỗi tìm khi kiểm thử thiết bị (tên plugin dịch lặp, thiếu i18n tên plugin, UA 0.6.1, TV còn khối Truyện tranh/Tiểu thuyết, TV plugin 7 mục, phụ đề TV nhắc Booru/Comic/Novel, Thư viện TV thiếu nút Sao lưu, sao lưu TV không quyền) + 1 lỗi dựng (MANIFEST jnilibs23) + 1 lỗi script phát hành (`$h`).
 - **Kiểm thử:** Note 9 9/11 ĐẠT (2 chưa chạy: phụ đề, lật trang trong trình đọc – cần nội dung sạch); Windows 7/9 (WIN_04 chờ bản sau, WIN_06 chưa chạy); Tizen 8/8 (gồm TV thật); Android TV 6/7 + 2/2 kiểm lại (TV_04 giả lập sập); Android 6 9/9.
 - **Còn lại cho 0.6.9:** khung đầu Thư viện chậm (~2,1 s Note 9), "Xray không khởi động được" Windows (chờ cổng 10 s), "Vị trí sao lưu" hiển thị đường dẫn nền tảng khác, chip Tác giả cuối hàng, PNG mã vạch vào Android/data, chữ "bảng chia sẻ của Android" trên Windows, WebView Chromium 44 (A6) báo lỗi trust manager, ARM64 Windows (Flutter chưa hỗ trợ).
+
+## 08/12/2026 — YomiHub 0.6.9 (0.6.9+63) – Claude Opus 5.5 (claude.ai + máy tính, 20:50–) + Google Antigravity (/swarm)
+**Đầu vào:**
+- Phiếu chủ dự án "Giữ Windows 10/11 x64": dựng 3 gói Windows x64, ghi rõ giới hạn Windows 7/x86/ARM.
+- Việc tồn 0.6.8 (7 mục + WIN_04 + đồng bộ `source/` 7 plugin).
+- Yêu cầu mới: Setup.exe đăng ký Programs & Features / Ứng dụng đã cài + gỡ cài đặt đầy đủ, có tuỳ chọn giữ dữ liệu.
+- Sheet *YomiHub Update* (31 mục), *Feature Check* (43 mục), *Project GitHub*.
+**Đối chiếu sheet (21:05):**
+- YomiHub Update và Feature Check giống 0.6.8, đã làm hết.
+- Project GitHub: 234 repo chưa có đều là mod game, kế toán hoặc công cụ crack, nên loại theo quy định (`audit/audit-0.6.9/notes/github_missing_069.json`).
+**Công cụ:** runner job Windows (`jobs/pending*`), Git Bash/PowerShell, csc .NET 4.8, node, computer use (Antigravity), `scripts/autosave/autosave_progress_069.ps1` (5 phút/lần, có thêm `tizen/`).
+**Nhật ký sửa đổi:**
+- 08/12 20:58 – `overlay/pubspec.yaml`: `0.6.8+62` → `0.6.9+63`. Sinh script 0.6.9 từ bản 068 bằng sed (`run_069_main`, `sync_069`, `build_069*`, `make_appxbundle_069`, `release_069`, `post_release_069`). Đã sửa tay các test `yh_068_*` bị đổi tên nhầm.
+- **21:00 – Setup.exe đăng ký Windows + trình gỡ mới:**
+  - Viết lại `scripts/packaging/make_installer_exe_069.ps1` để đọc 2 mẫu `scripts/packaging/installer/YomiHubSetup.cs` và `YomiHubUninstaller.cs` (thay `__VER__`/`__BUILD__`).
+  - Biên dịch `Uninstall YomiHub.exe` trước, nhúng vào Setup làm tài nguyên `Uninstaller` cùng `AppZip`.
+  - Setup ghi `HKCU\Software\Microsoft\Windows\CurrentVersion\Uninstall\YomiHub` đủ các giá trị DisplayName, DisplayVersion, Publisher, DisplayIcon, InstallLocation, UninstallString, QuietUninstallString, EstimatedSize, InstallDate, URL, NoModify/NoRepair, VersionMajor/Minor.
+  - Setup ghi `uninstall\files.txt` và tạo lối tắt *Gỡ cài đặt YomiHub* trong Start Menu.
+  - Trình gỡ chạy 2 giai đoạn: chép mình sang %TEMP% rồi chạy `/stage2`. Có ô "Xoá cả dữ liệu người dùng", mặc định tắt.
+  - Lỗi khi thử: exit 3 do giai đoạn 1 còn khoá `Uninstall YomiHub.exe` → bỏ tệp đó khỏi vòng xoá, để cmd xoá sau.
+- **21:20–21:35 – 7 việc tồn trong overlay/:**
+  - Vị trí sao lưu của nền tảng khác: `yomihub/backup/foreign_path.dart` (mới) + `data_and_storage.dart` hiện thư mục mặc định, ghi đường dẫn cũ trong ngoặc, dùng lại chuỗi đã dịch.
+  - Chip Tác giả: `bookshelf_home_screen.dart` đưa InputChip lên trước các chip lọc.
+  - Mã vạch/QR Android: `qr_screen.dart` dùng `FilePicker.saveFile` (SAF) mọi nền tảng; hỏng thì lưu `Pictures/YomiHub` (thử ghi trước), rồi đến thư mục ngoài của app; snackbar hiện đường dẫn đầy đủ.
+  - Chữ "bảng chia sẻ của Android" trên Windows: `cloud_backup_screen.dart` chỉ Android dùng câu cũ; nền tảng khác dùng khoá mới `Telegram, Zalo, TeraBox, Fshare, MediaFire, Gmail…` (thêm vào 66 tệp i18n).
+  - Xray Windows: `win_vpn.dart` `_xrayStart` chờ cổng tối đa 25 s (dừng sớm nếu tiến trình thoát), thử 2 lần, dùng `WinProc.shortPath`. Lỗi kèm trạng thái tiến trình và 8 dòng log cuối của Xray.
+  - Thư viện treo 2–5 s (Note 9):
+    - Nguyên nhân: mỗi thẻ bìa gọi `entry.unreadChaptersCount()` hoặc duyệt `entry.chapters`, nên IsarLinks nạp đồng bộ toàn bộ chương trong `build`; sắp xếp chưa đọc đảo chiều làm việc này cho cả thư viện.
+    - Sửa: `yomihub/library/library_badge_stats.dart` (mới) có `libraryBadgeStatsProvider` truy vấn thuộc tính Isar bất đồng bộ, tính lại 800 ms sau khi bảng chương đổi.
+    - Dùng ở `library_entry_utils.dart`, `library_gridview_widget.dart`, `library_body.dart`, `tv_anime_home_view.dart`.
+  - Android 6 WebView Chromium 44: `audit/audit-0.5.8/android6/tls/YomiA6Tls.kt` (đầu vào dựng, bản cũ `.bak_068`). `engineInit(null)` trả TrustManager hệ thống khi ngăn xếp gọi có `org.chromium.` hoặc `com.android.webview.`.
+- **21:39–22:02 – Kiểm tra:**
+  - Job `f069_a01` có 10 cảnh báo (import thừa `manga_extensions` ở 4 tệp, chuỗi nối ở `data_and_storage`) → đã sửa.
+  - `f069_a02`: test hỏng 2 ca vì regex `foreign_path` bị mất dấu `\` khi ghi bằng node → thay bằng so ký tự.
+  - `f069_a03`: analyze còn 4 cảnh báo có sẵn từ upstream (`!` thừa, `BuildContext` qua async ở `qr_screen`), không phải lỗi mới. `test/yh_069_fixes_test.dart` **8/8 đạt**.
+- **21:30–21:46 – Antigravity /swarm r1 (5 tác tử, chỉ ghi trong `audit/audit-0.6.9/antigravity/`):**
+  - R: rà installer, 17 phát hiện.
+  - Q: `DEVICE_TEST_PLAN_069.md`.
+  - T: 5 bản vá Tizen + `tizen_work/` + 8 ảnh 1920×1080.
+  - P: `plugin_sync_069.ps1` + `PLUGIN_SYNC_069.md`.
+  - Reviewer kiểm chéo cả 4 phần.
+- **21:50–22:00 – Sửa installer theo rà soát R:**
+  - R-01: lệnh tự xoá chạy SAU hộp thoại; cmd thử lại 15 lần; đường dẫn truyền qua biến môi trường `YH_U/YH_T/YH_D` (R-08).
+  - R-02: Setup bỏ qua chính PID của mình.
+  - R-03: đóng 2 lượt (YomiHub.exe trước, rồi tiến trình con); khi `Kill` lỗi thì kiểm `HasExited`.
+  - R-04: thử ghi đầu `Stage2`; thiếu quyền thì chạy lại `runas` (`/quiet` thoát mã 5); gặp `UnauthorizedAccess` không thử lại 5 lần; chỉ xoá khoá đăng ký khi `YomiHub.exe` đã mất (kèm R-09: `InstallLocation` phải khớp).
+  - R-05: `ForbiddenDirReason` chặn gốc ổ đĩa và thư mục hệ thống; bỏ xoá mù `data\`; `TryDeleteDir` trả `bool`, cộng lỗi.
+  - R-10: cài đè xoá tệp theo `files.txt` cũ. R-11: chặn nút [X] khi đang cài. R-14: bỏ dấu `"` khi dán đường dẫn. R-16: gom mọi thư mục tổ tiên. Có `/purge` thì xoá thêm `%LOCALAPPDATA%\YomiHub\EBWebView`.
+  - Lỗi phát hiện khi thử: `/D=D:\` sau `TrimEnd('\\')` thành `"D:"`. `GetFullPath("D:")` là thư mục hiện hành của ổ D, nên Setup cài vào `audit/audit-0.6.9/scratch` (thư mục làm việc của tôi). Đã gỡ sạch bằng chính trình gỡ.
+  - Sửa: chỉ nhận đường dẫn tuyệt đối `X:\…` hoặc `\\…`, còn `ForbiddenDirReason` dùng `GetFullPath(dir + "\")`.
+  - Thử lại (`audit/audit-0.6.9/scratch/t_setup_run.ps1`):
+    - cài im lặng 13 s, 447 tệp, khoá đăng ký đủ giá trị
+    - gỡ im lặng exit 0, giữ dữ liệu
+    - sau 16 s không còn `Uninstall YomiHub.exe` lẫn bản %TEMP%
+    - `D:\`, `D:`, `C:\Windows`, `%USERPROFILE%` đều exit 1
+    - Setup nằm trong thư mục đích: cài và gỡ đều exit 0
+- **21:58 – Tizen 0.6.9:**
+  - Sao lưu `tizen/` vào `audit/audit-0.6.9/backup/tizen_068`. `git apply` 5 bản vá, kết quả trùng `tizen_work` (khác mỗi CRLF).
+  - Sửa thêm: `sample_data.js getEpisodeStreams` trước liệt kê 4 máy chủ + 1080p/720p/480p cùng MỘT URL (giả). Nay chỉ "Tự động" + `ep.servers`/`ep.qualities` thật.
+  - `player.js`: `switchToStream` đổi nguồn thật và giữ vị trí; nhãn, mã và tên phụ đề qua `escHtml`.
+  - `check_es5.mjs` 12/12 đạt. Gói `.wgt` đã ký (job `t069_tizen_pack`, 765.541 byte, `author-signature.xml` + `signature1.xml`).
+- **22:05 – Phát hành:** `post_release_069.ps1` bỏ phần bình luận/đóng Issue #2 (0.6.9 không có yêu cầu này). Changelog: `audit/audit-0.6.9/release/YomiHub-0.6.9-changelog.md`; README: `README_069.md` (thêm giới hạn Win7/8/x86/ARM64).
+- **22:10 – Đồng bộ `source/` 7 repo plugin:**
+  - `plugin_sync_069.ps1 -CleanSource` → `audit/audit-0.6.9/release/plugins_stage`: 276 tệp, 0 thiếu, dữ liệu plugin khớp SHA-256.
+  - Clone 7 repo vào `D:\yh\plugins069`, thay `source/` + `SOURCE_MAP.md`, thêm mục 0.6.9 vào CHANGELOG; `manifest.json`/`data/` không đổi.
+  - Commit "chore(0.6.9): re-sync source/" và đẩy. Remote khớp: Filter `91042d6`, Comic-Manga `4d5bca8`, Film-Anime `82c1489`, Novel `9d97a47`, Booru `3b56f12`, Paper-Bookcase `6d5d649`, Yomi-VPN `a91447c`.
