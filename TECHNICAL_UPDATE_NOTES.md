@@ -4296,3 +4296,7 @@ Yêu cầu chủ dự án (16:46): log `logs (13).txt` (16–21/11, 3.136 dòng)
   - Setup.exe +105 KB (trình gỡ mới). appxbundle −179 B. zip +2 KB. `.wgt` +19 KB.
   - Không giảm được dung lượng ở bản này: thư viện gốc (Flutter, mpv, Tor, Java) chiếm phần lớn.
 - **Tốc độ:** Thư viện không còn nạp toàn bộ chương trên luồng giao diện. Note 9 mở lạnh `TotalTime` 710 ms, 0 dòng "Giao diện bị treo" (0.6.8 có 35). Cài đè Windows 31 s.
+- **00:36–00:44 – Phát hành v0.6.9:**
+  - `release_069.ps1` tải 19 tệp (APK ×9, Windows ×3, `.wgt`, chứng chỉ, Install-YomiHub ×2, SHA256SUMS, changelog, ghi chú kỹ thuật), khoảng 8–9 MB/s. Kiểm kích thước 19/19 khớp.
+  - `post_release_069.ps1`: `releases/latest = v0.6.9`, HEAD SHA256SUMS 200, README ← README_069.
+  - Kiểm 19 link tải trong README đều trả 200; README không còn chữ "0.6.8".

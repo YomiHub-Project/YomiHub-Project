@@ -3,7 +3,7 @@
 </p>
 <h3 align="center">YomiHub</h3>
 <p align="center">Đọc truyện, xem phim và quản lý tủ sách trong một ứng dụng.</p>
-<p align="center"><a href="https://github.com/YomiHub-Project/YomiHub-Project/releases/latest"><img src="https://img.shields.io/badge/Download-YomiHub_v0.6.8-blue?style=for-the-badge&logo=github" alt="Download YomiHub v0.6.8"></a></p>
+<p align="center"><a href="https://github.com/YomiHub-Project/YomiHub-Project/releases/latest"><img src="https://img.shields.io/badge/Download-YomiHub_v0.6.9-blue?style=for-the-badge&logo=github" alt="Download YomiHub v0.6.9"></a></p>
 
 ## 📝 Mục lục
 
@@ -38,38 +38,41 @@ YomiHub tập hợp trình đọc truyện tranh, trình phát phim/anime, trìn
 - **Plugin tính năng:** 7 bộ tính năng (Bộ lọc, Truyện tranh, Phim, Tiểu thuyết, Booru, Tủ Sách, VPN) có repo riêng; ứng dụng tự tải/cập nhật dữ liệu plugin.
 - **Tiện ích khác:** tạo/quét mã QR và mã vạch, tìm ảnh (Google Lens, SauceNAO), widget Android, hiệu ứng lật trang, tìm phụ đề.
 
-**Có gì mới ở 0.6.8** (chi tiết: [YomiHub-0.6.8-changelog.md](https://github.com/YomiHub-Project/YomiHub-Project/releases/download/v0.6.8/YomiHub-0.6.8-changelog.md)):
+**Có gì mới ở 0.6.9** (chi tiết: [YomiHub-0.6.9-changelog.md](https://github.com/YomiHub-Project/YomiHub-Project/releases/download/v0.6.9/YomiHub-0.6.9-changelog.md)):
 
-- **Plugin tính năng:** 7 bộ tính năng có repo riêng – [Bộ lọc](https://github.com/YomiHub-Project/YomiHub-Plugin-Filter), [Truyện tranh](https://github.com/YomiHub-Project/YomiHub-Plugin-Comic-Manga), [Phim & Truyền hình](https://github.com/YomiHub-Project/YomiHub-Plugin-Film-Anime), [Tiểu thuyết](https://github.com/YomiHub-Project/YomiHub-Plugin-Novel-Light-Novel), [Booru](https://github.com/YomiHub-Project/YomiHub-Plugin-Booru), [Tủ Sách Cá Nhân](https://github.com/YomiHub-Project/YomiHub-Plugin-Paper-Bookcase), [Yomi-VPN](https://github.com/YomiHub-Project/Yomi-VPN); ứng dụng tự kiểm tra, tải và cập nhật dữ liệu plugin (kiểm SHA-256, khôi phục bản trước) trong *Bật/Tắt tính năng & Nguồn mở rộng › Plugin tính năng*.
-- **Đăng nhập tài khoản để sao lưu** Microsoft OneDrive, Dropbox, TeraBox (2 cách cho mỗi dịch vụ, thư mục mặc định `YomiHub`), icon dịch vụ mới.
-- **Tìm & tải phụ đề** từ 11 trang ngay trong trình phát; **hiệu ứng lật trang** (Lật sách 3D, Cuộn góc trang) cho trình đọc Truyện và Tiểu thuyết; **tạo mã vạch** (Code 128, EAN-13, UPC-A, Code 39, ITF).
-- **Widget Android** "Tiếp tục đọc / xem"; **chống trang web phát hiện DevTools** trong trình duyệt của ứng dụng; Windows **tự đóng khi chạy bộ cài cập nhật**.
-- **Tủ Sách Cá Nhân:** lọc theo Tác giả, nhận diện bìa từ ảnh/nhiều đường dẫn, 96 nhà xuất bản Việt Nam.
-- **Samsung TV:** thêm Cài đặt, Lịch sử, Tìm kiếm, Kiểm tra cập nhật, Nhật ký và phụ đề `.srt/.vtt`.
-- **Sửa lỗi:** kho tiện ích JSON viết sai cú pháp, kho đã xoá bị kiểm lại mọi lần, lỗi máy chủ kho 5xx/"Read failed", tiện ích vBook mã hoá tải lại liên tục, kiểm tra cập nhật khi chưa có mạng, cập nhật tiện ích không thử máy chủ gương, cảnh báo "0 tiện ích" sai, trình phát khựng khi đổi máy chủ/chất lượng, bảng bộ lọc tràn khi xoay ngang có bàn phím.
+- **Windows Setup.exe** nay đăng ký đầy đủ trong *Ứng dụng đã cài* / *Programs and Features*. Trình gỡ mới `Uninstall YomiHub.exe` gỡ sạch tệp, lối tắt và khoá đăng ký, có tuỳ chọn giữ hoặc xoá dữ liệu người dùng.
+- **Thư viện hết treo 2–5 giây** khi có nhiều truyện/phim (đếm chương chưa đọc/đã tải chạy nền).
+- **Windows:** sửa "Xray không khởi động được" (chờ lâu hơn, tự thử lại, báo rõ lý do); không còn hiện đường dẫn sao lưu của Android hay chữ "bảng chia sẻ của Android".
+- **Android:** ảnh mã vạch/QR lưu qua hộp thoại hệ thống hoặc `Pictures/YomiHub`; Android 6 hết lỗi chứng chỉ trong WebView.
+- **Samsung TV:**
+  - Thư viện: sao lưu nhanh, lọc bằng ô chọn.
+  - Tab Cập nhật tập mới, tìm kiếm toàn cục.
+  - Trình phát: chọn máy chủ/chất lượng, tua D-pad, đồng bộ phụ đề.
+  - Cài đặt: chủ đề và cỡ chữ.
+- **Tủ Sách Cá Nhân:** chip *Tác giả* đứng đầu hàng lọc.
 
 **YumiHub Android TV** và **YumiHub Samsung TV** tập trung vào phim/anime. Theo phạm vi bản TV, Comic, Novel, Google Play Books, Booru và Tủ Sách Cá Nhân không nằm trong trải nghiệm này.
 
 ## ⬇️ Tải về <a name="download"></a>
 
-[Download — YomiHub v0.6.8](https://github.com/YomiHub-Project/YomiHub-Project/releases/latest)
+[Download — YomiHub v0.6.9](https://github.com/YomiHub-Project/YomiHub-Project/releases/latest)
 
-Mã kiểm tra SHA-256 của từng tệp nằm trong `SHA256SUMS-0.6.8.txt`.
+Mã kiểm tra SHA-256 của từng tệp nằm trong `SHA256SUMS-0.6.9.txt`.
 
 | Thiết bị | Tải về |
 | :--- | :--- |
-| **Android 7.0+** | [YomiHub-0.6.8-arm64-v8a.apk](https://github.com/YomiHub-Project/YomiHub-Project/releases/download/v0.6.8/YomiHub-0.6.8-arm64-v8a.apk) (khuyên dùng) · [YomiHub-0.6.8-armeabi-v7a.apk](https://github.com/YomiHub-Project/YomiHub-Project/releases/download/v0.6.8/YomiHub-0.6.8-armeabi-v7a.apk) · [YomiHub-0.6.8-x86_64.apk](https://github.com/YomiHub-Project/YomiHub-Project/releases/download/v0.6.8/YomiHub-0.6.8-x86_64.apk) |
-| **Android 6.0** | [YomiHub-0.6.8-android6-arm64-v8a.apk](https://github.com/YomiHub-Project/YomiHub-Project/releases/download/v0.6.8/YomiHub-0.6.8-android6-arm64-v8a.apk) · [YomiHub-0.6.8-android6-armeabi-v7a.apk](https://github.com/YomiHub-Project/YomiHub-Project/releases/download/v0.6.8/YomiHub-0.6.8-android6-armeabi-v7a.apk) · [YomiHub-0.6.8-android6-x86_64.apk](https://github.com/YomiHub-Project/YomiHub-Project/releases/download/v0.6.8/YomiHub-0.6.8-android6-x86_64.apk) |
-| **Android TV** (`YumiHub Android TV`) | [YumiHub-Android-TV-0.6.8-arm64-v8a.apk](https://github.com/YomiHub-Project/YomiHub-Project/releases/download/v0.6.8/YumiHub-Android-TV-0.6.8-arm64-v8a.apk) · [YumiHub-Android-TV-0.6.8-armeabi-v7a.apk](https://github.com/YomiHub-Project/YomiHub-Project/releases/download/v0.6.8/YumiHub-Android-TV-0.6.8-armeabi-v7a.apk) · [YumiHub-Android-TV-0.6.8-x86_64.apk](https://github.com/YomiHub-Project/YomiHub-Project/releases/download/v0.6.8/YumiHub-Android-TV-0.6.8-x86_64.apk) – không có Comic, Novel, Google Play Books, Booru, Tủ Sách Cá Nhân |
-| **Samsung TV (Tizen 3.0+)** — bản xem trước | [YumiHub-SamsungTV-0.6.8.wgt](https://github.com/YomiHub-Project/YomiHub-Project/releases/download/v0.6.8/YumiHub-SamsungTV-0.6.8.wgt) — chỉ cài được trên TV có mã DUID nằm trong chứng chỉ Samsung đã ký gói — hiện là Samsung UA55MU6500 (đời 2017, Tizen 3.0); TV khác cần ký lại gói bằng chứng chỉ có DUID của TV đó (mã nguồn: [tizen/](https://github.com/YomiHub-Project/YomiHub-Project/tree/main/tizen)) |
-| **Windows 10/11 x64** | [YomiHub-0.6.8-windows-x64-Setup.exe](https://github.com/YomiHub-Project/YomiHub-Project/releases/download/v0.6.8/YomiHub-0.6.8-windows-x64-Setup.exe) (cài đặt) · [YomiHub-0.6.8-windows-x64.appxbundle](https://github.com/YomiHub-Project/YomiHub-Project/releases/download/v0.6.8/YomiHub-0.6.8-windows-x64.appxbundle) (kèm [YomiHub-RootCA.cer](https://github.com/YomiHub-Project/YomiHub-Project/releases/download/v0.6.8/YomiHub-RootCA.cer), [Install-YomiHub.bat](https://github.com/YomiHub-Project/YomiHub-Project/releases/download/v0.6.8/Install-YomiHub.bat) và [Install-YomiHub.ps1](https://github.com/YomiHub-Project/YomiHub-Project/releases/download/v0.6.8/Install-YomiHub.ps1)) · [YomiHub-0.6.8-windows-x64.zip](https://github.com/YomiHub-Project/YomiHub-Project/releases/download/v0.6.8/YomiHub-0.6.8-windows-x64.zip) (portable) — mọi gói Windows đã kèm sẵn M-Extension-Server + Java |
-| **Kiểm tra & Ghi chú** | [SHA256SUMS-0.6.8.txt](https://github.com/YomiHub-Project/YomiHub-Project/releases/download/v0.6.8/SHA256SUMS-0.6.8.txt) · [YomiHub-0.6.8-changelog.md](https://github.com/YomiHub-Project/YomiHub-Project/releases/download/v0.6.8/YomiHub-0.6.8-changelog.md) |
+| **Android 7.0+** | [YomiHub-0.6.9-arm64-v8a.apk](https://github.com/YomiHub-Project/YomiHub-Project/releases/download/v0.6.9/YomiHub-0.6.9-arm64-v8a.apk) (khuyên dùng) · [YomiHub-0.6.9-armeabi-v7a.apk](https://github.com/YomiHub-Project/YomiHub-Project/releases/download/v0.6.9/YomiHub-0.6.9-armeabi-v7a.apk) · [YomiHub-0.6.9-x86_64.apk](https://github.com/YomiHub-Project/YomiHub-Project/releases/download/v0.6.9/YomiHub-0.6.9-x86_64.apk) |
+| **Android 6.0** | [YomiHub-0.6.9-android6-arm64-v8a.apk](https://github.com/YomiHub-Project/YomiHub-Project/releases/download/v0.6.9/YomiHub-0.6.9-android6-arm64-v8a.apk) · [YomiHub-0.6.9-android6-armeabi-v7a.apk](https://github.com/YomiHub-Project/YomiHub-Project/releases/download/v0.6.9/YomiHub-0.6.9-android6-armeabi-v7a.apk) · [YomiHub-0.6.9-android6-x86_64.apk](https://github.com/YomiHub-Project/YomiHub-Project/releases/download/v0.6.9/YomiHub-0.6.9-android6-x86_64.apk) |
+| **Android TV** (`YumiHub Android TV`) | [YumiHub-Android-TV-0.6.9-arm64-v8a.apk](https://github.com/YomiHub-Project/YomiHub-Project/releases/download/v0.6.9/YumiHub-Android-TV-0.6.9-arm64-v8a.apk) · [YumiHub-Android-TV-0.6.9-armeabi-v7a.apk](https://github.com/YomiHub-Project/YomiHub-Project/releases/download/v0.6.9/YumiHub-Android-TV-0.6.9-armeabi-v7a.apk) · [YumiHub-Android-TV-0.6.9-x86_64.apk](https://github.com/YomiHub-Project/YomiHub-Project/releases/download/v0.6.9/YumiHub-Android-TV-0.6.9-x86_64.apk) – không có Comic, Novel, Google Play Books, Booru, Tủ Sách Cá Nhân |
+| **Samsung TV (Tizen 3.0+)** — bản xem trước | [YumiHub-SamsungTV-0.6.9.wgt](https://github.com/YomiHub-Project/YomiHub-Project/releases/download/v0.6.9/YumiHub-SamsungTV-0.6.9.wgt) — chỉ cài được trên TV có mã DUID nằm trong chứng chỉ Samsung đã ký gói — hiện là Samsung UA55MU6500 (đời 2017, Tizen 3.0); TV khác cần ký lại gói bằng chứng chỉ có DUID của TV đó (mã nguồn: [tizen/](https://github.com/YomiHub-Project/YomiHub-Project/tree/main/tizen)) |
+| **Windows 10/11 x64** | [YomiHub-0.6.9-windows-x64-Setup.exe](https://github.com/YomiHub-Project/YomiHub-Project/releases/download/v0.6.9/YomiHub-0.6.9-windows-x64-Setup.exe) (cài đặt) · [YomiHub-0.6.9-windows-x64.appxbundle](https://github.com/YomiHub-Project/YomiHub-Project/releases/download/v0.6.9/YomiHub-0.6.9-windows-x64.appxbundle) (kèm [YomiHub-RootCA.cer](https://github.com/YomiHub-Project/YomiHub-Project/releases/download/v0.6.9/YomiHub-RootCA.cer), [Install-YomiHub.bat](https://github.com/YomiHub-Project/YomiHub-Project/releases/download/v0.6.9/Install-YomiHub.bat) và [Install-YomiHub.ps1](https://github.com/YomiHub-Project/YomiHub-Project/releases/download/v0.6.9/Install-YomiHub.ps1)) · [YomiHub-0.6.9-windows-x64.zip](https://github.com/YomiHub-Project/YomiHub-Project/releases/download/v0.6.9/YomiHub-0.6.9-windows-x64.zip) (portable) — mọi gói Windows đã kèm sẵn M-Extension-Server + Java |
+| **Kiểm tra & Ghi chú** | [SHA256SUMS-0.6.9.txt](https://github.com/YomiHub-Project/YomiHub-Project/releases/download/v0.6.9/SHA256SUMS-0.6.9.txt) · [YomiHub-0.6.9-changelog.md](https://github.com/YomiHub-Project/YomiHub-Project/releases/download/v0.6.9/YomiHub-0.6.9-changelog.md) · [TECHNICAL_UPDATE_NOTES.md](https://github.com/YomiHub-Project/YomiHub-Project/releases/download/v0.6.9/TECHNICAL_UPDATE_NOTES.md) |
 
 ## 📺 Samsung TV (Tizen 3.0+) — bản xem trước <a name="samsung-tv"></a>
 
 - **Phạm vi:** Tizen Web App (`.wgt`, thuần ES5, chạy trên TV đời 2017+ (Tizen 3.0), đã kiểm thật trên UA55MU6500) chỉ gồm **Phim & Điện ảnh**, thanh bên **Thư viện · Cập nhật · Duyệt · Thêm**, nhớ vị trí xem, nhập thư viện từ tệp sao lưu `.backup` / `.backup.db` của YomiHub.
 - **Điều khiển remote Samsung:** mũi tên D-pad / OK / Return, Play/Pause/Stop/tua lùi-tới, 4 phím màu **A–D** (Đỏ = Thư viện, Xanh lá = Cập nhật, Vàng = Duyệt, Xanh dương = Thêm).
-- **Trạng thái & cài đặt:** hiện là **bản xem trước**, chưa có trên Samsung Apps. Gói `YumiHub-SamsungTV-0.6.8.wgt` trong Release chỉ cài được trên TV có mã DUID nằm trong chứng chỉ Samsung đã ký gói — hiện là Samsung UA55MU6500 (đời 2017, Tizen 3.0); TV khác cần ký lại gói bằng chứng chỉ có DUID của TV đó. Mã nguồn đặt tại [`tizen/`](https://github.com/YomiHub-Project/YomiHub-Project/tree/main/tizen); tự đóng gói, ký bằng chứng chỉ Samsung qua Tizen Studio CLI và cài thử qua **Developer Mode** (`1 2 3 4 5` trong mục Apps trên TV, kết nối `sdb connect <IP>:26101`).
+- **Trạng thái & cài đặt:** hiện là **bản xem trước**, chưa có trên Samsung Apps. Gói `YumiHub-SamsungTV-0.6.9.wgt` trong Release chỉ cài được trên TV có mã DUID nằm trong chứng chỉ Samsung đã ký gói — hiện là Samsung UA55MU6500 (đời 2017, Tizen 3.0); TV khác cần ký lại gói bằng chứng chỉ có DUID của TV đó. Mã nguồn đặt tại [`tizen/`](https://github.com/YomiHub-Project/YomiHub-Project/tree/main/tizen); tự đóng gói, ký bằng chứng chỉ Samsung qua Tizen Studio CLI và cài thử qua **Developer Mode** (`1 2 3 4 5` trong mục Apps trên TV, kết nối `sdb connect <IP>:26101`).
 
 ## 📋 Yêu cầu hệ thống <a name="requirements"></a>
 
@@ -78,7 +81,7 @@ Mã kiểm tra SHA-256 của từng tệp nằm trong `SHA256SUMS-0.6.8.txt`.
 | Android | Android 7.0 trở lên (bản `android6` riêng cho Android 6.0) |
 | Android TV | Android TV 7.0 trở lên, điều khiển D-Pad |
 | Samsung TV | Tizen 3.0 trở lên (Smart TV Samsung đời 2017+), điều khiển remote; gói `.wgt` phát hành chỉ cài trên TV có DUID trong chứng chỉ |
-| Windows | Windows 10 / 11 x64 (nên có WebView2 Runtime để dùng trình duyệt tích hợp và vượt Cloudflare) |
+| Windows | Windows 10 / 11 x64 (nên có WebView2 Runtime để dùng trình duyệt tích hợp và vượt Cloudflare). **Không hỗ trợ** Windows 7/8/8.1 và Windows 32-bit (x86); Windows ARM64 chưa có bản gốc – gói x64 chạy qua giả lập trên Windows 11 ARM |
 
 ## 🎈 Sử dụng <a name="usage"></a>
 
@@ -91,7 +94,7 @@ Mã kiểm tra SHA-256 của từng tệp nằm trong `SHA256SUMS-0.6.8.txt`.
 
 ## 🛣️ Lộ trình <a name="roadmap"></a>
 
-Các hạng mục đã biết, chưa hoàn tất ở 0.6.8:
+Các hạng mục đã biết, chưa hoàn tất ở 0.6.9:
 
 - [ ] Ứng dụng phụ thuộc trực tiếp vào 7 package plugin (hiện mã vẫn dựng từ mã nguồn chính; dữ liệu plugin đã tải/cập nhật được).
 - [ ] Đăng nhập Microsoft/Dropbox/TeraBox bằng tài khoản không cần Client ID: chờ đăng ký ứng dụng của nhà phát triển (Azure, Dropbox production, TeraBox Open Platform).
