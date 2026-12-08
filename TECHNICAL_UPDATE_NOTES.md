@@ -4272,3 +4272,27 @@ Yêu cầu chủ dự án (16:46): log `logs (13).txt` (16–21/11, 3.136 dòng)
   - appxbundle: `Identity Version=0.6.9.0`, ký bằng chứng chỉ YomiHub (thumbprint `4C62D3C5…2A49`). Chưa cài thử: cần quyền admin để tin cậy `YomiHub-RootCA.cer`.
   - zip portable: giải nén chạy được `YomiHub.exe 0.6.9+63`, M-Extension-Server và Tor tự chạy từ `yomihub_bin`. Ảnh bìa nguồn 18+ không tải khi tắt VPN, giống hệt 0.6.8, không phải lỗi mới.
     - Đóng cửa sổ: màn đen khoảng 15–30 s rồi mới thoát hết (cả Java/Tor). Ghi lại để theo dõi.
+- **00:20–00:35 – Kiểm thử AVD:**
+  - Android 6 (API 23, x86_64): cài đè 0.6.8 (4062) → 0.6.9 (4063) giữ thư viện; Giới thiệu "Beta (0.6.9)"; WebView mở HTTPS GitHub có khiên xanh; log không FATAL/ANR.
+  - Android TV (API 34, x86, chạy APK armeabi-v7a vì APK x86_64 báo `NO_MATCHING_ABIS`): thanh bên 4 mục; Thêm/Cài đặt/Bật-Tắt tính năng có 0 chuỗi Truyện tranh/Tiểu thuyết/Booru/Play Books/Tủ Sách.
+    - Trình phát mở, có đủ danh sách chất lượng; phát liên tục không kết luận được (giả lập quá tải, giống 0.6.8).
+    - TV còn mục "Ebook & PDF" như 0.6.8, chờ chủ dự án quyết.
+  - Samsung TV thật đang tắt (quét LAN cổng 26101 không có máy).
+- **00:36 – tests/0.6.9 lên GitHub** (commit `37a4779`, 45 tệp). Bỏ mọi `PRIVATE_*` (cả video cài đè quay màn hình có thư viện riêng) và ảnh Tizen chụp bộ chọn nguồn giả trước khi sửa. Log AVD chỉ giữ dòng của tiến trình YomiHub.
+- **00:40 – Dọn máy:**
+  - Xoá `output/0.6.8`: cả 18 tệp đã có trên Release v0.6.8, cùng kích thước.
+  - Chuyển `audit/audit-0.6.8` sang `D:\yh\_to_delete_20261209\`.
+  - Xoá `D:\yh\plugins069` (7 repo sạch, đã đẩy), `D:\yh\test_zip069` và thư mục tạm.
+
+### Thống kê 0.6.9 so với 0.6.8
+- **Tính năng mới:** 4 mục Windows và 10 mục Samsung TV.
+  - Windows (4): đăng ký Programs & Features/Cài đặt, trình gỡ cài đặt riêng (có tuỳ chọn xoá dữ liệu, tự xin quyền), chặn thư mục cài nguy hiểm, dòng lệnh `/quiet /D= /nodesktop /nostartmenu /launch`.
+  - Samsung TV (10): sao lưu nhanh, lọc/sắp xếp bằng ô chọn, tab Cập nhật, tìm kiếm toàn cục, chọn máy chủ/chất lượng, tua D-pad, đồng bộ/URL/11 trang phụ đề, tự phát tập tiếp, chủ đề + mật độ + cỡ chữ + ngôn ngữ, log có nhãn phiên bản.
+- **Sửa lỗi:** 7 lỗi người dùng trong changelog và 3 lỗi tìm ra khi kiểm.
+  - 7 lỗi changelog: Thư viện treo 2–5 s, Xray không khởi động trên Windows, vị trí sao lưu khác nền tảng, lưu ảnh mã vạch Android, chữ "bảng chia sẻ" trên Windows, chip Tác giả, chứng chỉ WebView Android 6.
+  - 3 lỗi khi kiểm: khoá DLL khi cài đè, lối tắt gỡ cài đặt tên tiếng Việt, bộ chọn nguồn Tizen giả.
+- **Dung lượng** (0.6.8 → 0.6.9):
+  - APK điện thoại/TV/Android 6: +2 đến +11 KB mỗi gói (gần như không đổi).
+  - Setup.exe +105 KB (trình gỡ mới). appxbundle −179 B. zip +2 KB. `.wgt` +19 KB.
+  - Không giảm được dung lượng ở bản này: thư viện gốc (Flutter, mpv, Tor, Java) chiếm phần lớn.
+- **Tốc độ:** Thư viện không còn nạp toàn bộ chương trên luồng giao diện. Note 9 mở lạnh `TotalTime` 710 ms, 0 dòng "Giao diện bị treo" (0.6.8 có 35). Cài đè Windows 31 s.

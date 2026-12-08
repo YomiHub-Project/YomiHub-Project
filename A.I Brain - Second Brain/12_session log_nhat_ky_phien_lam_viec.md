@@ -141,3 +141,14 @@ Mỗi phiên thêm một mục MỚI Ở CUỐI: ngày · phiên bản · tác n
 - 11:50 Kiệt đồng ý phát hành. 12:20 Note 9 xác nhận sửa. 12:52 pack hỏng (Setup mở). 13:09 dựng lần 3 + sửa r5 (phụ đề TV, sao lưu không quyền). 13:22 cài .wgt lên TV Samsung thật (IP mới .19). 14:34 dựng XONG; Antigravity r6 ĐẠT.
 - 14:57–15:04 Release v0.6.8 (lần 1 lỗi `$h`), post-release: latest OK, README, Issue #2 đóng. 15:10 tests/0.6.8 lên GitHub. 15:15 xoá output/0.6.7, audit-0.6.7, scratch.
 - 15:31 D?NG PHI�N: t?t t�c v? Windows 'YomiHub runners', 2 runner (STOP/STOP_FAST), autosave, adb/sdb, AVD, Gradle/Kotlin daemon, MES th?; kh�ng c�n l?ch h?n Claude. Phi�n sau: Enable-ScheduledTask 'YomiHub runners', xo� jobs\STOP, jobs\STOP_FAST r?i ch?y ensure_runners.
+
+### 08–09/12/2026 (Claude Opus 5.5 + Google Antigravity) – 0.6.9
+- 14:11 chủ dự án giao 0.6.9: Android 6+, TV, Tizen, Windows 10/11 x64 (Win7/x86/ARM ghi giới hạn); sửa Programs & Features và gỡ cài đặt; dùng swarm Antigravity; tự lưu 5 phút.
+- 21:00–22:10 sửa lỗi + test 8/8, rà installer theo Antigravity r1, Tizen 5 bản vá (sửa bộ chọn nguồn giả), đồng bộ `source/` 7 repo plugin.
+- 22:02–00:23 dây chuyền `run_069_main` (sync → test → apk → tv → wintest → win → pack → a6build → a6copy → verify) đều exit 0.
+- 23:30–00:20 Windows:
+  - tìm và sửa 2 lỗi Setup (khoá DLL khi cài đè, lối tắt tên tiếng Việt)
+  - cài đè khi app mở ĐẠT, Programs & Features ĐẠT
+  - phát hiện registry ảo MSIX của Claude Desktop
+- 00:20–00:35 AVD Android 6 ĐẠT; AVD TV giao diện sạch, phát video không kết luận được; Samsung TV tắt.
+- 00:36 tests/0.6.9 lên GitHub (37a4779); 00:36 bắt đầu Release v0.6.9.

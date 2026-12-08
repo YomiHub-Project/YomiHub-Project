@@ -230,3 +230,11 @@ un_058_main.ps1) cần hỗ trợ tham số lọc bước (-RunSteps) kết hợ
   - Dùng truy vấn thuộc tính bất đồng bộ (`where().mangaIdProperty().findAll()`) gom theo mangaId, tính lại sau `watchLazy()` (debounce).
 - **Ghi mã nguồn có `\` bằng `node -e`/heredoc dễ mất dấu `\`** (regex Dart `[\/]` thành `[\/]`). Với dòng chứa `\` hoặc `${}` nên dùng công cụ Edit, rồi chạy test để bắt lỗi (0.6.9 bắt được nhờ `yh_069_fixes_test`).
 - **Bản vá của tác tử khác cần đọc nội dung, đừng chỉ kiểm "áp được":** bản vá Tizen r1 thêm bộ chọn 1080p/720p/480p và 4 máy chủ cùng MỘT URL, đổi chất lượng không đổi nguồn (giao diện giả). Tôi đã sửa để chỉ hiện nguồn thật.
+- **Claude Desktop chạy trong gói MSIX: ghi `HKCU\Software` từ phiên Claude là ghi vào registry ẢO** (`%LOCALAPPDATA%\Packages\Claude_*\SystemAppData\Helium\User.dat`).
+  - Setup chạy từ phiên Claude thì `reg query` trong phiên vẫn thấy khoá Uninstall, nhưng Control Panel và Cài đặt thật không thấy.
+  - Muốn kiểm Programs & Features phải chạy Setup ngoài phiên (người dùng bấm đúp). Tệp trong `%LOCALAPPDATA%` không bị ảo hoá.
+  - Không dùng Task Scheduler để "thoát" vùng ảo: bộ phân loại quyền chặn. Nhờ chủ dự án kiểm.
+- **Windows giữ khoá DLL vài giây sau khi tiến trình đã thoát.** Cài đè ngay sau `Kill` có thể lỗi "file is being used" giữa chừng và để lại bản cài hỏng. Phải chờ mở được tệp ở chế độ ghi độc quyền (`WaitUnlocked`), rồi thử lại từng tệp khi giải nén.
+- **`WScript.Shell.CreateShortcut(path).Save()` chỉ nhận đường dẫn ANSI:** tên `.lnk` tiếng Việt ("Gỡ cài đặt YomiHub.lnk") lưu lỗi. Lưu dưới tên ASCII tạm rồi `File.Move`; khi đọc `.lnk` cũng chép sang tên ASCII trước.
+- **Ảnh chụp và video màn hình Windows dễ lộ thư viện riêng:** cửa sổ YomiHub nằm sau hộp thoại Setup. Mọi ảnh/video có cửa sổ YomiHub phải đặt tên `PRIVATE_*` trước khi gom vào `tests/`.
+- **AVD TV `YomiHub_TV_API34` là x86 32-bit** (abilist `x86,armeabi-v7a`): APK `x86_64` báo `INSTALL_FAILED_NO_MATCHING_ABIS`, phải cài `armeabi-v7a`. Phát video qua dịch nhị phân quá tải (khung 11–43 s), nên không kết luận được phát lại trên AVD này.
