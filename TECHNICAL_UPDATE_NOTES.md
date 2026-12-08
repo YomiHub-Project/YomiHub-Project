@@ -4258,3 +4258,17 @@ Yêu cầu chủ dự án (16:46): log `logs (13).txt` (16–21/11, 3.136 dòng)
   - `plugin_sync_069.ps1 -CleanSource` → `audit/audit-0.6.9/release/plugins_stage`: 276 tệp, 0 thiếu, dữ liệu plugin khớp SHA-256.
   - Clone 7 repo vào `D:\yh\plugins069`, thay `source/` + `SOURCE_MAP.md`, thêm mục 0.6.9 vào CHANGELOG; `manifest.json`/`data/` không đổi.
   - Commit "chore(0.6.9): re-sync source/" và đẩy. Remote khớp: Filter `91042d6`, Comic-Manga `4d5bca8`, Film-Anime `82c1489`, Novel `9d97a47`, Booru `3b56f12`, Paper-Bookcase `6d5d649`, Yomi-VPN `a91447c`.
+- **23:30–00:20 – Kiểm thử Setup.exe trên máy thật (Windows 11 Pro 26300):**
+  - Lỗi 1: cài đè trong lúc 0.6.8 đang mở. Setup đóng YomiHub, nhưng Windows còn khoá `app_links_plugin.dll` vài giây, nên giải nén thất bại giữa chừng. Bản 0.6.8 mất một số DLL, không mở được.
+    - Sửa: `WaitUnlocked(YomiHub.exe 20 s, flutter_windows.dll 5 s)` trước khi giải nén. `ExtractWithRetry` thử lại tối đa 30 lần × 500 ms khi gặp `IOException`.
+  - Lỗi 2: lối tắt `Gỡ cài đặt YomiHub.lnk` không được tạo. `WScript.Shell.CreateShortcut().Save()` chỉ nhận tên ANSI, nên tên tiếng Việt lỗi.
+    - Sửa: lưu dưới tên ASCII tạm `yh_tmp_<guid>.lnk`, rồi `File.Move` sang tên thật. Trình gỡ đọc `.lnk` qua bản sao tên ASCII.
+  - Dựng lại (uninstaller 97.280 byte, Setup 255,4 MB). Cài đè khi 0.6.9 đang mở, có Java/Xray/Tor chạy kèm: exit 0 trong 31 s, đủ 2 lối tắt Start Menu.
+  - **Bài học quan trọng:**
+    - Claude Desktop là gói MSIX. Mọi tiến trình chạy từ phiên Claude ghi `HKCU\Software\...` vào hive ảo (`%LOCALAPPDATA%\Packages\Claude_*\SystemAppData\Helium\User.dat`), không vào registry thật.
+    - Hệ quả: Setup chạy từ phiên Claude không hiện trong Control Panel, dù `reg query` trong phiên vẫn thấy khoá.
+    - Chạy Setup ngoài phiên (giống người dùng bấm đúp) thì khoá vào HKCU thật. Programs and Features hiện "YomiHub – YomiHub Project – 09/12/2026 – 483 MB – 0.6.9" (`evidence/windows/win_04_programs_features.png`).
+    - Kiểm registry thật phải dùng tiến trình ngoài phiên, hoặc nhờ chủ dự án kiểm. Trong phiên chỉ thấy bản ảo.
+  - appxbundle: `Identity Version=0.6.9.0`, ký bằng chứng chỉ YomiHub (thumbprint `4C62D3C5…2A49`). Chưa cài thử: cần quyền admin để tin cậy `YomiHub-RootCA.cer`.
+  - zip portable: giải nén chạy được `YomiHub.exe 0.6.9+63`, M-Extension-Server và Tor tự chạy từ `yomihub_bin`. Ảnh bìa nguồn 18+ không tải khi tắt VPN, giống hệt 0.6.8, không phải lỗi mới.
+    - Đóng cửa sổ: màn đen khoảng 15–30 s rồi mới thoát hết (cả Java/Tor). Ghi lại để theo dõi.
