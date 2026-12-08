@@ -99,7 +99,8 @@ namespace YomiHubInstaller
         // kiểm tra trong trình gỡ để bản đã cài luôn gỡ được.
         internal static string ForbiddenDirReason(string dir)
         {
-            string full = Path.GetFullPath(dir).TrimEnd('\\');
+            // "D:" + "\" = gốc ổ (GetFullPath("D:") lại là thư mục hiện hành của ổ D).
+            string full = Path.GetFullPath(dir.TrimEnd('\\') + "\\").TrimEnd('\\');
             if (full.Length <= 3 || string.Equals(Path.GetPathRoot(full + "\\").TrimEnd('\\'), full, StringComparison.OrdinalIgnoreCase))
                 return "gốc ổ đĩa";
             var sf = new[] {
@@ -152,7 +153,11 @@ namespace YomiHubInstaller
         internal static void Install(string targetDir, bool desktop, bool startMenu, Action<int, string> progress)
         {
             Action<int, string> P = (v, s) => { Program.Log(v + "% " + s); if (progress != null) progress(v, s); };
-            targetDir = Path.GetFullPath(targetDir.Trim().Trim('"').Trim()).TrimEnd('\\');
+            string raw = targetDir.Trim().Trim('"').Trim().Replace('/', '\\');
+            // Chỉ nhận đường dẫn tuyệt đối (C:\... hoặc \\máy\chia sẻ); "D:", "D:abc" là tương đối theo ổ.
+            if (!(raw.Length >= 3 && raw[1] == ':' && raw[2] == '\\') && !raw.StartsWith("\\\\"))
+                throw new IOException("Thư mục cài đặt phải là đường dẫn đầy đủ, ví dụ C:\\Users\\<tên>\\AppData\\Local\\YomiHub: " + raw);
+            targetDir = Path.GetFullPath(raw).TrimEnd('\\');
             string root = targetDir + "\\";
             string bad = ForbiddenDirReason(targetDir);
             if (bad != null) throw new IOException("Không thể cài vào " + targetDir + " (" + bad + "). Hãy chọn một thư mục riêng, ví dụ " + Path.Combine(targetDir, "YomiHub") + ".");
