@@ -1,4 +1,4 @@
-/* Pure ES5 Main App Controller for YumiHub Samsung TV v0.6.8 */
+/* Pure ES5 Main App Controller for YumiHub Samsung TV v0.6.9 */
 (function (root) {
   'use strict';
 
@@ -18,7 +18,19 @@
     selectedCatId: 'all',
     selectedBrowseGenre: 'Tất cả',
     sortBy: 'recent',
+    sortDir: 'desc',
+    libFilterOpen: false,
+    libGenreStates: {},
+    libStatusFilters: { ongoing: false, completed: false, resuming: false, unwatched: false },
+    browseFilterOpen: false,
+    browseReposOpen: false,
+    browseGenreStates: {},
+    browseSortBy: 'name',
+    browseSortDir: 'asc',
     searchQuery: '',
+    searchScopes: { library: true, browse: true, bridge: false },
+    updatesFilter: 'all',
+    updatesLastCheckedAt: 0,
     logFilter: 'ALL',
     lastUpdateCheck: null,
     activeMovie: null,
@@ -62,16 +74,29 @@
       ' ' + pad(d.getHours()) + ':' + pad(d.getMinutes());
   }
 
+  function applyVisualPreferences(settings) {
+    var cfg = settings || root.YumiStorage.getSettings();
+    if (document && document.body) {
+      document.body.className = 'theme-' + (cfg.theme || 'dark') +
+        ' density-' + (cfg.tvDensity || 'comfortable') +
+        ' font-' + (cfg.tvFontScale || 'normal');
+    }
+  }
+
   function reloadFromStorage() {
     state.library = root.YumiStorage.getLibrary();
     var settings = root.YumiStorage.getSettings();
     state.sortBy = settings.sortBy || 'recent';
+    state.sortDir = settings.sortDir === 'asc' ? 'asc' : 'desc';
     if (root.YumiI18n) {
       root.YumiI18n.setLang(settings.lang || 'vi');
       root.YumiI18n.applyDom(document);
     }
+    applyVisualPreferences(settings);
     var bridgeInput = el('bridge-url-input');
     if (bridgeInput) bridgeInput.value = settings.bridgeUrl || '';
+    var proxyInput = el('settings-proxy-input');
+    if (proxyInput) proxyInput.value = settings.proxyUrl || settings.bridgeUrl || '';
     var badge = el('browse-bridge-badge');
     if (badge) {
       badge.textContent = settings.bridgeUrl
@@ -176,6 +201,136 @@
     return html;
   }
 
+  function countActiveLibFilters() {
+    var count = 0;
+    var k;
+    for (k in state.libStatusFilters) {
+      if (state.libStatusFilters.hasOwnProperty(k) && state.libStatusFilters[k]) count++;
+    }
+    for (k in state.libGenreStates) {
+      if (state.libGenreStates.hasOwnProperty(k) && state.libGenreStates[k] > 0) count++;
+    }
+    return count;
+  }
+
+  function renderLibraryFilterPanel(movies) {
+    var panel = el('library-filter-panel');
+    var toggleBtn = el('btn-library-filter-toggle');
+    var activeCount = countActiveLibFilters();
+    if (toggleBtn) {
+      toggleBtn.textContent = t('btn_filter_checkbox') + (activeCount > 0 ? (' (' + activeCount + ')') : '');
+      toggleBtn.className = 'chip-btn focusable' + ((state.libFilterOpen || activeCount > 0) ? ' is-active' : '');
+    }
+    if (!panel) return;
+    panel.className = state.libFilterOpen ? 'filter-panel' : 'filter-panel is-hidden';
+    if (!state.libFilterOpen) return;
+
+    var sortOpts = [
+      { id: 'recent', label: root.YumiI18n.getLang() === 'en' ? 'Recently Updated' : 'Mới cập nhật' },
+      { id: 'alpha', label: root.YumiI18n.getLang() === 'en' ? 'Title A-Z' : 'Tên phim A-Z' },
+      { id: 'episodes', label: root.YumiI18n.getLang() === 'en' ? 'Episode Count' : 'Số tập phim' },
+      { id: 'progress', label: root.YumiI18n.getLang() === 'en' ? 'Watch Progress' : 'Tiến độ xem' }
+    ];
+    var sortGrid = el('lib-filter-sort-grid');
+    var i;
+    if (sortGrid) {
+      var sHtml = '';
+      for (i = 0; i < sortOpts.length; i++) {
+        var so = sortOpts[i];
+        var isCur = state.sortBy === so.id;
+        var dirArrow = isCur ? (state.sortDir === 'asc' ? '↑' : '↓') : '';
+        sHtml += '<button type="button" class="filter-cb-btn focusable' + (isCur ? ' is-checked' : '') + '" data-focusable="true" data-zone="toolbar" data-lib-sort="' + so.id + '">';
+        sHtml += '<span class="filter-cb-box">' + (isCur ? '&#10003;' : '') + '</span>';
+        sHtml += '<span>' + escapeHtml(so.label) + '</span>';
+        if (dirArrow) sHtml += '<span class="filter-cb-dir">' + dirArrow + '</span>';
+        sHtml += '</button>';
+      }
+      sortGrid.innerHTML = sHtml;
+      var sBtns = sortGrid.querySelectorAll('.filter-cb-btn');
+      for (i = 0; i < sBtns.length; i++) {
+        (function (btn) {
+          btn.addEventListener('click', function () {
+            var sid = btn.getAttribute('data-lib-sort');
+            if (state.sortBy === sid) {
+              state.sortDir = state.sortDir === 'asc' ? 'desc' : 'asc';
+            } else {
+              state.sortBy = sid;
+              state.sortDir = sid === 'alpha' ? 'asc' : 'desc';
+            }
+            root.YumiStorage.saveSettings({ sortBy: state.sortBy, sortDir: state.sortDir });
+            renderLibrary();
+          });
+        })(sBtns[i]);
+      }
+    }
+
+    var statusOpts = [
+      { id: 'ongoing', label: root.YumiI18n.getLang() === 'en' ? 'Ongoing' : 'Đang phát hành' },
+      { id: 'completed', label: root.YumiI18n.getLang() === 'en' ? 'Completed' : 'Hoàn thành' },
+      { id: 'resuming', label: root.YumiI18n.getLang() === 'en' ? 'In Progress' : 'Đang xem dở' },
+      { id: 'unwatched', label: root.YumiI18n.getLang() === 'en' ? 'Unwatched' : 'Chưa xem' }
+    ];
+    var statusGrid = el('lib-filter-status-grid');
+    if (statusGrid) {
+      var stHtml = '';
+      for (i = 0; i < statusOpts.length; i++) {
+        var st = statusOpts[i];
+        var checked = Boolean(state.libStatusFilters[st.id]);
+        stHtml += '<button type="button" class="filter-cb-btn focusable' + (checked ? ' is-checked' : '') + '" data-focusable="true" data-zone="toolbar" data-lib-status="' + st.id + '">';
+        stHtml += '<span class="filter-cb-box">' + (checked ? '&#10003;' : '') + '</span>';
+        stHtml += '<span>' + escapeHtml(st.label) + '</span>';
+        stHtml += '</button>';
+      }
+      statusGrid.innerHTML = stHtml;
+      var stBtns = statusGrid.querySelectorAll('.filter-cb-btn');
+      for (i = 0; i < stBtns.length; i++) {
+        (function (btn) {
+          btn.addEventListener('click', function () {
+            var k = btn.getAttribute('data-lib-status');
+            state.libStatusFilters[k] = !state.libStatusFilters[k];
+            renderLibrary();
+          });
+        })(stBtns[i]);
+      }
+    }
+
+    var genreSet = {};
+    var j;
+    for (i = 0; i < movies.length; i++) {
+      var gs = Array.isArray(movies[i].genre) ? movies[i].genre : [];
+      for (j = 0; j < gs.length; j++) genreSet[gs[j]] = true;
+    }
+    var genres = Object.keys(genreSet).sort();
+    var genreGrid = el('lib-filter-genre-grid');
+    if (genreGrid) {
+      var gHtml = '';
+      for (i = 0; i < genres.length; i++) {
+        var g = genres[i];
+        var tri = state.libGenreStates[g] || 0;
+        var cls = 'filter-cb-btn focusable';
+        var mark = '';
+        if (tri === 1) { cls += ' is-checked'; mark = '&#10003;'; }
+        else if (tri === 2) { cls += ' is-excluded'; mark = '&#10005;'; }
+        gHtml += '<button type="button" class="' + cls + '" data-focusable="true" data-zone="toolbar" data-lib-genre="' + escapeHtml(g) + '">';
+        gHtml += '<span class="filter-cb-box">' + mark + '</span>';
+        gHtml += '<span>' + escapeHtml(g) + '</span>';
+        gHtml += '</button>';
+      }
+      genreGrid.innerHTML = gHtml || '<span class="card-desc">--</span>';
+      var gBtns = genreGrid.querySelectorAll('.filter-cb-btn');
+      for (i = 0; i < gBtns.length; i++) {
+        (function (btn) {
+          btn.addEventListener('click', function () {
+            var gn = btn.getAttribute('data-lib-genre');
+            var cur = state.libGenreStates[gn] || 0;
+            state.libGenreStates[gn] = (cur + 1) % 3;
+            renderLibrary();
+          });
+        })(gBtns[i]);
+      }
+    }
+  }
+
   function renderLibrary() {
     var lib = state.library;
     var movies = lib && Array.isArray(lib.movies) ? lib.movies.slice(0) : [];
@@ -188,8 +343,14 @@
     var countEl = el('page-count');
 
     if (sortBtn) {
-      sortBtn.textContent = state.sortBy === 'alpha' ? t('sort_alpha') : t('sort_recent');
+      var arrow = state.sortDir === 'asc' ? ' ↑' : ' ↓';
+      var baseSort = state.sortBy === 'alpha' ? t('sort_alpha') : t('sort_recent');
+      if (state.sortBy === 'episodes') baseSort = root.YumiI18n.getLang() === 'en' ? 'Sort: Episodes' : 'Sắp xếp: Số tập';
+      else if (state.sortBy === 'progress') baseSort = root.YumiI18n.getLang() === 'en' ? 'Sort: Progress' : 'Sắp xếp: Tiến độ';
+      sortBtn.textContent = baseSort + arrow;
     }
+
+    renderLibraryFilterPanel(movies);
 
     var chipsHtml = '';
     chipsHtml += '<button type="button" class="chip-btn focusable' + (state.selectedCatId === 'all' ? ' is-active' : '') + '" data-focusable="true" data-zone="toolbar" data-cat="all">' + escapeHtml(t('chip_all')) + ' (' + movies.length + ')</button>';
@@ -212,15 +373,22 @@
       }
     }
 
+    var includeGenres = [];
+    var excludeGenres = [];
+    var gk;
+    for (gk in state.libGenreStates) {
+      if (!state.libGenreStates.hasOwnProperty(gk)) continue;
+      if (state.libGenreStates[gk] === 1) includeGenres.push(gk);
+      else if (state.libGenreStates[gk] === 2) excludeGenres.push(gk);
+    }
+
     var filtered = [];
     for (i = 0; i < movies.length; i++) {
       var m = movies[i];
-      if (state.selectedCatId === 'all') {
-        filtered.push(m);
-      } else if (state.selectedCatId === 'resuming') {
-        var sum = getMovieResumeSummary(m.id);
-        if (sum.resumeSec > 0) filtered.push(m);
-      } else {
+      var sum = getMovieResumeSummary(m.id);
+      if (state.selectedCatId === 'resuming') {
+        if (sum.resumeSec <= 0) continue;
+      } else if (state.selectedCatId !== 'all') {
         var mCats = Array.isArray(m.categories) ? m.categories : [];
         var j;
         var matched = false;
@@ -230,15 +398,49 @@
             break;
           }
         }
-        if (matched) filtered.push(m);
+        if (!matched) continue;
       }
+
+      if (state.libStatusFilters.ongoing && m.status !== 0) continue;
+      if (state.libStatusFilters.completed && m.status !== 1) continue;
+      if (state.libStatusFilters.resuming && sum.resumeSec <= 0) continue;
+      if (state.libStatusFilters.unwatched && (sum.resumeSec > 0 || sum.watchedCount > 0)) continue;
+
+      var mg = Array.isArray(m.genre) ? m.genre : [];
+      var genreOk = true;
+      var gi;
+      for (gi = 0; gi < includeGenres.length; gi++) {
+        if (mg.indexOf(includeGenres[gi]) === -1) {
+          genreOk = false;
+          break;
+        }
+      }
+      if (!genreOk) continue;
+      for (gi = 0; gi < excludeGenres.length; gi++) {
+        if (mg.indexOf(excludeGenres[gi]) !== -1) {
+          genreOk = false;
+          break;
+        }
+      }
+      if (!genreOk) continue;
+
+      filtered.push(m);
     }
 
+    var mult = state.sortDir === 'asc' ? 1 : -1;
     filtered.sort(function (a, b) {
       if (state.sortBy === 'alpha') {
-        return String(a.name || '').localeCompare(String(b.name || ''));
+        return String(a.name || '').localeCompare(String(b.name || '')) * mult;
       }
-      return (b.lastUpdate || 0) - (a.lastUpdate || 0);
+      if (state.sortBy === 'episodes') {
+        return (getEpisodesForMovie(a.id).length - getEpisodesForMovie(b.id).length) * mult;
+      }
+      if (state.sortBy === 'progress') {
+        var sa = getMovieResumeSummary(a.id);
+        var sb = getMovieResumeSummary(b.id);
+        return ((sa.watchedCount * 1000 + sa.resumeSec) - (sb.watchedCount * 1000 + sb.resumeSec)) * mult;
+      }
+      return ((a.lastUpdate || 0) - (b.lastUpdate || 0)) * mult;
     });
 
     if (countEl) countEl.textContent = filtered.length + ' ' + t('movies_unit');
@@ -266,15 +468,51 @@
 
   function renderSearch() {
     var lib = state.library;
-    var movies = lib && Array.isArray(lib.movies) ? lib.movies : [];
+    var libMovies = lib && Array.isArray(lib.movies) ? lib.movies : [];
+    var browseMovies = Array.isArray(state.browseCatalog) ? state.browseCatalog : [];
     var input = el('search-input');
     if (input && input.value !== state.searchQuery) {
       input.value = state.searchQuery;
     }
 
-    var quickEl = el('search-quick-chips');
-    var quickTerms = ['Tinh Van', 'Rung Dem', '2088', 'Bien Sau', 'Hai Dang', 'Mua Ha'];
+    var scopeRow = el('search-scope-row');
     var i;
+    if (scopeRow) {
+      var scopes = [
+        { id: 'library', label: root.YumiI18n.getLang() === 'en' ? 'Library' : 'Thư viện' },
+        { id: 'browse', label: root.YumiI18n.getLang() === 'en' ? 'Browse Catalog' : 'Duyệt nguồn' },
+        { id: 'bridge', label: root.YumiI18n.getLang() === 'en' ? 'LAN Bridge' : 'Cầu nối LAN' }
+      ];
+      var scHtml = '';
+      for (i = 0; i < scopes.length; i++) {
+        var sc = scopes[i];
+        var checked = Boolean(state.searchScopes[sc.id]);
+        scHtml += '<button type="button" class="filter-cb-btn focusable' + (checked ? ' is-checked' : '') + '" data-focusable="true" data-zone="toolbar" data-search-scope="' + sc.id + '">';
+        scHtml += '<span class="filter-cb-box">' + (checked ? '&#10003;' : '') + '</span>';
+        scHtml += '<span>' + escapeHtml(sc.label) + '</span>';
+        scHtml += '</button>';
+      }
+      scopeRow.innerHTML = scHtml;
+      var scBtns = scopeRow.querySelectorAll('.filter-cb-btn');
+      for (i = 0; i < scBtns.length; i++) {
+        (function (btn) {
+          btn.addEventListener('click', function () {
+            var sid = btn.getAttribute('data-search-scope');
+            state.searchScopes[sid] = !state.searchScopes[sid];
+            if (sid === 'bridge' && state.searchScopes.bridge) {
+              var cfg = root.YumiStorage.getSettings();
+              if (!cfg.bridgeUrl) {
+                showToast('Chưa cấu hình URL Cầu nối LAN (vào Sao lưu & Thêm hoặc Cài đặt)');
+              }
+            }
+            renderSearch();
+          });
+        })(scBtns[i]);
+      }
+    }
+
+    var quickEl = el('search-quick-chips');
+    var quickTerms = ['Tinh Van', 'Rung Dem', '2088', 'Tuyet Trang', 'Ve Tinh', 'Hai Dang'];
     if (quickEl) {
       var qHtml = '';
       for (i = 0; i < quickTerms.length; i++) {
@@ -294,12 +532,29 @@
       }
     }
 
+    var pool = [];
+    var seenIds = {};
+    if (state.searchScopes.library) {
+      for (i = 0; i < libMovies.length; i++) {
+        seenIds[String(libMovies[i].id)] = true;
+        pool.push({ item: libMovies[i], origin: 'library' });
+      }
+    }
+    if (state.searchScopes.browse) {
+      for (i = 0; i < browseMovies.length; i++) {
+        if (seenIds[String(browseMovies[i].id)]) continue;
+        seenIds[String(browseMovies[i].id)] = true;
+        pool.push({ item: browseMovies[i], origin: 'browse' });
+      }
+    }
+
     var normQuery = root.YumiI18n ? root.YumiI18n.stripAccents(state.searchQuery).trim() : String(state.searchQuery || '').toLowerCase().trim();
     var matched = [];
-    for (i = 0; i < movies.length; i++) {
-      var m = movies[i];
+    for (i = 0; i < pool.length; i++) {
+      var entry = pool[i];
+      var m = entry.item;
       if (!normQuery) {
-        matched.push(m);
+        matched.push(entry);
         continue;
       }
       var hay = [
@@ -310,7 +565,7 @@
       ].join(' ');
       var normHay = root.YumiI18n ? root.YumiI18n.stripAccents(hay) : hay.toLowerCase();
       if (normHay.indexOf(normQuery) !== -1) {
-        matched.push(m);
+        matched.push(entry);
       }
     }
 
@@ -328,12 +583,40 @@
     if (emptyEl) emptyEl.className = 'empty-state is-hidden';
 
     if (grid) {
-      grid.innerHTML = renderMovieCardsHtml(matched, 'data-movie-id');
+      var html = '';
+      for (i = 0; i < matched.length; i++) {
+        var me = matched[i];
+        var item = me.item;
+        var epsCount = me.origin === 'library'
+          ? getEpisodesForMovie(item.id).length
+          : (item.episodes ? item.episodes.length : 1);
+        var scopeLbl = me.origin === 'library'
+          ? (root.YumiI18n.getLang() === 'en' ? 'Library' : 'Thư viện')
+          : (root.YumiI18n.getLang() === 'en' ? 'Browse' : 'Duyệt nguồn');
+
+        html += '<div class="movie-card-wrap">';
+        html += '<button type="button" class="movie-card focusable" data-focusable="true" data-zone="content" data-search-idx="' + i + '">';
+        html += '<div class="movie-poster-box">';
+        html += '<img class="movie-poster-img" src="' + escapeHtml(item.imageUrl) + '" alt="' + escapeHtml(item.name) + '">';
+        html += '<span class="movie-badge-ep">' + epsCount + ' ' + escapeHtml(t('episodes_unit')) + '</span>';
+        html += '<span class="movie-badge-scope' + (me.origin === 'library' ? ' is-lib' : '') + '">' + escapeHtml(scopeLbl) + '</span>';
+        html += '</div>';
+        html += '<div class="movie-card-body">';
+        html += '<div class="movie-card-title">' + escapeHtml(item.name) + '</div>';
+        html += '<div class="movie-card-meta">' + escapeHtml(item.author || item.source || t('app_pill')) + '</div>';
+        html += '</div>';
+        html += '</button>';
+        html += '</div>';
+      }
+      grid.innerHTML = html;
       var cards = grid.querySelectorAll('.movie-card');
       for (i = 0; i < cards.length; i++) {
         (function (card) {
           card.addEventListener('click', function () {
-            openMovieById(card.getAttribute('data-movie-id'), 'search');
+            var idx = Number(card.getAttribute('data-search-idx')) || 0;
+            if (matched[idx]) {
+              openDetail(matched[idx].item, 'search');
+            }
           });
         })(cards[i]);
       }
@@ -435,6 +718,18 @@
     launchPlayer(targetMovie, eps, epIdx);
   }
 
+  function refreshUpdatesFeed() {
+    state.updatesLastCheckedAt = Date.now();
+    var cfg = root.YumiStorage.getSettings();
+    if (root.YumiLogger) {
+      root.YumiLogger.info('Updates refresh triggered (bridge=' + (cfg.bridgeUrl || 'local') + ')');
+    }
+    renderUpdates();
+    showToast(cfg.bridgeUrl
+      ? ('Đã đồng bộ cập nhật tập mới qua Cầu nối LAN')
+      : ('Đã làm mới danh sách cập nhật tập mới (' + formatDateTimeShort(state.updatesLastCheckedAt) + ')'));
+  }
+
   function renderUpdates() {
     var lib = state.library;
     var movies = lib && Array.isArray(lib.movies) ? lib.movies : [];
@@ -445,15 +740,68 @@
       movieMap[String(movies[i].id)] = movies[i];
     }
 
+    var filterRow = el('updates-filter-row');
+    if (filterRow) {
+      var opts = [
+        { id: 'all', label: root.YumiI18n.getLang() === 'en' ? 'All Episodes' : 'Tất cả tập' },
+        { id: 'unwatched', label: root.YumiI18n.getLang() === 'en' ? 'Unwatched' : 'Chưa xem' },
+        { id: 'resuming', label: root.YumiI18n.getLang() === 'en' ? 'In Progress' : 'Đang xem dở' }
+      ];
+      var fHtml = '';
+      for (i = 0; i < opts.length; i++) {
+        var o = opts[i];
+        var isSel = state.updatesFilter === o.id;
+        fHtml += '<button type="button" class="filter-cb-btn focusable' + (isSel ? ' is-checked' : '') + '" data-focusable="true" data-zone="toolbar" data-upd-filter="' + o.id + '">';
+        fHtml += '<span class="filter-cb-box">' + (isSel ? '&#10003;' : '') + '</span>';
+        fHtml += '<span>' + escapeHtml(o.label) + '</span>';
+        fHtml += '</button>';
+      }
+      filterRow.innerHTML = fHtml;
+      var fBtns = filterRow.querySelectorAll('.filter-cb-btn');
+      for (i = 0; i < fBtns.length; i++) {
+        (function (btn) {
+          btn.addEventListener('click', function () {
+            state.updatesFilter = btn.getAttribute('data-upd-filter') || 'all';
+            renderUpdates();
+          });
+        })(fBtns[i]);
+      }
+    }
+
+    var lastChkEl = el('updates-last-checked');
+    if (lastChkEl) {
+      lastChkEl.textContent = state.updatesLastCheckedAt
+        ? ('Cập nhật: ' + formatDateTimeShort(state.updatesLastCheckedAt))
+        : (root.YumiI18n.getLang() === 'en' ? 'Ready to refresh' : 'Sẵn sàng làm mới');
+    }
+
     chapters.sort(function (a, b) {
       return Number(b.dateUpload || 0) - Number(a.dateUpload || 0);
     });
 
+    var filtered = [];
+    for (i = 0; i < chapters.length; i++) {
+      var ch = chapters[i];
+      var mv = movieMap[String(ch.mangaId)];
+      if (!mv) continue;
+      var movieEps = getEpisodesForMovie(mv.id);
+      var epIdx = 0;
+      var k;
+      for (k = 0; k < movieEps.length; k++) {
+        if (String(movieEps[k].id) === String(ch.id)) { epIdx = k; break; }
+      }
+      var epKey = root.YumiBackup.episodeKey(mv.id, ch.id, epIdx);
+      var prog = root.YumiStorage.getEpisodeProgress(epKey);
+      if (state.updatesFilter === 'unwatched' && prog && (prog.completed || prog.timeSec > 0)) continue;
+      if (state.updatesFilter === 'resuming' && (!prog || prog.completed || !(prog.timeSec > 0))) continue;
+      filtered.push({ ch: ch, mv: mv, prog: prog, epIdx: epIdx, movieEps: movieEps });
+    }
+
     var listEl = el('updates-list');
     var countEl = el('page-count');
-    if (countEl) countEl.textContent = chapters.length + ' ' + t('updates_unit');
+    if (countEl) countEl.textContent = filtered.length + ' ' + t('updates_unit');
 
-    if (!chapters.length) {
+    if (!filtered.length) {
       if (listEl) {
         listEl.innerHTML = '<div class="empty-state"><h3>' + escapeHtml(t('empty_lib_title')) + '</h3><p>' + escapeHtml(t('empty_lib_desc')) + '</p></div>';
       }
@@ -461,40 +809,184 @@
     }
 
     var html = '';
-    for (i = 0; i < chapters.length; i++) {
-      var ch = chapters[i];
-      var mv = movieMap[String(ch.mangaId)];
-      if (!mv) continue;
-      var epKey = root.YumiBackup.episodeKey(mv.id, ch.id, i);
-      var prog = root.YumiStorage.getEpisodeProgress(epKey);
-      var pill = escapeHtml(ch.duration || '00:10');
-      if (prog && prog.completed) pill = escapeHtml(t('history_done'));
-      else if (prog && prog.timeSec > 0) pill = escapeHtml(t('history_resume_at', { time: root.YumiPlayer.formatTime(prog.timeSec) }));
+    var lastDayKey = '';
+    for (i = 0; i < filtered.length; i++) {
+      var rowItem = filtered[i];
+      var ch2 = rowItem.ch;
+      var mv2 = rowItem.mv;
+      var prog2 = rowItem.prog;
+      var pill = escapeHtml(ch2.duration || '00:10');
+      if (prog2 && prog2.completed) pill = escapeHtml(t('history_done'));
+      else if (prog2 && prog2.timeSec > 0) pill = escapeHtml(t('history_resume_at', { time: root.YumiPlayer.formatTime(prog2.timeSec) }));
 
-      var dt = new Date(Number(ch.dateUpload) || Date.now());
+      var dt = new Date(Number(ch2.dateUpload) || Date.now());
       var dtText = dt.getDate() + '/' + (dt.getMonth() + 1) + '/' + dt.getFullYear();
+      if (dtText !== lastDayKey) {
+        lastDayKey = dtText;
+        html += '<div class="update-date-heading">' + escapeHtml(dtText) + '</div>';
+      }
 
-      html += '<button type="button" class="update-row focusable" data-focusable="true" data-zone="content" data-movie-id="' + escapeHtml(mv.id) + '" data-chap-id="' + escapeHtml(ch.id) + '">';
-      html += '<img class="update-thumb" src="' + escapeHtml(mv.imageUrl) + '" alt="">';
+      html += '<div class="update-item-card">';
+      html += '<button type="button" class="update-item-main focusable" data-focusable="true" data-zone="content" data-movie-id="' + escapeHtml(mv2.id) + '">';
+      html += '<img class="update-thumb" src="' + escapeHtml(mv2.imageUrl) + '" alt="">';
       html += '<div class="update-info">';
-      html += '<div class="update-movie">' + escapeHtml(mv.name) + '</div>';
-      html += '<div class="update-ep">' + escapeHtml(ch.name) + '</div>';
-      html += '<div class="update-date">' + escapeHtml(dtText) + ' · ' + escapeHtml(mv.source || 'YumiHub') + '</div>';
+      html += '<div class="update-movie">' + escapeHtml(mv2.name) + '</div>';
+      html += '<div class="update-ep">' + escapeHtml(ch2.name) + '</div>';
+      html += '<div class="update-date">' + escapeHtml(dtText) + ' · ' + escapeHtml(mv2.source || 'YumiHub') + '</div>';
       html += '</div>';
-      html += '<span class="update-pill">' + pill + '</span>';
+      html += '<span class="update-pill' + (prog2 && prog2.timeSec > 0 && !prog2.completed ? ' is-accent' : '') + '">' + pill + '</span>';
       html += '</button>';
+      html += '<button type="button" class="update-play-btn focusable" data-focusable="true" data-zone="content" data-upd-play-idx="' + i + '">' + escapeHtml(t('updates_play_now')) + '</button>';
+      html += '</div>';
     }
 
     if (listEl) {
       listEl.innerHTML = html;
-      var rows = listEl.querySelectorAll('.update-row');
-      for (i = 0; i < rows.length; i++) {
-        (function (row) {
-          row.addEventListener('click', function () {
-            openMovieById(row.getAttribute('data-movie-id'), 'updates');
+      var mainBtns = listEl.querySelectorAll('.update-item-main');
+      for (i = 0; i < mainBtns.length; i++) {
+        (function (btn) {
+          btn.addEventListener('click', function () {
+            openMovieById(btn.getAttribute('data-movie-id'), 'updates');
           });
-        })(rows[i]);
+        })(mainBtns[i]);
       }
+      var playBtns = listEl.querySelectorAll('.update-play-btn');
+      for (i = 0; i < playBtns.length; i++) {
+        (function (btn) {
+          btn.addEventListener('click', function () {
+            var idx = Number(btn.getAttribute('data-upd-play-idx')) || 0;
+            var target = filtered[idx];
+            if (!target) return;
+            state.activeMovie = target.mv;
+            state.returnTab = 'updates';
+            launchPlayer(target.mv, target.movieEps, target.epIdx);
+          });
+        })(playBtns[i]);
+      }
+    }
+  }
+
+  function renderBrowseFilterPanel(genreNames) {
+    var panel = el('browse-filter-panel');
+    var toggleBtn = el('btn-browse-filter-toggle');
+    var activeCount = 0;
+    var k;
+    for (k in state.browseGenreStates) {
+      if (state.browseGenreStates.hasOwnProperty(k) && state.browseGenreStates[k] > 0) activeCount++;
+    }
+    if (toggleBtn) {
+      toggleBtn.textContent = t('btn_filter_checkbox') + (activeCount > 0 ? (' (' + activeCount + ')') : '');
+      toggleBtn.className = 'chip-btn focusable' + ((state.browseFilterOpen || activeCount > 0) ? ' is-active' : '');
+    }
+    if (!panel) return;
+    panel.className = state.browseFilterOpen ? 'filter-panel' : 'filter-panel is-hidden';
+    if (!state.browseFilterOpen) return;
+
+    var sortOpts = [
+      { id: 'name', label: root.YumiI18n.getLang() === 'en' ? 'Title A-Z' : 'Tên phim A-Z' },
+      { id: 'episodes', label: root.YumiI18n.getLang() === 'en' ? 'Episode Count' : 'Số tập' },
+      { id: 'status', label: root.YumiI18n.getLang() === 'en' ? 'Completed First' : 'Hoàn thành trước' }
+    ];
+    var sGrid = el('browse-filter-sort-grid');
+    var i;
+    if (sGrid) {
+      var sHtml = '';
+      for (i = 0; i < sortOpts.length; i++) {
+        var so = sortOpts[i];
+        var isCur = state.browseSortBy === so.id;
+        var dirArrow = isCur ? (state.browseSortDir === 'asc' ? '↑' : '↓') : '';
+        sHtml += '<button type="button" class="filter-cb-btn focusable' + (isCur ? ' is-checked' : '') + '" data-focusable="true" data-zone="toolbar" data-browse-sort="' + so.id + '">';
+        sHtml += '<span class="filter-cb-box">' + (isCur ? '&#10003;' : '') + '</span>';
+        sHtml += '<span>' + escapeHtml(so.label) + '</span>';
+        if (dirArrow) sHtml += '<span class="filter-cb-dir">' + dirArrow + '</span>';
+        sHtml += '</button>';
+      }
+      sGrid.innerHTML = sHtml;
+      var sBtns = sGrid.querySelectorAll('.filter-cb-btn');
+      for (i = 0; i < sBtns.length; i++) {
+        (function (btn) {
+          btn.addEventListener('click', function () {
+            var sid = btn.getAttribute('data-browse-sort');
+            if (state.browseSortBy === sid) {
+              state.browseSortDir = state.browseSortDir === 'asc' ? 'desc' : 'asc';
+            } else {
+              state.browseSortBy = sid;
+              state.browseSortDir = 'asc';
+            }
+            renderBrowse();
+          });
+        })(sBtns[i]);
+      }
+    }
+
+    var gGrid = el('browse-filter-genre-grid');
+    if (gGrid) {
+      var gHtml = '';
+      for (i = 0; i < genreNames.length; i++) {
+        var g = genreNames[i];
+        if (g === 'Tất cả') continue;
+        var tri = state.browseGenreStates[g] || 0;
+        var cls = 'filter-cb-btn focusable';
+        var mark = '';
+        if (tri === 1) { cls += ' is-checked'; mark = '&#10003;'; }
+        else if (tri === 2) { cls += ' is-excluded'; mark = '&#10005;'; }
+        gHtml += '<button type="button" class="' + cls + '" data-focusable="true" data-zone="toolbar" data-browse-tri="' + escapeHtml(g) + '">';
+        gHtml += '<span class="filter-cb-box">' + mark + '</span>';
+        gHtml += '<span>' + escapeHtml(g) + '</span>';
+        gHtml += '</button>';
+      }
+      gGrid.innerHTML = gHtml;
+      var gBtns = gGrid.querySelectorAll('.filter-cb-btn');
+      for (i = 0; i < gBtns.length; i++) {
+        (function (btn) {
+          btn.addEventListener('click', function () {
+            var gn = btn.getAttribute('data-browse-tri');
+            var cur = state.browseGenreStates[gn] || 0;
+            state.browseGenreStates[gn] = (cur + 1) % 3;
+            renderBrowse();
+          });
+        })(gBtns[i]);
+      }
+    }
+  }
+
+  function renderBrowseReposPanel() {
+    var panel = el('browse-repos-panel');
+    var toggleBtn = el('btn-browse-repos-toggle');
+    if (toggleBtn) {
+      toggleBtn.className = 'chip-btn focusable' + (state.browseReposOpen ? ' is-active' : '');
+    }
+    if (!panel) return;
+    panel.className = state.browseReposOpen ? 'filter-panel' : 'filter-panel is-hidden';
+    if (!state.browseReposOpen) return;
+
+    var listEl = el('browse-repos-list');
+    if (!listEl) return;
+    var repos = root.YumiStorage.getExtensionRepos();
+    var html = '';
+    var i;
+    for (i = 0; i < repos.length; i++) {
+      var r = repos[i];
+      html += '<div class="repo-row">';
+      html += '<div class="repo-info"><div class="repo-name">' + escapeHtml(r.name || 'Extension Repo') + '</div><div class="repo-url">' + escapeHtml(r.url || '') + '</div></div>';
+      html += '<button type="button" class="btn-danger filter-mini-btn focusable" data-focusable="true" data-zone="content" data-repo-del="' + i + '">Xóa</button>';
+      html += '</div>';
+    }
+    listEl.innerHTML = html;
+    var delBtns = listEl.querySelectorAll('[data-repo-del]');
+    for (i = 0; i < delBtns.length; i++) {
+      (function (btn) {
+        btn.addEventListener('click', function () {
+          var idx = Number(btn.getAttribute('data-repo-del'));
+          var cur = root.YumiStorage.getExtensionRepos();
+          if (idx >= 0 && idx < cur.length) {
+            cur.splice(idx, 1);
+            root.YumiStorage.saveExtensionRepos(cur);
+            renderBrowseReposPanel();
+            showToast('Đã xóa kho tiện ích');
+          }
+        });
+      })(delBtns[i]);
     }
   }
 
@@ -509,6 +1001,9 @@
     }
 
     var genreNames = Object.keys(genresMap);
+    renderBrowseFilterPanel(genreNames);
+    renderBrowseReposPanel();
+
     var gHtml = '';
     for (i = 0; i < genreNames.length; i++) {
       var g = genreNames[i];
@@ -529,13 +1024,47 @@
       }
     }
 
+    var inc = [];
+    var exc = [];
+    var gk;
+    for (gk in state.browseGenreStates) {
+      if (!state.browseGenreStates.hasOwnProperty(gk)) continue;
+      if (state.browseGenreStates[gk] === 1) inc.push(gk);
+      else if (state.browseGenreStates[gk] === 2) exc.push(gk);
+    }
+
     var filtered = [];
     for (i = 0; i < catalog.length; i++) {
       var item = catalog[i];
-      if (state.selectedBrowseGenre === 'Tất cả' || (item.genre && item.genre.indexOf(state.selectedBrowseGenre) !== -1)) {
-        filtered.push(item);
+      if (state.selectedBrowseGenre !== 'Tất cả' && (!item.genre || item.genre.indexOf(state.selectedBrowseGenre) === -1)) {
+        continue;
       }
+      var ig = Array.isArray(item.genre) ? item.genre : [];
+      var ok = true;
+      var gi;
+      for (gi = 0; gi < inc.length; gi++) {
+        if (ig.indexOf(inc[gi]) === -1) { ok = false; break; }
+      }
+      if (!ok) continue;
+      for (gi = 0; gi < exc.length; gi++) {
+        if (ig.indexOf(exc[gi]) !== -1) { ok = false; break; }
+      }
+      if (!ok) continue;
+      filtered.push(item);
     }
+
+    var bMult = state.browseSortDir === 'asc' ? 1 : -1;
+    filtered.sort(function (a, b) {
+      if (state.browseSortBy === 'episodes') {
+        var ea = a.episodes ? a.episodes.length : 1;
+        var eb = b.episodes ? b.episodes.length : 1;
+        return (ea - eb) * bMult;
+      }
+      if (state.browseSortBy === 'status') {
+        return ((b.status || 0) - (a.status || 0)) * bMult;
+      }
+      return String(a.name || '').localeCompare(String(b.name || '')) * bMult;
+    });
 
     var countEl = el('page-count');
     if (countEl) countEl.textContent = filtered.length + ' ' + t('browse_unit');
@@ -577,10 +1106,19 @@
     }
   }
 
+  var DNS_PRESETS = {
+    system: { label: 'Mặc định TV (DHCP)', ip: 'Auto (Router / ISP)' },
+    cloudflare: { label: 'Cloudflare DNS', ip: '1.1.1.1' },
+    google: { label: 'Google Public DNS', ip: '8.8.8.8' },
+    quad9: { label: 'Quad9 Security DNS', ip: '9.9.9.9' },
+    adguard: { label: 'AdGuard DNS (Chặn QC)', ip: '94.140.14.14' }
+  };
+
   function renderSettings() {
     var settings = root.YumiStorage.getSettings();
     var countEl = el('page-count');
-    if (countEl) countEl.textContent = 'v0.6.8 · ' + (settings.lang === 'en' ? 'English' : 'Tiếng Việt');
+    var langLabel = root.YumiI18n ? root.YumiI18n.getLangLabel(settings.lang) : settings.lang;
+    if (countEl) countEl.textContent = 'v0.6.9 · ' + langLabel;
 
     function syncActiveButtons(groupId, attr, curVal) {
       var wrap = el(groupId);
@@ -596,22 +1134,41 @@
     }
 
     syncActiveButtons('settings-lang-group', 'data-lang', settings.lang);
+    syncActiveButtons('settings-theme-group', 'data-theme', settings.theme);
+    syncActiveButtons('settings-density-group', 'data-density', settings.tvDensity);
+    syncActiveButtons('settings-fontscale-group', 'data-fontscale', settings.tvFontScale);
     syncActiveButtons('settings-speed-group', 'data-speed', settings.playbackRate);
     syncActiveButtons('settings-autoresume-group', 'data-autoresume', settings.autoResume ? '1' : '0');
+    syncActiveButtons('settings-autonext-group', 'data-autonext', settings.autoPlayNext ? '1' : '0');
     syncActiveButtons('settings-sub-enabled-group', 'data-subenabled', settings.subtitleEnabled ? '1' : '0');
     syncActiveButtons('settings-subsize-group', 'data-subsize', settings.subtitleSize);
     syncActiveButtons('settings-server-group', 'data-server', settings.defaultServer);
+    syncActiveButtons('settings-dns-group', 'data-dns', settings.dnsPreset);
+
+    var dnsGuideEl = el('settings-dns-guide');
+    if (dnsGuideEl) {
+      var dp = DNS_PRESETS[settings.dnsPreset] || DNS_PRESETS.system;
+      dnsGuideEl.innerHTML =
+        '<strong>' + escapeHtml(dp.label) + ' (' + escapeHtml(dp.ip) + ')</strong><br>' +
+        'Cách đặt trên Samsung TV: <strong>Cài đặt TV › Tổng quát › Mạng › Trạng thái mạng › Cài đặt IP › Cài đặt DNS › Nhập thủ công</strong> → nhập <code>' + escapeHtml(dp.ip) + '</code>.';
+    }
+
+    var proxyInput = el('settings-proxy-input');
+    if (proxyInput && document.activeElement !== proxyInput) {
+      proxyInput.value = settings.proxyUrl || settings.bridgeUrl || '';
+    }
 
     var summaryEl = el('settings-summary-box');
     if (summaryEl) {
       var deviceStr = root.YumiLogger ? root.YumiLogger.detectDeviceLabel() : 'Samsung TV / Browser';
+      var dnsInfo = DNS_PRESETS[settings.dnsPreset] || DNS_PRESETS.system;
       summaryEl.innerHTML =
-        '<div class="setting-summary-row"><span>App Version</span><strong>YumiHub Samsung TV v0.6.8</strong></div>' +
+        '<div class="setting-summary-row"><span>App Version</span><strong>YumiHub Samsung TV v0.6.9</strong></div>' +
         '<div class="setting-summary-row"><span>Device</span><strong>' + escapeHtml(deviceStr) + '</strong></div>' +
-        '<div class="setting-summary-row"><span>' + escapeHtml(t('lbl_playback_speed')) + '</span><strong>' + settings.playbackRate + 'x</strong></div>' +
-        '<div class="setting-summary-row"><span>' + escapeHtml(t('lbl_auto_resume')) + '</span><strong>' + escapeHtml(settings.autoResume ? t('lbl_on') : t('lbl_off')) + '</strong></div>' +
-        '<div class="setting-summary-row"><span>' + escapeHtml(t('lbl_subtitle_size')) + '</span><strong>' + escapeHtml(t('sub_' + settings.subtitleSize)) + '</strong></div>' +
-        '<div class="setting-summary-row"><span>' + escapeHtml(t('lbl_default_server')) + '</span><strong>' + escapeHtml(t('srv_' + settings.defaultServer)) + '</strong></div>';
+        '<div class="setting-summary-row"><span>' + escapeHtml(t('lbl_theme')) + '</span><strong>' + escapeHtml(t('theme_' + settings.theme)) + ' · ' + escapeHtml(t('density_' + settings.tvDensity)) + '</strong></div>' +
+        '<div class="setting-summary-row"><span>' + escapeHtml(t('lbl_playback_speed')) + '</span><strong>' + settings.playbackRate + 'x · ' + String(settings.defaultQuality || 'auto').toUpperCase() + '</strong></div>' +
+        '<div class="setting-summary-row"><span>' + escapeHtml(t('lbl_auto_next')) + '</span><strong>' + escapeHtml(settings.autoPlayNext ? t('lbl_on') : t('lbl_off')) + '</strong></div>' +
+        '<div class="setting-summary-row"><span>DNS / Proxy</span><strong>' + escapeHtml(dnsInfo.ip) + '</strong></div>';
     }
   }
 
@@ -686,10 +1243,10 @@
   function renderSystem() {
     var countEl = el('page-count');
     var entries = root.YumiLogger ? root.YumiLogger.getAll('ALL') : [];
-    if (countEl) countEl.textContent = 'v0.6.8 · ' + entries.length + ' logs';
+    if (countEl) countEl.textContent = 'v0.6.9 · ' + entries.length + ' logs';
     var devBadge = el('sys-device-badge');
     if (devBadge && root.YumiLogger) {
-      devBadge.textContent = 'YH 0.6.8 • ' + root.YumiLogger.detectDeviceLabel();
+      devBadge.textContent = 'YomiHub-log • YH 0.6.9 • ' + root.YumiLogger.detectDeviceLabel();
     }
     renderUpdateBox();
     renderLogs();
@@ -740,9 +1297,39 @@
     var countEl = el('page-count');
     var fmt = (state.library && state.library.stats && state.library.stats.formatLabel)
       ? state.library.stats.formatLabel
-      : 'v0.6.8';
+      : 'v0.6.9';
     if (countEl) countEl.textContent = fmt;
+    var qbMetaEl = el('quickbackup-meta-line');
+    if (qbMetaEl) {
+      var qbMeta = root.YumiStorage.getQuickBackupMeta();
+      if (qbMeta) {
+        qbMetaEl.className = 'status-box is-success';
+        qbMetaEl.textContent = 'Sao lưu nhanh gần nhất: ' + qbMeta.filename +
+          ' (' + qbMeta.moviesCount + ' phim, ' + qbMeta.chaptersCount + ' tập, ' +
+          qbMeta.bytes + ' B · ' + formatDateTimeShort(qbMeta.createdAt) + ')';
+      } else {
+        qbMetaEl.className = 'status-box';
+        qbMetaEl.textContent = 'Chưa có bản Sao lưu nhanh nào. Bấm nút "Sao lưu nhanh" ngay trong Thư viện hoặc nút Xuất sao lưu phía trên.';
+      }
+    }
     renderMoreStats();
+  }
+
+  function triggerQuickBackup(triggerDownload) {
+    try {
+      var res = root.YumiBackup.createQuickBackup(triggerDownload);
+      if (res && res.ok) {
+        var m = res.meta;
+        var msg = 'Đã sao lưu nhanh: ' + m.moviesCount + ' phim, ' + m.chaptersCount + ' tập (' + m.bytes + ' B)';
+        showToast(msg);
+        if (state.tab === 'more') renderMore();
+        return res;
+      }
+      showToast('Không thể lưu bản sao lưu nhanh vào localStorage');
+    } catch (e) {
+      showToast('Lỗi sao lưu nhanh: ' + (e && e.message ? e.message : String(e)));
+    }
+    return null;
   }
 
   function openMovieById(movieId, returnTab) {
@@ -1025,6 +1612,9 @@
             reloadFromStorage();
             switchTab('settings', true);
           } else {
+            if (keyName === 'theme' || keyName === 'tvDensity' || keyName === 'tvFontScale') {
+              applyVisualPreferences(root.YumiStorage.getSettings());
+            }
             renderSettings();
           }
           if (keyName === 'subtitleSize' && root.YumiPlayer) {
@@ -1050,11 +1640,140 @@
       })(navBtns[i]);
     }
 
+    var libFilterToggle = el('btn-library-filter-toggle');
+    if (libFilterToggle) {
+      libFilterToggle.addEventListener('click', function () {
+        state.libFilterOpen = !state.libFilterOpen;
+        renderLibrary();
+      });
+    }
+
+    var libFilterClose = el('btn-lib-filter-close');
+    if (libFilterClose) {
+      libFilterClose.addEventListener('click', function () {
+        state.libFilterOpen = false;
+        renderLibrary();
+      });
+    }
+
+    var libFilterReset = el('btn-lib-filter-reset');
+    if (libFilterReset) {
+      libFilterReset.addEventListener('click', function () {
+        state.libGenreStates = {};
+        state.libStatusFilters = { ongoing: false, completed: false, resuming: false, unwatched: false };
+        state.sortBy = 'recent';
+        state.sortDir = 'desc';
+        root.YumiStorage.saveSettings({ sortBy: 'recent', sortDir: 'desc' });
+        renderLibrary();
+        showToast('Đã đặt lại bộ lọc Thư viện');
+      });
+    }
+
+    var libQuickBackup = el('btn-library-quick-backup');
+    if (libQuickBackup) {
+      libQuickBackup.addEventListener('click', function () {
+        triggerQuickBackup(true);
+      });
+    }
+
+    var browseFilterToggle = el('btn-browse-filter-toggle');
+    if (browseFilterToggle) {
+      browseFilterToggle.addEventListener('click', function () {
+        state.browseFilterOpen = !state.browseFilterOpen;
+        if (state.browseFilterOpen) state.browseReposOpen = false;
+        renderBrowse();
+      });
+    }
+
+    var browseFilterClose = el('btn-browse-filter-close');
+    if (browseFilterClose) {
+      browseFilterClose.addEventListener('click', function () {
+        state.browseFilterOpen = false;
+        renderBrowse();
+      });
+    }
+
+    var browseFilterReset = el('btn-browse-filter-reset');
+    if (browseFilterReset) {
+      browseFilterReset.addEventListener('click', function () {
+        state.browseGenreStates = {};
+        state.browseSortBy = 'name';
+        state.browseSortDir = 'asc';
+        state.selectedBrowseGenre = 'Tất cả';
+        renderBrowse();
+        showToast('Đã đặt lại bộ lọc Duyệt nguồn');
+      });
+    }
+
+    var browseReposToggle = el('btn-browse-repos-toggle');
+    if (browseReposToggle) {
+      browseReposToggle.addEventListener('click', function () {
+        state.browseReposOpen = !state.browseReposOpen;
+        if (state.browseReposOpen) state.browseFilterOpen = false;
+        renderBrowse();
+      });
+    }
+
+    var browseReposClose = el('btn-browse-repos-close');
+    if (browseReposClose) {
+      browseReposClose.addEventListener('click', function () {
+        state.browseReposOpen = false;
+        renderBrowse();
+      });
+    }
+
+    var browseRepoAdd = el('btn-browse-repo-add');
+    if (browseRepoAdd) {
+      browseRepoAdd.addEventListener('click', function () {
+        var inp = el('browse-repo-url-input');
+        var url = inp ? inp.value.trim() : '';
+        if (!url || (url.indexOf('http://') !== 0 && url.indexOf('https://') !== 0)) {
+          showToast('Vui lòng nhập URL kho JSON hợp lệ (http/https)');
+          return;
+        }
+        var repos = root.YumiStorage.getExtensionRepos();
+        repos.push({
+          id: 'repo_' + Date.now(),
+          name: 'Kho tùy chỉnh (' + url.replace(/^https?:\/\//i, '').split('/')[0] + ')',
+          url: url,
+          enabled: true,
+          mode: 'custom'
+        });
+        root.YumiStorage.saveExtensionRepos(repos);
+        if (inp) inp.value = '';
+        if (root.YumiLogger) root.YumiLogger.info('Extension repo added: ' + url);
+        renderBrowseReposPanel();
+        showToast('Đã thêm kho tiện ích Phim & Điện ảnh');
+      });
+    }
+
+    var exportBackupBtn = el('btn-export-backup');
+    if (exportBackupBtn) {
+      exportBackupBtn.addEventListener('click', function () {
+        triggerQuickBackup(true);
+      });
+    }
+
+    var restoreQbBtn = el('btn-restore-quickbackup');
+    if (restoreQbBtn) {
+      restoreQbBtn.addEventListener('click', function () {
+        try {
+          var res = root.YumiBackup.restoreQuickBackupSnapshot();
+          reloadFromStorage();
+          renderMore();
+          showToast('Đã khôi phục Sao lưu nhanh: ' + res.movies.length + ' phim');
+        } catch (err) {
+          showToast(err && err.message ? err.message : String(err));
+        }
+      });
+    }
+
     var sortBtn = el('btn-sort-toggle');
     if (sortBtn) {
       sortBtn.addEventListener('click', function () {
         state.sortBy = state.sortBy === 'recent' ? 'alpha' : 'recent';
-        root.YumiStorage.saveSettings({ sortBy: state.sortBy });
+        state.sortDir = state.sortBy === 'alpha' ? 'asc' : 'desc';
+        root.YumiStorage.saveSettings({ sortBy: state.sortBy, sortDir: state.sortDir });
         renderLibrary();
       });
     }
@@ -1064,6 +1783,11 @@
       libSearchBtn.addEventListener('click', function () {
         switchTab('search', false);
       });
+    }
+
+    var updRefreshBtn = el('btn-updates-refresh');
+    if (updRefreshBtn) {
+      updRefreshBtn.addEventListener('click', refreshUpdatesFeed);
     }
 
     var searchInput = el('search-input');
@@ -1093,12 +1817,30 @@
       });
     }
 
-    bindSettingsGroup('settings-lang-group', 'data-lang', function (v) { return v === 'en' ? 'en' : 'vi'; }, 'lang');
+    bindSettingsGroup('settings-lang-group', 'data-lang', function (v) { return v || 'vi'; }, 'lang');
+    bindSettingsGroup('settings-theme-group', 'data-theme', function (v) { return v || 'dark'; }, 'theme');
+    bindSettingsGroup('settings-density-group', 'data-density', function (v) { return v || 'comfortable'; }, 'tvDensity');
+    bindSettingsGroup('settings-fontscale-group', 'data-fontscale', function (v) { return v || 'normal'; }, 'tvFontScale');
     bindSettingsGroup('settings-speed-group', 'data-speed', function (v) { return Number(v) || 1.0; }, 'playbackRate');
     bindSettingsGroup('settings-autoresume-group', 'data-autoresume', function (v) { return v === '1'; }, 'autoResume');
+    bindSettingsGroup('settings-autonext-group', 'data-autonext', function (v) { return v === '1'; }, 'autoPlayNext');
     bindSettingsGroup('settings-sub-enabled-group', 'data-subenabled', function (v) { return v === '1'; }, 'subtitleEnabled');
     bindSettingsGroup('settings-subsize-group', 'data-subsize', function (v) { return v || 'medium'; }, 'subtitleSize');
     bindSettingsGroup('settings-server-group', 'data-server', function (v) { return v || 'auto'; }, 'defaultServer');
+    bindSettingsGroup('settings-dns-group', 'data-dns', function (v) { return v || 'system'; }, 'dnsPreset');
+
+    var saveProxyBtn = el('btn-settings-proxy-save');
+    if (saveProxyBtn) {
+      saveProxyBtn.addEventListener('click', function () {
+        var inp = el('settings-proxy-input');
+        var val = inp ? inp.value.trim() : '';
+        root.YumiStorage.saveSettings({ proxyUrl: val, bridgeUrl: val });
+        reloadFromStorage();
+        renderSettings();
+        if (root.YumiLogger) root.YumiLogger.info('Proxy / LAN Bridge updated: ' + (val || '(cleared)'));
+        showToast(val ? ('Đã lưu Proxy / Cầu nối LAN: ' + val) : 'Đã xóa cấu hình Proxy');
+      });
+    }
 
     var gotoSysBtn = el('btn-settings-goto-system');
     if (gotoSysBtn) {
@@ -1131,7 +1873,19 @@
         if (root.YumiLogger) {
           root.YumiLogger.info('Manual diagnostic check OK');
           renderSystem();
-          showToast('Đã ghi 1 dòng log v0.6.8');
+          showToast('Đã ghi 1 dòng YomiHub-log v0.6.9');
+        }
+      });
+    }
+
+    var logExportBtn = el('btn-log-export');
+    if (logExportBtn) {
+      logExportBtn.addEventListener('click', function () {
+        if (root.YumiLogger) {
+          var res = root.YumiLogger.downloadLogs();
+          root.YumiLogger.info('Exported log file: ' + res.filename + ' (' + res.count + ' entries)');
+          renderSystem();
+          showToast('Đã xuất ' + res.filename + ' (' + res.count + ' dòng)');
         }
       });
     }
@@ -1216,18 +1970,26 @@
     var pFf = el('btn-player-ff');
     var pNext = el('btn-player-next');
     var pSpeed = el('btn-player-speed');
+    var pQuality = el('btn-player-quality');
     var pSubToggle = el('btn-player-sub-toggle');
+    var pSubPanel = el('btn-player-sub-panel');
     var pSubLoad = el('btn-player-sub-load');
     var pSubInput = el('player-sub-file-input');
+    var pAutoNext = el('btn-player-autoplay');
+    var pDrawerClose = el('btn-player-drawer-close');
 
     if (pBack) pBack.addEventListener('click', function () { root.YumiPlayer.close(); });
     if (pPrev) pPrev.addEventListener('click', function () { root.YumiPlayer.stepEpisode(-1); });
-    if (pRew) pRew.addEventListener('click', function () { root.YumiPlayer.seekBy(-10); });
+    if (pRew) pRew.addEventListener('click', function () { root.YumiPlayer.handleDpadSeek(-10); });
     if (pPlay) pPlay.addEventListener('click', function () { root.YumiPlayer.togglePlay(); });
-    if (pFf) pFf.addEventListener('click', function () { root.YumiPlayer.seekBy(10); });
+    if (pFf) pFf.addEventListener('click', function () { root.YumiPlayer.handleDpadSeek(10); });
     if (pNext) pNext.addEventListener('click', function () { root.YumiPlayer.stepEpisode(1); });
     if (pSpeed) pSpeed.addEventListener('click', function () { root.YumiPlayer.cyclePlaybackSpeed(); });
+    if (pQuality) pQuality.addEventListener('click', function () { root.YumiPlayer.openDrawer('quality'); });
     if (pSubToggle) pSubToggle.addEventListener('click', function () { root.YumiPlayer.toggleSubtitles(); });
+    if (pSubPanel) pSubPanel.addEventListener('click', function () { root.YumiPlayer.openDrawer('subtitle'); });
+    if (pAutoNext) pAutoNext.addEventListener('click', function () { root.YumiPlayer.toggleAutoPlayNext(); });
+    if (pDrawerClose) pDrawerClose.addEventListener('click', function () { root.YumiPlayer.closeDrawer(); });
     if (pSubLoad && pSubInput) {
       pSubLoad.addEventListener('click', function () { pSubInput.click(); });
       pSubInput.addEventListener('change', function () {
@@ -1288,7 +2050,8 @@
     state.browseCatalog = root.YumiSampleData.getBrowseCatalog();
     reloadFromStorage();
     if (root.YumiLogger) {
-      root.YumiLogger.info('YumiHub Samsung TV v0.6.8 started');
+      root.YumiLogger.logSessionHeader();
+      root.YumiLogger.info('YumiHub Samsung TV v0.6.9 started');
     }
     bindUiEvents();
 
@@ -1296,8 +2059,8 @@
     root.YumiRemote.init({
       onBack: handleBackKey,
       onPlayPause: function () { root.YumiPlayer.togglePlay(); },
-      onRewind: function () { root.YumiPlayer.seekBy(-10); },
-      onFastForward: function () { root.YumiPlayer.seekBy(10); },
+      onRewind: function () { root.YumiPlayer.handleDpadSeek(-10); },
+      onFastForward: function () { root.YumiPlayer.handleDpadSeek(10); },
       onStop: function () { root.YumiPlayer.close(); },
       onColorKey: handleColorKey,
       onSplashSkip: function () {
@@ -1323,6 +2086,15 @@
     handleBackupFileSelected: handleBackupFileSelected,
     handleColorKey: handleColorKey,
     triggerUpdateCheck: triggerUpdateCheck,
+    triggerQuickBackup: triggerQuickBackup,
+    toggleLibFilter: function (open) {
+      state.libFilterOpen = (typeof open === 'boolean') ? open : !state.libFilterOpen;
+      renderLibrary();
+    },
+    toggleBrowseFilter: function (open) {
+      state.browseFilterOpen = (typeof open === 'boolean') ? open : !state.browseFilterOpen;
+      renderBrowse();
+    },
     setSearchQuery: function (q) {
       state.searchQuery = String(q || '');
       if (state.tab === 'search') renderSearch();

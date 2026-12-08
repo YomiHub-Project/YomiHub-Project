@@ -94,9 +94,25 @@
     };
   }
 
-  function findCueAt(cues, timeSec) {
+  var EXTERNAL_SUBTITLE_SITES = [
+    { name: 'IMDb / Wyzie / SubtitleDB', url: 'https://sub.wyzie.ru/', mode: 'API / LAN Bridge' },
+    { name: 'SubtitleCat', url: 'https://www.subtitlecat.com/', mode: 'LAN Bridge' },
+    { name: 'MovieSubtitles', url: 'https://www.moviesubtitles.org/', mode: 'LAN Bridge' },
+    { name: 'Addic7ed', url: 'https://www.addic7ed.com/', mode: 'LAN Bridge' },
+    { name: 'SubSource', url: 'https://subsource.net/', mode: 'Web / LAN Bridge' },
+    { name: 'OpenSubtitles (VI)', url: 'https://www.opensubtitles.org/vi', mode: 'Web / LAN Bridge' },
+    { name: 'OpenSubtitles (DL)', url: 'https://dl.opensubtitles.org/en/search/sublanguageid-all', mode: 'Web / LAN Bridge' },
+    { name: 'Subscene', url: 'https://sub-scene.com/', mode: 'Web / LAN Bridge' },
+    { name: 'SubtitleFinder (Hash)', url: 'https://subtitlefinder.com/', mode: 'Web' },
+    { name: 'CleanSubtitle', url: 'https://cleansubtitle.com/tools/subtitle-downloader', mode: 'Web' },
+    { name: 'Subtitlely', url: 'https://subtitlely.com/subtitles', mode: 'Web' }
+  ];
+
+  function findCueAt(cues, timeSec, offsetSec) {
     if (!cues || !cues.length) return '';
-    var t = Number(timeSec) || 0;
+    var shift = Number(offsetSec);
+    if (!isFinite(shift)) shift = 0;
+    var t = (Number(timeSec) || 0) - shift;
     var active = [];
     var i;
     for (i = 0; i < cues.length; i++) {
@@ -107,6 +123,10 @@
       }
     }
     return active.join('\n');
+  }
+
+  function getExternalSites() {
+    return EXTERNAL_SUBTITLE_SITES.slice(0);
   }
 
   function loadFromFile(file, onSuccess, onError) {
@@ -209,6 +229,7 @@
     findCueAt: findCueAt,
     loadFromFile: loadFromFile,
     loadFromUrl: loadFromUrl,
-    getSampleTrack: getSampleTrack
+    getSampleTrack: getSampleTrack,
+    getExternalSites: getExternalSites
   };
 })(window);

@@ -252,9 +252,33 @@
     ];
   }
 
+  // 0.6.9: chỉ liệt kê máy chủ / chất lượng THẬT của tập (ep.servers, ep.qualities do
+  // cầu nối LAN hoặc bản sao lưu cung cấp). Không có thì chỉ một mục 'Tự động' – không
+  // bày ra 1080p/720p/480p giả cùng một URL.
+  function getEpisodeStreams(ep) {
+    var baseUrl = (ep && ep.url) ? ep.url : '';
+    var servers = [{ id: 'auto', label: 'Tự động (Auto)', url: baseUrl }];
+    var qualities = [{ id: 'auto', label: 'Auto (Tự động)', bitrate: '', url: baseUrl }];
+    var i, x;
+    if (ep && ep.servers && ep.servers.length) {
+      for (i = 0; i < ep.servers.length; i++) {
+        x = ep.servers[i];
+        if (x && x.url) servers.push({ id: String(x.id || ('s' + i)), label: String(x.label || x.name || ('Máy chủ ' + (i + 1))), url: String(x.url) });
+      }
+    }
+    if (ep && ep.qualities && ep.qualities.length) {
+      for (i = 0; i < ep.qualities.length; i++) {
+        x = ep.qualities[i];
+        if (x && x.url) qualities.push({ id: String(x.id || x.label || ('q' + i)), label: String(x.label || x.id || ''), bitrate: String(x.bitrate || ''), url: String(x.url) });
+      }
+    }
+    return { servers: servers, qualities: qualities };
+  }
+
   root.YumiSampleData = {
     makePosterSvg: makePosterSvg,
     createSampleBackupPayload: createSampleBackupPayload,
-    getBrowseCatalog: getBrowseCatalog
+    getBrowseCatalog: getBrowseCatalog,
+    getEpisodeStreams: getEpisodeStreams
   };
 })(window);

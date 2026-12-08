@@ -3,7 +3,7 @@
   'use strict';
 
   var GITHUB_API_URL = 'https://api.github.com/repos/YomiHub-Project/YomiHub-Project/releases/latest';
-  var CURRENT_VERSION = '0.6.8';
+  var CURRENT_VERSION = '0.6.9';
 
   function parseSemver(ver) {
     var clean = String(ver || '0.0.0').trim().replace(/^v/i, '');

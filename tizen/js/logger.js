@@ -2,7 +2,9 @@
 (function (root) {
   'use strict';
 
-  var APP_VERSION = '0.6.8';
+  var APP_VERSION = '0.6.9';
+  var LOG_PREFIX = 'YomiHub-log';
+  var LOG_FILENAME = 'YomiHub-log.txt';
   var LOG_STORAGE_KEY = 'yumihub_tv_logs_v1';
   var MAX_ENTRIES = 200;
 
@@ -90,11 +92,72 @@
 
   function formatLine(entry) {
     if (!entry) return '';
-    return '[' + (entry.timeStr || formatTimestamp(entry.ts)) + '][' +
+    return '[' + LOG_PREFIX + '][' + (entry.timeStr || formatTimestamp(entry.ts)) + '][' +
       (entry.level || 'INFO') + '][YH ' +
       (entry.version || APP_VERSION) + ' • ' +
       (entry.device || detectDeviceLabel()) + '] ' +
       (entry.message || '');
+  }
+
+  function logSessionHeader() {
+    var dev = detectDeviceLabel();
+    return add('INFO', '===== ' + LOG_PREFIX + ' initialized • ' + dev + ' • YomiHub ' + APP_VERSION + ' =====');
+  }
+
+  function buildExportFilename() {
+    var d = new Date();
+    var stamp = String(d.getFullYear()) +
+      pad2(d.getMonth() + 1) +
+      pad2(d.getDate()) + '-' +
+      pad2(d.getHours()) +
+      pad2(d.getMinutes());
+    return LOG_PREFIX + '-' + APP_VERSION + '-' + stamp + '.txt';
+  }
+
+  function exportLogText() {
+    var list = readRawLogs();
+    var lines = [
+      '# ' + LOG_PREFIX + ' — YumiHub Samsung TV v' + APP_VERSION + ' (' + detectDeviceLabel() + ')',
+      '# Exported: ' + formatTimestamp(Date.now()) + ' | Entries: ' + list.length,
+      ''
+    ];
+    var i;
+    for (i = 0; i < list.length; i++) {
+      lines.push(formatLine(list[i]));
+    }
+    return lines.join('\n');
+  }
+
+  function downloadLogs() {
+    var filename = buildExportFilename();
+    var text = exportLogText();
+    var entries = readRawLogs();
+    var downloaded = false;
+    try {
+      if (typeof Blob !== 'undefined' && root.URL && typeof root.URL.createObjectURL === 'function') {
+        var blob = new Blob([text], { type: 'text/plain;charset=utf-8' });
+        var url = root.URL.createObjectURL(blob);
+        var a = document.createElement('a');
+        a.href = url;
+        a.download = filename;
+        document.body.appendChild(a);
+        a.click();
+        document.body.removeChild(a);
+        setTimeout(function () {
+          try { root.URL.revokeObjectURL(url); } catch (eRev) {}
+        }, 1500);
+        downloaded = true;
+      }
+    } catch (eDl) {
+      downloaded = false;
+    }
+    return {
+      ok: true,
+      downloaded: downloaded,
+      filename: filename,
+      count: entries.length,
+      bytes: text.length
+    };
   }
 
   function getAll(levelFilter) {
@@ -118,13 +181,19 @@
 
   root.YumiLogger = {
     APP_VERSION: APP_VERSION,
+    LOG_PREFIX: LOG_PREFIX,
+    LOG_FILENAME: LOG_FILENAME,
     LOG_STORAGE_KEY: LOG_STORAGE_KEY,
     detectDeviceLabel: detectDeviceLabel,
     add: add,
     info: function (msg) { return add('INFO', msg); },
     warn: function (msg) { return add('WARN', msg); },
     error: function (msg) { return add('ERROR', msg); },
+    logSessionHeader: logSessionHeader,
     formatLine: formatLine,
+    buildExportFilename: buildExportFilename,
+    exportLogText: exportLogText,
+    downloadLogs: downloadLogs,
     getAll: getAll,
     clear: clear
   };

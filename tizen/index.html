@@ -83,7 +83,7 @@
 
       <div class="sidebar-footer">
         <div class="tv-pill" data-i18n="app_pill">Chỉ Phim &amp; Điện ảnh</div>
-        <div class="tv-ver">v0.6.8 · ES5</div>
+        <div class="tv-ver">v0.6.9 · ES5</div>
       </div>
     </aside>
 
@@ -107,12 +107,39 @@
         <div id="library-toolbar" class="toolbar-row">
           <div id="library-categories" class="chip-row"></div>
           <div class="toolbar-actions">
+            <button type="button" id="btn-library-filter-toggle" class="chip-btn focusable" data-focusable="true" data-zone="toolbar" data-i18n="btn_filter_checkbox">
+              &#9745; Bộ lọc ô chọn
+            </button>
+            <button type="button" id="btn-library-quick-backup" class="chip-btn quick-backup-btn focusable" data-focusable="true" data-zone="toolbar" data-i18n="btn_quick_backup">
+              &#128190; Sao lưu nhanh
+            </button>
             <button type="button" id="btn-library-search" class="chip-btn focusable" data-focusable="true" data-zone="toolbar" data-i18n="btn_quick_search">
               Tìm kiếm
             </button>
             <button type="button" id="btn-sort-toggle" class="chip-btn focusable" data-focusable="true" data-zone="toolbar">
-              Sắp xếp: Mới cập nhật
+              Sắp xếp: Mới cập nhật ↓
             </button>
+          </div>
+        </div>
+        <div id="library-filter-panel" class="filter-panel is-hidden">
+          <div class="filter-panel-header">
+            <div class="filter-panel-title" data-i18n="filter_lib_title">Bộ lọc &amp; Sắp xếp Thư viện (Ô chọn YomiHub)</div>
+            <div class="filter-panel-actions">
+              <button type="button" id="btn-lib-filter-reset" class="btn-secondary filter-mini-btn focusable" data-focusable="true" data-zone="toolbar" data-i18n="filter_reset">Đặt lại</button>
+              <button type="button" id="btn-lib-filter-close" class="btn-primary filter-mini-btn focusable" data-focusable="true" data-zone="toolbar" data-i18n="filter_close">Đóng bộ lọc</button>
+            </div>
+          </div>
+          <div class="filter-section">
+            <div class="filter-section-title" data-i18n="filter_sort_title">Sắp xếp (bấm lại ô đang chọn để đảo ↑ / ↓)</div>
+            <div id="lib-filter-sort-grid" class="filter-checkbox-grid"></div>
+          </div>
+          <div class="filter-section">
+            <div class="filter-section-title" data-i18n="filter_status_title">Trạng thái &amp; Tiến độ (Ô chọn)</div>
+            <div id="lib-filter-status-grid" class="filter-checkbox-grid"></div>
+          </div>
+          <div class="filter-section">
+            <div class="filter-section-title" data-i18n="filter_genre_title">Thể loại (Ô chọn 3 trạng thái: [ ] Tắt → [✓] Bao gồm → [✕] Loại trừ)</div>
+            <div id="lib-filter-genre-grid" class="filter-checkbox-grid"></div>
           </div>
         </div>
         <div id="library-grid" class="movie-grid"></div>
@@ -131,14 +158,18 @@
         </div>
       </section>
 
-      <!-- 2. Tim kiem khong dau trong thu vien -->
+      <!-- 2. Tim kiem toan cuc (Thu vien + Duyet nguon + Cau noi LAN) -->
       <section id="view-search" class="view-panel is-hidden">
         <div class="more-card search-card">
           <div class="bridge-form-row">
-            <input type="text" id="search-input" class="tv-input focusable" data-focusable="true" data-zone="content" data-i18n-placeholder="search_placeholder" placeholder="Nhập tên phim không dấu hoặc có dấu (VD: Tinh Van, Rung Dem)…" value="">
+            <input type="text" id="search-input" class="tv-input focusable" data-focusable="true" data-zone="content" data-i18n-placeholder="search_placeholder" placeholder="Tìm toàn cục không dấu hoặc có dấu (Thư viện · Duyệt nguồn)…" value="">
             <button type="button" id="btn-search-clear" class="btn-secondary focusable" data-focusable="true" data-zone="content" data-i18n="search_clear">
               Xóa từ khóa
             </button>
+          </div>
+          <div class="search-quick-row">
+            <span class="search-quick-label" data-i18n="search_scope_label">Phạm vi tìm kiếm (Ô chọn):</span>
+            <div id="search-scope-row" class="filter-checkbox-grid"></div>
           </div>
           <div class="search-quick-row">
             <span class="search-quick-label" data-i18n="search_quick_label">Gợi ý nhanh (D-pad):</span>
@@ -148,7 +179,7 @@
         <div id="search-grid" class="movie-grid"></div>
         <div id="search-empty" class="empty-state is-hidden">
           <div class="empty-icon">&#128269;</div>
-          <h3 data-i18n="search_empty">Không tìm thấy phim phù hợp trong thư viện.</h3>
+          <h3 data-i18n="search_empty">Không tìm thấy phim phù hợp.</h3>
         </div>
       </section>
 
@@ -172,8 +203,17 @@
         </div>
       </section>
 
-      <!-- 4. Cap nhat phim -->
+      <!-- 4. Cap nhat phim (Loc o chon, nhom ngay, lam moi & phat ngay) -->
       <section id="view-updates" class="view-panel is-hidden">
+        <div id="updates-toolbar" class="toolbar-row">
+          <div id="updates-filter-row" class="filter-checkbox-grid"></div>
+          <div class="toolbar-actions">
+            <span id="updates-last-checked" class="bridge-status-pill">Chưa làm mới</span>
+            <button type="button" id="btn-updates-refresh" class="chip-btn quick-backup-btn focusable" data-focusable="true" data-zone="toolbar" data-i18n="updates_refresh">
+              &#8635; Làm mới cập nhật
+            </button>
+          </div>
+        </div>
         <div id="updates-list" class="updates-list"></div>
       </section>
 
@@ -182,25 +222,94 @@
         <div class="toolbar-row">
           <div id="browse-genres" class="chip-row"></div>
           <div class="toolbar-actions">
+            <button type="button" id="btn-browse-filter-toggle" class="chip-btn focusable" data-focusable="true" data-zone="toolbar" data-i18n="btn_filter_checkbox">
+              &#9745; Bộ lọc ô chọn
+            </button>
+            <button type="button" id="btn-browse-repos-toggle" class="chip-btn focusable" data-focusable="true" data-zone="toolbar" data-i18n="btn_browse_repos">
+              Kho tiện ích
+            </button>
             <span id="browse-bridge-badge" class="bridge-status-pill">Nguồn mẫu cục bộ</span>
           </div>
+        </div>
+        <div id="browse-filter-panel" class="filter-panel is-hidden">
+          <div class="filter-panel-header">
+            <div class="filter-panel-title" data-i18n="filter_browse_title">Lọc &amp; Sắp xếp Duyệt nguồn (Ô chọn 3 trạng thái)</div>
+            <div class="filter-panel-actions">
+              <button type="button" id="btn-browse-filter-reset" class="btn-secondary filter-mini-btn focusable" data-focusable="true" data-zone="toolbar" data-i18n="filter_reset">Đặt lại</button>
+              <button type="button" id="btn-browse-filter-close" class="btn-primary filter-mini-btn focusable" data-focusable="true" data-zone="toolbar" data-i18n="filter_close">Đóng bộ lọc</button>
+            </div>
+          </div>
+          <div class="filter-section">
+            <div class="filter-section-title" data-i18n="filter_sort_title">Sắp xếp (bấm lại ô đang chọn để đảo ↑ / ↓)</div>
+            <div id="browse-filter-sort-grid" class="filter-checkbox-grid"></div>
+          </div>
+          <div class="filter-section">
+            <div class="filter-section-title" data-i18n="filter_genre_title">Thể loại (Ô chọn 3 trạng thái: [ ] Tắt → [✓] Bao gồm → [✕] Loại trừ)</div>
+            <div id="browse-filter-genre-grid" class="filter-checkbox-grid"></div>
+          </div>
+        </div>
+        <div id="browse-repos-panel" class="filter-panel is-hidden">
+          <div class="filter-panel-header">
+            <div class="filter-panel-title" data-i18n="repos_panel_title">Kho tiện ích Phim &amp; Điện ảnh (JSON / Cầu nối LAN)</div>
+            <button type="button" id="btn-browse-repos-close" class="btn-secondary filter-mini-btn focusable" data-focusable="true" data-zone="toolbar" data-i18n="filter_close">Đóng</button>
+          </div>
+          <div class="repo-note-box" data-i18n="repos_tizen_limit">
+            Lưu ý Tizen 3.0 ES5: TV không thể nạp tiện ích APK Dalvik hay chạy JS ES6+ trực tiếp (và Seller Office cấm eval mã ngoài). Kho JSON ES5 hoặc Cầu nối LAN (ApkBridge / M-Extension-Server) trên PC/Android giúp đồng bộ nguồn Phim &amp; Điện ảnh an toàn.
+          </div>
+          <div class="bridge-form-row" style="margin-bottom: 12px;">
+            <input type="text" id="browse-repo-url-input" class="tv-input focusable" data-focusable="true" data-zone="content" placeholder="https://raw.githubusercontent.com/.../anime_index.json" value="">
+            <button type="button" id="btn-browse-repo-add" class="btn-primary filter-mini-btn focusable" data-focusable="true" data-zone="content" data-i18n="repos_add_btn">Thêm kho</button>
+          </div>
+          <div id="browse-repos-list" class="repos-list"></div>
         </div>
         <div id="browse-grid" class="movie-grid"></div>
       </section>
 
-      <!-- 6. Cai dat (Ngon ngu VI/EN + Trinh phat & Phu de) -->
+      <!-- 6. Cai dat (Da ngon ngu + Giao dien TV + Trinh phat + Mang/Proxy/DNS) -->
       <section id="view-settings" class="view-panel is-hidden">
         <div class="more-layout">
           <div class="more-card">
-            <h3 data-i18n="settings_lang_title">Ngôn ngữ giao diện (VI / EN)</h3>
-            <p class="card-desc" data-i18n="settings_lang_desc">Chuyển đổi ngôn ngữ hiển thị toàn bộ ứng dụng tức thì (thuần ES5, lưu localStorage).</p>
+            <h3 data-i18n="settings_lang_title">Ngôn ngữ giao diện (Đa ngôn ngữ TV)</h3>
+            <p class="card-desc" data-i18n="settings_lang_desc">Chuyển đổi nhanh 6 ngôn ngữ phổ biến trên Smart TV tức thì (thuần ES5, lưu localStorage).</p>
             <div id="settings-lang-group" class="chip-row settings-group">
               <button type="button" class="chip-btn focusable" data-focusable="true" data-zone="content" data-lang="vi">Tiếng Việt (VI)</button>
               <button type="button" class="chip-btn focusable" data-focusable="true" data-zone="content" data-lang="en">English (EN)</button>
+              <button type="button" class="chip-btn focusable" data-focusable="true" data-zone="content" data-lang="ja">日本語 (JA)</button>
+              <button type="button" class="chip-btn focusable" data-focusable="true" data-zone="content" data-lang="ko">한국어 (KO)</button>
+              <button type="button" class="chip-btn focusable" data-focusable="true" data-zone="content" data-lang="zh">中文 (ZH)</button>
+              <button type="button" class="chip-btn focusable" data-focusable="true" data-zone="content" data-lang="fr">Français (FR)</button>
+            </div>
+
+            <h3 class="settings-section-title" data-i18n="settings_appearance_title">Giao diện TV (Chủ đề · Mật độ · Cỡ chữ)</h3>
+            <div class="setting-block">
+              <div class="setting-label" data-i18n="lbl_theme">Chủ đề màu sắc</div>
+              <div id="settings-theme-group" class="chip-row">
+                <button type="button" class="chip-btn focusable" data-focusable="true" data-zone="content" data-theme="dark" data-i18n="theme_dark">Tối (Mặc định)</button>
+                <button type="button" class="chip-btn focusable" data-focusable="true" data-zone="content" data-theme="oled" data-i18n="theme_oled">OLED Đen thuần</button>
+                <button type="button" class="chip-btn focusable" data-focusable="true" data-zone="content" data-theme="light" data-i18n="theme_light">Sáng dịu mắt</button>
+              </div>
+            </div>
+
+            <div class="setting-block">
+              <div class="setting-label" data-i18n="lbl_density">Mật độ lưới phim</div>
+              <div id="settings-density-group" class="chip-row">
+                <button type="button" class="chip-btn focusable" data-focusable="true" data-zone="content" data-density="compact" data-i18n="density_compact">Gọn (6 cột)</button>
+                <button type="button" class="chip-btn focusable" data-focusable="true" data-zone="content" data-density="comfortable" data-i18n="density_comfortable">Vừa (5 cột)</button>
+                <button type="button" class="chip-btn focusable" data-focusable="true" data-zone="content" data-density="large" data-i18n="density_large">Lớn (4 cột)</button>
+              </div>
+            </div>
+
+            <div class="setting-block">
+              <div class="setting-label" data-i18n="lbl_fontscale">Cỡ chữ giao diện TV</div>
+              <div id="settings-fontscale-group" class="chip-row">
+                <button type="button" class="chip-btn focusable" data-focusable="true" data-zone="content" data-fontscale="normal" data-i18n="font_normal">Chuẩn</button>
+                <button type="button" class="chip-btn focusable" data-focusable="true" data-zone="content" data-fontscale="large" data-i18n="font_large">Lớn (+12%)</button>
+                <button type="button" class="chip-btn focusable" data-focusable="true" data-zone="content" data-fontscale="xlarge" data-i18n="font_xlarge">Rất lớn (+22%)</button>
+              </div>
             </div>
 
             <h3 class="settings-section-title" data-i18n="settings_player_title">Cài đặt trình phát &amp; Phụ đề</h3>
-            <p class="card-desc" data-i18n="settings_player_desc">Tùy chỉnh tương đương YumiHub Android TV: tốc độ phát, tự tiếp tục xem, cỡ chữ phụ đề và máy chủ mặc định.</p>
+            <p class="card-desc" data-i18n="settings_player_desc">Tùy chỉnh tương đương YumiHub Android TV: tốc độ phát, tự tiếp tục xem, tự chuyển tập, cỡ chữ phụ đề và máy chủ mặc định.</p>
 
             <div class="setting-block">
               <div class="setting-label" data-i18n="lbl_playback_speed">Tốc độ phát mặc định</div>
@@ -219,6 +328,14 @@
               <div id="settings-autoresume-group" class="chip-row">
                 <button type="button" class="chip-btn focusable" data-focusable="true" data-zone="content" data-autoresume="1" data-i18n="lbl_on">Bật (ON)</button>
                 <button type="button" class="chip-btn focusable" data-focusable="true" data-zone="content" data-autoresume="0" data-i18n="lbl_off">Tắt (OFF)</button>
+              </div>
+            </div>
+
+            <div class="setting-block">
+              <div class="setting-label" data-i18n="lbl_auto_next">Tự chuyển tập tiếp theo</div>
+              <div id="settings-autonext-group" class="chip-row">
+                <button type="button" class="chip-btn focusable" data-focusable="true" data-zone="content" data-autonext="1" data-i18n="lbl_on">Bật (ON)</button>
+                <button type="button" class="chip-btn focusable" data-focusable="true" data-zone="content" data-autonext="0" data-i18n="lbl_off">Tắt (OFF)</button>
               </div>
             </div>
 
@@ -253,6 +370,31 @@
 
           <div class="more-side-col">
             <div class="more-card">
+              <h3 data-i18n="settings_net_title">Mạng, Proxy &amp; DNS (Tizen 3.0)</h3>
+              <div class="repo-note-box" data-i18n="settings_net_limit">
+                Giới hạn Tizen WebApp 3.0: Sandbox trình duyệt không có API VpnService/TUN, không thể chạy Xray/Tor hay đổi DNS hệ thống trực tiếp. Hãy cấu hình Proxy/Cầu nối LAN hoặc nhập DNS tĩnh trực tiếp trên TV Samsung:
+              </div>
+              <div class="setting-block">
+                <div class="setting-label" data-i18n="lbl_dns_preset">Máy chủ DNS tham chiếu (cài trong Samsung TV)</div>
+                <div id="settings-dns-group" class="chip-row">
+                  <button type="button" class="chip-btn focusable" data-focusable="true" data-zone="content" data-dns="system">Mặc định TV</button>
+                  <button type="button" class="chip-btn focusable" data-focusable="true" data-zone="content" data-dns="cloudflare">Cloudflare 1.1.1.1</button>
+                  <button type="button" class="chip-btn focusable" data-focusable="true" data-zone="content" data-dns="google">Google 8.8.8.8</button>
+                  <button type="button" class="chip-btn focusable" data-focusable="true" data-zone="content" data-dns="quad9">Quad9 9.9.9.9</button>
+                  <button type="button" class="chip-btn focusable" data-focusable="true" data-zone="content" data-dns="adguard">AdGuard 94.140.14.14</button>
+                </div>
+              </div>
+              <div id="settings-dns-guide" class="dns-guide-box"></div>
+              <div class="setting-block" style="margin-top: 12px;">
+                <div class="setting-label" data-i18n="lbl_proxy_url">HTTP Proxy / Cầu nối LAN (ApkBridge / M-Extension-Server)</div>
+                <div class="bridge-form-row">
+                  <input type="text" id="settings-proxy-input" class="tv-input focusable" data-focusable="true" data-zone="content" placeholder="http://192.168.1.100:8080" value="">
+                  <button type="button" id="btn-settings-proxy-save" class="btn-secondary filter-mini-btn focusable" data-focusable="true" data-zone="content" data-i18n="btn_save_proxy">Lưu Proxy</button>
+                </div>
+              </div>
+            </div>
+
+            <div class="more-card">
               <h3>YumiHub Android TV Parity Profile</h3>
               <div id="settings-summary-box" class="settings-summary-box"></div>
               <button type="button" id="btn-settings-goto-system" class="btn-primary focusable" data-focusable="true" data-zone="content" data-i18n="nav_system">
@@ -272,7 +414,7 @@
             <div class="stats-grid">
               <div class="stat-box">
                 <div class="stat-inner">
-                  <div class="stat-val">v0.6.8</div>
+                  <div class="stat-val">v0.6.9</div>
                   <div class="stat-lbl" data-i18n="sys_current_ver">Phiên bản hiện tại</div>
                 </div>
               </div>
@@ -287,7 +429,7 @@
               <button type="button" id="btn-check-update" class="btn-primary focusable" data-focusable="true" data-zone="content" data-i18n="sys_check_btn">
                 Kiểm tra cập nhật ngay
               </button>
-              <span id="sys-device-badge" class="bridge-status-pill">YH 0.6.8</span>
+              <span id="sys-device-badge" class="bridge-status-pill">YH 0.6.9</span>
             </div>
             <div id="update-status-box" class="status-box">
               https://api.github.com/repos/YomiHub-Project/YomiHub-Project/releases/latest
@@ -296,8 +438,8 @@
 
           <div class="more-side-col">
             <div class="more-card logs-card">
-              <h3 data-i18n="logs_title">Nhật ký ứng dụng (localStorage)</h3>
-              <p class="card-desc" data-i18n="logs_desc">Mỗi dòng tự động gắn nhãn phiên bản v0.6.8 và thiết bị (Samsung TV / Browser).</p>
+              <h3 data-i18n="logs_title">Nhật ký ứng dụng (YomiHub-log)</h3>
+              <p class="card-desc" data-i18n="logs_desc">Mỗi dòng mang tiền tố YomiHub-log, phiên bản v0.6.9 và thiết bị (Samsung TV / Browser).</p>
               <div class="toolbar-row logs-toolbar">
                 <div id="logs-filter-row" class="chip-row">
                   <button type="button" class="chip-btn focusable is-active" data-focusable="true" data-zone="content" data-level="ALL" data-i18n="logs_filter_all">Tất cả</button>
@@ -307,6 +449,7 @@
                 </div>
                 <div class="toolbar-actions">
                   <button type="button" id="btn-log-test" class="btn-secondary focusable" data-focusable="true" data-zone="content" data-i18n="logs_add_test">Ghi log thử</button>
+                  <button type="button" id="btn-log-export" class="btn-secondary focusable" data-focusable="true" data-zone="content" data-i18n="logs_export">Xuất YomiHub-log</button>
                   <button type="button" id="btn-log-clear" class="btn-danger focusable" data-focusable="true" data-zone="content" data-i18n="logs_clear">Xóa nhật ký</button>
                 </div>
               </div>
@@ -329,6 +472,12 @@
               <button type="button" id="btn-choose-backup" class="btn-primary focusable" data-focusable="true" data-zone="content" data-i18n="backup_choose_btn">
                 Chọn tệp .backup / .json
               </button>
+              <button type="button" id="btn-export-backup" class="btn-secondary focusable" data-focusable="true" data-zone="content" data-i18n="backup_export_btn">
+                Xuất sao lưu (.backup.json)
+              </button>
+              <button type="button" id="btn-restore-quickbackup" class="btn-secondary focusable" data-focusable="true" data-zone="content" data-i18n="backup_restore_quick">
+                Khôi phục Sao lưu nhanh
+              </button>
               <button type="button" id="btn-load-sample" class="btn-secondary focusable" data-focusable="true" data-zone="content" data-i18n="btn_load_sample">
                 Nạp dữ liệu mẫu để kiểm thử
               </button>
@@ -339,6 +488,7 @@
             <div id="backup-status-box" class="status-box" data-i18n="backup_idle">
               Chưa có tệp sao lưu nào được nạp trong phiên này.
             </div>
+            <div id="quickbackup-meta-line" class="status-box"></div>
             <div id="library-stats-grid" class="stats-grid"></div>
           </div>
 
@@ -400,6 +550,16 @@
     <video id="tv-video" class="tv-video" preload="metadata" playsinline></video>
 
     <div id="player-subtitle-box" class="player-subtitle-box sub-medium is-hidden"></div>
+    <div id="player-seek-hud" class="player-seek-hud is-hidden"></div>
+
+    <!-- Bang cai dat trinh phat gan ben phai (May chu, Chat luong, Dong bo & Tim phu de) -->
+    <aside id="player-drawer" class="player-drawer is-hidden">
+      <div class="player-drawer-header">
+        <div id="player-drawer-title" class="player-drawer-title">Cài đặt trình phát</div>
+        <button type="button" id="btn-player-drawer-close" class="btn-osd drawer-mini focusable" data-focusable="true" data-zone="player">&#10005;</button>
+      </div>
+      <div id="player-drawer-body" class="player-drawer-body"></div>
+    </aside>
 
     <div id="player-osd" class="player-osd">
       <div class="osd-top">
@@ -412,6 +572,7 @@
         </div>
         <div class="osd-badges">
           <span id="player-engine-badge" class="osd-badge">HTML5 Video</span>
+          <span id="player-quality-badge" class="osd-badge is-accent">AUTO</span>
           <span id="player-server-badge" class="osd-badge">Auto</span>
           <span id="player-saved-badge" class="osd-badge is-accent">Đã lưu vị trí</span>
         </div>
@@ -432,9 +593,12 @@
           <button type="button" id="btn-player-ff" class="btn-osd focusable" data-focusable="true" data-zone="player" data-i18n="player_ff">+10s &#9193;</button>
           <button type="button" id="btn-player-next" class="btn-osd focusable" data-focusable="true" data-zone="player" data-i18n="player_next">Tập tiếp &#9197;</button>
           <button type="button" id="btn-player-speed" class="btn-osd focusable" data-focusable="true" data-zone="player">Tốc độ: 1.0x</button>
+          <button type="button" id="btn-player-quality" class="btn-osd focusable" data-focusable="true" data-zone="player">Chất lượng: AUTO</button>
           <button type="button" id="btn-player-sub-toggle" class="btn-osd focusable" data-focusable="true" data-zone="player" data-i18n="player_sub_on">Phụ đề: BẬT</button>
+          <button type="button" id="btn-player-sub-panel" class="btn-osd focusable" data-focusable="true" data-zone="player" data-i18n="player_sub_panel">Đồng bộ / Tìm phụ đề</button>
           <input type="file" id="player-sub-file-input" class="file-input-hidden" accept=".srt,.vtt">
           <button type="button" id="btn-player-sub-load" class="btn-osd focusable" data-focusable="true" data-zone="player" data-i18n="player_sub_load">Nạp .srt/.vtt</button>
+          <button type="button" id="btn-player-autoplay" class="btn-osd focusable" data-focusable="true" data-zone="player" data-i18n="player_autonext_on">Tự chuyển tập: BẬT</button>
         </div>
       </div>
     </div>

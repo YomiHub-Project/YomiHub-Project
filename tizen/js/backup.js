@@ -281,11 +281,147 @@
     reader.readAsArrayBuffer(file);
   }
 
+  function pad2(n) {
+    return n < 10 ? ('0' + n) : String(n);
+  }
+
+  function exportBackupObject(lib, progressMap, historyList, settings) {
+    var safeLib = lib || root.YumiStorage.getLibrary();
+    var pMap = progressMap || root.YumiStorage.getProgressMap();
+    var hist = Array.isArray(historyList) ? historyList : root.YumiStorage.getWatchHistory();
+    var cfg = settings || root.YumiStorage.getSettings();
+    var movies = Array.isArray(safeLib.movies) ? safeLib.movies : [];
+    var cats = Array.isArray(safeLib.categories) ? safeLib.categories : [];
+    var chapters = Array.isArray(safeLib.chapters) ? safeLib.chapters : [];
+
+    var outChapters = [];
+    var i;
+    for (i = 0; i < chapters.length; i++) {
+      var ch = chapters[i];
+      var epKey = episodeKey(ch.mangaId, ch.id, i);
+      var prog = pMap[epKey];
+      outChapters.push({
+        id: ch.id,
+        mangaId: ch.mangaId,
+        name: ch.name,
+        url: ch.url,
+        dateUpload: ch.dateUpload,
+        duration: ch.duration || '00:10',
+        isRead: prog ? Boolean(prog.completed) : Boolean(ch.isRead),
+        lastPageRead: prog ? String(prog.timeSec || 0) : String(ch.lastPageRead || '0'),
+        updatedAt: prog ? prog.updatedAt : (ch.updatedAt || 0),
+        subtitleUrl: ch.subtitleUrl || ''
+      });
+    }
+
+    var outHistory = [];
+    for (i = 0; i < hist.length; i++) {
+      var h = hist[i];
+      if (!h) continue;
+      outHistory.push({
+        id: i + 1,
+        itemType: 1,
+        mangaId: h.movieId,
+        chapterId: h.epId,
+        date: String(h.watchedAt || Date.now()),
+        readingTimeSeconds: Number(h.timeSec) || 0
+      });
+    }
+
+    return {
+      version: '2',
+      manga: movies,
+      categories: cats,
+      chapters: outChapters,
+      history: outHistory,
+      yomihub: {
+        exportedFrom: 'YumiHub Samsung TV 0.6.9',
+        exportedAt: Date.now(),
+        filmOnly: true,
+        settings: {
+          lang: cfg.lang,
+          playbackRate: cfg.playbackRate,
+          autoResume: cfg.autoResume,
+          subtitleSize: cfg.subtitleSize,
+          subtitleEnabled: cfg.subtitleEnabled,
+          defaultServer: cfg.defaultServer
+        }
+      }
+    };
+  }
+
+  function createQuickBackup(triggerDownload) {
+    var lib = root.YumiStorage.getLibrary();
+    var payload = exportBackupObject(lib, null, null, null);
+    var jsonStr = JSON.stringify(payload);
+    var now = Date.now();
+    var d = new Date(now);
+    var stamp = String(d.getFullYear()) +
+      pad2(d.getMonth() + 1) +
+      pad2(d.getDate()) + '-' +
+      pad2(d.getHours()) +
+      pad2(d.getMinutes());
+    var filename = 'YomiHub-TV-0.6.9-quickbackup-' + stamp + '.backup.json';
+
+    var meta = {
+      createdAt: now,
+      filename: filename,
+      moviesCount: payload.manga.length,
+      chaptersCount: payload.chapters.length,
+      historyCount: payload.history.length,
+      bytes: jsonStr.length,
+      downloaded: false
+    };
+
+    var savedLocal = root.YumiStorage.saveQuickBackup(payload, meta);
+    if (triggerDownload !== false) {
+      try {
+        if (typeof Blob !== 'undefined' && root.URL && typeof root.URL.createObjectURL === 'function') {
+          var blob = new Blob([jsonStr], { type: 'application/json;charset=utf-8' });
+          var url = root.URL.createObjectURL(blob);
+          var a = document.createElement('a');
+          a.href = url;
+          a.download = filename;
+          document.body.appendChild(a);
+          a.click();
+          document.body.removeChild(a);
+          setTimeout(function () {
+            try { root.URL.revokeObjectURL(url); } catch (eRev) {}
+          }, 1500);
+          meta.downloaded = true;
+          root.YumiStorage.saveQuickBackup(payload, meta);
+        }
+      } catch (eDl) {
+        meta.downloaded = false;
+      }
+    }
+
+    if (root.YumiLogger) {
+      root.YumiLogger.info('Quick backup created: ' + filename + ' (' + meta.moviesCount + ' films, ' + meta.chaptersCount + ' eps, ' + meta.bytes + ' B, local=' + savedLocal + ')');
+    }
+    return {
+      ok: savedLocal || meta.downloaded,
+      meta: meta
+    };
+  }
+
+  function restoreQuickBackupSnapshot() {
+    var snap = root.YumiStorage.getQuickBackup();
+    var meta = root.YumiStorage.getQuickBackupMeta();
+    if (!snap || typeof snap !== 'object') {
+      throw new Error('Chưa có bản sao lưu nhanh nào trong localStorage.');
+    }
+    return importObject(snap, (meta && meta.filename) ? meta.filename : 'Quick Backup Snapshot');
+  }
+
   root.YumiBackup = {
     isFilmItem: isFilmItem,
     isFilmCategory: isFilmCategory,
     episodeKey: episodeKey,
     importObject: importObject,
-    importFile: importFile
+    importFile: importFile,
+    exportBackupObject: exportBackupObject,
+    createQuickBackup: createQuickBackup,
+    restoreQuickBackupSnapshot: restoreQuickBackupSnapshot
   };
 })(window);

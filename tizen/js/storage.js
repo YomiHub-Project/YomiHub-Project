@@ -6,8 +6,21 @@
     library: 'yumihub_tv_library_v1',
     progress: 'yumihub_tv_progress_v1',
     settings: 'yumihub_tv_settings_v1',
-    history: 'yumihub_tv_history_v1'
+    history: 'yumihub_tv_history_v1',
+    quickBackup: 'yumihub_tv_quickbackup_v1',
+    quickBackupMeta: 'yumihub_tv_quickbackup_meta_v1',
+    extRepos: 'yumihub_tv_ext_repos_v1'
   };
+
+  var DEFAULT_REPOS = [
+    {
+      id: 'yomihub-official-anime',
+      name: 'YomiHub Extension Repo (Phim & Điện ảnh)',
+      url: 'https://raw.githubusercontent.com/YomiHub-Project/YomiHub-Extension-Repo/main/anime_index.json',
+      enabled: true,
+      mode: 'direct-es5-or-bridge'
+    }
+  ];
 
   var MAX_HISTORY = 100;
 
@@ -169,16 +182,78 @@
     if (srv !== 'auto' && srv !== 'primary' && srv !== 'lan' && srv !== 'mirror') {
       srv = 'auto';
     }
+    var qual = (s && s.defaultQuality) ? String(s.defaultQuality) : 'auto';
+    if (qual !== 'auto' && qual !== '1080p' && qual !== '720p' && qual !== '480p') {
+      qual = 'auto';
+    }
+    var subOff = Number(s && s.subOffsetSec);
+    if (!isFinite(subOff)) subOff = 0;
+    if (subOff < -30) subOff = -30;
+    if (subOff > 30) subOff = 30;
+    var lang = (s && s.lang) ? String(s.lang) : 'vi';
+    if (lang !== 'vi' && lang !== 'en' && lang !== 'ja' && lang !== 'ko' && lang !== 'zh' && lang !== 'fr') {
+      lang = 'vi';
+    }
+    var theme = (s && s.theme) ? String(s.theme) : 'dark';
+    if (theme !== 'dark' && theme !== 'oled' && theme !== 'light') {
+      theme = 'dark';
+    }
+    var density = (s && s.tvDensity) ? String(s.tvDensity) : 'comfortable';
+    if (density !== 'compact' && density !== 'comfortable' && density !== 'large') {
+      density = 'comfortable';
+    }
+    var fontScale = (s && s.tvFontScale) ? String(s.tvFontScale) : 'normal';
+    if (fontScale !== 'normal' && fontScale !== 'large' && fontScale !== 'xlarge') {
+      fontScale = 'normal';
+    }
+    var dnsPreset = (s && s.dnsPreset) ? String(s.dnsPreset) : 'system';
+    if (dnsPreset !== 'system' && dnsPreset !== 'cloudflare' && dnsPreset !== 'google' && dnsPreset !== 'quad9' && dnsPreset !== 'adguard') {
+      dnsPreset = 'system';
+    }
     return {
-      lang: (s && s.lang === 'en') ? 'en' : 'vi',
+      lang: lang,
+      theme: theme,
+      tvDensity: density,
+      tvFontScale: fontScale,
+      dnsPreset: dnsPreset,
+      proxyUrl: (s && s.proxyUrl) ? String(s.proxyUrl) : '',
       playbackRate: rate,
       autoResume: (s && typeof s.autoResume === 'boolean') ? s.autoResume : true,
+      autoPlayNext: (s && typeof s.autoPlayNext === 'boolean') ? s.autoPlayNext : true,
       subtitleSize: subSize,
       subtitleEnabled: (s && typeof s.subtitleEnabled === 'boolean') ? s.subtitleEnabled : true,
+      subOffsetSec: subOff,
       defaultServer: srv,
+      defaultQuality: qual,
       bridgeUrl: (s && s.bridgeUrl) ? String(s.bridgeUrl) : '',
-      sortBy: (s && s.sortBy) ? String(s.sortBy) : 'recent'
+      sortBy: (s && s.sortBy) ? String(s.sortBy) : 'recent',
+      sortDir: (s && s.sortDir === 'asc') ? 'asc' : 'desc'
     };
+  }
+
+  function saveQuickBackup(payload, meta) {
+    var okData = safeSet(KEYS.quickBackup, payload);
+    var okMeta = safeSet(KEYS.quickBackupMeta, meta);
+    return okData && okMeta;
+  }
+
+  function getQuickBackup() {
+    return safeGet(KEYS.quickBackup, null);
+  }
+
+  function getQuickBackupMeta() {
+    return safeGet(KEYS.quickBackupMeta, null);
+  }
+
+  function getExtensionRepos() {
+    var list = safeGet(KEYS.extRepos, null);
+    if (Array.isArray(list) && list.length) return list;
+    return DEFAULT_REPOS.slice(0);
+  }
+
+  function saveExtensionRepos(list) {
+    if (!Array.isArray(list)) return false;
+    return safeSet(KEYS.extRepos, list);
   }
 
   function saveSettings(partial) {
@@ -214,6 +289,11 @@
     clearWatchHistory: clearWatchHistory,
     getSettings: getSettings,
     saveSettings: saveSettings,
+    saveQuickBackup: saveQuickBackup,
+    getQuickBackup: getQuickBackup,
+    getQuickBackupMeta: getQuickBackupMeta,
+    getExtensionRepos: getExtensionRepos,
+    saveExtensionRepos: saveExtensionRepos,
     clearAll: clearAll
   };
 })(window);

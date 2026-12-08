@@ -189,15 +189,48 @@
       return;
     }
 
-    if (root.YumiPlayer && root.YumiPlayer.isOpen()) {
-      root.YumiPlayer.showOsd();
-    }
+    var playerOpen = root.YumiPlayer && root.YumiPlayer.isOpen();
+    var playerOsdWasIdle = playerOpen && typeof root.YumiPlayer.isOsdIdle === 'function' && root.YumiPlayer.isOsdIdle();
 
     // Back: Tizen Return (10009, phim he thong), Escape 27, Backspace 8 (khi khong go input)
     if (code === 10009 || code === 27 || (code === 8 && !typing)) {
       ev.preventDefault();
+      if (playerOpen && typeof root.YumiPlayer.isDrawerOpen === 'function' && root.YumiPlayer.isDrawerOpen()) {
+        root.YumiPlayer.closeDrawer();
+        return;
+      }
       if (typeof handlers.onBack === 'function') handlers.onBack();
       return;
+    }
+
+    // D-pad khi OSD trinh phat dang an (giong Android TV TvPlayerControls):
+    // <- / -> tua -10s / +10s truc tiep; OK hien OSD + phat/tam dung; ^ / v danh thuc OSD
+    if (playerOsdWasIdle && !typing) {
+      if (code === 37) {
+        ev.preventDefault();
+        root.YumiPlayer.handleDpadSeek(-10);
+        return;
+      }
+      if (code === 39) {
+        ev.preventDefault();
+        root.YumiPlayer.handleDpadSeek(10);
+        return;
+      }
+      if (code === 13) {
+        ev.preventDefault();
+        root.YumiPlayer.showOsd();
+        root.YumiPlayer.togglePlay();
+        return;
+      }
+      if (code === 38 || code === 40) {
+        ev.preventDefault();
+        root.YumiPlayer.showOsd();
+        return;
+      }
+    }
+
+    if (playerOpen) {
+      root.YumiPlayer.showOsd();
     }
 
     // 4 phim mau Samsung TV: ColorF0Red (403), ColorF1Green (404), ColorF2Yellow (405), ColorF3Blue (406)

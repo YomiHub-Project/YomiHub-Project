@@ -2,7 +2,15 @@
 (function (root) {
   'use strict';
 
-  var currentLang = 'vi';
+  var SUPPORTED_LANGS = ['vi', 'en', 'ja', 'ko', 'zh', 'fr'];
+  var LANG_LABELS = {
+    vi: 'Tiếng Việt (VI)',
+    en: 'English (EN)',
+    ja: '日本語 (JA)',
+    ko: '한국어 (KO)',
+    zh: '中文 (ZH)',
+    fr: 'Français (FR)'
+  };
 
   var ACCENT_MAP = {
     'à': 'a', 'á': 'a', 'ả': 'a', 'ã': 'a', 'ạ': 'a',
@@ -52,9 +60,9 @@
       nav_more: 'Sao lưu & Thêm',
 
       title_library: 'Thư viện Phim & Điện ảnh',
-      title_search: 'Tìm kiếm trong thư viện',
+      title_search: 'Tìm kiếm toàn cục',
       title_history: 'Lịch sử xem',
-      title_updates: 'Cập nhật mới nhất',
+      title_updates: 'Cập nhật tập mới',
       title_browse: 'Duyệt Phim & Điện ảnh',
       title_settings: 'Cài đặt YumiHub TV',
       title_system: 'Kiểm tra cập nhật & Nhật ký',
@@ -82,11 +90,29 @@
       btn_load_sample: 'Nạp dữ liệu mẫu để kiểm thử',
       btn_goto_backup: 'Nhập tệp .backup',
       btn_quick_search: 'Tìm kiếm',
+      btn_quick_backup: '💾 Sao lưu nhanh',
+      btn_filter_checkbox: '☑ Bộ lọc ô chọn',
+      btn_browse_repos: 'Kho tiện ích',
+      filter_lib_title: 'Bộ lọc & Sắp xếp Thư viện (Ô chọn YomiHub)',
+      filter_browse_title: 'Lọc & Sắp xếp Duyệt nguồn (Ô chọn 3 trạng thái)',
+      filter_sort_title: 'Sắp xếp (bấm lại ô đang chọn để đảo ↑ / ↓)',
+      filter_status_title: 'Trạng thái & Tiến độ (Ô chọn)',
+      filter_genre_title: 'Thể loại (Ô chọn 3 trạng thái: [ ] Tắt → [✓] Bao gồm → [✕] Loại trừ)',
+      filter_reset: 'Đặt lại',
+      filter_close: 'Đóng bộ lọc',
+      repos_panel_title: 'Kho tiện ích Phim & Điện ảnh (JSON / Cầu nối LAN)',
+      repos_tizen_limit: 'Lưu ý Tizen 3.0 ES5: TV không thể nạp tiện ích APK Dalvik hay chạy JS ES6+ trực tiếp (và Seller Office cấm eval mã ngoài). Kho JSON ES5 hoặc Cầu nối LAN (ApkBridge / M-Extension-Server) trên PC/Android giúp đồng bộ nguồn Phim & Điện ảnh an toàn.',
+      repos_add_btn: 'Thêm kho',
+      backup_export_btn: 'Xuất sao lưu (.backup.json)',
+      backup_restore_quick: 'Khôi phục Sao lưu nhanh',
 
-      search_placeholder: 'Nhập tên phim không dấu hoặc có dấu (VD: Tinh Van, Rung Dem)…',
+      search_placeholder: 'Tìm toàn cục không dấu hoặc có dấu (Thư viện · Duyệt nguồn)…',
       search_clear: 'Xóa từ khóa',
+      search_scope_label: 'Phạm vi tìm kiếm (Ô chọn):',
       search_quick_label: 'Gợi ý nhanh (D-pad):',
-      search_empty: 'Không tìm thấy phim phù hợp trong thư viện.',
+      search_empty: 'Không tìm thấy phim phù hợp.',
+      updates_refresh: '↻ Làm mới cập nhật',
+      updates_play_now: '▶ Phát tập',
 
       history_clear: 'Xóa lịch sử xem',
       history_empty_title: 'Chưa có lịch sử xem',
@@ -95,8 +121,27 @@
       history_done: 'Đã xem xong',
       history_resume_at: 'Tiếp {time}',
 
-      settings_lang_title: 'Ngôn ngữ giao diện (VI / EN)',
-      settings_lang_desc: 'Chuyển đổi ngôn ngữ hiển thị toàn bộ ứng dụng tức thì (thuần ES5, lưu localStorage).',
+      settings_lang_title: 'Ngôn ngữ giao diện (Đa ngôn ngữ TV)',
+      settings_lang_desc: 'Chuyển đổi nhanh 6 ngôn ngữ phổ biến trên Smart TV tức thì (thuần ES5, lưu localStorage).',
+      settings_appearance_title: 'Giao diện TV (Chủ đề · Mật độ · Cỡ chữ)',
+      lbl_theme: 'Chủ đề màu sắc',
+      theme_dark: 'Tối (Mặc định)',
+      theme_oled: 'OLED Đen thuần',
+      theme_light: 'Sáng dịu mắt',
+      lbl_density: 'Mật độ lưới phim',
+      density_compact: 'Gọn (6 cột)',
+      density_comfortable: 'Vừa (5 cột)',
+      density_large: 'Lớn (4 cột)',
+      lbl_fontscale: 'Cỡ chữ giao diện TV',
+      font_normal: 'Chuẩn',
+      font_large: 'Lớn (+12%)',
+      font_xlarge: 'Rất lớn (+22%)',
+      lbl_auto_next: 'Tự chuyển tập tiếp theo',
+      settings_net_title: 'Mạng, Proxy & DNS (Tizen 3.0)',
+      settings_net_limit: 'Giới hạn Tizen WebApp 3.0: Sandbox trình duyệt không có API VpnService/TUN, không thể chạy Xray/Tor hay đổi DNS hệ thống trực tiếp. Hãy cấu hình Proxy/Cầu nối LAN hoặc nhập DNS tĩnh trực tiếp trên TV Samsung:',
+      lbl_dns_preset: 'Máy chủ DNS tham chiếu (cài trong Samsung TV)',
+      lbl_proxy_url: 'HTTP Proxy / Cầu nối LAN (ApkBridge / M-Extension-Server)',
+      btn_save_proxy: 'Lưu Proxy',
       settings_player_title: 'Cài đặt trình phát & Phụ đề',
       settings_player_desc: 'Tùy chỉnh tương đương YumiHub Android TV: tốc độ phát, tự tiếp tục xem, cỡ chữ phụ đề và máy chủ mặc định.',
       lbl_playback_speed: 'Tốc độ phát mặc định',
@@ -127,10 +172,11 @@
       sys_no_release: 'Kho GitHub chưa có release chính thức (HTTP {code}). Bản hiện tại: v{cur}.',
       sys_error: 'Không thể kiểm tra GitHub API: {err}',
 
-      logs_title: 'Nhật ký ứng dụng (localStorage)',
-      logs_desc: 'Mỗi dòng tự động gắn nhãn phiên bản v0.6.8 và thiết bị (Samsung TV / Browser).',
+      logs_title: 'Nhật ký ứng dụng (YomiHub-log)',
+      logs_desc: 'Mỗi dòng mang tiền tố YomiHub-log, phiên bản v0.6.9 và thiết bị (Samsung TV / Browser).',
       logs_filter_all: 'Tất cả',
       logs_add_test: 'Ghi log thử',
+      logs_export: 'Xuất YomiHub-log',
       logs_clear: 'Xóa nhật ký',
       logs_empty: 'Chưa có dòng nhật ký nào.',
 
@@ -161,7 +207,13 @@
       player_sub_on: 'Phụ đề: BẬT',
       player_sub_off: 'Phụ đề: TẮT',
       player_sub_load: 'Nạp .srt/.vtt',
-      player_speed: 'Tốc độ: {rate}x'
+      player_speed: 'Tốc độ: {rate}x',
+      player_quality_btn: 'Chất lượng: {qual}',
+      player_sub_panel: 'Đồng bộ / Tìm phụ đề',
+      player_autonext_on: 'Tự chuyển tập: BẬT',
+      player_autonext_off: 'Tự chuyển tập: TẮT',
+      player_drawer_quality_title: 'Máy chủ & Chất lượng',
+      player_drawer_sub_title: 'Phụ đề, Đồng bộ & Nguồn tìm'
     },
     en: {
       app_sub: 'Samsung TV',
@@ -183,9 +235,9 @@
       nav_more: 'Backup & More',
 
       title_library: 'Movies & Anime Library',
-      title_search: 'Search Library',
+      title_search: 'Global Search',
       title_history: 'Watch History',
-      title_updates: 'Latest Updates',
+      title_updates: 'New Episode Updates',
       title_browse: 'Browse Movies & Anime',
       title_settings: 'YumiHub TV Settings',
       title_system: 'App Update & System Logs',
@@ -213,11 +265,29 @@
       btn_load_sample: 'Load Sample Dataset',
       btn_goto_backup: 'Import .backup File',
       btn_quick_search: 'Search',
+      btn_quick_backup: '💾 Quick Backup',
+      btn_filter_checkbox: '☑ Checkbox Filter',
+      btn_browse_repos: 'Extension Repos',
+      filter_lib_title: 'Library Filter & Sort (YomiHub Checkboxes)',
+      filter_browse_title: 'Browse Filter & Sort (Tri-State Checkboxes)',
+      filter_sort_title: 'Sort By (click active checkbox again to flip ↑ / ↓)',
+      filter_status_title: 'Status & Progress (Checkboxes)',
+      filter_genre_title: 'Genres (Tri-State: [ ] Off → [✓] Include → [✕] Exclude)',
+      filter_reset: 'Reset',
+      filter_close: 'Close Filter',
+      repos_panel_title: 'Film & Anime Extension Repos (JSON / LAN Bridge)',
+      repos_tizen_limit: 'Tizen 3.0 ES5 Note: TV cannot load Dalvik APK extensions or run raw ES6+ JS (and Seller Office forbids dynamic eval). Use ES5 JSON repos or LAN Bridge (ApkBridge / M-Extension-Server) on PC/Android.',
+      repos_add_btn: 'Add Repo',
+      backup_export_btn: 'Export Backup (.backup.json)',
+      backup_restore_quick: 'Restore Quick Backup',
 
-      search_placeholder: 'Type title with or without accents (e.g. Tinh Van, Rung Dem)…',
+      search_placeholder: 'Global search with or without accents (Library · Browse)…',
       search_clear: 'Clear Query',
+      search_scope_label: 'Search Scope (Checkboxes):',
       search_quick_label: 'Quick Filters (D-pad):',
-      search_empty: 'No matching movies found in library.',
+      search_empty: 'No matching movies found.',
+      updates_refresh: '↻ Refresh Updates',
+      updates_play_now: '▶ Play Ep',
 
       history_clear: 'Clear Watch History',
       history_empty_title: 'No watch history yet',
@@ -226,8 +296,27 @@
       history_done: 'Completed',
       history_resume_at: 'At {time}',
 
-      settings_lang_title: 'Display Language (VI / EN)',
-      settings_lang_desc: 'Switch UI language dynamically across the whole app (pure ES5, saved in localStorage).',
+      settings_lang_title: 'Display Language (Multi-Language TV)',
+      settings_lang_desc: 'Switch instantly across 6 Smart TV languages (pure ES5, saved in localStorage).',
+      settings_appearance_title: 'TV Appearance (Theme · Density · Font Size)',
+      lbl_theme: 'Color Theme',
+      theme_dark: 'Dark (Default)',
+      theme_oled: 'Pure OLED Black',
+      theme_light: 'Light Mode',
+      lbl_density: 'Poster Grid Density',
+      density_compact: 'Compact (6 cols)',
+      density_comfortable: 'Comfortable (5 cols)',
+      density_large: 'Large (4 cols)',
+      lbl_fontscale: 'TV UI Font Scale',
+      font_normal: 'Normal',
+      font_large: 'Large (+12%)',
+      font_xlarge: 'X-Large (+22%)',
+      lbl_auto_next: 'Auto-Play Next Episode',
+      settings_net_title: 'Network, Proxy & DNS (Tizen 3.0)',
+      settings_net_limit: 'Tizen 3.0 WebApp Limitation: Browser sandbox has no VpnService/TUN API, cannot run Xray/Tor binaries, and cannot alter OS DNS directly. Use HTTP Proxy / LAN Bridge or set static DNS in Samsung TV Settings:',
+      lbl_dns_preset: 'Reference DNS Server (set in Samsung TV Settings)',
+      lbl_proxy_url: 'HTTP Proxy / LAN Bridge (ApkBridge / M-Extension-Server)',
+      btn_save_proxy: 'Save Proxy',
       settings_player_title: 'Player & Subtitle Settings',
       settings_player_desc: 'Parity settings with YumiHub Android TV: playback speed, auto-resume, subtitle font size, and default server.',
       lbl_playback_speed: 'Default Playback Speed',
@@ -258,10 +347,11 @@
       sys_no_release: 'No published GitHub release yet (HTTP {code}). Current: v{cur}.',
       sys_error: 'Failed to reach GitHub API: {err}',
 
-      logs_title: 'Application Logs (localStorage)',
-      logs_desc: 'Every log line is tagged with version v0.6.8 and device label (Samsung TV / Browser).',
+      logs_title: 'Application Logs (YomiHub-log)',
+      logs_desc: 'Every log line carries prefix YomiHub-log, version v0.6.9, and device label (Samsung TV / Browser).',
       logs_filter_all: 'All',
       logs_add_test: 'Write Test Log',
+      logs_export: 'Export YomiHub-log',
       logs_clear: 'Clear Logs',
       logs_empty: 'No log entries recorded yet.',
 
@@ -292,16 +382,132 @@
       player_sub_on: 'Subtitles: ON',
       player_sub_off: 'Subtitles: OFF',
       player_sub_load: 'Load .srt/.vtt',
-      player_speed: 'Speed: {rate}x'
+      player_speed: 'Speed: {rate}x',
+      player_quality_btn: 'Quality: {qual}',
+      player_sub_panel: 'Sub Sync / Search',
+      player_autonext_on: 'Auto-Next: ON',
+      player_autonext_off: 'Auto-Next: OFF',
+      player_drawer_quality_title: 'Server & Quality',
+      player_drawer_sub_title: 'Subtitles, Sync & Sources'
+    },
+    ja: {
+      app_pill: '映画・アニメ専用',
+      nav_library: 'ライブラリ',
+      nav_search: '検索',
+      nav_history: '履歴',
+      nav_updates: '更新',
+      nav_browse: 'ブラウズ',
+      nav_settings: '設定',
+      nav_system: '更新とログ',
+      nav_more: 'バックアップ',
+      title_library: '映画・アニメ ライブラリ',
+      title_search: 'グローバル検索',
+      title_history: '視聴履歴',
+      title_updates: '新着エピソード',
+      title_browse: '映画・アニメを探す',
+      title_settings: 'YumiHub TV 設定',
+      title_system: 'アップデートとログ',
+      title_more: 'バックアップとLANブリッジ',
+      btn_quick_backup: '💾 クイックバックアップ',
+      btn_filter_checkbox: '☑ チェックボックス絞り込み',
+      btn_quick_search: '検索',
+      settings_lang_title: '表示言語 (多言語TV)',
+      settings_appearance_title: 'TV外観 (テーマ・密度・文字サイズ)',
+      settings_player_title: 'プレーヤー・字幕設定',
+      settings_net_title: 'ネットワーク・Proxy・DNS (Tizen 3.0)'
+    },
+    ko: {
+      app_pill: '영화 및 애니메이션 전용',
+      nav_library: '라이브러리',
+      nav_search: '검색',
+      nav_history: '시청 기록',
+      nav_updates: '업데이트',
+      nav_browse: '탐색',
+      nav_settings: '설정',
+      nav_system: '업데이트 및 로그',
+      nav_more: '백업 및 더보기',
+      title_library: '영화 및 애니메이션 라이브러리',
+      title_search: '통합 검색',
+      title_history: '시청 기록',
+      title_updates: '새 에피소드 업데이트',
+      title_browse: '영화 및 애니메이션 탐색',
+      title_settings: 'YumiHub TV 설정',
+      title_system: '앱 업데이트 및 로그',
+      title_more: '백업 및 LAN 브리지',
+      btn_quick_backup: '💾 빠른 백업',
+      btn_filter_checkbox: '☑ 체크박스 필터',
+      btn_quick_search: '검색',
+      settings_lang_title: '표시 언어 (다국어 TV)',
+      settings_appearance_title: 'TV 화면 (테마 · 밀도 · 글꼴 크기)',
+      settings_player_title: '플레이어 및 자막 설정',
+      settings_net_title: '네트워크, Proxy 및 DNS (Tizen 3.0)'
+    },
+    zh: {
+      app_pill: '仅限影视与动画',
+      nav_library: '影视库',
+      nav_search: '全局搜索',
+      nav_history: '观看历史',
+      nav_updates: '更新',
+      nav_browse: '浏览',
+      nav_settings: '设置',
+      nav_system: '更新与日志',
+      nav_more: '备份与更多',
+      title_library: '影视与动画库',
+      title_search: '全局搜索',
+      title_history: '观看历史',
+      title_updates: '最新剧集更新',
+      title_browse: '浏览影视与动画',
+      title_settings: 'YumiHub TV 设置',
+      title_system: '应用更新与日志',
+      title_more: '备份与局域网桥接',
+      btn_quick_backup: '💾 快速备份',
+      btn_filter_checkbox: '☑ 复选框筛选',
+      btn_quick_search: '搜索',
+      settings_lang_title: '界面语言 (多语言 TV)',
+      settings_appearance_title: 'TV 外观 (主题 · 网格密度 · 字体)',
+      settings_player_title: '播放器与字幕设置',
+      settings_net_title: '网络、代理与 DNS (Tizen 3.0)'
+    },
+    fr: {
+      app_pill: 'Films & Anime uniquement',
+      nav_library: 'Bibliothèque',
+      nav_search: 'Recherche',
+      nav_history: 'Historique',
+      nav_updates: 'Mises à jour',
+      nav_browse: 'Parcourir',
+      nav_settings: 'Paramètres',
+      nav_system: 'MàJ & Journaux',
+      nav_more: 'Sauvegarde',
+      title_library: 'Bibliothèque Films & Anime',
+      title_search: 'Recherche globale',
+      title_history: 'Historique de lecture',
+      title_updates: 'Nouveaux épisodes',
+      title_browse: 'Parcourir Films & Anime',
+      title_settings: 'Paramètres YumiHub TV',
+      title_system: 'Mises à jour & YomiHub-log',
+      title_more: 'Sauvegarde & Pont LAN',
+      btn_quick_backup: '💾 Sauvegarde rapide',
+      btn_filter_checkbox: '☑ Filtres à cases',
+      btn_quick_search: 'Rechercher',
+      settings_lang_title: 'Langue d’affichage (TV multilingue)',
+      settings_appearance_title: 'Apparence TV (Thème · Densité · Police)',
+      settings_player_title: 'Lecteur & Sous-titres',
+      settings_net_title: 'Réseau, Proxy & DNS (Tizen 3.0)'
     }
   };
+
+  var currentLang = 'vi';
 
   function getLang() {
     return currentLang;
   }
 
+  function getLangLabel(lang) {
+    return LANG_LABELS.hasOwnProperty(lang) ? LANG_LABELS[lang] : LANG_LABELS.vi;
+  }
+
   function setLang(lang) {
-    currentLang = (lang === 'en') ? 'en' : 'vi';
+    currentLang = (SUPPORTED_LANGS.indexOf(lang) !== -1) ? lang : 'vi';
     try {
       if (document && document.documentElement) {
         document.documentElement.lang = currentLang;
@@ -312,7 +518,16 @@
 
   function t(key, params) {
     var table = DICT[currentLang] || DICT.vi;
-    var val = table.hasOwnProperty(key) ? table[key] : (DICT.vi.hasOwnProperty(key) ? DICT.vi[key] : key);
+    var val;
+    if (table.hasOwnProperty(key)) {
+      val = table[key];
+    } else if (currentLang !== 'vi' && DICT.en.hasOwnProperty(key)) {
+      val = DICT.en[key];
+    } else if (DICT.vi.hasOwnProperty(key)) {
+      val = DICT.vi[key];
+    } else {
+      val = key;
+    }
     if (params && typeof params === 'object') {
       var k;
       for (k in params) {
@@ -341,7 +556,9 @@
   }
 
   root.YumiI18n = {
+    SUPPORTED_LANGS: SUPPORTED_LANGS,
     getLang: getLang,
+    getLangLabel: getLangLabel,
     setLang: setLang,
     t: t,
     applyDom: applyDom,

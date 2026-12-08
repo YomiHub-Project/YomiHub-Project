@@ -1064,19 +1064,20 @@ button, input {
 .osd-controls-row {
   display: flex;
   flex-direction: row;
+  flex-wrap: wrap;
   align-items: center;
   justify-content: center;
 }
 
 .btn-osd {
-  padding: 12px 22px;
+  padding: 10px 16px;
   border-radius: 12px;
   background: rgba(32, 33, 47, 0.9);
   border: 2px solid #34364A;
   color: #FFFFFF;
-  font-size: 18px;
+  font-size: 16px;
   font-weight: 700;
-  margin: 0 8px;
+  margin: 4px 6px;
   cursor: pointer;
 }
 
@@ -1307,4 +1308,513 @@ button, input {
 
 .player-subtitle-box.sub-xlarge {
   font-size: 52px;
+}
+
+/* ================= 0.6.9 CHECKBOX FILTERS, QUICK BACKUP & EXTENSION REPOS (FLEXBOX ONLY) ================= */
+.quick-backup-btn {
+  border-color: rgba(0, 189, 166, 0.65);
+  color: #4CE0CD;
+  background: rgba(0, 189, 166, 0.14);
+}
+
+.filter-panel {
+  background: #171823;
+  border: 2px solid #292A3A;
+  border-radius: 16px;
+  padding: 18px 22px;
+  margin-bottom: 20px;
+}
+
+.filter-panel-header {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  justify-content: space-between;
+  padding-bottom: 12px;
+  margin-bottom: 14px;
+  border-bottom: 1px solid #292A3A;
+}
+
+.filter-panel-title {
+  font-size: 20px;
+  font-weight: 800;
+  color: #FFFFFF;
+}
+
+.filter-panel-actions {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+}
+
+.filter-mini-btn {
+  padding: 8px 16px;
+  font-size: 16px;
+  margin-right: 0;
+  margin-left: 10px;
+  margin-bottom: 0;
+}
+
+.filter-section {
+  margin-bottom: 14px;
+}
+
+.filter-section:last-child {
+  margin-bottom: 0;
+}
+
+.filter-section-title {
+  font-size: 15px;
+  font-weight: 700;
+  color: #A3A5B8;
+  margin-bottom: 10px;
+}
+
+.filter-checkbox-grid {
+  display: flex;
+  flex-direction: row;
+  flex-wrap: wrap;
+}
+
+.filter-cb-btn {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  padding: 9px 14px;
+  margin-right: 10px;
+  margin-bottom: 10px;
+  border-radius: 10px;
+  background: #14151D;
+  border: 2px solid #292A3A;
+  color: #ECEDF5;
+  font-size: 16px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.filter-cb-box {
+  width: 22px;
+  height: 22px;
+  border-radius: 5px;
+  border: 2px solid #6E7084;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-right: 10px;
+  font-size: 14px;
+  font-weight: 800;
+  flex-shrink: 0;
+}
+
+.filter-cb-btn.is-checked {
+  background: rgba(79, 163, 255, 0.16);
+  border-color: #4FA3FF;
+  color: #FFFFFF;
+}
+
+.filter-cb-btn.is-checked .filter-cb-box {
+  background: #4FA3FF;
+  border-color: #4FA3FF;
+  color: #0B1024;
+}
+
+.filter-cb-btn.is-excluded {
+  background: rgba(255, 107, 154, 0.18);
+  border-color: #FF6B9A;
+  color: #FF8FB3;
+}
+
+.filter-cb-btn.is-excluded .filter-cb-box {
+  background: #FF6B9A;
+  border-color: #FF6B9A;
+  color: #0B1024;
+}
+
+.filter-cb-dir {
+  margin-left: 8px;
+  color: #4FA3FF;
+  font-weight: 800;
+}
+
+.repo-note-box {
+  background: rgba(250, 204, 21, 0.1);
+  border: 1px solid rgba(250, 204, 21, 0.45);
+  border-radius: 10px;
+  padding: 12px 16px;
+  font-size: 15px;
+  color: #FDE68A;
+  margin-bottom: 14px;
+}
+
+.repos-list {
+  display: flex;
+  flex-direction: column;
+}
+
+.repo-row {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  justify-content: space-between;
+  background: #14151D;
+  border: 1px solid #292A3A;
+  border-radius: 10px;
+  padding: 12px 16px;
+  margin-bottom: 8px;
+}
+
+.repo-info {
+  flex: 1;
+  margin-right: 12px;
+}
+
+.repo-name {
+  font-size: 17px;
+  font-weight: 700;
+  color: #FFFFFF;
+}
+
+.repo-url {
+  font-size: 14px;
+  color: #A3A5B8;
+  word-break: break-all;
+}
+
+/* ================= 0.6.9 UPDATES GROUPS & GLOBAL SEARCH BADGES ================= */
+.update-date-heading {
+  font-size: 16px;
+  font-weight: 800;
+  color: #4FA3FF;
+  text-transform: uppercase;
+  letter-spacing: 0.6px;
+  margin: 12px 0 8px 4px;
+}
+
+.update-item-card {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  background: #171823;
+  border: 2px solid #292A3A;
+  border-radius: 14px;
+  padding: 12px 16px;
+  margin-bottom: 10px;
+}
+
+.update-item-main {
+  flex: 1;
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  background: transparent;
+  border: 2px solid transparent;
+  border-radius: 10px;
+  padding: 4px 8px;
+  cursor: pointer;
+  text-align: left;
+  margin-right: 12px;
+}
+
+.update-play-btn {
+  padding: 10px 18px;
+  border-radius: 10px;
+  background: #4FA3FF;
+  border: 2px solid #4FA3FF;
+  color: #0B1024;
+  font-size: 16px;
+  font-weight: 800;
+  cursor: pointer;
+  margin-left: 12px;
+  flex-shrink: 0;
+}
+
+.movie-badge-scope {
+  position: absolute;
+  bottom: 12px;
+  left: 10px;
+  background: rgba(179, 107, 255, 0.88);
+  color: #FFFFFF;
+  font-size: 13px;
+  font-weight: 700;
+  padding: 3px 10px;
+  border-radius: 6px;
+}
+
+.movie-badge-scope.is-lib {
+  background: rgba(0, 189, 166, 0.9);
+  color: #0B1024;
+}
+
+/* ================= 0.6.9 PLAYER DRAWER & SEEK HUD ================= */
+.player-seek-hud {
+  position: absolute;
+  top: 45%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  background: rgba(11, 16, 36, 0.88);
+  border: 2px solid #4FA3FF;
+  color: #FFFFFF;
+  font-size: 32px;
+  font-weight: 800;
+  padding: 16px 34px;
+  border-radius: 16px;
+  z-index: 930;
+  pointer-events: none;
+}
+
+.player-drawer {
+  position: absolute;
+  top: 0;
+  right: 0;
+  width: 470px;
+  height: 100%;
+  background: rgba(20, 21, 29, 0.96);
+  border-left: 2px solid #34364A;
+  z-index: 940;
+  display: flex;
+  flex-direction: column;
+  padding: 24px 22px;
+}
+
+.player-drawer-header {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  justify-content: space-between;
+  padding-bottom: 14px;
+  margin-bottom: 14px;
+  border-bottom: 1px solid #292A3A;
+}
+
+.player-drawer-title {
+  font-size: 22px;
+  font-weight: 800;
+  color: #FFFFFF;
+}
+
+.player-drawer-body {
+  flex: 1;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+}
+
+.drawer-section-title {
+  font-size: 15px;
+  font-weight: 700;
+  color: #A3A5B8;
+  margin-bottom: 8px;
+}
+
+.drawer-option {
+  width: 100%;
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  justify-content: space-between;
+  background: #171823;
+  border: 2px solid #292A3A;
+  border-radius: 10px;
+  padding: 12px 16px;
+  margin-bottom: 8px;
+  color: #ECEDF5;
+  font-size: 17px;
+  font-weight: 600;
+  cursor: pointer;
+  text-align: left;
+}
+
+.drawer-option.is-selected {
+  background: rgba(79, 163, 255, 0.18);
+  border-color: #4FA3FF;
+  color: #FFFFFF;
+}
+
+.drawer-sub {
+  font-size: 14px;
+  color: #A3A5B8;
+}
+
+.drawer-info-box {
+  background: #14151D;
+  border: 1px solid #292A3A;
+  border-radius: 10px;
+  padding: 10px 14px;
+  font-size: 15px;
+  color: #ECEDF5;
+  margin-bottom: 12px;
+}
+
+.drawer-sync-row {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+}
+
+.drawer-url-row {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+}
+
+.drawer-mini {
+  padding: 8px 14px;
+  font-size: 15px;
+  margin: 0 6px 0 0;
+}
+
+.drawer-sites-list {
+  display: flex;
+  flex-direction: column;
+}
+
+.drawer-site-row {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  justify-content: space-between;
+  padding: 7px 10px;
+  border-bottom: 1px solid #20212F;
+  font-size: 14px;
+  color: #D2D5E6;
+}
+
+/* ================= 0.6.9 THEMES (OLED / LIGHT), DENSITY & FONT SCALE ================= */
+.dns-guide-box {
+  background: #14151D;
+  border: 1px solid #292A3A;
+  border-radius: 10px;
+  padding: 12px 14px;
+  font-size: 15px;
+  color: #D2D5E6;
+  line-height: 1.5;
+}
+
+body.theme-oled,
+body.theme-oled .app-shell {
+  background: #000000;
+}
+
+body.theme-oled .sidebar,
+body.theme-oled .more-card,
+body.theme-oled .filter-panel,
+body.theme-oled .movie-card,
+body.theme-oled .update-item-card,
+body.theme-oled .detail-hero,
+body.theme-oled .episode-row {
+  background: #08090D;
+  border-color: #1E202C;
+}
+
+body.theme-light,
+body.theme-light .app-shell {
+  background: #EEF2F8;
+  color: #161822;
+}
+
+body.theme-light .sidebar {
+  background: #FFFFFF;
+  border-right-color: #D5DCE8;
+}
+
+body.theme-light .brand-name,
+body.theme-light .page-title,
+body.theme-light .more-card h3,
+body.theme-light .filter-panel-title,
+body.theme-light .movie-card-title,
+body.theme-light .update-movie,
+body.theme-light .detail-title,
+body.theme-light .ep-name,
+body.theme-light .setting-label,
+body.theme-light .repo-name {
+  color: #141724;
+}
+
+body.theme-light .nav-item {
+  color: #464B63;
+}
+
+body.theme-light .nav-item.is-active {
+  background: rgba(35, 113, 225, 0.14);
+  color: #1449A8;
+  border-color: rgba(35, 113, 225, 0.35);
+}
+
+body.theme-light .more-card,
+body.theme-light .filter-panel,
+body.theme-light .movie-card,
+body.theme-light .update-item-card,
+body.theme-light .update-row,
+body.theme-light .detail-hero,
+body.theme-light .episode-row,
+body.theme-light .empty-state {
+  background: #FFFFFF;
+  border-color: #D5DCE8;
+}
+
+body.theme-light .chip-btn,
+body.theme-light .filter-cb-btn,
+body.theme-light .btn-secondary,
+body.theme-light .page-count,
+body.theme-light .hint-key,
+body.theme-light .bridge-status-pill,
+body.theme-light .status-box,
+body.theme-light .settings-summary-box,
+body.theme-light .dns-guide-box,
+body.theme-light .stat-inner,
+body.theme-light .repo-row {
+  background: #F4F6FB;
+  border-color: #CBD4E4;
+  color: #262A3E;
+}
+
+body.theme-light .tv-input {
+  background: #FFFFFF;
+  border-color: #B8C4DA;
+  color: #161822;
+}
+
+body.theme-light .card-desc,
+body.theme-light .movie-card-meta,
+body.theme-light .update-date,
+body.theme-light .filter-section-title,
+body.theme-light .repo-url,
+body.theme-light .setting-summary-row {
+  color: #535A73;
+}
+
+body.theme-light .repo-note-box {
+  background: #FFF8E1;
+  border-color: #EAB308;
+  color: #713F12;
+}
+
+body.density-compact .movie-card-wrap {
+  width: 16.666%;
+}
+
+body.density-comfortable .movie-card-wrap {
+  width: 20%;
+}
+
+body.density-large .movie-card-wrap {
+  width: 25%;
+}
+
+body.font-large .page-title {
+  font-size: 36px;
+}
+
+body.font-large .nav-item,
+body.font-large .movie-card-title {
+  font-size: 21px;
+}
+
+body.font-xlarge .page-title {
+  font-size: 40px;
+}
+
+body.font-xlarge .nav-item,
+body.font-xlarge .movie-card-title {
+  font-size: 23px;
 }

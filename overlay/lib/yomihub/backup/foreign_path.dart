@@ -6,6 +6,8 @@
 bool isForeignPlatformPath(String path, {required bool windows}) {
   final s = path.trim();
   if (s.isEmpty) return false;
-  final winAbs = RegExp(r'^([A-Za-z]:[\/]|\\)').hasMatch(s);
+  // C:\... , C:/... hoặc \\máy\chia sẻ
+  final winAbs = s.startsWith(r'\\') ||
+      (s.length >= 3 && RegExp(r'[A-Za-z]').hasMatch(s[0]) && s[1] == ':' && (s[2] == r'\' || s[2] == '/'));
   return windows ? !winAbs : winAbs;
 }
