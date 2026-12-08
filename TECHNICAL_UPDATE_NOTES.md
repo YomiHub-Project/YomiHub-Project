@@ -4300,3 +4300,9 @@ Yêu cầu chủ dự án (16:46): log `logs (13).txt` (16–21/11, 3.136 dòng)
   - `release_069.ps1` tải 19 tệp (APK ×9, Windows ×3, `.wgt`, chứng chỉ, Install-YomiHub ×2, SHA256SUMS, changelog, ghi chú kỹ thuật), khoảng 8–9 MB/s. Kiểm kích thước 19/19 khớp.
   - `post_release_069.ps1`: `releases/latest = v0.6.9`, HEAD SHA256SUMS 200, README ← README_069.
   - Kiểm 19 link tải trong README đều trả 200; README không còn chữ "0.6.8".
+
+### Còn lại cho bản sau (0.6.10)
+- **Ẩn "Ebook & PDF" trên bản TV.** Chủ dự án chọn "Ẩn trên TV" ngày 08/12/2026: TV chỉ phim/anime. Mã đã sửa, chưa dựng lại hay phát hành.
+  - `more_screen.dart`: thêm `showEbookPdfEntry => !isTv`; màn Thêm chỉ hiện mục khi giá trị này đúng. `isTv` gồm `IS_TV_BUILD` và cả máy TV chạy APK điện thoại.
+  - `reader_hub_screen.dart`: nếu ai mở thẳng `/ebookPdf` trên TV thì chỉ hiện "Tính năng này không có trên bản TV". Đây là lối vào duy nhất; Tizen không có tính năng này.
+  - Test `overlay/test/yh_0610_tv_ebook_test.dart` (2 ca) cùng `yh_069_fixes_test.dart`: 10/10 đạt. `dart analyze` không có lỗi mới; còn 1 cảnh báo cũ `unnecessary_non_null_assertion` ở `more_screen.dart:47`.

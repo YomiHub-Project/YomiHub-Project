@@ -13,6 +13,10 @@ import 'package:mangayomi/utils/constant.dart';
 import 'package:mangayomi/utils/platform_utils.dart';
 import 'package:mangayomi/models/manga.dart';
 
+/// Whether More shows "Ebook & PDF" (and whether `/ebookPdf` may open).
+/// Hidden on Android TV / Samsung TV builds: TV is film/anime only.
+bool get showEbookPdfEntry => !isTv;
+
 class MoreScreen extends ConsumerStatefulWidget {
   const MoreScreen({super.key});
 
@@ -116,11 +120,14 @@ class MoreScreenState extends ConsumerState<MoreScreen> {
               icon: Icons.public,
               title: l10n.browser,
             ),
-            ListTileWidget(
-              onTap: () => context.push('/ebookPdf'),
-              icon: Icons.menu_book_outlined,
-              title: 'Ebook & PDF',
-            ),
+            // 0.6.10: Ebook & PDF is a reading feature; the TV builds are
+            // film/anime only (owner decision 08/12/2026), so hide it there.
+            if (showEbookPdfEntry)
+              ListTileWidget(
+                onTap: () => context.push('/ebookPdf'),
+                icon: Icons.menu_book_outlined,
+                title: 'Ebook & PDF',
+              ),
             ListTileWidget(
               onTap: () => context.push('/airdropQuickshare'),
               icon: Icons.share_outlined,

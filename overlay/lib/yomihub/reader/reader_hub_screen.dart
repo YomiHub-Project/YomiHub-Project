@@ -9,6 +9,7 @@ import 'package:mangayomi/yomihub/ebook/ebook_converter.dart';
 import 'package:mangayomi/yomihub/reader/ebook_reader_screen.dart';
 import 'package:mangayomi/yomihub/reader/ilovepdf.dart';
 import 'package:mangayomi/yomihub/reader/pdf_reader_screen.dart';
+import 'package:mangayomi/modules/more/more_screen.dart' show showEbookPdfEntry;
 
 /// More > "Ebook & PDF": open books from the device without adding them to
 /// the library (Calibre / Sigil-style formats are converted to EPUB).
@@ -59,6 +60,13 @@ class _ReaderHubScreenState extends State<ReaderHubScreen> {
 
   @override
   Widget build(BuildContext context) {
+    // 0.6.10: hidden on TV (More hides the entry too); guard deep links.
+    if (!showEbookPdfEntry) {
+      return Scaffold(
+        appBar: AppBar(title: const Text('Ebook & PDF')),
+        body: Center(child: Text(tr('Tính năng này không có trên bản TV'))),
+      );
+    }
     return Scaffold(
       appBar: AppBar(title: const Text('Ebook & PDF')),
       body: ListView(
