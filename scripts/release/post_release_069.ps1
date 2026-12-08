@@ -30,9 +30,4 @@ Log "README.md <- README_069.md (autosave/git day len main)"
 # 3) Issue #2
 $iss = Invoke-RestMethod -Headers $h "$api/issues/2"
 Log "Issue #2: $($iss.state) - $($iss.title)"
-if ($iss.state -eq 'open') {
-  $body = "Đã xử lý trong **YomiHub 0.6.9** (https://github.com/$repo/releases/tag/v0.6.9): nhật ký ứng dụng ghi rõ mã/phiên bản/kho của tiện ích và chi tiết lỗi kho (JSON hỏng tự sửa, kho 404 tạm bỏ qua 3 ngày, lỗi 5xx/Read failed chỉ là cảnh báo gọn). Nếu còn gặp lỗi, vui lòng mở issue mới kèm tệp YomiHub-log.txt.`n`nFixed in YomiHub 0.6.9 – please open a new issue with YomiHub-log.txt if the problem persists."
-  Invoke-RestMethod -Method Post -Headers $h -ContentType 'application/json; charset=utf-8' -Body ([Text.Encoding]::UTF8.GetBytes((@{ body = $body } | ConvertTo-Json))) "$api/issues/2/comments" | Out-Null
-  Invoke-RestMethod -Method Patch -Headers $h -ContentType 'application/json; charset=utf-8' -Body ([Text.Encoding]::UTF8.GetBytes((@{ state = 'closed'; state_reason = 'completed' } | ConvertTo-Json))) "$api/issues/2" | Out-Null
-  Log 'Issue #2: da binh luan + dong'
-}
+# 0.6.9: chi doc trang thai, KHONG binh luan/dong issue (chu du an khong yeu cau trong 0.6.9)
