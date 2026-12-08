@@ -1,4 +1,5 @@
 import 'package:mangayomi/yomihub/i18n/yomi_tr.dart';
+import 'package:mangayomi/utils/log/logger.dart';
 import 'dart:async';
 import 'dart:convert';
 import 'dart:ffi';
@@ -170,14 +171,46 @@ class WinVpnBackend {
     final dir = await _dataDir();
     final cfg = File(p.join(dir.path, 'xray_$purpose.json'));
     await cfg.writeAsString(configJson);
-    final proc = await WinProc.start('xray', _xrayExe, ['run', '-c', cfg.path], workingDirectory: _bin);
-    if (!await WinProc.waitPort(httpPort, timeout: const Duration(seconds: 10))) {
-      final why = proc.log.where((l) => l.contains('Failed') || l.contains('failed') || l.contains('error')).join('\n');
+    // 0.6.9: log 15/11, 21/11, 06/12 chỉ có "Xray không khởi động được" (không chi tiết).
+    // Chạy thử đúng dòng lệnh trên máy chủ dự án: Xray 26.3.27 lên cổng sau ~1,3 s, nhưng
+    // lần chạy đầu sau khi cài (Defender quét xray.exe) có thể > 10 s. Nay: chờ tối đa 25 s,
+    // dừng sớm nếu tiến trình đã thoát, thử lại 1 lần, và lỗi luôn kèm mã thoát + dòng log cuối.
+    String why = '';
+    for (var attempt = 1; attempt <= 2; attempt++) {
+      final sw = Stopwatch()..start();
+      final proc = await WinProc.start('xray', WinProc.shortPath(_xrayExe), ['run', '-c', WinProc.shortPath(cfg.path)],
+          workingDirectory: WinProc.shortPath(_bin));
+      var up = false;
+      while (sw.elapsed < const Duration(seconds: 25)) {
+        if (await WinProc.waitPort(httpPort, timeout: const Duration(seconds: 1))) {
+          up = true;
+          break;
+        }
+        if (!proc.alive) break; // thoát sớm (config lỗi, thiếu DLL, bị chặn)
+      }
+      if (up) {
+        if (attempt > 1 || sw.elapsed.inSeconds >= 5) {
+          AppLogger.log('[VPN] Xray ($purpose) lên cổng $httpPort sau ${sw.elapsed.inMilliseconds} ms (lần $attempt)',
+              logLevel: LogLevel.info, always: true);
+        }
+        _xray = proc;
+        _xrayFor = purpose;
+        return;
+      }
+      final alive = proc.alive;
+      final tail = proc.log.where((l) => l.trim().isNotEmpty).toList();
+      final last = tail.length > 8 ? tail.sublist(tail.length - 8) : tail;
+      why = [
+        alive
+            ? 'tiến trình vẫn chạy nhưng cổng $httpPort không mở sau ${sw.elapsed.inSeconds} s'
+            : 'tiến trình đã thoát sau ${sw.elapsed.inMilliseconds} ms',
+        ...last,
+      ].join('\n');
       await proc.kill();
-      throw PlatformException(code: 'xray', message: tr('Xray không khởi động được{p0}', {'p0': why.isEmpty ? '' : ':\n$why'}));
+      AppLogger.log('[VPN] Xray ($purpose) lần $attempt không khởi động: $why', logLevel: LogLevel.warning);
+      if (attempt == 1) await Future.delayed(const Duration(milliseconds: 800));
     }
-    _xray = proc;
-    _xrayFor = purpose;
+    throw PlatformException(code: 'xray', message: tr('Xray không khởi động được{p0}', {'p0': why.isEmpty ? '' : ':\n$why'}));
   }
 
   Future<void> _xrayStop() async {
