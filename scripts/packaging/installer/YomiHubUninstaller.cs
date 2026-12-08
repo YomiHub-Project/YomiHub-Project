@@ -364,8 +364,12 @@ namespace YomiHubUninstaller
             {
                 Type shellType = Type.GetTypeFromProgID("WScript.Shell");
                 dynamic shell = Activator.CreateInstance(shellType);
-                dynamic sc = shell.CreateShortcut(lnk);
-                string target = (string)sc.TargetPath;
+                // đọc qua bản sao tên ASCII (WScript.Shell không mở được tên có dấu)
+                string probe = Path.Combine(Path.GetTempPath(), "yh_lnk_probe_" + Guid.NewGuid().ToString("N").Substring(0, 6) + ".lnk");
+                File.Copy(lnk, probe, true);
+                string target;
+                try { dynamic sc = shell.CreateShortcut(probe); target = (string)sc.TargetPath; }
+                finally { try { File.Delete(probe); } catch (Exception) { } }
                 if (target != null && target.StartsWith(root, StringComparison.OrdinalIgnoreCase))
                 {
                     TryDeleteFile(lnk);

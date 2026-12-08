@@ -373,11 +373,15 @@ namespace YomiHubInstaller
             {
                 Type shellType = Type.GetTypeFromProgID("WScript.Shell");
                 dynamic shell = Activator.CreateInstance(shellType);
-                dynamic shortcut = shell.CreateShortcut(shortcutPath);
+                // WScript.Shell chỉ lưu được tên tệp ANSI ("Gỡ cài đặt…" lỗi) -> lưu tên ASCII tạm rồi đổi tên.
+                string tmp = Path.Combine(Path.GetDirectoryName(shortcutPath), "yh_tmp_" + Guid.NewGuid().ToString("N").Substring(0, 8) + ".lnk");
+                dynamic shortcut = shell.CreateShortcut(tmp);
                 shortcut.TargetPath = targetPath;
                 shortcut.WorkingDirectory = Path.GetDirectoryName(targetPath);
                 shortcut.Description = description;
                 shortcut.Save();
+                if (File.Exists(shortcutPath)) File.Delete(shortcutPath);
+                File.Move(tmp, shortcutPath);
             }
             catch (Exception ex) { Program.Log("tao loi tat loi " + shortcutPath + ": " + ex.Message); }
         }
