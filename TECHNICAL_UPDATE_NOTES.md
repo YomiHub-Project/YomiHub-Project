@@ -4303,6 +4303,13 @@ Yêu cầu chủ dự án (16:46): log `logs (13).txt` (16–21/11, 3.136 dòng)
 
 - **09/12 07:33 – Gỡ cài đặt qua Cài đặt Windows (WIN_07):** chủ dự án tự gỡ thử trên một máy Windows khác và báo **ĐẠT**. Bằng chứng là lời xác nhận của chủ dự án; máy dựng không có log của lần gỡ này. Trên máy dựng, YomiHub 0.6.9 vẫn cài (Programs and Features "YomiHub 0.6.9 – 483 MB").
 - **09/12 07:32 – Xoá `D:\yh\backup_win_069`** (0,99 GB) theo lựa chọn "Xoá luôn" của chủ dự án. Trước khi xoá đã kiểm dữ liệu YomiHub đang dùng (`Documents\YomiHub`, `%APPDATA%\YomiHub`) còn nguyên.
+- **09/12 07:40–08:05 – Website (repo Yomi-Website, GitHub Pages) cập nhật cho 0.6.9**, commit `d196e50` + `036fcf1`:
+  - Tải về VI/EN: liên kết v0.6.9; dung lượng + SHA-256 cho 18 tệp, khớp `digest` của từng asset trên GitHub Release; thêm SHA-256 cho gói `.wgt`; ghi chú gỡ cài đặt Windows và giới hạn Windows 10/11 x64; liên kết `TECHNICAL_UPDATE_NOTES.md`.
+  - Trang chủ VI/EN: mục "Có gì mới trong 0.6.9" (3 cải tiến Windows, 10 tính năng Samsung TV, 7 lỗi đã sửa – đếm theo changelog), 2 thẻ tính năng Samsung TV và Windows, sửa mô tả Tizen 4.0+ thành 3.0+.
+  - Hướng dẫn VI/EN: cài trên Windows (thư mục mặc định `%LOCALAPPDATA%\YomiHub`, cài đè, giới hạn), mục mới "Gỡ cài đặt trên Windows" (`#go-cai-dat-windows`), tính năng Samsung TV 0.6.9 và "Cài gói .wgt lên TV" (`#cai-wgt`). Quyền riêng tư giữ nguyên (URL cố định).
+  - Các khẳng định đều đối chiếu mã: `YomiHubSetup.cs` (tham số dòng lệnh, `DefaultDir`, chặn gốc ổ/thư mục hệ thống, lối tắt "Gỡ cài đặt YomiHub"), `YomiHubUninstaller.cs` (`/quiet`, ô "Xoá cả dữ liệu người dùng", giữ `Documents\YomiHub`), `tizen/js` (sao lưu nhanh, OLED, lệch phụ đề, tự phát tiếp).
+  - Kiểm tra: 8 trang trả về HTTP 200; 19/19 liên kết tải trên trang Tải về trả về 200; không có lỗi JS; đã chụp màn hình Trang chủ, Tải về và Hướng dẫn. `docs/` của repo này vẫn là trang chuyển hướng nên giữ nguyên.
+  - Chưa làm: bản WordPress (`wp_export.py` cần Python, máy dựng không có), nên trang WordPress của YomiHub vẫn là 0.6.7.
 ### Còn lại cho bản sau (0.6.10)
 - **Ẩn "Ebook & PDF" trên bản TV.** Chủ dự án chọn "Ẩn trên TV" ngày 08/12/2026: TV chỉ phim/anime. Mã đã sửa, chưa dựng lại hay phát hành.
   - `more_screen.dart`: thêm `showEbookPdfEntry => !isTv`; màn Thêm chỉ hiện mục khi giá trị này đúng. `isTv` gồm `IS_TV_BUILD` và cả máy TV chạy APK điện thoại.
