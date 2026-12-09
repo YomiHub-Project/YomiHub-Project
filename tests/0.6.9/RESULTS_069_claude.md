@@ -18,7 +18,7 @@ Kết quả chỉ ghi "ĐẠT" khi có bằng chứng kèm theo. Mục chưa ki�
 | WIN_04 | appxbundle: `Identity Version=0.6.9.0`, ký bằng chứng chỉ YomiHub | ĐẠT (kiểm tĩnh) | – |
 | WIN_05 | zip portable: giải nén, chạy `YomiHub.exe 0.6.9+63`; M-Extension-Server và Tor tự chạy; đóng app thì mọi tiến trình con thoát | ĐẠT | ảnh `PRIVATE_*` (giữ trên máy) |
 | WIN_06 | Cài appxbundle thật | CHƯA KIỂM: cần quyền quản trị để tin cậy `YomiHub-RootCA.cer` | – |
-| WIN_07 | Gỡ cài đặt từ Cài đặt › Ứng dụng của Windows thật | CHƯA KIỂM: chủ dự án tự kiểm (xem ghi chú) | – |
+| WIN_07 | Gỡ cài đặt từ Cài đặt › Ứng dụng của Windows thật | ĐẠT – chủ dự án tự kiểm trên máy Windows khác (09/12/2026) | xác nhận của chủ dự án |
 
 Lỗi tìm thấy và đã sửa trong lúc kiểm:
 1. Cài đè khi app đang mở: Windows còn khoá `app_links_plugin.dll` vài giây, nên giải nén lỗi giữa chừng. Đã thêm chờ hết khoá và thử lại khi giải nén.

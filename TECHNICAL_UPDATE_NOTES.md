@@ -1,4 +1,4 @@
-# YomiHub — Ghi chú kỹ thuật cập nhật
+﻿# YomiHub — Ghi chú kỹ thuật cập nhật
 
 **BẮT BUỘC ĐỌC TRƯỚC MỖI LẦN CẬP NHẬT** — sau khi đã đọc toàn bộ thư mục bắt buộc `A.I Brain - Second Brain/` (00–12).
 
@@ -4301,6 +4301,8 @@ Yêu cầu chủ dự án (16:46): log `logs (13).txt` (16–21/11, 3.136 dòng)
   - `post_release_069.ps1`: `releases/latest = v0.6.9`, HEAD SHA256SUMS 200, README ← README_069.
   - Kiểm 19 link tải trong README đều trả 200; README không còn chữ "0.6.8".
 
+- **09/12 07:33 – Gỡ cài đặt qua Cài đặt Windows (WIN_07):** chủ dự án tự gỡ thử trên một máy Windows khác và báo **ĐẠT**. Bằng chứng là lời xác nhận của chủ dự án; máy dựng không có log của lần gỡ này. Trên máy dựng, YomiHub 0.6.9 vẫn cài (Programs and Features "YomiHub 0.6.9 – 483 MB").
+- **09/12 07:32 – Xoá `D:\yh\backup_win_069`** (0,99 GB) theo lựa chọn "Xoá luôn" của chủ dự án. Trước khi xoá đã kiểm dữ liệu YomiHub đang dùng (`Documents\YomiHub`, `%APPDATA%\YomiHub`) còn nguyên.
 ### Còn lại cho bản sau (0.6.10)
 - **Ẩn "Ebook & PDF" trên bản TV.** Chủ dự án chọn "Ẩn trên TV" ngày 08/12/2026: TV chỉ phim/anime. Mã đã sửa, chưa dựng lại hay phát hành.
   - `more_screen.dart`: thêm `showEbookPdfEntry => !isTv`; màn Thêm chỉ hiện mục khi giá trị này đúng. `isTv` gồm `IS_TV_BUILD` và cả máy TV chạy APK điện thoại.
