@@ -4309,7 +4309,7 @@ Yêu cầu chủ dự án (16:46): log `logs (13).txt` (16–21/11, 3.136 dòng)
   - Hướng dẫn VI/EN: cài trên Windows (thư mục mặc định `%LOCALAPPDATA%\YomiHub`, cài đè, giới hạn), mục mới "Gỡ cài đặt trên Windows" (`#go-cai-dat-windows`), tính năng Samsung TV 0.6.9 và "Cài gói .wgt lên TV" (`#cai-wgt`). Quyền riêng tư giữ nguyên (URL cố định).
   - Các khẳng định đều đối chiếu mã: `YomiHubSetup.cs` (tham số dòng lệnh, `DefaultDir`, chặn gốc ổ/thư mục hệ thống, lối tắt "Gỡ cài đặt YomiHub"), `YomiHubUninstaller.cs` (`/quiet`, ô "Xoá cả dữ liệu người dùng", giữ `Documents\YomiHub`), `tizen/js` (sao lưu nhanh, OLED, lệch phụ đề, tự phát tiếp).
   - Kiểm tra: 8 trang trả về HTTP 200; 19/19 liên kết tải trên trang Tải về trả về 200; không có lỗi JS; đã chụp màn hình Trang chủ, Tải về và Hướng dẫn. `docs/` của repo này vẫn là trang chuyển hướng nên giữ nguyên.
-  - Chưa làm: bản WordPress (`wp_export.py` cần Python, máy dựng không có), nên trang WordPress của YomiHub vẫn là 0.6.7.
+  - WordPress (08:05–08:30): chủ dự án đồng ý cài Python → Python 3.12.10 (winget, người dùng hiện tại) + beautifulsoup4; `wp_export.py hub` (commit Yomi-Website `b79cd06`); chủ dự án đăng nhập WordPress.com trong Cốc Cốc → ghi 8 trang ID 4–11 qua Claude in Chrome. 8 trang công khai HTTP 200, 6 trang có 0.6.9 (2 trang quyền riêng tư không đổi), đã chụp ảnh `/`, `/tai-ve/`, `/en/`, `/en-guide/`.
 ### Còn lại cho bản sau (0.6.10)
 - **Ẩn "Ebook & PDF" trên bản TV.** Chủ dự án chọn "Ẩn trên TV" ngày 08/12/2026: TV chỉ phim/anime. Mã đã sửa, chưa dựng lại hay phát hành.
   - `more_screen.dart`: thêm `showEbookPdfEntry => !isTv`; màn Thêm chỉ hiện mục khi giá trị này đúng. `isTv` gồm `IS_TV_BUILD` và cả máy TV chạy APK điện thoại.
