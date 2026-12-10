@@ -67,6 +67,7 @@ import 'package:mangayomi/services/http/m_client.dart';
 import 'package:mangayomi/services/m_extension_server.dart';
 import 'package:mangayomi/yomihub/mes/yomi_mes.dart';
 import 'package:mangayomi/yomihub/vpn/win/win_vpn.dart';
+import 'package:mangayomi/yomihub/win/win_process.dart';
 import 'package:mangayomi/yomihub/player/yomi_pip.dart';
 import 'package:mangayomi/services/download_manager/m_downloader.dart';
 import 'package:mangayomi/src/rust/frb_generated.dart';
@@ -650,16 +651,24 @@ class _MyAppState extends ConsumerState<MyApp>
     // Workaround for libepoxy error when closing app; caused by media-kit
     if (Platform.isLinux) exit(0);
     if (Platform.isWindows) {
-      // YomiHub 0.1.7: give the Windows system proxy back (VPN "whole
-      // computer") and stop tor.exe / xray.exe / the server JVM before the
-      // window goes away; never block closing for more than 4 s.
+      // 0.7.0: closing showed a black window for 15–30 s (taskkill of the JVM
+      // and tor one after another, then windowManager.destroy() waiting for
+      // the engine / media_kit). Now: hide the window at once, give the
+      // Windows system proxy back (VPN "whole computer", ≤ 2 s), end every
+      // helper process with TerminateProcess and leave the process.
+      final sw = Stopwatch()..start();
       try {
-        await Future.wait([
-          WinVpnBackend.instance.shutdown(),
-          YomiMes.stop(),
-        ]).timeout(const Duration(seconds: 4));
+        await windowManager.hide();
       } catch (_) {}
-      await windowManager.destroy();
+      try {
+        await WinVpnBackend.instance.setSystemProxy(null).timeout(const Duration(seconds: 2));
+      } catch (_) {}
+      final killed = WinProc.killAllNow();
+      AppLogger.log('[Thoát] Đóng cửa sổ: dừng $killed tiến trình phụ trong ${sw.elapsedMilliseconds} ms', always: true);
+      try {
+        await AppLogger.flush().timeout(const Duration(milliseconds: 800));
+      } catch (_) {}
+      exit(0);
     }
   }
 

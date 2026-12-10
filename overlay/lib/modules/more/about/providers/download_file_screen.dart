@@ -21,6 +21,8 @@ import 'package:url_launcher/url_launcher.dart';
 import 'package:mangayomi/yomihub/update/drive_update.dart';
 import 'package:mangayomi/yomihub/update/apk_variant_picker.dart';
 import 'package:mangayomi/utils/log/logger.dart';
+import 'package:mangayomi/yomihub/vpn/win/win_vpn.dart';
+import 'package:mangayomi/yomihub/win/win_process.dart';
 
 class DownloadFileScreen extends ConsumerStatefulWidget {
   final (String, String, String, List<dynamic>) updateAvailable;
@@ -531,8 +533,19 @@ class _DownloadFileScreenState extends ConsumerState<DownloadFileScreen> {
   /// M-Extension-Server). The installer now starts detached and the app
   /// closes itself after a short pause (log flushed first).
   static Future<void> _closeForUpdate() async {
-    AppLogger.log('[Cập nhật] Đã mở trình cài đặt – YomiHub tự đóng để cập nhật');
-    await Future<void>.delayed(const Duration(milliseconds: 1500));
+    AppLogger.log('[Cập nhật] Đã mở trình cài đặt – YomiHub tự đóng để cập nhật', always: true);
+    // 0.7.0: free the files the installer replaces (JRE of M-Extension-Server,
+    // tor.exe…) right away and restore the Windows system proxy.
+    if (Platform.isWindows) {
+      try {
+        await WinVpnBackend.instance.setSystemProxy(null).timeout(const Duration(seconds: 2));
+      } catch (_) {}
+      WinProc.killAllNow();
+    }
+    try {
+      await AppLogger.flush().timeout(const Duration(milliseconds: 800));
+    } catch (_) {}
+    await Future<void>.delayed(const Duration(milliseconds: 300));
     exit(0);
   }
 

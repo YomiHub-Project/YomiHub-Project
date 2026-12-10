@@ -129,6 +129,23 @@ class WinProc {
     }
   }
 
+  /// 0.7.0: ends every helper at once (TerminateProcess, no taskkill round
+  /// trip) – used when the window closes or the app quits for an update.
+  /// Grandchildren (lyrebird under tor.exe) are in the same Job object and
+  /// die when YomiHub exits. Returns how many were still running.
+  static int killAllNow() {
+    var n = 0;
+    for (final w in [..._all]) {
+      if (w._exited) continue;
+      n++;
+      try {
+        Process.killPid(w.pid);
+      } catch (_) {}
+      w._markExited();
+    }
+    return n;
+  }
+
   /// Folder holding the helper programs shipped with YomiHub for Windows.
   static String get binDir => p.join(p.dirname(Platform.resolvedExecutable), 'yomihub_bin');
 
