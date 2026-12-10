@@ -759,15 +759,16 @@ class _MangaHomeScreenState extends ConsumerState<MangaHomeScreen> {
                                 }
                                 // 0.6.6 (UI-19): shrink above the keyboard
                                 // and keep clear of the gesture bar.
+                                // 0.7.0 (A2): drop .clamp(200.0, ...) so landscape +
+                                // keyboard never pushes Reset/Filter off-screen.
                                 final kb = MediaQuery.viewInsetsOf(context).bottom;
+                                final avail = MediaQuery.sizeOf(context).height - kb;
                                 return Padding(
                                   padding: EdgeInsets.only(bottom: kb),
                                   child: SafeArea(
                                   top: false,
                                   child: SizedBox(
-                                  height: ((MediaQuery.sizeOf(context).height - kb) * 0.85)
-                                      .clamp(200.0, double.infinity)
-                                      .toDouble(),
+                                  height: avail > 0 ? avail * 0.85 : 0.0,
                                   child: YomiFilterSheet(
                                     source: source,
                                     filters: filters,
