@@ -444,14 +444,22 @@ class _YomiFilterSheetState extends State<YomiFilterSheet> {
               // push the Filter button off the row.
               if (widget.onLoadFilter != null)
                 Flexible(
-                  child: TextButton.icon(
-                    icon: const Icon(Icons.refresh, size: 16),
-                    label: Text(
-                      tr('Nạp bộ lọc'),
-                      maxLines: 1,
-                      overflow: TextOverflow.ellipsis,
-                    ),
-                    onPressed: widget.onLoadFilter,
+                  child: LayoutBuilder(
+                    builder: (context, box) => box.maxWidth < 72
+                        ? IconButton(
+                            tooltip: tr('Nạp bộ lọc'),
+                            icon: const Icon(Icons.refresh, size: 18),
+                            onPressed: widget.onLoadFilter,
+                          )
+                        : TextButton.icon(
+                            icon: const Icon(Icons.refresh, size: 16),
+                            label: Text(
+                              tr('Nạp bộ lọc'),
+                              maxLines: 1,
+                              overflow: TextOverflow.ellipsis,
+                            ),
+                            onPressed: widget.onLoadFilter,
+                          ),
                   ),
                 ),
               IconButton(
