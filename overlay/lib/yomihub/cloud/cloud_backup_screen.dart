@@ -115,7 +115,8 @@ class _CloudBackupScreenState extends ConsumerState<CloudBackupScreen> {
       if (prompt == null) {
         await pr.completeAuth();
       } else if (pr.authKind == CloudAuthKind.deviceCode) {
-        if (prompt.url != null) {
+        // 0.7.0: Windows Google sign-in already opened the browser itself.
+        if (prompt.url != null && !prompt.browserOpened) {
           launchUrl(Uri.parse(prompt.url!), mode: LaunchMode.externalApplication);
         }
         if (prompt.userCode != null) {
@@ -123,7 +124,7 @@ class _CloudBackupScreenState extends ConsumerState<CloudBackupScreen> {
         }
         BuildContext? dialogCtx;
         if (mounted) {
-          _showDeviceCode(prompt, onBuilt: (ctx) => dialogCtx = ctx);
+          _showDeviceCode(prompt, provider: pr, onBuilt: (ctx) => dialogCtx = ctx);
         }
         try {
           await pr.completeAuth();
@@ -149,6 +150,7 @@ class _CloudBackupScreenState extends ConsumerState<CloudBackupScreen> {
 
   void _showDeviceCode(
     CloudAuthPrompt prompt, {
+    required CloudProvider provider,
     required void Function(BuildContext ctx) onBuilt,
   }) {
     showDialog(
@@ -156,21 +158,53 @@ class _CloudBackupScreenState extends ConsumerState<CloudBackupScreen> {
       barrierDismissible: false,
       builder: (ctx) {
         onBuilt(ctx);
+        final hasCode = (prompt.userCode ?? '').isNotEmpty;
         return AlertDialog(
           title: Text(tr('Đăng nhập')),
-          content: Column(
-            mainAxisSize: MainAxisSize.min,
-            children: [
-              Text(prompt.message),
-              const SizedBox(height: 16),
-              SelectableText(prompt.userCode ?? '',
-                  style: const TextStyle(fontSize: 28, fontWeight: FontWeight.bold, letterSpacing: 3)),
-              const SizedBox(height: 8),
-              Text(tr('(Mã đã được chép vào bộ nhớ tạm)'), style: const TextStyle(fontSize: 12)),
-              const SizedBox(height: 16),
-              const LinearProgressIndicator(),
-            ],
+          content: SingleChildScrollView(
+            child: Column(
+              mainAxisSize: MainAxisSize.min,
+              children: [
+                Text(prompt.message),
+                const SizedBox(height: 16),
+                if (hasCode) ...[
+                  SelectableText(prompt.userCode!,
+                      style: const TextStyle(fontSize: 28, fontWeight: FontWeight.bold, letterSpacing: 3)),
+                  const SizedBox(height: 8),
+                  Text(tr('(Mã đã được chép vào bộ nhớ tạm)'), style: const TextStyle(fontSize: 12)),
+                ] else if (prompt.url != null)
+                  // 0.7.0: browser sign-in (Windows) – show the link so it can be
+                  // copied into any browser when the default one did not open.
+                  SelectableText(prompt.url!, maxLines: 3, style: const TextStyle(fontSize: 11)),
+                const SizedBox(height: 16),
+                const LinearProgressIndicator(),
+              ],
+            ),
           ),
+          // 0.7.0: the dialog used to have no buttons, so a sign-in that never
+          // came back kept the screen blocked for up to 5 minutes.
+          actions: [
+            if (prompt.url != null)
+              TextButton(
+                onPressed: () => launchUrl(Uri.parse(prompt.url!), mode: LaunchMode.externalApplication),
+                child: Text(tr('Mở lại trình duyệt')),
+              ),
+            if (prompt.url != null && !hasCode)
+              TextButton(
+                onPressed: () => Clipboard.setData(ClipboardData(text: prompt.url!)),
+                child: Text(tr('Chép liên kết')),
+              ),
+            TextButton(
+              onPressed: () async {
+                await provider.cancelAuth();
+                // Providers without a cancellable wait (device-code polling)
+                // still close the dialog; completeAuth's own pop wins otherwise.
+                await Future<void>.delayed(const Duration(milliseconds: 300));
+                if (ctx.mounted) Navigator.of(ctx).pop();
+              },
+              child: Text(tr('Hủy')),
+            ),
+          ],
         );
       },
     );

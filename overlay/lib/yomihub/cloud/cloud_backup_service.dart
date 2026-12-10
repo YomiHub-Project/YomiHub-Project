@@ -35,7 +35,12 @@ class CloudAuthPrompt {
   /// Code to type on that page (device-code flow).
   final String? userCode;
   final String message;
-  CloudAuthPrompt({this.url, this.userCode, required this.message});
+
+  /// 0.7.0: true when the app already opened [url] in the system browser
+  /// (Windows loopback sign-in) – the screen then only shows the waiting
+  /// dialog (with "Mở lại trình duyệt" / "Hủy") instead of opening it again.
+  final bool browserOpened;
+  CloudAuthPrompt({this.url, this.userCode, required this.message, this.browserOpened = false});
 }
 
 typedef CloudConfig = Map<String, String>;
@@ -82,6 +87,10 @@ abstract class CloudProvider {
   /// the pasted code; for credential providers it simply verifies them.
   Future<CloudAuthPrompt?> beginAuth();
   Future<void> completeAuth({String? pastedCode});
+
+  /// 0.7.0: stops a sign-in that is waiting (browser loopback / device code)
+  /// when the user taps "Hủy" in the waiting dialog. Default: nothing to stop.
+  Future<void> cancelAuth() async {}
 
   Future<void> upload(File file);
   Future<List<CloudFile>> list();
@@ -366,10 +375,37 @@ class GoogleDriveProvider extends CloudProvider with _OAuth {
   // 0.5.9: loopback (PKCE) state for the Windows "Sign in with Google" flow.
   _PkceLoopbackSession? _pkce;
 
+  /// 0.7.0: session currently waiting for Google's redirect (so [cancelAuth]
+  /// can stop it – completeAuth() clears [_pkce] before waiting).
+  _PkceLoopbackSession? _waiting;
+
+  /// 0.7.0: Windows always signs in through the browser with the built-in
+  /// desktop client, also when an older version left a built-in client
+  /// (`builtin_client` = tv/desktop) in the saved config. A Client ID the
+  /// user typed himself (no `builtin_client`) keeps the device-code flow.
   bool get _useLoopback =>
       Platform.isWindows &&
-      (config['client_id'] ?? '').isEmpty &&
-      YomiGoogleOAuth.hasDesktopClient;
+      YomiGoogleOAuth.hasDesktopClient &&
+      ((config['client_id'] ?? '').isEmpty || (config['builtin_client'] ?? '').isNotEmpty);
+
+  /// 0.7.0: one log line per sign-in attempt so a report like "Bản dựng này
+  /// chưa có cấu hình đăng nhập Google" can be traced (no secret values).
+  void _logAuthDiag(String route) {
+    AppLogger.log(
+      '[Google Drive] Đăng nhập: luồng=$route, windows=${Platform.isWindows}, '
+      'desktopClient=${YomiGoogleOAuth.hasDesktopClient}, deviceClient=${YomiGoogleOAuth.hasDeviceClient}, '
+      'clientIdĐãLưu=${(config['client_id'] ?? '').isNotEmpty}, builtin=${config['builtin_client'] ?? '-'}',
+      always: true,
+    );
+  }
+
+  @override
+  Future<void> cancelAuth() async {
+    final s = _waiting ?? _pkce;
+    _waiting = null;
+    _pkce = null;
+    await s?.abort();
+  }
 
   void _applyBuiltInDeviceClient() {
     if ((config['client_id'] ?? '').isEmpty && YomiGoogleOAuth.hasDeviceClient) {
@@ -389,7 +425,15 @@ class GoogleDriveProvider extends CloudProvider with _OAuth {
   @override
   Future<CloudAuthPrompt?> beginAuth() async {
     if (_useLoopback) {
-      await _pkce?.abort();
+      _logAuthDiag('loopback');
+      await cancelAuth();
+      // 0.7.0: drop a built-in client left by an older version so the
+      // browser sign-in starts clean (completeAuth stores the desktop client).
+      if ((config['builtin_client'] ?? '').isNotEmpty) {
+        config.remove('client_id');
+        config.remove('client_secret');
+        config.remove('builtin_client');
+      }
       final pkce = await _PkceLoopbackSession.start(host: '127.0.0.1');
       _pkce = pkce;
       final url = Uri.https('accounts.google.com', '/o/oauth2/v2/auth', {
@@ -403,19 +447,27 @@ class GoogleDriveProvider extends CloudProvider with _OAuth {
         'access_type': 'offline',
         'prompt': 'consent',
       });
-      AppLogger.log('[Google Drive] Mở trình duyệt để đăng nhập Google (loopback ${pkce.server.port})');
-      // Opened by the shell, so the screen's prompt==null branch goes straight
-      // to completeAuth(), which waits for Google's redirect.
-      if (!await _openExternalBrowser(url.toString())) {
-        await pkce.abort();
-        _pkce = null;
-        throw Exception(tr('Không mở được trình duyệt để đăng nhập Google'));
+      AppLogger.log('[Google Drive] Mở trình duyệt để đăng nhập Google (loopback ${pkce.server.port})', always: true);
+      // 0.7.0: return a prompt (was null) so the screen shows a waiting dialog
+      // with the link, "Mở lại trình duyệt" and "Hủy" – before, "Tiếp tục"
+      // looked dead for up to 5 minutes while completeAuth() waited. When the
+      // shell could not open the browser the screen retries with url_launcher.
+      final opened = await _openExternalBrowser(url.toString());
+      if (!opened) {
+        AppLogger.log('[Google Drive] rundll32 không mở được trình duyệt – thử url_launcher', logLevel: LogLevel.warning);
       }
-      return null;
+      return CloudAuthPrompt(
+        url: url.toString(),
+        message: tr('Đăng nhập Google trong trình duyệt vừa mở rồi quay lại YomiHub. Nếu trình duyệt chưa mở, bấm "Mở lại trình duyệt" hoặc chép liên kết dưới đây.'),
+        browserOpened: opened,
+      );
     }
+    _logAuthDiag('device');
     _applyBuiltInDeviceClient();
     if ((config['client_id'] ?? '').isEmpty) {
-      throw Exception(tr('Bản dựng này chưa có cấu hình đăng nhập Google – hãy nhập Client ID và Client secret riêng'));
+      throw CloudInputError(Platform.isWindows
+          ? tr('Bản cài YomiHub này thiếu cấu hình đăng nhập Google cho Windows – hãy cài lại bản mới nhất, hoặc dùng mục "Google Drive – Client ID"')
+          : tr('Bản dựng này chưa có cấu hình đăng nhập Google – hãy nhập Client ID và Client secret riêng'));
     }
     return _deviceStart(
       'https://oauth2.googleapis.com/device/code',
@@ -430,11 +482,20 @@ class GoogleDriveProvider extends CloudProvider with _OAuth {
       return _devicePoll({'client_secret': config['client_secret'] ?? ''});
     }
     _pkce = null;
-    final code = await pkce.waitForCode(
-      serviceName: 'Google',
-      timeoutMessage: tr('Google Drive: hết thời gian chờ đăng nhập'),
-      okHeading: 'YomiHub: đã đăng nhập Google',
-    );
+    _waiting = pkce;
+    final String code;
+    try {
+      code = await pkce.waitForCode(
+        serviceName: 'Google',
+        timeoutMessage: tr('Google Drive: hết thời gian chờ đăng nhập'),
+        okHeading: 'YomiHub: đã đăng nhập Google',
+      );
+    } on StateError {
+      // 0.7.0: the server was closed by cancelAuth() ("Hủy" in the dialog).
+      throw CloudInputError(tr('Đã hủy đăng nhập Google'));
+    } finally {
+      if (identical(_waiting, pkce)) _waiting = null;
+    }
     final r = await _client.post(
       Uri.parse(tokenUrl),
       headers: {'Content-Type': 'application/x-www-form-urlencoded'},
@@ -453,7 +514,7 @@ class GoogleDriveProvider extends CloudProvider with _OAuth {
     config['client_secret'] = YomiGoogleOAuth.desktopClientSecret;
     config['builtin_client'] = 'desktop';
     _storeTokens(t);
-    AppLogger.log('[Google Drive] Đã đăng nhập ${config['account_email'] ?? 'Google'}');
+    AppLogger.log('[Google Drive] Đã đăng nhập ${config['account_email'] ?? 'Google'}', always: true);
   }
 
   Future<Map<String, String>> _h() async => {'Authorization': 'Bearer ${await accessToken()}'};
