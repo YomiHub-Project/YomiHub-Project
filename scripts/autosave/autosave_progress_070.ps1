@@ -1,4 +1,4 @@
-﻿# autosave_progress_070.ps1 - YomiHub 0.7.0 (10/12/2026, chep tu 069; 5 phut/lan theo quy tac 30). PUSH TAT mac dinh (dieu phoi: khong push khi khoi dong) - dat $doPush = $true khi chu du an cho phep
+﻿# autosave_progress_070.ps1 - YomiHub 0.7.0 (10/12/2026, chep tu 069; 5 phut/lan theo quy tac 30). PUSH BAT tu 10/12 15:5x (chu du an: tiep tuc luu phien 5 phut/lan, quy tac 30)
 # Moi 5 phut:
 #  1) Claude: commit + push co chon loc (TECHNICAL_UPDATE_NOTES, Second Brain, overlay, docs, scripts...) nhu autosave_progress_070.ps1
 #  2) Antigravity + Codex + PROGRESS: chup cac tep NOTES/REVIEW/BRIEF/bao cao (*.md, *.csv, *.json nho) trong audit/audit-0.7.0/{antigravity,codex,coordination}
@@ -15,7 +15,7 @@ $paths = @('TECHNICAL_UPDATE_NOTES.md','README.md','AGENTS.md','BUILDING.md','.g
 $agentDirs = @('audit\audit-0.7.0\antigravity','audit\audit-0.7.0\codex','audit\audit-0.7.0\coordination','audit\audit-0.7.0\copilot')
 $snapRoot = Join-Path $root 'audit\audit-0.7.0\backup\autosave'
 New-Item -ItemType Directory -Force $snapRoot | Out-Null
-$doPush = $false
+$doPush = $true
 $lastSig = ''
 $lastPatch = ''
 $end = (Get-Date).AddHours(24)
@@ -82,4 +82,5 @@ while((Get-Date) -lt $end){
   Start-Sleep 300
 }
 L '=== autosave 070 ket thuc ==='
+
 
