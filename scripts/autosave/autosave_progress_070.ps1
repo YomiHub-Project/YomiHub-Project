@@ -18,6 +18,62 @@ New-Item -ItemType Directory -Force $snapRoot | Out-Null
 $doPush = $true
 $lastSig = ''
 $lastPatch = ''
+# --- Watchdog (10/12/2026) ---
+$wdLog = Join-Path $root 'logs\watchdog_070.txt'
+$wdAlert = Join-Path $root 'jobs\ALERT_STALL_070.txt'
+$script:wdPrevCpu = $null; $script:wdPrevSig = ''; $script:wdStall = 0; $script:wdStallSince = $null
+function W($m){ Add-Content $wdLog ("{0:dd/MM HH:mm:ss} {1}" -f (Get-Date), $m) -Encoding UTF8 }
+function WatchdogCycle {
+  # (a) co viec dung dang chay? run_070_main / run_*_main, hoac job trong pending / pending_fast
+  $procs = Get-CimInstance Win32_Process -ErrorAction SilentlyContinue
+  $pipes = @($procs | Where-Object { $_.CommandLine -match 'run_0\d+_main\.ps1|build_0\d+(_android6?|)\.ps1' })
+  $jobs  = @(Get-ChildItem (Join-Path $root 'jobs\pending'),(Join-Path $root 'jobs\pending_fast') -File -Filter *.ps1 -ErrorAction SilentlyContinue)
+  $busy  = ($pipes.Count -gt 0) -or ($jobs.Count -gt 0)
+  $names = 'java','gradle','dart','dartvm','dartaotruntime','flutter','gen_snapshot','cargo','rustc','msbuild','cl','link','clang','ld.lld','node'
+  $cpu = [double](Get-Process -Name $names -ErrorAction SilentlyContinue | Measure-Object CPU -Sum).Sum
+  $pids = @($pipes | ForEach-Object { $_.ProcessId })
+  if ($pids.Count) { $cpu += [double](Get-Process -Id $pids -ErrorAction SilentlyContinue | Measure-Object CPU -Sum).Sum }
+  $logs = @(Get-Item (Join-Path $root 'audit\audit-0.7.0\release\main_build_070.log') -ErrorAction SilentlyContinue) +
+          @(Get-ChildItem (Join-Path $root 'logs') -File -Filter 'b0*.txt' -ErrorAction SilentlyContinue) +
+          @(Get-ChildItem (Join-Path $root 'jobs\done') -File -Filter *.log -ErrorAction SilentlyContinue)
+  $sig = ($logs | Sort-Object LastWriteTimeUtc -Descending | Select-Object -First 3 | ForEach-Object { "$($_.Name)|$($_.Length)|$($_.LastWriteTimeUtc.Ticks)" }) -join ';'
+  $dCpu = if ($script:wdPrevCpu -ne $null) { [math]::Round($cpu - $script:wdPrevCpu, 1) } else { -1 }
+  $logMoved = ($sig -ne $script:wdPrevSig)
+  if ($busy -and -not $logMoved -and $dCpu -ge 0 -and $dCpu -lt 5) {
+    $script:wdStall++; if (-not $script:wdStallSince) { $script:wdStallSince = (Get-Date).AddMinutes(-5) }
+  } else { $script:wdStall = 0; $script:wdStallSince = $null }
+  $what = if ($pipes.Count) { ($pipes | ForEach-Object { ([regex]::Match($_.CommandLine, '(run_0\d+_main|build_0\d+\w*)\.ps1[^"]*')).Value } | Select-Object -First 2) -join ' + ' } elseif ($jobs.Count) { ($jobs | Select-Object -First 3 | ForEach-Object Name) -join ', ' } else { '(khong co viec dung)' }
+  # (b) Antigravity: chua du DONE ma 30 phut khong cap nhat NOTES/patches/r*
+  $ag = Join-Path $root 'audit\audit-0.7.0\antigravity'
+  $agNote = ''
+  if (Test-Path $ag) {
+    $briefs = @(Get-ChildItem $ag -Filter 'BRIEF_antigravity_070_r*.md' -ErrorAction SilentlyContinue | Sort-Object Name)
+    if ($briefs.Count) {
+      $rr = ([regex]::Match($briefs[-1].Name, '_(r\d+)\.md')).Groups[1].Value
+      $grp = @([regex]::Matches((Get-Content $briefs[-1].FullName -Raw -Encoding UTF8), '(?m)^## Nhóm (\w)') | ForEach-Object { $_.Groups[1].Value })
+      $done = @($grp | Where-Object { Test-Path (Join-Path $ag "DONE_070_${rr}_$_.txt") })
+      if ($grp.Count -and $done.Count -lt $grp.Count) {
+        $recent = Get-ChildItem $ag -Recurse -File -ErrorAction SilentlyContinue | Where-Object { $_.LastWriteTime -gt (Get-Date).AddMinutes(-30) } | Select-Object -First 1
+        $miss = ($grp | Where-Object { $done -notcontains $_ }) -join ''
+        if (-not $recent) { $agNote = " | AGENT_IDLE Antigravity $rr (chua xong nhom $miss, 30 phut khong ghi tep)"; W "AGENT_IDLE Antigravity $rr thieu DONE nhom $miss" }
+        else { $agNote = " | Antigravity $rr dang lam (thieu $miss)" }
+      }
+    }
+  }
+  # (c) runner con song?
+  $ra = Get-Item (Join-Path $root 'jobs\runner_alive.txt') -ErrorAction SilentlyContinue
+  $raNote = if (-not $ra) { ' | runner_alive: KHONG CO' } elseif ($ra.LastWriteTime -lt (Get-Date).AddMinutes(-2)) { (' | RUNNER_STALE {0:N0} phut' -f ((Get-Date) - $ra.LastWriteTime).TotalMinutes) } else { '' }
+  if ($script:wdStall -ge 2) {
+    $mins = [int]((Get-Date) - $script:wdStallSince).TotalMinutes
+    $msg = "STALL: $what dung yen ~$mins phut (log khong doi, CPU +$dCpu s/5 phut)"
+    W $msg
+    Set-Content $wdAlert ("{0:dd/MM HH:mm:ss} {1}`r`nLog moi nhat: {2}`r`nClaude: kiem CPU/log, xu ly ngay roi xoa tep nay." -f (Get-Date), $msg, $sig) -Encoding UTF8
+  } else {
+    $st = if ($busy) { "OK dang dung: $what (CPU +$dCpu s, log $(if($logMoved){'doi'}else{'dung'}), dem $($script:wdStall))" } else { 'OK khong co viec dung' }
+    W ($st + $agNote + $raNote)
+  }
+  $script:wdPrevCpu = $cpu; $script:wdPrevSig = $sig
+}
 $end = (Get-Date).AddHours(24)
 L "=== autosave 070 bat dau (PID $PID) ==="
 while((Get-Date) -lt $end){
@@ -79,8 +135,9 @@ while((Get-Date) -lt $end){
       Pop-Location
     }
   } catch { L "LOI extrepo: $_"; try { Pop-Location } catch {} }
-  Start-Sleep 300
-}
+  # 4) GIAM SAT (10/12/2026, yeu cau chu du an 21:15): kiem tien trinh co THAT SU lam viec khong. Chi bao, KHONG giet tien trinh.
+  try { WatchdogCycle } catch { L "LOI watchdog: $_" }
+  Start-Sleep 300}
 L '=== autosave 070 ket thuc ==='
 
 
