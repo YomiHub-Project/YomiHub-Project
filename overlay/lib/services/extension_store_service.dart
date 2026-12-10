@@ -273,8 +273,9 @@ class ExtensionStoreService {
                   client,
                   visited: visited,
                 );
-                if (redirected != null && redirected.sources.isNotEmpty)
+                if (redirected != null && redirected.sources.isNotEmpty) {
                   return redirected;
+                }
               }
               repoName =
                   (repoJson['meta']?['name'] ?? repoJson['name']) as String?;
