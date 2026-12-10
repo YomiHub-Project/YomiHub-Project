@@ -1936,5 +1936,6 @@
   "Đã hủy đăng nhập Google": "Přihlášení Google zrušeno",
   "Đăng nhập Google trong trình duyệt vừa mở rồi quay lại YomiHub. Nếu trình duyệt chưa mở, bấm \"Mở lại trình duyệt\" hoặc chép liên kết dưới đây.": "Přihlaste se ke Googlu v právě otevřeném prohlížeči a vraťte se do YomiHub. Pokud se prohlížeč neotevřel, klepněte na „Znovu otevřít prohlížeč“ nebo zkopírujte odkaz níže.",
   "Mở lại trình duyệt": "Znovu otevřít prohlížeč",
-  "Tính năng này không có trên bản TV": "Tato funkce není ve verzi pro TV k dispozici"
+  "Tính năng này không có trên bản TV": "Tato funkce není ve verzi pro TV k dispozici",
+  "Phiên đăng nhập {p0} đã hết hạn hoặc bị thu hồi – hãy kết nối lại trong Sao lưu đám mây.": "Přihlášení k {p0} vypršelo nebo bylo odvoláno – znovu se připojte v Zálohování do cloudu."
 }

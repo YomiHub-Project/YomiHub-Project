@@ -56,4 +56,16 @@ void main() {
       expect(src, contains('!prompt.browserOpened'));
     });
   });
-}
+
+  test('0.7.0: refresh token invalid_grant clears the session and asks to reconnect', () {
+    final src = File('lib/yomihub/cloud/cloud_backup_service.dart')
+        .readAsStringSync()
+        .replaceAll('\r\n', '\n');
+    final i = src.indexOf('Future<String> accessToken()');
+    expect(i, greaterThan(0));
+    final body = src.substring(i, src.indexOf('void _storeTokens', i));
+    expect(body, contains("invalid_grant"));
+    expect(body, contains("..remove('refresh_token')"));
+    expect(body, contains('throw CloudInputError'));
+    expect(body.indexOf('invalid_grant'), lessThan(body.indexOf('_storeTokens(')));
+  });}

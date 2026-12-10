@@ -1936,5 +1936,6 @@
   "Đã hủy đăng nhập Google": "Вхід через Google скасовано",
   "Đăng nhập Google trong trình duyệt vừa mở rồi quay lại YomiHub. Nếu trình duyệt chưa mở, bấm \"Mở lại trình duyệt\" hoặc chép liên kết dưới đây.": "Увійдіть у Google у щойно відкритому браузері та поверніться до YomiHub. Якщо браузер не відкрився, натисніть «Відкрити браузер знову» або скопіюйте посилання нижче.",
   "Mở lại trình duyệt": "Відкрити браузер знову",
-  "Tính năng này không có trên bản TV": "Ця функція недоступна у версії для ТБ"
+  "Tính năng này không có trên bản TV": "Ця функція недоступна у версії для ТБ",
+  "Phiên đăng nhập {p0} đã hết hạn hoặc bị thu hồi – hãy kết nối lại trong Sao lưu đám mây.": "Вхід у {p0} закінчився або був відкликаний – підключіться знову в розділі «Хмарне резервування»."
 }

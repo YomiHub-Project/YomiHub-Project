@@ -2164,5 +2164,6 @@
   "Đã hủy đăng nhập Google": "Google oturum açma iptal edildi",
   "Đăng nhập Google trong trình duyệt vừa mở rồi quay lại YomiHub. Nếu trình duyệt chưa mở, bấm \"Mở lại trình duyệt\" hoặc chép liên kết dưới đây.": "Az önce açılan tarayıcıda Google\u0027a giriş yapın, ardından YomiHub\u0027a dönün. Tarayıcı açılmadıysa \"Tarayıcıyı yeniden aç\"a dokunun veya aşağıdaki bağlantıyı kopyalayın.",
   "Mở lại trình duyệt": "Tarayıcıyı yeniden aç",
-  "Tính năng này không có trên bản TV": "Bu özellik TV sürümünde kullanılamaz"
+  "Tính năng này không có trên bản TV": "Bu özellik TV sürümünde kullanılamaz",
+  "Phiên đăng nhập {p0} đã hết hạn hoặc bị thu hồi – hãy kết nối lại trong Sao lưu đám mây.": "{p0} oturumunun süresi doldu veya iptal edildi – Bulut yedeklemede yeniden bağlanın."
 }

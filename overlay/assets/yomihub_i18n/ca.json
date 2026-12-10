@@ -1936,5 +1936,6 @@
   "Đã hủy đăng nhập Google": "S\u0027ha cancel·lat l\u0027inici de sessió de Google",
   "Đăng nhập Google trong trình duyệt vừa mở rồi quay lại YomiHub. Nếu trình duyệt chưa mở, bấm \"Mở lại trình duyệt\" hoặc chép liên kết dưới đây.": "Inicieu la sessió a Google al navegador que s\u0027acaba d\u0027obrir i torneu a YomiHub. Si no s\u0027ha obert cap navegador, toqueu \"Torna a obrir el navegador\" o copieu l\u0027enllaç de sota.",
   "Mở lại trình duyệt": "Torna a obrir el navegador",
-  "Tính năng này không có trên bản TV": "Aquesta funció no està disponible a la versió per a TV"
+  "Tính năng này không có trên bản TV": "Aquesta funció no està disponible a la versió per a TV",
+  "Phiên đăng nhập {p0} đã hết hạn hoặc bị thu hồi – hãy kết nối lại trong Sao lưu đám mây.": "La sessió de {p0} ha caducat o s\u0027ha revocat – torneu a connectar-vos a Còpia al núvol."
 }

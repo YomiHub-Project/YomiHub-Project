@@ -1936,5 +1936,6 @@
   "Đã hủy đăng nhập Google": "Google-aanmelding geannuleerd",
   "Đăng nhập Google trong trình duyệt vừa mở rồi quay lại YomiHub. Nếu trình duyệt chưa mở, bấm \"Mở lại trình duyệt\" hoặc chép liên kết dưới đây.": "Meld je aan bij Google in de browser die net is geopend en ga terug naar YomiHub. Als er geen browser is geopend, tik je op \"Browser opnieuw openen\" of kopieer je de link hieronder.",
   "Mở lại trình duyệt": "Browser opnieuw openen",
-  "Tính năng này không có trên bản TV": "Deze functie is niet beschikbaar in de tv-versie"
+  "Tính năng này không có trên bản TV": "Deze functie is niet beschikbaar in de tv-versie",
+  "Phiên đăng nhập {p0} đã hết hạn hoặc bị thu hồi – hãy kết nối lại trong Sao lưu đám mây.": "De aanmelding bij {p0} is verlopen of ingetrokken – maak opnieuw verbinding in Cloudback-up."
 }

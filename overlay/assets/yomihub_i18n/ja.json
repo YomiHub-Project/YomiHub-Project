@@ -2164,5 +2164,6 @@
   "Đã hủy đăng nhập Google": "Google ログインをキャンセルしました",
   "Đăng nhập Google trong trình duyệt vừa mở rồi quay lại YomiHub. Nếu trình duyệt chưa mở, bấm \"Mở lại trình duyệt\" hoặc chép liên kết dưới đây.": "開いたブラウザで Google にログインしてから YomiHub に戻ってください。ブラウザが開かない場合は「ブラウザを再度開く」を押すか、下のリンクをコピーしてください。",
   "Mở lại trình duyệt": "ブラウザを再度開く",
-  "Tính năng này không có trên bản TV": "この機能は TV 版では利用できません"
+  "Tính năng này không có trên bản TV": "この機能は TV 版では利用できません",
+  "Phiên đăng nhập {p0} đã hết hạn hoặc bị thu hồi – hãy kết nối lại trong Sao lưu đám mây.": "{p0} のログインが期限切れか取り消されました。クラウドバックアップで再接続してください。"
 }

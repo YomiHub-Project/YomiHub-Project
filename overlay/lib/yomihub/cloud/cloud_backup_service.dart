@@ -263,6 +263,20 @@ mixin _OAuth on CloudProvider {
         ...refreshExtra,
       }),
     );
+    // 0.7.0: refresh token hết hạn/bị thu hồi (Google "invalid_grant" – ví dụ ứng dụng OAuth
+    // ở chế độ Testing hết hạn sau 7 ngày, hoặc người dùng gỡ quyền) → xoá phiên để màn hình
+    // hiện "Chưa kết nối" và báo rõ cần kết nối lại, thay vì lỗi HTTP 400 khó hiểu mỗi lần sao lưu.
+    if ((r.statusCode == 400 || r.statusCode == 401) &&
+        (r.body.contains('invalid_grant') || r.body.contains('invalid_token'))) {
+      config
+        ..remove('access_token')
+        ..remove('refresh_token')
+        ..remove('expires_at');
+      await CloudBackupService.instance.save(this);
+      throw CloudInputError(tr(
+          'Phiên đăng nhập {p0} đã hết hạn hoặc bị thu hồi – hãy kết nối lại trong Sao lưu đám mây.',
+          {'p0': displayName}));
+    }
     _storeTokens(_json(r, '$displayName token refresh'));
     await CloudBackupService.instance.save(this);
     return config['access_token']!;

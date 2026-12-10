@@ -2164,5 +2164,6 @@
   "Đã hủy đăng nhập Google": "Google sign-in cancelled",
   "Đăng nhập Google trong trình duyệt vừa mở rồi quay lại YomiHub. Nếu trình duyệt chưa mở, bấm \"Mở lại trình duyệt\" hoặc chép liên kết dưới đây.": "Sign in to Google in the browser that just opened, then return to YomiHub. If no browser opened, tap \"Open browser again\" or copy the link below.",
   "Mở lại trình duyệt": "Open browser again",
-  "Tính năng này không có trên bản TV": "This feature is not available on the TV version"
+  "Tính năng này không có trên bản TV": "This feature is not available on the TV version",
+  "Phiên đăng nhập {p0} đã hết hạn hoặc bị thu hồi – hãy kết nối lại trong Sao lưu đám mây.": "Your {p0} sign-in has expired or was revoked – reconnect it in Cloud backup."
 }

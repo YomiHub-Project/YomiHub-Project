@@ -1936,5 +1936,6 @@
   "Đã hủy đăng nhập Google": "Google సైన్-ఇన్ రద్దు చేయబడింది",
   "Đăng nhập Google trong trình duyệt vừa mở rồi quay lại YomiHub. Nếu trình duyệt chưa mở, bấm \"Mở lại trình duyệt\" hoặc chép liên kết dưới đây.": "ఇప్పుడే తెరిచిన బ్రౌజర్‌లో Google‌కు సైన్ ఇన్ చేసి YomiHub‌కు తిరిగి రండి. బ్రౌజర్ తెరవకపోతే \"బ్రౌజర్‌ను మళ్లీ తెరువు\" నొక్కండి లేదా దిగువ లింక్‌ను కాపీ చేయండి.",
   "Mở lại trình duyệt": "బ్రౌజర్‌ను మళ్లీ తెరువు",
-  "Tính năng này không có trên bản TV": "ఈ ఫీచర్ TV వెర్షన్‌లో అందుబాటులో లేదు"
+  "Tính năng này không có trên bản TV": "ఈ ఫీచర్ TV వెర్షన్‌లో అందుబాటులో లేదు",
+  "Phiên đăng nhập {p0} đã hết hạn hoặc bị thu hồi – hãy kết nối lại trong Sao lưu đám mây.": "{p0} సైన్-ఇన్ గడువు ముగిసింది లేదా రద్దు చేయబడింది – క్లౌడ్ బ్యాకప్‌లో మళ్లీ కనెక్ట్ చేయండి."
 }

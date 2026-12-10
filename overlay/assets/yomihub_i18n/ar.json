@@ -2164,5 +2164,6 @@
   "Đã hủy đăng nhập Google": "تم إلغاء تسجيل الدخول إلى Google",
   "Đăng nhập Google trong trình duyệt vừa mở rồi quay lại YomiHub. Nếu trình duyệt chưa mở, bấm \"Mở lại trình duyệt\" hoặc chép liên kết dưới đây.": "سجّل الدخول إلى Google في المتصفح الذي فُتح للتو ثم عُد إلى YomiHub. إذا لم يُفتح المتصفح، اضغط \"فتح المتصفح مجددًا\" أو انسخ الرابط أدناه.",
   "Mở lại trình duyệt": "فتح المتصفح مجددًا",
-  "Tính năng này không có trên bản TV": "هذه الميزة غير متاحة في إصدار التلفاز"
+  "Tính năng này không có trên bản TV": "هذه الميزة غير متاحة في إصدار التلفاز",
+  "Phiên đăng nhập {p0} đã hết hạn hoặc bị thu hồi – hãy kết nối lại trong Sao lưu đám mây.": "انتهت صلاحية تسجيل الدخول إلى {p0} أو تم إلغاؤه – أعد الاتصال من النسخ الاحتياطي السحابي."
 }

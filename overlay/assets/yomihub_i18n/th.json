@@ -2164,5 +2164,6 @@
   "Đã hủy đăng nhập Google": "ยกเลิกการลงชื่อเข้าใช้ Google แล้ว",
   "Đăng nhập Google trong trình duyệt vừa mở rồi quay lại YomiHub. Nếu trình duyệt chưa mở, bấm \"Mở lại trình duyệt\" hoặc chép liên kết dưới đây.": "ลงชื่อเข้าใช้ Google ในเบราว์เซอร์ที่เพิ่งเปิด แล้วกลับมาที่ YomiHub หากเบราว์เซอร์ไม่เปิด ให้แตะ \"เปิดเบราว์เซอร์อีกครั้ง\" หรือคัดลอกลิงก์ด้านล่าง",
   "Mở lại trình duyệt": "เปิดเบราว์เซอร์อีกครั้ง",
-  "Tính năng này không có trên bản TV": "ฟีเจอร์นี้ไม่มีในเวอร์ชันทีวี"
+  "Tính năng này không có trên bản TV": "ฟีเจอร์นี้ไม่มีในเวอร์ชันทีวี",
+  "Phiên đăng nhập {p0} đã hết hạn hoặc bị thu hồi – hãy kết nối lại trong Sao lưu đám mây.": "การลงชื่อเข้าใช้ {p0} หมดอายุหรือถูกเพิกถอน – โปรดเชื่อมต่อใหม่ในการสำรองข้อมูลบนคลาวด์"
 }

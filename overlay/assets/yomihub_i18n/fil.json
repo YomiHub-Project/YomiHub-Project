@@ -1936,5 +1936,6 @@
   "Đã hủy đăng nhập Google": "Kinansela ang Google sign-in",
   "Đăng nhập Google trong trình duyệt vừa mở rồi quay lại YomiHub. Nếu trình duyệt chưa mở, bấm \"Mở lại trình duyệt\" hoặc chép liên kết dưới đây.": "Mag-sign in sa Google sa browser na kabubukas lang, pagkatapos ay bumalik sa YomiHub. Kung walang nabuksang browser, i-tap ang \"Buksan muli ang browser\" o kopyahin ang link sa ibaba.",
   "Mở lại trình duyệt": "Buksan muli ang browser",
-  "Tính năng này không có trên bản TV": "Hindi available ang feature na ito sa TV na bersyon"
+  "Tính năng này không có trên bản TV": "Hindi available ang feature na ito sa TV na bersyon",
+  "Phiên đăng nhập {p0} đã hết hạn hoặc bị thu hồi – hãy kết nối lại trong Sao lưu đám mây.": "Nag-expire o binawi ang pag-sign in sa {p0} – ikonekta ulit sa Cloud backup."
 }

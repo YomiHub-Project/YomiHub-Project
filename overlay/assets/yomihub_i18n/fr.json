@@ -2164,5 +2164,6 @@
   "Đã hủy đăng nhập Google": "Connexion Google annulée",
   "Đăng nhập Google trong trình duyệt vừa mở rồi quay lại YomiHub. Nếu trình duyệt chưa mở, bấm \"Mở lại trình duyệt\" hoặc chép liên kết dưới đây.": "Connectez-vous à Google dans le navigateur qui vient de s\u0027ouvrir, puis revenez sur YomiHub. Si aucun navigateur ne s\u0027est ouvert, appuyez sur « Rouvrir le navigateur » ou copiez le lien ci-dessous.",
   "Mở lại trình duyệt": "Rouvrir le navigateur",
-  "Tính năng này không có trên bản TV": "Cette fonctionnalité n\u0027est pas disponible dans la version TV"
+  "Tính năng này không có trên bản TV": "Cette fonctionnalité n\u0027est pas disponible dans la version TV",
+  "Phiên đăng nhập {p0} đã hết hạn hoặc bị thu hồi – hãy kết nối lại trong Sao lưu đám mây.": "La connexion à {p0} a expiré ou a été révoquée – reconnectez-la dans Sauvegarde cloud."
 }

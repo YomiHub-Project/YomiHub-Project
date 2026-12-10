@@ -1936,5 +1936,6 @@
   "Đã hủy đăng nhập Google": "已取消 Google 登入",
   "Đăng nhập Google trong trình duyệt vừa mở rồi quay lại YomiHub. Nếu trình duyệt chưa mở, bấm \"Mở lại trình duyệt\" hoặc chép liên kết dưới đây.": "請在剛開啟的瀏覽器中登入 Google，然後返回 YomiHub。如果瀏覽器沒有開啟，請點選「重新開啟瀏覽器」或複製下方連結。",
   "Mở lại trình duyệt": "重新開啟瀏覽器",
-  "Tính năng này không có trên bản TV": "此功能在電視版中無法使用"
+  "Tính năng này không có trên bản TV": "此功能在電視版中無法使用",
+  "Phiên đăng nhập {p0} đã hết hạn hoặc bị thu hồi – hãy kết nối lại trong Sao lưu đám mây.": "{p0} 登入已過期或已被撤銷——請在「雲端備份」中重新連線。"
 }

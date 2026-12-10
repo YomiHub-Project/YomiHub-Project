@@ -1936,5 +1936,6 @@
   "Đã hủy đăng nhập Google": "Prijava z Googlom je preklicana",
   "Đăng nhập Google trong trình duyệt vừa mở rồi quay lại YomiHub. Nếu trình duyệt chưa mở, bấm \"Mở lại trình duyệt\" hoặc chép liên kết dưới đây.": "Prijavite se v Google v pravkar odprtem brskalniku in se vrnite v YomiHub. Če se brskalnik ni odprl, tapnite »Znova odpri brskalnik« ali kopirajte spodnjo povezavo.",
   "Mở lại trình duyệt": "Znova odpri brskalnik",
-  "Tính năng này không có trên bản TV": "Ta funkcija ni na voljo v različici za TV"
+  "Tính năng này không có trên bản TV": "Ta funkcija ni na voljo v različici za TV",
+  "Phiên đăng nhập {p0} đã hết hạn hoặc bị thu hồi – hãy kết nối lại trong Sao lưu đám mây.": "Prijava v {p0} je potekla ali bila preklicana – znova se povežite v Varnostnem kopiranju v oblak."
 }

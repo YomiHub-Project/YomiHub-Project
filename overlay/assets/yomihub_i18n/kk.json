@@ -1936,5 +1936,6 @@
   "Đã hủy đăng nhập Google": "Google арқылы кіру тоқтатылды",
   "Đăng nhập Google trong trình duyệt vừa mở rồi quay lại YomiHub. Nếu trình duyệt chưa mở, bấm \"Mở lại trình duyệt\" hoặc chép liên kết dưới đây.": "Жаңа ашылған браузерде Google-ға кіріп, YomiHub-қа оралыңыз. Браузер ашылмаса, «Браузерді қайта ашу» түймесін басыңыз немесе төмендегі сілтемені көшіріңіз.",
   "Mở lại trình duyệt": "Браузерді қайта ашу",
-  "Tính năng này không có trên bản TV": "Бұл мүмкіндік ТД нұсқасында жоқ"
+  "Tính năng này không có trên bản TV": "Бұл мүмкіндік ТД нұсқасында жоқ",
+  "Phiên đăng nhập {p0} đã hết hạn hoặc bị thu hồi – hãy kết nối lại trong Sao lưu đám mây.": "{p0} жүйесіне кіру мерзімі өтті немесе кері қайтарылды – Бұлттық сақтық көшірмеде қайта қосылыңыз."
 }

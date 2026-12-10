@@ -1936,5 +1936,6 @@
   "Đã hủy đăng nhập Google": "Пријава преко Google-а је отказана",
   "Đăng nhập Google trong trình duyệt vừa mở rồi quay lại YomiHub. Nếu trình duyệt chưa mở, bấm \"Mở lại trình duyệt\" hoặc chép liên kết dưới đây.": "Пријавите се на Google у управо отвореном прегледачу, па се вратите у YomiHub. Ако се прегледач није отворио, додирните „Поново отвори прегледач” или копирајте везу испод.",
   "Mở lại trình duyệt": "Поново отвори прегледач",
-  "Tính năng này không có trên bản TV": "Ова функција није доступна у ТВ верзији"
+  "Tính năng này không có trên bản TV": "Ова функција није доступна у ТВ верзији",
+  "Phiên đăng nhập {p0} đã hết hạn hoặc bị thu hồi – hãy kết nối lại trong Sao lưu đám mây.": "Пријава на {p0} је истекла или је опозвана – поново се повежите у Резервној копији у облаку."
 }

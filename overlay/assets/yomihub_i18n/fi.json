@@ -1936,5 +1936,6 @@
   "Đã hủy đăng nhập Google": "Google-kirjautuminen peruttiin",
   "Đăng nhập Google trong trình duyệt vừa mở rồi quay lại YomiHub. Nếu trình duyệt chưa mở, bấm \"Mở lại trình duyệt\" hoặc chép liên kết dưới đây.": "Kirjaudu Googleen juuri avautuneessa selaimessa ja palaa YomiHubiin. Jos selain ei avautunut, napauta ”Avaa selain uudelleen” tai kopioi alla oleva linkki.",
   "Mở lại trình duyệt": "Avaa selain uudelleen",
-  "Tính năng này không có trên bản TV": "Tämä ominaisuus ei ole käytettävissä TV-versiossa"
+  "Tính năng này không có trên bản TV": "Tämä ominaisuus ei ole käytettävissä TV-versiossa",
+  "Phiên đăng nhập {p0} đã hết hạn hoặc bị thu hồi – hãy kết nối lại trong Sao lưu đám mây.": "{p0}-kirjautuminen on vanhentunut tai peruttu – yhdistä uudelleen kohdassa Pilvivarmuuskopio."
 }

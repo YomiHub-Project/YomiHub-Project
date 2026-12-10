@@ -2164,5 +2164,6 @@
   "Đã hủy đăng nhập Google": "Início de sessão Google cancelado",
   "Đăng nhập Google trong trình duyệt vừa mở rồi quay lại YomiHub. Nếu trình duyệt chưa mở, bấm \"Mở lại trình duyệt\" hoặc chép liên kết dưới đây.": "Inicie sessão no Google no navegador que acabou de abrir e volte ao YomiHub. Se nenhum navegador abriu, toque em \"Abrir o navegador novamente\" ou copie o link abaixo.",
   "Mở lại trình duyệt": "Abrir o navegador novamente",
-  "Tính năng này không có trên bản TV": "Esta funcionalidade não está disponível na versão para TV"
+  "Tính năng này không có trên bản TV": "Esta funcionalidade não está disponível na versão para TV",
+  "Phiên đăng nhập {p0} đã hết hạn hoặc bị thu hồi – hãy kết nối lại trong Sao lưu đám mây.": "A sessão de {p0} expirou ou foi revogada – volte a ligar em Cópia na nuvem."
 }

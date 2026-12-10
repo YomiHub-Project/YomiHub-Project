@@ -2164,5 +2164,6 @@
   "Đã hủy đăng nhập Google": "Login do Google cancelado",
   "Đăng nhập Google trong trình duyệt vừa mở rồi quay lại YomiHub. Nếu trình duyệt chưa mở, bấm \"Mở lại trình duyệt\" hoặc chép liên kết dưới đây.": "Faça login no Google no navegador que acabou de abrir e volte ao YomiHub. Se nenhum navegador abriu, toque em \"Abrir o navegador de novo\" ou copie o link abaixo.",
   "Mở lại trình duyệt": "Abrir o navegador de novo",
-  "Tính năng này không có trên bản TV": "Este recurso não está disponível na versão para TV"
+  "Tính năng này không có trên bản TV": "Este recurso não está disponível na versão para TV",
+  "Phiên đăng nhập {p0} đã hết hạn hoặc bị thu hồi – hãy kết nối lại trong Sao lưu đám mây.": "O login do {p0} expirou ou foi revogado – conecte novamente em Backup na nuvem."
 }

@@ -1936,5 +1936,6 @@
   "Đã hủy đăng nhập Google": "Google-ით შესვლა გაუქმდა",
   "Đăng nhập Google trong trình duyệt vừa mở rồi quay lại YomiHub. Nếu trình duyệt chưa mở, bấm \"Mở lại trình duyệt\" hoặc chép liên kết dưới đây.": "შედით Google-ში ახლახან გახსნილ ბრაუზერში და დაბრუნდით YomiHub-ში. თუ ბრაუზერი არ გაიხსნა, დააჭირეთ „ბრაუზერის ხელახლა გახსნა“ ან დააკოპირეთ ქვემოთ მოცემული ბმული.",
   "Mở lại trình duyệt": "ბრაუზერის ხელახლა გახსნა",
-  "Tính năng này không có trên bản TV": "ეს ფუნქცია ტელევიზორის ვერსიაში მიუწვდომელია"
+  "Tính năng này không có trên bản TV": "ეს ფუნქცია ტელევიზორის ვერსიაში მიუწვდომელია",
+  "Phiên đăng nhập {p0} đã hết hạn hoặc bị thu hồi – hãy kết nối lại trong Sao lưu đám mây.": "{p0}-ში შესვლას ვადა გაუვიდა ან გაუქმდა – ხელახლა დაუკავშირდით ღრუბლოვან სარეზერვო ასლში."
 }

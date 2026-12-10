@@ -1936,5 +1936,6 @@
   "Đã hủy đăng nhập Google": "Anulowano logowanie Google",
   "Đăng nhập Google trong trình duyệt vừa mở rồi quay lại YomiHub. Nếu trình duyệt chưa mở, bấm \"Mở lại trình duyệt\" hoặc chép liên kết dưới đây.": "Zaloguj się do Google w właśnie otwartej przeglądarce, a następnie wróć do YomiHub. Jeśli przeglądarka się nie otworzyła, dotknij „Otwórz przeglądarkę ponownie” lub skopiuj link poniżej.",
   "Mở lại trình duyệt": "Otwórz przeglądarkę ponownie",
-  "Tính năng này không có trên bản TV": "Ta funkcja nie jest dostępna w wersji na TV"
+  "Tính năng này không có trên bản TV": "Ta funkcja nie jest dostępna w wersji na TV",
+  "Phiên đăng nhập {p0} đã hết hạn hoặc bị thu hồi – hãy kết nối lại trong Sao lưu đám mây.": "Logowanie do {p0} wygasło lub zostało cofnięte – połącz ponownie w Kopii zapasowej w chmurze."
 }
