@@ -25,8 +25,9 @@ function Log($m) { $line = "[{0}] {1}" -f (Get-Date -Format HH:mm:ss), $m; Write
 
 # 0.7.0: goi Samsung TV da ky (chi cai duoc tren TV co DUID trong chung chi - ghi ro trong changelog)
 $wgtSrc = "$root\audit\audit-0.7.0\release\tizen\YumiHub-SamsungTV-0.7.0.wgt"
-if (-not (Test-Path $wgtSrc)) { throw "Thieu $wgtSrc" }
-Copy-Item $wgtSrc "$out\YumiHub-SamsungTV-0.7.0.wgt" -Force
+# 0.7.0: tizen_pack_070.ps1 ghi thang vao output\0.7.0 - chi chep khi co ban trong audit
+if (Test-Path $wgtSrc) { Copy-Item $wgtSrc "$out\YumiHub-SamsungTV-0.7.0.wgt" -Force }
+elseif (-not (Test-Path "$out\YumiHub-SamsungTV-0.7.0.wgt")) { throw "Thieu goi .wgt (output va $wgtSrc)" }
 $sums = "$out\SHA256SUMS-0.7.0.txt"
 if ((Test-Path $sums) -and -not (Select-String -Path $sums -Pattern 'YumiHub-SamsungTV-0.7.0.wgt' -Quiet)) {
     $wgtHash = (Get-FileHash "$out\YumiHub-SamsungTV-0.7.0.wgt" -Algorithm SHA256).Hash.ToLower()
