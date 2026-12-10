@@ -56,7 +56,10 @@ void main() {
 
   tearDownAll(() async {
     AppLogger.resetForTest();
-    if (await temp.exists()) await temp.delete(recursive: true);
+    // Windows: Hive still holds the box files open – leave the temp folder.
+    try {
+      if (await temp.exists()) await temp.delete(recursive: true);
+    } on FileSystemException catch (_) {}
   });
 
   setUp(() async {
