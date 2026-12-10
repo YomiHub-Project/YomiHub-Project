@@ -1,4 +1,4 @@
-# avd6_reader_070.ps1 - YomiHub 0.7.0: tren AVD Android 6 mo TestMangaA6 roi cham chuong - kiem trinh doc co mo khong
+﻿# avd6_reader_070.ps1 - YomiHub 0.7.0: tren AVD Android 6 mo TestMangaA6 roi cham chuong - kiem trinh doc co mo khong
 param([string]$apk = '')
 $ErrorActionPreference = 'Continue'
 $root = 'D:\A.I Project\A.I Project - YomiHub Project\YomiHub-Project'
@@ -17,8 +17,9 @@ function TapDesc($re) { $n = Nodes | Where-Object { $_.'content-desc' -match $re
 Start-Sleep 40
 TapDesc 'TestMangaA6'; Start-Sleep 8; Shot 'r01_detail'
 (Nodes | Where-Object { $_.clickable -eq 'true' } | ForEach-Object { "$($_.bounds) [$(($_.'content-desc' -replace '\s+',' '))]" }) | Select-Object -Last 8
-TapDesc '^(Chapter|Chương|Ch\.)'; Start-Sleep 10; Shot 'r02_after_tap'
+& $adb -s $s shell input tap 540 1505; 'tap chapter row 540,1505'; Start-Sleep 10; Shot 'r02_after_tap'
 "top: " + ((& $adb -s $s shell dumpsys activity activities | Select-String 'mResumedActivity') -join '')
 (Nodes | ForEach-Object { $_.'content-desc' } | Where-Object { $_ } | Select-Object -First 8) -join ' | '
 & $adb -s $s emu kill | Out-Null; Start-Sleep 5; Stop-Process $p -Force -ErrorAction SilentlyContinue
 'XONG'
+
