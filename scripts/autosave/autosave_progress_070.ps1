@@ -22,7 +22,7 @@ $lastPatch = ''
 $wdLog = Join-Path $root 'logs\watchdog_070.txt'
 $wdAlert = Join-Path $root 'jobs\ALERT_STALL_070.txt'
 $script:wdPrevCpu = $null; $script:wdPrevSig = ''; $script:wdStall = 0; $script:wdStallSince = $null
-function W($m){ Add-Content $wdLog ("{0:dd/MM HH:mm:ss} {1}" -f (Get-Date), $m) -Encoding UTF8 }
+function W($m){ $line = ("{0:dd/MM HH:mm:ss} {1}" -f (Get-Date), $m); for($i=0;$i -lt 5;$i++){ try { Add-Content $wdLog $line -Encoding UTF8 -ErrorAction Stop; return } catch { Start-Sleep -Milliseconds 400 } }; L "LOI ghi watchdog: $m" }
 function WatchdogCycle {
   # (a) co viec dung dang chay? run_070_main / run_*_main, hoac job trong pending / pending_fast
   $procs = Get-CimInstance Win32_Process -ErrorAction SilentlyContinue
@@ -55,7 +55,7 @@ function WatchdogCycle {
       if ($grp.Count -and $done.Count -lt $grp.Count) {
         $recent = Get-ChildItem $ag -Recurse -File -ErrorAction SilentlyContinue | Where-Object { $_.LastWriteTime -gt (Get-Date).AddMinutes(-30) } | Select-Object -First 1
         $miss = ($grp | Where-Object { $done -notcontains $_ }) -join ''
-        if (-not $recent) { $agNote = " | AGENT_IDLE Antigravity $rr (chua xong nhom $miss, 30 phut khong ghi tep)"; W "AGENT_IDLE Antigravity $rr thieu DONE nhom $miss" }
+        if (-not $recent) { $agNote = " | AGENT_IDLE Antigravity $rr (chua xong nhom $miss, 30 phut khong ghi tep)" }
         else { $agNote = " | Antigravity $rr dang lam (thieu $miss)" }
       }
     }
