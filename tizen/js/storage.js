@@ -22,6 +22,21 @@
     }
   ];
 
+  var SUGGESTED_REPOS = [
+    {
+      id: 'yomihub-official-anime',
+      name: 'YomiHub Official Repo (anime_index.json)',
+      url: 'https://raw.githubusercontent.com/YomiHub-Project/YomiHub-Extension-Repo/main/anime_index.json',
+      mode: 'direct-es5-or-bridge'
+    },
+    {
+      id: 'lan-bridge-catalog',
+      name: 'Cầu nối LAN (ApkBridge /api/catalog)',
+      url: 'http://192.168.1.100:8080/api/catalog',
+      mode: 'lan-bridge'
+    }
+  ];
+
   var MAX_HISTORY = 100;
 
   function safeGet(key, fallback) {
@@ -80,7 +95,17 @@
     var cleanTime = Math.max(0, Math.floor(Number(timeSec) || 0));
     var cleanDur = Math.max(0, Math.floor(Number(durationSec) || 0));
     var prev = map[epKey] || {};
-    var isDone = Boolean(completed) || (cleanDur > 0 && cleanTime >= cleanDur - 2);
+    var cfg = getSettings();
+    var pct = cfg.markSeenPct || 75;
+    var reachedThreshold = false;
+    if (cleanDur > 0) {
+      if (pct >= 100) {
+        reachedThreshold = cleanTime >= Math.max(1, cleanDur - 2);
+      } else {
+        reachedThreshold = (cleanTime / cleanDur) * 100 >= pct;
+      }
+    }
+    var isDone = Boolean(completed) || reachedThreshold;
     map[epKey] = {
       timeSec: isDone && cleanDur > 0 ? cleanDur : cleanTime,
       durationSec: cleanDur || prev.durationSec || 0,
@@ -170,13 +195,125 @@
     } catch (e) {}
   }
 
+  function removeWatchHistoryItem(movieId, epId) {
+    var list = getWatchHistory();
+    var next = [];
+    var i;
+    var removed = false;
+    for (i = 0; i < list.length; i++) {
+      var item = list[i];
+      if (!removed && String(item.movieId) === String(movieId) && String(item.epId) === String(epId)) {
+        removed = true;
+        continue;
+      }
+      next.push(item);
+    }
+    if (removed) {
+      safeSet(KEYS.history, next);
+    }
+    return removed;
+  }
+
+  function setEpisodeCompleted(epKey, durationSec, completed) {
+    var map = getProgressMap();
+    var prev = map[epKey] || {};
+    var dur = Number(durationSec) || Number(prev.durationSec) || 0;
+    if (completed) {
+      map[epKey] = {
+        timeSec: dur > 0 ? dur : (Number(prev.timeSec) || 0),
+        durationSec: dur,
+        completed: true,
+        updatedAt: Date.now()
+      };
+    } else {
+      delete map[epKey];
+    }
+    safeSet(KEYS.progress, map);
+    return map[epKey] || null;
+  }
+
+  function estimateStorageBytes() {
+    var total = 0;
+    var k;
+    for (k in KEYS) {
+      if (!KEYS.hasOwnProperty(k)) continue;
+      try {
+        var v = root.localStorage.getItem(KEYS[k]);
+        if (v) total += v.length * 2;
+      } catch (e) {}
+    }
+    return total;
+  }
+
+  function getWatchStats() {
+    var lib = getLibrary();
+    var movies = (lib && Array.isArray(lib.movies)) ? lib.movies : [];
+    var map = getProgressMap();
+    var hist = getWatchHistory();
+    var watchedEpisodes = 0;
+    var watchSeconds = 0;
+    var key;
+    for (key in map) {
+      if (!map.hasOwnProperty(key)) continue;
+      var entry = map[key];
+      if (!entry) continue;
+      if (entry.completed) watchedEpisodes++;
+      watchSeconds += Math.max(0, Number(entry.timeSec) || 0);
+    }
+    var favCount = 0;
+    var i;
+    for (i = 0; i < movies.length; i++) {
+      if (movies[i] && movies[i].favorite !== false) favCount++;
+    }
+    return {
+      totalMovies: movies.length,
+      favoriteCount: favCount,
+      watchedEpisodes: watchedEpisodes,
+      watchSeconds: Math.round(watchSeconds),
+      historyCount: hist.length,
+      storageBytes: estimateStorageBytes()
+    };
+  }
+
+  function getSuggestedRepos() {
+    return SUGGESTED_REPOS.slice(0);
+  }
+
   function getSettings() {
     var s = safeGet(KEYS.settings, {});
     var rate = Number(s && s.playbackRate);
-    if (!isFinite(rate) || rate < 0.5 || rate > 2.0) rate = 1.0;
+    if (!isFinite(rate) || rate < 0.25 || rate > 2.0) rate = 1.0;
     var subSize = (s && s.subtitleSize) ? String(s.subtitleSize) : 'medium';
     if (subSize !== 'small' && subSize !== 'medium' && subSize !== 'large' && subSize !== 'xlarge') {
       subSize = 'medium';
+    }
+    var subColor = (s && s.subtitleColor) ? String(s.subtitleColor) : 'white';
+    if (subColor !== 'white' && subColor !== 'yellow' && subColor !== 'cyan') {
+      subColor = 'white';
+    }
+    var subBg = (s && s.subtitleBg) ? String(s.subtitleBg) : 'dim';
+    if (subBg !== 'dim' && subBg !== 'solid' && subBg !== 'none') {
+      subBg = 'dim';
+    }
+    var subPos = (s && s.subtitlePos) ? String(s.subtitlePos) : 'bottom';
+    if (subPos !== 'bottom' && subPos !== 'mid' && subPos !== 'high') {
+      subPos = 'bottom';
+    }
+    var videoFit = (s && s.videoFit) ? String(s.videoFit) : 'contain';
+    if (videoFit !== 'contain' && videoFit !== 'cover' && videoFit !== 'fill' && videoFit !== 'scale-down') {
+      videoFit = 'contain';
+    }
+    var seekStep = Number(s && s.seekStepSec);
+    if (seekStep !== 5 && seekStep !== 10 && seekStep !== 15 && seekStep !== 20 && seekStep !== 30) {
+      seekStep = 10;
+    }
+    var skipIntro = Number(s && s.skipIntroSec);
+    if (skipIntro !== 60 && skipIntro !== 85 && skipIntro !== 90 && skipIntro !== 120) {
+      skipIntro = 85;
+    }
+    var markSeenPct = Number(s && s.markSeenPct);
+    if (markSeenPct !== 70 && markSeenPct !== 75 && markSeenPct !== 80 && markSeenPct !== 90 && markSeenPct !== 95 && markSeenPct !== 100) {
+      markSeenPct = 75;
     }
     var srv = (s && s.defaultServer) ? String(s.defaultServer) : 'auto';
     if (srv !== 'auto' && srv !== 'primary' && srv !== 'lan' && srv !== 'mirror') {
@@ -210,17 +347,29 @@
     if (dnsPreset !== 'system' && dnsPreset !== 'cloudflare' && dnsPreset !== 'google' && dnsPreset !== 'quad9' && dnsPreset !== 'adguard') {
       dnsPreset = 'system';
     }
+    var homeStyle = (s && s.tvHomeStyle === 'grid') ? 'grid' : 'rows';
+    var showNsfw = (s && typeof s.showNsfw === 'boolean') ? s.showNsfw : false;
     return {
       lang: lang,
       theme: theme,
       tvDensity: density,
       tvFontScale: fontScale,
+      tvHomeStyle: homeStyle,
+      showNsfw: showNsfw,
       dnsPreset: dnsPreset,
       proxyUrl: (s && s.proxyUrl) ? String(s.proxyUrl) : '',
       playbackRate: rate,
+      videoFit: videoFit,
+      seekStepSec: seekStep,
+      skipIntroSec: skipIntro,
+      markSeenPct: markSeenPct,
       autoResume: (s && typeof s.autoResume === 'boolean') ? s.autoResume : true,
       autoPlayNext: (s && typeof s.autoPlayNext === 'boolean') ? s.autoPlayNext : true,
+      autoServerSwitch: (s && typeof s.autoServerSwitch === 'boolean') ? s.autoServerSwitch : true,
       subtitleSize: subSize,
+      subtitleColor: subColor,
+      subtitleBg: subBg,
+      subtitlePos: subPos,
       subtitleEnabled: (s && typeof s.subtitleEnabled === 'boolean') ? s.subtitleEnabled : true,
       subOffsetSec: subOff,
       defaultServer: srv,
@@ -286,7 +435,11 @@
     getWatchHistory: getWatchHistory,
     recordWatchHistory: recordWatchHistory,
     importWatchHistory: importWatchHistory,
+    removeWatchHistoryItem: removeWatchHistoryItem,
     clearWatchHistory: clearWatchHistory,
+    setEpisodeCompleted: setEpisodeCompleted,
+    getWatchStats: getWatchStats,
+    estimateStorageBytes: estimateStorageBytes,
     getSettings: getSettings,
     saveSettings: saveSettings,
     saveQuickBackup: saveQuickBackup,
@@ -294,6 +447,7 @@
     getQuickBackupMeta: getQuickBackupMeta,
     getExtensionRepos: getExtensionRepos,
     saveExtensionRepos: saveExtensionRepos,
+    getSuggestedRepos: getSuggestedRepos,
     clearAll: clearAll
   };
 })(window);

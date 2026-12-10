@@ -74,35 +74,41 @@ class _CloudBackupScreenState extends ConsumerState<CloudBackupScreen> {
     final ctrls = {
       for (final f in pr.fields) f.key: TextEditingController(text: pr.config[f.key] ?? ''),
     };
-    final ok = await showDialog<bool>(
-      context: context,
-      builder: (ctx) => AlertDialog(
-        title: Text(tr('Kết nối {p0}', {'p0': pr.displayName})),
-        content: SingleChildScrollView(
-          child: Column(
-            mainAxisSize: MainAxisSize.min,
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: [
-              Text(pr.help, style: Theme.of(ctx).textTheme.bodySmall),
-              const SizedBox(height: 12),
-              for (final f in pr.fields)
-                TextField(
-                  controller: ctrls[f.key],
-                  obscureText: f.secret,
-                  decoration: InputDecoration(labelText: f.label, hintText: f.hint),
-                ),
-            ],
+    try {
+      final ok = await showDialog<bool>(
+        context: context,
+        builder: (ctx) => AlertDialog(
+          title: Text(tr('Kết nối {p0}', {'p0': pr.displayName})),
+          content: SingleChildScrollView(
+            child: Column(
+              mainAxisSize: MainAxisSize.min,
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Text(pr.help, style: Theme.of(ctx).textTheme.bodySmall),
+                const SizedBox(height: 12),
+                for (final f in pr.fields)
+                  TextField(
+                    controller: ctrls[f.key],
+                    obscureText: f.secret,
+                    decoration: InputDecoration(labelText: f.label, hintText: f.hint),
+                  ),
+              ],
+            ),
           ),
+          actions: [
+            TextButton(onPressed: () => Navigator.pop(ctx, false), child: Text(tr('Hủy'))),
+            FilledButton(onPressed: () => Navigator.pop(ctx, true), child: Text(tr('Tiếp tục'))),
+          ],
         ),
-        actions: [
-          TextButton(onPressed: () => Navigator.pop(ctx, false), child: Text(tr('Hủy'))),
-          FilledButton(onPressed: () => Navigator.pop(ctx, true), child: Text(tr('Tiếp tục'))),
-        ],
-      ),
-    );
-    if (ok != true) return;
-    for (final e in ctrls.entries) {
-      pr.config[e.key] = e.value.text.trim();
+      );
+      if (ok != true) return;
+      for (final e in ctrls.entries) {
+        pr.config[e.key] = e.value.text.trim();
+      }
+    } finally {
+      for (final c in ctrls.values) {
+        c.dispose();
+      }
     }
     await _guard(() async {
       final prompt = await pr.beginAuth();
@@ -115,11 +121,16 @@ class _CloudBackupScreenState extends ConsumerState<CloudBackupScreen> {
         if (prompt.userCode != null) {
           Clipboard.setData(ClipboardData(text: prompt.userCode!));
         }
-        if (mounted) _showDeviceCode(prompt);
+        BuildContext? dialogCtx;
+        if (mounted) {
+          _showDeviceCode(prompt, onBuilt: (ctx) => dialogCtx = ctx);
+        }
         try {
           await pr.completeAuth();
         } finally {
-          if (mounted) Navigator.of(context, rootNavigator: true).maybePop();
+          if (dialogCtx != null && dialogCtx!.mounted) {
+            Navigator.of(dialogCtx!).pop();
+          }
         }
       } else {
         if (prompt.url != null) {
@@ -136,26 +147,32 @@ class _CloudBackupScreenState extends ConsumerState<CloudBackupScreen> {
     if (mounted) setState(() {});
   }
 
-  void _showDeviceCode(CloudAuthPrompt prompt) {
+  void _showDeviceCode(
+    CloudAuthPrompt prompt, {
+    required void Function(BuildContext ctx) onBuilt,
+  }) {
     showDialog(
       context: context,
       barrierDismissible: false,
-      builder: (ctx) => AlertDialog(
-        title: Text(tr('Đăng nhập')),
-        content: Column(
-          mainAxisSize: MainAxisSize.min,
-          children: [
-            Text(prompt.message),
-            const SizedBox(height: 16),
-            SelectableText(prompt.userCode ?? '',
-                style: const TextStyle(fontSize: 28, fontWeight: FontWeight.bold, letterSpacing: 3)),
-            const SizedBox(height: 8),
-            Text(tr('(Mã đã được chép vào bộ nhớ tạm)'), style: const TextStyle(fontSize: 12)),
-            const SizedBox(height: 16),
-            const LinearProgressIndicator(),
-          ],
-        ),
-      ),
+      builder: (ctx) {
+        onBuilt(ctx);
+        return AlertDialog(
+          title: Text(tr('Đăng nhập')),
+          content: Column(
+            mainAxisSize: MainAxisSize.min,
+            children: [
+              Text(prompt.message),
+              const SizedBox(height: 16),
+              SelectableText(prompt.userCode ?? '',
+                  style: const TextStyle(fontSize: 28, fontWeight: FontWeight.bold, letterSpacing: 3)),
+              const SizedBox(height: 8),
+              Text(tr('(Mã đã được chép vào bộ nhớ tạm)'), style: const TextStyle(fontSize: 12)),
+              const SizedBox(height: 16),
+              const LinearProgressIndicator(),
+            ],
+          ),
+        );
+      },
     );
   }
 
@@ -348,8 +365,12 @@ class _CloudBackupScreenState extends ConsumerState<CloudBackupScreen> {
         final path = await _makeBackup();
         try {
           await pr.upload(File(path));
+          svc.recordUploadResult(pr, null);
           await svc.prune(pr);
           _toast(tr('Đã tải lên {p0}', {'p0': pr.displayName}));
+        } catch (e) {
+          svc.recordUploadResult(pr, e, log: false);
+          rethrow;
         } finally {
           try {
             await File(path).delete();
@@ -396,7 +417,11 @@ class _CloudBackupScreenState extends ConsumerState<CloudBackupScreen> {
                     ListTile(
                       leading: const Icon(Icons.link),
                       title: Text(pr.optionLabel),
-                      subtitle: Text(tr('Chưa kết nối – bấm Kết nối để thiết lập')),
+                      subtitle: Text(
+                        pr.isBuiltInConfigured
+                            ? tr('Chưa kết nối – bấm Kết nối để thiết lập')
+                            : (pr.unconfiguredHint ?? tr('Chưa kết nối – bấm Kết nối để thiết lập')),
+                      ),
                       trailing: const Icon(Icons.chevron_right),
                       onTap: () {
                         Navigator.pop(ctx);

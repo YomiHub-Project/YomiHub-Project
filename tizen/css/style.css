@@ -965,6 +965,11 @@ button, input {
   object-fit: contain;
 }
 
+.tv-video.fit-contain { object-fit: contain; }
+.tv-video.fit-cover { object-fit: cover; }
+.tv-video.fit-fill { object-fit: fill; }
+.tv-video.fit-scale-down { object-fit: scale-down; }
+
 .player-osd {
   position: absolute;
   top: 0;
@@ -1309,6 +1314,18 @@ button, input {
 .player-subtitle-box.sub-xlarge {
   font-size: 52px;
 }
+
+.player-subtitle-box.sub-color-white { color: #FFFFFF; }
+.player-subtitle-box.sub-color-yellow { color: #FFE156; }
+.player-subtitle-box.sub-color-cyan { color: #67E8F9; }
+
+.player-subtitle-box.sub-bg-dim { background: rgba(8, 10, 18, 0.82); border-color: rgba(255, 255, 255, 0.18); }
+.player-subtitle-box.sub-bg-solid { background: #000000; border-color: rgba(255, 255, 255, 0.28); }
+.player-subtitle-box.sub-bg-none { background: transparent; border-color: transparent; text-shadow: 0 2px 8px #000000, 0 0 12px #000000; }
+
+.player-subtitle-box.sub-pos-bottom { bottom: 185px; }
+.player-subtitle-box.sub-pos-mid { bottom: 260px; }
+.player-subtitle-box.sub-pos-high { bottom: 340px; }
 
 /* ================= 0.6.9 CHECKBOX FILTERS, QUICK BACKUP & EXTENSION REPOS (FLEXBOX ONLY) ================= */
 .quick-backup-btn {
@@ -1817,4 +1834,100 @@ body.font-xlarge .page-title {
 body.font-xlarge .nav-item,
 body.font-xlarge .movie-card-title {
   font-size: 23px;
+}
+
+.tv-rows-wrap {
+  margin-bottom: 16px;
+}
+
+.tv-shelf {
+  margin-bottom: 24px;
+}
+
+.tv-shelf-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 10px;
+}
+
+.tv-shelf-title {
+  margin: 0;
+  font-size: 21px;
+  font-weight: 700;
+  color: #F4F5FA;
+}
+
+.tv-shelf-count {
+  font-size: 14px;
+  color: #9CA1B6;
+}
+
+.tv-shelf-row {
+  display: flex;
+  flex-wrap: nowrap;
+  overflow-x: auto;
+  padding-bottom: 6px;
+}
+
+.tv-shelf-row .movie-card-wrap {
+  flex: 0 0 auto;
+  width: 220px;
+  padding: 0 14px 0 0;
+}
+
+.history-row-wrap,
+.episode-row-wrap {
+  display: flex;
+  align-items: stretch;
+  margin-bottom: 10px;
+}
+
+.history-row-wrap .update-row,
+.episode-row-wrap .episode-row {
+  flex: 1 1 auto;
+  margin-bottom: 0;
+}
+
+.history-del-btn,
+.ep-watch-btn {
+  margin-left: 10px;
+  padding: 0 16px;
+  min-width: 96px;
+  font-size: 15px;
+  font-weight: 700;
+  flex-shrink: 0;
+}
+
+.detail-cat-title {
+  font-size: 15px;
+  font-weight: 700;
+  color: #D4D7E8;
+  margin-bottom: 8px;
+}
+
+.repo-source-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  background: #141724;
+  border: 1px solid #2A3046;
+  border-radius: 10px;
+  padding: 10px 14px;
+  margin-bottom: 8px;
+}
+
+.repo-source-meta {
+  font-size: 13px;
+  color: #9CA1B6;
+  margin-top: 2px;
+}
+
+body.theme-light .tv-shelf-title {
+  color: #161822;
+}
+
+body.theme-light .repo-source-row {
+  background: #F4F6FB;
+  border-color: #CBD4E4;
 }

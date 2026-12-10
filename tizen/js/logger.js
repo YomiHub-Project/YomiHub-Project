@@ -2,7 +2,7 @@
 (function (root) {
   'use strict';
 
-  var APP_VERSION = '0.6.9';
+  var APP_VERSION = '0.7.0';
   var LOG_PREFIX = 'YomiHub-log';
   var LOG_FILENAME = 'YomiHub-log.txt';
   var LOG_STORAGE_KEY = 'yumihub_tv_logs_v1';

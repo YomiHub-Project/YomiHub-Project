@@ -1,21 +1,26 @@
-# YumiHub Samsung TV — Tizen 4.0+ Web App (`.wgt`)
+# YumiHub Samsung TV — Tizen 3.0+ Web App (`.wgt`)
 
-Khung ứng dụng **YumiHub Samsung TV** xây dựng theo chuẩn **Tizen Web Application (`.wgt`)** tương thích TV Samsung thông minh chạy **Tizen OS 4.0 trở lên (đời 2018, WebEngine Chromium 56)**.
+Khung ứng dụng **YumiHub Samsung TV (v0.7.0)** xây dựng theo chuẩn **Tizen Web Application (`.wgt`)** tương thích TV Samsung thông minh chạy **Tizen OS 3.0 trở lên (đời 2017 như UA55MU6500, WebEngine Chromium 47/56)**.
 
 ## 1. Phạm vi & Ràng buộc kỹ thuật
-- **Chỉ Phim & Điện ảnh:** Hiển thị duy nhất thư viện Phim & Điện ảnh (`ItemType.anime` / `itemType === 1`), thanh bên 4 mục giống *YumiHub Android TV*: **Thư viện · Cập nhật · Duyệt · Thêm**.
-- **Thuần ES5 + Flexbox chuẩn (Chromium 56):**
+- **Chỉ Phim & Điện ảnh:** Hiển thị duy nhất thư viện Phim & Điện ảnh (`ItemType.anime` / `itemType === 1`), tối ưu cho Samsung Smart TV (hỗ trợ cả bố cục Hàng kệ TV giống *YumiHub Android TV* lẫn Lưới đồng nhất).
+- **Thuần ES5 + Flexbox chuẩn (Tizen 3.0 / Chromium 47+):**
   - Toàn bộ mã JavaScript trong `js/` chỉ dùng `var`, `function()`, constructor prototype; **không** dùng `let`/`const`, arrow `=>`, `async/await`, template literal, optional chaining `?.`, nullish `??`, spread `...` hay `class`.
   - CSS chỉ dùng Flexbox chuẩn (`display: flex`), không dùng CSS Grid hay `flex-gap`.
 - **Cấu hình `config.xml`:**
-  - `required_version="4.0"`, `<tizen:profile name="tv"/>` (khi đóng gói bằng Samsung TV Extension trên Tizen Studio, có thể đổi sang `<tizen:profile name="tv-samsung"/>` nếu IDE yêu cầu)
+  - `required_version="3.0"`, `<tizen:profile name="tv"/>` (khi đóng gói bằng Samsung TV Extension trên Tizen Studio, có thể đổi sang `<tizen:profile name="tv-samsung"/>` nếu IDE yêu cầu)
   - Privilege tối thiểu: `http://tizen.org/privilege/tv.inputdevice`, `http://tizen.org/privilege/internet`, kèm `<access origin="*" subdomains="true"/>` và `<tizen:allow-navigation>*</tizen:allow-navigation>`.
   - Trên TV thật có `window.tizen`, trình phát tự nạp `$WEBAPIS/webapis/webapis.js` để dùng `webapis.avplay` và tự fallback sang HTML5 `<video>` khi mở trên PC.
 - **Tính năng đã dựng sẵn:**
   - Màn chờ **5 giây** với logo morph từ hình vuông sang hình tròn (`assets/icon-red.png`) + nút bỏ qua khi bấm `Enter`.
   - Lưới Phim & Điện ảnh + bộ lọc danh mục / sắp xếp + trang chi tiết + danh sách tập.
   - Trình phát video HTML5 kèm adapter an toàn cho `webapis.avplay` (tự nhận biết TV thật vs trình duyệt PC), **nhớ và tiếp tục vị trí xem** trong `localStorage` (`yumihub_tv_progress_v1`).
-  - Nhập thư viện từ tệp sao lưu YomiHub `.backup` (tự giải nén ZIP Store/Deflate hoặc Gzip thuần ES5 bằng `js/inflate.js`, hoặc đọc JSON `.backup.db`), tự lọc `itemType === 1` và `forItemType === 1`; kèm nút **Nạp dữ liệu mẫu để kiểm thử**.
+  - Nhập & xuất sao lưu `.backup` đầy đủ: giải nén ZIP/Gzip thuần ES5 (`js/inflate.js`), lọc `itemType === 1`, đồng bộ cả cài đặt TV (`yomihub.settings`) và kho nguồn (`yomihub.repos.anime`).
+  - Trình phát video (`js/player.js`): `webapis.avplay` + HTML5 `<video>`, tốc độ phát 0.25x–2.0x, 4 chế độ tỉ lệ khung hình (`Contain` / `Cover` / `Fill` / `Scale-Down`), bước tua D-pad & Skip Intro tùy chỉnh, tự chuyển máy chủ dự phòng khi lỗi, ngưỡng đánh dấu đã xem (`70–100%`), tùy biến phụ đề `.srt`/`.vtt` (màu/nền/vị trí/cỡ chữ/lệch giờ).
+  - Giao diện & Quản lý TV: bố cục Hàng kệ TV / Lưới đồng nhất, gán danh mục & đánh dấu tập đã xem, tải JSON từ Kho tiện ích (lọc NSFW theo cài đặt), tìm kiếm qua Cầu nối LAN, và thống kê lịch sử/dung lượng `localStorage`.
+- **Giới hạn cố hữu của Tizen 3.0 Web App (so với Android TV):**
+  - Không chạy được tiện ích APK/Dalvik hay JS ES6+ bên ngoài (Seller Office cấm `eval` mã ngoài) → cần **Cầu nối LAN** (`ApkBridge` / `M-Extension-Server`) hoặc kho JSON.
+  - Không có `VpnService`/TUN (Xray/Tor/WireGuard) hay API đổi DNS toàn hệ thống → cấu hình Proxy/LAN Bridge hoặc chỉnh DNS tĩnh trong Cài đặt mạng TV Samsung.
   - Điều khiển Remote Samsung TV đầy đủ (`tizen.tvinputdevice.registerKeyBatch` + fallback `registerKey` bọc trong `try/catch`):
     - Phím đã đăng ký: `MediaPlayPause` (`10252`), `MediaPlay` (`415`), `MediaPause` (`19`), `MediaStop` (`413`), `MediaRewind` (`412`), `MediaFastForward` (`417`), và 4 phím màu `ColorF0Red` (`403` → Thư viện), `ColorF1Green` (`404` → Cập nhật), `ColorF2Yellow` (`405` → Duyệt), `ColorF3Blue` (`406` → Thêm).
     - Phím hệ thống TV tự động nhận (không cần `registerKey`): `Return` (`10009`), D-pad (`37–40`), `Enter` (`13`).

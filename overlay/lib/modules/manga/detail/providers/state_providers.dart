@@ -106,7 +106,7 @@ class IsExtendedState extends _$IsExtendedState {
 class SortChapterState extends _$SortChapterState {
   @override
   SortChapter build({required int mangaId}) {
-    return settingsRepository.current.sortChapterList!
+    return (settingsRepository.currentOrNull?.sortChapterList ?? const [])
             .where((element) => element.mangaId == mangaId)
             .toList()
             .firstOrNull ??
@@ -118,9 +118,9 @@ class SortChapterState extends _$SortChapterState {
       ..index = index
       ..mangaId = mangaId
       ..reverse = state.index == index ? !reverse : reverse;
-    final settings = settingsRepository.current;
+    final settings = settingsRepository.currentOrNull ?? Settings();
     List<SortChapter>? sortChapterList = [];
-    for (var sortChapter in settings.sortChapterList!) {
+    for (var sortChapter in settings.sortChapterList ?? const []) {
       if (sortChapter.mangaId != mangaId) {
         sortChapterList.add(sortChapter);
       }
@@ -137,7 +137,7 @@ class SortChapterState extends _$SortChapterState {
   }
 
   bool isReverse() {
-    return state.reverse!;
+    return state.reverse ?? false;
   }
 }
 
@@ -152,13 +152,13 @@ class ChapterFilterDownloadedState extends _$ChapterFilterDownloadedState
 
   @override
   List<ChapterFilterDownloaded> currentList() =>
-      settingsRepository.current.chapterFilterDownloadedList ?? [];
+      settingsRepository.currentOrNull?.chapterFilterDownloadedList ?? const [];
 
   @override
-  int mangaIdOf(ChapterFilterDownloaded entry) => entry.mangaId!;
+  int mangaIdOf(ChapterFilterDownloaded entry) => entry.mangaId ?? -1;
 
   @override
-  int typeOf(ChapterFilterDownloaded entry) => entry.type!;
+  int typeOf(ChapterFilterDownloaded entry) => entry.type ?? 0;
 
   @override
   ChapterFilterDownloaded create(int mangaId, int type) =>
@@ -166,8 +166,9 @@ class ChapterFilterDownloadedState extends _$ChapterFilterDownloadedState
 
   @override
   void persist(List<ChapterFilterDownloaded> updated) {
+    final settings = settingsRepository.currentOrNull ?? Settings();
     settingsRepository.save(
-      settingsRepository.current..chapterFilterDownloadedList = updated,
+      settings..chapterFilterDownloadedList = updated,
     );
   }
 }
@@ -183,13 +184,13 @@ class ChapterFilterUnreadState extends _$ChapterFilterUnreadState
 
   @override
   List<ChapterFilterUnread> currentList() =>
-      settingsRepository.current.chapterFilterUnreadList ?? [];
+      settingsRepository.currentOrNull?.chapterFilterUnreadList ?? const [];
 
   @override
-  int mangaIdOf(ChapterFilterUnread entry) => entry.mangaId!;
+  int mangaIdOf(ChapterFilterUnread entry) => entry.mangaId ?? -1;
 
   @override
-  int typeOf(ChapterFilterUnread entry) => entry.type!;
+  int typeOf(ChapterFilterUnread entry) => entry.type ?? 0;
 
   @override
   ChapterFilterUnread create(int mangaId, int type) =>
@@ -197,8 +198,9 @@ class ChapterFilterUnreadState extends _$ChapterFilterUnreadState
 
   @override
   void persist(List<ChapterFilterUnread> updated) {
+    final settings = settingsRepository.currentOrNull ?? Settings();
     settingsRepository.save(
-      settingsRepository.current..chapterFilterUnreadList = updated,
+      settings..chapterFilterUnreadList = updated,
     );
   }
 }
@@ -214,13 +216,13 @@ class ChapterFilterBookmarkedState extends _$ChapterFilterBookmarkedState
 
   @override
   List<ChapterFilterBookmarked> currentList() =>
-      settingsRepository.current.chapterFilterBookmarkedList ?? [];
+      settingsRepository.currentOrNull?.chapterFilterBookmarkedList ?? const [];
 
   @override
-  int mangaIdOf(ChapterFilterBookmarked entry) => entry.mangaId!;
+  int mangaIdOf(ChapterFilterBookmarked entry) => entry.mangaId ?? -1;
 
   @override
-  int typeOf(ChapterFilterBookmarked entry) => entry.type!;
+  int typeOf(ChapterFilterBookmarked entry) => entry.type ?? 0;
 
   @override
   ChapterFilterBookmarked create(int mangaId, int type) =>
@@ -228,8 +230,9 @@ class ChapterFilterBookmarkedState extends _$ChapterFilterBookmarkedState
 
   @override
   void persist(List<ChapterFilterBookmarked> updated) {
+    final settings = settingsRepository.currentOrNull ?? Settings();
     settingsRepository.save(
-      settingsRepository.current..chapterFilterBookmarkedList = updated,
+      settings..chapterFilterBookmarkedList = updated,
     );
   }
 }
@@ -265,7 +268,7 @@ class ChapterSetIsBookmarkState extends _$ChapterSetIsBookmarkState {
     final allChapters = <Chapter>[];
     final chapters = ref.watch(chaptersListStateProvider);
     for (var chapter in chapters) {
-      chapter.isBookmarked = !chapter.isBookmarked!;
+      chapter.isBookmarked = !(chapter.isBookmarked ?? false);
       chapter.updatedAt = DateTime.now().millisecondsSinceEpoch;
       chapter.manga.value = manga;
       allChapters.add(chapter);
@@ -333,44 +336,51 @@ class ScanlatorsFilterState extends _$ScanlatorsFilterState {
   @override
   (List<String>, List<String>, List<String>) build(Manga manga) {
     final available = _getScanlators();
-    final persisted = (_getFilterScanlator() ?? [])
+    final persisted = (_getFilterScanlator() ?? const <String>[])
         .where(available.contains)
         .toList();
     return (available, persisted, persisted);
   }
 
   List<String> _getScanlators() {
-    List<String> scanlators = [];
-    for (var a in manga.chapters.toList()) {
-      if ((a.scanlator?.isNotEmpty ?? false) &&
-          !scanlators.contains(a.scanlator)) {
-        scanlators.add(a.scanlator!);
+    final scanlators = <String>[];
+    for (final a in manga.chapters.toList()) {
+      final s = a.scanlator;
+      if (s != null && s.isNotEmpty && !scanlators.contains(s)) {
+        scanlators.add(s);
       }
     }
 
     return scanlators;
   }
 
-  void set(List<String> filterScanlators) async {
-    final settings = settingsRepository.current;
-    var value = FilterScanlator()
-      ..scanlators = filterScanlators
+  Future<void> set(List<String> filterScanlators) async {
+    final copied = List<String>.from(filterScanlators);
+    final settings = settingsRepository.currentOrNull ?? Settings();
+    final value = FilterScanlator()
+      ..scanlators = copied
       ..mangaId = manga.id;
-    List<FilterScanlator>? filterScanlatorList = [];
-    for (var filterScanlator in settings.filterScanlatorList ?? []) {
-      if (filterScanlator.mangaId != manga.id) {
-        filterScanlatorList.add(filterScanlator);
-      }
-    }
-    filterScanlatorList.add(value);
-    settingsRepository.save(
+    final filterScanlatorList = <FilterScanlator>[
+      for (final filterScanlator
+          in settings.filterScanlatorList ?? const <FilterScanlator>[])
+        if (filterScanlator.mangaId != manga.id) filterScanlator,
+      value,
+    ];
+    await settingsRepository.save(
       settings..filterScanlatorList = filterScanlatorList,
     );
-    state = (_getScanlators(), _getFilterScanlator()!, filterScanlators);
+    if (!ref.mounted) return;
+    final available = _getScanlators();
+    final persisted = (_getFilterScanlator() ?? copied)
+        .where(available.contains)
+        .toList();
+    state = (available, persisted, copied);
   }
 
   List<String>? _getFilterScanlator() {
-    final scanlators = settingsRepository.current.filterScanlatorList ?? [];
+    final scanlators =
+        settingsRepository.currentOrNull?.filterScanlatorList ??
+        const <FilterScanlator>[];
     final filter = scanlators
         .where((element) => element.mangaId == manga.id)
         .toList();
@@ -379,7 +389,7 @@ class ScanlatorsFilterState extends _$ScanlatorsFilterState {
 
   void setFilteredList(String scanlator) {
     final available = _getScanlators();
-    List<String> scanlatorFilteredList = List<String>.from(state.$3);
+    final scanlatorFilteredList = List<String>.from(state.$3);
     if (scanlatorFilteredList.contains(scanlator)) {
       scanlatorFilteredList.remove(scanlator);
     } else {
@@ -387,7 +397,9 @@ class ScanlatorsFilterState extends _$ScanlatorsFilterState {
     }
     state = (
       available,
-      (_getFilterScanlator() ?? []).where(available.contains).toList(),
+      (_getFilterScanlator() ?? const <String>[])
+          .where(available.contains)
+          .toList(),
       scanlatorFilteredList,
     );
   }

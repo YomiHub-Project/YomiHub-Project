@@ -1,4 +1,4 @@
-/* Pure ES5 Main App Controller for YumiHub Samsung TV v0.6.9 */
+/* Pure ES5 Main App Controller for YumiHub Samsung TV v0.7.0 */
 (function (root) {
   'use strict';
 
@@ -35,6 +35,12 @@
     lastUpdateCheck: null,
     activeMovie: null,
     returnTab: 'library',
+    detailEpDesc: false,
+    repoSources: [],
+    repoFetchStatus: null,
+    bridgeSearchResults: [],
+    bridgeSearchStatus: null,
+    bridgeSearchQuery: '',
     library: null,
     browseCatalog: []
   };
@@ -445,13 +451,41 @@
 
     if (countEl) countEl.textContent = filtered.length + ' ' + t('movies_unit');
 
+    var rowsWrap = el('library-tv-rows');
     if (!movies.length) {
+      if (rowsWrap) {
+        rowsWrap.innerHTML = '';
+        rowsWrap.className = 'tv-rows-wrap is-hidden';
+      }
       if (grid) grid.innerHTML = '';
       if (emptyBox) emptyBox.className = 'empty-state';
       return;
     }
 
     if (emptyBox) emptyBox.className = 'empty-state is-hidden';
+
+    var cfg = root.YumiStorage.getSettings();
+    var hasActiveFilter = (
+      state.selectedCatId !== 'all' ||
+      state.libFilterOpen ||
+      includeGenres.length > 0 ||
+      excludeGenres.length > 0 ||
+      state.libStatusFilters.ongoing ||
+      state.libStatusFilters.completed ||
+      state.libStatusFilters.resuming ||
+      state.libStatusFilters.unwatched
+    );
+
+    if (cfg.tvHomeStyle === 'rows' && !hasActiveFilter && rowsWrap) {
+      if (grid) grid.innerHTML = '';
+      renderLibraryTvRows(rowsWrap, filtered, cats);
+      return;
+    }
+
+    if (rowsWrap) {
+      rowsWrap.innerHTML = '';
+      rowsWrap.className = 'tv-rows-wrap is-hidden';
+    }
 
     if (grid) {
       grid.innerHTML = renderMovieCardsHtml(filtered, 'data-movie-id');
@@ -463,6 +497,65 @@
           });
         })(cards[i]);
       }
+    }
+  }
+
+  function renderLibraryTvRows(rowsWrap, movies, cats) {
+    var resuming = [];
+    var ongoing = [];
+    var i;
+    for (i = 0; i < movies.length; i++) {
+      var m = movies[i];
+      var sum = getMovieResumeSummary(m.id);
+      if (sum.resumeSec > 0) resuming.push(m);
+      if (m.status === 0) ongoing.push(m);
+    }
+
+    var shelves = [];
+    if (resuming.length) {
+      shelves.push({ title: t('shelf_resuming'), items: resuming });
+    }
+    if (ongoing.length) {
+      shelves.push({ title: t('shelf_ongoing'), items: ongoing });
+    }
+    for (i = 0; i < cats.length; i++) {
+      var cat = cats[i];
+      var catItems = [];
+      var j;
+      for (j = 0; j < movies.length; j++) {
+        var mc = Array.isArray(movies[j].categories) ? movies[j].categories : [];
+        var k;
+        for (k = 0; k < mc.length; k++) {
+          if (String(mc[k]) === String(cat.id)) {
+            catItems.push(movies[j]);
+            break;
+          }
+        }
+      }
+      if (catItems.length) {
+        shelves.push({ title: cat.name, items: catItems });
+      }
+    }
+    shelves.push({ title: t('shelf_all'), items: movies });
+
+    var html = '';
+    for (i = 0; i < shelves.length; i++) {
+      var sh = shelves[i];
+      html += '<div class="tv-shelf">';
+      html += '<div class="tv-shelf-header"><h3 class="tv-shelf-title">' + escapeHtml(sh.title) + '</h3><span class="tv-shelf-count">' + sh.items.length + ' ' + escapeHtml(t('movies_unit')) + '</span></div>';
+      html += '<div class="tv-shelf-row">' + renderMovieCardsHtml(sh.items, 'data-movie-id') + '</div>';
+      html += '</div>';
+    }
+    rowsWrap.className = 'tv-rows-wrap';
+    rowsWrap.innerHTML = html;
+
+    var cards = rowsWrap.querySelectorAll('.movie-card');
+    for (i = 0; i < cards.length; i++) {
+      (function (card) {
+        card.addEventListener('click', function () {
+          openMovieById(card.getAttribute('data-movie-id'), 'library');
+        });
+      })(cards[i]);
     }
   }
 
@@ -548,6 +641,37 @@
       }
     }
 
+    var cfg = root.YumiStorage.getSettings();
+    var bridgeBase = String(cfg.bridgeUrl || cfg.proxyUrl || '').replace(/\/+$/, '');
+    var bridgeStatusEl = el('search-bridge-status');
+    var trimmedQuery = String(state.searchQuery || '').trim();
+    if (state.searchScopes.bridge) {
+      if (!bridgeBase) {
+        state.bridgeSearchStatus = { cls: 'status-box', text: t('search_bridge_no_url') };
+      } else if (trimmedQuery && state.bridgeSearchQuery !== trimmedQuery) {
+        state.bridgeSearchQuery = trimmedQuery;
+        triggerBridgeSearch(bridgeBase, trimmedQuery);
+      }
+      if (bridgeStatusEl && state.bridgeSearchStatus) {
+        bridgeStatusEl.className = state.bridgeSearchStatus.cls;
+        bridgeStatusEl.textContent = state.bridgeSearchStatus.text;
+      } else if (bridgeStatusEl) {
+        bridgeStatusEl.className = 'status-box';
+        bridgeStatusEl.textContent = t('search_bridge_ready', { url: bridgeBase });
+      }
+    } else if (bridgeStatusEl) {
+      bridgeStatusEl.className = 'status-box is-hidden';
+    }
+
+    if (state.searchScopes.bridge && Array.isArray(state.bridgeSearchResults)) {
+      for (i = 0; i < state.bridgeSearchResults.length; i++) {
+        var bItem = state.bridgeSearchResults[i];
+        if (!bItem || seenIds[String(bItem.id)]) continue;
+        seenIds[String(bItem.id)] = true;
+        pool.push({ item: bItem, origin: 'bridge' });
+      }
+    }
+
     var normQuery = root.YumiI18n ? root.YumiI18n.stripAccents(state.searchQuery).trim() : String(state.searchQuery || '').toLowerCase().trim();
     var matched = [];
     for (i = 0; i < pool.length; i++) {
@@ -592,7 +716,7 @@
           : (item.episodes ? item.episodes.length : 1);
         var scopeLbl = me.origin === 'library'
           ? (root.YumiI18n.getLang() === 'en' ? 'Library' : 'Thư viện')
-          : (root.YumiI18n.getLang() === 'en' ? 'Browse' : 'Duyệt nguồn');
+          : (me.origin === 'bridge' ? 'LAN Bridge' : (root.YumiI18n.getLang() === 'en' ? 'Browse' : 'Duyệt nguồn'));
 
         html += '<div class="movie-card-wrap">';
         html += '<button type="button" class="movie-card focusable" data-focusable="true" data-zone="content" data-search-idx="' + i + '">';
@@ -623,13 +747,65 @@
     }
   }
 
+  function triggerBridgeSearch(bridgeBase, query) {
+    state.bridgeSearchStatus = { cls: 'status-box', text: t('search_bridge_loading', { q: query }) };
+    if (typeof XMLHttpRequest === 'undefined') {
+      state.bridgeSearchStatus = { cls: 'status-box is-error', text: 'XHR unavailable' };
+      return;
+    }
+    try {
+      var xhr = new XMLHttpRequest();
+      var endpoint = bridgeBase + '/api/search?itemType=1&q=' + encodeURIComponent(query);
+      xhr.open('GET', endpoint, true);
+      xhr.timeout = 6000;
+      xhr.onreadystatechange = function () {
+        if (xhr.readyState !== 4) return;
+        if (xhr.status >= 200 && xhr.status < 300) {
+          try {
+            var parsed = JSON.parse(xhr.responseText || '{}');
+            var rawItems = Array.isArray(parsed) ? parsed : (Array.isArray(parsed.items) ? parsed.items : (Array.isArray(parsed.results) ? parsed.results : []));
+            var clean = [];
+            var idx;
+            for (idx = 0; idx < rawItems.length; idx++) {
+              var it = rawItems[idx];
+              if (!it || !it.name) continue;
+              if (typeof it.itemType !== 'undefined' && Number(it.itemType) !== 1) continue;
+              clean.push(it);
+            }
+            state.bridgeSearchResults = clean;
+            state.bridgeSearchStatus = { cls: 'status-box is-success', text: 'LAN Bridge: ' + clean.length + ' ' + t('results_unit') };
+          } catch (eParse) {
+            state.bridgeSearchResults = [];
+            state.bridgeSearchStatus = { cls: 'status-box is-error', text: 'LAN Bridge: Invalid JSON' };
+          }
+        } else {
+          state.bridgeSearchResults = [];
+          state.bridgeSearchStatus = { cls: 'status-box is-error', text: 'LAN Bridge HTTP ' + (xhr.status || 'Offline / CORS') };
+        }
+        if (state.tab === 'search') renderSearch();
+      };
+      xhr.send();
+    } catch (e) {
+      state.bridgeSearchResults = [];
+      state.bridgeSearchStatus = { cls: 'status-box is-error', text: 'LAN Bridge error: ' + (e && e.message ? e.message : String(e)) };
+      if (state.tab === 'search') renderSearch();
+    }
+  }
+
   function renderHistory() {
     var list = root.YumiStorage.getWatchHistory();
     var countEl = el('page-count');
     var listEl = el('history-list');
     var emptyEl = el('history-empty');
+    var statsBar = el('history-stats-bar');
 
     if (countEl) countEl.textContent = list.length + ' ' + t('history_unit');
+    if (statsBar && typeof root.YumiStorage.getWatchStats === 'function') {
+      var st = root.YumiStorage.getWatchStats();
+      var mins = Math.round((st.watchSeconds || 0) / 60);
+      var kb = Math.max(1, Math.round((st.storageBytes || 0) / 1024));
+      statsBar.textContent = st.watchedEpisodes + ' ' + t('episodes_unit') + ' · ' + mins + 'm · ~' + kb + ' KB';
+    }
 
     if (!list.length) {
       if (listEl) listEl.innerHTML = '';
@@ -650,6 +826,7 @@
         ? t('history_done')
         : (cur > 0 ? t('history_resume_at', { time: root.YumiPlayer.formatTime(cur) }) : t('history_resume_btn'));
 
+      html += '<div class="history-row-wrap">';
       html += '<button type="button" class="update-row focusable" data-focusable="true" data-zone="content" data-hist-idx="' + i + '">';
       html += '<img class="update-thumb" src="' + escapeHtml(h.imageUrl || '') + '" alt="">';
       html += '<div class="update-info">';
@@ -659,6 +836,8 @@
       html += '</div>';
       html += '<span class="update-pill is-accent">' + escapeHtml(pill) + '</span>';
       html += '</button>';
+      html += '<button type="button" class="btn-danger history-del-btn focusable" data-focusable="true" data-zone="content" data-hist-del="' + i + '">' + escapeHtml(t('btn_delete')) + '</button>';
+      html += '</div>';
     }
 
     if (listEl) {
@@ -673,6 +852,21 @@
             resumeFromHistoryEntry(entry);
           });
         })(rows[i]);
+      }
+      var delBtns = listEl.querySelectorAll('[data-hist-del]');
+      for (i = 0; i < delBtns.length; i++) {
+        (function (btn) {
+          btn.addEventListener('click', function () {
+            var idx = Number(btn.getAttribute('data-hist-del')) || 0;
+            var entry = list[idx];
+            if (!entry) return;
+            if (typeof root.YumiStorage.removeWatchHistoryItem === 'function') {
+              root.YumiStorage.removeWatchHistoryItem(entry.movieId, entry.epId);
+              renderHistory();
+              showToast(t('history_item_deleted'));
+            }
+          });
+        })(delBtns[i]);
       }
     }
   }
@@ -950,6 +1144,112 @@
     }
   }
 
+  function parseRepoSourcesPayload(rawJson, showNsfw, repoName) {
+    var list = [];
+    if (Array.isArray(rawJson)) list = rawJson;
+    else if (rawJson && Array.isArray(rawJson.sources)) list = rawJson.sources;
+    else if (rawJson && Array.isArray(rawJson.items)) list = rawJson.items;
+    else if (rawJson && Array.isArray(rawJson.extensions)) list = rawJson.extensions;
+
+    var out = [];
+    var i;
+    for (i = 0; i < list.length; i++) {
+      var item = list[i];
+      if (!item || typeof item !== 'object') continue;
+      var isNsfw = Boolean(item.isNsfw || item.nsfw === true || Number(item.nsfw) === 1);
+      if (isNsfw && !showNsfw) continue;
+      var itType = typeof item.itemType !== 'undefined' ? Number(item.itemType) : 1;
+      if (itType !== 1) continue;
+      out.push({
+        id: item.id || ('src_' + i),
+        name: item.name || item.title || 'Source',
+        lang: item.lang || 'all',
+        version: item.version || '',
+        baseUrl: item.baseUrl || item.url || '',
+        repoName: repoName || 'Repo',
+        isNsfw: isNsfw,
+        pkg: item.pkg || ''
+      });
+    }
+    return out;
+  }
+
+  function fetchAllReposJson() {
+    var repos = root.YumiStorage.getExtensionRepos();
+    var settings = root.YumiStorage.getSettings();
+    if (!repos.length) {
+      state.repoSources = [];
+      state.repoFetchStatus = { cls: 'status-box', text: t('repos_none') };
+      renderBrowseReposPanel();
+      return;
+    }
+    if (typeof XMLHttpRequest === 'undefined') {
+      state.repoFetchStatus = { cls: 'status-box is-error', text: 'XHR unavailable' };
+      renderBrowseReposPanel();
+      return;
+    }
+    state.repoSources = [];
+    state.repoFetchStatus = { cls: 'status-box', text: t('repos_fetching', { count: repos.length }) };
+    renderBrowseReposPanel();
+
+    var pending = repos.length;
+    var okCount = 0;
+    var errCount = 0;
+    var collected = [];
+    var i;
+
+    function finishOne() {
+      pending--;
+      if (pending > 0) return;
+      state.repoSources = collected;
+      if (okCount > 0) {
+        state.repoFetchStatus = {
+          cls: 'status-box is-success',
+          text: t('repos_fetch_ok', { ok: okCount, total: repos.length, sources: collected.length })
+        };
+      } else {
+        state.repoFetchStatus = {
+          cls: 'status-box is-error',
+          text: t('repos_fetch_fail', { count: errCount })
+        };
+      }
+      renderBrowseReposPanel();
+    }
+
+    for (i = 0; i < repos.length; i++) {
+      (function (repo) {
+        try {
+          var xhr = new XMLHttpRequest();
+          xhr.open('GET', repo.url, true);
+          xhr.timeout = 8000;
+          xhr.onreadystatechange = function () {
+            if (xhr.readyState !== 4) return;
+            if (xhr.status >= 200 && xhr.status < 300) {
+              try {
+                var json = JSON.parse(xhr.responseText || '[]');
+                var parsed = parseRepoSourcesPayload(json, settings.showNsfw, repo.name);
+                var pIdx;
+                for (pIdx = 0; pIdx < parsed.length; pIdx++) {
+                  collected.push(parsed[pIdx]);
+                }
+                okCount++;
+              } catch (eJson) {
+                errCount++;
+              }
+            } else {
+              errCount++;
+            }
+            finishOne();
+          };
+          xhr.send();
+        } catch (eXhr) {
+          errCount++;
+          finishOne();
+        }
+      })(repos[i]);
+    }
+  }
+
   function renderBrowseReposPanel() {
     var panel = el('browse-repos-panel');
     var toggleBtn = el('btn-browse-repos-toggle');
@@ -960,33 +1260,98 @@
     panel.className = state.browseReposOpen ? 'filter-panel' : 'filter-panel is-hidden';
     if (!state.browseReposOpen) return;
 
-    var listEl = el('browse-repos-list');
-    if (!listEl) return;
-    var repos = root.YumiStorage.getExtensionRepos();
-    var html = '';
+    var suggestedEl = el('browse-repos-suggested');
     var i;
-    for (i = 0; i < repos.length; i++) {
-      var r = repos[i];
-      html += '<div class="repo-row">';
-      html += '<div class="repo-info"><div class="repo-name">' + escapeHtml(r.name || 'Extension Repo') + '</div><div class="repo-url">' + escapeHtml(r.url || '') + '</div></div>';
-      html += '<button type="button" class="btn-danger filter-mini-btn focusable" data-focusable="true" data-zone="content" data-repo-del="' + i + '">Xóa</button>';
-      html += '</div>';
+    if (suggestedEl && typeof root.YumiStorage.getSuggestedRepos === 'function') {
+      var sug = root.YumiStorage.getSuggestedRepos();
+      var sHtml = '';
+      for (i = 0; i < sug.length; i++) {
+        sHtml += '<button type="button" class="chip-btn focusable" data-focusable="true" data-zone="content" data-repo-sug="' + i + '">+ ' + escapeHtml(sug[i].name) + '</button>';
+      }
+      suggestedEl.innerHTML = sHtml;
+      var sBtns = suggestedEl.querySelectorAll('[data-repo-sug]');
+      for (i = 0; i < sBtns.length; i++) {
+        (function (btn) {
+          btn.addEventListener('click', function () {
+            var idx = Number(btn.getAttribute('data-repo-sug')) || 0;
+            var item = sug[idx];
+            if (!item) return;
+            var cur = root.YumiStorage.getExtensionRepos();
+            var exists = false;
+            var j;
+            for (j = 0; j < cur.length; j++) {
+              if (cur[j].url === item.url) { exists = true; break; }
+            }
+            if (!exists) {
+              cur.push({
+                id: item.id + '_' + Date.now(),
+                name: item.name,
+                url: item.url,
+                enabled: true,
+                mode: item.mode
+              });
+              root.YumiStorage.saveExtensionRepos(cur);
+              renderBrowseReposPanel();
+              showToast('Đã thêm: ' + item.name);
+            } else {
+              showToast('Kho đã tồn tại trong danh sách');
+            }
+          });
+        })(sBtns[i]);
+      }
     }
-    listEl.innerHTML = html;
-    var delBtns = listEl.querySelectorAll('[data-repo-del]');
-    for (i = 0; i < delBtns.length; i++) {
-      (function (btn) {
-        btn.addEventListener('click', function () {
-          var idx = Number(btn.getAttribute('data-repo-del'));
-          var cur = root.YumiStorage.getExtensionRepos();
-          if (idx >= 0 && idx < cur.length) {
-            cur.splice(idx, 1);
-            root.YumiStorage.saveExtensionRepos(cur);
-            renderBrowseReposPanel();
-            showToast('Đã xóa kho tiện ích');
-          }
-        });
-      })(delBtns[i]);
+
+    var listEl = el('browse-repos-list');
+    if (listEl) {
+      var repos = root.YumiStorage.getExtensionRepos();
+      var html = '';
+      for (i = 0; i < repos.length; i++) {
+        var r = repos[i];
+        html += '<div class="repo-row">';
+        html += '<div class="repo-info"><div class="repo-name">' + escapeHtml(r.name || 'Extension Repo') + '</div><div class="repo-url">' + escapeHtml(r.url || '') + '</div></div>';
+        html += '<button type="button" class="btn-danger filter-mini-btn focusable" data-focusable="true" data-zone="content" data-repo-del="' + i + '">' + escapeHtml(t('btn_delete')) + '</button>';
+        html += '</div>';
+      }
+      listEl.innerHTML = html;
+      var delBtns = listEl.querySelectorAll('[data-repo-del]');
+      for (i = 0; i < delBtns.length; i++) {
+        (function (btn) {
+          btn.addEventListener('click', function () {
+            var idx = Number(btn.getAttribute('data-repo-del'));
+            var cur = root.YumiStorage.getExtensionRepos();
+            if (idx >= 0 && idx < cur.length) {
+              cur.splice(idx, 1);
+              root.YumiStorage.saveExtensionRepos(cur);
+              renderBrowseReposPanel();
+              showToast('Đã xóa kho tiện ích');
+            }
+          });
+        })(delBtns[i]);
+      }
+    }
+
+    var stEl = el('browse-repos-status');
+    if (stEl) {
+      if (state.repoFetchStatus) {
+        stEl.className = state.repoFetchStatus.cls;
+        stEl.textContent = state.repoFetchStatus.text;
+      } else {
+        stEl.className = 'status-box is-hidden';
+      }
+    }
+
+    var srcEl = el('browse-repo-sources-list');
+    if (srcEl) {
+      var srcs = Array.isArray(state.repoSources) ? state.repoSources : [];
+      var srcHtml = '';
+      for (i = 0; i < srcs.length; i++) {
+        var s = srcs[i];
+        srcHtml += '<div class="repo-source-row">';
+        srcHtml += '<div><div class="repo-name">' + escapeHtml(s.name) + (s.isNsfw ? ' [18+]' : '') + '</div><div class="repo-source-meta">' + escapeHtml(s.lang.toUpperCase()) + (s.version ? (' · v' + escapeHtml(s.version)) : '') + (s.baseUrl ? (' · ' + escapeHtml(s.baseUrl)) : '') + '</div></div>';
+        srcHtml += '<span class="bridge-status-pill">' + escapeHtml(s.repoName) + '</span>';
+        srcHtml += '</div>';
+      }
+      srcEl.innerHTML = srcHtml;
     }
   }
 
@@ -1118,7 +1483,7 @@
     var settings = root.YumiStorage.getSettings();
     var countEl = el('page-count');
     var langLabel = root.YumiI18n ? root.YumiI18n.getLangLabel(settings.lang) : settings.lang;
-    if (countEl) countEl.textContent = 'v0.6.9 · ' + langLabel;
+    if (countEl) countEl.textContent = 'v0.7.0 · ' + langLabel;
 
     function syncActiveButtons(groupId, attr, curVal) {
       var wrap = el(groupId);
@@ -1138,10 +1503,18 @@
     syncActiveButtons('settings-density-group', 'data-density', settings.tvDensity);
     syncActiveButtons('settings-fontscale-group', 'data-fontscale', settings.tvFontScale);
     syncActiveButtons('settings-speed-group', 'data-speed', settings.playbackRate);
+    syncActiveButtons('settings-fit-group', 'data-fit', settings.videoFit);
+    syncActiveButtons('settings-seekstep-group', 'data-seekstep', settings.seekStepSec);
+    syncActiveButtons('settings-skipintro-group', 'data-skipintro', settings.skipIntroSec);
+    syncActiveButtons('settings-markseen-group', 'data-markseen', settings.markSeenPct);
+    syncActiveButtons('settings-autoserver-group', 'data-autoserver', settings.autoServerSwitch ? '1' : '0');
     syncActiveButtons('settings-autoresume-group', 'data-autoresume', settings.autoResume ? '1' : '0');
     syncActiveButtons('settings-autonext-group', 'data-autonext', settings.autoPlayNext ? '1' : '0');
     syncActiveButtons('settings-sub-enabled-group', 'data-subenabled', settings.subtitleEnabled ? '1' : '0');
     syncActiveButtons('settings-subsize-group', 'data-subsize', settings.subtitleSize);
+    syncActiveButtons('settings-subcolor-group', 'data-subcolor', settings.subtitleColor);
+    syncActiveButtons('settings-subbg-group', 'data-subbg', settings.subtitleBg);
+    syncActiveButtons('settings-subpos-group', 'data-subpos', settings.subtitlePos);
     syncActiveButtons('settings-server-group', 'data-server', settings.defaultServer);
     syncActiveButtons('settings-dns-group', 'data-dns', settings.dnsPreset);
 
@@ -1157,13 +1530,15 @@
     if (proxyInput && document.activeElement !== proxyInput) {
       proxyInput.value = settings.proxyUrl || settings.bridgeUrl || '';
     }
+    syncActiveButtons('settings-homestyle-group', 'data-homestyle', settings.tvHomeStyle);
+    syncActiveButtons('settings-nsfw-group', 'data-nsfw', settings.showNsfw ? '1' : '0');
 
     var summaryEl = el('settings-summary-box');
     if (summaryEl) {
       var deviceStr = root.YumiLogger ? root.YumiLogger.detectDeviceLabel() : 'Samsung TV / Browser';
       var dnsInfo = DNS_PRESETS[settings.dnsPreset] || DNS_PRESETS.system;
       summaryEl.innerHTML =
-        '<div class="setting-summary-row"><span>App Version</span><strong>YumiHub Samsung TV v0.6.9</strong></div>' +
+        '<div class="setting-summary-row"><span>App Version</span><strong>YumiHub Samsung TV v0.7.0</strong></div>' +
         '<div class="setting-summary-row"><span>Device</span><strong>' + escapeHtml(deviceStr) + '</strong></div>' +
         '<div class="setting-summary-row"><span>' + escapeHtml(t('lbl_theme')) + '</span><strong>' + escapeHtml(t('theme_' + settings.theme)) + ' · ' + escapeHtml(t('density_' + settings.tvDensity)) + '</strong></div>' +
         '<div class="setting-summary-row"><span>' + escapeHtml(t('lbl_playback_speed')) + '</span><strong>' + settings.playbackRate + 'x · ' + String(settings.defaultQuality || 'auto').toUpperCase() + '</strong></div>' +
@@ -1243,10 +1618,10 @@
   function renderSystem() {
     var countEl = el('page-count');
     var entries = root.YumiLogger ? root.YumiLogger.getAll('ALL') : [];
-    if (countEl) countEl.textContent = 'v0.6.9 · ' + entries.length + ' logs';
+    if (countEl) countEl.textContent = 'v0.7.0 · ' + entries.length + ' logs';
     var devBadge = el('sys-device-badge');
     if (devBadge && root.YumiLogger) {
-      devBadge.textContent = 'YomiHub-log • YH 0.6.9 • ' + root.YumiLogger.detectDeviceLabel();
+      devBadge.textContent = 'YomiHub-log • YH 0.7.0 • ' + root.YumiLogger.detectDeviceLabel();
     }
     renderUpdateBox();
     renderLogs();
@@ -1297,7 +1672,7 @@
     var countEl = el('page-count');
     var fmt = (state.library && state.library.stats && state.library.stats.formatLabel)
       ? state.library.stats.formatLabel
-      : 'v0.6.9';
+      : 'v0.7.0';
     if (countEl) countEl.textContent = fmt;
     var qbMetaEl = el('quickbackup-meta-line');
     if (qbMetaEl) {
@@ -1461,16 +1836,81 @@
       epSummary.textContent = t('detail_ep_summary', { watched: sum.watchedCount, total: eps.length });
     }
 
+    var catPanel = el('detail-categories-panel');
+    if (catPanel) {
+      var allCats = (state.library && Array.isArray(state.library.categories)) ? state.library.categories : [];
+      if (inLib && allCats.length) {
+        var libMovie = null;
+        for (i = 0; i < state.library.movies.length; i++) {
+          if (String(state.library.movies[i].id) === String(movie.id)) {
+            libMovie = state.library.movies[i];
+            break;
+          }
+        }
+        var curCats = (libMovie && Array.isArray(libMovie.categories)) ? libMovie.categories : [];
+        var catHtml = '<div class="detail-cat-title">' + escapeHtml(t('detail_cats_title')) + '</div><div class="chip-row">';
+        for (i = 0; i < allCats.length; i++) {
+          var ct = allCats[i];
+          var hasCat = false;
+          var cj;
+          for (cj = 0; cj < curCats.length; cj++) {
+            if (String(curCats[cj]) === String(ct.id)) { hasCat = true; break; }
+          }
+          catHtml += '<button type="button" class="filter-cb-btn focusable' + (hasCat ? ' is-checked' : '') + '" data-focusable="true" data-zone="detail" data-detail-cat="' + escapeHtml(ct.id) + '">';
+          catHtml += '<span class="filter-cb-box">' + (hasCat ? '&#10003;' : '') + '</span><span>' + escapeHtml(ct.name) + '</span></button>';
+        }
+        catHtml += '</div>';
+        catPanel.className = 'filter-panel';
+        catPanel.innerHTML = catHtml;
+        var catBtns = catPanel.querySelectorAll('[data-detail-cat]');
+        for (i = 0; i < catBtns.length; i++) {
+          (function (btn) {
+            btn.addEventListener('click', function () {
+              if (!libMovie) return;
+              var cid = btn.getAttribute('data-detail-cat');
+              var arr = Array.isArray(libMovie.categories) ? libMovie.categories.slice(0) : [];
+              var foundIdx = -1;
+              var k;
+              for (k = 0; k < arr.length; k++) {
+                if (String(arr[k]) === String(cid)) { foundIdx = k; break; }
+              }
+              if (foundIdx !== -1) arr.splice(foundIdx, 1);
+              else arr.push(cid);
+              libMovie.categories = arr;
+              movie.categories = arr;
+              root.YumiStorage.saveLibrary(state.library);
+              openDetail(movie, state.returnTab);
+            });
+          })(catBtns[i]);
+        }
+      } else {
+        catPanel.className = 'filter-panel is-hidden';
+        catPanel.innerHTML = '';
+      }
+    }
+
+    var revBtn = el('btn-detail-ep-reverse');
+    if (revBtn) {
+      revBtn.className = 'chip-btn focusable' + (state.detailEpDesc ? ' is-active' : '');
+    }
+
+    var epIndices = [];
+    for (i = 0; i < eps.length; i++) epIndices.push(i);
+    if (state.detailEpDesc) epIndices.reverse();
+
     var epListEl = el('detail-episodes');
     if (epListEl) {
       var epHtml = '';
-      for (i = 0; i < eps.length; i++) {
-        var ep = eps[i];
-        var k = root.YumiBackup.episodeKey(movie.id, ep.id, i);
+      var pos;
+      for (pos = 0; pos < epIndices.length; pos++) {
+        var origIdx = epIndices[pos];
+        var ep = eps[origIdx];
+        var k = root.YumiBackup.episodeKey(movie.id, ep.id, origIdx);
         var prog = root.YumiStorage.getEpisodeProgress(k);
+        var isWatched = Boolean(prog && prog.completed);
         var stClass = 'ep-status';
         var stText = root.YumiI18n && root.YumiI18n.getLang() === 'en' ? 'Unwatched' : 'Chưa xem';
-        if (prog && prog.completed) {
+        if (isWatched) {
           stClass += ' is-watched';
           stText = t('history_done');
         } else if (prog && prog.timeSec > 0) {
@@ -1478,13 +1918,16 @@
           stText = t('history_resume_at', { time: root.YumiPlayer.formatTime(prog.timeSec) });
         }
 
-        epHtml += '<button type="button" class="episode-row focusable" data-focusable="true" data-zone="detail" data-ep-idx="' + i + '">';
+        epHtml += '<div class="episode-row-wrap">';
+        epHtml += '<button type="button" class="episode-row focusable" data-focusable="true" data-zone="detail" data-ep-idx="' + origIdx + '">';
         epHtml += '<div class="ep-left">';
         epHtml += '<div class="ep-name">' + escapeHtml(ep.name) + '</div>';
         epHtml += '<div class="ep-sub">' + escapeHtml(ep.duration || '00:10') + '</div>';
         epHtml += '</div>';
         epHtml += '<div class="ep-right"><span class="' + stClass + '">' + escapeHtml(stText) + '</span></div>';
         epHtml += '</button>';
+        epHtml += '<button type="button" class="btn-secondary ep-watch-btn focusable" data-focusable="true" data-zone="detail" data-ep-toggle="' + origIdx + '">' + escapeHtml(isWatched ? t('detail_unwatch_ep') : t('detail_watch_ep')) + '</button>';
+        epHtml += '</div>';
       }
       epListEl.innerHTML = epHtml;
       var rows = epListEl.querySelectorAll('.episode-row');
@@ -1495,6 +1938,21 @@
             launchPlayer(movie, eps, idx);
           });
         })(rows[i]);
+      }
+      var toggleBtns = epListEl.querySelectorAll('[data-ep-toggle]');
+      for (i = 0; i < toggleBtns.length; i++) {
+        (function (btn) {
+          btn.addEventListener('click', function () {
+            var idx = Number(btn.getAttribute('data-ep-toggle')) || 0;
+            var targetEp = eps[idx];
+            if (!targetEp || typeof root.YumiStorage.setEpisodeCompleted !== 'function') return;
+            var epKey = root.YumiBackup.episodeKey(movie.id, targetEp.id, idx);
+            var curProg = root.YumiStorage.getEpisodeProgress(epKey);
+            var nextCompleted = !(curProg && curProg.completed);
+            root.YumiStorage.setEpisodeCompleted(epKey, Number(targetEp.durationSec) || 600, nextCompleted);
+            openDetail(movie, state.returnTab);
+          });
+        })(toggleBtns[i]);
       }
     }
 
@@ -1617,7 +2075,7 @@
             }
             renderSettings();
           }
-          if (keyName === 'subtitleSize' && root.YumiPlayer) {
+          if ((keyName === 'subtitleSize' || keyName === 'subtitleColor' || keyName === 'subtitleBg' || keyName === 'subtitlePos') && root.YumiPlayer) {
             root.YumiPlayer.applySubtitleBoxStyle();
           }
           if (root.YumiLogger) {
@@ -1722,6 +2180,11 @@
       });
     }
 
+    var browseReposFetch = el('btn-browse-repos-fetch');
+    if (browseReposFetch) {
+      browseReposFetch.addEventListener('click', fetchAllReposJson);
+    }
+
     var browseRepoAdd = el('btn-browse-repo-add');
     if (browseRepoAdd) {
       browseRepoAdd.addEventListener('click', function () {
@@ -1822,10 +2285,18 @@
     bindSettingsGroup('settings-density-group', 'data-density', function (v) { return v || 'comfortable'; }, 'tvDensity');
     bindSettingsGroup('settings-fontscale-group', 'data-fontscale', function (v) { return v || 'normal'; }, 'tvFontScale');
     bindSettingsGroup('settings-speed-group', 'data-speed', function (v) { return Number(v) || 1.0; }, 'playbackRate');
+    bindSettingsGroup('settings-fit-group', 'data-fit', function (v) { return v || 'contain'; }, 'videoFit');
+    bindSettingsGroup('settings-seekstep-group', 'data-seekstep', function (v) { return Number(v) || 10; }, 'seekStepSec');
+    bindSettingsGroup('settings-skipintro-group', 'data-skipintro', function (v) { return Number(v) || 85; }, 'skipIntroSec');
+    bindSettingsGroup('settings-markseen-group', 'data-markseen', function (v) { return Number(v) || 75; }, 'markSeenPct');
+    bindSettingsGroup('settings-autoserver-group', 'data-autoserver', function (v) { return v === '1'; }, 'autoServerSwitch');
     bindSettingsGroup('settings-autoresume-group', 'data-autoresume', function (v) { return v === '1'; }, 'autoResume');
     bindSettingsGroup('settings-autonext-group', 'data-autonext', function (v) { return v === '1'; }, 'autoPlayNext');
     bindSettingsGroup('settings-sub-enabled-group', 'data-subenabled', function (v) { return v === '1'; }, 'subtitleEnabled');
     bindSettingsGroup('settings-subsize-group', 'data-subsize', function (v) { return v || 'medium'; }, 'subtitleSize');
+    bindSettingsGroup('settings-subcolor-group', 'data-subcolor', function (v) { return v || 'white'; }, 'subtitleColor');
+    bindSettingsGroup('settings-subbg-group', 'data-subbg', function (v) { return v || 'dim'; }, 'subtitleBg');
+    bindSettingsGroup('settings-subpos-group', 'data-subpos', function (v) { return v || 'bottom'; }, 'subtitlePos');
     bindSettingsGroup('settings-server-group', 'data-server', function (v) { return v || 'auto'; }, 'defaultServer');
     bindSettingsGroup('settings-dns-group', 'data-dns', function (v) { return v || 'system'; }, 'dnsPreset');
 
@@ -1841,6 +2312,9 @@
         showToast(val ? ('Đã lưu Proxy / Cầu nối LAN: ' + val) : 'Đã xóa cấu hình Proxy');
       });
     }
+
+    bindSettingsGroup('settings-homestyle-group', 'data-homestyle', function (v) { return v === 'grid' ? 'grid' : 'rows'; }, 'tvHomeStyle');
+    bindSettingsGroup('settings-nsfw-group', 'data-nsfw', function (v) { return v === '1'; }, 'showNsfw');
 
     var gotoSysBtn = el('btn-settings-goto-system');
     if (gotoSysBtn) {
@@ -1873,7 +2347,7 @@
         if (root.YumiLogger) {
           root.YumiLogger.info('Manual diagnostic check OK');
           renderSystem();
-          showToast('Đã ghi 1 dòng YomiHub-log v0.6.9');
+          showToast('Đã ghi 1 dòng YomiHub-log v0.7.0');
         }
       });
     }
@@ -1956,6 +2430,29 @@
       });
     }
 
+    var detailRevBtn = el('btn-detail-ep-reverse');
+    if (detailRevBtn) {
+      detailRevBtn.addEventListener('click', function () {
+        state.detailEpDesc = !state.detailEpDesc;
+        if (state.activeMovie) openDetail(state.activeMovie, state.returnTab);
+      });
+    }
+
+    var detailMarkAllBtn = el('btn-detail-mark-all');
+    if (detailMarkAllBtn) {
+      detailMarkAllBtn.addEventListener('click', function () {
+        if (!state.activeMovie || typeof root.YumiStorage.setEpisodeCompleted !== 'function') return;
+        var eps = getEpisodesForMovie(state.activeMovie.id);
+        var i;
+        for (i = 0; i < eps.length; i++) {
+          var k = root.YumiBackup.episodeKey(state.activeMovie.id, eps[i].id, i);
+          root.YumiStorage.setEpisodeCompleted(k, Number(eps[i].durationSec) || 600, true);
+        }
+        openDetail(state.activeMovie, state.returnTab);
+        showToast(t('detail_marked_all'));
+      });
+    }
+
     var detailBackBtn = el('btn-detail-back');
     if (detailBackBtn) {
       detailBackBtn.addEventListener('click', function () {
@@ -1965,11 +2462,14 @@
 
     var pBack = el('btn-player-back');
     var pPrev = el('btn-player-prev');
+    var pRestart = el('btn-player-restart');
     var pRew = el('btn-player-rew');
     var pPlay = el('btn-player-play');
     var pFf = el('btn-player-ff');
+    var pSkipIntro = el('btn-player-skip-intro');
     var pNext = el('btn-player-next');
     var pSpeed = el('btn-player-speed');
+    var pFit = el('btn-player-fit');
     var pQuality = el('btn-player-quality');
     var pSubToggle = el('btn-player-sub-toggle');
     var pSubPanel = el('btn-player-sub-panel');
@@ -1980,11 +2480,20 @@
 
     if (pBack) pBack.addEventListener('click', function () { root.YumiPlayer.close(); });
     if (pPrev) pPrev.addEventListener('click', function () { root.YumiPlayer.stepEpisode(-1); });
-    if (pRew) pRew.addEventListener('click', function () { root.YumiPlayer.handleDpadSeek(-10); });
+    if (pRestart) pRestart.addEventListener('click', function () { root.YumiPlayer.restartEpisode(); });
+    if (pRew) pRew.addEventListener('click', function () {
+      var st = typeof root.YumiPlayer.getSeekStepSec === 'function' ? root.YumiPlayer.getSeekStepSec() : 10;
+      root.YumiPlayer.handleDpadSeek(-st);
+    });
     if (pPlay) pPlay.addEventListener('click', function () { root.YumiPlayer.togglePlay(); });
-    if (pFf) pFf.addEventListener('click', function () { root.YumiPlayer.handleDpadSeek(10); });
+    if (pFf) pFf.addEventListener('click', function () {
+      var st = typeof root.YumiPlayer.getSeekStepSec === 'function' ? root.YumiPlayer.getSeekStepSec() : 10;
+      root.YumiPlayer.handleDpadSeek(st);
+    });
+    if (pSkipIntro) pSkipIntro.addEventListener('click', function () { root.YumiPlayer.skipIntro(); });
     if (pNext) pNext.addEventListener('click', function () { root.YumiPlayer.stepEpisode(1); });
     if (pSpeed) pSpeed.addEventListener('click', function () { root.YumiPlayer.cyclePlaybackSpeed(); });
+    if (pFit) pFit.addEventListener('click', function () { root.YumiPlayer.cycleVideoFit(); });
     if (pQuality) pQuality.addEventListener('click', function () { root.YumiPlayer.openDrawer('quality'); });
     if (pSubToggle) pSubToggle.addEventListener('click', function () { root.YumiPlayer.toggleSubtitles(); });
     if (pSubPanel) pSubPanel.addEventListener('click', function () { root.YumiPlayer.openDrawer('subtitle'); });
@@ -2002,7 +2511,11 @@
 
   function handleBackKey() {
     if (root.YumiPlayer.isOpen()) {
-      root.YumiPlayer.close();
+      if (typeof root.YumiPlayer.handleBackAction === 'function') {
+        root.YumiPlayer.handleBackAction();
+      } else {
+        root.YumiPlayer.close();
+      }
       return;
     }
     if (state.activeMovie) {
@@ -2051,7 +2564,7 @@
     reloadFromStorage();
     if (root.YumiLogger) {
       root.YumiLogger.logSessionHeader();
-      root.YumiLogger.info('YumiHub Samsung TV v0.6.9 started');
+      root.YumiLogger.info('YumiHub Samsung TV v0.7.0 started');
     }
     bindUiEvents();
 
@@ -2059,8 +2572,14 @@
     root.YumiRemote.init({
       onBack: handleBackKey,
       onPlayPause: function () { root.YumiPlayer.togglePlay(); },
-      onRewind: function () { root.YumiPlayer.handleDpadSeek(-10); },
-      onFastForward: function () { root.YumiPlayer.handleDpadSeek(10); },
+      onRewind: function () {
+        var st = typeof root.YumiPlayer.getSeekStepSec === 'function' ? root.YumiPlayer.getSeekStepSec() : 10;
+        root.YumiPlayer.handleDpadSeek(-st);
+      },
+      onFastForward: function () {
+        var st = typeof root.YumiPlayer.getSeekStepSec === 'function' ? root.YumiPlayer.getSeekStepSec() : 10;
+        root.YumiPlayer.handleDpadSeek(st);
+      },
       onStop: function () { root.YumiPlayer.close(); },
       onColorKey: handleColorKey,
       onSplashSkip: function () {
@@ -2098,7 +2617,8 @@
     setSearchQuery: function (q) {
       state.searchQuery = String(q || '');
       if (state.tab === 'search') renderSearch();
-    }
+    },
+    parseRepoSourcesPayload: parseRepoSourcesPayload
   };
 
   if (document.readyState === 'loading') {

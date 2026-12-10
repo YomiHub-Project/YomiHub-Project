@@ -111,40 +111,53 @@ class _YomiShortsScreenState extends ConsumerState<YomiShortsScreen> {
   // 0.5.3: media opened through a proxy (retried directly on error)
   final Map<Player, Media> _proxiedMedia = {};
   StreamSubscription<bool>? _completed;
+  final List<StreamSubscription<String>> _errorSubs = [];
+  String _cachedProxy = '';
 
-  String get _proxy => ref.read(androidProxyServerStateProvider);
+  String get _proxy {
+    if (mounted) {
+      _cachedProxy = ref.read(androidProxyServerStateProvider);
+    }
+    return _cachedProxy;
+  }
 
   @override
   void initState() {
     super.initState();
+    _cachedProxy = ref.read(androidProxyServerStateProvider);
     SystemChrome.setEnabledSystemUIMode(SystemUiMode.immersiveSticky);
     for (var i = 0; i < 2; i++) {
       final p = Player(configuration: const PlayerConfiguration(bufferSize: 16 * 1024 * 1024));
       p.setPlaylistMode(PlaylistMode.single);
       // 0.4.5: playback errors of a short (HLS 403/410, timeout) are logged
-      p.stream.error.listen((e) async {
-        if (e.trim().isEmpty || !mounted) return;
+      _errorSubs.add(p.stream.error.listen((e) async {
+        if (e.trim().isEmpty || !mounted || _players.isEmpty) return;
         // 0.5.3: a clip opened through the source's proxy is retried once
         // over a direct connection before the error is logged
         final retry = _proxiedMedia.remove(p);
         if (retry != null) {
           await YomiPlayerNet.clear(p);
-          if (!mounted) return;
+          if (!mounted || _players.isEmpty) return;
           await p.open(retry, play: identical(p, _players.first));
           return;
         }
         AppLogger.logOnce('shorts-err:${widget.source.id}:$e', 'Shorts ${widget.source.name}: lỗi phát video: $e',
             logLevel: LogLevel.warning);
-      });
+      }));
       _players.add(p);
       _controllers.add(VideoController(p));
     }
-    _more().then((_) => _show(0));
+    _more().then((_) {
+      if (mounted) _show(0);
+    });
   }
 
   @override
   void dispose() {
     _completed?.cancel();
+    for (final s in _errorSubs) {
+      s.cancel();
+    }
     for (final p in _players) {
       p.dispose();
     }
@@ -174,7 +187,7 @@ class _YomiShortsScreenState extends ConsumerState<YomiShortsScreen> {
   }
 
   Future<void> _more() async {
-    if (_loading || !_hasNext) return;
+    if (!mounted || _loading || !_hasNext) return;
     _loading = true;
     try {
       final MPages? r = await getIsolateService.get<MPages?>(
@@ -185,6 +198,7 @@ class _YomiShortsScreenState extends ConsumerState<YomiShortsScreen> {
         serviceType: 'search',
         proxyServer: _proxy,
       );
+      if (!mounted) return;
       final list = r?.list ?? const <MManga>[];
       if (list.isEmpty && _page > 1 && _clips.isEmpty && !_retriedFirst) {
         // the random start page was past the end of the source
@@ -201,12 +215,15 @@ class _YomiShortsScreenState extends ConsumerState<YomiShortsScreen> {
         widget.source,
         list.where((m) => m.link != null && !inFeed.contains(m.link)).toList(),
       );
+      if (!mounted) return;
       if (fresh.isEmpty && list.isNotEmpty && _clips.length < 3) {
         // everything here was watched: show it anyway rather than nothing
         fresh = list.where((m) => m.link != null && !inFeed.contains(m.link)).toList()..shuffle();
       }
       for (final m in fresh) {
-        if (await ShortsStore.isFavourite(widget.source, m.link)) _favs.add(m.link!);
+        final isFav = await ShortsStore.isFavourite(widget.source, m.link);
+        if (!mounted) return;
+        if (isFav && m.link != null) _favs.add(m.link!);
       }
       if (!mounted) return;
       setState(() {
@@ -221,6 +238,7 @@ class _YomiShortsScreenState extends ConsumerState<YomiShortsScreen> {
         return;
       }
     } catch (e) {
+      if (!mounted) return;
       // 0.4.5: the feed opens on a random page 1–3; a source whose later pages
       // depend on a session (Pornhub Shorties token) can fail there – start
       // over from page 1 once before showing an error.
@@ -262,6 +280,7 @@ class _YomiShortsScreenState extends ConsumerState<YomiShortsScreen> {
   }
 
   Future<vid.Video?> _resolve(_Clip c) async {
+    if (!mounted) return null;
     if (c.video != null || c.error != null) return c.video;
     try {
       final link = c.item.link!;
@@ -271,9 +290,11 @@ class _YomiShortsScreenState extends ConsumerState<YomiShortsScreen> {
         serviceType: 'getVideoList',
         proxyServer: _proxy,
       );
+      if (!mounted) return null;
       c.video = _pick(list);
       if (c.video == null) c.error = tr('Không có luồng phát');
     } catch (e) {
+      if (!mounted) return null;
       c.error = '$e';
     }
     // 0.4.5 (Feature Check 34): a clip that cannot be played goes to the log
@@ -288,7 +309,7 @@ class _YomiShortsScreenState extends ConsumerState<YomiShortsScreen> {
   final _pendingLoads = <Player, Future<void>>{};
 
   Future<void> _load(int slot, int index) {
-    if (index < 0 || index >= _clips.length) return Future.value();
+    if (!mounted || index < 0 || index >= _clips.length) return Future.value();
     final player = _players[slot];
     if (_loaded[slot] == index) return _pendingLoads[player] ?? Future.value();
     _loaded[slot] = index;
@@ -296,7 +317,11 @@ class _YomiShortsScreenState extends ConsumerState<YomiShortsScreen> {
   }
 
   Future<void> _prepareClip(Player p, int index) async {
-    bool current() => mounted && _loaded[_players.indexOf(p)] == index;
+    if (!mounted) return;
+    bool current() {
+      final idx = _players.indexOf(p);
+      return mounted && idx >= 0 && _loaded[idx] == index;
+    }
     final v = await _resolve(_clips[index]);
     if (!current() || v == null) return;
     // 0.5.3: same network route (Tor / Mihon Proxy / custom proxy) as the
@@ -319,7 +344,7 @@ class _YomiShortsScreenState extends ConsumerState<YomiShortsScreen> {
   }
 
   Future<void> _show(int index) async {
-    if (_clips.isEmpty) return;
+    if (!mounted || _clips.isEmpty) return;
     _index = index;
     unawaited(ShortsStore.markSeen(widget.source, _clips[index].item.link));
     // the slot that already holds this clip becomes the current one
@@ -343,10 +368,13 @@ class _YomiShortsScreenState extends ConsumerState<YomiShortsScreen> {
     unawaited(_audioCheck(index));
     _completed?.cancel();
     _completed = _players[0].stream.completed.listen((done) {
-      if (done && _autoNext && mounted && _index + 1 < _clips.length) {
+      if (!mounted) return;
+      if (done && _autoNext && _index + 1 < _clips.length) {
         _pages.nextPage(duration: const Duration(milliseconds: 350), curve: Curves.easeOut);
       } else if (done) {
-        _players[0].seek(Duration.zero).then((_) => _players[0].play());
+        _players[0].seek(Duration.zero).then((_) {
+          if (mounted) _players[0].play();
+        });
       }
     });
     if (mounted) setState(() {});
@@ -559,23 +587,31 @@ class _YomiShortsScreenState extends ConsumerState<YomiShortsScreen> {
   Future<void> _toggleFav(_Clip c) async {
     try {
       final on = await ShortsStore.toggleFavourite(widget.source, c.item);
-      setState(() => on ? _favs.add(c.item.link!) : _favs.remove(c.item.link));
+      if (!mounted) return;
+      final link = c.item.link;
+      if (link != null) {
+        setState(() => on ? _favs.add(link) : _favs.remove(link));
+      }
       BotToast.showText(
         text: on
             ? tr('Đã lưu vào {p0}', {'p0': ShortsStore.favouriteCategoryName})
             : tr('Đã bỏ khỏi {p0}', {'p0': ShortsStore.favouriteCategoryName}),
       );
     } catch (e) {
+      if (!mounted) return;
       BotToast.showText(text: '$e');
     }
   }
 
   Future<void> _addLibrary(_Clip c) async {
     try {
-      if (await ShortsStore.addToLibrary(context, widget.source, c.item)) {
+      final added = await ShortsStore.addToLibrary(context, widget.source, c.item);
+      if (!mounted) return;
+      if (added) {
         BotToast.showText(text: tr('Đã thêm vào thư viện'));
       }
     } catch (e) {
+      if (!mounted) return;
       BotToast.showText(text: '$e');
     }
   }
@@ -583,10 +619,12 @@ class _YomiShortsScreenState extends ConsumerState<YomiShortsScreen> {
   Future<void> _download(_Clip c) async {
     try {
       final ch = await ShortsStore.episodeFor(widget.source, c.item);
+      if (!mounted) return;
       ref.invalidate(downloadChapterProvider(chapter: ch));
       ref.read(downloadChapterProvider(chapter: ch));
       BotToast.showText(text: tr('Đã thêm vào hàng tải xuống'));
     } catch (e) {
+      if (!mounted) return;
       BotToast.showText(text: '$e');
     }
   }

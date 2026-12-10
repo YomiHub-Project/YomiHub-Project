@@ -52,14 +52,24 @@ Future<void> fetchSourcesList({
 
   // 0.6.8: a repo that answered 404/410/451 twice in a row is skipped for
   // 3 days (log 04–05/12: m2k3a ×4 warned in every session).
+  // 0.7.0: repeated invalid-format responses are skipped the same way.
   if (YomiDeadRepos.shouldSkip(url)) {
+    final invalid =
+        YomiDeadRepos.codeOf(url) == YomiDeadRepos.invalidFormatCode;
     AppLogger.logOnce(
       'repo-dead-skip:$url',
-      '[Kho tiện ích] Bỏ qua kho $url – đã báo không tồn tại ${YomiDeadRepos.strikes(url)} lần liên tiếp '
-          '(sẽ thử lại sau 3 ngày). Xoá kho trong Duyệt › Kho tiện ích nếu không dùng nữa.',
+      invalid
+          ? '[Kho tiện ích] Bỏ qua kho $url – đã trả về chỉ mục không hợp lệ ${YomiDeadRepos.strikes(url)} lần liên tiếp '
+                '(sẽ thử lại sau 3 ngày). Xoá kho trong Duyệt › Kho tiện ích nếu không dùng nữa.'
+          : '[Kho tiện ích] Bỏ qua kho $url – đã báo không tồn tại ${YomiDeadRepos.strikes(url)} lần liên tiếp '
+                '(sẽ thử lại sau 3 ngày). Xoá kho trong Duyệt › Kho tiện ích nếu không dùng nữa.',
       logLevel: LogLevel.info,
     );
-    throw YomiLoggedError(const HttpException('Repository removed (remembered)'));
+    throw YomiLoggedError(
+      invalid
+          ? const FormatException('Invalid repository index (remembered)')
+          : const HttpException('Repository removed (remembered)'),
+    );
   }
 
   final info = await PackageInfo.fromPlatform();
@@ -101,6 +111,7 @@ Future<void> fetchSourcesList({
   } else {
     // Fallback parsing for non-Mihon direct JSON lists (LNReader or custom format)
     try {
+      var effectiveUrl = url;
       var req = await GhMirror.get(http, Uri.parse(url));
       // 0.6.4 (Windows log 0.6.3: Schnitzel5/sugoi-modules 404): some repos
       // only publish index.json (or only index.min.json) – try the sibling
@@ -108,11 +119,23 @@ Future<void> fetchSourcesList({
       final sibling = yomiSiblingIndexUrl(url);
       if (req.statusCode == 404 && sibling != null) {
         final alt = await GhMirror.get(http, Uri.parse(sibling));
-        if (alt.statusCode == 200 && alt.bodyBytes.isNotEmpty) req = alt;
+        if (alt.statusCode == 200 && alt.bodyBytes.isNotEmpty) {
+          req = alt;
+          effectiveUrl = sibling;
+        }
       }
       if (req.statusCode == 200 && req.bodyBytes.isNotEmpty) {
         dynamic decoded;
         final bytes = req.bodyBytes;
+        if (ExtensionStoreService.looksLikeHtml(bytes)) {
+          final msg = ExtensionStoreService.htmlMessage(bytes);
+          AppLogger.logOnce(
+            'repo-html:$url',
+            '[Kho tiện ích] $url: $msg',
+            logLevel: LogLevel.warning,
+          );
+          throw YomiLoggedError(FormatException('HTML response instead of index: $msg'));
+        }
         if (url.toLowerCase().endsWith('.pb')) {
           decoded = null;
         } else if (bytes.length >= 2 && bytes[0] == 0x1F && bytes[1] == 0x8B) {
@@ -130,59 +153,90 @@ Future<void> fetchSourcesList({
             decoded = null;
           }
         }
-        if (decoded is! List) throw const FormatException('Invalid repository index');
-        if (YomiDeadRepos.strikes(url) > 0) unawaited(YomiDeadRepos.markAlive(url));
-        sourceList = decoded
-            .expand((e) sync* {
-              if (e['id'] is String &&
-                  e['name'] != null &&
-                  e['site'] != null &&
-                  e['lang'] != null &&
-                  e['version'] != null &&
-                  e['url'] != null &&
-                  e['iconUrl'] != null) {
-                final src = Source.fromJson(e)
-                  ..apiUrl = ''
-                  ..appMinVerReq = ''
-                  ..dateFormat = ''
-                  ..dateFormatLocale = ''
-                  ..hasCloudflare = false
-                  ..headers = ''
-                  ..isActive = true
-                  ..isAdded = false
-                  ..isFullData = false
-                  ..isNsfw = false
-                  ..isPinned = false
-                  ..lastUsed = false
-                  ..sourceCode = ''
-                  ..typeSource = ''
-                  ..versionLast = e['version'] ?? '0.0.1'
-                  ..isObsolete = false
-                  ..isLocal = false
-                  ..lang = _convertLang(e)
-                  ..baseUrl = e['site']
-                  ..sourceCodeUrl = e['url']
-                  ..sourceCodeLanguage = SourceCodeLanguage.lnreader
-                  ..itemType = ItemType.novel
-                  ..notes = "Performance might be poor due to limited engine";
-                src.id =
-                    'lnreader-plugin-"${src.name}"."${src.lang}"'.hashCode;
-                yield src;
-              } else if (e is Map<String, dynamic>) {
-                try {
-                  yield Source.fromJson(e);
-                } catch (_) {}
-              }
-            })
-            .where(
-              (source) =>
-                  source.itemType == itemType &&
-                  (source.appMinVerReq == null ||
-                      source.appMinVerReq!.isEmpty ||
-                      compareVersions(yomiEngineVersion(info.version), source.appMinVerReq!) >
-                          -1),
-            )
-            .toList();
+        if (decoded is Map) {
+          final map = decoded is Map<String, dynamic>
+              ? decoded
+              : Map<String, dynamic>.from(decoded);
+          if (ExtensionStoreService.isRecognizedStoreMap(map)) {
+            final parsed = await ExtensionStoreService.parseJsonMap(
+              effectiveUrl,
+              map,
+              http,
+            );
+            if (YomiDeadRepos.strikes(url) > 0) unawaited(YomiDeadRepos.markAlive(url));
+            sourceList = (parsed?.sources ?? const <Source>[])
+                .where(
+                  (source) =>
+                      source.itemType == itemType &&
+                      (source.sourceCodeLanguage == SourceCodeLanguage.aidoku ||
+                          source.sourceCodeLanguage == SourceCodeLanguage.lnreader ||
+                          source.appMinVerReq == null ||
+                          source.appMinVerReq!.isEmpty ||
+                          compareVersions(
+                                yomiEngineVersion(info.version),
+                                source.appMinVerReq!,
+                              ) >
+                              -1),
+                )
+                .toList();
+          } else {
+            throw const FormatException('Invalid repository index');
+          }
+        } else {
+          if (decoded is! List) throw const FormatException('Invalid repository index');
+          if (YomiDeadRepos.strikes(url) > 0) unawaited(YomiDeadRepos.markAlive(url));
+          sourceList = decoded
+              .expand((e) sync* {
+                if (e['id'] is String &&
+                    e['name'] != null &&
+                    e['site'] != null &&
+                    e['lang'] != null &&
+                    e['version'] != null &&
+                    e['url'] != null &&
+                    e['iconUrl'] != null) {
+                  final src = Source.fromJson(e)
+                    ..apiUrl = ''
+                    ..appMinVerReq = ''
+                    ..dateFormat = ''
+                    ..dateFormatLocale = ''
+                    ..hasCloudflare = false
+                    ..headers = ''
+                    ..isActive = true
+                    ..isAdded = false
+                    ..isFullData = false
+                    ..isNsfw = false
+                    ..isPinned = false
+                    ..lastUsed = false
+                    ..sourceCode = ''
+                    ..typeSource = ''
+                    ..versionLast = e['version'] ?? '0.0.1'
+                    ..isObsolete = false
+                    ..isLocal = false
+                    ..lang = _convertLang(e)
+                    ..baseUrl = e['site']
+                    ..sourceCodeUrl = e['url']
+                    ..sourceCodeLanguage = SourceCodeLanguage.lnreader
+                    ..itemType = ItemType.novel
+                    ..notes = "Performance might be poor due to limited engine";
+                  src.id =
+                      'lnreader-plugin-"${src.name}"."${src.lang}"'.hashCode;
+                  yield src;
+                } else if (e is Map<String, dynamic>) {
+                  try {
+                    yield Source.fromJson(e);
+                  } catch (_) {}
+                }
+              })
+              .where(
+                (source) =>
+                    source.itemType == itemType &&
+                    (source.appMinVerReq == null ||
+                        source.appMinVerReq!.isEmpty ||
+                        compareVersions(yomiEngineVersion(info.version), source.appMinVerReq!) >
+                            -1),
+              )
+              .toList();
+        }
       } else if (yomiRepoGone(req.statusCode)) {
         // 0.6.4: a removed repo (404/410, 451 = taken down by DMCA – e.g.
         // MiraiEnoki/anymex_extensions) is not an app error: warn once per
@@ -224,6 +278,16 @@ Future<void> fetchSourcesList({
         // the jsDelivr mirrors all failed at the same time).
         final host = Uri.tryParse(url)?.host ?? url;
         AppLogger.logOnce('repo-net:$host', 'fetchSourcesList: $host unreachable (vd. $url): ${YomiExtErrors.short(e)} – sẽ thử lại khi có mạng');
+      } else if (e is FormatException) {
+        // 0.7.0 (log 0.6.9: Suwayomi FormatException ×14): invalid/unsupported
+        // repository index is the repo's problem, not an app crash – warn once
+        // per repo/session without a stack trace and remember repeated errors.
+        AppLogger.logOnce(
+          'repo-fmt:$url',
+          '[Kho tiện ích] Chỉ mục kho $url không hợp lệ (${e.message}) – kiểm tra lại địa chỉ kho hoặc xoá nếu kho đã ngừng.',
+          logLevel: LogLevel.warning,
+        );
+        unawaited(YomiDeadRepos.markInvalid(url));
       } else {
         AppLogger.log(
           'fetchSourcesList: filtering sources failed ($url): $e\n$st',
@@ -930,14 +994,8 @@ List<dynamic> yomiHealGroupHeaders(List<dynamic> filters) {
 
 /// 0.6.4: `…/index.min.json` ↔ `…/index.json` (null for other names). Public
 /// for tests.
-String? yomiSiblingIndexUrl(String url) {
-  final q = url.indexOf('?');
-  final path = q < 0 ? url : url.substring(0, q);
-  final rest = q < 0 ? '' : url.substring(q);
-  if (path.endsWith('/index.min.json')) return '${path.substring(0, path.length - 'index.min.json'.length)}index.json$rest';
-  if (path.endsWith('/index.json')) return '${path.substring(0, path.length - 'index.json'.length)}index.min.json$rest';
-  return null;
-}
+String? yomiSiblingIndexUrl(String url) =>
+    ExtensionStoreService.siblingIndexUrl(url);
 
 /// 0.6.4: HTTP codes meaning the repository index is gone for good.
 bool yomiRepoGone(int code) => code == 404 || code == 410 || code == 451;

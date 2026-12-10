@@ -112,30 +112,33 @@ extension MangaExtensions on Manga {
   /// bookmarked, downloaded, scanlator). Sorted by chapter number ascending.
   /// Base list — no user-chosen sort, no deduplication.
   List<Chapter> getFilteredChapters([Settings? settingsOverride]) {
-    final settings = settingsOverride ?? settingsRepository.current;
+    final settings =
+        settingsOverride ?? settingsRepository.currentOrNull ?? Settings();
 
     final filterUnread =
-        (settings.chapterFilterUnreadList!
-                    .where((e) => e.mangaId == id)
-                    .firstOrNull ??
-                ChapterFilterUnread(mangaId: id, type: 0))
-            .type!;
+        (settings.chapterFilterUnreadList ?? const <ChapterFilterUnread>[])
+            .where((e) => e.mangaId == id)
+            .firstOrNull
+            ?.type ??
+        0;
 
     final filterBookmarked =
-        (settings.chapterFilterBookmarkedList!
-                    .where((e) => e.mangaId == id)
-                    .firstOrNull ??
-                ChapterFilterBookmarked(mangaId: id, type: 0))
-            .type!;
+        (settings.chapterFilterBookmarkedList ??
+                const <ChapterFilterBookmarked>[])
+            .where((e) => e.mangaId == id)
+            .firstOrNull
+            ?.type ??
+        0;
 
     final filterDownloaded =
-        (settings.chapterFilterDownloadedList!
-                    .where((e) => e.mangaId == id)
-                    .firstOrNull ??
-                ChapterFilterDownloaded(mangaId: id, type: 0))
-            .type!;
+        (settings.chapterFilterDownloadedList ??
+                const <ChapterFilterDownloaded>[])
+            .where((e) => e.mangaId == id)
+            .firstOrNull
+            ?.type ??
+        0;
 
-    final scanlators = settings.filterScanlatorList ?? [];
+    final scanlators = settings.filterScanlatorList ?? const <FilterScanlator>[];
     final filter = scanlators.where((e) => e.mangaId == id);
     final filterScanlator = filter.firstOrNull?.scanlators ?? [];
 
@@ -184,13 +187,15 @@ extension MangaExtensions on Manga {
   /// Filtered chapters for display in the chapter list UI: same filters as
   /// [getFilteredChapters] with the user's chosen sort order and direction applied.
   List<Chapter> getSortedFilteredChapters() {
-    final settings = settingsRepository.current;
+    final settings = settingsRepository.currentOrNull ?? Settings();
 
     final sortChapterEntry =
-        settings.sortChapterList!.where((e) => e.mangaId == id).firstOrNull ??
-        SortChapter(mangaId: id, index: 1);
-    final sortIndex = sortChapterEntry.index!;
-    final reverse = sortChapterEntry.reverse!;
+        (settings.sortChapterList ?? const <SortChapter>[])
+            .where((e) => e.mangaId == id)
+            .firstOrNull ??
+        SortChapter(mangaId: id, index: 1, reverse: false);
+    final sortIndex = sortChapterEntry.index ?? 1;
+    final reverse = sortChapterEntry.reverse ?? false;
 
     // Build on getFilteredChapters so filter logic lives in one place.
     List<Chapter> list = getFilteredChapters(settings);

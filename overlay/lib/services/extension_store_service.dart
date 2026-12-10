@@ -131,6 +131,42 @@ class ExtensionStoreService {
     return bytes;
   }
 
+  /// `…/index.min.json` ↔ `…/index.json` (null for other names).
+  static String? siblingIndexUrl(String url) {
+    final q = url.indexOf('?');
+    final path = q < 0 ? url : url.substring(0, q);
+    final rest = q < 0 ? '' : url.substring(q);
+    if (path.endsWith('/index.min.json')) {
+      return '${path.substring(0, path.length - 'index.min.json'.length)}index.json$rest';
+    }
+    if (path.endsWith('/index.json')) {
+      return '${path.substring(0, path.length - 'index.json'.length)}index.min.json$rest';
+    }
+    return null;
+  }
+
+  /// True when [jsonMap] matches one of the recognized JSON object store schemas
+  /// (vBook, Aidoku, or NetworkExtensionStore).
+  static bool isRecognizedStoreMap(Map<String, dynamic> jsonMap) {
+    if (VBookBridge.isIndex(jsonMap)) return true;
+    if (jsonMap['sources'] is List) return true;
+    final extList = jsonMap['extensionList'];
+    if (extList is Map && extList['extensions'] is List) return true;
+    if (jsonMap['extensionListUrl'] is String &&
+        (jsonMap['extensionListUrl'] as String).isNotEmpty) {
+      return true;
+    }
+    return false;
+  }
+
+  /// Parses an already-decoded JSON object store [jsonMap] (e.g. from a
+  /// fallback fetch) using the same store parsers as [fetchStore].
+  static Future<ExtensionStoreFetchResult?> parseJsonMap(
+    String indexUrl,
+    Map<String, dynamic> jsonMap,
+    InterceptedClient client,
+  ) => _parseJsonNetworkStore(indexUrl, jsonMap, client);
+
   /// Fetches store info and extension sources from [indexUrl].
   /// Supports:
   /// 1. Protobuf (.pb) binary index payloads.
@@ -147,7 +183,21 @@ class ExtensionStoreService {
         throw StateError('Extension repository redirect loop: $indexUrl');
       }
       var currentUrl = indexUrl;
-      final response = await _getIndex(client, Uri.parse(currentUrl));
+      var response = await _getIndex(client, Uri.parse(currentUrl));
+      // 0.7.0 (Suwayomi index.min.json → index.json): some repos only publish
+      // index.json (or only index.min.json); try the sibling filename before
+      // giving up so JSON object stores are parsed here instead of hitting the
+      // List-only fallback.
+      if (response.statusCode == 404) {
+        final sibling = siblingIndexUrl(currentUrl);
+        if (sibling != null && visited.add(sibling)) {
+          final alt = await _getIndex(client, Uri.parse(sibling));
+          if (alt.statusCode == 200 && alt.bodyBytes.isNotEmpty) {
+            response = alt;
+            currentUrl = sibling;
+          }
+        }
+      }
       if (response.statusCode != 200 || response.bodyBytes.isEmpty) {
         lastFailure[indexUrl] = StoreFailure(
           response.statusCode != 200
@@ -246,12 +296,14 @@ class ExtensionStoreService {
             logLevel: net ? LogLevel.warning : LogLevel.error,
           );
         }
-        return await _parseLegacyJsonStore(
+        final legacy = await _parseLegacyJsonStore(
           currentUrl,
           bytes,
           name: repoName,
           website: repoWebsite,
         );
+        if (legacy != null) lastFailure.remove(indexUrl);
+        return legacy;
       }
 
       // 2. JSON object: Starts with '{' (0x7B)
@@ -271,7 +323,9 @@ class ExtensionStoreService {
           }
 
           // Try parsing JSON NetworkExtensionStore
-          return await _parseJsonNetworkStore(currentUrl, jsonMap, client);
+          final netStore = await _parseJsonNetworkStore(currentUrl, jsonMap, client);
+          if (netStore != null) lastFailure.remove(indexUrl);
+          return netStore;
         }
       }
 

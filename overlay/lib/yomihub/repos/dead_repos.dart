@@ -14,19 +14,26 @@ class YomiDeadRepos {
   static const _key = 'deadRepos068';
   static const skipAfter = 2;
   static const recheckEvery = Duration(days: 3);
+  static const invalidFormatCode = -1;
 
   static Map<String, dynamic> _all() {
     final v = YomiPrefs.get<Map>(_key, const {});
     return v.map((k, val) => MapEntry('$k', val));
   }
 
-  /// Number of consecutive "gone" answers recorded for [url].
+  /// Number of consecutive failures recorded for [url].
   static int strikes(String url) {
     final e = _all()[url];
     return e is List && e.isNotEmpty && e[0] is int ? e[0] as int : 0;
   }
 
-  /// True when [url] has been gone [skipAfter]+ times in a row and was last
+  /// Recorded status code (HTTP 404/410/451 or [invalidFormatCode]) for [url].
+  static int? codeOf(String url) {
+    final e = _all()[url];
+    return e is List && e.length >= 3 && e[2] is int ? e[2] as int : null;
+  }
+
+  /// True when [url] has failed [skipAfter]+ times in a row and was last
   /// checked less than [recheckEvery] ago.
   static bool shouldSkip(String url, {DateTime? now}) {
     final e = _all()[url];
@@ -43,6 +50,11 @@ class YomiDeadRepos {
     all[url] = [n, (now ?? DateTime.now()).millisecondsSinceEpoch, code];
     await YomiPrefs.set(_key, all);
   }
+
+  /// Records a repeated invalid/unsupported repository index format so it is
+  /// temporarily skipped alongside gone (404/410/451) repositories.
+  static Future<void> markInvalid(String url, {DateTime? now}) =>
+      markGone(url, invalidFormatCode, now: now);
 
   static Future<void> markAlive(String url) async {
     final all = _all();

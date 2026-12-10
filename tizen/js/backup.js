@@ -229,6 +229,41 @@
       root.YumiStorage.importWatchHistory(watchHistoryEntries);
     }
 
+    var restoredSettings = false;
+    var restoredReposCount = 0;
+    if (rawObj.yomihub && typeof rawObj.yomihub === 'object') {
+      if (rawObj.yomihub.settings && typeof rawObj.yomihub.settings === 'object' && root.YumiStorage && typeof root.YumiStorage.saveSettings === 'function') {
+        root.YumiStorage.saveSettings(rawObj.yomihub.settings);
+        restoredSettings = true;
+      }
+      if (rawObj.yomihub.repos && Array.isArray(rawObj.yomihub.repos.anime) && root.YumiStorage && typeof root.YumiStorage.getExtensionRepos === 'function') {
+        var curRepos = root.YumiStorage.getExtensionRepos();
+        var seenUrls = {};
+        var ri;
+        for (ri = 0; ri < curRepos.length; ri++) {
+          if (curRepos[ri] && curRepos[ri].url) seenUrls[curRepos[ri].url] = true;
+        }
+        var inRepos = rawObj.yomihub.repos.anime;
+        for (ri = 0; ri < inRepos.length; ri++) {
+          var cand = inRepos[ri];
+          var candUrl = typeof cand === 'string' ? cand : (cand && cand.url ? String(cand.url) : '');
+          if (!candUrl || seenUrls[candUrl]) continue;
+          seenUrls[candUrl] = true;
+          curRepos.push({
+            id: (cand && cand.id) ? String(cand.id) : ('imported_' + Date.now() + '_' + ri),
+            name: (cand && cand.name) ? String(cand.name) : candUrl,
+            url: candUrl,
+            enabled: true,
+            mode: (cand && cand.mode) ? String(cand.mode) : 'imported-backup'
+          });
+          restoredReposCount++;
+        }
+        if (restoredReposCount > 0) {
+          root.YumiStorage.saveExtensionRepos(curRepos);
+        }
+      }
+    }
+
     var result = {
       sourceLabel: sourceLabel || 'Tệp .backup YomiHub',
       importedAt: Date.now(),
@@ -244,6 +279,8 @@
         hasYomiExtras: extrasMeta.hasYomiExtras,
         animeReposCount: extrasMeta.animeReposCount,
         extensionsCount: extrasMeta.extensionsCount,
+        restoredSettings: restoredSettings,
+        restoredReposCount: restoredReposCount,
         formatLabel: extrasMeta.formatLabel
       }
     };
@@ -328,6 +365,10 @@
       });
     }
 
+    var reposList = (root.YumiStorage && typeof root.YumiStorage.getExtensionRepos === 'function')
+      ? root.YumiStorage.getExtensionRepos()
+      : [];
+
     return {
       version: '2',
       manga: movies,
@@ -335,16 +376,38 @@
       chapters: outChapters,
       history: outHistory,
       yomihub: {
-        exportedFrom: 'YumiHub Samsung TV 0.6.9',
+        exportedFrom: 'YumiHub Samsung TV 0.7.0',
         exportedAt: Date.now(),
         filmOnly: true,
+        repos: {
+          anime: reposList
+        },
         settings: {
           lang: cfg.lang,
+          theme: cfg.theme,
+          tvDensity: cfg.tvDensity,
+          tvFontScale: cfg.tvFontScale,
+          tvHomeStyle: cfg.tvHomeStyle,
+          showNsfw: cfg.showNsfw,
+          dnsPreset: cfg.dnsPreset,
+          proxyUrl: cfg.proxyUrl,
+          bridgeUrl: cfg.bridgeUrl,
           playbackRate: cfg.playbackRate,
+          videoFit: cfg.videoFit,
+          seekStepSec: cfg.seekStepSec,
+          skipIntroSec: cfg.skipIntroSec,
+          markSeenPct: cfg.markSeenPct,
           autoResume: cfg.autoResume,
+          autoPlayNext: cfg.autoPlayNext,
+          autoServerSwitch: cfg.autoServerSwitch,
           subtitleSize: cfg.subtitleSize,
+          subtitleColor: cfg.subtitleColor,
+          subtitleBg: cfg.subtitleBg,
+          subtitlePos: cfg.subtitlePos,
           subtitleEnabled: cfg.subtitleEnabled,
-          defaultServer: cfg.defaultServer
+          subOffsetSec: cfg.subOffsetSec,
+          defaultServer: cfg.defaultServer,
+          defaultQuality: cfg.defaultQuality
         }
       }
     };
@@ -361,7 +424,7 @@
       pad2(d.getDate()) + '-' +
       pad2(d.getHours()) +
       pad2(d.getMinutes());
-    var filename = 'YomiHub-TV-0.6.9-quickbackup-' + stamp + '.backup.json';
+    var filename = 'YomiHub-TV-0.7.0-quickbackup-' + stamp + '.backup.json';
 
     var meta = {
       createdAt: now,

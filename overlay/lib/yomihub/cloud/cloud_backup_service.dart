@@ -56,6 +56,14 @@ abstract class CloudProvider {
   /// Whether files can be listed and downloaded back (restore).
   bool get canRestore => true;
 
+  /// Whether built-in OAuth credentials for this provider are present in this
+  /// build (always `true` for user-supplied Client ID / credential providers).
+  bool get isBuiltInConfigured => true;
+
+  /// Optional hint shown in the connection sheet when [isBuiltInConfigured]
+  /// is false so the user knows upfront why one-tap sign-in is unavailable.
+  String? get unconfiguredHint => null;
+
   /// 0.6.5 (YomiHub Update mục 11–13): the providers of one service (sign-in
   /// with an account / own Client ID) are shown under one entry.
   String get family => id;
@@ -345,6 +353,16 @@ class GoogleDriveProvider extends CloudProvider with _OAuth {
   /// Email of the signed-in Google account (0.5.9), shown in the UI.
   String? get accountEmail => config['account_email'];
 
+  @override
+  bool get isBuiltInConfigured =>
+      (Platform.isWindows && YomiGoogleOAuth.hasDesktopClient) ||
+      YomiGoogleOAuth.hasDeviceClient;
+
+  @override
+  String? get unconfiguredHint => isBuiltInConfigured
+      ? null
+      : tr('Bản dựng này chưa có cấu hình đăng nhập Google – hãy nhập Client ID và Client secret riêng');
+
   // 0.5.9: loopback (PKCE) state for the Windows "Sign in with Google" flow.
   _PkceLoopbackSession? _pkce;
 
@@ -606,6 +624,12 @@ class GoogleDriveClientIdProvider extends GoogleDriveProvider {
       ];
   @override
   String get help => tr('Nhập Client ID và Client secret của OAuth client riêng (Google Cloud Console › Credentials › loại "TVs and Limited Input devices", bật Google Drive API) rồi bấm Kết nối và nhập mã hiển thị ở google.com/device. Dùng quyền drive.file với thư mục sao lưu (mặc định YomiHub).');
+
+  @override
+  bool get isBuiltInConfigured => true;
+
+  @override
+  String? get unconfiguredHint => null;
 
   @override
   bool get _useLoopback => false;
@@ -1083,6 +1107,12 @@ class OneDriveAccountProvider extends OneDriveProvider {
   String get help =>
       tr('Bấm Kết nối để đăng nhập tài khoản Microsoft (trên máy tính: mở trình duyệt rồi tự quay lại app; trên Android/TV: mở microsoft.com/devicelogin và nhập mã hiển thị). Bản sao lưu nằm trong thư mục Ứng dụng › YomiHub trên OneDrive.');
   @override
+  bool get isBuiltInConfigured => YomiCloudBuiltIn.microsoftClientId.isNotEmpty;
+  @override
+  String? get unconfiguredHint => isBuiltInConfigured
+      ? null
+      : tr('Bản cài này chưa có cấu hình đăng nhập Microsoft – hãy dùng tùy chọn "Client ID riêng".');
+  @override
   Future<CloudAuthPrompt?> beginAuth() {
     if (YomiCloudBuiltIn.microsoftClientId.isEmpty) {
       throw CloudInputError(tr('Bản cài này chưa có cấu hình đăng nhập Microsoft – hãy dùng tùy chọn "Client ID riêng".'));
@@ -1105,6 +1135,12 @@ class DropboxAccountProvider extends DropboxProvider {
       ];
   @override
   String get help => tr('Bấm Kết nối, đăng nhập Dropbox trên trình duyệt, cho phép YomiHub rồi dán mã Dropbox hiển thị vào app. Bản sao lưu nằm trong thư mục Ứng dụng › YomiHub trên Dropbox.');
+  @override
+  bool get isBuiltInConfigured => YomiCloudBuiltIn.dropboxAppKey.isNotEmpty;
+  @override
+  String? get unconfiguredHint => isBuiltInConfigured
+      ? null
+      : tr('Bản cài này chưa có cấu hình đăng nhập Dropbox – hãy dùng tùy chọn "App key riêng".');
   @override
   Future<CloudAuthPrompt?> beginAuth() {
     if (YomiCloudBuiltIn.dropboxAppKey.isEmpty) {
@@ -1332,7 +1368,7 @@ class TeraBoxProvider extends CloudProvider {
           })}'),
         )..files.add(http.MultipartFile.fromBytes('file', chunk, filename: p.basename(file.path)));
         final upRes = await http.Response.fromStream(await _client.send(req));
-        _json(upRes, 'TeraBox chunk $i');
+        _tbJson(upRes, 'chunk $i');
       }
       final createRes = await _client.post(
         Uri.parse('$_apiDomain/openapi/api/create?${_q({'access_tokens': tok})}'),
@@ -1424,6 +1460,15 @@ class TeraBoxAccountProvider extends TeraBoxProvider {
   @override
   String get help =>
       tr('Bấm Kết nối để đăng nhập tài khoản TeraBox trên trình duyệt và dán mã xác nhận. Bản sao lưu nằm trong thư mục YomiHub.');
+  @override
+  bool get isBuiltInConfigured =>
+      YomiCloudBuiltIn.teraboxClientId.isNotEmpty &&
+      YomiCloudBuiltIn.teraboxClientSecret.isNotEmpty &&
+      YomiCloudBuiltIn.teraboxPrivateSecret.isNotEmpty;
+  @override
+  String? get unconfiguredHint => isBuiltInConfigured
+      ? null
+      : tr('Bản cài này chưa có cấu hình đăng nhập TeraBox – hãy dùng tùy chọn "Client ID riêng".');
   @override
   Future<CloudAuthPrompt?> beginAuth() {
     if (YomiCloudBuiltIn.teraboxClientId.isEmpty ||
@@ -2197,18 +2242,25 @@ class CloudBackupService {
   /// Results of the last automatic upload, for the settings screen.
   final ValueNotifier<List<CloudUploadResult>> lastResults = ValueNotifier([]);
   bool _loaded = false;
+  Future<void>? _loadFuture;
 
   Future<void> load() async {
     if (_loaded) return;
-    for (final pr in providers) {
+    return _loadFuture ??= () async {
       try {
-        final raw = await _storage.read(key: 'yomihub_cloud_${pr.id}');
-        pr.config = raw == null ? {} : Map<String, String>.from(jsonDecode(raw));
-      } catch (_) {
-        pr.config = {};
+        for (final pr in providers) {
+          try {
+            final raw = await _storage.read(key: 'yomihub_cloud_${pr.id}');
+            pr.config = raw == null ? {} : Map<String, String>.from(jsonDecode(raw));
+          } catch (_) {
+            pr.config = {};
+          }
+        }
+        _loaded = true;
+      } finally {
+        _loadFuture = null;
       }
-    }
-    _loaded = true;
+    }();
   }
 
   Future<void> save(CloudProvider pr) =>
@@ -2226,6 +2278,27 @@ class CloudBackupService {
     await save(pr);
   }
 
+  void _logUploadOutcome(CloudProvider pr, Object? error) {
+    if (error == null) {
+      AppLogger.log(
+        '[Đồng bộ đám mây] Đã tải bản sao lưu lên ${pr.displayName}',
+        always: true,
+      );
+    } else {
+      // 0.4.4: every failed cloud upload goes to the application log
+      AppLogger.log(
+        '[Đồng bộ đám mây] Không tải bản sao lưu lên ${pr.displayName}: $error',
+        logLevel: error is CloudInputError ? LogLevel.warning : LogLevel.error,
+      );
+    }
+  }
+
+  /// Records and optionally logs a single manual upload outcome.
+  void recordUploadResult(CloudProvider pr, Object? error, {bool log = true}) {
+    if (log) _logUploadOutcome(pr, error);
+    lastResults.value = [CloudUploadResult(pr.displayName, error)];
+  }
+
   /// Uploads [path] to every connected target with auto-upload on.
   Future<List<CloudUploadResult>> uploadInBackground(String path, {bool onlyAuto = true}) async {
     await load();
@@ -2234,11 +2307,11 @@ class CloudBackupService {
       try {
         await pr.upload(File(path)).timeout(const Duration(minutes: 20));
         results.add(CloudUploadResult(pr.displayName, null));
+        _logUploadOutcome(pr, null);
         await _prune(pr);
       } catch (e) {
         results.add(CloudUploadResult(pr.displayName, e));
-        // 0.4.4: every failed cloud upload goes to the application log
-        AppLogger.log('[Đồng bộ đám mây] Không tải bản sao lưu lên ${pr.displayName}: $e', logLevel: LogLevel.error);
+        _logUploadOutcome(pr, e);
       }
     }
     if (results.isNotEmpty) lastResults.value = results;
