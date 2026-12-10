@@ -238,3 +238,10 @@ un_058_main.ps1) cần hỗ trợ tham số lọc bước (-RunSteps) kết hợ
 - **`WScript.Shell.CreateShortcut(path).Save()` chỉ nhận đường dẫn ANSI:** tên `.lnk` tiếng Việt ("Gỡ cài đặt YomiHub.lnk") lưu lỗi. Lưu dưới tên ASCII tạm rồi `File.Move`; khi đọc `.lnk` cũng chép sang tên ASCII trước.
 - **Ảnh chụp và video màn hình Windows dễ lộ thư viện riêng:** cửa sổ YomiHub nằm sau hộp thoại Setup. Mọi ảnh/video có cửa sổ YomiHub phải đặt tên `PRIVATE_*` trước khi gom vào `tests/`.
 - **AVD TV `YomiHub_TV_API34` là x86 32-bit** (abilist `x86,armeabi-v7a`): APK `x86_64` báo `INSTALL_FAILED_NO_MATCHING_ABIS`, phải cài `armeabi-v7a`. Phát video qua dịch nhị phân quá tải (khung 11–43 s), nên không kết luận được phát lại trên AVD này.
+- **Bước dựng có thể treo im lặng (0.7.0, 10/12/2026):** bước `tv` của run_070_main dừng ở dòng "tree-shaken" lúc 20:40 và đứng yên tới 21:14 (Gradle daemon dùng lại từ bước apk, 0 CPU, không có gen_snapshot). Dây chuyền không có hạn giờ nên chờ mãi, và tôi chỉ phát hiện khi chủ dự án hỏi.
+  - Dấu hiệu: log `logs/b070_tv.txt` không đổi và tổng CPU java/dart không tăng sau nhiều phút.
+  - Xử lý: dừng cây tiến trình `run_070_main` + daemon Gradle/Kotlin, nhả `BUILD_LOCK`, chạy lại `-RunSteps tv,...`.
+  - Phòng: watchdog trong autosave 5 phút (quy tắc 07, bổ sung 10/12/2026) tạo `jobs/ALERT_STALL_070.txt` khi đứng yên ≥ 10 phút.
+- **`Get-YhDefines` trả 1 tham số dính liền (0.6.9 → sửa 0.7.0):** `Get-YhCloudDefines` trả 1 phần tử thì PowerShell trả **chuỗi**; `chuỗi + @(mảng)` = 1 chuỗi. Năm `--dart-define` dính thành một, khoá Dropbox mang cả đoạn và **không Client ID Google nào được định nghĩa**. Đây là gốc lỗi "Bản dựng này chưa có cấu hình đăng nhập Google" và hỏng Dropbox ở 0.6.9.
+  - Cổng kiểm cũ "ID có trong app.so" vẫn qua vì ID nằm lẫn trong giá trị Dropbox → phải kiểm thêm **không có chuỗi `--dart-define=` trong app.so/libapp.so**.
+  - Luôn bọc `@(...)` khi nối kết quả hàm PowerShell; log dựng phải che `*_SECRET`/`CLIENT_ID`/`APP_KEY`.

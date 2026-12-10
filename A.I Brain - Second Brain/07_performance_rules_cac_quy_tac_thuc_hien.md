@@ -60,3 +60,14 @@
   4. `adb kill-server`, `sdb kill-server`, tắt AVD (`emulator`/`qemu`), Gradle/Kotlin daemon (`gradlew --stop` hoặc dừng java GradleDaemon), `javaw` MES thử nghiệm, cửa sổ Setup.exe đã mở.
   5. Lịch hẹn của Claude (scheduled tasks / send_later) → xoá hết; Antigravity: dừng swarm/cron đang chạy.
   6. Ghi vào nhật ký phiên (12) những gì đã tắt; phiên sau đọc mục này để bật lại runner + tác vụ Windows trước khi làm.
+
+## Bổ sung 10/12/2026 (chủ dự án, 21:15) – BẮT BUỘC: tự lưu 5 phút phải kiểm "có thật sự làm việc không"
+- Mỗi chu kỳ tự lưu 5 phút (`scripts/autosave/autosave_progress_<ver>.ps1`, hàm `WatchdogCycle`) phải kiểm tra **tiến trình làm việc có thật sự chạy**, không chỉ commit:
+  - **Dựng/job:** khi có `run_0xx_main.ps1`/`build_0xx*.ps1` đang chạy hoặc job trong `jobs/pending`, `jobs/pending_fast` → so log (`audit/audit-<ver>/release/main_build_<ver>.log`, `logs/b0*.txt`, `jobs/done/*.log`) và tổng CPU (java, gradle, dart, gen_snapshot, cargo, rustc, msbuild, clang, node…) với chu kỳ trước.
+  - **Đứng yên ≥ 2 chu kỳ (10 phút)** – log không đổi VÀ CPU tăng < 5 s → ghi `STALL` vào `logs/watchdog_<ver>.txt` và tạo `jobs/ALERT_STALL_<ver>.txt` (tên việc, số phút, CPU).
+  - **Tác nhân (Antigravity…):** BRIEF lượt mới nhất chưa đủ `DONE_<ver>_rN_<nhóm>.txt` mà 30 phút không ghi tệp nào trong thư mục tác nhân → `AGENT_IDLE`.
+  - **Runner:** `jobs/runner_alive.txt` cũ hơn 2 phút → `RUNNER_STALE`.
+  - Mỗi chu kỳ ghi 1 dòng `OK …`/`STALL …` vào `logs/watchdog_<ver>.txt`. Watchdog **chỉ báo, không tự giết tiến trình**.
+- Claude/tác nhân điều phối: **mỗi lần báo cáo phải đọc `jobs/ALERT_STALL_<ver>.txt` và dòng cuối `logs/watchdog_<ver>.txt`**; có STALL thì xử lý ngay (kiểm CPU từng tiến trình, log; treo thật thì dừng cây tiến trình + daemon Gradle/Kotlin, nhả `BUILD_LOCK`, chạy lại từ bước hỏng với `-RunSteps`), xoá ALERT, báo chủ dự án.
+- Không chờ chủ dự án hỏi mới kiểm: một bước dựng quá thời gian thường lệ (apk ~20–25 phút, tv ~25 phút) thì tự đo CPU.
+- Áp dụng cho mọi phiên sau, cả Antigravity (khi tự lưu phiên phải tự kiểm swarm/subagent của mình còn chạy).
