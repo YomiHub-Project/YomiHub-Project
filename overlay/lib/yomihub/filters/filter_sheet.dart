@@ -440,11 +440,19 @@ class _YomiFilterSheetState extends State<YomiFilterSheet> {
           child: Row(
             children: [
               TextButton(onPressed: widget.onReset, child: Text(widget.resetLabel)),
+              // 0.7.0 (A2): narrow screens / long translations must not
+              // push the Filter button off the row.
               if (widget.onLoadFilter != null)
-                TextButton.icon(
-                  icon: const Icon(Icons.refresh, size: 16),
-                  label: Text(tr('Nạp bộ lọc')),
-                  onPressed: widget.onLoadFilter,
+                Flexible(
+                  child: TextButton.icon(
+                    icon: const Icon(Icons.refresh, size: 16),
+                    label: Text(
+                      tr('Nạp bộ lọc'),
+                      maxLines: 1,
+                      overflow: TextOverflow.ellipsis,
+                    ),
+                    onPressed: widget.onLoadFilter,
+                  ),
                 ),
               IconButton(
                 tooltip: tr('Bộ lọc đã lưu'),
