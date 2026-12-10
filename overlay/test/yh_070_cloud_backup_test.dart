@@ -96,8 +96,10 @@ void main() {
       expect(src.contains('Navigator.of(dialogCtx!).pop()'), isTrue);
       expect(src.contains('pr.unconfiguredHint'), isTrue);
       expect(src.contains('svc.recordUploadResult(pr,'), isTrue);
+      final svcSrc = _findCloudFile('cloud_backup_service.dart').readAsStringSync();
       for (final fam in const ['gdrive', 'onedrive', 'dropbox', 'terabox', 'webdav', 'rclone', 'mediafire', 'telegram']) {
-        expect(src.contains("'$fam'"), isTrue, reason: 'Missing family reference for $fam');
+        // 0.7.0 (Claude): webdav/rclone have no special case in the screen – check the service.
+        expect(svcSrc.contains("'$fam'"), isTrue, reason: 'Missing family reference for $fam');
       }
     });
   });

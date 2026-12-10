@@ -148,7 +148,7 @@ void main() {
     });
 
     test('yomi_shorts.dart guards every async ref/setState/player use with mounted', () {
-      final src = File('lib/yomihub/player/yomi_shorts.dart').readAsStringSync();
+      final src = File('lib/yomihub/player/yomi_shorts.dart').readAsStringSync().replaceAll('\r\n', '\n'); // CRLF on Windows checkouts
 
       // Cached proxy + mounted guard around ref.read
       expect(src, contains("String _cachedProxy = '';"));
