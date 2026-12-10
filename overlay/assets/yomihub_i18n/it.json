@@ -2159,5 +2159,10 @@
   "Truyện tranh (Manga/Manhwa)": "Fumetti (Manga/Manhwa)",
   "Phim & Truyền hình (Film/Anime)": "Film e cinema (Film/Anime)",
   "Tiểu thuyết (Light Novel)": "Romanzi (Light Novel)",
-  "Telegram, Zalo, TeraBox, Fshare, MediaFire, Gmail…": "Telegram, Zalo, TeraBox, Fshare, MediaFire, Gmail…"
+  "Telegram, Zalo, TeraBox, Fshare, MediaFire, Gmail…": "Telegram, Zalo, TeraBox, Fshare, MediaFire, Gmail…",
+  "Bản cài YomiHub này thiếu cấu hình đăng nhập Google cho Windows – hãy cài lại bản mới nhất, hoặc dùng mục \"Google Drive – Client ID\"": "Questa installazione di YomiHub non ha la configurazione di accesso Google per Windows: reinstalla l\u0027ultima versione o usa \"Google Drive – Client ID\"",
+  "Đã hủy đăng nhập Google": "Accesso a Google annullato",
+  "Đăng nhập Google trong trình duyệt vừa mở rồi quay lại YomiHub. Nếu trình duyệt chưa mở, bấm \"Mở lại trình duyệt\" hoặc chép liên kết dưới đây.": "Accedi a Google nel browser appena aperto, poi torna a YomiHub. Se non si è aperto alcun browser, tocca \"Riapri il browser\" o copia il link qui sotto.",
+  "Mở lại trình duyệt": "Riapri il browser",
+  "Tính năng này không có trên bản TV": "Questa funzione non è disponibile nella versione TV"
 }
