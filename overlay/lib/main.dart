@@ -652,7 +652,7 @@ class _MyAppState extends ConsumerState<MyApp>
     if (Platform.isLinux) exit(0);
     if (Platform.isWindows) {
       // 0.7.0: closing showed a black window for 15–30 s (taskkill of the JVM
-      // and tor one after another, then windowManager.destroy() waiting for
+      // and tor one after another, then destroying the window while waiting for
       // the engine / media_kit). Now: hide the window at once, give the
       // Windows system proxy back (VPN "whole computer", ≤ 2 s), end every
       // helper process with TerminateProcess and leave the process.

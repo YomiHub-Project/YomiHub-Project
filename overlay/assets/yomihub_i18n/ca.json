@@ -1932,9 +1932,9 @@
   "Phim & Truyền hình (Film/Anime)": "Cinema i pel·lícules (Film/Anime)",
   "Tiểu thuyết (Light Novel)": "Novel·les (Light Novel)",
   "Telegram, Zalo, TeraBox, Fshare, MediaFire, Gmail…": "Telegram, Zalo, TeraBox, Fshare, MediaFire, Gmail...",
-  "Bản cài YomiHub này thiếu cấu hình đăng nhập Google cho Windows – hãy cài lại bản mới nhất, hoặc dùng mục \"Google Drive – Client ID\"": "This YomiHub installation lacks the Google sign-in configuration for Windows – reinstall the latest version, or use \"Google Drive – Client ID\"",
-  "Đã hủy đăng nhập Google": "Google sign-in cancelled",
-  "Đăng nhập Google trong trình duyệt vừa mở rồi quay lại YomiHub. Nếu trình duyệt chưa mở, bấm \"Mở lại trình duyệt\" hoặc chép liên kết dưới đây.": "Sign in to Google in the browser that just opened, then return to YomiHub. If no browser opened, tap \"Open browser again\" or copy the link below.",
-  "Mở lại trình duyệt": "Open browser again",
-  "Tính năng này không có trên bản TV": "This feature is not available on the TV version"
+  "Bản cài YomiHub này thiếu cấu hình đăng nhập Google cho Windows – hãy cài lại bản mới nhất, hoặc dùng mục \"Google Drive – Client ID\"": "Aquesta instal·lació de YomiHub no té la configuració d\u0027inici de sessió de Google per a Windows: torneu a instal·lar l\u0027última versió o feu servir \"Google Drive – Client ID\"",
+  "Đã hủy đăng nhập Google": "S\u0027ha cancel·lat l\u0027inici de sessió de Google",
+  "Đăng nhập Google trong trình duyệt vừa mở rồi quay lại YomiHub. Nếu trình duyệt chưa mở, bấm \"Mở lại trình duyệt\" hoặc chép liên kết dưới đây.": "Inicieu la sessió a Google al navegador que s\u0027acaba d\u0027obrir i torneu a YomiHub. Si no s\u0027ha obert cap navegador, toqueu \"Torna a obrir el navegador\" o copieu l\u0027enllaç de sota.",
+  "Mở lại trình duyệt": "Torna a obrir el navegador",
+  "Tính năng này không có trên bản TV": "Aquesta funció no està disponible a la versió per a TV"
 }

@@ -1932,9 +1932,9 @@
   "Phim & Truyền hình (Film/Anime)": "സിനിമയും ചലച്ചിത്രവും (Film/Anime)",
   "Tiểu thuyết (Light Novel)": "നോവലുകൾ (Light Novel)",
   "Telegram, Zalo, TeraBox, Fshare, MediaFire, Gmail…": "Telegram, Zalo, TeraBox, Fshare, MediaFire, Gmail...",
-  "Bản cài YomiHub này thiếu cấu hình đăng nhập Google cho Windows – hãy cài lại bản mới nhất, hoặc dùng mục \"Google Drive – Client ID\"": "This YomiHub installation lacks the Google sign-in configuration for Windows – reinstall the latest version, or use \"Google Drive – Client ID\"",
-  "Đã hủy đăng nhập Google": "Google sign-in cancelled",
-  "Đăng nhập Google trong trình duyệt vừa mở rồi quay lại YomiHub. Nếu trình duyệt chưa mở, bấm \"Mở lại trình duyệt\" hoặc chép liên kết dưới đây.": "Sign in to Google in the browser that just opened, then return to YomiHub. If no browser opened, tap \"Open browser again\" or copy the link below.",
-  "Mở lại trình duyệt": "Open browser again",
-  "Tính năng này không có trên bản TV": "This feature is not available on the TV version"
+  "Bản cài YomiHub này thiếu cấu hình đăng nhập Google cho Windows – hãy cài lại bản mới nhất, hoặc dùng mục \"Google Drive – Client ID\"": "ഈ YomiHub ഇൻസ്റ്റാളേഷനിൽ Windows-നുള്ള Google സൈൻ-ഇൻ കോൺഫിഗറേഷൻ ഇല്ല – ഏറ്റവും പുതിയ പതിപ്പ് വീണ്ടും ഇൻസ്റ്റാൾ ചെയ്യുക, അല്ലെങ്കിൽ \"Google Drive – Client ID\" ഉപയോഗിക്കുക",
+  "Đã hủy đăng nhập Google": "Google സൈൻ-ഇൻ റദ്ദാക്കി",
+  "Đăng nhập Google trong trình duyệt vừa mở rồi quay lại YomiHub. Nếu trình duyệt chưa mở, bấm \"Mở lại trình duyệt\" hoặc chép liên kết dưới đây.": "ഇപ്പോൾ തുറന്ന ബ്രൗസറിൽ Google-ൽ സൈൻ ഇൻ ചെയ്‌ത് YomiHub-ലേക്ക് മടങ്ങുക. ബ്രൗസർ തുറന്നില്ലെങ്കിൽ \"ബ്രൗസർ വീണ്ടും തുറക്കുക\" അമർത്തുക അല്ലെങ്കിൽ താഴെയുള്ള ലിങ്ക് പകർത്തുക.",
+  "Mở lại trình duyệt": "ബ്രൗസർ വീണ്ടും തുറക്കുക",
+  "Tính năng này không có trên bản TV": "ഈ സവിശേഷത TV പതിപ്പിൽ ലഭ്യമല്ല"
 }
