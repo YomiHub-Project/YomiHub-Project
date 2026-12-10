@@ -759,7 +759,7 @@ class _MangaHomeScreenState extends ConsumerState<MangaHomeScreen> {
                                 }
                                 // 0.6.6 (UI-19): shrink above the keyboard
                                 // and keep clear of the gesture bar.
-                                // 0.7.0 (A2): drop .clamp(200.0, ...) so landscape +
+                                // 0.7.0 (A2): no 200 px minimum height, so landscape +
                                 // keyboard never pushes Reset/Filter off-screen.
                                 final kb = MediaQuery.viewInsetsOf(context).bottom;
                                 final avail = MediaQuery.sizeOf(context).height - kb;
