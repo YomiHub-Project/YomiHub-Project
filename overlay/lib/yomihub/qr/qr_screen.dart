@@ -113,14 +113,17 @@ class _YomiQrScreenState extends ConsumerState<YomiQrScreen>
 
   Future<void> _fromImage() async {
     final res = await FilePicker.pickFiles(type: FileType.image);
+    if (!mounted) return;
     final path = res.isEmpty ? null : res.first.path;
     if (path == null) return;
     String? text;
     if (_cam != null) {
       final cap = await _cam!.analyzeImage(path);
+      if (!mounted) return;
       text = cap?.barcodes.firstOrNull?.rawValue;
     }
     text ??= await _decodeFile(path);
+    if (!mounted) return;
     if (text == null) {
       _snack(tr('Không tìm thấy mã QR trong ảnh'));
       return;
@@ -178,6 +181,7 @@ class _YomiQrScreenState extends ConsumerState<YomiQrScreen>
       if (ok) {
         await YomiTunnels.instance.init();
         final err = await YomiTunnels.instance.importText(code, type: vpnType);
+        if (!mounted) return;
         _snack(err ?? tr('Đã thêm hồ sơ {p0}', {'p0': vpnType.label}));
       }
       return;
@@ -185,12 +189,14 @@ class _YomiQrScreenState extends ConsumerState<YomiQrScreen>
     // 4) web links
     if (scheme == 'http' || scheme == 'https') {
       final act = await _choose(code, [tr('Mở trong trình duyệt'), tr('Sao chép')]);
-      if (act == 0 && mounted) {
+      if (!mounted) return;
+      if (act == 0) {
         await Navigator.of(context).push(
           MaterialPageRoute(builder: (_) => BrowserScreen(initialUrl: code)),
         );
       } else if (act == 1) {
         await Clipboard.setData(ClipboardData(text: code));
+        if (!mounted) return;
         _snack(tr('Đã sao chép'));
       }
       return;
@@ -199,6 +205,7 @@ class _YomiQrScreenState extends ConsumerState<YomiQrScreen>
     final act = await _choose(code, [tr('Sao chép')]);
     if (act == 0) {
       await Clipboard.setData(ClipboardData(text: code));
+      if (!mounted) return;
       _snack(tr('Đã sao chép'));
     }
   }
@@ -223,8 +230,9 @@ class _YomiQrScreenState extends ConsumerState<YomiQrScreen>
       tr('Thêm kho tiện ích'),
       repos.map((r) => r.url).join('\n'),
     );
-    if (!ok) return;
+    if (!ok || !mounted) return;
     final n = await YomiRepoImporter.addAll(ref, repos);
+    if (!mounted) return;
     _snack(n > 0 ? tr('Đã thêm {p0} kho tiện ích', {'p0': n}) : tr('Kho đã có sẵn hoặc không đọc được'));
   }
 
@@ -431,6 +439,7 @@ class _YomiQrScreenState extends ConsumerState<YomiQrScreen>
               label: Text(tr('Dán')),
               onPressed: () async {
                 final c = await Clipboard.getData('text/plain');
+                if (!mounted) return;
                 if (c?.text != null) setState(() => _text.text = c!.text!);
               },
             ),
@@ -569,6 +578,7 @@ class _YomiQrScreenState extends ConsumerState<YomiQrScreen>
               label: Text(tr('Dán')),
               onPressed: () async {
                 final c = await Clipboard.getData('text/plain');
+                if (!mounted) return;
                 if (c?.text != null) {
                   setState(() => _barcodeText.text = c!.text!);
                 }
@@ -735,7 +745,7 @@ class _YomiQrScreenState extends ConsumerState<YomiQrScreen>
         renderErrMsg: renderErrMsg,
         convertErrMsg: convertErrMsg,
       );
-      if (bytes == null) return;
+      if (bytes == null || !mounted) return;
       final defaultName =
           '${filePrefix}_${DateTime.now().millisecondsSinceEpoch}.png';
 
@@ -753,6 +763,7 @@ class _YomiQrScreenState extends ConsumerState<YomiQrScreen>
           type: FileType.custom,
           allowedExtensions: ['png'],
         );
+        if (!mounted) return;
         if (res != null) _snack(successMsg(defaultName));
         return; // null = người dùng huỷ
       } catch (e) {
@@ -780,6 +791,7 @@ class _YomiQrScreenState extends ConsumerState<YomiQrScreen>
       dir ??= await getApplicationDocumentsDirectory();
       final savePath = p.join(dir.path, defaultName);
       await File(savePath).writeAsBytes(bytes);
+      if (!mounted) return;
       _snack(successMsg(savePath));
     } catch (e) {
       _snack(errorMsg(e));
@@ -794,23 +806,24 @@ class _YomiQrScreenState extends ConsumerState<YomiQrScreen>
     required String convertErrMsg,
   }) async {
     try {
+      final box = anchorContext.findRenderObject() as RenderBox?;
+      final sharePositionOrigin = box != null
+          ? box.localToGlobal(Offset.zero) & box.size
+          : null;
       final bytes = await _captureBoundaryPng(
         boundaryKey,
         renderErrMsg: renderErrMsg,
         convertErrMsg: convertErrMsg,
       );
-      if (bytes == null) return;
+      if (bytes == null || !mounted) return;
       final fileName =
           '${filePrefix}_${DateTime.now().millisecondsSinceEpoch}.png';
-      final box = anchorContext.findRenderObject() as RenderBox?;
       await shareOrCopy(
         ShareParams(
           files: [
             XFile.fromData(bytes, name: fileName, mimeType: 'image/png'),
           ],
-          sharePositionOrigin: box != null
-              ? box.localToGlobal(Offset.zero) & box.size
-              : null,
+          sharePositionOrigin: sharePositionOrigin,
         ),
         fallbackName: fileName,
       );
