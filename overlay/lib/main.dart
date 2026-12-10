@@ -668,7 +668,8 @@ class _MyAppState extends ConsumerState<MyApp>
       try {
         await AppLogger.flush().timeout(const Duration(milliseconds: 800));
       } catch (_) {}
-      exit(0);
+      // 0.7.0: not exit(0) – ExitProcess hung in DLL clean-up with one core busy.
+      WinProc.terminateSelf(0);
     }
   }
 

@@ -146,6 +146,23 @@ class WinProc {
     return n;
   }
 
+  /// 0.7.0: leaves the process with TerminateProcess on itself. Dart's exit()
+  /// goes through ExitProcess, which runs every DLL's detach / atexit code
+  /// (media_kit, the Rust runtime, Isar); on Windows one of them spun one core
+  /// for minutes after the window had gone (seen on the 0.7.0 test build).
+  /// TerminateProcess skips that code; the log and settings are flushed first.
+  static Never terminateSelf([int code = 0]) {
+    if (Platform.isWindows) {
+      try {
+        final getCurrent = _k32!.lookupFunction<Pointer Function(), Pointer Function()>('GetCurrentProcess');
+        final terminate =
+            _k32!.lookupFunction<Int32 Function(Pointer, Uint32), int Function(Pointer, int)>('TerminateProcess');
+        terminate(getCurrent(), code);
+      } catch (_) {}
+    }
+    exit(code);
+  }
+
   /// Folder holding the helper programs shipped with YomiHub for Windows.
   static String get binDir => p.join(p.dirname(Platform.resolvedExecutable), 'yomihub_bin');
 

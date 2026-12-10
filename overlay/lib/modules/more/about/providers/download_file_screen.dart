@@ -546,7 +546,8 @@ class _DownloadFileScreenState extends ConsumerState<DownloadFileScreen> {
       await AppLogger.flush().timeout(const Duration(milliseconds: 800));
     } catch (_) {}
     await Future<void>.delayed(const Duration(milliseconds: 300));
-    exit(0);
+    // 0.7.0: TerminateProcess (exit() hung in DLL clean-up on Windows)
+    WinProc.terminateSelf(0);
   }
 
   Future<void> _runWindowsInstaller(File installerFile) async {
@@ -580,7 +581,7 @@ start "" "$currentExe"
 exit
 ''');
       await Process.start('cmd.exe', ['/c', batFile.path]);
-      exit(0);
+      WinProc.terminateSelf(0);
     }
   }
 
