@@ -965,6 +965,15 @@ button, input {
   object-fit: contain;
 }
 
+.player-overlay.is-avplay,
+.player-overlay.is-avplay .tv-video {
+  background: transparent;
+}
+
+.player-overlay.is-avplay .tv-video {
+  opacity: 0;
+}
+
 .tv-video.fit-contain { object-fit: contain; }
 .tv-video.fit-cover { object-fit: cover; }
 .tv-video.fit-fill { object-fit: fill; }
@@ -1743,7 +1752,8 @@ body.theme-light .update-movie,
 body.theme-light .detail-title,
 body.theme-light .ep-name,
 body.theme-light .setting-label,
-body.theme-light .repo-name {
+body.theme-light .repo-name,
+body.theme-light .tv-shelf-title {
   color: #141724;
 }
 
@@ -1796,7 +1806,8 @@ body.theme-light .movie-card-meta,
 body.theme-light .update-date,
 body.theme-light .filter-section-title,
 body.theme-light .repo-url,
-body.theme-light .setting-summary-row {
+body.theme-light .setting-summary-row,
+body.theme-light .tv-shelf-count {
   color: #535A73;
 }
 

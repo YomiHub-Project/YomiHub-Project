@@ -142,12 +142,21 @@ Future<(String, EpubNovel?)> getHtmlContent(
       final src = ChapterOrigins.sourceFor(chapter);
       final net = YomiExtErrors.isNetworkError(e);
       final hint = YomiExtErrors.hint(e);
-      AppLogger.log(
-        '[Tiểu thuyết] Không tải được nội dung chương "${chapter.name}" '
-        '(${src?.name ?? '?'}${src?.lang == null ? '' : ' ${src!.lang}'}, truyện "${chapter.manga.value?.name}"): '
-        '${YomiExtErrors.short(e)}${hint == null ? '' : ' – $hint'}',
-        logLevel: net ? LogLevel.warning : LogLevel.error,
-      );
+      final msg =
+          '[Tiểu thuyết] Không tải được nội dung chương "${chapter.name}" '
+          '(${src?.name ?? '?'}${src?.lang == null ? '' : ' ${src!.lang}'}, truyện "${chapter.manga.value?.name}"): '
+          '${YomiExtErrors.short(e)}${hint == null ? '' : ' – $hint'}';
+      if (net) {
+        final srcKey = YomiExtErrors.sourceLogKey(
+          src?.id,
+          src?.name,
+          src?.lang,
+          src?.sourceCodeLanguage.name,
+        );
+        AppLogger.logOnce('ext-net:$srcKey', msg, logLevel: LogLevel.warning);
+      } else {
+        AppLogger.log(msg, logLevel: LogLevel.error);
+      }
     } catch (_) {}
     rethrow;
   }

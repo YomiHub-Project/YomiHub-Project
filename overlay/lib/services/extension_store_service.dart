@@ -16,6 +16,7 @@ import 'package:mangayomi/models/proto/mihon_extension_store.pb.dart';
 import 'package:mangayomi/models/source.dart';
 import 'package:mangayomi/utils/log/logger.dart';
 import 'package:mangayomi/yomihub/extensions/ext_errors.dart';
+import 'package:mangayomi/yomihub/repos/dead_repos.dart';
 import 'package:fixnum/fixnum.dart' as fixnum;
 
 class ExtensionStoreFetchResult {
@@ -37,7 +38,8 @@ class ExtensionStoreFetchResult {
 class StoreFailure {
   final String message;
   final bool logged; // already written to the app log by fetchStore
-  const StoreFailure(this.message, {this.logged = false});
+  final bool isFormat;
+  const StoreFailure(this.message, {this.logged = false, this.isFormat = false});
   @override
   String toString() => message;
 }
@@ -212,11 +214,13 @@ class ExtensionStoreService {
       if (looksLikeHtml(bytes)) {
         final msg = htmlMessage(bytes);
         lastFailure[indexUrl] = StoreFailure(msg, logged: true);
-        AppLogger.logOnce(
-          'store-html:$indexUrl',
-          '[Kho tiện ích] $indexUrl: $msg',
-          logLevel: LogLevel.warning,
-        );
+        if (YomiDeadRepos.markLoggedOnce(indexUrl)) {
+          AppLogger.logOnce(
+            'store-html:$indexUrl',
+            '[Kho tiện ích] $indexUrl: $msg',
+            logLevel: LogLevel.warning,
+          );
+        }
         return null;
       }
 
@@ -340,10 +344,15 @@ class ExtensionStoreService {
       return pb;
     } catch (error) {
       final e = '$error';
+      final isFormat = error is FormatException;
       lastFailure[indexUrl] = StoreFailure(
         error is TimeoutException ? 'hết thời gian chờ (đã thử lại 1 lần)' : YomiExtErrors.short(error),
         logged: true,
+        isFormat: isFormat,
       );
+      if (isFormat) {
+        unawaited(YomiDeadRepos.markInvalid(indexUrl));
+      }
       if (e.contains('Failed host lookup') || e.contains('SocketException')) {
         // 0.4.3: no network / DNS blocked – one short line per host and
         // session instead of an error for every repository.
@@ -362,13 +371,15 @@ class ExtensionStoreService {
         // log 05/12) is a dropped transfer, and an index that is still not
         // valid JSON after repair is the repo author's mistake – warnings.
         final net = YomiExtErrors.isNetworkError(error) || e.contains('Connection closed') ||
-            e.contains('Read failed') || error is FormatException;
-        AppLogger.logOnce(
-          'store-fail:$indexUrl',
-          '[Kho tiện ích] Không tải được kho $indexUrl: ${e.length > 200 ? e.substring(0, 200) : e}'
-          '${error is TimeoutException ? ' (đã thử lại 1 lần với thời gian chờ dài hơn)' : ''}',
-          logLevel: net ? LogLevel.warning : LogLevel.error,
-        );
+            e.contains('Read failed') || isFormat;
+        if (YomiDeadRepos.markLoggedOnce(indexUrl)) {
+          AppLogger.logOnce(
+            'store-fail:$indexUrl',
+            '[Kho tiện ích] Không tải được kho $indexUrl: ${e.length > 200 ? e.substring(0, 200) : e}'
+            '${error is TimeoutException ? ' (đã thử lại 1 lần với thời gian chờ dài hơn)' : ''}',
+            logLevel: net ? LogLevel.warning : LogLevel.error,
+          );
+        }
       }
       return null;
     }

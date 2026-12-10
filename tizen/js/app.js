@@ -80,6 +80,23 @@
       ' ' + pad(d.getHours()) + ':' + pad(d.getMinutes());
   }
 
+  function parseDurationText(str) {
+    var parts = String(str || '').trim().split(':');
+    if (parts.length === 2) {
+      return (parseInt(parts[0], 10) || 0) * 60 + (parseInt(parts[1], 10) || 0);
+    }
+    if (parts.length === 3) {
+      return (parseInt(parts[0], 10) || 0) * 3600 + (parseInt(parts[1], 10) || 0) * 60 + (parseInt(parts[2], 10) || 0);
+    }
+    return 0;
+  }
+
+  function restoreFocusIn(container, selector) {
+    if (!container || !selector || !root.YumiRemote) return;
+    var node = container.querySelector(selector);
+    if (node) root.YumiRemote.setFocus(node);
+  }
+
   function applyVisualPreferences(settings) {
     var cfg = settings || root.YumiStorage.getSettings();
     if (document && document.body) {
@@ -264,7 +281,7 @@
               state.sortDir = sid === 'alpha' ? 'asc' : 'desc';
             }
             root.YumiStorage.saveSettings({ sortBy: state.sortBy, sortDir: state.sortDir });
-            renderLibrary();
+            renderLibrary('[data-lib-sort="' + sid + '"]');
           });
         })(sBtns[i]);
       }
@@ -294,7 +311,7 @@
           btn.addEventListener('click', function () {
             var k = btn.getAttribute('data-lib-status');
             state.libStatusFilters[k] = !state.libStatusFilters[k];
-            renderLibrary();
+            renderLibrary('[data-lib-status="' + k + '"]');
           });
         })(stBtns[i]);
       }
@@ -330,14 +347,14 @@
             var gn = btn.getAttribute('data-lib-genre');
             var cur = state.libGenreStates[gn] || 0;
             state.libGenreStates[gn] = (cur + 1) % 3;
-            renderLibrary();
+            renderLibrary('[data-lib-genre="' + gn + '"]');
           });
         })(gBtns[i]);
       }
     }
   }
 
-  function renderLibrary() {
+  function renderLibrary(focusSelector) {
     var lib = state.library;
     var movies = lib && Array.isArray(lib.movies) ? lib.movies.slice(0) : [];
     var cats = lib && Array.isArray(lib.categories) ? lib.categories : [];
@@ -373,7 +390,7 @@
         (function (btn) {
           btn.addEventListener('click', function () {
             state.selectedCatId = btn.getAttribute('data-cat');
-            renderLibrary();
+            renderLibrary('[data-cat="' + state.selectedCatId + '"]');
           });
         })(chipBtns[i]);
       }
@@ -479,6 +496,7 @@
     if (cfg.tvHomeStyle === 'rows' && !hasActiveFilter && rowsWrap) {
       if (grid) grid.innerHTML = '';
       renderLibraryTvRows(rowsWrap, filtered, cats);
+      restoreFocusIn(el('view-library'), focusSelector);
       return;
     }
 
@@ -498,6 +516,7 @@
         })(cards[i]);
       }
     }
+    restoreFocusIn(el('view-library'), focusSelector);
   }
 
   function renderLibraryTvRows(rowsWrap, movies, cats) {
@@ -755,11 +774,13 @@
     }
     try {
       var xhr = new XMLHttpRequest();
+      var settled = false;
       var endpoint = bridgeBase + '/api/search?itemType=1&q=' + encodeURIComponent(query);
       xhr.open('GET', endpoint, true);
       xhr.timeout = 6000;
       xhr.onreadystatechange = function () {
-        if (xhr.readyState !== 4) return;
+        if (xhr.readyState !== 4 || settled) return;
+        settled = true;
         if (xhr.status >= 200 && xhr.status < 300) {
           try {
             var parsed = JSON.parse(xhr.responseText || '{}');
@@ -784,6 +805,20 @@
         }
         if (state.tab === 'search') renderSearch();
       };
+      xhr.ontimeout = function () {
+        if (settled) return;
+        settled = true;
+        state.bridgeSearchResults = [];
+        state.bridgeSearchStatus = { cls: 'status-box is-error', text: 'LAN Bridge: Timeout' };
+        if (state.tab === 'search') renderSearch();
+      };
+      xhr.onerror = function () {
+        if (settled) return;
+        settled = true;
+        state.bridgeSearchResults = [];
+        state.bridgeSearchStatus = { cls: 'status-box is-error', text: 'LAN Bridge: Network / CORS error' };
+        if (state.tab === 'search') renderSearch();
+      };
       xhr.send();
     } catch (e) {
       state.bridgeSearchResults = [];
@@ -792,7 +827,7 @@
     }
   }
 
-  function renderHistory() {
+  function renderHistory(focusIndex) {
     var list = root.YumiStorage.getWatchHistory();
     var countEl = el('page-count');
     var listEl = el('history-list');
@@ -862,11 +897,15 @@
             if (!entry) return;
             if (typeof root.YumiStorage.removeWatchHistoryItem === 'function') {
               root.YumiStorage.removeWatchHistoryItem(entry.movieId, entry.epId);
-              renderHistory();
+              renderHistory(idx);
               showToast(t('history_item_deleted'));
             }
           });
         })(delBtns[i]);
+      }
+      if (typeof focusIndex === 'number' && list.length) {
+        var nextIdx = Math.min(focusIndex, list.length - 1);
+        restoreFocusIn(listEl, '[data-hist-del="' + nextIdx + '"]');
       }
     }
   }
@@ -1220,10 +1259,12 @@
       (function (repo) {
         try {
           var xhr = new XMLHttpRequest();
+          var settled = false;
           xhr.open('GET', repo.url, true);
           xhr.timeout = 8000;
           xhr.onreadystatechange = function () {
-            if (xhr.readyState !== 4) return;
+            if (xhr.readyState !== 4 || settled) return;
+            settled = true;
             if (xhr.status >= 200 && xhr.status < 300) {
               try {
                 var json = JSON.parse(xhr.responseText || '[]');
@@ -1239,6 +1280,18 @@
             } else {
               errCount++;
             }
+            finishOne();
+          };
+          xhr.ontimeout = function () {
+            if (settled) return;
+            settled = true;
+            errCount++;
+            finishOne();
+          };
+          xhr.onerror = function () {
+            if (settled) return;
+            settled = true;
+            errCount++;
             finishOne();
           };
           xhr.send();
@@ -1768,10 +1821,10 @@
     state.library.movies = movies;
     state.library.chapters = chapters;
     root.YumiStorage.saveLibrary(state.library);
-    openDetail(movie, state.returnTab);
+    openDetail(movie, state.returnTab, '#btn-detail-lib');
   }
 
-  function openDetail(movie, returnTab) {
+  function openDetail(movie, returnTab, focusSelector) {
     state.activeMovie = movie;
     state.returnTab = returnTab || state.tab;
     setVisibleView('detail');
@@ -1879,7 +1932,7 @@
               libMovie.categories = arr;
               movie.categories = arr;
               root.YumiStorage.saveLibrary(state.library);
-              openDetail(movie, state.returnTab);
+              openDetail(movie, state.returnTab, '[data-detail-cat="' + cid + '"]');
             });
           })(catBtns[i]);
         }
@@ -1949,14 +2002,18 @@
             var epKey = root.YumiBackup.episodeKey(movie.id, targetEp.id, idx);
             var curProg = root.YumiStorage.getEpisodeProgress(epKey);
             var nextCompleted = !(curProg && curProg.completed);
-            root.YumiStorage.setEpisodeCompleted(epKey, Number(targetEp.durationSec) || 600, nextCompleted);
-            openDetail(movie, state.returnTab);
+            var epDur = (curProg && curProg.durationSec)
+              ? curProg.durationSec
+              : (Number(targetEp.durationSec) || parseDurationText(targetEp.duration) || 10);
+            root.YumiStorage.setEpisodeCompleted(epKey, epDur, nextCompleted);
+            openDetail(movie, state.returnTab, '[data-ep-toggle="' + idx + '"]');
           });
         })(toggleBtns[i]);
       }
     }
 
-    var mainBtn = el('btn-detail-play');
+    var targetDetailFocus = focusSelector ? el('view-detail').querySelector(focusSelector) : null;
+    var mainBtn = targetDetailFocus || el('btn-detail-play');
     if (mainBtn && root.YumiRemote) {
       root.YumiRemote.setFocus(mainBtn);
     }
@@ -2434,7 +2491,7 @@
     if (detailRevBtn) {
       detailRevBtn.addEventListener('click', function () {
         state.detailEpDesc = !state.detailEpDesc;
-        if (state.activeMovie) openDetail(state.activeMovie, state.returnTab);
+        if (state.activeMovie) openDetail(state.activeMovie, state.returnTab, '#btn-detail-ep-reverse');
       });
     }
 
@@ -2446,9 +2503,13 @@
         var i;
         for (i = 0; i < eps.length; i++) {
           var k = root.YumiBackup.episodeKey(state.activeMovie.id, eps[i].id, i);
-          root.YumiStorage.setEpisodeCompleted(k, Number(eps[i].durationSec) || 600, true);
+          var prevP = root.YumiStorage.getEpisodeProgress(k);
+          var dSec = (prevP && prevP.durationSec)
+            ? prevP.durationSec
+            : (Number(eps[i].durationSec) || parseDurationText(eps[i].duration) || 10);
+          root.YumiStorage.setEpisodeCompleted(k, dSec, true);
         }
-        openDetail(state.activeMovie, state.returnTab);
+        openDetail(state.activeMovie, state.returnTab, '#btn-detail-mark-all');
         showToast(t('detail_marked_all'));
       });
     }

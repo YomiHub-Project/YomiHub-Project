@@ -9,7 +9,8 @@ import 'package:url_launcher/url_launcher.dart';
 class YomiGhProject {
   final String name;
   final List<String> urls;
-  const YomiGhProject(this.name, this.urls);
+  final String? scopeNote;
+  const YomiGhProject(this.name, this.urls, {this.scopeNote});
 }
 
 class YomiGhGroup {
@@ -150,28 +151,68 @@ const yomiGithubProjects = <YomiGhGroup>[
       'https://github.com/haipham22/LeechText',
       'https://github.com/haipham22/LeechText/releases?fbclid=IwY2xjawVSRf1leHRuA2FlbQIxMQBwZG9mA3NydGMGYXBwX2lkATAAAR8JrC_5cgbIIzjBOQRemYXYXuh3LzAM2yvZ6Dl1OyXRApxw5mUeGav1pvjrLg_aem_14NBLJ_UQePgctVXdULJtA',
     ]),
-    // 0.5.3: projects added to Project GitHub.xlsx (YomiHub Update mục 3, 6).
+    // 0.5.3 / 0.7.0: projects added to Project GitHub.xlsx (YomiHub Update mục 3, 5, 6, 13).
     YomiGhProject('Mangayomi Server (0.5.3)', [
       'https://github.com/Schnitzel5/mangayomi-server',
     ]),
-    YomiGhProject('Yomikiru (0.5.3)', ['https://github.com/mienaiyami/yomikiru']),
-    YomiGhProject('Yomihon (0.5.3)', ['https://miyomi.app/software/yomihon']),
-    YomiGhProject('Zenshin (0.5.3)', ['https://github.com/hitarth-gg/zenshin']),
-    YomiGhProject('Nyora (0.5.3)', [
-      'https://github.com/Nyora-Manga/nyora-android',
-      'https://github.com/Nyora-Manga/nyora-mihon',
-      'https://github.com/Nyora-Manga/nyora-python',
-      'https://github.com/Nyora-Manga/nyora-linux',
-      'https://github.com/Nyora-Manga/nyora-shared',
-      'https://github.com/Nyora-Manga/nyora-data-driven',
-      'https://github.com/Nyora-Manga/homebrew-nyora',
-      'https://github.com/Nyora-Manga/nyora-windows',
-      'https://github.com/Nyora-Manga/nyora-ios',
-    ]),
-    YomiGhProject('Nuvio (0.5.3)', ['https://github.com/NuvioMedia/NuvioMobile']),
-    YomiGhProject('Houdoku (0.6.8)', ['https://github.com/xgi/houdoku']),
-    YomiGhProject('Tiyo (0.6.8)', ['https://github.com/xgi/tiyo']),
-    YomiGhProject('Akat (0.6.8)', ['https://github.com/xgi/akat']),
+    YomiGhProject(
+      'Yomikiru (0.5.3)',
+      ['https://github.com/mienaiyami/yomikiru'],
+      scopeNote:
+          'Phạm vi: Đã tích hợp một phần phím tắt mở rộng (A/D/Space/Home/End) trong trình đọc truyện (Cài đặt › Trình đọc, mặc định tắt). Ghép trang đôi và căn trang giữ bộ sẵn có của YomiHub.',
+    ),
+    YomiGhProject(
+      'Yomihon (0.5.3)',
+      ['https://miyomi.app/software/yomihon'],
+      scopeNote:
+          'Phạm vi: Đã tích hợp một phần preset giãn dòng và ước tính thời gian đọc theo WPM trong trình đọc tiểu thuyết (Cài đặt › Trình đọc tiểu thuyết, mặc định tắt). Chưa hỗ trợ đọc dọc Tate-gaki.',
+    ),
+    YomiGhProject(
+      'Zenshin (0.5.3)',
+      ['https://github.com/hitarth-gg/zenshin'],
+      scopeNote:
+          'Phạm vi: Đã tích hợp một phần ngưỡng đồng bộ tiến độ xem video (mặc định 85%) trong Cài đặt › PiP. Không dùng lõi torrent của Zenshin.',
+    ),
+    YomiGhProject(
+      'Nyora (0.5.3)',
+      [
+        'https://github.com/Nyora-Manga/nyora-android',
+        'https://github.com/Nyora-Manga/nyora-mihon',
+        'https://github.com/Nyora-Manga/nyora-python',
+        'https://github.com/Nyora-Manga/nyora-linux',
+        'https://github.com/Nyora-Manga/nyora-shared',
+        'https://github.com/Nyora-Manga/nyora-data-driven',
+        'https://github.com/Nyora-Manga/homebrew-nyora',
+        'https://github.com/Nyora-Manga/nyora-windows',
+        'https://github.com/Nyora-Manga/nyora-ios',
+      ],
+      scopeNote:
+          'Phạm vi: Mới có bộ phân tích manifest thử nghiệm (NyoraDataBridge), chưa dùng làm kho nguồn cài trực tiếp do khác định dạng index.',
+    ),
+    YomiGhProject(
+      'Nuvio (0.5.3)',
+      ['https://github.com/NuvioMedia/NuvioMobile'],
+      scopeNote:
+          'Phạm vi: Đã tích hợp một phần cử chỉ vuốt độ sáng/âm lượng hai bên màn hình trình phát, tua chạm đúp và tỉ lệ cửa sổ PiP.',
+    ),
+    YomiGhProject(
+      'Houdoku (0.6.8)',
+      ['https://github.com/xgi/houdoku'],
+      scopeNote:
+          'Phạm vi: Mới liệt kê mã nguồn tham khảo trong Dự án GitHub, chưa port thành mô-đun chạy trực tiếp.',
+    ),
+    YomiGhProject(
+      'Tiyo (0.6.8)',
+      ['https://github.com/xgi/tiyo'],
+      scopeNote:
+          'Phạm vi: Mới liệt kê mã nguồn tham khảo trong Dự án GitHub, chưa port thành mô-đun chạy trực tiếp.',
+    ),
+    YomiGhProject(
+      'Akat (0.6.8)',
+      ['https://github.com/xgi/akat'],
+      scopeNote:
+          'Phạm vi: Mới liệt kê mã nguồn tham khảo trong Dự án GitHub, chưa port thành mô-đun chạy trực tiếp.',
+    ),
   ]),
   YomiGhGroup('Trình chặn quảng cáo (AdBlock)', [
     YomiGhProject('AdBlock', ['https://github.com/adblockplus']),
@@ -461,9 +502,12 @@ const yomiGithubProjects = <YomiGhGroup>[
     YomiGhProject('Pix2Pix Image Translation', [
       'https://atikul-islam-sajib.github.io/pix2pix-deploy/',
     ]),
-    YomiGhProject('Frank Yomik', [
-      'https://github.com/akitaonrails/FrankYomik',
-    ]),
+    YomiGhProject(
+      'Frank Yomik',
+      ['https://github.com/akitaonrails/FrankYomik'],
+      scopeNote:
+          'Phạm vi: Client kết nối máy chủ FrankYomik tự dựng của người dùng qua HTTP/LAN trong tính năng Dịch ảnh (không nhúng mô hình AI/OCR nặng vào app).',
+    ),
   ]),
   YomiGhGroup('Tìm kiếm bằng hình ảnh', [
     YomiGhProject('Google Lens Project (0.6.8)', [
@@ -1890,6 +1934,7 @@ class _GithubProjectsScreenState extends State<GithubProjectsScreen> {
                 (p) =>
                     q.isEmpty ||
                     p.name.toLowerCase().contains(q) ||
+                    (p.scopeNote?.toLowerCase().contains(q) ?? false) ||
                     p.urls.any((u) => u.toLowerCase().contains(q)),
               )
               .toList(),
@@ -1950,7 +1995,9 @@ class _GithubProjectsScreenState extends State<GithubProjectsScreen> {
                           )
                         : null,
                     subtitle: Text(
-                      p.urls.join('\n'),
+                      p.scopeNote == null
+                          ? p.urls.join('\n')
+                          : '${p.urls.join('\n')}\n${p.scopeNote}',
                       style: const TextStyle(fontSize: 11),
                     ),
                     onTap: p.urls.isEmpty ? null : () => _open(p.urls.first),

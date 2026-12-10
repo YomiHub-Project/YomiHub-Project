@@ -76,6 +76,38 @@
     return list;
   }
 
+  function ensureVisibleInParents(el) {
+    if (!el || typeof el.getBoundingClientRect !== 'function') return;
+    var parent = el.parentNode;
+    var depth = 0;
+    while (parent && parent !== document && depth < 12) {
+      depth++;
+      if (parent.nodeType === 1) {
+        var canScrollX = parent.scrollWidth > parent.clientWidth + 2;
+        var canScrollY = parent.scrollHeight > parent.clientHeight + 2;
+        if (canScrollX || canScrollY) {
+          var elRect = el.getBoundingClientRect();
+          var pRect = parent.getBoundingClientRect();
+          if (canScrollX) {
+            if (elRect.left < pRect.left + 16) {
+              parent.scrollLeft = Math.max(0, parent.scrollLeft - (pRect.left + 16 - elRect.left));
+            } else if (elRect.right > pRect.right - 16) {
+              parent.scrollLeft = parent.scrollLeft + (elRect.right - (pRect.right - 16));
+            }
+          }
+          if (canScrollY) {
+            if (elRect.top < pRect.top + 16) {
+              parent.scrollTop = Math.max(0, parent.scrollTop - (pRect.top + 16 - elRect.top));
+            } else if (elRect.bottom > pRect.bottom - 16) {
+              parent.scrollTop = parent.scrollTop + (elRect.bottom - (pRect.bottom - 16));
+            }
+          }
+        }
+      }
+      parent = parent.parentNode;
+    }
+  }
+
   function setFocus(el) {
     if (!el) return;
     if (currentFocused && currentFocused !== el) {
@@ -87,10 +119,12 @@
     }
     try {
       el.focus();
-      if (typeof el.scrollIntoView === 'function') {
-        el.scrollIntoView({ block: 'nearest', inline: 'nearest' });
-      }
+      ensureVisibleInParents(el);
     } catch (e) {}
+  }
+
+  function getCurrentFocused() {
+    return currentFocused;
   }
 
   function focusFirst(preferredZone) {
@@ -285,6 +319,23 @@
       }
     }
 
+    // Phim tat trinh phat: I (73) Skip Intro, R (82) Restart, F (70) Video Fit
+    if (playerOpen && !typing && code === 73) {
+      ev.preventDefault();
+      if (typeof root.YumiPlayer.skipIntro === 'function') root.YumiPlayer.skipIntro();
+      return;
+    }
+    if (playerOpen && !typing && code === 82) {
+      ev.preventDefault();
+      if (typeof root.YumiPlayer.restartEpisode === 'function') root.YumiPlayer.restartEpisode();
+      return;
+    }
+    if (playerOpen && !typing && code === 70) {
+      ev.preventDefault();
+      if (typeof root.YumiPlayer.cycleVideoFit === 'function') root.YumiPlayer.cycleVideoFit();
+      return;
+    }
+
     // Phim mui ten D-pad
     if (code === 37) {
       if (typing) return;
@@ -335,6 +386,7 @@
   root.YumiRemote = {
     init: init,
     setFocus: setFocus,
+    getCurrentFocused: getCurrentFocused,
     focusFirst: focusFirst,
     moveSpatial: moveSpatial
   };

@@ -54,6 +54,7 @@
     engine: 'HTML5',
     currentServer: 'auto',
     currentQuality: 'auto',
+    currentUrl: '',
     videoFit: 'contain',
     seekStepSec: 10,
     skipIntroSec: 85,
@@ -64,6 +65,9 @@
     activeDrawer: null,
     osdIdle: false,
     lastSaveTick: 0,
+    avplayTimeSec: 0,
+    avplayDurSec: 0,
+    avplayPaused: false,
     osdTimer: null,
     seekBadgeTimer: null,
     autoNextTimer: null,
@@ -74,6 +78,33 @@
     onCloseCallback: null,
     onToast: null
   };
+
+  function isAvplayEngine() {
+    return state.engine === 'Samsung AVPlay' && hasAvplay();
+  }
+
+  function getCurrentTimeSec() {
+    if (isAvplayEngine()) {
+      return Number(state.avplayTimeSec) || 0;
+    }
+    return state.videoEl ? (Number(state.videoEl.currentTime) || 0) : 0;
+  }
+
+  function getDurationSec() {
+    if (isAvplayEngine()) {
+      return (isFinite(state.avplayDurSec) && state.avplayDurSec > 0) ? state.avplayDurSec : 10;
+    }
+    return (state.videoEl && isFinite(state.videoEl.duration) && state.videoEl.duration > 0)
+      ? state.videoEl.duration
+      : 10;
+  }
+
+  function isPausedState() {
+    if (isAvplayEngine()) {
+      return Boolean(state.avplayPaused);
+    }
+    return state.videoEl ? Boolean(state.videoEl.paused) : true;
+  }
 
   function getEl(id) {
     return document.getElementById(id);
@@ -183,7 +214,7 @@
       introBtn.textContent = '+' + intro + 's Intro';
     }
     if (fitBtn) {
-      fitBtn.textContent = (root.YumiI18n && root.YumiI18n.getLang() === 'en' ? 'Fit: ' : 'Tỉ lệ: ') + getFitLabel(state.videoFit);
+      fitBtn.textContent = t('player_fit_btn', { fit: getFitLabel(state.videoFit) });
     }
     if (toggleBtn) {
       toggleBtn.textContent = state.subEnabled ? t('player_sub_on') : t('player_sub_off');
@@ -227,7 +258,7 @@
       clearTimeout(state.osdTimer);
     }
     state.osdTimer = setTimeout(function () {
-      if (state.isOpen && !state.activeDrawer && state.videoEl && !state.videoEl.paused) {
+      if (state.isOpen && !state.activeDrawer && !isPausedState()) {
         state.osdIdle = true;
         osd.className = 'player-osd is-idle';
       }
@@ -261,7 +292,7 @@
     if (playBtn && root.YumiRemote) root.YumiRemote.setFocus(playBtn);
   }
 
-  function renderDrawer() {
+  function renderDrawer(focusSelector) {
     var drawer = getEl('player-drawer');
     var titleEl = getEl('player-drawer-title');
     var bodyEl = getEl('player-drawer-body');
@@ -339,17 +370,35 @@
       html += '<button type="button" class="btn-osd drawer-mini focusable" data-focusable="true" data-zone="player" data-sub-reset="1">0.0s</button>';
       html += '<button type="button" class="btn-osd drawer-mini focusable" data-focusable="true" data-zone="player" data-sub-delta="0.5">+0.5s</button>';
       html += '</div>';
-      html += '<div class="drawer-section-title" style="margin-top:14px;">' + (root.YumiI18n.getLang() === 'en' ? 'Color & Position' : 'Màu chữ & Vị trí phụ đề') + '</div>';
+      html += '<div class="drawer-section-title" style="margin-top:14px;">' + escHtml(t('lbl_subtitle_style')) + '</div>';
       html += '<div class="drawer-sync-row">';
-      var cOpts = [{ id: 'white', lbl: 'Trắng' }, { id: 'yellow', lbl: 'Vàng' }, { id: 'cyan', lbl: 'Xanh lơ' }];
+      var cOpts = [
+        { id: 'white', lbl: t('sub_color_white') },
+        { id: 'yellow', lbl: t('sub_color_yellow') },
+        { id: 'cyan', lbl: t('sub_color_cyan') }
+      ];
       for (i = 0; i < cOpts.length; i++) {
-        html += '<button type="button" class="btn-osd drawer-mini focusable' + (cfgSub.subtitleColor === cOpts[i].id ? ' btn-osd-primary' : '') + '" data-focusable="true" data-zone="player" data-sub-color="' + cOpts[i].id + '">' + cOpts[i].lbl + '</button>';
+        html += '<button type="button" class="btn-osd drawer-mini focusable' + (cfgSub.subtitleColor === cOpts[i].id ? ' btn-osd-primary' : '') + '" data-focusable="true" data-zone="player" data-sub-color="' + cOpts[i].id + '">' + escHtml(cOpts[i].lbl) + '</button>';
       }
       html += '</div>';
       html += '<div class="drawer-sync-row" style="margin-top:8px;">';
-      var pOpts = [{ id: 'bottom', lbl: 'Thấp' }, { id: 'mid', lbl: 'Vừa' }, { id: 'high', lbl: 'Cao' }];
+      var bgOpts = [
+        { id: 'dim', lbl: t('sub_bg_dim') },
+        { id: 'solid', lbl: t('sub_bg_solid') },
+        { id: 'none', lbl: t('sub_bg_none') }
+      ];
+      for (i = 0; i < bgOpts.length; i++) {
+        html += '<button type="button" class="btn-osd drawer-mini focusable' + (cfgSub.subtitleBg === bgOpts[i].id ? ' btn-osd-primary' : '') + '" data-focusable="true" data-zone="player" data-sub-bg="' + bgOpts[i].id + '">' + escHtml(bgOpts[i].lbl) + '</button>';
+      }
+      html += '</div>';
+      html += '<div class="drawer-sync-row" style="margin-top:8px;">';
+      var pOpts = [
+        { id: 'bottom', lbl: t('sub_pos_bottom') },
+        { id: 'mid', lbl: t('sub_pos_mid') },
+        { id: 'high', lbl: t('sub_pos_high') }
+      ];
       for (i = 0; i < pOpts.length; i++) {
-        html += '<button type="button" class="btn-osd drawer-mini focusable' + (cfgSub.subtitlePos === pOpts[i].id ? ' btn-osd-primary' : '') + '" data-focusable="true" data-zone="player" data-sub-pos="' + pOpts[i].id + '">' + pOpts[i].lbl + '</button>';
+        html += '<button type="button" class="btn-osd drawer-mini focusable' + (cfgSub.subtitlePos === pOpts[i].id ? ' btn-osd-primary' : '') + '" data-focusable="true" data-zone="player" data-sub-pos="' + pOpts[i].id + '">' + escHtml(pOpts[i].lbl) + '</button>';
       }
       html += '</div>';
       html += '<div class="drawer-section-title" style="margin-top:14px;">' + (root.YumiI18n.getLang() === 'en' ? 'Load Subtitle URL (.srt/.vtt)' : 'Nạp phụ đề từ URL (.srt/.vtt)') + '</div>';
@@ -370,35 +419,50 @@
       for (i = 0; i < deltaBtns.length; i++) {
         (function (btn) {
           btn.addEventListener('click', function () {
-            adjustSubtitleOffset(Number(btn.getAttribute('data-sub-delta')) || 0);
+            var d = btn.getAttribute('data-sub-delta');
+            adjustSubtitleOffset(Number(d) || 0, '[data-sub-delta="' + d + '"]');
           });
         })(deltaBtns[i]);
       }
       var resetBtn = bodyEl.querySelector('[data-sub-reset]');
       if (resetBtn) {
         resetBtn.addEventListener('click', function () {
-          resetSubtitleOffset();
+          resetSubtitleOffset('[data-sub-reset="1"]');
         });
       }
       var colBtns = bodyEl.querySelectorAll('[data-sub-color]');
       for (i = 0; i < colBtns.length; i++) {
         (function (btn) {
           btn.addEventListener('click', function () {
-            root.YumiStorage.saveSettings({ subtitleColor: btn.getAttribute('data-sub-color') || 'white' });
+            var col = btn.getAttribute('data-sub-color') || 'white';
+            root.YumiStorage.saveSettings({ subtitleColor: col });
             applySubtitleBoxStyle();
-            renderSubtitleAt(state.videoEl ? state.videoEl.currentTime : 0);
-            renderDrawer();
+            renderSubtitleAt(getCurrentTimeSec());
+            renderDrawer('[data-sub-color="' + col + '"]');
           });
         })(colBtns[i]);
+      }
+      var bgBtns = bodyEl.querySelectorAll('[data-sub-bg]');
+      for (i = 0; i < bgBtns.length; i++) {
+        (function (btn) {
+          btn.addEventListener('click', function () {
+            var bg = btn.getAttribute('data-sub-bg') || 'dim';
+            root.YumiStorage.saveSettings({ subtitleBg: bg });
+            applySubtitleBoxStyle();
+            renderSubtitleAt(getCurrentTimeSec());
+            renderDrawer('[data-sub-bg="' + bg + '"]');
+          });
+        })(bgBtns[i]);
       }
       var posBtns = bodyEl.querySelectorAll('[data-sub-pos]');
       for (i = 0; i < posBtns.length; i++) {
         (function (btn) {
           btn.addEventListener('click', function () {
-            root.YumiStorage.saveSettings({ subtitlePos: btn.getAttribute('data-sub-pos') || 'bottom' });
+            var pos = btn.getAttribute('data-sub-pos') || 'bottom';
+            root.YumiStorage.saveSettings({ subtitlePos: pos });
             applySubtitleBoxStyle();
-            renderSubtitleAt(state.videoEl ? state.videoEl.currentTime : 0);
-            renderDrawer();
+            renderSubtitleAt(getCurrentTimeSec());
+            renderDrawer('[data-sub-pos="' + pos + '"]');
           });
         })(posBtns[i]);
       }
@@ -416,7 +480,7 @@
             function (track) {
               state.subTrack = track;
               state.subEnabled = true;
-              renderSubtitleAt(state.videoEl ? state.videoEl.currentTime : 0);
+              renderSubtitleAt(getCurrentTimeSec());
               renderDrawer();
               notify('Đã nạp phụ đề từ URL (' + track.cues.length + ' dòng)');
             },
@@ -428,8 +492,9 @@
       }
     }
 
-    var firstFocus = bodyEl.querySelector('[data-focusable="true"]');
-    if (firstFocus && root.YumiRemote) root.YumiRemote.setFocus(firstFocus);
+    var targetFocus = focusSelector ? bodyEl.querySelector(focusSelector) : null;
+    if (!targetFocus) targetFocus = bodyEl.querySelector('[data-focusable="true"]');
+    if (targetFocus && root.YumiRemote) root.YumiRemote.setFocus(targetFocus);
   }
 
   function openDrawer(kind) {
@@ -443,12 +508,18 @@
     renderDrawer();
   }
 
-  // 0.6.9: đổi nguồn THẬT khi mục được chọn có URL riêng; giữ vị trí đang xem.
+  // 0.6.9 / 0.7.0: đổi nguồn THẬT khi mục được chọn có URL riêng; hỗ trợ cả HTML5 và AVPlay.
   function switchToStream(list, id, curSec) {
     var i, url = '';
     for (i = 0; i < list.length; i++) { if (list[i].id === id) { url = list[i].url; break; } }
-    if (!url || !state.videoEl || state.engine !== 'HTML5 Video') return false;
+    if (!url) return false;
+    if (state.currentUrl && state.currentUrl === url) return false;
+    if (isAvplayEngine()) {
+      return tryAvplayOpen(url, curSec || 0);
+    }
+    if (!state.videoEl || state.engine !== 'HTML5 Video') return false;
     if (state.videoEl.src && state.videoEl.src.indexOf(url) >= 0) return false;
+    state.currentUrl = url;
     state.videoEl.src = url;
     state.videoEl.load();
     var onMeta = function () {
@@ -471,9 +542,9 @@
     root.YumiStorage.saveSettings({ videoFit: next });
     applyVideoFit();
     updateSubtitleControlLabels();
-    if (state.activeDrawer === 'quality') renderDrawer();
+    if (state.activeDrawer === 'quality') renderDrawer('[data-pick-fit="' + next + '"]');
     showOsd();
-    notify((root.YumiI18n && root.YumiI18n.getLang() === 'en' ? 'Video Fit: ' : 'Tỉ lệ khung hình: ') + getFitLabel(next));
+    notify(t('player_fit_btn', { fit: getFitLabel(next) }));
   }
 
   function cycleVideoFit() {
@@ -483,51 +554,55 @@
   }
 
   function selectQuality(qualId) {
-    var curSec = state.videoEl ? (Number(state.videoEl.currentTime) || 0) : 0;
+    var curSec = getCurrentTimeSec();
     state.currentQuality = qualId || 'auto';
     root.YumiStorage.saveSettings({ defaultQuality: state.currentQuality });
     updateSubtitleControlLabels();
-    if (!switchToStream(currentStreams().qualities, state.currentQuality, curSec) && state.videoEl) {
-      try { state.videoEl.currentTime = curSec; } catch (e) {}
+    if (!switchToStream(currentStreams().qualities, state.currentQuality, curSec)) {
+      if (!isAvplayEngine() && state.videoEl) {
+        try { state.videoEl.currentTime = curSec; } catch (e) {}
+      }
     }
     if (root.YumiLogger) {
       root.YumiLogger.info('Player quality switched to ' + state.currentQuality + ' at ' + formatTime(curSec));
     }
-    renderDrawer();
+    renderDrawer('[data-pick-quality="' + state.currentQuality + '"]');
     notify('Chất lượng: ' + String(state.currentQuality).toUpperCase() + ' (giữ vị trí ' + formatTime(curSec) + ')');
   }
 
   function selectServer(serverId) {
-    var curSec = state.videoEl ? (Number(state.videoEl.currentTime) || 0) : 0;
+    var curSec = getCurrentTimeSec();
     state.currentServer = serverId || 'auto';
     root.YumiStorage.saveSettings({ defaultServer: state.currentServer });
     updateSubtitleControlLabels();
-    if (!switchToStream(currentStreams().servers, state.currentServer, curSec) && state.videoEl) {
-      try { state.videoEl.currentTime = curSec; } catch (e) {}
+    if (!switchToStream(currentStreams().servers, state.currentServer, curSec)) {
+      if (!isAvplayEngine() && state.videoEl) {
+        try { state.videoEl.currentTime = curSec; } catch (e) {}
+      }
     }
     if (root.YumiLogger) {
       root.YumiLogger.info('Player server switched to ' + state.currentServer + ' at ' + formatTime(curSec));
     }
-    renderDrawer();
+    renderDrawer('[data-pick-server="' + state.currentServer + '"]');
     notify('Máy chủ: ' + getServerLabel(state.currentServer) + ' (giữ vị trí ' + formatTime(curSec) + ')');
   }
 
-  function adjustSubtitleOffset(deltaSec) {
+  function adjustSubtitleOffset(deltaSec, focusSelector) {
     var next = Math.round(((Number(state.subOffsetSec) || 0) + (Number(deltaSec) || 0)) * 10) / 10;
     if (next < -30) next = -30;
     if (next > 30) next = 30;
     state.subOffsetSec = next;
     root.YumiStorage.saveSettings({ subOffsetSec: next });
-    renderSubtitleAt(state.videoEl ? state.videoEl.currentTime : 0);
-    if (state.activeDrawer === 'subtitle') renderDrawer();
+    renderSubtitleAt(getCurrentTimeSec());
+    if (state.activeDrawer === 'subtitle') renderDrawer(focusSelector);
     notify('Đồng bộ phụ đề: ' + formatOffset(next));
   }
 
-  function resetSubtitleOffset() {
+  function resetSubtitleOffset(focusSelector) {
     state.subOffsetSec = 0;
     root.YumiStorage.saveSettings({ subOffsetSec: 0 });
-    renderSubtitleAt(state.videoEl ? state.videoEl.currentTime : 0);
-    if (state.activeDrawer === 'subtitle') renderDrawer();
+    renderSubtitleAt(getCurrentTimeSec());
+    if (state.activeDrawer === 'subtitle') renderDrawer(focusSelector);
     notify('Đồng bộ phụ đề: 0.0s');
   }
 
@@ -545,10 +620,10 @@
   }
 
   function updateHud() {
-    var v = state.videoEl;
-    if (!v) return;
-    var cur = Number(v.currentTime) || 0;
-    var dur = (isFinite(v.duration) && v.duration > 0) ? v.duration : 10;
+    if (!state.isOpen) return;
+    var cur = getCurrentTimeSec();
+    var dur = getDurationSec();
+    var paused = isPausedState();
     var pct = Math.min(100, Math.max(0, (cur / dur) * 100));
 
     var curEl = getEl('player-time-current');
@@ -560,19 +635,20 @@
     if (totEl) totEl.textContent = formatTime(dur);
     if (fillEl) fillEl.style.width = pct.toFixed(1) + '%';
     if (playBtn) {
-      playBtn.innerHTML = v.paused ? t('player_play') : t('player_pause');
+      playBtn.innerHTML = paused ? t('player_play') : t('player_pause');
     }
     renderSubtitleAt(cur);
   }
 
   function persistPosition(force, completed) {
-    if (!state.epKey || !state.videoEl || !state.movie) return;
+    if (!state.epKey || !state.movie) return;
+    if (!isAvplayEngine() && !state.videoEl) return;
     var now = Date.now();
     if (!force && (now - state.lastSaveTick) < 1000) return;
     state.lastSaveTick = now;
 
-    var cur = Number(state.videoEl.currentTime) || 0;
-    var dur = (isFinite(state.videoEl.duration) && state.videoEl.duration > 0) ? state.videoEl.duration : 10;
+    var cur = getCurrentTimeSec();
+    var dur = getDurationSec();
     var saved = root.YumiStorage.saveEpisodeProgress(state.epKey, cur, dur, Boolean(completed));
     var ep = state.episodes[state.epIndex];
     if (ep) {
@@ -596,25 +672,121 @@
     }
   }
 
+  function handlePlaybackError() {
+    if (!state.isOpen) return;
+    var curSec = getCurrentTimeSec();
+    if (state.autoServerSwitch) {
+      state.failedServerIds[state.currentServer || 'auto'] = true;
+      var srvs = currentStreams().servers;
+      var i;
+      var nextSrv = null;
+      for (i = 0; i < srvs.length; i++) {
+        if (srvs[i].url && !state.failedServerIds[srvs[i].id] && srvs[i].url !== state.currentUrl) {
+          nextSrv = srvs[i];
+          break;
+        }
+      }
+      if (nextSrv && switchToStream(srvs, nextSrv.id, curSec)) {
+        state.currentServer = nextSrv.id;
+        updateSubtitleControlLabels();
+        showOsd();
+        showSeekHud('\u21C4 ' + nextSrv.label);
+        if (root.YumiLogger) {
+          root.YumiLogger.warn('Playback error, auto-switched server to: ' + nextSrv.label);
+        }
+        notify('Lỗi luồng phát — tự chuyển sang: ' + nextSrv.label);
+        return;
+      }
+    }
+    var srvBadge = getEl('player-server-badge');
+    if (srvBadge) {
+      srvBadge.textContent = getServerLabel(state.currentServer) + ' (!)';
+    }
+    showOsd();
+    showSeekHud(root.YumiI18n && root.YumiI18n.getLang() === 'en' ? 'Stream Error' : 'Lỗi luồng phát');
+    if (root.YumiLogger) {
+      root.YumiLogger.error('Playback error on "' + (state.movie ? state.movie.name : '') + '" (server=' + state.currentServer + ')');
+    }
+    notify(root.YumiI18n && root.YumiI18n.getLang() === 'en'
+      ? 'Playback error on current server (no backup stream left).'
+      : 'Lỗi phát video từ máy chủ hiện tại (không còn máy chủ dự phòng).');
+  }
+
+  function handlePlaybackEnded() {
+    if (!state.isOpen) return;
+    persistPosition(true, true);
+    updateHud();
+    showOsd();
+    if (state.autoPlayNext && state.epIndex + 1 < state.episodes.length) {
+      notify(root.YumiI18n && root.YumiI18n.getLang() === 'en' ? 'Auto-playing next episode…' : 'Tự chuyển tập tiếp theo…');
+      if (state.autoNextTimer) clearTimeout(state.autoNextTimer);
+      state.autoNextTimer = setTimeout(function () {
+        if (state.isOpen) stepEpisode(1);
+      }, 1500);
+    } else {
+      notify(root.YumiI18n && root.YumiI18n.getLang() === 'en' ? 'Episode finished' : 'Đã xem xong tập này');
+    }
+  }
+
   function tryAvplayOpen(url, resumeSec) {
     if (!hasAvplay()) return false;
     try {
       var av = root.webapis.avplay;
       try { av.close(); } catch (e0) {}
+      state.avplayTimeSec = Math.max(0, Number(resumeSec) || 0);
+      state.avplayDurSec = 0;
+      state.avplayPaused = false;
+      state.currentUrl = url;
       av.open(url);
       av.setDisplayRect(0, 0, 1920, 1080);
+      if (typeof av.setListener === 'function') {
+        try {
+          av.setListener({
+            oncurrentplaytime: function (curMs) {
+              state.avplayTimeSec = Math.max(0, (Number(curMs) || 0) / 1000);
+              try {
+                if (typeof av.getDuration === 'function') {
+                  var dMs = Number(av.getDuration()) || 0;
+                  if (dMs > 0) state.avplayDurSec = dMs / 1000;
+                }
+              } catch (eDur) {}
+              updateHud();
+              persistPosition(false, false);
+            },
+            onstreamcompleted: function () {
+              handlePlaybackEnded();
+            },
+            onerror: function () {
+              handlePlaybackError();
+            },
+            onbufferingcomplete: function () {
+              updateHud();
+            }
+          });
+        } catch (eLst) {}
+      }
       av.prepareAsync(function () {
         try {
+          applyVideoFit();
+          if (typeof av.getDuration === 'function') {
+            var dMs = Number(av.getDuration()) || 0;
+            if (dMs > 0) state.avplayDurSec = dMs / 1000;
+          }
           if (resumeSec > 0) {
-            av.seekTo(resumeSec * 1000);
+            av.seekTo(Math.round(resumeSec * 1000));
+            state.avplayTimeSec = resumeSec;
           }
           var settings = root.YumiStorage.getSettings();
           if (typeof av.setSpeed === 'function' && settings.playbackRate !== 1.0) {
             try { av.setSpeed(settings.playbackRate); } catch (eSp) {}
           }
           av.play();
+          state.avplayPaused = false;
+          updateHud();
         } catch (e2) {}
-      }, function () {});
+      }, function () {
+        handlePlaybackError();
+      });
       return true;
     } catch (e) {
       return false;
@@ -666,58 +838,30 @@
       showOsd();
     });
 
-    v.addEventListener('error', function () {
-      if (!state.isOpen) return;
-      var curSec = Number(v.currentTime) || 0;
-      if (state.autoServerSwitch && state.engine === 'HTML5 Video') {
-        state.failedServerIds[state.currentServer || 'auto'] = true;
-        var srvs = currentStreams().servers;
-        var i;
-        var nextSrv = null;
-        for (i = 0; i < srvs.length; i++) {
-          if (srvs[i].url && !state.failedServerIds[srvs[i].id]) {
-            nextSrv = srvs[i];
-            break;
-          }
-        }
-        if (nextSrv && switchToStream(srvs, nextSrv.id, curSec)) {
-          state.currentServer = nextSrv.id;
-          updateSubtitleControlLabels();
-          if (root.YumiLogger) {
-            root.YumiLogger.warn('Playback error, auto-switched server to: ' + nextSrv.label);
-          }
-          notify('Lỗi luồng phát — tự chuyển sang: ' + nextSrv.label);
-          return;
-        }
-      }
-      if (root.YumiLogger) {
-        root.YumiLogger.error('Playback error on "' + (state.movie ? state.movie.name : '') + '" (server=' + state.currentServer + ')');
-      }
-      notify('Lỗi phát video từ máy chủ hiện tại.');
-    });
+    v.addEventListener('error', handlePlaybackError);
 
-    v.addEventListener('ended', function () {
-      persistPosition(true, true);
-      updateHud();
-      showOsd();
-      if (state.autoPlayNext && state.epIndex + 1 < state.episodes.length) {
-        notify(root.YumiI18n && root.YumiI18n.getLang() === 'en' ? 'Auto-playing next episode…' : 'Tự chuyển tập tiếp theo…');
-        if (state.autoNextTimer) clearTimeout(state.autoNextTimer);
-        state.autoNextTimer = setTimeout(function () {
-          if (state.isOpen) stepEpisode(1);
-        }, 1500);
-      } else {
-        notify(root.YumiI18n && root.YumiI18n.getLang() === 'en' ? 'Episode finished' : 'Đã xem xong tập này');
-      }
-    });
+    v.addEventListener('ended', handlePlaybackEnded);
   }
 
   function startSubtitleTimer() {
     if (state.subTimer) clearInterval(state.subTimer);
     state.subTimer = setInterval(function () {
-      if (!state.isOpen || !state.videoEl) return;
-      renderSubtitleAt(Number(state.videoEl.currentTime) || 0);
+      if (!state.isOpen) return;
+      renderSubtitleAt(getCurrentTimeSec());
     }, 150);
+  }
+
+  function resolveInitialStreamUrl(ep, preferredServerId) {
+    var fallback = (ep && ep.url) ? ep.url : 'assets/sample_trailer.webm';
+    if (preferredServerId && preferredServerId !== 'auto' && ep && Array.isArray(ep.servers)) {
+      var i;
+      for (i = 0; i < ep.servers.length; i++) {
+        if (ep.servers[i] && String(ep.servers[i].id) === String(preferredServerId) && ep.servers[i].url) {
+          return String(ep.servers[i].url);
+        }
+      }
+    }
+    return fallback;
   }
 
   function open(movie, episodes, epIndex, onClose, onToast) {
@@ -756,15 +900,20 @@
         state.subTrack = root.YumiSubtitles.getSampleTrack(settings.lang);
         root.YumiSubtitles.loadFromUrl(ep.subtitleUrl, function (track) {
           state.subTrack = track;
-          renderSubtitleAt(state.videoEl ? state.videoEl.currentTime : 0);
+          renderSubtitleAt(getCurrentTimeSec());
         });
       } else {
         state.subTrack = root.YumiSubtitles.getSampleTrack(settings.lang);
       }
     }
 
+    var streamUrl = resolveInitialStreamUrl(ep, state.currentServer);
+    state.currentUrl = streamUrl;
+    var usedAvplay = tryAvplayOpen(streamUrl, resumeSec);
+    state.engine = usedAvplay ? 'Samsung AVPlay' : 'HTML5 Video';
+
     var overlay = getEl('view-player');
-    if (overlay) overlay.className = 'player-overlay';
+    if (overlay) overlay.className = usedAvplay ? 'player-overlay is-avplay' : 'player-overlay';
     state.isOpen = true;
 
     var mTitle = getEl('player-movie-title');
@@ -780,9 +929,6 @@
         : (settings.lang === 'en' ? 'Start 00:00' : 'Chưa lưu vị trí');
     }
 
-    var streamUrl = ep.url || 'assets/sample_trailer.webm';
-    var usedAvplay = tryAvplayOpen(streamUrl, resumeSec);
-    state.engine = usedAvplay ? 'Samsung AVPlay' : 'HTML5 Video';
     if (engBadge) engBadge.textContent = state.engine;
 
     if (!usedAvplay && state.videoEl) {
@@ -830,7 +976,7 @@
     state.subEnabled = !state.subEnabled;
     root.YumiStorage.saveSettings({ subtitleEnabled: state.subEnabled });
     updateSubtitleControlLabels();
-    renderSubtitleAt(state.videoEl ? state.videoEl.currentTime : 0);
+    renderSubtitleAt(getCurrentTimeSec());
     showOsd();
     notify(state.subEnabled ? t('player_sub_on') : t('player_sub_off'));
   }
@@ -844,7 +990,7 @@
         state.subEnabled = true;
         root.YumiStorage.saveSettings({ subtitleEnabled: true });
         updateSubtitleControlLabels();
-        renderSubtitleAt(state.videoEl ? state.videoEl.currentTime : 0);
+        renderSubtitleAt(getCurrentTimeSec());
         if (root.YumiLogger) {
           root.YumiLogger.info('Loaded subtitle ' + track.label + ' (' + track.cues.length + ' cues, ' + track.format.toUpperCase() + ')');
         }
@@ -865,7 +1011,7 @@
     if (state.videoEl) {
       try { state.videoEl.playbackRate = nextRate; } catch (e) {}
     }
-    if (state.engine === 'Samsung AVPlay' && hasAvplay()) {
+    if (isAvplayEngine()) {
       try { root.webapis.avplay.setSpeed(nextRate); } catch (eAv) {}
     }
     updateSubtitleControlLabels();
@@ -876,12 +1022,18 @@
   function togglePlay() {
     if (!state.isOpen) return;
     showOsd();
-    if (state.engine === 'Samsung AVPlay' && hasAvplay()) {
+    if (isAvplayEngine()) {
       try {
         var st = root.webapis.avplay.getState();
-        if (st === 'PLAYING') root.webapis.avplay.pause();
-        else root.webapis.avplay.play();
+        if (st === 'PLAYING') {
+          root.webapis.avplay.pause();
+          state.avplayPaused = true;
+        } else {
+          root.webapis.avplay.play();
+          state.avplayPaused = false;
+        }
       } catch (e) {}
+      updateHud();
       return;
     }
     if (!state.videoEl) return;
@@ -898,12 +1050,20 @@
   function seekBy(deltaSec) {
     if (!state.isOpen) return;
     showOsd();
-    if (!state.videoEl) return;
-    var dur = (isFinite(state.videoEl.duration) && state.videoEl.duration > 0) ? state.videoEl.duration : 10;
-    var next = Math.max(0, Math.min(dur - 0.2, (Number(state.videoEl.currentTime) || 0) + deltaSec));
-    try {
-      state.videoEl.currentTime = next;
-    } catch (e) {}
+    var dur = getDurationSec();
+    var next = Math.max(0, Math.min(dur - 0.2, getCurrentTimeSec() + deltaSec));
+    if (isAvplayEngine()) {
+      try {
+        root.webapis.avplay.seekTo(Math.round(next * 1000));
+        state.avplayTimeSec = next;
+      } catch (eAv) {}
+    } else if (state.videoEl) {
+      try {
+        state.videoEl.currentTime = next;
+      } catch (e) {}
+    } else {
+      return;
+    }
     persistPosition(true, false);
     updateHud();
   }
@@ -911,10 +1071,12 @@
   function restartEpisode() {
     if (!state.isOpen) return;
     showOsd();
-    if (state.engine === 'Samsung AVPlay' && hasAvplay()) {
+    if (isAvplayEngine()) {
       try {
         root.webapis.avplay.seekTo(0);
         root.webapis.avplay.play();
+        state.avplayTimeSec = 0;
+        state.avplayPaused = false;
       } catch (eAv) {}
     } else if (state.videoEl) {
       try {
@@ -945,7 +1107,7 @@
       closeDrawer();
       return true;
     }
-    if (!state.osdIdle && state.videoEl && !state.videoEl.paused) {
+    if (!state.osdIdle && !isPausedState()) {
       hideOsd();
       return true;
     }
@@ -954,10 +1116,19 @@
   }
 
   function setTimeAndSave(sec) {
-    if (!state.isOpen || !state.videoEl) return;
-    var dur = (isFinite(state.videoEl.duration) && state.videoEl.duration > 0) ? state.videoEl.duration : 10;
+    if (!state.isOpen) return;
+    var dur = getDurationSec();
     var next = Math.max(0, Math.min(dur, Number(sec) || 0));
-    try { state.videoEl.currentTime = next; } catch (e) {}
+    if (isAvplayEngine()) {
+      try {
+        root.webapis.avplay.seekTo(Math.round(next * 1000));
+        state.avplayTimeSec = next;
+      } catch (eAv) {}
+    } else if (state.videoEl) {
+      try { state.videoEl.currentTime = next; } catch (e) {}
+    } else {
+      return;
+    }
     persistPosition(true, false);
     updateHud();
   }

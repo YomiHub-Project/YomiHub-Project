@@ -164,6 +164,7 @@ class AppLogger {
     if (message.length > 16000) {
       message = '${message.substring(0, 16000)}… [đã cắt ${message.length - 16000} ký tự]';
     }
+    testLogSink?.call(logLevel, message);
 
     final now = DateTime.now();
     if (!_initialized || _sink == null) {
@@ -211,7 +212,14 @@ class AppLogger {
   );
 
   static final RegExp _networkTorRegex = RegExp(
-    r'\b(tor|warp|timeout|timed\s*out|socketexception|connection\s+(?:closed|refused|reset|error|aborted)|tls\s+handshake)\b',
+    r'\b(tor|warp|timeout|timed\s*out|timeoutexception|sockettimeoutexception|'
+    r'socketexception|handshakeexception|rhttpconnectionexception|connectfailed|'
+    r'failed\s+host\s+lookup|unable\s+to\s+resolve\s+host|no\s+address\s+associated|'
+    r'unknownhost|failed\s+to\s+connect\s+to|connectexception|'
+    r'connection\s+(?:closed|refused|reset|error|abort(?:ed)?|timed\s*out)|'
+    r'software\s+caused\s+connection\s+abort|'
+    r'network\s+(?:is\s+unreachable|error)|tls\s+handshake(?:\s+eof)?)\b|'
+    r'(?:không|khong)\s+(?:thể|the)\s+(?:kết|ket)\s+(?:nối|noi)\s+(?:đến|den|tới|toi)\s+(?:máy|may)\s+(?:chủ|chu)',
     caseSensitive: false,
   );
 
@@ -313,10 +321,25 @@ class AppLogger {
     String key,
     String message, {
     LogLevel logLevel = LogLevel.warning,
+    bool always = false,
   }) {
     if (_once.length > 2000) _once.clear();
     if (!_once.add(key)) return;
-    log(message, logLevel: logLevel);
+    log(message, logLevel: logLevel, always: always);
+  }
+
+  @visibleForTesting
+  static bool hasLoggedKey(String key) => _once.contains(key);
+
+  @visibleForTesting
+  static void Function(LogLevel level, String message)? testLogSink;
+
+  @visibleForTesting
+  static void resetForTest({bool verboseMode = false}) {
+    _once.clear();
+    _pending.clear();
+    verbose = verboseMode;
+    testLogSink = null;
   }
 
   /// Turning "Enable logs" off now only stops the verbose lines.

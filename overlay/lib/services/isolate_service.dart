@@ -239,93 +239,124 @@ class GetIsolateService {
         useLogger: useLogger,
       );
     } catch (e, st) {
-      // YomiHub 0.2.0: configuration errors are warnings (once per source),
-      // repeats within 60 s are dropped, timeouts carry no stack.
-      final langEngine = source?.sourceCodeLanguage.name ?? 'unknown';
-      // 0.5.2: a global search with a long title repeated the whole title
-      // in every source's line (logs 2, 04/11 09:51) - keep 80 characters.
-      final q = query != null && query.length > 80 ? '${query.substring(0, 80)}…' : query;
-      final where = formatExtensionLogHeader(
-        name: source?.name,
-        id: source?.id,
-        version: source?.version,
-        lang: source?.lang,
-        engine: langEngine,
-        repoName: source?.repo?.name,
-        repoUrl: source?.repo?.jsonUrl,
+      logFailure(
+        e,
+        st,
+        source: source,
         serviceType: serviceType,
-        target: '${url ?? q ?? page ?? ''}',
+        url: url,
+        query: query,
+        page: page,
       );
-      if (e is MesUnavailableException) {
-        // 0.6.6 (logs 16): one line per run instead of one ERROR + stack per
-        // APK source and call while the Windows extension server is missing.
-        if (!e.installing) {
-          YomiExtErrors.markSlow(source?.name, source?.lang);
-        }
-        if (MesUnavailableException.firstInSession()) {
-          AppLogger.log('[M-Extension-Server] $where: ${e.message}', logLevel: LogLevel.warning);
-        }
-      } else if (YomiExtErrors.isDiscontinued(source?.name)) {
-        // 0.5.7 (logs 7, 14/11: "Phim Nhựa (Ngừng hoạt động)", "Rổ Phim (Ngừng
-        // hoạt động)" … were ERRORs): the repository itself says the site is
-        // gone – one information line per run, and background work skips it
-        YomiExtErrors.markSlow(source?.name, source?.lang);
-        if (YomiExtErrors.noteDiscontinuedOnce(source?.name, source?.lang)) {
-          AppLogger.log(
-              '$where: ${YomiExtErrors.short(e).split('\n').first} – tiện ích được kho đánh dấu đã ngừng hoạt động',
-              logLevel: LogLevel.info);
-        }
-      } else if (YomiExtErrors.isSetupError(e)) {
-        if (!YomiExtErrors.needsSetup(source?.name, source?.lang)) {
-          YomiExtErrors.markSetup(source?.name, source?.lang);
-          AppLogger.log('$where: ${YomiExtErrors.short(e)} (needs setup)',
-              logLevel: LogLevel.warning);
-        }
-      } else if (YomiExtErrors.isNetworkError(e)) {
-        // 0.2.1: dead / blocked domains and dropped connections are site
-        // problems: one warning line, and background work skips the source
-        YomiExtErrors.markSlow(source?.name, source?.lang);
-        if (YomiExtErrors.shouldLog(source?.name, source?.lang, serviceType, e)) {
-          final h = YomiExtErrors.hint(e);
-          AppLogger.log('$where: ${YomiExtErrors.short(e)}${h == null ? '' : ' – $h'}',
-              logLevel: LogLevel.warning);
-        }
-      } else if (YomiExtErrors.isIncompatible(e)) {
-        // 0.5.7: the extension needs a newer extension runner (MiMi, logs 7)
-        if (YomiExtErrors.shouldLog(source?.name, source?.lang, serviceType, e)) {
-          AppLogger.log(
-              '$where: ${YomiExtErrors.short(e).split('\n').first} – ${YomiExtErrors.incompatibleHint()}',
-              logLevel: LogLevel.warning);
-        }
-      } else if (serviceType == 'search' &&
-          (query ?? '').trim().isNotEmpty &&
-          RegExp(r"expected start of the object '\{', but had '\['|http error 404\b|"
-                  // 0.5.7 (logs 7, global search 12/11 16:18): Aidoku sources
-                  // and the NHentai (dart) source with no match
-                  r"sourceerror: missing result|bad state: no element",
-                  caseSensitive: false)
-              .hasMatch(e.toString())) {
-        // 0.5.2: Subsplease answers "[]" when nothing matches and the
-        // extension expects an object; such sources simply have no result
-        // for this keyword - not an app error (logs 2: ERROR + stack).
-        if (YomiExtErrors.shouldLog(source?.name, source?.lang, serviceType, e)) {
-          AppLogger.log(
-              '$where: ${YomiExtErrors.short(e).split('\n').first} – nguồn không có kết quả cho từ khóa này',
-              logLevel: LogLevel.info);
-        }
-      } else if (YomiExtErrors.isSourceDataError(e)) {
-        // 0.5.7: the site answered with something the extension cannot read
-        if (YomiExtErrors.shouldLog(source?.name, source?.lang, serviceType, e)) {
-          AppLogger.log('$where: ${YomiExtErrors.short(e)}', logLevel: LogLevel.warning);
-        }
-      } else if (YomiExtErrors.shouldLog(source?.name, source?.lang, serviceType, e)) {
-        final timeout = e is TimeoutException;
-        AppLogger.log(
-          timeout ? '$where: ${YomiExtErrors.short(e)}' : '$where: $e\n$st',
-          logLevel: timeout ? LogLevel.warning : LogLevel.error,
-        );
-      }
       rethrow;
+    }
+  }
+
+  /// Logs one extension service failure with classification & per-session
+  /// deduplication for network/config/discontinued errors.
+  @visibleForTesting
+  static void logFailure(
+    Object e,
+    StackTrace st, {
+    Source? source,
+    String? serviceType,
+    String? url,
+    String? query,
+    int? page,
+  }) {
+    // YomiHub 0.2.0: configuration errors are warnings (once per source),
+    // repeats within 60 s are dropped, timeouts carry no stack.
+    final langEngine = source?.sourceCodeLanguage.name ?? 'unknown';
+    // 0.5.2: a global search with a long title repeated the whole title
+    // in every source's line (logs 2, 04/11 09:51) - keep 80 characters.
+    final q = query != null && query.length > 80 ? '${query.substring(0, 80)}…' : query;
+    final where = formatExtensionLogHeader(
+      name: source?.name,
+      id: source?.id,
+      version: source?.version,
+      lang: source?.lang,
+      engine: langEngine,
+      repoName: source?.repo?.name,
+      repoUrl: source?.repo?.jsonUrl,
+      serviceType: serviceType,
+      target: '${url ?? q ?? page ?? ''}',
+    );
+    if (e is MesUnavailableException) {
+      // 0.6.6 (logs 16): one line per run instead of one ERROR + stack per
+      // APK source and call while the Windows extension server is missing.
+      if (!e.installing) {
+        YomiExtErrors.markSlow(source?.name, source?.lang);
+      }
+      if (MesUnavailableException.firstInSession()) {
+        AppLogger.log('[M-Extension-Server] $where: ${e.message}', logLevel: LogLevel.warning);
+      }
+    } else if (YomiExtErrors.isDiscontinued(source?.name)) {
+      // 0.5.7 (logs 7, 14/11: "Phim Nhựa (Ngừng hoạt động)", "Rổ Phim (Ngừng
+      // hoạt động)" … were ERRORs): the repository itself says the site is
+      // gone – one information line per run, and background work skips it
+      YomiExtErrors.markSlow(source?.name, source?.lang);
+      if (YomiExtErrors.noteDiscontinuedOnce(source?.name, source?.lang)) {
+        AppLogger.log(
+            '$where: ${YomiExtErrors.short(e).split('\n').first} – tiện ích được kho đánh dấu đã ngừng hoạt động',
+            logLevel: LogLevel.info);
+      }
+    } else if (YomiExtErrors.isSetupError(e)) {
+      if (!YomiExtErrors.needsSetup(source?.name, source?.lang)) {
+        YomiExtErrors.markSetup(source?.name, source?.lang);
+        AppLogger.log('$where: ${YomiExtErrors.short(e)} (needs setup)',
+            logLevel: LogLevel.warning);
+      }
+    } else if (YomiExtErrors.isNetworkError(e)) {
+      // 0.2.1: dead / blocked domains and dropped connections are site
+      // problems: one warning line, and background work skips the source
+      // 0.7.0 (A3): at most once per session per source via AppLogger.logOnce.
+      YomiExtErrors.markSlow(source?.name, source?.lang);
+      final h = YomiExtErrors.hint(e);
+      final srcKey = YomiExtErrors.sourceLogKey(
+        source?.id,
+        source?.name,
+        source?.lang,
+        langEngine,
+      );
+      AppLogger.logOnce(
+        'ext-net:$srcKey',
+        '$where: ${YomiExtErrors.short(e)}${h == null ? '' : ' – $h'}',
+        logLevel: LogLevel.warning,
+      );
+    } else if (YomiExtErrors.isIncompatible(e)) {
+      // 0.5.7: the extension needs a newer extension runner (MiMi, logs 7)
+      if (YomiExtErrors.shouldLog(source?.name, source?.lang, serviceType, e)) {
+        AppLogger.log(
+            '$where: ${YomiExtErrors.short(e).split('\n').first} – ${YomiExtErrors.incompatibleHint()}',
+            logLevel: LogLevel.warning);
+      }
+    } else if (serviceType == 'search' &&
+        (query ?? '').trim().isNotEmpty &&
+        RegExp(r"expected start of the object '\{', but had '\['|http error 404\b|"
+                // 0.5.7 (logs 7, global search 12/11 16:18): Aidoku sources
+                // and the NHentai (dart) source with no match
+                r"sourceerror: missing result|bad state: no element",
+                caseSensitive: false)
+            .hasMatch(e.toString())) {
+      // 0.5.2: Subsplease answers "[]" when nothing matches and the
+      // extension expects an object; such sources simply have no result
+      // for this keyword - not an app error (logs 2: ERROR + stack).
+      if (YomiExtErrors.shouldLog(source?.name, source?.lang, serviceType, e)) {
+        AppLogger.log(
+            '$where: ${YomiExtErrors.short(e).split('\n').first} – nguồn không có kết quả cho từ khóa này',
+            logLevel: LogLevel.info);
+      }
+    } else if (YomiExtErrors.isSourceDataError(e)) {
+      // 0.5.7: the site answered with something the extension cannot read
+      if (YomiExtErrors.shouldLog(source?.name, source?.lang, serviceType, e)) {
+        AppLogger.log('$where: ${YomiExtErrors.short(e)}', logLevel: LogLevel.warning);
+      }
+    } else if (YomiExtErrors.shouldLog(source?.name, source?.lang, serviceType, e)) {
+      final timeout = e is TimeoutException;
+      AppLogger.log(
+        timeout ? '$where: ${YomiExtErrors.short(e)}' : '$where: $e\n$st',
+        logLevel: timeout ? LogLevel.warning : LogLevel.error,
+      );
     }
   }
 

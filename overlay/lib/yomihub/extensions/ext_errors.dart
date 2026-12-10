@@ -68,8 +68,10 @@ class YomiExtErrors {
   /// and the source is skipped by Suggestions for 30 minutes.
   static final RegExp _net = RegExp(
     r'(unable to resolve host|no address associated|failed host lookup|'
-    r'unknownhost|connection (closed|reset|refused|abort)|software caused connection abort|'
-    r'socketexception|handshakeexception|network (error|is unreachable)|timed? ?out|'
+    r'unknownhost|failed to connect to|connection (closed|reset|refused|abort)|'
+    r'software caused connection abort|socketexception|sockettimeoutexception|'
+    r'timeoutexception|connectexception|handshakeexception|'
+    r'network (error|is unreachable)|timed? ?out|'
     // 0.5.7: + 530 (Cloudflare: origin unreachable – logs 7 HentaiVN.plus,
     // Phim Nhựa), "HTTP 5xx <url>" and "HTTP 0 <url>" (no answer at all) as
     // written by the JavaScript extensions of the Kiritokmn repo
@@ -77,6 +79,8 @@ class YomiExtErrors {
     r'\bhttp 0 https?://|'
     r'failed to bypass cloudflare|cloudflare|certpathvalidatorexception|trust anchor|'
     r'missing madara post id|brotli stream decoding|sourceerror: network|'
+    r'tls\s+handshake(?:\s+eof)?|'
+    r'(?:không|khong)\s+(?:thể|the)\s+(?:kết|ket)\s+(?:nối|noi)\s+(?:đến|den|tới|toi)\s+(?:máy|may)\s+(?:chủ|chu)|'
     // 0.4.4: rhttp (Rust client) wording - "Connection error", proxy tunnel
     // refused, connect failed (logs 1.txt 28-29/10: Pornhub via Tor/proxy)
     r'rhttpconnectionexception|connection error|tunnelunsuccessful|connectfailed|'
@@ -85,6 +89,15 @@ class YomiExtErrors {
   );
 
   static bool isNetworkError(Object e) => _net.hasMatch(e.toString());
+
+  /// Per-session log key for one source (prefers numeric id when present).
+  static String sourceLogKey(
+    int? id,
+    String? name,
+    String? lang, [
+    String? engine,
+  ]) =>
+      id != null ? 'id:$id' : '${name ?? ''}|${lang ?? ''}|${engine ?? ''}';
 
   /// Vietnamese hint shown next to a DNS / network / Cloudflare failure.
   static String? hint(Object e) {
@@ -199,7 +212,9 @@ class YomiExtErrors {
     var s = e.toString();
     // 0.4.4: some exceptions (rhttp) embed the native Dart stack dump
     // ("*** *** ***", pid:, build_id:, #00 abs …) in toString(): cut it off.
-    final cut = RegExp(r'\n\s*(\*\*\* \*\*\*|pid: \d+|#00 abs |<asynchronous suspension>)').firstMatch(s);
+    final cut = RegExp(
+      r'\n\s*(\*\*\* \*\*\*|pid: \d+|#00 abs |<asynchronous suspension>|at\s+\S+\s+\((?:<eval>|<anonymous>)\S*\))',
+    ).firstMatch(s);
     if (cut != null) s = s.substring(0, cut.start);
     s = s.replaceAll(RegExp(r'\n{2,}'), '\n').trim();
     s = s.replaceAll(RegExp(r'\s*statusCode:\s*\d+\s*$'), '');

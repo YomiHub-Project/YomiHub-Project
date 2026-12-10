@@ -31,8 +31,9 @@ Future<void> fetchSourcesList({
   required bool autoUpdateExtensions,
   required ItemType itemType,
   required Repo? repo,
+  InterceptedClient? client,
+  String? appVersion,
 }) async {
-  final http = MClient.init(reqcopyWith: {'useDartHttpClient': true});
   final url = repo?.jsonUrl;
   if (repo == null || url == null || url.trim().isEmpty) {
     throw const FormatException('Missing repository URL');
@@ -56,15 +57,7 @@ Future<void> fetchSourcesList({
   if (YomiDeadRepos.shouldSkip(url)) {
     final invalid =
         YomiDeadRepos.codeOf(url) == YomiDeadRepos.invalidFormatCode;
-    AppLogger.logOnce(
-      'repo-dead-skip:$url',
-      invalid
-          ? '[Kho tiện ích] Bỏ qua kho $url – đã trả về chỉ mục không hợp lệ ${YomiDeadRepos.strikes(url)} lần liên tiếp '
-                '(sẽ thử lại sau 3 ngày). Xoá kho trong Duyệt › Kho tiện ích nếu không dùng nữa.'
-          : '[Kho tiện ích] Bỏ qua kho $url – đã báo không tồn tại ${YomiDeadRepos.strikes(url)} lần liên tiếp '
-                '(sẽ thử lại sau 3 ngày). Xoá kho trong Duyệt › Kho tiện ích nếu không dùng nữa.',
-      logLevel: LogLevel.info,
-    );
+    YomiDeadRepos.logSkipOnce(url, invalid: invalid);
     throw YomiLoggedError(
       invalid
           ? const FormatException('Invalid repository index (remembered)')
@@ -72,7 +65,8 @@ Future<void> fetchSourcesList({
     );
   }
 
-  final info = await PackageInfo.fromPlatform();
+  final http = client ?? MClient.init(reqcopyWith: {'useDartHttpClient': true});
+  final currentVersion = appVersion ?? (await PackageInfo.fromPlatform()).version;
 
   List<Source> sourceList = [];
 
@@ -88,7 +82,7 @@ Future<void> fetchSourcesList({
                   source.sourceCodeLanguage == SourceCodeLanguage.lnreader ||
                   source.appMinVerReq == null ||
                   source.appMinVerReq!.isEmpty ||
-                  compareVersions(yomiEngineVersion(info.version), source.appMinVerReq!) > -1),
+                  compareVersions(yomiEngineVersion(currentVersion), source.appMinVerReq!) > -1),
         )
         .toList();
   } else if (url.toLowerCase().endsWith('.pb') ||
@@ -100,12 +94,15 @@ Future<void> fetchSourcesList({
     final f = ExtensionStoreService.lastFailure[url];
     final reason = f?.message ??
         (storeResult != null ? 'chỉ mục không có tiện ích nào' : 'không đọc được chỉ mục');
-    if (f == null || !f.logged) {
+    if ((f == null || !f.logged) && YomiDeadRepos.markLoggedOnce(url)) {
       AppLogger.logOnce(
         'repo-idx:$url',
         '[Kho tiện ích] $url: $reason',
         logLevel: LogLevel.warning,
       );
+    }
+    if (f?.isFormat == true) {
+      await YomiDeadRepos.markInvalid(url);
     }
     throw YomiLoggedError(FormatException('Không đọc được kho $url: $reason'));
   } else {
@@ -129,11 +126,13 @@ Future<void> fetchSourcesList({
         final bytes = req.bodyBytes;
         if (ExtensionStoreService.looksLikeHtml(bytes)) {
           final msg = ExtensionStoreService.htmlMessage(bytes);
-          AppLogger.logOnce(
-            'repo-html:$url',
-            '[Kho tiện ích] $url: $msg',
-            logLevel: LogLevel.warning,
-          );
+          if (YomiDeadRepos.markLoggedOnce(url)) {
+            AppLogger.logOnce(
+              'repo-html:$url',
+              '[Kho tiện ích] $url: $msg',
+              logLevel: LogLevel.warning,
+            );
+          }
           throw YomiLoggedError(FormatException('HTML response instead of index: $msg'));
         }
         if (url.toLowerCase().endsWith('.pb')) {
@@ -173,7 +172,7 @@ Future<void> fetchSourcesList({
                           source.appMinVerReq == null ||
                           source.appMinVerReq!.isEmpty ||
                           compareVersions(
-                                yomiEngineVersion(info.version),
+                                yomiEngineVersion(currentVersion),
                                 source.appMinVerReq!,
                               ) >
                               -1),
@@ -232,7 +231,7 @@ Future<void> fetchSourcesList({
                     source.itemType == itemType &&
                     (source.appMinVerReq == null ||
                         source.appMinVerReq!.isEmpty ||
-                        compareVersions(yomiEngineVersion(info.version), source.appMinVerReq!) >
+                        compareVersions(yomiEngineVersion(currentVersion), source.appMinVerReq!) >
                             -1),
               )
               .toList();
@@ -241,23 +240,27 @@ Future<void> fetchSourcesList({
         // 0.6.4: a removed repo (404/410, 451 = taken down by DMCA – e.g.
         // MiraiEnoki/anymex_extensions) is not an app error: warn once per
         // session with what to do instead of an ERROR on every refresh.
-        AppLogger.logOnce(
-          'repo-gone:$url',
-          '[Kho tiện ích] Kho $url không còn tồn tại (HTTP ${req.statusCode}${req.statusCode == 451 ? ' – bị gỡ theo yêu cầu bản quyền' : ''}) – '
-              'hãy xoá kho này hoặc thay địa chỉ mới trong Duyệt › Kho tiện ích.',
-          logLevel: LogLevel.warning,
-        );
-        unawaited(YomiDeadRepos.markGone(url, req.statusCode));
+        if (YomiDeadRepos.markLoggedOnce(url)) {
+          AppLogger.logOnce(
+            'repo-gone:$url',
+            '[Kho tiện ích] Kho $url không còn tồn tại (HTTP ${req.statusCode}${req.statusCode == 451 ? ' – bị gỡ theo yêu cầu bản quyền' : ''}) – '
+                'hãy xoá kho này hoặc thay địa chỉ mới trong Duyệt › Kho tiện ích.',
+            logLevel: LogLevel.warning,
+          );
+        }
+        await YomiDeadRepos.markGone(url, req.statusCode);
         throw YomiLoggedError(HttpException('Repository removed: HTTP ${req.statusCode}'));
       } else if (req.statusCode >= 500) {
         // 0.6.8: a temporary server error (codeberg.org 503, log 04/12 21:17:
         // ERROR + full Dart stack) is the host's problem, not the app's – one
         // warning per repo and session, no stack trace.
-        AppLogger.logOnce(
-          'repo-5xx:$url',
-          '[Kho tiện ích] Máy chủ kho $url đang lỗi tạm thời (HTTP ${req.statusCode}) – sẽ thử lại ở lần làm mới sau.',
-          logLevel: LogLevel.warning,
-        );
+        if (YomiDeadRepos.markLoggedOnce(url)) {
+          AppLogger.logOnce(
+            'repo-5xx:$url',
+            '[Kho tiện ích] Máy chủ kho $url đang lỗi tạm thời (HTTP ${req.statusCode}) – sẽ thử lại ở lần làm mới sau.',
+            logLevel: LogLevel.warning,
+          );
+        }
         throw YomiLoggedError(HttpException('Repository server error: HTTP ${req.statusCode}'));
       } else {
         throw HttpException('Invalid repository response: HTTP ${req.statusCode}');
@@ -282,12 +285,13 @@ Future<void> fetchSourcesList({
         // 0.7.0 (log 0.6.9: Suwayomi FormatException ×14): invalid/unsupported
         // repository index is the repo's problem, not an app crash – warn once
         // per repo/session without a stack trace and remember repeated errors.
+        YomiDeadRepos.markLoggedOnce(url);
         AppLogger.logOnce(
           'repo-fmt:$url',
           '[Kho tiện ích] Chỉ mục kho $url không hợp lệ (${e.message}) – kiểm tra lại địa chỉ kho hoặc xoá nếu kho đã ngừng.',
           logLevel: LogLevel.warning,
         );
-        unawaited(YomiDeadRepos.markInvalid(url));
+        await YomiDeadRepos.markInvalid(url);
       } else {
         AppLogger.log(
           'fetchSourcesList: filtering sources failed ($url): $e\n$st',
@@ -459,14 +463,27 @@ void _logUpdateFailure(
   // a network problem, not an app error.
   final isNet = e is TimeoutException || YomiExtErrors.isNetworkError(e);
   final shortMsg = msg.split('\n').first;
-  AppLogger.log(
-    '[Cập nhật tiện ích] "${source.name}" (${source.lang}, ${source.sourceCodeLanguage.name}) '
-    '${installed != null && installed == source.version ? 'cài lại ${source.version}' : '${installed ?? '?'} → ${source.version ?? '?'}'}'
-    ' • kho: ${repo?.name ?? repo?.jsonUrl ?? '?'} • lỗi: ${shortMsg.length > 160 ? '${shortMsg.substring(0, 160)}…' : shortMsg}\n'
-    'URL: ${source.sourceCodeUrl ?? ''}\n'
-    'Lỗi: $msg${isNet ? '' : '\n$st'}',
-    logLevel: isNet ? LogLevel.warning : LogLevel.error,
-  );
+  final line =
+      '[Cập nhật tiện ích] "${source.name}" (${source.lang}, ${source.sourceCodeLanguage.name}) '
+      '${installed != null && installed == source.version ? 'cài lại ${source.version}' : '${installed ?? '?'} → ${source.version ?? '?'}'}'
+      ' • kho: ${repo?.name ?? repo?.jsonUrl ?? '?'} • lỗi: ${shortMsg.length > 160 ? '${shortMsg.substring(0, 160)}…' : shortMsg}\n'
+      'URL: ${source.sourceCodeUrl ?? ''}\n'
+      'Lỗi: $msg${isNet ? '' : '\n$st'}';
+  if (isNet) {
+    final srcKey = YomiExtErrors.sourceLogKey(
+      source.id,
+      source.name,
+      source.lang,
+      source.sourceCodeLanguage.name,
+    );
+    AppLogger.logOnce(
+      'ext-upd-net:$srcKey',
+      line,
+      logLevel: LogLevel.warning,
+    );
+  } else {
+    AppLogger.log(line, logLevel: LogLevel.error);
+  }
 }
 
 Future<void> _updateSource(

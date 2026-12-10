@@ -1,3 +1,5 @@
+import 'package:flutter/foundation.dart' show visibleForTesting;
+import 'package:mangayomi/utils/log/logger.dart';
 import 'package:mangayomi/yomihub/prefs/yomi_prefs.dart';
 
 /// YomiHub 0.6.8 – remembers extension repositories that keep answering
@@ -57,9 +59,38 @@ class YomiDeadRepos {
       markGone(url, invalidFormatCode, now: now);
 
   static Future<void> markAlive(String url) async {
+    _loggedThisSession.remove(url.trim());
     final all = _all();
     if (all.remove(url) != null) await YomiPrefs.set(_key, all);
   }
+
+  static final Set<String> _loggedThisSession = {};
+
+  /// Marks [url] as already logged in the current session, returning true
+  /// only for the first call per [url].
+  static bool markLoggedOnce(String url) {
+    if (_loggedThisSession.length > 2000) _loggedThisSession.clear();
+    return _loggedThisSession.add(url.trim());
+  }
+
+  /// Logs a skipped dead/invalid repository at most once per session per [url].
+  static void logSkipOnce(String url, {bool? invalid}) {
+    final isInvalid = invalid ?? (codeOf(url) == invalidFormatCode);
+    if (!markLoggedOnce(url)) return;
+    AppLogger.logOnce(
+      'repo-dead-skip:$url',
+      isInvalid
+          ? '[Kho tiện ích] Bỏ qua kho $url – đã trả về chỉ mục không hợp lệ ${strikes(url)} lần liên tiếp '
+                '(sẽ thử lại sau 3 ngày). Xoá kho trong Duyệt › Kho tiện ích nếu không dùng nữa.'
+          : '[Kho tiện ích] Bỏ qua kho $url – đã báo không tồn tại ${strikes(url)} lần liên tiếp '
+                '(sẽ thử lại sau 3 ngày). Xoá kho trong Duyệt › Kho tiện ích nếu không dùng nữa.',
+      logLevel: LogLevel.info,
+      always: true,
+    );
+  }
+
+  @visibleForTesting
+  static void resetSessionLogsForTest() => _loggedThisSession.clear();
 
   /// Repos currently being skipped (for the Extension repos screen).
   static List<String> skipped({DateTime? now}) =>
