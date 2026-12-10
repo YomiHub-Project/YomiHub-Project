@@ -2579,6 +2579,22 @@
       }
       return;
     }
+    if (!state.activeMovie) {
+      // Smart Back: dong bang loc / kho tien ich dang mo truoc khi roi tab hoac thoat app.
+      if (state.tab === 'library' && state.libFilterOpen) {
+        state.libFilterOpen = false;
+        renderLibrary('#btn-library-filter-toggle');
+        return;
+      }
+      if (state.tab === 'browse' && (state.browseFilterOpen || state.browseReposOpen)) {
+        var wasRepos = state.browseReposOpen;
+        state.browseFilterOpen = false;
+        state.browseReposOpen = false;
+        renderBrowse();
+        restoreFocusIn(el('view-browse'), wasRepos ? '#btn-browse-repos-toggle' : '#btn-browse-filter-toggle');
+        return;
+      }
+    }
     if (state.activeMovie) {
       switchTab(state.returnTab || 'library', false);
       return;
