@@ -1,5 +1,5 @@
 ﻿# sync_070.ps1 - Dong bo overlay 0.7.0 (0.7.0+64) sang D:\yh\build\mangayomi va D:\yh\buildwin\mangayomi.
-# Danh sach tep: audit\audit-0.7.0\release\changed_files_070.txt (tao lai bang -Regen: git diff v0.6.7 (tag, superset 0.6.8+0.7.0) + tep chua theo doi trong overlay; autosave commit 5 phut/lan nen so voi HEAD se bo sot tep).
+# Danh sach tep: audit\audit-0.7.0\release\changed_files_070.txt (tao lai bang -Regen: git diff v0.6.9 (tag phat hanh truoc) + tep chua theo doi trong overlay; autosave commit 5 phut/lan nen so voi HEAD se bo sot tep).
 # Sao luu truoc khi ghi de: audit\audit-0.7.0\backup\{baseline,runs}. Khong xoa tep nao.
 param([switch]$Regen)
 [Console]::OutputEncoding = [System.Text.Encoding]::UTF8
@@ -13,7 +13,7 @@ if ($Regen) {
     $git = if (Get-Command git -ErrorAction SilentlyContinue) { 'git' } else { 'D:\yh\tools\git\cmd\git.exe' }
     # 0.7.0: git ghi cảnh báo CRLF ra stderr; với ErrorActionPreference=Stop (common.ps1) PowerShell coi là lỗi.
     $eap = $ErrorActionPreference; $ErrorActionPreference = 'Continue'
-    $l = @(& $git -C $root -c core.safecrlf=false diff --name-only v0.6.7 -- overlay 2>$null) + @(& $git -C $root ls-files -o --exclude-standard -- overlay 2>$null)
+    $l = @(& $git -C $root -c core.safecrlf=false diff --name-only v0.6.9 -- overlay 2>$null) + @(& $git -C $root ls-files -o --exclude-standard -- overlay 2>$null)
     $ErrorActionPreference = $eap
     $l = @($l | Where-Object { $_ -match '\S' } | Sort-Object -Unique)
     if ($l.Count -eq 0) { Write-Error "LỖI: git không báo tệp overlay nào thay đổi"; exit 1 }

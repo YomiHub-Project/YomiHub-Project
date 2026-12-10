@@ -42,7 +42,8 @@ function Resize-Icon($img, $w, $h, $dest) {
     $g.SmoothingMode = [System.Drawing.Drawing2D.SmoothingMode]::HighQuality
     $g.PixelOffsetMode = [System.Drawing.Drawing2D.PixelOffsetMode]::HighQuality
     $g.Clear([System.Drawing.Color]::FromArgb(0, 0, 0, 0))
-    $g.DrawImage($img, 0, 0, $w, $h)
+    # 0.7.0: giữ tỉ lệ logo (Wide310x150/SplashScreen trước đây bị kéo méo)
+    $s = [Math]::Min($w, $h); $g.DrawImage($img, [int](($w - $s) / 2), [int](($h - $s) / 2), $s, $s)
     $g.Dispose()
     $bmp.Save($dest, [System.Drawing.Imaging.ImageFormat]::Png)
     $bmp.Dispose()
