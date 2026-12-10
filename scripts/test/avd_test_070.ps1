@@ -1,4 +1,4 @@
-# avd_test_070.ps1 - YomiHub 0.7.0: thu AVD Android 6 (API23, APK android6 x86_64) va AVD TV (API34 x86 -> APK TV armeabi-v7a)
+﻿# avd_test_070.ps1 - YomiHub 0.7.0: thu AVD Android 6 (API23, APK android6 x86_64) va AVD TV (API34 x86 -> APK TV armeabi-v7a)
 param([string[]]$Only = @('a6','tv'))
 $ErrorActionPreference = 'Continue'
 $root = 'D:\A.I Project\A.I Project - YomiHub Project\YomiHub-Project'
@@ -8,7 +8,7 @@ $out = "$root\output\0.7.0"
 function RunAvd($name, $apk, $pkg, $ev) {
   New-Item -ItemType Directory -Force $ev | Out-Null
   "=== $name ($([IO.Path]::GetFileName($apk))) $(Get-Date -Format HH:mm:ss)"
-  $p = Start-Process $emu -ArgumentList "-avd $name -no-boot-anim -no-audio -no-snapshot-load -no-snapshot-save -gpu swiftshader_indirect -memory 2048" -PassThru -WindowStyle Minimized
+  $p = Start-Process $emu -ArgumentList "-avd $name -no-boot-anim -no-audio -no-snapshot-load -no-snapshot-save -gpu swiftshader_indirect -memory 1536" -PassThru -WindowStyle Minimized
   $s = $null
   for ($i = 0; $i -lt 120; $i++) {
     Start-Sleep 5
@@ -36,3 +36,4 @@ function RunAvd($name, $apk, $pkg, $ev) {
 }
 if ($Only -contains 'a6') { RunAvd 'OOS_Android6_API23' "$out\YomiHub-0.7.0-android6-x86_64.apk" 'com.yomihub.app' "$root\audit\audit-0.7.0\evidence\avd6" }
 if ($Only -contains 'tv') { RunAvd 'YomiHub_TV_API34' "$out\YumiHub-Android-TV-0.7.0-armeabi-v7a.apk" 'com.yomihub.app' "$root\audit\audit-0.7.0\evidence\avdtv" }
+
