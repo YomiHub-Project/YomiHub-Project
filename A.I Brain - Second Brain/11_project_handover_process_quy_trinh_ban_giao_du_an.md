@@ -106,3 +106,10 @@ Danh sách kiểm:
   - hai runner `run_jobs`/`run_jobs_fast` đang chạy không do phiên này mở nên tôi để nguyên (dừng bằng `jobs/STOP`, `jobs/STOP_FAST` khi cần);
   - **không** xoá `_to_delete` khi chưa có đồng ý của chủ dự án.
 - APKPure 0.7.0: chủ dự án chọn đăng arm64 (2064) và x86_64 (4064). **0.7.1 phải đổi cách đánh versionCode** (mã cơ sở lớn hơn 4064 cho mọi ABI), nếu không APKPure chặn bản arm64. android6, TV, armeabi-v7a không đăng được vì trùng `com.yomihub.app` và mã phiên bản. Muốn có trang TV riêng thì phải đổi applicationId (cài mới).
+- **Bàn giao 11/12/2026 14:40 (kết thúc phiên 0.7.0):**
+  - APKPure: arm64 0.7.0 (mã 2064) gửi duyệt khoảng 11:46 trên tài khoản `Kiritokmn`, vẫn đang chờ duyệt. Trong lúc chờ, console khóa sửa trang và khóa tải lên.
+  - Sau khi duyệt: lưu icon mới (`audit/audit-0.7.0/apkpure/icon_512_070.png`) ở tab Chi tiết, rồi tải x86_64 (4064) và gửi duyệt. Tệp lớn thì chia phần 9 MB, ghép và kiểm SHA-256 (xem bài học ở Brain 04).
+  - Trang công khai: https://apkpure.com/p/com.yomihub.app
+  - Chủ dự án tự làm: liên kết email và xác minh danh tính APKPure; cài appx bằng quyền admin; sửa menu Yomi-VPN trên WordPress; Samsung TV .wgt; cho phép hay không việc xóa `_to_delete`.
+  - Việc cho 0.7.1: đổi cách đánh versionCode (mã cơ sở lớn hơn 4064); hiện thông báo khi nhấn chương của nguồn chưa bật.
+  - Đã dừng khi kết thúc: runner `run_jobs` và `run_jobs_fast` (tạo `jobs\STOP` và `jobs\STOP_FAST`), adb kill-server, máy chủ tải tạm do Claude bật. Autosave đã dừng từ trước (`STOP_AUTOSAVE_070`).
