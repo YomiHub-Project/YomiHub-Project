@@ -52,3 +52,12 @@
 - Kiểm Windows portable: job phải tự huỷ nếu `YomiHub.exe` đang chạy (chủ dự án đang dùng) trước khi đổi tên `Documents\YomiHub`/`Mangayomi`.
 - `TapText` trên Note 9: nhãn ghép dạng `text|content-desc` → regex `(^|\|)Thêm($|\|)`, không dùng `^Thêm$`.
 - **0.6.8:** TV Samsung/PC đổi IP theo DHCP – quét LAN cổng 26101 (TcpClient BeginConnect 1..254) trước `sdb connect`; TV đổi sang Developer mode IP mới phải khởi động lại hẳn. `# timeout:` của job tính bằng phút. Note 9 dùng Laban Key (Telex) → tạm `ime set` Samsung Keyboard khi `input text` URL rồi trả lại. Antigravity kiểm TV/A6 trên AVD, Claude kiểm Note 9/Windows; mọi "ĐẠT" của Antigravity Claude mở ảnh kiểm lại. Android 11+ TV không cấp "Truy cập mọi tệp" → kiểm sao lưu khi KHÔNG cấp quyền (appops default).
+- **0.7.0 (11/12/2026):**
+  - Kiểm đóng app Windows:
+    - đo thời gian từ lúc bấm X tới khi PID biến mất (đạt: 0,1–0,2 s);
+    - đếm javaw, tor, xray còn lại (đạt: 0);
+    - zip portable: đóng bằng `CloseMainWindow()` qua WMI, 1,1 s.
+  - Appx không có admin → 0x800B0109 (chứng chỉ gốc). Ghi lại để chủ dự án chạy Install-YomiHub.bat.
+  - Phiên bản trong Programs & Features: nhờ chủ dự án xem (registry đọc từ app Claude là bản ảo).
+  - Sau khi dựng lại APK cuối, cài đè Note 9 và cold start bằng `cmd package resolve-activity --brief` (activity thật là `com.kodjodevf.mangayomi.MainActivity`).
+  - Trước khi đưa bằng chứng lên `tests/`, ghép ảnh thành bảng nhỏ để soát. Ảnh có email tài khoản và video quay cả thư viện riêng → đổi tên PRIVATE_*.

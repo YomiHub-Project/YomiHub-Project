@@ -89,3 +89,14 @@ Danh sách kiểm:
 - Còn mở cho 0.6.9: xem mục "Còn lại cho 0.6.9" trong TECHNICAL_UPDATE_NOTES (khung đầu Thư viện chậm, Xray Windows, hiển thị vị trí sao lưu, WIN_04 tự đóng khi cập nhật cần bản > 0.6.8 để kiểm, N9_06/N9_08/WIN_06 cần nội dung sạch).
 - 7 repo plugin (YomiHub-Plugin-*, Yomi-VPN) có `source/` mirror của 0.6.8 trước các sửa cuối (plugin_manager visiblePlugins/tiêu đề) – đồng bộ lại khi phát hành bản sau.
 - Thiết bị: Note 9 281038ac31217ece; TV Samsung UA55MU6500 hiện 192.168.1.19; PC 192.168.1.4 (Wi-Fi, DHCP).
+
+## N. Bàn giao sau 0.7.0 (11/12/2026 09:10)
+- Release **v0.7.0** (id 477560709, 19 tệp) là bản mới nhất: https://github.com/YomiHub-Project/YomiHub-Project/releases/tag/v0.7.0. README có link tải từng gói. Website (GitHub Pages) đã lên 0.7.0. Bằng chứng: `tests/0.7.0/`. Chi tiết: `audit/audit-0.7.0/release/RESULTS_070_claude.md`.
+- Còn mở:
+  - Appx: chủ dự án tự cài (cần admin cho chứng chỉ gốc).
+  - Samsung TV: chưa cài thử `.wgt` (không thấy TV trong mạng).
+  - WordPress chưa cập nhật 0.7.0 (bài học 28 Yomi-Website).
+  - 0.7.1: thông báo khi nhấn chương của nguồn chưa bật/đã gỡ (`pushMangaReaderView` im lặng).
+  - Antigravity r3 nhóm X (rà tài liệu) chưa xong.
+  - `plugin_sync` sửa RepoRoot mặc định.
+- `_to_delete/0.6.9_sau_phat_hanh_070/` chứa `output_0.6.9` và `audit-0.6.9`: xoá hẳn khi chủ dự án đồng ý.

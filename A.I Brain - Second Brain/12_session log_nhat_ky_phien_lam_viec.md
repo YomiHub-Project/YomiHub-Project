@@ -140,7 +140,7 @@ Mỗi phiên thêm một mục MỚI Ở CUỐI: ngày · phiên bản · tác n
 - 09:23–10:58 Windows WIN_01–09; Antigravity tìm 2 lỗi TV; Claude sửa TV + tên plugin + UA; dựng lần 2 (10:58).
 - 11:50 Kiệt đồng ý phát hành. 12:20 Note 9 xác nhận sửa. 12:52 pack hỏng (Setup mở). 13:09 dựng lần 3 + sửa r5 (phụ đề TV, sao lưu không quyền). 13:22 cài .wgt lên TV Samsung thật (IP mới .19). 14:34 dựng XONG; Antigravity r6 ĐẠT.
 - 14:57–15:04 Release v0.6.8 (lần 1 lỗi `$h`), post-release: latest OK, README, Issue #2 đóng. 15:10 tests/0.6.8 lên GitHub. 15:15 xoá output/0.6.7, audit-0.6.7, scratch.
-- 15:31 D?NG PHI�N: t?t t�c v? Windows 'YomiHub runners', 2 runner (STOP/STOP_FAST), autosave, adb/sdb, AVD, Gradle/Kotlin daemon, MES th?; kh�ng c�n l?ch h?n Claude. Phi�n sau: Enable-ScheduledTask 'YomiHub runners', xo� jobs\STOP, jobs\STOP_FAST r?i ch?y ensure_runners.
+- 15:31 D?NG PHI�N: t?t t�c v? Windows 'YomiHub runners', 2 runner (STOP/STOP_FAST), autosave, adb/sdb, AVD, Gradle/Kotlin daemon, MES th?; kh�ng c�n l?ch h?n Claude. Phi�n sau: Enable-ScheduledTask 'YomiHub runners', xo� jobs\STOP, jobs\STOP_FAST r?i ch?y ensure_runners.
 
 ### 08–09/12/2026 (Claude Opus 5.5 + Google Antigravity) – 0.6.9
 - 14:11 chủ dự án giao 0.6.9: Android 6+, TV, Tizen, Windows 10/11 x64 (Win7/x86/ARM ghi giới hạn); sửa Programs & Features và gỡ cài đặt; dùng swarm Antigravity; tự lưu 5 phút.
@@ -152,3 +152,10 @@ Mỗi phiên thêm một mục MỚI Ở CUỐI: ngày · phiên bản · tác n
   - phát hiện registry ảo MSIX của Claude Desktop
 - 00:20–00:35 AVD Android 6 ĐẠT; AVD TV giao diện sạch, phát video không kết luận được; Samsung TV tắt.
 - 00:36 tests/0.6.9 lên GitHub (37a4779); 00:36 bắt đầu Release v0.6.9.
+
+## 11/12/2026 · 0.7.0 · Claude (máy dựng, Remote Control) – thử Windows, sửa lỗi chặn, phát hành
+- 05:41 nối lại sau khi dây chuyền chết theo bản cập nhật ngầm của Claude Desktop (00:37). Chạy lại win/pack/a6/verify bằng WMI. Note 9: sửa `invalid_grant` của Google Drive, đạt.
+- 06:40 chủ dự án đồng ý đóng 0.6.9. Setup 0.7.0 cài đè đạt; Google Drive mở trình duyệt. **Lỗi chặn:** đóng app để lại tiến trình chiếm CPU (`exit(0)` treo) → TerminateProcess, test 6/6.
+- 07:02–08:44 dựng lại win, pack, verify, rồi apk, tv, pack (lỗi vì cửa sổ Setup tôi mở, đã đóng và chạy lại), a6build, a6copy, verify: tất cả exit 0. Thử lại Windows: đóng app 0,1–0,2 s, zip đạt, appx cần admin. 08:33 chủ dự án xác nhận Cài đặt › Ứng dụng hiện 0.7.0.
+- 08:48–09:05 Release v0.7.0 (19 asset, digest khớp, latest), README, 7 repo plugin, tests/0.7.0, Yomi-Website (`c4b513d`), dọn 0.6.9 vào `_to_delete`.
+- Tiếp theo: WordPress 0.7.0 (sau khi xử lý menu Yomi-VPN), appx do chủ dự án cài, .wgt khi TV bật, 0.7.1.

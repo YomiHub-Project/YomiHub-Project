@@ -69,3 +69,5 @@ Ghi lại các công cụ Claude/tác nhân đã dùng để làm YomiHub, cách
   - Thanh bên TV không có trong cây uiautomator nên bấm theo toạ độ (Thêm = 75,770 trên màn 1920×1080).
 - **Chụp cửa sổ Windows không cần điều khiển máy:** `jobs/wincap068.ps1` (PrintWindow). Programs and Features chụp được; Cài đặt (UWP) chỉ ra 160×28, không dùng được.
 - **Kiểm registry thật từ phiên Claude:** không làm được (vùng ảo MSIX). Dùng `Shell.Application` NameSpace ARP thì chỉ thấy bản ảo; muốn chắc phải chụp Control Panel.
+- **(11/12) Quay màn hình Windows:** ffmpeg gdigrab chạy tách bằng WMI, luôn có `-t <giây>` để tệp tự đóng. Dừng bằng Stop-Process làm mất moov atom, mp4 không phát được. Kiểm bằng `ffprobe -show_entries format=duration`.
+- **(11/12) Computer use với Setup.exe/YomiHub:** `app_click` "Cài Đặt Ngay" báo app không phản hồi nhưng vẫn bấm được (Setup bận giải nén). Thanh bên Flutter không bấm được ở chế độ nền → cần full control. Nút X của cửa sổ bấm được qua element_index.

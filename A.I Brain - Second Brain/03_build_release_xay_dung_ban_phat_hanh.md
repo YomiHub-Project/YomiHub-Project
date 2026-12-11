@@ -60,3 +60,16 @@
 - Dựng lại chỉ Windows: nâng `pubspec` build number (0.6.6+60), cho `sync_066.ps1`/`build_066.ps1` nhận 59|60, chạy `run_066_main.ps1 -RunSteps 'sync,wintest,win,pack,verify'`, thay asset Windows trên Release (xoá asset đã bỏ qua API), APK giữ +59 và ghi rõ trong changelog.
 - **0.6.7 (27/11/2026):** Release thêm `YumiHub-SamsungTV-<ver>.wgt` (đã ký bằng hồ sơ Samsung `yomihub`, bản lưu `audit/audit-<ver>/release/tizen/`; `release_<ver>.ps1` tự chép vào output + thêm SHA-256). Changelog/README/website phải ghi: chỉ cài được trên TV có DUID trong chứng chỉ (hiện UA55MU6500). Kiểm AVD sau khi dây chuyền xong – chạy AVD lúc đang dựng a6build gây ANR giả.
 - **0.6.8 (06/12/2026):** cài thử Setup.exe xong phải **đóng cửa sổ Setup** (bước pack chép đè `output\...Setup.exe` → "file đang dùng"). Trong `release_<ver>.ps1` không đặt biến `$h` cho việc khác (đè header GitHub → `Cannot bind parameter 'Headers'`); đã đổi `$wgtHash`. Sau phát hành chạy `scripts/release/post_release_<ver>.ps1` (kiểm API độc lập, `releases/latest`, HEAD link, chép README, đóng Issue). Bằng chứng kiểm thử công khai: `tests/<ver>/` (bỏ `PRIVATE_*`). Chỉ dựng lại bước cần: `run_068_main.ps1 -RunSteps sync,test,apk,tv,pack,a6build,a6copy,verify` (giữ bản win nếu sửa không chạm Windows).
+- **0.7.0 (11/12/2026):**
+  - Release `v0.7.0` (id 477560709) có 19 asset, khớp size và `digest` từ API; `releases/latest` = v0.7.0.
+  - Thứ tự đã chạy:
+    1. Dựng lại đủ các bước (quy tắc 21).
+    2. Kiểm `overlay_manifest_070.txt` (lệch 0) và SHA256SUMS 17/17.
+    3. Commit TECHNICAL_UPDATE_NOTES + logo, push main.
+    4. `release_070.ps1` chạy tách khỏi app bằng WMI, log ở `audit/audit-0.7.0/release/release_070_run.log`, khoảng 13 phút cho 2,35 GB.
+    5. `post_release_070.ps1` (README ← README_070, 19 link).
+    6. Đồng bộ `source/` của 7 repo plugin (`plugin_sync_070.ps1 -RepoRoot`, clone vào `D:\yh\plugins070`).
+    7. Đẩy `tests/0.7.0`.
+    8. Yomi-Website (link + size + SHA điền sẵn, đối chiếu digest).
+    9. Chuyển `output/0.6.9` và `audit-0.6.9` vào `_to_delete/0.6.9_sau_phat_hanh_070/`.
+  - Bản WordPress chưa cập nhật: theo bài học 28 của Yomi-Website, `wp_export.py` hiện xuất menu trỏ `github.io/.../yomi-vpn`, nên không xuất hay ghi lên WordPress khi chưa xử lý.
