@@ -25,7 +25,7 @@ void main() {
     final hide = body.indexOf('windowManager.hide()');
     final proxy = body.indexOf('setSystemProxy(null)');
     final kill = body.indexOf('WinProc.killAllNow()');
-    final exitAt = body.indexOf('exit(0)', kill);
+    final exitAt = body.indexOf('WinProc.terminateSelf(0)', kill);
     expect(hide, greaterThan(0));
     expect(proxy, greaterThan(hide));
     expect(kill, greaterThan(proxy));
@@ -39,7 +39,7 @@ void main() {
     final s = _src('lib/modules/more/about/providers/download_file_screen.dart');
     final i = s.indexOf('static Future<void> _closeForUpdate()');
     final body = s.substring(i, s.indexOf('Future<void> _runWindowsInstaller'));
-    expect(body.indexOf('WinProc.killAllNow()'), lessThan(body.indexOf('exit(0)')));
+    expect(body.indexOf('WinProc.killAllNow()'), lessThan(body.indexOf('WinProc.terminateSelf(0)')));
     expect(body, contains('setSystemProxy(null)'));
   });
 }
