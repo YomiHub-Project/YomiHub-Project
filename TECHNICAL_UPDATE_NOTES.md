@@ -5,6 +5,30 @@
 Chủ dự án yêu cầu tạo và duy trì tài liệu này ngày 25/10/2026. Quy định được ghi thêm trong `AGENTS.md` ở gốc dự án. Mỗi người hoặc tác nhân tự động cập nhật ứng dụng phải đọc toàn bộ tài liệu, kiểm tra trạng thái và bổ sung kết quả sau khi làm việc.
 
 ## 1. Trạng thái hiện tại
+- **11/12/2026 – 0.7.0 (0.7.0+64) – phát hành GitHub Release `v0.7.0`:**
+  - *Gói (18 tệp, 2,35 GB):*
+    - Android 7.0+: 3 APK.
+    - android6: 3 APK.
+    - YumiHub Android TV: 3 APK.
+    - Windows x64: Setup.exe, .zip, .appxbundle, cùng RootCA.cer và Install-YomiHub.bat/.ps1.
+    - Samsung TV: .wgt.
+    - Kèm SHA256SUMS (17 dòng, khớp) và changelog. TECHNICAL_UPDATE_NOTES đi kèm Release.
+    - Mỗi gói lớn hơn 0.6.9 khoảng +1,0 đến +1,2 MB (.wgt +0,4 MB).
+  - *Sửa trong lượt dựng cuối:*
+    - Google Drive báo `invalid_grant` khi làm mới token: xóa phiên và yêu cầu kết nối lại (chuỗi i18n mới × 66 tệp).
+    - Lỗi chặn: đóng app Windows để lại tiến trình YomiHub.exe chiếm 1 nhân CPU vì `exit(0)` treo trong ExitProcess khi dọn DLL. Sửa bằng `WinProc.terminateSelf()` (TerminateProcess) khi đóng cửa sổ và khi tự đóng để cập nhật. Test `yh_070_win_exit_test`.
+  - *Quy tắc 21:* bản sửa nằm trong lib/ dùng chung, nên đã dựng lại toàn bộ apk, tv, win, pack, a6build, a6copy, verify. overlay/ khớp `overlay_manifest_070.txt` (132 tệp, lệch 0).
+  - *Verify:* APK có 1 Client ID Google (TV), zip Windows có 2. Logo mới khớp trong mọi APK/zip. SHA256SUMS 17/17 khớp.
+  - *Kiểm thử thiết bị* (`audit/audit-0.7.0/release/RESULTS_070_claude.md`):
+    - Note 9: cài đè giữ dữ liệu, đọc truyện TruyenQQ, sửa lỗi sao lưu Drive, cài lại bản dựng cuối và mở được.
+    - AVD Android 6: đọc truyện được.
+    - AVD TV: ẩn Truyện tranh, Tiểu thuyết, Play Books, Booru, Ebook.
+    - Windows: Setup cài đè (chủ dự án xác nhận Cài đặt › Ứng dụng hiện 0.7.0). Đóng app 0,1–0,2 s, không còn tiến trình phụ. Zip đạt. Google Drive mở trình duyệt.
+    - Appx cần admin (chứng chỉ gốc): chủ dự án tự cài bằng Install-YomiHub.bat.
+    - Samsung TV: không tìm thấy TV trong mạng, chưa cài .wgt.
+  - *Chuyển sang 0.7.1:* nhấn chương của nguồn chưa bật (EN) không phản hồi (`pushMangaReaderView` bỏ qua im lặng); cần thông báo "nguồn chưa bật/đã gỡ".
+  - *Thống kê so với 0.6.9:* 41 commit; overlay/scripts/tizen 161 tệp, +6817/−648 dòng.
+
 - **10/12/2026 – 0.7.0 (đang làm, chưa dựng/phát hành) – lượt Claude 4: đăng nhập Google Drive trên Windows + áp bản vá Antigravity r1:**
   - *Lỗi chủ dự án báo:* (1) máy Windows khác cài Setup.exe 0.6.9 báo "Bản dựng này chưa có cấu hình đăng nhập Google…"; (2) máy dựng bấm "Tiếp tục" ở Google Drive không thấy phản hồi.
   - *Kiểm chứng:* Setup.exe 0.6.9 local SHA256 `5c07e55b…` = `digest` asset GitHub Release v0.6.9 (API); zip/appx/bản đã cài đều có 2 Client ID Google (chỉ so 8 ký tự đầu SHA256, không in giá trị). Theo mã, lỗi (1) chỉ xảy ra khi app.so không có client desktop và tv → nghi máy kia chạy app.so khác bản phát hành (cần xem Giới thiệu + ngày sửa `%LOCALAPPDATA%\YomiHub\data\app.so`). Không có dòng log vì `AppLogger.log` mức info bị bỏ khi không bật verbose. Lỗi (2): luồng loopback trả `null` → màn hình gọi `completeAuth()` chờ tối đa 5 phút, không hộp thoại, không nút; nếu `rundll32` không mở được trình duyệt thì không thấy gì.
