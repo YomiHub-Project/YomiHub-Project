@@ -105,3 +105,4 @@ Danh sách kiểm:
   - không có tác vụ lịch "YomiHub runners" trên máy;
   - hai runner `run_jobs`/`run_jobs_fast` đang chạy không do phiên này mở nên tôi để nguyên (dừng bằng `jobs/STOP`, `jobs/STOP_FAST` khi cần);
   - **không** xoá `_to_delete` khi chưa có đồng ý của chủ dự án.
+- APKPure 0.7.0: chủ dự án chọn đăng arm64 (2064) và x86_64 (4064). **0.7.1 phải đổi cách đánh versionCode** (mã cơ sở lớn hơn 4064 cho mọi ABI), nếu không APKPure chặn bản arm64. android6, TV, armeabi-v7a không đăng được vì trùng `com.yomihub.app` và mã phiên bản. Muốn có trang TV riêng thì phải đổi applicationId (cài mới).

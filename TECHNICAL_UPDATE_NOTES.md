@@ -26,6 +26,8 @@ Chủ dự án yêu cầu tạo và duy trì tài liệu này ngày 25/10/2026. 
     - Windows: Setup cài đè (chủ dự án xác nhận Cài đặt › Ứng dụng hiện 0.7.0). Đóng app 0,1–0,2 s, không còn tiến trình phụ. Zip đạt. Google Drive mở trình duyệt.
     - Appx cần admin (chứng chỉ gốc): chủ dự án tự cài bằng Install-YomiHub.bat.
     - Samsung TV: không tìm thấy TV trong mạng, chưa cài .wgt.
+  - *APKPure (11/12, chủ dự án chọn):* đăng YomiHub-0.7.0-arm64-v8a.apk (versionCode 2064) và x86_64 (4064). Mọi APK dùng chung `com.yomihub.app`; mã phiên bản = base + ABI*1000 (armeabi 1xxx, arm64 2xxx, x86_64 4xxx). Vì vậy android6, TV và armeabi-v7a không đăng được.
+  - *Việc 0.7.1 (bắt buộc):* đổi cách đánh versionCode, ví dụ mã cơ sở lớn hơn 4064 cho mọi ABI, hoặc x86_64 không còn cao nhất. Nếu không, APKPure chặn bản arm64 0.7.1 (2065 < 4064). Chỉ áp dụng khi APK vẫn cài đè được trên máy người dùng (mã mới phải lớn hơn mã cũ của cùng ABI).
   - *Chuyển sang 0.7.1:* nhấn chương của nguồn chưa bật (EN) không phản hồi (`pushMangaReaderView` bỏ qua im lặng); cần thông báo "nguồn chưa bật/đã gỡ".
   - *Thống kê so với 0.6.9:* 41 commit; overlay/scripts/tizen 161 tệp, +6817/−648 dòng.
 
