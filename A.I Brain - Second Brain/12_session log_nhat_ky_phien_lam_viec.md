@@ -159,3 +159,4 @@ Mỗi phiên thêm một mục MỚI Ở CUỐI: ngày · phiên bản · tác n
 - 07:02–08:44 dựng lại win, pack, verify, rồi apk, tv, pack (lỗi vì cửa sổ Setup tôi mở, đã đóng và chạy lại), a6build, a6copy, verify: tất cả exit 0. Thử lại Windows: đóng app 0,1–0,2 s, zip đạt, appx cần admin. 08:33 chủ dự án xác nhận Cài đặt › Ứng dụng hiện 0.7.0.
 - 08:48–09:05 Release v0.7.0 (19 asset, digest khớp, latest), README, 7 repo plugin, tests/0.7.0, Yomi-Website (`c4b513d`), dọn 0.6.9 vào `_to_delete`.
 - Tiếp theo: WordPress 0.7.0 (sau khi xử lý menu Yomi-VPN), appx do chủ dự án cài, .wgt khi TV bật, 0.7.1.
+- 09:20 dọn nền: STOP_AUTOSAVE_070, dừng Gradle daemon của dây chuyền, adb kill-server. Runner để nguyên vì không do phiên này mở. Việc chờ chủ dự án: appx (admin), WordPress (menu Yomi-VPN), Samsung TV, xoá hẳn `_to_delete/0.6.9_sau_phat_hanh_070`. Để 0.7.1: chương của nguồn chưa bật.

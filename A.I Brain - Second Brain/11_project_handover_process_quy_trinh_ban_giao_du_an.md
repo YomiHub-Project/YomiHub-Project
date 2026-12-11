@@ -100,3 +100,8 @@ Danh sách kiểm:
   - Antigravity r3 nhóm X (rà tài liệu) chưa xong.
   - `plugin_sync` sửa RepoRoot mặc định.
 - `_to_delete/0.6.9_sau_phat_hanh_070/` chứa `output_0.6.9` và `audit-0.6.9`: xoá hẳn khi chủ dự án đồng ý.
+- Dọn cuối phiên 11/12 09:20:
+  - đã tạo `jobs/STOP_AUTOSAVE_070`; dừng Gradle daemon do dây chuyền 0.7.0 mở; `adb kill-server`; không có AVD nào đang chạy;
+  - không có tác vụ lịch "YomiHub runners" trên máy;
+  - hai runner `run_jobs`/`run_jobs_fast` đang chạy không do phiên này mở nên tôi để nguyên (dừng bằng `jobs/STOP`, `jobs/STOP_FAST` khi cần);
+  - **không** xoá `_to_delete` khi chưa có đồng ý của chủ dự án.
