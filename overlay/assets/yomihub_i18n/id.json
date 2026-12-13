@@ -2176,5 +2176,6 @@
   "không kết nối được máy chủ chứa đoạn video {host} (mạng hoặc nhà mạng chặn)": "tidak dapat terhubung ke server segmen video {host} (diblokir jaringan atau penyedia)",
   "máy chủ chứa đoạn video {host} chặn tải (HTTP {code}) – nguồn đã hết hạn hoặc chặn liên kết": "server segmen video {host} menolak unduhan (HTTP {code}) – tautan sumber kedaluwarsa atau memblokir penyematan",
   "máy chủ chứa đoạn video {host} trả về trang web thay vì video (liên kết hết hạn hoặc bị chặn)": "server segmen video {host} mengembalikan halaman web, bukan video (tautan kedaluwarsa atau diblokir)",
-  "Không phát được: {why}. Hãy chọn máy chủ/chất lượng khác, bật Tor/VPN trong VPN & DNS, hoặc báo tác giả tiện ích.": "Tidak dapat memutar: {why}. Pilih server/kualitas lain, aktifkan Tor/VPN di VPN & DNS, atau laporkan ke pembuat ekstensi."
+  "Không phát được: {why}. Hãy chọn máy chủ/chất lượng khác, bật Tor/VPN trong VPN & DNS, hoặc báo tác giả tiện ích.": "Tidak dapat memutar: {why}. Pilih server/kualitas lain, aktifkan Tor/VPN di VPN & DNS, atau laporkan ke pembuat ekstensi.",
+  "không phân giải được tên miền {host} (DNS nhà mạng chặn hoặc tên miền đã chết)": "domain {host} tidak dapat di-resolve (diblokir DNS penyedia atau domain mati)"
 }

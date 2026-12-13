@@ -2176,5 +2176,6 @@
   "Ảnh đối chiếu trong tủ:": "ອ້າງອິງຮູບໃນຊັ້ນວາງ:",
   "Ấn phẩm / Chưa rõ tập": "ລາຍການພິເສດ / ປະລິມານທີ່ບໍ່ໄດ້ລະບຸ",
   "Thu gọn thanh bên": "ຫຍໍ້ແຖບດ້ານຂ້າງ",
-  "Mở rộng thanh bên": "ຂະຫຍາຍແຖບດ້ານຂ້າງ"
+  "Mở rộng thanh bên": "ຂະຫຍາຍແຖບດ້ານຂ້າງ",
+  "không phân giải được tên miền {host} (DNS nhà mạng chặn hoặc tên miền đã chết)": "could not resolve the domain {host} (blocked by your ISP's DNS or the domain is dead)"
 }

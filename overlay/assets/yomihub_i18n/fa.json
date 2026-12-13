@@ -2176,5 +2176,6 @@
   "Ảnh đối chiếu trong tủ:": "عکس های مرجع در قفسه:",
   "Ấn phẩm / Chưa rõ tập": "مورد ویژه / حجم نامشخص",
   "Thu gọn thanh bên": "کوچک کردن نوار کناری",
-  "Mở rộng thanh bên": "نوار کناری را گسترش دهید"
+  "Mở rộng thanh bên": "نوار کناری را گسترش دهید",
+  "không phân giải được tên miền {host} (DNS nhà mạng chặn hoặc tên miền đã chết)": "could not resolve the domain {host} (blocked by your ISP's DNS or the domain is dead)"
 }

@@ -2176,5 +2176,6 @@
   "Ảnh đối chiếu trong tủ:": "ಶೆಲ್ಫ್‌ನಲ್ಲಿರುವ ಉಲ್ಲೇಖ ಫೋಟೋಗಳು:",
   "Ấn phẩm / Chưa rõ tập": "ವಿಶೇಷ ಐಟಂ / ಅನಿರ್ದಿಷ್ಟ ಪರಿಮಾಣ",
   "Thu gọn thanh bên": "ಸೈಡ್‌ಬಾರ್ ಅನ್ನು ಸಂಕುಚಿಸಿ",
-  "Mở rộng thanh bên": "ಸೈಡ್‌ಬಾರ್ ಅನ್ನು ವಿಸ್ತರಿಸಿ"
+  "Mở rộng thanh bên": "ಸೈಡ್‌ಬಾರ್ ಅನ್ನು ವಿಸ್ತರಿಸಿ",
+  "không phân giải được tên miền {host} (DNS nhà mạng chặn hoặc tên miền đã chết)": "could not resolve the domain {host} (blocked by your ISP's DNS or the domain is dead)"
 }

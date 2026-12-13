@@ -2176,5 +2176,6 @@
   "Ảnh đối chiếu trong tủ:": "Viitekuvia hyllyssä:",
   "Ấn phẩm / Chưa rõ tập": "Erikoistuote / määrittelemätön tilavuus",
   "Thu gọn thanh bên": "Tiivistä sivupalkki",
-  "Mở rộng thanh bên": "Laajenna sivupalkki"
+  "Mở rộng thanh bên": "Laajenna sivupalkki",
+  "không phân giải được tên miền {host} (DNS nhà mạng chặn hoặc tên miền đã chết)": "could not resolve the domain {host} (blocked by your ISP's DNS or the domain is dead)"
 }

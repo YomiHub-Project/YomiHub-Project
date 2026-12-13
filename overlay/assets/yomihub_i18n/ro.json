@@ -2176,5 +2176,6 @@
   "Ảnh đối chiếu trong tủ:": "Fotografii de referință pe raft:",
   "Ấn phẩm / Chưa rõ tập": "Articol special / volum nespecificat",
   "Thu gọn thanh bên": "Restrângeți bara laterală",
-  "Mở rộng thanh bên": "Extinde bara laterală"
+  "Mở rộng thanh bên": "Extinde bara laterală",
+  "không phân giải được tên miền {host} (DNS nhà mạng chặn hoặc tên miền đã chết)": "could not resolve the domain {host} (blocked by your ISP's DNS or the domain is dead)"
 }

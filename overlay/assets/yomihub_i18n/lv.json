@@ -2176,5 +2176,6 @@
   "Ảnh đối chiếu trong tủ:": "Atsauces fotoattēli plauktā:",
   "Ấn phẩm / Chưa rõ tập": "Īpaša prece / nenoteikts apjoms",
   "Thu gọn thanh bên": "Sakļaut sānjoslu",
-  "Mở rộng thanh bên": "Izvērst sānjoslu"
+  "Mở rộng thanh bên": "Izvērst sānjoslu",
+  "không phân giải được tên miền {host} (DNS nhà mạng chặn hoặc tên miền đã chết)": "could not resolve the domain {host} (blocked by your ISP's DNS or the domain is dead)"
 }

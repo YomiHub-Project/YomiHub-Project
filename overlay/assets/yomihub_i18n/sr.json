@@ -2176,5 +2176,6 @@
   "Ảnh đối chiếu trong tủ:": "Референтне фотографије на полици:",
   "Ấn phẩm / Chưa rõ tập": "Специјална ставка / неодређен том",
   "Thu gọn thanh bên": "Скупи бочну траку",
-  "Mở rộng thanh bên": "Прошири бочну траку"
+  "Mở rộng thanh bên": "Прошири бочну траку",
+  "không phân giải được tên miền {host} (DNS nhà mạng chặn hoặc tên miền đã chết)": "could not resolve the domain {host} (blocked by your ISP's DNS or the domain is dead)"
 }

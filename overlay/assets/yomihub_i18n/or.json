@@ -2176,5 +2176,6 @@
   "Ảnh đối chiếu trong tủ:": "ସେଲରେ ରେଫରେନ୍ସ ଫଟୋ:",
   "Ấn phẩm / Chưa rõ tập": "ସ୍ item ତନ୍ତ୍ର ଆଇଟମ୍ / ନିର୍ଦ୍ଦିଷ୍ଟ ଭଲ୍ୟୁମ୍ |",
   "Thu gọn thanh bên": "ପାର୍ଶ୍ୱ ପଟି ଭୁଶୁଡ଼ନ୍ତୁ |",
-  "Mở rộng thanh bên": "ପାର୍ଶ୍ୱ ପଟି ବିସ୍ତାର କରନ୍ତୁ |"
+  "Mở rộng thanh bên": "ପାର୍ଶ୍ୱ ପଟି ବିସ୍ତାର କରନ୍ତୁ |",
+  "không phân giải được tên miền {host} (DNS nhà mạng chặn hoặc tên miền đã chết)": "could not resolve the domain {host} (blocked by your ISP's DNS or the domain is dead)"
 }

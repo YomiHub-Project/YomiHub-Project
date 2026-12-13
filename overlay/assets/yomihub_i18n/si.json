@@ -2176,5 +2176,6 @@
   "Ảnh đối chiếu trong tủ:": "රාක්කයේ ඇති යොමු ඡායාරූප:",
   "Ấn phẩm / Chưa rõ tập": "විශේෂ අයිතමය / සඳහන් නොකළ පරිමාව",
   "Thu gọn thanh bên": "පැති තීරුව හකුළන්න",
-  "Mở rộng thanh bên": "පැති තීරුව පුළුල් කරන්න"
+  "Mở rộng thanh bên": "පැති තීරුව පුළුල් කරන්න",
+  "không phân giải được tên miền {host} (DNS nhà mạng chặn hoặc tên miền đã chết)": "could not resolve the domain {host} (blocked by your ISP's DNS or the domain is dead)"
 }

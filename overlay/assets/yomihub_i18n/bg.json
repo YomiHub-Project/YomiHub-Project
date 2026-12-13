@@ -2176,5 +2176,6 @@
   "Ảnh đối chiếu trong tủ:": "Референтни снимки на рафта:",
   "Ấn phẩm / Chưa rõ tập": "Специален артикул / неопределен обем",
   "Thu gọn thanh bên": "Свиване на страничната лента",
-  "Mở rộng thanh bên": "Разгъване на страничната лента"
+  "Mở rộng thanh bên": "Разгъване на страничната лента",
+  "không phân giải được tên miền {host} (DNS nhà mạng chặn hoặc tên miền đã chết)": "could not resolve the domain {host} (blocked by your ISP's DNS or the domain is dead)"
 }

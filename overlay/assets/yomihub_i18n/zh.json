@@ -2176,5 +2176,6 @@
   "không kết nối được máy chủ chứa đoạn video {host} (mạng hoặc nhà mạng chặn)": "无法连接视频分片服务器 {host}（网络或运营商屏蔽）",
   "máy chủ chứa đoạn video {host} chặn tải (HTTP {code}) – nguồn đã hết hạn hoặc chặn liên kết": "视频分片服务器 {host} 拒绝下载（HTTP {code}）——源链接已过期或禁止外链",
   "máy chủ chứa đoạn video {host} trả về trang web thay vì video (liên kết hết hạn hoặc bị chặn)": "视频分片服务器 {host} 返回了网页而不是视频（链接已过期或被屏蔽）",
-  "Không phát được: {why}. Hãy chọn máy chủ/chất lượng khác, bật Tor/VPN trong VPN & DNS, hoặc báo tác giả tiện ích.": "无法播放：{why}。请选择其他服务器/画质，在 VPN 与 DNS 中开启 Tor/VPN，或向扩展作者反馈。"
+  "Không phát được: {why}. Hãy chọn máy chủ/chất lượng khác, bật Tor/VPN trong VPN & DNS, hoặc báo tác giả tiện ích.": "无法播放：{why}。请选择其他服务器/画质，在 VPN 与 DNS 中开启 Tor/VPN，或向扩展作者反馈。",
+  "không phân giải được tên miền {host} (DNS nhà mạng chặn hoặc tên miền đã chết)": "无法解析域名 {host}（被运营商 DNS 屏蔽或域名已失效）"
 }

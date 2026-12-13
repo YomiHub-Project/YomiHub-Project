@@ -2176,5 +2176,6 @@
   "không kết nối được máy chủ chứa đoạn video {host} (mạng hoặc nhà mạng chặn)": "could not connect to the video segment server {host} (network or ISP block)",
   "máy chủ chứa đoạn video {host} chặn tải (HTTP {code}) – nguồn đã hết hạn hoặc chặn liên kết": "the video segment server {host} refused the download (HTTP {code}) – the source link expired or blocks embedding",
   "máy chủ chứa đoạn video {host} trả về trang web thay vì video (liên kết hết hạn hoặc bị chặn)": "the video segment server {host} returned a web page instead of video (link expired or blocked)",
-  "Không phát được: {why}. Hãy chọn máy chủ/chất lượng khác, bật Tor/VPN trong VPN & DNS, hoặc báo tác giả tiện ích.": "Can't play: {why}. Choose another server/quality, turn on Tor/VPN in VPN & DNS, or report it to the extension author."
+  "Không phát được: {why}. Hãy chọn máy chủ/chất lượng khác, bật Tor/VPN trong VPN & DNS, hoặc báo tác giả tiện ích.": "Can't play: {why}. Choose another server/quality, turn on Tor/VPN in VPN & DNS, or report it to the extension author.",
+  "không phân giải được tên miền {host} (DNS nhà mạng chặn hoặc tên miền đã chết)": "could not resolve the domain {host} (blocked by your ISP's DNS or the domain is dead)"
 }

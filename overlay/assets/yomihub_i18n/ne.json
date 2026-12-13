@@ -2176,5 +2176,6 @@
   "Ảnh đối chiếu trong tủ:": "शेल्फमा सन्दर्भ फोटोहरू:",
   "Ấn phẩm / Chưa rõ tập": "विशेष वस्तु / अनिर्दिष्ट भोल्युम",
   "Thu gọn thanh bên": "साइडबार संक्षिप्त गर्नुहोस्",
-  "Mở rộng thanh bên": "साइडबार विस्तार गर्नुहोस्"
+  "Mở rộng thanh bên": "साइडबार विस्तार गर्नुहोस्",
+  "không phân giải được tên miền {host} (DNS nhà mạng chặn hoặc tên miền đã chết)": "could not resolve the domain {host} (blocked by your ISP's DNS or the domain is dead)"
 }

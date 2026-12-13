@@ -2176,5 +2176,6 @@
   "Ảnh đối chiếu trong tủ:": "শেলফে রেফারেন্স ফটো:",
   "Ấn phẩm / Chưa rõ tập": "বিশেষ আইটেম / অনির্দিষ্ট ভলিউম",
   "Thu gọn thanh bên": "সাইডবার সঙ্কুচিত করুন",
-  "Mở rộng thanh bên": "সাইডবার প্রসারিত করুন"
+  "Mở rộng thanh bên": "সাইডবার প্রসারিত করুন",
+  "không phân giải được tên miền {host} (DNS nhà mạng chặn hoặc tên miền đã chết)": "could not resolve the domain {host} (blocked by your ISP's DNS or the domain is dead)"
 }

@@ -2176,5 +2176,6 @@
   "Ảnh đối chiếu trong tủ:": "Referentiefoto's op plank:",
   "Ấn phẩm / Chưa rõ tập": "Speciaal item / niet gespecificeerd volume",
   "Thu gọn thanh bên": "Zijbalk samenvouwen",
-  "Mở rộng thanh bên": "Vouw zijbalk uit"
+  "Mở rộng thanh bên": "Vouw zijbalk uit",
+  "không phân giải được tên miền {host} (DNS nhà mạng chặn hoặc tên miền đã chết)": "could not resolve the domain {host} (blocked by your ISP's DNS or the domain is dead)"
 }

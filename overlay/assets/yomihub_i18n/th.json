@@ -2176,5 +2176,6 @@
   "không kết nối được máy chủ chứa đoạn video {host} (mạng hoặc nhà mạng chặn)": "เชื่อมต่อเซิร์ฟเวอร์ส่วนวิดีโอ {host} ไม่ได้ (เครือข่ายหรือผู้ให้บริการบล็อก)",
   "máy chủ chứa đoạn video {host} chặn tải (HTTP {code}) – nguồn đã hết hạn hoặc chặn liên kết": "เซิร์ฟเวอร์ส่วนวิดีโอ {host} ปฏิเสธการดาวน์โหลด (HTTP {code}) – ลิงก์ของแหล่งหมดอายุหรือห้ามฝัง",
   "máy chủ chứa đoạn video {host} trả về trang web thay vì video (liên kết hết hạn hoặc bị chặn)": "เซิร์ฟเวอร์ส่วนวิดีโอ {host} ส่งหน้าเว็บมาแทนวิดีโอ (ลิงก์หมดอายุหรือถูกบล็อก)",
-  "Không phát được: {why}. Hãy chọn máy chủ/chất lượng khác, bật Tor/VPN trong VPN & DNS, hoặc báo tác giả tiện ích.": "เล่นไม่ได้: {why} เลือกเซิร์ฟเวอร์/คุณภาพอื่น เปิด Tor/VPN ใน VPN และ DNS หรือแจ้งผู้สร้างส่วนขยาย"
+  "Không phát được: {why}. Hãy chọn máy chủ/chất lượng khác, bật Tor/VPN trong VPN & DNS, hoặc báo tác giả tiện ích.": "เล่นไม่ได้: {why} เลือกเซิร์ฟเวอร์/คุณภาพอื่น เปิด Tor/VPN ใน VPN และ DNS หรือแจ้งผู้สร้างส่วนขยาย",
+  "không phân giải được tên miền {host} (DNS nhà mạng chặn hoặc tên miền đã chết)": "แปลงชื่อโดเมน {host} ไม่ได้ (DNS ของผู้ให้บริการบล็อก หรือโดเมนใช้ไม่ได้แล้ว)"
 }

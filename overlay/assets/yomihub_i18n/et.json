@@ -2176,5 +2176,6 @@
   "Ảnh đối chiếu trong tủ:": "Viitefotod riiulil:",
   "Ấn phẩm / Chưa rõ tập": "Eriartikkel / määramata maht",
   "Thu gọn thanh bên": "Ahenda külgriba",
-  "Mở rộng thanh bên": "Laienda külgriba"
+  "Mở rộng thanh bên": "Laienda külgriba",
+  "không phân giải được tên miền {host} (DNS nhà mạng chặn hoặc tên miền đã chết)": "could not resolve the domain {host} (blocked by your ISP's DNS or the domain is dead)"
 }

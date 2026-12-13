@@ -2176,5 +2176,6 @@
   "không kết nối được máy chủ chứa đoạn video {host} (mạng hoặc nhà mạng chặn)": "동영상 세그먼트 서버 {host}에 연결할 수 없습니다(네트워크 또는 통신사 차단)",
   "máy chủ chứa đoạn video {host} chặn tải (HTTP {code}) – nguồn đã hết hạn hoặc chặn liên kết": "동영상 세그먼트 서버 {host}가 다운로드를 거부했습니다(HTTP {code}). 소스 링크가 만료되었거나 임베드를 차단합니다",
   "máy chủ chứa đoạn video {host} trả về trang web thay vì video (liên kết hết hạn hoặc bị chặn)": "동영상 세그먼트 서버 {host}가 동영상 대신 웹 페이지를 반환했습니다(링크 만료 또는 차단)",
-  "Không phát được: {why}. Hãy chọn máy chủ/chất lượng khác, bật Tor/VPN trong VPN & DNS, hoặc báo tác giả tiện ích.": "재생할 수 없음: {why}. 다른 서버/화질을 선택하거나 VPN 및 DNS에서 Tor/VPN을 켜거나 확장 프로그램 제작자에게 알리세요."
+  "Không phát được: {why}. Hãy chọn máy chủ/chất lượng khác, bật Tor/VPN trong VPN & DNS, hoặc báo tác giả tiện ích.": "재생할 수 없음: {why}. 다른 서버/화질을 선택하거나 VPN 및 DNS에서 Tor/VPN을 켜거나 확장 프로그램 제작자에게 알리세요.",
+  "không phân giải được tên miền {host} (DNS nhà mạng chặn hoặc tên miền đã chết)": "도메인 {host}을(를) 확인할 수 없습니다(통신사 DNS 차단 또는 도메인 중단)"
 }

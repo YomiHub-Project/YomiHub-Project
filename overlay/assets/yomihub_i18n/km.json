@@ -2176,5 +2176,6 @@
   "Ảnh đối chiếu trong tủ:": "យោងរូបថតនៅលើធ្នើ៖",
   "Ấn phẩm / Chưa rõ tập": "ធាតុពិសេស / បរិមាណមិនជាក់លាក់",
   "Thu gọn thanh bên": "បង្រួមរបារចំហៀង",
-  "Mở rộng thanh bên": "ពង្រីករបារចំហៀង"
+  "Mở rộng thanh bên": "ពង្រីករបារចំហៀង",
+  "không phân giải được tên miền {host} (DNS nhà mạng chặn hoặc tên miền đã chết)": "could not resolve the domain {host} (blocked by your ISP's DNS or the domain is dead)"
 }

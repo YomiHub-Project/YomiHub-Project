@@ -2176,5 +2176,6 @@
   "không kết nối được máy chủ chứa đoạn video {host} (mạng hoặc nhà mạng chặn)": "impossible de se connecter au serveur des segments vidéo {host} (blocage réseau ou du fournisseur)",
   "máy chủ chứa đoạn video {host} chặn tải (HTTP {code}) – nguồn đã hết hạn hoặc chặn liên kết": "le serveur des segments vidéo {host} a refusé le téléchargement (HTTP {code}) – le lien de la source a expiré ou bloque l'intégration",
   "máy chủ chứa đoạn video {host} trả về trang web thay vì video (liên kết hết hạn hoặc bị chặn)": "le serveur des segments vidéo {host} a renvoyé une page web au lieu de la vidéo (lien expiré ou bloqué)",
-  "Không phát được: {why}. Hãy chọn máy chủ/chất lượng khác, bật Tor/VPN trong VPN & DNS, hoặc báo tác giả tiện ích.": "Lecture impossible : {why}. Choisissez un autre serveur ou une autre qualité, activez Tor/VPN dans VPN et DNS, ou signalez-le à l'auteur de l'extension."
+  "Không phát được: {why}. Hãy chọn máy chủ/chất lượng khác, bật Tor/VPN trong VPN & DNS, hoặc báo tác giả tiện ích.": "Lecture impossible : {why}. Choisissez un autre serveur ou une autre qualité, activez Tor/VPN dans VPN et DNS, ou signalez-le à l'auteur de l'extension.",
+  "không phân giải được tên miền {host} (DNS nhà mạng chặn hoặc tên miền đã chết)": "impossible de résoudre le domaine {host} (bloqué par le DNS du fournisseur ou domaine inactif)"
 }

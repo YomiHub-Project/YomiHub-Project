@@ -2176,5 +2176,6 @@
   "Ảnh đối chiếu trong tủ:": "ਸ਼ੈਲਫ 'ਤੇ ਹਵਾਲਾ ਫੋਟੋ:",
   "Ấn phẩm / Chưa rõ tập": "ਵਿਸ਼ੇਸ਼ ਆਈਟਮ / ਅਣ-ਨਿਰਧਾਰਤ ਵਾਲੀਅਮ",
   "Thu gọn thanh bên": "ਸਾਈਡਬਾਰ ਨੂੰ ਸਮੇਟੋ",
-  "Mở rộng thanh bên": "ਸਾਈਡਬਾਰ ਦਾ ਵਿਸਤਾਰ ਕਰੋ"
+  "Mở rộng thanh bên": "ਸਾਈਡਬਾਰ ਦਾ ਵਿਸਤਾਰ ਕਰੋ",
+  "không phân giải được tên miền {host} (DNS nhà mạng chặn hoặc tên miền đã chết)": "could not resolve the domain {host} (blocked by your ISP's DNS or the domain is dead)"
 }

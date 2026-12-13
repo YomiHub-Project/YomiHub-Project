@@ -2176,5 +2176,6 @@
   "không kết nối được máy chủ chứa đoạn video {host} (mạng hoặc nhà mạng chặn)": "keine Verbindung zum Server der Videosegmente {host} (Netzwerk- oder Providersperre)",
   "máy chủ chứa đoạn video {host} chặn tải (HTTP {code}) – nguồn đã hết hạn hoặc chặn liên kết": "der Server der Videosegmente {host} verweigert den Download (HTTP {code}) – der Quelllink ist abgelaufen oder blockiert Einbettung",
   "máy chủ chứa đoạn video {host} trả về trang web thay vì video (liên kết hết hạn hoặc bị chặn)": "der Server der Videosegmente {host} liefert eine Webseite statt eines Videos (Link abgelaufen oder gesperrt)",
-  "Không phát được: {why}. Hãy chọn máy chủ/chất lượng khác, bật Tor/VPN trong VPN & DNS, hoặc báo tác giả tiện ích.": "Wiedergabe nicht möglich: {why}. Wähle einen anderen Server bzw. eine andere Qualität, aktiviere Tor/VPN unter VPN & DNS oder melde es dem Autor der Erweiterung."
+  "Không phát được: {why}. Hãy chọn máy chủ/chất lượng khác, bật Tor/VPN trong VPN & DNS, hoặc báo tác giả tiện ích.": "Wiedergabe nicht möglich: {why}. Wähle einen anderen Server bzw. eine andere Qualität, aktiviere Tor/VPN unter VPN & DNS oder melde es dem Autor der Erweiterung.",
+  "không phân giải được tên miền {host} (DNS nhà mạng chặn hoặc tên miền đã chết)": "die Domain {host} konnte nicht aufgelöst werden (vom DNS des Providers gesperrt oder Domain tot)"
 }

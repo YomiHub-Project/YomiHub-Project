@@ -2176,5 +2176,6 @@
   "Ảnh đối chiếu trong tủ:": "Fotos de referencia no andel:",
   "Ấn phẩm / Chưa rõ tập": "Elemento especial / volume non especificado",
   "Thu gọn thanh bên": "Contraer a barra lateral",
-  "Mở rộng thanh bên": "Expande a barra lateral"
+  "Mở rộng thanh bên": "Expande a barra lateral",
+  "không phân giải được tên miền {host} (DNS nhà mạng chặn hoặc tên miền đã chết)": "could not resolve the domain {host} (blocked by your ISP's DNS or the domain is dead)"
 }

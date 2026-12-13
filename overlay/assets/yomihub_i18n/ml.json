@@ -2176,5 +2176,6 @@
   "Ảnh đối chiếu trong tủ:": "ഷെൽഫിലെ റഫറൻസ് ഫോട്ടോകൾ:",
   "Ấn phẩm / Chưa rõ tập": "പ്രത്യേക ഇനം / വ്യക്തമാക്കാത്ത വോളിയം",
   "Thu gọn thanh bên": "സൈഡ്‌ബാർ ചുരുക്കുക",
-  "Mở rộng thanh bên": "സൈഡ്‌ബാർ വികസിപ്പിക്കുക"
+  "Mở rộng thanh bên": "സൈഡ്‌ബാർ വികസിപ്പിക്കുക",
+  "không phân giải được tên miền {host} (DNS nhà mạng chặn hoặc tên miền đã chết)": "could not resolve the domain {host} (blocked by your ISP's DNS or the domain is dead)"
 }

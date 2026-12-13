@@ -702,6 +702,8 @@ Future<void> webviewServer() async {
           YomiChunkProxy.handle(request);
         } else if (request.uri.path == '/yh_hls') {
           YomiHlsAdFilter.handle(request);
+        } else if (request.uri.path == '/yh_seg') {
+          YomiHlsAdFilter.handleSegment(request);
         } else {
           request.response
             ..statusCode = HttpStatus.notFound

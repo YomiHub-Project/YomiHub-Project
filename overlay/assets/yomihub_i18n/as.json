@@ -2176,5 +2176,6 @@
   "không kết nối được máy chủ chứa đoạn video {host} (mạng hoặc nhà mạng chặn)": "ভিডিঅ' খণ্ড চাৰ্ভাৰ {host} (নেটৱৰ্ক বা ISP ব্লক) ৰ সৈতে সংযোগ কৰিব পৰা নগ'ল",
   "máy chủ chứa đoạn video {host} chặn tải (HTTP {code}) – nguồn đã hết hạn hoặc chặn liên kết": "ভিডিঅ' খণ্ড চাৰ্ভাৰ {host} এ ডাউনলোড অস্বীকাৰ কৰিলে (HTTP {code}) – উৎস সংযোগৰ মেয়াদ উকলি গৈছে বা এম্বেডিং বন্ধ কৰে",
   "máy chủ chứa đoạn video {host} trả về trang web thay vì video (liên kết hết hạn hoặc bị chặn)": "ভিডিঅ' খণ্ড চাৰ্ভাৰ {host} এ ভিডিঅ'ৰ পৰিবৰ্তে এটা ৱেব পৃষ্ঠা ঘূৰাই দিলে (লিংক মেয়াদ উকলি গৈছে বা ব্লক কৰা হৈছে)",
-  "Không phát được: {why}. Hãy chọn máy chủ/chất lượng khác, bật Tor/VPN trong VPN & DNS, hoặc báo tác giả tiện ích.": "খেলিব নোৱাৰে: {why}। অন্য চাৰ্ভাৰ/গুণগত মান বাছক, VPN & DNS ত Tor/VPN অন কৰক, বা ইয়াক সম্প্ৰসাৰণ লেখকক প্ৰতিবেদন কৰক।"
+  "Không phát được: {why}. Hãy chọn máy chủ/chất lượng khác, bật Tor/VPN trong VPN & DNS, hoặc báo tác giả tiện ích.": "খেলিব নোৱাৰে: {why}। অন্য চাৰ্ভাৰ/গুণগত মান বাছক, VPN & DNS ত Tor/VPN অন কৰক, বা ইয়াক সম্প্ৰসাৰণ লেখকক প্ৰতিবেদন কৰক।",
+  "không phân giải được tên miền {host} (DNS nhà mạng chặn hoặc tên miền đã chết)": "could not resolve the domain {host} (blocked by your ISP's DNS or the domain is dead)"
 }

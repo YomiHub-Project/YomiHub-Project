@@ -83,7 +83,8 @@ class YomiPlayerNet {
   static final RegExp _ffurlNetworkRegex = RegExp(
     r'ffurl_read\s+returned\s+0xffffff[0-9a-f]+|ffurl_connect|ffurl_open|'
     r'0xffffff9[29]|connection\s+timed\s*out|connection\s+reset|'
-    r'failed\s+to\s+open\s+https?://',
+    r'failed\s+to\s+open\s+https?://|failed\s+to\s+resolve\s+hostname|'
+    r'no\s+address\s+associated',
     caseSensitive: false,
   );
 
@@ -180,9 +181,40 @@ class YomiPlayerNet {
     Duration timeout = const Duration(seconds: 8),
     HttpClient Function()? clientFactory,
   }) async {
-    final start = Uri.tryParse(url.trim());
+    var start = Uri.tryParse(url.trim());
     if (start == null || !(start.scheme == 'http' || start.scheme == 'https')) {
       return null;
+    }
+    // 0.7.1 (Note 9 13/12 13:05): URL là proxy nội bộ 127.0.0.1/yh_hls →
+    // chẩn đoán máy chủ gốc (tham số u) với header gốc (tham số h).
+    if ((start.host == '127.0.0.1' || start.host == 'localhost') &&
+        (start.path == '/yh_hls' || start.path == '/yh_seg')) {
+      final inner = Uri.tryParse(start.queryParameters['u'] ?? '');
+      if (inner == null || !inner.hasScheme) return null;
+      final enc = start.queryParameters['h'];
+      if (enc != null && enc.isNotEmpty) {
+        try {
+          final m = jsonDecode(utf8.decode(base64Url.decode(enc)));
+          if (m is Map) {
+            headers = {
+              ...?headers,
+              for (final e in m.entries) '${e.key}': '${e.value}',
+            };
+          }
+        } catch (_) {}
+      }
+      start = inner;
+    }
+    // DNS trước: nhà mạng chặn tên miền là nguyên nhân hay gặp nhất ở VN.
+    try {
+      await InternetAddress.lookup(start.host).timeout(timeout);
+    } catch (_) {
+      if (InternetAddress.tryParse(start.host) == null) {
+        return tr(
+          'không phân giải được tên miền {host} (DNS nhà mạng chặn hoặc tên miền đã chết)',
+          {'host': start.host},
+        );
+      }
     }
     final client = (clientFactory ?? HttpClient.new)()
       ..connectionTimeout = timeout;

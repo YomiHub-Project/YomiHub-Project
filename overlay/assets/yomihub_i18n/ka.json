@@ -2176,5 +2176,6 @@
   "Ảnh đối chiếu trong tủ:": "საცნობარო ფოტოები თაროზე:",
   "Ấn phẩm / Chưa rõ tập": "სპეციალური ელემენტი / დაუზუსტებელი მოცულობა",
   "Thu gọn thanh bên": "გვერდითი ზოლის ჩაკეცვა",
-  "Mở rộng thanh bên": "გვერდითი ზოლის გაფართოება"
+  "Mở rộng thanh bên": "გვერდითი ზოლის გაფართოება",
+  "không phân giải được tên miền {host} (DNS nhà mạng chặn hoặc tên miền đã chết)": "could not resolve the domain {host} (blocked by your ISP's DNS or the domain is dead)"
 }

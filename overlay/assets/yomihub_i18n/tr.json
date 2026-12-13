@@ -2176,5 +2176,6 @@
   "không kết nối được máy chủ chứa đoạn video {host} (mạng hoặc nhà mạng chặn)": "video parçası sunucusuna {host} bağlanılamadı (ağ veya servis sağlayıcı engeli)",
   "máy chủ chứa đoạn video {host} chặn tải (HTTP {code}) – nguồn đã hết hạn hoặc chặn liên kết": "video parçası sunucusu {host} indirmeyi reddetti (HTTP {code}) – kaynak bağlantısının süresi dolmuş veya yerleştirmeyi engelliyor",
   "máy chủ chứa đoạn video {host} trả về trang web thay vì video (liên kết hết hạn hoặc bị chặn)": "video parçası sunucusu {host} video yerine bir web sayfası döndürdü (bağlantı süresi dolmuş veya engellenmiş)",
-  "Không phát được: {why}. Hãy chọn máy chủ/chất lượng khác, bật Tor/VPN trong VPN & DNS, hoặc báo tác giả tiện ích.": "Oynatılamıyor: {why}. Başka bir sunucu/kalite seçin, VPN ve DNS'ten Tor/VPN'i açın veya uzantı yazarına bildirin."
+  "Không phát được: {why}. Hãy chọn máy chủ/chất lượng khác, bật Tor/VPN trong VPN & DNS, hoặc báo tác giả tiện ích.": "Oynatılamıyor: {why}. Başka bir sunucu/kalite seçin, VPN ve DNS'ten Tor/VPN'i açın veya uzantı yazarına bildirin.",
+  "không phân giải được tên miền {host} (DNS nhà mạng chặn hoặc tên miền đã chết)": "{host} alan adı çözümlenemedi (servis sağlayıcının DNS'i engelliyor veya alan adı kapalı)"
 }

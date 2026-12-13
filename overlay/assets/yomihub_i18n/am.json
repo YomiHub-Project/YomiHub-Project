@@ -2176,5 +2176,6 @@
   "Ảnh đối chiếu trong tủ:": "በመደርደሪያ ላይ ያሉ የማጣቀሻ ፎቶዎች፡-",
   "Ấn phẩm / Chưa rõ tập": "ልዩ ንጥል / ያልተገለጸ መጠን",
   "Thu gọn thanh bên": "የጎን አሞሌን ሰብስብ",
-  "Mở rộng thanh bên": "የጎን አሞሌን ዘርጋ"
+  "Mở rộng thanh bên": "የጎን አሞሌን ዘርጋ",
+  "không phân giải được tên miền {host} (DNS nhà mạng chặn hoặc tên miền đã chết)": "could not resolve the domain {host} (blocked by your ISP's DNS or the domain is dead)"
 }

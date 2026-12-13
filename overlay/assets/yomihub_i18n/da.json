@@ -2176,5 +2176,6 @@
   "Ảnh đối chiếu trong tủ:": "Referencebilleder på hylde:",
   "Ấn phẩm / Chưa rõ tập": "Speciel vare / uspecificeret volumen",
   "Thu gọn thanh bên": "Skjul sidebjælken",
-  "Mở rộng thanh bên": "Udvid sidebjælken"
+  "Mở rộng thanh bên": "Udvid sidebjælken",
+  "không phân giải được tên miền {host} (DNS nhà mạng chặn hoặc tên miền đã chết)": "could not resolve the domain {host} (blocked by your ISP's DNS or the domain is dead)"
 }

@@ -2176,5 +2176,6 @@
   "Ảnh đối chiếu trong tủ:": "શેલ્ફ પરના સંદર્ભ ફોટા:",
   "Ấn phẩm / Chưa rõ tập": "વિશિષ્ટ આઇટમ / અસ્પષ્ટ વોલ્યુમ",
   "Thu gọn thanh bên": "સાઇડબારને સંકુચિત કરો",
-  "Mở rộng thanh bên": "સાઇડબાર વિસ્તૃત કરો"
+  "Mở rộng thanh bên": "સાઇડબાર વિસ્તૃત કરો",
+  "không phân giải được tên miền {host} (DNS nhà mạng chặn hoặc tên miền đã chết)": "could not resolve the domain {host} (blocked by your ISP's DNS or the domain is dead)"
 }

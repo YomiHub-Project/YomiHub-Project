@@ -2176,5 +2176,6 @@
   "Ảnh đối chiếu trong tủ:": "அலமாரியில் உள்ள குறிப்பு புகைப்படங்கள்:",
   "Ấn phẩm / Chưa rõ tập": "சிறப்பு உருப்படி / குறிப்பிடப்படாத தொகுதி",
   "Thu gọn thanh bên": "பக்கப்பட்டியைச் சுருக்கவும்",
-  "Mở rộng thanh bên": "பக்கப்பட்டியை விரிவாக்கு"
+  "Mở rộng thanh bên": "பக்கப்பட்டியை விரிவாக்கு",
+  "không phân giải được tên miền {host} (DNS nhà mạng chặn hoặc tên miền đã chết)": "could not resolve the domain {host} (blocked by your ISP's DNS or the domain is dead)"
 }

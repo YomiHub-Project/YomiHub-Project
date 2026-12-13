@@ -2176,5 +2176,6 @@
   "không kết nối được máy chủ chứa đoạn video {host} (mạng hoặc nhà mạng chặn)": "تعذّر الاتصال بخادم مقاطع الفيديو {host} (حظر من الشبكة أو مزوّد الخدمة)",
   "máy chủ chứa đoạn video {host} chặn tải (HTTP {code}) – nguồn đã hết hạn hoặc chặn liên kết": "رفض خادم مقاطع الفيديو {host} التنزيل (HTTP {code}) – رابط المصدر منتهٍ أو يمنع التضمين",
   "máy chủ chứa đoạn video {host} trả về trang web thay vì video (liên kết hết hạn hoặc bị chặn)": "أعاد خادم مقاطع الفيديو {host} صفحة ويب بدل الفيديو (الرابط منتهٍ أو محظور)",
-  "Không phát được: {why}. Hãy chọn máy chủ/chất lượng khác, bật Tor/VPN trong VPN & DNS, hoặc báo tác giả tiện ích.": "تعذّر التشغيل: {why}. اختر خادمًا أو جودة أخرى، أو فعّل Tor/VPN في VPN وDNS، أو أبلغ مؤلف الإضافة."
+  "Không phát được: {why}. Hãy chọn máy chủ/chất lượng khác, bật Tor/VPN trong VPN & DNS, hoặc báo tác giả tiện ích.": "تعذّر التشغيل: {why}. اختر خادمًا أو جودة أخرى، أو فعّل Tor/VPN في VPN وDNS، أو أبلغ مؤلف الإضافة.",
+  "không phân giải được tên miền {host} (DNS nhà mạng chặn hoặc tên miền đã chết)": "تعذّر تحليل النطاق {host} (محظور من DNS مزوّد الخدمة أو النطاق متوقف)"
 }

@@ -2176,5 +2176,6 @@
   "Ảnh đối chiếu trong tủ:": "Referenční fotografie na poličce:",
   "Ấn phẩm / Chưa rõ tập": "Zvláštní položka / nespecifikovaný objem",
   "Thu gọn thanh bên": "Sbalit postranní panel",
-  "Mở rộng thanh bên": "Rozbalte postranní panel"
+  "Mở rộng thanh bên": "Rozbalte postranní panel",
+  "không phân giải được tên miền {host} (DNS nhà mạng chặn hoặc tên miền đã chết)": "could not resolve the domain {host} (blocked by your ISP's DNS or the domain is dead)"
 }

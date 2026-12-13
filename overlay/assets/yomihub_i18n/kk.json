@@ -2176,5 +2176,6 @@
   "Ảnh đối chiếu trong tủ:": "Сөредегі анықтамалық фотосуреттер:",
   "Ấn phẩm / Chưa rõ tập": "Арнайы элемент / анықталмаған көлем",
   "Thu gọn thanh bên": "Бүйірлік тақтаны жию",
-  "Mở rộng thanh bên": "Бүйірлік тақтаны кеңейтіңіз"
+  "Mở rộng thanh bên": "Бүйірлік тақтаны кеңейтіңіз",
+  "không phân giải được tên miền {host} (DNS nhà mạng chặn hoặc tên miền đã chết)": "could not resolve the domain {host} (blocked by your ISP's DNS or the domain is dead)"
 }

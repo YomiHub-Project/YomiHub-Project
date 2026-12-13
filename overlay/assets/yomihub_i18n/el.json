@@ -2176,5 +2176,6 @@
   "Ảnh đối chiếu trong tủ:": "Φωτογραφίες αναφοράς στο ράφι:",
   "Ấn phẩm / Chưa rõ tập": "Ειδικό στοιχείο / απροσδιόριστος τόμος",
   "Thu gọn thanh bên": "Σύμπτυξη πλαϊνής γραμμής",
-  "Mở rộng thanh bên": "Αναπτύξτε την πλαϊνή γραμμή"
+  "Mở rộng thanh bên": "Αναπτύξτε την πλαϊνή γραμμή",
+  "không phân giải được tên miền {host} (DNS nhà mạng chặn hoặc tên miền đã chết)": "could not resolve the domain {host} (blocked by your ISP's DNS or the domain is dead)"
 }

@@ -2176,5 +2176,6 @@
   "Ảnh đối chiếu trong tủ:": "Referensbilder på hyllan:",
   "Ấn phẩm / Chưa rõ tập": "Specialobjekt / ospecificerad volym",
   "Thu gọn thanh bên": "Dölj sidofältet",
-  "Mở rộng thanh bên": "Expandera sidofältet"
+  "Mở rộng thanh bên": "Expandera sidofältet",
+  "không phân giải được tên miền {host} (DNS nhà mạng chặn hoặc tên miền đã chết)": "could not resolve the domain {host} (blocked by your ISP's DNS or the domain is dead)"
 }

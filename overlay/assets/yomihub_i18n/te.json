@@ -2176,5 +2176,6 @@
   "Ảnh đối chiếu trong tủ:": "షెల్ఫ్‌లో సూచన ఫోటోలు:",
   "Ấn phẩm / Chưa rõ tập": "ప్రత్యేక అంశం / పేర్కొనబడని వాల్యూమ్",
   "Thu gọn thanh bên": "సైడ్‌బార్‌ను కుదించు",
-  "Mở rộng thanh bên": "సైడ్‌బార్‌ని విస్తరించండి"
+  "Mở rộng thanh bên": "సైడ్‌బార్‌ని విస్తరించండి",
+  "không phân giải được tên miền {host} (DNS nhà mạng chặn hoặc tên miền đã chết)": "could not resolve the domain {host} (blocked by your ISP's DNS or the domain is dead)"
 }

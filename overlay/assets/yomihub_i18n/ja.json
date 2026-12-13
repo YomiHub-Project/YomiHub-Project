@@ -2176,5 +2176,6 @@
   "không kết nối được máy chủ chứa đoạn video {host} (mạng hoặc nhà mạng chặn)": "動画セグメントのサーバー {host} に接続できません（ネットワークまたはプロバイダーによるブロック）",
   "máy chủ chứa đoạn video {host} chặn tải (HTTP {code}) – nguồn đã hết hạn hoặc chặn liên kết": "動画セグメントのサーバー {host} がダウンロードを拒否しました（HTTP {code}）。ソースのリンクが期限切れか埋め込みを禁止しています",
   "máy chủ chứa đoạn video {host} trả về trang web thay vì video (liên kết hết hạn hoặc bị chặn)": "動画セグメントのサーバー {host} が動画ではなくウェブページを返しました（リンク期限切れまたはブロック）",
-  "Không phát được: {why}. Hãy chọn máy chủ/chất lượng khác, bật Tor/VPN trong VPN & DNS, hoặc báo tác giả tiện ích.": "再生できません：{why}。別のサーバー／画質を選ぶ、VPN と DNS で Tor/VPN をオンにする、または拡張機能の作者に報告してください。"
+  "Không phát được: {why}. Hãy chọn máy chủ/chất lượng khác, bật Tor/VPN trong VPN & DNS, hoặc báo tác giả tiện ích.": "再生できません：{why}。別のサーバー／画質を選ぶ、VPN と DNS で Tor/VPN をオンにする、または拡張機能の作者に報告してください。",
+  "không phân giải được tên miền {host} (DNS nhà mạng chặn hoặc tên miền đã chết)": "ドメイン {host} を名前解決できません（プロバイダーの DNS によるブロック、またはドメイン停止）"
 }

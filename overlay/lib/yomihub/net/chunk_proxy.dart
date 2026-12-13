@@ -5,6 +5,7 @@ import 'dart:io';
 import 'package:mangayomi/services/http/m_client.dart';
 import 'package:mangayomi/utils/log/logger.dart';
 import 'package:mangayomi/yomihub/browser/adblock.dart';
+import 'package:mangayomi/yomihub/net/doh_fallback.dart';
 import 'package:mangayomi/yomihub/prefs/yomi_prefs.dart';
 import 'package:mangayomi/yomihub/vpn/vpn_state.dart';
 
@@ -177,7 +178,10 @@ class YomiHlsAdFilter {
   );
 
   static bool needs(String url) {
-    if (!enabled || cfPort == 0) return false;
+    // 0.7.1: luôn qua proxy nội bộ (kể cả khi tắt lọc quảng cáo) để bắt được
+    // tên miền bị nhà mạng chặn DNS; tắt lọc + DNS tốt → proxy chuyển 302
+    // về máy chủ gốc như trước.
+    if (cfPort == 0) return false;
     final u = url.toLowerCase();
     return u.startsWith('http') &&
         u.contains('.m3u8') &&
@@ -204,8 +208,13 @@ class YomiHlsAdFilter {
     }
   }
 
+  static Future<HttpClient> _clientFor(Uri u) async =>
+      (await YomiDohFallback.ipsIfBlocked(u.host)) != null
+      ? YomiDohFallback.client
+      : _client;
+
   static Future<String?> _fetch(Uri u, Map<String, String> h) async {
-    final req = await _client.getUrl(u);
+    final req = await (await _clientFor(u)).getUrl(u);
     h.forEach((k, v) {
       if (k.toLowerCase() != 'host') req.headers.set(k, v);
     });
@@ -226,7 +235,7 @@ class YomiHlsAdFilter {
   }
 
   /// Removes spliced-in ad blocks from a media playlist. Public for tests.
-  static String filterPlaylist(String body, Uri base, {String Function(Uri)? proxify}) {
+  static String filterPlaylist(String body, Uri base, {String Function(Uri)? proxify, bool dropAds = true}) {
     final lines = const LineSplitter().convert(body);
     if (lines.any((l) => l.startsWith('#EXT-X-STREAM-INF'))) {
       // master playlist: send the variants through the filter too
@@ -286,7 +295,7 @@ class YomiHlsAdFilter {
     }
     final tail = pending; // e.g. #EXT-X-ENDLIST
     var keep = List<bool>.filled(blocks.length, true);
-    if (blocks.length > 1) {
+    if (blocks.length > 1 && dropAds) {
       final total = blockDur.fold<double>(0, (a, b) => a + b);
       final bySig = <String, double>{};
       for (var i = 0; i < blocks.length; i++) {
@@ -319,6 +328,85 @@ class YomiHlsAdFilter {
     return out.join('\n');
   }
 
+  /// 0.7.1: đoạn video / khoá / map nằm trên tên miền bị chặn DNS → đi qua
+  /// `/yh_seg` (tải bằng IP DoH). Đoạn trên tên miền tốt vẫn đi thẳng.
+  static Future<String> proxifyBlockedSegments(String text, String enc) async {
+    final lines = const LineSplitter().convert(text);
+    final hosts = <String>{};
+    final uriAttr = RegExp(r'URI="(https?://[^"]+)"');
+    for (final l in lines) {
+      if (l.startsWith('http') && !l.startsWith('http://127.0.0.1')) {
+        final host = Uri.tryParse(l.trim())?.host;
+        if (host != null && host.isNotEmpty) hosts.add(host);
+      } else if (l.startsWith('#') && l.contains('URI="')) {
+        for (final m in uriAttr.allMatches(l)) {
+          final host = Uri.tryParse(m.group(1)!)?.host;
+          if (host != null && host.isNotEmpty) hosts.add(host);
+        }
+      }
+    }
+    final blocked = <String>{};
+    for (final host in hosts) {
+      if ((await YomiDohFallback.ipsIfBlocked(host)) != null) blocked.add(host);
+    }
+    if (blocked.isEmpty) return text;
+    String seg(String url) =>
+        'http://127.0.0.1:$cfPort/yh_seg?u=${Uri.encodeComponent(url)}&h=$enc';
+    final out = <String>[];
+    for (final l in lines) {
+      if (l.startsWith('http') && !l.startsWith('http://127.0.0.1')) {
+        final host = Uri.tryParse(l.trim())?.host ?? '';
+        out.add(blocked.contains(host) ? seg(l.trim()) : l);
+      } else if (l.startsWith('#') && l.contains('URI="')) {
+        out.add(l.replaceAllMapped(uriAttr, (m) {
+          final host = Uri.tryParse(m.group(1)!)?.host ?? '';
+          return blocked.contains(host) ? 'URI="${seg(m.group(1)!)}"' : m.group(0)!;
+        }));
+      } else {
+        out.add(l);
+      }
+    }
+    return out.join('\n');
+  }
+
+  /// `/yh_seg?u=…&h=…`: tải một đoạn/khoá qua IP DoH, chuyển tiếp Range.
+  static Future<void> handleSegment(HttpRequest request) async {
+    final response = request.response;
+    try {
+      final target = Uri.parse(request.uri.queryParameters['u'] ?? '');
+      final h = _headers(request.uri.queryParameters['h']);
+      final req = await (await _clientFor(target)).getUrl(target);
+      h.forEach((k, v) {
+        if (k.toLowerCase() != 'host') req.headers.set(k, v);
+      });
+      final range = request.headers.value(HttpHeaders.rangeHeader);
+      if (range != null) req.headers.set(HttpHeaders.rangeHeader, range);
+      final res = await req.close().timeout(const Duration(seconds: 30));
+      response.statusCode = res.statusCode;
+      for (final name in const [
+        HttpHeaders.contentTypeHeader,
+        HttpHeaders.contentRangeHeader,
+        HttpHeaders.acceptRangesHeader,
+      ]) {
+        final v = res.headers.value(name);
+        if (v != null) response.headers.set(name, v);
+      }
+      if (res.contentLength >= 0) response.contentLength = res.contentLength;
+      await response.addStream(res);
+      await response.close();
+    } catch (e) {
+      AppLogger.logOnce(
+        'hls-seg:${request.uri.queryParameters['u']?.split('/').take(3).join('/')}',
+        '[Trình phát] Proxy DNS không tải được đoạn video (${e.runtimeType})',
+        logLevel: LogLevel.warning,
+      );
+      try {
+        response.statusCode = HttpStatus.badGateway;
+        await response.close();
+      } catch (_) {}
+    }
+  }
+
   static String _absUriAttr(String l, Uri base) {
     if (!l.startsWith('#') || !l.contains('URI="')) return l;
     return l.replaceAllMapped(RegExp(r'URI="([^"]+)"'),
@@ -332,6 +420,15 @@ class YomiHlsAdFilter {
       target = Uri.parse(request.uri.queryParameters['u'] ?? '');
       final enc = request.uri.queryParameters['h'];
       final h = _headers(enc);
+      final dnsBlocked =
+          (await YomiDohFallback.ipsIfBlocked(target.host)) != null;
+      if (!enabled && !dnsBlocked) {
+        // Tắt lọc quảng cáo, DNS tốt: để trình phát đi thẳng như trước.
+        response.statusCode = HttpStatus.found;
+        response.headers.set(HttpHeaders.locationHeader, target.toString());
+        await response.close();
+        return;
+      }
       // 0.6.4 (logs 13, 20/11 21:45 "Failed to open http://127.0.0.1:…/yh_hls"):
       // the playlist fetch could hang or fail (proxy/Tor/CDN reset) and the
       // 502 made mpv give up on a server that plays fine directly. Bound the
@@ -344,12 +441,14 @@ class YomiHlsAdFilter {
         await response.close();
         return;
       }
-      final text = filterPlaylist(
+      var text = filterPlaylist(
         body,
         target,
+        dropAds: enabled,
         proxify: (u) =>
             'http://127.0.0.1:$cfPort/yh_hls?u=${Uri.encodeComponent(u.toString())}&h=${enc ?? ''}',
       );
+      text = await proxifyBlockedSegments(text, enc ?? '');
       response.statusCode = HttpStatus.ok;
       response.headers.set(HttpHeaders.contentTypeHeader, 'application/vnd.apple.mpegurl');
       // 0.4.9: a sized (non-chunked) reply, so mpv/ffmpeg treat the playlist

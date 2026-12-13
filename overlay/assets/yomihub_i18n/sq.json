@@ -2176,5 +2176,6 @@
   "Ảnh đối chiếu trong tủ:": "Fotot e referencës në raft:",
   "Ấn phẩm / Chưa rõ tập": "Artikull i veçantë / vëllim i paspecifikuar",
   "Thu gọn thanh bên": "Palos shiritin anësor",
-  "Mở rộng thanh bên": "Zgjero shiritin anësor"
+  "Mở rộng thanh bên": "Zgjero shiritin anësor",
+  "không phân giải được tên miền {host} (DNS nhà mạng chặn hoặc tên miền đã chết)": "could not resolve the domain {host} (blocked by your ISP's DNS or the domain is dead)"
 }

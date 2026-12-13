@@ -2176,5 +2176,6 @@
   "Ảnh đối chiếu trong tủ:": "Sangguniang mga larawan sa istante:",
   "Ấn phẩm / Chưa rõ tập": "Espesyal na item / hindi natukoy na dami",
   "Thu gọn thanh bên": "I-collapse ang sidebar",
-  "Mở rộng thanh bên": "Palawakin ang sidebar"
+  "Mở rộng thanh bên": "Palawakin ang sidebar",
+  "không phân giải được tên miền {host} (DNS nhà mạng chặn hoặc tên miền đã chết)": "could not resolve the domain {host} (blocked by your ISP's DNS or the domain is dead)"
 }

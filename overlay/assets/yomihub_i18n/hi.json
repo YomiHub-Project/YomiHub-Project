@@ -2176,5 +2176,6 @@
   "không kết nối được máy chủ chứa đoạn video {host} (mạng hoặc nhà mạng chặn)": "वीडियो खंड सर्वर {host} से कनेक्ट नहीं हो सका (नेटवर्क या प्रदाता द्वारा अवरोध)",
   "máy chủ chứa đoạn video {host} chặn tải (HTTP {code}) – nguồn đã hết hạn hoặc chặn liên kết": "वीडियो खंड सर्वर {host} ने डाउनलोड से इनकार किया (HTTP {code}) – स्रोत लिंक की अवधि समाप्त है या एम्बेड रोकता है",
   "máy chủ chứa đoạn video {host} trả về trang web thay vì video (liên kết hết hạn hoặc bị chặn)": "वीडियो खंड सर्वर {host} ने वीडियो की जगह वेब पेज लौटाया (लिंक की अवधि समाप्त या अवरुद्ध)",
-  "Không phát được: {why}. Hãy chọn máy chủ/chất lượng khác, bật Tor/VPN trong VPN & DNS, hoặc báo tác giả tiện ích.": "चला नहीं सके: {why}। दूसरा सर्वर/गुणवत्ता चुनें, VPN और DNS में Tor/VPN चालू करें, या एक्सटेंशन लेखक को बताएँ।"
+  "Không phát được: {why}. Hãy chọn máy chủ/chất lượng khác, bật Tor/VPN trong VPN & DNS, hoặc báo tác giả tiện ích.": "चला नहीं सके: {why}। दूसरा सर्वर/गुणवत्ता चुनें, VPN और DNS में Tor/VPN चालू करें, या एक्सटेंशन लेखक को बताएँ।",
+  "không phân giải được tên miền {host} (DNS nhà mạng chặn hoặc tên miền đã chết)": "डोमेन {host} रिज़ॉल्व नहीं हो सका (प्रदाता के DNS ने रोका या डोमेन बंद है)"
 }

@@ -2176,5 +2176,6 @@
   "không kết nối được máy chủ chứa đoạn video {host} (mạng hoặc nhà mạng chặn)": "не удалось подключиться к серверу видеосегментов {host} (блокировка сети или провайдера)",
   "máy chủ chứa đoạn video {host} chặn tải (HTTP {code}) – nguồn đã hết hạn hoặc chặn liên kết": "сервер видеосегментов {host} отказал в загрузке (HTTP {code}) – ссылка источника устарела или запрещает встраивание",
   "máy chủ chứa đoạn video {host} trả về trang web thay vì video (liên kết hết hạn hoặc bị chặn)": "сервер видеосегментов {host} вернул веб-страницу вместо видео (ссылка устарела или заблокирована)",
-  "Không phát được: {why}. Hãy chọn máy chủ/chất lượng khác, bật Tor/VPN trong VPN & DNS, hoặc báo tác giả tiện ích.": "Не удаётся воспроизвести: {why}. Выберите другой сервер/качество, включите Tor/VPN в разделе VPN и DNS или сообщите автору расширения."
+  "Không phát được: {why}. Hãy chọn máy chủ/chất lượng khác, bật Tor/VPN trong VPN & DNS, hoặc báo tác giả tiện ích.": "Не удаётся воспроизвести: {why}. Выберите другой сервер/качество, включите Tor/VPN в разделе VPN и DNS или сообщите автору расширения.",
+  "không phân giải được tên miền {host} (DNS nhà mạng chặn hoặc tên miền đã chết)": "не удалось разрешить домен {host} (заблокирован DNS провайдера или домен не работает)"
 }
