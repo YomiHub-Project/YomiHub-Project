@@ -259,3 +259,14 @@ un_058_main.ps1) cần hỗ trợ tham số lọc bước (-RunSteps) kết hợ
 29. **Bản clone trên máy chủ dự án có thể cũ hơn GitHub** (bản 0.6.9 và Yomi-VPN được commit từ phiên khác). Lần 0.7.0 tôi sửa trên bản 0.6.7 nên push bị từ chối. → Luôn `git fetch` + `git status -sb` trước khi sửa; nếu bị sau `origin/main` thì `git merge --ff-only` trước. (11/12/2026)
 
 - **APKPure qua Claude in Chrome (11/12/2026):** tài khoản đang giữ `com.yomihub.app` là `Kiritokmn` (không phải `Kiritokmn1`). file_upload tối đa ~10 MB mỗi lần, nên chia APK thành phần 9 MB, ghép trong trang bằng `new File`, kiểm tra SHA-256, rồi gán ô tải lên bằng `DataTransfer`. Khi một bản đang chờ duyệt, console khóa nút tải lên, nên mỗi lần chỉ gửi được một APK.
+
+## Bài học 0.7.1 (13/12/2026)
+- **Dart `whenComplete(() => x.remove(k))`**: callback dạng mũi tên trả về giá trị của `remove` (chính Future đang chờ) → Future tự chờ chính nó, treo vĩnh viễn. Viết callback dạng khối `{ x.remove(k); }`.
+- **PowerShell không phân biệt hoa thường tên biến**: `$O`/`$o`, `$T`/`$t` (kể cả tham số hàm) là MỘT biến – đã làm hỏng 2 job 0.7.1. Đặt tên khác hẳn (`$OUT`, `$LOG`).
+- **Hàm PowerShell dùng `Write-Output` để ghi log** sẽ trộn dòng log vào giá trị trả về → `$ret.Prop` lỗi dưới StrictMode. Ghi log bằng `Write-Host`/`Add-Content`.
+- **PowerShell 5 + `$ErrorActionPreference='Stop'` + `native.exe 2>&1`**: mọi dòng stderr (adb in "Performing Push Install" ra stderr) thành lỗi dừng. Dùng `Continue` quanh lệnh native hoặc `cmd /c "… 2>&1"`.
+- **Bản vá của Antigravity phải rà như mã người khác**: r1 có 4 hồi quy test + gọi hàm không tồn tại; script AVD r2 hỏng 2 lỗi ngay lần chạy đầu. Luôn `git apply --check`, `rg` hàm được gọi, chạy test trước khi tin.
+- **uiautomator không đọc được nhãn Flutter đáng tin** (AVD Android 6): chạm theo nhãn hụt, 1 lần chạm nhầm mở trình duyệt hệ thống. Kiểm tay/computer use bằng ảnh chụp đúng tỉ lệ; regex kiểm chữ phải có ranh giới từ (`\bComic\b` – "comical" trong mô tả phim gây báo nhầm).
+- **"Không xem được phim" có 2 nguyên nhân khác nhau**: CDN trả 403 (lỗi nguồn) và DNS nhà mạng chặn tên miền (NXDOMAIN, DoH phân giải được). Kiểm `nslookup` + DoH trước khi sửa trình phát. Lần mở đầu qua proxy 127.0.0.1 có thể lỗi chập chờn – mở lại phát được (để 0.7.2).
+- **adb với Note 9 chập chờn qua USB** dù Windows vẫn thấy ADB Interface: thêm `adb wait-for-device`, kiểm `adb devices` ngay trước mỗi lần chạy, đổi cáp/cổng.
+- **Sửa changelog sau khi đóng gói ⇒ phải chạy lại `pack` (+`a6copy`,`verify`)**; pack tạo lại Setup.exe/appxbundle nên SHA đổi → cập nhật README/website theo `SHA256SUMS` mới, không dùng số cũ.
