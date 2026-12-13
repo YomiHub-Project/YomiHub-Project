@@ -1,0 +1,6 @@
+origin: https://a.kvp1202.com/20261016/pD1jsW6Z/index.m3u8
+header: Referer, User-Agent
+origin m3u8 -> 200 loc= type=application/vnd.apple.mpegurl len=99 head=#EXTM3U #EXT-X-STREAM-INF:PROGRAM-ID=1,BANDWIDTH=3500000,RESOLUTION=1920x1080 3500kb/hls/index.m3u8
+origin no-hdr -> 200 loc= type=application/vnd.apple.mpegurl len=99 head=#EXTM3U #EXT-X-STREAM-INF:PROGRAM-ID=1,BANDWIDTH=3500000,RESOLUTION=1920x1080 3500kb/hls/index.m3u8
+proxy -> 200 loc= type=application/vnd.apple.mpegurl len=422 head=#EXTM3U #EXT-X-STREAM-INF:PROGRAM-ID=1,BANDWIDTH=3500000,RESOLUTION=1920x1080 http://127.0.0.1:63852/yh_hls?u=https%3A%2F%2Fa.kvp1202.com%2F20261016%2FpD1jsW6Z%
+YomiHub dang chay: 1; cong: 63852,47351

@@ -1,0 +1,35 @@
+=== Kiem goi Windows 0.7.1 cuoi ===
+16:00:12 SHA Install-YomiHub.bat: KHOP
+16:00:12 SHA Install-YomiHub.ps1: KHOP
+16:00:16 SHA YomiHub-0.7.1-arm64-v8a.apk: KHOP
+16:00:32 SHA YomiHub-0.7.1-armeabi-v7a.apk: KHOP
+16:00:32 SHA YomiHub-0.7.1-changelog.md: KHOP
+16:01:07 SHA YomiHub-0.7.1-windows-x64.appxbundle: KHOP
+16:01:28 SHA YomiHub-0.7.1-windows-x64.zip: KHOP
+16:01:42 SHA YomiHub-0.7.1-windows-x64-Setup.exe: KHOP
+16:01:46 SHA YomiHub-0.7.1-x86_64.apk: KHOP
+16:01:46 SHA YomiHub-RootCA.cer: KHOP
+16:01:53 SHA YumiHub-Android-TV-0.7.1-arm64-v8a.apk: KHOP
+16:02:03 SHA YumiHub-Android-TV-0.7.1-armeabi-v7a.apk: KHOP
+16:02:33 SHA YumiHub-Android-TV-0.7.1-x86_64.apk: KHOP
+16:02:34 SHA YumiHub-SamsungTV-0.7.1.wgt: KHOP
+16:02:34 SHA YumiHub-SamsungTV-0.7.1.wgt.sha256: KHOP
+16:02:34 TRUOC: DisplayVersion=0.7.0 Install=C:\Users\<user>\AppData\Local\YomiHub dang chay=0
+16:02:34 TRUOC exe: 0.7.0+64
+16:04:02 Setup /quiet exit=0 (88s)
+16:04:02 SAU: DisplayVersion=0.7.1 Install=C:\Users\<user>\AppData\Local\YomiHub Uninstall="C:\Users\<user>\AppData\Local\YomiHub\Uninstall YomiHub.exe"
+16:04:02 SAU exe: File=0.7.1+10065 Product=0.7.1+10065
+16:04:02   yomihub_bin\bridge\lib : True
+16:04:02   yomihub_bin\mes : True
+16:04:02   yomihub_bin\tor : True
+16:04:02   data\flutter_assets : True
+16:09:09 Portable exe: \audit\audit-0.7.1\scratch\win_portable_final\YomiHub.exe File=0.7.1+10065
+16:09:09   portable yomihub_bin\bridge\lib : True
+16:09:09   portable yomihub_bin\mes : True
+16:09:09   portable yomihub_bin\tor : True
+16:09:09 Appxbundle muc: YomiHub_x64.appx, AppxBlockMap.xml, [Content_Types].xml, AppxSignature.p7x
+16:09:09 BundleManifest: Version="5.0" Version="0.7.1.0" Version="10.0.14393.0"
+16:14:43 Chu ky appx: UnknownError Signer=CN=YomiHub, O=YomiHub, C=VN
+16:14:43 RootCA trong LocalMachine\Root: 0 ; CurrentUser\Root: 0
+16:14:44 Appx da cai: YomiHub.YomiGameModLauncher 0.1.1.0
+16:14:44 XONG
