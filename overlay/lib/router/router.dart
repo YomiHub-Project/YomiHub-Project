@@ -96,10 +96,24 @@ final GlobalKey<NavigatorState> navigatorKey = GlobalKey<NavigatorState>();
 GoRouter router(Ref ref) {
   final router = RouterNotifier();
   final hiddenItems = ref.read(hideItemsStateProvider);
-  final initLocation = ref
+  const tvExcluded = {
+    '/MangaLibrary',
+    '/NovelLibrary',
+    '/playBooks',
+    '/booru',
+    '/bookshelf',
+  };
+  final filteredInit = ref
       .watch(navigationOrderStateProvider)
-      .where((e) => !hiddenItems.contains(e))
-      .first;
+      .where(
+        (e) =>
+            !hiddenItems.contains(e) &&
+            (!(isTv || kIsTvBuild) || !tvExcluded.contains(e)),
+      )
+      .toList();
+  final initLocation = filteredInit.isNotEmpty
+      ? filteredInit.first
+      : ((isTv || kIsTvBuild) ? '/AnimeLibrary' : '/MangaLibrary');
 
   return GoRouter(
     observers: [BotToastNavigatorObserver(), CrashRouteObserver()],
@@ -179,8 +193,9 @@ class RouterNotifier extends ChangeNotifier {
         _branch(
           _genericRoute<String?>(
             name: "MangaLibrary",
-            builder: (id) =>
-                LibraryScreen(itemType: ItemType.manga, presetInput: id),
+            builder: (id) => kIsTvBuild
+                ? const _TvRemovedScreen()
+                : LibraryScreen(itemType: ItemType.manga, presetInput: id),
           ),
         ),
         _branch(
@@ -193,8 +208,9 @@ class RouterNotifier extends ChangeNotifier {
         _branch(
           _genericRoute<String?>(
             name: "NovelLibrary",
-            builder: (id) =>
-                LibraryScreen(itemType: ItemType.novel, presetInput: id),
+            builder: (id) => kIsTvBuild
+                ? const _TvRemovedScreen()
+                : LibraryScreen(itemType: ItemType.novel, presetInput: id),
           ),
         ),
         // YomiHub 0.1.5: Google Play Books beside Comic / Film / Novel.
@@ -279,8 +295,14 @@ class RouterNotifier extends ChangeNotifier {
     _genericRoute(name: "qr", child: const YomiQrScreen()),
     _genericRoute(name: "microg", child: const MicroGScreen()),
     _genericRoute(name: "healthConnect", child: const HealthConnectScreen()),
-    _genericRoute(name: "playBooksSettings", child: const PlayBooksSettingsScreen()),
-    _genericRoute(name: "booruSettings", child: const BooruSettingsScreen()),
+    _genericRoute(
+      name: "playBooksSettings",
+      child: kIsTvBuild ? const _TvRemovedScreen() : const PlayBooksSettingsScreen(),
+    ),
+    _genericRoute(
+      name: "booruSettings",
+      child: kIsTvBuild ? const _TvRemovedScreen() : const BooruSettingsScreen(),
+    ),
     _genericRoute(name: "errorReports", child: const ErrorReportsScreen()),
     _genericRoute(name: "track", child: const TrackScreen()),
     _genericRoute(name: "sync", child: const SyncScreen()),
@@ -299,8 +321,14 @@ class RouterNotifier extends ChangeNotifier {
     ),
     _genericRoute(name: "statistics", child: const StatisticsScreen()),
     _genericRoute(name: "general", child: const GeneralScreen()),
-    _genericRoute(name: "readerMode", child: const ReaderScreen()),
-    _genericRoute(name: "novelReaderMode", child: const NovelReaderScreen()),
+    _genericRoute(
+      name: "readerMode",
+      child: kIsTvBuild ? const _TvRemovedScreen() : const ReaderScreen(),
+    ),
+    _genericRoute(
+      name: "novelReaderMode",
+      child: kIsTvBuild ? const _TvRemovedScreen() : const NovelReaderScreen(),
+    ),
     _genericRoute(name: "browseS", child: const BrowseSScreen()),
     _genericRoute(
       name: "extensionServer",

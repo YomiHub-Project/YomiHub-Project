@@ -191,15 +191,30 @@ class ImageHostBreaker {
   ImageHostBreaker({
     this.threshold = 8,
     this.window = const Duration(seconds: 60),
-    this.cooldown = const Duration(seconds: 30),
+    Duration? cooldown,
+    List<Duration>? cooldownLadder,
     DateTime Function()? clock,
-  }) : _now = clock ?? DateTime.now;
+  }) : cooldown = cooldown ?? const Duration(seconds: 30),
+       cooldownLadder = cooldownLadder ??
+           (cooldown != null
+               ? <Duration>[cooldown]
+               : const <Duration>[
+                   Duration(seconds: 30),
+                   Duration(minutes: 2),
+                   Duration(minutes: 5),
+                 ]),
+       _now = clock ?? DateTime.now;
 
   final int threshold;
   final Duration window;
   final Duration cooldown;
+  final List<Duration> cooldownLadder;
   final DateTime Function() _now;
-  final Map<String, ({int fails, DateTime first, DateTime? openUntil})> _s = {};
+  final Map<
+    String,
+    ({int fails, DateTime first, DateTime? openUntil, int level})
+  >
+  _s = {};
 
   static bool _exempt(String host) {
     final h = host.toLowerCase();
@@ -214,8 +229,14 @@ class ImageHostBreaker {
     if (until == null) return null;
     final left = until.difference(_now());
     if (left <= Duration.zero) {
-      // hết thời gian ngắt: cho 1 lượt thử, lỗi tiếp là ngắt lại ngay
-      _s[host.toLowerCase()] = (fails: threshold - 1, first: _now(), openUntil: null);
+      // hết thời gian ngắt: giữ bậc [level] để nếu thử lại vẫn lỗi thì tăng
+      // thời gian ngắt lũy tiến (30s -> 2m -> 5m).
+      _s[host.toLowerCase()] = (
+        fails: threshold - 1,
+        first: _now(),
+        openUntil: null,
+        level: st?.level ?? 0,
+      );
       return null;
     }
     return left;
@@ -233,17 +254,41 @@ class ImageHostBreaker {
     if (openUntil != null && now.isBefore(openUntil)) return false;
     var fails = 1;
     var first = now;
+    var level = st?.level ?? 0;
     if (st != null && st.openUntil == null && now.difference(st.first) <= window) {
       fails = st.fails + 1;
       first = st.first;
+    } else if (st != null && st.openUntil == null && now.difference(st.first) > window) {
+      level = 0;
     }
     if (fails >= threshold) {
-      _s[k] = (fails: fails, first: first, openUntil: now.add(cooldown));
+      final idx = level < cooldownLadder.length ? level : cooldownLadder.length - 1;
+      final dur = cooldownLadder[idx < 0 ? 0 : idx];
+      final nextLevel = idx + 1;
+      _s[k] = (
+        fails: fails,
+        first: first,
+        openUntil: now.add(dur),
+        level: nextLevel,
+      );
       return true;
     }
-    _s[k] = (fails: fails, first: first, openUntil: null);
+    _s[k] = (fails: fails, first: first, openUntil: null, level: level);
     if (_s.length > 200) _s.remove(_s.keys.first);
     return false;
+  }
+
+  /// Current backoff level (0 = healthy/never tripped, 1 = first trip, ...).
+  int tripLevel(String host) => _s[host.toLowerCase()]?.level ?? 0;
+
+  /// Backoff duration applied on the most recent trip for [host].
+  Duration lastCooldownFor(String host) {
+    final lvl = tripLevel(host);
+    if (lvl <= 0 || cooldownLadder.isEmpty) return cooldown;
+    final idx = (lvl - 1) < cooldownLadder.length
+        ? (lvl - 1)
+        : cooldownLadder.length - 1;
+    return cooldownLadder[idx];
   }
 
   void success(String host) {

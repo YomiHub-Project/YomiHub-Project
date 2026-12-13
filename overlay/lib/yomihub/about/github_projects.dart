@@ -1909,6 +1909,15 @@ const yomiGithubProjects = <YomiGhGroup>[
       'https://deepwiki.com/khoadng/Boorusama/6-development-guide',
     ]),
   ]),
+  // 0.7.1: bổ sung 2 repo mã nguồn mở hợp lệ còn thiếu từ Project_GitHub_Full
+  YomiGhGroup('Dự án bổ sung 0.7.1', [
+    YomiGhProject('DevTools Project – KITTI Track Collection (0.7.1)', [
+      'https://github.com/aljosaosep/kitti-track-collection',
+    ]),
+    YomiGhProject('Free Claude Code (0.7.1)', [
+      'https://github.com/Alishahryar1/free-claude-code',
+    ]),
+  ]),
 ];
 
 class GithubProjectsScreen extends StatefulWidget {

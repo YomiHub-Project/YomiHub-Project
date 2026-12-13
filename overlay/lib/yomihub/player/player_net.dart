@@ -1,5 +1,9 @@
+import 'dart:convert';
+import 'dart:io';
+
 import 'package:media_kit/media_kit.dart';
 import 'package:mangayomi/utils/log/logger.dart';
+import 'package:mangayomi/yomihub/i18n/yomi_tr.dart';
 import 'package:mangayomi/yomihub/vpn/vpn_state.dart';
 
 /// YomiHub 0.5.3 (logs 3: "Shorts FapReel (18+): lỗi phát video: Failed to
@@ -72,5 +76,216 @@ class YomiPlayerNet {
       final native = player.platform;
       if (native is NativePlayer) await native.setProperty('http-proxy', '');
     } catch (_) {}
+  }
+
+  static int _tempUriSeq = 0;
+
+  static final RegExp _ffurlNetworkRegex = RegExp(
+    r'ffurl_read\s+returned\s+0xffffff[0-9a-f]+|ffurl_connect|ffurl_open|'
+    r'0xffffff9[29]|connection\s+timed\s*out|connection\s+reset|'
+    r'failed\s+to\s+open\s+https?://',
+    caseSensitive: false,
+  );
+
+  /// True when [raw] is an inline RFC-2397 `data:` URI (for example
+  /// `data:application/x-mpegURL;base64,...`) that libmpv/ffmpeg cannot open
+  /// directly and may misinterpret as a relative local file path.
+  static bool isDataUri(String raw) =>
+      raw.trimLeft().toLowerCase().startsWith('data:');
+
+  /// Materializes `data:` URIs (such as base64-encoded HLS playlists) into a
+  /// temporary local file so libmpv opens it cleanly on Android and Windows.
+  /// Returns `(resource, isLocal, tempFilePath)`. Non-data URIs pass through.
+  static Future<({String resource, bool isLocal, String? tempFilePath})>
+  resolvePlayableSource(
+    String rawResource, {
+    required bool isLocal,
+    Directory? tempDir,
+  }) async {
+    final trimmed = rawResource.trim();
+    if (isLocal || !isDataUri(trimmed)) {
+      return (resource: rawResource, isLocal: isLocal, tempFilePath: null);
+    }
+    final comma = trimmed.indexOf(',');
+    if (comma <= 5) {
+      return (resource: rawResource, isLocal: isLocal, tempFilePath: null);
+    }
+    final meta = trimmed.substring(5, comma).toLowerCase();
+    final payload = trimmed.substring(comma + 1);
+    final isBase64 = meta.split(';').any((part) => part.trim() == 'base64');
+
+    final List<int> bytes;
+    try {
+      if (isBase64) {
+        final normalized = payload.replaceAll(RegExp(r'\s+'), '');
+        bytes = base64Decode(normalized);
+      } else {
+        bytes = utf8.encode(Uri.decodeComponent(payload));
+      }
+    } catch (_) {
+      return (resource: rawResource, isLocal: isLocal, tempFilePath: null);
+    }
+    if (bytes.isEmpty) {
+      return (resource: rawResource, isLocal: isLocal, tempFilePath: null);
+    }
+
+    var ext = '.bin';
+    if (meta.contains('mpegurl') || meta.contains('m3u8')) {
+      ext = '.m3u8';
+    } else if (meta.contains('mp4')) {
+      ext = '.mp4';
+    } else if (meta.contains('webm')) {
+      ext = '.webm';
+    } else {
+      final head = utf8.decode(
+        bytes.length > 32 ? bytes.sublist(0, 32) : bytes,
+        allowMalformed: true,
+      );
+      if (head.contains('#EXTM3U')) {
+        ext = '.m3u8';
+      }
+    }
+
+    final dir = tempDir ?? Directory.systemTemp;
+    await dir.create(recursive: true);
+    _tempUriSeq++;
+    final sep = Platform.pathSeparator;
+    final outPath =
+        '${dir.path}${dir.path.endsWith(sep) ? '' : sep}'
+        'yomihub_stream_${DateTime.now().microsecondsSinceEpoch}_$_tempUriSeq$ext';
+    await File(outPath).writeAsBytes(bytes, flush: true);
+    return (resource: outPath, isLocal: true, tempFilePath: outPath);
+  }
+
+  /// True for transient player stream/socket errors such as
+  /// `ffurl_read returned 0xffffff92` / `0xffffff99`.
+  static bool isPlayerNetworkError(String message) =>
+      _ffurlNetworkRegex.hasMatch(message);
+
+  /// User-facing troubleshooting hint when [message] indicates a stream network failure.
+  static String? playerNetworkHint(String message) =>
+      isPlayerNetworkError(message)
+      ? 'lỗi mạng hoặc luồng phát bị ngắt – hãy thử đổi máy chủ phát hoặc bật VPN/Tor'
+      : null;
+
+  /// 0.7.1 (log Windows 13/12 10:52 "Failed to open https://pl.vlogphim.net/
+  /// file/…"): mpv chỉ báo "Failed to open", không nói vì sao. Kiểm thử từ
+  /// máy chủ dựng: playlist trả 200 nhưng mọi đoạn video trên
+  /// cdn*.nonprofitimgs.asia bị Cloudflare chặn 403. Hàm này tải lại
+  /// playlist (+ biến thể đầu) và vài byte của đoạn đầu với cùng header để
+  /// nói rõ lỗi ở đâu. Trả `null` khi không xác định được. Không ném.
+  static Future<String?> diagnoseStreamFailure(
+    String url, {
+    Map<String, String>? headers,
+    Duration timeout = const Duration(seconds: 8),
+    HttpClient Function()? clientFactory,
+  }) async {
+    final start = Uri.tryParse(url.trim());
+    if (start == null || !(start.scheme == 'http' || start.scheme == 'https')) {
+      return null;
+    }
+    final client = (clientFactory ?? HttpClient.new)()
+      ..connectionTimeout = timeout;
+    Future<({int status, String type, List<int> body})?> get(
+      Uri u, {
+      bool range = false,
+    }) async {
+      try {
+        final req = await client.getUrl(u).timeout(timeout);
+        headers?.forEach((k, v) {
+          try {
+            req.headers.set(k, v);
+          } catch (_) {}
+        });
+        if (range) req.headers.set(HttpHeaders.rangeHeader, 'bytes=0-1023');
+        final res = await req.close().timeout(timeout);
+        final body = <int>[];
+        await for (final chunk in res.timeout(timeout)) {
+          body.addAll(chunk);
+          if (body.length > 262144) break;
+        }
+        return (
+          status: res.statusCode,
+          type: res.headers.contentType?.mimeType ?? '',
+          body: body,
+        );
+      } catch (_) {
+        return null;
+      }
+    }
+
+    String? firstUri(String text) {
+      for (final raw in const LineSplitter().convert(text)) {
+        final l = raw.trim();
+        if (l.isNotEmpty && !l.startsWith('#')) return l;
+      }
+      return null;
+    }
+
+    try {
+      var cur = start;
+      var r = await get(cur);
+      if (r == null) {
+        return tr('không kết nối được máy chủ phát {host}', {'host': cur.host});
+      }
+      if (r.status >= 400) {
+        return tr('máy chủ phát {host} trả lỗi HTTP {code}', {
+          'host': cur.host,
+          'code': r.status,
+        });
+      }
+      var text = utf8.decode(r.body, allowMalformed: true);
+      if (!text.trimLeft().startsWith('#EXTM3U')) {
+        if (r.type.contains('html')) {
+          return tr(
+            'máy chủ phát {host} trả về trang web thay vì video (liên kết hết hạn hoặc bị chặn)',
+            {'host': cur.host},
+          );
+        }
+        return null;
+      }
+      // Danh sách chính → biến thể đầu tiên.
+      if (text.contains('#EXT-X-STREAM-INF')) {
+        final v = firstUri(text);
+        if (v == null) return null;
+        cur = cur.resolve(v);
+        r = await get(cur);
+        if (r == null) {
+          return tr('không kết nối được máy chủ phát {host}', {'host': cur.host});
+        }
+        if (r.status >= 400) {
+          return tr('máy chủ phát {host} trả lỗi HTTP {code}', {
+            'host': cur.host,
+            'code': r.status,
+          });
+        }
+        text = utf8.decode(r.body, allowMalformed: true);
+      }
+      final segRaw = firstUri(text);
+      if (segRaw == null) return null;
+      final seg = cur.resolve(segRaw);
+      final s = await get(seg, range: true);
+      if (s == null) {
+        return tr(
+          'không kết nối được máy chủ chứa đoạn video {host} (mạng hoặc nhà mạng chặn)',
+          {'host': seg.host},
+        );
+      }
+      if (s.status >= 400) {
+        return tr(
+          'máy chủ chứa đoạn video {host} chặn tải (HTTP {code}) – nguồn đã hết hạn hoặc chặn liên kết',
+          {'host': seg.host, 'code': s.status},
+        );
+      }
+      if (s.type.contains('html')) {
+        return tr(
+          'máy chủ chứa đoạn video {host} trả về trang web thay vì video (liên kết hết hạn hoặc bị chặn)',
+          {'host': seg.host},
+        );
+      }
+      return null;
+    } finally {
+      client.close(force: true);
+    }
   }
 }

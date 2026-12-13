@@ -42,7 +42,8 @@ class BrowseSScreen extends ConsumerWidget {
           children: [
             // The master "anime only" TV switch: turning it off removes all the
             // TV-only gates (shows manga & novel again across the app).
-            if (isTv)
+            // On dedicated IS_TV_BUILD builds this mode is permanently locked on.
+            if (isTv && !kIsTvBuild)
               SwitchListTile(
                 title: const Text('Anime only (beta)'),
                 subtitle: const Text(
@@ -109,7 +110,9 @@ class BrowseSScreen extends ConsumerWidget {
                     leading: const Icon(Icons.extension_outlined),
                     title: const Text('Extensions Repo'),
                     subtitle: Text(
-                      tr('Kho tiện ích Comic, Film & Movie và Novel ở cùng một chỗ'),
+                      (isTv || kIsTvBuild || animeOnly)
+                          ? YomiTr.term(1)
+                          : tr('Kho tiện ích Comic, Film & Movie và Novel ở cùng một chỗ'),
                       style: TextStyle(
                         fontSize: 11,
                         color: context.secondaryColor,

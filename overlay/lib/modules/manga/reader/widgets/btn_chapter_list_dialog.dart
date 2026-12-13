@@ -13,6 +13,44 @@ import 'package:mangayomi/utils/extensions/build_context_extensions.dart';
 import 'package:mangayomi/utils/extensions/string_extensions.dart';
 import 'package:super_sliver_list/super_sliver_list.dart';
 
+/// Resolves the active chapter index in [chapterList] safely.
+/// Falls back to matching `element.id == current.id` when display metadata
+/// (name, upload date, scanlator, url) no longer matches verbatim.
+int findCurrentChapterIndex(List<Chapter> chapterList, Chapter current) {
+  final exact = chapterList.indexWhere(
+    (element) =>
+        element.name == current.name &&
+        element.dateUpload == current.dateUpload &&
+        element.scanlator == current.scanlator &&
+        element.url == current.url,
+  );
+  if (exact != -1) return exact;
+  final currentId = current.id;
+  if (currentId != null) {
+    return chapterList.indexWhere(
+      (element) => element.id != null && element.id == currentId,
+    );
+  }
+  return -1;
+}
+
+/// Computes a clamped scroll offset for [ChapterListWidget], returning 0.0
+/// when [listLength] <= 0 or [currentIndex] < 0 (never negative or NaN).
+double computeChapterListJumpOffset({
+  required double maxScrollExtent,
+  required int listLength,
+  required int currentIndex,
+}) {
+  if (listLength <= 0 || maxScrollExtent <= 0 || currentIndex <= 0) {
+    return 0.0;
+  }
+  final safeIndex = currentIndex.clamp(0, listLength - 1);
+  return (maxScrollExtent / listLength * safeIndex).clamp(
+    0.0,
+    maxScrollExtent,
+  );
+}
+
 Widget btnToShowChapterListDialog(
   BuildContext context,
   String title,
@@ -110,14 +148,12 @@ class ChapterListWidget extends StatefulWidget {
 
 class _ChapterListWidgetState extends State<ChapterListWidget> {
   final controller = ScrollController();
-  late final chapterList = widget.chapter.manga.value!
-      .getSortedFilteredChapters();
-  late final currentChapIndex = chapterList.indexWhere(
-    (element) =>
-        element.name == widget.chapter.name &&
-        element.dateUpload == widget.chapter.dateUpload &&
-        element.scanlator == widget.chapter.scanlator &&
-        element.url == widget.chapter.url,
+  late final List<Chapter> chapterList =
+      widget.chapter.manga.value?.getSortedFilteredChapters() ??
+      const <Chapter>[];
+  late final int currentChapIndex = findCurrentChapterIndex(
+    chapterList,
+    widget.chapter,
   );
   @override
   void initState() {
@@ -134,11 +170,13 @@ class _ChapterListWidgetState extends State<ChapterListWidget> {
   Future<void> _jumpTo() async {
     // Wait for the scroll view to layout before jumping
     await WidgetsBinding.instance.endOfFrame;
-    controller.jumpTo(
-      controller.position.maxScrollExtent /
-          chapterList.length *
-          currentChapIndex,
+    if (!mounted || !controller.hasClients || chapterList.isEmpty) return;
+    final target = computeChapterListJumpOffset(
+      maxScrollExtent: controller.position.maxScrollExtent,
+      listLength: chapterList.length,
+      currentIndex: currentChapIndex,
     );
+    controller.jumpTo(target);
   }
 
   @override
@@ -157,7 +195,11 @@ class _ChapterListWidgetState extends State<ChapterListWidget> {
               itemCount: chapterList.length,
               itemBuilder: (context, index) {
                 final chapter = chapterList[index];
-                final currentChap = chapter == chapterList[currentChapIndex];
+                final hasValidCurrent =
+                    currentChapIndex >= 0 &&
+                    currentChapIndex < chapterList.length;
+                final currentChap =
+                    hasValidCurrent && chapter == chapterList[currentChapIndex];
                 return Padding(
                   padding: const EdgeInsets.only(bottom: 6),
                   child: ChapterListTile(
@@ -189,7 +231,7 @@ class ChapterListTile extends StatefulWidget {
 
 class _ChapterListTileState extends State<ChapterListTile> {
   late final chapter = widget.chapter;
-  late bool isBookmarked = chapter.isBookmarked!;
+  late bool isBookmarked = chapter.isBookmarked ?? false;
   @override
   Widget build(BuildContext context) {
     return AnimatedContainer(
@@ -229,7 +271,7 @@ class _ChapterListTileState extends State<ChapterListTile> {
                   width: 4,
                   height: 48,
                   decoration: BoxDecoration(
-                    color: chapter.isRead!
+                    color: (chapter.isRead ?? false)
                         ? context.textColor.withValues(alpha: Alphas.disabled)
                         : context.primaryColor,
                     borderRadius: BorderRadius.circular(2),
@@ -242,13 +284,13 @@ class _ChapterListTileState extends State<ChapterListTile> {
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
                       Text(
-                        chapter.name!,
+                        chapter.name ?? '',
                         style: TextStyle(
                           fontSize: 14,
                           fontWeight: widget.currentChap
                               ? FontWeight.bold
                               : FontWeight.w500,
-                          color: chapter.isRead!
+                          color: (chapter.isRead ?? false)
                               ? context.isLight
                                     ? Colors.black.withValues(alpha: 0.4)
                                     : Colors.white.withValues(alpha: 0.4)
@@ -260,7 +302,7 @@ class _ChapterListTileState extends State<ChapterListTile> {
                       const SizedBox(height: 4),
                       Row(
                         children: [
-                          if (!(chapter.manga.value!.isLocalArchive ?? false))
+                          if (!(chapter.manga.value?.isLocalArchive ?? false))
                             Consumer(
                               builder: (context, ref, child) {
                                 final dateText =
@@ -302,7 +344,7 @@ class _ChapterListTileState extends State<ChapterListTile> {
                               chapter.scanlator!.isNotEmpty)
                             Row(
                               children: [
-                                if (!(chapter.manga.value!.isLocalArchive ??
+                                if (!(chapter.manga.value?.isLocalArchive ??
                                         false) &&
                                     (chapter.dateUpload != null &&
                                         chapter.dateUpload!.isNotEmpty))
@@ -344,8 +386,8 @@ class _ChapterListTileState extends State<ChapterListTile> {
                             ),
                         ],
                       ),
-                      if (!chapter.isRead! &&
-                          chapter.lastPageRead!.isNotEmpty &&
+                      if (!(chapter.isRead ?? false) &&
+                          (chapter.lastPageRead?.isNotEmpty ?? false) &&
                           chapter.lastPageRead != "1")
                         Padding(
                           padding: const EdgeInsets.only(top: 4),
@@ -358,7 +400,7 @@ class _ChapterListTileState extends State<ChapterListTile> {
                               ),
                               const SizedBox(width: 4),
                               Text(
-                                chapter.manga.value!.itemType == ItemType.anime
+                                chapter.manga.value?.itemType == ItemType.anime
                                     ? context.l10n.episode_progress(
                                         Duration(
                                           milliseconds: int.parse(
@@ -367,7 +409,7 @@ class _ChapterListTileState extends State<ChapterListTile> {
                                         ).toString().substringBefore("."),
                                       )
                                     : context.l10n.page(
-                                        chapter.manga.value!.itemType ==
+                                        chapter.manga.value?.itemType ==
                                                 ItemType.manga
                                             ? chapter.lastPageRead!
                                             : "${((double.tryParse(chapter.lastPageRead!) ?? 0) * 100).toStringAsFixed(0)} %",

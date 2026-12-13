@@ -294,11 +294,12 @@ class ExtensionStoreService {
           // 0.4.4: a dropped connection here is not an app fault (it falls
           // back to the legacy parser): one warning line, no stack.
           final net = YomiExtErrors.isNetworkError(e) || e is TimeoutException;
-          AppLogger.log(
+          AppLogger.logOnce(
+            'store-repojson:$currentUrl',
             net
                 ? 'fetchStore: repo.json không tải được (${YomiExtErrors.short(e)}) – dùng chỉ mục thường'
-                : 'fetchStore: repo.json check failed: $e\n$st',
-            logLevel: net ? LogLevel.warning : LogLevel.error,
+                : 'fetchStore: repo.json không hợp lệ ($currentUrl): ${YomiExtErrors.short(e)} – dùng chỉ mục thường',
+            logLevel: LogLevel.warning,
           );
         }
         final legacy = await _parseLegacyJsonStore(
@@ -593,8 +594,14 @@ class ExtensionStoreService {
     String? website,
   }) async {
     try {
-      final jsonList = await _decodeJsonBytes(bytes);
-      if (jsonList is! List) return null;
+      final jsonList = await _decodeJsonBytes(bytes, indexUrl);
+      if (jsonList is! List) {
+        lastFailure[indexUrl] = const StoreFailure(
+          'nội dung không phải danh sách tiện ích JSON hợp lệ',
+          isFormat: true,
+        );
+        return null;
+      }
 
       final repoBaseUrl = indexUrl.replaceAll(RegExp(r'/[^/]+\.json$'), '');
       final sources = <Source>[];

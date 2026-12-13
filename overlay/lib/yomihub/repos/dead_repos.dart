@@ -65,12 +65,69 @@ class YomiDeadRepos {
   }
 
   static final Set<String> _loggedThisSession = {};
+  static final Set<String> _removalSuggestedThisSession = {};
+
+  /// Metadata about a tracked dead/invalid repository, or null if not recorded.
+  static ({
+    int strikes,
+    DateTime? lastChecked,
+    int? code,
+    bool isInvalid,
+    bool isGone,
+  })? entryOf(String url) {
+    final e = _all()[url];
+    if (e is! List || e.isEmpty) return null;
+    final n = e[0] is int ? e[0] as int : 0;
+    final at = e.length >= 2 && e[1] is int
+        ? DateTime.fromMillisecondsSinceEpoch(e[1] as int)
+        : null;
+    final code = e.length >= 3 && e[2] is int ? e[2] as int : null;
+    final isInvalid = code == invalidFormatCode;
+    return (
+      strikes: n,
+      lastChecked: at,
+      code: code,
+      isInvalid: isInvalid,
+      isGone: !isInvalid && code != null,
+    );
+  }
+
+  /// Short UI hint for Extensions Repo screen when [url] is persistently dead or invalid.
+  static String? uiStatusHint(String url) {
+    final info = entryOf(url);
+    if (info == null || info.strikes < skipAfter) return null;
+    if (info.isInvalid) {
+      return 'Chỉ mục kho lỗi định dạng (${info.strikes} lần) – nên kiểm tra hoặc xoá';
+    }
+    final codeText = info.code != null ? 'HTTP ${info.code}' : '404';
+    return 'Kho không còn tồn tại ($codeText, ${info.strikes} lần) – nên xoá';
+  }
+
+  static final Set<String> _loggedKeys = _loggedThisSession;
 
   /// Marks [url] as already logged in the current session, returning true
   /// only for the first call per [url].
   static bool markLoggedOnce(String url) {
-    if (_loggedThisSession.length > 2000) _loggedThisSession.clear();
-    return _loggedThisSession.add(url.trim());
+    if (_loggedKeys.length > 2000) _loggedKeys.clear();
+    return _loggedKeys.add(url.trim());
+  }
+
+  /// Suggests deleting a persistently dead/invalid repository at most once per session.
+  static void suggestRemovalOnce(String url, {bool? invalid}) {
+    final clean = url.trim();
+    if (_removalSuggestedThisSession.length > 2000) {
+      _removalSuggestedThisSession.clear();
+    }
+    if (!_removalSuggestedThisSession.add(clean)) return;
+    final isInvalid = invalid ?? (codeOf(clean) == invalidFormatCode);
+    AppLogger.logOnce(
+      'repo-remove-suggest:$clean',
+      isInvalid
+          ? '[Kho tiện ích] Gợi ý xoá kho $clean – chỉ mục không hợp lệ lặp lại nhiều lần (Duyệt › Kho tiện ích › Xoá).'
+          : '[Kho tiện ích] Gợi ý xoá kho $clean – kho đã ngừng/404 (${strikes(clean)} lần, vẫn kiểm tra lại mỗi 3 ngày).',
+      logLevel: LogLevel.info,
+      always: true,
+    );
   }
 
   /// Logs a skipped dead/invalid repository at most once per session per [url].
@@ -90,7 +147,10 @@ class YomiDeadRepos {
   }
 
   @visibleForTesting
-  static void resetSessionLogsForTest() => _loggedThisSession.clear();
+  static void resetSessionLogsForTest() {
+    _loggedThisSession.clear();
+    _removalSuggestedThisSession.clear();
+  }
 
   /// Repos currently being skipped (for the Extension repos screen).
   static List<String> skipped({DateTime? now}) =>

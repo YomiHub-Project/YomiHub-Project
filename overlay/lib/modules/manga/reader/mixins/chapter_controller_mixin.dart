@@ -55,11 +55,23 @@ mixin ChapterControllerMixin {
   int? _cachedChapterId;
   (int, bool)? _cachedChapterIndex;
   int? _cachedFilteredReadingLength;
+  int? _cachedRawLength;
 
   void invalidateChapterIndexCache() {
     _cachedChapterId = null;
     _cachedChapterIndex = null;
     _cachedFilteredReadingLength = null;
+    _cachedRawLength = null;
+  }
+
+  /// Pre-computes chapter navigation cache asynchronously after yielding a frame
+  /// so player/reader control builds do not stall on IsarLinks loading.
+  Future<void> prewarmChapterNavigation() async {
+    await Future<void>.delayed(Duration.zero);
+    try {
+      final idx = getChapterIndex();
+      getChaptersLength(idx.$2);
+    } catch (_) {}
   }
 
   (int, bool) getChapterIndex() =>
@@ -119,9 +131,18 @@ mixin ChapterControllerMixin {
           _cachedFilteredReadingLength != null) {
         return _cachedFilteredReadingLength!;
       }
-      return getManga().getChapterListForReading().length;
+      final len = getManga().getChapterListForReading().length;
+      _cachedChapterId = chapter.id;
+      _cachedFilteredReadingLength = len;
+      return len;
     }
-    return getManga().chapters.length;
+    if (_cachedChapterId == chapter.id && _cachedRawLength != null) {
+      return _cachedRawLength!;
+    }
+    final len = getManga().chapters.length;
+    _cachedChapterId = chapter.id;
+    _cachedRawLength = len;
+    return len;
   }
 
   // ---------------------------------------------------------------------------
@@ -151,10 +172,12 @@ mixin ChapterControllerMixin {
     m.lastRead = DateTime.now().millisecondsSinceEpoch;
     await mangaRepository.save(m);
 
-    final isEmpty = historyRepository.isEmptyForManga(manga.id);
+    final existingHistory = await historyRepository.findFirstByMangaIdAsync(
+      manga.id,
+    );
 
     final History history;
-    if (isEmpty) {
+    if (existingHistory == null) {
       history = History(
         mangaId: manga.id,
         date: DateTime.now().millisecondsSinceEpoch.toString(),
@@ -162,7 +185,7 @@ mixin ChapterControllerMixin {
         chapterId: chapter.id,
       )..chapter.value = chapter;
     } else {
-      history = historyRepository.findFirstByMangaId(manga.id)!
+      history = existingHistory
         ..chapterId = chapter.id
         ..chapter.value = chapter
         ..date = DateTime.now().millisecondsSinceEpoch.toString();

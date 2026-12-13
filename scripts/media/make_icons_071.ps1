@@ -42,6 +42,13 @@ function Get-Square($img, [int]$size, [double]$scale = 1.0) {
 function Write-Square($img, [int]$size, [string]$path, [double]$scale = 1.0) {
   $b = Get-Square $img $size $scale; Save-Png $b $path; $b.Dispose()
 }
+# Vẽ $img giữ tỉ lệ vào khung $w x $h (căn giữa, nền trong suốt).
+function Write-Rect($img, [int]$w, [int]$h, [string]$path) {
+  $c = New-Canvas $w $h; $b = $c[0]; $g = $c[1]
+  $s = [Math]::Min($w, $h)
+  $g.DrawImage($img, [int](($w - $s) / 2), [int](($h - $s) / 2), $s, $s)
+  $g.Dispose(); Save-Png $b $path; $b.Dispose()
+}
 # Biểu ngữ TV: nền gradient màu logo, logo trái, chữ "YomiHub".
 function Write-Banner([int]$w, [int]$h, [string]$path) {
   $c = New-Canvas $w $h; $b = $c[0]; $g = $c[1]
@@ -107,8 +114,32 @@ Write-Banner 640 360 (Join-Path $Res 'drawable\tv_banner.png')
 # --- Ảnh trong app (Giới thiệu, chọn biểu tượng, màn chờ)
 foreach ($n in 'icon.png', 'icon-red.png', 'icon-black.png') { Write-Square $src 1024 (Join-Path $Ov "assets\app_icons\$n") }
 Write-Square $src 512 (Join-Path $Ov 'assets\app_icons\yomihub_splash.png')
-# --- Windows: app_icon.ico (YomiHub.exe, Setup.exe, gỡ cài đặt); ảnh appx sinh từ icon.png trong make_appxbundle_071
+# --- Windows: app_icon.ico (YomiHub.exe, Setup.exe, gỡ cài đặt)
 Write-Ico @(16, 20, 24, 32, 40, 48, 64, 96, 128, 256) (Join-Path $Ov 'windows\runner\resources\app_icon.ico')
+# --- Windows AppX (MSIX): đủ 7 loại + scale-100/125/150/200/400 + targetsize 16/24/32/48/256 (plated/unplated)
+$appxDir = Join-Path $Ov 'windows\runner\Assets'
+$appxBase = [ordered]@{
+  'Square44x44Logo'   = @(44, 44)
+  'StoreLogo'         = @(50, 50)
+  'Square71x71Logo'   = @(71, 71)
+  'Square150x150Logo' = @(150, 150)
+  'Square310x310Logo' = @(310, 310)
+  'Wide310x150Logo'   = @(310, 150)
+  'SplashScreen'      = @(620, 300)
+}
+foreach ($name in $appxBase.Keys) {
+  $bw = $appxBase[$name][0]; $bh = $appxBase[$name][1]
+  Write-Rect $src $bw $bh "$appxDir\$name.png"
+  foreach ($sc in @(100, 125, 150, 200, 400)) {
+    $sw = [int][Math]::Ceiling($bw * $sc / 100.0)
+    $sh = [int][Math]::Ceiling($bh * $sc / 100.0)
+    Write-Rect $src $sw $sh "$appxDir\$name.scale-$sc.png"
+  }
+}
+foreach ($ts in @(16, 24, 32, 48, 256)) {
+  Write-Square $src $ts "$appxDir\Square44x44Logo.targetsize-$ts.png"
+  Write-Square $src $ts "$appxDir\Square44x44Logo.altform-unplated_targetsize-$ts.png"
+}
 # --- Tizen: icon 117x117 (khuyến nghị Samsung) + bản 1024 cho màn chờ
 Write-Square $src 117 (Join-Path $Root 'tizen\assets\icon.png')
 Write-Square $src 1024 (Join-Path $Root 'tizen\assets\icon-red.png')

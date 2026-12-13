@@ -7,6 +7,9 @@ class CustomButtonRepository {
   List<CustomButton> getAllSortedByPos() =>
       isar.customButtons.where().sortByPos().findAllSync();
 
+  Future<List<CustomButton>> getAllSortedByPosAsync() =>
+      isar.customButtons.where().sortByPos().findAll();
+
   Stream<List<CustomButton>> watchAllSortedByPos() => isar.customButtons
       .filter()
       .idIsNotNull()

@@ -249,6 +249,9 @@ Future<void> fetchSourcesList({
           );
         }
         await YomiDeadRepos.markGone(url, req.statusCode);
+        if (YomiDeadRepos.strikes(url) >= YomiDeadRepos.skipAfter) {
+          YomiDeadRepos.suggestRemovalOnce(url, invalid: false);
+        }
         throw YomiLoggedError(HttpException('Repository removed: HTTP ${req.statusCode}'));
       } else if (req.statusCode >= 500) {
         // 0.6.8: a temporary server error (codeberg.org 503, log 04/12 21:17:
@@ -292,10 +295,15 @@ Future<void> fetchSourcesList({
           logLevel: LogLevel.warning,
         );
         await YomiDeadRepos.markInvalid(url);
+        if (YomiDeadRepos.strikes(url) >= YomiDeadRepos.skipAfter) {
+          YomiDeadRepos.suggestRemovalOnce(url, invalid: true);
+        }
       } else {
-        AppLogger.log(
-          'fetchSourcesList: filtering sources failed ($url): $e\n$st',
-          logLevel: LogLevel.error,
+        YomiDeadRepos.markLoggedOnce(url);
+        AppLogger.logOnce(
+          'repo-fail:$url',
+          '[Kho tiện ích] Không đọc được kho $url: ${YomiExtErrors.short(e)}',
+          logLevel: LogLevel.warning,
         );
       }
       throw YomiLoggedError(e);

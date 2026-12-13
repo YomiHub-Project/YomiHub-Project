@@ -4,6 +4,7 @@ import 'package:mangayomi/modules/main_view/providers/tv_mode_provider.dart';
 import 'package:mangayomi/modules/more/settings/appearance/appearance_screen.dart';
 import 'package:mangayomi/modules/more/settings/reader/providers/reader_state_provider.dart';
 import 'package:mangayomi/providers/l10n_providers.dart';
+import 'package:mangayomi/utils/platform_utils.dart';
 import 'package:mangayomi/yomihub/ui/ui_style.dart';
 
 class CustomNavigationSettings extends ConsumerStatefulWidget {
@@ -16,12 +17,25 @@ class CustomNavigationSettings extends ConsumerStatefulWidget {
 
 class _CustomNavigationSettingsState
     extends ConsumerState<CustomNavigationSettings> {
+  static const _tvHiddenNavs = {
+    '/MangaLibrary',
+    '/NovelLibrary',
+    '/playBooks',
+    '/booru',
+    '/bookshelf',
+  };
+
   @override
   Widget build(BuildContext context) {
     final l10n = context.l10n;
     final navigationOrder = ref.watch(navigationOrderStateProvider);
     final hideItems = ref.watch(hideItemsStateProvider);
     final mergeLibraryNavMobile = ref.watch(mergeLibraryNavMobileStateProvider);
+    final animeOnly = ref.watch(animeOnlyTvModeProvider);
+    final hideNonAnime = kIsTvBuild || animeOnly;
+    final visibleOrder = hideNonAnime
+        ? navigationOrder.where((e) => !_tvHiddenNavs.contains(e)).toList()
+        : navigationOrder;
     return Scaffold(
       appBar: AppBar(title: Text(l10n.reorder_navigation)),
       body: Padding(
@@ -31,16 +45,17 @@ class _CustomNavigationSettingsState
             padding: const EdgeInsets.symmetric(vertical: 10),
             child: Column(
               children: [
-                SwitchListTile(
-                  value: ref.watch(animeOnlyTvModeProvider),
-                  title: const Text('Anime-only TV layout'),
-                  subtitle: const Text(
-                    'Hide the manga & novel libraries (on by default on TV)',
+                if (!kIsTvBuild)
+                  SwitchListTile(
+                    value: animeOnly,
+                    title: const Text('Anime-only TV layout'),
+                    subtitle: const Text(
+                      'Hide the manga & novel libraries (on by default on TV)',
+                    ),
+                    onChanged: (value) {
+                      ref.read(animeOnlyTvModeProvider.notifier).set(value);
+                    },
                   ),
-                  onChanged: (value) {
-                    ref.read(animeOnlyTvModeProvider.notifier).set(value);
-                  },
-                ),
                 // YomiHub 0.5.7 (U11): the "Moi" UI style already merges the
                 // library, so the switch is hidden there.
                 if (!YomiUi.isModern)
@@ -57,9 +72,9 @@ class _CustomNavigationSettingsState
             ),
           ),
           buildDefaultDragHandles: false,
-          itemCount: navigationOrder.length,
+          itemCount: visibleOrder.length,
           itemBuilder: (context, index) {
-            final navigation = navigationOrder[index];
+            final navigation = visibleOrder[index];
             return Row(
               key: Key('navigation_$navigation'),
               children: [
@@ -94,22 +109,29 @@ class _CustomNavigationSettingsState
             );
           },
           onReorderItem: (oldIndex, newIndex) {
+            final reordered = visibleOrder.toList();
             if (oldIndex < newIndex) {
-              final draggedItem = navigationOrder[oldIndex];
+              final draggedItem = reordered[oldIndex];
               for (var i = oldIndex; i < newIndex - 1; i++) {
-                navigationOrder[i] = navigationOrder[i + 1];
+                reordered[i] = reordered[i + 1];
               }
-              navigationOrder[newIndex - 1] = draggedItem;
+              reordered[newIndex - 1] = draggedItem;
             } else {
-              final draggedItem = navigationOrder[oldIndex];
+              final draggedItem = reordered[oldIndex];
               for (var i = oldIndex; i > newIndex; i--) {
-                navigationOrder[i] = navigationOrder[i - 1];
+                reordered[i] = reordered[i - 1];
               }
-              navigationOrder[newIndex] = draggedItem;
+              reordered[newIndex] = draggedItem;
             }
+            final updatedOrder = hideNonAnime
+                ? [
+                    ...reordered,
+                    ...navigationOrder.where(_tvHiddenNavs.contains),
+                  ]
+                : reordered;
             ref
                 .read(navigationOrderStateProvider.notifier)
-                .set(navigationOrder);
+                .set(updatedOrder);
           },
         ),
       ),

@@ -535,8 +535,14 @@ class CustomExtendedNetworkImageProvider
         _imageWarnLog.record(logImageHost(resolved.toString()), '${resolved.host} $httpErr');
         if (ImageHostBreaker.countsAsHostFailure(response?.statusCode) &&
             _imageHostBreaker.fail(resolved.host)) {
-          AppLogger.log(
-            '[Ảnh] ${logImageHost(resolved.toString())} lỗi liên tục ($httpErr) – tạm ngưng tải ảnh từ máy chủ này 30 giây',
+          final dur = _imageHostBreaker.lastCooldownFor(resolved.host);
+          final lvl = _imageHostBreaker.tripLevel(resolved.host);
+          final durLabel = dur.inMinutes >= 1
+              ? '${dur.inMinutes} phút'
+              : '${dur.inSeconds} giây';
+          AppLogger.logOnce(
+            'img-breaker:${resolved.host}:$lvl',
+            '[Ảnh] ${logImageHost(resolved.toString())} lỗi liên tục ($httpErr) – tạm ngưng tải ảnh từ máy chủ này $durLabel',
             logLevel: LogLevel.warning,
           );
         }
@@ -608,8 +614,14 @@ class CustomExtendedNetworkImageProvider
       );
       final failedHost = Uri.tryParse(key.url.trim())?.host ?? '';
       if (failedHost.isNotEmpty && _imageHostBreaker.fail(failedHost)) {
-        AppLogger.log(
-          '[Ảnh] ${logImageHost(key.url)} lỗi liên tục – tạm ngưng tải ảnh từ máy chủ này 30 giây',
+        final dur = _imageHostBreaker.lastCooldownFor(failedHost);
+        final lvl = _imageHostBreaker.tripLevel(failedHost);
+        final durLabel = dur.inMinutes >= 1
+            ? '${dur.inMinutes} phút'
+            : '${dur.inSeconds} giây';
+        AppLogger.logOnce(
+          'img-breaker:$failedHost:$lvl',
+          '[Ảnh] ${logImageHost(key.url)} lỗi liên tục – tạm ngưng tải ảnh từ máy chủ này $durLabel',
           logLevel: LogLevel.warning,
         );
       }

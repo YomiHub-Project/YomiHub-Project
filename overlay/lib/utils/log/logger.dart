@@ -218,7 +218,8 @@ class AppLogger {
     r'unknownhost|failed\s+to\s+connect\s+to|connectexception|'
     r'connection\s+(?:closed|refused|reset|error|abort(?:ed)?|timed\s*out)|'
     r'software\s+caused\s+connection\s+abort|'
-    r'network\s+(?:is\s+unreachable|error)|tls\s+handshake(?:\s+eof)?)\b|'
+    r'network\s+(?:is\s+unreachable|error)|tls\s+handshake(?:\s+eof)?|'
+    r'ffurl_read\s+returned\s+0xffffff[0-9a-f]+|ffurl_(?:connect|open))\b|'
     r'(?:không|khong)\s+(?:thể|the)\s+(?:kết|ket)\s+(?:nối|noi)\s+(?:đến|den|tới|toi)\s+(?:máy|may)\s+(?:chủ|chu)',
     caseSensitive: false,
   );

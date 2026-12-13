@@ -49,11 +49,28 @@ function Resize-Icon($img, $w, $h, $dest) {
     $bmp.Dispose()
 }
 
-Resize-Icon $srcImg 50 50 "$assetsDir\StoreLogo.png"
-Resize-Icon $srcImg 150 150 "$assetsDir\Square150x150Logo.png"
-Resize-Icon $srcImg 44 44 "$assetsDir\Square44x44Logo.png"
-Resize-Icon $srcImg 310 150 "$assetsDir\Wide310x150Logo.png"
-Resize-Icon $srcImg 620 300 "$assetsDir\SplashScreen.png"
+$appxBase = [ordered]@{
+    'Square44x44Logo'   = @(44, 44)
+    'StoreLogo'         = @(50, 50)
+    'Square71x71Logo'   = @(71, 71)
+    'Square150x150Logo' = @(150, 150)
+    'Square310x310Logo' = @(310, 310)
+    'Wide310x150Logo'   = @(310, 150)
+    'SplashScreen'      = @(620, 300)
+}
+foreach ($name in $appxBase.Keys) {
+    $bw = $appxBase[$name][0]; $bh = $appxBase[$name][1]
+    Resize-Icon $srcImg $bw $bh "$assetsDir\$name.png"
+    foreach ($sc in @(100, 125, 150, 200, 400)) {
+        $sw = [int][Math]::Ceiling($bw * $sc / 100.0)
+        $sh = [int][Math]::Ceiling($bh * $sc / 100.0)
+        Resize-Icon $srcImg $sw $sh "$assetsDir\$name.scale-$sc.png"
+    }
+}
+foreach ($ts in @(16, 24, 32, 48, 256)) {
+    Resize-Icon $srcImg $ts $ts "$assetsDir\Square44x44Logo.targetsize-$ts.png"
+    Resize-Icon $srcImg $ts $ts "$assetsDir\Square44x44Logo.altform-unplated_targetsize-$ts.png"
+}
 $srcImg.Dispose()
 Say "Generated AppX assets in $assetsDir"
 
@@ -95,7 +112,10 @@ $manifestContent = @"
         BackgroundColor="#1e1e2e"
         Square150x150Logo="Assets\Square150x150Logo.png"
         Square44x44Logo="Assets\Square44x44Logo.png">
-        <uap:DefaultTile Wide310x150Logo="Assets\Wide310x150Logo.png" />
+        <uap:DefaultTile
+          Square71x71Logo="Assets\Square71x71Logo.png"
+          Wide310x150Logo="Assets\Wide310x150Logo.png"
+          Square310x310Logo="Assets\Square310x310Logo.png" />
         <uap:SplashScreen Image="Assets\SplashScreen.png" />
       </uap:VisualElements>
     </Application>

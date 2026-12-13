@@ -4,6 +4,7 @@ import 'package:mangayomi/models/manga.dart';
 import 'package:mangayomi/repositories/history_repository.dart';
 import 'package:mangayomi/repositories/manga_repository.dart';
 import 'package:mangayomi/repositories/update_repository.dart';
+import 'package:mangayomi/utils/platform_utils.dart';
 import 'package:mangayomi/yomihub/perf/updates_preload.dart';
 import 'package:riverpod_annotation/riverpod_annotation.dart';
 part 'isar_providers.g.dart';
@@ -22,7 +23,7 @@ Stream<List<History>> getAllHistoryStream(
 @Riverpod(keepAlive: true)
 class ActiveHistoryItemTypeState extends _$ActiveHistoryItemTypeState {
   @override
-  ItemType build() => ItemType.manga;
+  ItemType build() => (isTv || kIsTvBuild) ? ItemType.anime : ItemType.manga;
 
   void set(ItemType type) => state = type;
 }

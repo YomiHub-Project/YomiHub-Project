@@ -93,7 +93,7 @@ class MangasCardSelector extends ConsumerWidget {
                 size: 15,
                 color: selected
                     ? Theme.of(context).scaffoldBackgroundColor
-                    : Theme.of(context).textTheme.bodyLarge!.color,
+                    : Theme.of(context).textTheme.bodyLarge?.color,
               ),
               const SizedBox(width: 5),
               Text(
@@ -103,7 +103,7 @@ class MangasCardSelector extends ConsumerWidget {
                   fontWeight: FontWeight.bold,
                   color: selected
                       ? Theme.of(context).scaffoldBackgroundColor
-                      : Theme.of(context).textTheme.bodyLarge!.color,
+                      : Theme.of(context).textTheme.bodyLarge?.color,
                 ),
               ),
             ],

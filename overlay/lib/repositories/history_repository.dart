@@ -17,8 +17,14 @@ class HistoryRepository {
   bool isEmptyForManga(int? mangaId) =>
       isar.historys.filter().mangaIdEqualTo(mangaId).isEmptySync();
 
+  Future<bool> isEmptyForMangaAsync(int? mangaId) =>
+      isar.historys.filter().mangaIdEqualTo(mangaId).isEmpty();
+
   History? findFirstByMangaId(int? mangaId) =>
       isar.historys.filter().mangaIdEqualTo(mangaId).findFirstSync();
+
+  Future<History?> findFirstByMangaIdAsync(int? mangaId) =>
+      isar.historys.filter().mangaIdEqualTo(mangaId).findFirst();
 
   History? findByChapterId(int? chapterId) =>
       isar.historys.filter().chapterIdEqualTo(chapterId).findFirstSync();

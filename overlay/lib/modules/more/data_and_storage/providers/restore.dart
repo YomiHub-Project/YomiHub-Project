@@ -45,6 +45,7 @@ import 'package:mangayomi/providers/l10n_providers.dart';
 import 'package:mangayomi/router/router.dart';
 import 'package:mangayomi/repositories/category_repository.dart';
 import 'package:mangayomi/repositories/chapter_repository.dart';
+import 'package:mangayomi/repositories/db_write_queue.dart';
 import 'package:mangayomi/repositories/custom_button_repository.dart';
 import 'package:mangayomi/repositories/download_repository.dart';
 import 'package:mangayomi/repositories/history_repository.dart';
@@ -277,12 +278,14 @@ Future<void> restoreBackup(
   }
   if (["1", "2"].any((e) => e == version)) {
     try {
-      final manga = (backup["manga"] as List?)
-          ?.map((e) => Manga.fromJson(e)..itemType = convertToItemType(e))
-          .toList();
-      final chapters = (backup["chapters"] as List?)
-          ?.map((e) => Chapter.fromJson(e))
-          .toList();
+      final manga = await _mapJsonInBatches(
+        backup["manga"] as List?,
+        (e) => Manga.fromJson(e)..itemType = convertToItemType(e),
+      );
+      final chapters = await _mapJsonInBatches(
+        backup["chapters"] as List?,
+        (e) => Chapter.fromJson(e),
+      );
       final categories = (backup["categories"] as List?)
           ?.map(
             (e) =>
@@ -296,24 +299,31 @@ Future<void> restoreBackup(
       final trackPreferences = (backup["trackPreferences"] as List?)
           ?.map((e) => TrackPreference.fromJson(e))
           .toList();
-      final history = (backup["history"] as List?)
-          ?.map((e) => History.fromJson(e)..itemType = convertToItemType(e))
-          .toList();
-      final downloads = (backup["downloads"] as List?)
-          ?.map((e) => Download.fromJson(e))
-          .toList();
+      final history = await _mapJsonInBatches(
+        backup["history"] as List?,
+        (e) => History.fromJson(e)..itemType = convertToItemType(e),
+      );
+      final downloads = await _mapJsonInBatches(
+        backup["downloads"] as List?,
+        (e) => Download.fromJson(e),
+      );
       final settings = (backup["settings"] as List?)
           ?.map((e) => Settings.fromJson(e))
           .toList();
-      final extensions = (backup["extensions"] as List?)
-          ?.map((e) => Source.fromJson(e)..itemType = convertToItemType(e))
-          .toList();
-      final sourcesPrefs = (backup["extensions_preferences"] as List?)
-          ?.map((e) => SourcePreference.fromJson(e))
-          .toList();
-      final updates = (backup["updates"] as List?)
-          ?.map((e) => Update.fromJson(e))
-          .toList();
+      final extensions = await _mapJsonInBatches(
+        backup["extensions"] as List?,
+        (e) => Source.fromJson(e)..itemType = convertToItemType(e),
+        batchSize: 150,
+      );
+      final sourcesPrefs = await _mapJsonInBatches(
+        backup["extensions_preferences"] as List?,
+        (e) => SourcePreference.fromJson(e),
+        batchSize: 250,
+      );
+      final updates = await _mapJsonInBatches(
+        backup["updates"] as List?,
+        (e) => Update.fromJson(e),
+      );
       final customButtons = (backup["customButtons"] as List?)
           ?.map((e) => CustomButton.fromJson(e))
           .toList();
@@ -335,10 +345,10 @@ Future<void> restoreBackup(
             if (m.link != null && links.contains('${m.itemType.index}|${m.link}')) m.id,
         ]));
       }
-      await restoreRepository.run(() {
+      await restoreRepository.runAsync(() async {
         if (merge) {
-          installedFromBackup = _installBackupExtensions(backup);
-          restoredChapterIds = _mergeMangayomiBackup(
+          installedFromBackup = await _installBackupExtensionsBatched(backup);
+          restoredChapterIds = await _mergeMangayomiBackupBatched(
             manga: manga,
             chapters: chapters,
             categories: categories,
@@ -350,31 +360,54 @@ Future<void> restoreBackup(
           );
           return;
         }
-        mangaRepository.clearSync();
+        await mangaRepository.transaction(() async {
+          mangaRepository.clearSync();
+          if (manga != null) {
+            categoryRepository.clearSync();
+          }
+        });
         if (manga != null) {
-          mangaRepository.putAllSync(manga);
+          await runRestoreInBatches<Manga>(
+            manga,
+            batchSize: 200,
+            onBatch: (batch) => mangaRepository.writeTransaction(
+              () => mangaRepository.putAllSync(batch),
+            ),
+          );
           if (chapters != null) {
-            chapterRepository.clearSync();
-            final mangaMap = {for (var m in mangaRepository.getAll()) m.id!: m};
+            await chapterRepository.writeTransaction(
+              () => chapterRepository.clearSync(),
+            );
+            final allManga = await mangaRepository.getAllAsync();
+            final mangaMap = {for (var m in allManga) m.id!: m};
             final chaptersToPut = <Chapter>[];
             for (var chapter in chapters) {
-              final manga = mangaMap[chapter.mangaId];
-              if (manga != null) {
-                chapter.manga.value = manga;
+              final mangaRef = mangaMap[chapter.mangaId];
+              if (mangaRef != null) {
+                chapter.manga.value = mangaRef;
                 chaptersToPut.add(chapter);
               }
             }
-            chapterRepository.putAllSync(chaptersToPut);
-            for (var chapter in chaptersToPut) {
-              chapter.manga.saveSync();
-            }
+            await runRestoreInBatches<Chapter>(
+              chaptersToPut,
+              batchSize: 350,
+              onBatch: (batch) => chapterRepository.writeTransaction(() {
+                chapterRepository.putAllSync(batch);
+                for (var chapter in batch) {
+                  chapter.manga.saveSync();
+                }
+              }),
+            );
 
+            final allChapters = await chapterRepository.getAllAsync();
             final chapterMap = {
-              for (var c in chapterRepository.getAll()) c.id!: c,
+              for (var c in allChapters) c.id!: c,
             };
 
             if (full) {
-              downloadRepository.clearSync();
+              await downloadRepository.writeTransaction(
+                () => downloadRepository.clearSync(),
+              );
               if (downloads != null) {
                 final downloadsToPut = <Download>[];
                 for (var download in downloads) {
@@ -384,14 +417,22 @@ Future<void> restoreBackup(
                     downloadsToPut.add(download);
                   }
                 }
-                downloadRepository.putAllSync(downloadsToPut);
-                for (var download in downloadsToPut) {
-                  download.chapter.saveSync();
-                }
+                await runRestoreInBatches<Download>(
+                  downloadsToPut,
+                  batchSize: 350,
+                  onBatch: (batch) => downloadRepository.writeTransaction(() {
+                    downloadRepository.putAllSync(batch);
+                    for (var download in batch) {
+                      download.chapter.saveSync();
+                    }
+                  }),
+                );
               }
             }
 
-            historyRepository.clearSync();
+            await historyRepository.writeTransaction(
+              () => historyRepository.clearSync(),
+            );
             if (history != null) {
               final historyToPut = <History>[];
               for (var element in history) {
@@ -401,13 +442,21 @@ Future<void> restoreBackup(
                   historyToPut.add(element);
                 }
               }
-              historyRepository.putAllSync(historyToPut);
-              for (var element in historyToPut) {
-                element.chapter.saveSync();
-              }
+              await runRestoreInBatches<History>(
+                historyToPut,
+                batchSize: 350,
+                onBatch: (batch) => historyRepository.writeTransaction(() {
+                  historyRepository.putAllSync(batch);
+                  for (var element in batch) {
+                    element.chapter.saveSync();
+                  }
+                }),
+              );
             }
 
-            updateRepository.clearSync();
+            await updateRepository.writeTransaction(
+              () => updateRepository.clearSync(),
+            );
             if (updates != null) {
               final chapterMapByKey = {
                 for (var c in chapterMap.values) "${c.mangaId}_${c.name}": c,
@@ -421,56 +470,85 @@ Future<void> restoreBackup(
                   updatesToPut.add(update);
                 }
               }
-              updateRepository.putAllSync(updatesToPut);
-              for (var update in updatesToPut) {
-                update.chapter.saveSync();
-              }
+              await runRestoreInBatches<Update>(
+                updatesToPut,
+                batchSize: 350,
+                onBatch: (batch) => updateRepository.writeTransaction(() {
+                  updateRepository.putAllSync(batch);
+                  for (var update in batch) {
+                    update.chapter.saveSync();
+                  }
+                }),
+              );
             }
           }
 
-          categoryRepository.clearSync();
           if (categories != null) {
-            categoryRepository.putAllSync(categories);
-          }
-        }
-
-        trackRepository.clearSync();
-        if (track != null) {
-          trackRepository.putAllSync(track);
-        }
-
-        if (full) {
-          if (trackPreferences != null) {
-            trackRepository.clearPreferencesSync();
-            trackRepository.putAllPreferencesSync(trackPreferences);
-          }
-          sourceRepository.clearSync();
-          if (extensions != null) {
-            sourceRepository.putAllSync(extensions);
-          }
-          sourcePreferenceRepository.clearSync();
-          if (sourcesPrefs != null) {
-            sourcePreferenceRepository.putAllSync(sourcesPrefs);
-          }
-          settingsRepository.clearSync();
-          if (settings != null) {
-            settingsRepository.putAllSync(
-              settings
-                  .map(
-                    (settings) => currentSettings == null
-                        ? settings
-                        : _preserveDeviceLocalSettings(
-                            settings,
-                            currentSettings,
-                          ),
-                  )
-                  .toList(),
+            await categoryRepository.writeTransaction(
+              () => categoryRepository.putAllSync(categories),
             );
           }
-          customButtonRepository.clearSync();
-          if (customButtons != null) {
-            customButtonRepository.putAllSync(customButtons);
+        }
+
+        await trackRepository.writeTransaction(() {
+          trackRepository.clearSync();
+          if (track != null) {
+            trackRepository.putAllSync(track);
           }
+          if (full) {
+            if (trackPreferences != null) {
+              trackRepository.clearPreferencesSync();
+              trackRepository.putAllPreferencesSync(trackPreferences);
+            }
+          }
+        });
+
+        if (full) {
+          await sourceRepository.writeTransaction(
+            () => sourceRepository.clearSync(),
+          );
+          if (extensions != null) {
+            await runRestoreInBatches<Source>(
+              extensions,
+              batchSize: 100,
+              onBatch: (batch) => sourceRepository.writeTransaction(
+                () => sourceRepository.putAllSync(batch),
+              ),
+            );
+          }
+          await sourcePreferenceRepository.writeTransaction(
+            () => sourcePreferenceRepository.clearSync(),
+          );
+          if (sourcesPrefs != null) {
+            await runRestoreInBatches<SourcePreference>(
+              sourcesPrefs,
+              batchSize: 200,
+              onBatch: (batch) => sourcePreferenceRepository.writeTransaction(
+                () => sourcePreferenceRepository.putAllSync(batch),
+              ),
+            );
+          }
+          await settingsRepository.writeTransaction(() {
+            settingsRepository.clearSync();
+            if (settings != null) {
+              settingsRepository.putAllSync(
+                settings
+                    .map(
+                      (settings) => currentSettings == null
+                          ? settings
+                          : _preserveDeviceLocalSettings(
+                              settings,
+                              currentSettings,
+                            ),
+                    )
+                    .toList(),
+              );
+            }
+            customButtonRepository.clearSync();
+            if (customButtons != null) {
+              customButtonRepository.putAllSync(customButtons);
+            }
+          });
         }
       });
       if (chapters != null) {
@@ -511,10 +589,10 @@ Future<void> restoreBackup(
 /// the backup carries with their code are now installed when this device
 /// has no source of that name/language/type, together with their settings.
 /// Returns how many were installed.
-int _installBackupExtensions(Map<String, dynamic> backup) {
+Future<int> _installBackupExtensionsBatched(Map<String, dynamic> backup) async {
   final exts = backupInstalledExtensions(backup);
   if (exts.isEmpty) return 0;
-  final current = sourceRepository.getAll();
+  final current = await sourceRepository.getAllAsync();
   final byId = {for (final s in current) if (s.id != null) s.id!: s};
   final installedKeys = {
     for (final s in current)
@@ -523,7 +601,8 @@ int _installBackupExtensions(Map<String, dynamic> backup) {
   };
   final toPut = <Source>[];
   final newIds = <int>{};
-  for (final e in exts) {
+  for (var i = 0; i < exts.length; i++) {
+    final e = exts[i];
     final Source s;
     try {
       s = Source.fromJson(e)..itemType = convertToItemType(e);
@@ -539,9 +618,18 @@ int _installBackupExtensions(Map<String, dynamic> backup) {
     toPut.add(s);
     installedKeys.add(key);
     if (s.id != null) newIds.add(s.id!);
+    if ((i + 1) % 80 == 0) {
+      await Future<void>.delayed(Duration.zero);
+    }
   }
   if (toPut.isEmpty) return 0;
-  sourceRepository.putAllSync(toPut);
+  await runRestoreInBatches<Source>(
+    toPut,
+    batchSize: 80,
+    onBatch: (batch) => sourceRepository.writeTransaction(
+      () => sourceRepository.putAllSync(batch),
+    ),
+  );
   final extras = backup['yomihub'];
   final prefs = <dynamic>[
     ...?(backup['extensions_preferences'] as List?),
@@ -549,7 +637,8 @@ int _installBackupExtensions(Map<String, dynamic> backup) {
   ];
   final prefsToPut = <SourcePreference>[];
   final seen = <String>{};
-  for (final p in prefs) {
+  for (var i = 0; i < prefs.length; i++) {
+    final p = prefs[i];
     if (p is! Map) continue;
     try {
       final sp = SourcePreference.fromJson(Map<String, dynamic>.from(p));
@@ -559,8 +648,17 @@ int _installBackupExtensions(Map<String, dynamic> backup) {
       sp.id = null; // never overwrite another source's preference row
       prefsToPut.add(sp);
     } catch (_) {}
+    if ((i + 1) % 200 == 0) {
+      await Future<void>.delayed(Duration.zero);
+    }
   }
-  if (prefsToPut.isNotEmpty) sourcePreferenceRepository.putAllSync(prefsToPut);
+  await runRestoreInBatches<SourcePreference>(
+    prefsToPut,
+    batchSize: 150,
+    onBatch: (batch) => sourcePreferenceRepository.writeTransaction(
+      () => sourcePreferenceRepository.putAllSync(batch),
+    ),
+  );
   return toPut.length;
 }
 
@@ -573,7 +671,7 @@ int _installBackupExtensions(Map<String, dynamic> backup) {
 /// the tables first, so reusing ids is safe), a merge runs against a
 /// non-empty library where the backup's ids could belong to something else
 /// entirely on this device.
-Map<int, int> _mergeMangayomiBackup({
+Future<Map<int, int>> _mergeMangayomiBackupBatched({
   required List<Manga>? manga,
   required List<Chapter>? chapters,
   required List<Category>? categories,
@@ -582,28 +680,37 @@ Map<int, int> _mergeMangayomiBackup({
   required Map<String, bool> categoryDecisions,
   required Map<String, int> sourceDecisions,
   Map<int, Set<String>> preChapterUrls = const {},
-}) {
+}) async {
   final oldToNewCategoryId = <int, int>{};
-  if (categories != null) {
+  if (categories != null && categories.isNotEmpty) {
     final existingCategories = categoryRepository.getAll();
-    for (final category in categories) {
-      final oldId = category.id;
-      final existing = existingCategories.firstWhereOrNull(
-        (c) => c.name == category.name && c.forItemType == category.forItemType,
-      );
-      if (existing != null) {
-        if (oldId != null) oldToNewCategoryId[oldId] = existing.id!;
-        continue;
-      }
-      if (categoryDecisions[category.name] == false) continue;
-      category.id = null;
-      categoryRepository.putSync(category);
-      if (oldId != null) oldToNewCategoryId[oldId] = category.id!;
-    }
+    await runRestoreInBatches<Category>(
+      categories,
+      batchSize: 100,
+      onBatch: (batch) => categoryRepository.writeTransaction(() {
+        for (final category in batch) {
+          final oldId = category.id;
+          final existing = existingCategories.firstWhereOrNull(
+            (c) =>
+                c.name == category.name &&
+                c.forItemType == category.forItemType,
+          );
+          if (existing != null) {
+            if (oldId != null) oldToNewCategoryId[oldId] = existing.id!;
+            continue;
+          }
+          if (categoryDecisions[category.name] == false) continue;
+          category.id = null;
+          categoryRepository.putSync(category);
+          if (oldId != null) oldToNewCategoryId[oldId] = category.id!;
+        }
+      }),
+    );
   }
 
   final oldToNewMangaId = <int, int>{};
   final newMangaIds = <int>{};
+  final mangaById = <int, Manga?>{};
   // 0.5.2: installed sources read once (installedSourcesFor() loads every
   // source with its code - it was called for each of 4 494 entries).
   final installedByType = {
@@ -615,137 +722,198 @@ Map<int, int> _mergeMangayomiBackup({
     return all.firstWhereOrNull((s) => s.name?.toLowerCase() == n && (lang == null || s.lang == lang)) ??
         all.firstWhereOrNull((s) => s.name?.toLowerCase() == n);
   }
-  if (manga != null) {
+  if (manga != null && manga.isNotEmpty) {
+    final allExisting = await mangaRepository.getAllAsync();
     final existingMangaByKey = {
-      for (final m in mangaRepository.getAll())
+      for (final m in allExisting)
         if (m.link != null) '${m.itemType.index}|${m.link}': m,
     };
-    for (final tempManga in manga) {
-      final oldId = tempManga.id;
-      final key = '${tempManga.itemType.index}|${tempManga.link}';
-      final existing = tempManga.link != null ? existingMangaByKey[key] : null;
-      final remappedCategories = (tempManga.categories ?? [])
-          .map((id) => oldToNewCategoryId[id])
-          .whereType<int>()
-          .toList();
-      if (existing != null) {
-        existing.favorite = true;
-        existing.categories = {
-          ...?existing.categories,
-          ...remappedCategories,
-        }.toList();
-        // 0.5.2: an entry that was imported earlier without a working
-        // source (sourceId null - e.g. from a Mihon/Nekoyomi backup whose
-        // extension was missing) is bound to the source this backup names
-        // when that source is installed now (Note 9: 780 CBHentai entries
-        // stayed "missing" after the Mangayomi merge installed CBHentai).
-        if (existing.sourceId == null) {
-          final bound = installedNamed(tempManga.itemType, tempManga.source ?? '', tempManga.lang);
-          if (bound != null) {
-            existing.sourceId = bound.id;
-            existing.source = bound.name;
-            existing.lang = bound.lang;
+    await runRestoreInBatches<Manga>(
+      manga,
+      batchSize: 150,
+      onBatch: (batch) {
+        final toWrite = <({Manga model, int? oldId, bool isNew})>[];
+        for (final tempManga in batch) {
+          final oldId = tempManga.id;
+          final key = '${tempManga.itemType.index}|${tempManga.link}';
+          final existing =
+              tempManga.link != null ? existingMangaByKey[key] : null;
+          final remappedCategories = (tempManga.categories ?? [])
+              .map((id) => oldToNewCategoryId[id])
+              .whereType<int>()
+              .toList();
+          if (existing != null) {
+            existing.favorite = true;
+            existing.categories = {
+              ...?existing.categories,
+              ...remappedCategories,
+            }.toList();
+            if (existing.sourceId == null) {
+              final bound = installedNamed(
+                tempManga.itemType,
+                tempManga.source ?? '',
+                tempManga.lang,
+              );
+              if (bound != null) {
+                existing.sourceId = bound.id;
+                existing.source = bound.name;
+                existing.lang = bound.lang;
+              }
+            }
+            toWrite.add((model: existing, oldId: oldId, isNew: false));
+            continue;
           }
+          final originalSourceName = tempManga.source ?? "Unknown";
+          final decidedSourceId = sourceDecisions[originalSourceName];
+          final boundSource = decidedSourceId != null
+              ? sourceRepository.getById(decidedSourceId)
+              : installedNamed(
+                  tempManga.itemType,
+                  originalSourceName,
+                  tempManga.lang,
+                );
+          tempManga.id = null;
+          tempManga.categories = remappedCategories;
+          tempManga.favorite = true;
+          if (boundSource != null) {
+            tempManga.sourceId = boundSource.id;
+            tempManga.source = boundSource.name;
+          } else {
+            tempManga.sourceId = null;
+          }
+          if (tempManga.link != null) {
+            existingMangaByKey[key] = tempManga;
+          }
+          toWrite.add((model: tempManga, oldId: oldId, isNew: true));
         }
-        mangaRepository.putSync(existing);
-        if (oldId != null) oldToNewMangaId[oldId] = existing.id!;
-        continue;
-      }
-      final originalSourceName = tempManga.source ?? "Unknown";
-      final decidedSourceId = sourceDecisions[originalSourceName];
-      final boundSource = decidedSourceId != null
-          ? sourceRepository.getById(decidedSourceId)
-          : installedNamed(tempManga.itemType, originalSourceName, tempManga.lang);
-      tempManga.id = null;
-      tempManga.categories = remappedCategories;
-      tempManga.favorite = true;
-      if (boundSource != null) {
-        tempManga.sourceId = boundSource.id;
-        tempManga.source = boundSource.name;
-      } else {
-        tempManga.sourceId = null;
-      }
-      mangaRepository.putSync(tempManga);
-      if (oldId != null) oldToNewMangaId[oldId] = tempManga.id!;
-      newMangaIds.add(tempManga.id!);
-    }
+        if (toWrite.isEmpty) return;
+        return mangaRepository.writeTransaction(() {
+          mangaRepository.putAllSync([for (final w in toWrite) w.model]);
+          for (final w in toWrite) {
+            final assignedId = w.model.id!;
+            if (w.oldId != null) oldToNewMangaId[w.oldId!] = assignedId;
+            if (w.isNew) newMangaIds.add(assignedId);
+            mangaById[assignedId] = w.model;
+          }
+        });
+      },
+    );
   }
 
   final oldToNewChapterId = <int, int>{};
-  if (chapters != null) {
+  final insertedChapterById = <int, Chapter>{};
+  if (chapters != null && chapters.isNotEmpty) {
     final existingUrlsByMangaId = <int, Set<String>>{};
-    final mangaById = <int, Manga?>{};
-    for (final tempChapter in chapters) {
-      final newMangaId = tempChapter.mangaId != null
-          ? oldToNewMangaId[tempChapter.mangaId]
-          : null;
-      if (newMangaId == null) continue;
-      // 0.5.2: an existing series also receives the backup's chapters it
-      // does not have yet (matched by URL) - its own chapters, with their
-      // read/download state, are never touched. Before, the preview and the
-      // "Đã nhập … thêm N chương mới" toast counted these chapters but the
-      // merge skipped them (Note 9: "5858 chương mới", 0 written).
-      final existingUrls = existingUrlsByMangaId.putIfAbsent(
-        newMangaId,
-        () => newMangaIds.contains(newMangaId)
-            ? <String>{}
-            : {...?preChapterUrls[newMangaId]},
-      );
-      if (tempChapter.url != null && existingUrls.contains(tempChapter.url)) {
-        continue;
-      }
-      final mangaRef = mangaById.putIfAbsent(
-        newMangaId,
-        () => mangaRepository.findById(newMangaId),
-      );
-      if (mangaRef == null) continue;
-      final oldId = tempChapter.id;
-      tempChapter.id = null;
-      tempChapter.mangaId = newMangaId;
-      chapterRepository.putSync(tempChapter..manga.value = mangaRef);
-      tempChapter.manga.saveSync();
-      if (tempChapter.url != null) existingUrls.add(tempChapter.url!);
-      if (oldId != null) oldToNewChapterId[oldId] = tempChapter.id!;
-    }
+    await runRestoreInBatches<Chapter>(
+      chapters,
+      batchSize: 300,
+      onBatch: (batch) {
+        final toWrite = <({Chapter model, int? oldId})>[];
+        for (final tempChapter in batch) {
+          final newMangaId = tempChapter.mangaId != null
+              ? oldToNewMangaId[tempChapter.mangaId]
+              : null;
+          if (newMangaId == null) continue;
+          final existingUrls = existingUrlsByMangaId.putIfAbsent(
+            newMangaId,
+            () => newMangaIds.contains(newMangaId)
+                ? <String>{}
+                : {...?preChapterUrls[newMangaId]},
+          );
+          if (tempChapter.url != null &&
+              existingUrls.contains(tempChapter.url)) {
+            continue;
+          }
+          final mangaRef = mangaById.putIfAbsent(
+            newMangaId,
+            () => mangaRepository.findById(newMangaId),
+          );
+          if (mangaRef == null) continue;
+          final oldId = tempChapter.id;
+          tempChapter.id = null;
+          tempChapter.mangaId = newMangaId;
+          tempChapter.manga.value = mangaRef;
+          if (tempChapter.url != null) existingUrls.add(tempChapter.url!);
+          toWrite.add((model: tempChapter, oldId: oldId));
+        }
+        if (toWrite.isEmpty) return;
+        return chapterRepository.writeTransaction(() {
+          chapterRepository.putAllSync([for (final w in toWrite) w.model]);
+          for (final w in toWrite) {
+            w.model.manga.saveSync();
+            final assignedId = w.model.id!;
+            insertedChapterById[assignedId] = w.model;
+            if (w.oldId != null) oldToNewChapterId[w.oldId!] = assignedId;
+          }
+        });
+      },
+    );
   }
 
-  if (history != null) {
-    for (final tempHistory in history) {
-      final newChapterId = tempHistory.chapterId != null
-          ? oldToNewChapterId[tempHistory.chapterId]
-          : null;
-      final newMangaId = tempHistory.mangaId != null
-          ? oldToNewMangaId[tempHistory.mangaId]
-          : null;
-      // Only for chapters we just inserted above - an existing chapter's
-      // history already reflects this device's own progress.
-      if (newChapterId == null || newMangaId == null) continue;
-      final chapterRef = chapterRepository.findByIdSync(newChapterId);
-      if (chapterRef == null) continue;
-      tempHistory.id = null;
-      tempHistory.mangaId = newMangaId;
-      tempHistory.chapterId = newChapterId;
-      historyRepository.putSync(tempHistory..chapter.value = chapterRef);
-      tempHistory.chapter.saveSync();
-    }
+  if (history != null && history.isNotEmpty) {
+    await runRestoreInBatches<History>(
+      history,
+      batchSize: 300,
+      onBatch: (batch) {
+        final toWrite = <History>[];
+        for (final tempHistory in batch) {
+          final newChapterId = tempHistory.chapterId != null
+              ? oldToNewChapterId[tempHistory.chapterId]
+              : null;
+          final newMangaId = tempHistory.mangaId != null
+              ? oldToNewMangaId[tempHistory.mangaId]
+              : null;
+          if (newChapterId == null || newMangaId == null) continue;
+          final chapterRef =
+              insertedChapterById[newChapterId] ??
+              chapterRepository.findByIdSync(newChapterId);
+          if (chapterRef == null) continue;
+          tempHistory.id = null;
+          tempHistory.mangaId = newMangaId;
+          tempHistory.chapterId = newChapterId;
+          tempHistory.chapter.value = chapterRef;
+          toWrite.add(tempHistory);
+        }
+        if (toWrite.isEmpty) return;
+        return historyRepository.writeTransaction(() {
+          historyRepository.putAllSync(toWrite);
+          for (final h in toWrite) {
+            h.chapter.saveSync();
+          }
+        });
+      },
+    );
   }
 
-  if (updates != null) {
-    for (final tempUpdate in updates) {
-      final newMangaId = tempUpdate.mangaId != null
-          ? oldToNewMangaId[tempUpdate.mangaId]
-          : null;
-      if (newMangaId == null || !newMangaIds.contains(newMangaId)) continue;
-      final chapter = chapterRepository.findByMangaIdAndName(
-        newMangaId,
-        tempUpdate.chapterName,
-      );
-      if (chapter == null) continue;
-      tempUpdate.id = null;
-      tempUpdate.mangaId = newMangaId;
-      updateRepository.putSync(tempUpdate..chapter.value = chapter);
-      tempUpdate.chapter.saveSync();
-    }
+  if (updates != null && updates.isNotEmpty) {
+    await runRestoreInBatches<Update>(
+      updates,
+      batchSize: 300,
+      onBatch: (batch) => updateRepository.writeTransaction(() {
+        final toWrite = <Update>[];
+        for (final tempUpdate in batch) {
+          final newMangaId = tempUpdate.mangaId != null
+              ? oldToNewMangaId[tempUpdate.mangaId]
+              : null;
+          if (newMangaId == null || !newMangaIds.contains(newMangaId)) continue;
+          final chapter = chapterRepository.findByMangaIdAndName(
+            newMangaId,
+            tempUpdate.chapterName,
+          );
+          if (chapter == null) continue;
+          tempUpdate.id = null;
+          tempUpdate.mangaId = newMangaId;
+          tempUpdate.chapter.value = chapter;
+          toWrite.add(tempUpdate);
+        }
+        if (toWrite.isNotEmpty) {
+          updateRepository.putAllSync(toWrite);
+          for (final u in toWrite) {
+            u.chapter.saveSync();
+          }
+        }
+      }),
+    );
   }
   return oldToNewChapterId;
 }
@@ -1155,6 +1323,48 @@ Future<void> restoreTachiBkBackup(
   // 0.5.2: screens refreshed by doRestore; kept alive until the repository
   // import started above has finished.
   unawaited(repoImport.whenComplete(keepAlive.close));
+}
+
+
+/// YomiHub 0.7.1: runs a large restore list in bounded batches, yielding to the
+/// event loop between batches so Flutter can process frames and input instead
+/// of freezing the UI for seconds.
+Future<void> runRestoreInBatches<T>(
+  List<T> items, {
+  int batchSize = 250,
+  required FutureOr<void> Function(List<T> batch) onBatch,
+  Future<void> Function()? yieldFrame,
+}) async {
+  if (items.isEmpty) return;
+  final step = batchSize < 1 ? 1 : batchSize;
+  final yieldFn = yieldFrame ?? () => Future<void>.delayed(Duration.zero);
+  for (var i = 0; i < items.length; i += step) {
+    final end = i + step < items.length ? i + step : items.length;
+    await onBatch(items.sublist(i, end));
+    dbWriteQueue.reportProgress();
+    if (end < items.length) {
+      await yieldFn();
+    }
+  }
+}
+
+Future<List<T>?> _mapJsonInBatches<T>(
+  List? raw,
+  T Function(dynamic item) convert, {
+  int batchSize = 500,
+}) async {
+  if (raw == null) return null;
+  final out = <T>[];
+  await runRestoreInBatches<dynamic>(
+    raw,
+    batchSize: batchSize,
+    onBatch: (batch) {
+      for (final e in batch) {
+        out.add(convert(e));
+      }
+    },
+  );
+  return out;
 }
 
 Settings _preserveDeviceLocalSettings(Settings incoming, Settings current) {

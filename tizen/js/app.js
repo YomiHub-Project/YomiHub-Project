@@ -1,4 +1,4 @@
-/* Pure ES5 Main App Controller for YumiHub Samsung TV v0.7.0 */
+/* Pure ES5 Main App Controller for YumiHub Samsung TV v0.7.1 */
 (function (root) {
   'use strict';
 
@@ -78,6 +78,30 @@
     var pad = function (n) { return n < 10 ? ('0' + n) : String(n); };
     return pad(d.getDate()) + '/' + pad(d.getMonth() + 1) + '/' + d.getFullYear() +
       ' ' + pad(d.getHours()) + ':' + pad(d.getMinutes());
+  }
+
+  function isFilmItemType(rawType) {
+    if (typeof rawType === 'undefined' || rawType === null || rawType === '') return true;
+    if (rawType === 1 || rawType === '1') return true;
+    return String(rawType).toLowerCase() === 'anime';
+  }
+
+  function bindPosterFallbacks(container) {
+    if (!container || !root.YumiSampleData) return;
+    var imgs = container.querySelectorAll('img.movie-poster-img, img.update-thumb, img.detail-poster');
+    var i;
+    for (i = 0; i < imgs.length; i++) {
+      (function (img) {
+        if (img.getAttribute('data-fb-bound') === '1') return;
+        img.setAttribute('data-fb-bound', '1');
+        img.addEventListener('error', function () {
+          if (img.getAttribute('data-fb-applied') === '1') return;
+          img.setAttribute('data-fb-applied', '1');
+          var title = img.getAttribute('alt') || 'YumiHub';
+          img.src = root.YumiSampleData.makePosterSvg(title, 'YumiHub TV', '#172554', '#3B1D63', 'PHIM TV');
+        });
+      })(imgs[i]);
+    }
   }
 
   function parseDurationText(str) {
@@ -380,6 +404,7 @@
     chipsHtml += '<button type="button" class="chip-btn focusable' + (state.selectedCatId === 'resuming' ? ' is-active' : '') + '" data-focusable="true" data-zone="toolbar" data-cat="resuming">' + escapeHtml(t('chip_resuming')) + '</button>';
     var i;
     for (i = 0; i < cats.length; i++) {
+      if (cats[i].hide === true) continue;
       var cId = String(cats[i].id);
       chipsHtml += '<button type="button" class="chip-btn focusable' + (state.selectedCatId === cId ? ' is-active' : '') + '" data-focusable="true" data-zone="toolbar" data-cat="' + escapeHtml(cId) + '">' + escapeHtml(cats[i].name) + '</button>';
     }
@@ -507,6 +532,7 @@
 
     if (grid) {
       grid.innerHTML = renderMovieCardsHtml(filtered, 'data-movie-id');
+      bindPosterFallbacks(grid);
       var cards = grid.querySelectorAll('.movie-card');
       for (i = 0; i < cards.length; i++) {
         (function (card) {
@@ -567,6 +593,7 @@
     }
     rowsWrap.className = 'tv-rows-wrap';
     rowsWrap.innerHTML = html;
+    bindPosterFallbacks(rowsWrap);
 
     var cards = rowsWrap.querySelectorAll('.movie-card');
     for (i = 0; i < cards.length; i++) {
@@ -752,6 +779,7 @@
         html += '</div>';
       }
       grid.innerHTML = html;
+      bindPosterFallbacks(grid);
       var cards = grid.querySelectorAll('.movie-card');
       for (i = 0; i < cards.length; i++) {
         (function (card) {
@@ -790,7 +818,7 @@
             for (idx = 0; idx < rawItems.length; idx++) {
               var it = rawItems[idx];
               if (!it || !it.name) continue;
-              if (typeof it.itemType !== 'undefined' && Number(it.itemType) !== 1) continue;
+              if (!isFilmItemType(it.itemType)) continue;
               clean.push(it);
             }
             state.bridgeSearchResults = clean;
@@ -877,6 +905,7 @@
 
     if (listEl) {
       listEl.innerHTML = html;
+      bindPosterFallbacks(listEl);
       var rows = listEl.querySelectorAll('.update-row');
       for (i = 0; i < rows.length; i++) {
         (function (row) {
@@ -954,13 +983,75 @@
   function refreshUpdatesFeed() {
     state.updatesLastCheckedAt = Date.now();
     var cfg = root.YumiStorage.getSettings();
+    var bridgeBase = String(cfg.bridgeUrl || '').replace(/\/+$/, '');
+    if (bridgeBase && typeof XMLHttpRequest !== 'undefined') {
+      try {
+        var xhr = new XMLHttpRequest();
+        var settled = false;
+        xhr.open('GET', bridgeBase + '/api/updates?itemType=1', true);
+        xhr.timeout = 6000;
+        xhr.onreadystatechange = function () {
+          if (xhr.readyState !== 4 || settled) return;
+          settled = true;
+          var syncedCount = 0;
+          if (xhr.status >= 200 && xhr.status < 300) {
+            try {
+              var data = JSON.parse(xhr.responseText || '{}');
+              var items = Array.isArray(data) ? data : (Array.isArray(data.updates) ? data.updates : (Array.isArray(data.chapters) ? data.chapters : []));
+              if (items.length && state.library) {
+                var existing = state.library.chapters || [];
+                var seenEp = {};
+                var k;
+                for (k = 0; k < existing.length; k++) {
+                  seenEp[String(existing[k].mangaId) + '_' + String(existing[k].id)] = true;
+                }
+                for (k = 0; k < items.length; k++) {
+                  var u = items[k];
+                  if (!u || !u.mangaId || !u.id) continue;
+                  var uk = String(u.mangaId) + '_' + String(u.id);
+                  if (!seenEp[uk]) {
+                    seenEp[uk] = true;
+                    existing.push(u);
+                    syncedCount++;
+                  }
+                }
+                if (syncedCount > 0) {
+                  state.library.chapters = existing;
+                  root.YumiStorage.saveLibrary(state.library);
+                }
+              }
+              if (root.YumiLogger) {
+                root.YumiLogger.info('Updates synced via LAN Bridge (' + items.length + ' items, +' + syncedCount + ' new)');
+              }
+              renderUpdates();
+              showToast(t('updates_toast_bridge_ok', { count: items.length }));
+              return;
+            } catch (eParse) {}
+          }
+          if (root.YumiLogger) {
+            root.YumiLogger.warn('Updates LAN Bridge sync failed (status=' + xhr.status + '), using local list');
+          }
+          renderUpdates();
+          showToast(t('updates_toast_bridge_fallback'));
+        };
+        xhr.ontimeout = xhr.onerror = function () {
+          if (settled) return;
+          settled = true;
+          if (root.YumiLogger) {
+            root.YumiLogger.warn('Updates LAN Bridge unreachable, using local list');
+          }
+          renderUpdates();
+          showToast(t('updates_toast_bridge_fallback'));
+        };
+        xhr.send();
+        return;
+      } catch (eReq) {}
+    }
     if (root.YumiLogger) {
-      root.YumiLogger.info('Updates refresh triggered (bridge=' + (cfg.bridgeUrl || 'local') + ')');
+      root.YumiLogger.info('Updates refresh triggered (local)');
     }
     renderUpdates();
-    showToast(cfg.bridgeUrl
-      ? ('Đã đồng bộ cập nhật tập mới qua Cầu nối LAN')
-      : ('Đã làm mới danh sách cập nhật tập mới (' + formatDateTimeShort(state.updatesLastCheckedAt) + ')'));
+    showToast(t('updates_toast_local', { time: formatDateTimeShort(state.updatesLastCheckedAt) }));
   }
 
   function renderUpdates() {
@@ -1004,8 +1095,8 @@
     var lastChkEl = el('updates-last-checked');
     if (lastChkEl) {
       lastChkEl.textContent = state.updatesLastCheckedAt
-        ? ('Cập nhật: ' + formatDateTimeShort(state.updatesLastCheckedAt))
-        : (root.YumiI18n.getLang() === 'en' ? 'Ready to refresh' : 'Sẵn sàng làm mới');
+        ? t('updates_checked_at', { time: formatDateTimeShort(state.updatesLastCheckedAt) })
+        : t('updates_ready');
     }
 
     chapters.sort(function (a, b) {
@@ -1075,6 +1166,7 @@
 
     if (listEl) {
       listEl.innerHTML = html;
+      bindPosterFallbacks(listEl);
       var mainBtns = listEl.querySelectorAll('.update-item-main');
       for (i = 0; i < mainBtns.length; i++) {
         (function (btn) {
@@ -1197,8 +1289,7 @@
       if (!item || typeof item !== 'object') continue;
       var isNsfw = Boolean(item.isNsfw || item.nsfw === true || Number(item.nsfw) === 1);
       if (isNsfw && !showNsfw) continue;
-      var itType = typeof item.itemType !== 'undefined' ? Number(item.itemType) : 1;
-      if (itType !== 1) continue;
+      if (!isFilmItemType(item.itemType)) continue;
       out.push({
         id: item.id || ('src_' + i),
         name: item.name || item.title || 'Source',
@@ -1506,6 +1597,7 @@
     }
     if (grid) {
       grid.innerHTML = html;
+      bindPosterFallbacks(grid);
       var cards = grid.querySelectorAll('.movie-card');
       for (i = 0; i < cards.length; i++) {
         (function (card) {
@@ -1536,7 +1628,7 @@
     var settings = root.YumiStorage.getSettings();
     var countEl = el('page-count');
     var langLabel = root.YumiI18n ? root.YumiI18n.getLangLabel(settings.lang) : settings.lang;
-    if (countEl) countEl.textContent = 'v0.7.0 · ' + langLabel;
+    if (countEl) countEl.textContent = 'v0.7.1 · ' + langLabel;
 
     function syncActiveButtons(groupId, attr, curVal) {
       var wrap = el(groupId);
@@ -1576,7 +1668,7 @@
       var dp = DNS_PRESETS[settings.dnsPreset] || DNS_PRESETS.system;
       dnsGuideEl.innerHTML =
         '<strong>' + escapeHtml(dp.label) + ' (' + escapeHtml(dp.ip) + ')</strong><br>' +
-        'Cách đặt trên Samsung TV: <strong>Cài đặt TV › Tổng quát › Mạng › Trạng thái mạng › Cài đặt IP › Cài đặt DNS › Nhập thủ công</strong> → nhập <code>' + escapeHtml(dp.ip) + '</code>.';
+        t('dns_guide_step', { ip: escapeHtml(dp.ip) });
     }
 
     var proxyInput = el('settings-proxy-input');
@@ -1591,7 +1683,7 @@
       var deviceStr = root.YumiLogger ? root.YumiLogger.detectDeviceLabel() : 'Samsung TV / Browser';
       var dnsInfo = DNS_PRESETS[settings.dnsPreset] || DNS_PRESETS.system;
       summaryEl.innerHTML =
-        '<div class="setting-summary-row"><span>App Version</span><strong>YumiHub Samsung TV v0.7.0</strong></div>' +
+        '<div class="setting-summary-row"><span>App Version</span><strong>YumiHub Samsung TV v0.7.1</strong></div>' +
         '<div class="setting-summary-row"><span>Device</span><strong>' + escapeHtml(deviceStr) + '</strong></div>' +
         '<div class="setting-summary-row"><span>' + escapeHtml(t('lbl_theme')) + '</span><strong>' + escapeHtml(t('theme_' + settings.theme)) + ' · ' + escapeHtml(t('density_' + settings.tvDensity)) + '</strong></div>' +
         '<div class="setting-summary-row"><span>' + escapeHtml(t('lbl_playback_speed')) + '</span><strong>' + settings.playbackRate + 'x · ' + String(settings.defaultQuality || 'auto').toUpperCase() + '</strong></div>' +
@@ -1671,10 +1763,10 @@
   function renderSystem() {
     var countEl = el('page-count');
     var entries = root.YumiLogger ? root.YumiLogger.getAll('ALL') : [];
-    if (countEl) countEl.textContent = 'v0.7.0 · ' + entries.length + ' logs';
+    if (countEl) countEl.textContent = 'v0.7.1 · ' + entries.length + ' logs';
     var devBadge = el('sys-device-badge');
     if (devBadge && root.YumiLogger) {
-      devBadge.textContent = 'YomiHub-log • YH 0.7.0 • ' + root.YumiLogger.detectDeviceLabel();
+      devBadge.textContent = 'YomiHub-log • YH 0.7.1 • ' + root.YumiLogger.detectDeviceLabel();
     }
     renderUpdateBox();
     renderLogs();
@@ -1705,10 +1797,10 @@
     if (!box) return;
 
     var cards = [
-      { val: lib && lib.movies ? lib.movies.length : 0, lbl: 'Phim & Điện ảnh (itemType === 1)' },
-      { val: lib && lib.chapters ? lib.chapters.length : 0, lbl: 'Tập phim đã nạp' },
-      { val: savedCount, lbl: 'Vị trí xem (localStorage)' },
-      { val: stats.ignoredOtherTypes || 0, lbl: 'Mục khác loại đã lọc bỏ' }
+      { val: lib && lib.movies ? lib.movies.length : 0, lbl: t('more_stat_films') },
+      { val: lib && lib.chapters ? lib.chapters.length : 0, lbl: t('more_stat_eps') },
+      { val: savedCount, lbl: t('more_stat_progress') },
+      { val: stats.ignoredOtherTypes || 0, lbl: t('more_stat_ignored') }
     ];
     var html = '';
     var i;
@@ -1725,19 +1817,23 @@
     var countEl = el('page-count');
     var fmt = (state.library && state.library.stats && state.library.stats.formatLabel)
       ? state.library.stats.formatLabel
-      : 'v0.7.0';
+      : 'v0.7.1';
     if (countEl) countEl.textContent = fmt;
     var qbMetaEl = el('quickbackup-meta-line');
     if (qbMetaEl) {
       var qbMeta = root.YumiStorage.getQuickBackupMeta();
       if (qbMeta) {
         qbMetaEl.className = 'status-box is-success';
-        qbMetaEl.textContent = 'Sao lưu nhanh gần nhất: ' + qbMeta.filename +
-          ' (' + qbMeta.moviesCount + ' phim, ' + qbMeta.chaptersCount + ' tập, ' +
-          qbMeta.bytes + ' B · ' + formatDateTimeShort(qbMeta.createdAt) + ')';
+        qbMetaEl.textContent = t('qb_latest', {
+          name: qbMeta.filename,
+          movies: qbMeta.moviesCount,
+          eps: qbMeta.chaptersCount,
+          bytes: qbMeta.bytes,
+          time: formatDateTimeShort(qbMeta.createdAt)
+        });
       } else {
         qbMetaEl.className = 'status-box';
-        qbMetaEl.textContent = 'Chưa có bản Sao lưu nhanh nào. Bấm nút "Sao lưu nhanh" ngay trong Thư viện hoặc nút Xuất sao lưu phía trên.';
+        qbMetaEl.textContent = t('qb_empty');
       }
     }
     renderMoreStats();
@@ -1869,6 +1965,7 @@
         '<button type="button" id="btn-detail-lib" class="btn-secondary focusable" data-focusable="true" data-zone="detail">' + escapeHtml(inLib ? t('detail_in_lib') : t('detail_add_lib')) + '</button>' +
         '</div>' +
         '</div>';
+      bindPosterFallbacks(hero);
 
       var playBtn = el('btn-detail-play');
       var libBtn = el('btn-detail-lib');
@@ -2291,7 +2388,9 @@
     var sortBtn = el('btn-sort-toggle');
     if (sortBtn) {
       sortBtn.addEventListener('click', function () {
-        state.sortBy = state.sortBy === 'recent' ? 'alpha' : 'recent';
+        var order = ['recent', 'alpha', 'episodes', 'progress'];
+        var idx = order.indexOf(state.sortBy);
+        state.sortBy = order[(idx + 1) % order.length];
         state.sortDir = state.sortBy === 'alpha' ? 'asc' : 'desc';
         root.YumiStorage.saveSettings({ sortBy: state.sortBy, sortDir: state.sortDir });
         renderLibrary();
@@ -2404,7 +2503,7 @@
         if (root.YumiLogger) {
           root.YumiLogger.info('Manual diagnostic check OK');
           renderSystem();
-          showToast('Đã ghi 1 dòng YomiHub-log v0.7.0');
+          showToast('Đã ghi 1 dòng YomiHub-log v0.7.1');
         }
       });
     }
@@ -2641,7 +2740,7 @@
     reloadFromStorage();
     if (root.YumiLogger) {
       root.YumiLogger.logSessionHeader();
-      root.YumiLogger.info('YumiHub Samsung TV v0.7.0 started');
+      root.YumiLogger.info('YumiHub Samsung TV v0.7.1 started');
     }
     bindUiEvents();
 

@@ -6,14 +6,17 @@ import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:mangayomi/models/manga.dart';
 import 'package:mangayomi/models/settings.dart';
+import 'package:mangayomi/modules/main_view/providers/tv_mode_provider.dart';
 import 'package:mangayomi/modules/more/settings/browse/providers/browse_state_provider.dart';
 import 'package:mangayomi/repositories/source_repository.dart';
 import 'package:mangayomi/services/extension_store_service.dart';
 import 'package:mangayomi/services/fetch_item_sources.dart';
 import 'package:mangayomi/utils/cached_network.dart';
 import 'package:mangayomi/utils/log/logger.dart';
+import 'package:mangayomi/utils/platform_utils.dart';
 import 'package:mangayomi/yomihub/kotatsu/kotatsu_screen.dart';
 import 'package:mangayomi/yomihub/repos/repo_importer.dart';
+import 'package:mangayomi/yomihub/repos/dead_repos.dart';
 import 'package:mangayomi/yomihub/repos/repo_discovery.dart';
 import 'package:url_launcher/url_launcher.dart';
 
@@ -161,6 +164,7 @@ class _ExtensionsRepoScreenState extends ConsumerState<ExtensionsRepoScreen> {
   ItemType? _filter;
   bool _refreshing = false;
   bool _bannerClosed = false;
+  bool _deadBannerClosed = false;
 
   @override
   void initState() {
@@ -172,19 +176,35 @@ class _ExtensionsRepoScreenState extends ConsumerState<ExtensionsRepoScreen> {
     });
   }
 
+  bool get _animeOnly =>
+      isTv || kIsTvBuild || ref.read(animeOnlyTvModeProvider);
+
+  List<ItemType> get _visibleTypes =>
+      _animeOnly ? const [ItemType.anime] : ItemType.values;
+
+  static bool _isRepoAllowedForTv(YomiSuggestedRepo r, bool animeOnly) {
+    if (!animeOnly) return true;
+    final note = r.note.toLowerCase();
+    return !note.startsWith('comic') && !note.startsWith('novel');
+  }
+
   /// Discovered repos that are not added yet.
   List<YomiSuggestedRepo> _newDiscovered() {
     final existing = _entries().map((e) => e.key).toSet();
     final builtIn = yomiSuggestedRepos.map((r) => _norm(r.url)).toSet();
+    final animeOnly = _animeOnly;
     return [
       for (final r in YomiRepoDiscovery.items)
-        if (!existing.contains(_norm(r.url)) && !builtIn.contains(_norm(r.url))) r,
+        if (!existing.contains(_norm(r.url)) &&
+            !builtIn.contains(_norm(r.url)) &&
+            _isRepoAllowedForTv(r, animeOnly))
+          r,
     ];
   }
 
   List<_RepoEntry> _entries() {
     final map = <String, _RepoEntry>{};
-    for (final t in ItemType.values) {
+    for (final t in _visibleTypes) {
       for (final r in ref.watch(extensionsRepoStateProvider(t))) {
         final k = _norm(r.jsonUrl);
         if (k.isEmpty) continue;
@@ -239,7 +259,7 @@ class _ExtensionsRepoScreenState extends ConsumerState<ExtensionsRepoScreen> {
     if (!mounted) return;
     setState(() => _refreshing = true);
     final container = ProviderScope.containerOf(context, listen: false);
-    for (final t in ItemType.values) {
+    for (final t in _visibleTypes) {
       if (!mounted) return;
       try {
         final provider = fetchItemSourcesListProvider(
@@ -280,7 +300,7 @@ class _ExtensionsRepoScreenState extends ConsumerState<ExtensionsRepoScreen> {
   Future<void> _setTypes(_RepoEntry e, Set<ItemType> types) async {
     if (!mounted) return;
     final container = ProviderScope.containerOf(context, listen: false);
-    for (final t in ItemType.values) {
+    for (final t in _visibleTypes) {
       if (!mounted) return;
       final notifier = container.read(extensionsRepoStateProvider(t).notifier);
       final current = List<Repo>.from(container.read(extensionsRepoStateProvider(t)));
@@ -359,6 +379,9 @@ class _ExtensionsRepoScreenState extends ConsumerState<ExtensionsRepoScreen> {
   Widget build(BuildContext context) {
     _countIdx = null;
     final entries = _entries();
+    final deadEntries = entries
+        .where((e) => YomiDeadRepos.uiStatusHint(e.repo.jsonUrl ?? '') != null)
+        .toList();
     final shown = _filter == null
         ? entries
         : entries.where((e) => e.types.contains(_filter)).toList();
@@ -427,7 +450,7 @@ class _ExtensionsRepoScreenState extends ConsumerState<ExtensionsRepoScreen> {
                   selected: _filter == null,
                   onSelected: (_) => setState(() => _filter = null),
                 ),
-                for (final t in ItemType.values)
+                for (final t in _visibleTypes)
                   Padding(
                     padding: const EdgeInsets.only(left: 6),
                     child: ChoiceChip(
@@ -442,6 +465,26 @@ class _ExtensionsRepoScreenState extends ConsumerState<ExtensionsRepoScreen> {
               ],
             ),
           ),
+          if (!_deadBannerClosed && deadEntries.isNotEmpty)
+            Card(
+              margin: const EdgeInsets.fromLTRB(12, 0, 12, 6),
+              color: Theme.of(context).colorScheme.errorContainer.withValues(alpha: 0.35),
+              child: ListTile(
+                leading: const Icon(Icons.warning_amber_rounded, color: Colors.orange),
+                title: Text(
+                  'Phát hiện ${deadEntries.length} kho không còn tồn tại (404) hoặc lỗi định dạng',
+                ),
+                subtitle: Text(
+                  deadEntries.map((e) => _displayName(e.repo)).join(', '),
+                  maxLines: 2,
+                  overflow: TextOverflow.ellipsis,
+                ),
+                trailing: IconButton(
+                  icon: const Icon(Icons.close),
+                  onPressed: () => setState(() => _deadBannerClosed = true),
+                ),
+              ),
+            ),
           if (!_bannerClosed && _newDiscovered().isNotEmpty)
             Card(
               margin: const EdgeInsets.fromLTRB(12, 0, 12, 6),
@@ -557,6 +600,26 @@ class _ExtensionsRepoScreenState extends ConsumerState<ExtensionsRepoScreen> {
                 ],
               ),
             ),
+            if (YomiDeadRepos.uiStatusHint(e.repo.jsonUrl ?? '') case final deadHint?)
+              Padding(
+                padding: const EdgeInsets.only(top: 6),
+                child: Row(
+                  children: [
+                    const Icon(Icons.error_outline, size: 15, color: Colors.orange),
+                    const SizedBox(width: 6),
+                    Expanded(
+                      child: Text(
+                        deadHint,
+                        style: const TextStyle(fontSize: 12, color: Colors.orange),
+                      ),
+                    ),
+                    TextButton(
+                      onPressed: () => _confirmDelete(context, e),
+                      child: Text(tr('Xoá')),
+                    ),
+                  ],
+                ),
+              ),
             const SizedBox(height: 6),
             Wrap(
               spacing: 6,
@@ -661,7 +724,7 @@ class _ExtensionsRepoScreenState extends ConsumerState<ExtensionsRepoScreen> {
           content: Column(
             mainAxisSize: MainAxisSize.min,
             children: [
-              for (final t in ItemType.values)
+              for (final t in _visibleTypes)
                 CheckboxListTile(
                   value: sel.contains(t),
                   secondary: Icon(_typeIcon(t)),
@@ -723,7 +786,7 @@ class _ExtensionsRepoScreenState extends ConsumerState<ExtensionsRepoScreen> {
                 Wrap(
                   spacing: 6,
                   children: [
-                    for (final t in ItemType.values)
+                    for (final t in _visibleTypes)
                       FilterChip(
                         label: Text(_typeName(t)),
                         selected: sel.contains(t),
@@ -779,13 +842,16 @@ class _ExtensionsRepoScreenState extends ConsumerState<ExtensionsRepoScreen> {
   Future<void> _showSuggested(BuildContext context) async {
     final existing = _entries().map((e) => e.key).toSet();
     final builtIn = yomiSuggestedRepos.map((r) => _norm(r.url)).toSet();
+    final animeOnly = _animeOnly;
     var all = <YomiSuggestedRepo>[
       ...yomiSuggestedRepos,
       for (final r in YomiRepoDiscovery.items)
         if (!builtIn.contains(_norm(r.url))) r,
     ];
     // YomiHub 0.2.9: Ẩn các repo đã có sẵn
-    all = all.where((r) => !existing.contains(_norm(r.url))).toList();
+    all = all
+        .where((r) => !existing.contains(_norm(r.url)) && _isRepoAllowedForTv(r, animeOnly))
+        .toList();
     final sel = <String>{
       for (final r in all)
         if (r.compatible) r.url,

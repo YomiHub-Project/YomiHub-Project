@@ -92,11 +92,11 @@
 
   function getDurationSec() {
     if (isAvplayEngine()) {
-      return (isFinite(state.avplayDurSec) && state.avplayDurSec > 0) ? state.avplayDurSec : 10;
+      return (isFinite(state.avplayDurSec) && state.avplayDurSec > 0) ? state.avplayDurSec : 0;
     }
     return (state.videoEl && isFinite(state.videoEl.duration) && state.videoEl.duration > 0)
       ? state.videoEl.duration
-      : 10;
+      : 0;
   }
 
   function isPausedState() {
@@ -472,7 +472,7 @@
           var inp = getEl('drawer-sub-url-input');
           var u = inp ? inp.value.trim() : '';
           if (!u) {
-            notify('Vui lòng nhập URL .srt hoặc .vtt');
+            notify(t('player_toast_sub_url_empty'));
             return;
           }
           root.YumiSubtitles.loadFromUrl(
@@ -482,10 +482,10 @@
               state.subEnabled = true;
               renderSubtitleAt(getCurrentTimeSec());
               renderDrawer();
-              notify('Đã nạp phụ đề từ URL (' + track.cues.length + ' dòng)');
+              notify(t('player_toast_sub_url_loaded', { count: track.cues.length }));
             },
             function (err) {
-              notify('Lỗi tải URL phụ đề: ' + err);
+              notify(t('player_toast_sub_url_err', { err: err }));
             }
           );
         });
@@ -567,7 +567,7 @@
       root.YumiLogger.info('Player quality switched to ' + state.currentQuality + ' at ' + formatTime(curSec));
     }
     renderDrawer('[data-pick-quality="' + state.currentQuality + '"]');
-    notify('Chất lượng: ' + String(state.currentQuality).toUpperCase() + ' (giữ vị trí ' + formatTime(curSec) + ')');
+    notify(t('player_toast_quality', { qual: String(state.currentQuality).toUpperCase(), time: formatTime(curSec) }));
   }
 
   function selectServer(serverId) {
@@ -584,7 +584,7 @@
       root.YumiLogger.info('Player server switched to ' + state.currentServer + ' at ' + formatTime(curSec));
     }
     renderDrawer('[data-pick-server="' + state.currentServer + '"]');
-    notify('Máy chủ: ' + getServerLabel(state.currentServer) + ' (giữ vị trí ' + formatTime(curSec) + ')');
+    notify(t('player_toast_server', { srv: getServerLabel(state.currentServer), time: formatTime(curSec) }));
   }
 
   function adjustSubtitleOffset(deltaSec, focusSelector) {
@@ -595,7 +595,7 @@
     root.YumiStorage.saveSettings({ subOffsetSec: next });
     renderSubtitleAt(getCurrentTimeSec());
     if (state.activeDrawer === 'subtitle') renderDrawer(focusSelector);
-    notify('Đồng bộ phụ đề: ' + formatOffset(next));
+    notify(t('player_toast_sub_sync', { offset: formatOffset(next) }));
   }
 
   function resetSubtitleOffset(focusSelector) {
@@ -603,7 +603,7 @@
     root.YumiStorage.saveSettings({ subOffsetSec: 0 });
     renderSubtitleAt(getCurrentTimeSec());
     if (state.activeDrawer === 'subtitle') renderDrawer(focusSelector);
-    notify('Đồng bộ phụ đề: 0.0s');
+    notify(t('player_toast_sub_sync', { offset: '0.0s' }));
   }
 
   function toggleAutoPlayNext() {
@@ -624,7 +624,7 @@
     var cur = getCurrentTimeSec();
     var dur = getDurationSec();
     var paused = isPausedState();
-    var pct = Math.min(100, Math.max(0, (cur / dur) * 100));
+    var pct = dur > 0 ? Math.min(100, Math.max(0, (cur / dur) * 100)) : 0;
 
     var curEl = getEl('player-time-current');
     var totEl = getEl('player-time-total');
@@ -694,7 +694,7 @@
         if (root.YumiLogger) {
           root.YumiLogger.warn('Playback error, auto-switched server to: ' + nextSrv.label);
         }
-        notify('Lỗi luồng phát — tự chuyển sang: ' + nextSrv.label);
+        notify(t('player_toast_auto_switch', { srv: nextSrv.label }));
         return;
       }
     }
@@ -703,7 +703,7 @@
       srvBadge.textContent = getServerLabel(state.currentServer) + ' (!)';
     }
     showOsd();
-    showSeekHud(root.YumiI18n && root.YumiI18n.getLang() === 'en' ? 'Stream Error' : 'Lỗi luồng phát');
+    showSeekHud(t('player_toast_stream_err'));
     if (root.YumiLogger) {
       root.YumiLogger.error('Playback error on "' + (state.movie ? state.movie.name : '') + '" (server=' + state.currentServer + ')');
     }
@@ -994,11 +994,11 @@
         if (root.YumiLogger) {
           root.YumiLogger.info('Loaded subtitle ' + track.label + ' (' + track.cues.length + ' cues, ' + track.format.toUpperCase() + ')');
         }
-        notify('Đã nạp phụ đề: ' + track.label + ' (' + track.cues.length + ' dòng)');
+        notify(t('player_toast_sub_loaded', { label: track.label, count: track.cues.length }));
       },
       function (err) {
         if (root.YumiLogger) root.YumiLogger.error('Subtitle load error: ' + err);
-        notify('Lỗi phụ đề: ' + err);
+        notify(t('player_toast_sub_err', { err: err }));
       }
     );
   }
@@ -1051,7 +1051,7 @@
     if (!state.isOpen) return;
     showOsd();
     var dur = getDurationSec();
-    var next = Math.max(0, Math.min(dur - 0.2, getCurrentTimeSec() + deltaSec));
+    var next = dur > 0 ? Math.max(0, Math.min(dur - 0.2, getCurrentTimeSec() + deltaSec)) : Math.max(0, getCurrentTimeSec() + deltaSec);
     if (isAvplayEngine()) {
       try {
         root.webapis.avplay.seekTo(Math.round(next * 1000));
@@ -1137,7 +1137,7 @@
     if (!state.isOpen || !state.episodes.length) return;
     var nextIdx = state.epIndex + delta;
     if (nextIdx < 0 || nextIdx >= state.episodes.length) {
-      notify(delta < 0 ? 'Đây là tập đầu tiên.' : 'Đây là tập cuối cùng.');
+      notify(delta < 0 ? t('player_toast_first_ep') : t('player_toast_last_ep'));
       return;
     }
     persistPosition(true, false);

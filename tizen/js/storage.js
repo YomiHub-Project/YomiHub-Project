@@ -30,6 +30,18 @@
       mode: 'direct-es5-or-bridge'
     },
     {
+      id: 'swakshan-anime-json',
+      name: 'Swakshan (Film & Movie · Mangayomi JSON)',
+      url: 'https://raw.githubusercontent.com/Swakshan/mangayomi-swak-extensions/refs/heads/main/anime_index.json',
+      mode: 'direct-es5-or-bridge'
+    },
+    {
+      id: 'mallyd11-anime-json',
+      name: 'Mallyd11 (Film & Movie · Mangayomi JSON)',
+      url: 'https://raw.githubusercontent.com/Mallyd11/mangayomi-anime-extensions/main/anime_index.json',
+      mode: 'direct-es5-or-bridge'
+    },
+    {
       id: 'lan-bridge-catalog',
       name: 'Cầu nối LAN (ApkBridge /api/catalog)',
       url: 'http://192.168.1.100:8080/api/catalog',
@@ -312,7 +324,7 @@
       skipIntro = 85;
     }
     var markSeenPct = Number(s && s.markSeenPct);
-    if (markSeenPct !== 70 && markSeenPct !== 75 && markSeenPct !== 80 && markSeenPct !== 90 && markSeenPct !== 95 && markSeenPct !== 100) {
+    if (markSeenPct !== 70 && markSeenPct !== 75 && markSeenPct !== 80 && markSeenPct !== 85 && markSeenPct !== 90 && markSeenPct !== 95 && markSeenPct !== 100) {
       markSeenPct = 75;
     }
     var srv = (s && s.defaultServer) ? String(s.defaultServer) : 'auto';

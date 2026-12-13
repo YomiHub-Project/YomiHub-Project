@@ -12,6 +12,7 @@ import 'package:mangayomi/models/track.dart';
 import 'package:mangayomi/models/track_preference.dart';
 import 'package:mangayomi/models/track_search.dart';
 import 'package:mangayomi/modules/library/widgets/search_text_form_field.dart';
+import 'package:mangayomi/modules/main_view/providers/tv_mode_provider.dart';
 import 'package:mangayomi/modules/manga/detail/providers/track_state_providers.dart';
 import 'package:mangayomi/modules/more/settings/track/providers/track_providers.dart';
 import 'package:mangayomi/modules/tracker_library/tracker_library_section.dart';
@@ -20,6 +21,7 @@ import 'package:mangayomi/modules/tracker_library/tracker_section_screen.dart';
 import 'package:mangayomi/providers/l10n_providers.dart';
 import 'package:mangayomi/utils/constant.dart';
 import 'package:mangayomi/utils/item_type_localization.dart';
+import 'package:mangayomi/utils/platform_utils.dart';
 import 'package:super_sliver_list/super_sliver_list.dart';
 
 enum TrackerProviders {
@@ -66,7 +68,11 @@ class _TrackerLibraryScreenState extends ConsumerState<TrackerLibraryScreen> {
           (t) => t.syncId == lastLocation.$1,
         ) ??
         TrackerProviders.myAnimeList;
-    final itemType = lastLocation.$2 ? ItemType.manga : ItemType.anime;
+    final animeOnly =
+        isTv || kIsTvBuild || ref.watch(animeOnlyTvModeProvider);
+    final itemType = animeOnly
+        ? ItemType.anime
+        : (lastLocation.$2 ? ItemType.manga : ItemType.anime);
     _sections = switch (trackerProvider.syncId) {
       1 => _sectionsMAL(trackerProvider.syncId, itemType),
       2 => _sectionsAL(trackerProvider.syncId, itemType),
@@ -744,7 +750,10 @@ class _TrackerLibraryScreenState extends ConsumerState<TrackerLibraryScreen> {
         ),
         enabled: isLoggedIn,
         onTap: () {
-          if (isManga == null &&
+          final animeOnly =
+              isTv || kIsTvBuild || ref.read(animeOnlyTvModeProvider);
+          if (!animeOnly &&
+              isManga == null &&
               syncId != TrackerProviders.simkl.syncId &&
               syncId != TrackerProviders.trakt.syncId) {
             context.pop();
@@ -752,9 +761,11 @@ class _TrackerLibraryScreenState extends ConsumerState<TrackerLibraryScreen> {
           } else {
             ref.read(lastTrackerLibraryLocationStateProvider.notifier).set((
               syncId,
-              isManga ??
-                  (syncId != TrackerProviders.simkl.syncId &&
-                      syncId != TrackerProviders.trakt.syncId),
+              animeOnly
+                  ? false
+                  : (isManga ??
+                      (syncId != TrackerProviders.simkl.syncId &&
+                          syncId != TrackerProviders.trakt.syncId)),
             ));
             context.pop();
           }

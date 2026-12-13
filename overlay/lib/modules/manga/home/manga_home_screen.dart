@@ -103,7 +103,8 @@ class _MangaHomeScreenState extends ConsumerState<MangaHomeScreen> {
       ((m.link ?? '').isNotEmpty ? _libraryIndex[_linkKey(m.link!)] : null) ??
       (m.name == null ? null : _libraryIndex[_nameKey(m.name!)]);
   List<TypeMangaSelector> _types(BuildContext context) {
-    final l10n = l10nLocalizations(context)!;
+    final l10n = l10nLocalizations(context);
+    if (l10n == null) return const [];
     return [
       TypeMangaSelector(Icons.favorite, l10n.popular),
       TypeMangaSelector(Icons.new_releases_outlined, l10n.latest),
@@ -116,7 +117,7 @@ class _MangaHomeScreenState extends ConsumerState<MangaHomeScreen> {
   Future<MPages?> _loadMore() async {
     MPages? mangaRes;
     if (_isLoading) {
-      if (source.isFullData!) {
+      if (source.isFullData ?? false) {
         await Future.delayed(const Duration(milliseconds: 500));
         _fullDataLength = _fullDataLength + 50;
       } else {
@@ -144,7 +145,7 @@ class _MangaHomeScreenState extends ConsumerState<MangaHomeScreen> {
           );
         }
       }
-      if (mangaRes!.list.isNotEmpty) {
+      if (mangaRes != null && mangaRes.list.isNotEmpty) {
         if (mounted) {
           setState(() {
             _page = _page + 1;
@@ -196,15 +197,19 @@ class _MangaHomeScreenState extends ConsumerState<MangaHomeScreen> {
                 // lost their "in library" mark when the source returned the
                 // title slightly differently (case, spaces) – also index by
                 // the series link and by a normalised title.
+                final mName = m.name;
+                if (mName == null || mName.isEmpty) continue;
                 for (final key in [
-                  m.name!,
+                  mName,
                   if ((m.link ?? '').isNotEmpty) _linkKey(m.link!),
-                  _nameKey(m.name!),
+                  _nameKey(mName),
                 ]) {
                   final existing = _libraryIndex[key];
                   // Prefer the record with the lower id (first inserted = real entry).
                   // Guards against pre-existing duplicate records in the DB.
-                  if (existing == null || m.id! < existing.id!) {
+                  final mId = m.id;
+                  final exId = existing?.id;
+                  if (existing == null || (mId != null && exId != null && mId < exId)) {
                     _libraryIndex[key] = m;
                   }
                 }
@@ -226,6 +231,7 @@ class _MangaHomeScreenState extends ConsumerState<MangaHomeScreen> {
   }
 
   void _onScroll() {
+    if (!_scrollController.hasClients) return;
     if (_scrollController.position.pixels ==
         _scrollController.position.maxScrollExtent) {
       if (_mangaList.isNotEmpty &&
@@ -269,9 +275,12 @@ class _MangaHomeScreenState extends ConsumerState<MangaHomeScreen> {
           ),
           TextButton(
             onPressed: () {
-              ref
-                  .read(savedSearchesProvider.notifier)
-                  .add(source.id!, controller.text, query);
+              final sourceId = source.id;
+              if (sourceId != null) {
+                ref
+                    .read(savedSearchesProvider.notifier)
+                    .add(sourceId, controller.text, query);
+              }
               Navigator.pop(ctx);
             },
             child: Text(context.l10n.save),
@@ -312,9 +321,14 @@ class _MangaHomeScreenState extends ConsumerState<MangaHomeScreen> {
                   ),
                   trailing: IconButton(
                     icon: const Icon(Icons.delete_outline),
-                    onPressed: () => ref
-                        .read(savedSearchesProvider.notifier)
-                        .remove(source.id!, s.name),
+                    onPressed: () {
+                      final sourceId = source.id;
+                      if (sourceId != null) {
+                        ref
+                            .read(savedSearchesProvider.notifier)
+                            .remove(sourceId, s.name);
+                      }
+                    },
                   ),
                   onTap: () {
                     Navigator.pop(ctx);
@@ -403,6 +417,8 @@ class _MangaHomeScreenState extends ConsumerState<MangaHomeScreen> {
       _getManga = ref.watch(getLatestUpdatesProvider(source: source, page: 1));
     } else if (_selectedIndex == 0 && _query.isEmpty) {
       _getManga = ref.watch(getPopularProvider(source: source, page: 1));
+    } else {
+      _getManga ??= ref.watch(getPopularProvider(source: source, page: 1));
     }
     final l10n = context.l10n;
     final displayType = ref.watch(mangaHomeDisplayTypeStateProvider);
@@ -424,16 +440,34 @@ class _MangaHomeScreenState extends ConsumerState<MangaHomeScreen> {
                         ? "${source.name}"
                         : "${context.l10n.local_source} ${source.itemType.localized(context.l10n)}",
                   ),
-                  source.notes != null && source.notes!.isNotEmpty
+                  (source.notes?.isNotEmpty ?? false)
                       ? SizedBox(
                           height: 20,
-                          child: Marquee(
-                            text: l10n.extension_notes(trNotes(source.notes!)),
-                            style: const TextStyle(fontSize: 12),
-                            blankSpace: 40.0,
-                            velocity: 30.0,
-                            pauseAfterRound: const Duration(seconds: 1),
-                            startPadding: 10.0,
+                          child: LayoutBuilder(
+                            builder: (context, constraints) {
+                              final notesStr = l10n.extension_notes(
+                                trNotes(source.notes ?? ''),
+                              );
+                              // Guard against zero/tiny constraints where Marquee's
+                              // ScrollPosition.minScrollExtent can still be null.
+                              if (!constraints.hasBoundedWidth ||
+                                  constraints.maxWidth <= 24) {
+                                return Text(
+                                  notesStr,
+                                  maxLines: 1,
+                                  overflow: TextOverflow.ellipsis,
+                                  style: const TextStyle(fontSize: 12),
+                                );
+                              }
+                              return Marquee(
+                                text: notesStr,
+                                style: const TextStyle(fontSize: 12),
+                                blankSpace: 40.0,
+                                velocity: 30.0,
+                                pauseAfterRound: const Duration(seconds: 1),
+                                startPadding: 10.0,
+                              );
+                            },
                           ),
                         )
                       : Container(),
@@ -572,7 +606,9 @@ class _MangaHomeScreenState extends ConsumerState<MangaHomeScreen> {
                       groupValue: displayType,
                       onChanged: (a) {
                         context.pop();
-                        displayTypeNotifier.setMangaHomeDisplayType(a!);
+                        if (a != null) {
+                          displayTypeNotifier.setMangaHomeDisplayType(a);
+                        }
                       },
                       child: Column(
                         mainAxisSize: MainAxisSize.min,
@@ -858,7 +894,7 @@ class _MangaHomeScreenState extends ConsumerState<MangaHomeScreen> {
           ),
         ),
       ),
-      body: _getManga!.isLoading
+      body: (_getManga == null || (_getManga?.isLoading ?? false))
           // Fetching a source page is the app's longest routine wait. Lay out
           // the grid the covers will land in rather than a centred spinner;
           // the list mode has no fixed cell shape to stand in for, so it keeps
@@ -878,8 +914,11 @@ class _MangaHomeScreenState extends ConsumerState<MangaHomeScreen> {
                   ))
           : _getManga!.when(
               data: (data) {
+                if (data == null) {
+                  return Center(child: Text(l10n.no_result));
+                }
                 if (_hasNextPage) {
-                  if (!data!.hasNextPage) {
+                  if (!data.hasNextPage) {
                     if (mounted) {
                       setState(() {
                         _hasNextPage = false;
@@ -887,11 +926,11 @@ class _MangaHomeScreenState extends ConsumerState<MangaHomeScreen> {
                     }
                   }
                 }
-                if (_mangaList.isEmpty && data!.list.isNotEmpty) {
+                if (_mangaList.isEmpty && data.list.isNotEmpty) {
                   _mangaList.addAll(YomiFilterStore.apply(data.list, source, _libraryIndex));
                 }
                 Widget buildProgressIndicator() {
-                  return !(data!.list.isNotEmpty &&
+                  return !(data.list.isNotEmpty &&
                           (data.hasNextPage || _hasNextPage))
                       ? Container()
                       : _isLoading
@@ -911,7 +950,7 @@ class _MangaHomeScreenState extends ConsumerState<MangaHomeScreen> {
                               ),
                             ),
                             onPressed: () {
-                              if (!_getManga!.isLoading) {
+                              if (!(_getManga?.isLoading ?? false)) {
                                 if (mounted) {
                                   setState(() {
                                     _isLoading = true;
@@ -945,10 +984,10 @@ class _MangaHomeScreenState extends ConsumerState<MangaHomeScreen> {
                         );
                 }
 
-                if (data!.list.isEmpty) {
+                if (data.list.isEmpty) {
                   return Center(child: Text(l10n.no_result));
                 }
-                _length = source.isFullData!
+                _length = (source.isFullData ?? false)
                     ? _fullDataLength
                     : _mangaList.length;
                 _length = (_mangaList.length < _length

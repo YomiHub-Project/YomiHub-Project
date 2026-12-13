@@ -16,6 +16,14 @@ class RestoreRepository {
     longRunning: true,
     label: 'khôi phục / nhập sao lưu',
   );
+
+  /// Runs a multi-batch async restore holding the serial write queue while
+  /// yielding between Isar transactions so large restores do not freeze the UI.
+  Future<T> runAsync<T>(Future<T> Function() body) => dbWriteQueue.run(
+    body,
+    longRunning: true,
+    label: 'khôi phục / nhập sao lưu',
+  );
 }
 
 final restoreRepository = RestoreRepository();

@@ -30,17 +30,18 @@ class _CategoriesScreenState extends ConsumerState<CategoriesScreen>
   @override
   void initState() {
     super.initState();
-    var types = hiddenItemTypes(ref.read(hideItemsStateProvider));
-    // Anime-only layout: only manage anime categories.
-    if (ref.read(animeOnlyTvModeProvider)) {
-      types = types.where((t) => t == ItemType.anime).toList();
-    }
+    var types = ref.read(animeOnlyTvModeProvider)
+        ? const [ItemType.anime]
+        : hiddenItemTypes(ref.read(hideItemsStateProvider));
     _visibleTabTypes = types;
     _tabBarController = TabController(
-      length: _visibleTabTypes.length,
+      length: _visibleTabTypes.isEmpty ? 1 : _visibleTabTypes.length,
       vsync: this,
     );
-    _tabBarController.animateTo(widget.data.$2);
+    final safeIdx = _visibleTabTypes.isEmpty
+        ? 0
+        : widget.data.$2.clamp(0, _visibleTabTypes.length - 1);
+    _tabBarController.animateTo(safeIdx);
   }
 
   @override

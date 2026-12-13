@@ -7,6 +7,7 @@ import 'package:mangayomi/modules/tracker_library/tracker_library_screen.dart';
 import 'package:mangayomi/providers/l10n_providers.dart';
 import 'package:mangayomi/repositories/track_repository.dart';
 import 'package:mangayomi/utils/constant.dart';
+import 'package:mangayomi/utils/platform_utils.dart';
 import 'package:super_sliver_list/super_sliver_list.dart';
 
 class TrackingDetail extends StatefulWidget {
@@ -23,11 +24,12 @@ class _TrackingDetailState extends State<TrackingDetail>
   bool get isMovies =>
       widget.trackerPref.syncId == TrackerProviders.simkl.syncId ||
       widget.trackerPref.syncId == TrackerProviders.trakt.syncId;
+  bool get _animeOnly => isMovies || isTv || kIsTvBuild;
 
   @override
   void initState() {
     super.initState();
-    _tabBarController = TabController(length: isMovies ? 1 : 2, vsync: this);
+    _tabBarController = TabController(length: _animeOnly ? 1 : 2, vsync: this);
   }
 
   @override
@@ -42,7 +44,7 @@ class _TrackingDetailState extends State<TrackingDetail>
 
     return DefaultTabController(
       animationDuration: Duration.zero,
-      length: isMovies ? 1 : 2,
+      length: _animeOnly ? 1 : 2,
       child: Scaffold(
         appBar: AppBar(
           elevation: 0,
@@ -56,7 +58,7 @@ class _TrackingDetailState extends State<TrackingDetail>
             indicatorSize: TabBarIndicatorSize.tab,
             controller: _tabBarController,
             tabs: [
-              if (!isMovies) Tab(text: l10n.manga),
+              if (!_animeOnly) Tab(text: l10n.manga),
               Tab(text: l10n.anime),
             ],
           ),
@@ -67,7 +69,7 @@ class _TrackingDetailState extends State<TrackingDetail>
           child: TabBarView(
           controller: _tabBarController,
           children: [
-            if (!isMovies)
+            if (!_animeOnly)
               TrackingTab(
                 itemType: ItemType.manga,
                 syncId: widget.trackerPref.syncId!,

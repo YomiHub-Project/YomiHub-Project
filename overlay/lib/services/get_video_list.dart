@@ -48,10 +48,13 @@ Future<(List<Video>, bool, List<String>, Directory?)> getVideoList(
     final episodeFileName =
         "${episode.name!.replaceForbiddenCharacters(' ')}.mp4";
     final candidateDirectories = await downloadedMangaDirectories(episode);
-    final downloadedDirectory = candidateDirectories.firstWhere(
-      (directory) => File(p.join(directory.path, episodeFileName)).existsSync(),
-      orElse: () => candidateDirectories.first,
-    );
+    var downloadedDirectory = candidateDirectories.first;
+    for (final directory in candidateDirectories) {
+      if (await File(p.join(directory.path, episodeFileName)).exists()) {
+        downloadedDirectory = directory;
+        break;
+      }
+    }
     final mp4animePath = p.join(downloadedDirectory.path, episodeFileName);
     final resolvedArchivePath = episode.archivePath?.isNotEmpty ?? false
         ? await resolveLocalArchivePath(episode.archivePath!)

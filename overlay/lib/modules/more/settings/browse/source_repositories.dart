@@ -1,5 +1,6 @@
 import 'package:mangayomi/yomihub/i18n/yomi_tr.dart';
 import 'package:flutter/material.dart';
+import 'package:mangayomi/yomihub/repos/dead_repos.dart';
 import 'package:mangayomi/yomihub/repos/repo_importer.dart';
 import 'package:mangayomi/utils/platform_utils.dart';
 import 'package:flutter/services.dart';
@@ -194,6 +195,22 @@ class _SourceRepositoriesState extends ConsumerState<SourceRepositories> {
                             ],
                           ),
                         ),
+                        if (YomiDeadRepos.uiStatusHint(repo.jsonUrl ?? '') case final deadHint?)
+                          Padding(
+                            padding: const EdgeInsets.only(top: 4, bottom: 2),
+                            child: Row(
+                              children: [
+                                const Icon(Icons.warning_amber_rounded, size: 15, color: Colors.orange),
+                                const SizedBox(width: 6),
+                                Expanded(
+                                  child: Text(
+                                    deadHint,
+                                    style: const TextStyle(fontSize: 12, color: Colors.orange),
+                                  ),
+                                ),
+                              ],
+                            ),
+                          ),
                         Row(
                           mainAxisAlignment: MainAxisAlignment.end,
                           children: [

@@ -96,10 +96,31 @@ class AnimePlayerView extends riv.ConsumerStatefulWidget {
 }
 
 class _AnimePlayerViewState extends riv.ConsumerState<AnimePlayerView> {
-  late final Chapter episode = chapterRepository.getById(widget.episodeId);
+  Chapter? _episode;
+  bool _episodeLoadFailed = false;
   List<String> _infoHashList = [];
   bool desktopFullScreenPlayer = false;
   bool _episodeReplacementInProgress = false;
+
+  @override
+  void initState() {
+    super.initState();
+    _loadEpisodeAsync();
+  }
+
+  Future<void> _loadEpisodeAsync() async {
+    try {
+      final ep = await chapterRepository.findById(widget.episodeId);
+      if (!mounted) return;
+      if (ep == null) {
+        setState(() => _episodeLoadFailed = true);
+        return;
+      }
+      setState(() => _episode = ep);
+    } catch (_) {
+      if (mounted) setState(() => _episodeLoadFailed = true);
+    }
+  }
   @override
   void dispose() {
     if (shouldExitDesktopFullscreenOnDispose(
@@ -140,6 +161,27 @@ class _AnimePlayerViewState extends riv.ConsumerState<AnimePlayerView> {
 
   @override
   Widget build(BuildContext context) {
+    final episode = _episode;
+    if (episode == null) {
+      if (_episodeLoadFailed) {
+        return Scaffold(
+          backgroundColor: Theme.of(context).scaffoldBackgroundColor,
+          appBar: AppBar(
+            title: const Text(''),
+            leading: IconButton(
+              autofocus: isTv,
+              icon: const BackButtonIcon(),
+              onPressed: () {
+                restoreSystemUI();
+                Navigator.pop(context);
+              },
+            ),
+          ),
+          body: Center(child: Text(context.l10n.video_list_empty)),
+        );
+      }
+      return _buildLoading();
+    }
     final defaultSubtitleLang = ref.watch(defaultSubtitleLangStateProvider);
     ref.listen(getVideoListProvider(episode: episode), (previous, next) {
       if (next is riv.AsyncData) {
@@ -479,7 +521,7 @@ class _AnimeStreamPageState extends riv.ConsumerState<AnimeStreamPage>
   final ValueNotifier<double> _playbackSpeed = ValueNotifier(1.0);
   final ValueNotifier<bool> _isDoubleSpeed = ValueNotifier(false);
   late final ValueNotifier<Duration> _currentPosition = ValueNotifier(
-    _streamController.getCurrentPosition(),
+    _streamController.getCachedPosition(),
   );
   final ValueNotifier<Duration?> _currentTotalDuration = ValueNotifier(null);
   final ValueNotifier<bool> _showFitLabel = ValueNotifier(false);
@@ -888,7 +930,7 @@ class _AnimeStreamPageState extends riv.ConsumerState<AnimeStreamPage>
 
   Future<void> _initCustomButton() async {
     if (!useMpvConfig) return;
-    final customButtons = customButtonRepository.getAllSortedByPos();
+    final customButtons = await customButtonRepository.getAllSortedByPosAsync();
     if (customButtons.isEmpty) return;
     final primaryButton =
         customButtons.firstWhereOrNull((e) => e.isFavourite ?? false) ??
@@ -1286,6 +1328,7 @@ mp.register_script_message('call_button_${button.id}_long', button${button.id}lo
     Future.wait<void>([
       _loadAndroidFont(),
       YomiResumeStore.ensureOpen(),
+      _prewarmNavigationAndPosition(),
     ]).then((_) {
       // Loading the subtitle font writes a file, so this callback can arrive
       // after the reader has already left. Everything below it touches the
@@ -1293,11 +1336,11 @@ mp.register_script_message('call_button_${button.id}_long', button${button.id}lo
       // it is used after dispose. That is #925. The torrent branch further
       // down already checked for this; the path everyone takes did not.
       if (!mounted) return;
-      _openMedia(_video.value!, _streamController.getCurrentPosition());
+      _openMedia(_video.value!, _currentPosition.value);
       if (widget.isTorrent) {
         Future.delayed(const Duration(seconds: 10)).then((_) {
           if (mounted) {
-            _openMedia(_video.value!, _streamController.getCurrentPosition());
+            _openMedia(_video.value!, _currentPosition.value);
           }
         });
       }
@@ -1381,10 +1424,14 @@ mp.register_script_message('call_button_${button.id}_long', button${button.id}lo
       if (_handleRejectedSeek(msg)) return;
       if (!YomiPrefs.autoServerSwitch) return;
       _checkpointOnPlaybackError();
-      AppLogger.log(
-        "[Trình phát] Lỗi video không tải được: $msg",
-        logLevel: LogLevel.error,
+      final netErr = YomiPlayerNet.isPlayerNetworkError(msg);
+      final netHint = YomiPlayerNet.playerNetworkHint(msg);
+      AppLogger.logOnce(
+        'player-yherr-${widget.episode.id}-${msg.hashCode}',
+        "[Trình phát] Lỗi video không tải được: $msg${netHint != null ? ' ($netHint)' : ''}",
+        logLevel: netErr ? LogLevel.warning : LogLevel.error,
       );
+      unawaited(_yhDiagnoseOpenFailure(msg));
       _yhNextServer(tr('lỗi phát'));
     });
   }
@@ -1585,6 +1632,8 @@ mp.register_script_message('call_button_${button.id}_long', button${button.id}lo
     }
   }
 
+  final List<String> _yhTempMediaFiles = <String>[];
+
   Future<void> _openMedia(VideoPrefs prefs, [Duration? position]) async {
     final sessionId = ++_mediaSessionId;
     // 0.5.7 (U7): the position handed over by the floating mini player comes
@@ -1611,11 +1660,20 @@ mp.register_script_message('call_button_${button.id}_long', button${button.id}lo
     });
     // 0.5.3: play through the same route (Tor / Mihon Proxy / custom proxy)
     // as the source's requests – CDN tokens are often tied to that IP.
+    final rawTrackId = prefs.videoTrack?.id ?? '';
+    final resolvedSource = await YomiPlayerNet.resolvePlayableSource(
+      rawTrackId,
+      isLocal: widget.isLocal,
+    );
+    if (resolvedSource.tempFilePath != null) {
+      _yhTempMediaFiles.add(resolvedSource.tempFilePath!);
+    }
+    if (!mounted || _mediaSessionId != sessionId) return;
     if (!widget.isLocal) {
       await YomiPlayerNet.apply(
         _player,
         widget.episode.manga.value?.sourceId,
-        url: prefs.videoTrack!.id,
+        url: resolvedSource.resource,
       );
     }
     // Only local files on disk are guaranteed seekable on open.
@@ -1626,8 +1684,8 @@ mp.register_script_message('call_button_${button.id}_long', button${button.id}lo
     try {
       await _player.open(
         playbackMedia(
-          prefs.videoTrack!.id,
-          isLocal: widget.isLocal,
+          resolvedSource.resource,
+          isLocal: resolvedSource.isLocal,
           httpHeaders: YomiSponsorBlock.clean(prefs.headers),
           start: openStart,
         ),
@@ -2223,6 +2281,38 @@ mp.register_script_message('call_button_${button.id}_long', button${button.id}lo
     return hasVideoCodec && !hasAudioCodec;
   }
 
+  final Set<String> _yhDiagnosedUrls = <String>{};
+
+  /// 0.7.1: "Failed to open http…" → hỏi lại máy chủ (playlist + đoạn đầu)
+  /// để nói rõ nguyên nhân (403 Cloudflare, trang chặn, không kết nối được).
+  Future<void> _yhDiagnoseOpenFailure(String message) async {
+    if (!message.toLowerCase().contains('failed to open http')) return;
+    final v = _video.value;
+    final url = v?.videoTrack?.id ?? '';
+    if (!url.startsWith('http') || !_yhDiagnosedUrls.add(url)) return;
+    final why = await YomiPlayerNet.diagnoseStreamFailure(
+      url,
+      headers: v?.headers,
+    );
+    if (why == null || !mounted) return;
+    AppLogger.logOnce(
+      'player-diag-${url.hashCode}',
+      '[Trình phát] Chẩn đoán tập "${widget.episode.name}": $why',
+      logLevel: LogLevel.warning,
+    );
+    ScaffoldMessenger.maybeOf(context)?.showSnackBar(
+      SnackBar(
+        duration: const Duration(seconds: 8),
+        content: Text(
+          tr(
+            'Không phát được: {why}. Hãy chọn máy chủ/chất lượng khác, bật Tor/VPN trong VPN & DNS, hoặc báo tác giả tiện ích.',
+            {'why': why},
+          ),
+        ),
+      ),
+    );
+  }
+
   void _checkpointOnPlaybackError() {
     // Save VOD progress before an actual playback failure or server switch.
     if (_currentPosition.value > const Duration(seconds: 5)) {
@@ -2246,14 +2336,17 @@ mp.register_script_message('call_button_${button.id}_long', button${button.id}lo
       _checkpointOnPlaybackError();
       // 0.6.6 (logs 16: "Failed to recognize file format" ×3): mpv got bytes
       // that are not a video – usually a block/expired-link page of the host.
+      final netErr = YomiPlayerNet.isPlayerNetworkError(message);
+      final netHint = YomiPlayerNet.playerNetworkHint(message);
       final hint = lower.contains('recognize file format')
           ? ' – ${tr('máy chủ phát trả về dữ liệu không phải video (thường là trang chặn hoặc liên kết đã hết hạn): chọn máy chủ khác, tải lại danh sách tập hoặc mở tập bằng WebView')}'
-          : '';
+          : (netHint != null ? ' – $netHint' : '');
       AppLogger.logOnce(
         'player-load-${widget.episode.id}-${message.hashCode}',
         '[Trình phát] Lỗi video không tải được – tập "${widget.episode.name}": $message$hint',
-        logLevel: LogLevel.error,
+        logLevel: netErr ? LogLevel.warning : LogLevel.error,
       );
+      unawaited(_yhDiagnoseOpenFailure(message));
       return;
     }
     if (_audioFallbackInProgress) {
@@ -2313,22 +2406,39 @@ mp.register_script_message('call_button_${button.id}_long', button${button.id}lo
     }
   }
 
+  Future<void> _prewarmNavigationAndPosition() async {
+    try {
+      final freshPos = await _streamController.getCurrentPositionAsync();
+      if (mounted && !_mediaOpenStarted) {
+        _currentPosition.value = freshPos;
+      }
+      await _streamController.prewarmChapterNavigation();
+    } catch (_) {}
+  }
+
   Future<void> _loadAndroidFont() async {
     if (Platform.isAndroid && useLibass) {
       try {
         final subDir = await getApplicationDocumentsDirectory();
         final fontPath = path.join(subDir.path, 'subfont.ttf');
-        // 0.6.7 (Antigravity PLAYER_STALL_067 hạng 3): chỉ ghi phông 6,2 MB khi
-        // chưa có hoặc khác kích thước, không ghi lại mỗi lần mở trình phát.
-        final data = await rootBundle.load('assets/fonts/subfont.ttf');
         final fontFile = File(fontPath);
-        if (!await fontFile.exists() || await fontFile.length() != data.lengthInBytes) {
-          final bytes = data.buffer.asInt8List(
-            data.offsetInBytes,
-            data.lengthInBytes,
-          );
-          await fontFile.create(recursive: true);
-          await fontFile.writeAsBytes(bytes);
+        const fontLenKey = 'subfont_len_v1';
+        final cachedLen = YomiPrefs.get<int>(fontLenKey, -1);
+        final exists = await fontFile.exists();
+        final diskLen = exists ? await fontFile.length() : -1;
+        // 0.7.1: avoid loading the 6.2 MB font asset into Dart memory when
+        // disk length already matches the recorded asset byte length.
+        if (!exists || diskLen <= 0 || cachedLen != diskLen) {
+          final data = await rootBundle.load('assets/fonts/subfont.ttf');
+          if (!exists || diskLen != data.lengthInBytes) {
+            final bytes = data.buffer.asInt8List(
+              data.offsetInBytes,
+              data.lengthInBytes,
+            );
+            await fontFile.create(recursive: true);
+            await fontFile.writeAsBytes(bytes);
+          }
+          await YomiPrefs.set(fontLenKey, data.lengthInBytes);
         }
         await (_player.platform as NativePlayer).setProperty(
           'sub-fonts-dir',
@@ -2421,12 +2531,21 @@ mp.register_script_message('call_button_${button.id}_long', button${button.id}lo
     );
     // 0.4.3 (Feature Check 34): "Video không thoát được" is now logged when
     // releasing the player fails or hangs.
+    final tempFilesToDelete = List<String>.of(_yhTempMediaFiles);
+    _yhTempMediaFiles.clear();
     unawaited(
       playerCleanup.timeout(const Duration(seconds: 8)).catchError((Object e) {
         AppLogger.log(
           '[Trình phát] Video không thoát được hoàn toàn (giải phóng trình phát lỗi hoặc quá 8 giây) – tập "${widget.episode.name}": $e',
           logLevel: LogLevel.error,
         );
+      }).whenComplete(() {
+        for (final path in tempFilesToDelete) {
+          try {
+            final f = File(path);
+            if (f.existsSync()) f.deleteSync();
+          } catch (_) {}
+        }
       }),
     );
     _currentPosition.dispose();
