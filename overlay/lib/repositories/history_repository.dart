@@ -64,6 +64,13 @@ class HistoryRepository {
   Future<List<History>> getAllAsync() =>
       isar.historys.filter().idIsNotNull().findAll();
 
+  // YomiHub 0.7.1: Lịch Sử lấy MỌI bản ghi (sắp mới → cũ) rồi phân tab theo
+  // loại của bộ trong Dart (yhBuildHistoryRows). Lọc qua liên kết
+  // chương → bộ làm mất mục khi chương bị xoá, và bản sao lưu cũ không có
+  // itemType bị đọc thành Truyện tranh.
+  Stream<List<History>> watchAllSorted() =>
+      isar.historys.where().sortByDateDesc().watch(fireImmediately: true);
+
   Stream<List<History>> watchByItemType(ItemType itemType) => isar.historys
       .filter()
       .idIsNotNull()

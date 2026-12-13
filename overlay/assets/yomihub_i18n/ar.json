@@ -2165,5 +2165,9 @@
   "Đăng nhập Google trong trình duyệt vừa mở rồi quay lại YomiHub. Nếu trình duyệt chưa mở, bấm \"Mở lại trình duyệt\" hoặc chép liên kết dưới đây.": "سجّل الدخول إلى Google في المتصفح الذي فُتح للتو ثم عُد إلى YomiHub. إذا لم يُفتح المتصفح، اضغط \"فتح المتصفح مجددًا\" أو انسخ الرابط أدناه.",
   "Mở lại trình duyệt": "فتح المتصفح مجددًا",
   "Tính năng này không có trên bản TV": "هذه الميزة غير متاحة في إصدار التلفاز",
-  "Phiên đăng nhập {p0} đã hết hạn hoặc bị thu hồi – hãy kết nối lại trong Sao lưu đám mây.": "انتهت صلاحية تسجيل الدخول إلى {p0} أو تم إلغاؤه – أعد الاتصال من النسخ الاحتياطي السحابي."
+  "Phiên đăng nhập {p0} đã hết hạn hoặc bị thu hồi – hãy kết nối lại trong Sao lưu đám mây.": "انتهت صلاحية تسجيل الدخول إلى {p0} أو تم إلغاؤه – أعد الاتصال من النسخ الاحتياطي السحابي.",
+  "(chương/tập không còn)": "(chapter/episode no longer available)",
+  "Chương/tập này không còn trong thư viện (nguồn đã gỡ hoặc danh sách chương đã đổi) – mở trang chi tiết để chọn lại.": "This chapter/episode is no longer in your library (source removed or chapter list changed) – opening the details page so you can pick again.",
+  "Không mở được: chương/tập này không còn thuộc bộ nào trong thư viện.": "Can't open: this chapter/episode no longer belongs to any title in your library.",
+  "Nguồn \"{source}\" ({lang}) chưa được cài hoặc đang tắt nên không mở được chương. Vào Duyệt › Tiện ích để cài/bật lại nguồn, hoặc chuyển bộ sang nguồn khác.": "Source \"{source}\" ({lang}) is not installed or is disabled, so the chapter can't be opened. Go to Browse › Extensions to install or enable it again, or migrate the title to another source."
 }

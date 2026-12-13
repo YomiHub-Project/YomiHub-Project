@@ -31,7 +31,8 @@ String dateFormat(
   final dateFrmt = ref.read(dateFormatStateProvider);
   final dateTime = stringDate != null
       ? DateTime.parse(stringDate)
-      : DateTime.fromMillisecondsSinceEpoch(int.parse(timestamp!));
+      // 0.7.1: chuỗi rỗng/sai không còn ném FormatException làm hỏng cả màn.
+      : DateTime.fromMillisecondsSinceEpoch(int.tryParse(timestamp ?? '') ?? 0);
   stringDate = null;
   final date = DateTime(dateTime.year, dateTime.month, dateTime.day);
   if (stringDate == null) {
@@ -101,7 +102,9 @@ String dateFormat(
 
 String dateFormatHour(String timestamp, BuildContext context) {
   final locale = currentLocale(context);
-  final dateTime = DateTime.fromMillisecondsSinceEpoch(int.parse(timestamp));
+  final dateTime = DateTime.fromMillisecondsSinceEpoch(
+    int.tryParse(timestamp) ?? 0,
+  );
   final localeTag = locale.toLanguageTag();
 
   return _dateFormatCache

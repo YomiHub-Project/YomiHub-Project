@@ -2160,10 +2160,14 @@
   "Phim & Truyền hình (Film/Anime)": "Films & cinéma (Film/Anime)",
   "Tiểu thuyết (Light Novel)": "Romans (Light Novel)",
   "Telegram, Zalo, TeraBox, Fshare, MediaFire, Gmail…": "Telegram, Zalo, TeraBox, Fshare, MediaFire, Gmail…",
-  "Bản cài YomiHub này thiếu cấu hình đăng nhập Google cho Windows – hãy cài lại bản mới nhất, hoặc dùng mục \"Google Drive – Client ID\"": "Cette installation de YomiHub n\u0027a pas la configuration de connexion Google pour Windows – réinstallez la dernière version ou utilisez « Google Drive – Client ID »",
+  "Bản cài YomiHub này thiếu cấu hình đăng nhập Google cho Windows – hãy cài lại bản mới nhất, hoặc dùng mục \"Google Drive – Client ID\"": "Cette installation de YomiHub n'a pas la configuration de connexion Google pour Windows – réinstallez la dernière version ou utilisez « Google Drive – Client ID »",
   "Đã hủy đăng nhập Google": "Connexion Google annulée",
-  "Đăng nhập Google trong trình duyệt vừa mở rồi quay lại YomiHub. Nếu trình duyệt chưa mở, bấm \"Mở lại trình duyệt\" hoặc chép liên kết dưới đây.": "Connectez-vous à Google dans le navigateur qui vient de s\u0027ouvrir, puis revenez sur YomiHub. Si aucun navigateur ne s\u0027est ouvert, appuyez sur « Rouvrir le navigateur » ou copiez le lien ci-dessous.",
+  "Đăng nhập Google trong trình duyệt vừa mở rồi quay lại YomiHub. Nếu trình duyệt chưa mở, bấm \"Mở lại trình duyệt\" hoặc chép liên kết dưới đây.": "Connectez-vous à Google dans le navigateur qui vient de s'ouvrir, puis revenez sur YomiHub. Si aucun navigateur ne s'est ouvert, appuyez sur « Rouvrir le navigateur » ou copiez le lien ci-dessous.",
   "Mở lại trình duyệt": "Rouvrir le navigateur",
-  "Tính năng này không có trên bản TV": "Cette fonctionnalité n\u0027est pas disponible dans la version TV",
-  "Phiên đăng nhập {p0} đã hết hạn hoặc bị thu hồi – hãy kết nối lại trong Sao lưu đám mây.": "La connexion à {p0} a expiré ou a été révoquée – reconnectez-la dans Sauvegarde cloud."
+  "Tính năng này không có trên bản TV": "Cette fonctionnalité n'est pas disponible dans la version TV",
+  "Phiên đăng nhập {p0} đã hết hạn hoặc bị thu hồi – hãy kết nối lại trong Sao lưu đám mây.": "La connexion à {p0} a expiré ou a été révoquée – reconnectez-la dans Sauvegarde cloud.",
+  "(chương/tập không còn)": "(chapter/episode no longer available)",
+  "Chương/tập này không còn trong thư viện (nguồn đã gỡ hoặc danh sách chương đã đổi) – mở trang chi tiết để chọn lại.": "This chapter/episode is no longer in your library (source removed or chapter list changed) – opening the details page so you can pick again.",
+  "Không mở được: chương/tập này không còn thuộc bộ nào trong thư viện.": "Can't open: this chapter/episode no longer belongs to any title in your library.",
+  "Nguồn \"{source}\" ({lang}) chưa được cài hoặc đang tắt nên không mở được chương. Vào Duyệt › Tiện ích để cài/bật lại nguồn, hoặc chuyển bộ sang nguồn khác.": "Source \"{source}\" ({lang}) is not installed or is disabled, so the chapter can't be opened. Go to Browse › Extensions to install or enable it again, or migrate the title to another source."
 }

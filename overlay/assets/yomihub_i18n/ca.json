@@ -1932,10 +1932,14 @@
   "Phim & Truyền hình (Film/Anime)": "Cinema i pel·lícules (Film/Anime)",
   "Tiểu thuyết (Light Novel)": "Novel·les (Light Novel)",
   "Telegram, Zalo, TeraBox, Fshare, MediaFire, Gmail…": "Telegram, Zalo, TeraBox, Fshare, MediaFire, Gmail...",
-  "Bản cài YomiHub này thiếu cấu hình đăng nhập Google cho Windows – hãy cài lại bản mới nhất, hoặc dùng mục \"Google Drive – Client ID\"": "Aquesta instal·lació de YomiHub no té la configuració d\u0027inici de sessió de Google per a Windows: torneu a instal·lar l\u0027última versió o feu servir \"Google Drive – Client ID\"",
-  "Đã hủy đăng nhập Google": "S\u0027ha cancel·lat l\u0027inici de sessió de Google",
-  "Đăng nhập Google trong trình duyệt vừa mở rồi quay lại YomiHub. Nếu trình duyệt chưa mở, bấm \"Mở lại trình duyệt\" hoặc chép liên kết dưới đây.": "Inicieu la sessió a Google al navegador que s\u0027acaba d\u0027obrir i torneu a YomiHub. Si no s\u0027ha obert cap navegador, toqueu \"Torna a obrir el navegador\" o copieu l\u0027enllaç de sota.",
+  "Bản cài YomiHub này thiếu cấu hình đăng nhập Google cho Windows – hãy cài lại bản mới nhất, hoặc dùng mục \"Google Drive – Client ID\"": "Aquesta instal·lació de YomiHub no té la configuració d'inici de sessió de Google per a Windows: torneu a instal·lar l'última versió o feu servir \"Google Drive – Client ID\"",
+  "Đã hủy đăng nhập Google": "S'ha cancel·lat l'inici de sessió de Google",
+  "Đăng nhập Google trong trình duyệt vừa mở rồi quay lại YomiHub. Nếu trình duyệt chưa mở, bấm \"Mở lại trình duyệt\" hoặc chép liên kết dưới đây.": "Inicieu la sessió a Google al navegador que s'acaba d'obrir i torneu a YomiHub. Si no s'ha obert cap navegador, toqueu \"Torna a obrir el navegador\" o copieu l'enllaç de sota.",
   "Mở lại trình duyệt": "Torna a obrir el navegador",
   "Tính năng này không có trên bản TV": "Aquesta funció no està disponible a la versió per a TV",
-  "Phiên đăng nhập {p0} đã hết hạn hoặc bị thu hồi – hãy kết nối lại trong Sao lưu đám mây.": "La sessió de {p0} ha caducat o s\u0027ha revocat – torneu a connectar-vos a Còpia al núvol."
+  "Phiên đăng nhập {p0} đã hết hạn hoặc bị thu hồi – hãy kết nối lại trong Sao lưu đám mây.": "La sessió de {p0} ha caducat o s'ha revocat – torneu a connectar-vos a Còpia al núvol.",
+  "(chương/tập không còn)": "(chapter/episode no longer available)",
+  "Chương/tập này không còn trong thư viện (nguồn đã gỡ hoặc danh sách chương đã đổi) – mở trang chi tiết để chọn lại.": "This chapter/episode is no longer in your library (source removed or chapter list changed) – opening the details page so you can pick again.",
+  "Không mở được: chương/tập này không còn thuộc bộ nào trong thư viện.": "Can't open: this chapter/episode no longer belongs to any title in your library.",
+  "Nguồn \"{source}\" ({lang}) chưa được cài hoặc đang tắt nên không mở được chương. Vào Duyệt › Tiện ích để cài/bật lại nguồn, hoặc chuyển bộ sang nguồn khác.": "Source \"{source}\" ({lang}) is not installed or is disabled, so the chapter can't be opened. Go to Browse › Extensions to install or enable it again, or migrate the title to another source."
 }

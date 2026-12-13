@@ -30,6 +30,8 @@ import 'package:mangayomi/modules/library/widgets/library_entry_utils.dart';
 import 'package:mangayomi/modules/widgets/bottom_text_widget.dart';
 import 'package:mangayomi/modules/widgets/cover_view_widget.dart';
 import 'package:mangayomi/modules/widgets/gridview_widget.dart';
+import 'package:mangayomi/yomihub/history/history_rows.dart';
+import 'package:mangayomi/yomihub/i18n/yomi_tr.dart';
 
 class HistoryScreen extends ConsumerStatefulWidget {
   const HistoryScreen({super.key});
@@ -164,10 +166,9 @@ class _HistoryTabState extends ConsumerState<HistoryTab>
     );
     return history.when(
       data: (allEntries) {
-        // Batch-resolve chapter/manga for every entry in one multi-get each,
-        // instead of each row's IsarLink.value doing its own blocking sync
-        // DB read — that was firing per row as it scrolled into view (every
-        // unloaded IsarLink.value synchronously calls loadSync()).
+        // YomiHub 0.7.1: chương lấy theo lô; bộ lấy theo chương HOẶC theo
+        // history.mangaId (chương đã bị xoá vẫn hiện mục). Lọc tab, tìm kiếm,
+        // chuẩn hoá ngày và sắp xếp mới → cũ ở yhBuildHistoryRows.
         final chapterIds = allEntries
             .map((e) => e.chapterId)
             .whereType<int>()
@@ -177,41 +178,35 @@ class _HistoryTabState extends ConsumerState<HistoryTab>
           for (final c in chapterRepository.getAllByIds(chapterIds))
             if (c != null && c.id != null) c.id!: c,
         };
-        final mangaIds = chapterById.values
-            .map((c) => c.mangaId)
-            .whereType<int>()
-            .toSet()
-            .toList();
+        final mangaIds = <int>{
+          for (final c in chapterById.values)
+            if (c.mangaId != null) c.mangaId!,
+          for (final e in allEntries)
+            if (e.mangaId != null) e.mangaId!,
+        }.toList();
         final mangaById = {
           for (final m in mangaRepository.getAllByIds(mangaIds))
             if (m != null && m.id != null) m.id!: m,
         };
-        final entries = allEntries.where((e) {
-          final cId = e.chapterId;
-          if (cId == null) return false;
-          final c = chapterById[cId];
-          if (c == null) return false;
-          final mId = c.mangaId;
-          if (mId == null) return false;
-          return mangaById[mId] != null && e.date != null;
-        }).toList();
+        final rows = yhBuildHistoryRows(
+          entries: allEntries,
+          mangaById: mangaById,
+          chapterById: chapterById,
+          itemType: widget.itemType,
+          search: widget.query,
+        );
+        final rowByHistoryId = {
+          for (final r in rows)
+            if (r.history.id != null) r.history.id!: r,
+        };
+        final entries = rows.map((r) => r.history).toList();
         if (entries.isNotEmpty) {
           if (widget.isGridView) {
-            final seenMangaIds = <int>{};
-            final historyByManga = <int, History>{};
-            final historyChapters = <int, Chapter>{};
-            final recentMangas = <Manga>[];
-            for (final e in entries) {
-              final c = chapterById[e.chapterId];
-              if (c == null || c.mangaId == null) continue;
-              final m = mangaById[c.mangaId];
-              if (m == null || m.id == null) continue;
-              if (seenMangaIds.add(m.id!)) {
-                recentMangas.add(m);
-                historyByManga[m.id!] = e;
-                historyChapters[m.id!] = c;
-              }
-            }
+            final latest = yhLatestPerManga(rows);
+            final recentMangas = [for (final r in latest) r.manga];
+            final historyByManga = {
+              for (final r in latest) r.manga.id!: r,
+            };
             final gridSize = ref.watch(
               libraryGridSizeStateProvider(itemType: widget.itemType),
             );
@@ -221,10 +216,10 @@ class _HistoryTabState extends ConsumerState<HistoryTab>
               itemCount: recentMangas.length,
               itemBuilder: (context, index) {
                 final manga = recentMangas[index];
-                final chapter = historyChapters[manga.id!];
-                final hist = historyByManga[manga.id!];
-                final timeStr = hist?.date != null
-                    ? dateFormatHour(hist!.date!, context)
+                final row = historyByManga[manga.id!];
+                final chapter = row?.chapter;
+                final timeStr = row != null
+                    ? dateFormatHour(row.dateString, context)
                     : '';
                 final epLabel = chapter?.name ?? '';
                 return Padding(
@@ -242,6 +237,7 @@ class _HistoryTabState extends ConsumerState<HistoryTab>
                       if (chapter != null) {
                         chapter.pushToReaderView(context);
                       } else {
+                        _chapterGone(context);
                         context.push('/manga-reader/detail', extra: manga.id);
                       }
                     },
@@ -295,9 +291,9 @@ class _HistoryTabState extends ConsumerState<HistoryTab>
             slivers: [
               CustomSliverGroupedListView<History, String>(
                 elements: entries,
-                groupBy: (element) => element.date != null
+                groupBy: (element) => rowByHistoryId[element.id] != null
                     ? dateFormat(
-                        element.date!,
+                        rowByHistoryId[element.id]!.dateString,
                         context: context,
                         ref: ref,
                         forHistoryValue: true,
@@ -320,20 +316,30 @@ class _HistoryTabState extends ConsumerState<HistoryTab>
                   ),
                 ),
                 itemBuilder: (context, History element) {
-                  final chapter = chapterById[element.chapterId];
-                  if (chapter == null) return const SizedBox.shrink();
-                  final manga = mangaById[chapter.mangaId];
-                  if (manga == null) return const SizedBox.shrink();
+                  final row = rowByHistoryId[element.id];
+                  if (row == null) return const SizedBox.shrink();
+                  final chapter = row.chapter;
+                  final manga = row.manga;
                   final isLight =
                       Theme.of(context).brightness == Brightness.light;
                   final textColor =
                       Theme.of(context).textTheme.bodyLarge?.color ??
                       (isLight ? Colors.black87 : Colors.white70);
                   final mangaName = manga.name ?? '';
-                  final chapterName = chapter.name ?? '';
-                  final timeStr = element.date != null
-                      ? dateFormatHour(element.date!, context)
-                      : '';
+                  final chapterName =
+                      chapter?.name ?? tr('(chương/tập không còn)');
+                  final timeStr = dateFormatHour(row.dateString, context);
+                  Future<void> openEntry() async {
+                    if (chapter != null) {
+                      await chapter.pushToReaderView(context);
+                    } else {
+                      _chapterGone(context);
+                      await context.push(
+                        '/manga-reader/detail',
+                        extra: manga.id,
+                      );
+                    }
+                  }
                   // Two focusable targets on TV, matching the Browse source
                   // rows: the entry itself, and remove. The cover's own
                   // tap-to-detail folds into the entry rather than becoming a
@@ -343,7 +349,7 @@ class _HistoryTabState extends ConsumerState<HistoryTab>
                       children: [
                         Expanded(
                           child: TvRowButton(
-                            onTap: () => chapter.pushToReaderView(context),
+                            onTap: openEntry,
                             child: Padding(
                               padding: const EdgeInsets.symmetric(
                                 horizontal: 10,
@@ -423,7 +429,7 @@ class _HistoryTabState extends ConsumerState<HistoryTab>
                       shadowColor: Colors.transparent,
                     ).copyWith(overlayColor: _tvFocusOverlay(context)),
                     onPressed: () async {
-                      await chapter.pushToReaderView(context);
+                      await openEntry();
                     },
                     child: Padding(
                       padding: const EdgeInsets.symmetric(horizontal: 12),
@@ -534,7 +540,9 @@ class _HistoryTabState extends ConsumerState<HistoryTab>
                   );
                 },
                 itemComparator: (item1, item2) =>
-                    (item1.date ?? '').compareTo(item2.date ?? ''),
+                    (rowByHistoryId[item1.id]?.millis ?? 0).compareTo(
+                      rowByHistoryId[item2.id]?.millis ?? 0,
+                    ),
                 order: GroupedListOrder.DESC,
               ),
             ],
@@ -548,6 +556,16 @@ class _HistoryTabState extends ConsumerState<HistoryTab>
       loading: () {
         return const ProgressCenter();
       },
+    );
+  }
+
+  void _chapterGone(BuildContext context) {
+    ScaffoldMessenger.maybeOf(context)?.showSnackBar(
+      SnackBar(
+        content: Text(
+          tr('Chương/tập này không còn trong thư viện (nguồn đã gỡ hoặc danh sách chương đã đổi) – mở trang chi tiết để chọn lại.'),
+        ),
+      ),
     );
   }
 

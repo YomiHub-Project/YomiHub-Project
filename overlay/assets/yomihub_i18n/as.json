@@ -2161,9 +2161,13 @@
   "Tiểu thuyết (Light Novel)": "উপন্যাস (Light Novel)",
   "Telegram, Zalo, TeraBox, Fshare, MediaFire, Gmail…": "Telegram, Zalo, TeraBox, Fshare, MediaFire, Gmail…",
   "Bản cài YomiHub này thiếu cấu hình đăng nhập Google cho Windows – hãy cài lại bản mới nhất, hoặc dùng mục \"Google Drive – Client ID\"": "এই YomiHub ইনষ্টলত Windows-ৰ বাবে Google ছাইন-ইন কনফিগাৰেচন নাই – শেহতীয়া সংস্কৰণ পুনৰ ইনষ্টল কৰক, বা \"Google Drive – Client ID\" ব্যৱহাৰ কৰক",
-  "Đã hủy đăng nhập Google": "Google ছাইন-ইন বাতিল কৰা হ\u0027ল",
+  "Đã hủy đăng nhập Google": "Google ছাইন-ইন বাতিল কৰা হ'ল",
   "Đăng nhập Google trong trình duyệt vừa mở rồi quay lại YomiHub. Nếu trình duyệt chưa mở, bấm \"Mở lại trình duyệt\" hoặc chép liên kết dưới đây.": "সদ্য খোলা ব্ৰাউজাৰত Google-ত ছাইন ইন কৰি YomiHub-লৈ উভতি আহক। ব্ৰাউজাৰ নোখোলিলে \"ব্ৰাউজাৰ পুনৰ খোলক\" টিপক বা তলৰ লিংকটো কপি কৰক।",
   "Mở lại trình duyệt": "ব্ৰাউজাৰ পুনৰ খোলক",
   "Tính năng này không có trên bản TV": "এই সুবিধাটো TV সংস্কৰণত উপলব্ধ নহয়",
-  "Phiên đăng nhập {p0} đã hết hạn hoặc bị thu hồi – hãy kết nối lại trong Sao lưu đám mây.": "{p0} লগইনৰ ম্যাদ উকলিছে বা বাতিল কৰা হৈছে – ক্লাউড বেকআপত পুনৰ সংযোগ কৰক।"
+  "Phiên đăng nhập {p0} đã hết hạn hoặc bị thu hồi – hãy kết nối lại trong Sao lưu đám mây.": "{p0} লগইনৰ ম্যাদ উকলিছে বা বাতিল কৰা হৈছে – ক্লাউড বেকআপত পুনৰ সংযোগ কৰক।",
+  "(chương/tập không còn)": "(chapter/episode no longer available)",
+  "Chương/tập này không còn trong thư viện (nguồn đã gỡ hoặc danh sách chương đã đổi) – mở trang chi tiết để chọn lại.": "This chapter/episode is no longer in your library (source removed or chapter list changed) – opening the details page so you can pick again.",
+  "Không mở được: chương/tập này không còn thuộc bộ nào trong thư viện.": "Can't open: this chapter/episode no longer belongs to any title in your library.",
+  "Nguồn \"{source}\" ({lang}) chưa được cài hoặc đang tắt nên không mở được chương. Vào Duyệt › Tiện ích để cài/bật lại nguồn, hoặc chuyển bộ sang nguồn khác.": "Source \"{source}\" ({lang}) is not installed or is disabled, so the chapter can't be opened. Go to Browse › Extensions to install or enable it again, or migrate the title to another source."
 }

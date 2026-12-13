@@ -72,11 +72,14 @@ if ([string]::IsNullOrWhiteSpace($MinAppVersion)) {
 }
 
 if ([string]::IsNullOrWhiteSpace($RepoRoot)) {
-    # Script nằm tại: <RepoRoot>\audit\audit-0.6.9\antigravity\plugin_sync_069.ps1
-    $lvl1 = Split-Path -Parent $PSScriptRoot
-    $lvl2 = Split-Path -Parent $lvl1
-    $RepoRoot = Split-Path -Parent $lvl2
+    # 0.7.1: script nay nam o <RepoRoot>\scripts\release (truoc day o audit\...\antigravity
+    # nen tinh 3 cap -> tro nham thu muc cha cua du an). Di len tu $PSScriptRoot den khi gap overlay\pubspec.yaml.
+    $d = $PSScriptRoot
+    while ($d -and -not (Test-Path -LiteralPath (Join-Path $d 'overlay\pubspec.yaml'))) { $d = Split-Path -Parent $d }
+    if (-not $d) { throw "Khong tim thay goc du an (overlay\pubspec.yaml) tu $PSScriptRoot - truyen -RepoRoot" }
+    $RepoRoot = $d
 }
+if (-not (Test-Path -LiteralPath (Join-Path $RepoRoot 'overlay\pubspec.yaml'))) { throw "RepoRoot '$RepoRoot' khong phai goc du an (thieu overlay\pubspec.yaml)" }
 $RepoRoot = (Resolve-Path -LiteralPath $RepoRoot).Path
 
 if ([string]::IsNullOrWhiteSpace($StageRoot)) {

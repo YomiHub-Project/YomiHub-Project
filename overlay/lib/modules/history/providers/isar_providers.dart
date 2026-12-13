@@ -14,7 +14,9 @@ Stream<List<History>> getAllHistoryStream(
   required ItemType itemType,
   String search = "",
 }) async* {
-  yield* historyRepository.watchByItemTypeAndSearch(itemType, search);
+  // 0.7.1: itemType/search vẫn là khoá của provider (mỗi tab một luồng),
+  // nhưng lọc + tìm + sắp xếp làm ở yhBuildHistoryRows.
+  yield* historyRepository.watchAllSorted();
 }
 
 @Riverpod(keepAlive: true)

@@ -1,3 +1,4 @@
+import 'package:mangayomi/yomihub/history/history_rows.dart';
 import 'dart:async';
 import 'dart:typed_data';
 
@@ -996,7 +997,7 @@ Future<void> restoreTachiBkBackup(
         chapterRepository.putSync(chapter..manga.value = manga);
         chapter.manga.saveSync();
         if ((history == null ||
-            int.parse(history.date ?? "0") <
+            (yhHistoryMillis(history.date) ?? 0) <
                 protoInt(tempChapter.lastModifiedAt))) {
           history = History(
             mangaId: manga.id,
@@ -1124,7 +1125,7 @@ Future<void> restoreTachiBkBackup(
           chapterRepository.putSync(episode..manga.value = anime);
           episode.manga.saveSync();
           if ((history == null ||
-              int.parse(history.date ?? "0") <
+              (yhHistoryMillis(history.date) ?? 0) <
                   protoInt(tempEpisode.lastModifiedAt))) {
             history = History(
               mangaId: anime.id,

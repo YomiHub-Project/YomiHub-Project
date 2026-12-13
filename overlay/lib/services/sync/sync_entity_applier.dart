@@ -293,7 +293,8 @@ class SyncEntityApplier {
       ..mangaId = mangaLocal.id
       ..chapterId = chapterLocal.id
       ..itemType = itemTypeFromWire(wire['itemType'] as String)
-      ..date = (wire['date'] as int?)?.toString() ?? ''
+      // 0.7.1: không ghi ngày rỗng ('' làm int.parse ở Lịch Sử ném lỗi).
+      ..date = (wire['date'] as num?)?.toInt().toString()
       ..readingTimeSeconds = wire['readingTimeSeconds'] as int?
       ..chapter.value = chapterLocal
       ..updatedAt = incoming;
@@ -327,7 +328,7 @@ class SyncEntityApplier {
       ..clientId = clientId
       ..mangaId = mangaLocal.id
       ..chapterName = wire['chapterName'] as String?
-      ..date = (wire['date'] as int?)?.toString() ?? ''
+      ..date = (wire['date'] as num?)?.toInt().toString()
       ..updatedAt = incoming;
     final chapterLocal = chapterRepository.findByUrlAndMangaId(
       '',
