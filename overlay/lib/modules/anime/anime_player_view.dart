@@ -1665,10 +1665,18 @@ mp.register_script_message('call_button_${button.id}_long', button${button.id}lo
       rawTrackId,
       isLocal: widget.isLocal,
     );
+    if (!mounted || _mediaSessionId != sessionId) {
+      if (resolvedSource.tempFilePath != null) {
+        try {
+          final f = File(resolvedSource.tempFilePath!);
+          if (f.existsSync()) f.deleteSync();
+        } catch (_) {}
+      }
+      return;
+    }
     if (resolvedSource.tempFilePath != null) {
       _yhTempMediaFiles.add(resolvedSource.tempFilePath!);
     }
-    if (!mounted || _mediaSessionId != sessionId) return;
     if (!widget.isLocal) {
       await YomiPlayerNet.apply(
         _player,
@@ -2290,16 +2298,21 @@ mp.register_script_message('call_button_${button.id}_long', button${button.id}lo
     final v = _video.value;
     final url = v?.videoTrack?.id ?? '';
     if (!url.startsWith('http') || !_yhDiagnosedUrls.add(url)) return;
+    final session = _mediaSessionId;
     final why = await YomiPlayerNet.diagnoseStreamFailure(
       url,
       headers: v?.headers,
     );
     if (why == null || !mounted) return;
+    // Rà mã r2 (R-TB3): ghi nhật ký luôn, nhưng chỉ báo người dùng khi vẫn
+    // đang ở đúng phiên phát (chưa tự đổi sang máy chủ khác).
+    final stillSame = _mediaSessionId == session && _video.value?.videoTrack?.id == url;
     AppLogger.logOnce(
       'player-diag-${url.hashCode}',
       '[Trình phát] Chẩn đoán tập "${widget.episode.name}": $why',
       logLevel: LogLevel.warning,
     );
+    if (!stillSame) return;
     ScaffoldMessenger.maybeOf(context)?.showSnackBar(
       SnackBar(
         duration: const Duration(seconds: 8),
@@ -2531,8 +2544,12 @@ mp.register_script_message('call_button_${button.id}_long', button${button.id}lo
     );
     // 0.4.3 (Feature Check 34): "Video không thoát được" is now logged when
     // releasing the player fails or hangs.
-    final tempFilesToDelete = List<String>.of(_yhTempMediaFiles);
-    _yhTempMediaFiles.clear();
+    final tempFilesToDelete = _handedOff
+        ? const <String>[]
+        : List<String>.of(_yhTempMediaFiles);
+    if (!_handedOff) {
+      _yhTempMediaFiles.clear();
+    }
     unawaited(
       playerCleanup.timeout(const Duration(seconds: 8)).catchError((Object e) {
         AppLogger.log(

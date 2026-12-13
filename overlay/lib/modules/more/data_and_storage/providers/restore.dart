@@ -360,7 +360,7 @@ Future<void> restoreBackup(
           );
           return;
         }
-        await mangaRepository.transaction(() async {
+        await mangaRepository.writeTransaction(() {
           mangaRepository.clearSync();
           if (manga != null) {
             categoryRepository.clearSync();
@@ -435,10 +435,20 @@ Future<void> restoreBackup(
             );
             if (history != null) {
               final historyToPut = <History>[];
+              // 0.7.1 (rà mã r2 R-TB4): giữ mục Lịch Sử có chương đã mất khi
+              // bộ vẫn còn – màn Lịch Sử mới hiển thị được (yhBuildHistoryRows).
+              final restoredMangaIds = <int>{
+                for (final m in manga ?? const <Manga>[])
+                  if (m.id != null) m.id!,
+              };
               for (var element in history) {
                 final chapter = chapterMap[element.chapterId];
                 if (chapter != null) {
                   element.chapter.value = chapter;
+                  historyToPut.add(element);
+                } else if (element.mangaId != null &&
+                    restoredMangaIds.contains(element.mangaId)) {
+                  element.chapter.value = null;
                   historyToPut.add(element);
                 }
               }
@@ -483,12 +493,12 @@ Future<void> restoreBackup(
             }
           }
 
+        }
           if (categories != null) {
             await categoryRepository.writeTransaction(
               () => categoryRepository.putAllSync(categories),
             );
           }
-        }
 
         await trackRepository.writeTransaction(() {
           trackRepository.clearSync();

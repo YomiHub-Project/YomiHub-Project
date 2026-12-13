@@ -236,7 +236,9 @@ class _HistoryTabState extends ConsumerState<HistoryTab>
                         chapter.pushToReaderView(context);
                       } else {
                         _chapterGone(context);
-                        context.push('/manga-reader/detail', extra: manga.id);
+                        if (manga.id != null) {
+                          context.push('/manga-reader/detail', extra: manga.id);
+                        }
                       }
                     },
                     onLongPress: () {
@@ -332,10 +334,12 @@ class _HistoryTabState extends ConsumerState<HistoryTab>
                       await chapter.pushToReaderView(context);
                     } else {
                       _chapterGone(context);
-                      await context.push(
-                        '/manga-reader/detail',
-                        extra: manga.id,
-                      );
+                      if (manga.id != null && context.mounted) {
+                        await context.push(
+                          '/manga-reader/detail',
+                          extra: manga.id,
+                        );
+                      }
                     }
                   }
                   // Two focusable targets on TV, matching the Browse source
@@ -576,8 +580,8 @@ class _HistoryTabState extends ConsumerState<HistoryTab>
           : cachedCompressedNetworkImage(
               headers: ref.watch(
                 headersProvider(
-                  source: manga.source!,
-                  lang: manga.lang!,
+                  source: manga.source ?? '',
+                  lang: manga.lang ?? '',
                   sourceId: manga.sourceId,
                 ),
               ),
@@ -626,7 +630,9 @@ class _HistoryTabState extends ConsumerState<HistoryTab>
     Manga manga,
     int? deleteId,
   ) async {
-    historyRepository.delete(ref, deleteId!);
+    if (deleteId != null) {
+      await historyRepository.delete(ref, deleteId);
+    }
     if (context.mounted) {
       Navigator.pop(context);
     }

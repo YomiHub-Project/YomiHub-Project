@@ -64,15 +64,40 @@ void pushReplacementMangaReaderView({
   required BuildContext context,
   required Chapter chapter,
 }) {
-  switch (chapter.manga.value!.itemType) {
+  final manga = chapter.manga.value;
+  final chapterId = chapter.id;
+  if (manga == null || chapterId == null) {
+    _yhReaderNotice(
+      context,
+      tr('Không mở được: chương/tập này không còn thuộc bộ nào trong thư viện.'),
+    );
+    return;
+  }
+  final sourceExist = sourceRepository.isNotEmptyActiveByItemTypeLangName(
+    manga.itemType,
+    manga.lang ?? '',
+    manga.source ?? '',
+  );
+  if (!(sourceExist || (manga.isLocalArchive ?? false))) {
+    _yhReaderNotice(
+      context,
+      tr(
+        'Nguồn "{source}" ({lang}) chưa được cài hoặc đang tắt nên không mở được chương. Vào Duyệt › Tiện ích để cài/bật lại nguồn, hoặc chuyển bộ sang nguồn khác.',
+        {'source': manga.source ?? '?', 'lang': manga.lang ?? '?'},
+      ),
+    );
+    return;
+  }
+  if (!context.mounted) return;
+  switch (manga.itemType) {
     case ItemType.manga:
-      context.pushReplacement('/mangaReaderView', extra: chapter.id!);
+      context.pushReplacement('/mangaReaderView', extra: chapterId);
       break;
     case ItemType.anime:
-      context.pushReplacement('/animePlayerView', extra: chapter.id!);
+      context.pushReplacement('/animePlayerView', extra: chapterId);
       break;
     case ItemType.novel:
-      context.pushReplacement('/novelReaderView', extra: chapter.id!);
+      context.pushReplacement('/novelReaderView', extra: chapterId);
       break;
   }
 }
