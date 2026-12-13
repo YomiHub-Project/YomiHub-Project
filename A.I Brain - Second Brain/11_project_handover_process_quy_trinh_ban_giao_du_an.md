@@ -113,3 +113,8 @@ Danh sách kiểm:
   - Chủ dự án tự làm: liên kết email và xác minh danh tính APKPure; cài appx bằng quyền admin; sửa menu Yomi-VPN trên WordPress; Samsung TV .wgt; cho phép hay không việc xóa `_to_delete`.
   - Việc cho 0.7.1: đổi cách đánh versionCode (mã cơ sở lớn hơn 4064); hiện thông báo khi nhấn chương của nguồn chưa bật.
   - Đã dừng khi kết thúc: runner `run_jobs` và `run_jobs_fast` (tạo `jobs\STOP` và `jobs\STOP_FAST`), adb kill-server, máy chủ tải tạm do Claude bật. Autosave đã dừng từ trước (`STOP_AUTOSAVE_070`).
+
+## O. Việc để dành 0.7.2 (ghi 13/12/2026 16:33, 0.7.1 đang hoàn tất)
+- **Thông báo che nội dung khi xem phim** (chủ dự án báo 16:26, quyết định hoãn sang 0.7.2 lúc 16:31). Phân tích nguồn + hướng sửa đầy đủ: `TECHNICAL_UPDATE_NOTES.md` mục 0.7.1 dòng "ĐỂ DÀNH 0.7.2" và `audit/audit-0.7.1/antigravity/BRIEF_antigravity_071_r3.md` (nhóm P). Làm đầu tiên ở 0.7.2.
+- **Tính năng mới: nút "Thông báo"** (chủ dự án yêu cầu 16:34) hiển thị toàn bộ thông báo của ứng dụng; làm chung với việc trên (bộ ghi thông báo trung tâm, khi xem phim chỉ lưu vào danh sách). Chi tiết: `TECHNICAL_UPDATE_NOTES.md` mục 0.7.1 dòng "ĐỂ DÀNH 0.7.2 – TÍNH NĂNG MỚI".
+- Đã ghi từ trước: hộp danh sách chương hiện trạng thái đánh dấu cũ trong cùng phiên đọc; mp4 trực tiếp trên tên miền bị DNS chặn chưa qua proxy DoH; ảnh bìa trống nhiều trên Windows (cần kiểm).
