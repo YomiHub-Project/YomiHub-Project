@@ -160,3 +160,10 @@ Mỗi phiên thêm một mục MỚI Ở CUỐI: ngày · phiên bản · tác n
 - 08:48–09:05 Release v0.7.0 (19 asset, digest khớp, latest), README, 7 repo plugin, tests/0.7.0, Yomi-Website (`c4b513d`), dọn 0.6.9 vào `_to_delete`.
 - Tiếp theo: WordPress 0.7.0 (sau khi xử lý menu Yomi-VPN), appx do chủ dự án cài, .wgt khi TV bật, 0.7.1.
 - 09:20 dọn nền: STOP_AUTOSAVE_070, dừng Gradle daemon của dây chuyền, adb kill-server. Runner để nguyên vì không do phiên này mở. Việc chờ chủ dự án: appx (admin), WordPress (menu Yomi-VPN), Samsung TV, xoá hẳn `_to_delete/0.6.9_sau_phat_hanh_070`. Để 0.7.1: chương của nguồn chưa bật.
+
+## 13/12/2026 – YomiHub 0.7.1 (10:56–17:52)
+- Phát hành v0.7.1 (20 tệp) + README + tests/0.7.1 + tests-archive zip + Yomi-Website (b13f585). Dây chuyền cuối 16:19, đóng gói lại 17:05 vì sửa changelog.
+- Kiểm: Windows cài đè/portable/phát phim ĐẠT; Note 9 phát Đảo Hải Tặc 1180 tới hết ĐẠT; AVD Android 6 lõi ĐẠT; AVD TV ẩn mục không phải phim ĐẠT; Samsung TV chưa cài (.wgt chờ Developer mode).
+- Antigravity: r1 13 bản vá (4 hồi quy đã sửa), r2 i18n/changelog/review/AVD script (2 lỗi đã sửa), r3 dừng (hoãn 0.7.2), r4 tài liệu phát hành (đã duyệt, sửa SHA sau đóng gói lại).
+- Để dành 0.7.2: thông báo che phim + nút Thông báo; lần mở phim đầu qua proxy có thể lỗi; danh sách chương đánh dấu cũ; MP4 trực tiếp qua DoH. Xem 11 mục O.
+- Dọn máy 17:48–17:52 theo đồng ý: xoá 7,4 GB bản cũ/tệp tạm (đã kiểm có trên Releases).
