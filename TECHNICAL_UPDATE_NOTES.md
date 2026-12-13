@@ -5,6 +5,17 @@
 Chủ dự án yêu cầu tạo và duy trì tài liệu này ngày 25/10/2026. Quy định được ghi thêm trong `AGENTS.md` ở gốc dự án. Mỗi người hoặc tác nhân tự động cập nhật ứng dụng phải đọc toàn bộ tài liệu, kiểm tra trạng thái và bổ sung kết quả sau khi làm việc.
 
 ## 1. Trạng thái hiện tại
+- **13/12/2026 – 0.7.1 (0.7.1+10065) – ĐANG LÀM (Claude Opus 5.5 điều phối + Google Antigravity /swarm r1):**
+  - *Yêu cầu (chủ dự án 10:56–11:02):* sửa lỗi log 09–13/12 (Windows 0.6.9/0.7.0, Android Xiaomi 0.6.7–0.7.0), việc tồn 0.7.0, sửa Lịch Sử (hiển thị/sắp xếp/bộ lọc), logo đủ cỡ, mục sheet còn dở; Android 6+, TV, Tizen 2017+, Windows 10/11 x64 (Win7/x86/ARM ghi giới hạn – chủ dự án đồng ý 11:02); tự lưu 5 phút, nhắc tiến độ mỗi giờ.
+  - *Đầu vào:* `audit/audit-0.7.1/input/` (2 log, 3 sheet xuất CSV). Bộ script `scripts/*/*_071.ps1` nhân từ 070 (sed 0.7.0→0.7.1, 070→071; mốc sync `v0.7.0`).
+  - *versionCode (việc tồn 0.7.0, APKPure):* pubspec `0.7.1+10065` → arm64 12065, armeabi-v7a 11065, x86_64 14065 (đều > 4064 và > mã cũ cùng ABI, cài đè được). Kiểm trong `build_071*.ps1`, `sync_071.ps1` đổi sang 10065. App chỉ so tên phiên bản khi kiểm cập nhật (grep `buildNumber` chỉ có ở `device_description.dart`).
+  - *Lịch Sử (sheet YomiHub Update):* nguyên nhân đọc mã: truy vấn không sắp xếp (lưới giữ thứ tự Isar), so ngày như chuỗi, ngày rỗng `''` từ đồng bộ làm `int.parse` ném lỗi cả tab, lọc tab qua liên kết chương→bộ làm mất mục khi chương bị xoá và xếp sai tab bản sao lưu cũ (itemType mặc định 0). Sửa: tệp mới `overlay/lib/yomihub/history/history_rows.dart` (`yhHistoryMillis`, `yhBuildHistoryRows`, `yhLatestPerManga`); `history_screen.dart` dùng dòng đã giải quyết (bộ theo chương hoặc `mangaId`, chương mất hiện "(chương/tập không còn)" + thông báo khi bấm); `history_repository.dart` `watchAllSorted()`; `isar_providers.dart`; `utils/date.dart` `int.tryParse`; `sync_entity_applier.dart` không ghi ngày rỗng (History + Update); `restore.dart` so ngày qua `yhHistoryMillis`. Tìm kiếm thêm tên chương/tập và tên nguồn.
+  - *Nguồn chưa bật (việc tồn 0.7.0):* `push_router.dart` `pushMangaReaderView` – thông báo SnackBar tên nguồn + cách xử lý, ghi WARNING vào nhật ký, không còn `!` khi chương mất liên kết bộ.
+  - *i18n:* +4 chuỗi × 66 tệp (tiếng Anh; 48 ngôn ngữ phụ vốn thiếu 228 khoá từ trước – rơi về tiếng Anh).
+  - *plugin_sync_071.ps1:* RepoRoot mặc định tính 3 cấp từ `scripts\release` → trỏ nhầm thư mục cha; nay đi lên tới khi gặp `overlay\pubspec.yaml`, kiểm tra trước khi chạy.
+  - *Kiểm thử (13/12 11:25–11:35, job `f071_c1_history_test`, D:\yh\build\mangayomi, Flutter 3.47.6):* `flutter analyze` 9 tệp – 0 lỗi (11 cảnh báo, 2 import thừa của history_screen đã bỏ, còn lại có từ trước); `flutter test test/yh_071_history_test.dart` **10/10 đạt**. Log: `audit/audit-0.7.1/claude/c1_history_test.txt`. Chưa kiểm trên thiết bị.
+  - *Công cụ:* device_bash (python đọc-sửa-ghi), runner `jobs/pending_fast`, Flutter analyze/test, Antigravity /swarm (Bước 0 bật runner + Task Scheduler lúc 11:10).
+
 - **11/12/2026 – 0.7.0 (0.7.0+64) – phát hành GitHub Release `v0.7.0`:**
   - *Gói (18 tệp, 2,35 GB):*
     - Android 7.0+: 3 APK.
