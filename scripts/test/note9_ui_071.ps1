@@ -1,5 +1,6 @@
-# note9_ui_071.ps1 - YomiHub 0.7.1: thao tac Note 9 theo NHAN (uiautomator), co cong kiem foreground truoc MOI lan cham (quy tac 32).
+﻿# note9_ui_071.ps1 - YomiHub 0.7.1: thao tac Note 9 theo NHAN (uiautomator), co cong kiem foreground truoc MOI lan cham (quy tac 32).
 param([string]$Action, [string]$Text, [string]$Out)
+[Console]::OutputEncoding = [Text.Encoding]::UTF8  # 0.7.1: adb tra UTF-8, mac dinh cp437 lam vo nhan tieng Viet
 $adb = 'D:\yh\tools\android-sdk\platform-tools\adb.exe'; $s = '281038ac31217ece'
 $root = 'D:\A.I Project\A.I Project - YomiHub Project\YomiHub-Project'
 function Gate {
