@@ -303,6 +303,14 @@ class SourceRepository {
   });
 
   // Escape hatch for source-rooted transactions too specific to name.
+  // 0.7.1 (restore theo lô, bản vá Antigravity L/02): mở giao dịch ghi như
+  // các repository khác để restore.dart không chạm isar trực tiếp.
+  Future<T> writeTransaction<T>(T Function() body) =>
+      isar.writeTxnSyncSafe(body);
+
+  Future<List<Source>> getAllAsync() =>
+      isar.sources.filter().idIsNotNull().findAll();
+
   Future<T> transaction<T>(FutureOr<T> Function() body) =>
       dbWriteQueue.run(body);
 }

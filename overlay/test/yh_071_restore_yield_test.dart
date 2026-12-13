@@ -37,16 +37,8 @@ void main() {
       expect(eventLoopRanBetweenBatches, isTrue);
     });
 
-    test('ChapterOrigins.remap preserves idMap remapping across batched merge', () {
-      final remapped = ChapterOrigins.remap(
-        {
-          '10': {'sourceId': 42, 'source': 'SrcA', 'lang': 'vi', 'chapterUrl': '/c1'},
-        },
-        idMap: {10: 5001},
-      );
-      expect(remapped.containsKey('5001'), isTrue);
-      expect(remapped['5001']?['sourceId'], 42);
-    });
+    // 0.7.1 (Claude): bỏ ca ChapterOrigins.remap – API này không tồn tại
+    // (bản vá L/02 không dùng tới), test do Antigravity viết nhầm.
 
     test('restore.dart uses runAsync + runRestoreInBatches and preserves ChapterOrigins & YomiBackupExtras', () {
       final src = File('lib/modules/more/data_and_storage/providers/restore.dart').readAsStringSync();

@@ -786,7 +786,7 @@ Future<Map<int, int>> _mergeMangayomiBackupBatched({
           }
           toWrite.add((model: tempManga, oldId: oldId, isNew: true));
         }
-        if (toWrite.isEmpty) return;
+        if (toWrite.isEmpty) return null;
         return mangaRepository.writeTransaction(() {
           mangaRepository.putAllSync([for (final w in toWrite) w.model]);
           for (final w in toWrite) {
@@ -836,7 +836,7 @@ Future<Map<int, int>> _mergeMangayomiBackupBatched({
           if (tempChapter.url != null) existingUrls.add(tempChapter.url!);
           toWrite.add((model: tempChapter, oldId: oldId));
         }
-        if (toWrite.isEmpty) return;
+        if (toWrite.isEmpty) return null;
         return chapterRepository.writeTransaction(() {
           chapterRepository.putAllSync([for (final w in toWrite) w.model]);
           for (final w in toWrite) {
@@ -874,7 +874,7 @@ Future<Map<int, int>> _mergeMangayomiBackupBatched({
           tempHistory.chapter.value = chapterRef;
           toWrite.add(tempHistory);
         }
-        if (toWrite.isEmpty) return;
+        if (toWrite.isEmpty) return null;
         return historyRepository.writeTransaction(() {
           historyRepository.putAllSync(toWrite);
           for (final h in toWrite) {

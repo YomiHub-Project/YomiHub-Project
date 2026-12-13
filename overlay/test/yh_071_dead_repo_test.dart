@@ -96,11 +96,7 @@ void main() {
     test('Unexpected character in JSON marks invalid format after repeat without ERROR', () async {
       const brokenUrl = 'https://example.invalid/evamirion/plugin.json';
       final client = _mockHttp(
-        (_) async => http.Response('{
-  "data": [
-    @bad_token
-  ]
-}', 200),
+        (_) async => http.Response('{\n  "data": [\n    @bad_token\n  ]\n}', 200),
       );
 
       for (var i = 0; i < 2; i++) {

@@ -108,6 +108,11 @@ class DownloadRepository {
   });
 
   // Escape hatch for download-rooted read transactions too specific to name.
+  // 0.7.1 (restore theo lô, bản vá Antigravity L/02): mở giao dịch ghi như
+  // các repository khác để restore.dart không chạm isar trực tiếp.
+  Future<T> writeTransaction<T>(T Function() body) =>
+      isar.writeTxnSyncSafe(body);
+
   Future<T> transaction<T>(T Function() body) =>
       dbWriteQueue.run(() => isar.txnSync(body));
 
