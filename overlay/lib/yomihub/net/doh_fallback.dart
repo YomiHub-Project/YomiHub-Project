@@ -46,7 +46,11 @@ class YomiDohFallback {
     if (b != null) return Future.value(b);
     final ok = _okUntil[h];
     if (ok != null && ok.isAfter(DateTime.now())) return Future.value(null);
-    return _inflight[h] ??= _check(h).whenComplete(() => _inflight.remove(h));
+    // Lưu ý: callback của whenComplete KHÔNG được trả về chính Future này
+    // (`() => _inflight.remove(h)` trả Future → tự chờ chính nó → treo).
+    return _inflight[h] ??= _check(h).whenComplete(() {
+      _inflight.remove(h);
+    });
   }
 
   static Future<List<String>?> _check(String h) async {
