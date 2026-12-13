@@ -153,6 +153,20 @@ void main() {
       expect(q('khongco'), isEmpty);
     });
 
+    test('tìm không dấu ra tên có dấu (kiểm thử Note 9 13/12)', () {
+      final rows = yhBuildHistoryRows(
+        entries: [_h(1, chapterId: 41, mangaId: 4, date: '1765600000000')],
+        mangaById: {
+          4: _m(4, 'Chainsaw Man', ItemType.manga),
+        },
+        chapterById: {41: _c(41, 4, 'Ch.232 Tạm biệt nhé, Chainsaw Man')},
+        itemType: ItemType.manga,
+        search: 'biet nhe',
+      );
+      expect(rows, hasLength(1));
+      expect(yhFoldSearch('Đảo Hải Tặc'), 'dao hai tac');
+    });
+
     test('lưới: mỗi bộ một ô, giữ thứ tự mới nhất', () {
       final rows = yhBuildHistoryRows(
         entries: [

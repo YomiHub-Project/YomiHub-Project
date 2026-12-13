@@ -60,6 +60,23 @@ int? yhHistoryMillis(String? raw) {
   return ms > 0 ? ms : null;
 }
 
+const _yhVnFrom =
+    'àáạảãâầấậẩẫăằắặẳẵèéẹẻẽêềếệểễìíịỉĩòóọỏõôồốộổỗơờớợởỡùúụủũưừứựửữỳýỵỷỹđ';
+const _yhVnTo =
+    'aaaaaaaaaaaaaaaaaeeeeeeeeeeeiiiiiooooooooooooooooouuuuuuuuuuuyyyyyd';
+
+/// Chữ thường, bỏ dấu tiếng Việt – tìm "biet nhe" ra "Tạm biệt nhé".
+String yhFoldSearch(String s) {
+  final lower = s.toLowerCase();
+  final b = StringBuffer();
+  for (final r in lower.runes) {
+    final ch = String.fromCharCode(r);
+    final i = _yhVnFrom.indexOf(ch);
+    b.write(i >= 0 ? _yhVnTo[i] : ch);
+  }
+  return b.toString();
+}
+
 /// Dựng danh sách dòng cho một tab.
 ///
 /// [mangaById], [chapterById]: bộ/chương đã nạp sẵn theo lô.
@@ -71,7 +88,7 @@ List<YhHistoryRow> yhBuildHistoryRows({
   required ItemType itemType,
   String search = '',
 }) {
-  final q = search.trim().toLowerCase();
+  final q = yhFoldSearch(search.trim());
   final rows = <YhHistoryRow>[];
   for (final h in entries) {
     final millis = yhHistoryMillis(h.date);
@@ -87,8 +104,8 @@ List<YhHistoryRow> yhBuildHistoryRows({
         manga.name ?? '',
         chapter?.name ?? '',
         manga.source ?? '',
-      ].join('\n').toLowerCase();
-      if (!hay.contains(q)) continue;
+      ].join('\n');
+      if (!yhFoldSearch(hay).contains(q)) continue;
     }
     rows.add(
       YhHistoryRow(history: h, manga: manga, chapter: chapter, millis: millis),
