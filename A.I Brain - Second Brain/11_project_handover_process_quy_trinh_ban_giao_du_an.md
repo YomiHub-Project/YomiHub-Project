@@ -117,4 +117,5 @@ Danh sách kiểm:
 ## O. Việc để dành 0.7.2 (ghi 13/12/2026 16:33, 0.7.1 đang hoàn tất)
 - **Thông báo che nội dung khi xem phim** (chủ dự án báo 16:26, quyết định hoãn sang 0.7.2 lúc 16:31). Phân tích nguồn + hướng sửa đầy đủ: `TECHNICAL_UPDATE_NOTES.md` mục 0.7.1 dòng "ĐỂ DÀNH 0.7.2" và `audit/audit-0.7.1/antigravity/BRIEF_antigravity_071_r3.md` (nhóm P). Làm đầu tiên ở 0.7.2.
 - **Tính năng mới: nút "Thông báo"** (chủ dự án yêu cầu 16:34) hiển thị toàn bộ thông báo của ứng dụng; làm chung với việc trên (bộ ghi thông báo trung tâm, khi xem phim chỉ lưu vào danh sách). Chi tiết: `TECHNICAL_UPDATE_NOTES.md` mục 0.7.1 dòng "ĐỂ DÀNH 0.7.2 – TÍNH NĂNG MỚI".
+- **Lần mở phim đầu qua proxy `127.0.0.1/yh_hls` có thể lỗi `Failed to open`, trình phát đứng vòng quay, không tự thử lại** (Windows 16:39; mở lại thì phát được). Chi tiết: `TECHNICAL_UPDATE_NOTES.md` mục 0.7.1 dòng "Phát phim trên Windows bản cài 0.7.1".
 - Đã ghi từ trước: hộp danh sách chương hiện trạng thái đánh dấu cũ trong cùng phiên đọc; mp4 trực tiếp trên tên miền bị DNS chặn chưa qua proxy DoH; ảnh bìa trống nhiều trên Windows (cần kiểm).
