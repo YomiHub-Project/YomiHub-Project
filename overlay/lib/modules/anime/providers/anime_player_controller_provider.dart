@@ -97,39 +97,9 @@ class AnimeStreamController extends _$AnimeStreamController
   int _lastSavedPositionMs = 0;
   // 0.5.7 (U5, Zenshin): the tracker is updated once per playback.
   bool _trackerSynced = false;
-  Future<void> _persistChain = Future<void>.value();
-
-  Future<void> _persistPositionAsync({
-    required int epId,
-    required Duration duration,
-    required Duration? totalDuration,
-    required bool isRead,
-  }) {
-    _persistChain = _persistChain.then((_) async {
-      try {
-        final ep = await chapterRepository.findById(epId);
-        // A chapter removed while playing must not be resurrected by a timer.
-        if (ep == null) return;
-        ep.isRead = isRead || (ep.isRead ?? false);
-        ep.lastPageRead = duration.inMilliseconds.toString();
-        if (totalDuration != null && totalDuration > Duration.zero) {
-          ep.duration = totalDuration.inMilliseconds.toString();
-        }
-        ep.updatedAt = DateTime.now().millisecondsSinceEpoch;
-        await chapterRepository.save(ep).timeout(const Duration(seconds: 20));
-      } catch (e) {
-        AppLogger.logOnce(
-          'save_ep_pos_err_$epId',
-          e is TimeoutException
-              ? '[Trình phát] Trình phát video không lưu đúng vị trí đã xem: tập "${episode.name}" chờ ghi cơ sở dữ liệu quá 20 giây (hàng đợi ghi đang bận) – vị trí vẫn được giữ ở bộ nhớ phụ'
-              : '[Trình phát] Trình phát video không lưu đúng vị trí đã xem: tập "${episode.name}": $e',
-          logLevel: LogLevel.warning,
-        );
-      }
-    });
-    return _persistChain;
-  }
-
+  // 0.7.1: giữ đường ghi ĐỒNG BỘ của 0.7.0 cho vị trí xem (test hợp đồng
+  // yh_039 / anime_player_position: save:true phải ghi ngay). Bản vá L/03 chỉ
+  // giữ phần đọc nhanh (getCachedPosition / getCurrentPositionAsync).
   void setCurrentPosition(
     Duration duration,
     Duration? totalDuration, {
@@ -158,23 +128,40 @@ class AnimeStreamController extends _$AnimeStreamController
         syncTracker ||
         (duration.inMilliseconds - _lastSavedPositionMs).abs() >= 1000) {
       _lastSavedPositionMs = duration.inMilliseconds;
+      final ep = episode.id != null
+          ? chapterRepository.findByIdSync(episode.id!)
+          : null;
+      // A chapter removed while playing must not be resurrected by a timer.
+      if (ep == null) return;
       YomiResumeStore.remember(episode.id, duration, totalDuration);
-      final nextIsRead = isWatch || wasRead;
-      episode.lastPageRead = duration.inMilliseconds.toString();
+      ep.isRead = isWatch || wasRead;
+      ep.lastPageRead = (duration.inMilliseconds).toString();
       if (totalDuration != null && totalDuration > Duration.zero) {
-        episode.duration = totalDuration.inMilliseconds.toString();
+        ep.duration = totalDuration.inMilliseconds.toString();
       }
-      episode.isRead = nextIsRead;
-      episode.updatedAt = DateTime.now().millisecondsSinceEpoch;
-      final epId = episode.id;
-      if (epId != null) {
-        unawaited(
-          _persistPositionAsync(
-            epId: epId,
-            duration: duration,
-            totalDuration: totalDuration,
-            isRead: nextIsRead,
-          ),
+      ep.updatedAt = DateTime.now().millisecondsSinceEpoch;
+      try {
+        // 0.5.7 (FC32): a write that fails, or that is still waiting in the
+        // database write queue after 20 s, is reported in the app log.
+        chapterRepository
+            .save(ep)
+            .timeout(const Duration(seconds: 20))
+            .catchError((Object e, StackTrace stack) {
+              AppLogger.logOnce(
+                'save_ep_pos_err_${ep.id}',
+                e is TimeoutException
+                    ? '[Trình phát] Trình phát video không lưu đúng vị trí đã xem: tập "${ep.name}" chờ ghi cơ sở dữ liệu quá 20 giây (hàng đợi ghi đang bận) – vị trí vẫn được giữ ở bộ nhớ phụ'
+                    : '[Trình phát] Trình phát video không lưu đúng vị trí đã xem: tập "${ep.name}": $e',
+                logLevel: LogLevel.warning,
+              );
+            });
+        episode.lastPageRead = ep.lastPageRead;
+        episode.duration = ep.duration;
+        episode.isRead = ep.isRead;
+      } catch (e) {
+        AppLogger.log(
+          '[Trình phát] Lỗi khi gửi vị trí tập "${ep.name}" vào hàng đợi: $e',
+          logLevel: LogLevel.warning,
         );
       }
       if (syncTracker) {
@@ -196,7 +183,6 @@ class AnimeStreamController extends _$AnimeStreamController
         ? totalDuration
         : Duration(milliseconds: int.tryParse(episode.lastPageRead ?? '') ?? 0);
     setCurrentPosition(completedPosition, totalDuration, save: true);
-    await _persistChain;
     await setHistoryUpdate(elapsedSeconds: elapsedSeconds);
     await dbWriteQueue.flush();
   }

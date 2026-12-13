@@ -119,6 +119,10 @@ class YomiDeadRepos {
       _removalSuggestedThisSession.clear();
     }
     if (!_removalSuggestedThisSession.add(clean)) return;
+    // 0.7.1: tối đa 1 dòng nhật ký/kho/phiên (yh_070_log_dedup): nếu cảnh báo
+    // 404/định dạng của kho này đã ghi trong phiên thì không ghi thêm dòng gợi
+    // ý – cảnh báo đó đã nói "xoá kho…" và màn Kho tiện ích hiện nhãn cam.
+    if (!markLoggedOnce(clean)) return;
     final isInvalid = invalid ?? (codeOf(clean) == invalidFormatCode);
     AppLogger.logOnce(
       'repo-remove-suggest:$clean',

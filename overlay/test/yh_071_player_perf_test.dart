@@ -23,7 +23,6 @@ void main() {
       ).readAsStringSync();
       expect(src, isNot(contains('findByIdSync')));
       expect(src, contains('getCurrentPositionAsync'));
-      expect(src, contains('_persistPositionAsync'));
       expect(src, contains('chapterRepository.findById(epId)'));
     });
 
