@@ -17,13 +17,15 @@ void main() {
       expect(src, contains("subfont_len_v1"));
     });
 
-    test('anime_player_controller_provider avoids sync findByIdSync on playback ticks', () {
+    // 0.7.1 (Claude): đường GHI vị trí giữ đồng bộ như 0.7.0 (hợp đồng yh_039);
+    // chỉ đường ĐỌC lúc mở trình phát là bất đồng bộ.
+    test('anime_player_controller_provider reads position without sync Isar on open', () {
       final src = File(
         'lib/modules/anime/providers/anime_player_controller_provider.dart',
       ).readAsStringSync();
-      expect(src, isNot(contains('findByIdSync')));
+      expect(src, contains('getCachedPosition'));
       expect(src, contains('getCurrentPositionAsync'));
-      expect(src, contains('chapterRepository.findById(epId)'));
+      expect(src, contains('await chapterRepository.findById(episode.id!)'));
     });
 
     test('chapter_controller_mixin uses async history lookup and caches chapter lengths', () {
