@@ -9,7 +9,11 @@ $LOGF = "$R\audit\audit-0.7.2\claude\check_$Tag.txt"
 New-Item -ItemType Directory -Force (Split-Path $LOGF) | Out-Null
 Set-Location $R
 $gitExe = 'C:\Program Files\Git\cmd\git.exe'
-$changed = @(& $gitExe diff --name-only HEAD -- overlay) + @(& $gitExe ls-files --others --exclude-standard -- overlay)
+$base = 'v0.7.1'
+& $gitExe rev-parse --verify -q $base | Out-Null
+if ($LASTEXITCODE -ne 0) { & $gitExe fetch -q origin tag $base 2>&1 | Out-Null }
+# moc = ban phat hanh truoc (tu luu 5 phut da commit mot phan thay doi, so voi HEAD se sot tep)
+$changed = @(& $gitExe diff --name-only $base -- overlay) + @(& $gitExe ls-files --others --exclude-standard -- overlay)
 $changed = $changed | Where-Object { $_ } | Sort-Object -Unique
 "[$(Get-Date -Format 'HH:mm:ss')] $($changed.Count) tep overlay doi" | Set-Content $LOGF -Encoding UTF8
 $darts = @()

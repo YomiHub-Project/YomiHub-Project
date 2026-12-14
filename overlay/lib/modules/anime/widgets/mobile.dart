@@ -1,3 +1,4 @@
+import 'package:mangayomi/yomihub/player/player_open_state.dart';
 // ignore_for_file: depend_on_referenced_packages
 import 'dart:async';
 import 'dart:io';
@@ -96,6 +97,17 @@ class _MobileControllerWidgetState
   Duration? _seekBarDeltaValueNotifier;
 
   final List<StreamSubscription> subscriptions = [];
+
+  // 0.7.2: theo dõi YhPlayerOpenState.failed như một stream để huỷ cùng subscriptions.
+  StreamSubscription<bool> _yhFailedListen() {
+    final c = StreamController<bool>();
+    void l() => c.add(YhPlayerOpenState.failed.value);
+    YhPlayerOpenState.failed.addListener(l);
+    c.onCancel = () => YhPlayerOpenState.failed.removeListener(l);
+    return c.stream.listen((_) {
+      if (mounted) setState(() {});
+    });
+  }
   Offset? _tapPosition;
 
   void _handleTapDown(TapDownDetails details) {
@@ -118,6 +130,8 @@ class _MobileControllerWidgetState
     super.didChangeDependencies();
     if (subscriptions.isEmpty) {
       subscriptions.addAll([
+        // 0.7.2: mở video lỗi → ẩn vòng quay, hiện khung Thử lại
+        _yhFailedListen(),
         widget.videoController.player.stream.buffering.listen((event) {
           setState(() {
             buffering = event;
@@ -706,10 +720,12 @@ class _MobileControllerWidgetState
                       ),
                       Expanded(
                         child: Center(
-                          child: TweenAnimationBuilder<double>(
+                          child: YhPlayerOpenState.failed.value
+                              ? const YhPlayerOpenFailedView()
+                              : TweenAnimationBuilder<double>(
                             tween: Tween<double>(
                               begin: 0.0,
-                              end: buffering ? 1.0 : 0.0,
+                              end: buffering && !YhPlayerOpenState.failed.value ? 1.0 : 0.0,
                             ),
                             duration: controlsTransitionDuration,
                             builder: (context, value, child) {

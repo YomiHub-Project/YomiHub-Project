@@ -38,6 +38,67 @@ class M3u8Downloader {
     ),
   );
 
+  /// True when [raw] is an RFC-2397 `data:` URI (such as
+  /// `data:application/x-mpegURL;base64,...`).
+  static bool isDataUri(String raw) =>
+      raw.trimLeft().toLowerCase().startsWith('data:');
+
+  /// Decodes raw bytes from an RFC-2397 `data:` URI, or returns null when invalid.
+  static Uint8List? decodeDataUriBytes(String raw) {
+    final trimmed = raw.trim();
+    if (!isDataUri(trimmed)) return null;
+    final comma = trimmed.indexOf(',');
+    if (comma <= 5) return null;
+    final meta = trimmed.substring(5, comma).toLowerCase();
+    final payload = trimmed.substring(comma + 1);
+    final isBase64 = meta.split(';').any((part) => part.trim() == 'base64');
+    try {
+      final List<int> bytes;
+      if (isBase64) {
+        final normalized = payload
+            .replaceAll(RegExp(r'\s+'), '')
+            .replaceAll('-', '+')
+            .replaceAll('_', '/');
+        bytes = base64Decode(base64.normalize(normalized));
+      } else {
+        bytes = utf8.encode(Uri.decodeComponent(payload));
+      }
+      if (bytes.isEmpty) return null;
+      return Uint8List.fromList(bytes);
+    } catch (_) {
+      return null;
+    }
+  }
+
+  /// Decodes a `data:` URI containing an HLS `.m3u8` playlist, or null if not HLS.
+  static String? decodeDataM3u8Uri(String raw) {
+    final trimmed = raw.trim();
+    if (!isDataUri(trimmed)) return null;
+    final comma = trimmed.indexOf(',');
+    if (comma <= 5) return null;
+    final meta = trimmed.substring(5, comma).toLowerCase();
+    final bytes = decodeDataUriBytes(trimmed);
+    if (bytes == null) return null;
+    final text = utf8.decode(bytes, allowMalformed: true);
+    if (meta.contains('mpegurl') ||
+        meta.contains('m3u8') ||
+        text.trimLeft().startsWith('#EXTM3U')) {
+      return text;
+    }
+    return null;
+  }
+
+  /// True when [url] points to an `.m3u8`/`.m3u` playlist or an inline HLS `data:` URI.
+  static bool isM3u8Source(String url) {
+    if (isDataUri(url)) {
+      return decodeDataM3u8Uri(url) != null;
+    }
+    final parsedPath = (Uri.tryParse(url)?.path ?? url).toLowerCase();
+    return parsedPath.endsWith('.m3u8') ||
+        parsedPath.endsWith('.m3u') ||
+        url.toLowerCase().contains('.m3u8');
+  }
+
   M3u8Downloader({
     required this.m3u8Url,
     required this.downloadDir,
@@ -275,6 +336,17 @@ class M3u8Downloader {
   }
 
   Future<String> _getM3u8Body(String url) async {
+    if (isDataUri(url)) {
+      final decoded = decodeDataM3u8Uri(url);
+      if (decoded == null || decoded.isEmpty) {
+        throw M3u8DownloaderException('Failed to decode data URI m3u8');
+      }
+      return decoded;
+    }
+    final localFile = File(url);
+    if (await localFile.exists()) {
+      return await localFile.readAsString();
+    }
     final response = await httpClient.get(Uri.parse(url), headers: headers);
     if (response.statusCode != 200) {
       throw M3u8DownloaderException('Failed to load m3u8 body');
@@ -324,6 +396,11 @@ class M3u8Downloader {
         final (keyUrl, iv) = _extractKeyAttributes(line, playlistUri);
         if (keyUrl == null) break;
 
+        if (isDataUri(keyUrl)) {
+          final keyBytes = decodeDataUriBytes(keyUrl);
+          if (keyBytes != null) return (keyBytes, iv);
+          break;
+        }
         final response = await _withRetry(
           () => httpClient.get(Uri.parse(keyUrl), headers: headers),
         );

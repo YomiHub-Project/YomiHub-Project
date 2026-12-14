@@ -86,7 +86,9 @@ Future<void> fetchSourcesList({
         )
         .toList();
   } else if (url.toLowerCase().endsWith('.pb') ||
-      (storeResult == null && ExtensionStoreService.lastFailure[url]?.logged == true)) {
+      (storeResult == null &&
+          (ExtensionStoreService.lastFailure[url]?.logged == true ||
+              ExtensionStoreService.lastFailure[url]?.isFormat == true))) {
     // 0.5.7 (S1): a .pb index can only be read by ExtensionStoreService; the
     // JSON fallback below always ended in "FormatException: Invalid
     // repository index" (logs 7: x.noz.one/yuzono/cursed/index.pb, the first
@@ -101,8 +103,12 @@ Future<void> fetchSourcesList({
         logLevel: LogLevel.warning,
       );
     }
-    if (f?.isFormat == true) {
+    if (f?.isFormat == true && f?.recordedInvalid != true) {
       await YomiDeadRepos.markInvalid(url);
+    }
+    if (f?.isFormat == true &&
+        YomiDeadRepos.strikes(url) >= YomiDeadRepos.skipAfter) {
+      YomiDeadRepos.suggestRemovalOnce(url, invalid: true);
     }
     throw YomiLoggedError(FormatException('Không đọc được kho $url: $reason'));
   } else {
@@ -587,11 +593,26 @@ Future<void> _updateSource(
 }
 
 
+/// Scales extension code download timeout by package type (APK/AIX binaries are
+/// larger than JS/Dart scripts and often live on hosts without CDN mirrors).
+Duration extensionDownloadTimeoutFor(SourceCodeLanguage lang) {
+  switch (lang) {
+    case SourceCodeLanguage.mihon:
+    case SourceCodeLanguage.aidoku:
+      return const Duration(seconds: 60);
+    case SourceCodeLanguage.dart:
+    case SourceCodeLanguage.javascript:
+    case SourceCodeLanguage.lnreader:
+      return const Duration(seconds: 35);
+  }
+}
+
 Future<String> _downloadCode(Source source, dynamic http) async {
   final req = await GhMirror.getValid(
     http,
     Uri.parse(source.sourceCodeUrl!),
     isValid: (r) => yomiLooksLikeExtensionCode(source.sourceCodeLanguage, r.bodyBytes, () => r.body),
+    timeout: extensionDownloadTimeoutFor(source.sourceCodeLanguage),
   );
   // YomiHub 0.2.1: never install a 404 page / empty body as the extension
   // (it replaced a working extension with a broken one)

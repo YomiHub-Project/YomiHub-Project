@@ -1,9 +1,10 @@
-/* Pure ES5 Main App Controller for YumiHub Samsung TV v0.7.1 */
+/* Pure ES5 Main App Controller for YumiHub Samsung TV v0.7.2 */
 (function (root) {
   'use strict';
 
   var NAV_TITLE_KEYS = {
     library: 'title_library',
+    notifications: 'title_notifications',
     search: 'title_search',
     history: 'title_history',
     updates: 'title_updates',
@@ -32,6 +33,9 @@
     updatesFilter: 'all',
     updatesLastCheckedAt: 0,
     logFilter: 'ALL',
+    notifFilter: 'all',
+    browseSubView: null,
+    browseSourceSupportsLatest: true,
     lastUpdateCheck: null,
     activeMovie: null,
     returnTab: 'library',
@@ -150,6 +154,7 @@
         ? ('LAN Bridge: ' + settings.bridgeUrl)
         : (settings.lang === 'en' ? 'Local Sample Source' : 'Nguồn mẫu cục bộ');
     }
+    updateNotificationBadge();
   }
 
   function getEpisodesForMovie(movieId) {
@@ -182,7 +187,7 @@
         watchedCount++;
       } else if (p && p.timeSec > 0 && bestSec === 0) {
         bestSec = p.timeSec;
-        bestDur = p.durationSec || 10;
+        bestDur = p.durationSec || 0;
         resumeEpIdx = i;
       }
     }
@@ -196,7 +201,7 @@
   }
 
   function setVisibleView(viewName) {
-    var views = ['library', 'search', 'history', 'updates', 'browse', 'settings', 'system', 'more', 'detail'];
+    var views = ['library', 'notifications', 'search', 'history', 'updates', 'browse', 'settings', 'system', 'more', 'detail'];
     var i;
     for (i = 0; i < views.length; i++) {
       var panel = el('view-' + views[i]);
@@ -213,6 +218,105 @@
       var cls = 'nav-item focusable';
       if (nav === state.tab) cls += ' is-active';
       navBtns[i].className = cls;
+    }
+  }
+
+  function updateNotificationBadge() {
+    var badge = el('nav-notif-badge');
+    if (!badge || !root.YumiStorage || typeof root.YumiStorage.getNotifications !== 'function') return;
+    var list = root.YumiStorage.getNotifications();
+    var unread = 0;
+    var i;
+    for (i = 0; i < list.length; i++) {
+      if (list[i] && !list[i].read) unread++;
+    }
+    if (unread > 0) {
+      badge.textContent = unread > 99 ? '99+' : String(unread);
+      badge.className = 'nav-badge';
+    } else {
+      badge.textContent = '0';
+      badge.className = 'nav-badge is-hidden';
+    }
+  }
+
+  function pushNotification(title, body, targetTab) {
+    if (!root.YumiStorage || typeof root.YumiStorage.addNotification !== 'function') return;
+    root.YumiStorage.addNotification({
+      title: title,
+      body: body,
+      targetTab: targetTab || ''
+    });
+    updateNotificationBadge();
+  }
+
+  function renderNotifications(focusSelector) {
+    if (!root.YumiStorage || typeof root.YumiStorage.getNotifications !== 'function') return;
+    var all = root.YumiStorage.getNotifications();
+    var filterRow = el('notif-filter-row');
+    var i;
+    if (filterRow) {
+      var fBtns = filterRow.querySelectorAll('[data-notif-filter]');
+      for (i = 0; i < fBtns.length; i++) {
+        var f = fBtns[i].getAttribute('data-notif-filter') || 'all';
+        fBtns[i].className = 'chip-btn focusable' + (f === state.notifFilter ? ' is-active' : '');
+      }
+    }
+
+    var shown = [];
+    var unreadCount = 0;
+    for (i = 0; i < all.length; i++) {
+      var item = all[i];
+      if (!item) continue;
+      if (!item.read) unreadCount++;
+      if (state.notifFilter === 'unread' && item.read) continue;
+      shown.push(item);
+    }
+
+    var countEl = el('page-count');
+    if (countEl) countEl.textContent = shown.length + ' (' + unreadCount + ' ' + t('notif_filter_unread').toLowerCase() + ')';
+    updateNotificationBadge();
+
+    var listEl = el('notifications-list');
+    var emptyEl = el('notifications-empty');
+    if (!shown.length) {
+      if (listEl) listEl.innerHTML = '';
+      if (emptyEl) emptyEl.className = 'empty-state';
+      return;
+    }
+    if (emptyEl) emptyEl.className = 'empty-state is-hidden';
+
+    var html = '';
+    for (i = 0; i < shown.length; i++) {
+      var n = shown[i];
+      html += '<button type="button" class="notif-row focusable' + (n.read ? '' : ' is-unread') + '" data-focusable="true" data-zone="content" data-notif-id="' + escapeHtml(n.id) + '" data-notif-tab="' + escapeHtml(n.targetTab || '') + '">';
+      html += '<span class="notif-dot' + (n.read ? ' is-read' : '') + '"></span>';
+      html += '<div class="update-info">';
+      html += '<div class="update-movie">' + escapeHtml(n.title) + '</div>';
+      html += '<div class="update-ep">' + escapeHtml(n.body) + '</div>';
+      html += '<div class="update-date">' + escapeHtml(formatDateTimeShort(n.createdAt)) + '</div>';
+      html += '</div>';
+      html += '<span class="update-pill' + (n.read ? '' : ' is-accent') + '">' + escapeHtml(n.read ? 'OK' : t('notif_filter_unread')) + '</span>';
+      html += '</button>';
+    }
+    if (listEl) {
+      listEl.innerHTML = html;
+      var btns = listEl.querySelectorAll('.notif-row');
+      for (i = 0; i < btns.length; i++) {
+        (function (btn) {
+          btn.addEventListener('click', function () {
+            var nid = btn.getAttribute('data-notif-id');
+            var target = btn.getAttribute('data-notif-tab');
+            root.YumiStorage.markNotificationRead(nid);
+            updateNotificationBadge();
+            if (target && target !== 'notifications') {
+              switchTab(target, false);
+            } else {
+              renderNotifications('[data-notif-id="' + nid + '"]');
+            }
+          });
+        })(btns[i]);
+      }
+      restoreFocusIn(listEl, focusSelector);
     }
   }
 
@@ -399,6 +503,9 @@
 
     renderLibraryFilterPanel(movies);
 
+    var cfg = root.YumiStorage.getSettings();
+    var useNewLayout = cfg.libExtLayout !== 'old';
+
     var chipsHtml = '';
     chipsHtml += '<button type="button" class="chip-btn focusable' + (state.selectedCatId === 'all' ? ' is-active' : '') + '" data-focusable="true" data-zone="toolbar" data-cat="all">' + escapeHtml(t('chip_all')) + ' (' + movies.length + ')</button>';
     chipsHtml += '<button type="button" class="chip-btn focusable' + (state.selectedCatId === 'resuming' ? ' is-active' : '') + '" data-focusable="true" data-zone="toolbar" data-cat="resuming">' + escapeHtml(t('chip_resuming')) + '</button>';
@@ -408,9 +515,19 @@
       var cId = String(cats[i].id);
       chipsHtml += '<button type="button" class="chip-btn focusable' + (state.selectedCatId === cId ? ' is-active' : '') + '" data-focusable="true" data-zone="toolbar" data-cat="' + escapeHtml(cId) + '">' + escapeHtml(cats[i].name) + '</button>';
     }
+    var newCatsRow = el('library-new-categories');
+    var activeCatHost = useNewLayout && newCatsRow ? newCatsRow : catRow;
     if (catRow) {
-      catRow.innerHTML = chipsHtml;
-      var chipBtns = catRow.querySelectorAll('.chip-btn');
+      if (useNewLayout && newCatsRow) {
+        catRow.innerHTML = '';
+        catRow.className = 'chip-row is-hidden';
+      } else {
+        catRow.className = 'chip-row';
+      }
+    }
+    if (activeCatHost) {
+      activeCatHost.innerHTML = chipsHtml;
+      var chipBtns = activeCatHost.querySelectorAll('.chip-btn');
       for (i = 0; i < chipBtns.length; i++) {
         (function (btn) {
           btn.addEventListener('click', function () {
@@ -430,6 +547,13 @@
       else if (state.libGenreStates[gk] === 2) excludeGenres.push(gk);
     }
 
+    var hiddenCatIds = {};
+    for (i = 0; i < cats.length; i++) {
+      if (cats[i] && cats[i].hide === true) {
+        hiddenCatIds[String(cats[i].id)] = true;
+      }
+    }
+
     var filtered = [];
     for (i = 0; i < movies.length; i++) {
       var m = movies[i];
@@ -447,6 +571,19 @@
           }
         }
         if (!matched) continue;
+      } else {
+        var allMc = Array.isArray(m.categories) ? m.categories : [];
+        if (allMc.length > 0) {
+          var hasVisibleCat = false;
+          var vj;
+          for (vj = 0; vj < allMc.length; vj++) {
+            if (!hiddenCatIds.hasOwnProperty(String(allMc[vj]))) {
+              hasVisibleCat = true;
+              break;
+            }
+          }
+          if (!hasVisibleCat) continue;
+        }
       }
 
       if (state.libStatusFilters.ongoing && m.status !== 0) continue;
@@ -494,11 +631,13 @@
     if (countEl) countEl.textContent = filtered.length + ' ' + t('movies_unit');
 
     var rowsWrap = el('library-tv-rows');
+    var newLibWrap = el('library-new-layout');
     if (!movies.length) {
       if (rowsWrap) {
         rowsWrap.innerHTML = '';
         rowsWrap.className = 'tv-rows-wrap is-hidden';
       }
+      if (newLibWrap) newLibWrap.className = 'new-layout-wrap is-hidden';
       if (grid) grid.innerHTML = '';
       if (emptyBox) emptyBox.className = 'empty-state';
       return;
@@ -506,7 +645,6 @@
 
     if (emptyBox) emptyBox.className = 'empty-state is-hidden';
 
-    var cfg = root.YumiStorage.getSettings();
     var hasActiveFilter = (
       state.selectedCatId !== 'all' ||
       state.libFilterOpen ||
@@ -518,16 +656,25 @@
       state.libStatusFilters.unwatched
     );
 
-    if (cfg.tvHomeStyle === 'rows' && !hasActiveFilter && rowsWrap) {
-      if (grid) grid.innerHTML = '';
-      renderLibraryTvRows(rowsWrap, filtered, cats);
-      restoreFocusIn(el('view-library'), focusSelector);
-      return;
-    }
-
-    if (rowsWrap) {
-      rowsWrap.innerHTML = '';
-      rowsWrap.className = 'tv-rows-wrap is-hidden';
+    if (useNewLayout && newLibWrap) {
+      if (rowsWrap) {
+        rowsWrap.innerHTML = '';
+        rowsWrap.className = 'tv-rows-wrap is-hidden';
+      }
+      newLibWrap.className = 'new-layout-wrap';
+      renderLibraryHistoryRow(movies);
+    } else {
+      if (newLibWrap) newLibWrap.className = 'new-layout-wrap is-hidden';
+      if (cfg.tvHomeStyle === 'rows' && !hasActiveFilter && rowsWrap) {
+        if (grid) grid.innerHTML = '';
+        renderLibraryTvRows(rowsWrap, filtered, cats);
+        restoreFocusIn(el('view-library'), focusSelector);
+        return;
+      }
+      if (rowsWrap) {
+        rowsWrap.innerHTML = '';
+        rowsWrap.className = 'tv-rows-wrap is-hidden';
+      }
     }
 
     if (grid) {
@@ -543,6 +690,57 @@
       }
     }
     restoreFocusIn(el('view-library'), focusSelector);
+  }
+
+  function renderLibraryHistoryRow(movies) {
+    var rowEl = el('library-history-row');
+    if (!rowEl) return;
+    var hist = root.YumiStorage.getWatchHistory();
+    var movieMap = {};
+    var i;
+    for (i = 0; i < movies.length; i++) {
+      if (movies[i]) movieMap[String(movies[i].id)] = movies[i];
+    }
+    var seen = {};
+    var recentMovies = [];
+    for (i = 0; i < hist.length; i++) {
+      var h = hist[i];
+      if (!h || !h.movieId) continue;
+      var k = String(h.movieId);
+      if (seen[k]) continue;
+      seen[k] = true;
+      if (movieMap.hasOwnProperty(k)) {
+        recentMovies.push(movieMap[k]);
+      } else {
+        recentMovies.push({
+          id: h.movieId,
+          name: h.movieName || 'Phim YumiHub',
+          imageUrl: h.imageUrl || '',
+          author: h.epName || '',
+          itemType: 1
+        });
+      }
+      if (recentMovies.length >= 12) break;
+    }
+    if (!recentMovies.length) {
+      rowEl.innerHTML = '<div class="shelf-empty-hint">' + escapeHtml(t('history_empty_row')) + '</div>';
+      return;
+    }
+    rowEl.innerHTML = renderMovieCardsHtml(recentMovies, 'data-hist-movie-id');
+    bindPosterFallbacks(rowEl);
+    var cards = rowEl.querySelectorAll('.movie-card');
+    for (i = 0; i < cards.length; i++) {
+      (function (card) {
+        card.addEventListener('click', function () {
+          var mid = card.getAttribute('data-hist-movie-id');
+          if (movieMap.hasOwnProperty(String(mid))) {
+            openDetail(movieMap[String(mid)], 'library');
+          } else {
+            switchTab('history', false);
+          }
+        });
+      })(cards[i]);
+    }
   }
 
   function renderLibraryTvRows(rowsWrap, movies, cats) {
@@ -565,6 +763,7 @@
     }
     for (i = 0; i < cats.length; i++) {
       var cat = cats[i];
+      if (!cat || cat.hide === true) continue;
       var catItems = [];
       var j;
       for (j = 0; j < movies.length; j++) {
@@ -1022,6 +1221,9 @@
               }
               if (root.YumiLogger) {
                 root.YumiLogger.info('Updates synced via LAN Bridge (' + items.length + ' items, +' + syncedCount + ' new)');
+              }
+              if (syncedCount > 0) {
+                pushNotification(t('nav_updates'), t('updates_toast_bridge_ok', { count: syncedCount }), 'updates');
               }
               renderUpdates();
               showToast(t('updates_toast_bridge_ok', { count: items.length }));
@@ -1578,10 +1780,81 @@
     var countEl = el('page-count');
     if (countEl) countEl.textContent = filtered.length + ' ' + t('browse_unit');
 
+    var cfg = root.YumiStorage.getSettings();
+    var useNewBrowse = cfg.libExtLayout !== 'old';
+    var browseNewWrap = el('browse-new-layout');
+    var subBar = el('browse-subview-bar');
+    var subTitle = el('browse-subview-title');
+    var popShelf = el('browse-popular-shelf');
+    var latShelf = el('browse-latest-shelf');
+    var popRow = el('browse-popular-row');
+    var latRow = el('browse-latest-row');
     var grid = el('browse-grid');
+
+    function bindBrowseCards(container, listRef) {
+      if (!container) return;
+      bindPosterFallbacks(container);
+      var cards = container.querySelectorAll('.movie-card');
+      var ci;
+      for (ci = 0; ci < cards.length; ci++) {
+        (function (card) {
+          card.addEventListener('click', function () {
+            var bid = card.getAttribute('data-browse-id');
+            var k;
+            for (k = 0; k < listRef.length; k++) {
+              if (String(listRef[k].id) === String(bid)) {
+                openDetail(listRef[k], 'browse');
+                break;
+              }
+            }
+          });
+        })(cards[ci]);
+      }
+    }
+
+    if (useNewBrowse && browseNewWrap && !state.browseSubView) {
+      browseNewWrap.className = 'new-layout-wrap';
+      if (subBar) subBar.className = 'tv-shelf-header is-hidden';
+      if (popShelf) popShelf.className = 'tv-shelf';
+      if (latShelf) {
+        latShelf.className = state.browseSourceSupportsLatest ? 'tv-shelf' : 'tv-shelf is-hidden';
+      }
+      if (grid) {
+        grid.innerHTML = '';
+        grid.className = 'movie-grid is-hidden';
+      }
+      var popItems = filtered.slice(0);
+      var latItems = filtered.slice(0).reverse();
+      if (popRow) {
+        popRow.innerHTML = renderMovieCardsHtml(popItems, 'data-browse-id');
+        bindBrowseCards(popRow, catalog);
+      }
+      if (latRow && state.browseSourceSupportsLatest) {
+        latRow.innerHTML = renderMovieCardsHtml(latItems, 'data-browse-id');
+        bindBrowseCards(latRow, catalog);
+      }
+      return;
+    }
+
+    if (browseNewWrap) {
+      if (useNewBrowse && state.browseSubView) {
+        browseNewWrap.className = 'new-layout-wrap';
+        if (subBar) subBar.className = 'tv-shelf-header';
+        if (subTitle) {
+          subTitle.textContent = state.browseSubView === 'latest' ? t('ext_latest') : t('ext_popular');
+        }
+        if (popShelf) popShelf.className = 'tv-shelf is-hidden';
+        if (latShelf) latShelf.className = 'tv-shelf is-hidden';
+      } else {
+        browseNewWrap.className = 'new-layout-wrap is-hidden';
+      }
+    }
+
+    if (grid) grid.className = 'movie-grid';
+    var displayList = (useNewBrowse && state.browseSubView === 'latest') ? filtered.slice(0).reverse() : filtered;
     var html = '';
-    for (i = 0; i < filtered.length; i++) {
-      var m = filtered[i];
+    for (i = 0; i < displayList.length; i++) {
+      var m = displayList[i];
       html += '<div class="movie-card-wrap">';
       html += '<button type="button" class="movie-card focusable" data-focusable="true" data-zone="content" data-browse-id="' + escapeHtml(m.id) + '">';
       html += '<div class="movie-poster-box">';
@@ -1597,22 +1870,7 @@
     }
     if (grid) {
       grid.innerHTML = html;
-      bindPosterFallbacks(grid);
-      var cards = grid.querySelectorAll('.movie-card');
-      for (i = 0; i < cards.length; i++) {
-        (function (card) {
-          card.addEventListener('click', function () {
-            var bid = card.getAttribute('data-browse-id');
-            var k;
-            for (k = 0; k < catalog.length; k++) {
-              if (String(catalog[k].id) === String(bid)) {
-                openDetail(catalog[k], 'browse');
-                break;
-              }
-            }
-          });
-        })(cards[i]);
-      }
+      bindBrowseCards(grid, catalog);
     }
   }
 
@@ -1628,7 +1886,7 @@
     var settings = root.YumiStorage.getSettings();
     var countEl = el('page-count');
     var langLabel = root.YumiI18n ? root.YumiI18n.getLangLabel(settings.lang) : settings.lang;
-    if (countEl) countEl.textContent = 'v0.7.1 · ' + langLabel;
+    if (countEl) countEl.textContent = 'v0.7.2 · ' + langLabel;
 
     function syncActiveButtons(groupId, attr, curVal) {
       var wrap = el(groupId);
@@ -1676,6 +1934,7 @@
       proxyInput.value = settings.proxyUrl || settings.bridgeUrl || '';
     }
     syncActiveButtons('settings-homestyle-group', 'data-homestyle', settings.tvHomeStyle);
+    syncActiveButtons('settings-libextlayout-group', 'data-libextlayout', settings.libExtLayout || 'new');
     syncActiveButtons('settings-nsfw-group', 'data-nsfw', settings.showNsfw ? '1' : '0');
 
     var summaryEl = el('settings-summary-box');
@@ -1683,7 +1942,7 @@
       var deviceStr = root.YumiLogger ? root.YumiLogger.detectDeviceLabel() : 'Samsung TV / Browser';
       var dnsInfo = DNS_PRESETS[settings.dnsPreset] || DNS_PRESETS.system;
       summaryEl.innerHTML =
-        '<div class="setting-summary-row"><span>App Version</span><strong>YumiHub Samsung TV v0.7.1</strong></div>' +
+        '<div class="setting-summary-row"><span>App Version</span><strong>YumiHub Samsung TV v0.7.2</strong></div>' +
         '<div class="setting-summary-row"><span>Device</span><strong>' + escapeHtml(deviceStr) + '</strong></div>' +
         '<div class="setting-summary-row"><span>' + escapeHtml(t('lbl_theme')) + '</span><strong>' + escapeHtml(t('theme_' + settings.theme)) + ' · ' + escapeHtml(t('density_' + settings.tvDensity)) + '</strong></div>' +
         '<div class="setting-summary-row"><span>' + escapeHtml(t('lbl_playback_speed')) + '</span><strong>' + settings.playbackRate + 'x · ' + String(settings.defaultQuality || 'auto').toUpperCase() + '</strong></div>' +
@@ -1763,10 +2022,10 @@
   function renderSystem() {
     var countEl = el('page-count');
     var entries = root.YumiLogger ? root.YumiLogger.getAll('ALL') : [];
-    if (countEl) countEl.textContent = 'v0.7.1 · ' + entries.length + ' logs';
+    if (countEl) countEl.textContent = 'v0.7.2 · ' + entries.length + ' logs';
     var devBadge = el('sys-device-badge');
     if (devBadge && root.YumiLogger) {
-      devBadge.textContent = 'YomiHub-log • YH 0.7.1 • ' + root.YumiLogger.detectDeviceLabel();
+      devBadge.textContent = 'YomiHub-log • YH 0.7.2 • ' + root.YumiLogger.detectDeviceLabel();
     }
     renderUpdateBox();
     renderLogs();
@@ -1780,6 +2039,7 @@
       state.lastUpdateCheck = res;
       renderSystem();
       if (res.ok && res.hasUpdate) {
+        pushNotification(t('nav_system'), t('sys_has_update', { latest: res.latestVersion, cur: res.currentVersion }), 'system');
         showToast(t('sys_has_update', { latest: res.latestVersion, cur: res.currentVersion }));
       } else if (res.ok) {
         showToast(t('sys_uptodate', { cur: res.currentVersion }));
@@ -1817,7 +2077,7 @@
     var countEl = el('page-count');
     var fmt = (state.library && state.library.stats && state.library.stats.formatLabel)
       ? state.library.stats.formatLabel
-      : 'v0.7.1';
+      : 'v0.7.2';
     if (countEl) countEl.textContent = fmt;
     var qbMetaEl = el('quickbackup-meta-line');
     if (qbMetaEl) {
@@ -2151,6 +2411,7 @@
     }
 
     if (tabName === 'library') renderLibrary();
+    else if (tabName === 'notifications') renderNotifications();
     else if (tabName === 'search') renderSearch();
     else if (tabName === 'history') renderHistory();
     else if (tabName === 'updates') renderUpdates();
@@ -2195,6 +2456,7 @@
             res.chapters.length + ' tập (lọc bỏ ' + res.stats.ignoredOtherTypes + ' mục khác loại).';
         }
         renderMoreStats();
+        pushNotification(t('nav_more'), res.sourceLabel + ': ' + res.movies.length + ' ' + t('movies_unit'), 'library');
         showToast('Nhập sao lưu thành công: ' + res.movies.length + ' phim');
       },
       function (errMsg) {
@@ -2470,7 +2732,73 @@
     }
 
     bindSettingsGroup('settings-homestyle-group', 'data-homestyle', function (v) { return v === 'grid' ? 'grid' : 'rows'; }, 'tvHomeStyle');
+    bindSettingsGroup('settings-libextlayout-group', 'data-libextlayout', function (v) { return v === 'old' ? 'old' : 'new'; }, 'libExtLayout');
     bindSettingsGroup('settings-nsfw-group', 'data-nsfw', function (v) { return v === '1'; }, 'showNsfw');
+
+    var libHistMoreBtn = el('btn-lib-history-more');
+    if (libHistMoreBtn) {
+      libHistMoreBtn.addEventListener('click', function () {
+        switchTab('history', false);
+      });
+    }
+
+    var popMoreBtn = el('btn-browse-popular-more');
+    if (popMoreBtn) {
+      popMoreBtn.addEventListener('click', function () {
+        state.browseSubView = 'popular';
+        renderBrowse();
+        restoreFocusIn(el('view-browse'), '#btn-browse-subview-back');
+      });
+    }
+
+    var latMoreBtn = el('btn-browse-latest-more');
+    if (latMoreBtn) {
+      latMoreBtn.addEventListener('click', function () {
+        state.browseSubView = 'latest';
+        renderBrowse();
+        restoreFocusIn(el('view-browse'), '#btn-browse-subview-back');
+      });
+    }
+
+    var browseSubBackBtn = el('btn-browse-subview-back');
+    if (browseSubBackBtn) {
+      browseSubBackBtn.addEventListener('click', function () {
+        state.browseSubView = null;
+        renderBrowse();
+        restoreFocusIn(el('view-browse'), '#btn-browse-popular-more');
+      });
+    }
+
+    var notifFilterRow = el('notif-filter-row');
+    if (notifFilterRow) {
+      var nfBtns = notifFilterRow.querySelectorAll('[data-notif-filter]');
+      for (i = 0; i < nfBtns.length; i++) {
+        (function (btn) {
+          btn.addEventListener('click', function () {
+            state.notifFilter = btn.getAttribute('data-notif-filter') || 'all';
+            renderNotifications();
+          });
+        })(nfBtns[i]);
+      }
+    }
+
+    var notifMarkAllBtn = el('btn-notif-mark-all');
+    if (notifMarkAllBtn) {
+      notifMarkAllBtn.addEventListener('click', function () {
+        root.YumiStorage.markAllNotificationsRead();
+        renderNotifications();
+        showToast(t('notif_mark_all'));
+      });
+    }
+
+    var notifClearBtn = el('btn-notif-clear');
+    if (notifClearBtn) {
+      notifClearBtn.addEventListener('click', function () {
+        root.YumiStorage.clearNotifications();
+        renderNotifications();
+        showToast(t('notif_clear'));
+      });
+    }
 
     var gotoSysBtn = el('btn-settings-goto-system');
     if (gotoSysBtn) {
@@ -2503,7 +2831,7 @@
         if (root.YumiLogger) {
           root.YumiLogger.info('Manual diagnostic check OK');
           renderSystem();
-          showToast('Đã ghi 1 dòng YomiHub-log v0.7.1');
+          showToast('Đã ghi 1 dòng YomiHub-log v0.7.2');
         }
       });
     }
@@ -2693,6 +3021,13 @@
         restoreFocusIn(el('view-browse'), wasRepos ? '#btn-browse-repos-toggle' : '#btn-browse-filter-toggle');
         return;
       }
+      if (state.tab === 'browse' && state.browseSubView) {
+        var prevSub = state.browseSubView;
+        state.browseSubView = null;
+        renderBrowse();
+        restoreFocusIn(el('view-browse'), prevSub === 'latest' ? '#btn-browse-latest-more' : '#btn-browse-popular-more');
+        return;
+      }
     }
     if (state.activeMovie) {
       switchTab(state.returnTab || 'library', false);
@@ -2740,7 +3075,7 @@
     reloadFromStorage();
     if (root.YumiLogger) {
       root.YumiLogger.logSessionHeader();
-      root.YumiLogger.info('YumiHub Samsung TV v0.7.1 started');
+      root.YumiLogger.info('YumiHub Samsung TV v0.7.2 started');
     }
     bindUiEvents();
 

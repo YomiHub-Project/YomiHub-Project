@@ -955,7 +955,7 @@
       epName: ep.name,
       epIndex: state.epIndex,
       timeSec: resumeSec,
-      durationSec: saved ? saved.durationSec : 10,
+      durationSec: saved ? saved.durationSec : (Number(ep.durationSec) || 0),
       completed: saved ? saved.completed : false,
       watchedAt: Date.now()
     });

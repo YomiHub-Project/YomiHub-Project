@@ -1,3 +1,4 @@
+import 'package:mangayomi/utils/log/logger.dart';
 import 'package:mangayomi/utils/platform_utils.dart';
 import 'package:bot_toast/bot_toast.dart';
 import 'package:mangayomi/yomihub/repos/extensions_repo_screen.dart';
@@ -90,6 +91,8 @@ import 'package:mangayomi/services/crash_route_observer.dart';
 import 'package:riverpod_annotation/riverpod_annotation.dart';
 import 'package:cupertino_ui/cupertino_ui.dart';
 import 'package:mangayomi/yomihub/notify/notification_center.dart';
+import 'package:mangayomi/yomihub/browse/source_overview.dart';
+import 'package:mangayomi/yomihub/library/library_template.dart';
 part 'router.g.dart';
 
 final GlobalKey<NavigatorState> navigatorKey = GlobalKey<NavigatorState>();
@@ -236,9 +239,21 @@ class RouterNotifier extends ChangeNotifier {
         _branch(_genericRoute(name: "notifications", child: const YhNotificationsScreen())),
       ],
     ),
+    // 0.7.2 – sheet "Mẫu Extension": trang đầu tiện ích = Phổ Biến / Mới Nhất
+    // (tắt trong Cài đặt › Giao diện). "Xem thêm" → mangaHomeFull (bố cục cũ).
     _genericRoute<(Source?, bool)>(
       name: "mangaHome",
-      builder: (id) => MangaHomeScreen(source: id.$1!, isLatest: id.$2),
+      builder: (id) => YhTemplateLayout.enabled && !id.$2
+          ? YhSourceOverviewScreen(source: id.$1!)
+          : MangaHomeScreen(source: id.$1!, isLatest: id.$2),
+    ),
+    _genericRoute<(Source?, bool, bool)>(
+      name: "mangaHomeFull",
+      builder: (id) => MangaHomeScreen(
+        source: id.$1!,
+        isLatest: id.$2,
+        openFilter: id.$3,
+      ),
     ),
     // 0.6.0 (Mangayomi v0.9.96 "browse a genre in the source from its chip"):
     // the genre chip's "search in source" opened the source without the genre.
@@ -490,6 +505,16 @@ class RouterNotifier extends ChangeNotifier {
             return builder(_extraOf<T>(state));
           } on _MissingExtra {
             return const _LostPage();
+          } on TypeError catch (e) {
+            // 0.7.2 (Issue #3 mục 2): Android khôi phục màn hình sau khi tiến
+            // trình bị đóng → extra là record có nguồn null, `id.$1!` ném
+            // "Null check operator used on a null value" @ /mangaHome.
+            AppLogger.logOnce(
+              'route-null:${state.uri.path}',
+              '[Điều hướng] ${state.uri.path}: mất dữ liệu trang sau khi ứng dụng được mở lại ($e) – hiện trang "quay lại"',
+              logLevel: LogLevel.warning,
+            );
+            return const _LostPage();
           }
         } else {
           return child!;
@@ -497,9 +522,16 @@ class RouterNotifier extends ChangeNotifier {
       },
       pageBuilder: isApple
           ? (context, state) {
-              final pageChild = builder != null
-                  ? builder(_extraOf<T>(state))
-                  : child!;
+              Widget pageChild;
+              try {
+                pageChild = builder != null
+                    ? builder(_extraOf<T>(state))
+                    : child!;
+              } on _MissingExtra {
+                pageChild = const _LostPage();
+              } on TypeError {
+                pageChild = const _LostPage(); // 0.7.2 Issue #3 mục 2
+              }
               return transitionPage(key: state.pageKey, child: pageChild);
             }
           : shioriTransitions
@@ -514,6 +546,8 @@ class RouterNotifier extends ChangeNotifier {
                   pageChild = builder(_extraOf<T>(state));
                 } on _MissingExtra {
                   pageChild = const _LostPage();
+                } on TypeError {
+                  pageChild = const _LostPage(); // 0.7.2 Issue #3 mục 2
                 }
               } else {
                 pageChild = child!;

@@ -2,7 +2,6 @@ import 'package:mangayomi/yomihub/prefs/yomi_prefs.dart';
 import 'package:mangayomi/yomihub/library/download_index.dart';
 import 'package:mangayomi/yomihub/i18n/yomi_tr.dart';
 import 'package:mangayomi/yomihub/backup/foreign_path.dart';
-import 'package:bot_toast/bot_toast.dart';
 import 'dart:async';
 import 'dart:io';
 

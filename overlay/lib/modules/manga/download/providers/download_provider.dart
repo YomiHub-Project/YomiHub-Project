@@ -280,10 +280,7 @@ Future<void> downloadChapter(
       ref
           .read(getVideoListProvider(episode: chapter).future)
           .then((value) async {
-            bool isM3u8Url(String url) {
-              final path = (Uri.tryParse(url)?.path ?? url).toLowerCase();
-              return path.endsWith(".m3u8") || path.endsWith(".m3u") || url.toLowerCase().contains(".m3u8");
-            }
+            bool isM3u8Url(String url) => M3u8Downloader.isM3u8Source(url);
 
             bool isDirectVideoUrl(String url) {
               return url.isMediaVideo() || (Uri.tryParse(url)?.path ?? url).isMediaVideo();
@@ -307,7 +304,7 @@ Future<void> downloadChapter(
               nonM3U8File = false;
               hasM3U8File = true;
             } else if (value.$1.isNotEmpty) {
-              final fallbackHasM3u8 = value.$1.any((e) => e.url.contains(".m3u") || e.originalUrl.contains(".m3u"));
+              final fallbackHasM3u8 = value.$1.any((e) => isM3u8Url(e.url) || isM3u8Url(e.originalUrl) || e.url.contains(".m3u") || e.originalUrl.contains(".m3u"));
               if (fallbackHasM3u8) {
                 hasM3U8File = true;
                 nonM3U8File = false;

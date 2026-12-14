@@ -250,7 +250,7 @@
             epName: chInfo ? chInfo.ep.name : ('Tập ' + (h.chapterId || 1)),
             epIndex: chInfo ? chInfo.idx : 0,
             timeSec: hSec,
-            durationSec: chInfo && chInfo.ep.isRead ? Math.max(hSec, 10) : 10,
+            durationSec: (chInfo && chInfo.ep.durationSec) ? chInfo.ep.durationSec : (chInfo && chInfo.ep.isRead ? Math.max(hSec, 10) : 0),
             completed: chInfo ? Boolean(chInfo.ep.isRead) : false,
             watchedAt: hDate
           });
@@ -424,7 +424,7 @@
       chapters: outChapters,
       history: outHistory,
       yomihub: {
-        exportedFrom: 'YumiHub Samsung TV 0.7.1',
+        exportedFrom: 'YumiHub Samsung TV 0.7.2',
         exportedAt: Date.now(),
         filmOnly: true,
         repos: {
@@ -472,7 +472,7 @@
       pad2(d.getDate()) + '-' +
       pad2(d.getHours()) +
       pad2(d.getMinutes());
-    var filename = 'YomiHub-TV-0.7.1-quickbackup-' + stamp + '.backup.json';
+    var filename = 'YomiHub-TV-0.7.2-quickbackup-' + stamp + '.backup.json';
 
     var meta = {
       createdAt: now,

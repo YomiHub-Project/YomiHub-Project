@@ -9,7 +9,8 @@
     history: 'yumihub_tv_history_v1',
     quickBackup: 'yumihub_tv_quickbackup_v1',
     quickBackupMeta: 'yumihub_tv_quickbackup_meta_v1',
-    extRepos: 'yumihub_tv_ext_repos_v1'
+    extRepos: 'yumihub_tv_ext_repos_v1',
+    notifications: 'yumihub_tv_notifications_v1'
   };
 
   var DEFAULT_REPOS = [
@@ -332,7 +333,7 @@
       srv = 'auto';
     }
     var qual = (s && s.defaultQuality) ? String(s.defaultQuality) : 'auto';
-    if (qual !== 'auto' && qual !== '1080p' && qual !== '720p' && qual !== '480p') {
+    if (qual !== 'auto' && qual !== '1080p' && qual !== '720p' && qual !== '480p' && qual !== '360p') {
       qual = 'auto';
     }
     var subOff = Number(s && s.subOffsetSec);
@@ -360,6 +361,7 @@
       dnsPreset = 'system';
     }
     var homeStyle = (s && s.tvHomeStyle === 'grid') ? 'grid' : 'rows';
+    var libExtLayout = (s && s.libExtLayout === 'old') ? 'old' : 'new';
     var showNsfw = (s && typeof s.showNsfw === 'boolean') ? s.showNsfw : false;
     return {
       lang: lang,
@@ -367,6 +369,7 @@
       tvDensity: density,
       tvFontScale: fontScale,
       tvHomeStyle: homeStyle,
+      libExtLayout: libExtLayout,
       showNsfw: showNsfw,
       dnsPreset: dnsPreset,
       proxyUrl: (s && s.proxyUrl) ? String(s.proxyUrl) : '',
@@ -428,6 +431,69 @@
     return safeSet(KEYS.settings, cur);
   }
 
+  function getNotifications() {
+    var list = safeGet(KEYS.notifications, null);
+    if (Array.isArray(list)) return list;
+    var seed = [
+      {
+        id: 'notif_welcome_072',
+        title: 'YumiHub TV 0.7.2',
+        body: 'Đã thêm Chuông thông báo và bố cục Mẫu Thư Viện / Mẫu Extension mới.',
+        targetTab: 'library',
+        createdAt: Date.now(),
+        read: false
+      }
+    ];
+    safeSet(KEYS.notifications, seed);
+    return seed;
+  }
+
+  function addNotification(entry) {
+    if (!entry || !entry.title) return getNotifications();
+    var list = getNotifications();
+    var item = {
+      id: entry.id || ('n_' + Date.now() + '_' + Math.floor(Math.random() * 1000)),
+      title: String(entry.title),
+      body: String(entry.body || ''),
+      targetTab: entry.targetTab || '',
+      createdAt: Number(entry.createdAt) || Date.now(),
+      read: Boolean(entry.read)
+    };
+    list.unshift(item);
+    if (list.length > 50) list = list.slice(0, 50);
+    safeSet(KEYS.notifications, list);
+    return list;
+  }
+
+  function markNotificationRead(id) {
+    var list = getNotifications();
+    var i;
+    var changed = false;
+    for (i = 0; i < list.length; i++) {
+      if (list[i] && String(list[i].id) === String(id) && !list[i].read) {
+        list[i].read = true;
+        changed = true;
+      }
+    }
+    if (changed) safeSet(KEYS.notifications, list);
+    return list;
+  }
+
+  function markAllNotificationsRead() {
+    var list = getNotifications();
+    var i;
+    for (i = 0; i < list.length; i++) {
+      if (list[i]) list[i].read = true;
+    }
+    safeSet(KEYS.notifications, list);
+    return list;
+  }
+
+  function clearNotifications() {
+    safeSet(KEYS.notifications, []);
+    return [];
+  }
+
   function clearAll() {
     try {
       root.localStorage.removeItem(KEYS.library);
@@ -460,6 +526,11 @@
     getExtensionRepos: getExtensionRepos,
     saveExtensionRepos: saveExtensionRepos,
     getSuggestedRepos: getSuggestedRepos,
+    getNotifications: getNotifications,
+    addNotification: addNotification,
+    markNotificationRead: markNotificationRead,
+    markAllNotificationsRead: markAllNotificationsRead,
+    clearNotifications: clearNotifications,
     clearAll: clearAll
   };
 })(window);

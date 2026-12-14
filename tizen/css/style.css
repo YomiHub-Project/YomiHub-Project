@@ -1942,3 +1942,112 @@ body.theme-light .repo-source-row {
   background: #F4F6FB;
   border-color: #CBD4E4;
 }
+
+/* ================= 0.7.2 NOTIFICATION BELL & MAU THU VIEN / EXTENSION (FLEXBOX ONLY) ================= */
+.nav-badge {
+  margin-left: auto;
+  min-width: 24px;
+  height: 24px;
+  padding: 0 7px;
+  border-radius: 999px;
+  background: #FF4D6D;
+  color: #FFFFFF;
+  font-size: 13px;
+  font-weight: 800;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.new-layout-wrap {
+  margin-bottom: 18px;
+}
+
+.yomi-divider {
+  border: 0;
+  border-top: 1px solid #292A3A;
+  margin: 14px 0 16px 0;
+}
+
+.chip-row-scroll {
+  display: flex;
+  flex-direction: row;
+  flex-wrap: nowrap;
+  overflow-x: auto;
+  align-items: center;
+  padding-bottom: 6px;
+}
+
+.chip-row-scroll .chip-btn {
+  flex: 0 0 auto;
+  margin-bottom: 0;
+}
+
+.see-more-btn {
+  padding: 6px 16px;
+  font-size: 15px;
+  margin-right: 0;
+  margin-bottom: 0;
+}
+
+.shelf-empty-hint {
+  padding: 14px 18px;
+  border-radius: 10px;
+  background: #14151D;
+  border: 1px dashed #292A3A;
+  color: #A3A5B8;
+  font-size: 15px;
+}
+
+.notif-row {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  width: 100%;
+  background: #171823;
+  border: 2px solid #292A3A;
+  border-radius: 14px;
+  padding: 16px 20px;
+  margin-bottom: 12px;
+  cursor: pointer;
+  text-align: left;
+}
+
+.notif-row.is-unread {
+  border-color: rgba(79, 163, 255, 0.55);
+  background: rgba(79, 163, 255, 0.08);
+}
+
+.notif-dot {
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  background: #4FA3FF;
+  margin-right: 16px;
+  flex-shrink: 0;
+}
+
+.notif-dot.is-read {
+  background: #34364A;
+}
+
+body.theme-light .yomi-divider {
+  border-top-color: #D5DCE8;
+}
+
+body.theme-light .notif-row {
+  background: #FFFFFF;
+  border-color: #D5DCE8;
+}
+
+body.theme-light .notif-row.is-unread {
+  background: #EEF5FF;
+  border-color: #4FA3FF;
+}
+
+body.theme-light .shelf-empty-hint {
+  background: #F4F6FB;
+  border-color: #CBD4E4;
+  color: #535A73;
+}

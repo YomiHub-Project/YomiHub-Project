@@ -51,6 +51,11 @@
           <span class="nav-icon">&#9638;</span>
           <span class="nav-label" data-i18n="nav_library">Thư viện</span>
         </button>
+        <button type="button" id="nav-notifications-btn" class="nav-item focusable" data-focusable="true" data-zone="sidebar" data-nav="notifications">
+          <span class="nav-icon">&#128276;</span>
+          <span class="nav-label" data-i18n="nav_notifications">Thông báo</span>
+          <span id="nav-notif-badge" class="nav-badge is-hidden">0</span>
+        </button>
         <button type="button" class="nav-item focusable" data-focusable="true" data-zone="sidebar" data-nav="search">
           <span class="nav-icon">&#128269;</span>
           <span class="nav-label" data-i18n="nav_search">Tìm kiếm</span>
@@ -83,7 +88,7 @@
 
       <div class="sidebar-footer">
         <div class="tv-pill" data-i18n="app_pill">Chỉ Phim &amp; Điện ảnh</div>
-        <div class="tv-ver">v0.7.1 · ES5</div>
+        <div class="tv-ver">v0.7.2 · ES5</div>
       </div>
     </aside>
 
@@ -142,6 +147,17 @@
             <div id="lib-filter-genre-grid" class="filter-checkbox-grid"></div>
           </div>
         </div>
+        <div id="library-new-layout" class="new-layout-wrap is-hidden">
+          <div id="library-history-shelf" class="tv-shelf">
+            <div class="tv-shelf-header">
+              <h3 class="tv-shelf-title" data-i18n="shelf_history">Lịch sử xem</h3>
+              <button type="button" id="btn-lib-history-more" class="chip-btn see-more-btn focusable" data-focusable="true" data-zone="content" data-i18n="btn_see_more">Xem thêm &rarr;</button>
+            </div>
+            <div id="library-history-row" class="tv-shelf-row"></div>
+          </div>
+          <hr class="yomi-divider">
+          <div id="library-new-categories" class="chip-row chip-row-scroll"></div>
+        </div>
         <div id="library-tv-rows" class="tv-rows-wrap is-hidden"></div>
         <div id="library-grid" class="movie-grid"></div>
         <div id="library-empty" class="empty-state is-hidden">
@@ -156,6 +172,26 @@
               Nhập tệp .backup
             </button>
           </div>
+        </div>
+      </section>
+
+      <!-- 1b. Trung tam Thong bao (Notification Bell duoi Thu vien) -->
+      <section id="view-notifications" class="view-panel is-hidden">
+        <div class="toolbar-row">
+          <div id="notif-filter-row" class="chip-row">
+            <button type="button" class="chip-btn focusable is-active" data-focusable="true" data-zone="toolbar" data-notif-filter="all" data-i18n="notif_filter_all">Tất cả</button>
+            <button type="button" class="chip-btn focusable" data-focusable="true" data-zone="toolbar" data-notif-filter="unread" data-i18n="notif_filter_unread">Chưa đọc</button>
+          </div>
+          <div class="toolbar-actions">
+            <button type="button" id="btn-notif-mark-all" class="btn-secondary focusable" data-focusable="true" data-zone="toolbar" data-i18n="notif_mark_all">Đánh dấu đã đọc hết</button>
+            <button type="button" id="btn-notif-clear" class="btn-danger focusable" data-focusable="true" data-zone="toolbar" data-i18n="notif_clear">Xóa thông báo</button>
+          </div>
+        </div>
+        <div id="notifications-list" class="updates-list"></div>
+        <div id="notifications-empty" class="empty-state is-hidden">
+          <div class="empty-icon">&#128276;</div>
+          <h3 data-i18n="notif_empty_title">Chưa có thông báo nào</h3>
+          <p data-i18n="notif_empty_desc">Thông báo về tập phim mới, sao lưu và cập nhật ứng dụng sẽ hiển thị tại đây.</p>
         </div>
       </section>
 
@@ -271,6 +307,26 @@
           <div id="browse-repos-status" class="status-box is-hidden" style="margin-top: 10px;"></div>
           <div id="browse-repo-sources-list" class="repos-list" style="margin-top: 10px;"></div>
         </div>
+        <div id="browse-new-layout" class="new-layout-wrap is-hidden">
+          <div id="browse-subview-bar" class="tv-shelf-header is-hidden">
+            <button type="button" id="btn-browse-subview-back" class="chip-btn focusable" data-focusable="true" data-zone="content" data-i18n="detail_back">&larr; Quay lại (Back)</button>
+            <h3 id="browse-subview-title" class="tv-shelf-title"></h3>
+          </div>
+          <div id="browse-popular-shelf" class="tv-shelf">
+            <div class="tv-shelf-header">
+              <h3 class="tv-shelf-title" data-i18n="ext_popular">Phổ Biến</h3>
+              <button type="button" id="btn-browse-popular-more" class="chip-btn see-more-btn focusable" data-focusable="true" data-zone="content" data-browse-more="popular" data-i18n="btn_see_more">Xem thêm &rarr;</button>
+            </div>
+            <div id="browse-popular-row" class="tv-shelf-row"></div>
+          </div>
+          <div id="browse-latest-shelf" class="tv-shelf">
+            <div class="tv-shelf-header">
+              <h3 class="tv-shelf-title" data-i18n="ext_latest">Mới Nhất</h3>
+              <button type="button" id="btn-browse-latest-more" class="chip-btn see-more-btn focusable" data-focusable="true" data-zone="content" data-browse-more="latest" data-i18n="btn_see_more">Xem thêm &rarr;</button>
+            </div>
+            <div id="browse-latest-row" class="tv-shelf-row"></div>
+          </div>
+        </div>
         <div id="browse-grid" class="movie-grid"></div>
       </section>
 
@@ -322,6 +378,14 @@
               <div id="settings-homestyle-group" class="chip-row">
                 <button type="button" class="chip-btn focusable" data-focusable="true" data-zone="content" data-homestyle="rows" data-i18n="homestyle_rows">Hàng kệ TV (Android TV)</button>
                 <button type="button" class="chip-btn focusable" data-focusable="true" data-zone="content" data-homestyle="grid" data-i18n="homestyle_grid">Lưới đồng nhất</button>
+              </div>
+            </div>
+
+            <div class="setting-block">
+              <div class="setting-label" data-i18n="lbl_libext_layout">Bố cục Thư viện / Extension</div>
+              <div id="settings-libextlayout-group" class="chip-row">
+                <button type="button" class="chip-btn focusable" data-focusable="true" data-zone="content" data-libextlayout="new" data-i18n="libext_layout_new">Mẫu mới (Mặc định)</button>
+                <button type="button" class="chip-btn focusable" data-focusable="true" data-zone="content" data-libextlayout="old" data-i18n="libext_layout_old">Mẫu cũ</button>
               </div>
             </div>
 
@@ -511,7 +575,7 @@
             <div class="stats-grid">
               <div class="stat-box">
                 <div class="stat-inner">
-                  <div class="stat-val">v0.7.1</div>
+                  <div class="stat-val">v0.7.2</div>
                   <div class="stat-lbl" data-i18n="sys_current_ver">Phiên bản hiện tại</div>
                 </div>
               </div>
@@ -526,7 +590,7 @@
               <button type="button" id="btn-check-update" class="btn-primary focusable" data-focusable="true" data-zone="content" data-i18n="sys_check_btn">
                 Kiểm tra cập nhật ngay
               </button>
-              <span id="sys-device-badge" class="bridge-status-pill">YH 0.7.1</span>
+              <span id="sys-device-badge" class="bridge-status-pill">YH 0.7.2</span>
             </div>
             <div id="update-status-box" class="status-box">
               https://api.github.com/repos/YomiHub-Project/YomiHub-Project/releases/latest
@@ -544,7 +608,7 @@
           <div class="more-side-col">
             <div class="more-card logs-card">
               <h3 data-i18n="logs_title">Nhật ký ứng dụng (YomiHub-log)</h3>
-              <p class="card-desc" data-i18n="logs_desc">Mỗi dòng mang tiền tố YomiHub-log, phiên bản v0.7.1 và thiết bị (Samsung TV / Browser).</p>
+              <p class="card-desc" data-i18n="logs_desc">Mỗi dòng mang tiền tố YomiHub-log, phiên bản v0.7.2 và thiết bị (Samsung TV / Browser).</p>
               <div class="toolbar-row logs-toolbar">
                 <div id="logs-filter-row" class="chip-row">
                   <button type="button" class="chip-btn focusable is-active" data-focusable="true" data-zone="content" data-level="ALL" data-i18n="logs_filter_all">Tất cả</button>

@@ -13,7 +13,9 @@ import 'package:mangayomi/services/fetch_sources_list.dart';
 import 'package:mangayomi/utils/language.dart';
 import 'package:mangayomi/modules/browse/extension/widgets/extension_list_tile_widget.dart';
 import 'package:mangayomi/modules/widgets/extension_server_warning_banner.dart';
+import 'package:mangayomi/eval/model/m_bridge.dart' show botToast;
 import 'package:mangayomi/utils/platform_utils.dart';
+import 'package:mangayomi/yomihub/extensions/extension_update_all.dart';
 
 class ExtensionScreen extends ConsumerStatefulWidget {
   final ItemType itemType;
@@ -193,14 +195,22 @@ class _ExtensionScreenState extends ConsumerState<ExtensionScreen> {
                   onPressed: isUpdating
                       ? null
                       : () async {
-                          setState(() => isUpdating = true);
+                          final targets = List<Source>.of(updateEntries);
+                          if (mounted) this.setState(() => isUpdating = true);
                           try {
-                            for (var source in updateEntries) {
-                              await _updateSource(source);
+                            final result = await YomiExtensionUpdateAll.runAll(
+                              targets,
+                              _updateSource,
+                            );
+                            if (mounted) {
+                              botToast(
+                                YomiExtensionUpdateAll.summaryMessage(result),
+                                second: result.failed > 0 ? 5 : 3,
+                              );
                             }
                           } finally {
-                            if (context.mounted) {
-                              setState(() => isUpdating = false);
+                            if (mounted) {
+                              this.setState(() => isUpdating = false);
                             }
                           }
                         },

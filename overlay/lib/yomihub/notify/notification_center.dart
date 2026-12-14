@@ -413,7 +413,6 @@ class _YhScaffoldMessengerState extends ScaffoldMessengerState {
         elevation: 0,
         behavior: SnackBarBehavior.floating,
         padding: EdgeInsets.zero,
-        margin: EdgeInsets.zero,
         width: 1,
         dismissDirection: DismissDirection.none,
       ),

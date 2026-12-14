@@ -39,7 +39,13 @@ class StoreFailure {
   final String message;
   final bool logged; // already written to the app log by fetchStore
   final bool isFormat;
-  const StoreFailure(this.message, {this.logged = false, this.isFormat = false});
+  final bool recordedInvalid; // already counted in YomiDeadRepos
+  const StoreFailure(
+    this.message, {
+    this.logged = false,
+    this.isFormat = false,
+    this.recordedInvalid = false,
+  });
   @override
   String toString() => message;
 }
@@ -340,7 +346,16 @@ class ExtensionStoreService {
       if (pb != null) {
         lastFailure.remove(indexUrl);
       } else {
-        lastFailure.putIfAbsent(indexUrl, () => const StoreFailure('nội dung tải về không phải chỉ mục protobuf hợp lệ'));
+        final isJsonUrl = !currentUrl.toLowerCase().endsWith('.pb');
+        lastFailure.putIfAbsent(
+          indexUrl,
+          () => StoreFailure(
+            isJsonUrl
+                ? 'chỉ mục không hợp lệ (không phải JSON hay protobuf hợp lệ)'
+                : 'nội dung tải về không phải chỉ mục protobuf hợp lệ',
+            isFormat: isJsonUrl,
+          ),
+        );
       }
       return pb;
     } catch (error) {
@@ -350,9 +365,10 @@ class ExtensionStoreService {
         error is TimeoutException ? 'hết thời gian chờ (đã thử lại 1 lần)' : YomiExtErrors.short(error),
         logged: true,
         isFormat: isFormat,
+        recordedInvalid: isFormat,
       );
       if (isFormat) {
-        unawaited(YomiDeadRepos.markInvalid(indexUrl));
+        await YomiDeadRepos.markInvalid(indexUrl);
       }
       if (e.contains('Failed host lookup') || e.contains('SocketException')) {
         // 0.4.3: no network / DNS blocked – one short line per host and
@@ -459,6 +475,14 @@ class ExtensionStoreService {
         if (aidokuResult != null && aidokuResult.sources.isNotEmpty) {
           return aidokuResult;
         }
+      }
+
+      if (!isRecognizedStoreMap(jsonMap)) {
+        lastFailure[indexUrl] = const StoreFailure(
+          'chỉ mục JSON không hợp lệ (không đúng định dạng kho tiện ích)',
+          isFormat: true,
+        );
+        return null;
       }
 
       final meta = jsonMap['meta'] as Map<String, dynamic>?;

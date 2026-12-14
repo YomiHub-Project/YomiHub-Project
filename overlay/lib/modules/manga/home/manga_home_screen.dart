@@ -49,11 +49,15 @@ class MangaHomeScreen extends ConsumerStatefulWidget {
   final bool isSearch;
   final bool isLatest;
   final String query;
+
+  /// 0.7.2: mở bảng Bộ lọc ngay khi vào (nút "Bộ lọc" của trang Mẫu Extension).
+  final bool openFilter;
   const MangaHomeScreen({
     required this.source,
     this.query = "",
     this.isSearch = false,
     this.isLatest = false,
+    this.openFilter = false,
     super.key,
   });
 
@@ -157,6 +161,8 @@ class _MangaHomeScreenState extends ConsumerState<MangaHomeScreen> {
 
     return mangaRes;
   }
+
+  bool _autoFilterDone = false;
 
   @override
   void initState() {
@@ -733,7 +739,7 @@ class _MangaHomeScreenState extends ConsumerState<MangaHomeScreen> {
                         ),
                       );
                     }
-                    return MangasCardSelector(
+                    final sel = MangasCardSelector(
                       icon: _types(context)[index].icon,
                       selected: _selectedIndex == index,
                       text: _types(context)[index].title,
@@ -882,6 +888,14 @@ class _MangaHomeScreenState extends ConsumerState<MangaHomeScreen> {
                         }
                       },
                     );
+                    // 0.7.2: openFilter → bấm "Bộ lọc" một lần sau khung đầu.
+                    if (index == 2 && widget.openFilter && !_autoFilterDone) {
+                      _autoFilterDone = true;
+                      WidgetsBinding.instance.addPostFrameCallback((_) {
+                        if (mounted) sel.onPressed();
+                      });
+                    }
+                    return sel;
                   },
                 ),
               ),

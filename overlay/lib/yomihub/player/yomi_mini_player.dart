@@ -1,5 +1,6 @@
 import 'package:mangayomi/yomihub/i18n/yomi_tr.dart';
 import 'dart:async';
+import 'dart:io';
 
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
@@ -25,6 +26,7 @@ class YomiMiniPlayer {
   static final current = ValueNotifier<(VideoController, String)?>(null);
   static Player? _player;
   static int? _episodeId;
+  static final List<String> _tempFiles = <String>[];
 
   static bool get active => current.value != null;
 
@@ -44,12 +46,25 @@ class YomiMiniPlayer {
     required VideoController controller,
     required int episodeId,
     required String title,
+    List<String> tempFiles = const [],
   }) {
     final old = _player;
-    if (old != null && old != player) unawaited(_dispose(old));
+    final oldFiles = old != null && old != player
+        ? List<String>.of(_tempFiles)
+        : const <String>[];
+    if (old != null && old != player) {
+      _tempFiles.clear();
+      unawaited(_dispose(old, oldFiles));
+    }
+    _tempFiles.addAll(tempFiles);
     _player = player;
     _episodeId = episodeId;
     current.value = (controller, title);
+  }
+
+  @visibleForTesting
+  static void trackTempFilesForTest(List<String> files) {
+    _tempFiles.addAll(files);
   }
 
   static Future<void> expand() async {
@@ -78,12 +93,18 @@ class YomiMiniPlayer {
   static Future<void> close() async {
     current.value = null;
     final p = _player;
+    final files = List<String>.of(_tempFiles);
     _player = null;
     _episodeId = null;
-    if (p != null) await _dispose(p);
+    _tempFiles.clear();
+    if (p != null) {
+      await _dispose(p, files);
+    } else {
+      _deleteTempFiles(files);
+    }
   }
 
-  static Future<void> _dispose(Player p) async {
+  static Future<void> _dispose(Player p, [List<String> tempFiles = const []]) async {
     try {
       await p.pause();
     } catch (_) {}
@@ -91,6 +112,16 @@ class YomiMiniPlayer {
     try {
       await p.dispose();
     } catch (_) {}
+    _deleteTempFiles(tempFiles);
+  }
+
+  static void _deleteTempFiles(List<String> files) {
+    for (final path in files) {
+      try {
+        final f = File(path);
+        if (f.existsSync()) f.deleteSync();
+      } catch (_) {}
+    }
   }
 
   static Player? get player => _player;

@@ -1,0 +1,138 @@
+import 'dart:async';
+
+import 'package:mangayomi/models/source.dart';
+import 'package:mangayomi/services/fetch_sources_list.dart';
+import 'package:mangayomi/services/http/rhttp/rhttp.dart'
+    show RhttpTimeoutException;
+import 'package:mangayomi/utils/log/logger.dart';
+
+class UpdateAllResult {
+  final int succeeded;
+  final int failed;
+  final int retriedCount;
+  final List<String> failedNames;
+
+  const UpdateAllResult({
+    required this.succeeded,
+    required this.failed,
+    required this.retriedCount,
+    this.failedNames = const [],
+  });
+}
+
+/// 0.7.2 (Issue #3 #8): Resilient "Update all" runner for extensions.
+///
+/// Retries timed-out extensions up to [defaultMaxRetries] times with exponential
+/// backoff, never aborts remaining extensions when one fails, and reports
+/// final succeeded/failed counts.
+class YomiExtensionUpdateAll {
+  YomiExtensionUpdateAll._();
+
+  static const int defaultMaxRetries = 2;
+
+  static Duration backoffForAttempt(int retryNumber) =>
+      Duration(seconds: 2 * retryNumber);
+
+  static bool isTimeoutError(Object error) {
+    if (error is TimeoutException || error is RhttpTimeoutException) {
+      return true;
+    }
+    if (error is YomiLoggedError) {
+      return isTimeoutError(error.inner);
+    }
+    final msg = error.toString().toLowerCase();
+    return msg.contains('timeoutexception') ||
+        msg.contains('timed out') ||
+        msg.contains('hết thời gian');
+  }
+
+  static Future<({bool ok, int retriesUsed, Object? lastError})> updateWithRetry(
+    Source source,
+    Future<void> Function(Source) updateOne, {
+    int maxRetries = defaultMaxRetries,
+    Duration Function(int retryNumber)? backoffForRetry,
+    Future<void> Function(Duration)? wait,
+  }) async {
+    final delayFn = backoffForRetry ?? backoffForAttempt;
+    final sleeper = wait ?? Future<void>.delayed;
+    var retriesUsed = 0;
+
+    while (true) {
+      try {
+        await updateOne(source);
+        return (ok: true, retriesUsed: retriesUsed, lastError: null);
+      } catch (e) {
+        if (!isTimeoutError(e) || retriesUsed >= maxRetries) {
+          return (ok: false, retriesUsed: retriesUsed, lastError: e);
+        }
+        retriesUsed++;
+        await sleeper(delayFn(retriesUsed));
+      }
+    }
+  }
+
+  static Future<UpdateAllResult> runAll(
+    List<Source> sources,
+    Future<void> Function(Source) updateOne, {
+    int maxRetries = defaultMaxRetries,
+    Duration Function(int retryNumber)? backoffForRetry,
+    Future<void> Function(Duration)? wait,
+  }) async {
+    var succeeded = 0;
+    var failed = 0;
+    var totalRetries = 0;
+    final failedNames = <String>[];
+
+    for (final source in sources) {
+      final outcome = await updateWithRetry(
+        source,
+        updateOne,
+        maxRetries: maxRetries,
+        backoffForRetry: backoffForRetry,
+        wait: wait,
+      );
+      totalRetries += outcome.retriesUsed;
+      if (outcome.ok) {
+        succeeded++;
+      } else {
+        failed++;
+        final label = (source.name ?? '').trim().isNotEmpty
+            ? source.name!.trim()
+            : 'id:${source.id ?? '?'}';
+        failedNames.add(label);
+        AppLogger.logOnce(
+          'ext-update-all-fail:${source.id ?? label}',
+          '[Cập nhật tất cả] Bỏ qua "$label" sau ${outcome.retriesUsed} lần thử lại: ${outcome.lastError}',
+          logLevel: LogLevel.warning,
+        );
+      }
+    }
+
+    if (failed > 0 || totalRetries > 0) {
+      AppLogger.log(
+        '[Cập nhật tất cả] Hoàn tất: $succeeded thành công, $failed thất bại (thử lại $totalRetries lần).',
+        logLevel: failed > 0 ? LogLevel.warning : LogLevel.info,
+      );
+    }
+
+    return UpdateAllResult(
+      succeeded: succeeded,
+      failed: failed,
+      retriedCount: totalRetries,
+      failedNames: List.unmodifiable(failedNames),
+    );
+  }
+
+  static String summaryMessage(UpdateAllResult result) {
+    if (result.failed == 0) {
+      if (result.retriedCount > 0) {
+        return 'Đã cập nhật ${result.succeeded} tiện ích (tự thử lại ${result.retriedCount} lần).';
+      }
+      return 'Đã cập nhật ${result.succeeded} tiện ích.';
+    }
+    final preview = result.failedNames.take(3).join(', ');
+    final extra = result.failedNames.length - 3;
+    final suffix = extra > 0 ? '$preview, +$extra' : preview;
+    return 'Cập nhật xong: ${result.succeeded} thành công, ${result.failed} thất bại ($suffix).';
+  }
+}

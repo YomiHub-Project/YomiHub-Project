@@ -6,6 +6,7 @@ import 'package:http/http.dart' as http;
 import 'package:http_interceptor/http_interceptor.dart';
 import 'package:mangayomi/yomihub/extensions/url_override.dart';
 import 'package:mangayomi/yomihub/net/chunk_proxy.dart';
+import 'package:mangayomi/yomihub/net/http2_proxy.dart';
 import 'package:mangayomi/yomihub/net/loopback_bypass.dart';
 import 'package:mangayomi/yomihub/cloudflare/cloak_solver.dart';
 import 'package:mangayomi/yomihub/net/media_sniffer.dart';
@@ -689,6 +690,7 @@ Future<void> webviewServer() async {
   try {
     _cfServer = await HttpServer.bind(InternetAddress.loopbackIPv4, cfPort);
     cfPort = _cfServer!.port;
+    YomiHttp2Proxy.localPort = cfPort;
     _cfServer!.listen(
       (HttpRequest request) {
         if (request.method == 'POST' && request.uri.path == '/resolve_cf') {
@@ -704,6 +706,8 @@ Future<void> webviewServer() async {
           YomiHlsAdFilter.handle(request);
         } else if (request.uri.path == '/yh_seg') {
           YomiHlsAdFilter.handleSegment(request);
+        } else if (request.uri.path == '/yh_h2') {
+          YomiHttp2Proxy.handle(request);
         } else {
           request.response
             ..statusCode = HttpStatus.notFound
@@ -740,6 +744,7 @@ Future<void> stopwebviewServer() async {
   } finally {
     _cfServer = null;
     cfPort = 0;
+    YomiHttp2Proxy.localPort = 0;
   }
 }
 

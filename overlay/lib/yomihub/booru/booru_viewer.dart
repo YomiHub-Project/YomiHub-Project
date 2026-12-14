@@ -1,4 +1,7 @@
-import 'package:bot_toast/bot_toast.dart';
+import 'package:mangayomi/yomihub/player/player_net.dart';
+import 'package:mangayomi/modules/anime/utils/playback_media.dart';
+import 'dart:io';
+import 'dart:async';
 import 'package:extended_image/extended_image.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
@@ -260,34 +263,61 @@ class _BooruVideo extends StatefulWidget {
 class _BooruVideoState extends State<_BooruVideo> {
   Player? _player;
   VideoController? _ctrl;
+  String? _tempMediaFile;
 
   @override
   void initState() {
     super.initState();
-    if (widget.active) _start();
+    if (widget.active) unawaited(_start());
   }
 
-  void _start() {
+  Future<void> _start() async {
     if (_player != null) return;
     final p = Player();
     _player = p;
     _ctrl = VideoController(p);
     p.setPlaylistMode(PlaylistMode.single);
     p.stream.error.listen((e) => booruLog('Không phát được video', e));
-    p.open(Media(widget.url, httpHeaders: widget.headers), play: widget.autoplay);
     setState(() {});
+    final resolved = await YomiPlayerNet.resolvePlayableSource(
+      widget.url,
+      isLocal: false,
+    );
+    if (!mounted) {
+      _deleteTempFile(resolved.tempFilePath);
+      return;
+    }
+    _tempMediaFile = resolved.tempFilePath;
+    await p.open(
+      playbackMedia(
+        resolved.resource,
+        isLocal: resolved.isLocal,
+        httpHeaders: widget.headers,
+      ),
+      play: widget.autoplay,
+    );
+  }
+
+  void _deleteTempFile(String? path) {
+    if (path == null) return;
+    try {
+      final f = File(path);
+      if (f.existsSync()) f.deleteSync();
+    } catch (_) {}
   }
 
   @override
   void didUpdateWidget(covariant _BooruVideo old) {
     super.didUpdateWidget(old);
-    if (widget.active && _player == null) _start();
+    if (widget.active && _player == null) unawaited(_start());
     if (!widget.active) _player?.pause();
   }
 
   @override
   void dispose() {
     _player?.dispose();
+    _deleteTempFile(_tempMediaFile);
+    _tempMediaFile = null;
     super.dispose();
   }
 

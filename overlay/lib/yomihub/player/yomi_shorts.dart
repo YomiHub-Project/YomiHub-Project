@@ -1,4 +1,5 @@
 import 'dart:async';
+import 'dart:io';
 
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
@@ -19,11 +20,11 @@ import 'package:mangayomi/utils/log/logger.dart';
 import 'package:mangayomi/yomihub/extensions/ext_errors.dart';
 import 'package:mangayomi/yomihub/i18n/yomi_tr.dart';
 import 'package:mangayomi/yomihub/player/sponsorblock.dart';
+import 'package:mangayomi/modules/anime/utils/playback_media.dart';
 import 'package:mangayomi/yomihub/player/player_net.dart';
 import 'package:mangayomi/yomihub/player/shorts_store.dart';
 import 'package:mangayomi/yomihub/player/shorts_detect.dart';
 import 'package:mangayomi/modules/manga/download/providers/download_provider.dart';
-import 'package:bot_toast/bot_toast.dart';
 import 'package:mangayomi/yomihub/share/share_link.dart';
 import 'package:mangayomi/yomihub/extensions/builtin_extensions.dart';
 import 'package:mangayomi/yomihub/notify/notification_center.dart';
@@ -111,6 +112,7 @@ class _YomiShortsScreenState extends ConsumerState<YomiShortsScreen> {
   final List<int> _loaded = [-1, -1];
   // 0.5.3: media opened through a proxy (retried directly on error)
   final Map<Player, Media> _proxiedMedia = {};
+  final Map<Player, String> _tempMediaFiles = {};
   StreamSubscription<bool>? _completed;
   final List<StreamSubscription<String>> _errorSubs = [];
   String _cachedProxy = '';
@@ -162,6 +164,10 @@ class _YomiShortsScreenState extends ConsumerState<YomiShortsScreen> {
     for (final p in _players) {
       p.dispose();
     }
+    for (final path in _tempMediaFiles.values) {
+      _deleteTempFile(path);
+    }
+    _tempMediaFiles.clear();
     _pages.dispose();
     SystemChrome.setEnabledSystemUIMode(SystemUiMode.edgeToEdge);
     super.dispose();
@@ -317,6 +323,14 @@ class _YomiShortsScreenState extends ConsumerState<YomiShortsScreen> {
     return _pendingLoads[player] = _prepareClip(player, index);
   }
 
+  void _deleteTempFile(String? path) {
+    if (path == null) return;
+    try {
+      final f = File(path);
+      if (f.existsSync()) f.deleteSync();
+    } catch (_) {}
+  }
+
   Future<void> _prepareClip(Player p, int index) async {
     if (!mounted) return;
     bool current() {
@@ -325,10 +339,33 @@ class _YomiShortsScreenState extends ConsumerState<YomiShortsScreen> {
     }
     final v = await _resolve(_clips[index]);
     if (!current() || v == null) return;
+    final resolved = await YomiPlayerNet.resolvePlayableSource(
+      v.url,
+      isLocal: false,
+    );
+    if (!current()) {
+      _deleteTempFile(resolved.tempFilePath);
+      return;
+    }
+    final prevTemp = _tempMediaFiles.remove(p);
+    if (prevTemp != null && prevTemp != resolved.tempFilePath) {
+      _deleteTempFile(prevTemp);
+    }
+    if (resolved.tempFilePath != null) {
+      _tempMediaFiles[p] = resolved.tempFilePath!;
+    }
     // 0.5.3: same network route (Tor / Mihon Proxy / custom proxy) as the
     // extension that produced the URL – tokenised CDN links failed otherwise
-    final media = Media(v.url, httpHeaders: YomiSponsorBlock.clean(v.headers));
-    final proxied = await YomiPlayerNet.apply(p, widget.source.id, url: v.url);
+    final media = playbackMedia(
+      resolved.resource,
+      isLocal: resolved.isLocal,
+      httpHeaders: YomiSponsorBlock.clean(v.headers),
+    );
+    final proxied = await YomiPlayerNet.apply(
+      p,
+      widget.source.id,
+      url: resolved.resource,
+    );
     if (!current()) return;
     if (proxied) {
       _proxiedMedia[p] = media;

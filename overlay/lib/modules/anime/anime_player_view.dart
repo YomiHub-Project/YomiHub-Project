@@ -1,3 +1,4 @@
+import 'package:mangayomi/yomihub/player/player_open_state.dart';
 import 'dart:async';
 import 'package:mangayomi/yomihub/player/player_net.dart';
 import 'dart:convert';
@@ -6,7 +7,6 @@ import 'dart:io';
 import 'dart:math';
 import 'dart:ui' as ui;
 
-import 'package:bot_toast/bot_toast.dart';
 import 'package:ffi/ffi.dart';
 import 'package:flutter/foundation.dart';
 import 'package:flutter/gestures.dart';
@@ -1423,6 +1423,7 @@ mp.register_script_message('call_button_${button.id}_long', button${button.id}lo
       // 0.4.5: a failed seek (live stream, server without range support) is
       // not a broken source – never switch servers or log an ERROR for it.
       if (_handleRejectedSeek(msg)) return;
+      if (_yhRetryLocalProxyOnce(msg)) return; // 0.7.2
       if (!YomiPrefs.autoServerSwitch) return;
       _checkpointOnPlaybackError();
       final netErr = YomiPlayerNet.isPlayerNetworkError(msg);
@@ -1435,6 +1436,20 @@ mp.register_script_message('call_button_${button.id}_long', button${button.id}lo
       unawaited(_yhDiagnoseOpenFailure(msg));
       _yhNextServer(tr('lỗi phát'));
     });
+    // 0.7.2: nút Thử lại / Đổi máy chủ trên khung "Không phát được video"
+    YhPlayerOpenState.retry = () {
+      final p = _video.value;
+      if (p != null && mounted) unawaited(_openMedia(p, _yhCarryPosition()));
+    };
+    YhPlayerOpenState.nextServer = widget.videos.length > 1
+        ? () {
+            _yhFailed.clear();
+            final cur = _video.value?.videoTrack?.id;
+            if (cur != null) _yhFailed.add(cur);
+            _yhSwitching = false;
+            _yhNextServer(tr('chọn tay'));
+          }
+        : null;
   }
 
   Future<void> _yhNextServer(String reason) async {
@@ -1465,6 +1480,7 @@ mp.register_script_message('call_button_${button.id}_long', button${button.id}lo
           return;
         }
         botToast(tr('Đã thử hết các server của tập này'), second: 3);
+        YhPlayerOpenState.failed.value = true; // 0.7.2: ẩn vòng quay
         return;
       }
       // 0.5.7 (U7): while the resume is still pending the engine is at 0 –
@@ -1635,7 +1651,28 @@ mp.register_script_message('call_button_${button.id}_long', button${button.id}lo
 
   final List<String> _yhTempMediaFiles = <String>[];
 
+  /// 0.7.2: lần mở đầu qua proxy cục bộ 127.0.0.1 lỗi → thử lại 1 lần.
+  bool _yhLocalRetryDone = false;
+  bool _yhRetryLocalProxyOnce(String message) {
+    if (_yhLocalRetryDone || !YhPlayerOpenState.isLocalProxyOpenFailure(message)) {
+      return false;
+    }
+    final prefs = _video.value;
+    if (prefs == null || !mounted) return false;
+    _yhLocalRetryDone = true;
+    AppLogger.log(
+      '[Trình phát] Mở qua proxy cục bộ lỗi lần đầu – tự thử lại 1 lần (tập "${widget.episode.name}")',
+      logLevel: LogLevel.info,
+    );
+    final pos = _yhCarryPosition();
+    Future.delayed(const Duration(milliseconds: 1200), () {
+      if (mounted) unawaited(_openMedia(prefs, pos));
+    });
+    return true;
+  }
+
   Future<void> _openMedia(VideoPrefs prefs, [Duration? position]) async {
+    YhPlayerOpenState.failed.value = false; // 0.7.2
     final sessionId = ++_mediaSessionId;
     // 0.5.7 (U7): the position handed over by the floating mini player comes
     // first – initState always passes the stored position explicitly, so the
@@ -2347,6 +2384,8 @@ mp.register_script_message('call_button_${button.id}_long', button${button.id}lo
       final lower = message.toLowerCase();
       if (lower.contains('subtitle') || lower.contains('font')) return;
       if (_handleRejectedSeek(message)) return;
+      if (_yhRetryLocalProxyOnce(message)) return; // 0.7.2
+      YhPlayerOpenState.failed.value = true; // 0.7.2: ẩn vòng quay khi đã lỗi
       _checkpointOnPlaybackError();
       // 0.6.6 (logs 16: "Failed to recognize file format" ×3): mpv got bytes
       // that are not a video – usually a block/expired-link page of the host.
@@ -3681,7 +3720,9 @@ mp.register_script_message('call_button_${button.id}_long', button${button.id}lo
       episodeId: episodeId,
       title:
           '${widget.episode.manga.value?.name ?? ''} – ${widget.episode.name ?? ''}',
+      tempFiles: List<String>.of(_yhTempMediaFiles),
     );
+    _yhTempMediaFiles.clear();
     restoreSystemUI();
     await _retireVideoTexture();
     if (!mounted) return;

@@ -3,7 +3,6 @@ import 'package:mangayomi/yomihub/i18n/yomi_tr.dart';
 import 'package:mangayomi/yomihub/prefs/yomi_prefs.dart';
 import 'package:mangayomi/yomihub/trackers/yomi_tracker_login.dart';
 import 'package:mangayomi/yomihub/trackers/mal_export.dart';
-import 'package:bot_toast/bot_toast.dart';
 import 'package:mangayomi/utils/platform_utils.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';

@@ -59,13 +59,21 @@ class YomiDeadRepos {
       markGone(url, invalidFormatCode, now: now);
 
   static Future<void> markAlive(String url) async {
-    _loggedThisSession.remove(url.trim());
+    final clean = url.trim();
+    _loggedThisSession.remove(clean);
+    _skippedInvalidThisSession.remove(clean);
     final all = _all();
     if (all.remove(url) != null) await YomiPrefs.set(_key, all);
   }
 
   static final Set<String> _loggedThisSession = {};
   static final Set<String> _removalSuggestedThisSession = {};
+  static final Set<String> _skippedInvalidThisSession = {};
+  static bool _invalidSkipSummaryLogged = false;
+
+  /// Number of distinct invalid-format repositories skipped during this session.
+  static int get skippedInvalidCountThisSession =>
+      _skippedInvalidThisSession.length;
 
   /// Metadata about a tracked dead/invalid repository, or null if not recorded.
   static ({
@@ -134,17 +142,32 @@ class YomiDeadRepos {
     );
   }
 
-  /// Logs a skipped dead/invalid repository at most once per session per [url].
+  /// Logs a skipped dead/invalid repository at most once per session.
+  ///
+  /// Invalid-format repositories collapse to a single summary INFO log line per
+  /// session across all skipped invalid repos so multi-repo setups (e.g.
+  /// Suwayomi / broken JSON repos) do not flood the log.
   static void logSkipOnce(String url, {bool? invalid}) {
-    final isInvalid = invalid ?? (codeOf(url) == invalidFormatCode);
-    if (!markLoggedOnce(url)) return;
+    final clean = url.trim();
+    final isInvalid = invalid ?? (codeOf(clean) == invalidFormatCode);
+    if (!markLoggedOnce(clean)) return;
+    if (isInvalid) {
+      _skippedInvalidThisSession.add(clean);
+      if (_invalidSkipSummaryLogged) return;
+      _invalidSkipSummaryLogged = true;
+      AppLogger.logOnce(
+        'repo-dead-skip-invalid-session',
+        '[Kho tiện ích] Bỏ qua kho $clean – đã trả về chỉ mục không hợp lệ ${strikes(clean)} lần liên tiếp '
+        '(sẽ thử lại sau 3 ngày; các kho lỗi chỉ mục khác trong phiên cũng được bỏ qua tự động). Xoá kho trong Duyệt › Kho tiện ích nếu không dùng nữa.',
+        logLevel: LogLevel.info,
+        always: true,
+      );
+      return;
+    }
     AppLogger.logOnce(
-      'repo-dead-skip:$url',
-      isInvalid
-          ? '[Kho tiện ích] Bỏ qua kho $url – đã trả về chỉ mục không hợp lệ ${strikes(url)} lần liên tiếp '
-                '(sẽ thử lại sau 3 ngày). Xoá kho trong Duyệt › Kho tiện ích nếu không dùng nữa.'
-          : '[Kho tiện ích] Bỏ qua kho $url – đã báo không tồn tại ${strikes(url)} lần liên tiếp '
-                '(sẽ thử lại sau 3 ngày). Xoá kho trong Duyệt › Kho tiện ích nếu không dùng nữa.',
+      'repo-dead-skip:$clean',
+      '[Kho tiện ích] Bỏ qua kho $clean – đã báo không tồn tại ${strikes(clean)} lần liên tiếp '
+      '(sẽ thử lại sau 3 ngày). Xoá kho trong Duyệt › Kho tiện ích nếu không dùng nữa.',
       logLevel: LogLevel.info,
       always: true,
     );
@@ -154,6 +177,8 @@ class YomiDeadRepos {
   static void resetSessionLogsForTest() {
     _loggedThisSession.clear();
     _removalSuggestedThisSession.clear();
+    _skippedInvalidThisSession.clear();
+    _invalidSkipSummaryLogged = false;
   }
 
   /// Repos currently being skipped (for the Extension repos screen).
