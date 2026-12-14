@@ -270,3 +270,16 @@ un_058_main.ps1) cần hỗ trợ tham số lọc bước (-RunSteps) kết hợ
 - **"Không xem được phim" có 2 nguyên nhân khác nhau**: CDN trả 403 (lỗi nguồn) và DNS nhà mạng chặn tên miền (NXDOMAIN, DoH phân giải được). Kiểm `nslookup` + DoH trước khi sửa trình phát. Lần mở đầu qua proxy 127.0.0.1 có thể lỗi chập chờn – mở lại phát được (để 0.7.2).
 - **adb với Note 9 chập chờn qua USB** dù Windows vẫn thấy ADB Interface: thêm `adb wait-for-device`, kiểm `adb devices` ngay trước mỗi lần chạy, đổi cáp/cổng.
 - **Sửa changelog sau khi đóng gói ⇒ phải chạy lại `pack` (+`a6copy`,`verify`)**; pack tạo lại Setup.exe/appxbundle nên SHA đổi → cập nhật README/website theo `SHA256SUMS` mới, không dùng số cũ.
+
+## Bài học 0.7.2 (14/12/2026)
+- **Script kiểm chép tệp "đã đổi" phải so với tag bản trước (`v0.7.1`), không so với HEAD**: tự lưu 5 phút commit liên tục nên `git diff HEAD` rỗng → tệp mới không được chép sang thư mục dựng (lỗi "không tìm thấy library_template.dart").
+- **Bản vá tác nhân chỉ qua `git apply --check` là CHƯA đủ**: I/07 trùng tên `HttpRequest/HttpHeaders` (`dart:io` vs `rhttp`) → không biên dịch; L/01 gọi hàm đã đổi tên; test gọi API không tồn tại (`YomiHive.init`, `YomiPrefs.close`, `Source.sourceCodeLanguage`). Bắt buộc `flutter analyze` + chạy test trên máy dựng trước khi coi là áp xong.
+- **Hai bản vá viết riêng có thể không khớp nhau**: I/06 thêm `logSkipOnce` + bộ đếm, L/04 đổi đường gọi sang `logGoneSummaryOnce` → bộ đếm của I/06 luôn 0. Khi áp nhiều nhóm chạm cùng tệp, chạy test của CẢ hai nhóm sau khi áp xong toàn bộ.
+- **`Timer` trong singleton tĩnh làm hỏng `testWidgets`** ("A Timer is still pending…"): chỉ hẹn giờ lưu khi kho đã mở (`_box != null`), `resetForTest` huỷ timer.
+- **Windows: Hive còn giữ tệp → `tearDownAll` xoá thư mục tạm lỗi errno 32**: bọc try/`FileSystemException`.
+- **`Isar.open` trong test phải đủ schema phụ thuộc**: `SettingsSchema` cần `SourceSchema` (+History, Track) – thiếu là IsarError ngay lúc mở.
+- **Băm icon**: `Get-FileHash` trả chữ HOA, Python `hashlib` chữ thường → thống nhất chữ thường khi ghi JSON và khi so.
+- **Không gọi `flutter` trong job nhanh (`pending_fast`)**: `flutter --version` có thể treo tới hết giờ job (tải lại SDK/telemetry).
+- **Git trong job dùng `GIT_CONFIG_GLOBAL=D:\yh\.gitconfig`** báo "Author identity unknown" → job commit dùng git hệ thống `C:\Program Files\Git\cmd` như autosave.
+- **Windows ARM64**: Flutter chỉ dựng ARM64 trên máy chủ ARM64; máy chủ x64 không dựng chéo được → phát hành x64, ghi giới hạn (Windows 11 ARM chạy x64 qua giả lập). Win7/8, x86, ARM32 không khả thi.
+- **Đối tượng Isar giữ trong `manga.value` là bản chụp lúc nạp**: hiển thị hay `save()` lại đối tượng cũ sẽ ghi đè trạng thái mới hơn (đánh dấu, `lastPageRead`). Đọc lại theo lô (`getAllByIds`) trước khi hiển thị/ghi.

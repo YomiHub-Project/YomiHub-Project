@@ -168,3 +168,10 @@ Mỗi phiên thêm một mục MỚI Ở CUỐI: ngày · phiên bản · tác n
 - Để dành 0.7.2: thông báo che phim + nút Thông báo; lần mở phim đầu qua proxy có thể lỗi; danh sách chương đánh dấu cũ; MP4 trực tiếp qua DoH. Xem 11 mục O.
 - Dọn máy 17:48–17:52 theo đồng ý: xoá 7,4 GB bản cũ/tệp tạm (đã kiểm có trên Releases).
 - 20:44 chủ dự án yêu cầu tắt hết tác vụ nền: tắt Task Scheduler '\YomiHub runners', STOP_AUTOSAVE_071 + dừng tiến trình autosave/watchdog, adb/sdb kill-server, tạo jobs\STOP + STOP_FAST (2 bộ chạy việc thoát). Không còn lời nhắc YomiHub nào của Claude. Phiên sau: bật lại task 'YomiHub runners' + xoá jobs\STOP, STOP_FAST trước khi giao job; ghi chú này chưa được đẩy lên GitHub (autosave đã tắt) – commit ở đầu phiên sau.
+
+## 14/12/2026 – YomiHub 0.7.2 (15:35– , Claude Opus 5.5 điều phối + Google Antigravity /swarm r1, r2)
+- 15:35–15:51 nhận yêu cầu 0.7.2, tóm tắt + 2 lượt chốt (Windows x64 + thử ARM64; kiểm từng mục sheet; logo A; bố cục mẫu mặc định + công tắc; Lịch sử theo thư viện). Mọi quyết định: `audit/audit-0.7.2/input/REQUEST_072.md`.
+- 16:00–16:35 nút Thông báo + chặn thông báo đè, logo A (96 tệp), Mẫu Thư Viện / Mẫu Extension, trình phát (thử lại proxy, khung lỗi, MP4 qua DoH), Issue #3 mục 2. Áp Antigravity r1 (I, L, T). Kiểm c1–c4 (sửa lỗi biên dịch bản vá).
+- 16:06 kiểm Note 9 kết nối theo yêu cầu.
+- 16:39–17:02 kiểm c5–c8: 5 tệp test hỏng → sửa (timer, 2 bản vá kho không khớp, errno 32, schema Isar, marker vBook); áp Antigravity r2 (7 bản vá rà mã + Tizen + i18n 65 ngôn ngữ); sửa hộp danh sách chương (việc tồn 0.7.1). c6/c7/c8 ĐẠT.
+- 17:03 khởi chạy dây chuyền `run_072_main.ps1` (WMI, PID 28704).
