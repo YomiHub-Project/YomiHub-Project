@@ -1,3 +1,4 @@
+import 'package:mangayomi/yomihub/library/library_template.dart';
 import 'package:flutter/material.dart';
 import 'package:mangayomi/yomihub/ui/liquid_glass.dart';
 import 'package:mangayomi/yomihub/ui/ui_style.dart';
@@ -110,6 +111,8 @@ class AppearanceScreen extends ConsumerWidget {
                 const YomiUiStyleTile(),
                 // YomiHub 0.6.2: Bộ lọc mới / Bộ lọc cũ
                 const YomiFilterStyleTile(),
+                // YomiHub 0.7.2: "Mẫu Thư Viện" / "Mẫu Extension"
+                const YhTemplateLayoutTile(),
                 // YomiHub 0.1.5
                 const LiquidGlassSettings(),
                 if (isTv)

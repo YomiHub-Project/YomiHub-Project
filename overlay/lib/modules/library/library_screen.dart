@@ -1,5 +1,7 @@
 // ignore_for_file: use_build_context_synchronously
 
+import 'package:mangayomi/yomihub/library/library_template.dart';
+import 'package:mangayomi/modules/library/widgets/library_settings_sheet.dart';
 import 'dart:async';
 
 import 'package:flutter/material.dart';
@@ -129,6 +131,12 @@ class _LibraryScreenState extends ConsumerState<LibraryScreen>
       loading: () => const ProgressCenter(),
     );
   }
+
+  /// 0.7.2: bố cục "Mẫu Thư Viện" (tắt khi tìm kiếm / chọn nhiều để lưới rộng).
+  bool get _useTemplate =>
+      YhTemplateLayout.enabled &&
+      !_isSearch &&
+      !ref.read(isLongPressedStateProvider);
 
   Widget _buildWithSettings(Settings settings) {
     // On Android TV the anime library shows the dedicated rows-based home
@@ -360,7 +368,25 @@ class _LibraryScreenState extends ConsumerState<LibraryScreen>
                       setState(() => _ignoreFiltersOnSearch = val),
                   vsync: this,
                 ),
-                body: bodyForCategory(),
+                body: _useTemplate
+                    ? Column(
+                        crossAxisAlignment: CrossAxisAlignment.stretch,
+                        children: [
+                          YhLibraryTemplateHeader(
+                            itemType: widget.itemType,
+                            filterActive: !isNotFiltering,
+                            onFilter: () => showLibrarySettingsSheet(
+                              context: context,
+                              vsync: this,
+                              settings: settings,
+                              itemType: widget.itemType,
+                              entries: man,
+                            ),
+                          ),
+                          Expanded(child: bodyForCategory()),
+                        ],
+                      )
+                    : bodyForCategory(),
               );
             },
             error: (error, _) => ErrorText(error),
@@ -467,6 +493,19 @@ class _LibraryScreenState extends ConsumerState<LibraryScreen>
         body: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
+            // YomiHub 0.7.2 – sheet "Mẫu Thư Viện": Bộ lọc · Lịch sử · đường kẻ.
+            if (_useTemplate)
+              YhLibraryTemplateHeader(
+                itemType: widget.itemType,
+                filterActive: !isNotFiltering,
+                onFilter: () => showLibrarySettingsSheet(
+                  context: context,
+                  vsync: this,
+                  settings: settings,
+                  itemType: widget.itemType,
+                  entries: man,
+                ),
+              ),
             _buildCategoryTabs(
               entr: entr,
               showNumbersOfItems: showNumbersOfItems,
@@ -500,11 +539,20 @@ class _LibraryScreenState extends ConsumerState<LibraryScreen>
     final historyTitle = widget.itemType == ItemType.anime
         ? tr('Lịch Sử Xem')
         : tr('Lịch Sử Đọc');
+    final chips = _useTemplate;
+    Widget chip(Widget t) => chips ? YhChipTabStyle.wrap(context, t) : t;
     return TabBar(
       isScrollable: true,
       controller: tabBarController,
+      // 0.7.2 – "Mẫu Thư Viện": Danh mục dạng nút bo tròn.
+      tabAlignment: chips ? TabAlignment.start : null,
+      indicator: chips ? YhChipTabStyle.indicator(context) : null,
+      indicatorSize: chips ? TabBarIndicatorSize.tab : null,
+      dividerColor: chips ? Colors.transparent : null,
+      labelPadding: chips ? const EdgeInsets.symmetric(horizontal: 4, vertical: 4) : null,
+      padding: chips ? const EdgeInsets.symmetric(horizontal: 8) : null,
       tabs: [
-        Row(
+        chip(Row(
           children: [
             Tab(text: historyTitle),
             if (showNumbersOfItems) ...[
@@ -512,12 +560,12 @@ class _LibraryScreenState extends ConsumerState<LibraryScreen>
               _DefaultCategoryBadge(itemType: widget.itemType),
             ],
           ],
-        ),
+        )),
         for (var i = 0; i < entr.length; i++)
           GestureDetector(
             // 0.6.6 (A7): long-press a category tab → its own display / sort
             onLongPress: () => _editCategoryDisplay(context, entr[i].name ?? ''),
-            child: Row(
+            child: chip(Row(
             children: [
               if (CategoryDisplayStore.of(widget.itemType, entr[i].name) != null)
                 const Padding(
@@ -530,7 +578,7 @@ class _LibraryScreenState extends ConsumerState<LibraryScreen>
                 badgeForCategory(entr[i].id!),
               ],
             ],
-          ),
+          )),
           ),
       ],
     );
