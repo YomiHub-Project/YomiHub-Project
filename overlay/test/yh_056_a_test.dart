@@ -477,7 +477,7 @@ void main() {
         modern: true,
       );
       expect(classic, [kLibraryHubNav, kNoticesNav, '/booru', '/updates', '/browse', '/more']);
-      expect(modern, [kLibraryHubNav, '/booru', kActivityNav, '/browse', '/more']);
+      expect(modern, [kLibraryHubNav, kNoticesNav, '/booru', kActivityNav, '/browse', '/more']);
       expect(navKeyForLocation('/history', modern), kActivityNav);
       expect(navKeyForLocation('/updates', modern), kActivityNav);
       // classic: History is opened from "More" and is not on the bar
@@ -525,7 +525,7 @@ void main() {
           tv: true,
           modern: true,
         ),
-        [kLibraryHubNav, '/updates', '/history', '/browse', '/more'],
+        [kLibraryHubNav, kNoticesNav, '/updates', '/history', '/browse', '/more'],
       );
     });
 
