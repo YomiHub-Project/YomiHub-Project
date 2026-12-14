@@ -3091,7 +3091,7 @@ mp.register_script_message('call_button_${button.id}_long', button${button.id}lo
           if (_video.value?.videoTrack?.id == quality.videoTrack?.id) return;
           // 0.5.7 (U7): keep the position across the switch.
           final resume = _yhCarryPosition();
-          _setCurrentPosition(true);
+          unawaited(_setCurrentPositionAsync(true)); // 0.7.2 (L1: không ghi Isar đồng bộ)
           if (quality.isLocal && widget.isLocal) {
             _video.value = quality;
             unawaited(_player.setVideoTrack(quality.videoTrack!));

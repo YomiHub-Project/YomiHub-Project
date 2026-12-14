@@ -226,6 +226,8 @@ class YomiDeadRepos {
   static void logGoneSummaryOnce(String url, {bool? invalid, DateTime? now}) {
     final clean = url.trim();
     final isInvalid = invalid ?? (codeOf(clean) == invalidFormatCode);
+    // 0.7.2 (hợp nhất bản vá I/06 + L/04): vẫn đếm kho sai định dạng bị bỏ qua.
+    if (isInvalid) _skippedInvalidThisSession.add(clean);
     if (!markLoggedOnce(clean)) return;
     if (!_loggedThisSession.add('__dead_skip_summary__')) return;
     final current = now ?? DateTime.now();
@@ -239,7 +241,7 @@ class YomiDeadRepos {
                     '(sẽ thử lại sau 3 ngày). Xoá kho trong Duyệt › Kho tiện ích nếu không dùng nữa.'
               : '[Kho tiện ích] Bỏ qua kho $clean – đã báo không tồn tại ${strikes(clean)} lần liên tiếp '
                     '(sẽ thử lại sau 3 ngày). Xoá kho trong Duyệt › Kho tiện ích nếu không dùng nữa.')
-        : '[Kho tiện ích] Bỏ qua ${urls.length} kho không còn hoạt động trong phiên này '
+        : '[Kho tiện ích] Bỏ qua ${urls.length} kho không còn hoạt động${urls.any((u) => codeOf(u) == invalidFormatCode) ? ' hoặc trả về chỉ mục không hợp lệ' : ''} trong phiên này '
               '(${urls.map((u) {
                 final uri = Uri.tryParse(u);
                 return uri != null && uri.host.isNotEmpty ? '${uri.host}${uri.path}' : u;

@@ -205,7 +205,7 @@ banner(640, 360, os.path.join(ROOT, 'assets', 'logo', 'tv_banner.png'))
 hashes = {}
 for p in written:
     rel = os.path.relpath(p, ROOT).replace(os.sep, '/')
-    hashes[rel] = hashlib.sha256(open(p, 'rb').read()).hexdigest().upper()
+    hashes[rel] = hashlib.sha256(open(p, "rb").read()).hexdigest()
 json.dump(hashes, open(os.path.join(ROOT, 'scripts', 'media', 'icon_hashes_072.json'), 'w'), indent=1, ensure_ascii=False)
 
 

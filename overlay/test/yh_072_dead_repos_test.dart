@@ -3,6 +3,7 @@ import 'dart:io';
 import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:mangayomi/models/manga.dart';
+import 'package:mangayomi/models/settings.dart';
 import 'package:mangayomi/models/source.dart';
 import 'package:mangayomi/services/fetch_sources_list.dart';
 import 'package:mangayomi/utils/log/logger.dart';
@@ -18,15 +19,16 @@ void main() {
 
   setUpAll(() async {
     tmp = await Directory.systemTemp.createTemp('yh_072_dead_repos_test_');
-    const MethodChannel(
-      'plugins.flutter.io/path_provider',
-    ).setMockMethodCallHandler((call) async => tmp.path);
-    await YomiHive.init();
+    TestDefaultBinaryMessengerBinding.instance.defaultBinaryMessenger
+        .setMockMethodCallHandler(
+          const MethodChannel('plugins.flutter.io/path_provider'),
+          (_) async => tmp.path,
+        );
+    await YomiHive.ensure();
     await YomiPrefs.open();
   });
 
   tearDownAll(() async {
-    await YomiPrefs.close();
     if (tmp.existsSync()) {
       await tmp.delete(recursive: true);
     }

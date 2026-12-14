@@ -17,15 +17,16 @@ void main() {
 
   setUpAll(() async {
     tmp = await Directory.systemTemp.createTemp('yh_072_vbook_test_');
-    const MethodChannel(
-      'plugins.flutter.io/path_provider',
-    ).setMockMethodCallHandler((call) async => tmp.path);
-    await YomiHive.init();
+    TestDefaultBinaryMessengerBinding.instance.defaultBinaryMessenger
+        .setMockMethodCallHandler(
+          const MethodChannel('plugins.flutter.io/path_provider'),
+          (_) async => tmp.path,
+        );
+    await YomiHive.ensure();
     await YomiPrefs.open();
   });
 
   tearDownAll(() async {
-    await YomiPrefs.close();
     if (tmp.existsSync()) {
       await tmp.delete(recursive: true);
     }
@@ -41,7 +42,6 @@ void main() {
       name: name,
       version: version,
       sourceCodeUrl: url,
-      sourceCodeLanguage: SourceCodeLanguage.javascript,
       itemType: ItemType.novel,
       additionalParams: 'vbook',
       repo: repo,

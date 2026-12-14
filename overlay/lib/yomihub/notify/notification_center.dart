@@ -245,6 +245,7 @@ class YhNotificationCenter {
   }
 
   static void _scheduleSave() {
+    if (_box == null) return; // chưa mở kho lưu (test / trước khởi động): không hẹn giờ
     _saveTimer?.cancel();
     _saveTimer = Timer(const Duration(seconds: 2), () {
       final box = _box;
