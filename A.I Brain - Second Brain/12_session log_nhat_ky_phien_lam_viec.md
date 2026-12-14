@@ -167,3 +167,4 @@ Mỗi phiên thêm một mục MỚI Ở CUỐI: ngày · phiên bản · tác n
 - Antigravity: r1 13 bản vá (4 hồi quy đã sửa), r2 i18n/changelog/review/AVD script (2 lỗi đã sửa), r3 dừng (hoãn 0.7.2), r4 tài liệu phát hành (đã duyệt, sửa SHA sau đóng gói lại).
 - Để dành 0.7.2: thông báo che phim + nút Thông báo; lần mở phim đầu qua proxy có thể lỗi; danh sách chương đánh dấu cũ; MP4 trực tiếp qua DoH. Xem 11 mục O.
 - Dọn máy 17:48–17:52 theo đồng ý: xoá 7,4 GB bản cũ/tệp tạm (đã kiểm có trên Releases).
+- 20:44 chủ dự án yêu cầu tắt hết tác vụ nền: tắt Task Scheduler '\YomiHub runners', STOP_AUTOSAVE_071 + dừng tiến trình autosave/watchdog, adb/sdb kill-server, tạo jobs\STOP + STOP_FAST (2 bộ chạy việc thoát). Không còn lời nhắc YomiHub nào của Claude. Phiên sau: bật lại task 'YomiHub runners' + xoá jobs\STOP, STOP_FAST trước khi giao job; ghi chú này chưa được đẩy lên GitHub (autosave đã tắt) – commit ở đầu phiên sau.
