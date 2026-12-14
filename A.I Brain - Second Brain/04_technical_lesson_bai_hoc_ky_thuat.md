@@ -283,3 +283,9 @@ un_058_main.ps1) cần hỗ trợ tham số lọc bước (-RunSteps) kết hợ
 - **Git trong job dùng `GIT_CONFIG_GLOBAL=D:\yh\.gitconfig`** báo "Author identity unknown" → job commit dùng git hệ thống `C:\Program Files\Git\cmd` như autosave.
 - **Windows ARM64**: Flutter chỉ dựng ARM64 trên máy chủ ARM64; máy chủ x64 không dựng chéo được → phát hành x64, ghi giới hạn (Windows 11 ARM chạy x64 qua giả lập). Win7/8, x86, ARM32 không khả thi.
 - **Đối tượng Isar giữ trong `manga.value` là bản chụp lúc nạp**: hiển thị hay `save()` lại đối tượng cũ sẽ ghi đè trạng thái mới hơn (đánh dấu, `lastPageRead`). Đọc lại theo lô (`getAllByIds`) trước khi hiển thị/ghi.
+
+## 14/12/2026 (0.7.2 phiên 2) – job PowerShell cho Note 9
+- Job `.ps1` có chữ tiếng Việt (nhãn "Thông báo", "Cài đặt"…) **phải có BOM UTF-8**: PowerShell 5 đọc tệp không BOM theo ANSI → nhãn thành ký tự lỗi → `Khong thay nhan`. Khi tạo job từ VM: `printf '\xef\xbb\xbf' > job.ps1` rồi mới ghi nội dung.
+- PowerShell không phân biệt hoa thường: tham số hàm `$t` đè biến script `$T` (đường dẫn `note9_ui_072.ps1`) → "The term 'Thư viện' is not recognized". Đặt tên biến đường dẫn rõ ràng (`$Scr`), tham số hàm `$act,$txt,$dst`.
+- Thoát trình phát: Back 1 lần là về màn trước; Back 2 lần ra màn hình chính nhưng phim vẫn phát nền → cổng foreground của `note9_ui_072.ps1` dừng và tạo `antigravity/STOP_DEVICE.txt` – nhớ xoá trong job sau.
+- `screencap` không chụp được lớp video mpv (ảnh đen 0,0) – chứng minh phát bằng thanh tiến trình tăng giữa 2 ảnh + `dumpsys audio state:started`.
