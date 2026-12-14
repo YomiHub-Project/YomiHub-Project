@@ -81,7 +81,7 @@ void main() {
         tv: false,
         modern: false,
       );
-      expect(nav, [kLibraryHubNav, '/booru', '/updates', '/browse', '/more']);
+      expect(nav, [kLibraryHubNav, kNoticesNav, '/booru', '/updates', '/browse', '/more']);
       expect(nav.where((e) => kLibraryHubRoutes.contains(e)), isEmpty);
     });
 
@@ -100,7 +100,7 @@ void main() {
         tv: false,
         modern: false,
       );
-      expect(nav, ['/updates', kLibraryHubNav, '/browse', '/more']);
+      expect(nav, ['/updates', kLibraryHubNav, kNoticesNav, '/browse', '/more']);
     });
 
     test('sub-tabs follow the navigation order', () {
@@ -150,7 +150,7 @@ void main() {
         tv: true,
         modern: false,
       );
-      expect(nav, [kLibraryHubNav, '/updates', '/browse', '/more']);
+      expect(nav, [kLibraryHubNav, kNoticesNav, '/updates', '/browse', '/more']);
       expect(nav.contains('/booru'), isFalse);
     });
 
@@ -172,7 +172,7 @@ void main() {
         tv: false,
         modern: false,
       );
-      expect(nav, ['/booru', '/updates', '/browse', '/more', '/trackerLibrary']);
+      expect(nav, ['/booru', kNoticesNav, '/updates', '/browse', '/more', '/trackerLibrary']);
     });
 
     test('location → navigation entry', () {
@@ -476,7 +476,7 @@ void main() {
         tv: false,
         modern: true,
       );
-      expect(classic, [kLibraryHubNav, '/booru', '/updates', '/browse', '/more']);
+      expect(classic, [kLibraryHubNav, kNoticesNav, '/booru', '/updates', '/browse', '/more']);
       expect(modern, [kLibraryHubNav, '/booru', kActivityNav, '/browse', '/more']);
       expect(navKeyForLocation('/history', modern), kActivityNav);
       expect(navKeyForLocation('/updates', modern), kActivityNav);
@@ -494,7 +494,7 @@ void main() {
           tv: false,
           modern: true,
         ),
-        [kLibraryHubNav, '/booru', '/updates', '/browse', '/more'],
+        [kLibraryHubNav, kNoticesNav, '/booru', '/updates', '/browse', '/more'],
       );
       expect(
         activityTabs(

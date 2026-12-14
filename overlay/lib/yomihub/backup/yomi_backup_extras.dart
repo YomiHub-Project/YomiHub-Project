@@ -65,7 +65,13 @@ class YomiBackupExtras {
     required bool hasExtensionPrefs,
     bool includeSensitive = false,
   }) async {
-    final s = await settingsRepository.currentAsync ?? settingsRepository.currentOrNull;
+    Settings? s;
+    try {
+      s = await settingsRepository.currentAsync;
+    } catch (_) {
+      // Isar chưa mở (test / khôi phục sớm) – giống currentOrNull của 0.7.1.
+    }
+    s ??= settingsRepository.currentOrNull;
     final out = <String, dynamic>{
       'version': 1,
       'repos': {

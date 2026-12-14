@@ -129,7 +129,9 @@ List<String> buildMainNav({
   // 0.7.2: chuông Thông báo ngay sau Thư viện (thanh dọc: ngay dưới).
   out.remove(kNoticesNav);
   final lib = out.indexOf(kLibraryHubNav);
-  out.insert(lib == -1 ? 0 : lib + 1, kNoticesNav);
+  // Không có Thư viện (mọi thư viện tắt): đặt sau mục đầu tiên để tab mở
+  // mặc định vẫn là mục đầu như trước, không phải Thông báo.
+  out.insert(lib != -1 ? lib + 1 : (out.isEmpty ? 0 : 1), kNoticesNav);
   return out;
 }
 

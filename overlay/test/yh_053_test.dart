@@ -40,7 +40,8 @@ void main() {
       expect(YomiPlayerNet.isProgressive('https://cdn.x/a/b.mp4?token=1'), isTrue);
       expect(YomiPlayerNet.isProgressive('https://cdn.x/a/index.m3u8'), isFalse);
       final shorts = _read('lib/yomihub/player/yomi_shorts.dart');
-      expect(shorts, contains('await YomiPlayerNet.apply(p, widget.source.id, url: v.url);'));
+      // 0.7.2: URL có thể là tệp tạm của luồng data: (resolved.resource)
+      expect(shorts, matches(RegExp(r'await YomiPlayerNet\.apply\(\s*p,\s*widget\.source\.id,\s*url:')));
       expect(shorts, contains('_proxiedMedia.remove(p)'));
       expect(_read('lib/modules/anime/anime_player_view.dart'), contains('YomiPlayerNet.apply('));
     });
