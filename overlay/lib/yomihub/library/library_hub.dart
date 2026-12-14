@@ -14,6 +14,9 @@ library;
 /// Pseudo destination "Thư Viện" of the navigation bar / rail.
 const kLibraryHubNav = '_libraryHub';
 
+/// YomiHub 0.7.2: nút Thông báo – luôn đứng ngay sau (dưới) Thư viện.
+const kNoticesNav = '/notifications';
+
 /// Pseudo destination "Hoạt động" (Updates + History, Mangayomi layout).
 const kActivityNav = '_activity';
 
@@ -123,6 +126,10 @@ List<String> buildMainNav({
   if (libs.isNotEmpty && !out.contains(kLibraryHubNav)) {
     out.insert(0, kLibraryHubNav);
   }
+  // 0.7.2: chuông Thông báo ngay sau Thư viện (thanh dọc: ngay dưới).
+  out.remove(kNoticesNav);
+  final lib = out.indexOf(kLibraryHubNav);
+  out.insert(lib == -1 ? 0 : lib + 1, kNoticesNav);
   return out;
 }
 

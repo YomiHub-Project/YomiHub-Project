@@ -98,6 +98,7 @@ import 'package:mangayomi/modules/more/settings/general/providers/memory_probe_p
 import 'package:mangayomi/modules/widgets/memory_overlay.dart';
 import 'package:mangayomi/modules/widgets/app_ui_scale.dart';
 import 'package:mangayomi/modules/more/settings/appearance/providers/app_ui_scale_state_provider.dart';
+import 'package:mangayomi/yomihub/notify/notification_center.dart';
 
 late Isar isar;
 DiscordRPC? discordRpc;
@@ -317,6 +318,7 @@ Future<void> _postLaunchInit(StorageProvider storage) async {
   // 0.2.1: Hive is initialised before runApp (see main); just make sure.
   await YomiHive.ensure();
   await YomiPrefs.open();
+  unawaited(YhNotificationCenter.load()); // 0.7.2: nút Thông báo
   YomiUrlOverride.init(); // 0.2.1: forced URL map → native extension runtimes
   YomiPrefs.changes.value++; // theme (Liquid Glass) re-reads its prefs
   // YomiHub 0.1.7: optional mangayomi:// handler on Windows (custom buttons)
@@ -573,7 +575,10 @@ class _MyAppState extends ConsumerState<MyApp>
           scale: ref.watch(appUiScaleStateProvider),
           child: content,
         );
-        final base = BotToastInit()(context, scaledChild);
+        final base = BotToastInit()(
+          context,
+          YhScaffoldMessenger(child: scaledChild), // 0.7.2: SnackBar → Thông báo
+        );
         final withBackHandler = !isMobile
             ? _MouseBackButtonHandler(router: router, child: base)
             : base;

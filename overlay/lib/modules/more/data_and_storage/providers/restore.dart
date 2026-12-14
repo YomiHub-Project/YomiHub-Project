@@ -61,6 +61,7 @@ import 'package:mangayomi/utils/constant.dart';
 import 'package:mangayomi/utils/error_toast.dart';
 import 'package:protobuf/protobuf.dart';
 import 'package:riverpod_annotation/riverpod_annotation.dart';
+import 'package:mangayomi/yomihub/notify/notification_center.dart';
 part 'restore.g.dart';
 
 @riverpod
@@ -233,7 +234,7 @@ Future<void> _uploadToSyncServerIfConnected(
 }
 
 void showBotToast(String text) {
-  BotToast.showNotification(
+  yhShowNotification(
     animationDuration: const Duration(milliseconds: 200),
     animationReverseDuration: const Duration(milliseconds: 200),
     duration: const Duration(seconds: 5),

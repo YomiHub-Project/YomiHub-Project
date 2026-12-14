@@ -86,6 +86,7 @@ import 'package:path_provider/path_provider.dart';
 import 'package:share_plus/share_plus.dart';
 import 'package:super_sliver_list/super_sliver_list.dart';
 import 'package:window_manager/window_manager.dart' show windowManager;
+import 'package:mangayomi/yomihub/notify/notification_center.dart';
 
 class AnimePlayerView extends riv.ConsumerStatefulWidget {
   final int episodeId;
@@ -3102,7 +3103,7 @@ mp.register_script_message('call_button_${button.id}_long', button${button.id}lo
     }
     _fit.value = fit;
     _key.currentState?.update(fit: fit);
-    BotToast.showText(
+    yhToastText(
       onlyOne: true,
       align: const Alignment(0, 0.90),
       duration: const Duration(seconds: 1),
@@ -3732,7 +3733,7 @@ mp.register_script_message('call_button_${button.id}_long', button${button.id}lo
           '[Trình phát] Không bật được Hình trong hình: $e',
           logLevel: LogLevel.warning,
         );
-        BotToast.showText(
+        yhToastText(
           text: tr('Không bật được Hình trong hình: {p0}', {'p0': e}),
         );
       }

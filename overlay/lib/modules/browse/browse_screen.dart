@@ -23,6 +23,7 @@ import 'package:mangayomi/modules/browse/providers/browse_initial_tab_provider.d
 import 'package:mangayomi/modules/more/settings/browse/providers/browse_state_provider.dart';
 import 'package:mangayomi/yomihub/browse/yomi_suggestions.dart';
 import 'package:mangayomi/yomihub/i18n/yomi_tr.dart';
+import 'package:mangayomi/yomihub/notify/notification_center.dart';
 
 class BrowseScreen extends ConsumerStatefulWidget {
   const BrowseScreen({super.key});
@@ -219,7 +220,7 @@ class _BrowseScreenState extends ConsumerState<BrowseScreen>
                         .withValues(alpha: 0.4),
                     onPressed: _checkingExtensions ? null : () async {
                       setState(() => _checkingExtensions = true);
-                      BotToast.showText(text: tr('Đang kiểm tra cập nhật tiện ích…'));
+                      yhToastText(text: tr('Đang kiểm tra cập nhật tiện ích…'));
                       try {
                         final repos = ref.read(extensionsRepoStateProvider(tabType));
                         final proxy = ref.read(androidProxyServerStateProvider);
@@ -230,7 +231,7 @@ class _BrowseScreenState extends ConsumerState<BrowseScreen>
                         ));
                         if (!mounted) return;
                         if (result.failures.isEmpty) {
-                          BotToast.showText(
+                          yhToastText(
                             text: tr('Kho thành công: {p0}. Kho lỗi: {p1}.', {
                               'p0': result.ok,
                               'p1': result.failed,
@@ -261,14 +262,14 @@ class _BrowseScreenState extends ConsumerState<BrowseScreen>
                                   'p1': result.failed,
                                   'p2': preview,
                                 });
-                          BotToast.showText(
+                          yhToastText(
                             text: toastText,
                             duration: const Duration(seconds: 5),
                           );
                         }
                       } catch (e) {
                         if (!mounted) return;
-                        BotToast.showText(text: tr('Lỗi kiểm tra cập nhật: {p0}', {'p0': '$e'}));
+                        yhToastText(text: tr('Lỗi kiểm tra cập nhật: {p0}', {'p0': '$e'}));
                       } finally {
                         if (mounted) setState(() => _checkingExtensions = false);
                       }

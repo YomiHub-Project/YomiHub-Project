@@ -26,6 +26,7 @@ import 'package:mangayomi/modules/manga/download/providers/download_provider.dar
 import 'package:bot_toast/bot_toast.dart';
 import 'package:mangayomi/yomihub/share/share_link.dart';
 import 'package:mangayomi/yomihub/extensions/builtin_extensions.dart';
+import 'package:mangayomi/yomihub/notify/notification_center.dart';
 
 /// YomiHub 0.1.8: "Short Video" – full-screen vertical feed (swipe up for
 /// the next clip) for the YouTube and FikFap extensions.
@@ -592,14 +593,14 @@ class _YomiShortsScreenState extends ConsumerState<YomiShortsScreen> {
       if (link != null) {
         setState(() => on ? _favs.add(link) : _favs.remove(link));
       }
-      BotToast.showText(
+      yhToastText(
         text: on
             ? tr('Đã lưu vào {p0}', {'p0': ShortsStore.favouriteCategoryName})
             : tr('Đã bỏ khỏi {p0}', {'p0': ShortsStore.favouriteCategoryName}),
       );
     } catch (e) {
       if (!mounted) return;
-      BotToast.showText(text: '$e');
+      yhToastText(text: '$e');
     }
   }
 
@@ -608,11 +609,11 @@ class _YomiShortsScreenState extends ConsumerState<YomiShortsScreen> {
       final added = await ShortsStore.addToLibrary(context, widget.source, c.item);
       if (!mounted) return;
       if (added) {
-        BotToast.showText(text: tr('Đã thêm vào thư viện'));
+        yhToastText(text: tr('Đã thêm vào thư viện'));
       }
     } catch (e) {
       if (!mounted) return;
-      BotToast.showText(text: '$e');
+      yhToastText(text: '$e');
     }
   }
 
@@ -622,10 +623,10 @@ class _YomiShortsScreenState extends ConsumerState<YomiShortsScreen> {
       if (!mounted) return;
       ref.invalidate(downloadChapterProvider(chapter: ch));
       ref.read(downloadChapterProvider(chapter: ch));
-      BotToast.showText(text: tr('Đã thêm vào hàng tải xuống'));
+      yhToastText(text: tr('Đã thêm vào hàng tải xuống'));
     } catch (e) {
       if (!mounted) return;
-      BotToast.showText(text: '$e');
+      yhToastText(text: '$e');
     }
   }
 

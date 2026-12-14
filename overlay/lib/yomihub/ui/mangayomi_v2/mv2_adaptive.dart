@@ -49,6 +49,7 @@ abstract final class Mv2Adaptive {
     '/browse',
     '/more',
     '/trackerLibrary',
+    '/notifications', // 0.7.2
   };
 
   /// Whether the viewport is at least [wideBreakpoint] logical pixels wide.

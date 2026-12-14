@@ -33,6 +33,7 @@ import 'package:mangayomi/yomihub/browser/browser_screen.dart' show BrowserHisto
 import 'package:riverpod_annotation/riverpod_annotation.dart';
 import 'package:share_plus/share_plus.dart';
 import 'package:path/path.dart' as p;
+import 'package:mangayomi/yomihub/notify/notification_center.dart';
 part 'backup.g.dart';
 
 @riverpod
@@ -68,7 +69,7 @@ Future<void> doBackUp(
     unawaited(CloudBackupService.instance.uploadInBackground(zipPath));
     if (context != null && context.mounted) {
       Navigator.pop(context);
-      BotToast.showNotification(
+      yhShowNotification(
         animationDuration: const Duration(milliseconds: 200),
         animationReverseDuration: const Duration(milliseconds: 200),
         duration: const Duration(seconds: 5),
@@ -110,7 +111,7 @@ Future<void> doBackUp(
     AppLogger.log('[Sao lưu] Tạo bản sao lưu thất bại ($path): $e\n$stack', logLevel: LogLevel.error);
     if (context == null) rethrow;
     if (context.mounted) {
-      BotToast.showNotification(
+      yhShowNotification(
         animationDuration: const Duration(milliseconds: 200),
         animationReverseDuration: const Duration(milliseconds: 200),
         duration: const Duration(seconds: 7),

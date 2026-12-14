@@ -28,6 +28,7 @@ import 'package:mangayomi/utils/platform_utils.dart';
 import 'package:super_sliver_list/super_sliver_list.dart';
 import 'package:mangayomi/yomihub/cloud/cloud_backup_service.dart';
 import 'package:mangayomi/yomihub/cloud/google_logo.dart';
+import 'package:mangayomi/yomihub/notify/notification_center.dart';
 
 class DataAndStorage extends ConsumerWidget {
   /// 0.5.3 (sheet "YomiHub Update" mục 4): true = the "Sao Lưu & Đồng Bộ"
@@ -85,9 +86,9 @@ class DataAndStorage extends ConsumerWidget {
                             }),
                     ),
                     onTap: () async {
-                      BotToast.showText(text: tr('Đang lập chỉ mục tải xuống…'));
+                      yhToastText(text: tr('Đang lập chỉ mục tải xuống…'));
                       final r = await YomiDownloadIndex.run();
-                      BotToast.showText(
+                      yhToastText(
                         text: r == null
                             ? tr('Không lập chỉ mục được (xem Nhật ký ứng dụng)')
                             : tr('Xong: {n} mục trên máy, thêm {a}, gỡ {r} ({s} giây)', {

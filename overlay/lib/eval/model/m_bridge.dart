@@ -39,6 +39,7 @@ import 'package:xpath_selector_html_parser/xpath_selector_html_parser.dart';
 import 'package:encrypt/encrypt.dart' as encrypt;
 import 'package:convert/convert.dart' show hex;
 import 'package:mangayomi/services/anime_extractors/quarkuc_extractor.dart';
+import 'package:mangayomi/yomihub/notify/notification_center.dart';
 
 class WordSet {
   final List<String> words;
@@ -912,53 +913,21 @@ void Function() botToast(
   int maxLines = 6,
   VoidCallback? onDetails,
   String? detailsLabel,
+  YhNoticeKind? kind,
 }) {
-  final context = navigatorKey.currentState?.context;
-  return BotToast.showNotification(
-    onlyOne: onlyOne,
-    dismissDirections: dismissDirections,
-    align: Alignment(alignX, alignY),
-    duration: Duration(seconds: second),
-    animationDuration: Duration(milliseconds: animationDuration),
-    animationReverseDuration: Duration(milliseconds: animationDuration),
-    leading: showIcon
-        ? (_) => Image.asset(
-            (themeDark == null
-                ? appIconAssets[Random().nextInt(2)]
-                : appIconAssets[themeDark ? 0 : 1]),
-            height: 25,
-          )
-        : null,
-    // Capped, because some callers pass an exception and a caller that passes
-    // a stack trace would otherwise paint one over the whole screen.
-    title: (_) => Text(
-      title,
-      style: TextStyle(fontSize: fontSize),
-      maxLines: maxLines,
-      overflow: TextOverflow.ellipsis,
-    ),
-    trailing: hasCloudFlare
-        ? (_) => OutlinedButton.icon(
-            style: OutlinedButton.styleFrom(elevation: 10),
-            onPressed: () {
-              context?.push("/mangawebview", extra: {'url': url, 'title': ''});
-            },
-            label: Text(
-              "Resolve Cloudflare challenge",
-              style: TextStyle(color: context?.secondaryColor),
-            ),
-            icon: const Icon(Icons.public),
-          )
-        : onDetails == null
-        ? null
-        : (cancel) => TextButton(
-            onPressed: () {
-              cancel();
-              onDetails();
-            },
-            child: Text(detailsLabel ?? 'Details'),
-          ),
+  // YomiHub 0.7.2: mọi thông báo vào nút Thông báo (quả chuông), không hiện
+  // đè lên màn hình (chủ dự án 13/12 + sheet "YomiHub Update").
+  YhNotificationCenter.add(
+    title,
+    kind: kind ?? (hasCloudFlare ? YhNoticeKind.cloudflare : YhNoticeKind.info),
+    actionLabel: hasCloudFlare
+        ? 'Resolve Cloudflare challenge'
+        : (onDetails == null ? null : (detailsLabel ?? 'Details')),
+    actionRoute: hasCloudFlare && url != null ? '/mangawebview' : null,
+    actionExtra: hasCloudFlare && url != null ? {'url': url, 'title': ''} : null,
+    action: hasCloudFlare ? null : onDetails,
   );
+  return () {};
 }
 
 (encrypt.Encrypter, encrypt.IV) _encrypt(String keyy, String ivv) {

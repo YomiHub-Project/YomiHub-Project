@@ -21,6 +21,7 @@ import 'package:mangayomi/services/trackers/myanimelist.dart';
 import 'package:mangayomi/services/trackers/simkl.dart';
 import 'package:mangayomi/services/trackers/trakt_tv.dart';
 import 'package:mangayomi/utils/extensions/build_context_extensions.dart';
+import 'package:mangayomi/yomihub/notify/notification_center.dart';
 
 class TrackScreen extends ConsumerWidget {
   const TrackScreen({super.key});
@@ -183,17 +184,17 @@ class TrackScreen extends ConsumerWidget {
                   subtitle: tr('Truyện/phim đang theo dõi trên MyAnimeList và AniList → tệp XML nhập được vào MyAnimeList, AnymeX, Taiga'),
                   icon: Icons.ios_share,
                   onTap: () async {
-                    BotToast.showText(text: tr('Đang xuất danh sách…'));
+                    yhToastText(text: tr('Đang xuất danh sách…'));
                     try {
                       final r = await YomiMalExport.run();
-                      BotToast.showText(
+                      yhToastText(
                         text: r.isEmpty
                             ? tr('Không có mục nào đang theo dõi trên MyAnimeList hoặc AniList để xuất')
                             : '${tr('Đã xuất')}: $r',
                         duration: const Duration(seconds: 8),
                       );
                     } catch (e) {
-                      BotToast.showText(text: '${tr('Xuất thất bại')}: $e');
+                      yhToastText(text: '${tr('Xuất thất bại')}: $e');
                     }
                   },
                 ),

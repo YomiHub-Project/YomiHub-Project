@@ -16,6 +16,7 @@ import 'package:mangayomi/utils/constant.dart';
 import 'package:mangayomi/utils/extensions/build_context_extensions.dart';
 import 'package:mangayomi/utils/log/logger.dart';
 import 'package:mangayomi/yomihub/i18n/yomi_tr.dart';
+import 'package:mangayomi/yomihub/notify/notification_center.dart';
 
 /// Whether there's a sync server configured to ask about (regardless of
 /// whether sync is currently on or off) and, if so, whether it's on.
@@ -659,7 +660,7 @@ void _showImportResultToast(
   String? safetyBackupPath,
 ) {
   final l10n = context.l10n;
-  BotToast.showNotification(
+  yhShowNotification(
     animationDuration: const Duration(milliseconds: 200),
     animationReverseDuration: const Duration(milliseconds: 200),
     duration: const Duration(seconds: 8),

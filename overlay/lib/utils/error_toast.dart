@@ -2,6 +2,7 @@ import 'package:mangayomi/core/navigation/app_navigator.dart';
 import 'package:mangayomi/eval/model/m_bridge.dart';
 import 'package:mangayomi/services/crash_report.dart';
 import 'package:mangayomi/utils/localized_message.dart';
+import 'package:mangayomi/yomihub/notify/notification_center.dart';
 
 /// Tells the reader something went wrong without putting a stack trace on
 /// their screen.
@@ -23,6 +24,7 @@ void toastError(
     maxLines: 3,
     detailsLabel: localizedMessage((l10n) => l10n.error_reports_banner_action),
     onDetails: () => AppNavigator.push('/errorReports'),
+    kind: YhNoticeKind.error,
   );
 }
 

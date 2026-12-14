@@ -89,6 +89,7 @@ import 'package:mangayomi/modules/more/settings/security/security_screen.dart';
 import 'package:mangayomi/services/crash_route_observer.dart';
 import 'package:riverpod_annotation/riverpod_annotation.dart';
 import 'package:cupertino_ui/cupertino_ui.dart';
+import 'package:mangayomi/yomihub/notify/notification_center.dart';
 part 'router.g.dart';
 
 final GlobalKey<NavigatorState> navigatorKey = GlobalKey<NavigatorState>();
@@ -231,6 +232,8 @@ class RouterNotifier extends ChangeNotifier {
         _branch(_genericRoute(name: "updates", child: const UpdatesScreen())),
         _branch(_genericRoute(name: "browse", child: const BrowseScreen())),
         _branch(_genericRoute(name: "more", child: const MoreScreen())),
+        // YomiHub 0.7.2: nút Thông báo (quả chuông) ngay dưới Thư viện
+        _branch(_genericRoute(name: "notifications", child: const YhNotificationsScreen())),
       ],
     ),
     _genericRoute<(Source?, bool)>(

@@ -20,6 +20,7 @@ import 'package:mangayomi/utils/log/logger.dart';
 import 'package:mangayomi/utils/share.dart';
 import 'package:share_plus/share_plus.dart';
 import 'package:url_launcher/url_launcher.dart';
+import 'package:mangayomi/yomihub/notify/notification_center.dart';
 
 class AboutScreen extends ConsumerWidget {
   const AboutScreen({super.key});
@@ -70,11 +71,11 @@ class AboutScreen extends ConsumerWidget {
                       ),
                       ListTile(
                         onTap: () async {
-                          BotToast.showText(text: l10n.searching_for_updates);
+                          yhToastText(text: l10n.searching_for_updates);
                           try {
                             final updateInfo = await performManualUpdateCheck();
                             if (updateInfo != null) {
-                              BotToast.showText(
+                              yhToastText(
                                 text: l10n.new_update_available,
                               );
                               await Future.delayed(const Duration(seconds: 1));
@@ -87,12 +88,12 @@ class AboutScreen extends ConsumerWidget {
                                 );
                               }
                             } else {
-                              BotToast.showText(
+                              yhToastText(
                                 text: l10n.no_new_updates_available,
                               );
                             }
                           } catch (_) {
-                            BotToast.showText(
+                            yhToastText(
                               text: tr(
                                 'Không thể kiểm tra cập nhật. Vui lòng kiểm tra kết nối và thử lại.',
                               ),

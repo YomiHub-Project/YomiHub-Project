@@ -12,6 +12,7 @@ import 'package:mangayomi/yomihub/booru/booru_store.dart';
 import 'package:mangayomi/yomihub/i18n/yomi_tr.dart';
 import 'package:share_plus/share_plus.dart';
 import 'package:url_launcher/url_launcher.dart';
+import 'package:mangayomi/yomihub/notify/notification_center.dart';
 
 /// YomiHub 0.4.4 – Booru App viewer: swipe between posts, pinch / double-tap
 /// zoom, video & GIF playback, favourite, download, share, tags.
@@ -71,7 +72,7 @@ class _BooruViewerState extends State<BooruViewer> {
 
   Future<void> _download() async {
     final path = await store.download(_post, booruClient());
-    BotToast.showText(text: path == null ? tr('Tải xuống thất bại – xem Nhật ký ứng dụng') : tr('Đã lưu: {p0}', {'p0': path}));
+    yhToastText(text: path == null ? tr('Tải xuống thất bại – xem Nhật ký ứng dụng') : tr('Đã lưu: {p0}', {'p0': path}));
   }
 
   void _share() {
@@ -140,7 +141,7 @@ class _BooruViewerState extends State<BooruViewer> {
             onPressed: () {
               Clipboard.setData(ClipboardData(text: _post.fileUrl));
               Navigator.of(ctx).pop();
-              BotToast.showText(text: tr('Đã chép'));
+              yhToastText(text: tr('Đã chép'));
             },
           ),
         ]),

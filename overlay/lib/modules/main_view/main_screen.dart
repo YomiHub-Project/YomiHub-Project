@@ -4,6 +4,7 @@ import 'package:mangayomi/yomihub/perf/perf_watchdog.dart';
 import 'package:mangayomi/yomihub/i18n/yomi_tr.dart';
 import 'package:mangayomi/yomihub/ui/liquid_glass.dart';
 import 'package:mangayomi/yomihub/library/library_hub.dart';
+import 'package:mangayomi/yomihub/notify/notification_center.dart';
 import 'package:mangayomi/yomihub/library/library_hub_bar.dart';
 import 'package:mangayomi/yomihub/prefs/yomi_prefs.dart';
 import 'package:mangayomi/yomihub/ui/ui_style.dart';
@@ -679,6 +680,18 @@ class _MainScreenState extends ConsumerState<MainScreen> {
         ),
       );
     }
+    // YomiHub 0.7.2: nút Thông báo ngay dưới Thư viện.
+    if (dest.contains(kNoticesNav)) {
+      destinations[dest.indexOf(kNoticesNav)] = NavigationRailDestination(
+        padding: isTv ? const EdgeInsets.symmetric(vertical: 6) : null,
+        selectedIcon: const YhNoticeBell(selected: true),
+        icon: const YhNoticeBell(),
+        label: Padding(
+          padding: const EdgeInsets.only(top: 5),
+          child: Text(tr('Thông báo')),
+        ),
+      );
+    }
     if (dest.contains(kActivityNav)) {
       destinations[dest.indexOf(kActivityNav)] = NavigationRailDestination(
         padding: isTv ? const EdgeInsets.symmetric(vertical: 6) : null,
@@ -903,6 +916,13 @@ class _MainScreenState extends ConsumerState<MainScreen> {
         selectedIcon: const Icon(Icons.collections_bookmark),
         icon: const Icon(Icons.collections_bookmark_outlined),
         label: l10n.library,
+      );
+    }
+    if (dest.contains(kNoticesNav)) {
+      destinations[dest.indexOf(kNoticesNav)] = NavigationDestination(
+        selectedIcon: const YhNoticeBell(selected: true),
+        icon: const YhNoticeBell(),
+        label: tr('Thông báo'),
       );
     }
     if (dest.contains(kActivityNav)) {

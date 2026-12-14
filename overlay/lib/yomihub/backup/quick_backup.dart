@@ -12,6 +12,7 @@ import 'package:mangayomi/yomihub/i18n/yomi_tr.dart';
 import 'package:mangayomi/yomihub/prefs/yomi_prefs.dart';
 import 'package:path/path.dart' as p;
 import 'package:path_provider/path_provider.dart';
+import 'package:mangayomi/yomihub/notify/notification_center.dart';
 
 /// YomiHub 0.6.5 (sheet "YomiHub Update" mục 14): a "Sao Lưu" button in the
 /// Library. One tap writes a backup with the items chosen in
@@ -40,7 +41,7 @@ class YomiQuickBackup {
       cloud.lastResults.removeListener(listener);
       final res = cloud.lastResults.value;
       final failed = [for (final r in res) if (r.error != null) r.provider];
-      BotToast.showText(
+      yhToastText(
         text: failed.isEmpty
             ? tr('Đã tải lên đám mây xong')
             : tr('Tải lên đám mây lỗi: {p0} – xem Sao lưu đám mây', {'p0': failed.join(', ')}),
@@ -101,7 +102,7 @@ class YomiQuickBackup {
     // Library): take the container now and never use `ref` after an await.
     final container = ProviderScope.containerOf(context, listen: false);
     if (_running) {
-      BotToast.showText(text: tr('Đang sao lưu, vui lòng chờ…'));
+      yhToastText(text: tr('Đang sao lưu, vui lòng chờ…'));
       return null;
     }
     if (confirm) {
@@ -140,7 +141,7 @@ class YomiQuickBackup {
       );
       await pruneOldBackups(dir.path);
       close();
-      BotToast.showText(
+      yhToastText(
         text: pending
             ? '${tr('Đã sao lưu vào {p0}', {'p0': dir.path})}\n${tr('Đang tải lên đám mây…')}'
             : tr('Đã sao lưu vào {p0}', {'p0': dir.path}),
@@ -151,7 +152,7 @@ class YomiQuickBackup {
       cancelCloudReport?.call();
       close();
       AppLogger.log('[Sao lưu] Nút Sao Lưu trong Thư Viện thất bại: $e\n$st', logLevel: LogLevel.error);
-      BotToast.showText(
+      yhToastText(
         text: tr('Tạo bản sao lưu thất bại: {e}', {'e': e}),
         duration: const Duration(seconds: 6),
       );

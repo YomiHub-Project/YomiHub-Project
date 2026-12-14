@@ -22,6 +22,7 @@ import 'package:mangayomi/repositories/settings_repository.dart';
 import 'package:mangayomi/yomihub/library/local_metadata.dart';
 import 'package:mangayomi/yomihub/prefs/yomi_prefs.dart';
 import 'package:mangayomi/utils/log/logger.dart';
+import 'package:mangayomi/yomihub/notify/notification_center.dart';
 import 'package:riverpod_annotation/riverpod_annotation.dart'; // Annotations for code generation
 part 'file_scanner.g.dart';
 
@@ -449,7 +450,7 @@ Future<void> _scanDirectory(
           coverBytes = await _readMangaFolderCover(ref, subDirs, files);
         }
       } catch (e) {
-        BotToast.showText(
+        yhToastText(
           text: localizedMessage((l10n) => l10n.error_reading_cover_image(e)),
         );
       }
@@ -500,7 +501,7 @@ Future<void> _scanDirectory(
       try {
         meta = parseLocalJson(await File(jf.path).readAsString());
       } catch (e) {
-        BotToast.showText(
+        yhToastText(
           text: localizedMessage((l10n) => l10n.error_reading_metadata(e)),
         );
       }
@@ -566,7 +567,7 @@ Future<void> _scanDirectory(
     // Save all new and changed items to the library
     await mangaRepository.putAll(changedMangas);
   } catch (e) {
-    BotToast.showText(
+    yhToastText(
       text: "Database write error. Manga/Anime couldn't be saved: $e",
     );
   }
@@ -713,7 +714,7 @@ Future<void> _scanDirectory(
       await mangaRepository.putAll(processedMangas);
     }
   } catch (e) {
-    BotToast.showText(
+    yhToastText(
       text: localizedMessage(
         (l10n) => l10n.error_saving_chapter_episode_to_library(e),
       ),
@@ -739,7 +740,7 @@ Future<void> _scanDirectory(
       });
     }
   } catch (e) {
-    BotToast.showText(
+    yhToastText(
       text: "Database write error. Manga/Anime couldn't be saved: $e",
     );
   }
@@ -773,7 +774,7 @@ Future<Uint8List?> _readMangaFolderCover(
     try {
       return await imageFile.readAsBytes();
     } catch (e) {
-      BotToast.showText(
+      yhToastText(
         text: localizedMessage(
           (l10n) => l10n.error_reading_chapter_cover_image(e),
         ),
@@ -790,7 +791,7 @@ Future<Uint8List?> _readMangaFolderCover(
       );
       return data.$3;
     } catch (e) {
-      BotToast.showText(
+      yhToastText(
         text: localizedMessage(
           (l10n) => l10n.error_reading_archive_cover_image(e),
         ),
@@ -962,7 +963,7 @@ Future<Directory?> getLocalLibrary() async {
     final dir = await StorageProvider().getDefaultDirectory();
     return dir == null ? null : Directory(p.join(dir.path, 'local'));
   } catch (e) {
-    BotToast.showText(
+    yhToastText(
       text: localizedMessage((l10n) => l10n.error_getting_local_library(e)),
     );
     return null;
