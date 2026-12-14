@@ -30,3 +30,12 @@ Bản kiểm: dây chuyền dựng lần 4 (20:46–22:28) + đóng gói lại 2
 ## Lỗi tìm thấy khi kiểm và đã sửa trong 0.7.2
 - Nhật ký tự gây lỗi `FormatException: Stack overflow` (regex chạy trên thông điệp ~700 000 ký tự) → che mất lỗi gốc. Sửa: cắt dòng trước regex, chỉ dò 4 000 ký tự đầu, logger không bao giờ ném lỗi (test `yh_072_logger_long_message_test.dart`).
 - 7 provider dữ liệu bỏ dạng `async*` (giảm nguy cơ tràn ngăn xếp trên Windows).
+
+## AVD (Google Antigravity r5 chạy sau tín hiệu GO 22:39; Claude đã mở xem ảnh)
+| Nền tảng | APK | Ca | Kết quả |
+|---|---|---|---|
+| Android 6 (API 23, x86_64) | `YomiHub-0.7.2-android6-x86_64.apk` (14066) | Logo A, Mẫu Thư Viện (Bộ lọc → Lịch Sử Đọc + Xem thêm → lưới), chuông Thông báo sau Thư viện mở đúng màn, tab Duyệt, widget | ĐẠT (nhãn "Thông báo" bị rút gọn khi thanh dưới có 7 mục; công tắc bố cục chưa kiểm trên AVD – đã kiểm trên Note 9) |
+| Android TV (API 34) | `YumiHub-Android-TV-0.7.2-armeabi-v7a.apk` (11066) | Thanh dọc chỉ Thư viện · Thông báo · Cập nhật · Duyệt · Thêm (ẩn Truyện tranh/Tiểu thuyết/Play Books/Booru/Tủ Sách), phát video bằng D-pad, 0 FATAL/ANR | ĐẠT |
+
+## Nguyên nhân lỗi RoPhim trên Windows (tìm sau phát hành – sửa ở 0.7.3)
+`flutter_qjs` `HandlePromises._doHandlePromise` (`lib/extensions/handle_promises.dart`) cứ 20 ms lại `await Future.delayed(..., () => fnEvaluatePromise())` – mỗi vòng lồng thêm một tầng. Promise của tiện ích JS RoPhim kéo dài ~46 s (DNS/Tor) → ~2 300 tầng; khi Promise xong, cả chuỗi giải phóng đồng bộ và vượt ngăn xếp 1 MB của luồng chính Windows (Android 8 MB nên không lỗi). Bản vá dùng `Timer.periodic` (không lồng) đã soạn cho 0.7.3.
