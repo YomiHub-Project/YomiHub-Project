@@ -175,3 +175,4 @@ Mỗi phiên thêm một mục MỚI Ở CUỐI: ngày · phiên bản · tác n
 - 16:06 kiểm Note 9 kết nối theo yêu cầu.
 - 16:39–17:02 kiểm c5–c8: 5 tệp test hỏng → sửa (timer, 2 bản vá kho không khớp, errno 32, schema Isar, marker vBook); áp Antigravity r2 (7 bản vá rà mã + Tizen + i18n 65 ngôn ngữ); sửa hộp danh sách chương (việc tồn 0.7.1). c6/c7/c8 ĐẠT.
 - 17:03 khởi chạy dây chuyền `run_072_main.ps1` (WMI, PID 28704).
+- **17:21 phiên 2** (chủ dự án gửi log 6 + 4 sheet, xin đủ quyền, /swarm Antigravity, lưu 5 phút, nhắc 1 giờ): đọc Second Brain, PROGRESS, r3; quyền computer use cấp 17:28; sửa changelog theo r3/W; /swarm r4 (P/W/D) 17:30; dây chuyền lần 2 đang dựng apk.
