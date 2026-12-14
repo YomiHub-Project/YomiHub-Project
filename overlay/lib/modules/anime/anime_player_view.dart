@@ -1439,11 +1439,15 @@ mp.register_script_message('call_button_${button.id}_long', button${button.id}lo
     // 0.7.2: nút Thử lại / Đổi máy chủ trên khung "Không phát được video"
     YhPlayerOpenState.retry = () {
       final p = _video.value;
-      if (p != null && mounted) unawaited(_openMedia(p, _yhCarryPosition()));
+      if (p != null && mounted) {
+        _yhLocalRetryDone = false;
+        unawaited(_openMedia(p, _yhCarryPosition()));
+      }
     };
     YhPlayerOpenState.nextServer = widget.videos.length > 1
         ? () {
             _yhFailed.clear();
+            _yhLocalRetryDone = false;
             final cur = _video.value?.videoTrack?.id;
             if (cur != null) _yhFailed.add(cur);
             _yhSwitching = false;
@@ -2541,6 +2545,7 @@ mp.register_script_message('call_button_${button.id}_long', button${button.id}lo
 
   @override
   void dispose() {
+    YhPlayerOpenState.reset();
     _mediaSessionId++;
     _activeResumeSession = 0;
     _resumeToken++;

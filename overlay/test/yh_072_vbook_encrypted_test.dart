@@ -28,7 +28,9 @@ void main() {
 
   tearDownAll(() async {
     if (tmp.existsSync()) {
-      await tmp.delete(recursive: true);
+      try {
+        await tmp.delete(recursive: true);
+      } on FileSystemException catch (_) {} // Windows: Hive còn giữ tệp
     }
   });
 
@@ -43,7 +45,7 @@ void main() {
       version: version,
       sourceCodeUrl: url,
       itemType: ItemType.novel,
-      additionalParams: 'vbook',
+      additionalParams: VBookBridge.marker, // phải bắt đầu bằng 'vbook:'
       repo: repo,
     );
   }

@@ -882,7 +882,15 @@ class _MainScreenState extends ConsumerState<MainScreen> {
       );
     }
 
-    final result = destinations.nonNulls.toList();
+    // Keep 1:1 index alignment with `dest` even if a legacy/unexpected route key appears.
+    final result = [
+      for (var i = 0; i < dest.length; i++)
+        destinations[i] ??
+            NavigationRailDestination(
+              icon: const SizedBox.shrink(),
+              label: Text(dest[i]),
+            ),
+    ];
     _desktopDestinationsCache[cacheKey] = result;
     return result;
   }
@@ -1382,6 +1390,7 @@ class _TabletLayoutState extends State<_TabletLayout> {
       '/browse',
       '/more',
       '/trackerLibrary',
+      '/notifications',
     };
 
     return (location == null || validLocations.contains(location)) ? 100 : 0;
@@ -1418,28 +1427,42 @@ class _MobileBottomNavigation extends StatelessWidget {
     // YomiHub 0.5.6 U12: When modern Shiori UI style is selected, use Shiori floating nav bar
     if (YomiUi.isModern && !isTv) {
       final navWidgets = buildNavigationWidgetsMobile(ref, dest, context);
-      final shioriDestinations = navWidgets.whereType<NavigationDestination>().map((d) {
-        return ShioriNavDestination(
-          icon: d.icon,
-          selectedIcon: d.selectedIcon,
-          label: d.label,
-          tooltip: d.tooltip,
-        );
-      }).toList();
+      final entries = <(ShioriNavDestination, int)>[
+        for (var i = 0; i < navWidgets.length && i < dest.length; i++)
+          if (navWidgets[i] case final NavigationDestination d)
+            (
+              ShioriNavDestination(
+                icon: d.icon,
+                selectedIcon: d.selectedIcon,
+                label: d.label,
+                tooltip: d.tooltip,
+              ),
+              i,
+            ),
+      ];
+      final shioriDestinations = [for (final e in entries) e.$1];
+      final mappedIdx = entries.indexWhere((e) => e.$2 == currentIndex);
 
       return SafeArea(
         top: false,
         child: ShioriFloatingNavBar(
           destinations: shioriDestinations,
-          selectedIndex: currentIndex.clamp(0, shioriDestinations.isEmpty ? 0 : shioriDestinations.length - 1),
+          selectedIndex: mappedIdx >= 0
+              ? mappedIdx
+              : (shioriDestinations.isEmpty ? 0 : 0),
           onDestinationSelected: (newIndex) {
-            if (newIndex >= 0 && newIndex < dest.length) {
-              onDestinationSelected(dest[newIndex]);
+            if (newIndex >= 0 && newIndex < entries.length) {
+              onDestinationSelected(dest[entries[newIndex].$2]);
             }
           },
         ),
       );
     }
+
+    final mobileDestinations = buildNavigationWidgetsMobile(ref, dest, context);
+    final safeIndex = mobileDestinations.isEmpty
+        ? 0
+        : currentIndex.clamp(0, mobileDestinations.length - 1);
 
     return AnimatedContainer(
       duration: const Duration(milliseconds: 0),
@@ -1459,10 +1482,12 @@ class _MobileBottomNavigation extends StatelessWidget {
         child: _glassNav(
           NavigationBar(
             animationDuration: const Duration(milliseconds: 500),
-            selectedIndex: currentIndex,
-            destinations: buildNavigationWidgetsMobile(ref, dest, context),
+            selectedIndex: safeIndex,
+            destinations: mobileDestinations,
             onDestinationSelected: (newIndex) {
-              onDestinationSelected(dest[newIndex]);
+              if (newIndex >= 0 && newIndex < dest.length) {
+                onDestinationSelected(dest[newIndex]);
+              }
             },
           ),
         ),
@@ -1490,6 +1515,7 @@ class _MobileBottomNavigation extends StatelessWidget {
       '/browse',
       '/more',
       '/trackerLibrary',
+      '/notifications',
     };
 
     return (location == null || validLocations.contains(location)) ? null : 0;

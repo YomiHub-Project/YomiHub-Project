@@ -164,6 +164,110 @@ class _MangaHomeScreenState extends ConsumerState<MangaHomeScreen> {
 
   bool _autoFilterDone = false;
 
+  Future<void> _openFilterModal() async {
+    final l10n = context.l10n;
+    if (filters.isEmpty) {
+      filters = filterList;
+    }
+    // YomiHub 0.2.2: the filter menu opens first; the
+    // extension's complete filter list is then loaded
+    // inside it (failures go to the app log)
+    var sheetLoading = !isLocal && YomiFilterLoader.needsLoad(source, filters);
+    String? sheetError;
+    var sheetStarted = false;
+    final result = await showModalBottomSheet(
+      context: context,
+      isScrollControlled: true,
+      backgroundColor: ref.read(liquidGlassProvider).enabled
+          ? Colors.transparent
+          : null,
+      builder: (context) => StatefulBuilder(
+        builder: (context, setState) {
+          if (sheetLoading && !sheetStarted) {
+            sheetStarted = true;
+            WidgetsBinding.instance.addPostFrameCallback((_) async {
+              final r = await YomiFilterLoader.loadAll(source, filters);
+              if (r.filters != null) filters = r.filters!;
+              sheetLoading = false;
+              sheetError = r.error;
+              if (context.mounted) setState(() {});
+            });
+          }
+          // 0.6.6 (UI-19): shrink above the keyboard
+          // and keep clear of the gesture bar.
+          // 0.7.0 (A2): no 200 px minimum height, so landscape +
+          // keyboard never pushes Reset/Filter off-screen.
+          final kb = MediaQuery.viewInsetsOf(context).bottom;
+          final avail = MediaQuery.sizeOf(context).height - kb;
+          return Padding(
+            padding: EdgeInsets.only(bottom: kb),
+            child: SafeArea(
+              top: false,
+              child: SizedBox(
+                height: avail > 0 ? avail * 0.85 : 0.0,
+                child: YomiFilterSheet(
+                  source: source,
+                  filters: filters,
+                  loading: sheetLoading,
+                  loadError: sheetError,
+                  resetLabel: l10n.reset,
+                  filterLabel: l10n.filter,
+                  onLoadFilter: () async {
+                    setState(() {
+                      sheetLoading = true;
+                      sheetError = null;
+                    });
+                    final r = await YomiFilterLoader.loadAll(source, filters);
+                    if (r.filters != null) filters = r.filters!;
+                    sheetLoading = false;
+                    sheetError = r.error;
+                    if (context.mounted) setState(() {});
+                  },
+                  onReset: () async {
+                    setState(() {
+                      filters = getFilterList(source: source);
+                    });
+                    // 0.2.1: Reset also reloads filters
+                    // that are still a placeholder
+                    if (YomiFilterRefresh.supports(source) &&
+                        YomiFilterRefresh.needsLoad(filters)) {
+                      final fresh = await YomiFilterRefresh.load(source, force: true);
+                      if (fresh != null && context.mounted) {
+                        setState(() => filters = fresh);
+                      }
+                    }
+                  },
+                  onChanged: (values) => setState(() => filters = values),
+                  onFilter: () => Navigator.pop(context, 'filter'),
+                ),
+              ),
+            ),
+          );
+        },
+      ),
+    );
+    if (result == 'filter') {
+      _mangaList.clear();
+      if (mounted) {
+        setState(() {
+          _selectedIndex = 2;
+          _isFiltering = true;
+          _page = 1;
+          _isLoading = false;
+        });
+      }
+
+      _getManga = ref.refresh(
+        searchProvider(
+          source: source,
+          query: _query,
+          page: 1,
+          filterList: filters,
+        ),
+      );
+    }
+  }
+
   @override
   void initState() {
     super.initState();
@@ -176,6 +280,12 @@ class _MangaHomeScreenState extends ConsumerState<MangaHomeScreen> {
         _selectedIndex = 2;
         _isFiltering = true;
       }
+    }
+    if (widget.openFilter && !_autoFilterDone) {
+      _autoFilterDone = true;
+      WidgetsBinding.instance.addPostFrameCallback((_) {
+        if (mounted) unawaited(_openFilterModal());
+      });
     }
     // YomiHub 0.2.1: placeholder filters ("Tap 'Reset' to load filters")
     // are loaded in the background a few seconds after the source opens
@@ -739,7 +849,7 @@ class _MangaHomeScreenState extends ConsumerState<MangaHomeScreen> {
                         ),
                       );
                     }
-                    final sel = MangasCardSelector(
+                    return MangasCardSelector(
                       icon: _types(context)[index].icon,
                       selected: _selectedIndex == index,
                       text: _types(context)[index].title,
@@ -771,110 +881,12 @@ class _MangaHomeScreenState extends ConsumerState<MangaHomeScreen> {
                           }
                           return;
                         }
-                        if (filters.isEmpty) {
-                          filters = filterList;
-                        }
                         if (index == 2) {
-                          // YomiHub 0.2.2: the filter menu opens first; the
-                          // extension's complete filter list is then loaded
-                          // inside it (failures go to the app log)
-                          var sheetLoading = !isLocal && YomiFilterLoader.needsLoad(source, filters);
-                          String? sheetError;
-                          var sheetStarted = false;
-                          final result = await showModalBottomSheet(
-                            context: context,
-                            isScrollControlled: true,
-                            backgroundColor: ref.read(liquidGlassProvider).enabled
-                                ? Colors.transparent
-                                : null,
-                            builder: (context) => StatefulBuilder(
-                              builder: (context, setState) {
-                                if (sheetLoading && !sheetStarted) {
-                                  sheetStarted = true;
-                                  WidgetsBinding.instance.addPostFrameCallback((_) async {
-                                    final r = await YomiFilterLoader.loadAll(source, filters);
-                                    if (r.filters != null) filters = r.filters!;
-                                    sheetLoading = false;
-                                    sheetError = r.error;
-                                    if (context.mounted) setState(() {});
-                                  });
-                                }
-                                // 0.6.6 (UI-19): shrink above the keyboard
-                                // and keep clear of the gesture bar.
-                                // 0.7.0 (A2): no 200 px minimum height, so landscape +
-                                // keyboard never pushes Reset/Filter off-screen.
-                                final kb = MediaQuery.viewInsetsOf(context).bottom;
-                                final avail = MediaQuery.sizeOf(context).height - kb;
-                                return Padding(
-                                  padding: EdgeInsets.only(bottom: kb),
-                                  child: SafeArea(
-                                  top: false,
-                                  child: SizedBox(
-                                  height: avail > 0 ? avail * 0.85 : 0.0,
-                                  child: YomiFilterSheet(
-                                    source: source,
-                                    filters: filters,
-                                    loading: sheetLoading,
-                                    loadError: sheetError,
-                                    resetLabel: l10n.reset,
-                                    filterLabel: l10n.filter,
-                                    onLoadFilter: () async {
-                                      setState(() {
-                                        sheetLoading = true;
-                                        sheetError = null;
-                                      });
-                                      final r = await YomiFilterLoader.loadAll(source, filters);
-                                      if (r.filters != null) filters = r.filters!;
-                                      sheetLoading = false;
-                                      sheetError = r.error;
-                                      if (context.mounted) setState(() {});
-                                    },
-                                    onReset: () async {
-                                      setState(() {
-                                        filters = getFilterList(source: source);
-                                      });
-                                      // 0.2.1: Reset also reloads filters
-                                      // that are still a placeholder
-                                      if (YomiFilterRefresh.supports(source) &&
-                                          YomiFilterRefresh.needsLoad(filters)) {
-                                        final fresh = await YomiFilterRefresh.load(source, force: true);
-                                        if (fresh != null && context.mounted) {
-                                          setState(() => filters = fresh);
-                                        }
-                                      }
-                                    },
-                                    onChanged: (values) =>
-                                        setState(() => filters = values),
-                                    onFilter: () =>
-                                        Navigator.pop(context, 'filter'),
-                                  ),
-                                ),
-                                  ),
-                                );
-                              },
-                            ),
-                          );
-                          if (result == 'filter') {
-                            _mangaList.clear();
-                            if (mounted) {
-                              setState(() {
-                                _selectedIndex = 2;
-                                _isFiltering = true;
-                                _page = 1;
-                                _isLoading = false;
-                              });
-                            }
-
-                            _getManga = ref.refresh(
-                              searchProvider(
-                                source: source,
-                                query: _query,
-                                page: 1,
-                                filterList: filters,
-                              ),
-                            );
-                          }
+                          await _openFilterModal();
                         } else {
+                          if (filters.isEmpty) {
+                            filters = filterList;
+                          }
                           _mangaList.clear();
                           setState(() {
                             _selectedIndex = index;
@@ -888,14 +900,6 @@ class _MangaHomeScreenState extends ConsumerState<MangaHomeScreen> {
                         }
                       },
                     );
-                    // 0.7.2: openFilter → bấm "Bộ lọc" một lần sau khung đầu.
-                    if (index == 2 && widget.openFilter && !_autoFilterDone) {
-                      _autoFilterDone = true;
-                      WidgetsBinding.instance.addPostFrameCallback((_) {
-                        if (mounted) sel.onPressed();
-                      });
-                    }
-                    return sel;
                   },
                 ),
               ),

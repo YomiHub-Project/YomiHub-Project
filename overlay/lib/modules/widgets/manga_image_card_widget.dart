@@ -25,6 +25,7 @@ class MangaImageCardWidget extends ConsumerWidget {
   final MManga? getMangaDetail;
   final Manga? libraryManga;
   final bool autofocus;
+  final ValueChanged<bool>? onFocusChange;
 
   const MangaImageCardWidget({
     required this.source,
@@ -34,6 +35,7 @@ class MangaImageCardWidget extends ConsumerWidget {
     required this.itemType,
     this.libraryManga,
     this.autofocus = false,
+    this.onFocusChange,
   });
 
   @override
@@ -41,6 +43,7 @@ class MangaImageCardWidget extends ConsumerWidget {
     final hasData = libraryManga != null;
     return CoverViewWidget(
       autofocus: autofocus,
+      onFocusChange: onFocusChange,
       bottomTextWidget: BottomTextWidget(
         maxLines: 1,
         text: getMangaDetail!.name!,

@@ -152,12 +152,24 @@ class _SourceRow extends StatelessWidget {
                 separatorBuilder: (_, _) => const SizedBox(width: 10),
                 itemBuilder: (context, i) => SizedBox(
                   width: cardW,
-                  child: MangaImageCardWidget(
-                    source: source,
-                    itemType: source.itemType,
-                    getMangaDetail: list[i],
-                    isComfortableGrid: true,
-                    autofocus: autofocusFirst && i == 0,
+                  child: Builder(
+                    builder: (itemCtx) => MangaImageCardWidget(
+                      source: source,
+                      itemType: source.itemType,
+                      getMangaDetail: list[i],
+                      isComfortableGrid: true,
+                      autofocus: autofocusFirst && i == 0,
+                      onFocusChange: (hasFocus) {
+                        if (hasFocus && itemCtx.mounted) {
+                          Scrollable.ensureVisible(
+                            itemCtx,
+                            alignment: 0.5,
+                            duration: const Duration(milliseconds: 160),
+                            curve: Curves.easeOutCubic,
+                          );
+                        }
+                      },
+                    ),
                   ),
                 ),
               );

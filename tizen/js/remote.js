@@ -138,6 +138,14 @@
           return;
         }
       }
+      if (preferredZone === 'content') {
+        for (i = 0; i < list.length; i++) {
+          if (list[i].getAttribute('data-zone') === 'toolbar') {
+            setFocus(list[i]);
+            return;
+          }
+        }
+      }
     }
     setFocus(list[0]);
   }

@@ -5,9 +5,13 @@
 // Mẫu Thư Viện (trên → dưới): thanh "Bộ lọc" · hàng ngang "Lịch sử" + "Xem thêm →"
 // · đường kẻ · hàng "Danh mục" dạng nút bo tròn cuộn ngang · lưới bìa.
 // Mẫu Extension: xem yomihub/browse/source_overview.dart.
+import 'dart:async';
+
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
+import 'package:mangayomi/models/chapter.dart';
+import 'package:mangayomi/models/history.dart';
 import 'package:mangayomi/models/manga.dart';
 import 'package:mangayomi/modules/history/providers/isar_providers.dart';
 import 'package:mangayomi/modules/library/widgets/library_entry_utils.dart';
@@ -125,7 +129,7 @@ class YhFilterBar extends StatelessWidget {
 // ---------------------------------------------------------------------------
 // Hàng "Lịch sử" theo từng thư viện
 // ---------------------------------------------------------------------------
-class YhHistoryStrip extends ConsumerWidget {
+class YhHistoryStrip extends ConsumerStatefulWidget {
   const YhHistoryStrip({super.key, required this.itemType, this.limit = 20});
   final ItemType itemType;
   final int limit;
@@ -134,40 +138,88 @@ class YhHistoryStrip extends ConsumerWidget {
   static const double coverH = 138;
 
   @override
-  Widget build(BuildContext context, WidgetRef ref) {
+  ConsumerState<YhHistoryStrip> createState() => _YhHistoryStripState();
+}
+
+class _YhHistoryStripState extends ConsumerState<YhHistoryStrip> {
+  String _lastSig = '';
+  int _resolveSeq = 0;
+  List<YhHistoryRow> _rows = const [];
+
+  String _signature(List<History> all) {
+    if (all.isEmpty) return '0';
+    final first = all.first;
+    final last = all.last;
+    return '${widget.itemType.index}:${widget.limit}:${all.length}:'
+        '${first.id}:${first.date}:${last.id}:${last.date}';
+  }
+
+  Future<void> _resolveRows(List<History> all, String sig) async {
+    final seq = ++_resolveSeq;
+    final headCount = widget.limit * 4;
+    final recent = [...all]
+      ..sort((a, b) => (yhHistoryMillis(b.date) ?? 0).compareTo(yhHistoryMillis(a.date) ?? 0));
+    final head = recent.take(headCount).toList();
+    if (head.isEmpty) {
+      if (mounted && seq == _resolveSeq && _rows.isNotEmpty) {
+        setState(() => _rows = const []);
+      }
+      return;
+    }
+    final chIds = head.map((e) => e.chapterId).whereType<int>().toSet().toList();
+    final chapters = chIds.isEmpty
+        ? const <Chapter?>[]
+        : await chapterRepository.getAllByIdsAsync(chIds);
+    if (!mounted || seq != _resolveSeq) return;
+    final chapterById = {
+      for (final c in chapters)
+        if (c != null && c.id != null) c.id!: c,
+    };
+    final mIds = <int>{
+      for (final c in chapterById.values)
+        if (c.mangaId != null) c.mangaId!,
+      for (final e in head)
+        if (e.mangaId != null) e.mangaId!,
+    }.toList();
+    final mangas = mIds.isEmpty
+        ? const <Manga?>[]
+        : await mangaRepository.getAllByIdsAsync(mIds);
+    if (!mounted || seq != _resolveSeq) return;
+    final mangaById = {
+      for (final m in mangas)
+        if (m != null && m.id != null) m.id!: m,
+    };
+    final resolved = yhLatestPerManga(
+      yhBuildHistoryRows(
+        entries: head,
+        mangaById: mangaById,
+        chapterById: chapterById,
+        itemType: widget.itemType,
+      ),
+    ).take(widget.limit).toList();
+    if (!mounted || seq != _resolveSeq) return;
+    setState(() {
+      _lastSig = sig;
+      _rows = resolved;
+    });
+  }
+
+  @override
+  Widget build(BuildContext context) {
     final history = ref.watch(
-      getAllHistoryStreamProvider(itemType: itemType, search: ''),
+      getAllHistoryStreamProvider(itemType: widget.itemType, search: ''),
     );
-    final title = itemType == ItemType.anime ? tr('Lịch Sử Xem') : tr('Lịch Sử Đọc');
+    final title = widget.itemType == ItemType.anime ? tr('Lịch Sử Xem') : tr('Lịch Sử Đọc');
     return history.when(
       loading: () => const SizedBox.shrink(),
       error: (_, _) => const SizedBox.shrink(),
       data: (all) {
-        // Chỉ tra bộ/chương cho phần đầu danh sách (mới nhất) – rẻ, không chặn UI.
-        final recent = [...all]
-          ..sort((a, b) => (yhHistoryMillis(b.date) ?? 0).compareTo(yhHistoryMillis(a.date) ?? 0));
-        final head = recent.take(limit * 4).toList();
-        final chapterById = {
-          for (final c in chapterRepository.getAllByIds(head.map((e) => e.chapterId).whereType<int>().toList()))
-            if (c != null && c.id != null) c.id!: c,
-        };
-        final mangaById = {
-          for (final m in mangaRepository.getAllByIds(<int>{
-            for (final c in chapterById.values)
-              if (c.mangaId != null) c.mangaId!,
-            for (final e in head)
-              if (e.mangaId != null) e.mangaId!,
-          }.toList()))
-            if (m != null && m.id != null) m.id!: m,
-        };
-        final rows = yhLatestPerManga(
-          yhBuildHistoryRows(
-            entries: head,
-            mangaById: mangaById,
-            chapterById: chapterById,
-            itemType: itemType,
-          ),
-        ).take(limit).toList();
+        final sig = _signature(all);
+        if (sig != _lastSig) {
+          _lastSig = sig;
+          unawaited(_resolveRows(all, sig));
+        }
+        final rows = _rows;
         if (rows.isEmpty) return const SizedBox.shrink();
         return Column(
           crossAxisAlignment: CrossAxisAlignment.start,
@@ -176,12 +228,12 @@ class YhHistoryStrip extends ConsumerWidget {
             YhRowHeader(
               title: title,
               onMore: () {
-                ref.read(activeHistoryItemTypeStateProvider.notifier).set(itemType);
+                ref.read(activeHistoryItemTypeStateProvider.notifier).set(widget.itemType);
                 context.go('/history');
               },
             ),
             SizedBox(
-              height: coverH + 26,
+              height: YhHistoryStrip.coverH + 26,
               child: ListView.separated(
                 scrollDirection: Axis.horizontal,
                 padding: const EdgeInsets.symmetric(horizontal: 12),
@@ -190,26 +242,38 @@ class YhHistoryStrip extends ConsumerWidget {
                 itemBuilder: (context, i) {
                   final r = rows[i];
                   return SizedBox(
-                    width: coverW,
+                    width: YhHistoryStrip.coverW,
                     child: Column(
                       crossAxisAlignment: CrossAxisAlignment.start,
                       children: [
                         SizedBox(
-                          width: coverW,
-                          height: coverH,
-                          child: CoverViewWidget(
-                            autofocus: false,
-                            image: resolveCoverImage(r.manga, ref),
-                            onTap: () {
-                              final ch = r.chapter;
-                              if (ch != null) {
-                                ch.pushToReaderView(context);
-                              } else if (r.manga.id != null) {
-                                context.push('/manga-reader/detail', extra: r.manga.id);
-                              }
-                            },
-                            onLongPress: () => context.push('/manga-reader/detail', extra: r.manga.id),
-                            children: const [],
+                          width: YhHistoryStrip.coverW,
+                          height: YhHistoryStrip.coverH,
+                          child: Builder(
+                            builder: (itemCtx) => CoverViewWidget(
+                              autofocus: false,
+                              image: resolveCoverImage(r.manga, ref),
+                              onFocusChange: (hasFocus) {
+                                if (hasFocus && itemCtx.mounted) {
+                                  Scrollable.ensureVisible(
+                                    itemCtx,
+                                    alignment: 0.5,
+                                    duration: const Duration(milliseconds: 160),
+                                    curve: Curves.easeOutCubic,
+                                  );
+                                }
+                              },
+                              onTap: () {
+                                final ch = r.chapter;
+                                if (ch != null) {
+                                  ch.pushToReaderView(context);
+                                } else if (r.manga.id != null) {
+                                  context.push('/manga-reader/detail', extra: r.manga.id);
+                                }
+                              },
+                              onLongPress: () => context.push('/manga-reader/detail', extra: r.manga.id),
+                              children: const [],
+                            ),
                           ),
                         ),
                         const SizedBox(height: 4),

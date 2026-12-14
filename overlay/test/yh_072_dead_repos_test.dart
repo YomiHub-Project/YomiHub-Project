@@ -30,7 +30,9 @@ void main() {
 
   tearDownAll(() async {
     if (tmp.existsSync()) {
-      await tmp.delete(recursive: true);
+      try {
+        await tmp.delete(recursive: true);
+      } on FileSystemException catch (_) {} // Windows: Hive còn giữ tệp
     }
   });
 

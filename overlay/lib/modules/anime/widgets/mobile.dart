@@ -101,9 +101,14 @@ class _MobileControllerWidgetState
   // 0.7.2: theo dõi YhPlayerOpenState.failed như một stream để huỷ cùng subscriptions.
   StreamSubscription<bool> _yhFailedListen() {
     final c = StreamController<bool>();
-    void l() => c.add(YhPlayerOpenState.failed.value);
+    void l() {
+      if (!c.isClosed) c.add(YhPlayerOpenState.failed.value);
+    }
     YhPlayerOpenState.failed.addListener(l);
-    c.onCancel = () => YhPlayerOpenState.failed.removeListener(l);
+    c.onCancel = () {
+      YhPlayerOpenState.failed.removeListener(l);
+      if (!c.isClosed) c.close();
+    };
     return c.stream.listen((_) {
       if (mounted) setState(() {});
     });

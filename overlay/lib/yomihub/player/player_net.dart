@@ -27,14 +27,13 @@ class YomiPlayerNet {
     Map<String, String>? headers,
   ) async {
     if (cfPort == 0) return url;
-    final lower = url.toLowerCase();
-    if (!lower.startsWith('http') ||
-        lower.startsWith('http://127.0.0.1') ||
-        lower.contains('.m3u8')) {
+    final uri = Uri.tryParse(url.trim());
+    if (uri == null || !(uri.scheme == 'http' || uri.scheme == 'https')) {
       return url;
     }
-    final host = Uri.tryParse(url)?.host ?? '';
-    if (host.isEmpty) return url;
+    final host = uri.host;
+    if (host.isEmpty || YomiVpnState.isLoopbackHost(host)) return url;
+    if (uri.path.toLowerCase().endsWith('.m3u8')) return url;
     List<String>? ips;
     try {
       ips = await YomiDohFallback.ipsIfBlocked(host);

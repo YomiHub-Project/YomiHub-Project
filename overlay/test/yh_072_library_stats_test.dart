@@ -7,8 +7,10 @@ import 'package:mangayomi/models/chapter.dart';
 import 'package:mangayomi/models/download.dart';
 import 'package:mangayomi/models/manga.dart';
 import 'package:mangayomi/models/settings.dart';
+import 'package:mangayomi/models/source.dart';
+import 'package:mangayomi/models/history.dart';
+import 'package:mangayomi/models/track.dart';
 import 'package:mangayomi/yomihub/library/library_badge_stats.dart';
-import 'package:mangayomi/yomihub/library/library_chapter_stats.dart';
 
 void main() {
   late Directory tempDir;
@@ -22,7 +24,7 @@ void main() {
     resetLibraryBadgeStatsCacheForTest();
     tempDir = await Directory.systemTemp.createTemp('yh-072-lib-stats-');
     database = await Isar.open(
-      [MangaSchema, ChapterSchema, DownloadSchema, SettingsSchema],
+      [MangaSchema, ChapterSchema, DownloadSchema, SettingsSchema, SourceSchema, HistorySchema, TrackSchema],
       directory: tempDir.path,
       name: 'yh_072_lib_stats_test',
     );

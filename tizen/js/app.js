@@ -1826,12 +1826,20 @@
       var popItems = filtered.slice(0);
       var latItems = filtered.slice(0).reverse();
       if (popRow) {
-        popRow.innerHTML = renderMovieCardsHtml(popItems, 'data-browse-id');
-        bindBrowseCards(popRow, catalog);
+        if (popItems.length) {
+          popRow.innerHTML = renderMovieCardsHtml(popItems, 'data-browse-id');
+          bindBrowseCards(popRow, catalog);
+        } else {
+          popRow.innerHTML = '<div class="shelf-empty-hint">' + escapeHtml(t('search_empty')) + '</div>';
+        }
       }
       if (latRow && state.browseSourceSupportsLatest) {
-        latRow.innerHTML = renderMovieCardsHtml(latItems, 'data-browse-id');
-        bindBrowseCards(latRow, catalog);
+        if (latItems.length) {
+          latRow.innerHTML = renderMovieCardsHtml(latItems, 'data-browse-id');
+          bindBrowseCards(latRow, catalog);
+        } else {
+          latRow.innerHTML = '<div class="shelf-empty-hint">' + escapeHtml(t('search_empty')) + '</div>';
+        }
       }
       return;
     }

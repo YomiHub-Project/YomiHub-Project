@@ -186,6 +186,7 @@ class YomiHttp2Proxy {
   static Future<void> handle(HttpRequest request) async {
     final response = request.response;
     Uri? target;
+    var responseStarted = false;
     try {
       final rawUrl = request.uri.queryParameters['u'] ?? '';
       target = Uri.tryParse(rawUrl);
@@ -246,9 +247,10 @@ class YomiHttp2Proxy {
         }
       });
 
+      final effectiveBase = upstreamRes.request?.url ?? target;
       final ct = (upstreamRes.headers['content-type'] ?? '').toLowerCase();
       final looksPlaylist =
-          target.path.toLowerCase().endsWith('.m3u8') ||
+          effectiveBase.path.toLowerCase().endsWith('.m3u8') ||
           ct.contains('mpegurl');
 
       if (looksPlaylist && upstreamRes.statusCode < 400 && method != 'HEAD') {
@@ -256,10 +258,11 @@ class YomiHttp2Proxy {
         final text = utf8.decode(rawBytes, allowMalformed: true);
         final activePort = localPort != 0 ? localPort : request.uri.port;
         final bodyText = text.trimLeft().startsWith('#EXTM3U')
-            ? rewritePlaylist(text, target, enc, port: activePort)
+            ? rewritePlaylist(text, effectiveBase, enc, port: activePort)
             : text;
         final encoded = utf8.encode(bodyText);
         response.contentLength = encoded.length;
+        responseStarted = true;
         response.add(encoded);
         await response.close();
         return;
@@ -268,6 +271,7 @@ class YomiHttp2Proxy {
       if (upstreamRes.contentLength != null && upstreamRes.contentLength! >= 0) {
         response.contentLength = upstreamRes.contentLength!;
       }
+      responseStarted = true;
       await response.addStream(upstreamRes.stream);
       await response.close();
     } catch (e) {
@@ -277,7 +281,9 @@ class YomiHttp2Proxy {
         logLevel: LogLevel.warning,
       );
       try {
-        response.statusCode = HttpStatus.badGateway;
+        if (!responseStarted) {
+          response.statusCode = HttpStatus.badGateway;
+        }
         await response.close();
       } catch (_) {}
     }

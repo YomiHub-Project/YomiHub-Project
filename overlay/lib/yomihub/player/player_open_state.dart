@@ -19,6 +19,13 @@ class YhPlayerOpenState {
   static VoidCallback? retry;
   static VoidCallback? nextServer;
 
+  /// Clears static callbacks and sticky failure state when the player closes.
+  static void reset() {
+    failed.value = false;
+    retry = null;
+    nextServer = null;
+  }
+
   /// Lỗi mpv khi mở URL proxy cục bộ của YomiHub (yh_hls / yh_seg / yh_h2).
   static bool isLocalProxyOpenFailure(String message) {
     final m = message.toLowerCase();

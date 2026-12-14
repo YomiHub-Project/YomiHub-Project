@@ -127,12 +127,32 @@ class YhNotificationCenter {
       final raw = _box!.get('items');
       if (raw is List) {
         final restored = raw.map(YhNotice.fromJson).nonNulls.toList();
-        // giữ các mục phát sinh trong lúc đang mở box
-        final pending = List<YhNotice>.of(_items);
+        var maxId = 0;
+        for (final r in restored) {
+          if (r.id > maxId) maxId = r.id;
+        }
+        // Renumber pre-load startup notices above restored IDs so persisted
+        // history is never dropped on ID=1..N collision across restarts.
+        final pending = <YhNotice>[
+          for (final p in _items)
+            YhNotice(
+              id: ++maxId,
+              time: p.time,
+              text: p.text,
+              kind: p.kind,
+              place: p.place,
+              count: p.count,
+              read: p.read,
+              actionLabel: p.actionLabel,
+              actionRoute: p.actionRoute,
+              actionExtra: p.actionExtra,
+              action: p.action,
+            ),
+        ];
         _items
           ..clear()
           ..addAll(pending)
-          ..addAll(restored.where((r) => !pending.any((p) => p.id == r.id)));
+          ..addAll(restored);
       }
       for (final n in _items) {
         if (n.id >= _nextId) _nextId = n.id + 1;
@@ -189,6 +209,16 @@ class YhNotificationCenter {
     return n;
   }
 
+  static void markRead(int id) {
+    for (final n in _items) {
+      if (n.id == id && !n.read) {
+        n.read = true;
+        _changed();
+        return;
+      }
+    }
+  }
+
   static void markAllRead() {
     var any = false;
     for (final n in _items) {
@@ -216,7 +246,9 @@ class YhNotificationCenter {
     _items.clear();
     _nextId = 1;
     _box = null;
+    _loading = false;
     _saveTimer?.cancel();
+    _saveTimer = null;
     _changed(save: false);
   }
 
@@ -613,22 +645,14 @@ class _YhNotificationsScreenState extends State<YhNotificationsScreen> {
                               trailing: n.hasAction
                                   ? TextButton(
                                       onPressed: () {
-                                        n.read = true;
-                                        YhNotificationCenter.markAllRead();
+                                        YhNotificationCenter.markRead(n.id);
                                         YhNotificationCenter.runAction(n);
                                       },
                                       child: Text(n.actionLabel!),
                                     )
                                   : null,
                               onTap: () {
-                                if (!n.read) {
-                                  n.read = true;
-                                  YhNotificationCenter.revision.value++;
-                                  YhNotificationCenter.unread.value =
-                                      YhNotificationCenter.items
-                                          .where((x) => !x.read)
-                                          .length;
-                                }
+                                YhNotificationCenter.markRead(n.id);
                               },
                             ),
                           );

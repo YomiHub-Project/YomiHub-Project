@@ -436,6 +436,7 @@
           tvDensity: cfg.tvDensity,
           tvFontScale: cfg.tvFontScale,
           tvHomeStyle: cfg.tvHomeStyle,
+          libExtLayout: cfg.libExtLayout,
           showNsfw: cfg.showNsfw,
           dnsPreset: cfg.dnsPreset,
           proxyUrl: cfg.proxyUrl,
