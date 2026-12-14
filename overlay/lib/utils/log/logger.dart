@@ -152,18 +152,27 @@ class AppLogger {
         logLevel == LogLevel.error || logLevel == LogLevel.warning;
     if (!important && !always && !verbose) return;
 
-    // 0.6.5: che khoá bí mật trong URL (api_key Danbooru/SauceNAO, token…)
-    message = redactSecrets(message);
-
-    // 0.5.4: Phân loại nguồn lỗi rõ ràng (nguồn 404/403/Cloudflare vs Tor timeout vs ứng dụng)
-    message = classifyMessage(message, logLevel);
-
     // 0.5.2: one line may not exceed 16 000 characters. A failed restore
     // printed its whole provider argument (the decoded backup) - ~30 MB per
     // line, logs.txt + crash_reports.json grew to 133 MB on the Note 9.
+    // 0.7.2 (Windows 14/12): cắt TRƯỚC khi chạy regex – regex phân loại chạy
+    // trên một lỗi rất dài (trang HTML qua Tor) làm tràn ngăn xếp RegExp
+    // ("FormatException: Stack overflow" ở AppLogger.classifyMessage), logger
+    // ném lỗi ngay trong trình bắt lỗi toàn cục và che mất lỗi gốc.
     if (message.length > 16000) {
       message = '${message.substring(0, 16000)}… [đã cắt ${message.length - 16000} ký tự]';
     }
+
+    // 0.6.5: che khoá bí mật trong URL (api_key Danbooru/SauceNAO, token…)
+    try {
+      message = redactSecrets(message);
+    } catch (_) {}
+
+    // 0.5.4: Phân loại nguồn lỗi rõ ràng (nguồn 404/403/Cloudflare vs Tor timeout vs ứng dụng)
+    // 0.7.2: logger không bao giờ được ném lỗi.
+    try {
+      message = classifyMessage(message, logLevel);
+    } catch (_) {}
     testLogSink?.call(logLevel, message);
 
     final now = DateTime.now();
@@ -187,7 +196,7 @@ class AppLogger {
   }
 
   static final RegExp _appErrorRegex = RegExp(
-    r'\b(fluttererror|bad\s+state|null\s+check\s+operator|isarerror|rangeerror|nosuchmethoderror|unhandled\s+exception|lateinitializationerror)\b|type\s+.+\s+is\s+not\s+a\s+subtype\s+of\s+type',
+    r'\b(fluttererror|bad\s+state|null\s+check\s+operator|isarerror|rangeerror|nosuchmethoderror|unhandled\s+exception|lateinitializationerror)\b|type\s+[^\n]{1,300}?\s+is\s+not\s+a\s+subtype\s+of\s+type',
     caseSensitive: false,
   );
 
@@ -240,32 +249,36 @@ class AppLogger {
     // not claim it. It still falls through to the 404 / 403 / network rules.
     final isExtension = msg.startsWith('Extension "');
 
+    // 0.7.2: chỉ dò phần đầu thông điệp (loại lỗi luôn nằm ở đầu) – regex
+    // trên chuỗi hàng chục nghìn ký tự từng tràn ngăn xếp trên Windows.
+    final probe = msg.length > 4000 ? msg.substring(0, 4000) : msg;
+
     // 1. Kiểm tra Lỗi Ứng Dụng trước tiên để tránh bắt nhầm (ví dụ: operator trong Null check operator)
-    if (!isExtension && _appErrorRegex.hasMatch(msg)) {
+    if (!isExtension && _appErrorRegex.hasMatch(probe)) {
       return '[Lỗi Ứng Dụng] $msg';
     }
 
     // 2. Kiểm tra HTTP 404 dựa trên status code thực tế, không bắt số 404 ngẫu nhiên trong URL
-    if (_http404Regex.hasMatch(msg)) {
+    if (_http404Regex.hasMatch(probe)) {
       return '[Lỗi Nguồn 404] $msg';
     }
 
     // 3a. 0.6.1: lỗi 403 của API Google/Microsoft/Dropbox (sao lưu đám mây,
     // vd. "Drive list: HTTP 403 … API has not been used in project") không phải
     // Cloudflare – log 18/11 bị gắn nhầm "[Lỗi Nguồn 403 / Cloudflare]".
-    if (_http403Regex.hasMatch(msg) && _cloudApiRegex.hasMatch(msg)) {
+    if (_http403Regex.hasMatch(probe) && _cloudApiRegex.hasMatch(probe)) {
       return '[Lỗi Đám Mây 403] $msg';
     }
 
     // 3. Kiểm tra HTTP 403 / Cloudflare Turnstile
-    if (_http403Regex.hasMatch(msg)) {
+    if (_http403Regex.hasMatch(probe)) {
       return '[Lỗi Nguồn 403 / Cloudflare] $msg';
     }
 
     // 3b. 0.6.5 (log 14, Windows): an APK extension rejected by the desktop
     // JVM ("VerifyError: Bad type on operand stack", "class x2 cannot be cast
     // to class d0") is the extension's problem, not the network's.
-    if (_jvmIncompatibleRegex.hasMatch(msg)) {
+    if (_jvmIncompatibleRegex.hasMatch(probe)) {
       return '[Lỗi Nguồn] $msg';
     }
 
@@ -273,8 +286,8 @@ class AppLogger {
     // 0.6.5 (Codex LOG_COVERAGE_065 B): "Tor" only when Tor/WARP is really
     // involved – a lost Wi-Fi (SocketException, Failed host lookup) was
     // labelled "Tor Timeout" and looked like a Tor bug.
-    if (_networkTorRegex.hasMatch(msg)) {
-      return _torWordRegex.hasMatch(msg)
+    if (_networkTorRegex.hasMatch(probe)) {
+      return _torWordRegex.hasMatch(probe)
           ? '[Lỗi Mạng / Tor Timeout] $msg'
           : '[Lỗi Mạng] $msg';
     }
