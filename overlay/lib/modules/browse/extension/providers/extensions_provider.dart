@@ -5,6 +5,7 @@ import 'package:riverpod_annotation/riverpod_annotation.dart';
 part 'extensions_provider.g.dart';
 
 @riverpod
-Stream<List<Source>> getExtensionsStream(Ref ref, ItemType itemType) async* {
-  yield* sourceRepository.watchActiveVisibleByItemType(itemType);
+Stream<List<Source>> getExtensionsStream(Ref ref, ItemType itemType) {
+  // 0.7.2: trả thẳng luồng Isar (không async* + yield*) – Windows tràn ngăn xếp.
+  return sourceRepository.watchActiveVisibleByItemType(itemType);
 }

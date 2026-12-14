@@ -4,6 +4,7 @@ import 'package:riverpod_annotation/riverpod_annotation.dart';
 part 'custom_buttons_provider.g.dart';
 
 @riverpod
-Stream<List<CustomButton>> getCustomButtonsStream(Ref ref) async* {
-  yield* customButtonRepository.watchAllSortedByPos();
+Stream<List<CustomButton>> getCustomButtonsStream(Ref ref) {
+  // 0.7.2: không async* + yield* (Windows tràn ngăn xếp).
+  return customButtonRepository.watchAllSortedByPos();
 }

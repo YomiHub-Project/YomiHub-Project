@@ -14,10 +14,12 @@ Stream<List<History>> getAllHistoryStream(
   Ref ref, {
   required ItemType itemType,
   String search = "",
-}) async* {
+}) {
   // 0.7.1: itemType/search vẫn là khoá của provider (mỗi tab một luồng),
   // nhưng lọc + tìm + sắp xếp làm ở yhBuildHistoryRows.
-  yield* historyRepository.watchAllSorted();
+  // 0.7.2: trả thẳng luồng Isar – async* + yield* làm tràn ngăn xếp trên
+  // Windows khi nhiều sự kiện dồn lại (log Windows 14/12, 11 630 khung).
+  return historyRepository.watchAllSorted();
 }
 
 @Riverpod(keepAlive: true)

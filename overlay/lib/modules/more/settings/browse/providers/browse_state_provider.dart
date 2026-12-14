@@ -344,20 +344,16 @@ bool _checkValidUrl(Response res) {
   return false;
 }
 
-final isExtensionServerInstalledStreamProvider = StreamProvider<bool>((
-  ref,
-) async* {
-  if (!isDesktop) {
-    yield true;
-    return;
-  }
-  await for (final settings in settingsRepository.watch()) {
+// 0.7.2 (log Windows 14/12): `async*` + `await for` trên luồng Settings
+// (chỉ chạy ở desktop) làm tràn ngăn xếp khi nhiều lần lưu Settings dồn lại
+// ("runZonedGuarded error: Stack Overflow", 11 630 khung async*) – mở phim
+// qua Tor ra "Danh sách video trống". Dùng map + distinct, không generator.
+final isExtensionServerInstalledStreamProvider = StreamProvider<bool>((ref) {
+  if (!isDesktop) return Stream<bool>.value(true);
+  return settingsRepository.watch().map((settings) {
     final jrePath = settings.jrePath ?? '';
     final serverPath = settings.extensionServerPath ?? '';
-    if (jrePath.isEmpty || serverPath.isEmpty) {
-      yield false;
-    } else {
-      yield File(jrePath).existsSync() && File(serverPath).existsSync();
-    }
-  }
+    if (jrePath.isEmpty || serverPath.isEmpty) return false;
+    return File(jrePath).existsSync() && File(serverPath).existsSync();
+  }).distinct();
 });

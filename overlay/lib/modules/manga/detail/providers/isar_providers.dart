@@ -6,14 +6,15 @@ import 'package:riverpod_annotation/riverpod_annotation.dart';
 part 'isar_providers.g.dart';
 
 @riverpod
-Stream<Manga?> getMangaDetailStream(Ref ref, {required int mangaId}) async* {
-  yield* mangaRepository.watchById(mangaId);
+Stream<Manga?> getMangaDetailStream(Ref ref, {required int mangaId}) {
+  // 0.7.2: không async* + yield* (Windows tràn ngăn xếp).
+  return mangaRepository.watchById(mangaId);
 }
 
 @riverpod
 Stream<List<Chapter>> getChaptersStream(
   Ref ref, {
   required int mangaId,
-}) async* {
-  yield* chapterRepository.watchByMangaId(mangaId);
+}) {
+  return chapterRepository.watchByMangaId(mangaId);
 }

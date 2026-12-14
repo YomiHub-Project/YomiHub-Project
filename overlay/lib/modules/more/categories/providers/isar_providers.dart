@@ -8,6 +8,7 @@ part 'isar_providers.g.dart';
 Stream<List<Category>> getMangaCategorieStream(
   Ref ref, {
   required ItemType itemType,
-}) async* {
-  yield* categoryRepository.watchByItemTypeSimple(itemType);
+}) {
+  // 0.7.2: không async* + yield* (Windows tràn ngăn xếp).
+  return categoryRepository.watchByItemTypeSimple(itemType);
 }
