@@ -51,6 +51,40 @@ double computeChapterListJumpOffset({
   );
 }
 
+/// 0.7.2 (việc tồn 0.7.1): các đối tượng Chapter trong `manga.value` được
+/// nạp một lần khi mở trình đọc, nên đánh dấu/đã đọc vừa đổi trong cùng phiên
+/// (thanh trên trình đọc, màn chi tiết) không hiện trong hộp danh sách chương,
+/// và bấm đánh dấu trong hộp còn ghi đè `lastPageRead`/`isRead` cũ xuống DB.
+/// Đọc lại trạng thái mới nhất từ Isar (1 lệnh theo lô) trước khi hiển thị.
+List<Chapter> yhRefreshChapterStates(
+  List<Chapter> list, {
+  List<Chapter?> Function(List<int> ids)? load,
+}) {
+  try {
+    final ids = <int>[
+      for (final c in list)
+        if (c.id != null) c.id!,
+    ];
+    if (ids.isEmpty) return list;
+    final fresh = (load ?? chapterRepository.getAllByIds)(ids);
+    final byId = <int, Chapter>{
+      for (final c in fresh)
+        if (c != null && c.id != null) c.id!: c,
+    };
+    for (final c in list) {
+      final f = byId[c.id];
+      if (f == null || identical(f, c)) continue;
+      c
+        ..isBookmarked = f.isBookmarked
+        ..isRead = f.isRead
+        ..lastPageRead = f.lastPageRead;
+    }
+  } catch (_) {
+    // DB chưa mở (test) – giữ danh sách như cũ.
+  }
+  return list;
+}
+
 Widget btnToShowChapterListDialog(
   BuildContext context,
   String title,
@@ -148,9 +182,10 @@ class ChapterListWidget extends StatefulWidget {
 
 class _ChapterListWidgetState extends State<ChapterListWidget> {
   final controller = ScrollController();
-  late final List<Chapter> chapterList =
-      widget.chapter.manga.value?.getSortedFilteredChapters() ??
-      const <Chapter>[];
+  late final List<Chapter> chapterList = yhRefreshChapterStates(
+    widget.chapter.manga.value?.getSortedFilteredChapters() ??
+        const <Chapter>[],
+  );
   late final int currentChapIndex = findCurrentChapterIndex(
     chapterList,
     widget.chapter,
