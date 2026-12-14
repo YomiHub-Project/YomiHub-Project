@@ -5,6 +5,8 @@ import 'package:media_kit/media_kit.dart';
 import 'package:mangayomi/utils/log/logger.dart';
 import 'package:mangayomi/yomihub/i18n/yomi_tr.dart';
 import 'package:mangayomi/yomihub/vpn/vpn_state.dart';
+import 'package:mangayomi/services/http/m_client.dart' show cfPort;
+import 'package:mangayomi/yomihub/net/doh_fallback.dart';
 
 /// YomiHub 0.5.3 (logs 3: "Shorts FapReel (18+): lỗi phát video: Failed to
 /// open https://cdncontent.imctransfer.com/…?token=…").
@@ -15,6 +17,40 @@ import 'package:mangayomi/yomihub/vpn/vpn_state.dart';
 /// network blocks) then failed only in the player. The player now uses the
 /// same route as the extension that produced the stream.
 class YomiPlayerNet {
+  /// 0.7.2 (việc tồn 0.7.1): video trực tiếp (MP4/WebM… không phải HLS) trên
+  /// tên miền bị DNS nhà mạng chặn – mpv/ffmpeg chỉ dùng DNS hệ thống nên
+  /// "Failed to resolve hostname". Khi DNS hệ thống không phân giải được mà
+  /// DoH được, phát qua `127.0.0.1/yh_seg` (tải bằng IP DoH, chuyển tiếp
+  /// Range/Content-Range nên tua vẫn được). HLS đã đi qua `/yh_hls` từ 0.7.1.
+  static Future<String> viaDohIfBlocked(
+    String url,
+    Map<String, String>? headers,
+  ) async {
+    if (cfPort == 0) return url;
+    final lower = url.toLowerCase();
+    if (!lower.startsWith('http') ||
+        lower.startsWith('http://127.0.0.1') ||
+        lower.contains('.m3u8')) {
+      return url;
+    }
+    final host = Uri.tryParse(url)?.host ?? '';
+    if (host.isEmpty) return url;
+    List<String>? ips;
+    try {
+      ips = await YomiDohFallback.ipsIfBlocked(host);
+    } catch (_) {
+      ips = null;
+    }
+    if (ips == null || ips.isEmpty) return url;
+    final enc = base64Url.encode(utf8.encode(jsonEncode(headers ?? const {})));
+    AppLogger.logOnce(
+      'doh-direct:$host',
+      '[Mạng] DNS của nhà mạng không phân giải được $host – phát video trực tiếp qua DNS-over-HTTPS (${ips.first})',
+      logLevel: LogLevel.info,
+    );
+    return 'http://127.0.0.1:$cfPort/yh_seg?u=${Uri.encodeComponent(url)}&h=$enc';
+  }
+
   YomiPlayerNet._();
 
   /// The mpv `http-proxy` value for [sourceId]: an http:// proxy, or '' for

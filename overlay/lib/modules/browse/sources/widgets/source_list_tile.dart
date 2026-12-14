@@ -91,6 +91,7 @@ class SourceListTile extends StatelessWidget {
                     child: Center(child: Icon(Icons.extension_rounded)),
                   ),
                   useCustomNetworkImage: false,
+                  suppressRepeatedFailures: true,
                 ),
         ),
         subtitle: Row(
@@ -271,6 +272,7 @@ class TvSourceRow extends StatelessWidget {
                                 ),
                               ),
                               useCustomNetworkImage: false,
+                              suppressRepeatedFailures: true,
                             ),
                     ),
                     const SizedBox(width: 14),

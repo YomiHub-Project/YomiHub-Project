@@ -52,12 +52,12 @@ Future<void> fetchSourcesList({
   }
 
   // 0.6.8: a repo that answered 404/410/451 twice in a row is skipped for
-  // 3 days (log 04–05/12: m2k3a ×4 warned in every session).
-  // 0.7.0: repeated invalid-format responses are skipped the same way.
+  // 3 days (deleted upstream repos warned repeatedly in every session).
+  // 0.7.0/0.7.2: collapse all skipped dead repos to 1 summary line/session.
   if (YomiDeadRepos.shouldSkip(url)) {
     final invalid =
         YomiDeadRepos.codeOf(url) == YomiDeadRepos.invalidFormatCode;
-    YomiDeadRepos.logSkipOnce(url, invalid: invalid);
+    YomiDeadRepos.logGoneSummaryOnce(url, invalid: invalid);
     throw YomiLoggedError(
       invalid
           ? const FormatException('Invalid repository index (remembered)')
@@ -357,13 +357,16 @@ Future<void> fetchSourcesList({
           ..versionLast = matchingSource.versionLast;
         await IReaderBridge.installSource(row);
       } else {
-        try {
-          await _updateSource(matchingSource, androidProxyServer, repo, itemType);
-        } catch (e, st) {
-          _logUpdateFailure(matchingSource, repo, e, st);
-          // 0.2.2: already in the app log – callers must not log it again
-          // as "repo fetch failed" with the whole stack a second time
-          throw YomiLoggedError(e);
+        final repoKey = repo?.jsonUrl ?? repo?.name;
+        if (!VBookBridge.isKnownEncrypted(matchingSource, repo: repoKey)) {
+          try {
+            await _updateSource(matchingSource, androidProxyServer, repo, itemType);
+          } catch (e, st) {
+            _logUpdateFailure(matchingSource, repo, e, st);
+            // 0.2.2: already in the app log – callers must not log it again
+            // as "repo fetch failed" with the whole stack a second time
+            throw YomiLoggedError(e);
+          }
         }
       }
     }
@@ -411,10 +414,10 @@ Future<void> fetchSourcesList({
                 ) <
                 0;
         if (!shouldUpdate) continue;
-        // 0.6.8: an author-encrypted vBook plugin already known for this
-        // URL + version is not downloaded again (log 04–05/12: "HHHTQ" warned
-        // in all 6 sessions because the auto-update re-fetched it each start).
-        if (VBookBridge.isKnownEncrypted(source)) {
+        // 0.6.8/0.7.2: an author-encrypted vBook plugin already known for this
+        // (repo, name, version) or URL + version is not re-fetched or re-warned.
+        final repoKey = repo?.jsonUrl ?? repo?.name;
+        if (VBookBridge.isKnownEncrypted(source, repo: repoKey)) {
           await sourceRepository.save(existingSource..versionLast = source.version);
           continue;
         }
@@ -457,16 +460,22 @@ void _logUpdateFailure(
   StackTrace st, {
   String? from,
 }) {
-  // 0.5.0: an author-encrypted vBook plugin is not an app error – remember
-  // it (the row is locked) and log it once as a warning, without a stack.
+  // 0.5.0/0.7.2: an author-encrypted vBook plugin is not an app error –
+  // remember by (repo, name, version) persistently and warn only once.
   if (e is VBookEncryptedException ||
       (e is YomiLoggedError && e.inner is VBookEncryptedException)) {
+    final repoKey = repo?.jsonUrl ?? repo?.name;
+    final alreadyKnown = VBookBridge.isKnownEncrypted(source, repo: repoKey);
     VBookBridge.markEncrypted(source);
-    AppLogger.logOnce(
-      'vbook-enc:${source.sourceCodeUrl}@${source.version}',
-      '[Cập nhật tiện ích] $e • kho: ${repo?.name ?? repo?.jsonUrl ?? '?'}',
-      logLevel: LogLevel.warning,
-    );
+    if ((repoKey ?? '').isNotEmpty) {
+      VBookBridge.markEncrypted(source, repo: repoKey);
+    }
+    if (!alreadyKnown) {
+      AppLogger.log(
+        '[Cập nhật tiện ích] $e • kho: ${repo?.name ?? repo?.jsonUrl ?? '?'}',
+        logLevel: LogLevel.warning,
+      );
+    }
     return;
   }
   final installed = from ?? (source.id == null ? null : sourceRepository.getById(source.id!)?.version);

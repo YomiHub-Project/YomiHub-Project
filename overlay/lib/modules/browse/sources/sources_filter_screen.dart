@@ -104,6 +104,7 @@ class SourcesFilterScreen extends ConsumerWidget {
                                       child: Icon(Icons.source_outlined),
                                     ),
                                   ),
+                                  suppressRepeatedFailures: true,
                                 ),
                         ),
                         onChanged: (bool? value) {

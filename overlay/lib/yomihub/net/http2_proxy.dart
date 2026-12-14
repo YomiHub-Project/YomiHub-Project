@@ -4,7 +4,8 @@ import 'dart:io';
 
 import 'package:flutter/foundation.dart' show visibleForTesting;
 import 'package:http/http.dart' as http;
-import 'package:mangayomi/services/http/rhttp/rhttp.dart';
+import 'package:mangayomi/services/http/rhttp/rhttp.dart' as rh;
+import 'package:mangayomi/services/http/rhttp/src/model/settings.dart' as rhs show TimeoutSettings;
 import 'package:mangayomi/utils/log/logger.dart';
 import 'package:mangayomi/yomihub/vpn/vpn_state.dart';
 
@@ -108,22 +109,22 @@ class YomiHttp2Proxy {
     }
     final key = proxy ?? 'direct';
     final existing = _clients[key];
-    if (existing is RhttpCompatibleClient && existing.client.ref.isDisposed) {
+    if (existing is rh.RhttpCompatibleClient && existing.client.ref.isDisposed) {
       _clients.remove(key);
     }
     return _clients.putIfAbsent(key, () {
-      final settings = ClientSettings(
+      final settings = rh.ClientSettings(
         throwOnStatusCode: false,
         proxySettings: proxy != null
-            ? StaticProxy(url: proxy, condition: ProxyCondition.all)
+            ? rh.StaticProxy(url: proxy, condition: rh.ProxyCondition.all)
             : null,
-        timeoutSettings: const TimeoutSettings(
+        timeoutSettings: const rhs.TimeoutSettings(
           connectTimeout: Duration(seconds: 15),
           keepAliveTimeout: Duration(seconds: 30),
         ),
-        tlsSettings: const TlsSettings(verifyCertificates: false),
+        tlsSettings: const rh.TlsSettings(verifyCertificates: false),
       );
-      return RhttpCompatibleClient.createSync(settings: settings);
+      return rh.RhttpCompatibleClient.createSync(settings: settings);
     });
   }
 

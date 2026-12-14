@@ -138,6 +138,14 @@ class TrackRepository {
       .findFirstSync()
       ?.mediaId;
 
+  Future<int?> getMediaIdBySyncAndMangaAsync(int syncId, int mangaId) async =>
+      (await isar.tracks
+              .filter()
+              .syncIdEqualTo(syncId)
+              .mangaIdEqualTo(mangaId)
+              .findFirst())
+          ?.mediaId;
+
   Future<void> savePreference(TrackPreference preference) =>
       isar.writeTxnSyncSafe(() => isar.trackPreferences.putSync(preference));
 

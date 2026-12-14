@@ -20,6 +20,9 @@ class SettingsRepository {
 
   List<Settings> getAll() => isar.settings.filter().idIsNotNull().findAllSync();
 
+  Future<List<Settings>> getAllAsync() =>
+      isar.settings.filter().idIsNotNull().findAll();
+
   Stream<Settings> watch() => isar.settings
       .where()
       .idEqualTo(227)

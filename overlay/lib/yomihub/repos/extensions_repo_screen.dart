@@ -45,7 +45,7 @@ const yomiSuggestedRepos = <YomiSuggestedRepo>[
     'Kavita',
     note: 'Comic • máy chủ Kavita riêng',
   ),
-  // 0.6.8: 3 kho Mangayomi (m2k3a) đã bị xoá upstream (HTTP 404 – log 04–05/12/2026) → gỡ khỏi gợi ý.
+  // 0.7.2: retired upstream 404 repositories are excluded from defaults and discovery.
   YomiSuggestedRepo(
     'https://raw.githubusercontent.com/LNReader/lnreader-plugins/plugins/v3.0.0/.dist/plugins.min.json',
     'LNReader plugins',
@@ -120,9 +120,6 @@ const yomiSuggestedRepos = <YomiSuggestedRepo>[
 
 String _norm(String? u) {
   var s = (u ?? '').trim().toLowerCase().replaceFirst('/refs/heads/', '/');
-  if (s.contains('m2k3a.github.io/mangayomi-extensions')) {
-    s = s.replaceFirst('m2k3a.github.io/mangayomi-extensions', 'raw.githubusercontent.com/m2k3a/mangayomi-extensions/main');
-  }
   while (s.endsWith('/')) {
     s = s.substring(0, s.length - 1);
   }
@@ -195,7 +192,8 @@ class _ExtensionsRepoScreenState extends ConsumerState<ExtensionsRepoScreen> {
     final animeOnly = _animeOnly;
     return [
       for (final r in YomiRepoDiscovery.items)
-        if (!existing.contains(_norm(r.url)) &&
+        if (!YomiDeadRepos.isKnownRetiredRepoUrl(r.url) &&
+            !existing.contains(_norm(r.url)) &&
             !builtIn.contains(_norm(r.url)) &&
             _isRepoAllowedForTv(r, animeOnly))
           r,

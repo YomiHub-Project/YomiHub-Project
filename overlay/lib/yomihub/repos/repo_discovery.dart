@@ -5,6 +5,7 @@ import 'dart:convert';
 
 import 'package:hive/hive.dart';
 import 'package:http/http.dart' as http;
+import 'package:mangayomi/yomihub/repos/dead_repos.dart';
 import 'package:mangayomi/yomihub/repos/extensions_repo_screen.dart'
     show YomiSuggestedRepo;
 
@@ -45,7 +46,11 @@ class YomiRepoDiscovery {
       final at = _box!.get('at') as int?;
       if (at != null) lastScan = DateTime.fromMillisecondsSinceEpoch(at);
       final raw = _box!.get('items') as String?;
-      if (raw != null) _items = _decode(raw);
+      if (raw != null) {
+        _items = _decode(raw)
+            .where((r) => !YomiDeadRepos.isKnownRetiredRepoUrl(r.url))
+            .toList();
+      }
     } catch (_) {}
   }
 
@@ -95,6 +100,7 @@ class YomiRepoDiscovery {
       ]);
       for (final list in results) {
         for (final r in list) {
+          if (YomiDeadRepos.isKnownRetiredRepoUrl(r.url)) continue;
           found.putIfAbsent(_key(r.url), () => r);
         }
       }

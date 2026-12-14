@@ -14,6 +14,9 @@ class DownloadRepository {
   List<Download> getAll() =>
       isar.downloads.filter().idIsNotNull().findAllSync();
 
+  Future<List<Download>> getAllAsync() =>
+      isar.downloads.filter().idIsNotNull().findAll();
+
   Download? getByChapterId(int? chapterId) =>
       isar.downloads.filter().idEqualTo(chapterId).findFirstSync();
 

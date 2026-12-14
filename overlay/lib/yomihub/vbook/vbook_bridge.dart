@@ -49,21 +49,60 @@ class VBookBridge {
   // URL + version is remembered: the row shows "vBook only", the install
   // button is locked and the log gets one warning instead of an error.
   static const _encKey = 'vbookEncrypted';
-  static Set<String> _enc() =>
-      {for (final e in YomiPrefs.get<List>(_encKey, const [])) '$e'};
+  static final Set<String> _encMem = <String>{};
+  static Set<String> _enc() => {
+        ..._encMem,
+        if (YomiPrefs.isOpen)
+          for (final e in YomiPrefs.get<List>(_encKey, const [])) '$e',
+      };
   static String _encId(String? url, String? ver) => '${url ?? ''}@${ver ?? ''}';
+  static String _normPart(String? v) => (v ?? '').trim().toLowerCase();
+  static String _encRepoKey(String? repo, String? name, String? ver) =>
+      'r=${_normPart(repo)}|n=${_normPart(name)}|v=${_normPart(ver)}';
 
-  /// True when this repo entry was already found to be encrypted.
-  static bool isKnownEncrypted(Source s) {
-    if (!isVBookSource(s) || !YomiPrefs.isOpen) return false;
+  static String _repoOf(Source s, String? repo) =>
+      (repo ?? s.repo?.jsonUrl ?? s.repo?.name ?? '').trim();
+
+  static void resetEncryptedCacheForTest() => _encMem.clear();
+
+  /// True when this repo entry was already found to be encrypted (matched by
+  /// sourceCodeUrl+version or by normalized (repo, name, version)).
+  static bool isKnownEncrypted(Source s, {String? repo}) {
+    if (!isVBookSource(s)) return false;
     final e = _enc();
-    return e.contains(_encId(s.sourceCodeUrl, s.versionLast)) ||
-        e.contains(_encId(s.sourceCodeUrl, s.version));
+    if (e.isEmpty) return false;
+    final repoVal = _repoOf(s, repo);
+    for (final ver in <String?>{s.versionLast, s.version}) {
+      if ((s.sourceCodeUrl ?? '').isNotEmpty &&
+          e.contains(_encId(s.sourceCodeUrl, ver))) {
+        return true;
+      }
+      final nameNorm = _normPart(s.name);
+      final verNorm = _normPart(ver);
+      if (nameNorm.isNotEmpty) {
+        if (e.contains(_encRepoKey(repoVal, s.name, ver))) return true;
+        if (repoVal.isEmpty) {
+          final suffix = '|n=$nameNorm|v=$verNorm';
+          if (e.any((entry) => entry.startsWith('r=') && entry.endsWith(suffix))) {
+            return true;
+          }
+        }
+      }
+    }
+    return false;
   }
 
-  static Future<void> markEncrypted(Source s) async {
+  static Future<void> markEncrypted(Source s, {String? repo}) async {
+    final repoVal = _repoOf(s, repo);
+    final ver = s.version ?? s.versionLast;
+    final keys = <String>[
+      if ((s.sourceCodeUrl ?? '').isNotEmpty) _encId(s.sourceCodeUrl, ver),
+      if ((s.name ?? '').trim().isNotEmpty) _encRepoKey(repoVal, s.name, ver),
+    ];
+    if (keys.isEmpty) return;
+    _encMem.addAll(keys);
     if (!YomiPrefs.isOpen) return;
-    final e = _enc()..add(_encId(s.sourceCodeUrl, s.version));
+    final e = _enc()..addAll(keys);
     // keep the list small: newest 500 entries
     final list = e.toList();
     await YomiPrefs.set(_encKey, list.length > 500 ? list.sublist(list.length - 500) : list);

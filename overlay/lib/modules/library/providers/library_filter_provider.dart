@@ -7,6 +7,7 @@ import 'package:mangayomi/repositories/track_repository.dart';
 import 'package:riverpod_annotation/riverpod_annotation.dart';
 import 'package:mangayomi/main.dart' show isar;
 import 'package:mangayomi/utils/log/logger.dart';
+import 'package:mangayomi/yomihub/library/library_badge_stats.dart';
 import 'package:mangayomi/yomihub/library/library_chapter_stats.dart';
 part 'library_filter_provider.g.dart';
 
@@ -89,20 +90,26 @@ List<Manga> filteredLibraryManga(
           sortType == 3 ||
           sortType == 4);
   LibraryChapterStats? stats;
+  var statsLoading = false;
   if (needsStats) {
-    final sw = Stopwatch()..start();
-    try {
-      stats = LibraryChapterStats.load(
-        isar,
-        downloadedChapterIds: wantDownloads ? downloadedIds : null,
-      );
-    } catch (e) {
-      stats = null;
-      AppLogger.logOnce('lib-stats', '[Thư viện] Không đọc được thống kê chương nhanh ($e) – dùng cách cũ',
-          logLevel: LogLevel.warning);
-    }
-    if (sw.elapsedMilliseconds > 250) {
-      AppLogger.log('[Hiệu năng] Thống kê chương thư viện mất ${sw.elapsedMilliseconds} ms (${data.length} mục)');
+    final badgeStats = ref.watch(libraryBadgeStatsProvider);
+    stats = badgeStats.asData?.value ?? cachedLibraryChapterStats;
+    statsLoading = badgeStats.isLoading && stats == null;
+    if (stats == null && !statsLoading) {
+      final sw = Stopwatch()..start();
+      try {
+        stats = LibraryChapterStats.load(
+          isar,
+          downloadedChapterIds: wantDownloads ? downloadedIds : null,
+        );
+      } catch (e) {
+        stats = null;
+        AppLogger.logOnce('lib-stats', '[Thư viện] Không đọc được thống kê chương nhanh ($e) – dùng cách cũ',
+            logLevel: LogLevel.warning);
+      }
+      if (sw.elapsedMilliseconds > 250) {
+        AppLogger.log('[Hiệu năng] Thống kê chương thư viện mất ${sw.elapsedMilliseconds} ms (${data.length} mục)');
+      }
     }
   }
   final st = stats;
@@ -120,12 +127,12 @@ List<Manga> filteredLibraryManga(
         if (!st!.hasDownload(element.id!)) return false;
       } else if (downloadFilterType == 2 && fast(element)) {
         if (st!.hasDownload(element.id!)) return false;
-      } else if (downloadFilterType == 1 || downloadedOnly) {
+      } else if (!statsLoading && (downloadFilterType == 1 || downloadedOnly)) {
         final hasDownloaded = element.chapters.any(
           (chap) => chap.id != null && downloadedIds.contains(chap.id),
         );
         if (!hasDownloaded) return false;
-      } else if (downloadFilterType == 2) {
+      } else if (!statsLoading && downloadFilterType == 2) {
         final allNotDownloaded = element.chapters.every(
           (chap) => chap.id == null || !downloadedIds.contains(chap.id),
         );
@@ -137,10 +144,10 @@ List<Manga> filteredLibraryManga(
         if (st!.unreadOf(element.id!) <= 0) return false;
       } else if ((unreadFilterType == 2 || startedFilterType == 2) && fast(element)) {
         if (st!.unreadOf(element.id!) > 0) return false;
-      } else if (unreadFilterType == 1 || startedFilterType == 1) {
+      } else if (!statsLoading && (unreadFilterType == 1 || startedFilterType == 1)) {
         final hasUnread = element.chapters.any((chap) => !chap.isRead!);
         if (!hasUnread) return false;
-      } else if (unreadFilterType == 2 || startedFilterType == 2) {
+      } else if (!statsLoading && (unreadFilterType == 2 || startedFilterType == 2)) {
         final allRead = element.chapters.every((chap) => chap.isRead!);
         if (!allRead) return false;
       }
@@ -150,12 +157,12 @@ List<Manga> filteredLibraryManga(
         if (!st!.hasBookmark(element.id!)) return false;
       } else if (bookmarkedFilterType == 2 && fast(element)) {
         if (st!.hasBookmark(element.id!)) return false;
-      } else if (bookmarkedFilterType == 1) {
+      } else if (!statsLoading && bookmarkedFilterType == 1) {
         final hasBookmarked = element.chapters.any(
           (chap) => chap.isBookmarked!,
         );
         if (!hasBookmarked) return false;
-      } else if (bookmarkedFilterType == 2) {
+      } else if (!statsLoading && bookmarkedFilterType == 2) {
         final allNotBookmarked = element.chapters.every(
           (chap) => !chap.isBookmarked!,
         );
@@ -212,7 +219,7 @@ List<Manga> filteredLibraryManga(
               false;
           unreadCounts[manga.id!] = (!hasScanFilter && fast(manga))
               ? st!.unreadOf(manga.id!)
-              : manga.unreadChaptersCount(settings);
+              : (statsLoading ? 0 : manga.unreadChaptersCount(settings));
         }
       }
       mangas = sortByUnreadCount(
@@ -224,8 +231,9 @@ List<Manga> filteredLibraryManga(
       final totalCounts = <int, int>{};
       for (final manga in mangas) {
         if (manga.id != null) {
-          totalCounts[manga.id!] =
-              fast(manga) ? st!.totalOf(manga.id!) : manga.chapters.length;
+          totalCounts[manga.id!] = fast(manga)
+              ? st!.totalOf(manga.id!)
+              : (statsLoading ? 0 : manga.chapters.length);
         }
       }
       mangas.sort((a, b) {

@@ -106,6 +106,13 @@ class YomiPerf with WidgetsBindingObserver {
       }
     });
     SchedulerBinding.instance.addTimingsCallback(_onTimings);
+    _memoryChannel.setMethodCallHandler((call) async {
+      if (call.method == 'trimLevel' && call.arguments is int) {
+        _lastAndroidTrimLevel = call.arguments as int;
+        _lastAndroidTrimMonoMs = _mono.elapsedMilliseconds;
+      }
+      return null;
+    });
     probeMemory();
   }
 
@@ -141,10 +148,38 @@ class YomiPerf with WidgetsBindingObserver {
   }
 
   static const _tools = MethodChannel('com.yomihub/tools');
+  static const _memoryChannel = MethodChannel('com.yomihub/memory');
+
+  static const int trimRunningModerate = 5;
+  static const int trimRunningLow = 10;
+  static const int trimRunningCritical = 15;
+  static const int trimUiHidden = 20;
+  static const int trimBackground = 40;
+  static const int trimModerate = 60;
+  static const int trimComplete = 80;
+
+  /// Returns the Android ComponentCallbacks2 label when [level] represents
+  /// genuine low-memory pressure (`RUNNING_LOW`, `RUNNING_CRITICAL`, `COMPLETE`).
+  /// Returns null for `UI_HIDDEN`, `BACKGROUND`, `RUNNING_MODERATE`, `MODERATE`
+  /// so normal app backgrounding / HyperOS idle trims are never logged as low memory.
+  static String? memoryPressureLabelForTrimLevel(int? level) {
+    switch (level) {
+      case trimRunningLow:
+        return 'RUNNING_LOW';
+      case trimRunningCritical:
+        return 'RUNNING_CRITICAL';
+      case trimComplete:
+        return 'COMPLETE';
+      default:
+        return null;
+    }
+  }
 
   /// Phone RAM in MB (0 = unknown); ≤ 4 GB counts as low-RAM.
   static int totalRamMb = 0;
   static bool lowRam = false;
+  int? _lastAndroidTrimLevel;
+  int _lastAndroidTrimMonoMs = -100000;
   DateTime _lastTrimLog = DateTime.fromMillisecondsSinceEpoch(0);
   DateTime _lastTrim = DateTime.fromMillisecondsSinceEpoch(0);
 
@@ -223,22 +258,55 @@ class YomiPerf with WidgetsBindingObserver {
 
   @override
   void didHaveMemoryPressure() {
-    final critical = criticalPressure(uptimeMs: _mono.elapsedMilliseconds, totalRamMb: totalRamMb);
-    trim(critical: critical, reason: critical ? '' : 'early').then((freed) {
-      final now = DateTime.now();
-      if (now.difference(_lastTrimLog).inMinutes < 10) return;
-      _lastTrimLog = now;
-      AppLogger.log(
-        '[Hiệu năng] Hệ thống báo thiếu bộ nhớ'
-        '${totalRamMb > 0 ? ' (RAM máy ${(totalRamMb / 1024).toStringAsFixed(1)} GB)' : ''}'
-        ' – đã giải phóng: ${freed.isEmpty ? 'đã dọn bộ nhớ Java (GC), không còn bộ đệm nào khác' : freed}',
-        logLevel: LogLevel.info,
-      );
-    });
+    final hasRecentLevel = _lastAndroidTrimLevel != null &&
+        (_mono.elapsedMilliseconds - _lastAndroidTrimMonoMs).abs() < 5000;
+    final level = hasRecentLevel ? _lastAndroidTrimLevel : null;
+    unawaited(handleMemoryPressure(trimLevel: level));
+  }
+
+  /// Handles memory pressure, trimming caches and logging ONLY when Android
+  /// reported `RUNNING_LOW`, `RUNNING_CRITICAL`, or `COMPLETE` (or on
+  /// non-Android platforms where no trim level exists).
+  Future<void> handleMemoryPressure({int? trimLevel}) async {
+    final label = memoryPressureLabelForTrimLevel(trimLevel);
+    if (trimLevel != null && label == null) {
+      // TRIM_MEMORY_UI_HIDDEN / TRIM_MEMORY_BACKGROUND / MODERATE: quietly drop
+      // idle caches only, never log as low memory.
+      await trim(critical: false, reason: 'background');
+      return;
+    }
+    if (Platform.isAndroid && trimLevel == null) {
+      // Without a verified RUNNING_LOW / RUNNING_CRITICAL / COMPLETE signal on
+      // Android, avoid false low-memory warnings on 11 GB devices.
+      await trim(critical: false, reason: 'unclassified');
+      return;
+    }
+    final isSevere =
+        trimLevel == trimRunningCritical || trimLevel == trimComplete;
+    final critical = isSevere &&
+        criticalPressure(
+          uptimeMs: _mono.elapsedMilliseconds,
+          totalRamMb: totalRamMb,
+        );
+    final freed = await trim(critical: critical, reason: critical ? '' : 'low');
+    final now = DateTime.now();
+    if (now.difference(_lastTrimLog).inMinutes < 10) return;
+    _lastTrimLog = now;
+    final details = <String>[
+      if (label != null) label,
+      if (totalRamMb > 0) 'RAM máy ${(totalRamMb / 1024).toStringAsFixed(1)} GB',
+    ].join(', ');
+    AppLogger.log(
+      '[Hiệu năng] Hệ thống báo thiếu bộ nhớ'
+      '${details.isNotEmpty ? ' ($details)' : ''}'
+      ' – đã giải phóng: ${freed.isEmpty ? 'đã dọn bộ nhớ Java (GC), không còn bộ đệm nào khác' : freed}',
+      logLevel: LogLevel.info,
+    );
   }
 
   void stop() {
     _beat?.cancel();
+    _memoryChannel.setMethodCallHandler(null);
     WidgetsBinding.instance.removeObserver(this);
     _started = false;
   }

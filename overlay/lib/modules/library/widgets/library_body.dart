@@ -125,14 +125,19 @@ class LibraryBody extends ConsumerWidget {
           return Center(child: Text(l10n.empty_library));
         }
 
+        final badgeStats = (reverse && sortType == 3)
+            ? ref.watch(libraryBadgeStatsProvider)
+            : null;
+        final badgeStatsVal = badgeStats?.asData?.value ?? cachedLibraryChapterStats;
+        final badgeStatsLoading = (badgeStats?.isLoading ?? false) && badgeStatsVal == null;
         final entriesManga = reverse
             ? sortType == 3
                   ? sortByUnreadCount(
                       entries,
                       // 0.6.9: thống kê nền thay vì nạp chương của mọi bộ trên luồng UI
                       unreadCountOf: (manga) => libraryUnreadCount(
-                          manga, settings, ref.watch(libraryBadgeStatsProvider).asData?.value,
-                          statsLoading: ref.watch(libraryBadgeStatsProvider).isLoading),
+                          manga, settings, badgeStatsVal,
+                          statsLoading: badgeStatsLoading),
                       descending: true,
                     )
                   : entries.reversed.toList()

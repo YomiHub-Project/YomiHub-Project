@@ -6,6 +6,8 @@
 // filter/sort provider evaluated `element.chapters.any(...)` /
 // `unreadChaptersCount` for every title, which synchronously deserialises all
 // chapter objects. Property queries return only ints/bools (no objects).
+import 'dart:isolate';
+
 import 'package:isar_community/isar.dart';
 import 'package:mangayomi/models/chapter.dart';
 
@@ -71,5 +73,30 @@ class LibraryChapterStats {
       dl = countForChapters(ids, mids, downloadedChapterIds);
     }
     return LibraryChapterStats(total: total, read: read, bookmarked: bm, downloaded: dl);
+  }
+
+  /// Builds [LibraryChapterStats] off the UI isolate from raw property lists.
+  static Future<LibraryChapterStats> buildAsync({
+    required List<int?> mangaIds,
+    required List<int?> readMangaIds,
+    required List<int?> bookmarkedMangaIds,
+    List<int> allIds = const <int>[],
+    Set<int> downloadedChapterIds = const <int>{},
+  }) {
+    final dlCopy = Set<int>.of(downloadedChapterIds);
+    return Isolate.run(() {
+      final total = countIds(mangaIds);
+      final read = countIds(readMangaIds);
+      final bm = countIds(bookmarkedMangaIds);
+      final dl = dlCopy.isEmpty
+          ? const <int, int>{}
+          : countForChapters(allIds, mangaIds, dlCopy);
+      return LibraryChapterStats(
+        total: total,
+        read: read,
+        bookmarked: bm,
+        downloaded: dl,
+      );
+    });
   }
 }

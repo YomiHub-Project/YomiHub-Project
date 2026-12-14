@@ -43,6 +43,42 @@ ImageProvider coverProvider(
   );
 }
 
+final Set<String> _failedIconUrls = <String>{};
+
+/// True if [url] has already failed to load as an extension/source icon in this
+/// session so subsequent rebuilds render the fallback icon immediately.
+bool isKnownFailedIconUrl(String url) {
+  final clean = url.trim();
+  return clean.isEmpty || _failedIconUrls.contains(clean);
+}
+
+/// Remembers a failed extension/source icon URL for the current session.
+void markFailedIconUrl(String url) {
+  final clean = url.trim();
+  if (clean.isEmpty) return;
+  if (_failedIconUrls.length > 2000) _failedIconUrls.clear();
+  _failedIconUrls.add(clean);
+}
+
+void resetFailedIconUrlsForTest() => _failedIconUrls.clear();
+
+/// True when a Flutter image error message is a cosmetic icon/favicon/logo
+/// failure (including Aidoku/repo `/sources/icons/...` & `/icons/...` 404s)
+/// that should not emit INFO log lines.
+bool isCosmeticIconFailure(String message) {
+  final m = message.toLowerCase();
+  return m.contains('/s2/favicons') ||
+      m.contains('apple-touch-icon') ||
+      m.contains('/icon.png') ||
+      m.contains('/sources/icons/') ||
+      m.contains('/icons/') ||
+      m.contains('favicon.ico') ||
+      m.contains('ic_launcher.png') ||
+      m.contains('/logo.png') ||
+      m.contains('/logo.webp') ||
+      m.contains('/logo.svg');
+}
+
 Widget cachedNetworkImage({
   Map<String, String>? headers,
   required String imageUrl,
@@ -51,8 +87,12 @@ Widget cachedNetworkImage({
   required BoxFit? fit,
   AlignmentGeometry? alignment,
   bool useCustomNetworkImage = true,
+  bool suppressRepeatedFailures = false,
   Widget errorWidget = const Icon(Icons.error, size: 50),
 }) {
+  if (suppressRepeatedFailures && isKnownFailedIconUrl(imageUrl)) {
+    return errorWidget;
+  }
   return ExtendedImage(
     image: useCustomNetworkImage
         ? CustomExtendedNetworkImageProvider(imageUrl, headers: headers)
@@ -65,6 +105,9 @@ Widget cachedNetworkImage({
     handleLoadingProgress: true,
     loadStateChanged: (state) {
       if (state.extendedImageLoadState == LoadState.failed) {
+        if (suppressRepeatedFailures) {
+          markFailedIconUrl(imageUrl);
+        }
         return errorWidget;
       }
       return null;

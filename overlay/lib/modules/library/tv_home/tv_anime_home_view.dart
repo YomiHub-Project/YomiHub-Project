@@ -313,14 +313,17 @@ class _TvAnimeHomeViewState extends ConsumerState<TvAnimeHomeView> {
               settings: settings,
             ),
           );
+          final badgeStats = ref.watch(libraryBadgeStatsProvider);
+          final badgeStatsVal = badgeStats.asData?.value ?? cachedLibraryChapterStats;
+          final badgeStatsLoading = badgeStats.isLoading && badgeStatsVal == null;
           final entries = (sortState.reverse ?? false)
               ? sortState.index == 3
                     ? sortByUnreadCount(
                         filtered,
                         // 0.6.9: thống kê nền thay vì nạp chương của mọi bộ trên luồng UI
                         unreadCountOf: (manga) => libraryUnreadCount(
-                            manga, settings, ref.watch(libraryBadgeStatsProvider).asData?.value,
-                            statsLoading: ref.watch(libraryBadgeStatsProvider).isLoading),
+                            manga, settings, badgeStatsVal,
+                            statsLoading: badgeStatsLoading),
                         descending: true,
                       )
                     : filtered.reversed.toList()
@@ -365,7 +368,13 @@ class _TvAnimeHomeViewState extends ConsumerState<TvAnimeHomeView> {
                   .where(
                     (m) =>
                         updatedIds.contains(m.id) &&
-                        m.chapters.any((c) => !(c.isRead ?? true)),
+                        libraryUnreadCount(
+                              m,
+                              settings,
+                              badgeStatsVal,
+                              statsLoading: badgeStatsLoading,
+                            ) >
+                            0,
                   )
                   .toList()
                 ..sort(

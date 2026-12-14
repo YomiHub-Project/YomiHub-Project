@@ -256,6 +256,13 @@ class MangaRepository {
       .isLocalArchiveEqualTo(false)
       .findAllSync();
 
+  Future<List<Manga>> getFavoritesNonLocalArchiveAsync() => isar.mangas
+      .filter()
+      .idIsNotNull()
+      .favoriteEqualTo(true)
+      .isLocalArchiveEqualTo(false)
+      .findAll();
+
   List<Manga> getFavoritesByItemTypeIdNotNull(ItemType itemType) => isar.mangas
       .filter()
       .idIsNotNull()

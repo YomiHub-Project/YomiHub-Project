@@ -168,6 +168,7 @@ class _ExtensionListTileWidgetState
                 child: Center(child: Icon(Icons.extension_rounded)),
               ),
               useCustomNetworkImage: false,
+              suppressRepeatedFailures: true,
             ),
     );
   }

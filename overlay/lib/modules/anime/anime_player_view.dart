@@ -106,6 +106,7 @@ class _AnimePlayerViewState extends riv.ConsumerState<AnimePlayerView> {
   @override
   void initState() {
     super.initState();
+    SystemChrome.setEnabledSystemUIMode(SystemUiMode.immersive);
     _loadEpisodeAsync();
   }
 
@@ -196,7 +197,6 @@ class _AnimePlayerViewState extends riv.ConsumerState<AnimePlayerView> {
       }
     });
     final serversData = ref.watch(getVideoListProvider(episode: episode));
-    SystemChrome.setEnabledSystemUIMode(SystemUiMode.immersive);
     return serversData.when(
       data: (data) {
         final (videos, isLocal, infoHashList, mpvDirectory) = data;
@@ -1369,7 +1369,7 @@ mp.register_script_message('call_button_${button.id}_long', button${button.id}lo
     if (state == AppLifecycleState.paused ||
         state == AppLifecycleState.detached) {
       _watchStopwatch.stop();
-      _setCurrentPosition(true);
+      unawaited(_setCurrentPositionAsync(true));
     } else if (state == AppLifecycleState.resumed) {
       _watchStopwatch.start();
     }
@@ -1705,10 +1705,7 @@ mp.register_script_message('call_button_${button.id}_long', button${button.id}lo
     );
     if (!mounted || _mediaSessionId != sessionId) {
       if (resolvedSource.tempFilePath != null) {
-        try {
-          final f = File(resolvedSource.tempFilePath!);
-          if (f.existsSync()) f.deleteSync();
-        } catch (_) {}
+        unawaited(_deleteTempFileAsync(resolvedSource.tempFilePath!));
       }
       return;
     }
@@ -1726,11 +1723,18 @@ mp.register_script_message('call_button_${button.id}_long', button${button.id}lo
     // Network streams open at Duration.zero and seek via verified doSeek only after
     // demuxer confirms seekability.
     final openStart = widget.isLocal ? start : Duration.zero;
+    // 0.7.2: MP4 trực tiếp trên tên miền bị chặn DNS → qua DoH (/yh_seg).
+    final playResource = resolvedSource.isLocal
+        ? resolvedSource.resource
+        : await YomiPlayerNet.viaDohIfBlocked(
+            resolvedSource.resource,
+            YomiSponsorBlock.clean(prefs.headers),
+          );
     if (!mounted || _mediaSessionId != sessionId) return;
     try {
       await _player.open(
         playbackMedia(
-          resolvedSource.resource,
+          playResource,
           isLocal: resolvedSource.isLocal,
           httpHeaders: YomiSponsorBlock.clean(prefs.headers),
           start: openStart,
@@ -1752,12 +1756,12 @@ mp.register_script_message('call_button_${button.id}_long', button${button.id}lo
     unawaited(_yhVideoWatchdog(sessionId));
     _yhSaveTimer ??= Timer.periodic(const Duration(seconds: 3), (_) {
       if (mounted && _player.state.playing) {
-        _setCurrentPosition(true, updateHistory: !_yhHistorySaved);
+        unawaited(_setCurrentPositionAsync(true, updateHistory: !_yhHistorySaved));
       }
     });
     _yhPauseSub ??= _player.stream.playing.listen((p) {
       if (!p && mounted && _currentPosition.value > Duration.zero) {
-        _setCurrentPosition(true);
+        unawaited(_setCurrentPositionAsync(true));
       } else if (p &&
           mounted &&
           (!_yhSourceNatureResolved ||
@@ -2367,9 +2371,7 @@ mp.register_script_message('call_button_${button.id}_long', button${button.id}lo
   void _checkpointOnPlaybackError() {
     // Save VOD progress before an actual playback failure or server switch.
     if (_currentPosition.value > const Duration(seconds: 5)) {
-      try {
-        _setCurrentPosition(true);
-      } catch (_) {}
+      unawaited(_setCurrentPositionAsync(true).catchError((_) {}));
     }
   }
 
@@ -2554,16 +2556,10 @@ mp.register_script_message('call_button_${button.id}_long', button${button.id}lo
     _subSpeedController.removeListener(_onSubSpeedChanged);
     _subSettingsSub?.close();
     WidgetsBinding.instance.removeObserver(this);
-    try {
-      _setCurrentPosition(true, saveWatchTime: true);
-    } catch (e) {
-      // 0.5.7 (FC32): the exit position could not be handed to storage.
-      AppLogger.log(
-        '[Trình phát] Trình phát video không lưu đúng vị trí đã xem khi thoát – tập "${widget.episode.name}": $e',
-        logLevel: LogLevel.error,
-      );
-    }
-    unawaited(dbWriteQueue.flush());
+    final exitPos = _currentPosition.value;
+    final exitTotal = _currentTotalDuration.value;
+    final exitElapsed = _watchStopwatch.elapsed.inSeconds;
+    unawaited(_persistOnDisposeAsync(exitPos, exitTotal, exitElapsed));
     final playerCleanup = disposePlaybackSession(
       listenerCancellations: [
         _completed.cancel(),
@@ -2598,10 +2594,7 @@ mp.register_script_message('call_button_${button.id}_long', button${button.id}lo
         );
       }).whenComplete(() {
         for (final path in tempFilesToDelete) {
-          try {
-            final f = File(path);
-            if (f.existsSync()) f.deleteSync();
-          } catch (_) {}
+          unawaited(_deleteTempFileAsync(path));
         }
       }),
     );
@@ -2621,7 +2614,7 @@ mp.register_script_message('call_button_${button.id}_long', button${button.id}lo
     if (!isDesktop) _setLandscapeMode(false);
     discordRpc?.showIdleText();
     discordRpc?.showOriginalTimestamp();
-    _streamController.keepAliveLink?.close();
+    // keepAliveLink is closed inside _persistOnDisposeAsync after flush().
     if (widget.isTorrent && !_handedOff) {
       for (final hash in widget.infoHashList) {
         MTorrentServer().removeTorrent(hash);
@@ -2630,11 +2623,58 @@ mp.register_script_message('call_button_${button.id}_long', button${button.id}lo
     super.dispose();
   }
 
-  void _setCurrentPosition(
+  Future<void> _deleteTempFileAsync(String filePath) async {
+    try {
+      final f = File(filePath);
+      if (await f.exists()) await f.delete();
+    } catch (_) {}
+  }
+
+  Future<void> _persistOnDisposeAsync(
+    Duration pos,
+    Duration? total,
+    int elapsedSeconds,
+  ) async {
+    try {
+      final blocker = YomiResumePolicy.persistBlocker(
+        mediaOpenStarted: _mediaOpenStarted,
+        live: _yhLiveStream,
+        natureResolved: _yhSourceNatureResolved,
+        targetCompleted: _hasResumeTargetCompleted,
+        pendingTarget: _initialResumeTarget,
+      );
+      if (blocker != 'not-opened') {
+        if (blocker == 'live' || blocker == 'unresolved') {
+          await _streamController.setHistoryUpdate(
+            elapsedSeconds: elapsedSeconds,
+          );
+        } else if (blocker == null) {
+          await _streamController.saveCurrentPositionAsync(
+            pos,
+            total,
+            save: true,
+          );
+          await _streamController.setHistoryUpdate(
+            elapsedSeconds: elapsedSeconds,
+          );
+        }
+      }
+      await dbWriteQueue.flush();
+    } catch (e) {
+      AppLogger.log(
+        '[Trình phát] Trình phát video không lưu đúng vị trí đã xem khi thoát – tập "${widget.episode.name}": $e',
+        logLevel: LogLevel.error,
+      );
+    } finally {
+      _streamController.keepAliveLink?.close();
+    }
+  }
+
+  Future<void> _setCurrentPositionAsync(
     bool save, {
     bool saveWatchTime = false,
     bool updateHistory = true,
-  }) {
+  }) async {
     final blocker = YomiResumePolicy.persistBlocker(
       mediaOpenStarted: _mediaOpenStarted,
       live: _yhLiveStream,
@@ -2649,7 +2689,7 @@ mp.register_script_message('call_button_${button.id}_long', button${button.id}lo
     if (blocker == 'live' || blocker == 'unresolved') {
       if (updateHistory || saveWatchTime) {
         _yhHistorySaved = true;
-        _streamController.setHistoryUpdate(
+        await _streamController.setHistoryUpdate(
           elapsedSeconds: saveWatchTime ? _watchStopwatch.elapsed.inSeconds : 0,
         );
       }
@@ -2658,14 +2698,14 @@ mp.register_script_message('call_button_${button.id}_long', button${button.id}lo
     // A backend can briefly report the seek target and then restart from zero.
     // Only the resume coordinator can confirm stable playback or time out.
     if (blocker != null) return;
-    _streamController.setCurrentPosition(
+    await _streamController.saveCurrentPositionAsync(
       _currentPosition.value,
       _currentTotalDuration.value,
       save: save,
     );
     if (updateHistory || saveWatchTime) {
       _yhHistorySaved = true;
-      _streamController.setHistoryUpdate(
+      await _streamController.setHistoryUpdate(
         elapsedSeconds: saveWatchTime ? _watchStopwatch.elapsed.inSeconds : 0,
       );
     }
@@ -2699,7 +2739,7 @@ mp.register_script_message('call_button_${button.id}_long', button${button.id}lo
       currentVideo: _video.value,
       onSelect: (quality) async {
         final resume = _yhCarryPosition();
-        _setCurrentPosition(true);
+        await _setCurrentPositionAsync(true);
         if (quality.isLocal && widget.isLocal) {
           _video.value = quality;
           await _player.setVideoTrack(quality.videoTrack!);
@@ -3279,7 +3319,7 @@ mp.register_script_message('call_button_${button.id}_long', button${button.id}lo
             );
             // 0.5.7 (U7): keep the position across the switch.
             final resume = _yhCarryPosition();
-            _setCurrentPosition(true);
+            unawaited(_setCurrentPositionAsync(true));
             unawaited(_switchRemoteSource(prefs, resume));
           },
         ),
@@ -3709,7 +3749,7 @@ mp.register_script_message('call_button_${button.id}_long', button${button.id}lo
       return;
     }
     _routeExitInProgress = true;
-    _setCurrentPosition(true);
+    unawaited(_setCurrentPositionAsync(true));
     _handedOff = true;
     if (isDesktop && ref.read(fullscreenProvider)) {
       await _exitDesktopFullScreen();
@@ -3792,9 +3832,7 @@ mp.register_script_message('call_button_${button.id}_long', button${button.id}lo
     } else if (e is PipDidStop || e is PipClosed || e is PipRestore) {
       if (_inPip) setState(() => _inPip = false);
       // 0.5.7 (U7): closing the PiP window is an exit – keep the position.
-      try {
-        _setCurrentPosition(true);
-      } catch (_) {}
+      unawaited(_setCurrentPositionAsync(true).catchError((_) {}));
     }
   }
 

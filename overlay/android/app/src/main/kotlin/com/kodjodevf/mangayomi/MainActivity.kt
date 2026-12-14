@@ -57,6 +57,7 @@ class MainActivity: FlutterFragmentActivity() {
     // that only play in the site's own player, e.g. AVSub DU/HDX). The mpv
     // player keeps using the media_kit PiP controller.
     private var pipChannel: MethodChannel? = null
+    private var memoryChannel: MethodChannel? = null
     private var webPipAuto = false
     private var webPipW = 16
     private var webPipH = 9
@@ -86,12 +87,34 @@ class MainActivity: FlutterFragmentActivity() {
         if (webPipAuto && Build.VERSION.SDK_INT in Build.VERSION_CODES.O until 31) enterWebPip()
     }
 
-    // YomiHub 0.2.3: give memory back before the system kills the app
+    // YomiHub 0.2.3 & 0.7.2 (L3): only treat RUNNING_LOW, RUNNING_CRITICAL,
+    // and COMPLETE as real low-memory pressure. Do not treat UI_HIDDEN (20)
+    // or BACKGROUND (40) as low memory.
     override fun onTrimMemory(level: Int) {
+        try {
+            memoryChannel?.invokeMethod("trimLevel", level)
+        } catch (_: Throwable) {}
         super.onTrimMemory(level)
-        if (level >= android.content.ComponentCallbacks2.TRIM_MEMORY_RUNNING_LOW) {
-            try { YomiKotatsu.trim(level >= android.content.ComponentCallbacks2.TRIM_MEMORY_RUNNING_CRITICAL) } catch (_: Throwable) {}
+        val isRealLowMemory =
+            level == android.content.ComponentCallbacks2.TRIM_MEMORY_RUNNING_LOW ||
+                level == android.content.ComponentCallbacks2.TRIM_MEMORY_RUNNING_CRITICAL ||
+                level == android.content.ComponentCallbacks2.TRIM_MEMORY_COMPLETE
+        if (isRealLowMemory) {
+            val critical =
+                level == android.content.ComponentCallbacks2.TRIM_MEMORY_RUNNING_CRITICAL ||
+                    level == android.content.ComponentCallbacks2.TRIM_MEMORY_COMPLETE
+            try { YomiKotatsu.trim(critical) } catch (_: Throwable) {}
         }
+    }
+
+    override fun onLowMemory() {
+        try {
+            memoryChannel?.invokeMethod(
+                "trimLevel",
+                android.content.ComponentCallbacks2.TRIM_MEMORY_COMPLETE
+            )
+        } catch (_: Throwable) {}
+        super.onLowMemory()
     }
 
     override fun onPictureInPictureModeChanged(isInPictureInPictureMode: Boolean, newConfig: Configuration) {
@@ -116,6 +139,7 @@ class MainActivity: FlutterFragmentActivity() {
         // YomiHub 0.2.0: Bluetooth send / receive (AirDrop & Quicksharing)
         YomiBluetooth(this, flutterEngine.dartExecutor.binaryMessenger)
         YomiHealth(this, flutterEngine.dartExecutor.binaryMessenger) // 0.4.4
+        memoryChannel = MethodChannel(flutterEngine.dartExecutor.binaryMessenger, "com.yomihub/memory")
         pipChannel = MethodChannel(flutterEngine.dartExecutor.binaryMessenger, "yomihub/web_pip").also { ch ->
             ch.setMethodCallHandler { call, result ->
                 when (call.method) {

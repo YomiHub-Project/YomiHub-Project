@@ -174,6 +174,74 @@ class AnimeStreamController extends _$AnimeStreamController
   /// Persists the terminal playback state before the player route is replaced.
   /// Some backends emit `completed` before their final position event, so the
   /// known total duration is the deterministic terminal position.
+  /// 0.7.2 (L1): Asynchronous position saver for periodic timer ticks,
+  /// pause/lifecycle hooks, and disposal. Uses [chapterRepository.findById]
+  /// off the UI critical path instead of blocking on [findByIdSync] while
+  /// preserving [setCurrentPosition] for the synchronous `save: true` contract.
+  Future<void> saveCurrentPositionAsync(
+    Duration duration,
+    Duration? totalDuration, {
+    bool save = false,
+  }) async {
+    if (incognitoMode) return;
+    final wasRead = episode.isRead ?? false;
+    final markEpisodeAsSeenType = ref.read(markEpisodeAsSeenTypeStateProvider);
+    final isWatch =
+        totalDuration != null &&
+            totalDuration != Duration.zero &&
+            duration != Duration.zero
+        ? duration.inSeconds >=
+              ((totalDuration.inSeconds * markEpisodeAsSeenType) / 100).ceil()
+        : false;
+    final syncTracker = YomiResumePolicy.shouldSyncTracker(
+      zenshinEnabled: ZenshinAnimeTracker.autoSyncEnabled,
+      reachedThreshold:
+          totalDuration != null &&
+          ZenshinAnimeTracker.hasReachedWatchThreshold(duration, totalDuration),
+      markedSeenNow: isWatch && !wasRead,
+      alreadySynced: _trackerSynced,
+    );
+    if ((isWatch && !wasRead) ||
+        save ||
+        syncTracker ||
+        (duration.inMilliseconds - _lastSavedPositionMs).abs() >= 1000) {
+      _lastSavedPositionMs = duration.inMilliseconds;
+      YomiResumeStore.remember(episode.id, duration, totalDuration);
+      final ep = episode.id != null
+          ? await chapterRepository.findById(episode.id!)
+          : null;
+      if (ep == null) return;
+      ep.isRead = isWatch || wasRead;
+      ep.lastPageRead = (duration.inMilliseconds).toString();
+      if (totalDuration != null && totalDuration > Duration.zero) {
+        ep.duration = totalDuration.inMilliseconds.toString();
+      }
+      ep.updatedAt = DateTime.now().millisecondsSinceEpoch;
+      try {
+        await chapterRepository.save(ep).timeout(const Duration(seconds: 20));
+        episode.lastPageRead = ep.lastPageRead;
+        episode.duration = ep.duration;
+        episode.isRead = ep.isRead;
+      } on TimeoutException {
+        AppLogger.logOnce(
+          'save_ep_pos_err_${ep.id}',
+          '[Trình phát] Trình phát video không lưu đúng vị trí đã xem: tập "${ep.name}" chờ ghi cơ sở dữ liệu quá 20 giây (hàng đợi ghi đang bận) – vị trí vẫn được giữ ở bộ nhớ phụ',
+          logLevel: LogLevel.warning,
+        );
+      } catch (e) {
+        AppLogger.logOnce(
+          'save_ep_pos_err_${ep.id}',
+          '[Trình phát] Trình phát video không lưu đúng vị trí đã xem: tập "${ep.name}": $e',
+          logLevel: LogLevel.warning,
+        );
+      }
+      if (syncTracker) {
+        _trackerSynced = true;
+        episode.updateTrackChapterRead(ref);
+      }
+    }
+  }
+
   Future<void> completeEpisode(
     Duration totalDuration, {
     int elapsedSeconds = 0,
@@ -191,30 +259,27 @@ class AnimeStreamController extends _$AnimeStreamController
   // AniSkip
   // ---------------------------------------------------------------------------
 
-  (int, int)? _getTrackId() {
-    final malId = trackRepository.getMediaIdBySyncAndManga(
+  Future<(int, int)?> _getTrackIdAsync() async {
+    final mangaId = episode.manga.value?.id;
+    if (mangaId == null) return null;
+    final malId = await trackRepository.getMediaIdBySyncAndMangaAsync(
       1,
-      episode.manga.value!.id!,
+      mangaId,
     );
-    final aniId = trackRepository.getMediaIdBySyncAndManga(
+    if (malId != null) return (malId, 1);
+    final aniId = await trackRepository.getMediaIdBySyncAndMangaAsync(
       2,
-      episode.manga.value!.id!,
+      mangaId,
     );
-    return switch (malId) {
-      != null => (malId, 1),
-      == null => switch (aniId) {
-        != null => (aniId, 2),
-        _ => null,
-      },
-      _ => null,
-    };
+    if (aniId != null) return (aniId, 2);
+    return null;
   }
 
   Future<List<Results>?> getAniSkipResults(
     Function(List<Results>) result,
   ) async {
     await Future.delayed(const Duration(milliseconds: 300));
-    final id = _getTrackId();
+    final id = await _getTrackIdAsync();
     if (id != null) {
       final res = await ref
           .read(aniSkipProvider.notifier)

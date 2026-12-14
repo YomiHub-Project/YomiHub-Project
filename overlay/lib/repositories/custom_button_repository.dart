@@ -19,6 +19,9 @@ class CustomButtonRepository {
   List<CustomButton> getAll() =>
       isar.customButtons.filter().idIsNotNull().findAllSync();
 
+  Future<List<CustomButton>> getAllAsync() =>
+      isar.customButtons.filter().idIsNotNull().findAll();
+
   Future<CustomButton?> findFirst() =>
       isar.customButtons.filter().idIsNotNull().findFirst();
 

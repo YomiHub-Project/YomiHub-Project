@@ -111,6 +111,19 @@ class YomiDeadRepos {
     return 'Kho không còn tồn tại ($codeText, ${info.strikes} lần) – nên xoá';
   }
 
+  static const _lastHintKey = '__lastHintAt__';
+  static const removalHintEvery = Duration(days: 1);
+  static DateTime? _lastHintMem;
+
+  /// Returns true for repository URLs known to be permanently deleted upstream
+  /// (e.g. m2k3a mangayomi-extensions) so default/discovery lists exclude them.
+  static bool isKnownRetiredRepoUrl(String? url) {
+    final s = (url ?? '').trim().toLowerCase();
+    if (s.isEmpty) return false;
+    return s.contains('m2k3a/mangayomi-extensions') ||
+        s.contains('m2k3a.github.io/mangayomi-extensions');
+  }
+
   static final Set<String> _loggedKeys = _loggedThisSession;
 
   /// Marks [url] as already logged in the current session, returning true
@@ -120,8 +133,30 @@ class YomiDeadRepos {
     return _loggedKeys.add(url.trim());
   }
 
-  /// Suggests deleting a persistently dead/invalid repository at most once per session.
-  static void suggestRemovalOnce(String url, {bool? invalid}) {
+  static bool _canSuggestRemovalToday(DateTime now) {
+    DateTime? last = _lastHintMem;
+    if (YomiPrefs.isOpen) {
+      final raw = _all()[_lastHintKey];
+      if (raw is int) {
+        last = DateTime.fromMillisecondsSinceEpoch(raw);
+      } else {
+        last = null;
+      }
+    }
+    if (last != null && now.difference(last) < removalHintEvery) {
+      return false;
+    }
+    _lastHintMem = now;
+    if (YomiPrefs.isOpen) {
+      final all = _all();
+      all[_lastHintKey] = now.millisecondsSinceEpoch;
+      YomiPrefs.set(_key, all);
+    }
+    return true;
+  }
+
+  /// Suggests deleting persistently dead/invalid repositories at most once per day.
+  static void suggestRemovalOnce(String url, {bool? invalid, DateTime? now}) {
     final clean = url.trim();
     if (_removalSuggestedThisSession.length > 2000) {
       _removalSuggestedThisSession.clear();
@@ -131,6 +166,7 @@ class YomiDeadRepos {
     // 404/định dạng của kho này đã ghi trong phiên thì không ghi thêm dòng gợi
     // ý – cảnh báo đó đã nói "xoá kho…" và màn Kho tiện ích hiện nhãn cam.
     if (!markLoggedOnce(clean)) return;
+    if (!_canSuggestRemovalToday(now ?? DateTime.now())) return;
     final isInvalid = invalid ?? (codeOf(clean) == invalidFormatCode);
     AppLogger.logOnce(
       'repo-remove-suggest:$clean',
@@ -184,4 +220,35 @@ class YomiDeadRepos {
   /// Repos currently being skipped (for the Extension repos screen).
   static List<String> skipped({DateTime? now}) =>
       _all().keys.where((u) => shouldSkip(u, now: now)).toList();
+
+  /// Logs at most one INFO summary line per session across all dead/skipped
+  /// repositories (e.g. multiple dead m2k3a endpoints on startup).
+  static void logGoneSummaryOnce(String url, {bool? invalid, DateTime? now}) {
+    final clean = url.trim();
+    final isInvalid = invalid ?? (codeOf(clean) == invalidFormatCode);
+    if (!markLoggedOnce(clean)) return;
+    if (!_loggedThisSession.add('__dead_skip_summary__')) return;
+    final current = now ?? DateTime.now();
+    final allSkipped = skipped(now: current);
+    final urls = allSkipped.contains(clean)
+        ? allSkipped
+        : [clean, ...allSkipped];
+    final msg = urls.length <= 1
+        ? (isInvalid
+              ? '[Kho tiện ích] Bỏ qua kho $clean – đã trả về chỉ mục không hợp lệ ${strikes(clean)} lần liên tiếp '
+                    '(sẽ thử lại sau 3 ngày). Xoá kho trong Duyệt › Kho tiện ích nếu không dùng nữa.'
+              : '[Kho tiện ích] Bỏ qua kho $clean – đã báo không tồn tại ${strikes(clean)} lần liên tiếp '
+                    '(sẽ thử lại sau 3 ngày). Xoá kho trong Duyệt › Kho tiện ích nếu không dùng nữa.')
+        : '[Kho tiện ích] Bỏ qua ${urls.length} kho không còn hoạt động trong phiên này '
+              '(${urls.map((u) {
+                final uri = Uri.tryParse(u);
+                return uri != null && uri.host.isNotEmpty ? '${uri.host}${uri.path}' : u;
+              }).join(', ')}) – sẽ thử lại sau 3 ngày. Xoá kho trong Duyệt › Kho tiện ích nếu không dùng nữa.';
+    AppLogger.logOnce(
+      'repo-dead-skip:__summary__',
+      msg,
+      logLevel: LogLevel.info,
+      always: true,
+    );
+  }
 }

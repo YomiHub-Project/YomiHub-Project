@@ -77,6 +77,7 @@ import 'package:mangayomi/services/crash_report.dart';
 import 'package:mangayomi/yomihub/health/health_connect_service.dart';
 import 'package:mangayomi/yomihub/a6/a6_notice.dart';
 import 'package:mangayomi/yomihub/a6/a6_native.dart';
+import 'package:mangayomi/utils/cached_network.dart';
 import 'package:mangayomi/utils/log/logger.dart';
 import 'package:mangayomi/utils/log/log_rate_limiter.dart';
 import 'package:mangayomi/utils/client_id.dart';
@@ -128,12 +129,9 @@ void main(List<String> args) async {
         // Failed to load ..." lines per day. Log it once per host as a warning.
         if (isExpectedFailure(details.exception)) {
           final m = details.exceptionAsString();
-          // 0.2.2 & 0.3.2: missing site icons (google s2/favicons, apple-touch-icon,
-          // repo icon.png, favicon.ico, ic_launcher.png) are cosmetic – not worth a log line
-          if (m.contains('/s2/favicons') || m.contains('apple-touch-icon') || m.contains('/icon.png') ||
-              m.contains('favicon.ico') || m.contains('ic_launcher.png') ||
-              // 0.6.3: source/extension logos (mimihentai.com/logo.png ×28 in logs 12)
-              m.contains('/logo.png') || m.contains('/logo.webp') || m.contains('/logo.svg')) return;
+          // 0.2.2, 0.3.2, 0.6.3 & 0.7.2: missing site/extension/repo icons
+          // (including Aidoku /sources/icons/*.png 404s) are cosmetic – fallback cleanly.
+          if (isCosmeticIconFailure(m)) return;
           // 0.5.7 (S1): one line per minute + a counter instead of one line per
           // host and session (164 lines in logs 7); still INFO / verbose only.
           _imageFailLog.record(

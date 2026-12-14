@@ -11,7 +11,9 @@
 // tính lại 800 ms sau khi bảng chương đổi; thẻ dùng số này, chỉ bộ thiếu trường
 // mangaId (dữ liệu rất cũ) hoặc có bộ lọc nhóm dịch mới dùng cách cũ.
 import 'dart:async';
+import 'dart:isolate';
 
+import 'package:flutter/foundation.dart' show setEquals, visibleForTesting;
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:isar_community/isar.dart';
 import 'package:mangayomi/main.dart' show isar;
@@ -23,14 +25,36 @@ import 'package:mangayomi/utils/extensions/manga_extensions.dart';
 import 'package:mangayomi/utils/log/logger.dart';
 import 'package:mangayomi/yomihub/library/library_chapter_stats.dart';
 
+LibraryChapterStats? _cachedStats;
+List<int>? _cachedAllIds;
+List<int?>? _cachedMangaIds;
+Set<int> _cachedDownloadedKey = const <int>{};
+
+/// Most recent background stats snapshot (null before first load).
+LibraryChapterStats? get cachedLibraryChapterStats => _cachedStats;
+
+@visibleForTesting
+void resetLibraryBadgeStatsCacheForTest() {
+  _cachedStats = null;
+  _cachedAllIds = null;
+  _cachedMangaIds = null;
+  _cachedDownloadedKey = const <int>{};
+}
+
 /// Thống kê chương của cả thư viện (null khi đang đọc lần đầu).
 final libraryBadgeStatsProvider = StreamProvider<LibraryChapterStats?>((ref) {
-  final downloaded = ref.watch(downloadedChapterIdsProvider).asData?.value ?? const <int>{};
+  ref.keepAlive();
+  var downloaded = Set<int>.of(
+    ref.read(downloadedChapterIdsProvider).asData?.value ?? const <int>{},
+  );
   final ctrl = StreamController<LibraryChapterStats?>();
+  if (_cachedStats != null) {
+    ctrl.add(_cachedStats);
+  }
   Timer? debounce;
   var busy = false, again = false, disposed = false;
 
-  Future<void> run() async {
+  Future<void> run({bool onlyDownloads = false}) async {
     if (disposed) return;
     if (busy) {
       again = true;
@@ -39,7 +63,35 @@ final libraryBadgeStatsProvider = StreamProvider<LibraryChapterStats?>((ref) {
     busy = true;
     final sw = Stopwatch()..start();
     try {
-      final st = await loadLibraryChapterStatsAsync(isar, downloadedChapterIds: downloaded);
+      final LibraryChapterStats st;
+      if (onlyDownloads &&
+          _cachedStats != null &&
+          _cachedAllIds != null &&
+          _cachedMangaIds != null) {
+        final dlCopy = Set<int>.of(downloaded);
+        final allIds = _cachedAllIds!;
+        final mids = _cachedMangaIds!;
+        final dl = dlCopy.isEmpty
+            ? const <int, int>{}
+            : await Isolate.run(
+                () => LibraryChapterStats.countForChapters(allIds, mids, dlCopy),
+              );
+        st = LibraryChapterStats(
+          total: _cachedStats!.total,
+          read: _cachedStats!.read,
+          bookmarked: _cachedStats!.bookmarked,
+          downloaded: dl,
+        );
+        _cachedStats = st;
+        _cachedDownloadedKey = dlCopy;
+      } else {
+        st = await loadLibraryChapterStatsAsync(
+          isar,
+          downloadedChapterIds: downloaded,
+        );
+        _cachedStats = st;
+        _cachedDownloadedKey = Set<int>.of(downloaded);
+      }
       if (!disposed) ctrl.add(st);
       if (sw.elapsedMilliseconds > 1500) {
         AppLogger.logOnce('lib-badge-slow', '[Hiệu năng] Thống kê huy hiệu Thư viện mất ${sw.elapsedMilliseconds} ms (nền)');
@@ -47,7 +99,7 @@ final libraryBadgeStatsProvider = StreamProvider<LibraryChapterStats?>((ref) {
     } catch (e) {
       AppLogger.logOnce('lib-badge-stats', '[Thư viện] Không đọc được thống kê chương nền ($e) – dùng cách cũ',
           logLevel: LogLevel.warning);
-      if (!disposed) ctrl.add(null);
+      if (!disposed) ctrl.add(_cachedStats);
     } finally {
       busy = false;
       if (again && !disposed) {
@@ -57,10 +109,21 @@ final libraryBadgeStatsProvider = StreamProvider<LibraryChapterStats?>((ref) {
     }
   }
 
-  unawaited(run());
+  ref.listen<AsyncValue<Set<int>>>(downloadedChapterIdsProvider, (_, next) {
+    final nextSet = next.asData?.value;
+    if (nextSet == null || setEquals(nextSet, downloaded)) return;
+    downloaded = Set<int>.of(nextSet);
+    if (!setEquals(downloaded, _cachedDownloadedKey)) {
+      unawaited(run(onlyDownloads: _cachedStats != null));
+    }
+  });
+
+  if (_cachedStats == null || !setEquals(downloaded, _cachedDownloadedKey)) {
+    unawaited(run(onlyDownloads: _cachedStats != null));
+  }
   final sub = isar.chapters.watchLazy().listen((_) {
     debounce?.cancel();
-    debounce = Timer(const Duration(milliseconds: 800), run);
+    debounce = Timer(const Duration(milliseconds: 800), () => run());
   });
   ref.onDispose(() {
     disposed = true;
@@ -71,22 +134,39 @@ final libraryBadgeStatsProvider = StreamProvider<LibraryChapterStats?>((ref) {
   return ctrl.stream;
 });
 
-/// Như [LibraryChapterStats.load] nhưng dùng truy vấn bất đồng bộ (không chặn luồng UI).
-Future<LibraryChapterStats> loadLibraryChapterStatsAsync(Isar db, {Set<int>? downloadedChapterIds}) async {
+/// Như [LibraryChapterStats.load] nhưng chạy các truy vấn Isar song song
+/// và tổng hợp bản đồ đếm trong [Isolate.run] (không chặn luồng UI).
+Future<LibraryChapterStats> loadLibraryChapterStatsAsync(
+  Isar db, {
+  Set<int>? downloadedChapterIds,
+}) async {
   final c = db.chapters;
-  final mids = await c.where().mangaIdProperty().findAll();
-  final readMids = await c.where().isReadEqualTo(true).mangaIdProperty().findAll();
-  final bmMids = await c.where().isBookmarkedEqualTo(true).mangaIdProperty().findAll();
-  var dl = const <int, int>{};
-  if (downloadedChapterIds != null && downloadedChapterIds.isNotEmpty) {
-    final ids = await c.where().idProperty().findAll();
-    dl = LibraryChapterStats.countForChapters(ids, mids, downloadedChapterIds);
-  }
-  return LibraryChapterStats(
-    total: LibraryChapterStats.countIds(mids),
-    read: LibraryChapterStats.countIds(readMids),
-    bookmarked: LibraryChapterStats.countIds(bmMids),
-    downloaded: dl,
+  final wantDl = downloadedChapterIds != null && downloadedChapterIds.isNotEmpty;
+  final midsFuture = c.where().mangaIdProperty().findAll();
+  final readFuture = c.where().isReadEqualTo(true).mangaIdProperty().findAll();
+  final bmFuture = c.where().isBookmarkedEqualTo(true).mangaIdProperty().findAll();
+  final idsFuture = wantDl ? c.where().idProperty().findAll() : Future.value(const <int>[]);
+
+  final results = await Future.wait<List<dynamic>>([
+    midsFuture,
+    readFuture,
+    bmFuture,
+    idsFuture,
+  ]);
+  final mids = results[0] as List<int?>;
+  final readMids = results[1] as List<int?>;
+  final bmMids = results[2] as List<int?>;
+  final ids = results[3] as List<int>;
+
+  _cachedMangaIds = mids;
+  if (wantDl) _cachedAllIds = ids;
+
+  return LibraryChapterStats.buildAsync(
+    mangaIds: mids,
+    readMangaIds: readMids,
+    bookmarkedMangaIds: bmMids,
+    allIds: ids,
+    downloadedChapterIds: downloadedChapterIds ?? const <int>{},
   );
 }
 

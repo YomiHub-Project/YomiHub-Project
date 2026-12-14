@@ -65,7 +65,7 @@ class YomiBackupExtras {
     required bool hasExtensionPrefs,
     bool includeSensitive = false,
   }) async {
-    final s = settingsRepository.currentOrNull;
+    final s = await settingsRepository.currentAsync ?? settingsRepository.currentOrNull;
     final out = <String, dynamic>{
       'version': 1,
       'repos': {
@@ -76,8 +76,8 @@ class YomiBackupExtras {
     };
     if (!hasExtensions) {
       try {
-        out['extensions'] = sourceRepository
-            .getAll()
+        final sources = await sourceRepository.getAllAsync();
+        out['extensions'] = sources
             .where((e) => e.isAdded ?? false)
             .map((e) => e.toJson())
             .toList();
@@ -87,10 +87,8 @@ class YomiBackupExtras {
     }
     if (!hasExtensionPrefs) {
       try {
-        out['extensions_preferences'] = sourcePreferenceRepository
-            .getAll()
-            .map((e) => e.toJson())
-            .toList();
+        final prefs = await sourcePreferenceRepository.getAllAsync();
+        out['extensions_preferences'] = prefs.map((e) => e.toJson()).toList();
       } catch (_) {
         out['extensions_preferences'] = [];
       }

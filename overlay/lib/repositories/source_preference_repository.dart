@@ -28,6 +28,14 @@ class SourcePreferenceRepository {
     }
   }
 
+  Future<List<SourcePreference>> getAllAsync() async {
+    try {
+      return await isar.sourcePreferences.filter().idIsNotNull().findAll();
+    } catch (_) {
+      return [];
+    }
+  }
+
   List<SourcePreference> getAllForSource(int? sourceId) {
     if (sourceId == null) return [];
     try {

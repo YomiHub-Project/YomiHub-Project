@@ -97,6 +97,7 @@ class _ExtensionDetailState extends ConsumerState<ExtensionDetail> {
                           ),
                         ),
                         headers: {},
+                        suppressRepeatedFailures: true,
                       ),
               ),
             ),
