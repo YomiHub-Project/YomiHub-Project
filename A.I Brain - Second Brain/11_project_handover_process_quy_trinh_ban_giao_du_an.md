@@ -119,3 +119,14 @@ Danh sách kiểm:
 - **Tính năng mới: nút "Thông báo"** (chủ dự án yêu cầu 16:34) hiển thị toàn bộ thông báo của ứng dụng; làm chung với việc trên (bộ ghi thông báo trung tâm, khi xem phim chỉ lưu vào danh sách). Chi tiết: `TECHNICAL_UPDATE_NOTES.md` mục 0.7.1 dòng "ĐỂ DÀNH 0.7.2 – TÍNH NĂNG MỚI".
 - **Lần mở phim đầu qua proxy `127.0.0.1/yh_hls` có thể lỗi `Failed to open`, trình phát đứng vòng quay, không tự thử lại** (Windows 16:39; mở lại thì phát được). Chi tiết: `TECHNICAL_UPDATE_NOTES.md` mục 0.7.1 dòng "Phát phim trên Windows bản cài 0.7.1".
 - Đã ghi từ trước: hộp danh sách chương hiện trạng thái đánh dấu cũ trong cùng phiên đọc; mp4 trực tiếp trên tên miền bị DNS chặn chưa qua proxy DoH; ảnh bìa trống nhiều trên Windows (cần kiểm).
+
+## P. Bàn giao sau 0.7.2 (14/12/2026 23:10) – thay mục O
+- **Đã phát hành:** Release `v0.7.2` (id 481887303, 20 asset kể cả `.wgt` + `.wgt.sha256` + `TECHNICAL_UPDATE_NOTES.md`, `releases/latest`), README (`fc4217c`), `tests/0.7.2` (`68fa1a0`, `23b2244`), Yomi-Website `94573c7` (Pages 200, 19 link v0.7.2 mỗi trang Tải Về). WordPress CHƯA cập nhật (vẫn vướng menu Yomi-VPN – xem N). Repo plugin không đồng bộ (0.7.1, 0.7.2 không yêu cầu).
+- **Kiểm:** Note 9 N1–N12, Windows (gói + giao diện), AVD Android 6 + TV (Antigravity r5, Claude đã xem ảnh) – `tests/0.7.2/RESULTS_072_claude.md`. Samsung TV thật chưa cài `.wgt` 0.7.2.
+- **Đã biết / 0.7.3:**
+  1. **Windows – tiện ích JS lâu (RoPhim qua Tor) → `Stack Overflow` → "Danh sách video trống"**: nguyên nhân đã xác nhận ở `flutter_qjs` `HandlePromises._doHandlePromise` (`D:\yh\pub-cache\git\flutter_qjs-3261eb4…\lib\extensions\handle_promises.dart:102-130`, `await` đệ quy mỗi 20 ms). Bản vá `audit/audit-0.7.2/pending_073/00_qjs_promise_stack_overflow.patch` (Timer.periodic) + test – áp ĐẦU TIÊN ở 0.7.3, kiểm lại trên Windows với RoPhim.
+  2. Bản vá rà mã r3/r4/r5: `pending_073/01–06` (+ `PATCHES_073.md`): thông báo pending trước khi box mở, hộp chương async, chữ ký hàng Lịch sử, prefs/TV autofocus, nối `/yh_h2` vào trình phát + danh sách host TLS, đồng bộ dấu trang ReaderView.
+  3. Nhãn "Thông báo" bị cắt khi thanh dưới 7 mục (AVD Android 6).
+  4. Antigravity: Claude/GPT trong Antigravity hết hạn mức tuần (14/12), Gemini còn ~47% tuần.
+- **Dọn máy (đồng ý trong REQUEST_072):** xoá `output/0.7.1`, 2 bộ cài 0.7.1 ở gốc `output/`, `audit-0.7.1/evidence`, `audit-0.7.2/scratch` (~4,6 GB) sau khi Release v0.7.2 đủ 20/20.
+- **Nền:** autosave 072 + watchdog đã dừng (`jobs/STOP_AUTOSAVE_072`), lịch nhắc tiến độ của Claude đã xoá; runner + Task Scheduler `YomiHub runners` vẫn chạy (chưa có lệnh dừng phiên).
