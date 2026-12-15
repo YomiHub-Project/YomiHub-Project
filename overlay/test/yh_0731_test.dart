@@ -98,4 +98,12 @@ void main() {
       expect(ico[4] | (ico[5] << 8), 10);
     });
   });
+  group('0.7.3.1 – huy hiệu trên TV (Copilot r2 C3)', () {
+    test('TV/anime-only: huy hiệu Cập nhật không đếm Truyện/Tiểu thuyết bị ẩn', () {
+      final src = File('lib/modules/main_view/main_screen.dart').readAsStringSync();
+      expect(src, contains('final tvOnly = isTv || kIsTvBuild || ref.watch(animeOnlyTvModeProvider);'));
+      expect(src, contains('hideManga: tvOnly || _isNavHidden("/MangaLibrary", hideItems)'));
+      expect(src, contains('hideNovel: tvOnly || _isNavHidden("/NovelLibrary", hideItems)'));
+    });
+  });
 }

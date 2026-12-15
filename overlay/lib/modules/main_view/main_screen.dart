@@ -1598,14 +1598,17 @@ class _UpdatesBadgeWidget extends ConsumerWidget {
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final hideItems = ref.watch(hideItemsStateProvider);
-    if (!withNotices) return _updates(hideItems, 0);
+    // 0.7.3.1 (Copilot r2 C3): TV/anime-only không hiện Truyện/Tiểu thuyết →
+    // huy hiệu Cập nhật không đếm cập nhật của 2 thư viện đó.
+    final tvOnly = isTv || kIsTvBuild || ref.watch(animeOnlyTvModeProvider);
+    if (!withNotices) return _updates(hideItems, 0, tvOnly);
     return ValueListenableBuilder<int>(
       valueListenable: YhNotificationCenter.unread,
-      builder: (context, n, _) => _updates(hideItems, n),
+      builder: (context, n, _) => _updates(hideItems, n, tvOnly),
     );
   }
 
-  Widget _updates(List<String> hideItems, int notices) {
+  Widget _updates(List<String> hideItems, int notices, bool tvOnly) {
     if (!_countUpdates) {
       if (notices <= 0) return icon;
       return Badge(
@@ -1616,9 +1619,9 @@ class _UpdatesBadgeWidget extends ConsumerWidget {
 
     return StreamBuilder(
       stream: updateRepository.watchUnreadExcludingHiddenItemTypes(
-        hideManga: _isNavHidden("/MangaLibrary", hideItems),
+        hideManga: tvOnly || _isNavHidden("/MangaLibrary", hideItems),
         hideAnime: _isNavHidden("/AnimeLibrary", hideItems),
-        hideNovel: _isNavHidden("/NovelLibrary", hideItems),
+        hideNovel: tvOnly || _isNavHidden("/NovelLibrary", hideItems),
       ),
       builder: (context, snapshot) {
         final total =
