@@ -192,6 +192,12 @@ class ReaderPageIndexMath {
     return s[clampedPv].firstIndex;
   }
 
+  /// Returns null instead of clamping a stale or invalid page-view index.
+  int? tryPageViewToActualIndex(int index) {
+    if (index < 0 || index >= pageViewPageCount) return null;
+    return pageViewToActualIndex(index);
+  }
+
   /// Converts an actual pages-array index to a page-view index.
   int actualToPageViewIndex(int actualIndex) {
     if (!isDoublePageActive) return actualIndex;

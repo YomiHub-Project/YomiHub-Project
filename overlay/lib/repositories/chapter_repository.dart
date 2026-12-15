@@ -118,6 +118,11 @@ class ChapterRepository {
     isar.chapters.putSync(chapter);
   });
 
+  Future<void> savePlaybackPositionAsync(Chapter chapter) => isar.writeTxnQ(() async {
+    chapter.updatedAt = DateTime.now().millisecondsSinceEpoch;
+    await isar.chapters.put(chapter);
+  });
+
   void saveSync(Chapter chapter) {
     unawaited(
       save(chapter).catchError((Object err, StackTrace errSt) {

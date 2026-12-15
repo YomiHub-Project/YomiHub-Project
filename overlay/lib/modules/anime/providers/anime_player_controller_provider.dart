@@ -218,7 +218,9 @@ class AnimeStreamController extends _$AnimeStreamController
       }
       ep.updatedAt = DateTime.now().millisecondsSinceEpoch;
       try {
-        await chapterRepository.save(ep).timeout(const Duration(seconds: 20));
+        await chapterRepository
+            .savePlaybackPositionAsync(ep)
+            .timeout(const Duration(seconds: 20));
         episode.lastPageRead = ep.lastPageRead;
         episode.duration = ep.duration;
         episode.isRead = ep.isRead;

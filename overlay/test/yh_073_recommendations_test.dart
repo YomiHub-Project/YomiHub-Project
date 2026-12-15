@@ -24,6 +24,11 @@ void main() {
       expect(pickBestDiscoveryMediaId('Solo Leveling', candidates), 2);
     });
 
+    test('pickBestDiscoveryMediaId rejects unrelated search hits', () {
+      final candidates = [DiscoveryMedia(id: 1, english: 'Unrelated Series')];
+      expect(pickBestDiscoveryMediaId('Solo Leveling', candidates), isNull);
+    });
+
     test('anilistRefusal catches HTTP 429 rate limit', () {
       expect(anilistRefusal(429, null), isNotNull);
       expect(

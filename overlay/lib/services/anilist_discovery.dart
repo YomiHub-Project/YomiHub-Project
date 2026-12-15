@@ -237,8 +237,7 @@ List<String> cleanDiscoverySearchVariants(String title) {
   return out;
 }
 
-/// Picks the closest AniList match from [candidates] for [query], falling back
-/// to the first candidate only when [bestTitleMatch] finds no confident hit.
+/// Picks the closest confident AniList match from [candidates] for [query].
 int? pickBestDiscoveryMediaId(String query, List<DiscoveryMedia> candidates) {
   if (candidates.isEmpty) return null;
   final idx = bestTitleMatch(
@@ -252,7 +251,7 @@ int? pickBestDiscoveryMediaId(String query, List<DiscoveryMedia> candidates) {
         ],
     ],
   );
-  return candidates[idx ?? 0].id;
+  return idx == null ? null : candidates[idx].id;
 }
 
 String? _cleanDiscoveryDescription(String? raw) {

@@ -1278,6 +1278,7 @@ class _MangaChapterPageGalleryState
 
     // Initialize the preload manager with bounded memory (from ReaderMemoryManagement mixin)
     initializePreloadManager(_chapterUrlModel, onPagesUpdated: () {});
+    if (pages.isEmpty) return;
 
     // Kick off ordered prefetch before the first frame so lower-indexed pages
     // win the HTTP race against the simultaneous widget-driven loads.
@@ -1826,10 +1827,9 @@ class _MangaChapterPageGalleryState
   /// ném RangeError/Null check lúc thoát hoặc đưa app xuống nền).
   int? _yhPageIndexAt(int? pageViewIndex, {bool sync = false}) {
     if (pageViewIndex == null || pages.isEmpty) return null;
-    final actual = sync
-        ? _pageViewToActualIndexSync(pageViewIndex)
-        : _pageViewToActualIndex(pageViewIndex);
-    if (actual < 0 || actual >= pages.length) return null;
+    final math = sync ? _indexMathSync : _indexMath;
+    final actual = math.tryPageViewToActualIndex(pageViewIndex);
+    if (actual == null || actual < 0 || actual >= pages.length) return null;
     return pages[actual].index;
   }
 

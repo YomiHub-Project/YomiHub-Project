@@ -21,6 +21,7 @@ import m_extension_server.model.JAnime
 import m_extension_server.model.JChapter
 import m_extension_server.model.JEpisode
 import m_extension_server.model.JFilterList
+import m_extension_server.model.JGroupFilter
 import m_extension_server.model.JManga
 import m_extension_server.model.JPage
 import m_extension_server.model.MangaData

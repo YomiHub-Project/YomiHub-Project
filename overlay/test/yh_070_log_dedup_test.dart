@@ -73,6 +73,18 @@ void main() {
     await YomiPrefs.set('deadRepos068', <String, dynamic>{});
   });
 
+  test('daily gate keeps and persists a newer in-memory timestamp', () async {
+    final now = DateTime(2026, 12, 15, 9);
+    expect(YomiDeadRepos.consumeDailyDeadLog(now: now), isTrue);
+    // Simulates preferences opening after the first warning with an older value.
+    await YomiPrefs.set('deadRepos068', {
+      '__lastDeadLogAt__': now.subtract(const Duration(days: 2)).millisecondsSinceEpoch,
+    });
+    expect(YomiDeadRepos.consumeDailyDeadLog(now: now.add(const Duration(minutes: 1))), isFalse);
+    final saved = YomiPrefs.get<Map>('deadRepos068', const {});
+    expect(saved['__lastDeadLogAt__'], now.millisecondsSinceEpoch);
+  });
+
   group('A3 – phân loại lỗi mạng tiện ích (bao gồm APK bridge statusCode: 500)', () {
     test('các mẫu lỗi mạng chuẩn (IPv6/IPv4, AVSub, timeout, DNS, TLS, closed, abort) đều là mạng', () {
       const cases = [

@@ -146,11 +146,22 @@ class YomiDeadRepos {
   static bool consumeDailyDeadLog({DateTime? now}) {
     final current = now ?? DateTime.now();
     DateTime? last = _lastDeadLogMem;
+    int? persistedMs;
     if (YomiPrefs.isOpen) {
       final raw = _all()[_lastDeadLogKey];
-      if (raw is int) last = DateTime.fromMillisecondsSinceEpoch(raw);
+      if (raw is int) {
+        persistedMs = raw;
+        final persisted = DateTime.fromMillisecondsSinceEpoch(raw);
+        if (last == null || persisted.isAfter(last)) last = persisted;
+      }
     }
     if (last != null && current.difference(last) < removalHintEvery) {
+      if (YomiPrefs.isOpen &&
+          (persistedMs == null || persistedMs < last.millisecondsSinceEpoch)) {
+        final all = _all();
+        all[_lastDeadLogKey] = last.millisecondsSinceEpoch;
+        unawaited(YomiPrefs.set(_key, all));
+      }
       return false;
     }
     _lastDeadLogMem = current;
