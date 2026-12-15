@@ -13,6 +13,7 @@ import 'package:mangayomi/models/source.dart';
 import 'package:mangayomi/repositories/manga_repository.dart';
 import 'package:mangayomi/modules/library/providers/library_state_provider.dart';
 import 'package:mangayomi/modules/manga/home/providers/state_provider.dart';
+import 'package:mangayomi/yomihub/browse/source_overview.dart';
 import 'package:mangayomi/yomihub/filters/filter_sheet.dart';
 import 'package:mangayomi/yomihub/filters/latest_emulation.dart';
 import 'package:mangayomi/yomihub/player/yomi_shorts.dart';
@@ -87,25 +88,10 @@ class _MangaHomeScreenState extends ConsumerState<MangaHomeScreen> {
   late List<dynamic> filters = isLocal ? [] : getFilterList(source: source);
   final List<MManga> _mangaList = [];
   late StreamSubscription<List<Manga>> _mangaStreamSub;
-  Map<String, Manga> _libraryIndex = {};
+  YhSourceLibraryIndex _libraryWrapper = YhSourceLibraryIndex(const {});
+  Map<String, Manga> get _libraryIndex => _libraryWrapper.raw;
 
-  // 0.6.5: link / normalised-title keys of [_libraryIndex].
-  static String _linkKey(String link) {
-    var l = link.trim().toLowerCase();
-    l = l.replaceFirst(RegExp(r'^https?://(www\.)?'), '');
-    while (l.endsWith('/')) {
-      l = l.substring(0, l.length - 1);
-    }
-    return 'link:$l';
-  }
-
-  static String _nameKey(String name) =>
-      'name:${name.toLowerCase().replaceAll(RegExp(r'\s+'), ' ').trim()}';
-
-  Manga? _libFor(MManga m) =>
-      _libraryIndex[m.name] ??
-      ((m.link ?? '').isNotEmpty ? _libraryIndex[_linkKey(m.link!)] : null) ??
-      (m.name == null ? null : _libraryIndex[_nameKey(m.name!)]);
+  Manga? _libFor(MManga m) => _libraryWrapper.lookup(m);
   List<TypeMangaSelector> _types(BuildContext context) {
     final l10n = l10nLocalizations(context);
     if (l10n == null) return const [];
@@ -304,32 +290,7 @@ class _MangaHomeScreenState extends ConsumerState<MangaHomeScreen> {
         .listen((mangas) {
           if (mounted) {
             setState(() {
-              _libraryIndex = {};
-              for (final m in mangas.where(
-                (e) => e.sourceId == null || e.sourceId == source.id,
-              )) {
-                if (m.name == null) continue;
-                // 0.6.5 (YomiHub Update mục 3): series added to a category
-                // lost their "in library" mark when the source returned the
-                // title slightly differently (case, spaces) – also index by
-                // the series link and by a normalised title.
-                final mName = m.name;
-                if (mName == null || mName.isEmpty) continue;
-                for (final key in [
-                  mName,
-                  if ((m.link ?? '').isNotEmpty) _linkKey(m.link!),
-                  _nameKey(mName),
-                ]) {
-                  final existing = _libraryIndex[key];
-                  // Prefer the record with the lower id (first inserted = real entry).
-                  // Guards against pre-existing duplicate records in the DB.
-                  final mId = m.id;
-                  final exId = existing?.id;
-                  if (existing == null || (mId != null && exId != null && mId < exId)) {
-                    _libraryIndex[key] = m;
-                  }
-                }
-              }
+              _libraryWrapper = YhSourceLibraryIndex.build(mangas, source.id);
             });
           }
         });

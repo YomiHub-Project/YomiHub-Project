@@ -4,6 +4,7 @@ import 'dart:io';
 import 'package:flutter/foundation.dart';
 import 'package:path/path.dart' as p;
 import 'package:mangayomi/utils/log/logger.dart';
+import 'package:mangayomi/yomihub/extensions/ext_errors.dart';
 
 /// One error the app caught and kept so it can be reported later.
 ///
@@ -399,14 +400,20 @@ class CrashReports {
         // has to say where it was rather than where we are now.
         screen: screen ?? _screen,
       );
+      final reportable = isReportableFailure(report);
+      // 0.7.3: for extension / network faults (e.g. updateMangaDetail with
+      // statusCode: 500 or Cloudflare), keep the log line concise without an AOT
+      // "*** *** ***" Dart snapshot dump.
+      final loggedError = reportable ? report.error : YomiExtErrors.short(report.error);
+      final loggedStack = reportable ? report.stack : null;
       // YomiHub 0.1.8: every error report also goes to the application log.
       AppLogger.log(
         '[Báo cáo lỗi] ${report.source}${report.screen == null ? '' : ' @ ${report.screen}'}: '
-        '${report.error}${report.stack == null ? '' : '\n${report.stack}'}',
+        '$loggedError${loggedStack == null ? '' : '\n$loggedStack'}',
         // 0.5.2: a source / network fault (e.g. "Anime47 cần đăng nhập",
         // HTTP 401 PRIVATE_MODE) is not an app failure - WARNING, as the
         // extension line written just before it.
-        logLevel: isReportableFailure(report) ? LogLevel.error : LogLevel.warning,
+        logLevel: reportable ? LogLevel.error : LogLevel.warning,
       );
       _recordOccurrence(_reports, report);
       if (!_loaded) _recordOccurrence(_pending, report);

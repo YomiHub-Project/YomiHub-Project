@@ -132,8 +132,9 @@ class _RecommendationScreenState extends State<RecommendationScreen> {
         // user guessed a direction. The first card claims focus on a TV.
         autofocus: isTv && index == 0,
         focusColor: context.primaryColor.withValues(alpha: Alphas.focus),
-        onTap: () =>
-            context.push('/globalSearch', extra: (title, widget.itemType)),
+        onTap: title.trim().isEmpty
+            ? null
+            : () => context.push('/globalSearch', extra: (title, widget.itemType)),
         child: Padding(
           padding: const EdgeInsets.all(6),
           child: Row(
@@ -150,54 +151,65 @@ class _RecommendationScreenState extends State<RecommendationScreen> {
               ),
               const SizedBox(width: 12),
               Expanded(
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    Row(
-                      crossAxisAlignment: CrossAxisAlignment.start,
-                      children: [
-                        _scorePill(context, rec.score),
-                        const SizedBox(width: 8),
-                        Expanded(
+                child: SizedBox(
+                  height: _coverHeight,
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      Row(
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        children: [
+                          if (rec.score > 0) ...[
+                            _scorePill(context, rec.score),
+                            const SizedBox(width: 8),
+                          ],
+                          Expanded(
+                            child: Text(
+                              title,
+                              maxLines: 2,
+                              overflow: TextOverflow.ellipsis,
+                              style: (Theme.of(context).textTheme.titleSmall ?? const TextStyle()).copyWith(
+                                fontSize: 14,
+                                fontWeight: FontWeight.w700,
+                              ),
+                            ),
+                          ),
+                        ],
+                      ),
+                      if (rec.description != null &&
+                          rec.description!.isNotEmpty) ...[
+                        const SizedBox(height: 4),
+                        Flexible(
                           child: Text(
-                            title,
+                            rec.description!,
                             maxLines: 2,
                             overflow: TextOverflow.ellipsis,
-                            style: (Theme.of(context).textTheme.titleSmall ?? const TextStyle()).copyWith(
-                              fontSize: 14,
-                              fontWeight: FontWeight.w700,
+                            style: (Theme.of(context).textTheme.bodySmall ?? const TextStyle()).copyWith(
+                              fontSize: 12,
+                              height: 1.3,
+                              color: context.textColor.withValues(
+                                alpha: Alphas.secondary,
+                              ),
                             ),
                           ),
                         ),
                       ],
-                    ),
-                    if (rec.description != null &&
-                        rec.description!.isNotEmpty) ...[
-                      const SizedBox(height: 5),
-                      Text(
-                        rec.description!,
-                        maxLines: 2,
-                        overflow: TextOverflow.ellipsis,
-                        style: (Theme.of(context).textTheme.bodySmall ?? const TextStyle()).copyWith(
-                          fontSize: 12,
-                          height: 1.35,
-                          color: context.textColor.withValues(
-                            alpha: Alphas.secondary,
+                      if (rec.genres.isNotEmpty) ...[
+                        const SizedBox(height: 6),
+                        SingleChildScrollView(
+                          scrollDirection: Axis.horizontal,
+                          child: Row(
+                            children: [
+                              for (final g in rec.genres.take(3)) ...[
+                                _chip(context, g),
+                                const SizedBox(width: 5),
+                              ],
+                            ],
                           ),
                         ),
-                      ),
+                      ],
                     ],
-                    if (rec.genres.isNotEmpty) ...[
-                      const SizedBox(height: 7),
-                      Wrap(
-                        spacing: 5,
-                        runSpacing: 4,
-                        children: [
-                          for (final g in rec.genres.take(3)) _chip(context, g),
-                        ],
-                      ),
-                    ],
-                  ],
+                  ),
                 ),
               ),
             ],

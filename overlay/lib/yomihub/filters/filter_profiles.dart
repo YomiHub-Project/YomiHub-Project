@@ -75,10 +75,111 @@ class KotatsuFilterView extends StatefulWidget {
 
 class _KotatsuFilterViewState extends State<KotatsuFilterView> {
   final Map<int, bool> _showAll = {};
+  final Map<TextFilter, TextEditingController> _textControllers = {};
+
+  @override
+  void didUpdateWidget(covariant KotatsuFilterView oldWidget) {
+    super.didUpdateWidget(oldWidget);
+    _syncTextControllers();
+  }
+
+  @override
+  void dispose() {
+    for (final c in _textControllers.values) {
+      c.dispose();
+    }
+    super.dispose();
+  }
+
+  void _syncTextControllers() {
+    final active = <TextFilter>{};
+    void collect(List<dynamic> items) {
+      for (final item in items) {
+        if (item is TextFilter) {
+          active.add(item);
+          final ctrl = _textControllers[item];
+          if (ctrl != null && ctrl.text != item.state) {
+            ctrl.value = TextEditingValue(
+              text: item.state,
+              selection: TextSelection.collapsed(offset: item.state.length),
+            );
+          }
+        } else if (item is GroupFilter) {
+          collect(item.state);
+        }
+      }
+    }
+
+    collect(widget.filters);
+    for (final k in _textControllers.keys.where((k) => !active.contains(k)).toList()) {
+      _textControllers.remove(k)?.dispose();
+    }
+  }
+
+  TextEditingController _controllerFor(TextFilter f) =>
+      _textControllers.putIfAbsent(f, () => TextEditingController(text: f.state));
 
   void _changed() {
     setState(() {});
     widget.onChanged();
+  }
+
+  Widget _buildKotatsuItem(dynamic e, String keyPrefix) {
+    if (e is TriStateFilter) {
+      return YomiTriCheckbox(filter: e, onChanged: _changed);
+    }
+    if (e is CheckBoxFilter) {
+      return CheckboxListTile(
+        dense: true,
+        controlAffinity: ListTileControlAffinity.leading,
+        value: e.state,
+        title: Text(e.name),
+        onChanged: (v) {
+          e.state = v ?? false;
+          _changed();
+        },
+      );
+    }
+    if (e is SelectFilter) {
+      return YomiSelectCheckboxes(filter: e, onChanged: _changed);
+    }
+    if (e is SortFilter) {
+      return YomiSortCheckboxes(filter: e, onChanged: _changed);
+    }
+    if (e is TextFilter) {
+      return Padding(
+        padding: const EdgeInsets.fromLTRB(16, 10, 16, 0),
+        child: TextField(
+          key: ValueKey('kt_tf_$keyPrefix'),
+          controller: _controllerFor(e),
+          keyboardType: e.type?.startsWith('year') == true ? TextInputType.number : null,
+          decoration: InputDecoration(
+            isDense: true,
+            labelText: e.name,
+            border: const OutlineInputBorder(),
+          ),
+          onChanged: (v) {
+            e.state = v;
+            widget.onChanged();
+          },
+        ),
+      );
+    }
+    if (e is HeaderFilter) {
+      return ListTile(dense: true, title: Text(e.name));
+    }
+    if (e is GroupFilter) {
+      final n = _activeCount(e);
+      return Column(
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        children: [
+          _title(n > 0 ? '${e.name} ($n)' : e.name),
+          for (var j = 0; j < e.state.length; j++)
+            _buildKotatsuItem(e.state[j], '${keyPrefix}_$j'),
+        ],
+      );
+    }
+    return FilterWidget(filterList: [e], onChanged: (_) => _changed());
   }
 
   Widget _title(String t) => Padding(
@@ -106,24 +207,9 @@ class _KotatsuFilterViewState extends State<KotatsuFilterView> {
             : items;
         final n = _activeCount(f);
         children.add(_title(n > 0 ? '${f.name} ($n)' : f.name));
-        // YomiHub 0.6.0: chip → ô chọn (tri-state: bao gồm → loại trừ → tắt)
-        for (final e in shown) {
-          if (e is TriStateFilter) {
-            children.add(YomiTriCheckbox(filter: e, onChanged: _changed));
-          } else if (e is CheckBoxFilter) {
-            children.add(
-              CheckboxListTile(
-                dense: true,
-                controlAffinity: ListTileControlAffinity.leading,
-                value: e.state,
-                title: Text(e.name),
-                onChanged: (v) {
-                  e.state = v ?? false;
-                  _changed();
-                },
-              ),
-            );
-          }
+        // YomiHub 0.6.0: chip → ô chọn (tri-state / checkbox / select / sort / text / nested group)
+        for (var j = 0; j < shown.length; j++) {
+          children.add(_buildKotatsuItem(shown[j], 'g_${i}_$j'));
         }
         if (many) {
           children.add(
@@ -137,20 +223,7 @@ class _KotatsuFilterViewState extends State<KotatsuFilterView> {
           );
         }
       } else if (f is TextFilter) {
-        children.add(
-          Padding(
-            padding: const EdgeInsets.fromLTRB(16, 10, 16, 0),
-            child: TextFormField(
-              initialValue: f.state,
-              keyboardType: f.type?.startsWith('year') == true ? TextInputType.number : null,
-              decoration: InputDecoration(isDense: true, labelText: f.name, border: const OutlineInputBorder()),
-              onChanged: (v) {
-                f.state = v;
-                widget.onChanged();
-              },
-            ),
-          ),
-        );
+        children.add(_buildKotatsuItem(f, 't_$i'));
       } else {
         children.add(FilterWidget(filterList: [f], onChanged: (_) => widget.onChanged()));
       }

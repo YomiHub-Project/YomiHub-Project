@@ -1,7 +1,9 @@
 import 'dart:async';
 import 'dart:io';
 
+import 'package:flutter/foundation.dart' show visibleForTesting;
 import 'package:mangayomi/modules/more/data_and_storage/providers/backup.dart';
+import 'package:mangayomi/services/crash_report.dart';
 import 'package:mangayomi/providers/storage_provider.dart';
 import 'package:mangayomi/repositories/settings_repository.dart';
 import 'package:mangayomi/utils/log/logger.dart';
@@ -66,6 +68,17 @@ class AutoBackupLocationState extends _$AutoBackupLocationState {
   }
 }
 
+/// True when the user is actively watching video or reading so background
+/// auto-backup defers until the player/reader closes.
+@visibleForTesting
+bool isActiveMediaRoute(String? screen) {
+  if (screen == null || screen.isEmpty) return false;
+  return screen.startsWith('/animePlayerView') ||
+      screen == '/manga-reader' ||
+      screen.startsWith('/mangaReaderView') ||
+      screen.startsWith('/novelReaderView');
+}
+
 @riverpod
 Future<void> checkAndBackup(Ref ref) async {
   ref.keepAlive();
@@ -77,6 +90,7 @@ Future<void> checkAndBackup(Ref ref) async {
     settings.startDatebackup!,
   );
   if (!DateTime.now().isAfter(startDatebackup)) return;
+  if (isActiveMediaRoute(CrashReports.screen)) return;
   _setBackupFrequency(settings.backupFrequency!);
   final storageProvider = StorageProvider();
   final backupLocation = ref.read(autoBackupLocationStateProvider).$2;

@@ -11,6 +11,8 @@ import 'package:mangayomi/repositories/source_repository.dart';
 import 'package:mangayomi/repositories/source_preference_repository.dart';
 import 'package:mangayomi/yomihub/booru/booru_store.dart';
 import 'package:mangayomi/yomihub/bookshelf/bookshelf_store.dart';
+import 'package:mangayomi/yomihub/browser/browser_screen.dart' show BrowserHistory;
+import 'package:mangayomi/yomihub/library/category_display_store.dart';
 
 /// YomiHub data that rides along in every backup, whatever options were
 /// ticked: the Extensions Repo lists (all three item types), the installed
@@ -41,6 +43,23 @@ class YomiBackupExtras {
     'proxyUrl',
     'creds',
     'saucenaoApiKey', // 0.6.5: SauceNAO API key
+    'frankYomikToken', // 0.7.3: Frank Yomik bearer token
+    'ilovepdfPublicKey', // 0.7.3: iLovePDF API key
+    'profiles', // 0.7.3: VPN profiles (OpenVPN/SOCKS passwords, WireGuard keys, Xray URIs)
+  };
+
+  static Set<String> get sensitiveKeys => _sensitiveKeys;
+
+  static const _vpnPrefKeys = {
+    'autoTor',
+    'adguardSocksHost',
+    'adguardSocksPort',
+    'urbanCountry',
+    'autoTorIdentity',
+    'autoSoftEtherServer',
+    'torIdentityMinutes',
+    'softEtherMinutes',
+    'proxyOwner',
   };
 
   // 0.6.5: runtime state of the Tor crash guard must not travel in a backup
@@ -99,6 +118,7 @@ class YomiBackupExtras {
         out['extensions_preferences'] = [];
       }
     }
+    final backupVpn = YomiPrefs.get<bool>('backupVpn', true);
     final data = <String, dynamic>{};
     for (final name in boxes) {
       // 0.5.3: "Sao lưu dữ liệu Booru App" switch in Sao Lưu & Đồng Bộ
@@ -108,7 +128,7 @@ class YomiBackupExtras {
       // 0.6.5 (YomiHub Update mục 14): browser history and VPN settings have
       // their own switches in Sao Lưu & Khôi Phục.
       if (name == 'yomihub_browser_history' && !YomiPrefs.get<bool>('backupBrowserHistory', true)) continue;
-      if (name == 'yomihub_vpn' && !YomiPrefs.get<bool>('backupVpn', true)) continue;
+      if (name == 'yomihub_vpn' && !backupVpn) continue;
       try {
         final box = Hive.isBoxOpen(name)
             ? Hive.box(name)
@@ -119,6 +139,7 @@ class YomiBackupExtras {
         data[name] = {
           for (final k in box.keys)
             if (!_runtimeKeys.contains('$k') &&
+                (backupVpn || name != 'yomihub_prefs' || !_vpnPrefKeys.contains('$k')) &&
                 (includeSensitive || !_sensitiveKeys.contains('$k')))
               '$k': _safe(box.get(k)),
         };
@@ -144,10 +165,68 @@ class YomiBackupExtras {
     return v;
   }
 
+  /// Merges extension merge groups during a merge restore: existing device
+  /// groups win and non-overlapping backup groups are added (with source IDs
+  /// remapped through [sourceIdMap]).
+  static Map<String, dynamic> mergeExtensionGroups(
+    Map current,
+    Map incoming, {
+    Map<int, int>? sourceIdMap,
+  }) {
+    final out = <String, dynamic>{};
+    final usedIds = <int>{};
+    for (final e in current.entries) {
+      if (e.value is! Map) continue;
+      final g = Map<String, dynamic>.from(e.value as Map);
+      out['${e.key}'] = g;
+      if (g['primary'] is int) usedIds.add(g['primary'] as int);
+      for (final m in (g['members'] as List? ?? const [])) {
+        if (m is int) usedIds.add(m);
+      }
+    }
+    for (final e in incoming.entries) {
+      final k = '${e.key}';
+      if (out.containsKey(k) || e.value is! Map) continue;
+      final v = e.value as Map;
+      final members = <int>[];
+      final seen = <int>{};
+      for (final raw in (v['members'] as List? ?? const [])) {
+        if (raw is int) {
+          final id = sourceIdMap?[raw] ?? raw;
+          if (seen.add(id)) members.add(id);
+        }
+      }
+      if (members.length < 2 || members.any(usedIds.contains)) continue;
+      final rawPrimary = v['primary'];
+      final mappedPrimary =
+          rawPrimary is int ? (sourceIdMap?[rawPrimary] ?? rawPrimary) : null;
+      final primary =
+          mappedPrimary != null && members.contains(mappedPrimary)
+              ? mappedPrimary
+              : members.first;
+      final rawActive = v['active'];
+      final mappedActive =
+          rawActive is int ? (sourceIdMap?[rawActive] ?? rawActive) : null;
+      out[k] = {
+        'primary': primary,
+        'members': members,
+        if (mappedActive != null && members.contains(mappedActive))
+          'active': mappedActive,
+      };
+      usedIds.addAll(members);
+    }
+    return out;
+  }
+
   /// Merges the repositories into the current settings and restores the
   /// YomiHub boxes. Extensions and their preferences restore through the
   /// normal "extensions" / "extensions_preferences" keys.
-  static Future<void> restore(Map<String, dynamic> extras) async {
+  static Future<void> restore(
+    Map<String, dynamic> extras, {
+    bool merge = false,
+    bool hasTopBrowserHistory = false,
+    Map<int, int>? sourceIdMap,
+  }) async {
     final repos = extras['repos'];
     if (repos is Map) {
       final s = settingsRepository.currentOrNull;
@@ -188,17 +267,67 @@ class YomiBackupExtras {
       for (final e in data.entries) {
         final name = '${e.key}';
         if (!boxes.contains(name) || e.value is! Map) continue;
+        if (name == 'yomihub_browser_history') {
+          if (hasTopBrowserHistory) continue;
+          final items = <Map<String, dynamic>>[];
+          for (final v in (e.value as Map).values) {
+            try {
+              if (v is String) {
+                final decoded = jsonDecode(v);
+                if (decoded is Map) {
+                  items.add(Map<String, dynamic>.from(decoded));
+                }
+              } else if (v is Map) {
+                items.add(Map<String, dynamic>.from(v));
+              }
+            } catch (_) {}
+          }
+          await BrowserHistory.replaceAll(items, merge: merge);
+          continue;
+        }
         try {
           final box = Hive.isBoxOpen(name)
               ? Hive.box(name)
               : await YomiHive.open(name);
           for (final kv in (e.value as Map).entries) {
-            // Chapter origins are restored with the database's ID mapping.
-            if (name == 'yomihub_prefs' && kv.key == 'mergedChapterOrigins') {
+            final k = '${kv.key}';
+            // Chapter origins & preferred read sources are restored with DB ID mapping.
+            if (name == 'yomihub_prefs' &&
+                (k == 'mergedChapterOrigins' || k == 'mergedReadSource')) {
               continue;
             }
-            if (_runtimeKeys.contains('${kv.key}')) continue;
-            await box.put('${kv.key}', kv.value);
+            if (_runtimeKeys.contains(k)) continue;
+            if (merge && name == 'yomihub_prefs' && k == CategoryDisplayStore.key) {
+              final curRaw = box.get(CategoryDisplayStore.key);
+              final curItems = curRaw is Map && curRaw['items'] is Map
+                  ? Map<String, dynamic>.from(curRaw['items'] as Map)
+                  : <String, dynamic>{};
+              final incRaw = kv.value;
+              final incItems = incRaw is Map && incRaw['items'] is Map
+                  ? Map<String, dynamic>.from(incRaw['items'] as Map)
+                  : <String, dynamic>{};
+              await box.put(CategoryDisplayStore.key, {
+                'v': 1,
+                'items': CategoryDisplayStore.merge(curItems, incItems),
+              });
+              continue;
+            }
+            if (merge && name == 'yomihub_prefs' && k == 'mergeGroups') {
+              final curRaw = box.get('mergeGroups');
+              final curGroups = curRaw is Map ? curRaw : const <String, dynamic>{};
+              final incGroups =
+                  kv.value is Map ? kv.value as Map : const <String, dynamic>{};
+              await box.put(
+                'mergeGroups',
+                mergeExtensionGroups(
+                  curGroups,
+                  incGroups,
+                  sourceIdMap: sourceIdMap,
+                ),
+              );
+              continue;
+            }
+            await box.put(k, kv.value);
           }
           if (name == 'yomihub_booru') {
             BooruStore.instance.onRestored();

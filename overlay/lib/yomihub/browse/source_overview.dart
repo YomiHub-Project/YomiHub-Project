@@ -3,13 +3,17 @@
 // · hàng ngang "Mới Nhất" + "Xem thêm →". "Xem thêm" mở danh sách đầy đủ như cũ
 // (MangaHomeScreen). Tiện ích không hỗ trợ Mới Nhất: chỉ hàng Phổ Biến.
 // Tắt trong Cài đặt › Giao diện › "Bố cục Thư viện & Tiện ích theo mẫu mới".
+import 'dart:async';
+
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:mangayomi/eval/model/m_manga.dart';
 import 'package:mangayomi/eval/model/m_pages.dart';
+import 'package:mangayomi/models/manga.dart';
 import 'package:mangayomi/models/source.dart';
 import 'package:mangayomi/modules/widgets/manga_image_card_widget.dart';
+import 'package:mangayomi/repositories/manga_repository.dart';
 import 'package:mangayomi/services/get_latest_updates.dart';
 import 'package:mangayomi/services/get_popular.dart';
 import 'package:mangayomi/services/supports_latest.dart';
@@ -17,16 +21,112 @@ import 'package:mangayomi/utils/platform_utils.dart';
 import 'package:mangayomi/yomihub/i18n/yomi_tr.dart';
 import 'package:mangayomi/yomihub/library/library_template.dart';
 
-class YhSourceOverviewScreen extends ConsumerWidget {
+/// Shared library lookup index for source browse screens so duplicate DB rows
+/// (e.g. a non-favorite browse stub with lower id beside a favorited entry)
+/// never mask the library/category bookmark badge.
+class YhSourceLibraryIndex {
+  YhSourceLibraryIndex(this._map);
+
+  final Map<String, Manga> _map;
+
+  Map<String, Manga> get raw => _map;
+
+  static String linkKey(String link) {
+    var l = link.trim().toLowerCase();
+    l = l.replaceFirst(RegExp(r'^https?://(www\.)?'), '');
+    while (l.endsWith('/')) {
+      l = l.substring(0, l.length - 1);
+    }
+    return 'link:$l';
+  }
+
+  static String nameKey(String name) =>
+      'name:${name.toLowerCase().replaceAll(RegExp(r'\s+'), ' ').trim()}';
+
+  static bool _isBetterCandidate(Manga candidate, Manga? existing) {
+    if (existing == null) return true;
+    final cFav = candidate.favorite ?? false;
+    final eFav = existing.favorite ?? false;
+    if (cFav != eFav) return cFav;
+    final cHasCat = candidate.categories?.isNotEmpty ?? false;
+    final eHasCat = existing.categories?.isNotEmpty ?? false;
+    if (cHasCat != eHasCat) return cHasCat;
+    final cId = candidate.id;
+    final eId = existing.id;
+    return cId != null && eId != null && cId < eId;
+  }
+
+  factory YhSourceLibraryIndex.build(Iterable<Manga> mangas, int? sourceId) {
+    final map = <String, Manga>{};
+    for (final m in mangas.where(
+      (e) => e.sourceId == null || e.sourceId == sourceId,
+    )) {
+      final mName = m.name?.trim();
+      if (mName == null || mName.isEmpty) continue;
+      for (final key in [
+        mName,
+        if ((m.link ?? '').isNotEmpty) linkKey(m.link!),
+        nameKey(mName),
+      ]) {
+        if (_isBetterCandidate(m, map[key])) {
+          map[key] = m;
+        }
+      }
+    }
+    return YhSourceLibraryIndex(map);
+  }
+
+  Manga? lookup(MManga m) {
+    final rawName = m.name;
+    final trimmed = rawName?.trim();
+    return (rawName != null ? _map[rawName] : null) ??
+        (trimmed != null ? _map[trimmed] : null) ??
+        ((m.link ?? '').isNotEmpty ? _map[linkKey(m.link!)] : null) ??
+        (trimmed == null ? null : _map[nameKey(trimmed)]);
+  }
+}
+
+class YhSourceOverviewScreen extends ConsumerStatefulWidget {
   const YhSourceOverviewScreen({super.key, required this.source});
   final Source source;
+
+  @override
+  ConsumerState<YhSourceOverviewScreen> createState() =>
+      _YhSourceOverviewScreenState();
+}
+
+class _YhSourceOverviewScreenState
+    extends ConsumerState<YhSourceOverviewScreen> {
+  StreamSubscription<List<Manga>>? _mangaStreamSub;
+  YhSourceLibraryIndex _libraryIndex = YhSourceLibraryIndex(const {});
+
+  Source get source => widget.source;
+
+  @override
+  void initState() {
+    super.initState();
+    _mangaStreamSub = mangaRepository
+        .watchBySourceAndLang(source.name, source.lang)
+        .listen((mangas) {
+          if (!mounted) return;
+          setState(() {
+            _libraryIndex = YhSourceLibraryIndex.build(mangas, source.id);
+          });
+        });
+  }
+
+  @override
+  void dispose() {
+    _mangaStreamSub?.cancel();
+    super.dispose();
+  }
 
   void _full(BuildContext context, {bool latest = false, bool filter = false}) {
     context.push('/mangaHomeFull', extra: (source, latest, filter));
   }
 
   @override
-  Widget build(BuildContext context, WidgetRef ref) {
+  Widget build(BuildContext context) {
     final latestOk = ref.watch(supportsLatestProvider(source: source));
     return Scaffold(
       appBar: AppBar(
@@ -62,6 +162,7 @@ class YhSourceOverviewScreen extends ConsumerWidget {
               title: tr('Phổ Biến'),
               source: source,
               pages: ref.watch(getPopularProvider(source: source, page: 1)),
+              libraryIndex: _libraryIndex,
               onMore: () => _full(context),
               autofocusFirst: isTv,
             ),
@@ -74,6 +175,7 @@ class YhSourceOverviewScreen extends ConsumerWidget {
                 title: tr('Mới Nhất'),
                 source: source,
                 pages: ref.watch(getLatestUpdatesProvider(source: source, page: 1)),
+                libraryIndex: _libraryIndex,
                 onMore: () => _full(context, latest: true),
               ),
             ],
@@ -90,12 +192,14 @@ class _SourceRow extends StatelessWidget {
     required this.title,
     required this.source,
     required this.pages,
+    required this.libraryIndex,
     required this.onMore,
     this.autofocusFirst = false,
   });
   final String title;
   final Source source;
   final AsyncValue<MPages?> pages;
+  final YhSourceLibraryIndex libraryIndex;
   final VoidCallback onMore;
   final bool autofocusFirst;
 
@@ -157,6 +261,7 @@ class _SourceRow extends StatelessWidget {
                       source: source,
                       itemType: source.itemType,
                       getMangaDetail: list[i],
+                      libraryManga: libraryIndex.lookup(list[i]),
                       isComfortableGrid: true,
                       autofocus: autofocusFirst && i == 0,
                       onFocusChange: (hasFocus) {

@@ -19,6 +19,7 @@ import 'package:mangayomi/yomihub/vpn/vpn_tunnels.dart';
 import 'package:mangayomi/yomihub/vpn/dns_section.dart';
 import 'package:mangayomi/yomihub/vpn/win/win_vpn.dart';
 import 'package:mangayomi/yomihub/vpn/ext_vpn.dart';
+import 'package:mangayomi/utils/platform_utils.dart';
 import 'package:mangayomi/yomihub/prefs/yomi_prefs.dart';
 
 /// YomiHub 0.1.5: "VPN & DNS" — a hub with five separate pages:
@@ -28,6 +29,10 @@ class VpnScreen extends StatefulWidget {
   /// hub, services, scope, apps, country, dns
   final String page;
   const VpnScreen({super.key, this.page = 'hub'});
+
+  static bool shouldShowBooruScope() => !isTv;
+  static bool isSourceAllowedInScope(Source s) =>
+      !isTv || s.itemType == ItemType.anime;
 
   @override
   State<VpnScreen> createState() => _VpnScreenState();
@@ -521,25 +526,27 @@ class _VpnScreenState extends State<VpnScreen> {
             .push(MaterialPageRoute(builder: (_) => const _ScopeSourcesScreen()))
             .then((_) => _refresh()),
       ),
-      const Divider(),
-      SwitchListTile(
-        secondary: const Icon(Icons.photo_library_outlined),
-        title: Text(tr('Mọi nguồn Booru')),
-        subtitle: Text(tr('Áp dụng VPN cho các trang ảnh Booru (Danbooru, Safebooru, Gelbooru...). Tắt để chọn riêng.')),
-        value: YomiVpnState.scopeAllBooru,
-        onChanged: (v) => vpn.setScopeAllBooru(v),
-      ),
-      ListTile(
-        leading: const Icon(Icons.checklist),
-        title: Text(tr('Chọn nguồn Booru dùng VPN')),
-        subtitle: Text(YomiVpnState.scopeAllBooru
-            ? tr('Đang áp dụng cho mọi nguồn Booru')
-            : tr('{p0} nguồn Booru', {'p0': YomiVpnState.scopeBooruSites.length})),
-        enabled: !YomiVpnState.scopeAllBooru,
-        onTap: () => Navigator.of(context)
-            .push(MaterialPageRoute(builder: (_) => const _ScopeBooruScreen()))
-            .then((_) => _refresh()),
-      ),
+      if (VpnScreen.shouldShowBooruScope()) ...[
+        const Divider(),
+        SwitchListTile(
+          secondary: const Icon(Icons.photo_library_outlined),
+          title: Text(tr('Mọi nguồn Booru')),
+          subtitle: Text(tr('Áp dụng VPN cho các trang ảnh Booru (Danbooru, Safebooru, Gelbooru...). Tắt để chọn riêng.')),
+          value: YomiVpnState.scopeAllBooru,
+          onChanged: (v) => vpn.setScopeAllBooru(v),
+        ),
+        ListTile(
+          leading: const Icon(Icons.checklist),
+          title: Text(tr('Chọn nguồn Booru dùng VPN')),
+          subtitle: Text(YomiVpnState.scopeAllBooru
+              ? tr('Đang áp dụng cho mọi nguồn Booru')
+              : tr('{p0} nguồn Booru', {'p0': YomiVpnState.scopeBooruSites.length})),
+          enabled: !YomiVpnState.scopeAllBooru,
+          onTap: () => Navigator.of(context)
+              .push(MaterialPageRoute(builder: (_) => const _ScopeBooruScreen()))
+              .then((_) => _refresh()),
+        ),
+      ],
       const Divider(),
       SwitchListTile(
         secondary: const Icon(Icons.web_asset),
@@ -1372,7 +1379,7 @@ class _ScopeSourcesScreenState extends State<_ScopeSourcesScreen> {
   String _q = '';
   late final List<Source> _all = sourceRepository
       .getAll()
-      .where((s) => (s.isAdded ?? false) && s.id != null)
+      .where((s) => (s.isAdded ?? false) && s.id != null && VpnScreen.isSourceAllowedInScope(s))
       .toList()
     ..sort((a, b) => (a.name ?? '').toLowerCase().compareTo((b.name ?? '').toLowerCase()));
 

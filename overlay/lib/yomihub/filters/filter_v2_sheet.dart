@@ -6,7 +6,7 @@ import 'package:mangayomi/yomihub/filters/multi_select_search.dart';
 import 'package:mangayomi/yomihub/i18n/yomi_tr.dart';
 
 /// YomiHub 0.6.2: Bảng bộ lọc mới ("New Filter") gom toàn bộ bộ lọc của bất
-/// kỳ tiện ích nào thành 9 ô thẻ gập/mở theo thứ tự cố định (+ "Khác" nếu có).
+/// kỳ tiện ích nào thành 10 ô thẻ gập/mở theo thứ tự cố định (+ "Khác" nếu có).
 ///
 ///  * Hàng nút trên cùng: "Đặt Lại", "Nạp Bộ Lọc", "Đánh Dấu", "Bộ Lọc".
 ///  * Mọi lựa chọn hiển thị dạng ô chọn (checkbox), tái sử dụng
@@ -31,7 +31,7 @@ class FilterV2Sheet extends StatefulWidget {
   /// Lỗi khi nạp bộ lọc (nếu có).
   final String? loadError;
 
-  /// Có hiển thị cả các ô trống trong 9 nhóm chính hay không (mặc định ẩn ô trống).
+  /// Có hiển thị cả các ô trống trong 10 nhóm chính hay không (mặc định ẩn ô trống).
   final bool showEmptySections;
 
   /// Khối bổ sung tùy chọn đặt phía trên các ô bộ lọc (vd. "Lọc kết quả").
@@ -157,6 +157,15 @@ class _FilterV2SheetState extends State<FilterV2Sheet> {
   void _notifyChanged() {
     widget.onChanged(widget.filters);
     if (mounted) setState(() {});
+  }
+
+  void _handleReset() {
+    for (final c in _searchControllers.values) {
+      c.clear();
+    }
+    _searchQueries.clear();
+    if (mounted) setState(() {});
+    widget.onReset();
   }
 
   String _sectionTitle(FilterV2Section section) => switch (section) {
@@ -377,7 +386,7 @@ class _FilterV2SheetState extends State<FilterV2Sheet> {
                         style: TextButton.styleFrom(
                           visualDensity: VisualDensity.compact,
                         ),
-                        onPressed: widget.onReset,
+                        onPressed: _handleReset,
                         icon: const Icon(Icons.restart_alt, size: 18),
                         label: Text(tr('Đặt Lại')),
                       ),
@@ -687,6 +696,9 @@ class _FilterV2SheetState extends State<FilterV2Sheet> {
     }
     // Dự phòng chọn-một nếu tên thuộc ngôn ngữ chưa có trong _sortLike của multi_select_search.
     final activeIdx = yomiSelectIndex(f);
+    final hasSearch = f.values.length >= kYomiFilterSearchMin;
+    final searchKey = 'sel_${section.name}_${f.name}';
+    final query = (_searchQueries[searchKey] ?? '').trim().toLowerCase();
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
@@ -699,23 +711,27 @@ class _FilterV2SheetState extends State<FilterV2Sheet> {
             ),
           ),
         ),
+        if (hasSearch) _buildInlineSearchField(searchKey, f.name),
         for (var i = 0; i < f.values.length; i++)
-          CheckboxListTile(
-            dense: true,
-            controlAffinity: ListTileControlAffinity.leading,
-            value: i == activeIdx,
-            title: Text(
-              _optName(f.values[i]),
-              style: const TextStyle(fontSize: 13),
+          if (!hasSearch ||
+              query.isEmpty ||
+              _optName(f.values[i]).toLowerCase().contains(query))
+            CheckboxListTile(
+              dense: true,
+              controlAffinity: ListTileControlAffinity.leading,
+              value: i == activeIdx,
+              title: Text(
+                _optName(f.values[i]),
+                style: const TextStyle(fontSize: 13),
+              ),
+              onChanged: (_) {
+                if (f.state != i || f.multi.isNotEmpty) {
+                  f.multi = <int>[];
+                  f.state = i;
+                  _notifyChanged();
+                }
+              },
             ),
-            onChanged: (_) {
-              if (f.state != i || f.multi.isNotEmpty) {
-                f.multi = <int>[];
-                f.state = i;
-                _notifyChanged();
-              }
-            },
-          ),
       ],
     );
   }

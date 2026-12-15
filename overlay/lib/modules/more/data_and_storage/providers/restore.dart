@@ -331,6 +331,8 @@ Future<void> restoreBackup(
 
       final currentSettings = settingsRepository.currentOrNull;
       Map<int, int>? restoredChapterIds;
+      Map<int, int>? restoredMangaIds;
+      Map<int, int>? restoredSourceIds;
       var installedFromBackup = 0;
       // 0.5.2: chapter URLs of the series already in the library, read before
       // the write transaction (asynchronous, in batches) - see
@@ -348,7 +350,12 @@ Future<void> restoreBackup(
       }
       await restoreRepository.runAsync(() async {
         if (merge) {
-          installedFromBackup = await _installBackupExtensionsBatched(backup);
+          restoredSourceIds = <int, int>{};
+          restoredMangaIds = <int, int>{};
+          installedFromBackup = await _installBackupExtensionsBatched(
+            backup,
+            outSourceIdMap: restoredSourceIds,
+          );
           restoredChapterIds = await _mergeMangayomiBackupBatched(
             manga: manga,
             chapters: chapters,
@@ -358,6 +365,7 @@ Future<void> restoreBackup(
             categoryDecisions: categoryDecisions,
             sourceDecisions: sourceDecisions,
             preChapterUrls: preChapterUrls,
+            outMangaIdMap: restoredMangaIds,
           );
           return;
         }
@@ -562,15 +570,32 @@ Future<void> restoreBackup(
           });
         }
       });
-      if (chapters != null) {
-        final boxes = yomiExtras is Map ? yomiExtras['boxes'] : null;
-        final prefs = boxes is Map ? boxes['yomihub_prefs'] : null;
-        final originData = prefs is Map ? prefs['mergedChapterOrigins'] : null;
-        await ChapterOrigins.restore(originData, idMap: restoredChapterIds);
+      final boxes = yomiExtras is Map ? yomiExtras['boxes'] : null;
+      final prefs = boxes is Map ? boxes['yomihub_prefs'] : null;
+      if (chapters != null || !merge) {
+        final originData =
+            chapters != null && prefs is Map ? prefs['mergedChapterOrigins'] : null;
+        await ChapterOrigins.restore(
+          originData,
+          idMap: restoredChapterIds,
+          mangaIdMap: restoredMangaIds,
+        );
       }
       if (full) {
+        final readSourceData = prefs is Map ? prefs['mergedReadSource'] : null;
+        if (readSourceData != null || !merge) {
+          await ChapterOrigins.restoreReadSources(
+            readSourceData,
+            mangaIdMap: restoredMangaIds,
+          );
+        }
         if (yomiExtras is Map) {
-          await YomiBackupExtras.restore(Map<String, dynamic>.from(yomiExtras));
+          await YomiBackupExtras.restore(
+            Map<String, dynamic>.from(yomiExtras),
+            merge: merge,
+            hasTopBrowserHistory: browserHistory is List,
+            sourceIdMap: restoredSourceIds,
+          );
         }
       }
       // 0.5.2: no `ref` after an await here. This autoDispose provider can be
@@ -600,15 +625,18 @@ Future<void> restoreBackup(
 /// the backup carries with their code are now installed when this device
 /// has no source of that name/language/type, together with their settings.
 /// Returns how many were installed.
-Future<int> _installBackupExtensionsBatched(Map<String, dynamic> backup) async {
+Future<int> _installBackupExtensionsBatched(
+  Map<String, dynamic> backup, {
+  Map<int, int>? outSourceIdMap,
+}) async {
   final exts = backupInstalledExtensions(backup);
   if (exts.isEmpty) return 0;
   final current = await sourceRepository.getAllAsync();
   final byId = {for (final s in current) if (s.id != null) s.id!: s};
-  final installedKeys = {
+  final installedByKey = <String, Source>{
     for (final s in current)
       if (s.isAdded ?? false)
-        '${s.itemType.index}|${s.lang}|${s.name?.toLowerCase()}',
+        '${s.itemType.index}|${s.lang}|${s.name?.toLowerCase()}': s,
   };
   final toPut = <Source>[];
   final newIds = <int>{};
@@ -620,15 +648,30 @@ Future<int> _installBackupExtensionsBatched(Map<String, dynamic> backup) async {
     } catch (_) {
       continue;
     }
+    final oldId = s.id;
     final key = '${s.itemType.index}|${s.lang}|${s.name?.toLowerCase()}';
-    if (installedKeys.contains(key)) continue;
-    final sameId = s.id != null ? byId[s.id] : null;
-    if (sameId != null && (sameId.isAdded ?? false)) continue;
+    final existingByKey = installedByKey[key];
+    if (existingByKey != null) {
+      if (oldId != null && existingByKey.id != null) {
+        outSourceIdMap?[oldId] = existingByKey.id!;
+      }
+      continue;
+    }
+    final sameId = oldId != null ? byId[oldId] : null;
+    if (sameId != null && (sameId.isAdded ?? false)) {
+      if (oldId != null && sameId.id != null) {
+        outSourceIdMap?[oldId] = sameId.id!;
+      }
+      continue;
+    }
     s.isAdded = true;
     s.isActive ??= true;
     toPut.add(s);
-    installedKeys.add(key);
-    if (s.id != null) newIds.add(s.id!);
+    installedByKey[key] = s;
+    if (oldId != null) {
+      newIds.add(oldId);
+      outSourceIdMap?[oldId] = oldId;
+    }
     if ((i + 1) % 80 == 0) {
       await Future<void>.delayed(Duration.zero);
     }
@@ -691,6 +734,7 @@ Future<Map<int, int>> _mergeMangayomiBackupBatched({
   required Map<String, bool> categoryDecisions,
   required Map<String, int> sourceDecisions,
   Map<int, Set<String>> preChapterUrls = const {},
+  Map<int, int>? outMangaIdMap,
 }) async {
   final oldToNewCategoryId = <int, int>{};
   if (categories != null && categories.isNotEmpty) {
@@ -926,6 +970,7 @@ Future<Map<int, int>> _mergeMangayomiBackupBatched({
       }),
     );
   }
+  outMangaIdMap?.addAll(oldToNewMangaId);
   return oldToNewChapterId;
 }
 
@@ -1381,6 +1426,9 @@ Future<List<T>?> _mapJsonInBatches<T>(
 Settings _preserveDeviceLocalSettings(Settings incoming, Settings current) {
   return incoming
     ..id = current.id
+    ..cookiesList = (incoming.cookiesList?.isNotEmpty ?? false)
+        ? incoming.cookiesList
+        : current.cookiesList
     ..localFolders = current.localFolders
     ..namedLocalFolders = current.namedLocalFolders
     ..downloadLocalFolderName = current.downloadLocalFolderName

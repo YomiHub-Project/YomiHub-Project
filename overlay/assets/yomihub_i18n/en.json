@@ -1700,6 +1700,7 @@
   "Bộ lọc cũ – danh sách bộ lọc mặc định theo từng kiểu tiện ích": "Old filter – default filter list per extension type",
   "Bộ lọc mới": "New filter",
   "Bộ lọc mới – gom thành 9 nhóm thẻ gập/mở (Sắp Xếp, Tình Trạng, Thể Loại…), toàn bộ dạng ô chọn": "New filter – grouped into 9 collapsible cards (Sort, Status, Genres…), all checkboxes",
+  "Bộ lọc mới – gom thành 10 nhóm thẻ gập/mở (Sắp Xếp, Tình Trạng, Quốc Gia, Thể Loại…), toàn bộ dạng ô chọn": "New filter – grouped into 10 collapsible cards (Sort, Status, Country, Genres…), all checkboxes",
   "Đánh Dấu": "Bookmark",
   "Đánh Giá": "Rating",
   "Danh Mục": "Categories",
@@ -2203,5 +2204,12 @@
   "Chưa có thông báo nào": "No notifications yet",
   "Không phát được video": "Could not play the video",
   "Xem chi tiết ở nút Thông báo (quả chuông)": "See details under the Notifications (bell) button",
-  "Đổi máy chủ": "Switch server"
+  "Đổi máy chủ": "Switch server",
+  "Tự tắt kho tiện ích đã ngừng hoạt động?": "Auto-disable inactive extension repos?",
+  "Các kho sau liên tục trả về lỗi 404 quá 7 ngày: {p0}. Bạn có muốn tự tắt (ẩn) các kho này không?": "The following repos have returned HTTP 404 for over 7 days: {p0}. Do you want to disable (hide) them automatically?",
+  "Tự tắt": "Disable",
+  "Đã tắt {p0} kho không còn hoạt động.": "Disabled {p0} inactive repositories.",
+  "Mục truyện cần di chuyển nguồn (Migrate): mở trang chi tiết truyện → menu ⋮ → Di chuyển (Migrate) sang nguồn mới hoặc cập nhật lại cùng nguồn.": "This entry needs migration: open the title details -> menu -> Migrate to a new source or re-migrate within the same source.",
+  "Danh sách chương trên nguồn đã thay đổi: mở trang chi tiết truyện và kéo xuống để làm mới danh sách chương (hoặc mở WebView / đổi nguồn).": "The source chapter list has changed: open the title details and pull down to refresh chapters (or open WebView / switch source).",
+  "Máy chủ nguồn hoặc tiện ích trả lỗi (HTTP 500): thử làm mới danh sách chương, mở WebView hoặc đổi/di chuyển nguồn.": "The source server or extension returned HTTP 500: try refreshing chapters, opening WebView, or switching/migrating source."
 }

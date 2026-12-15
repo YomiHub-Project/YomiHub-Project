@@ -1,3 +1,5 @@
+import 'dart:async';
+
 import 'package:flutter/foundation.dart' show visibleForTesting;
 import 'package:mangayomi/utils/log/logger.dart';
 import 'package:mangayomi/yomihub/prefs/yomi_prefs.dart';
@@ -16,7 +18,17 @@ class YomiDeadRepos {
   static const _key = 'deadRepos068';
   static const skipAfter = 2;
   static const recheckEvery = Duration(days: 3);
+  static const autoDisableAfter = Duration(days: 7);
   static const invalidFormatCode = -1;
+  static const _lastDeadLogKey = '__lastDeadLogAt__';
+  static const _autoDisablePromptedKey = '__autoDisabledPrompted__';
+  static Future<void> _writeLock = Future.value();
+
+  static Future<T> _serialized<T>(Future<T> Function() fn) {
+    final next = _writeLock.then((_) => fn());
+    _writeLock = next.then((_) {}, onError: (_) {});
+    return next;
+  }
 
   static Map<String, dynamic> _all() {
     final v = YomiPrefs.get<Map>(_key, const {});
@@ -46,25 +58,38 @@ class YomiDeadRepos {
     return (now ?? DateTime.now()).difference(at) < recheckEvery;
   }
 
-  static Future<void> markGone(String url, int code, {DateTime? now}) async {
-    final all = _all();
-    final n = strikes(url) + 1;
-    all[url] = [n, (now ?? DateTime.now()).millisecondsSinceEpoch, code];
-    await YomiPrefs.set(_key, all);
-  }
+  static Future<void> markGone(String url, int code, {DateTime? now}) =>
+      _serialized(() async {
+        final ts = (now ?? DateTime.now()).millisecondsSinceEpoch;
+        final all = _all();
+        final prev = all[url];
+        final prevN = prev is List && prev.isNotEmpty && prev[0] is int ? prev[0] as int : 0;
+        final prevAt = prev is List && prev.length >= 2 && prev[1] is int ? prev[1] as int : null;
+        final firstSeen = prev is List && prev.length >= 4 && prev[3] is int
+            ? prev[3] as int
+            : (prevAt ?? ts);
+        all[url] = [prevN + 1, ts, code, firstSeen];
+        await YomiPrefs.set(_key, all);
+      });
 
   /// Records a repeated invalid/unsupported repository index format so it is
   /// temporarily skipped alongside gone (404/410/451) repositories.
   static Future<void> markInvalid(String url, {DateTime? now}) =>
       markGone(url, invalidFormatCode, now: now);
 
-  static Future<void> markAlive(String url) async {
-    final clean = url.trim();
-    _loggedThisSession.remove(clean);
-    _skippedInvalidThisSession.remove(clean);
-    final all = _all();
-    if (all.remove(url) != null) await YomiPrefs.set(_key, all);
-  }
+  static Future<void> markAlive(String url) => _serialized(() async {
+        final clean = url.trim();
+        _loggedThisSession.remove(clean);
+        _skippedInvalidThisSession.remove(clean);
+        final all = _all();
+        var changed = all.remove(url) != null;
+        final prompted = all[_autoDisablePromptedKey];
+        if (prompted is List && prompted.contains(clean)) {
+          all[_autoDisablePromptedKey] = prompted.where((u) => '$u' != clean).toList();
+          changed = true;
+        }
+        if (changed) await YomiPrefs.set(_key, all);
+      });
 
   static final Set<String> _loggedThisSession = {};
   static final Set<String> _removalSuggestedThisSession = {};
@@ -114,6 +139,90 @@ class YomiDeadRepos {
   static const _lastHintKey = '__lastHintAt__';
   static const removalHintEvery = Duration(days: 1);
   static DateTime? _lastHintMem;
+  static DateTime? _lastDeadLogMem;
+
+  /// Persistent once-per-24h gate shared by gone-repo 404 warnings and skip
+  /// summaries so dead repositories never emit more than 1 log line/day.
+  static bool consumeDailyDeadLog({DateTime? now}) {
+    final current = now ?? DateTime.now();
+    DateTime? last = _lastDeadLogMem;
+    if (YomiPrefs.isOpen) {
+      final raw = _all()[_lastDeadLogKey];
+      if (raw is int) {
+        last = DateTime.fromMillisecondsSinceEpoch(raw);
+      } else {
+        last = null;
+      }
+    }
+    if (last != null && current.difference(last) < removalHintEvery) {
+      return false;
+    }
+    _lastDeadLogMem = current;
+    if (YomiPrefs.isOpen) {
+      unawaited(_serialized(() async {
+        final all = _all();
+        all[_lastDeadLogKey] = current.millisecondsSinceEpoch;
+        await YomiPrefs.set(_key, all);
+      }));
+    }
+    return true;
+  }
+
+  /// First failure timestamp recorded for [url], or null if unseen.
+  static DateTime? firstSeenOf(String url) {
+    final e = _all()[url];
+    if (e is! List) return null;
+    if (e.length >= 4 && e[3] is int) {
+      return DateTime.fromMillisecondsSinceEpoch(e[3] as int);
+    }
+    if (e.length >= 2 && e[1] is int) {
+      return DateTime.fromMillisecondsSinceEpoch(e[1] as int);
+    }
+    return null;
+  }
+
+  /// True when [url] has continuously returned gone (404/410/451) for at least
+  /// [after] (default 7 days) and has not yet been prompted for auto-disable.
+  static bool isEligibleForAutoDisable(
+    String url, {
+    DateTime? now,
+    Duration after = autoDisableAfter,
+  }) {
+    final info = entryOf(url);
+    if (info == null || !info.isGone || info.strikes < skipAfter) return false;
+    final since = firstSeenOf(url);
+    if (since == null) return false;
+    if ((now ?? DateTime.now()).difference(since) < after) return false;
+    final clean = url.trim();
+    final raw = _all()[_autoDisablePromptedKey];
+    if (raw is List && raw.any((u) => '$u' == clean)) return false;
+    return true;
+  }
+
+  static List<String> candidatesForAutoDisable(
+    Iterable<String> urls, {
+    DateTime? now,
+    Duration after = autoDisableAfter,
+  }) =>
+      [
+        for (final u in urls)
+          if (u.trim().isNotEmpty &&
+              isEligibleForAutoDisable(u.trim(), now: now, after: after))
+            u.trim(),
+      ];
+
+  static Future<void> markAutoDisablePrompted(Iterable<String> urls) =>
+      _serialized(() async {
+        final all = _all();
+        final set = <String>{
+          for (final u in (all[_autoDisablePromptedKey] as List? ?? const []))
+            '$u',
+          for (final u in urls)
+            if (u.trim().isNotEmpty) u.trim(),
+        };
+        all[_autoDisablePromptedKey] = set.toList();
+        await YomiPrefs.set(_key, all);
+      });
 
   /// Returns true for repository URLs known to be permanently deleted upstream
   /// (e.g. m2k3a mangayomi-extensions) so default/discovery lists exclude them.
@@ -215,6 +324,8 @@ class YomiDeadRepos {
     _removalSuggestedThisSession.clear();
     _skippedInvalidThisSession.clear();
     _invalidSkipSummaryLogged = false;
+    _lastHintMem = null;
+    _lastDeadLogMem = null;
   }
 
   /// Repos currently being skipped (for the Extension repos screen).
@@ -231,6 +342,7 @@ class YomiDeadRepos {
     if (!markLoggedOnce(clean)) return;
     if (!_loggedThisSession.add('__dead_skip_summary__')) return;
     final current = now ?? DateTime.now();
+    if (!consumeDailyDeadLog(now: current)) return;
     final allSkipped = skipped(now: current);
     final urls = allSkipped.contains(clean)
         ? allSkipped

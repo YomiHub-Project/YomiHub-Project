@@ -152,6 +152,15 @@ class _RepoEntry {
 class ExtensionsRepoScreen extends ConsumerStatefulWidget {
   const ExtensionsRepoScreen({super.key});
 
+  static bool isSuggestedRepoAllowedForTv(YomiSuggestedRepo r, bool animeOnly) {
+    if (!animeOnly) return true;
+    final note = r.note.toLowerCase();
+    return !note.startsWith('comic') && !note.startsWith('novel');
+  }
+
+  static List<ItemType> visibleItemTypesFor(bool animeOnly) =>
+      animeOnly ? const [ItemType.anime] : ItemType.values;
+
   @override
   ConsumerState<ExtensionsRepoScreen> createState() =>
       _ExtensionsRepoScreenState();
@@ -171,19 +180,67 @@ class _ExtensionsRepoScreenState extends ConsumerState<ExtensionsRepoScreen> {
     YomiRepoDiscovery.dailyScan().then((_) {
       if (mounted) setState(() {});
     });
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      _maybePromptDeadRepoAutoDisable();
+    });
+  }
+
+  Future<void> _maybePromptDeadRepoAutoDisable() async {
+    if (!mounted) return;
+    final active = _entries()
+        .where((e) => !(e.repo.hidden ?? false))
+        .toList();
+    final eligibleUrls = YomiDeadRepos.candidatesForAutoDisable(
+      active.map((e) => e.repo.jsonUrl ?? ''),
+    ).toSet();
+    if (eligibleUrls.isEmpty) return;
+    final targets = active
+        .where((e) => eligibleUrls.contains((e.repo.jsonUrl ?? '').trim()))
+        .toList();
+    if (targets.isEmpty) return;
+    await YomiDeadRepos.markAutoDisablePrompted(eligibleUrls);
+    if (!mounted) return;
+    final names = targets.map((e) => _displayName(e.repo)).join(', ');
+    final disable = await showDialog<bool>(
+      context: context,
+      builder: (ctx) => AlertDialog(
+        title: Text(tr('Tự tắt kho tiện ích đã ngừng hoạt động?')),
+        content: Text(
+          tr(
+            'Các kho sau liên tục trả về lỗi 404 quá 7 ngày: {p0}. Bạn có muốn tự tắt (ẩn) các kho này không?',
+            {'p0': names},
+          ),
+        ),
+        actions: [
+          TextButton(
+            onPressed: () => Navigator.pop(ctx, false),
+            child: Text(tr('Giữ nguyên')),
+          ),
+          FilledButton(
+            onPressed: () => Navigator.pop(ctx, true),
+            child: Text(tr('Tự tắt')),
+          ),
+        ],
+      ),
+    );
+    if (disable == true && mounted) {
+      for (final e in targets) {
+        await _setHidden(e, true);
+      }
+      if (mounted) {
+        _toast(tr('Đã tắt {p0} kho không còn hoạt động.', {'p0': targets.length}));
+      }
+    }
   }
 
   bool get _animeOnly =>
       isTv || kIsTvBuild || ref.read(animeOnlyTvModeProvider);
 
   List<ItemType> get _visibleTypes =>
-      _animeOnly ? const [ItemType.anime] : ItemType.values;
+      ExtensionsRepoScreen.visibleItemTypesFor(_animeOnly);
 
-  static bool _isRepoAllowedForTv(YomiSuggestedRepo r, bool animeOnly) {
-    if (!animeOnly) return true;
-    final note = r.note.toLowerCase();
-    return !note.startsWith('comic') && !note.startsWith('novel');
-  }
+  static bool _isRepoAllowedForTv(YomiSuggestedRepo r, bool animeOnly) =>
+      ExtensionsRepoScreen.isSuggestedRepoAllowedForTv(r, animeOnly);
 
   /// Discovered repos that are not added yet.
   List<YomiSuggestedRepo> _newDiscovered() {
@@ -387,13 +444,14 @@ class _ExtensionsRepoScreenState extends ConsumerState<ExtensionsRepoScreen> {
       appBar: AppBar(
         title: const Text('Extensions Repo'),
         actions: [
-          IconButton(
-            tooltip: 'Kotatsu Multi Parsers',
-            icon: const Icon(Icons.extension_outlined),
-            onPressed: () => Navigator.of(context).push(
-              MaterialPageRoute(builder: (_) => const KotatsuScreen()),
+          if (!_animeOnly)
+            IconButton(
+              tooltip: 'Kotatsu Multi Parsers',
+              icon: const Icon(Icons.extension_outlined),
+              onPressed: () => Navigator.of(context).push(
+                MaterialPageRoute(builder: (_) => const KotatsuScreen()),
+              ),
             ),
-          ),
           IconButton(
             tooltip: tr('Kho đề xuất'),
             icon: const Icon(Icons.auto_awesome_outlined),
@@ -918,7 +976,11 @@ class _ExtensionsRepoScreenState extends ConsumerState<ExtensionsRepoScreen> {
                         ...yomiSuggestedRepos,
                         for (final r in YomiRepoDiscovery.items)
                           if (!builtIn.contains(_norm(r.url))) r,
-                      ];
+                      ]
+                          .where((r) =>
+                              !existing.contains(_norm(r.url)) &&
+                              _isRepoAllowedForTv(r, animeOnly))
+                          .toList();
                       setD(() => busy = false);
                     },
               child: Text(busy ? tr('Đang quét…') : tr('Quét lại {p0} trang gợi ý', {'p0': YomiRepoDiscovery.sites.length + 2})),
@@ -957,7 +1019,7 @@ class _ExtensionsRepoScreenState extends ConsumerState<ExtensionsRepoScreen> {
 /// `{manga: [...], anime: [...], novel: [...]}` — also written into every
 /// YomiHub backup.
 Map<String, dynamic> exportRepos(dynamic ref) => {
-  for (final t in ItemType.values)
+  for (final t in (isTv ? const [ItemType.anime] : ItemType.values))
     t.name: (ref.read(extensionsRepoStateProvider(t)) as List<Repo>)
         .map((r) => r.toJson())
         .toList(),
@@ -971,7 +1033,7 @@ Future<int> importRepos(dynamic ref, String text) async {
     final data = jsonDecode(text);
     if (data is Map) {
       var n = 0;
-      for (final t in ItemType.values) {
+      for (final t in (isTv ? const [ItemType.anime] : ItemType.values)) {
         final list = data[t.name];
         if (list is! List) continue;
         final current = List<Repo>.from(

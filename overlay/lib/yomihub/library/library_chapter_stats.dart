@@ -7,7 +7,9 @@
 // `unreadChaptersCount` for every title, which synchronously deserialises all
 // chapter objects. Property queries return only ints/bools (no objects).
 import 'dart:isolate';
+import 'dart:typed_data';
 
+import 'package:flutter/foundation.dart' show kIsWeb, mapEquals;
 import 'package:isar_community/isar.dart';
 import 'package:mangayomi/models/chapter.dart';
 
@@ -32,6 +34,14 @@ class LibraryChapterStats {
   int unreadOf(int mangaId) => totalOf(mangaId) - (read[mangaId] ?? 0);
   bool hasBookmark(int mangaId) => (bookmarked[mangaId] ?? 0) > 0;
   bool hasDownload(int mangaId) => (downloaded[mangaId] ?? 0) > 0;
+
+  /// True when every count map holds identical entries to [other].
+  bool sameCounts(LibraryChapterStats other) =>
+      identical(this, other) ||
+      (mapEquals(total, other.total) &&
+          mapEquals(read, other.read) &&
+          mapEquals(bookmarked, other.bookmarked) &&
+          mapEquals(downloaded, other.downloaded));
 
   static Map<int, int> countIds(Iterable<int?> ids) {
     final m = <int, int>{};
@@ -75,7 +85,68 @@ class LibraryChapterStats {
     return LibraryChapterStats(total: total, read: read, bookmarked: bm, downloaded: dl);
   }
 
+  static const int _nullSentinel = -0x8000000000000000;
+
+  static TransferableTypedData? _packNullableIds(List<int?> ids) {
+    final buf = Int64List(ids.length);
+    for (var i = 0; i < ids.length; i++) {
+      final v = ids[i];
+      if (v == _nullSentinel) return null;
+      buf[i] = v ?? _nullSentinel;
+    }
+    return TransferableTypedData.fromList([buf.buffer.asUint8List()]);
+  }
+
+  static Map<int, int> _countPacked(TransferableTypedData data) {
+    final view = data.materialize().asInt64List();
+    final m = <int, int>{};
+    for (var i = 0; i < view.length; i++) {
+      final id = view[i];
+      if (id != _nullSentinel) m[id] = (m[id] ?? 0) + 1;
+    }
+    return m;
+  }
+
+  static Map<int, int> _countDownloadsPacked(
+    TransferableTypedData allIdsData,
+    TransferableTypedData allMangaIdsData,
+    Set<int> chapterIds,
+  ) {
+    final m = <int, int>{};
+    if (chapterIds.isEmpty) return m;
+    final allIds = allIdsData.materialize().asInt64List();
+    final allMids = allMangaIdsData.materialize().asInt64List();
+    final len = allIds.length < allMids.length ? allIds.length : allMids.length;
+    for (var i = 0; i < len; i++) {
+      final mid = allMids[i];
+      if (mid != _nullSentinel && chapterIds.contains(allIds[i])) {
+        m[mid] = (m[mid] ?? 0) + 1;
+      }
+    }
+    return m;
+  }
+
+  /// Reads the last non-empty `dateUpload` per manga using flat property queries
+  /// instead of synchronously loading every title's `IsarLinks` chapters.
+  static Map<int, String> loadLastUploadDates(Isar isar) {
+    final c = isar.chapters;
+    final mids = c.where().mangaIdProperty().findAllSync();
+    final dates = c.where().dateUploadProperty().findAllSync();
+    final out = <int, String>{};
+    final len = mids.length < dates.length ? mids.length : dates.length;
+    for (var i = 0; i < len; i++) {
+      final mid = mids[i];
+      if (mid != null) {
+        out[mid] = dates[i] ?? '';
+      }
+    }
+    return out;
+  }
+
   /// Builds [LibraryChapterStats] off the UI isolate from raw property lists.
+  ///
+  /// Uses [TransferableTypedData] when possible so huge chapter lists are not
+  /// object-graph serialized on the UI isolate before reaching the worker.
   static Future<LibraryChapterStats> buildAsync({
     required List<int?> mangaIds,
     required List<int?> readMangaIds,
@@ -84,6 +155,32 @@ class LibraryChapterStats {
     Set<int> downloadedChapterIds = const <int>{},
   }) {
     final dlCopy = Set<int>.of(downloadedChapterIds);
+    if (!kIsWeb) {
+      final tMids = _packNullableIds(mangaIds);
+      final tRead = _packNullableIds(readMangaIds);
+      final tBm = _packNullableIds(bookmarkedMangaIds);
+      final tDlMids = dlCopy.isEmpty ? null : _packNullableIds(mangaIds);
+      final tAll = dlCopy.isEmpty ? null : _packNullableIds(allIds);
+      if (tMids != null &&
+          tRead != null &&
+          tBm != null &&
+          (dlCopy.isEmpty || (tDlMids != null && tAll != null))) {
+        return Isolate.run(() {
+          final total = _countPacked(tMids);
+          final read = _countPacked(tRead);
+          final bm = _countPacked(tBm);
+          final dl = dlCopy.isEmpty
+              ? const <int, int>{}
+              : _countDownloadsPacked(tAll!, tDlMids!, dlCopy);
+          return LibraryChapterStats(
+            total: total,
+            read: read,
+            bookmarked: bm,
+            downloaded: dl,
+          );
+        });
+      }
+    }
     return Isolate.run(() {
       final total = countIds(mangaIds);
       final read = countIds(readMangaIds);

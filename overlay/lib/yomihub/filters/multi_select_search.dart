@@ -92,31 +92,70 @@ bool yomiSelectToggle(SelectFilter f, int i) {
 
 /// Tách danh sách bộ lọc có SelectFilter chọn nhiều thành các bản chọn một.
 /// Trả về `[filters]` khi không có chọn nhiều.
+List<List<int>> _multiSelectPaths(List<dynamic> items, [List<int> prefix = const []]) {
+  final paths = <List<int>>[];
+  for (var i = 0; i < items.length; i++) {
+    final f = items[i];
+    final path = [...prefix, i];
+    if (f is SelectFilter && f.multi.length >= 2) {
+      paths.add(path);
+    } else if (f is GroupFilter) {
+      paths.addAll(_multiSelectPaths(f.state, path));
+    }
+  }
+  return paths;
+}
+
+SelectFilter? _selectAtPath(List<dynamic> root, List<int> path) {
+  dynamic cur = root;
+  for (final idx in path) {
+    if (cur is List) {
+      if (idx < 0 || idx >= cur.length) return null;
+      cur = cur[idx];
+    } else if (cur is GroupFilter) {
+      if (idx < 0 || idx >= cur.state.length) return null;
+      cur = cur.state[idx];
+    } else {
+      return null;
+    }
+  }
+  return cur is SelectFilter ? cur : null;
+}
+
+void _clearAllMulti(List<dynamic> items) {
+  for (final f in items) {
+    if (f is SelectFilter) {
+      f.multi = <int>[];
+    } else if (f is GroupFilter) {
+      _clearAllMulti(f.state);
+    }
+  }
+}
+
 List<List<dynamic>> yomiExpandMultiSelect(List<dynamic> filters) {
   List<List<dynamic>> variants = [filters];
-  for (var idx = 0; idx < filters.length; idx++) {
-    final f = filters[idx];
-    if (f is! SelectFilter || f.multi.length < 2) continue;
+  for (final path in _multiSelectPaths(filters)) {
+    final f = _selectAtPath(filters, path);
+    if (f == null || f.multi.length < 2) continue;
     final chosen = yomiSelectChosen(f);
     final next = <List<dynamic>>[];
     for (final v in variants) {
       for (final c in chosen) {
         if (next.length >= kYomiMultiMaxVariants) break;
         final copy = _copy(v);
-        final sf = copy[idx] as SelectFilter;
+        final sf = _selectAtPath(copy, path);
+        if (sf == null) continue;
         sf.state = c;
         sf.multi = <int>[];
         next.add(copy);
       }
     }
-    variants = next;
+    if (next.isNotEmpty) variants = next;
   }
   if (variants.length > 1) {
     // các SelectFilter chọn nhiều còn lại (khi đã chạm trần) → chỉ ô đầu
     for (final v in variants) {
-      for (final f in v) {
-        if (f is SelectFilter) f.multi = <int>[];
-      }
+      _clearAllMulti(v);
     }
   }
   return variants;

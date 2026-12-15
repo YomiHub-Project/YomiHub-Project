@@ -201,7 +201,7 @@ object MihonInvoker {
         // dòng "Tap 'Reset' to load filters" → chờ tối đa 20 s cho bộ lọc đầy đủ.
         if (supportsFilterFetching(source)) {
             val deadline = System.currentTimeMillis() + 20_000
-            while (filterList.any { it is Filter.Header && isFilterFetchHint(it.name) } &&
+            while (hasMangaFilterFetchHint(filterList) &&
                 System.currentTimeMillis() < deadline
             ) {
                 Thread.sleep(500)
@@ -215,6 +215,22 @@ object MihonInvoker {
         Regex("(?i)(tap|press|click)\\W{0,3}['\"]?reset['\"]?\\s*to\\s*load|load(ing)? (the )?filters")
 
     private fun isFilterFetchHint(text: String?): Boolean = text != null && filterFetchHintRegex.containsMatchIn(text)
+
+    private fun hasMangaFilterFetchHint(items: List<*>): Boolean {
+        for (item in items) {
+            if (item is Filter.Header && isFilterFetchHint(item.name)) return true
+            if (item is Filter.Group<*> && hasMangaFilterFetchHint(item.state)) return true
+        }
+        return false
+    }
+
+    private fun hasAnimeFilterFetchHint(items: List<*>): Boolean {
+        for (item in items) {
+            if (item is AnimeFilter.Header && isFilterFetchHint(item.name)) return true
+            if (item is AnimeFilter.Group<*> && hasAnimeFilterFetchHint(item.state)) return true
+        }
+        return false
+    }
 
     /** KeiSource.supportsFilterFetching (protected open val) qua reflection. */
     private fun supportsFilterFetching(source: Any): Boolean {
@@ -413,7 +429,7 @@ object MihonInvoker {
         var filterList = source.getFilterList()
         if (supportsFilterFetching(source)) {
             val deadline = System.currentTimeMillis() + 20_000
-            while (filterList.any { it is AnimeFilter.Header && isFilterFetchHint(it.name) } &&
+            while (hasAnimeFilterFetchHint(filterList) &&
                 System.currentTimeMillis() < deadline
             ) {
                 Thread.sleep(500)
@@ -961,6 +977,15 @@ object MihonInvoker {
                                     val text = state
                                     text.state = dataGroup.stateString ?: text.state
                                 }
+                                if (state is Filter.Sort) {
+                                    val dataSort = dataGroup.stateSort
+                                    if (dataSort != null && dataSort.index != null && dataSort.ascending != null) {
+                                        state.state = Filter.Sort.Selection(dataSort.index, dataSort.ascending)
+                                    }
+                                }
+                                if (state is Filter.Group<*>) {
+                                    applyMangaGroup(state as Filter.Group<Filter<*>>, dataGroup)
+                                }
                             }
                         }
                         filter
@@ -1059,6 +1084,15 @@ object MihonInvoker {
                                     val text = state
                                     text.state = dataGroup.stateString ?: text.state
                                 }
+                                if (state is AnimeFilter.Sort) {
+                                    val dataSort = dataGroup.stateSort
+                                    if (dataSort != null && dataSort.index != null && dataSort.ascending != null) {
+                                        state.state = AnimeFilter.Sort.Selection(dataSort.index, dataSort.ascending)
+                                    }
+                                }
+                                if (state is AnimeFilter.Group<*>) {
+                                    applyAnimeGroup(state as AnimeFilter.Group<AnimeFilter<*>>, dataGroup)
+                                }
                             }
                         }
                         filter
@@ -1079,5 +1113,51 @@ object MihonInvoker {
                 }
             }
         return AnimeFilterList(convertedFilters)
+    }
+
+    @Suppress("UNCHECKED_CAST")
+    private fun applyMangaGroup(groupFilter: Filter.Group<Filter<*>>, jGroup: JGroupFilter) {
+        val subPool = jGroup.stateList?.toMutableList() ?: mutableListOf()
+        for (state in groupFilter.state) {
+            val sk = subPool.indexOfFirst { it.name == state.name }
+            val dataGroup = if (sk >= 0) subPool.removeAt(sk) else continue
+            when (state) {
+                is Filter.CheckBox -> state.state = dataGroup.stateBoolean ?: false
+                is Filter.TriState -> state.state = dataGroup.stateInt ?: 0
+                is Filter.Select<*> -> state.state = dataGroup.stateInt ?: 0
+                is Filter.Text -> state.state = dataGroup.stateString ?: state.state
+                is Filter.Sort -> {
+                    val dataSort = dataGroup.stateSort
+                    if (dataSort != null && dataSort.index != null && dataSort.ascending != null) {
+                        state.state = Filter.Sort.Selection(dataSort.index, dataSort.ascending)
+                    }
+                }
+                is Filter.Group<*> -> applyMangaGroup(state as Filter.Group<Filter<*>>, dataGroup)
+                else -> Unit
+            }
+        }
+    }
+
+    @Suppress("UNCHECKED_CAST")
+    private fun applyAnimeGroup(groupFilter: AnimeFilter.Group<AnimeFilter<*>>, jGroup: JGroupFilter) {
+        val subPool = jGroup.stateList?.toMutableList() ?: mutableListOf()
+        for (state in groupFilter.state) {
+            val sk = subPool.indexOfFirst { it.name == state.name }
+            val dataGroup = if (sk >= 0) subPool.removeAt(sk) else continue
+            when (state) {
+                is AnimeFilter.CheckBox -> state.state = dataGroup.stateBoolean ?: false
+                is AnimeFilter.TriState -> state.state = dataGroup.stateInt ?: 0
+                is AnimeFilter.Select<*> -> state.state = dataGroup.stateInt ?: 0
+                is AnimeFilter.Text -> state.state = dataGroup.stateString ?: state.state
+                is AnimeFilter.Sort -> {
+                    val dataSort = dataGroup.stateSort
+                    if (dataSort != null && dataSort.index != null && dataSort.ascending != null) {
+                        state.state = AnimeFilter.Sort.Selection(dataSort.index, dataSort.ascending)
+                    }
+                }
+                is AnimeFilter.Group<*> -> applyAnimeGroup(state as AnimeFilter.Group<AnimeFilter<*>>, dataGroup)
+                else -> Unit
+            }
+        }
     }
 }

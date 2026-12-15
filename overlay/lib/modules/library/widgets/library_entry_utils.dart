@@ -168,21 +168,42 @@ class LibraryBadgeWidget extends ConsumerWidget {
     final isLocalArchive = entry.isLocalArchive ?? false;
     final hasLocal = showLocal && isLocalArchive;
 
-    // 0.6.9: số liệu từ thống kê nền (library_badge_stats.dart) – không nạp
-    // entry.chapters trên luồng UI cho mỗi thẻ (Thư viện treo 2–5 s trên Note 9).
-    final statsAsync = ref.watch(libraryBadgeStatsProvider);
-    final st = statsAsync.asData?.value;
-    final loading = statsAsync.isLoading && st == null;
+    // 0.6.9/0.7.3: số liệu từ thống kê nền với .select để mỗi thẻ chỉ dựng
+    // lại khi chính số chưa đọc / đã tải của nó đổi.
+    final unreadCount = ref.watch(
+      libraryBadgeStatsProvider.select((sa) {
+        final st = sa.asData?.value;
+        return libraryUnreadCount(
+          entry,
+          settings,
+          st,
+          statsLoading: sa.isLoading && st == null,
+        );
+      }),
+    );
     int downloadCount = 0;
     if (showDownloaded) {
-      final downloadedIds =
-          ref.watch(downloadedChapterIdsProvider).asData?.value ??
-          const <int>{};
-      downloadCount = libraryDownloadedCount(entry, st, downloadedIds, statsLoading: loading);
+      final fastDl = ref.watch(
+        libraryBadgeStatsProvider.select((sa) {
+          final st = sa.asData?.value;
+          final id = entry.id;
+          if (id != null && st != null && st.covers(id)) {
+            return st.downloaded[id] ?? 0;
+          }
+          return (sa.isLoading && st == null) ? 0 : -1;
+        }),
+      );
+      if (fastDl >= 0) {
+        downloadCount = fastDl;
+      } else {
+        final downloadedIds = ref.watch(
+          downloadedChapterIdsProvider.select(
+            (a) => a.asData?.value ?? const <int>{},
+          ),
+        );
+        downloadCount = libraryDownloadedCount(entry, null, downloadedIds);
+      }
     }
-
-    // Scanlator-aware: the badge count respects the per-manga scanlator filter.
-    final unreadCount = libraryUnreadCount(entry, settings, st, statsLoading: loading);
 
     final isMerged = ChapterOrigins.isMangaMerged(entry.id);
 

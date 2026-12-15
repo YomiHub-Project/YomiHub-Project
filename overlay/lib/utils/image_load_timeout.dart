@@ -9,6 +9,11 @@ import 'package:mangayomi/utils/log/log_rate_limiter.dart';
 /// in-flight request.
 const Duration kImageLoadTimeout = Duration(seconds: 30);
 
+/// Shorter connect timeout so unreachable image CDNs fail fast instead of
+/// stalling covers/pages for the full 30 s budget before tripping the breaker.
+const Duration kImageConnectTimeout = Duration(seconds: 10);
+const Duration kImageDegradedConnectTimeout = Duration(seconds: 6);
+
 /// Extra slack the reader widgets wait on top of [kImageLoadTimeout] before
 /// they give up on the image stream themselves (backstop only: the provider
 /// normally reports the timeout first).
@@ -23,6 +28,37 @@ const Duration kImageDecodeBackstop = Duration(seconds: 30);
 /// (WebView, tới ~60–150 s) trước khi trả ảnh – hạn 30 s cắt ngang lúc đang giải
 /// → "không phản hồi (qua cổng nội bộ)" rồi HTTP 403. Cổng nội bộ được chờ lâu hơn.
 const Duration kImageLocalBridgeTimeout = Duration(seconds: 120);
+
+/// True when [host] points at a local loopback bridge/proxy.
+bool isLoopbackImageHost(String host) {
+  final h = host.toLowerCase();
+  return h.isEmpty || h == '127.0.0.1' || h == 'localhost' || h == '::1';
+}
+
+/// Unwraps the target remote host from local proxy image URLs (`/kotatsu/image`,
+/// `/yh_h2`, `/yh_hls`, `/yh_seg`, etc.), returning empty string if the inner
+/// parameter was a relative path.
+String effectiveImageHost(Uri u) {
+  if (isLoopbackImageHost(u.host)) {
+    for (final k in const ['page', 'u', 'url', 'src', 'target', 'img', 'image']) {
+      final inner = u.queryParameters[k];
+      if (inner == null || inner.isEmpty) continue;
+      final ih = Uri.tryParse(inner)?.host ?? '';
+      if (ih.isNotEmpty) return ih;
+    }
+    return '';
+  }
+  return u.host;
+}
+
+/// Connect timeout for an image request (null for loopback bridges; shorter
+/// when the host already has prior failures recorded by [ImageHostBreaker]).
+Duration? imageConnectTimeoutFor(Uri u, {int priorHostFailures = 0}) {
+  if (isLoopbackImageHost(u.host)) return null;
+  return priorHostFailures > 0
+      ? kImageDegradedConnectTimeout
+      : kImageConnectTimeout;
+}
 
 /// Hạn chờ cho một URL ảnh (cổng nội bộ Kotatsu được chờ lâu hơn).
 Duration imageTimeoutFor(Uri u) {
@@ -104,14 +140,13 @@ String imageHostOf(String text) {
 String logImageHost(String url) {
   final u = Uri.tryParse(url);
   if (u == null) return imageHostOf(url);
-  final h = u.host.toLowerCase();
-  if (h == '127.0.0.1' || h == 'localhost' || h == '::1') {
-    for (final k in const ['page', 'u', 'url', 'src']) {
-      final inner = u.queryParameters[k];
-      if (inner == null) continue;
-      final ih = Uri.tryParse(inner)?.host ?? '';
-      if (ih.isNotEmpty) return '$ih (qua cổng nội bộ)';
-    }
+  if (isLoopbackImageHost(u.host)) {
+    final remote = effectiveImageHost(u);
+    if (remote.isNotEmpty) return '$remote (qua cổng nội bộ)';
+    final src = (u.queryParameters['source'] ?? '').trim();
+    if (src.isNotEmpty) return 'nguồn $src (qua cổng nội bộ)';
+    final path = u.path.isNotEmpty ? u.path : 'cổng nội bộ';
+    return 'cổng nội bộ ($path)';
   }
   return u.host.isNotEmpty ? u.host : imageHostOf(url);
 }
@@ -278,6 +313,15 @@ class ImageHostBreaker {
     return false;
   }
 
+  /// Recent failure count tracked for [host] (0 when healthy/expired).
+  int failCountFor(String host) {
+    if (_exempt(host)) return 0;
+    final st = _s[host.toLowerCase()];
+    if (st == null) return 0;
+    if (_now().difference(st.first) > window) return 0;
+    return st.fails;
+  }
+
   /// Current backoff level (0 = healthy/never tripped, 1 = first trip, ...).
   int tripLevel(String host) => _s[host.toLowerCase()]?.level ?? 0;
 
@@ -303,4 +347,43 @@ class ImageHostBreaker {
   /// lỗi của riêng ảnh đó.
   static bool countsAsHostFailure(int? status) =>
       status == null || status == 403 || status == 429 || (status >= 500 && status < 600);
+}
+
+final Set<String> _yomiFailedIconUrls = <String>{};
+
+/// True if [url] has already failed to load as an extension/source icon in this
+/// session so subsequent rebuilds render the fallback icon immediately.
+bool isKnownFailedIconUrl(String url) {
+  final clean = url.trim();
+  return clean.isEmpty || _yomiFailedIconUrls.contains(clean);
+}
+
+/// Remembers a failed extension/source icon URL for the current session.
+void markFailedIconUrl(String url) {
+  final clean = url.trim();
+  if (clean.isEmpty) return;
+  if (_yomiFailedIconUrls.length > 2000) _yomiFailedIconUrls.clear();
+  _yomiFailedIconUrls.add(clean);
+}
+
+void resetFailedIconUrlsForTest() => _yomiFailedIconUrls.clear();
+
+/// True when an image URL or error message is a cosmetic icon/favicon/logo
+/// failure (including Aidoku `/sources/icons/...` & `/icons/...` 404s).
+bool isCosmeticIconFailure(String message) {
+  final m = message.toLowerCase();
+  return m.contains('/s2/favicons') ||
+      m.contains('apple-touch-icon') ||
+      m.contains('/icon.png') ||
+      m.contains('/icon.webp') ||
+      m.contains('/icon.svg') ||
+      m.contains('/sources/icons/') ||
+      m.contains('/icons/') ||
+      m.contains('favicon.ico') ||
+      m.contains('/favicon.png') ||
+      m.contains('/favicon-') ||
+      m.contains('ic_launcher.png') ||
+      m.contains('/logo.png') ||
+      m.contains('/logo.webp') ||
+      m.contains('/logo.svg');
 }

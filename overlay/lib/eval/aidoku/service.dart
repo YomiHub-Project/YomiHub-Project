@@ -637,6 +637,31 @@ class AidokuExtensionService implements ExtensionService {
         list.add(
           m_filter.HeaderFilter(config.text, 'HeaderFilter', type: filterId),
         );
+      } else if (config is aidoku.FilterTypeRange) {
+        final rangeSuffix = config.min != null && config.max != null
+            ? ' (${config.min}–${config.max})'
+            : '';
+        list.add(
+          m_filter.GroupFilter(
+            filterId,
+            '$filterTitle$rangeSuffix',
+            [
+              m_filter.TextFilter(
+                '${filterId}_from',
+                'Min',
+                'RangeFrom',
+                state: '',
+              ),
+              m_filter.TextFilter(
+                '${filterId}_to',
+                'Max',
+                'RangeTo',
+                state: '',
+              ),
+            ],
+            'GroupFilter',
+          ),
+        );
       }
     }
 
@@ -1010,8 +1035,33 @@ class AidokuExtensionService implements ExtensionService {
         }
       } else if (f is m_filter.GroupFilter) {
         final filterId = _resolveFilterId(f);
+        final isRangeGroup = f.state.isNotEmpty &&
+            f.state.every(
+              (item) =>
+                  item is m_filter.TextFilter &&
+                  (item.typeName == 'RangeFrom' || item.typeName == 'RangeTo'),
+            );
+        if (isRangeGroup) {
+          double? fromVal;
+          double? toVal;
+          for (final item in f.state.whereType<m_filter.TextFilter>()) {
+            final parsed = double.tryParse(item.state.trim());
+            if (item.typeName == 'RangeFrom') {
+              fromVal = parsed;
+            } else if (item.typeName == 'RangeTo') {
+              toVal = parsed;
+            }
+          }
+          if (fromVal != null || toVal != null) {
+            result.add(
+              aidoku.FilterValueRange(id: filterId, from: fromVal, to: toVal),
+            );
+          }
+          continue;
+        }
         final included = <String>[];
         final excluded = <String>[];
+        final nested = <dynamic>[];
         for (final item in f.state) {
           if (item is m_filter.TriStateFilter) {
             if (item.state == 1) {
@@ -1023,6 +1073,11 @@ class AidokuExtensionService implements ExtensionService {
             if (item.state == true) {
               included.add(item.value);
             }
+          } else if (item is m_filter.SelectFilter ||
+              item is m_filter.TextFilter ||
+              item is m_filter.SortFilter ||
+              item is m_filter.GroupFilter) {
+            nested.add(item);
           } else if (item is Map) {
             final typeName = item['type_name'];
             final state = item['state'];
@@ -1043,6 +1098,9 @@ class AidokuExtensionService implements ExtensionService {
               excluded: excluded,
             ),
           );
+        }
+        if (nested.isNotEmpty) {
+          result.addAll(_mapMangayomiFiltersToAidoku(nested));
         }
       } else if (f is m_filter.CheckBoxFilter) {
         final filterId = _resolveFilterId(f);

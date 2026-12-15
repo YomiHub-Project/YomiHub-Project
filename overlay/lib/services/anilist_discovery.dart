@@ -5,6 +5,7 @@ import 'package:http/http.dart' as http;
 import 'package:mangayomi/services/http/m_client.dart';
 import 'package:mangayomi/services/discovery/kitsu_discovery.dart';
 import 'package:mangayomi/services/discovery/service_availability.dart';
+import 'package:mangayomi/services/discovery/title_match.dart';
 import 'package:mangayomi/models/manga.dart';
 import 'package:mangayomi/utils/constant.dart';
 
@@ -117,6 +118,15 @@ Future<Map<String, dynamic>?> _executeGraphQL(
       "did not answer within ${_anilistTimeout.inSeconds}s",
       cooldown: const Duration(minutes: 2),
     );
+  } on Exception catch (e) {
+    if (isNetworkFailure(e)) {
+      throw ServiceAvailability.markDown(
+        DiscoveryService.anilist,
+        "network failure: $e",
+        cooldown: const Duration(minutes: 2),
+      );
+    }
+    rethrow;
   } finally {
     client.close();
   }
@@ -201,16 +211,76 @@ Future<(DiscoveryService, int)?> searchMediaRef(
   return null;
 }
 
+/// Produces cleaned query variants for noisy extension titles such as
+/// `[Vietsub] Title (Full) - Chapter 10 | Alt Title`.
+List<String> cleanDiscoverySearchVariants(String title) {
+  final out = <String>[];
+  void add(String s) {
+    final t = s.replaceAll(RegExp(r'\s+'), ' ').trim();
+    if (t.isNotEmpty && !out.contains(t)) out.add(t);
+  }
+
+  add(title);
+  final stripped = title
+      .replaceAll(RegExp(r'\[[^\]]*\]|\([^)]*\)|\{[^}]*\}'), ' ')
+      .replaceAll(
+        RegExp(r'\s*[-–—]\s*(chap(ter)?|chương|tập|ep|episode|vol)\b.*$', caseSensitive: false),
+        '',
+      );
+  add(stripped);
+  for (final part in stripped.split(RegExp(r'\s*[|/;]\s*'))) {
+    if (part.trim().length >= 3) add(part);
+  }
+  return out;
+}
+
+/// Picks the closest AniList match from [candidates] for [query], falling back
+/// to the first candidate only when [bestTitleMatch] finds no confident hit.
+int? pickBestDiscoveryMediaId(String query, List<DiscoveryMedia> candidates) {
+  if (candidates.isEmpty) return null;
+  final idx = bestTitleMatch(
+    query,
+    [
+      for (final m in candidates)
+        [
+          if ((m.english ?? '').isNotEmpty) m.english!,
+          if ((m.romaji ?? '').isNotEmpty) m.romaji!,
+          if ((m.native ?? '').isNotEmpty) m.native!,
+        ],
+    ],
+  );
+  return candidates[idx ?? 0].id;
+}
+
+String? _cleanDiscoveryDescription(String? raw) {
+  if (raw == null || raw.isEmpty) return raw;
+  return raw
+      .replaceAll(RegExp(r'<br\s*/?>', caseSensitive: false), '\n')
+      .replaceAll(RegExp(r'<[^>]+>'), '')
+      .replaceAll(RegExp(r'\n{3,}'), '\n\n')
+      .trim();
+}
+
 /// The AniList id for [title], or null. Kept for callers that can only work
 /// against AniList, such as recommendations.
 Future<int?> searchMediaId(ItemType itemType, String title) async {
-  final results = await fetchDiscoveryPage(
-    itemType: itemType,
-    search: title,
-    sort: const ["SEARCH_MATCH"],
-    perPage: 1,
-  );
-  return results.firstOrNull?.id;
+  final variants = cleanDiscoverySearchVariants(title);
+  final types = itemType == ItemType.novel
+      ? const [ItemType.novel, ItemType.manga]
+      : [itemType];
+  for (final lookupType in types) {
+    for (final q in variants) {
+      final results = await fetchDiscoveryPage(
+        itemType: lookupType,
+        search: q,
+        sort: const ["SEARCH_MATCH"],
+        perPage: 8,
+      );
+      final picked = pickBestDiscoveryMediaId(q, results);
+      if (picked != null) return picked;
+    }
+  }
+  return null;
 }
 
 /// "More like this" for a given AniList media id.
@@ -351,7 +421,7 @@ class DiscoveryMedia {
       coverImage: cover?["large"] as String?,
       coverColor: cover?["color"] as String?,
       bannerImage: json["bannerImage"] as String?,
-      description: json["description"] as String?,
+      description: _cleanDiscoveryDescription(json["description"] as String?),
       format: json["format"] as String?,
       status: json["status"] as String?,
       episodes: json["episodes"] as int?,

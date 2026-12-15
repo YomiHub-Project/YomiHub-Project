@@ -6,7 +6,6 @@
 // Keyed by "<ItemType.index>|<category name>" (stable across a merge restore,
 // which gives categories new ids – design: audit/audit-0.6.5/copilot/
 // A7_category_display_backup.md). Missing values = the global library setting.
-import 'package:flutter/foundation.dart';
 import 'package:mangayomi/models/manga.dart' show ItemType;
 import 'package:mangayomi/models/settings.dart' show DisplayType;
 import 'package:mangayomi/yomihub/prefs/yomi_prefs.dart';
@@ -77,7 +76,6 @@ class CategoryDisplayStore {
   }
 
   /// Merge restore: entries of this device win, the backup adds the others.
-  @visibleForTesting
   static Map<String, dynamic> merge(Map current, Map incoming) {
     final out = <String, dynamic>{for (final e in incoming.entries) '${e.key}': e.value};
     for (final e in current.entries) {

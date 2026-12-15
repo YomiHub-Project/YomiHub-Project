@@ -250,7 +250,7 @@ class AnimeStreamController extends _$AnimeStreamController
     final completedPosition = totalDuration > Duration.zero
         ? totalDuration
         : Duration(milliseconds: int.tryParse(episode.lastPageRead ?? '') ?? 0);
-    setCurrentPosition(completedPosition, totalDuration, save: true);
+    await saveCurrentPositionAsync(completedPosition, totalDuration, save: true);
     await setHistoryUpdate(elapsedSeconds: elapsedSeconds);
     await dbWriteQueue.flush();
   }

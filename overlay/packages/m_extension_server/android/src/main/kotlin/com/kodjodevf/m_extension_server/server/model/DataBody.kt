@@ -81,6 +81,8 @@ data class JGroupFilter(
     val stateInt: Int? = null,
     // YomiHub 0.6.1: ô chữ (Text) nằm trong nhóm
     val stateString: String? = null,
+    val stateSort: JSortFilter? = null,
+    val stateList: List<JGroupFilter>? = null,
 )
 
 @JsonIgnoreProperties(ignoreUnknown = true)

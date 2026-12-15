@@ -48,7 +48,9 @@ final libraryBadgeStatsProvider = StreamProvider<LibraryChapterStats?>((ref) {
     ref.read(downloadedChapterIdsProvider).asData?.value ?? const <int>{},
   );
   final ctrl = StreamController<LibraryChapterStats?>();
+  var emitted = false;
   if (_cachedStats != null) {
+    emitted = true;
     ctrl.add(_cachedStats);
   }
   Timer? debounce;
@@ -63,9 +65,10 @@ final libraryBadgeStatsProvider = StreamProvider<LibraryChapterStats?>((ref) {
     busy = true;
     final sw = Stopwatch()..start();
     try {
+      final prev = _cachedStats;
       final LibraryChapterStats st;
       if (onlyDownloads &&
-          _cachedStats != null &&
+          prev != null &&
           _cachedAllIds != null &&
           _cachedMangaIds != null) {
         final dlCopy = Set<int>.of(downloaded);
@@ -77,9 +80,9 @@ final libraryBadgeStatsProvider = StreamProvider<LibraryChapterStats?>((ref) {
                 () => LibraryChapterStats.countForChapters(allIds, mids, dlCopy),
               );
         st = LibraryChapterStats(
-          total: _cachedStats!.total,
-          read: _cachedStats!.read,
-          bookmarked: _cachedStats!.bookmarked,
+          total: prev.total,
+          read: prev.read,
+          bookmarked: prev.bookmarked,
           downloaded: dl,
         );
         _cachedStats = st;
@@ -92,7 +95,12 @@ final libraryBadgeStatsProvider = StreamProvider<LibraryChapterStats?>((ref) {
         _cachedStats = st;
         _cachedDownloadedKey = Set<int>.of(downloaded);
       }
-      if (!disposed) ctrl.add(st);
+      // 0.7.3: avoid notifying downstream cards when chapter fields such as
+      // lastPageRead changed without changing unread/bookmark/download counts.
+      if (!disposed && (!emitted || prev == null || !st.sameCounts(prev))) {
+        emitted = true;
+        ctrl.add(st);
+      }
       if (sw.elapsedMilliseconds > 1500) {
         AppLogger.logOnce('lib-badge-slow', '[Hiệu năng] Thống kê huy hiệu Thư viện mất ${sw.elapsedMilliseconds} ms (nền)');
       }

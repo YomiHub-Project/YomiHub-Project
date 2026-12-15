@@ -94,7 +94,7 @@ bool isNetworkFailure(Object error) =>
 /// stability issues" — and that sentence is what the reader should be told, so
 /// it is preferred over anything this code could invent.
 String? anilistRefusal(int statusCode, Map<String, dynamic>? body) {
-  if (statusCode != 403 && statusCode < 500) return null;
+  if (statusCode != 403 && statusCode != 429 && statusCode < 500) return null;
   final errors = body?["errors"];
   if (errors is List) {
     for (final error in errors) {
@@ -102,6 +102,7 @@ String? anilistRefusal(int statusCode, Map<String, dynamic>? body) {
       if (message != null && message.trim().isNotEmpty) return message.trim();
     }
   }
+  if (statusCode == 429) return "rate limited (HTTP 429)";
   return statusCode == 403
       ? "refused the request (HTTP 403)"
       : "is having server trouble (HTTP $statusCode)";

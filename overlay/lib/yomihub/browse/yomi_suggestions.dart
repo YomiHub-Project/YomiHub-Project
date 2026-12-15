@@ -116,6 +116,7 @@ class YomiSuggestionEngine {
   /// Switches on the filter options named like [tag]; true if one matched.
   static bool _applyTag(List<dynamic> filters, String tag) {
     var hit = false;
+    var selectHit = false;
     for (final f in _leaves(filters)) {
       if (f is CheckBoxFilter && _norm(f.name) == tag) {
         f.state = true;
@@ -123,13 +124,14 @@ class YomiSuggestionEngine {
       } else if (f is TriStateFilter && _norm(f.name) == tag) {
         f.state = 1;
         hit = true;
-      } else if (f is SelectFilter && !hit) {
+      } else if (f is SelectFilter && !selectHit) {
         for (var i = 0; i < f.values.length; i++) {
           final o = f.values[i];
           final name = o is SelectFilterOption ? o.name : '$o';
           if (_norm(name) == tag) {
             f.state = i;
             hit = true;
+            selectHit = true;
             break;
           }
         }
@@ -480,6 +482,7 @@ class _SuggestionCard extends ConsumerStatefulWidget {
 
 class _SuggestionCardState extends ConsumerState<_SuggestionCard> {
   bool _focused = false;
+  bool _added = false;
 
   void _open() {
     pushToMangaReaderDetail(
@@ -494,8 +497,8 @@ class _SuggestionCardState extends ConsumerState<_SuggestionCard> {
     );
   }
 
-  void _quickAddToLibrary() {
-    pushToMangaReaderDetail(
+  Future<void> _quickAddToLibrary() async {
+    await pushToMangaReaderDetail(
       ref: ref,
       context: context,
       getManga: widget.manga,
@@ -505,6 +508,7 @@ class _SuggestionCardState extends ConsumerState<_SuggestionCard> {
       sourceId: widget.source.id,
       addToFavourite: true,
     );
+    if (mounted) setState(() => _added = !_added);
   }
 
   @override
@@ -570,6 +574,23 @@ class _SuggestionCardState extends ConsumerState<_SuggestionCard> {
                           fit: BoxFit.cover,
                         ),
                       ),
+                      if (_added)
+                        Positioned(
+                          top: 6,
+                          right: 6,
+                          child: Container(
+                            padding: const EdgeInsets.all(4),
+                            decoration: BoxDecoration(
+                              color: context.primaryColor,
+                              borderRadius: BorderRadius.circular(5),
+                            ),
+                            child: Icon(
+                              Icons.collections_bookmark_outlined,
+                              size: 15,
+                              color: context.dynamicWhiteBlackColor,
+                            ),
+                          ),
+                        ),
                       Positioned(
                         top: 6,
                         left: 6,

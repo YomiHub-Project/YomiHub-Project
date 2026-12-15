@@ -6,6 +6,7 @@ import 'package:mangayomi/models/manga.dart';
 import 'package:mangayomi/models/source.dart';
 import 'package:mangayomi/repositories/source_repository.dart';
 import 'package:mangayomi/utils/log/logger.dart';
+import 'package:mangayomi/utils/platform_utils.dart';
 
 /// One extension that ships inside the YomiHub APK.
 class BuiltinExtension {
@@ -597,6 +598,7 @@ class ExtensionMergeHelper {
   static List<List<Source>> allGroups({bool includeInactive = false}) {
     final byKey = <String, List<Source>>{};
     for (final s in sourceRepository.getInstalled()) {
+      if (isTv && s.itemType != ItemType.anime) continue;
       if (!includeInactive && !(s.isActive ?? true)) continue;
       final h = hostOf(s.baseUrl);
       if (h.isEmpty) continue;
@@ -614,6 +616,7 @@ class ExtensionMergeHelper {
     final rows = await sourceRepository.installedLiteAsync();
     final byKey = <String, List<int>>{};
     for (final r in rows) {
+      if (isTv && r.$3 != ItemType.anime) continue;
       if (!r.$4) continue;
       final h = hostOf(r.$2);
       if (h.isEmpty) continue;

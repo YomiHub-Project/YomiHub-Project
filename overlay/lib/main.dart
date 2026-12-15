@@ -693,10 +693,24 @@ class _MyAppState extends ConsumerState<MyApp>
         if (route.startsWith('/') && ctx != null && ctx.mounted) {
           final router = GoRouter.of(ctx);
           const tabs = {'/MangaLibrary', '/AnimeLibrary', '/NovelLibrary', '/playBooks', '/booru', '/bookshelf'};
+          const tvBlockedRoutes = {
+            '/MangaLibrary',
+            '/NovelLibrary',
+            '/playBooks',
+            '/booru',
+            '/bookshelf',
+            '/playBooksSettings',
+            '/booruSettings',
+            '/readerMode',
+            '/novelReaderMode',
+            '/ebookPdf',
+            '/mangaReaderView',
+            '/novelReaderView',
+          };
           // YomiHub 0.2.0: no Play Books shortcut while it is switched off
           if ((route == YomiPlayBooks.route && !YomiPlayBooks.enabled) ||
-              // 0.5.0: Android TV build has no Play Books / Booru
-              (kIsTvBuild && (route == '/playBooks' || route == '/booru' || route == '/bookshelf'))) {
+              // 0.7.3: Android TV / YumiHub TV hides Comic, Novel, Play Books, Booru, Bookshelf
+              ((isTv || kIsTvBuild) && tvBlockedRoutes.contains(route))) {
             lastUri = null;
             return;
           }
@@ -764,11 +778,17 @@ class _MyAppState extends ConsumerState<MyApp>
                     onPressed: () async {
                       if (context.mounted) Navigator.of(context).pop();
 
-                      final validUrls = await _checkValidUrls([
-                        ...mangaRepoUrls ?? [],
+                      final tvOnly = isTv || kIsTvBuild;
+                      final targetUrls = [
+                        if (!tvOnly) ...mangaRepoUrls ?? [],
                         ...animeRepoUrls ?? [],
-                        ...novelRepoUrls ?? [],
-                      ]);
+                        if (!tvOnly) ...novelRepoUrls ?? [],
+                      ];
+                      if (targetUrls.isEmpty) {
+                        botToast(l10n.unsupported_repo);
+                        return;
+                      }
+                      final validUrls = await _checkValidUrls(targetUrls);
 
                       if (!validUrls) {
                         botToast(l10n.unsupported_repo);
@@ -814,9 +834,9 @@ class _MyAppState extends ConsumerState<MyApp>
                       }
 
                       await Future.wait([
-                        addRepos(ItemType.manga, mangaRepoUrls),
+                        if (!tvOnly) addRepos(ItemType.manga, mangaRepoUrls),
                         addRepos(ItemType.anime, animeRepoUrls),
-                        addRepos(ItemType.novel, novelRepoUrls),
+                        if (!tvOnly) addRepos(ItemType.novel, novelRepoUrls),
                       ]);
                       botToast(l10n.repo_added);
                     },

@@ -30,6 +30,7 @@ import 'package:mangayomi/utils/log/logger.dart';
 import 'package:mangayomi/yomihub/i18n/yomi_tr.dart';
 import 'package:mangayomi/yomihub/cloud/cloud_backup_service.dart';
 import 'package:mangayomi/yomihub/browser/browser_screen.dart' show BrowserHistory;
+import 'package:mangayomi/yomihub/prefs/yomi_prefs.dart';
 import 'package:riverpod_annotation/riverpod_annotation.dart';
 import 'package:share_plus/share_plus.dart';
 import 'package:path/path.dart' as p;
@@ -67,6 +68,9 @@ Future<void> doBackUp(
       logLevel: LogLevel.info, always: true,
     );
     // YomiHub: push the new backup to every connected cloud target.
+    // 0.7.3: giữ đúng lựa chọn của người dùng – mục 8 (dữ liệu nhạy cảm) đã
+    // được người dùng chọn thì bản trên mây cũng có (đám mây là tài khoản riêng
+    // của họ); bản vá Antigravity B/01 tự bỏ mục 8 khi tải lên đã bị Claude bỏ.
     unawaited(CloudBackupService.instance.uploadInBackground(zipPath));
     if (context != null && context.mounted) {
       Navigator.pop(context);
@@ -169,8 +173,10 @@ Future<String> writeMangayomiBackupZip({
     final history = await historyRepository.getAllAsync();
     final res = await _toJsonInBatches(history, (e) => e.toJson());
     datas.addAll({"history": res});
-    // YomiHub: in-app browser history travels with the reading history.
-    datas.addAll({"yomihub_browser_history": await BrowserHistory.all()});
+    // YomiHub: in-app browser history respects its own toggle.
+    if (YomiPrefs.get<bool>('backupBrowserHistory', true)) {
+      datas.addAll({"yomihub_browser_history": await BrowserHistory.all()});
+    }
   }
   if (list.contains(5)) {
     final updates = await updateRepository.getAllAsync();
@@ -179,7 +185,14 @@ Future<String> writeMangayomiBackupZip({
   }
   if (list.contains(6)) {
     final settings = await settingsRepository.getAllAsync();
-    datas.addAll({"settings": settings.map((e) => e.toJson()).toList()});
+    final includeSensitive = list.contains(8);
+    datas.addAll({
+      "settings": settings.map((e) {
+        final j = e.toJson();
+        if (!includeSensitive) j['cookiesList'] = [];
+        return j;
+      }).toList(),
+    });
   } else {
     final setting = Settings()..themeIsDark = isTv;
     datas.addAll({
@@ -236,13 +249,14 @@ Future<String> writeMangayomiBackupZip({
       'yomihub_${DateTime.now().toString().replaceAll(regExp, '_').replaceAll(' ', '_')}';
   final backupFilePath = p.join(directory, "$name.backup.db");
   final zipPath = p.join(directory, "$name.backup");
-  // 0.5.2: JSON encoding and deflating (tens of MB for a large library) run
-  // in a background isolate instead of freezing the UI.
+  // 0.5.2/0.7.3: write the backup JSON in frame-budgeted chunks before
+  // entering Isolate.run so Dart does not deep-copy a ~40 MB object graph on
+  // the UI isolate when spawning the compression worker.
+  await _writeBackupJsonInBatches(File(backupFilePath), datas);
   final pw = encryptionPassword;
   final level = compressionLevel;
   await Isolate.run(() async {
     final file = File(backupFilePath);
-    await file.writeAsString(jsonEncode(datas));
     final zipEncoder = ZipFileEncoder(password: pw);
     final pending = File('$zipPath.partial');
     zipEncoder.create(pending.path, level: level);
@@ -252,6 +266,47 @@ Future<String> writeMangayomiBackupZip({
     await file.delete();
   });
   return zipPath;
+}
+
+Future<void> _writeBackupJsonInBatches(
+  File file,
+  Map<String, dynamic> datas,
+) async {
+  final sink = file.openWrite();
+  final sw = Stopwatch()..start();
+  try {
+    sink.write('{');
+    var firstKey = true;
+    for (final entry in datas.entries) {
+      if (!firstKey) sink.write(',');
+      firstKey = false;
+      sink.write(jsonEncode(entry.key));
+      sink.write(':');
+      final val = entry.value;
+      if (val is List) {
+        sink.write('[');
+        for (var i = 0; i < val.length; i++) {
+          if (i > 0) sink.write(',');
+          sink.write(jsonEncode(val[i]));
+          if ((i + 1) % 200 == 0 || sw.elapsedMilliseconds >= 8) {
+            await Future<void>.delayed(Duration.zero);
+            sw.reset();
+          }
+        }
+        sink.write(']');
+      } else {
+        sink.write(jsonEncode(val));
+      }
+      if (sw.elapsedMilliseconds >= 8) {
+        await Future<void>.delayed(Duration.zero);
+        sw.reset();
+      }
+    }
+    sink.write('}');
+    await sink.flush();
+  } finally {
+    await sink.close();
+  }
 }
 
 /// Converts [items] to JSON maps in small batches bounded by an 8 ms frame

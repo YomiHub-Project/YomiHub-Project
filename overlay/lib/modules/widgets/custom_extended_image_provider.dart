@@ -518,9 +518,14 @@ class CustomExtendedNetworkImageProvider
       if (resolved == null || !resolved.hasScheme || !resolved.hasAuthority) {
         return null;
       }
-      final pause = _imageHostBreaker.blockedFor(resolved.host);
+      final cosmeticIcon = isCosmeticIconFailure(resolved.toString());
+      if (cosmeticIcon && isKnownFailedIconUrl(resolved.toString())) {
+        return null;
+      }
+      final targetHost = effectiveImageHost(resolved);
+      final pause = targetHost.isEmpty ? null : _imageHostBreaker.blockedFor(targetHost);
       if (pause != null) {
-        final msg = '${resolved.host} tạm ngưng ${pause.inSeconds}s sau nhiều lần lỗi liên tiếp';
+        final msg = '$targetHost tạm ngưng ${pause.inSeconds}s sau nhiều lần lỗi liên tiếp';
         _lastNetError = msg;
         key._lastNetError = msg;
         return null;
@@ -532,16 +537,21 @@ class CustomExtendedNetworkImageProvider
         final httpErr = 'HTTP ${response?.statusCode}';
         _lastNetError = httpErr;
         key._lastNetError = httpErr;
-        _imageWarnLog.record(logImageHost(resolved.toString()), '${resolved.host} $httpErr');
-        if (ImageHostBreaker.countsAsHostFailure(response?.statusCode) &&
-            _imageHostBreaker.fail(resolved.host)) {
-          final dur = _imageHostBreaker.lastCooldownFor(resolved.host);
-          final lvl = _imageHostBreaker.tripLevel(resolved.host);
+        if (cosmeticIcon) {
+          markFailedIconUrl(resolved.toString());
+          return null;
+        }
+        _imageWarnLog.record(logImageHost(resolved.toString()), '${logImageHost(resolved.toString())} $httpErr');
+        if (targetHost.isNotEmpty &&
+            ImageHostBreaker.countsAsHostFailure(response?.statusCode) &&
+            _imageHostBreaker.fail(targetHost)) {
+          final dur = _imageHostBreaker.lastCooldownFor(targetHost);
+          final lvl = _imageHostBreaker.tripLevel(targetHost);
           final durLabel = dur.inMinutes >= 1
               ? '${dur.inMinutes} phút'
               : '${dur.inSeconds} giây';
           AppLogger.logOnce(
-            'img-breaker:${resolved.host}:$lvl',
+            'img-breaker:$targetHost:$lvl',
             '[Ảnh] ${logImageHost(resolved.toString())} lỗi liên tục ($httpErr) – tạm ngưng tải ảnh từ máy chủ này $durLabel',
             logLevel: LogLevel.warning,
           );
@@ -594,7 +604,8 @@ class CustomExtendedNetworkImageProvider
         }
       }
 
-      _imageHostBreaker.success(resolved.host);
+      final okHost = effectiveImageHost(resolved);
+      if (okHost.isNotEmpty) _imageHostBreaker.success(okHost);
       return bytes;
     } on OperationCanceledError catch (_) {
       if (kDebugMode) {
@@ -608,11 +619,16 @@ class CustomExtendedNetworkImageProvider
       }
       _lastNetError = e;
       key._lastNetError = e;
+      if (isCosmeticIconFailure(key.url)) {
+        markFailedIconUrl(key.url);
+        return null;
+      }
       _imageWarnLog.record(
         logImageHost(key.url),
         e is ImageLoadTimeoutException ? e : '${key.url} $e',
       );
-      final failedHost = Uri.tryParse(key.url.trim())?.host ?? '';
+      final keyUri = Uri.tryParse(key.url.trim());
+      final failedHost = keyUri == null ? '' : effectiveImageHost(keyUri);
       if (failedHost.isNotEmpty && _imageHostBreaker.fail(failedHost)) {
         final dur = _imageHostBreaker.lastCooldownFor(failedHost);
         final lvl = _imageHostBreaker.tripLevel(failedHost);
@@ -653,16 +669,26 @@ class CustomExtendedNetworkImageProvider
       base['User-Agent'] = settingsRepository.current.userAgent!;
     }
 
+    final targetHost = effectiveImageHost(resolved);
+    final connectLimit = imageConnectTimeoutFor(
+      resolved,
+      priorHostFailures:
+          targetHost.isEmpty ? 0 : _imageHostBreaker.failCountFor(targetHost),
+    );
     Future<StreamedResponse> send(
       Map<String, String> h, {
       bool dartClient = false,
       bool doh = false,
     }) {
       final r = Request('GET', resolved)..headers.addAll(h);
+      final reqOpts = <String, dynamic>{
+        if (dartClient) 'useDartHttpClient': true,
+        if (connectLimit != null) 'connectTimeout': connectLimit.inSeconds,
+      };
       final client = doh
           ? MClient.dohFallback(showCloudFlareError: showCloudFlareError)
           : MClient.init(
-              reqcopyWith: dartClient ? {'useDartHttpClient': true} : null,
+              reqcopyWith: reqOpts.isEmpty ? null : reqOpts,
               showCloudFlareError: showCloudFlareError,
             );
       return client.send(r);

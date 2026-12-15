@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:mangayomi/eval/model/m_manga.dart';
+import 'package:mangayomi/models/manga.dart';
 import 'package:mangayomi/models/source.dart';
 import 'package:mangayomi/modules/widgets/bottom_text_widget.dart';
 import 'package:mangayomi/modules/widgets/tv_pill.dart';
@@ -106,7 +107,15 @@ class _GlobalSearchResultCardState extends ConsumerState<GlobalSearchResultCard>
                 widget.source.name,
               ),
               builder: (context, snapshot) {
-                final hasData = snapshot.hasData && snapshot.data!.isNotEmpty;
+                final rows = (snapshot.data ?? const <Manga>[])
+                    .where((m) => m.sourceId == null || m.sourceId == widget.source.id)
+                    .toList();
+                final favRows = rows.where((m) => m.favorite == true);
+                final matched = favRows.isNotEmpty
+                    ? favRows.first
+                    : (rows.isNotEmpty ? rows.first : null);
+                final hasData = matched != null;
+                final isFavorite = hasData && (matched.favorite ?? false);
                 return Stack(
                   children: [
                     SizedBox(
@@ -115,12 +124,9 @@ class _GlobalSearchResultCardState extends ConsumerState<GlobalSearchResultCard>
                         children: [
                           Builder(
                             builder: (context) {
-                              if (hasData &&
-                                  snapshot.data!.first.customCoverImage !=
-                                      null) {
+                              if (hasData && matched.customCoverImage != null) {
                                 return Image.memory(
-                                  snapshot.data!.first.customCoverImage
-                                      as Uint8List,
+                                  matched.customCoverImage as Uint8List,
                                 );
                               }
                               return ClipRRect(
@@ -135,11 +141,8 @@ class _GlobalSearchResultCardState extends ConsumerState<GlobalSearchResultCard>
                                   ),
                                   imageUrl: toImgUrl(
                                     hasData
-                                        ? snapshot
-                                                  .data!
-                                                  .first
-                                                  .customCoverFromTracker ??
-                                              snapshot.data!.first.imageUrl ??
+                                        ? matched.customCoverFromTracker ??
+                                              matched.imageUrl ??
                                               ""
                                         : getMangaDetail.imageUrl ?? "",
                                   ),
@@ -163,11 +166,11 @@ class _GlobalSearchResultCardState extends ConsumerState<GlobalSearchResultCard>
                     Container(
                       width: 110,
                       height: 150,
-                      color: hasData && snapshot.data!.first.favorite!
+                      color: isFavorite
                           ? Colors.black.withValues(alpha: 0.7)
                           : null,
                     ),
-                    if (hasData && snapshot.data!.first.favorite!)
+                    if (isFavorite)
                       Positioned(
                         top: 0,
                         left: 0,

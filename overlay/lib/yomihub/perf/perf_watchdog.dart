@@ -1,6 +1,7 @@
 import 'dart:async';
 import 'dart:ui';
 
+import 'package:flutter/foundation.dart' show visibleForTesting;
 import 'package:flutter/painting.dart';
 import 'package:flutter/scheduler.dart';
 import 'package:flutter/widgets.dart';
@@ -256,11 +257,22 @@ class YomiPerf with WidgetsBindingObserver {
   static bool criticalPressure({required int uptimeMs, required int totalRamMb}) =>
       !(uptimeMs < 30000 && totalRamMb >= 6000);
 
+  @visibleForTesting
+  void setPendingAndroidTrimLevelForTest(int? level) {
+    _lastAndroidTrimLevel = level;
+    _lastAndroidTrimMonoMs = _mono.elapsedMilliseconds;
+    if (!_mono.isRunning) _mono.start();
+  }
+
   @override
   void didHaveMemoryPressure() {
     final hasRecentLevel = _lastAndroidTrimLevel != null &&
         (_mono.elapsedMilliseconds - _lastAndroidTrimMonoMs).abs() < 5000;
     final level = hasRecentLevel ? _lastAndroidTrimLevel : null;
+    // Consume the one-shot Android trim level so a subsequent pressure callback
+    // without a fresh trimLevel IPC cannot reuse a stale severe level.
+    _lastAndroidTrimLevel = null;
+    _lastAndroidTrimMonoMs = -100000;
     unawaited(handleMemoryPressure(trimLevel: level));
   }
 

@@ -16,6 +16,7 @@ import 'package:path_provider/path_provider.dart';
 import 'package:image/image.dart' as img;
 import 'package:mangayomi/models/manga.dart';
 import 'package:mangayomi/modules/more/settings/browse/providers/browse_state_provider.dart';
+import 'package:mangayomi/utils/platform_utils.dart';
 import 'package:mangayomi/utils/share.dart';
 import 'package:mangayomi/yomihub/browser/browser_screen.dart';
 import 'package:mangayomi/yomihub/qr/barcode_encoder.dart';
@@ -289,7 +290,7 @@ class _YomiQrScreenState extends ConsumerState<YomiQrScreen>
 
   void _fillRepos() {
     final urls = <String>[
-      for (final t in ItemType.values)
+      for (final t in (isTv ? const [ItemType.anime] : ItemType.values))
         ...ref.read(extensionsRepoStateProvider(t))
             .map((r) => r.jsonUrl ?? '')
             .where((u) => u.isNotEmpty),

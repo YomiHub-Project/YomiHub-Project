@@ -55,13 +55,14 @@ class _DownloadsScreenState extends ConsumerState<DownloadsScreen> {
                 ref.read(onlyOnWifiStateProvider.notifier).set(value);
               },
             ),
-            SwitchListTile(
-              value: saveAsCBZArchiveState,
-              title: Text(l10n.save_as_cbz_archive),
-              onChanged: (value) {
-                ref.read(saveAsCBZArchiveStateProvider.notifier).set(value);
-              },
-            ),
+            if (!isTv)
+              SwitchListTile(
+                value: saveAsCBZArchiveState,
+                title: Text(l10n.save_as_cbz_archive),
+                onChanged: (value) {
+                  ref.read(saveAsCBZArchiveStateProvider.notifier).set(value);
+                },
+              ),
             SwitchListTile(
               value: deleteDownloadAfterReading,
               title: Text(l10n.delete_download_after_reading),

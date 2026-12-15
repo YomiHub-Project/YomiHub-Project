@@ -7,6 +7,7 @@ import 'package:mangayomi/repositories/manga_repository.dart';
 import 'package:mangayomi/repositories/source_repository.dart';
 import 'package:mangayomi/yomihub/extensions/builtin_extensions.dart';
 import 'package:mangayomi/utils/log/logger.dart';
+import 'package:mangayomi/utils/platform_utils.dart';
 
 /// YomiHub: "Hợp nhất tiện ích" – sources that point at the same website.
 ///
@@ -101,7 +102,7 @@ class _ExtensionMergeScreenState extends State<ExtensionMergeScreen> {
         for (final id in (e.value['members'] as List? ?? const []).cast<int>())
           ?sourceRepository.getById(id),
       ];
-      if (g.length < 2) continue;
+      if (g.length < 2 || (isTv && g.first.itemType != ItemType.anime)) continue;
       _keys[g] = e.key;
       _all.add(g);
     }
@@ -132,7 +133,10 @@ class _ExtensionMergeScreenState extends State<ExtensionMergeScreen> {
   /// 0.4.3 (sheet "YomiHub Update"): the user picks any extensions to merge,
   /// not only the ones that share a website.
   Future<void> _pickCustom() async {
-    final sources = sourceRepository.getInstalled().toList()
+    final sources = sourceRepository
+        .getInstalled()
+        .where((s) => !isTv || s.itemType == ItemType.anime)
+        .toList()
       ..sort((a, b) => (a.name ?? '').compareTo(b.name ?? ''));
     if (sources.length < 2) {
       ScaffoldMessenger.of(context).showSnackBar(

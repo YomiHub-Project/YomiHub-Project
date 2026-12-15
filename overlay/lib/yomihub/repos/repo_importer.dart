@@ -8,6 +8,7 @@ import 'package:mangayomi/models/settings.dart';
 import 'package:mangayomi/modules/more/settings/browse/providers/browse_state_provider.dart';
 import 'package:mangayomi/services/extension_store_service.dart';
 import 'package:mangayomi/services/http/m_client.dart';
+import 'package:mangayomi/utils/platform_utils.dart';
 
 /// One repository found in another app's backup or deep link.
 class ImportedRepo {
@@ -140,12 +141,22 @@ class YomiRepoImporter {
 
   /// Adds the repositories to YomiHub. [ref] is a WidgetRef or Ref.
   /// Returns how many repository entries were added.
+  static List<ItemType> allowedItemTypesForPlatform() =>
+      isTv ? const [ItemType.anime] : ItemType.values;
+
+  static bool isItemTypeAllowed(ItemType type) =>
+      !isTv || type == ItemType.anime;
+
   static Future<int> addAll(dynamic ref, List<ImportedRepo> repos) async {
     var added = 0;
     final pending = <ItemType, List<Repo>>{};
     for (final r in repos) {
+      if (isTv && r.type != null && !isItemTypeAllowed(r.type!)) continue;
       final resolved = await resolve(r);
-      resolved.forEach((t, repo) => pending.putIfAbsent(t, () => []).add(repo));
+      resolved.forEach((t, repo) {
+        if (!isItemTypeAllowed(t)) return;
+        pending.putIfAbsent(t, () => []).add(repo);
+      });
     }
     for (final entry in pending.entries) {
       final List<Repo> current = List<Repo>.from(

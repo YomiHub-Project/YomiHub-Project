@@ -26,10 +26,14 @@ void showCategorySelectionDialog({
   final l10n = l10nLocalizations(context)!;
   final bool isBulk = bulkMangas != null;
   final bool isFavorite = !isBulk && (singleManga!.favorite ?? false);
-  List<int> categoryIds = [];
-  if (!isBulk && isFavorite) {
-    categoryIds = List<int>.from(singleManga.categories ?? []);
-  }
+  final List<int> categoryIds = isBulk
+      ? {
+          for (final m in bulkMangas) ...?m.categories,
+        }.toList()
+      : (isFavorite || (singleManga!.categories?.isNotEmpty ?? false)
+            ? List<int>.from(singleManga!.categories ?? const <int>[])
+            : <int>[]);
+  final hiddenCategoryIds = <int>{};
   showDialog(
     context: context,
     builder: (context) => StatefulBuilder(
@@ -131,6 +135,14 @@ void showCategorySelectionDialog({
                       var entries = (snapshot.data!
                         ..sort((a, b) => (a.pos ?? 0).compareTo(b.pos ?? 0)));
                       if (isFavorite || isBulk) {
+                        // Preserve hidden category IDs so saving visible edits does not drop them.
+                        hiddenCategoryIds
+                          ..clear()
+                          ..addAll(
+                            entries
+                                .where((e) => (e.hide ?? false) && e.id != null)
+                                .map((e) => e.id!),
+                          );
                         // When item is in library, hide hidden categories in list
                         entries = entries
                             .where((e) => !(e.hide ?? false))
@@ -195,11 +207,7 @@ void showCategorySelectionDialog({
                                   }
                                 });
                               },
-                              res: (res) {
-                                if (res.isNotEmpty && !isSelected) {
-                                  categoryIds.add(category.id!);
-                                }
-                              },
+                              res: (_) {},
                             ),
                           );
                         },
@@ -276,8 +284,10 @@ void showCategorySelectionDialog({
                             if (isBulk) {
                               final now = DateTime.now().millisecondsSinceEpoch;
                               for (var manga in bulkMangas) {
+                                final keptHidden = (manga.categories ?? const <int>[])
+                                    .where(hiddenCategoryIds.contains);
                                 manga
-                                  ..categories = categoryIds
+                                  ..categories = {...categoryIds, ...keptHidden}.toList()
                                   ..updatedAt = now;
                               }
                               mangaRepository.putAll(bulkMangas);
@@ -291,7 +301,9 @@ void showCategorySelectionDialog({
                                 singleManga.dateAdded =
                                     DateTime.now().millisecondsSinceEpoch;
                               }
-                              singleManga.categories = categoryIds;
+                              final keptHidden = (singleManga!.categories ?? const <int>[])
+                                  .where(hiddenCategoryIds.contains);
+                              singleManga.categories = {...categoryIds, ...keptHidden}.toList();
                               mangaRepository.save(singleManga);
                             }
                             if (context.mounted) Navigator.pop(context);

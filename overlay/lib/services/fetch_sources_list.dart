@@ -5,6 +5,7 @@ import 'package:mangayomi/yomihub/vbook/vbook_bridge.dart';
 import 'package:mangayomi/yomihub/net/gh_mirror.dart';
 import 'package:mangayomi/yomihub/mes/yomi_mes.dart';
 import 'package:mangayomi/yomihub/extensions/url_override.dart';
+import 'package:mangayomi/yomihub/prefs/yomi_prefs.dart';
 import 'package:mangayomi/yomihub/repos/dead_repos.dart';
 import 'package:mangayomi/yomihub/repos/lenient_json.dart';
 import 'dart:convert';
@@ -51,9 +52,16 @@ Future<void> fetchSourcesList({
     }
   }
 
+  // Ensure persisted dead-repo tracking is open before start-up checks.
+  if (!YomiPrefs.isOpen) {
+    try {
+      await YomiPrefs.ready.timeout(const Duration(seconds: 5));
+    } catch (_) {}
+  }
+
   // 0.6.8: a repo that answered 404/410/451 twice in a row is skipped for
   // 3 days (deleted upstream repos warned repeatedly in every session).
-  // 0.7.0/0.7.2: collapse all skipped dead repos to 1 summary line/session.
+  // 0.7.0/0.7.3: collapse all dead/skipped repo warnings to <= 1 line/day.
   if (YomiDeadRepos.shouldSkip(url)) {
     final invalid =
         YomiDeadRepos.codeOf(url) == YomiDeadRepos.invalidFormatCode;
@@ -246,7 +254,8 @@ Future<void> fetchSourcesList({
         // 0.6.4: a removed repo (404/410, 451 = taken down by DMCA – e.g.
         // MiraiEnoki/anymex_extensions) is not an app error: warn once per
         // session with what to do instead of an ERROR on every refresh.
-        if (YomiDeadRepos.markLoggedOnce(url)) {
+        await YomiDeadRepos.markGone(url, req.statusCode);
+        if (YomiDeadRepos.markLoggedOnce(url) && YomiDeadRepos.consumeDailyDeadLog()) {
           AppLogger.logOnce(
             'repo-gone:$url',
             '[Kho tiện ích] Kho $url không còn tồn tại (HTTP ${req.statusCode}${req.statusCode == 451 ? ' – bị gỡ theo yêu cầu bản quyền' : ''}) – '
@@ -254,7 +263,6 @@ Future<void> fetchSourcesList({
             logLevel: LogLevel.warning,
           );
         }
-        await YomiDeadRepos.markGone(url, req.statusCode);
         if (YomiDeadRepos.strikes(url) >= YomiDeadRepos.skipAfter) {
           YomiDeadRepos.suggestRemovalOnce(url, invalid: false);
         }
@@ -919,12 +927,16 @@ dynamic _filterFromJson(dynamic e, {bool inGroup = false}) {
     return GroupFilter("${name}Filter", name, filtersFromJson(state, inGroup: true), "GroupFilter");
   } else if (name is String && state is String) {
     return TextFilter("${name}Filter", name, null, state: state);
-  } else if (name is String && state is int && inGroup && state >= 0 && state <= 2) {
+  } else if (name is String &&
+      state is int &&
+      state >= 0 &&
+      state <= 2 &&
+      (inGroup || e['type'] == 'TriStateFilter' || e['type_name'] == 'TriState')) {
     // 0.6.3 (chủ dự án 20/11 11:28, DamCoNuong – Keiyoushi KeiSource): mục
     // Thể loại kiểu TriState đến chỉ còn {name, state: 0..2} (không có khóa
     // included/ignored/excluded) và bị đọc thành Header → hiện ⓘ, không chọn
     // được. Mihon không đặt Header trong Group, nên mục số nguyên trong Group
-    // là ô 3 trạng thái.
+    // (hoặc có type TriStateFilter) là ô 3 trạng thái.
     return TriStateFilter(null, name, _optText(e['id']) ?? name, null, state: state);
   } else if (name is String && state is int) {
     return HeaderFilter(name, "${name}Filter");

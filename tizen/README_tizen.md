@@ -1,6 +1,6 @@
 # YumiHub Samsung TV — Tizen 3.0+ Web App (`.wgt`)
 
-Khung ứng dụng **YumiHub Samsung TV (v0.7.2)** xây dựng theo chuẩn **Tizen Web Application (`.wgt`)** tương thích TV Samsung thông minh chạy **Tizen OS 3.0 trở lên (đời 2017 như UA55MU6500, WebEngine Chromium 47/56)**.
+Khung ứng dụng **YumiHub Samsung TV (v0.7.3)** xây dựng theo chuẩn **Tizen Web Application (`.wgt`)** tương thích TV Samsung thông minh chạy **Tizen OS 3.0 trở lên (đời 2017 như UA55MU6500, WebEngine Chromium 47/56)**.
 
 ## 1. Phạm vi & Ràng buộc kỹ thuật
 - **Chỉ Phim & Điện ảnh:** Hiển thị duy nhất thư viện Phim & Điện ảnh (`ItemType.anime` / `itemType === 1`), tối ưu cho Samsung Smart TV (hỗ trợ cả bố cục Hàng kệ TV giống *YumiHub Android TV* lẫn Lưới đồng nhất).
@@ -59,7 +59,7 @@ Do trình duyệt chặn một số thao tác `file://`, hãy phục vụ thư m
 
 ```powershell
 # Cách 1: Dùng npx http-server (hoặc script Node tạm)
-npx --yes http-server "audit/audit-0.6.7/antigravity/tizen" -p 8089 -c-1
+npx --yes http-server "tizen" -p 8089 -c-1
 ```
 
 Mở `http://127.0.0.1:8089/` ở độ phân giải `1920x1080`. Phím mô phỏng Remote:
@@ -76,10 +76,10 @@ Script `tools/check_es5.mjs` chạy bằng Node.js thuần (không cần `npm in
 
 ```powershell
 # Kiểm tra toàn bộ tizen/js/*.js
-node audit/audit-0.6.7/antigravity/tizen/tools/check_es5.mjs
+node tizen/tools/check_es5.mjs
 
 # Tự kiểm thử âm tính (ES6+ bắt buộc FAIL) và biên ES5 hợp lệ
-node audit/audit-0.6.7/antigravity/tizen/tools/check_es5.mjs --self-test
+node tizen/tools/check_es5.mjs --self-test
 ```
 
 ## 3.2. Đóng gói tự động trên GitHub Actions (`ci/tizen-wgt.yml`)
@@ -94,10 +94,10 @@ Yêu cầu đã cài **Tizen Studio CLI** + **TV Extension** và đã tạo **Sa
 
 ```powershell
 # 1. Kiểm tra đường dẫn thư mục tizen (lưu ý không đóng gói thư mục shots/ khi phát hành nếu muốn gói nhẹ)
-tizen build-web -- "audit\audit-0.6.7\antigravity\tizen"
+tizen build-web -- "tizen"
 
 # 2. Đóng gói & ký thành tệp .wgt
-tizen package -t wgt -s <TEN_CERTIFICATE_PROFILE> -- "audit\audit-0.6.7\antigravity\tizen\.buildResult"
+tizen package -t wgt -s <TEN_CERTIFICATE_PROFILE> -- "tizen\.buildResult"
 ```
 
 Tệp kết quả sẽ có dạng `YumiHubSamsungTV.wgt`.

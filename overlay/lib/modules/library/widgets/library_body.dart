@@ -126,10 +126,17 @@ class LibraryBody extends ConsumerWidget {
         }
 
         final badgeStats = (reverse && sortType == 3)
-            ? ref.watch(libraryBadgeStatsProvider)
+            ? ref.watch(
+                libraryBadgeStatsProvider.select(
+                  (a) => (
+                    stats: a.asData?.value,
+                    loading: a.isLoading && a.asData?.value == null,
+                  ),
+                ),
+              )
             : null;
-        final badgeStatsVal = badgeStats?.asData?.value ?? cachedLibraryChapterStats;
-        final badgeStatsLoading = (badgeStats?.isLoading ?? false) && badgeStatsVal == null;
+        final badgeStatsVal = badgeStats?.stats ?? cachedLibraryChapterStats;
+        final badgeStatsLoading = (badgeStats?.loading ?? false) && badgeStatsVal == null;
         final entriesManga = reverse
             ? sortType == 3
                   ? sortByUnreadCount(

@@ -131,6 +131,12 @@ class YomiExtErrors {
     if (s.contains('brotli')) {
       return tr('Lỗi nén luồng từ máy chủ nguồn: thử lại sau hoặc chuyển sang nguồn phụ.');
     }
+    if (s.contains('migrate this entry')) {
+      return tr('Mục truyện cần di chuyển nguồn (Migrate): mở trang chi tiết truyện → menu ⋮ → Di chuyển (Migrate) sang nguồn mới hoặc cập nhật lại cùng nguồn.');
+    }
+    if (s.contains('refresh the chapter list')) {
+      return tr('Danh sách chương trên nguồn đã thay đổi: mở trang chi tiết truyện và kéo xuống để làm mới danh sách chương (hoặc mở WebView / đổi nguồn).');
+    }
     if (s.contains('cloudflare') || s.contains('bypass cloudflare')) {
       return tr('Trang được bảo vệ bởi Cloudflare: mở bằng WebView hoặc bật VPN/WARP trong "VPN & DNS".');
     }
@@ -190,11 +196,31 @@ class YomiExtErrors {
   static final RegExp _sourceData = RegExp(
     r'(sourceerror: (missing result|json parse error|[a-z ]{3,40}$)|csrf token not found|'
     r'end of input at character 0|no value for [a-z_]+$|method not allowed|'
+    r'migrate this entry|refresh the chapter list|'
     r'http (error )?404\b|status(code)?[=: ]+404\b|\b404 not found\b)',
     caseSensitive: false,
     multiLine: true,
   );
   static bool isSourceDataError(Object e) => _sourceData.hasMatch(short(e));
+
+  /// True when an extension / Mihon bridge threw an HTTP 500 response (site
+  /// or extension error without needing a native Dart snapshot dump).
+  static bool isSourceHttp500(Object e) =>
+      RegExp(r'status(?:code)?\s*[:=]?\s*500\b|\bhttp\s+(?:error\s+)?500\b', caseSensitive: false)
+          .hasMatch(e.toString());
+
+  /// Actionable 1-line guidance for extension / source-level errors.
+  static String formatSourceWarning(String where, Object e) {
+    final msg = short(e);
+    final h = hint(e) ??
+        (isSourceHttp500(e)
+            ? tr('Máy chủ nguồn hoặc tiện ích trả lỗi (HTTP 500): thử làm mới danh sách chương, mở WebView hoặc đổi/di chuyển nguồn.')
+            : null);
+    if (h == null || h.isEmpty || msg.contains(h) || msg.contains(' – ')) {
+      return '$where: $msg';
+    }
+    return '$where: $msg – $h';
+  }
 
   /// An extension its repository marks as discontinued ("… (Ngừng hoạt
   /// động)"): its site is gone, every call fails – noted once per run.
@@ -210,15 +236,16 @@ class YomiExtErrors {
   /// "statusCode: 500" padding added by the APK bridge).
   static String short(Object e) {
     var s = e.toString();
-    // 0.4.4: some exceptions (rhttp) embed the native Dart stack dump
+    // 0.4.4: some exceptions (rhttp / AOT Dart errors) embed the native Dart stack dump
     // ("*** *** ***", pid:, build_id:, #00 abs …) in toString(): cut it off.
     final cut = RegExp(
       r'\n\s*(\*\*\* \*\*\*|pid: \d+|#00 abs |<asynchronous suspension>|at\s+\S+\s+\((?:<eval>|<anonymous>)\S*\))',
     ).firstMatch(s);
     if (cut != null) s = s.substring(0, cut.start);
-    s = s.replaceAll(RegExp(r'\n{2,}'), '\n').trim();
-    s = s.replaceAll(RegExp(r'\s*statusCode:\s*\d+\s*$'), '');
+    s = s.replaceAll(RegExp(r'statusCode:\s*\d+', caseSensitive: false), '');
+    s = s.replaceAll(RegExp(r'\s*\n+\s*'), ' ').trim();
     s = s.replaceFirst(RegExp(r'^(Exception|Error):\s*'), '');
+    s = s.replaceFirst(RegExp(r'^TimeoutException after \d+:\d+:\d+(?:\.\d+)?:\s*'), '');
     return s.trim();
   }
 }

@@ -368,29 +368,7 @@ class MihonExtensionService implements ExtensionService {
       } else if (e is TriStateFilter) {
         yield {"name": e.name, "stateInt": e.state, "type": "TriStateFilter"};
       } else if (e is GroupFilter) {
-        yield {
-          "name": e.name,
-          "stateList": e.state.expand((e) sync* {
-            if (e is CheckBoxFilter) {
-              yield {
-                "name": e.name,
-                "stateBoolean": e.state,
-                "type": "CheckBoxFilter",
-              };
-            } else if (e is TriStateFilter) {
-              yield {
-                "name": e.name,
-                "stateInt": e.state,
-                "type": "TriStateFilter",
-              };
-            } else if (e is SelectFilter) {
-              yield {"name": e.name, "stateInt": e.state, "type": "SelectFilter"};
-            } else if (e is TextFilter) {
-              yield {"name": e.name, "stateString": e.state, "type": "TextFilter"};
-            }
-          }).toList(),
-          "type": "GroupFilter",
-        };
+        yield _convertGroupFilter(e);
       } else if (e is SelectFilter) {
         yield {"name": e.name, "stateInt": e.state, "type": "SelectFilter"};
       } else if (e is SortFilter) {
@@ -401,6 +379,51 @@ class MihonExtensionService implements ExtensionService {
         };
       }
     }).toList();
+  }
+
+  Map<String, dynamic> _convertGroupFilter(GroupFilter group) {
+    return {
+      "name": group.name,
+      "stateList": group.state.expand((item) sync* {
+        if (item is CheckBoxFilter) {
+          yield {
+            "name": item.name,
+            "stateBoolean": item.state,
+            "type": "CheckBoxFilter",
+          };
+        } else if (item is TriStateFilter) {
+          yield {
+            "name": item.name,
+            "stateInt": item.state,
+            "type": "TriStateFilter",
+          };
+        } else if (item is SelectFilter) {
+          yield {
+            "name": item.name,
+            "stateInt": item.state,
+            "type": "SelectFilter",
+          };
+        } else if (item is TextFilter) {
+          yield {
+            "name": item.name,
+            "stateString": item.state,
+            "type": "TextFilter",
+          };
+        } else if (item is SortFilter) {
+          yield {
+            "name": item.name,
+            "stateSort": {
+              "ascending": item.state.ascending,
+              "index": item.state.index,
+            },
+            "type": "SortFilter",
+          };
+        } else if (item is GroupFilter) {
+          yield _convertGroupFilter(item);
+        }
+      }).toList(),
+      "type": "GroupFilter",
+    };
   }
 
   /// YomiHub 0.1.9: an APK extension that hits a Cloudflare challenge
@@ -501,10 +524,12 @@ class MihonExtensionService implements ExtensionService {
           );
         }
       } else {
-        AppLogger.logOnce(
-          'cfmihon:${source.id}',
-          '[Cloudflare] Tiện ích "${source.name}" (${source.lang}): không giải được Cloudflare cho $url',
-          logLevel: LogLevel.error,
+        // 0.7.3: propagate target URL in the 403 payload so hasError ->
+        // isolate_service logs a single deduplicated Cloudflare warning.
+        return http.Response(
+          jsonEncode({'code': 403, 'error': 'Failed to bypass Cloudflare ($url).'}),
+          res.statusCode,
+          headers: res.headers,
         );
       }
     } catch (_) {}
@@ -575,7 +600,10 @@ void hasError(Response response) {
   final code = decoded?['code'];
   if (errorMessage != null && code != null) {
     if (code == 403) {
-      throw "Failed to bypass Cloudflare.\n\n\nYou can try to bypass it manually in the webview \n\n\nstatusCode: 403";
+      final msg = errorMessage.toString().contains('Cloudflare')
+          ? errorMessage.toString().trim()
+          : 'Failed to bypass Cloudflare.';
+      throw "$msg\n\n\nstatusCode: 403";
     }
     throw "$errorMessage \n\n\nstatusCode: $code";
   }

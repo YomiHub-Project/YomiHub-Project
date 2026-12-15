@@ -143,7 +143,7 @@ class YomiFilterStyleTile extends StatelessWidget {
               title: Text(tr('Giao diện bộ lọc')),
               subtitle: Text(
                 isNew
-                    ? tr('Bộ lọc mới – gom thành 9 nhóm thẻ gập/mở (Sắp Xếp, Tình Trạng, Thể Loại…), toàn bộ dạng ô chọn')
+                    ? tr('Bộ lọc mới – gom thành 10 nhóm thẻ gập/mở (Sắp Xếp, Tình Trạng, Quốc Gia, Thể Loại…), toàn bộ dạng ô chọn')
                     : tr('Bộ lọc cũ – danh sách bộ lọc mặc định theo từng kiểu tiện ích'),
               ),
             ),

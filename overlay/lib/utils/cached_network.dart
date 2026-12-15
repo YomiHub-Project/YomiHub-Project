@@ -1,6 +1,18 @@
 import 'package:extended_image/extended_image.dart';
 import 'package:flutter/material.dart';
 import 'package:mangayomi/modules/widgets/custom_extended_image_provider.dart';
+import 'package:mangayomi/utils/image_load_timeout.dart'
+    show
+        isCosmeticIconFailure,
+        isKnownFailedIconUrl,
+        markFailedIconUrl,
+        resetFailedIconUrlsForTest;
+export 'package:mangayomi/utils/image_load_timeout.dart'
+    show
+        isCosmeticIconFailure,
+        isKnownFailedIconUrl,
+        markFailedIconUrl,
+        resetFailedIconUrlsForTest;
 
 /// Default upper bound on the encoded byte size of a thumbnail-sized cover
 /// after `ExtendedResizeImage` resamples. 200 KB roughly maps to a 400x600
@@ -43,42 +55,6 @@ ImageProvider coverProvider(
   );
 }
 
-final Set<String> _failedIconUrls = <String>{};
-
-/// True if [url] has already failed to load as an extension/source icon in this
-/// session so subsequent rebuilds render the fallback icon immediately.
-bool isKnownFailedIconUrl(String url) {
-  final clean = url.trim();
-  return clean.isEmpty || _failedIconUrls.contains(clean);
-}
-
-/// Remembers a failed extension/source icon URL for the current session.
-void markFailedIconUrl(String url) {
-  final clean = url.trim();
-  if (clean.isEmpty) return;
-  if (_failedIconUrls.length > 2000) _failedIconUrls.clear();
-  _failedIconUrls.add(clean);
-}
-
-void resetFailedIconUrlsForTest() => _failedIconUrls.clear();
-
-/// True when a Flutter image error message is a cosmetic icon/favicon/logo
-/// failure (including Aidoku/repo `/sources/icons/...` & `/icons/...` 404s)
-/// that should not emit INFO log lines.
-bool isCosmeticIconFailure(String message) {
-  final m = message.toLowerCase();
-  return m.contains('/s2/favicons') ||
-      m.contains('apple-touch-icon') ||
-      m.contains('/icon.png') ||
-      m.contains('/sources/icons/') ||
-      m.contains('/icons/') ||
-      m.contains('favicon.ico') ||
-      m.contains('ic_launcher.png') ||
-      m.contains('/logo.png') ||
-      m.contains('/logo.webp') ||
-      m.contains('/logo.svg');
-}
-
 Widget cachedNetworkImage({
   Map<String, String>? headers,
   required String imageUrl,
@@ -90,7 +66,8 @@ Widget cachedNetworkImage({
   bool suppressRepeatedFailures = false,
   Widget errorWidget = const Icon(Icons.error, size: 50),
 }) {
-  if (suppressRepeatedFailures && isKnownFailedIconUrl(imageUrl)) {
+  final suppress = suppressRepeatedFailures || isCosmeticIconFailure(imageUrl);
+  if (suppress && isKnownFailedIconUrl(imageUrl)) {
     return errorWidget;
   }
   return ExtendedImage(
@@ -105,7 +82,7 @@ Widget cachedNetworkImage({
     handleLoadingProgress: true,
     loadStateChanged: (state) {
       if (state.extendedImageLoadState == LoadState.failed) {
-        if (suppressRepeatedFailures) {
+        if (suppress) {
           markFailedIconUrl(imageUrl);
         }
         return errorWidget;
@@ -126,6 +103,10 @@ Widget cachedCompressedNetworkImage({
   Widget errorWidget = const Icon(Icons.error, size: 50),
   int maxBytes = 5 << 10,
 }) {
+  final suppress = isCosmeticIconFailure(imageUrl);
+  if (suppress && isKnownFailedIconUrl(imageUrl)) {
+    return errorWidget;
+  }
   return ExtendedImage(
     image: ExtendedResizeImage(
       useCustomNetworkImage
@@ -142,6 +123,9 @@ Widget cachedCompressedNetworkImage({
     clearMemoryCacheWhenDispose: true,
     loadStateChanged: (state) {
       if (state.extendedImageLoadState == LoadState.failed) {
+        if (suppress) {
+          markFailedIconUrl(imageUrl);
+        }
         return errorWidget;
       }
       return null;

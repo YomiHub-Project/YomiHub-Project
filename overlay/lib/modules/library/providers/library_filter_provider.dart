@@ -92,9 +92,16 @@ List<Manga> filteredLibraryManga(
   LibraryChapterStats? stats;
   var statsLoading = false;
   if (needsStats) {
-    final badgeStats = ref.watch(libraryBadgeStatsProvider);
-    stats = badgeStats.asData?.value ?? cachedLibraryChapterStats;
-    statsLoading = badgeStats.isLoading && stats == null;
+    final badgeStats = ref.watch(
+      libraryBadgeStatsProvider.select(
+        (a) => (
+          stats: a.asData?.value,
+          loading: a.isLoading && a.asData?.value == null,
+        ),
+      ),
+    );
+    stats = badgeStats.stats ?? cachedLibraryChapterStats;
+    statsLoading = badgeStats.loading && stats == null;
     if (stats == null && !statsLoading) {
       final sw = Stopwatch()..start();
       try {
@@ -242,9 +249,12 @@ List<Manga> filteredLibraryManga(
         return aVal.compareTo(bVal);
       });
     } else if (sortType == 5) {
-      final lastUpload = {
+      final uploadByManga = LibraryChapterStats.loadLastUploadDates(isar);
+      final lastUpload = <int?, String>{
         for (final manga in mangas)
-          manga.id: manga.chapters.lastOrNull?.dateUpload ?? "",
+          manga.id: manga.id != null && uploadByManga.containsKey(manga.id)
+              ? uploadByManga[manga.id]!
+              : (manga.chapters.lastOrNull?.dateUpload ?? ""),
       };
       mangas.sort(
         (a, b) => (lastUpload[a.id] ?? "").compareTo(lastUpload[b.id] ?? ""),

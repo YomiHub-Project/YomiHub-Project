@@ -269,8 +269,9 @@ class RouterNotifier extends ChangeNotifier {
       name: "mangaReaderView",
       // Keyed by chapter id so a chapter-to-chapter pushReplacement fully
       // remounts instead of reusing the Element and going stale.
-      builder: (id) =>
-          MangaReaderView(key: ValueKey('mangaReader-$id'), chapterId: id),
+      builder: (id) => (kIsTvBuild || isTv)
+          ? const _TvRemovedScreen()
+          : MangaReaderView(key: ValueKey('mangaReader-$id'), chapterId: id),
     ),
     _genericRoute<int>(
       name: "animePlayerView",
@@ -279,12 +280,15 @@ class RouterNotifier extends ChangeNotifier {
     ),
     _genericRoute<int>(
       name: "novelReaderView",
-      builder: (id) =>
-          NovelReaderView(key: ValueKey('novelReader-$id'), chapterId: id),
+      builder: (id) => (kIsTvBuild || isTv)
+          ? const _TvRemovedScreen()
+          : NovelReaderView(key: ValueKey('novelReader-$id'), chapterId: id),
     ),
     _genericRoute<ItemType>(
       name: "ExtensionLang",
-      builder: (itemType) => ExtensionsLang(itemType: itemType),
+      builder: (itemType) => (kIsTvBuild || isTv) && itemType != ItemType.anime
+          ? const _TvRemovedScreen()
+          : ExtensionsLang(itemType: itemType),
     ),
     _genericRoute(name: "settings", child: const SettingsScreen()),
     _genericRoute(name: "appearance", child: const AppearanceScreen()),
@@ -307,7 +311,10 @@ class RouterNotifier extends ChangeNotifier {
     _genericRoute(name: "contentMerge", child: const ContentMergeScreen()),
     _genericRoute(name: "mergeExtensions", child: const ExtensionMergeScreen()),
     _genericRoute(name: "airdropQuickshare", child: const AirDropQuickShareScreen()),
-    _genericRoute(name: "ebookPdf", child: const ReaderHubScreen()),
+    _genericRoute(
+      name: "ebookPdf",
+      child: kIsTvBuild ? const _TvRemovedScreen() : const ReaderHubScreen(),
+    ),
     _genericRoute(name: "pipSettings", child: const PipSettingsScreen()),
     _genericRoute(name: "appLog", child: const AppLogScreen()),
     _genericRoute(name: "qr", child: const YomiQrScreen()),
@@ -326,7 +333,9 @@ class RouterNotifier extends ChangeNotifier {
     _genericRoute(name: "sync", child: const SyncScreen()),
     _genericRoute<ItemType>(
       name: "sourceFilter",
-      builder: (itemType) => SourcesFilterScreen(itemType: itemType),
+      builder: (itemType) => (kIsTvBuild || isTv) && itemType != ItemType.anime
+          ? const _TvRemovedScreen()
+          : SourcesFilterScreen(itemType: itemType),
     ),
     _genericRoute(name: "downloadQueue", child: const DownloadQueueScreen()),
     _genericRoute<Map<String, dynamic>>(

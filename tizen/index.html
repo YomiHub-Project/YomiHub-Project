@@ -88,7 +88,7 @@
 
       <div class="sidebar-footer">
         <div class="tv-pill" data-i18n="app_pill">Chỉ Phim &amp; Điện ảnh</div>
-        <div class="tv-ver">v0.7.2 · ES5</div>
+        <div class="tv-ver">v0.7.3 · ES5</div>
       </div>
     </aside>
 
@@ -407,6 +407,17 @@
             </div>
 
             <div class="setting-block">
+              <div class="setting-label" data-i18n="lbl_default_quality">Chất lượng video mặc định</div>
+              <div id="settings-quality-group" class="chip-row">
+                <button type="button" class="chip-btn focusable" data-focusable="true" data-zone="content" data-quality="auto" data-i18n="qual_auto">Tự động (Auto)</button>
+                <button type="button" class="chip-btn focusable" data-focusable="true" data-zone="content" data-quality="1080p">1080p</button>
+                <button type="button" class="chip-btn focusable" data-focusable="true" data-zone="content" data-quality="720p">720p</button>
+                <button type="button" class="chip-btn focusable" data-focusable="true" data-zone="content" data-quality="480p">480p</button>
+                <button type="button" class="chip-btn focusable" data-focusable="true" data-zone="content" data-quality="360p">360p</button>
+              </div>
+            </div>
+
+            <div class="setting-block">
               <div class="setting-label" data-i18n="lbl_video_fit">Tỉ lệ khung hình mặc định (Video Fit)</div>
               <div id="settings-fit-group" class="chip-row">
                 <button type="button" class="chip-btn focusable" data-focusable="true" data-zone="content" data-fit="contain" data-i18n="fit_contain">Vừa khung</button>
@@ -575,7 +586,7 @@
             <div class="stats-grid">
               <div class="stat-box">
                 <div class="stat-inner">
-                  <div class="stat-val">v0.7.2</div>
+                  <div class="stat-val">v0.7.3</div>
                   <div class="stat-lbl" data-i18n="sys_current_ver">Phiên bản hiện tại</div>
                 </div>
               </div>
@@ -590,7 +601,7 @@
               <button type="button" id="btn-check-update" class="btn-primary focusable" data-focusable="true" data-zone="content" data-i18n="sys_check_btn">
                 Kiểm tra cập nhật ngay
               </button>
-              <span id="sys-device-badge" class="bridge-status-pill">YH 0.7.2</span>
+              <span id="sys-device-badge" class="bridge-status-pill">YH 0.7.3</span>
             </div>
             <div id="update-status-box" class="status-box">
               https://api.github.com/repos/YomiHub-Project/YomiHub-Project/releases/latest
@@ -608,7 +619,7 @@
           <div class="more-side-col">
             <div class="more-card logs-card">
               <h3 data-i18n="logs_title">Nhật ký ứng dụng (YomiHub-log)</h3>
-              <p class="card-desc" data-i18n="logs_desc">Mỗi dòng mang tiền tố YomiHub-log, phiên bản v0.7.2 và thiết bị (Samsung TV / Browser).</p>
+              <p class="card-desc" data-i18n="logs_desc">Mỗi dòng mang tiền tố YomiHub-log, phiên bản v0.7.3 và thiết bị (Samsung TV / Browser).</p>
               <div class="toolbar-row logs-toolbar">
                 <div id="logs-filter-row" class="chip-row">
                   <button type="button" class="chip-btn focusable is-active" data-focusable="true" data-zone="content" data-level="ALL" data-i18n="logs_filter_all">Tất cả</button>

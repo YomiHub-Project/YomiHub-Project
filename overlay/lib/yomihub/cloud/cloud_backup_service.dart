@@ -1578,6 +1578,8 @@ class WebDavProvider extends CloudProvider {
         CloudField('password', tr('Mật khẩu / app password'), secret: true),
       ];
   @override
+  bool get canDelete => true;
+  @override
   String get help => tr('Dùng cho mọi dịch vụ hỗ trợ WebDAV. Bản sao lưu được lưu trong thư mục YomiHub.');
   @override
   bool get isConnected => (config['url'] ?? '').isNotEmpty && config['ok'] == '1';
@@ -1642,6 +1644,14 @@ class WebDavProvider extends CloudProvider {
   }
 
   @override
+  Future<void> delete(CloudFile f) async {
+    final r = await _send('DELETE', f.id);
+    if (r.statusCode >= 400 && r.statusCode != 404) {
+      throw Exception('WebDAV delete: HTTP ${r.statusCode}');
+    }
+  }
+
+  @override
   Future<File> download(CloudFile f, Directory into) async {
     final r = await _send('GET', f.id);
     if (r.statusCode != 200) throw Exception('WebDAV download: HTTP ${r.statusCode}');
@@ -1672,6 +1682,8 @@ class RcloneProvider extends CloudProvider {
         CloudField('user', tr('Tài khoản (--rc-user)')),
         CloudField('password', tr('Mật khẩu (--rc-pass)'), secret: true),
       ];
+  @override
+  bool get canDelete => true;
   @override
   String get help => tr('Chạy trên máy tính/NAS: rclone rcd --rc-addr :5572 --rc-user TEN --rc-pass MATKHAU --rc-serve. '
       'Remote được tạo bằng "rclone config" (Google Drive, OneDrive, Dropbox, Mega…). Bản sao lưu nằm trong thư mục YomiHub của remote.');
@@ -1747,6 +1759,12 @@ class RcloneProvider extends CloudProvider {
   }
 
   @override
+  Future<void> delete(CloudFile f) async {
+    final (fs, _) = _fsPath;
+    await _rc('operations/deletefile', {'fs': fs, 'remote': f.id});
+  }
+
+  @override
   Future<File> download(CloudFile f, Directory into) async {
     final (fs, _) = _fsPath;
     // needs `rclone rcd --rc-serve`: GET /[remote:]/path
@@ -1776,6 +1794,8 @@ class MediaFireProvider extends CloudProvider {
         CloudField('password', tr('Mật khẩu'), secret: true),
         CloudField('app_id', 'Application ID', hint: '42511'),
       ];
+  @override
+  bool get canDelete => true;
   @override
   String get help => tr('Đăng nhập bằng email và mật khẩu MediaFire. Bản sao lưu được tải lên thư mục YomiHub trong tài khoản. '
       'Application ID để trống sẽ dùng mã mặc định của SDK MediaFire (42511).');
@@ -1880,6 +1900,12 @@ class MediaFireProvider extends CloudProvider {
   }
 
   @override
+  Future<void> delete(CloudFile f) async {
+    final t = await _token();
+    await _call('file/delete.php', t, {'quick_key': f.id});
+  }
+
+  @override
   Future<File> download(CloudFile f, Directory into) async {
     final t = await _token();
     final l = await _call('file/get_links.php', t, {'quick_key': f.id, 'link_type': 'direct_download'});
@@ -1925,6 +1951,8 @@ class TelegramProvider extends CloudProvider {
   @override
   bool get canRestore => true;
   @override
+  bool get canDelete => true;
+  @override
   List<CloudField> get fields => [
         CloudField('token', 'Bot token', secret: true, hint: '123456:ABC-DEF…'),
         CloudField('chat_id', 'Chat ID', hint: tr('Để trống để tự lấy sau khi nhắn /start cho bot')),
@@ -1950,7 +1978,11 @@ class TelegramProvider extends CloudProvider {
   String _mask(Object e) => maskToken('$e', _token);
 
   static String maskToken(String t, String token) {
-    if (token.isNotEmpty) t = t.replaceAll(token, '<token>');
+    if (token.isNotEmpty) {
+      t = t.replaceAll(token, '<token>');
+      final enc = Uri.encodeComponent(token);
+      if (enc != token) t = t.replaceAll(enc, '<token>');
+    }
     return t.replaceAll(RegExp(r'bot\d+:[A-Za-z0-9_-]{20,}'), 'bot<token>');
   }
 
@@ -2054,9 +2086,21 @@ class TelegramProvider extends CloudProvider {
       return null;
     }
 
-    Future<Map<String, dynamic>> poll(int timeoutS) async {
+    int? nextOffset(Map<String, dynamic> d) {
+      int? maxId;
+      for (final u in (d['result'] as List? ?? const [])) {
+        final id = (u is Map ? u['update_id'] : null) as num?;
+        if (id != null && (maxId == null || id.toInt() > maxId)) {
+          maxId = id.toInt();
+        }
+      }
+      return maxId == null ? null : maxId + 1;
+    }
+
+    Future<Map<String, dynamic>> poll(int timeoutS, {int? offset}) async {
+      final off = offset != null ? '&offset=$offset' : '';
       final r = await _tg
-          .get(Uri.parse('${_api('getUpdates')}?limit=50&timeout=$timeoutS&$allowed'))
+          .get(Uri.parse('${_api('getUpdates')}?limit=50&timeout=$timeoutS$off&$allowed'))
           .timeout(Duration(seconds: timeoutS + 20));
       if (r.statusCode == 409) {
         // a webhook (or another getUpdates client) owns the updates
@@ -2065,7 +2109,7 @@ class TelegramProvider extends CloudProvider {
         AppLogger.log('[Đồng bộ đám mây] Telegram: bot đang dùng webhook – đã gỡ webhook để đọc tin nhắn /start.',
             logLevel: LogLevel.warning);
         return _tgJson(
-            await _tg.get(Uri.parse('${_api('getUpdates')}?limit=50&timeout=$timeoutS&$allowed'))
+            await _tg.get(Uri.parse('${_api('getUpdates')}?limit=50&timeout=$timeoutS$off&$allowed'))
                 .timeout(Duration(seconds: timeoutS + 20)),
             'Telegram getUpdates');
       }
@@ -2073,11 +2117,19 @@ class TelegramProvider extends CloudProvider {
     }
 
     try {
-      final first = pick(await poll(0));
+      final batch = await poll(0);
+      final first = pick(batch);
       if (first != null || !wait) return first;
+      var pollOffset = nextOffset(batch);
+      if ((batch['result'] as List? ?? const []).length >= 50) {
+        final latest = await poll(0, offset: -1);
+        final latestHit = pick(latest);
+        if (latestHit != null) return latestHit;
+        pollOffset = nextOffset(latest) ?? pollOffset;
+      }
       AppLogger.log('[Đồng bộ đám mây] Telegram: chưa có tin nhắn nào gửi cho bot – đang chờ /start (tối đa 55 giây).',
           logLevel: LogLevel.info);
-      return pick(await poll(55));
+      return pick(await poll(55, offset: pollOffset));
     } catch (e) {
       AppLogger.log('[Đồng bộ đám mây] Telegram: không tự lấy được Chat ID: ${_mask(e)}', logLevel: LogLevel.warning);
     }
@@ -2096,7 +2148,13 @@ class TelegramProvider extends CloudProvider {
     return [];
   }
 
-  Future<void> _addHistory(String fileId, String fileName, int size, DateTime date) async {
+  Future<void> _addHistory(
+    String fileId,
+    String fileName,
+    int size,
+    DateTime date, {
+    List<int> messageIds = const [],
+  }) async {
     final list = _getHistory();
     list.removeWhere((e) => e['name'] == fileName);
     list.insert(0, {
@@ -2104,8 +2162,10 @@ class TelegramProvider extends CloudProvider {
       'name': fileName,
       'size': size,
       'date': date.toIso8601String(),
+      if (messageIds.isNotEmpty) 'msg_ids': messageIds,
     });
-    if (list.length > 50) list.removeRange(50, list.length);
+    final cap = max(50, yomiCloudKeep());
+    if (list.length > cap) list.removeRange(cap, list.length);
     config['_history'] = jsonEncode(list);
     await CloudBackupService.instance.save(this);
   }
@@ -2124,7 +2184,13 @@ class TelegramProvider extends CloudProvider {
         final r = await http.Response.fromStream(
             await _tg.send(req()).timeout(const Duration(minutes: 5)));
         if (r.statusCode == 429 && attempt < 3) {
-          await Future.delayed(const Duration(seconds: 5));
+          var waitSec = 5;
+          try {
+            final body = jsonDecode(utf8.decode(r.bodyBytes)) as Map<String, dynamic>;
+            final ra = (body['parameters'] as Map?)?['retry_after'] as num?;
+            if (ra != null) waitSec = ra.toInt().clamp(1, 60);
+          } catch (_) {}
+          await Future.delayed(Duration(seconds: waitSec));
           continue;
         }
         return _tgJson(r, 'Telegram upload');
@@ -2148,11 +2214,15 @@ class TelegramProvider extends CloudProvider {
     if (total <= partSize) {
       final d = await _sendDocument(fileName, await file.readAsBytes(), 'YomiHub backup $stamp');
       final id = d['result']?['document']?['file_id']?.toString() ?? '';
-      if (id.isNotEmpty) await _addHistory(id, fileName, total, DateTime.now());
+      final msgId = (d['result']?['message_id'] as num?)?.toInt();
+      if (id.isNotEmpty) {
+        await _addHistory(id, fileName, total, DateTime.now(), messageIds: [if (msgId != null) msgId]);
+      }
       return;
     }
     final n = (total + partSize - 1) ~/ partSize;
     final ids = <String>[];
+    final msgIds = <int>[];
     final raf = await file.open();
     try {
       for (var i = 0; i < n; i++) {
@@ -2163,11 +2233,39 @@ class TelegramProvider extends CloudProvider {
         final id = d['result']?['document']?['file_id']?.toString() ?? '';
         if (id.isEmpty) throw Exception('Telegram upload: ${tr('không nhận được file_id')} ($pn)');
         ids.add(id);
+        final msgId = (d['result']?['message_id'] as num?)?.toInt();
+        if (msgId != null) msgIds.add(msgId);
       }
     } finally {
       await raf.close();
     }
-    await _addHistory('parts:${ids.join(',')}', fileName, total, DateTime.now());
+    await _addHistory('parts:${ids.join(',')}', fileName, total, DateTime.now(), messageIds: msgIds);
+  }
+
+  @override
+  Future<void> delete(CloudFile f) async {
+    final list = _getHistory();
+    final idx = list.indexWhere((e) => e['id'] == f.id || e['name'] == f.name);
+    if (idx < 0) return;
+    final msgIds = (list[idx]['msg_ids'] as List? ?? const [])
+        .whereType<num>()
+        .map((e) => e.toInt())
+        .toList();
+    if (_chat.isNotEmpty && _token.isNotEmpty) {
+      for (final mid in msgIds) {
+        try {
+          await _tg
+              .post(
+                Uri.parse(_api('deleteMessage')),
+                body: {'chat_id': _chat, 'message_id': '$mid'},
+              )
+              .timeout(const Duration(seconds: 15));
+        } catch (_) {}
+      }
+    }
+    list.removeAt(idx);
+    config['_history'] = jsonEncode(list);
+    await CloudBackupService.instance.save(this);
   }
 
   static final partRe = RegExp(r'^(.*)\.part(\d+)of(\d+)$');
@@ -2203,7 +2301,7 @@ class TelegramProvider extends CloudProvider {
           final fDate = msg?['date'] != null
               ? DateTime.fromMillisecondsSinceEpoch((msg['date'] as num).toInt() * 1000)
               : null;
-          if (fId.isEmpty || !fName.contains('YomiHub')) continue;
+          if (fId.isEmpty || !fName.toLowerCase().contains('yomihub')) continue;
           final m = partRe.firstMatch(fName);
           if (m != null) {
             parts.putIfAbsent(m[1]!, () => {})[int.parse(m[2]!)] = {'id': fId, 'size': fSize, 'date': fDate};
@@ -2270,6 +2368,10 @@ class TelegramProvider extends CloudProvider {
       }
       await sink.flush();
     } catch (e) {
+      await sink.close();
+      try {
+        if (await dest.exists()) await dest.delete();
+      } catch (_) {}
       AppLogger.log('[Đồng bộ đám mây] Telegram: tải "${file.name}" thất bại: ${_mask(e)}', logLevel: LogLevel.error);
       rethrow;
     } finally {
@@ -2338,8 +2440,12 @@ class CloudBackupService {
     }();
   }
 
-  Future<void> save(CloudProvider pr) =>
-      _storage.write(key: 'yomihub_cloud_${pr.id}', value: jsonEncode(pr.config));
+  @visibleForTesting
+  Future<void> Function(CloudProvider pr)? testSaveOverride;
+
+  Future<void> save(CloudProvider pr) => testSaveOverride != null
+      ? testSaveOverride!(pr)
+      : _storage.write(key: 'yomihub_cloud_${pr.id}', value: jsonEncode(pr.config));
 
   Future<void> disconnect(CloudProvider pr) async {
     pr.config = {};
@@ -2353,6 +2459,18 @@ class CloudBackupService {
     await save(pr);
   }
 
+  static String redactError(Object e) {
+    return '$e'
+        .replaceAllMapped(
+          RegExp(
+            r'((?:access_tokens?|refresh_token|client_secret|private_secret|session_token|token|password|sig)=)[^&\s]+',
+            caseSensitive: false,
+          ),
+          (m) => '${m[1]}***',
+        )
+        .replaceAll(RegExp(r'bot\d+:[A-Za-z0-9_-]{20,}'), 'bot<token>');
+  }
+
   void _logUploadOutcome(CloudProvider pr, Object? error) {
     if (error == null) {
       AppLogger.log(
@@ -2361,8 +2479,9 @@ class CloudBackupService {
       );
     } else {
       // 0.4.4: every failed cloud upload goes to the application log
+      final safe = error is CloudInputError ? error : redactError(error);
       AppLogger.log(
-        '[Đồng bộ đám mây] Không tải bản sao lưu lên ${pr.displayName}: $error',
+        '[Đồng bộ đám mây] Không tải bản sao lưu lên ${pr.displayName}: $safe',
         logLevel: error is CloudInputError ? LogLevel.warning : LogLevel.error,
       );
     }
@@ -2371,7 +2490,10 @@ class CloudBackupService {
   /// Records and optionally logs a single manual upload outcome.
   void recordUploadResult(CloudProvider pr, Object? error, {bool log = true}) {
     if (log) _logUploadOutcome(pr, error);
-    lastResults.value = [CloudUploadResult(pr.displayName, error)];
+    final safe = error == null || error is CloudInputError
+        ? error
+        : redactError(error);
+    lastResults.value = [CloudUploadResult(pr.displayName, safe)];
   }
 
   /// Uploads [path] to every connected target with auto-upload on.
@@ -2385,7 +2507,8 @@ class CloudBackupService {
         _logUploadOutcome(pr, null);
         await _prune(pr);
       } catch (e) {
-        results.add(CloudUploadResult(pr.displayName, e));
+        final safe = e is CloudInputError ? e : redactError(e);
+        results.add(CloudUploadResult(pr.displayName, safe));
         _logUploadOutcome(pr, e);
       }
     }

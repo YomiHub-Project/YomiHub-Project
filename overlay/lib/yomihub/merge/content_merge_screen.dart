@@ -7,6 +7,7 @@ import 'package:mangayomi/yomihub/merge/chapter_origins.dart';
 import 'package:mangayomi/repositories/chapter_repository.dart';
 import 'package:mangayomi/repositories/manga_repository.dart';
 import 'package:mangayomi/utils/constant.dart';
+import 'package:mangayomi/utils/platform_utils.dart';
 import 'package:mangayomi/yomihub/i18n/yomi_tr.dart';
 import 'package:mangayomi/yomihub/prefs/yomi_prefs.dart';
 import 'package:mangayomi/yomihub/ui/liquid_glass.dart';
@@ -59,7 +60,7 @@ class _ContentMergeScreenState extends ConsumerState<ContentMergeScreen> {
     for (final mId in mergedMangaIds) {
       if (!mounted) return;
       final m = mangaRepository.getById(mId);
-      if (m == null) continue;
+      if (m == null || (isTv && m.itemType != ItemType.anime)) continue;
       final chapters = chapterRepository.getAllByMangaId(m.id);
       final sources = <String, String>{};
       sources['${m.sourceId}|${m.source}|${m.lang}'] = m.source ?? '';
@@ -297,7 +298,10 @@ class _ContentMergeScreenState extends ConsumerState<ContentMergeScreen> {
   }
 
   Future<void> _scanAndMergeDuplicates(BuildContext context) async {
-    final allFavorites = mangaRepository.getFavoritesNonLocalArchive();
+    final allFavorites = mangaRepository
+        .getFavoritesNonLocalArchive()
+        .where((m) => !isTv || m.itemType == ItemType.anime)
+        .toList();
     final clusters = findDuplicateMangaClusters(allFavorites);
     final duplicates = clusters
         .map((c) => c.mangaList)
@@ -346,7 +350,10 @@ class _ContentMergeScreenState extends ConsumerState<ContentMergeScreen> {
   }
 
   Future<void> _manualSelectAndMerge(BuildContext context) async {
-    final allFavorites = mangaRepository.getFavoritesNonLocalArchive();
+    final allFavorites = mangaRepository
+        .getFavoritesNonLocalArchive()
+        .where((m) => !isTv || m.itemType == ItemType.anime)
+        .toList();
     if (allFavorites.length < 2) {
       botToast(tr('Cần ít nhất 2 bộ trong thư viện để tiến hành hợp nhất.'));
       return;

@@ -1,6 +1,6 @@
 import 'package:mangayomi/eval/model/filter.dart';
 
-/// YomiHub 0.6.2: 9 ô thẻ cố định của bảng bộ lọc mới ("New Filter") theo đúng
+/// YomiHub 0.6.2: 10 ô thẻ cố định của bảng bộ lọc mới ("New Filter") theo đúng
 /// thứ tự hiển thị, kèm [other] ("Khác") ở cuối cho các bộ lọc không khớp.
 enum FilterV2Section {
   sort,

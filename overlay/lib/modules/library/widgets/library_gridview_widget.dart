@@ -71,12 +71,19 @@ class _LibraryGridViewWidgetState extends State<LibraryGridViewWidget> {
                     child: Mv2MangaCard(
                       title: entry.name ?? '',
                       image: resolveCoverImage(entry, ref),
-                      // 0.6.9: thống kê nền, không nạp entry.chapters trên luồng UI
-                      unreadCount: () {
-                        final sa = ref.watch(libraryBadgeStatsProvider);
-                        return libraryUnreadCount(entry, widget.settings, sa.asData?.value,
-                            statsLoading: sa.isLoading && sa.asData?.value == null);
-                      }(),
+                      // 0.6.9/0.7.3: thống kê nền với .select để thẻ chỉ dựng lại
+                      // khi đúng số chương chưa đọc của riêng nó thay đổi.
+                      unreadCount: ref.watch(
+                        libraryBadgeStatsProvider.select((sa) {
+                          final st = sa.asData?.value;
+                          return libraryUnreadCount(
+                            entry,
+                            widget.settings,
+                            st,
+                            statsLoading: sa.isLoading && st == null,
+                          );
+                        }),
+                      ),
                       isLocal: widget.localSource && (entry.isLocalArchive ?? false),
                       languageLabel: widget.language && (entry.lang?.isNotEmpty ?? false)
                           ? entry.lang!.toUpperCase()

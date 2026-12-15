@@ -71,7 +71,11 @@ class ChapterOrigins {
 
   /// A merged backup receives new database IDs. Never attach its source
   /// metadata to unrelated chapters that happen to have the old IDs.
-  static Future<void> restore(dynamic incoming, {Map<int, int>? idMap}) async {
+  static Future<void> restore(
+    dynamic incoming, {
+    Map<int, int>? idMap,
+    Map<int, int>? mangaIdMap,
+  }) async {
     final restored = idMap == null
         ? <String, dynamic>{}
         : Map<String, dynamic>.from(YomiPrefs.get<Map>(_key, const {}));
@@ -79,11 +83,44 @@ class ChapterOrigins {
       for (final entry in incoming.entries) {
         final oldId = int.tryParse('${entry.key}');
         final newId = idMap == null ? oldId : idMap[oldId];
-        if (newId != null && entry.value is Map)
-          restored['$newId'] = entry.value;
+        if (newId != null && entry.value is Map) {
+          final data = Map<String, dynamic>.from(entry.value as Map);
+          final oldMangaId = data['mangaId'];
+          if (mangaIdMap != null && oldMangaId is int) {
+            data['mangaId'] = mangaIdMap[oldMangaId] ?? oldMangaId;
+          }
+          restored['$newId'] = data;
+        }
       }
     }
     await YomiPrefs.set(_key, restored);
+  }
+
+  /// Restores preferred source selection for merged titles, remapping manga IDs
+  /// on merge restore so existing device preferences are preserved.
+  static Future<void> restoreReadSources(
+    dynamic incoming, {
+    Map<int, int>? mangaIdMap,
+  }) async {
+    final restored = mangaIdMap == null
+        ? <String, dynamic>{}
+        : Map<String, dynamic>.from(YomiPrefs.get<Map>(_readKey, const {}));
+    if (incoming is Map) {
+      for (final entry in incoming.entries) {
+        final oldMangaId = int.tryParse('${entry.key}');
+        final newMangaId =
+            mangaIdMap == null ? oldMangaId : mangaIdMap[oldMangaId];
+        if (newMangaId != null &&
+            entry.value is String &&
+            (entry.value as String).isNotEmpty) {
+          if (mangaIdMap != null && restored.containsKey('$newMangaId')) {
+            continue;
+          }
+          restored['$newMangaId'] = entry.value;
+        }
+      }
+    }
+    await YomiPrefs.set(_readKey, restored);
   }
 
   /// 0.4.3: [owner] (the title being shown) avoids loading the Isar link

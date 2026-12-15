@@ -318,9 +318,11 @@ class GetIsolateService {
         source?.lang,
         langEngine,
       );
+      final shortMsg = YomiExtErrors.short(e);
+      final showHint = h != null && !shortMsg.contains(' – ') && !shortMsg.contains(h);
       AppLogger.logOnce(
         'ext-net:$srcKey',
-        '$where: ${YomiExtErrors.short(e)}${h == null ? '' : ' – $h'}',
+        '$where: $shortMsg${showHint ? ' – $h' : ''}',
         logLevel: LogLevel.warning,
       );
     } else if (YomiExtErrors.isIncompatible(e)) {
@@ -346,15 +348,20 @@ class GetIsolateService {
             '$where: ${YomiExtErrors.short(e).split('\n').first} – nguồn không có kết quả cho từ khóa này',
             logLevel: LogLevel.info);
       }
-    } else if (YomiExtErrors.isSourceDataError(e)) {
-      // 0.5.7: the site answered with something the extension cannot read
+    } else if (YomiExtErrors.isSourceDataError(e) || YomiExtErrors.isSourceHttp500(e)) {
+      // 0.5.7/0.7.3: the site/extension answered with an HTTP 500 or source action
+      // prompt ("Migrate this entry", "Refresh the chapter list") – 1-line warning
+      // with guidance instead of a noisy AOT Dart stack dump.
       if (YomiExtErrors.shouldLog(source?.name, source?.lang, serviceType, e)) {
-        AppLogger.log('$where: ${YomiExtErrors.short(e)}', logLevel: LogLevel.warning);
+        AppLogger.log(
+          YomiExtErrors.formatSourceWarning(where, e),
+          logLevel: LogLevel.warning,
+        );
       }
     } else if (YomiExtErrors.shouldLog(source?.name, source?.lang, serviceType, e)) {
       final timeout = e is TimeoutException;
       AppLogger.log(
-        timeout ? '$where: ${YomiExtErrors.short(e)}' : '$where: $e\n$st',
+        timeout ? YomiExtErrors.formatSourceWarning(where, e) : '$where: $e\n$st',
         logLevel: timeout ? LogLevel.warning : LogLevel.error,
       );
     }
