@@ -587,6 +587,12 @@ void main() {
       );
       await tester.pump();
       expect(YomiUi.style, YomiUiStyle.modern);
+      // 0.7.3.1: máy dựng bận (chạy song song cả thư mục test) có thể vẽ lại
+      // phụ đề chậm một khung – chờ thêm tối đa 10 khung.
+      for (var i = 0; i < 10 && find.textContaining('Mangayomi').evaluate().isEmpty; i++) {
+        await tester.runAsync(() => Future<void>.delayed(const Duration(milliseconds: 50)));
+        await tester.pump();
+      }
       expect(find.textContaining('Mangayomi'), findsOneWidget);
 
       await tester.tap(find.text(tr('YomiHub Old Version')));

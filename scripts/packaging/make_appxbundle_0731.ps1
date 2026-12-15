@@ -29,50 +29,19 @@ Say "Copied release files to layout"
 $assetsDir = "$layout\Assets"
 New-Item -ItemType Directory -Force -Path $assetsDir | Out-Null
 
-$srcIconPath = "$YH\buildwin\mangayomi\assets\app_icons\icon.png"
-if (-not (Test-Path $srcIconPath)) {
-    $srcIconPath = "$KIT\src\mangayomi\assets\app_icons\icon.png"
+# 0.7.3.1 (Copilot r1 C1): KHONG dung lai anh tu icon.png (phu 100 %) – chep dung bo anh Appx
+# do scripts\media\make_icons_0731.py sinh theo bang logo_sizes (44 95 %, 50 96 %, 71 92 %, 150/310/Wide/Splash 76 %).
+$genAssets = "$KIT\overlay\windows\runner\Assets"
+$need = @()
+foreach ($n in 'Square44x44Logo','StoreLogo','Square71x71Logo','Square150x150Logo','Square310x310Logo','Wide310x150Logo','SplashScreen') {
+    $need += "$n.png"
+    foreach ($sc in @(100, 125, 150, 200, 400)) { $need += "$n.scale-$sc.png" }
 }
-$srcImg = [System.Drawing.Image]::FromFile($srcIconPath)
-
-function Resize-Icon($img, $w, $h, $dest) {
-    $bmp = New-Object System.Drawing.Bitmap($w, $h)
-    $g = [System.Drawing.Graphics]::FromImage($bmp)
-    $g.InterpolationMode = [System.Drawing.Drawing2D.InterpolationMode]::HighQualityBicubic
-    $g.SmoothingMode = [System.Drawing.Drawing2D.SmoothingMode]::HighQuality
-    $g.PixelOffsetMode = [System.Drawing.Drawing2D.PixelOffsetMode]::HighQuality
-    $g.Clear([System.Drawing.Color]::FromArgb(0, 0, 0, 0))
-    # 0.7.3.1: giữ tỉ lệ logo (Wide310x150/SplashScreen trước đây bị kéo méo)
-    $s = [Math]::Min($w, $h); $g.DrawImage($img, [int](($w - $s) / 2), [int](($h - $s) / 2), $s, $s)
-    $g.Dispose()
-    $bmp.Save($dest, [System.Drawing.Imaging.ImageFormat]::Png)
-    $bmp.Dispose()
-}
-
-$appxBase = [ordered]@{
-    'Square44x44Logo'   = @(44, 44)
-    'StoreLogo'         = @(50, 50)
-    'Square71x71Logo'   = @(71, 71)
-    'Square150x150Logo' = @(150, 150)
-    'Square310x310Logo' = @(310, 310)
-    'Wide310x150Logo'   = @(310, 150)
-    'SplashScreen'      = @(620, 300)
-}
-foreach ($name in $appxBase.Keys) {
-    $bw = $appxBase[$name][0]; $bh = $appxBase[$name][1]
-    Resize-Icon $srcImg $bw $bh "$assetsDir\$name.png"
-    foreach ($sc in @(100, 125, 150, 200, 400)) {
-        $sw = [int][Math]::Ceiling($bw * $sc / 100.0)
-        $sh = [int][Math]::Ceiling($bh * $sc / 100.0)
-        Resize-Icon $srcImg $sw $sh "$assetsDir\$name.scale-$sc.png"
-    }
-}
-foreach ($ts in @(16, 24, 32, 48, 256)) {
-    Resize-Icon $srcImg $ts $ts "$assetsDir\Square44x44Logo.targetsize-$ts.png"
-    Resize-Icon $srcImg $ts $ts "$assetsDir\Square44x44Logo.altform-unplated_targetsize-$ts.png"
-}
-$srcImg.Dispose()
-Say "Generated AppX assets in $assetsDir"
+foreach ($ts in @(16, 24, 32, 48, 256)) { $need += "Square44x44Logo.targetsize-$ts.png"; $need += "Square44x44Logo.altform-unplated_targetsize-$ts.png" }
+$miss = @($need | Where-Object { -not (Test-Path (Join-Path $genAssets $_)) })
+if ($miss.Count -gt 0) { throw "Thieu anh Appx do make_icons_0731.py sinh: $($miss -join ', ')" }
+foreach ($n in $need) { Copy-Item (Join-Path $genAssets $n) (Join-Path $assetsDir $n) -Force }
+Say "Copied $($need.Count) AppX assets (logo goc 0.7.3.1) from $genAssets"
 
 # 3) Generate AppxManifest.xml
 $manifestContent = @"
