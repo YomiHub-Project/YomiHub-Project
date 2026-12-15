@@ -41,3 +41,5 @@
 | 19:55–20:28 | Claude | Đọc nốt bảng Copilot C5: màn chờ cắt logo gốc thành tròn + phóng 1,14 (mất mép tấm trắng) → bỏ phóng to, BoxFit.contain, giữ bo tròn dần; sửa comment TV rail; test 24/24 | XONG |
 | 20:29 | Claude | **Lần 7** (bản phát hành cuối) từ sync; dừng verify lần 6 | ĐANG CHẠY |
 | 20:36–20:39 | Claude | AVD Android 6 (APK lần 6, AAR dựng lại) ĐẠT | XONG |
+| 21:06 | Chủ dự án | "Vẫn tự lưu tiến độ 5 phút 1 lần chứ" → xác nhận autosave 5 phút (21:04), commit b54007e (ghi chú audit) push exit 0 | XONG |
+| 21:13 | Claude | Note 9 lần 7: màn chờ logo gốc – ĐẠT | XONG |

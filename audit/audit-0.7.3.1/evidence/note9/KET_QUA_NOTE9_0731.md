@@ -15,3 +15,8 @@ Thao tác qua `scripts/test/note9_ui_073.ps1` (cổng foreground trước mỗi 
 |---|---|---|---|
 | N6 | Cài đè 12068 → 12068 (lần 6), mở app | ĐẠT | n9_install_lan6.txt, n10_mo_app_lan6.png |
 | N7 | Logo trong app (màn Thêm): ảnh gốc YomiHub.png – vòng gradient + sách/nút phát trên tấm trắng bo góc, không tô màu | ĐẠT | n11_them_logo.png |
+
+## Bản phát hành cuối (dây chuyền lần 7, APK arm64 21:05, SHA-256 C9E9246DEECB917F0B96CFBA91F16330C7B37F96349C99C5A2154B04B43DC09E)
+| # | Ca | Kết quả | Bằng chứng |
+|---|---|---|---|
+| N8 | Cài đè 12068 (lần 7); mở lạnh: màn chờ hệ thống = logo gốc trên tấm trắng bo góc; màn chờ YomiHub bo tròn dần, logo gốc hiện trọn (vòng gradient + sách/nút phát, nền trắng thành viền tròn), không phóng to cắt mép; vào Thư viện bình thường | ĐẠT | n13_man_cho_1..4.png |
