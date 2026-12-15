@@ -2203,5 +2203,13 @@
   "Chưa có thông báo nào": "មិនទាន់មានការជូនដំណឹងទេ",
   "Không phát được video": "មិនអាចចាក់វីដេអូបានទេ",
   "Xem chi tiết ở nút Thông báo (quả chuông)": "មើលព័ត៌មានលម្អិតក្រោមប៊ូតុង ការជូនដំណឹង (កណ្ដឹង)",
-  "Đổi máy chủ": "ប្ដូរម៉ាស៊ីនមេ"
+  "Đổi máy chủ": "ប្ដូរម៉ាស៊ីនមេ",
+  "Bộ lọc mới – gom thành 10 nhóm thẻ gập/mở (Sắp Xếp, Tình Trạng, Quốc Gia, Thể Loại…), toàn bộ dạng ô chọn": "តម្រងថ្មី – ដាក់ជាក្រុមក្នុងកាតអាចបត់បាន 10 (តម្រៀប ស្ថានភាព ប្រទេស ប្រភេទ…) ទាំងអស់ជាប្រអប់ធីក",
+  "Tự tắt kho tiện ích đã ngừng hoạt động?": "បិទឃ្លាំងកម្មវិធីបន្ថែមដែលឈប់ដំណើរការដោយស្វ័យប្រវត្តិឬ?",
+  "Các kho sau liên tục trả về lỗi 404 quá 7 ngày: {p0}. Bạn có muốn tự tắt (ẩn) các kho này không?": "ឃ្លាំងខាងក្រោមបានត្រឡប់កំហុស HTTP 404 លើសពី 7 ថ្ងៃ: {p0}។ តើអ្នកចង់បិទ (លាក់) ពួកវាដោយស្វ័យប្រវត្តិទេ?",
+  "Tự tắt": "បិទ",
+  "Đã tắt {p0} kho không còn hoạt động.": "បានបិទឃ្លាំងមិនសកម្ម {p0} ។",
+  "Mục truyện cần di chuyển nguồn (Migrate): mở trang chi tiết truyện → menu ⋮ → Di chuyển (Migrate) sang nguồn mới hoặc cập nhật lại cùng nguồn.": "ធាតុនេះត្រូវការផ្លាស់ប្តូរប្រភព (Migrate): បើកព័ត៌មានលម្អិតចំណងជើង -> ម៉ឺនុយ ⋮ -> ផ្លាស់ប្តូរទៅប្រភពថ្មី ឬផ្លាស់ប្តូរម្តងទៀតក្នុងប្រភពដដែល។",
+  "Danh sách chương trên nguồn đã thay đổi: mở trang chi tiết truyện và kéo xuống để làm mới danh sách chương (hoặc mở WebView / đổi nguồn).": "បញ្ជីជំពូកនៅលើប្រភពបានផ្លាស់ប្តូរ៖ បើកព័ត៌មានលម្អិតចំណងជើង ហើយទាញចុះក្រោមដើម្បីផ្ទុកឡើងវិញ (ឬបើក WebView / ប្តូរប្រភព)។",
+  "Máy chủ nguồn hoặc tiện ích trả lỗi (HTTP 500): thử làm mới danh sách chương, mở WebView hoặc đổi/di chuyển nguồn.": "ម៉ាស៊ីនមេប្រភព ឬកម្មវិធីបន្ថែមបានត្រឡប់ HTTP 500៖ សាកល្បងផ្ទុកជំពូកឡើងវិញ បើក WebView ឬប្តូរ/ផ្លាស់ប្តូរប្រភព។"
 }

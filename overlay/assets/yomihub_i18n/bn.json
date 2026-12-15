@@ -2203,5 +2203,13 @@
   "Chưa có thông báo nào": "এখনো কোনো বিজ্ঞপ্তি নেই",
   "Không phát được video": "ভিডিও চালানো যায়নি",
   "Xem chi tiết ở nút Thông báo (quả chuông)": "বিজ্ঞপ্তি (ঘণ্টা) বোতামের নিচে বিস্তারিত দেখুন",
-  "Đổi máy chủ": "সার্ভার বদলান"
+  "Đổi máy chủ": "সার্ভার বদলান",
+  "Bộ lọc mới – gom thành 10 nhóm thẻ gập/mở (Sắp Xếp, Tình Trạng, Quốc Gia, Thể Loại…), toàn bộ dạng ô chọn": "নতুন ফিল্টার – ১০টি ভাঁজযোগ্য কার্ডে বিভক্ত (সাজানো, অবস্থা, দেশ, ধরন…), সবই চেকবক্স",
+  "Tự tắt kho tiện ích đã ngừng hoạt động?": "নিষ্ক্রিয় এক্সটেনশন রিপোজিটরিগুলো স্বয়ংক্রিয়ভাবে বন্ধ করবেন?",
+  "Các kho sau liên tục trả về lỗi 404 quá 7 ngày: {p0}. Bạn có muốn tự tắt (ẩn) các kho này không?": "নিম্নলিখিত রিপোগুলো ৭ দিনের বেশি সময় ধরে HTTP 404 ত্রুটি দিচ্ছে: {p0}। আপনি কি এগুলো স্বয়ংক্রিয়ভাবে বন্ধ (লুকাতে) চান?",
+  "Tự tắt": "বন্ধ করুন",
+  "Đã tắt {p0} kho không còn hoạt động.": "{p0}টি নিষ্ক্রিয় রিপোজিটরি বন্ধ করা হয়েছে।",
+  "Mục truyện cần di chuyển nguồn (Migrate): mở trang chi tiết truyện → menu ⋮ → Di chuyển (Migrate) sang nguồn mới hoặc cập nhật lại cùng nguồn.": "এই এন্ট্রিটি মাইগ্রেট (Migrate) করা প্রয়োজন: শিরোনামের বিবরণ খুলুন -> মেনু ⋮ -> নতুন উৎসে মাইগ্রেট করুন অথবা একই উৎসের মধ্যে পুনরায় মাইগ্রেট করুন।",
+  "Danh sách chương trên nguồn đã thay đổi: mở trang chi tiết truyện và kéo xuống để làm mới danh sách chương (hoặc mở WebView / đổi nguồn).": "উৎসের অধ্যায়ের তালিকা পরিবর্তিত হয়েছে: অধ্যায়গুলো রিফ্রেশ করতে শিরোনামের বিবরণ খুলুন এবং নিচে টানুন (অথবা WebView খুলুন / উৎস পরিবর্তন করুন)।",
+  "Máy chủ nguồn hoặc tiện ích trả lỗi (HTTP 500): thử làm mới danh sách chương, mở WebView hoặc đổi/di chuyển nguồn.": "উৎস সার্ভার বা এক্সটেনশন HTTP 500 ত্রুটি দিয়েছে: অধ্যায়গুলো রিফ্রেশ করার চেষ্টা করুন, WebView খুলুন, অথবা উৎস পরিবর্তন/মাইগ্রেট করুন।"
 }

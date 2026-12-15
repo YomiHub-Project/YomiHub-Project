@@ -2203,5 +2203,13 @@
   "Chưa có thông báo nào": "තවම දැනුම්දීම් නොමැත",
   "Không phát được video": "වීඩියෝව වාදනය කළ නොහැකි විය",
   "Xem chi tiết ở nút Thông báo (quả chuông)": "විස්තර දැනුම්දීම් (සීනුව) බොත්තම යටතේ බලන්න",
-  "Đổi máy chủ": "සේවාදායකය මාරු කරන්න"
+  "Đổi máy chủ": "සේවාදායකය මාරු කරන්න",
+  "Bộ lọc mới – gom thành 10 nhóm thẻ gập/mở (Sắp Xếp, Tình Trạng, Quốc Gia, Thể Loại…), toàn bộ dạng ô chọn": "නව පෙරහන – හකුළන කාඩ්පත් 10 කට කාණ්ඩ කර ඇත (පෙළගැස්ම, තත්ත්වය, රට, ප්‍රභේද…), සියල්ල සලකුණු කොටු ලෙස",
+  "Tự tắt kho tiện ích đã ngừng hoạt động?": "අක්‍රිය දිගු ගබඩා (repos) ස්වයංක්‍රීයව අක්‍රිය කරන්නද?",
+  "Các kho sau liên tục trả về lỗi 404 quá 7 ngày: {p0}. Bạn có muốn tự tắt (ẩn) các kho này không?": "පහත ගබඩා දින 7කට වැඩි කාලයක් HTTP 404 දෝෂය ලබා දී ඇත: {p0}. ඔබට ඒවා ස්වයංක්‍රීයව අක්‍රිය (සැඟවීම) කිරීමට අවශ්‍යද?",
+  "Tự tắt": "අක්‍රිය කරන්න",
+  "Đã tắt {p0} kho không còn hoạt động.": "අක්‍රිය ගබඩා {p0}ක් අක්‍රිය කරන ලදී.",
+  "Mục truyện cần di chuyển nguồn (Migrate): mở trang chi tiết truyện → menu ⋮ → Di chuyển (Migrate) sang nguồn mới hoặc cập nhật lại cùng nguồn.": "මෙම ඇතුළත් කිරීම සංක්‍රමණය (Migrate) කළ යුතුය: මාතෘකා විස්තර විවෘත කරන්න -> මෙනුව ⋮ -> නව මූලාශ්‍රයකට සංක්‍රමණය කරන්න හෝ එම මූලාශ්‍රය තුළම නැවත සංක්‍රමණය කරන්න.",
+  "Danh sách chương trên nguồn đã thay đổi: mở trang chi tiết truyện và kéo xuống để làm mới danh sách chương (hoặc mở WebView / đổi nguồn).": "මූලාශ්‍රයේ පරිච්ඡේද ලැයිස්තුව වෙනස් වී ඇත: පරිච්ඡේද නැවුම් කිරීමට මාතෘකා විස්තර විවෘත කර පහළට අදින්න (හෝ WebView විවෘත කරන්න / මූලාශ්‍රය මාරු කරන්න).",
+  "Máy chủ nguồn hoặc tiện ích trả lỗi (HTTP 500): thử làm mới danh sách chương, mở WebView hoặc đổi/di chuyển nguồn.": "මූලාශ්‍ර සේවාදායකය හෝ දිගුව HTTP 500 ලබා දුන්නේය: පරිච්ඡේද නැවුම් කිරීමට, WebView විවෘත කිරීමට, හෝ මූලාශ්‍රය මාරු කිරීමට/සංක්‍රමණය කිරීමට උත්සාහ කරන්න."
 }

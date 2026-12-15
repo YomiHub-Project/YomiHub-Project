@@ -2203,5 +2203,13 @@
   "Chưa có thông báo nào": "ابھی تک کوئی اطلاع نہیں",
   "Không phát được video": "ویڈیو نہیں چل سکی",
   "Xem chi tiết ở nút Thông báo (quả chuông)": "تفصیلات اطلاعات (گھنٹی) بٹن کے نیچے دیکھیں",
-  "Đổi máy chủ": "سرور تبدیل کریں"
+  "Đổi máy chủ": "سرور تبدیل کریں",
+  "Bộ lọc mới – gom thành 10 nhóm thẻ gập/mở (Sắp Xếp, Tình Trạng, Quốc Gia, Thể Loại…), toàn bộ dạng ô chọn": "نیا فلٹر – 10 فولڈ ہونے والے کارڈز میں گروپ شدہ (ترتیب، حیثیت، ملک، اصناف…)، تمام چیک باکس کی صورت میں",
+  "Tự tắt kho tiện ích đã ngừng hoạt động?": "غیر فعال ایکسٹینشن ریپوز کو خودکار طور پر غیر فعال کریں؟",
+  "Các kho sau liên tục trả về lỗi 404 quá 7 ngày: {p0}. Bạn có muốn tự tắt (ẩn) các kho này không?": "درج ذیل ریپوز 7 دنوں سے زیادہ عرصے سے HTTP 404 خرابی واپس کر رہے ہیں: {p0}۔ کیا آپ انہیں خودکار طور پر غیر فعال (چھپانا) چاہتے ہیں؟",
+  "Tự tắt": "غیر فعال کریں",
+  "Đã tắt {p0} kho không còn hoạt động.": "{p0} غیر فعال ریپوزٹریز کو غیر فعال کر دیا گیا۔",
+  "Mục truyện cần di chuyển nguồn (Migrate): mở trang chi tiết truyện → menu ⋮ → Di chuyển (Migrate) sang nguồn mới hoặc cập nhật lại cùng nguồn.": "اس اندراج کو مائیگریٹ (Migrate) کرنے کی ضرورت ہے: عنوان کی تفصیلات کھولیں -> مینو ⋮ -> نئے ماخذ پر مائیگریٹ کریں یا اسی ماخذ میں دوبارہ مائیگریٹ کریں۔",
+  "Danh sách chương trên nguồn đã thay đổi: mở trang chi tiết truyện và kéo xuống để làm mới danh sách chương (hoặc mở WebView / đổi nguồn).": "ماخذ پر ابواب کی فہرست بدل گئی ہے: ابواب کو ریفریش کرنے کے لیے عنوان کی تفصیلات کھولیں اور نیچے کھینچیں (یا WebView کھولیں / ماخذ تبدیل کریں)۔",
+  "Máy chủ nguồn hoặc tiện ích trả lỗi (HTTP 500): thử làm mới danh sách chương, mở WebView hoặc đổi/di chuyển nguồn.": "ماخذ سرور یا ایکسٹینشن نے HTTP 500 واپس کیا: ابواب کو ریفریش کرنے، WebView کھولنے یا ماخذ تبدیل/مائیگریٹ کرنے کی کوشش کریں۔"
 }

@@ -2203,5 +2203,13 @@
   "Chưa có thông báo nào": "Сповіщень ще немає",
   "Không phát được video": "Не вдалося відтворити відео",
   "Xem chi tiết ở nút Thông báo (quả chuông)": "Подробиці дивіться під кнопкою Сповіщення (дзвіночок)",
-  "Đổi máy chủ": "Змінити сервер"
+  "Đổi máy chủ": "Змінити сервер",
+  "Bộ lọc mới – gom thành 10 nhóm thẻ gập/mở (Sắp Xếp, Tình Trạng, Quốc Gia, Thể Loại…), toàn bộ dạng ô chọn": "Новий фільтр — згруповано у 10 згортаних карток (Сортування, Статус, Країна, Жанри…), усе у вигляді прапорців",
+  "Tự tắt kho tiện ích đã ngừng hoạt động?": "Автоматично вимикати неактивні репозиторії розширень?",
+  "Các kho sau liên tục trả về lỗi 404 quá 7 ngày: {p0}. Bạn có muốn tự tắt (ẩn) các kho này không?": "Наступні репозиторії повертають помилку HTTP 404 понад 7 днів: {p0}. Бажаєте автоматично вимкнути (сховати) їх?",
+  "Tự tắt": "Вимкнути",
+  "Đã tắt {p0} kho không còn hoạt động.": "Вимкнено неактивних репозиторіїв: {p0}.",
+  "Mục truyện cần di chuyển nguồn (Migrate): mở trang chi tiết truyện → menu ⋮ → Di chuyển (Migrate) sang nguồn mới hoặc cập nhật lại cùng nguồn.": "Цей запис потребує міграції (Migrate): відкрийте деталі твору -> меню ⋮ -> Перенести на нове джерело або повторно мігрувати в тому ж джерелі.",
+  "Danh sách chương trên nguồn đã thay đổi: mở trang chi tiết truyện và kéo xuống để làm mới danh sách chương (hoặc mở WebView / đổi nguồn).": "Список розділів на джерелі змінився: відкрийте деталі твору та потягніть униз для оновлення (або відкрийте WebView / змініть джерело).",
+  "Máy chủ nguồn hoặc tiện ích trả lỗi (HTTP 500): thử làm mới danh sách chương, mở WebView hoặc đổi/di chuyển nguồn.": "Сервер джерела або розширення повернули HTTP 500: спробуйте оновити розділи, відкрити WebView або змінити/перенести джерело."
 }

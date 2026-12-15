@@ -2203,5 +2203,13 @@
   "Chưa có thông báo nào": "لا توجد إشعارات بعد",
   "Không phát được video": "تعذر تشغيل الفيديو",
   "Xem chi tiết ở nút Thông báo (quả chuông)": "اعرض التفاصيل أسفل زر الإشعارات (الجرس)",
-  "Đổi máy chủ": "تبديل الخادم"
+  "Đổi máy chủ": "تبديل الخادم",
+  "Bộ lọc mới – gom thành 10 nhóm thẻ gập/mở (Sắp Xếp, Tình Trạng, Quốc Gia, Thể Loại…), toàn bộ dạng ô chọn": "المرشح الجديد – مجمّع في 10 بطاقات قابلة للطي (الفرز، الحالة، البلد، التصنيفات…)، وجميعها مربعات اختيار",
+  "Tự tắt kho tiện ích đã ngừng hoạt động?": "تعطيل مستودعات الإضافات غير النشطة تلقائيًا؟",
+  "Các kho sau liên tục trả về lỗi 404 quá 7 ngày: {p0}. Bạn có muốn tự tắt (ẩn) các kho này không?": "أرجعت المستودعات التالية خطأ HTTP 404 لأكثر من 7 أيام: {p0}. هل تريد تعطيلها (إخفاءها) تلقائيًا؟",
+  "Tự tắt": "تعطيل",
+  "Đã tắt {p0} kho không còn hoạt động.": "تم تعطيل {p0} مستودعات غير نشطة.",
+  "Mục truyện cần di chuyển nguồn (Migrate): mở trang chi tiết truyện → menu ⋮ → Di chuyển (Migrate) sang nguồn mới hoặc cập nhật lại cùng nguồn.": "هذا الإدخال يحتاج إلى ترحيل (Migrate): افتح تفاصيل العمل -> القائمة ⋮ -> ترحيل إلى مصدر جديد أو إعادة الترحيل ضمن نفس المصدر.",
+  "Danh sách chương trên nguồn đã thay đổi: mở trang chi tiết truyện và kéo xuống để làm mới danh sách chương (hoặc mở WebView / đổi nguồn).": "تغيّرت قائمة الفصول في المصدر: افتح تفاصيل العمل واسحب للأسفل لتحديث الفصول (أو افتح WebView / بدّل المصدر).",
+  "Máy chủ nguồn hoặc tiện ích trả lỗi (HTTP 500): thử làm mới danh sách chương, mở WebView hoặc đổi/di chuyển nguồn.": "أرجع خادم المصدر أو الإضافة خطأ HTTP 500: جرّب تحديث الفصول أو فتح WebView أو تبديل/ترحيل المصدر."
 }

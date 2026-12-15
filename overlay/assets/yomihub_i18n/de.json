@@ -2203,5 +2203,13 @@
   "Chưa có thông báo nào": "Noch keine Meldungen",
   "Không phát được video": "Video konnte nicht abgespielt werden",
   "Xem chi tiết ở nút Thông báo (quả chuông)": "Details unter der Schaltfläche Meldungen (Glocke)",
-  "Đổi máy chủ": "Server wechseln"
+  "Đổi máy chủ": "Server wechseln",
+  "Bộ lọc mới – gom thành 10 nhóm thẻ gập/mở (Sắp Xếp, Tình Trạng, Quốc Gia, Thể Loại…), toàn bộ dạng ô chọn": "Neuer Filter – gruppiert in 10 klappbare Karten (Sortierung, Status, Land, Genres…), alles als Kontrollkästchen",
+  "Tự tắt kho tiện ích đã ngừng hoạt động?": "Inaktive Erweiterungs-Repos automatisch deaktivieren?",
+  "Các kho sau liên tục trả về lỗi 404 quá 7 ngày: {p0}. Bạn có muốn tự tắt (ẩn) các kho này không?": "Die folgenden Repos geben seit über 7 Tagen HTTP 404 zurück: {p0}. Möchten Sie sie automatisch deaktivieren (ausblenden)?",
+  "Tự tắt": "Deaktivieren",
+  "Đã tắt {p0} kho không còn hoạt động.": "{p0} inaktive Repositories wurden deaktiviert.",
+  "Mục truyện cần di chuyển nguồn (Migrate): mở trang chi tiết truyện → menu ⋮ → Di chuyển (Migrate) sang nguồn mới hoặc cập nhật lại cùng nguồn.": "Dieser Eintrag muss migriert werden (Migrate): Öffnen Sie die Titeldetails -> Menü ⋮ -> Zu einer neuen Quelle migrieren oder innerhalb derselben Quelle erneut migrieren.",
+  "Danh sách chương trên nguồn đã thay đổi: mở trang chi tiết truyện và kéo xuống để làm mới danh sách chương (hoặc mở WebView / đổi nguồn).": "Die Kapitelliste der Quelle hat sich geändert: Öffnen Sie die Titeldetails und ziehen Sie nach unten zum Aktualisieren (oder öffnen Sie WebView / wechseln Sie die Quelle).",
+  "Máy chủ nguồn hoặc tiện ích trả lỗi (HTTP 500): thử làm mới danh sách chương, mở WebView hoặc đổi/di chuyển nguồn.": "Der Quellserver oder die Erweiterung hat HTTP 500 zurückgegeben: Versuchen Sie, die Kapitel zu aktualisieren, WebView zu öffnen oder die Quelle zu wechseln/migrieren."
 }

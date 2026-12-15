@@ -197,7 +197,7 @@ class RouterNotifier extends ChangeNotifier {
         _branch(
           _genericRoute<String?>(
             name: "MangaLibrary",
-            builder: (id) => kIsTvBuild
+            builder: (id) => (kIsTvBuild || isTv)
                 ? const _TvRemovedScreen()
                 : LibraryScreen(itemType: ItemType.manga, presetInput: id),
           ),
@@ -212,7 +212,7 @@ class RouterNotifier extends ChangeNotifier {
         _branch(
           _genericRoute<String?>(
             name: "NovelLibrary",
-            builder: (id) => kIsTvBuild
+            builder: (id) => (kIsTvBuild || isTv)
                 ? const _TvRemovedScreen()
                 : LibraryScreen(itemType: ItemType.novel, presetInput: id),
           ),
@@ -220,11 +220,11 @@ class RouterNotifier extends ChangeNotifier {
         // YomiHub 0.1.5: Google Play Books beside Comic / Film / Novel.
         // 0.5.0: the Android TV build has no Play Books / Booru – the branch
         // stays (StatefulShellRoute is index based) but only bounces back.
-        _branch(_genericRoute(name: "playBooks", child: kIsTvBuild ? const _TvRemovedScreen() : const PlayBooksScreen())),
+        _branch(_genericRoute(name: "playBooks", child: (kIsTvBuild || isTv) ? const _TvRemovedScreen() : const PlayBooksScreen())),
         // YomiHub 0.4.4: Booru App, right of Play Books.
-        _branch(_genericRoute(name: "booru", child: kIsTvBuild ? const _TvRemovedScreen() : const BooruScreen())),
+        _branch(_genericRoute(name: "booru", child: (kIsTvBuild || isTv) ? const _TvRemovedScreen() : const BooruScreen())),
         // YomiHub 0.6.3: "Tủ Sách Cá Nhân", right of Booru App (not on TV)
-        _branch(_genericRoute(name: "bookshelf", child: kIsTvBuild ? const _TvRemovedScreen() : const BookshelfHomeScreen())),
+        _branch(_genericRoute(name: "bookshelf", child: (kIsTvBuild || isTv) ? const _TvRemovedScreen() : const BookshelfHomeScreen())),
         _branch(
           _genericRoute<String?>(
             name: "trackerLibrary",
@@ -313,7 +313,7 @@ class RouterNotifier extends ChangeNotifier {
     _genericRoute(name: "airdropQuickshare", child: const AirDropQuickShareScreen()),
     _genericRoute(
       name: "ebookPdf",
-      child: kIsTvBuild ? const _TvRemovedScreen() : const ReaderHubScreen(),
+      child: (kIsTvBuild || isTv) ? const _TvRemovedScreen() : const ReaderHubScreen(),
     ),
     _genericRoute(name: "pipSettings", child: const PipSettingsScreen()),
     _genericRoute(name: "appLog", child: const AppLogScreen()),
@@ -322,11 +322,11 @@ class RouterNotifier extends ChangeNotifier {
     _genericRoute(name: "healthConnect", child: const HealthConnectScreen()),
     _genericRoute(
       name: "playBooksSettings",
-      child: kIsTvBuild ? const _TvRemovedScreen() : const PlayBooksSettingsScreen(),
+      child: (kIsTvBuild || isTv) ? const _TvRemovedScreen() : const PlayBooksSettingsScreen(),
     ),
     _genericRoute(
       name: "booruSettings",
-      child: kIsTvBuild ? const _TvRemovedScreen() : const BooruSettingsScreen(),
+      child: (kIsTvBuild || isTv) ? const _TvRemovedScreen() : const BooruSettingsScreen(),
     ),
     _genericRoute(name: "errorReports", child: const ErrorReportsScreen()),
     _genericRoute(name: "track", child: const TrackScreen()),
@@ -350,11 +350,11 @@ class RouterNotifier extends ChangeNotifier {
     _genericRoute(name: "general", child: const GeneralScreen()),
     _genericRoute(
       name: "readerMode",
-      child: kIsTvBuild ? const _TvRemovedScreen() : const ReaderScreen(),
+      child: (kIsTvBuild || isTv) ? const _TvRemovedScreen() : const ReaderScreen(),
     ),
     _genericRoute(
       name: "novelReaderMode",
-      child: kIsTvBuild ? const _TvRemovedScreen() : const NovelReaderScreen(),
+      child: (kIsTvBuild || isTv) ? const _TvRemovedScreen() : const NovelReaderScreen(),
     ),
     _genericRoute(name: "browseS", child: const BrowseSScreen()),
     _genericRoute(

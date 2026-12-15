@@ -2203,5 +2203,13 @@
   "Chưa có thông báo nào": "Nicio notificare încă",
   "Không phát được video": "Nu s-a putut reda videoclipul",
   "Xem chi tiết ở nút Thông báo (quả chuông)": "Vezi detalii sub butonul Notificări (clopoțel)",
-  "Đổi máy chủ": "Schimbă serverul"
+  "Đổi máy chủ": "Schimbă serverul",
+  "Bộ lọc mới – gom thành 10 nhóm thẻ gập/mở (Sắp Xếp, Tình Trạng, Quốc Gia, Thể Loại…), toàn bộ dạng ô chọn": "Filtru nou – grupat în 10 carduri pliabile (Sortare, Stare, Țară, Genuri…), toate cu casete de selectare",
+  "Tự tắt kho tiện ích đã ngừng hoạt động?": "Dezactivați automat depozitele de extensii inactive?",
+  "Các kho sau liên tục trả về lỗi 404 quá 7 ngày: {p0}. Bạn có muốn tự tắt (ẩn) các kho này không?": "Următoarele depozite au returnat eroarea HTTP 404 de peste 7 zile: {p0}. Doriți să le dezactivați (ascundeți) automat?",
+  "Tự tắt": "Dezactivează",
+  "Đã tắt {p0} kho không còn hoạt động.": "Au fost dezactivate {p0} depozite inactive.",
+  "Mục truyện cần di chuyển nguồn (Migrate): mở trang chi tiết truyện → menu ⋮ → Di chuyển (Migrate) sang nguồn mới hoặc cập nhật lại cùng nguồn.": "Această intrare necesită migrare (Migrate): deschideți detaliile titlului -> meniu ⋮ -> Migrați la o sursă nouă sau remigrați în aceeași sursă.",
+  "Danh sách chương trên nguồn đã thay đổi: mở trang chi tiết truyện và kéo xuống để làm mới danh sách chương (hoặc mở WebView / đổi nguồn).": "Lista de capitole a sursei s-a schimbat: deschideți detaliile titlului și trageți în jos pentru reîmprospătare (sau deschideți WebView / schimbați sursa).",
+  "Máy chủ nguồn hoặc tiện ích trả lỗi (HTTP 500): thử làm mới danh sách chương, mở WebView hoặc đổi/di chuyển nguồn.": "Serverul sursei sau extensia a returnat HTTP 500: încercați să reîmprospătați capitolele, să deschideți WebView sau să schimbați/migrați sursa."
 }

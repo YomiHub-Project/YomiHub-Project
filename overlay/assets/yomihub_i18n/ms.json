@@ -2203,5 +2203,13 @@
   "Chưa có thông báo nào": "Belum ada pemberitahuan",
   "Không phát được video": "Tidak dapat memainkan video",
   "Xem chi tiết ở nút Thông báo (quả chuông)": "Lihat butiran di bawah butang Pemberitahuan (loceng)",
-  "Đổi máy chủ": "Tukar pelayan"
+  "Đổi máy chủ": "Tukar pelayan",
+  "Bộ lọc mới – gom thành 10 nhóm thẻ gập/mở (Sắp Xếp, Tình Trạng, Quốc Gia, Thể Loại…), toàn bộ dạng ô chọn": "Penapis baharu – dikumpulkan dalam 10 kad boleh lipat (Susunan, Status, Negara, Genre…), semuanya kotak semak",
+  "Tự tắt kho tiện ích đã ngừng hoạt động?": "Nyahaktifkan repositori sambungan yang tidak aktif secara automatik?",
+  "Các kho sau liên tục trả về lỗi 404 quá 7 ngày: {p0}. Bạn có muốn tự tắt (ẩn) các kho này không?": "Repositori berikut telah mengembalikan ralat HTTP 404 melebihi 7 hari: {p0}. Adakah anda mahu menyahaktifkannya (menyembunyikannya) secara automatik?",
+  "Tự tắt": "Nyahaktifkan",
+  "Đã tắt {p0} kho không còn hoạt động.": "{p0} repositori tidak aktif telah dinyahaktifkan.",
+  "Mục truyện cần di chuyển nguồn (Migrate): mở trang chi tiết truyện → menu ⋮ → Di chuyển (Migrate) sang nguồn mới hoặc cập nhật lại cùng nguồn.": "Entri ini perlu dipindahkan (Migrate): buka butiran tajuk -> menu ⋮ -> Pindah ke sumber baharu atau pindah semula dalam sumber yang sama.",
+  "Danh sách chương trên nguồn đã thay đổi: mở trang chi tiết truyện và kéo xuống để làm mới danh sách chương (hoặc mở WebView / đổi nguồn).": "Senarai bab pada sumber telah berubah: buka butiran tajuk dan tarik ke bawah untuk muat semula bab (atau buka WebView / tukar sumber).",
+  "Máy chủ nguồn hoặc tiện ích trả lỗi (HTTP 500): thử làm mới danh sách chương, mở WebView hoặc đổi/di chuyển nguồn.": "Pelayan sumber atau sambungan mengembalikan HTTP 500: cuba muat semula bab, buka WebView, atau tukar/pindah sumber."
 }

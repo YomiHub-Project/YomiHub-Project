@@ -2203,5 +2203,13 @@
   "Chưa có thông báo nào": "Još nema obavijesti",
   "Không phát được video": "Nije moguće reproducirati videozapis",
   "Xem chi tiết ở nút Thông báo (quả chuông)": "Pojedinosti pogledajte pod gumbom Obavijesti (zvono)",
-  "Đổi máy chủ": "Promijeni poslužitelj"
+  "Đổi máy chủ": "Promijeni poslužitelj",
+  "Bộ lọc mới – gom thành 10 nhóm thẻ gập/mở (Sắp Xếp, Tình Trạng, Quốc Gia, Thể Loại…), toàn bộ dạng ô chọn": "Novi filtar – grupiran u 10 sklopivih kartica (Sortiranje, Status, Država, Žanrovi…), sve kao potvrdni okviri",
+  "Tự tắt kho tiện ích đã ngừng hoạt động?": "Automatski onemogućiti neaktivne repozitorije proširenja?",
+  "Các kho sau liên tục trả về lỗi 404 quá 7 ngày: {p0}. Bạn có muốn tự tắt (ẩn) các kho này không?": "Sljedeći repozitoriji vraćaju HTTP 404 dulje od 7 dana: {p0}. Želite li ih automatski onemogućiti (sakriti)?",
+  "Tự tắt": "Onemogući",
+  "Đã tắt {p0} kho không còn hoạt động.": "Onemogućeno neaktivnih repozitorija: {p0}.",
+  "Mục truyện cần di chuyển nguồn (Migrate): mở trang chi tiết truyện → menu ⋮ → Di chuyển (Migrate) sang nguồn mới hoặc cập nhật lại cùng nguồn.": "Ova stavka zahtijeva migraciju (Migrate): otvorite detalje naslova -> izbornik ⋮ -> Migriraj na novi izvor ili ponovno migriraj unutar istog izvora.",
+  "Danh sách chương trên nguồn đã thay đổi: mở trang chi tiết truyện và kéo xuống để làm mới danh sách chương (hoặc mở WebView / đổi nguồn).": "Popis poglavlja na izvoru se promijenio: otvorite detalje naslova i povucite prema dolje za osvježavanje (ili otvorite WebView / promijenite izvor).",
+  "Máy chủ nguồn hoặc tiện ích trả lỗi (HTTP 500): thử làm mới danh sách chương, mở WebView hoặc đổi/di chuyển nguồn.": "Poslužitelj izvora ili proširenje vratilo je HTTP 500: pokušajte osvježiti poglavlja, otvoriti WebView ili promijeniti/migrirati izvor."
 }

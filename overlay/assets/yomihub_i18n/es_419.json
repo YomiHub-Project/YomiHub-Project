@@ -2203,5 +2203,13 @@
   "Chưa có thông báo nào": "Aún no hay notificaciones",
   "Không phát được video": "No se pudo reproducir el video",
   "Xem chi tiết ở nút Thông báo (quả chuông)": "Consulta los detalles en el botón Avisos (campana)",
-  "Đổi máy chủ": "Cambiar de servidor"
+  "Đổi máy chủ": "Cambiar de servidor",
+  "Bộ lọc mới – gom thành 10 nhóm thẻ gập/mở (Sắp Xếp, Tình Trạng, Quốc Gia, Thể Loại…), toàn bộ dạng ô chọn": "Filtro nuevo – agrupado en 10 tarjetas desplegables (Ordenar, Estado, País, Géneros…), todo en casillas",
+  "Tự tắt kho tiện ích đã ngừng hoạt động?": "¿Desactivar automáticamente los repositorios de extensiones inactivos?",
+  "Các kho sau liên tục trả về lỗi 404 quá 7 ngày: {p0}. Bạn có muốn tự tắt (ẩn) các kho này không?": "Los siguientes repositorios devolvieron HTTP 404 por más de 7 días: {p0}. ¿Deseas desactivarlos (ocultarlos) automáticamente?",
+  "Tự tắt": "Desactivar",
+  "Đã tắt {p0} kho không còn hoạt động.": "Se desactivaron {p0} repositorios inactivos.",
+  "Mục truyện cần di chuyển nguồn (Migrate): mở trang chi tiết truyện → menu ⋮ → Di chuyển (Migrate) sang nguồn mới hoặc cập nhật lại cùng nguồn.": "Esta entrada requiere migración (Migrate): abre los detalles del título -> menú ⋮ -> Migrar a una fuente nueva o volver a migrar dentro de la misma fuente.",
+  "Danh sách chương trên nguồn đã thay đổi: mở trang chi tiết truyện và kéo xuống để làm mới danh sách chương (hoặc mở WebView / đổi nguồn).": "La lista de capítulos en la fuente cambió: abre los detalles del título y desliza hacia abajo para actualizar (o abre WebView / cambia de fuente).",
+  "Máy chủ nguồn hoặc tiện ích trả lỗi (HTTP 500): thử làm mới danh sách chương, mở WebView hoặc đổi/di chuyển nguồn.": "El servidor de la fuente o la extensión devolvió HTTP 500: intenta actualizar los capítulos, abrir WebView o cambiar/migrar la fuente."
 }

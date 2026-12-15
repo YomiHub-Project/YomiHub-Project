@@ -2203,5 +2203,13 @@
   "Chưa có thông báo nào": "Ende pa njoftime",
   "Không phát được video": "Videoja nuk u luajt dot",
   "Xem chi tiết ở nút Thông báo (quả chuông)": "Shihni detajet te butoni Njoftimet (zilja)",
-  "Đổi máy chủ": "Ndërro serverin"
+  "Đổi máy chủ": "Ndërro serverin",
+  "Bộ lọc mới – gom thành 10 nhóm thẻ gập/mở (Sắp Xếp, Tình Trạng, Quốc Gia, Thể Loại…), toàn bộ dạng ô chọn": "Filtër i ri – i grupuar në 10 karta të palosshme (Renditja, Statusi, Shteti, Zhanret…), të gjitha me kuti zgjedhjeje",
+  "Tự tắt kho tiện ích đã ngừng hoạt động?": "Të çaktivizohen automatikisht depot joaktive të shtesave?",
+  "Các kho sau liên tục trả về lỗi 404 quá 7 ngày: {p0}. Bạn có muốn tự tắt (ẩn) các kho này không?": "Depot e mëposhtme kanë kthyer gabimin HTTP 404 për më shumë se 7 ditë: {p0}. Dëshironi t'i çaktivizoni (fshehni) automatikisht?",
+  "Tự tắt": "Çaktivizo",
+  "Đã tắt {p0} kho không còn hoạt động.": "U çaktivizuan {p0} depo joaktive.",
+  "Mục truyện cần di chuyển nguồn (Migrate): mở trang chi tiết truyện → menu ⋮ → Di chuyển (Migrate) sang nguồn mới hoặc cập nhật lại cùng nguồn.": "Ky artikull kërkon migrim (Migrate): hapni detajet e titullit -> menuja ⋮ -> Migro në një burim të ri ose rimigro brenda të njëjtit burim.",
+  "Danh sách chương trên nguồn đã thay đổi: mở trang chi tiết truyện và kéo xuống để làm mới danh sách chương (hoặc mở WebView / đổi nguồn).": "Lista e kapitujve në burim ka ndryshuar: hapni detajet e titullit dhe tërhiqni poshtë për rifreskim (ose hapni WebView / ndërroni burimin).",
+  "Máy chủ nguồn hoặc tiện ích trả lỗi (HTTP 500): thử làm mới danh sách chương, mở WebView hoặc đổi/di chuyển nguồn.": "Serveri i burimit ose shtesa ktheu HTTP 500: provoni të rifreskoni kapitujt, të hapni WebView ose të ndërroni/migroni burimin."
 }

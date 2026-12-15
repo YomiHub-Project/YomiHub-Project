@@ -2203,5 +2203,13 @@
   "Chưa có thông báo nào": "Әзірге хабарламалар жоқ",
   "Không phát được video": "Бейнені ойнату мүмкін болмады",
   "Xem chi tiết ở nút Thông báo (quả chuông)": "Толығырақ Хабарламалар (қоңырау) түймесінің астынан қараңыз",
-  "Đổi máy chủ": "Серверді ауыстыру"
+  "Đổi máy chủ": "Серверді ауыстыру",
+  "Bộ lọc mới – gom thành 10 nhóm thẻ gập/mở (Sắp Xếp, Tình Trạng, Quốc Gia, Thể Loại…), toàn bộ dạng ô chọn": "Жаңа сүзгі – 10 жиналмалы картаға топтастырылған (Сұрыптау, Күйі, Елі, Жанрлар…), барлығы құсбелгі түрінде",
+  "Tự tắt kho tiện ích đã ngừng hoạt động?": "Белсенді емес кеңейтім қоймаларын автоматты түрде өшіру керек пе?",
+  "Các kho sau liên tục trả về lỗi 404 quá 7 ngày: {p0}. Bạn có muốn tự tắt (ẩn) các kho này không?": "Келесі қоймалар 7 күннен астам уақыт HTTP 404 қатесін қайтарды: {p0}. Оларды автоматты түрде өшіруді (жасыруды) қалайсыз ба?",
+  "Tự tắt": "Өшіру",
+  "Đã tắt {p0} kho không còn hoạt động.": "{p0} белсенді емес қойма өшірілді.",
+  "Mục truyện cần di chuyển nguồn (Migrate): mở trang chi tiết truyện → menu ⋮ → Di chuyển (Migrate) sang nguồn mới hoặc cập nhật lại cùng nguồn.": "Бұл жазбаны көшіру (Migrate) қажет: тақырып мәліметтерін ашыңыз -> мәзір ⋮ -> Жаңа дереккөзге көшіру немесе сол дереккөзде қайта көшіру.",
+  "Danh sách chương trên nguồn đã thay đổi: mở trang chi tiết truyện và kéo xuống để làm mới danh sách chương (hoặc mở WebView / đổi nguồn).": "Дереккөздегі тараулар тізімі өзгерді: жаңарту үшін тақырып мәліметтерін ашып, төмен тартыңыз (немесе WebView ашыңыз / дереккөзді ауыстырыңыз).",
+  "Máy chủ nguồn hoặc tiện ích trả lỗi (HTTP 500): thử làm mới danh sách chương, mở WebView hoặc đổi/di chuyển nguồn.": "Дереккөз сервері немесе кеңейтім HTTP 500 қайтарды: тарауларды жаңартып көріңіз, WebView ашыңыз немесе дереккөзді ауыстырыңыз/көшіріңіз."
 }

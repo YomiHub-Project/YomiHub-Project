@@ -119,7 +119,8 @@ class YomiPlayerNet {
         headers: headers,
         timeout: timeout,
       );
-      return h2Status == null || h2Status < 400;
+      // 0.7.3 (rà mã r2/R3): null = lỗi TLS/hết giờ khi thăm dò → KHÔNG coi là hỗ trợ HTTP/2.
+      return h2Status != null && h2Status < 400;
     } catch (_) {
       return false;
     }

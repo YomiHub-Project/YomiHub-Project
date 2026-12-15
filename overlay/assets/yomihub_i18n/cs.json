@@ -2203,5 +2203,13 @@
   "Chưa có thông báo nào": "Zatím žádná oznámení",
   "Không phát được video": "Video se nepodařilo přehrát",
   "Xem chi tiết ở nút Thông báo (quả chuông)": "Podrobnosti najdete pod tlačítkem Oznámení (zvonek)",
-  "Đổi máy chủ": "Přepnout server"
+  "Đổi máy chủ": "Přepnout server",
+  "Bộ lọc mới – gom thành 10 nhóm thẻ gập/mở (Sắp Xếp, Tình Trạng, Quốc Gia, Thể Loại…), toàn bộ dạng ô chọn": "Nový filtr – seskupený do 10 sbalitelných karet (Řazení, Stav, Země, Žánry…), vše jako zaškrtávací políčka",
+  "Tự tắt kho tiện ích đã ngừng hoạt động?": "Automaticky zakázat neaktivní repozitáře rozšíření?",
+  "Các kho sau liên tục trả về lỗi 404 quá 7 ngày: {p0}. Bạn có muốn tự tắt (ẩn) các kho này không?": "Následující repozitáře vrací chybu HTTP 404 déle než 7 dní: {p0}. Chcete je automaticky zakázat (skrýt)?",
+  "Tự tắt": "Zakázat",
+  "Đã tắt {p0} kho không còn hoạt động.": "Zakázáno neaktivních repozitářů: {p0}.",
+  "Mục truyện cần di chuyển nguồn (Migrate): mở trang chi tiết truyện → menu ⋮ → Di chuyển (Migrate) sang nguồn mới hoặc cập nhật lại cùng nguồn.": "Tato položka vyžaduje migraci (Migrate): otevřete podrobnosti titulu -> nabídka ⋮ -> Migrovat na nový zdroj nebo znovu migrovat v rámci stejného zdroje.",
+  "Danh sách chương trên nguồn đã thay đổi: mở trang chi tiết truyện và kéo xuống để làm mới danh sách chương (hoặc mở WebView / đổi nguồn).": "Seznam kapitol u zdroje se změnil: otevřete podrobnosti titulu a potáhnutím dolů obnovte kapitoly (nebo otevřete WebView / přepněte zdroj).",
+  "Máy chủ nguồn hoặc tiện ích trả lỗi (HTTP 500): thử làm mới danh sách chương, mở WebView hoặc đổi/di chuyển nguồn.": "Server zdroje nebo rozšíření vrátil HTTP 500: zkuste obnovit kapitoly, otevřít WebView nebo přepnout/migrovat zdroj."
 }

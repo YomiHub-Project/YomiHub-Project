@@ -2203,5 +2203,13 @@
   "Chưa có thông báo nào": "ਅਜੇ ਕੋਈ ਸੂਚਨਾ ਨਹੀਂ",
   "Không phát được video": "ਵੀਡੀਓ ਚਲਾਇਆ ਨਹੀਂ ਜਾ ਸਕਿਆ",
   "Xem chi tiết ở nút Thông báo (quả chuông)": "ਵੇਰਵੇ ਸੂਚਨਾਵਾਂ (ਘੰਟੀ) ਬਟਨ ਹੇਠਾਂ ਦੇਖੋ",
-  "Đổi máy chủ": "ਸਰਵਰ ਬਦਲੋ"
+  "Đổi máy chủ": "ਸਰਵਰ ਬਦਲੋ",
+  "Bộ lọc mới – gom thành 10 nhóm thẻ gập/mở (Sắp Xếp, Tình Trạng, Quốc Gia, Thể Loại…), toàn bộ dạng ô chọn": "ਨਵਾਂ ਫਿਲਟਰ – 10 ਫੋਲਡ ਹੋਣ ਵਾਲੇ ਕਾਰਡਾਂ ਵਿੱਚ ਵੰਡਿਆ (ਕ੍ਰਮ, ਸਥਿਤੀ, ਦੇਸ਼, ਸ਼੍ਰੇਣੀਆਂ…), ਸਾਰੇ ਚੈੱਕਬਾਕਸ",
+  "Tự tắt kho tiện ích đã ngừng hoạt động?": "ਨਿਸ਼ਕਿਰਿਆ ਐਕਸਟੈਂਸ਼ਨ ਰੈਪੋ ਨੂੰ ਆਪਣੇ-ਆਪ ਬੰਦ ਕਰਨਾ ਹੈ?",
+  "Các kho sau liên tục trả về lỗi 404 quá 7 ngày: {p0}. Bạn có muốn tự tắt (ẩn) các kho này không?": "ਹੇਠਾਂ ਦਿੱਤੇ ਰੈਪੋ 7 ਦਿਨਾਂ ਤੋਂ ਵੱਧ ਸਮੇਂ ਤੋਂ HTTP 404 ਗਲਤੀ ਦੇ ਰਹੇ ਹਨ: {p0}। ਕੀ ਤੁਸੀਂ ਇਹਨਾਂ ਨੂੰ ਆਪਣੇ-ਆਪ ਬੰਦ (ਲੁਕਾਉਣਾ) ਚਾਹੁੰਦੇ ਹੋ?",
+  "Tự tắt": "ਬੰਦ ਕਰੋ",
+  "Đã tắt {p0} kho không còn hoạt động.": "{p0} ਨਿਸ਼ਕਿਰਿਆ ਰਿਪੋਜ਼ਟਰੀਆਂ ਬੰਦ ਕੀਤੀਆਂ ਗਈਆਂ।",
+  "Mục truyện cần di chuyển nguồn (Migrate): mở trang chi tiết truyện → menu ⋮ → Di chuyển (Migrate) sang nguồn mới hoặc cập nhật lại cùng nguồn.": "ਇਸ ਐਂਟਰੀ ਨੂੰ ਮਾਈਗ੍ਰੇਟ (Migrate) ਕਰਨ ਦੀ ਲੋੜ ਹੈ: ਸਿਰਲੇਖ ਦੇ ਵੇਰਵੇ ਖੋਲ੍ਹੋ -> ਮੀਨੂ ⋮ -> ਨਵੇਂ ਸਰੋਤ ਵਿੱਚ ਮਾਈਗ੍ਰੇਟ ਕਰੋ ਜਾਂ ਉਸੇ ਸਰੋਤ ਵਿੱਚ ਮੁੜ-ਮਾਈਗ੍ਰੇਟ ਕਰੋ।",
+  "Danh sách chương trên nguồn đã thay đổi: mở trang chi tiết truyện và kéo xuống để làm mới danh sách chương (hoặc mở WebView / đổi nguồn).": "ਸਰੋਤ ਦੀ ਅਧਿਆਇ ਸੂਚੀ ਬਦਲ ਗਈ ਹੈ: ਅਧਿਆਇਆਂ ਨੂੰ ਤਰੋਤਾਜ਼ਾ ਕਰਨ ਲਈ ਸਿਰਲੇਖ ਦੇ ਵੇਰਵੇ ਖੋਲ੍ਹੋ ਅਤੇ ਹੇਠਾਂ ਖਿੱਚੋ (ਜਾਂ WebView ਖੋਲ੍ਹੋ / ਸਰੋਤ ਬਦਲੋ)।",
+  "Máy chủ nguồn hoặc tiện ích trả lỗi (HTTP 500): thử làm mới danh sách chương, mở WebView hoặc đổi/di chuyển nguồn.": "ਸਰੋਤ ਸਰਵਰ ਜਾਂ ਐਕਸਟੈਂਸ਼ਨ ਨੇ HTTP 500 ਵਾਪਸ ਕੀਤਾ: ਅਧਿਆਇਆਂ ਨੂੰ ਤਰੋਤਾਜ਼ਾ ਕਰਨ, WebView ਖੋਲ੍ਹਣ, ਜਾਂ ਸਰੋਤ ਬਦਲਣ/ਮਾਈਗ੍ਰੇਟ ਕਰਨ ਦੀ ਕੋਸ਼ਿਸ਼ ਕਰੋ।"
 }

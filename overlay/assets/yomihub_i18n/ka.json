@@ -2203,5 +2203,13 @@
   "Chưa có thông báo nào": "შეტყობინებები ჯერ არ არის",
   "Không phát được video": "ვიდეოს დაკვრა ვერ მოხერხდა",
   "Xem chi tiết ở nút Thông báo (quả chuông)": "დეტალები იხილეთ შეტყობინებების (ზარის) ღილაკის ქვეშ",
-  "Đổi máy chủ": "სერვერის შეცვლა"
+  "Đổi máy chủ": "სერვერის შეცვლა",
+  "Bộ lọc mới – gom thành 10 nhóm thẻ gập/mở (Sắp Xếp, Tình Trạng, Quốc Gia, Thể Loại…), toàn bộ dạng ô chọn": "ახალი ფილტრი – დაჯგუფებული 10 დასაკეც ბარათში (დახარისხება, სტატუსი, ქვეყანა, ჟანრები…), ყველა მოსანიშნი უჯრების სახით",
+  "Tự tắt kho tiện ích đã ngừng hoạt động?": "გაითიშოს არააქტიური გაფართოებების საცავები ავტომატურად?",
+  "Các kho sau liên tục trả về lỗi 404 quá 7 ngày: {p0}. Bạn có muốn tự tắt (ẩn) các kho này không?": "შემდეგი საცავები 7 დღეზე მეტია აბრუნებს HTTP 404 შეცდომას: {p0}. გსურთ მათი ავტომატურად გათიშვა (დამალვა)?",
+  "Tự tắt": "გათიშვა",
+  "Đã tắt {p0} kho không còn hoạt động.": "გაითიშა {p0} არააქტიური საცავი.",
+  "Mục truyện cần di chuyển nguồn (Migrate): mở trang chi tiết truyện → menu ⋮ → Di chuyển (Migrate) sang nguồn mới hoặc cập nhật lại cùng nguồn.": "ეს ჩანაწერი საჭიროებს მიგრაციას (Migrate): გახსენით სათაურის დეტალები -> მენიუ ⋮ -> გადატანა ახალ წყაროზე ან ხელახალი მიგრაცია იმავე წყაროში.",
+  "Danh sách chương trên nguồn đã thay đổi: mở trang chi tiết truyện và kéo xuống để làm mới danh sách chương (hoặc mở WebView / đổi nguồn).": "წყაროზე თავების სია შეიცვალა: გახსენით სათაურის დეტალები და განაახლეთ ქვემოთ ჩამოწევით (ან გახსენით WebView / შეცვალეთ წყარო).",
+  "Máy chủ nguồn hoặc tiện ích trả lỗi (HTTP 500): thử làm mới danh sách chương, mở WebView hoặc đổi/di chuyển nguồn.": "წყაროს სერვერმა ან გაფართოებამ დააბრუნა HTTP 500: სცადეთ თავების განახლება, WebView-ს გახსნა ან წყაროს შეცვლა/მიგრაცია."
 }

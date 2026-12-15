@@ -2203,5 +2203,13 @@
   "Chưa có thông báo nào": "Henüz bildirim yok",
   "Không phát được video": "Video oynatılamadı",
   "Xem chi tiết ở nút Thông báo (quả chuông)": "Ayrıntıları Bildirimler (zil) düğmesinin altında görün",
-  "Đổi máy chủ": "Sunucuyu değiştir"
+  "Đổi máy chủ": "Sunucuyu değiştir",
+  "Bộ lọc mới – gom thành 10 nhóm thẻ gập/mở (Sắp Xếp, Tình Trạng, Quốc Gia, Thể Loại…), toàn bộ dạng ô chọn": "Yeni filtre – 10 açılır/kapanır karta gruplanmış (Sıralama, Durum, Ülke, Türler…), tümü onay kutusu",
+  "Tự tắt kho tiện ích đã ngừng hoạt động?": "Etkin olmayan eklenti depoları otomatik olarak devre dışı bırakılsın mı?",
+  "Các kho sau liên tục trả về lỗi 404 quá 7 ngày: {p0}. Bạn có muốn tự tắt (ẩn) các kho này không?": "Aşağıdaki depolar 7 günden uzun süredir HTTP 404 hatası döndürüyor: {p0}. Bunları otomatik olarak devre dışı bırakmak (gizlemek) istiyor musunuz?",
+  "Tự tắt": "Devre Dışı Bırak",
+  "Đã tắt {p0} kho không còn hoạt động.": "{p0} etkin olmayan depo devre dışı bırakıldı.",
+  "Mục truyện cần di chuyển nguồn (Migrate): mở trang chi tiết truyện → menu ⋮ → Di chuyển (Migrate) sang nguồn mới hoặc cập nhật lại cùng nguồn.": "Bu girdinin taşınması (Migrate) gerekiyor: başlık ayrıntılarını açın -> menü ⋮ -> Yeni bir kaynağa taşıyın veya aynı kaynak içinde yeniden taşıyın.",
+  "Danh sách chương trên nguồn đã thay đổi: mở trang chi tiết truyện và kéo xuống để làm mới danh sách chương (hoặc mở WebView / đổi nguồn).": "Kaynaktaki bölüm listesi değişti: bölümleri yenilemek için başlık ayrıntılarını açıp aşağı çekin (veya WebView açın / kaynak değiştirin).",
+  "Máy chủ nguồn hoặc tiện ích trả lỗi (HTTP 500): thử làm mới danh sách chương, mở WebView hoặc đổi/di chuyển nguồn.": "Kaynak sunucu veya eklenti HTTP 500 döndürdü: bölümleri yenilemeyi, WebView açmayı veya kaynak değiştirmeyi/taşımayı deneyin."
 }

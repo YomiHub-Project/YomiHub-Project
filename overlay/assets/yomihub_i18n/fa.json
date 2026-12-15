@@ -2203,5 +2203,13 @@
   "Chưa có thông báo nào": "هنوز اعلانی وجود ندارد",
   "Không phát được video": "پخش ویدیو انجام نشد",
   "Xem chi tiết ở nút Thông báo (quả chuông)": "جزئیات را زیر دکمه اعلان‌ها (زنگوله) ببینید",
-  "Đổi máy chủ": "تغییر سرور"
+  "Đổi máy chủ": "تغییر سرور",
+  "Bộ lọc mới – gom thành 10 nhóm thẻ gập/mở (Sắp Xếp, Tình Trạng, Quốc Gia, Thể Loại…), toàn bộ dạng ô chọn": "فیلتر جدید – دسته‌بندی‌شده در ۱۰ کارت جمع‌شونده (مرتب‌سازی، وضعیت، کشور، ژانرها…)، همگی به‌صورت کادر انتخاب",
+  "Tự tắt kho tiện ích đã ngừng hoạt động?": "غیرفعال‌سازی خودکار مخازن افزونه غیرفعال؟",
+  "Các kho sau liên tục trả về lỗi 404 quá 7 ngày: {p0}. Bạn có muốn tự tắt (ẩn) các kho này không?": "مخازن زیر بیش از ۷ روز خطای HTTP 404 برگردانده‌اند: {p0}. آیا می‌خواهید به‌طور خودکار غیرفعال (پنهان) شوند؟",
+  "Tự tắt": "غیرفعال کردن",
+  "Đã tắt {p0} kho không còn hoạt động.": "{p0} مخزن غیرفعال، غیرفعال شد.",
+  "Mục truyện cần di chuyển nguồn (Migrate): mở trang chi tiết truyện → menu ⋮ → Di chuyển (Migrate) sang nguồn mới hoặc cập nhật lại cùng nguồn.": "این مورد نیاز به انتقال (Migrate) دارد: جزئیات عنوان را باز کنید -> منوی ⋮ -> انتقال به منبع جدید یا انتقال مجدد در همان منبع.",
+  "Danh sách chương trên nguồn đã thay đổi: mở trang chi tiết truyện và kéo xuống để làm mới danh sách chương (hoặc mở WebView / đổi nguồn).": "فهرست فصل‌های منبع تغییر کرده است: جزئیات عنوان را باز کنید و برای تازه‌سازی به پایین بکشید (یا WebView را باز کنید / منبع را تغییر دهید).",
+  "Máy chủ nguồn hoặc tiện ích trả lỗi (HTTP 500): thử làm mới danh sách chương, mở WebView hoặc đổi/di chuyển nguồn.": "سرور منبع یا افزونه خطای HTTP 500 برگرداند: تازه‌سازی فصل‌ها، باز کردن WebView یا تغییر/انتقال منبع را امتحان کنید."
 }

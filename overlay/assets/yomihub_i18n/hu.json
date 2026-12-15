@@ -2203,5 +2203,13 @@
   "Chưa có thông báo nào": "Még nincsenek értesítések",
   "Không phát được video": "A videó nem játszható le",
   "Xem chi tiết ở nút Thông báo (quả chuông)": "Részletek az Értesítések (csengő) gomb alatt",
-  "Đổi máy chủ": "Szerver váltása"
+  "Đổi máy chủ": "Szerver váltása",
+  "Bộ lọc mới – gom thành 10 nhóm thẻ gập/mở (Sắp Xếp, Tình Trạng, Quốc Gia, Thể Loại…), toàn bộ dạng ô chọn": "Új szűrő – 10 összecsukható kártyába csoportosítva (Rendezés, Állapot, Ország, Műfajok…), mind jelölőnégyzettel",
+  "Tự tắt kho tiện ích đã ngừng hoạt động?": "Automatikusan letiltja az inaktív bővítmény-tárolókat?",
+  "Các kho sau liên tục trả về lỗi 404 quá 7 ngày: {p0}. Bạn có muốn tự tắt (ẩn) các kho này không?": "A következő tárolók több mint 7 napja HTTP 404 hibát adnak vissza: {p0}. Szeretné őket automatikusan letiltani (elrejteni)?",
+  "Tự tắt": "Letiltás",
+  "Đã tắt {p0} kho không còn hoạt động.": "{p0} inaktív tároló letiltva.",
+  "Mục truyện cần di chuyển nguồn (Migrate): mở trang chi tiết truyện → menu ⋮ → Di chuyển (Migrate) sang nguồn mới hoặc cập nhật lại cùng nguồn.": "Ennek a tételnek migrálásra (Migrate) van szüksége: nyissa meg a cím részleteit -> menü ⋮ -> Migrálás új forrásra vagy újramigrálás ugyanabban a forrásban.",
+  "Danh sách chương trên nguồn đã thay đổi: mở trang chi tiết truyện và kéo xuống để làm mới danh sách chương (hoặc mở WebView / đổi nguồn).": "A forrás fejezetlistája megváltozott: nyissa meg a cím részleteit és húzza lefelé a frissítéshez (vagy nyissa meg a WebView-t / váltson forrást).",
+  "Máy chủ nguồn hoặc tiện ích trả lỗi (HTTP 500): thử làm mới danh sách chương, mở WebView hoặc đổi/di chuyển nguồn.": "A forrásszerver vagy a bővítmény HTTP 500 hibát adott vissza: próbálja meg frissíteni a fejezeteket, megnyitni a WebView-t vagy forrást váltani/migrálni."
 }

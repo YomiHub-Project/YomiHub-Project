@@ -2362,24 +2362,39 @@ class TelegramProvider extends CloudProvider {
     final dest = File(p.join(into.path, _safeName(file.name)));
     final ids = file.id.startsWith('parts:') ? file.id.substring(6).split(',') : [file.id];
     final sink = dest.openWrite();
+    var sinkClosed = false;
+    Future<void> closeSinkOnce() async {
+      if (sinkClosed) return;
+      sinkClosed = true;
+      await sink.close();
+    }
+
     try {
       for (final id in ids) {
         sink.add(await _getFileBytes(id));
       }
       await sink.flush();
+      await closeSinkOnce();
     } catch (e) {
-      await sink.close();
+      try {
+        await closeSinkOnce();
+      } catch (_) {}
       try {
         if (await dest.exists()) await dest.delete();
       } catch (_) {}
       AppLogger.log('[Đồng bộ đám mây] Telegram: tải "${file.name}" thất bại: ${_mask(e)}', logLevel: LogLevel.error);
       rethrow;
     } finally {
-      await sink.close();
+      try {
+        await closeSinkOnce();
+      } catch (_) {}
     }
     if (file.size > 0) {
       final got = await dest.length();
       if (got != file.size) {
+        try {
+          if (await dest.exists()) await dest.delete();
+        } catch (_) {}
         AppLogger.log('[Đồng bộ đám mây] Telegram: "${file.name}" tải về $got/${file.size} B – không đủ dung lượng', logLevel: LogLevel.error);
         throw Exception('Telegram: ${tr('tệp tải về không đủ dung lượng')} ($got/${file.size} B)');
       }

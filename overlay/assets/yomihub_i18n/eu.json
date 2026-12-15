@@ -2203,5 +2203,13 @@
   "Chưa có thông báo nào": "Oraindik ez dago jakinarazpenik",
   "Không phát được video": "Ezin izan da bideoa erreproduzitu",
   "Xem chi tiết ở nút Thông báo (quả chuông)": "Ikusi xehetasunak Jakinarazpenak (kanpaia) botoian",
-  "Đổi máy chủ": "Aldatu zerbitzaria"
+  "Đổi máy chủ": "Aldatu zerbitzaria",
+  "Bộ lọc mới – gom thành 10 nhóm thẻ gập/mở (Sắp Xếp, Tình Trạng, Quốc Gia, Thể Loại…), toàn bộ dạng ô chọn": "Iragazki berria – 10 txartel tolesgarritan taldekatuta (Ordenatu, Egoera, Herrialdea, Generoak…), guztiak kontrol-lauki formatuan",
+  "Tự tắt kho tiện ích đã ngừng hoạt động?": "Aktibo ez dauden hedapen-biltegiak automatikoki desgaitu?",
+  "Các kho sau liên tục trả về lỗi 404 quá 7 ngày: {p0}. Bạn có muốn tự tắt (ẩn) các kho này không?": "Honako biltegiek HTTP 404 errorea itzuli dute 7 egun baino gehiagoz: {p0}. Automatikoki desgaitu (ezkutatu) nahi dituzu?",
+  "Tự tắt": "Desgaitu",
+  "Đã tắt {p0} kho không còn hoạt động.": "{p0} biltegi ez-aktibo desgaitu dira.",
+  "Mục truyện cần di chuyển nguồn (Migrate): mở trang chi tiết truyện → menu ⋮ → Di chuyển (Migrate) sang nguồn mới hoặc cập nhật lại cùng nguồn.": "Sarrera honek migrazioa (Migrate) behar du: ireki izenburuaren xehetasunak -> menua ⋮ -> Migratu iturri berrira edo bir-migratu iturri berean.",
+  "Danh sách chương trên nguồn đã thay đổi: mở trang chi tiết truyện và kéo xuống để làm mới danh sách chương (hoặc mở WebView / đổi nguồn).": "Iturriaren kapitulu-zerrenda aldatu da: ireki izenburuaren xehetasunak eta tiratu behera freskatzeko (edo ireki WebView / aldatu iturria).",
+  "Máy chủ nguồn hoặc tiện ích trả lỗi (HTTP 500): thử làm mới danh sách chương, mở WebView hoặc đổi/di chuyển nguồn.": "Iturriaren zerbitzariak edo hedapenak HTTP 500 itzuli du: saiatu kapituluak freskatzen, WebView irekitzen edo iturria aldatzen/migratzen."
 }

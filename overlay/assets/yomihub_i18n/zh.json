@@ -2203,5 +2203,13 @@
   "Chưa có thông báo nào": "暂无通知",
   "Không phát được video": "无法播放视频",
   "Xem chi tiết ở nút Thông báo (quả chuông)": "请在通知（铃铛）按钮下查看详情",
-  "Đổi máy chủ": "切换服务器"
+  "Đổi máy chủ": "切换服务器",
+  "Bộ lọc mới – gom thành 10 nhóm thẻ gập/mở (Sắp Xếp, Tình Trạng, Quốc Gia, Thể Loại…), toàn bộ dạng ô chọn": "新版筛选器 – 归类为 10 个可折叠卡片（排序、状态、国家/地区、题材…），全部采用复选框",
+  "Tự tắt kho tiện ích đã ngừng hoạt động?": "自动禁用已停止运行的扩展仓库？",
+  "Các kho sau liên tục trả về lỗi 404 quá 7 ngày: {p0}. Bạn có muốn tự tắt (ẩn) các kho này không?": "以下仓库连续超过 7 天返回 HTTP 404 错误：{p0}。是否要自动禁用（隐藏）这些仓库？",
+  "Tự tắt": "禁用",
+  "Đã tắt {p0} kho không còn hoạt động.": "已禁用 {p0} 个无效仓库。",
+  "Mục truyện cần di chuyển nguồn (Migrate): mở trang chi tiết truyện → menu ⋮ → Di chuyển (Migrate) sang nguồn mới hoặc cập nhật lại cùng nguồn.": "此条目需要迁移源（Migrate）：打开作品详情 -> 菜单 ⋮ -> 迁移到新图源或在当前图源内重新迁移。",
+  "Danh sách chương trên nguồn đã thay đổi: mở trang chi tiết truyện và kéo xuống để làm mới danh sách chương (hoặc mở WebView / đổi nguồn).": "源的章节列表已更改：打开作品详情并下拉刷新章节（或打开 WebView / 切换源）。",
+  "Máy chủ nguồn hoặc tiện ích trả lỗi (HTTP 500): thử làm mới danh sách chương, mở WebView hoặc đổi/di chuyển nguồn.": "源服务器或扩展返回 HTTP 500：请尝试刷新章节、打开 WebView 或切换/迁移源。"
 }

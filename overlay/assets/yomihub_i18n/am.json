@@ -2203,5 +2203,13 @@
   "Chưa có thông báo nào": "እስካሁን ምንም ማሳወቂያ የለም",
   "Không phát được video": "ቪዲዮውን ማጫወት አልተቻለም",
   "Xem chi tiết ở nút Thông báo (quả chuông)": "ዝርዝሩን በማሳወቂያዎች (ደወል) አዝራር ስር ይመልከቱ",
-  "Đổi máy chủ": "አገልጋይ ቀይር"
+  "Đổi máy chủ": "አገልጋይ ቀይር",
+  "Bộ lọc mới – gom thành 10 nhóm thẻ gập/mở (Sắp Xếp, Tình Trạng, Quốc Gia, Thể Loại…), toàn bộ dạng ô chọn": "አዲስ ማጣሪያ – በ10 ሊታጠፉ በሚችሉ ካርዶች የተከፋፈለ (ደርድር፣ ሁኔታ፣ አገር፣ ዘውጎች…)፣ ሁሉም አመልካች ሳጥኖች",
+  "Tự tắt kho tiện ích đã ngừng hoạt động?": "የማይሰሩ የቅጥያ ማከማቻዎችን በራስ-ሰር ማሰናከል ይፈልጋሉ?",
+  "Các kho sau liên tục trả về lỗi 404 quá 7 ngày: {p0}. Bạn có muốn tự tắt (ẩn) các kho này không?": "የሚከተሉት ማከማቻዎች ከ7 ቀናት በላይ HTTP 404 ስህተት መልሰዋል፦ {p0}። በራስ-ሰር ማሰናከል (መደበቅ) ይፈልጋሉ?",
+  "Tự tắt": "አሰናክል",
+  "Đã tắt {p0} kho không còn hoạt động.": "{p0} የማይሰሩ ማከማቻዎች ተሰናክለዋል።",
+  "Mục truyện cần di chuyển nguồn (Migrate): mở trang chi tiết truyện → menu ⋮ → Di chuyển (Migrate) sang nguồn mới hoặc cập nhật lại cùng nguồn.": "ይህ ግቤት ማዛወር (Migrate) ያስፈልገዋል፦ የርዕስ ዝርዝሮችን ይክፈቱ -> ምናሌ ⋮ -> ወደ አዲስ ምንጭ ያዛውሩ ወይም በተመሳሳይ ምንጭ ውስጥ እንደገና ያዛውሩ።",
+  "Danh sách chương trên nguồn đã thay đổi: mở trang chi tiết truyện và kéo xuống để làm mới danh sách chương (hoặc mở WebView / đổi nguồn).": "የምንጩ የምዕራፎች ዝርዝር ተቀይሯል፦ ምዕራፎችን ለማደስ የርዕስ ዝርዝሮችን ይክፈቱና ወደ ታች ይጎትቱ (ወይም WebView ይክፈቱ / ምንጭ ይቀይሩ)።",
+  "Máy chủ nguồn hoặc tiện ích trả lỗi (HTTP 500): thử làm mới danh sách chương, mở WebView hoặc đổi/di chuyển nguồn.": "የምንጭ አገልጋዩ ወይም ቅጥያው HTTP 500 ስህተት መልሷል፦ ምዕራፎችን ማደስ፣ WebView መክፈት ወይም ምንጭ መቀየር/ማዛወር ይሞክሩ።"
 }

@@ -2203,5 +2203,13 @@
   "Chưa có thông báo nào": "Encara no hi ha notificacions",
   "Không phát được video": "No s'ha pogut reproduir el vídeo",
   "Xem chi tiết ở nút Thông báo (quả chuông)": "Consulta els detalls al botó d'Avisos (campana)",
-  "Đổi máy chủ": "Canvia de servidor"
+  "Đổi máy chủ": "Canvia de servidor",
+  "Bộ lọc mới – gom thành 10 nhóm thẻ gập/mở (Sắp Xếp, Tình Trạng, Quốc Gia, Thể Loại…), toàn bộ dạng ô chọn": "Filtre nou – agrupat en 10 targetes plegables (Ordenació, Estat, País, Gèneres…), tot amb caselles de selecció",
+  "Tự tắt kho tiện ích đã ngừng hoạt động?": "Desactivar automàticament els repositoris d'extensions inactius?",
+  "Các kho sau liên tục trả về lỗi 404 quá 7 ngày: {p0}. Bạn có muốn tự tắt (ẩn) các kho này không?": "Els repositoris següents han retornat HTTP 404 durant més de 7 dies: {p0}. Voleu desactivar-los (amagar-los) automàticament?",
+  "Tự tắt": "Desactiva",
+  "Đã tắt {p0} kho không còn hoạt động.": "S'han desactivat {p0} repositoris inactius.",
+  "Mục truyện cần di chuyển nguồn (Migrate): mở trang chi tiết truyện → menu ⋮ → Di chuyển (Migrate) sang nguồn mới hoặc cập nhật lại cùng nguồn.": "Aquesta entrada necessita migració (Migrate): obriu els detalls del títol -> menú ⋮ -> Migra a una font nova o torna a migrar dins la mateixa font.",
+  "Danh sách chương trên nguồn đã thay đổi: mở trang chi tiết truyện và kéo xuống để làm mới danh sách chương (hoặc mở WebView / đổi nguồn).": "La llista de capítols de la font ha canviat: obriu els detalls del títol i llisqueu cap avall per actualitzar els capítols (o obriu WebView / canvieu de font).",
+  "Máy chủ nguồn hoặc tiện ích trả lỗi (HTTP 500): thử làm mới danh sách chương, mở WebView hoặc đổi/di chuyển nguồn.": "El servidor de la font o l'extensió ha retornat HTTP 500: proveu d'actualitzar els capítols, obrir WebView o canviar/migrar la font."
 }

@@ -2203,5 +2203,13 @@
   "Chưa có thông báo nào": "아직 알림이 없습니다",
   "Không phát được video": "동영상을 재생할 수 없습니다",
   "Xem chi tiết ở nút Thông báo (quả chuông)": "알림(종) 버튼 아래에서 세부 정보를 확인하세요",
-  "Đổi máy chủ": "서버 변경"
+  "Đổi máy chủ": "서버 변경",
+  "Bộ lọc mới – gom thành 10 nhóm thẻ gập/mở (Sắp Xếp, Tình Trạng, Quốc Gia, Thể Loại…), toàn bộ dạng ô chọn": "새 필터 – 10개의 접기/펼치기 카드로 정리(정렬, 상태, 출시 국가, 장르…), 모두 체크박스 형태",
+  "Tự tắt kho tiện ích đã ngừng hoạt động?": "비활성 확장 프로그램 저장소를 자동으로 비활성화할까요?",
+  "Các kho sau liên tục trả về lỗi 404 quá 7 ngày: {p0}. Bạn có muốn tự tắt (ẩn) các kho này không?": "다음 저장소가 7일 이상 HTTP 404 오류를 반환했습니다: {p0}. 자동으로 비활성화(숨기기)하시겠습니까?",
+  "Tự tắt": "비활성화",
+  "Đã tắt {p0} kho không còn hoạt động.": "비활성 저장소 {p0}개를 비활성화했습니다.",
+  "Mục truyện cần di chuyển nguồn (Migrate): mở trang chi tiết truyện → menu ⋮ → Di chuyển (Migrate) sang nguồn mới hoặc cập nhật lại cùng nguồn.": "이 항목은 소스 이동(Migrate)이 필요합니다: 작품 상세 정보 열기 -> 메뉴 ⋮ -> 새 소스로 이동하거나 같은 소스 내에서 다시 이동하세요.",
+  "Danh sách chương trên nguồn đã thay đổi: mở trang chi tiết truyện và kéo xuống để làm mới danh sách chương (hoặc mở WebView / đổi nguồn).": "소스의 회차 목록이 변경되었습니다: 작품 상세 정보를 열고 아래로 당겨 새로고침하세요 (또는 WebView 열기 / 소스 전환).",
+  "Máy chủ nguồn hoặc tiện ích trả lỗi (HTTP 500): thử làm mới danh sách chương, mở WebView hoặc đổi/di chuyển nguồn.": "소스 서버 또는 확장 프로그램이 HTTP 500 오류를 반환했습니다: 회차 새로고침, WebView 열기 또는 소스 전환/이동을 시도해 보세요."
 }

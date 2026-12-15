@@ -2203,5 +2203,13 @@
   "Chưa có thông báo nào": "ຍັງບໍ່ມີການແຈ້ງເຕືອນເທື່ອ",
   "Không phát được video": "ບໍ່ສາມາດຫຼິ້ນວິດີໂອໄດ້",
   "Xem chi tiết ở nút Thông báo (quả chuông)": "ເບິ່ງລາຍລະອຽດຢູ່ປຸ່ມການແຈ້ງເຕືອນ (ຮູບກະດິ່ງ)",
-  "Đổi máy chủ": "ປ່ຽນເຊີບເວີ"
+  "Đổi máy chủ": "ປ່ຽນເຊີບເວີ",
+  "Bộ lọc mới – gom thành 10 nhóm thẻ gập/mở (Sắp Xếp, Tình Trạng, Quốc Gia, Thể Loại…), toàn bộ dạng ô chọn": "ຕົວກອງໃໝ່ – ຈັດເປັນ 10 ບັດພັບ/ຂະຫຍາຍໄດ້ (ລຽງລຳດັບ, ສະຖານະ, ປະເທດ, ປະເພດ…), ທັງໝົດເປັນຊ່ອງຕິກເລືອກ",
+  "Tự tắt kho tiện ích đã ngừng hoạt động?": "ປິດການໃຊ້ງານຄັງສ່ວນຂະຫຍາຍທີ່ຢຸດເຮັດວຽກອັດຕະໂນມັດບໍ?",
+  "Các kho sau liên tục trả về lỗi 404 quá 7 ngày: {p0}. Bạn có muốn tự tắt (ẩn) các kho này không?": "ຄັງຕໍ່ໄປນີ້ສົ່ງຄືນຂໍ້ຜິດພາດ HTTP 404 ເກີນ 7 ມື້ແລ້ວ: {p0}. ທ່ານຕ້ອງການປິດການໃຊ້ງານ (ເຊື່ອງ) ພວກມັນອັດຕະໂນມັດບໍ?",
+  "Tự tắt": "ປິດການໃຊ້ງານ",
+  "Đã tắt {p0} kho không còn hoạt động.": "ປິດຄັງທີ່ບໍ່ເຄື່ອນໄຫວແລ້ວ {p0} ຄັງ.",
+  "Mục truyện cần di chuyển nguồn (Migrate): mở trang chi tiết truyện → menu ⋮ → Di chuyển (Migrate) sang nguồn mới hoặc cập nhật lại cùng nguồn.": "ລາຍການນີ້ຕ້ອງການຍ້າຍແຫຼ່ງ (Migrate): ເປີດລາຍລະອຽດເລື່ອງ -> ເມນູ ⋮ -> ຍ້າຍໄປແຫຼ່ງໃໝ່ ຫຼື ຍ້າຍຄືນໃໝ່ໃນແຫຼ່ງເດີມ.",
+  "Danh sách chương trên nguồn đã thay đổi: mở trang chi tiết truyện và kéo xuống để làm mới danh sách chương (hoặc mở WebView / đổi nguồn).": "ລາຍການຕອນໃນແຫຼ່ງມີການປ່ຽນແປງ: ເປີດລາຍລະອຽດເລື່ອງແລ້ວດຶງລົງເພື່ອໂຫຼດໃໝ່ (ຫຼື ເປີດ WebView / ປ່ຽນແຫຼ່ງ).",
+  "Máy chủ nguồn hoặc tiện ích trả lỗi (HTTP 500): thử làm mới danh sách chương, mở WebView hoặc đổi/di chuyển nguồn.": "ເຊີບເວີແຫຼ່ງ ຫຼື ສ່ວນຂະຫຍາຍສົ່ງຄືນ HTTP 500: ລອງໂຫຼດຕອນຄືນໃໝ່, ເປີດ WebView ຫຼື ປ່ຽນ/ຍ້າຍແຫຼ່ງ."
 }

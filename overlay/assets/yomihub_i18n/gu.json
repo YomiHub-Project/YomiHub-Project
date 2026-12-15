@@ -2203,5 +2203,13 @@
   "Chưa có thông báo nào": "હજુ સુધી કોઈ સૂચના નથી",
   "Không phát được video": "વિડિઓ ચલાવી શકાયો નહીં",
   "Xem chi tiết ở nút Thông báo (quả chuông)": "સૂચનાઓ (ઘંટડી) બટન હેઠળ વિગતો જુઓ",
-  "Đổi máy chủ": "સર્વર બદલો"
+  "Đổi máy chủ": "સર્વર બદલો",
+  "Bộ lọc mới – gom thành 10 nhóm thẻ gập/mở (Sắp Xếp, Tình Trạng, Quốc Gia, Thể Loại…), toàn bộ dạng ô chọn": "નવું ફિલ્ટર – ૧૦ સંકોચી શકાય તેવા કાર્ડ્સમાં જૂથબદ્ધ (ક્રમ, સ્થિતિ, દેશ, શૈલીઓ…), બધાં ચેકબોક્સ",
+  "Tự tắt kho tiện ích đã ngừng hoạt động?": "નિષ્ક્રિય એક્સ્ટેંશન રેપો આપમેળે બંધ કરવા?",
+  "Các kho sau liên tục trả về lỗi 404 quá 7 ngày: {p0}. Bạn có muốn tự tắt (ẩn) các kho này không?": "નીચેના રેપો ૭ દિવસથી વધુ સમયથી HTTP 404 ભૂલ પરત કરી રહ્યા છે: {p0}. શું તમે તેમને આપમેળે બંધ (છુપાવવા) માંગો છો?",
+  "Tự tắt": "બંધ કરો",
+  "Đã tắt {p0} kho không còn hoạt động.": "{p0} નિષ્ક્રિય રિપોઝિટરીઓ બંધ કરવામાં આવી.",
+  "Mục truyện cần di chuyển nguồn (Migrate): mở trang chi tiết truyện → menu ⋮ → Di chuyển (Migrate) sang nguồn mới hoặc cập nhật lại cùng nguồn.": "આ એન્ટ્રીને માઇગ્રેટ (Migrate) કરવાની જરૂર છે: શીર્ષકની વિગતો ખોલો -> મેનૂ ⋮ -> નવા સ્રોત પર માઇગ્રેટ કરો અથવા તે જ સ્રોતમાં ફરીથી માઇગ્રેટ કરો.",
+  "Danh sách chương trên nguồn đã thay đổi: mở trang chi tiết truyện và kéo xuống để làm mới danh sách chương (hoặc mở WebView / đổi nguồn).": "સ્રોતની પ્રકરણ સૂચિ બદલાઈ ગઈ છે: પ્રકરણો રિફ્રેશ કરવા માટે શીર્ષકની વિગતો ખોલો અને નીચે ખેંચો (અથવા WebView ખોલો / સ્રોત બદલો).",
+  "Máy chủ nguồn hoặc tiện ích trả lỗi (HTTP 500): thử làm mới danh sách chương, mở WebView hoặc đổi/di chuyển nguồn.": "સ્રોત સર્વર અથવા એક્સ્ટેંશને HTTP 500 પરત કર્યું: પ્રકરણો રિફ્રેશ કરવાનો, WebView ખોલવાનો અથવા સ્રોત બદલવા/માઇગ્રેટ કરવાનો પ્રયાસ કરો."
 }

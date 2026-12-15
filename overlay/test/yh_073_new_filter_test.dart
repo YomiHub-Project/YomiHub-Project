@@ -113,12 +113,14 @@ void main() {
       await tester.pumpAndSettle();
       // Hive ghi thật (IO) không chạy trong fakeAsync của testWidgets.
       await tester.runAsync(() => Future<void>.delayed(const Duration(milliseconds: 200)));
+      await tester.pumpAndSettle();
       expect(YomiPrefs.useNewFilter, isFalse);
 
       await tester.tap(find.text('Bộ lọc mới'));
       await tester.pumpAndSettle();
       // Hive ghi thật (IO) không chạy trong fakeAsync của testWidgets.
       await tester.runAsync(() => Future<void>.delayed(const Duration(milliseconds: 200)));
+      await tester.pumpAndSettle();
       expect(YomiPrefs.useNewFilter, isTrue);
     });
   });

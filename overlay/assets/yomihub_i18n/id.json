@@ -2203,5 +2203,13 @@
   "Chưa có thông báo nào": "Belum ada notifikasi",
   "Không phát được video": "Tidak dapat memutar video",
   "Xem chi tiết ở nút Thông báo (quả chuông)": "Lihat detail di bawah tombol Notifikasi (lonceng)",
-  "Đổi máy chủ": "Ganti server"
+  "Đổi máy chủ": "Ganti server",
+  "Bộ lọc mới – gom thành 10 nhóm thẻ gập/mở (Sắp Xếp, Tình Trạng, Quốc Gia, Thể Loại…), toàn bộ dạng ô chọn": "Filter baru – dikelompokkan dalam 10 kartu lipat (Urutan, Status, Negara, Genre…), semuanya kotak centang",
+  "Tự tắt kho tiện ích đã ngừng hoạt động?": "Nonaktifkan otomatis repositori ekstensi yang tidak aktif?",
+  "Các kho sau liên tục trả về lỗi 404 quá 7 ngày: {p0}. Bạn có muốn tự tắt (ẩn) các kho này không?": "Repositori berikut terus mengembalikan HTTP 404 lebih dari 7 hari: {p0}. Apakah Anda ingin menonaktifkannya (menyembunyikannya) secara otomatis?",
+  "Tự tắt": "Nonaktifkan",
+  "Đã tắt {p0} kho không còn hoạt động.": "Menonaktifkan {p0} repositori yang tidak aktif.",
+  "Mục truyện cần di chuyển nguồn (Migrate): mở trang chi tiết truyện → menu ⋮ → Di chuyển (Migrate) sang nguồn mới hoặc cập nhật lại cùng nguồn.": "Entri ini perlu migrasi (Migrate): buka detail judul -> menu ⋮ -> Migrasi ke sumber baru atau migrasi ulang di sumber yang sama.",
+  "Danh sách chương trên nguồn đã thay đổi: mở trang chi tiết truyện và kéo xuống để làm mới danh sách chương (hoặc mở WebView / đổi nguồn).": "Daftar bab di sumber telah berubah: buka detail judul dan tarik ke bawah untuk menyegarkan bab (atau buka WebView / ganti sumber).",
+  "Máy chủ nguồn hoặc tiện ích trả lỗi (HTTP 500): thử làm mới danh sách chương, mở WebView hoặc đổi/di chuyển nguồn.": "Server sumber atau ekstensi mengembalikan HTTP 500: coba segarkan bab, buka WebView, atau ganti/migrasi sumber."
 }

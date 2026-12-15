@@ -2203,5 +2203,13 @@
   "Chưa có thông báo nào": "अद्याप कोणतीही सूचना नाही",
   "Không phát được video": "व्हिडिओ प्ले करता आला नाही",
   "Xem chi tiết ở nút Thông báo (quả chuông)": "तपशील सूचना (घंटा) बटणाखाली पहा",
-  "Đổi máy chủ": "सर्व्हर बदला"
+  "Đổi máy chủ": "सर्व्हर बदला",
+  "Bộ lọc mới – gom thành 10 nhóm thẻ gập/mở (Sắp Xếp, Tình Trạng, Quốc Gia, Thể Loại…), toàn bộ dạng ô chọn": "नवीन फिल्टर – 10 दुमडता येणाऱ्या कार्ड्समध्ये गटबद्ध (क्रमवारी, स्थिती, देश, प्रकार…), सर्व चेकबॉक्स स्वरूपात",
+  "Tự tắt kho tiện ích đã ngừng hoạt động?": "निष्क्रिय एक्स्टेंशन रेपो आपोआप बंद करायचे का?",
+  "Các kho sau liên tục trả về lỗi 404 quá 7 ngày: {p0}. Bạn có muốn tự tắt (ẩn) các kho này không?": "खालील रेपो 7 दिवसांपेक्षा जास्त काळ HTTP 404 त्रुटी देत आहेत: {p0}. तुम्हाला ते आपोआप बंद (लपवायचे) करायचे आहेत का?",
+  "Tự tắt": "बंद करा",
+  "Đã tắt {p0} kho không còn hoạt động.": "{p0} निष्क्रिय रेपॉजिटरीज बंद केल्या.",
+  "Mục truyện cần di chuyển nguồn (Migrate): mở trang chi tiết truyện → menu ⋮ → Di chuyển (Migrate) sang nguồn mới hoặc cập nhật lại cùng nguồn.": "या नोंदीचे स्थलांतर (Migrate) करणे आवश्यक आहे: शीर्षकाचा तपशील उघडा -> मेनू ⋮ -> नवीन स्रोतावर स्थलांतरित करा किंवा त्याच स्रोतामध्ये पुन्हा स्थलांतरित करा.",
+  "Danh sách chương trên nguồn đã thay đổi: mở trang chi tiết truyện và kéo xuống để làm mới danh sách chương (hoặc mở WebView / đổi nguồn).": "स्रोतावरील प्रकरणांची यादी बदलली आहे: प्रकरणे रिफ्रेश करण्यासाठी शीर्षकाचा तपशील उघडा आणि खाली ओढा (किंवा WebView उघडा / स्रोत बदला).",
+  "Máy chủ nguồn hoặc tiện ích trả lỗi (HTTP 500): thử làm mới danh sách chương, mở WebView hoặc đổi/di chuyển nguồn.": "स्रोत सर्व्हर किंवा एक्स्टेंशनने HTTP 500 परत केले: प्रकरणे रिफ्रेश करण्याचा, WebView उघडण्याचा किंवा स्रोत बदलण्याचा/स्थलांतरित करण्याचा प्रयत्न करा."
 }
