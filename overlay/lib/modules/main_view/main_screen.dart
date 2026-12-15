@@ -1633,11 +1633,10 @@ class _UpdatesBadgeWidget extends ConsumerWidget {
   }
 }
 
-/// The top of the TV nav rail: the app glyph over a beta flag.
+/// The top of the TV nav rail: the app logo over a beta flag.
 ///
-/// Uses the bare glyph asset rather than the app icon, tinted with the theme
-/// accent, so it carries no white tile of its own into a dark rail and follows
-/// whatever accent the user picked.
+/// 0.7.3.1: the original YomiHub.png logo (white rounded tile, untinted) –
+/// [yomiLogoAsset]; only the beta flag follows the theme accent.
 class _TvRailHeader extends StatelessWidget {
   const _TvRailHeader();
 

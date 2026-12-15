@@ -124,6 +124,11 @@ void main() {
         expect(src, contains('yomiLogoAsset'), reason: p);
       }
       expect(File('assets/app_icons/icon.png').existsSync(), isTrue);
+      // màn chờ: logo gốc hiện trọn, chỉ bo tròn – không phóng to cắt mép
+      final splash = File('lib/yomihub/splash/yomi_splash.dart').readAsStringSync();
+      expect(splash, isNot(contains('Transform.scale(')));
+      expect(splash, contains('fit: BoxFit.contain'));
+      expect(splash, contains('BorderRadius.circular(r)'));
     });
   });
 }

@@ -245,7 +245,6 @@ class _YomiSplashState extends State<YomiSplash> with TickerProviderStateMixin {
 
   Widget _logo(double t) {
     final pulse = 0.5 + 0.5 * math.sin(t * math.pi * 4);
-    final morph = _seg(t, 0.05, 0.35, Curves.easeInOutCubic);
     const size = 132.0;
     // 0.0 × size = square → 0.5 × size = full circle
     final r = YomiSplash.morphRadius(t, size);
@@ -262,17 +261,15 @@ class _YomiSplashState extends State<YomiSplash> with TickerProviderStateMixin {
           ),
         ],
       ),
+      // 0.7.3.1 (chủ dự án 15/12): logo gốc YomiHub.png hiện trọn – chỉ bo tròn
+      // dần (vuông → tròn), không phóng to cắt mép, giữ nền trắng của ảnh.
       child: ClipRRect(
         borderRadius: BorderRadius.circular(r),
-        child: Transform.scale(
-          // crops the icon's white rim while it becomes round
-          scale: 1.0 + 0.14 * morph,
-          child: const Image(
-            image: _logoImg,
-            fit: BoxFit.cover,
-            gaplessPlayback: true,
-            filterQuality: FilterQuality.medium,
-          ),
+        child: const Image(
+          image: _logoImg,
+          fit: BoxFit.contain,
+          gaplessPlayback: true,
+          filterQuality: FilterQuality.medium,
         ),
       ),
     );
