@@ -43,3 +43,7 @@
 | 20:36–20:39 | Claude | AVD Android 6 (APK lần 6, AAR dựng lại) ĐẠT | XONG |
 | 21:06 | Chủ dự án | "Vẫn tự lưu tiến độ 5 phút 1 lần chứ" → xác nhận autosave 5 phút (21:04), commit b54007e (ghi chú audit) push exit 0 | XONG |
 | 21:13 | Claude | Note 9 lần 7: màn chờ logo gốc – ĐẠT | XONG |
+| 21:44–22:15 | Claude | Lần 7: đóng trình cài còn mở → pack, a6build, a6copy, verify exit 0; .wgt ký | XONG |
+| 22:22–22:38 | Claude | **Release v0.7.3.1** 20/20, digest 18/18, latest; README; Website 043a256; tests/0.7.3.1 | XONG |
+| 22:41 | Claude | Xoá 26 tệp bản cũ sau khi khớp digest GitHub (quy tắc 19:38); giữ symbols/qa/a6_restore (chưa có trên GitHub) | XONG |
+| 22:45 | Claude | Thống kê, TECHNICAL_UPDATE_NOTES, Second Brain 11/12; tắt tự lưu + lời nhắc | XONG |

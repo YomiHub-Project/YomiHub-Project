@@ -136,3 +136,9 @@ Danh sách kiểm:
 - Release `v0.7.3` (id 482813175, 20 asset, digest khớp), README (6f76376), `tests/0.7.3`, Yomi-Website 69356e3 (VI/EN). Đã xoá bản 0.7.2 (output, bộ cài), symbols 0.6.0–0.7.1, qa*, `_to_delete*`, APK/so/aar cũ trong audit (giữ symbols_072 + 073).
 - Đã tắt: autosave 073 (`jobs/STOP_AUTOSAVE_073`), AVD, lời nhắc 1 giờ. Runner job + Task Scheduler `YomiHub runners` vẫn bật (phiên sau dùng ngay).
 - Việc cho 0.7.4: bản vá C4 `audit/audit-0.7.3/pending_074/c4_runtime_tv_hide.patch` (chủ dự án quyết: APK điện thoại cài lên TV có được bật lại Comic/Novel không); đo lại treo trình phát 14,6 s; `LocalLibraryScanner` "Permission denied" thẻ SD; cài `.wgt` lên Samsung TV thật; WordPress chưa cập nhật (menu Yomi-VPN).
+
+## Trạng thái bàn giao 15/12/2026 22:45 – YomiHub 0.7.3.1 ĐÃ PHÁT HÀNH
+- Release `v0.7.3.1` (id 483440943, tag 4b15f19, 20 asset, digest khớp), README, Yomi-Website 043a256, `tests/0.7.3.1` f57d8d1. `output/` chỉ còn `0.7.3.1`.
+- Chưa xoá vì chưa có trên GitHub (quy tắc 19:38): `D:\yh\symbols_*` (≤0.7.2), `D:\yh\qa*`, `audit/audit-0.7.3.1/a6_restore/` – chủ dự án quyết hoặc đưa lên GitHub trước.
+- Đầu vào Android 6 `audit/audit-0.5.8/android6/` đã khôi phục đủ (xem `AAR_YH23_README.md`) – không xoá.
+- Việc cho 0.7.4: chạy thử VPN WireGuard/Tor trên Android 6 thật với AAR dựng lại; `BoxFit.contain` cho logo ở Thêm/Giới thiệu/màn tải (Copilot C5 Thấp); tiêu điểm D-pad tới nút Cài đặt/Short trên TV (Copilot C3 chưa xác minh); việc tồn 0.7.3 (pending_074 C4, treo 14,6 s, LocalLibraryScanner).
