@@ -779,10 +779,10 @@ class _MyAppState extends ConsumerState<MyApp>
                       if (context.mounted) Navigator.of(context).pop();
 
                       final tvOnly = isTv || kIsTvBuild;
-                      final targetUrls = [
-                        if (!tvOnly) ...mangaRepoUrls ?? [],
-                        ...animeRepoUrls ?? [],
-                        if (!tvOnly) ...novelRepoUrls ?? [],
+                      final targetUrls = <String>[
+                        if (!tvOnly) ...?mangaRepoUrls,
+                        ...?animeRepoUrls,
+                        if (!tvOnly) ...?novelRepoUrls,
                       ];
                       if (targetUrls.isEmpty) {
                         botToast(l10n.unsupported_repo);
