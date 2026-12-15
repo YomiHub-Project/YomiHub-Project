@@ -509,23 +509,17 @@ void main() {
     String asset(WidgetTester tester) =>
         (logo(tester).image as AssetImage).assetName;
 
-    testWidgets('is the silhouette, tinted white, on a dark theme', (
-      tester,
-    ) async {
-      await pump(tester, brightness: Brightness.dark);
-      expect(asset(tester), 'assets/app_icons/icon-glyph.png');
-      expect(logo(tester).color, Colors.white);
-    });
-
-    testWidgets('is the same silhouette, tinted black, on a light theme', (
-      tester,
-    ) async {
-      // The mark is a silhouette, so it vanishes into one background or the
-      // other unless the tint is flipped with the theme.
-      await pump(tester, brightness: Brightness.light);
-      expect(asset(tester), 'assets/app_icons/icon-glyph.png');
-      expect(logo(tester).color, Colors.black);
-    });
+    // 0.7.3.1 (chủ dự án 15/12): the mark is the original YomiHub.png logo
+    // with its white rounded tile, never a redrawn, tinted silhouette.
+    for (final brightness in Brightness.values) {
+      testWidgets('is the original logo, untinted, on a ${brightness.name} theme', (
+        tester,
+      ) async {
+        await pump(tester, brightness: brightness);
+        expect(asset(tester), 'assets/app_icons/icon.png');
+        expect(logo(tester).color, isNull);
+      });
+    }
   });
 
   group('on a TV', () {
