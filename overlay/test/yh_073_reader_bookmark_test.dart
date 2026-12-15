@@ -29,6 +29,7 @@ void main() {
         status: Status.ongoing,
         description: '',
         isLocalArchive: true,
+        sourceId: 1,
       )..id = 1;
       final chapter = Chapter(mangaId: 1, name: 'Ch.1', url: 'u1')
         ..id = 10
