@@ -1,0 +1,16 @@
+15/12 15:44:00 BAT DAU lan 1 (Claude): logo goc + Thong bao trong Hoat dong + nut Cai dat/Short trang tien ich
+15/12 15:44:01 Loc buoc theo RunSteps: sync, test, apk, tv, wintest, win, pack, a6build, a6copy, verify
+15/12 15:44:01 === BAT DAU dung bo goi chinh 0.7.3.1 ===
+15/12 15:44:01 --> buoc sync
+15/12 15:44:53 <-- buoc sync exit=0 (1 phut)
+15/12 15:44:53 --> buoc test
+15/12 15:57:27 <-- buoc test exit=1 (13 phut)
+15/12 15:57:27 DUNG vi buoc test loi
+15/12 15:58:16 lan 2 (Claude): test yh_056_a phu de ve cham 1 khung khi may ban -> cho them, chay lai tu buoc sync
+15/12 15:58:18 Loc buoc theo RunSteps: sync, test, apk, tv, wintest, win, pack, a6build, a6copy, verify
+15/12 15:58:18 === BAT DAU dung bo goi chinh 0.7.3.1 ===
+15/12 15:58:18 --> buoc sync
+15/12 15:59:32 <-- buoc sync exit=0 (1 phut)
+15/12 15:59:32 --> buoc test
+15/12 16:10:51 <-- buoc test exit=0 (11 phut)
+15/12 16:10:51 --> buoc apk
