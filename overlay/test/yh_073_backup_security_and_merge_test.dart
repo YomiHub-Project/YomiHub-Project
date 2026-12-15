@@ -214,7 +214,7 @@ void main() {
       expect(ChapterOrigins.preferredSource(202), '5|SrcA|vi');
     });
 
-    test('backup.dart enforces backupBrowserHistory toggle; cloud keeps the user's section-8 choice', () {
+    test('backup.dart enforces backupBrowserHistory toggle; cloud keeps the user section-8 choice', () {
       final f = File('lib/modules/more/data_and_storage/providers/backup.dart');
       final src = (f.existsSync()
               ? f
