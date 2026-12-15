@@ -61,6 +61,9 @@ void main() {
 
       YomiDeadRepos.logGoneSummaryOnce(dead1, invalid: false, now: day1);
       expect(logs.length, 1);
+      // Mốc ngày được lưu xuống Hive bất đồng bộ; một lần mở lại app thật cách
+      // xa hơn nhiều so với vài ms này (Claude 0.7.3).
+      await Future<void>.delayed(const Duration(milliseconds: 300));
 
       // Simulate reopening the app 30 minutes later on the same day.
       YomiDeadRepos.resetSessionLogsForTest();

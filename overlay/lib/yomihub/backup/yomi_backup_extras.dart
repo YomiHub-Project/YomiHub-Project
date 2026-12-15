@@ -130,9 +130,14 @@ class YomiBackupExtras {
       if (name == 'yomihub_browser_history' && !YomiPrefs.get<bool>('backupBrowserHistory', true)) continue;
       if (name == 'yomihub_vpn' && !backupVpn) continue;
       try {
+        // 0.7.3: hộp lịch sử trình duyệt là Box<String> (BrowserHistory._box);
+        // mở nó ở kiểu dynamic ở đây làm Hive.box<String>() sau đó ném lỗi →
+        // lịch sử web không ghi/đọc được tới khi mở lại app (test r1/B phát hiện).
         final box = Hive.isBoxOpen(name)
             ? Hive.box(name)
-            : await YomiHive.open(name);
+            : name == BrowserHistory.boxName
+                ? await YomiHive.open<String>(name)
+                : await YomiHive.open(name);
         // Login tokens / private keys only when the user ticked
         // "include sensitive settings" (same switch as tracker tokens).
         if (!includeSensitive && name == 'yomihub_trackers') continue;

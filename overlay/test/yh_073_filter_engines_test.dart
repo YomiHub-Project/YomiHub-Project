@@ -57,7 +57,7 @@ void main() {
       expect(find.byWidgetPredicate((w) => w is DropdownButton), findsNothing);
       expect(find.byType(FilterChip), findsNothing);
       expect(find.text('Hành động'), findsOneWidget);
-      expect(find.text('Nhóm con'), findsOneWidget);
+      expect(find.textContaining('Nhóm con'), findsOneWidget); // tiêu đề có số mục đang chọn: "Nhóm con (1)"
       expect(find.text('Nhật'), findsOneWidget);
       expect(find.widgetWithText(TextField, 'abc'), findsOneWidget);
 

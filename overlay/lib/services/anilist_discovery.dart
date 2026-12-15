@@ -221,15 +221,18 @@ List<String> cleanDiscoverySearchVariants(String title) {
   }
 
   add(title);
-  final stripped = title
+  String clean(String s) => s
       .replaceAll(RegExp(r'\[[^\]]*\]|\([^)]*\)|\{[^}]*\}'), ' ')
       .replaceAll(
         RegExp(r'\s*[-–—]\s*(chap(ter)?|chương|tập|ep|episode|vol)\b.*$', caseSensitive: false),
         '',
       );
-  add(stripped);
-  for (final part in stripped.split(RegExp(r'\s*[|/;]\s*'))) {
-    if (part.trim().length >= 3) add(part);
+  add(clean(title));
+  // 0.7.3: tách tên phụ ("A - Chapter 1 | B") TRƯỚC khi bỏ hậu tố chương –
+  // trước đây hậu tố "- Chapter …$" xoá luôn phần sau dấu '|'.
+  for (final part in title.split(RegExp(r'\s*[|/;]\s*'))) {
+    final c = clean(part);
+    if (c.trim().length >= 3) add(c);
   }
   return out;
 }

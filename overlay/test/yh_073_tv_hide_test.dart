@@ -29,7 +29,7 @@ void main() {
       );
       expect(
         libraryHubTabs(order: order, hidden: const [], tv: false).length,
-        6,
+        4, // kLibraryHubRoutes: Manga/Anime/Novel/Play Books (Booru, Tủ Sách là mục riêng)
       );
     });
 

@@ -148,22 +148,19 @@ class YomiDeadRepos {
     DateTime? last = _lastDeadLogMem;
     if (YomiPrefs.isOpen) {
       final raw = _all()[_lastDeadLogKey];
-      if (raw is int) {
-        last = DateTime.fromMillisecondsSinceEpoch(raw);
-      } else {
-        last = null;
-      }
+      if (raw is int) last = DateTime.fromMillisecondsSinceEpoch(raw);
     }
     if (last != null && current.difference(last) < removalHintEvery) {
       return false;
     }
     _lastDeadLogMem = current;
     if (YomiPrefs.isOpen) {
-      unawaited(_serialized(() async {
-        final all = _all();
-        all[_lastDeadLogKey] = current.millisecondsSinceEpoch;
-        await YomiPrefs.set(_key, all);
-      }));
+      // 0.7.3: ghi ngay (Hive cập nhật bộ nhớ đồng bộ trong put, chỉ phần ghi
+      // đĩa là bất đồng bộ) – hàng đợi _serialized trước đây hoãn ghi nên lần
+      // gọi kế tiếp (mở lại app nhanh / test r1-L) vẫn thấy chưa có mốc → 2 dòng.
+      final all = _all();
+      all[_lastDeadLogKey] = current.millisecondsSinceEpoch;
+      unawaited(YomiPrefs.set(_key, all));
     }
     return true;
   }
