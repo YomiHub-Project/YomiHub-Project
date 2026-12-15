@@ -555,11 +555,8 @@ class _OnboardingScreenState extends ConsumerState<_OnboardingBody>
             crossAxisAlignment: CrossAxisAlignment.stretch,
             mainAxisSize: MainAxisSize.min,
             children: [
-              // The app's own mark rather than a stock glyph. icon.png is
-              // the bare silhouette, tinted against the background the same
-              // way the More and About screens tint it. The full colour
-              // icons are drawn on a white tile, which reads as a bright
-              // block on a dark theme, so they are not used here.
+              // 0.7.3.1: the original YomiHub.png logo (white rounded tile,
+              // untinted), the same image as the More and About screens.
               Image.asset(
                 yomiLogoAsset,
                 height: isTv ? 96 : 80,
