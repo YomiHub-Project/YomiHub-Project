@@ -71,6 +71,9 @@ IDI_APP_ICON            ICON                    "resources\\app_icon.ico"
 // build the ProductVersion string is "0.5.6.1+49", so package_info_plus (splits on '+') reports 0.5.6.1.
 #if defined(FLUTTER_VERSION_MAJOR) && FLUTTER_VERSION_MAJOR == 0 && FLUTTER_VERSION_MINOR == 5 && FLUTTER_VERSION_PATCH == 6 && FLUTTER_VERSION_BUILD == 49
 #define VERSION_AS_STRING "0.5.6.1+49"
+// YomiHub 0.7.3.1: --build-name 0.7.3 --build-number 10068 -> "0.7.3.1+10068" (cung cach 0.5.6.1).
+#elif defined(FLUTTER_VERSION_MAJOR) && FLUTTER_VERSION_MAJOR == 0 && FLUTTER_VERSION_MINOR == 7 && FLUTTER_VERSION_PATCH == 3 && FLUTTER_VERSION_BUILD == 10068
+#define VERSION_AS_STRING "0.7.3.1+10068"
 #elif defined(FLUTTER_VERSION)
 #define VERSION_AS_STRING FLUTTER_VERSION
 #else

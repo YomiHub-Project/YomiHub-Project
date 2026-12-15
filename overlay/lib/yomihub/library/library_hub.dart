@@ -17,7 +17,9 @@ const kLibraryHubNav = '_libraryHub';
 /// YomiHub 0.7.2: nút Thông báo – luôn đứng ngay sau (dưới) Thư viện.
 const kNoticesNav = '/notifications';
 
-/// Pseudo destination "Hoạt động" (Updates + History, Mangayomi layout).
+/// Pseudo destination "Hoạt động" (Thông báo + Updates + History, Mangayomi
+/// layout). YomiHub 0.7.3.1: Thông báo là tab đầu của nhóm này (chủ dự án
+/// 15/12/2026: "mục Thông Báo và mục Hoạt Động ... hợp nhất với nhau").
 const kActivityNav = '_activity';
 
 /// The routes grouped under "Thư Viện", in their default order.
@@ -28,8 +30,8 @@ const kLibraryHubRoutes = <String>[
   '/playBooks',
 ];
 
-/// The routes grouped under "Hoạt động".
-const kActivityRoutes = <String>['/updates', '/history'];
+/// The routes grouped under "Hoạt động" (0.7.3.1: + Thông báo, đứng đầu).
+const kActivityRoutes = <String>[kNoticesNav, '/updates', '/history'];
 
 /// The only library kept on Android TV (sheet row 13: TV = Film & Movie).
 const kLibraryHubTvRoute = '/AnimeLibrary';
@@ -43,7 +45,7 @@ bool _hidden(String nav, List<String> hidden) =>
 bool isLibraryHubRoute(String? location) =>
     location != null && kLibraryHubRoutes.contains(location);
 
-/// Whether [location] is Updates or History.
+/// Whether [location] is Thông báo, Updates or History.
 bool isActivityRoute(String? location) =>
     location != null && kActivityRoutes.contains(location);
 
@@ -66,10 +68,11 @@ List<String> libraryHubTabs({
   ];
 }
 
-/// The sub-tabs of "Hoạt động" in the Mangayomi layout: Updates and History
-/// in the user's [order]. Empty unless both are visible ("a group with
-/// fewer than two visible members is left alone"), on TV (which keeps one
-/// destination per route, as upstream) and in the classic layout.
+/// The sub-tabs of "Hoạt động" in the Mangayomi layout: Thông báo first
+/// (0.7.3.1), then Updates and History in the user's [order]. Empty with
+/// fewer than two visible members ("a group with fewer than two visible
+/// members is left alone"), on TV (which keeps one destination per route,
+/// as upstream) and in the classic layout.
 List<String> activityTabs({
   required List<String> order,
   required List<String> hidden,
@@ -78,8 +81,12 @@ List<String> activityTabs({
 }) {
   if (!modern || tv) return const [];
   final tabs = [
+    if (!_hidden(kNoticesNav, hidden)) kNoticesNav,
     for (final r in order)
-      if (kActivityRoutes.contains(r) && !_hidden(r, hidden)) r,
+      if (r != kNoticesNav &&
+          kActivityRoutes.contains(r) &&
+          !_hidden(r, hidden))
+        r,
   ];
   return tabs.length < 2 ? const [] : tabs;
 }
@@ -127,11 +134,16 @@ List<String> buildMainNav({
     out.insert(0, kLibraryHubNav);
   }
   // 0.7.2: chuông Thông báo ngay sau Thư viện (thanh dọc: ngay dưới).
+  // 0.7.3.1: khi đã gộp vào "Hoạt động", chính mục Hoạt động (có tab
+  // Thông báo) đứng ở chỗ đó và không còn nút Thông báo riêng.
   out.remove(kNoticesNav);
+  if (activity.isNotEmpty && !activity.contains(kNoticesNav)) return out;
+  final entry = activity.isNotEmpty ? kActivityNav : kNoticesNav;
+  out.remove(kActivityNav);
   final lib = out.indexOf(kLibraryHubNav);
   // Không có Thư viện (mọi thư viện tắt): đặt sau mục đầu tiên để tab mở
   // mặc định vẫn là mục đầu như trước, không phải Thông báo.
-  out.insert(lib != -1 ? lib + 1 : (out.isEmpty ? 0 : 1), kNoticesNav);
+  out.insert(lib != -1 ? lib + 1 : (out.isEmpty ? 0 : 1), entry);
   return out;
 }
 
@@ -181,7 +193,9 @@ class YomiLibraryHub {
     if (isLibraryHubRoute(location)) {
       return tabs.length > 1 ? tabs : const [];
     }
-    if (isActivityRoute(location)) return activity;
+    // 0.7.3.1: chỉ hiện dải tab cho đúng thành viên của nhóm (Lịch sử mở từ
+    // "Thêm" ở bố cục cũ không mang dải Hoạt động).
+    if (activity.contains(location)) return activity;
     return const [];
   }
 

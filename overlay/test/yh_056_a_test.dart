@@ -463,7 +463,7 @@ void main() {
       expect(YomiUi.style, YomiUiStyle.classic);
     });
 
-    test('classic: no History tab; modern: Updates + History → Activity', () {
+    test('classic: no History tab; modern: Thông báo + Updates + History → Activity', () {
       final classic = buildMainNav(
         order: _order,
         hidden: const ['/trackerLibrary'],
@@ -477,7 +477,10 @@ void main() {
         modern: true,
       );
       expect(classic, [kLibraryHubNav, kNoticesNav, '/booru', '/updates', '/browse', '/more']);
-      expect(modern, [kLibraryHubNav, kNoticesNav, '/booru', kActivityNav, '/browse', '/more']);
+      // 0.7.3.1: Thông báo gộp vào Hoạt động, mục này đứng ngay sau Thư viện
+      expect(modern, [kLibraryHubNav, kActivityNav, '/booru', '/browse', '/more']);
+      expect(modern.contains(kNoticesNav), isFalse);
+      expect(navKeyForLocation(kNoticesNav, modern), kActivityNav);
       expect(navKeyForLocation('/history', modern), kActivityNav);
       expect(navKeyForLocation('/updates', modern), kActivityNav);
       // classic: History is opened from "More" and is not on the bar
@@ -486,7 +489,7 @@ void main() {
     });
 
     test('modern: a group needs two visible members (Mangayomi rule)', () {
-      // History switched off → Updates keeps its own entry
+      // 0.7.3.1: History switched off → Thông báo + Updates still group
       expect(
         buildMainNav(
           order: _order,
@@ -494,20 +497,39 @@ void main() {
           tv: false,
           modern: true,
         ),
-        [kLibraryHubNav, kNoticesNav, '/booru', '/updates', '/browse', '/more'],
+        [kLibraryHubNav, kActivityNav, '/booru', '/browse', '/more'],
       );
       expect(
         activityTabs(
           order: _order,
-          hidden: const ['/updates'],
+          hidden: const ['/history'],
+          tv: false,
+          modern: true,
+        ),
+        [kNoticesNav, '/updates'],
+      );
+      // Updates + History switched off → only Thông báo → no group, bell stays
+      expect(
+        activityTabs(
+          order: _order,
+          hidden: const ['/updates', '/history'],
           tv: false,
           modern: true,
         ),
         isEmpty,
       );
       expect(
+        buildMainNav(
+          order: _order,
+          hidden: const ['/updates', '/history', '/trackerLibrary'],
+          tv: false,
+          modern: true,
+        ),
+        [kLibraryHubNav, kNoticesNav, '/booru', '/browse', '/more'],
+      );
+      expect(
         activityTabs(order: _order, hidden: const [], tv: false, modern: true),
-        ['/updates', '/history'],
+        [kNoticesNav, '/updates', '/history'],
       );
       // classic layout and Android TV never group Updates + History
       expect(
@@ -530,12 +552,16 @@ void main() {
     });
 
     test('modern: Activity opens the member used last and shows its strip', () {
-      YomiLibraryHub.activity = const ['/updates', '/history'];
+      YomiLibraryHub.activity = const [kNoticesNav, '/updates', '/history'];
       YomiLibraryHub.lastActivity = null;
-      expect(YomiLibraryHub.resolve(kActivityNav), '/updates');
+      expect(YomiLibraryHub.resolve(kActivityNav), kNoticesNav);
       YomiLibraryHub.visit('/history');
       expect(YomiLibraryHub.resolve(kActivityNav), '/history');
-      expect(YomiLibraryHub.stripFor('/history'), ['/updates', '/history']);
+      expect(YomiLibraryHub.stripFor('/history'), [kNoticesNav, '/updates', '/history']);
+      expect(YomiLibraryHub.stripFor(kNoticesNav), [kNoticesNav, '/updates', '/history']);
+      // a route outside the group (classic: History from "More") gets no strip
+      YomiLibraryHub.activity = const [kNoticesNav, '/updates'];
+      expect(YomiLibraryHub.stripFor('/history'), isEmpty);
       YomiLibraryHub.activity = const [];
       expect(YomiLibraryHub.resolve(kActivityNav), isNull);
       expect(YomiLibraryHub.stripFor('/history'), isEmpty);

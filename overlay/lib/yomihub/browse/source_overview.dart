@@ -16,10 +16,14 @@ import 'package:mangayomi/modules/widgets/manga_image_card_widget.dart';
 import 'package:mangayomi/repositories/manga_repository.dart';
 import 'package:mangayomi/services/get_latest_updates.dart';
 import 'package:mangayomi/services/get_popular.dart';
+import 'package:mangayomi/services/get_filter_list.dart';
+import 'package:mangayomi/services/get_source_baseurl.dart';
+import 'package:mangayomi/providers/l10n_providers.dart';
 import 'package:mangayomi/services/supports_latest.dart';
 import 'package:mangayomi/utils/platform_utils.dart';
 import 'package:mangayomi/yomihub/i18n/yomi_tr.dart';
 import 'package:mangayomi/yomihub/library/library_template.dart';
+import 'package:mangayomi/yomihub/player/yomi_shorts.dart';
 
 /// Shared library lookup index for source browse screens so duplicate DB rows
 /// (e.g. a non-favorite browse stub with lower id beside a favorited entry)
@@ -100,7 +104,46 @@ class _YhSourceOverviewScreenState
   StreamSubscription<List<Manga>>? _mangaStreamSub;
   YhSourceLibraryIndex _libraryIndex = YhSourceLibraryIndex(const {});
 
-  Source get source => widget.source;
+  // 0.7.3.1: đổi được sau khi mở Cài đặt tiện ích (trả về Source mới).
+  late Source source = widget.source;
+
+  /// 0.7.3.1 (chủ dự án 15:26): nút "Short" như bố cục cũ cho tiện ích có
+  /// Short Video (YouTube, FikFap, ép chế độ Short…).
+  late final List<dynamic> _filters = () {
+    if (source.isLocal == true) return const <dynamic>[];
+    try {
+      return getFilterList(source: source);
+    } catch (_) {
+      return const <dynamic>[];
+    }
+  }();
+
+  bool get _shortsOk {
+    try {
+      return YomiShorts.supports(source, filters: _filters);
+    } catch (_) {
+      return false;
+    }
+  }
+
+  void _openWebView(BuildContext context) {
+    final baseUrl = ref.read(sourceBaseUrlProvider(source: source));
+    context.push(
+      '/mangawebview',
+      extra: <String, dynamic>{
+        'url': baseUrl,
+        'sourceId': source.id.toString(),
+        'title': '',
+      },
+    );
+  }
+
+  /// 0.7.3.1 (chủ dự án 15/12/2026 15:17): "Mẫu Extension" bị mất nút Cài đặt
+  /// của tiện ích (bố cục cũ để trong menu ⋮) – nay là nút bánh răng trên thanh trên.
+  Future<void> _openSettings(BuildContext context) async {
+    final res = await context.push('/extension_detail', extra: source);
+    if (res is Source && mounted) setState(() => source = res);
+  }
 
   @override
   void initState() {
@@ -140,6 +183,20 @@ class _YhSourceOverviewScreenState
               extra: (source, ''),
             ),
           ),
+          if (source.isLocal != true)
+            IconButton(
+              key: const ValueKey('yh_source_overview_webview'),
+              tooltip: context.l10n.open_in_browser,
+              icon: const Icon(Icons.public),
+              onPressed: () => _openWebView(context),
+            ),
+          if (source.isLocal != true)
+            IconButton(
+              key: const ValueKey('yh_source_overview_settings'),
+              tooltip: context.l10n.settings,
+              icon: const Icon(Icons.settings_outlined),
+              onPressed: () => _openSettings(context),
+            ),
           IconButton(
             tooltip: tr('Bố cục cũ (danh sách đầy đủ)'),
             icon: const Icon(Icons.view_module_outlined),
@@ -156,7 +213,22 @@ class _YhSourceOverviewScreenState
         },
         child: ListView(
           children: [
-            YhFilterBar(onFilter: () => _full(context, filter: true)),
+            YhFilterBar(
+              onFilter: () => _full(context, filter: true),
+              extra: [
+                if (_shortsOk)
+                  FilledButton.tonalIcon(
+                    key: const ValueKey('yh_source_overview_short'),
+                    onPressed: () => Navigator.of(context).push(
+                      MaterialPageRoute(
+                        builder: (_) => YomiShortsScreen(source: source),
+                      ),
+                    ),
+                    icon: const Icon(Icons.smart_display_outlined),
+                    label: const Text('Short'),
+                  ),
+              ],
+            ),
             const SizedBox(height: 4),
             _SourceRow(
               title: tr('Phổ Biến'),

@@ -1,6 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- YomiHub 0.7.2 (phương án A, chủ dự án 14/12/2026): huy hiệu tròn phủ kín vùng hiển thị,
-     nền gradient màu logo (không còn tấm trắng); monochrome = biểu tượng theo chủ đề (Android 13+). -->
+<!-- YomiHub 0.7.3.1 (chủ dự án 15/12/2026): logo gốc YomiHub.png giữ nguyên tấm trắng bo góc;
+     nền trắng + cả tấm làm foreground, huy hiệu nằm trong vùng an toàn 66 dp;
+     monochrome = biểu tượng theo chủ đề (Android 13+). -->
 <adaptive-icon xmlns:android="http://schemas.android.com/apk/res/android">
     <background android:drawable="@mipmap/launcher_background" />
     <foreground android:drawable="@mipmap/launcher_foreground" />

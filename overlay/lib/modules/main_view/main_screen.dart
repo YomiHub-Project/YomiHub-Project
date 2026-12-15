@@ -348,6 +348,13 @@ class _MainScreenState extends ConsumerState<MainScreen> {
         icon: Icons.local_library_outlined,
         selectedIcon: Icons.local_library,
       ),
+      // 0.7.3.1: Thông báo là tab đầu của "Hoạt động".
+      '/notifications' => LibraryHubTab(
+        route: route,
+        label: tr('Thông báo'),
+        icon: Icons.notifications_none,
+        selectedIcon: Icons.notifications,
+      ),
       '/updates' => LibraryHubTab(
         route: route,
         label: l10n.updates,
@@ -698,10 +705,12 @@ class _MainScreenState extends ConsumerState<MainScreen> {
         selectedIcon: _UpdatesBadgeWidget(
           icon: const Icon(Icons.new_releases),
           ref: ref,
+          withNotices: YomiLibraryHub.activity.contains(kNoticesNav),
         ),
         icon: _UpdatesBadgeWidget(
           icon: const Icon(Icons.new_releases_outlined),
           ref: ref,
+          withNotices: YomiLibraryHub.activity.contains(kNoticesNav),
         ),
         label: Padding(
           padding: const EdgeInsets.only(top: 5),
@@ -938,10 +947,12 @@ class _MainScreenState extends ConsumerState<MainScreen> {
         selectedIcon: _UpdatesBadgeWidget(
           icon: const Icon(Icons.new_releases),
           ref: ref,
+          withNotices: YomiLibraryHub.activity.contains(kNoticesNav),
         ),
         icon: _UpdatesBadgeWidget(
           icon: const Icon(Icons.new_releases_outlined),
           ref: ref,
+          withNotices: YomiLibraryHub.activity.contains(kNoticesNav),
         ),
         label: tr('Hoạt động'),
       );
@@ -1567,14 +1578,30 @@ class _ExtensionBadgeWidget extends ConsumerWidget {
 }
 
 class _UpdatesBadgeWidget extends ConsumerWidget {
-  const _UpdatesBadgeWidget({required this.icon, required this.ref});
+  const _UpdatesBadgeWidget({
+    required this.icon,
+    required this.ref,
+    this.withNotices = false,
+  });
 
   final Widget icon;
   final WidgetRef ref;
 
+  /// 0.7.3.1: "Hoạt động" có tab Thông báo – huy hiệu cộng cả số thông báo
+  /// chưa đọc (trước đây nằm trên nút chuông riêng).
+  final bool withNotices;
+
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final hideItems = ref.watch(hideItemsStateProvider);
+    if (!withNotices) return _updates(hideItems, 0);
+    return ValueListenableBuilder<int>(
+      valueListenable: YhNotificationCenter.unread,
+      builder: (context, n, _) => _updates(hideItems, n),
+    );
+  }
+
+  Widget _updates(List<String> hideItems, int notices) {
 
     return StreamBuilder(
       stream: updateRepository.watchUnreadExcludingHiddenItemTypes(
@@ -1583,11 +1610,10 @@ class _UpdatesBadgeWidget extends ConsumerWidget {
         hideNovel: _isNavHidden("/NovelLibrary", hideItems),
       ),
       builder: (context, snapshot) {
-        if (!snapshot.hasData || snapshot.data!.isEmpty) {
-          return icon;
-        }
-
-        return Badge(label: Text("${snapshot.data!.length}"), child: icon);
+        final total =
+            notices + (snapshot.hasData ? snapshot.data!.length : 0);
+        if (total <= 0) return icon;
+        return Badge(label: Text(total > 999 ? '999+' : '$total'), child: icon);
       },
     );
   }
