@@ -32,3 +32,4 @@
 - **Bộ lọc tiện ích (từ 0.6.0, yêu cầu chủ dự án 19/11):** mọi lựa chọn trong bộ lọc của mọi kiểu tiện ích phải là ô chọn (checkbox) – không thêm lại dropdown/chip. Widget dùng chung: `overlay/lib/yomihub/filters/filter_checkbox.dart`.
 - **Dọn máy sau phát hành (15/12/2026):** Release mới kiểm đủ → xoá hẳn bản cũ ngay (không để trong `_to_delete/`), chỉ giữ tệp quan trọng – chi tiết ở 07 (mục 15/12).
 - **Trạng thái mới nhất:** 0.7.3 đã phát hành 15/12/2026 14:23 (Release v0.7.3, 20 asset); việc để 0.7.4 ở 11 (mục bàn giao 15/12) và `audit/audit-0.7.3/pending_074/`.
+- **Xoá tệp (15/12/2026 19:38, chủ dự án):** chỉ xoá tệp đã chắc chắn có trên GitHub (đã commit + push, hoặc là asset Release đã kiểm). Tệp bị gitignore (cả `audit/`) chưa lên GitHub thì không xoá. Chi tiết ở 07.
