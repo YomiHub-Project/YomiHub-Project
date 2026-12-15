@@ -17,8 +17,7 @@ class LoadingIcon extends StatelessWidget {
       backgroundColor: theme.scaffoldBackgroundColor,
       body: Center(
         child: Image.asset(
-          appIconAssets[2],
-          color: theme.colorScheme.onSurface,
+          yomiLogoAsset,
           fit: BoxFit.cover,
           height: 100,
         ),

@@ -536,10 +536,9 @@ class _Mv2TvRailHeader extends StatelessWidget {
         mainAxisSize: MainAxisSize.min,
         children: [
           Image.asset(
-            appIconAssets[2],
+            yomiLogoAsset,
             width: 30,
             height: 30,
-            color: accent,
             filterQuality: FilterQuality.medium,
             errorBuilder: (_, _, _) => Icon(
               Icons.tv_rounded,

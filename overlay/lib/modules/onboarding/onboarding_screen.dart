@@ -561,11 +561,8 @@ class _OnboardingScreenState extends ConsumerState<_OnboardingBody>
               // icons are drawn on a white tile, which reads as a bright
               // block on a dark theme, so they are not used here.
               Image.asset(
-                appIconAssets[2],
+                yomiLogoAsset,
                 height: isTv ? 96 : 80,
-                color: theme.brightness == Brightness.light
-                    ? Colors.black
-                    : Colors.white,
                 fit: BoxFit.contain,
               ),
               const SizedBox(height: 16),

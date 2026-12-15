@@ -23,6 +23,10 @@ const appIconAssets = [
   'assets/app_icons/icon-glyph.png',
 ];
 
+/// 0.7.3.1 (chủ dự án 15/12): logo trong ứng dụng = đúng ảnh gốc `YomiHub.png`
+/// (tấm trắng bo góc, không tô màu, không vẽ lại) – thay glyph tô màu cũ.
+const yomiLogoAsset = 'assets/app_icons/icon.png';
+
 /// `transparent.png`
 const transparentAsset = 'assets/transparent.png';
 

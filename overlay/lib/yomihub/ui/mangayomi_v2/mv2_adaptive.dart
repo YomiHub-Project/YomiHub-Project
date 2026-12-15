@@ -723,10 +723,9 @@ class _Mv2AdaptiveTvHeader extends StatelessWidget {
     final tokens = context.mv2;
     final accent = tokens.color.accentInk;
     final glyph = Image.asset(
-      appIconAssets[2],
+      yomiLogoAsset,
       width: 28,
       height: 28,
-      color: accent,
       filterQuality: FilterQuality.medium,
       errorBuilder: (_, _, _) => Icon(
         Icons.tv_rounded,

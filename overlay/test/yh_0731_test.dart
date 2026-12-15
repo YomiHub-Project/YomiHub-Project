@@ -106,4 +106,24 @@ void main() {
       expect(src, contains('hideNovel: tvOnly || _isNavHidden("/NovelLibrary", hideItems)'));
     });
   });
+  group('0.7.3.1 – logo trong ứng dụng là ảnh gốc', () {
+    test('không còn glyph tô màu thay logo; dùng yomiLogoAsset (YomiHub.png)', () {
+      expect(File('lib/utils/constant.dart').readAsStringSync(),
+          contains("const yomiLogoAsset = 'assets/app_icons/icon.png';"));
+      for (final p in [
+        'lib/modules/main_view/main_screen.dart',
+        'lib/modules/more/about/about_screen.dart',
+        'lib/modules/more/more_screen.dart',
+        'lib/modules/onboarding/onboarding_screen.dart',
+        'lib/modules/widgets/loading_icon.dart',
+        'lib/yomihub/ui/mangayomi_v2/mv2_adaptive.dart',
+        'lib/yomihub/ui/mangayomi_v2/mv2_nav_shell.dart',
+      ]) {
+        final src = File(p).readAsStringSync();
+        expect(src, isNot(contains('appIconAssets[2]')), reason: p);
+        expect(src, contains('yomiLogoAsset'), reason: p);
+      }
+      expect(File('assets/app_icons/icon.png').existsSync(), isTrue);
+    });
+  });
 }

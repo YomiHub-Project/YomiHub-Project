@@ -1652,10 +1652,9 @@ class _TvRailHeader extends StatelessWidget {
         mainAxisSize: MainAxisSize.min,
         children: [
           Image.asset(
-            appIconAssets[2],
+            yomiLogoAsset,
             width: 30,
             height: 30,
-            color: accent,
             filterQuality: FilterQuality.medium,
           ),
           const SizedBox(height: 8),
