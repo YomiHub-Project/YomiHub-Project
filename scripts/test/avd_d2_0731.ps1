@@ -79,7 +79,7 @@ function Stop-AllEmulatorsOnly {
 }
 
 function Start-D2Avd {
-    param([string]$AvdName, [int]$TimeoutSec = 240)
+    param([string]$AvdName, [int]$TimeoutSec = 600)
     Assert-D2Safe
     Stop-AllEmulatorsOnly
     Write-D2Log "Khởi động AVD: $AvdName"
