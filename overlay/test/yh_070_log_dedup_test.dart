@@ -198,7 +198,8 @@ void main() {
       expect(logs.single.$1, LogLevel.info);
       expect(logs.single.$2, contains('[Kho tiện ích] Bỏ qua kho $m2k3aUrl'));
 
-      // Sang phiên mới được ghi lại đúng 1 dòng
+      // 0.7.3 (log 13–15/12): sang phiên mới TRONG CÙNG NGÀY không ghi lại
+      // (tối đa 1 dòng/ngày – YomiDeadRepos.consumeDailyDeadLog)
       logs.clear();
       AppLogger.resetForTest(verboseMode: true);
       AppLogger.testLogSink = (level, msg) => logs.add((level, msg));
@@ -215,8 +216,7 @@ void main() {
         ),
         throwsA(isA<YomiLoggedError>()),
       );
-      expect(logs.length, 1);
-      expect(logs.single.$1, LogLevel.info);
+      expect(logs, isEmpty);
     });
 
     test('kho m2k3a 404 chuyển sang skip trong cùng phiên vẫn chỉ ghi tối đa 1 dòng', () async {

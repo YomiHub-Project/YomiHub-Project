@@ -114,7 +114,7 @@ void main() {
       );
       expect(isReportableFailure(r), isFalse);
       expect(_read('lib/services/crash_report.dart'),
-          contains('isReportableFailure(report) ? LogLevel.error : LogLevel.warning'));
+          contains('reportable ? LogLevel.error : LogLevel.warning')); // 0.7.3 L/04: biến reportable
       expect(_read('lib/utils/log/logger.dart'), contains('!always && !verbose'));
       final fmt = _read('lib/modules/more/data_and_storage/providers/backup_format.dart');
       expect(fmt, contains('_chapterUrlsFor('));

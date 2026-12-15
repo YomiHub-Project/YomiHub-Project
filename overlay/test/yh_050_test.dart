@@ -61,8 +61,8 @@ void main() {
         expect(m, contains('nav != "$r"'));
       }
       final r = _read('lib/router/router.dart');
-      expect(r, contains('kIsTvBuild ? const _TvRemovedScreen() : const PlayBooksScreen()'));
-      expect(r, contains('kIsTvBuild ? const _TvRemovedScreen() : const BooruScreen()'));
+      expect(r, contains('(kIsTvBuild || isTv) ? const _TvRemovedScreen() : const PlayBooksScreen()')); // 0.7.3 r2/R1: cả TV thật (isTv)
+      expect(r, contains('(kIsTvBuild || isTv) ? const _TvRemovedScreen() : const BooruScreen()'));
       // 0.5.3: the two tiles moved to "Bật/Tắt tính năng & Nguồn mở rộng"
       final st = _read('lib/yomihub/features/feature_toggle_screen.dart');
       expect(st, contains('if (!(isTv || kIsTvBuild)) ...['));

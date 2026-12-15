@@ -17,7 +17,8 @@ void main() {
     test('Kavita without a server is "needs setup", not an app error', () {
       const kavita = 'OPDS URL required\nPlease configure your Kavita server connection \n\n\nstatusCode: 500';
       expect(YomiExtErrors.isSetupError(kavita), isTrue);
-      expect(YomiExtErrors.short(kavita), 'OPDS URL required\nPlease configure your Kavita server connection');
+      // 0.7.3 (L/04): lỗi nguồn gọn 1 dòng
+      expect(YomiExtErrors.short(kavita), 'OPDS URL required Please configure your Kavita server connection');
       expect(YomiExtErrors.isSetupError('HTTP error 404'), isFalse);
       expect(YomiExtErrors.isSetupError('Bad state: No element'), isFalse);
     });
@@ -95,7 +96,7 @@ void main() {
         'YomiExtErrors.isIncompatible(e)',
         'sourceerror: missing result|bad state: no element',
         'YomiExtErrors.isSourceDataError(e)',
-        r"timeout ? '$where: ${YomiExtErrors.short(e)}' : '$where: $e\n$st'",
+        r"timeout ? YomiExtErrors.formatSourceWarning(where, e) : '$where: $e\n$st'", // 0.7.3 (L/04)
       ];
       var at = -1;
       for (final o in order) {
