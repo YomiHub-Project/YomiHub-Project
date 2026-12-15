@@ -314,7 +314,7 @@ class _YhHistoryStripState extends ConsumerState<YhHistoryStrip> {
   }
 }
 
-/// Phần đầu Thư viện theo mẫu: Bộ lọc · Lịch sử · đường kẻ.
+/// Phần đầu Thư viện theo mẫu: Lịch sử · đường kẻ (nút lọc nằm trên thanh trên cùng).
 class YhLibraryTemplateHeader extends StatelessWidget {
   const YhLibraryTemplateHeader({
     super.key,
@@ -332,7 +332,8 @@ class YhLibraryTemplateHeader extends StatelessWidget {
       mainAxisSize: MainAxisSize.min,
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
-        YhFilterBar(onFilter: onFilter, active: filterActive),
+        // 0.7.3 (chủ dự án 15/12): bỏ nút "Bộ lọc" – thanh trên cùng đã có biểu tượng lọc
+        // (library_app_bar.dart, mở cùng showLibrarySettingsSheet). onFilter/filterActive giữ để không đổi API.
         YhHistoryStrip(itemType: itemType),
         const Padding(
           padding: EdgeInsets.symmetric(horizontal: 10, vertical: 4),
