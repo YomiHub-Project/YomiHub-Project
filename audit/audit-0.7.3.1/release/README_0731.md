@@ -48,6 +48,7 @@ YomiHub tập hợp trình đọc truyện tranh, trình phát phim/anime, trìn
 - **Logo gốc giữ tấm nền trắng:** các icon chính (Android, Android TV, Windows `.ico`/Appx, Samsung TV, trong ứng dụng; trừ biểu tượng đơn sắc Android 13+) dựng lại từ đúng `YomiHub.png` / `YomiHub_result.ico` của [Yomi-Logo](https://github.com/YomiHub-Project/Yomi-Logo), theo bảng kích thước chuẩn.
 - **Thông báo nằm trong Hoạt động:** một mục "Hoạt động" ngay sau Thư viện với tab Thông báo · Cập nhật · Lịch sử (giao diện Mới, khi còn ít nhất 2 mục đang bật).
 - **Trang tiện ích theo mẫu mới** có lại nút Cài đặt tiện ích, Mở trong trình duyệt tích hợp và nút **Short** khi tiện ích được nhận diện có Short Video.
+- **Android TV:** logo ở thanh bên dùng ảnh gốc; huy hiệu Cập nhật không còn đếm chương mới của Truyện tranh/Tiểu thuyết (không có trên TV).
 
 **Có gì mới ở 0.7.3** (chi tiết: [YomiHub-0.7.3-changelog.md](https://github.com/YomiHub-Project/YomiHub-Project/releases/download/v0.7.3/YomiHub-0.7.3-changelog.md)):
 
