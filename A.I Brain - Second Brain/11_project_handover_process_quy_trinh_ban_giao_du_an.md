@@ -130,3 +130,9 @@ Danh sách kiểm:
   4. Antigravity: Claude/GPT trong Antigravity hết hạn mức tuần (14/12), Gemini còn ~47% tuần.
 - **Dọn máy (đồng ý trong REQUEST_072):** xoá `output/0.7.1`, 2 bộ cài 0.7.1 ở gốc `output/`, `audit-0.7.1/evidence`, `audit-0.7.2/scratch` (~4,6 GB) sau khi Release v0.7.2 đủ 20/20.
 - **Nền:** autosave 072 + watchdog đã dừng (`jobs/STOP_AUTOSAVE_072`), lịch nhắc tiến độ của Claude đã xoá; runner + Task Scheduler `YomiHub runners` vẫn chạy (chưa có lệnh dừng phiên).
+
+
+## Trạng thái bàn giao 15/12/2026 14:40 – YomiHub 0.7.3 ĐÃ PHÁT HÀNH
+- Release `v0.7.3` (id 482813175, 20 asset, digest khớp), README (6f76376), `tests/0.7.3`, Yomi-Website 69356e3 (VI/EN). Đã xoá bản 0.7.2 (output, bộ cài), symbols 0.6.0–0.7.1, qa*, `_to_delete*`, APK/so/aar cũ trong audit (giữ symbols_072 + 073).
+- Đã tắt: autosave 073 (`jobs/STOP_AUTOSAVE_073`), AVD, lời nhắc 1 giờ. Runner job + Task Scheduler `YomiHub runners` vẫn bật (phiên sau dùng ngay).
+- Việc cho 0.7.4: bản vá C4 `audit/audit-0.7.3/pending_074/c4_runtime_tv_hide.patch` (chủ dự án quyết: APK điện thoại cài lên TV có được bật lại Comic/Novel không); đo lại treo trình phát 14,6 s; `LocalLibraryScanner` "Permission denied" thẻ SD; cài `.wgt` lên Samsung TV thật; WordPress chưa cập nhật (menu Yomi-VPN).
