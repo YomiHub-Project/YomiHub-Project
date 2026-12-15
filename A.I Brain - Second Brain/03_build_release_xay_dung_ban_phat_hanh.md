@@ -77,3 +77,11 @@
   - Chỉ nhận APK có versionCode tăng dần cho `com.yomihub.app`. Các bản tách ABI có mã base+1000/2000/4000, và android6, TV trùng mã với bản điện thoại → mỗi phiên bản chỉ đăng được arm64 (và x86_64 nếu chấp nhận mã cao).
   - 0.7.0 đã đăng x86_64 4064, nên từ 0.7.1 phải đổi cách đánh mã.
   - Trình duyệt nối Claude in Chrome phải được chủ dự án đăng nhập Developer Console trước (không đăng nhập thì `/console` đẩy về trang chủ).
+
+## Bổ sung 15/12/2026 (0.7.3 – phát hành)
+- Dây chuyền lần 6 (bản phát hành) 11:15–13:03 (~1 giờ 50): test 8 phút, apk ~22 phút, tv ~21 phút, win ~15 phút, pack, a6build ~25 phút, verify. `verify` tự chép `audit/audit-<ver>/release/YomiHub-<ver>-changelog.md` vào `output/` và tính SHA256SUMS → sửa changelog trước verify thì không cần tính lại; sửa sau verify phải thay dòng changelog trong SHA256SUMS.
+- `.wgt`: chạy `scripts/build/tizen_pack_<ver>.ps1` qua job (ES5 12/12, ký author + distributor, ~1 phút) → **tự thêm dòng `.wgt` vào SHA256SUMS TRƯỚC khi điền SHA của chính tệp SHA256SUMS vào README** (release_<ver>.ps1 chỉ thêm khi thiếu – nếu để nó thêm thì SHA trong README sai).
+- README nháp `README_<ver>.md` và web `download.html` VI/EN: điền `__SIZE__`/`__SHA__` bằng script theo `href=".../v<ver>/<tệp>"` của **chính dòng đó** (đừng tìm lùi – lấy nhầm tệp dòng trước). Bản mẫu Antigravity có giá trị giả (vd. "188,1 MB" ở dòng mã nguồn `tizen/`) → đổi thành "GitHub".
+- Job phát hành `jobs/pending/f<ver>_release.ps1`: commit + push `TECHNICAL_UPDATE_NOTES.md` + `tests/<ver>` rồi gọi `release_<ver>.ps1`. 0.7.3: 20 asset ~3,3 GB trong 9 phút (TV arm64 có lúc chỉ 1,3 MB/s).
+- Sau đó: `post_release_<ver>.ps1` (API, latest, HEAD SHA256SUMS, README ← README_<ver>, push) → job kiểm `digest` API (không token) với SHA cục bộ + `download.html` trên Pages (200, đếm `v<ver>`) → Yomi-Website (pull, chép 4 trang `download.html`, `en/download.html`, `index.html`, `en/index.html`, commit, push).
+- Trang chủ Yomi-Website: thêm khối "Có gì mới trong <ver>" lên trên, đổi `id="moi"` của bản trước thành `id="moi-<ver cũ>"`, sửa `shelf-note` (link release + danh sách bản trước) và `meta description`.

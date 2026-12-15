@@ -61,3 +61,10 @@
   - Phiên bản trong Programs & Features: nhờ chủ dự án xem (registry đọc từ app Claude là bản ảo).
   - Sau khi dựng lại APK cuối, cài đè Note 9 và cold start bằng `cmd package resolve-activity --brief` (activity thật là `com.kodjodevf.mangayomi.MainActivity`).
   - Trước khi đưa bằng chứng lên `tests/`, ghép ảnh thành bảng nhỏ để soát. Ảnh có email tài khoản và video quay cả thư viện riêng → đổi tên PRIVATE_*.
+
+## Bổ sung 15/12/2026 (0.7.3)
+- **Windows cài đè bằng computer use:** chạy `Setup.exe` qua job `Start-Process`; xin quyền theo **đường dẫn đầy đủ** exe (`computer_resolve_access` với `d:\...\output\<ver>\yomihub-<ver>-windows-x64-setup.exe`) + `YomiHub` (`%LOCALAPPDATA%\YomiHub\yomihub.exe`). `app_click` "Cài Đặt Ngay" báo "not responding" nhưng vẫn cài (500 tệp ~40 s). Hộp "Cài đặt YomiHub v<ver> thành công!" là cửa sổ riêng (owner = Setup) → bấm OK theo tọa độ. Kiểm phiên bản thật bằng job: `Get-Process` → `MainModule.FileVersion` (vd. `0.7.3+10067`) + `HKCU\...\Uninstall` DisplayVersion + tiến trình `javaw` (MES), `tor`, `xray`.
+- **Chụp màn hình Windows làm bằng chứng:** job `System.Windows.Forms.Screen` + `CopyFromScreen` (ảnh có bìa 18+ của thư viện cá nhân → chỉ lưu nội bộ `audit/.../evidence/windows/`).
+- **Duyệt ảnh AVD của tác nhân:** luôn ghép bảng (PIL) và mở xem; 0.7.3 lần 1 có 4/8 ảnh sai nhãn (Duyệt thay trình đọc, Thư viện thay Cài đặt/Sao lưu, launcher Android TV thay app). Hai ảnh cùng md5 giữa 2 lần chạy là dấu hiệu chụp lại cùng màn – kiểm kỹ.
+- Ca tối thiểu AVD đã dùng: A6 – mở app, Thư viện, trình đọc trang 1/4 → 2/4, Back còn trong app; TV – màn chính chỉ phim, D-pad, Cài đặt, Tạo bản sao lưu (không Booru/Tủ Sách). Tệp CBZ test tự tạo `yh_test_073.cbz` ("YomiHub A6 Test – Page n / 4") dùng được làm nguồn cục bộ.
+- `tests/<ver>/` công khai chỉ đưa ảnh AVD (không có thư viện cá nhân); Note 9/Windows ghi bảng kết quả, ảnh giữ nội bộ.

@@ -1,6 +1,6 @@
 # A.I Brain – Second Brain (YomiHub) — ĐỌC TRƯỚC
 
-**BẮT BUỘC:** mọi phiên/tác nhân (Claude, Antigravity/Gemini, Codex, người) phải đọc **TOÀN BỘ** thư mục này (00 → 12) **trước khi làm bất kỳ việc gì** – sửa mã, dựng, kiểm thử, phát hành hay trả lời về dự án (yêu cầu chủ dự án 14/11, 18/11/2026). Sau đó đọc `AGENTS.md` và `TECHNICAL_UPDATE_NOTES.md` (ít nhất mục 1 "Trạng thái hiện tại" và nhật ký phiên bản đang làm).
+**BẮT BUỘC:** mọi phiên/tác nhân (Claude, Antigravity/Gemini, Copilot, Codex, người) phải đọc **TOÀN BỘ** thư mục này (00 → 13) **trước khi làm bất kỳ việc gì** – sửa mã, dựng, kiểm thử, phát hành hay trả lời về dự án (yêu cầu chủ dự án 14/11, 18/11/2026). Sau đó đọc `AGENTS.md` và `TECHNICAL_UPDATE_NOTES.md` (ít nhất mục 1 "Trạng thái hiện tại" và nhật ký phiên bản đang làm).
 
 ## Thứ tự đọc
 | Tệp | Nội dung | Khi nào cập nhật |
@@ -18,6 +18,7 @@
 | `10_project_directory_structure_cau_truc_thu_muc_du_an.md` | Cây thư mục dự án, máy dựng, repo liên quan | Khi thêm/di chuyển thư mục |
 | `11_project_handover_process_quy_trinh_ban_giao_du_an.md` | Quy trình bàn giao cuối phiên / cuối phiên bản / nhận bàn giao + trạng thái bàn giao hiện tại | Cuối mỗi phiên, mỗi phiên bản |
 | `12_session log_nhat_ky_phien_lam_viec.md` | Nhật ký ngắn từng phiên làm việc | **Cuối mỗi phiên** (thêm mục mới ở cuối) |
+| `13_tool_and_application_features_tinh_nang_cong_cu_ung_dung.md` | Tính năng & giới hạn của từng ứng dụng/công cụ dùng trong dự án (Claude computer use, device_bash, runner, Antigravity, Copilot, Codex, Tizen Studio, AVD…) – "bấm ở đâu, làm được gì, không làm được gì" | Khi gặp tính năng/giới hạn mới của công cụ |
 
 ## Ghi nhớ nhanh
 - Chỉ sửa mã trong `overlay/`; thư mục dựng ở `D:\yh\...` là bản sao.
@@ -29,3 +30,5 @@
 - **Giám sát 5 phút (10/12/2026):** mỗi chu kỳ tự lưu kiểm luôn tiến trình dựng/job/tác nhân có thật sự chạy (log + CPU). Đứng yên ≥10 phút → `jobs/ALERT_STALL_<ver>.txt` + `logs/watchdog_<ver>.txt`; mỗi lần báo cáo phải đọc 2 tệp này và xử lý ngay (quy tắc ở 07, bài học ở 04).
 - **Cấu trúc gốc (19/11/2026):** gốc chỉ còn tài liệu + thư mục; mọi `.ps1`/`.bat` ở `scripts/<nhóm>/` (runner: `scripts\runner\3_run_jobs.bat`, `3b_run_fast_jobs.bat`; dây chuyền: `scripts\pipeline\run_<ver>_main.ps1`), hình ảnh/logo ở `assets/` (icon trang chủ ở `docs/assets/`). Chi tiết ở 10. Không tạo lại `.ps1`/`.bat`/ảnh ở gốc.
 - **Bộ lọc tiện ích (từ 0.6.0, yêu cầu chủ dự án 19/11):** mọi lựa chọn trong bộ lọc của mọi kiểu tiện ích phải là ô chọn (checkbox) – không thêm lại dropdown/chip. Widget dùng chung: `overlay/lib/yomihub/filters/filter_checkbox.dart`.
+- **Dọn máy sau phát hành (15/12/2026):** Release mới kiểm đủ → xoá hẳn bản cũ ngay (không để trong `_to_delete/`), chỉ giữ tệp quan trọng – chi tiết ở 07 (mục 15/12).
+- **Trạng thái mới nhất:** 0.7.3 đã phát hành 15/12/2026 14:23 (Release v0.7.3, 20 asset); việc để 0.7.4 ở 11 (mục bàn giao 15/12) và `audit/audit-0.7.3/pending_074/`.

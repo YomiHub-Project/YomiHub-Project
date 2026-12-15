@@ -27,3 +27,9 @@
 - Quyền computer use hết hạn sau 30 phút không dùng → xin lại (`computer_resolve_access` + `computer_request_access`) trước khi gửi /swarm tiếp; nếu chủ dự án ngắt lúc đang hỏi quyền thì hỏi lại.
 - Đổi yêu cầu khi đang dựng (vd. bộ lọc ô chọn 12:39): sửa mã + test nhanh trước, rồi mới dừng bản dựng cũ và dựng lại toàn bộ – tránh dựng 2 lần.
 - Sắp xếp tệp trên máy + GitHub: chuyển bằng `git mv` trong job Windows (VM không xóa được tệp/khóa git), sửa đường dẫn bằng Python, kiểm parse + chạy thử một bước dây chuyền + khởi động lại runner, rồi mới commit/push. `git add -A -- <đường dẫn>` lỗi cả lệnh nếu một đường dẫn không còn tồn tại → kiểm số tệp đã stage trước khi commit.
+
+## Bổ sung 15/12/2026 (0.7.3)
+- Khi worker phiên Claude khởi động lại (thông báo "worker process was restarted"), quyền computer use vẫn còn nhưng **cờ clipboard và toàn màn hình mất** → xin lại `computer_request_access` (clipboardWrite/Read) và `computer_request_full_control` trước khi dán /swarm.
+- Yêu cầu quyền đang chờ mà chủ dự án gửi tin mới/ngắt → yêu cầu bị huỷ ("not completed"), không phải bị từ chối → xin lại khi cần.
+- Lời nhắc `send_later` đã nổ trước khi xoá vẫn có thể giao vào phiên sau đó – đọc ReadNotifications, nếu việc đã xong thì chỉ ghi nhận, không đặt lại.
+- Ô chat Electron (Antigravity, Copilot) không gõ được ở chế độ nền → `app_release` rồi dùng công cụ toàn màn hình (bấm biểu tượng thanh tác vụ, bấm ô nhập, Ctrl+V, kiểm ảnh trước khi gửi).

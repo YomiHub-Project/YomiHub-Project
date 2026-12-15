@@ -3,7 +3,7 @@
 ## Gốc dự án: `D:\A.I Project\A.I Project - YomiHub Project\YomiHub-Project` (Git: `kiritokmn1403/YomiHub-Project`)
 | Đường dẫn | Nội dung |
 |---|---|
-| `A.I Brain - Second Brain/` | Kiến thức bắt buộc đọc (00–12) |
+| `A.I Brain - Second Brain/` | Kiến thức bắt buộc đọc (00–13) |
 | `AGENTS.md`, `CLAUDE.md`, `GEMINI.md` | Quy định cho tác nhân (trỏ tới Second Brain) |
 | `TECHNICAL_UPDATE_NOTES.md` | Ghi chú kỹ thuật & nhật ký mọi phiên bản (bắt buộc đọc) |
 | `README.md` | Giới thiệu + nút Download → releases/latest |
@@ -34,3 +34,9 @@
 - `dev/`, `work-0.1.8/`, `audit/`, `_old/`, `archive/`, `bug/`, `_to_delete/` **không còn trên GitHub** (`git rm --cached`, `.gitignore`) – vẫn nằm trên máy dựng; lịch sử git giữ bản cũ. Tiến độ/ghi chú phiên bản công khai nằm trong `TECHNICAL_UPDATE_NOTES.md` + Second Brain; `audit/audit-<ver>/` chỉ còn cục bộ.
 - Gốc có thêm `BUILDING.md` (hướng dẫn dựng cho người phát triển).
 - Tệp mới trong overlay: `lib/yomihub/filters/multi_select_search.dart`, `lib/yomihub/net/extra_roots.dart`, `lib/yomihub/gif/gif_viewer_screen.dart`.
+
+## Bổ sung 15/12/2026 (0.7.3)
+- `audit/audit-<ver>/` gồm: `input/` (REQUEST, log, sheet xuất txt), `coordination/PROGRESS_<ver>.md`, `antigravity/` (BRIEF_rN, NOTES_rN, DONE_*, SUMMARY, nhóm L/S/F/B/T/D/I/R/W/D2, `patches/`, `GO_DEVICE_<ver>.txt`), `copilot/` (BRIEF, C1–C6, `COPILOT_rN_chat_raw.md`, `patches/`, REVIEW_rN_claude), `claude/` (check_cN, adb), `evidence/note9`, `evidence/windows`, `release/` (README_<ver>, changelog, `web_<ver>/` 4 trang Yomi-Website), `backup/`, `pending_<ver+1>/`.
+- `tests/<ver>/` (công khai): `README.md`, `RESULTS_<ver>_claude.md`, `evidence/avd_android6`, `evidence/avd_tv`.
+- `D:\yh\symbols_<ver>`, `symbols_tv_<ver>`: chỉ giữ bản hiện tại + bản trước (đã xoá 0.6.0–0.7.1 ngày 15/12).
+- Website chính thức: `D:\A.I Project\A.I Project - YomiHub Project\Yomi-Website` (repo `YomiHub-Project/Yomi-Website`).

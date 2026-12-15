@@ -24,3 +24,11 @@
 - Trang chủ + chính sách quyền riêng tư: GitHub Pages `docs/` → https://kiritokmn1403.github.io/YomiHub-Project/.
 - Google Cloud project `yomihub` (OAuth Desktop + TV/Limited Input, Drive API, "In production").
 - Kênh phát hành: GitHub Releases (chính), Google Drive ×3, MediaFire ×3 (phụ – trình kiểm tra cập nhật đọc lần lượt), APKPure (`com.yomihub.app`).
+
+## Bổ sung 15/12/2026 (0.7.3)
+- **Trình đọc** (`lib/modules/manga/reader/reader_view.dart`): khi danh sách trang rỗng (`pages.isEmpty`, bộ nạp trước `ChapterPreloadManager` rỗng) hiện khung `_yhEmptyPagesView` + nút quay lại; mọi chỉ số trang đi qua `_yhPageIndexAt` / `utils/reader_page_index_math.dart` (kẹp biên, kể cả chế độ hai trang). Chương rỗng không tự nạp chương kế.
+- **QuickJS** (`lib/eval/javascript/qjs_promise_safe.dart`): chờ Promise bằng `Timer.periodic` (độ sâu ngăn xếp O(1)) thay vòng poll đệ quy của `flutter_qjs` – nối trong `eval/javascript/service.dart`, `eval/lnreader/service.dart`. Lý do: Windows stack 1 MB tràn khi tiện ích JS chạy lâu (RoPhim qua Tor).
+- **Mạng trình phát** (`lib/yomihub/player/player_net.dart`, `http2_proxy.dart`): cầu HTTP/2 cục bộ `/yh_h2` tự dùng cho host chỉ nhận h2 (403 với HTTP/1.1, vd. `streamc.xyz`); bỏ kiểm chứng chỉ chỉ với host trong danh sách cho phép.
+- **Ghi vị trí xem** (`repositories/chapter_repository.dart`, `anime_player_controller_provider.dart`): mỗi 3 s qua hàng đợi `writeTxnQ` + `put` bất đồng bộ (không `putSync` trên isolate UI).
+- **TV:** `kIsTvBuild` (bản YumiHub Android TV, dart-define `IS_TV_BUILD`) chặn cứng Comic/Novel/Play Books/Booru; `isTv` (APK điện thoại chạy trên TV) bật bố cục chỉ phim nhưng `animeOnlyTvModeProvider` có công tắc "Anime-only TV layout" làm lối thoát cố ý khi nhận nhầm TV (`main_view/providers/tv_mode_provider.dart`). Router chặn route không phải phim theo `(kIsTvBuild || isTv)`.
+- **Nhật ký:** kho tiện ích chết ghi 1 dòng/ngày (`yomihub/repos/dead_repos.dart`), cảnh báo thiếu bộ nhớ theo mức `onTrimMemory` (`yomihub/perf/perf_watchdog.dart`), lỗi nguồn 1 dòng không stack native.

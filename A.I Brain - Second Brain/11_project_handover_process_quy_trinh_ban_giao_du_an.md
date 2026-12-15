@@ -24,7 +24,7 @@ Danh sách kiểm:
 - [ ] Báo cáo cuối cho chủ dự án: đã phát hành gì, kết quả kiểm, việc còn mở, việc chủ dự án cần tự làm.
 
 ## C. Nhận bàn giao (phiên/tác nhân mới)
-1. Đọc Second Brain 00 → 12, `AGENTS.md`, mục 1 + mục phiên bản đang làm của `TECHNICAL_UPDATE_NOTES.md`.
+1. Đọc Second Brain 00 → 13, `AGENTS.md`, mục 1 + mục phiên bản đang làm của `TECHNICAL_UPDATE_NOTES.md`.
 2. Đọc mục mới nhất của `12_session log...` và `PROGRESS_<ver>.md`.
 3. Kiểm thực tế: `main_build_status_<ver>.txt`, `jobs/pending*`, `jobs/done/` (job mới nhất), `logs/`, `git log -5`, `audit/audit-<ver>/antigravity/NOTES_*`; runner còn sống (`jobs/runner_*_alive.txt`).
 4. Tóm tắt trạng thái cho chủ dự án rồi tiếp tục từ việc dở dang đầu tiên.
