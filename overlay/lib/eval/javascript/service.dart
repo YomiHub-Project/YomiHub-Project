@@ -4,6 +4,7 @@ import 'dart:convert';
 import 'package:flutter_qjs/flutter_qjs.dart';
 import 'package:mangayomi/eval/javascript/dom_selector.dart';
 import 'package:mangayomi/eval/javascript/js_errors.dart';
+import 'package:mangayomi/eval/javascript/qjs_promise_safe.dart';
 import 'package:mangayomi/eval/http_response_extensions.dart';
 import 'package:mangayomi/eval/javascript/extractors.dart';
 import 'package:mangayomi/eval/javascript/http.dart';
@@ -308,7 +309,8 @@ if (typeof yhText === 'undefined') {
   @override
   Future<String> getHtmlContent(String name, String url) async {
     _init();
-    final res = (await runtime.handlePromise(
+    final res = (await yomiHandleJsPromise(
+      runtime,
       await runtime.evaluateAsync(
         'jsonStringify(() => extention.getHtmlContent(${jsonEncode(name)}, ${jsonEncode(url)}))',
       ),
@@ -319,7 +321,8 @@ if (typeof yhText === 'undefined') {
   @override
   Future<String> cleanHtmlContent(String html) async {
     _init();
-    final res = (await runtime.handlePromise(
+    final res = (await yomiHandleJsPromise(
+      runtime,
       await runtime.evaluateAsync(
         'jsonStringify(() => extention.cleanHtmlContent(${jsonEncode(html)}))',
       ),
@@ -377,7 +380,7 @@ if (typeof yhText === 'undefined') {
     );
     _throwIfError(evaluated, call);
 
-    final promised = await runtime.handlePromise(evaluated);
+    final promised = await yomiHandleJsPromise(runtime, evaluated);
     _throwIfError(promised, call);
 
     return jsonDecode(promised.stringResult) as T;

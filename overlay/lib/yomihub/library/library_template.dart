@@ -29,7 +29,10 @@ class YhTemplateLayout {
   YhTemplateLayout._();
   static const key = 'templateLayout072';
   static bool get enabled => YomiPrefs.get<bool>(key, true);
-  static set enabled(bool v) => YomiPrefs.set(key, v);
+  static set enabled(bool v) {
+    YomiPrefs.set(key, v);
+    YomiPrefs.changes.value++;
+  }
 }
 
 class YhTemplateLayoutTile extends StatefulWidget {
@@ -41,17 +44,22 @@ class YhTemplateLayoutTile extends StatefulWidget {
 class _YhTemplateLayoutTileState extends State<YhTemplateLayoutTile> {
   @override
   Widget build(BuildContext context) {
-    final on = YhTemplateLayout.enabled;
-    return SwitchListTile(
-      secondary: const Icon(Icons.view_agenda_outlined),
-      title: Text(tr('Bố cục Thư viện & Tiện ích theo mẫu mới')),
-      subtitle: Text(
-        on
-            ? tr('Bộ lọc · Lịch sử · Danh mục · lưới bìa; tiện ích: Phổ Biến / Mới Nhất')
-            : tr('Đang dùng bố cục cũ'),
-      ),
-      value: on,
-      onChanged: (v) => setState(() => YhTemplateLayout.enabled = v),
+    return ValueListenableBuilder<int>(
+      valueListenable: YomiPrefs.changes,
+      builder: (context, _, _) {
+        final on = YhTemplateLayout.enabled;
+        return SwitchListTile(
+          secondary: const Icon(Icons.view_agenda_outlined),
+          title: Text(tr('Bố cục Thư viện & Tiện ích theo mẫu mới')),
+          subtitle: Text(
+            on
+                ? tr('Bộ lọc · Lịch sử · Danh mục · lưới bìa; tiện ích: Phổ Biến / Mới Nhất')
+                : tr('Đang dùng bố cục cũ'),
+          ),
+          value: on,
+          onChanged: (v) => setState(() => YhTemplateLayout.enabled = v),
+        );
+      },
     );
   }
 }
@@ -137,6 +145,21 @@ class YhHistoryStrip extends ConsumerStatefulWidget {
   static const double coverW = 92;
   static const double coverH = 138;
 
+  /// Order-sensitive signature across every [History] row `(id, chapterId, date)`
+  /// so middle-item updates are never missed.
+  static String computeHistorySignature(
+    ItemType itemType,
+    int limit,
+    List<History> all,
+  ) {
+    if (all.isEmpty) return '${itemType.index}:$limit:0';
+    var hash = Object.hash(itemType.index, limit, all.length);
+    for (final e in all) {
+      hash = Object.hash(hash, e.id, e.chapterId, e.date);
+    }
+    return '${itemType.index}:$limit:${all.length}:$hash';
+  }
+
   @override
   ConsumerState<YhHistoryStrip> createState() => _YhHistoryStripState();
 }
@@ -146,13 +169,8 @@ class _YhHistoryStripState extends ConsumerState<YhHistoryStrip> {
   int _resolveSeq = 0;
   List<YhHistoryRow> _rows = const [];
 
-  String _signature(List<History> all) {
-    if (all.isEmpty) return '0';
-    final first = all.first;
-    final last = all.last;
-    return '${widget.itemType.index}:${widget.limit}:${all.length}:'
-        '${first.id}:${first.date}:${last.id}:${last.date}';
-  }
+  String _signature(List<History> all) =>
+      YhHistoryStrip.computeHistorySignature(widget.itemType, widget.limit, all);
 
   Future<void> _resolveRows(List<History> all, String sig) async {
     final seq = ++_resolveSeq;

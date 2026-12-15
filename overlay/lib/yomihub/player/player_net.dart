@@ -1,3 +1,4 @@
+import 'dart:async';
 import 'dart:convert';
 import 'dart:io';
 
@@ -7,6 +8,7 @@ import 'package:mangayomi/yomihub/i18n/yomi_tr.dart';
 import 'package:mangayomi/yomihub/vpn/vpn_state.dart';
 import 'package:mangayomi/services/http/m_client.dart' show cfPort;
 import 'package:mangayomi/yomihub/net/doh_fallback.dart';
+import 'package:mangayomi/yomihub/net/http2_proxy.dart';
 
 /// YomiHub 0.5.3 (logs 3: "Shorts FapReel (18+): lỗi phát video: Failed to
 /// open https://cdncontent.imctransfer.com/…?token=…").
@@ -48,6 +50,109 @@ class YomiPlayerNet {
       logLevel: LogLevel.info,
     );
     return 'http://127.0.0.1:$cfPort/yh_seg?u=${Uri.encodeComponent(url)}&h=$enc';
+  }
+
+  /// Resolves a remote stream URL through `/yh_h2` when HTTP/2 is required,
+  /// otherwise falling back to [viaDohIfBlocked].
+  static Future<String> resolveNetworkStreamUrl(
+    String url,
+    Map<String, String>? headers,
+  ) async {
+    if (YomiHttp2Proxy.needs(url)) {
+      return YomiHttp2Proxy.wrap(url, headers);
+    }
+    return viaDohIfBlocked(url, headers);
+  }
+
+  static Future<int?> _probeHttp1Status(
+    Uri uri,
+    Map<String, String>? headers, {
+    required Duration timeout,
+  }) async {
+    final client = HttpClient()..connectionTimeout = timeout;
+    if (YomiHttp2Proxy.isInsecureCertAllowed(uri.host)) {
+      client.badCertificateCallback =
+          (_, host, __) => YomiHttp2Proxy.isInsecureCertAllowed(host);
+    }
+    try {
+      final req = await client.getUrl(uri).timeout(timeout);
+      headers?.forEach((k, v) {
+        if (k.toLowerCase() != 'host') {
+          try {
+            req.headers.set(k, v);
+          } catch (_) {}
+        }
+      });
+      req.headers.set(HttpHeaders.rangeHeader, 'bytes=0-0');
+      final res = await req.close().timeout(timeout);
+      final code = res.statusCode;
+      unawaited(res.drain<void>().catchError((_) {}));
+      return code;
+    } catch (_) {
+      return null;
+    } finally {
+      client.close(force: true);
+    }
+  }
+
+  static Future<bool> _probeSupportsHttp2(
+    Uri uri,
+    Map<String, String>? headers, {
+    required Duration timeout,
+  }) async {
+    try {
+      final port = uri.hasPort ? uri.port : 443;
+      final socket = await SecureSocket.connect(
+        uri.host,
+        port,
+        supportedProtocols: const ['h2', 'http/1.1'],
+        timeout: timeout,
+        onBadCertificate: YomiHttp2Proxy.isInsecureCertAllowed(uri.host)
+            ? (_) => true
+            : null,
+      );
+      final alpn = socket.selectedProtocol;
+      socket.destroy();
+      if (alpn != 'h2') return false;
+      final h2Status = await YomiHttp2Proxy.probeStatus(
+        uri,
+        headers: headers,
+        timeout: timeout,
+      );
+      return h2Status == null || h2Status < 400;
+    } catch (_) {
+      return false;
+    }
+  }
+
+  /// Checks whether [url] returns HTTP 403 over HTTP/1.1 while supporting
+  /// HTTP/2 (`h2`). When true, marks the host via [YomiHttp2Proxy.markNeedsHttp2].
+  static Future<bool> checkNeedsHttp2On403(
+    String url, {
+    Map<String, String>? headers,
+    Duration timeout = const Duration(seconds: 6),
+    Future<int?> Function(Uri uri, Map<String, String>? headers)? http1Probe,
+    Future<bool> Function(Uri uri, Map<String, String>? headers)? h2Probe,
+  }) async {
+    final uri = Uri.tryParse(url.trim());
+    if (uri == null || uri.scheme != 'https' || uri.host.isEmpty) {
+      return false;
+    }
+    if (YomiVpnState.isLoopbackHost(uri.host)) return false;
+    if (YomiHttp2Proxy.isHttp2Host(uri.host)) return false;
+
+    final status = http1Probe != null
+        ? await http1Probe(uri, headers)
+        : await _probeHttp1Status(uri, headers, timeout: timeout);
+    if (status != 403) return false;
+
+    final supportsH2 = h2Probe != null
+        ? await h2Probe(uri, headers)
+        : await _probeSupportsHttp2(uri, headers, timeout: timeout);
+    if (!supportsH2) return false;
+
+    YomiHttp2Proxy.markNeedsHttp2(uri.host);
+    return true;
   }
 
   YomiPlayerNet._();
@@ -223,7 +328,9 @@ class YomiPlayerNet {
     // 0.7.1 (Note 9 13/12 13:05): URL là proxy nội bộ 127.0.0.1/yh_hls →
     // chẩn đoán máy chủ gốc (tham số u) với header gốc (tham số h).
     if ((start.host == '127.0.0.1' || start.host == 'localhost') &&
-        (start.path == '/yh_hls' || start.path == '/yh_seg')) {
+        (start.path == '/yh_hls' ||
+            start.path == '/yh_seg' ||
+            start.path == '/yh_h2')) {
       final inner = Uri.tryParse(start.queryParameters['u'] ?? '');
       if (inner == null || !inner.hasScheme) return null;
       final enc = start.queryParameters['h'];

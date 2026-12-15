@@ -18,6 +18,7 @@ import 'package:hive/hive.dart';
 import 'package:mangayomi/router/router.dart';
 import 'package:mangayomi/services/crash_report.dart' show redact;
 import 'package:mangayomi/yomihub/i18n/yomi_tr.dart';
+import 'package:mangayomi/utils/platform_utils.dart' show isTv;
 import 'package:mangayomi/yomihub/perf/perf_watchdog.dart';
 import 'package:mangayomi/yomihub/prefs/yomi_hive.dart';
 
@@ -124,6 +125,7 @@ class YhNotificationCenter {
     _loading = true;
     try {
       _box = await YomiHive.open(boxName);
+      final hasPending = _items.isNotEmpty;
       final raw = _box!.get('items');
       if (raw is List) {
         final restored = raw.map(YhNotice.fromJson).nonNulls.toList();
@@ -158,6 +160,11 @@ class YhNotificationCenter {
         if (n.id >= _nextId) _nextId = n.id + 1;
       }
       _prune();
+      if (hasPending && _box != null) {
+        try {
+          await _box!.put('items', _items.map((n) => n.toJson()).toList());
+        } catch (_) {}
+      }
       _changed(save: false);
     } catch (_) {
       // thông báo chỉ là tiện ích – lỗi đọc thì bắt đầu danh sách trống
@@ -591,6 +598,7 @@ class _YhNotificationsScreenState extends State<YhNotificationsScreen> {
                       Padding(
                         padding: const EdgeInsets.only(right: 6),
                         child: FilterChip(
+                          autofocus: isTv && f == null,
                           label: Text(switch (f) {
                             null => tr('Tất cả ({p0})', {'p0': all.length}),
                             YhNoticeKind.error => tr('Lỗi'),

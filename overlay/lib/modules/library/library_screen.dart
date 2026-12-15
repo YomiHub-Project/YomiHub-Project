@@ -75,9 +75,19 @@ class _LibraryScreenState extends ConsumerState<LibraryScreen>
   String get _lastCatKey => 'libLastCat_${widget.itemType.name}';
   Timer? _searchDebounce;
 
+  bool _templateEnabled = YhTemplateLayout.enabled;
+
+  void _onPrefsChanged() {
+    final enabled = YhTemplateLayout.enabled;
+    if (mounted && enabled != _templateEnabled) {
+      setState(() => _templateEnabled = enabled);
+    }
+  }
+
   @override
   void initState() {
     super.initState();
+    YomiPrefs.changes.addListener(_onPrefsChanged);
     if (widget.presetInput != null) {
       _isSearch = true;
       _textEditingController.text = widget.presetInput!;
@@ -86,6 +96,7 @@ class _LibraryScreenState extends ConsumerState<LibraryScreen>
 
   @override
   void dispose() {
+    YomiPrefs.changes.removeListener(_onPrefsChanged);
     _textEditingController.dispose();
     tabBarController?.dispose();
     // Anything waiting for the end of a frame that will now never come.
@@ -134,6 +145,7 @@ class _LibraryScreenState extends ConsumerState<LibraryScreen>
 
   /// 0.7.2: bố cục "Mẫu Thư Viện" (tắt khi tìm kiếm / chọn nhiều để lưới rộng).
   bool get _useTemplate =>
+      _templateEnabled &&
       YhTemplateLayout.enabled &&
       !_isSearch &&
       !ref.read(isLongPressedStateProvider);

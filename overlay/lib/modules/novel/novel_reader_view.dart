@@ -1587,6 +1587,13 @@ class _NovelWebViewState extends ConsumerState<NovelWebView>
         _readerController.setChapterBookmarked();
         setState(() => _isBookmarked = !_isBookmarked);
       },
+      onChapterListClosed: () {
+        if (!mounted) return;
+        final updated = _readerController.getChapterBookmarked();
+        if (updated != _isBookmarked) {
+          setState(() => _isBookmarked = updated);
+        }
+      },
       onWebViewPressed: (chapter.manga.value!.isLocalArchive ?? false)
           ? null
           : () async {

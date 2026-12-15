@@ -1,6 +1,7 @@
 import 'dart:convert';
 
 import 'package:flutter_qjs/flutter_qjs.dart';
+import 'package:mangayomi/eval/javascript/qjs_promise_safe.dart';
 import 'package:mangayomi/eval/lnreader/http.dart';
 import 'package:mangayomi/eval/lnreader/m_plugin.dart';
 import 'package:mangayomi/eval/model/filter.dart';
@@ -407,7 +408,8 @@ const sessionStorage = { get() { return {}; } };
   @override
   Future<String> getHtmlContent(String name, String url) async {
     _init();
-    final res = (await runtime.handlePromise(
+    final res = (await yomiHandleJsPromise(
+      runtime,
       await runtime.evaluateAsync(
         'jsonStringify(() => extension.parseChapter(${jsonEncode(relPath(url))}))',
       ),
@@ -658,7 +660,8 @@ const sessionStorage = { get() { return {}; } };
 
   Future<T> _extensionCallAsync<T>(String call, T def) async {
     _init();
-    final promised = await runtime.handlePromise(
+    final promised = await yomiHandleJsPromise(
+      runtime,
       await runtime.evaluateAsync('jsonStringify(() => extension.$call)'),
     );
     final text = promised.stringResult;

@@ -52,6 +52,9 @@ class ReaderAppBar extends ConsumerWidget {
   /// Callback when refresh button is pressed
   final VoidCallback? onRefreshPressed;
 
+  /// Callback invoked right after the chapter list dialog closes
+  final VoidCallback? onChapterListClosed;
+
   /// Background color getter
   final Color Function(BuildContext) backgroundColor;
 
@@ -66,6 +69,7 @@ class ReaderAppBar extends ConsumerWidget {
     required this.onBookmarkPressed,
     this.onWebViewPressed,
     this.onRefreshPressed,
+    this.onChapterListClosed,
     required this.backgroundColor,
   });
 
@@ -130,7 +134,14 @@ class ReaderAppBar extends ConsumerWidget {
   List<Widget> _buildActions(BuildContext context, bool isLocalArchive) {
     return [
       // Chapter list button
-      btnToShowChapterListDialog(context, context.l10n.chapters, chapter),
+      btnToShowChapterListDialog(
+        context,
+        context.l10n.chapters,
+        chapter,
+        onChanged: (closed) {
+          if (closed) onChapterListClosed?.call();
+        },
+      ),
 
       // YomiHub 0.1.9: "Dịch ảnh" (translate the text in the pages)
       ValueListenableBuilder<int>(

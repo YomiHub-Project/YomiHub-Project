@@ -1,5 +1,6 @@
 import 'package:mangayomi/yomihub/player/player_open_state.dart';
 import 'dart:async';
+import 'package:mangayomi/yomihub/net/http2_proxy.dart';
 import 'package:mangayomi/yomihub/player/player_net.dart';
 import 'dart:convert';
 import 'dart:ffi';
@@ -1424,17 +1425,11 @@ mp.register_script_message('call_button_${button.id}_long', button${button.id}lo
       // not a broken source – never switch servers or log an ERROR for it.
       if (_handleRejectedSeek(msg)) return;
       if (_yhRetryLocalProxyOnce(msg)) return; // 0.7.2
-      if (!YomiPrefs.autoServerSwitch) return;
-      _checkpointOnPlaybackError();
-      final netErr = YomiPlayerNet.isPlayerNetworkError(msg);
-      final netHint = YomiPlayerNet.playerNetworkHint(msg);
-      AppLogger.logOnce(
-        'player-yherr-${widget.episode.id}-${msg.hashCode}',
-        "[Trình phát] Lỗi video không tải được: $msg${netHint != null ? ' ($netHint)' : ''}",
-        logLevel: netErr ? LogLevel.warning : LogLevel.error,
-      );
-      unawaited(_yhDiagnoseOpenFailure(msg));
-      _yhNextServer(tr('lỗi phát'));
+      if (_shouldProbeHttp2OnError(msg)) {
+        unawaited(_yhTryHttp2OrFallback(msg, autoSwitch: true));
+        return;
+      }
+      _finishYhErrSwitch(msg);
     });
     // 0.7.2: nút Thử lại / Đổi máy chủ trên khung "Không phát được video"
     YhPlayerOpenState.retry = () {
@@ -1655,6 +1650,77 @@ mp.register_script_message('call_button_${button.id}_long', button${button.id}lo
 
   final List<String> _yhTempMediaFiles = <String>[];
 
+  final Set<String> _yhHttp2RetriedUrls = <String>{};
+
+  bool _shouldProbeHttp2OnError(String message) {
+    final lower = message.toLowerCase();
+    if (!lower.contains('403') && !lower.contains('failed to open http')) {
+      return false;
+    }
+    final url = _video.value?.videoTrack?.id ?? '';
+    final uri = Uri.tryParse(url);
+    if (uri == null || uri.scheme != 'https' || uri.host.isEmpty) {
+      return false;
+    }
+    if (YomiHttp2Proxy.isHttp2Host(uri.host)) return false;
+    return !_yhHttp2RetriedUrls.contains(url);
+  }
+
+  Future<void> _yhTryHttp2OrFallback(
+    String message, {
+    required bool autoSwitch,
+  }) async {
+    final prefs = _video.value;
+    final url = prefs?.videoTrack?.id ?? '';
+    if (prefs == null || url.isEmpty || !_yhHttp2RetriedUrls.add(url)) {
+      if (autoSwitch) {
+        _finishYhErrSwitch(message);
+      } else {
+        _finishReportPlaybackError(message);
+      }
+      return;
+    }
+    final session = _mediaSessionId;
+    final needsH2 = await YomiPlayerNet.checkNeedsHttp2On403(
+      url,
+      headers: YomiSponsorBlock.clean(prefs.headers),
+    );
+    if (!mounted ||
+        _mediaSessionId != session ||
+        _video.value?.videoTrack?.id != url) {
+      return;
+    }
+    if (needsH2) {
+      AppLogger.logOnce(
+        'player-h2-retry:${Uri.tryParse(url)?.host ?? url}',
+        '[Trình phát] Máy chủ ${Uri.tryParse(url)?.host ?? url} trả HTTP 403 trên HTTP/1.1 nhưng hỗ trợ HTTP/2 – tự phát lại qua /yh_h2',
+        logLevel: LogLevel.info,
+      );
+      YhPlayerOpenState.failed.value = false;
+      unawaited(_openMedia(prefs, _yhCarryPosition()));
+      return;
+    }
+    if (autoSwitch) {
+      _finishYhErrSwitch(message);
+    } else {
+      _finishReportPlaybackError(message);
+    }
+  }
+
+  void _finishYhErrSwitch(String msg) {
+    if (!mounted || !YomiPrefs.autoServerSwitch) return;
+    _checkpointOnPlaybackError();
+    final netErr = YomiPlayerNet.isPlayerNetworkError(msg);
+    final netHint = YomiPlayerNet.playerNetworkHint(msg);
+    AppLogger.logOnce(
+      'player-yherr-${widget.episode.id}-${msg.hashCode}',
+      "[Trình phát] Lỗi video không tải được: $msg${netHint != null ? ' ($netHint)' : ''}",
+      logLevel: netErr ? LogLevel.warning : LogLevel.error,
+    );
+    unawaited(_yhDiagnoseOpenFailure(msg));
+    _yhNextServer(tr('lỗi phát'));
+  }
+
   /// 0.7.2: lần mở đầu qua proxy cục bộ 127.0.0.1 lỗi → thử lại 1 lần.
   bool _yhLocalRetryDone = false;
   bool _yhRetryLocalProxyOnce(String message) {
@@ -1727,10 +1793,10 @@ mp.register_script_message('call_button_${button.id}_long', button${button.id}lo
     // Network streams open at Duration.zero and seek via verified doSeek only after
     // demuxer confirms seekability.
     final openStart = widget.isLocal ? start : Duration.zero;
-    // 0.7.2: MP4 trực tiếp trên tên miền bị chặn DNS → qua DoH (/yh_seg).
+    // 0.7.2/0.7.3: HTTP/2-only host → qua /yh_h2; MP4 bị chặn DNS → qua DoH (/yh_seg).
     final playResource = resolvedSource.isLocal
         ? resolvedSource.resource
-        : await YomiPlayerNet.viaDohIfBlocked(
+        : await YomiPlayerNet.resolveNetworkStreamUrl(
             resolvedSource.resource,
             YomiSponsorBlock.clean(prefs.headers),
           );
@@ -2391,21 +2457,11 @@ mp.register_script_message('call_button_${button.id}_long', button${button.id}lo
       if (lower.contains('subtitle') || lower.contains('font')) return;
       if (_handleRejectedSeek(message)) return;
       if (_yhRetryLocalProxyOnce(message)) return; // 0.7.2
-      YhPlayerOpenState.failed.value = true; // 0.7.2: ẩn vòng quay khi đã lỗi
-      _checkpointOnPlaybackError();
-      // 0.6.6 (logs 16: "Failed to recognize file format" ×3): mpv got bytes
-      // that are not a video – usually a block/expired-link page of the host.
-      final netErr = YomiPlayerNet.isPlayerNetworkError(message);
-      final netHint = YomiPlayerNet.playerNetworkHint(message);
-      final hint = lower.contains('recognize file format')
-          ? ' – ${tr('máy chủ phát trả về dữ liệu không phải video (thường là trang chặn hoặc liên kết đã hết hạn): chọn máy chủ khác, tải lại danh sách tập hoặc mở tập bằng WebView')}'
-          : (netHint != null ? ' – $netHint' : '');
-      AppLogger.logOnce(
-        'player-load-${widget.episode.id}-${message.hashCode}',
-        '[Trình phát] Lỗi video không tải được – tập "${widget.episode.name}": $message$hint',
-        logLevel: netErr ? LogLevel.warning : LogLevel.error,
-      );
-      unawaited(_yhDiagnoseOpenFailure(message));
+      if (_shouldProbeHttp2OnError(message)) {
+        unawaited(_yhTryHttp2OrFallback(message, autoSwitch: false));
+        return;
+      }
+      _finishReportPlaybackError(message);
       return;
     }
     if (_audioFallbackInProgress) {
@@ -2413,6 +2469,26 @@ mp.register_script_message('call_button_${button.id}_long', button${button.id}lo
       return;
     }
     unawaited(_recoverFromAudioDecoderError(message));
+  }
+
+  void _finishReportPlaybackError(String message) {
+    if (!mounted) return;
+    final lower = message.toLowerCase();
+    YhPlayerOpenState.failed.value = true; // 0.7.2: ẩn vòng quay khi đã lỗi
+    _checkpointOnPlaybackError();
+    // 0.6.6 (logs 16: "Failed to recognize file format" ×3): mpv got bytes
+    // that are not a video – usually a block/expired-link page of the host.
+    final netErr = YomiPlayerNet.isPlayerNetworkError(message);
+    final netHint = YomiPlayerNet.playerNetworkHint(message);
+    final hint = lower.contains('recognize file format')
+        ? ' – ${tr('máy chủ phát trả về dữ liệu không phải video (thường là trang chặn hoặc liên kết đã hết hạn): chọn máy chủ khác, tải lại danh sách tập hoặc mở tập bằng WebView')}'
+        : (netHint != null ? ' – $netHint' : '');
+    AppLogger.logOnce(
+      'player-load-${widget.episode.id}-${message.hashCode}',
+      '[Trình phát] Lỗi video không tải được – tập "${widget.episode.name}": $message$hint',
+      logLevel: netErr ? LogLevel.warning : LogLevel.error,
+    );
+    unawaited(_yhDiagnoseOpenFailure(message));
   }
 
   Future<void> _recoverFromAudioDecoderError(String message) async {

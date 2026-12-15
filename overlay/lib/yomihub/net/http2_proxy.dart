@@ -27,6 +27,7 @@ class YomiHttp2Proxy {
   static const Set<String> builtInHttp2Hosts = {'streamc.xyz'};
 
   static final Set<String> _dynamicHosts = <String>{};
+  static final Set<String> _insecureCertAllowlist = <String>{};
   static final Map<String, http.Client> _clients = <String, http.Client>{};
 
   @visibleForTesting
@@ -36,6 +37,36 @@ class YomiHttp2Proxy {
     final clean = host.trim().toLowerCase();
     if (clean.isNotEmpty) _dynamicHosts.add(clean);
   }
+
+  /// Marks [hostOrUrl]'s host as requiring HTTP/2 (`/yh_h2`).
+  static void markNeedsHttp2(String hostOrUrl) {
+    final trimmed = hostOrUrl.trim();
+    if (trimmed.isEmpty) return;
+    final uri = trimmed.contains('://') ? Uri.tryParse(trimmed) : null;
+    final host = (uri != null && uri.host.isNotEmpty) ? uri.host : trimmed;
+    markHostRequired(host);
+  }
+
+  /// Opts [host] (and its subdomains) into bypassing TLS certificate
+  /// verification instead of trusting invalid certificates globally.
+  static void allowInsecureCertForHost(String host) {
+    final clean = host.trim().toLowerCase();
+    if (clean.isNotEmpty) _insecureCertAllowlist.add(clean);
+  }
+
+  /// True when [host] is explicitly allowlisted for relaxed TLS verification.
+  static bool isInsecureCertAllowed(String host) {
+    final h = host.trim().toLowerCase();
+    if (h.isEmpty) return false;
+    for (final allowed in _insecureCertAllowlist) {
+      if (h == allowed || h.endsWith('.$allowed')) return true;
+    }
+    return false;
+  }
+
+  /// Effective TLS certificate verification setting for [host].
+  static bool effectiveVerifyCertificatesForHost(String host) =>
+      !isInsecureCertAllowed(host);
 
   static bool isHttp2Host(String host) {
     final h = host.trim().toLowerCase();
@@ -107,7 +138,8 @@ class YomiHttp2Proxy {
     if (testClientFactory != null) {
       return testClientFactory!(proxy);
     }
-    final key = proxy ?? 'direct';
+    final insecure = isInsecureCertAllowed(target.host);
+    final key = '${proxy ?? 'direct'}|${insecure ? 'insecure' : 'strict'}';
     final existing = _clients[key];
     if (existing is rh.RhttpCompatibleClient && existing.client.ref.isDisposed) {
       _clients.remove(key);
@@ -122,10 +154,36 @@ class YomiHttp2Proxy {
           connectTimeout: Duration(seconds: 15),
           keepAliveTimeout: Duration(seconds: 30),
         ),
-        tlsSettings: const rh.TlsSettings(verifyCertificates: false),
+        tlsSettings: rh.TlsSettings(verifyCertificates: !insecure),
       );
       return rh.RhttpCompatibleClient.createSync(settings: settings);
     });
+  }
+
+  /// Sends a lightweight upstream probe through the HTTP/2-capable client
+  /// (or [testClientFactory]) and returns the response status code.
+  static Future<int?> probeStatus(
+    Uri uri, {
+    Map<String, String>? headers,
+    Duration timeout = const Duration(seconds: 6),
+  }) async {
+    try {
+      final req = http.Request('GET', uri)
+        ..followRedirects = true
+        ..maxRedirects = 8;
+      headers?.forEach((k, v) {
+        if (!_hopByHop.contains(k.toLowerCase())) {
+          req.headers[k] = v;
+        }
+      });
+      req.headers.putIfAbsent(HttpHeaders.rangeHeader, () => 'bytes=0-0');
+      final res = await _upstreamClientFor(uri).send(req).timeout(timeout);
+      final code = res.statusCode;
+      unawaited(res.stream.drain<void>().catchError((_) {}));
+      return code;
+    } catch (_) {
+      return null;
+    }
   }
 
   static const Set<String> _hopByHop = {
@@ -292,6 +350,7 @@ class YomiHttp2Proxy {
   @visibleForTesting
   static void resetForTest() {
     _dynamicHosts.clear();
+    _insecureCertAllowlist.clear();
     testClientFactory = null;
     localPort = 0;
     for (final c in _clients.values) {

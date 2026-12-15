@@ -1,3 +1,5 @@
+import 'dart:async';
+
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:mangayomi/repositories/chapter_repository.dart';
@@ -82,6 +84,35 @@ List<Chapter> yhRefreshChapterStates(
   } catch (_) {
     // DB chưa mở (test) – giữ danh sách như cũ.
   }
+  return list;
+}
+
+/// Async variant of [yhRefreshChapterStates] for dialog initialization so UI
+/// opening does not block on synchronous Isar lookups.
+Future<List<Chapter>> yhRefreshChapterStatesAsync(
+  List<Chapter> list, {
+  Future<List<Chapter?>> Function(List<int> ids)? load,
+}) async {
+  try {
+    final ids = <int>[
+      for (final c in list)
+        if (c.id != null) c.id!,
+    ];
+    if (ids.isEmpty) return list;
+    final fresh = await (load ?? chapterRepository.getAllByIdsAsync)(ids);
+    final byId = <int, Chapter>{
+      for (final c in fresh)
+        if (c != null && c.id != null) c.id!: c,
+    };
+    for (final c in list) {
+      final f = byId[c.id];
+      if (f == null || identical(f, c)) continue;
+      c
+        ..isBookmarked = f.isBookmarked
+        ..isRead = f.isRead
+        ..lastPageRead = f.lastPageRead;
+    }
+  } catch (_) {}
   return list;
 }
 
@@ -182,10 +213,9 @@ class ChapterListWidget extends StatefulWidget {
 
 class _ChapterListWidgetState extends State<ChapterListWidget> {
   final controller = ScrollController();
-  late final List<Chapter> chapterList = yhRefreshChapterStates(
-    widget.chapter.manga.value?.getSortedFilteredChapters() ??
-        const <Chapter>[],
-  );
+  late final List<Chapter> chapterList =
+      widget.chapter.manga.value?.getSortedFilteredChapters() ??
+      const <Chapter>[];
   late final int currentChapIndex = findCurrentChapterIndex(
     chapterList,
     widget.chapter,
@@ -193,7 +223,13 @@ class _ChapterListWidgetState extends State<ChapterListWidget> {
   @override
   void initState() {
     super.initState();
+    unawaited(_refreshStatesAsync());
     _jumpTo();
+  }
+
+  Future<void> _refreshStatesAsync() async {
+    await yhRefreshChapterStatesAsync(chapterList);
+    if (mounted) setState(() {});
   }
 
   @override
@@ -265,8 +301,18 @@ class ChapterListTile extends StatefulWidget {
 }
 
 class _ChapterListTileState extends State<ChapterListTile> {
-  late final chapter = widget.chapter;
+  late Chapter chapter = widget.chapter;
   late bool isBookmarked = chapter.isBookmarked ?? false;
+
+  @override
+  void didUpdateWidget(ChapterListTile oldWidget) {
+    super.didUpdateWidget(oldWidget);
+    chapter = widget.chapter;
+    final fresh = chapter.isBookmarked ?? false;
+    if (fresh != isBookmarked) {
+      isBookmarked = fresh;
+    }
+  }
   @override
   Widget build(BuildContext context) {
     return AnimatedContainer(

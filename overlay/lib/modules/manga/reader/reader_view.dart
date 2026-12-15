@@ -43,6 +43,7 @@ import 'package:mangayomi/services/chapter_cache.dart';
 import 'package:mangayomi/services/get_chapter_pages.dart';
 import 'package:mangayomi/modules/manga/reader/u_chap_data_preload.dart';
 import 'package:mangayomi/modules/manga/reader/utils/double_page_zoom_pan.dart';
+import 'package:mangayomi/utils/log/logger.dart';
 import 'package:mangayomi/modules/manga/reader/utils/reader_page_index_math.dart';
 import 'package:mangayomi/modules/widgets/custom_extended_image_provider.dart';
 import 'package:mangayomi/modules/manga/reader/providers/reader_controller_provider.dart';
@@ -216,8 +217,7 @@ class _MangaChapterPageGalleryState
     if (discordReaderSession != null) {
       unawaited(discordRpc?.endReaderSession(discordReaderSession));
     }
-    final actualIdx = _pageViewToActualIndexSync(_currentIndex!);
-    final index = pages[actualIdx].index;
+    final index = _yhPageIndexAt(_currentIndex, sync: true);
     if (index != null) {
       _readerController.setPageIndex(index, true, _chapterUrlModel.pageUrls);
     }
@@ -240,8 +240,7 @@ class _MangaChapterPageGalleryState
       if (keepOn) {
         WakelockPlus.disable();
       }
-      final actualIdx = _pageViewToActualIndex(_currentIndex!);
-      final index = pages[actualIdx].index;
+      final index = _yhPageIndexAt(_currentIndex);
       if (index != null) {
         _readerController.setPageIndex(index, true, _chapterUrlModel.pageUrls);
       }
@@ -547,6 +546,11 @@ class _MangaChapterPageGalleryState
     final fullScreenReader = ref.watch(fullScreenReaderStateProvider);
     final readerMode = ref.watch(_currentReaderMode);
     if (readerMode == null) return const SizedBox.shrink();
+    // 0.7.3 (log 14/12 23:15:54–23:16:12, 0.7.2): chương còn 0 trang trong
+    // bộ nạp trước (nguồn trả danh sách rỗng / trang bị lọc / bị giải phóng)
+    // làm RangeError "Valid value range is empty: 0" + "Invalid argument(s): 0"
+    // (clamp(0, -1)) + Null check lặp mỗi khung → hiện khung trống thay vì văng.
+    if (pages.isEmpty) return _yhEmptyPagesView(context);
 
     final thresholdIdx = ref.watch(readerHideThresholdStateProvider);
     final double scrollHideThreshold = switch (thresholdIdx) {
@@ -772,6 +776,15 @@ class _MangaChapterPageGalleryState
                     setState(() {
                       _isBookmarked = !_isBookmarked;
                     });
+                  },
+                  onChapterListClosed: () {
+                    if (!mounted) return;
+                    final updated = _readerController.getChapterBookmarked();
+                    if (updated != _isBookmarked) {
+                      setState(() {
+                        _isBookmarked = updated;
+                      });
+                    }
                   },
                   onWebViewPressed:
                       (chapter.manga.value!.isLocalArchive ?? false) == false
@@ -1382,6 +1395,7 @@ class _MangaChapterPageGalleryState
   /// The work is fully asynchronous and does not block UI interaction.
   Future<void> _prefetchPagesInOrder() async {
     final sessionId = ++_prefetchSessionId;
+    if (pages.isEmpty) return; // 0.7.3: clamp(0, -1) → ArgumentError(0)
     final actualIdx = _pageViewToActualIndexSync(_currentIndex ?? 0);
     final startIdx = actualIdx.clamp(0, pages.length - 1);
 
@@ -1519,7 +1533,9 @@ class _MangaChapterPageGalleryState
   /// Called by both page‑based and continuous scrolling listeners to keep
   /// chapter state in sync with the visible page.
   void _updateChapterIfNeeded(int actualIndex) {
-    final newChapter = pages[actualIndex].chapter!;
+    if (actualIndex < 0 || actualIndex >= pages.length) return;
+    final newChapter = pages[actualIndex].chapter;
+    if (newChapter == null) return;
     if (_readerController.chapter.id == newChapter.id) return;
 
     if (!mounted) return;
@@ -1559,6 +1575,7 @@ class _MangaChapterPageGalleryState
   ///
   /// Used by both PageView mode and continuous scrolling mode.
   void _updateDisplayIndex(int actualIndex, bool pageView) {
+    if (actualIndex < 0 || actualIndex >= pages.length) return;
     final idx = pages[actualIndex].index;
     if (idx == null) return;
     if (_currentPageDisplayIndex.value != idx) {
@@ -1803,6 +1820,47 @@ class _MangaChapterPageGalleryState
   bool get _isDoublePageActiveSync =>
       _effectivePageModeSync == PageMode.doublePage &&
       !_cachedReaderMode.isHorizontalContinuous;
+
+  /// 0.7.3: chỉ số trang hiển thị của trang đang xem, hoặc null khi chưa có
+  /// trang / chỉ số lệch (thay cho `pages[_pageViewToActualIndex(_currentIndex!)]`
+  /// ném RangeError/Null check lúc thoát hoặc đưa app xuống nền).
+  int? _yhPageIndexAt(int? pageViewIndex, {bool sync = false}) {
+    if (pageViewIndex == null || pages.isEmpty) return null;
+    final actual = sync
+        ? _pageViewToActualIndexSync(pageViewIndex)
+        : _pageViewToActualIndex(pageViewIndex);
+    if (actual < 0 || actual >= pages.length) return null;
+    return pages[actual].index;
+  }
+
+  bool _yhEmptyLogged = false;
+
+  Widget _yhEmptyPagesView(BuildContext context) {
+    if (!_yhEmptyLogged) {
+      _yhEmptyLogged = true;
+      AppLogger.log(
+        '[Trình đọc] Chương "${chapter.name ?? ''}" '
+        '(${chapter.manga.value?.name ?? ''}) không có trang nào để hiển thị '
+        '(nguồn trả danh sách rỗng) – hiện khung trống thay vì văng',
+        logLevel: LogLevel.warning,
+      );
+    }
+    final l10n = l10nLocalizations(context)!;
+    return Scaffold(
+      appBar: AppBar(
+        title: Text(chapter.name ?? ''),
+        leading: IconButton(
+          autofocus: isTv,
+          icon: const BackButtonIcon(),
+          onPressed: () {
+            restoreSystemUI();
+            Navigator.of(context).maybePop();
+          },
+        ),
+      ),
+      body: Center(child: Text(l10n.error_no_pages_available)),
+    );
+  }
 
   /// Converts a page view index (from ExtendedPageController) to the actual
   /// index in the [pages] array for double page mode.
