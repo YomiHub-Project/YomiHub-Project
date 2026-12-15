@@ -138,6 +138,8 @@ List<String> buildMainNav({
   // Thông báo) đứng ở chỗ đó và không còn nút Thông báo riêng.
   out.remove(kNoticesNav);
   if (activity.isNotEmpty && !activity.contains(kNoticesNav)) return out;
+  // Copilot r1: chuông bị ẩn (cài đặt khôi phục/sửa tay) thì không chèn lại.
+  if (activity.isEmpty && _hidden(kNoticesNav, hidden)) return out;
   final entry = activity.isNotEmpty ? kActivityNav : kNoticesNav;
   out.remove(kActivityNav);
   final lib = out.indexOf(kLibraryHubNav);

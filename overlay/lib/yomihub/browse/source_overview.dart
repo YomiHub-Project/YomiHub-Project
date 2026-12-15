@@ -109,14 +109,19 @@ class _YhSourceOverviewScreenState
 
   /// 0.7.3.1 (chủ dự án 15:26): nút "Short" như bố cục cũ cho tiện ích có
   /// Short Video (YouTube, FikFap, ép chế độ Short…).
-  late final List<dynamic> _filters = () {
-    if (source.isLocal == true) return const <dynamic>[];
+  // Copilot r1: tính lại khi Source đổi (sau trang Cài đặt tiện ích).
+  Source? _filtersFor;
+  List<dynamic> _filtersCache = const <dynamic>[];
+  List<dynamic> get _filters {
+    if (identical(_filtersFor, source)) return _filtersCache;
+    _filtersFor = source;
+    if (source.isLocal == true) return _filtersCache = const <dynamic>[];
     try {
-      return getFilterList(source: source);
+      return _filtersCache = getFilterList(source: source);
     } catch (_) {
-      return const <dynamic>[];
+      return _filtersCache = const <dynamic>[];
     }
-  }();
+  }
 
   bool get _shortsOk {
     try {
@@ -164,8 +169,14 @@ class _YhSourceOverviewScreenState
     super.dispose();
   }
 
-  void _full(BuildContext context, {bool latest = false, bool filter = false}) {
-    context.push('/mangaHomeFull', extra: (source, latest, filter));
+  Future<void> _full(
+    BuildContext context, {
+    bool latest = false,
+    bool filter = false,
+  }) async {
+    await context.push('/mangaHomeFull', extra: (source, latest, filter));
+    // Copilot r1: bố cục cũ có thể bật/tắt "Ép chế độ Short" – vẽ lại chip Short.
+    if (mounted) setState(() {});
   }
 
   @override

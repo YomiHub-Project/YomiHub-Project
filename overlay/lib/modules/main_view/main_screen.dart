@@ -1584,6 +1584,10 @@ class _UpdatesBadgeWidget extends ConsumerWidget {
     this.withNotices = false,
   });
 
+  /// 0.7.3.1 (Copilot r1): nhóm không có tab Cập nhật thì không cộng số cập nhật.
+  bool get _countUpdates =>
+      !withNotices || YomiLibraryHub.activity.contains('/updates');
+
   final Widget icon;
   final WidgetRef ref;
 
@@ -1602,6 +1606,13 @@ class _UpdatesBadgeWidget extends ConsumerWidget {
   }
 
   Widget _updates(List<String> hideItems, int notices) {
+    if (!_countUpdates) {
+      if (notices <= 0) return icon;
+      return Badge(
+        label: Text(notices > 999 ? '999+' : '$notices'),
+        child: icon,
+      );
+    }
 
     return StreamBuilder(
       stream: updateRepository.watchUnreadExcludingHiddenItemTypes(

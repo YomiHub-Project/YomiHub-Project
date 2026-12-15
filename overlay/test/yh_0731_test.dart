@@ -49,6 +49,16 @@ void main() {
       }
     });
 
+    test('chuông đã bị ẩn (cài đặt khôi phục) thì không chèn lại', () {
+      final nav = buildMainNav(order: _order, hidden: const ['/notifications'], tv: false, modern: false);
+      expect(nav.contains(kNoticesNav), isFalse);
+      // bố cục Mới: Thông báo ẩn → nhóm chỉ còn Cập nhật + Lịch sử
+      expect(
+        activityTabs(order: _order, hidden: const ['/notifications'], tv: false, modern: true),
+        ['/updates', '/history'],
+      );
+    });
+
     test('mở Hoạt động lần đầu vào Thông báo, sau đó nhớ tab dùng gần nhất', () {
       YomiLibraryHub.activity = activityTabs(order: _order, hidden: const [], tv: false, modern: true);
       YomiLibraryHub.lastActivity = null;
