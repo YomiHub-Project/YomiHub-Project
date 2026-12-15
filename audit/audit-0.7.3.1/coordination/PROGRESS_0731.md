@@ -47,3 +47,4 @@
 | 22:22–22:38 | Claude | **Release v0.7.3.1** 20/20, digest 18/18, latest; README; Website 043a256; tests/0.7.3.1 | XONG |
 | 22:41 | Claude | Xoá 26 tệp bản cũ sau khi khớp digest GitHub (quy tắc 19:38); giữ symbols/qa/a6_restore (chưa có trên GitHub) | XONG |
 | 22:45 | Claude | Thống kê, TECHNICAL_UPDATE_NOTES, Second Brain 11/12; tắt tự lưu + lời nhắc | XONG |
+| 22:48–23:21 | Claude | "Xoá đi, nhớ chắc chắn đã tải lên GitHub trước khi xoá": rà bí mật → Release archive-20261215 (27/27 khớp SHA) → xoá 27 mục; giữ qa059win (client secret), qa056 (giấy phép) | XONG |

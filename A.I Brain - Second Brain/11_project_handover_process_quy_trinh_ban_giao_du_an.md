@@ -139,6 +139,6 @@ Danh sách kiểm:
 
 ## Trạng thái bàn giao 15/12/2026 22:45 – YomiHub 0.7.3.1 ĐÃ PHÁT HÀNH
 - Release `v0.7.3.1` (id 483440943, tag 4b15f19, 20 asset, digest khớp), README, Yomi-Website 043a256, `tests/0.7.3.1` f57d8d1. `output/` chỉ còn `0.7.3.1`.
-- Chưa xoá vì chưa có trên GitHub (quy tắc 19:38): `D:\yh\symbols_*` (≤0.7.2), `D:\yh\qa*`, `audit/audit-0.7.3.1/a6_restore/` – chủ dự án quyết hoặc đưa lên GitHub trước.
+- 23:21: symbols ≤0.7.2, qa* (trừ 2), `a6_restore` đã lưu lên Release `archive-20261215` (pre-release, 27/27 khớp SHA-256) rồi xoá. Còn lại trên máy (không được đưa lên GitHub công khai): `D:\yh\qa059win` (nhúng client secret Google), `D:\yh\qa056` (system image Android, giấy phép SDK) – chủ dự án tự quyết; giữ `symbols_073`/`0731` (+ TV).
 - Đầu vào Android 6 `audit/audit-0.5.8/android6/` đã khôi phục đủ (xem `AAR_YH23_README.md`) – không xoá.
 - Việc cho 0.7.4: chạy thử VPN WireGuard/Tor trên Android 6 thật với AAR dựng lại; `BoxFit.contain` cho logo ở Thêm/Giới thiệu/màn tải (Copilot C5 Thấp); tiêu điểm D-pad tới nút Cài đặt/Short trên TV (Copilot C3 chưa xác minh); việc tồn 0.7.3 (pending_074 C4, treo 14,6 s, LocalLibraryScanner).
