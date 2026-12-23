@@ -117,6 +117,9 @@ class CloudField {
 
 const _folderName = 'YomiHub';
 
+/// 0.7.4: upper bound of the paged listings (200 files a page).
+const _maxListPages = 25;
+
 /// 0.6.5 (YomiHub Update mục 18): the number of backups kept in the cloud is
 /// the "Số bản sao lưu giữ lại" of Sao Lưu & Đồng Bộ (0 = keep all).
 int yomiCloudKeep() => YomiPrefs.get<int>('backupMaxCount', 0);
@@ -141,8 +144,13 @@ class _TimeoutClient extends http.BaseClient {
   static const timeout = Duration(minutes: 3);
 
   @override
-  Future<http.StreamedResponse> send(http.BaseRequest request) => _inner.send(request).timeout(timeout);
+  Future<http.StreamedResponse> send(http.BaseRequest request) =>
+      (yhCloudTestClient ?? _inner).send(request).timeout(timeout);
 }
+
+/// Test hook: replaces the network for every provider that uses [_client].
+@visibleForTesting
+http.Client? yhCloudTestClient;
 
 final http.Client _client = _TimeoutClient(http.Client());
 
@@ -538,9 +546,16 @@ class GoogleDriveProvider extends CloudProvider with _OAuth {
         ? config['folder_name']!.trim()
         : _folderName;
     if ((config['folder_id'] ?? '').isNotEmpty && config['_bound_folder'] == folderName) {
-      return config['folder_id']!;
+      final cached = config['folder_id']!;
+      if (_checkedFolder == cached || await _folderUsable(cached)) {
+        _checkedFolder = cached;
+        return cached;
+      }
+      AppLogger.log('[Google Drive] Thư mục sao lưu đã lưu không còn trên Drive – tìm hoặc tạo lại "$folderName"', always: true);
     }
-    final q = "name='$folderName' and mimeType='application/vnd.google-apps.folder' and trashed=false";
+    // 0.7.4: dấu ' và \\ trong tên thư mục phải được thoát trong truy vấn Drive.
+    final escaped = folderName.replaceAll(r'\', r'\\').replaceAll("'", r"\'");
+    final q = "name='$escaped' and mimeType='application/vnd.google-apps.folder' and trashed=false";
     final r = await _client.get(
       Uri.parse('https://www.googleapis.com/drive/v3/files?q=${Uri.encodeQueryComponent(q)}&fields=files(id)'),
       headers: await _h(),
@@ -559,8 +574,24 @@ class GoogleDriveProvider extends CloudProvider with _OAuth {
     }
     config['folder_id'] = id;
     config['_bound_folder'] = folderName;
+    _checkedFolder = id;
     await CloudBackupService.instance.save(this);
     return id;
+  }
+
+  /// Folder id verified since the app started (one extra request per run).
+  String? _checkedFolder;
+
+  /// 0.7.4: the folder id was trusted forever. Once the user deleted the
+  /// folder on Drive every upload failed (404), and while it sat in the bin
+  /// uploads went into the bin.
+  Future<bool> _folderUsable(String id) async {
+    final r = await _client.get(
+      Uri.parse('https://www.googleapis.com/drive/v3/files/${Uri.encodeComponent(id)}?fields=id,trashed'),
+      headers: await _h(),
+    );
+    if (r.statusCode == 404) return false;
+    return _json(r, 'Drive folder')['trashed'] != true;
   }
 
   /// 0.1.8 (vBook / FBReader style): resumable upload in 8 MB chunks.
@@ -904,15 +935,21 @@ class OneDriveProvider extends CloudProvider with _OAuth {
 
   @override
   Future<List<CloudFile>> list() async {
-    final r = await _client.get(
-      Uri.parse('${_childrenEndpoint()}?\$top=200&\$select=id,name,size,lastModifiedDateTime'),
-      headers: await _h(),
-    );
-    if (r.statusCode == 404 && _customSubfolder.isNotEmpty) return const [];
-    final items = ((_json(r, 'OneDrive list')['value'] as List?) ?? [])
-        .map((f) => CloudFile(f['id'], f['name'], (f['size'] as num?)?.toInt() ?? 0,
-            DateTime.tryParse('${f['lastModifiedDateTime']}')))
-        .toList();
+    // 0.7.4: đọc đủ các trang. Graph xếp theo tên nên trang đầu (200 tệp) là
+    // các bản CŨ nhất: quá 200 bản thì không thấy bản mới để khôi phục.
+    final items = <CloudFile>[];
+    String? next = '${_childrenEndpoint()}?\$top=200&\$select=id,name,size,lastModifiedDateTime';
+    for (var page = 0; next != null && page < _maxListPages; page++) {
+      final r = await _client.get(Uri.parse(next), headers: await _h());
+      if (page == 0 && r.statusCode == 404 && _customSubfolder.isNotEmpty) return const [];
+      final d = _json(r, 'OneDrive list');
+      items.addAll(((d['value'] as List?) ?? []).map((f) => CloudFile(
+          f['id'], f['name'], (f['size'] as num?)?.toInt() ?? 0,
+          DateTime.tryParse('${f['lastModifiedDateTime']}'))));
+      final link = d['@odata.nextLink']?.toString();
+      // Chỉ gửi token tới đúng máy chủ Graph.
+      next = link != null && Uri.tryParse(link)?.host == 'graph.microsoft.com' ? link : null;
+    }
     items.sort((a, b) => (b.modified ?? DateTime(0)).compareTo(a.modified ?? DateTime(0)));
     return items;
   }
@@ -1097,17 +1134,22 @@ class DropboxProvider extends CloudProvider with _OAuth {
 
   @override
   Future<List<CloudFile>> list() async {
-    final r = await _client.post(
-      Uri.parse('https://api.dropboxapi.com/2/files/list_folder'),
-      headers: {...await _h(), 'Content-Type': 'application/json'},
-      body: jsonEncode({'path': _listPath(), 'limit': 200}),
-    );
-    if (r.statusCode == 409 && _customSubfolder.isNotEmpty) return const [];
-    final items = ((_json(r, 'Dropbox list')['entries'] as List?) ?? [])
-        .where((e) => e['.tag'] == 'file')
-        .map((f) => CloudFile(f['path_lower'], f['name'], (f['size'] as num?)?.toInt() ?? 0,
-            DateTime.tryParse('${f['server_modified']}')))
-        .toList();
+    final items = <CloudFile>[];
+    String? cursor;
+    for (var page = 0; page < _maxListPages; page++) {
+      final r = await _client.post(
+        Uri.parse('https://api.dropboxapi.com/2/files/list_folder${cursor == null ? '' : '/continue'}'),
+        headers: {...await _h(), 'Content-Type': 'application/json'},
+        body: jsonEncode(cursor == null ? {'path': _listPath(), 'limit': 200} : {'cursor': cursor}),
+      );
+      if (page == 0 && r.statusCode == 409 && _customSubfolder.isNotEmpty) return const [];
+      final d = _json(r, 'Dropbox list');
+      items.addAll(((d['entries'] as List?) ?? []).where((e) => e['.tag'] == 'file').map((f) => CloudFile(
+          f['path_lower'], f['name'], (f['size'] as num?)?.toInt() ?? 0,
+          DateTime.tryParse('${f['server_modified']}'))));
+      cursor = d['cursor']?.toString();
+      if (d['has_more'] != true || cursor == null) break;
+    }
     items.sort((a, b) => (b.modified ?? DateTime(0)).compareTo(a.modified ?? DateTime(0)));
     return items;
   }
@@ -2550,7 +2592,7 @@ class CloudBackupService {
         await pr.delete(f);
       }
     } catch (e) {
-      AppLogger.log('[Đồng bộ đám mây] Không xóa được bản sao lưu cũ trên ${pr.displayName}: $e',
+      AppLogger.log('[Đồng bộ đám mây] Không xóa được bản sao lưu cũ trên ${pr.displayName}: ${redactError(e)}',
           logLevel: LogLevel.warning);
     }
   }

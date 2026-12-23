@@ -252,19 +252,31 @@ Future<String> writeMangayomiBackupZip({
   // 0.5.2/0.7.3: write the backup JSON in frame-budgeted chunks before
   // entering Isolate.run so Dart does not deep-copy a ~40 MB object graph on
   // the UI isolate when spawning the compression worker.
-  await _writeBackupJsonInBatches(File(backupFilePath), datas);
   final pw = encryptionPassword;
   final level = compressionLevel;
-  await Isolate.run(() async {
-    final file = File(backupFilePath);
-    final zipEncoder = ZipFileEncoder(password: pw);
-    final pending = File('$zipPath.partial');
-    zipEncoder.create(pending.path, level: level);
-    await zipEncoder.addFile(file);
-    await zipEncoder.close();
-    await pending.rename(zipPath);
-    await file.delete();
-  });
+  try {
+    await _writeBackupJsonInBatches(File(backupFilePath), datas);
+    await Isolate.run(() async {
+      final file = File(backupFilePath);
+      final zipEncoder = ZipFileEncoder(password: pw);
+      final pending = File('$zipPath.partial');
+      zipEncoder.create(pending.path, level: level);
+      await zipEncoder.addFile(file);
+      await zipEncoder.close();
+      await pending.rename(zipPath);
+      await file.delete();
+    });
+  } catch (_) {
+    // 0.7.4: hết chỗ trống hay lỗi nén để lại JSON chưa mã hoá trong thư mục
+    // sao lưu – dọn cả hai tệp tạm rồi mới báo lỗi.
+    for (final leftover in [backupFilePath, '$zipPath.partial']) {
+      try {
+        final f = File(leftover);
+        if (await f.exists()) await f.delete();
+      } catch (_) {}
+    }
+    rethrow;
+  }
   return zipPath;
 }
 
