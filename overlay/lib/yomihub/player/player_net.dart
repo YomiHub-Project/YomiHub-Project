@@ -259,8 +259,13 @@ class YomiPlayerNet {
     final List<int> bytes;
     try {
       if (isBase64) {
-        final normalized = payload.replaceAll(RegExp(r'\s+'), '');
-        bytes = base64Decode(normalized);
+        // 0.7.4 (Issue #3 mục 4): hỗ trợ base64 thiếu dấu đệm '=' và base64url
+        // ('-'/'_') đồng bộ với M3u8Downloader.decodeDataUriBytes.
+        final normalized = payload
+            .replaceAll(RegExp(r'\s+'), '')
+            .replaceAll('-', '+')
+            .replaceAll('_', '/');
+        bytes = base64Decode(base64.normalize(normalized));
       } else {
         bytes = utf8.encode(Uri.decodeComponent(payload));
       }
