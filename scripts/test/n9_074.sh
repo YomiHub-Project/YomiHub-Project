@@ -16,9 +16,15 @@ PY
 sang(){ shot _s; python -c "
 import sys
 from PIL import Image,ImageStat
-print('%.1f'%ImageStat.Stat(Image.open(sys.argv[1]).convert('L')).mean[0])" "$EV/PRIVATE__s.png"; }
-# thoat trinh phat bang mui ten tren man hinh (nut Back cua may se bat hinh-trong-hinh); vuot doc de hien nut roi moi cham
-exitplayer(){ for i in 1 2 3 4 5; do s=$(sang); [ "${s%.*}" -gt 40 ] && { echo "da thoat ($s)"; return; }; fg; [ "${s%.*}" -lt 3 ] && { $A shell "input swipe 720 2200 720 900 200"; sleep 1.2; }; $A shell "input swipe 82 89 82 89 90"; sleep 2.5; done; echo "CHUA thoat"; }
+i=Image.open(sys.argv[1]).convert('L'); print('%.1f'%ImageStat.Stat(i).mean[0])" "$EV/PRIVATE__s.png"; }
+# man: 'player' (goc duoi den) hay 'app' (nen sang o dai duoi) - khong dung do sang trung binh vi phim cung sang; 'nut' = trinh phat dang hien nut
+man(){ shot _s; python -c "
+import sys
+from PIL import Image,ImageStat
+i=Image.open(sys.argv[1]).convert('L'); b=ImageStat.Stat(i.crop((0,2800,1440,2950))).mean[0]; t=ImageStat.Stat(i.crop((40,40,130,140))).extrema[0][1]
+print('app' if b>150 else 'nut' if t>200 else 'player')" "$EV/PRIVATE__s.png"; }
+# thoat trinh phat: dung han app roi mo lai (vuot trong trinh phat co the doi am luong/do sang)
+exitplayer(){ $A shell "am force-stop com.yomihub.app; sleep 1; am start -W -n com.yomihub.app/com.kodjodevf.mangayomi.MainActivity" >/dev/null; sleep ${1:-6}; fg; echo "man: $(man)"; }
 # tu Thu vien: mo Cai dat > Trinh phat > muc y ($1: 1720 Bo giai ma, 2250 Nang cao)
 opencfg(){ tap 1250 2660; sleep 2; $A shell "input swipe 720 2200 720 900 200"; sleep 1.2; tap 330 2273; sleep 1.5; tap 330 1385; sleep 1.5; tap 400 $1; sleep 1.5; }
 # ve tab Thu vien Phim tu man cai dat con
