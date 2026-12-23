@@ -125,19 +125,9 @@ class _WifiSettingsScreenState extends State<WifiSettingsScreen>
           password: '$e',
         ));
       }
-    } else {
-      // Android / Other OS
-      items.add(WifiProfileItem(
-        ssid: tr('Wi-Fi Gia Đình'),
-        auth: 'WPA2-PSK (AES)',
-        password: 'yomihub_pass_saved',
-      ));
-      items.add(const WifiProfileItem(
-        ssid: 'YomiHub_Office_5G',
-        auth: 'WPA3-Personal',
-        password: 'congty_secure_pass_2026',
-      ));
     }
+    // 0.7.4: two made-up networks were listed here on Android, where no app
+    // may read the saved ones. The empty list says so instead.
 
     if (mounted) {
       setState(() {
@@ -299,9 +289,28 @@ class _WifiSettingsScreenState extends State<WifiSettingsScreen>
         else if (filtered.isEmpty)
           Expanded(
             child: Center(
-              child: Text(
-                tr('Không tìm thấy mạng Wi-Fi nào đã lưu.'),
-                style: Theme.of(context).textTheme.bodyMedium,
+              child: Padding(
+                padding: const EdgeInsets.all(24),
+                child: Column(
+                  mainAxisSize: MainAxisSize.min,
+                  children: [
+                    Text(
+                      Platform.isAndroid
+                          ? tr('Android không cho ứng dụng đọc mật khẩu Wi-Fi đã lưu. Mở cài đặt Wi-Fi hệ thống để xem hoặc chia sẻ bằng mã QR.')
+                          : tr('Không tìm thấy mạng Wi-Fi nào đã lưu.'),
+                      textAlign: TextAlign.center,
+                      style: Theme.of(context).textTheme.bodyMedium,
+                    ),
+                    if (Platform.isAndroid) ...[
+                      const SizedBox(height: 16),
+                      FilledButton.tonalIcon(
+                        onPressed: _openSystemWifiSettings,
+                        icon: const Icon(Icons.settings_outlined),
+                        label: Text(tr('Mở cài đặt Wi-Fi hệ thống')),
+                      ),
+                    ],
+                  ],
+                ),
               ),
             ),
           )

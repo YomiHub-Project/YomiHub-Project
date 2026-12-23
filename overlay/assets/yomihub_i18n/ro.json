@@ -1634,7 +1634,7 @@
   "không": "nu",
   "thư mục {p0}": "folderul {p0}",
   "{p0} • CPU {p1} ({p2}, {p3} luồng)": "{p0} • CPU {p1} (filete {p2}, {p3})",
-  "Wi-Fi Gia Đình": "Acasă Wi-Fi",
+  "Android không cho ứng dụng đọc mật khẩu Wi-Fi đã lưu. Mở cài đặt Wi-Fi hệ thống để xem hoặc chia sẻ bằng mã QR.": "Android nu permite aplicațiilor să citească parolele Wi-Fi salvate. Deschideți setările Wi-Fi ale sistemului pentru a le vedea sau a le partaja prin cod QR.",
   "Thời gian: {p0}": "Ora: {p0}",
   "Tổng số mạng: {p0}": "Total rețele: {p0}",
   "Bảo mật : {p0}": "Securitate: {p0}",

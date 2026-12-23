@@ -1634,7 +1634,7 @@
   "không": "št",
   "thư mục {p0}": "mapa {p0}",
   "{p0} • CPU {p1} ({p2}, {p3} luồng)": "{p0} • CPE {p1} (nit {p2}, {p3})",
-  "Wi-Fi Gia Đình": "Domači Wi-Fi",
+  "Android không cho ứng dụng đọc mật khẩu Wi-Fi đã lưu. Mở cài đặt Wi-Fi hệ thống để xem hoặc chia sẻ bằng mã QR.": "Android aplikacijam ne dovoli branja shranjenih gesel Wi-Fi. Odprite sistemske nastavitve Wi-Fi, če jih želite videti ali deliti s kodo QR.",
   "Thời gian: {p0}": "Čas: {p0}",
   "Tổng số mạng: {p0}": "Skupaj omrežij: {p0}",
   "Bảo mật : {p0}": "Varnost: {p0}",

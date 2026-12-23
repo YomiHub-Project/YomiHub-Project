@@ -1634,7 +1634,7 @@
   "không": "жоқ",
   "thư mục {p0}": "қалта {p0}",
   "{p0} • CPU {p1} ({p2}, {p3} luồng)": "{p0} • CPU {p1} ({p2}, {p3} ағындар)",
-  "Wi-Fi Gia Đình": "Үйдегі Wi-Fi",
+  "Android không cho ứng dụng đọc mật khẩu Wi-Fi đã lưu. Mở cài đặt Wi-Fi hệ thống để xem hoặc chia sẻ bằng mã QR.": "Android қолданбаларға сақталған Wi-Fi құпия сөздерін оқуға рұқсат бермейді. Көру немесе QR кодымен бөлісу үшін жүйенің Wi-Fi параметрлерін ашыңыз.",
   "Thời gian: {p0}": "Уақыты: {p0}",
   "Tổng số mạng: {p0}": "Жалпы желілер: {p0}",
   "Bảo mật : {p0}": "Қауіпсіздік: {p0}",

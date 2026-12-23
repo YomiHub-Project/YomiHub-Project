@@ -610,6 +610,7 @@ class _AnimeStreamPageState extends riv.ConsumerState<AnimeStreamPage>
       return;
     }
 
+    _yhEnded = true;
     // If the last episode of an Anime has ended, exit fullscreen mode.
     final isFullScreen = ref.read(fullscreenProvider);
     if (!hasNext && isDesktop && isFullScreen) {
@@ -1138,7 +1139,19 @@ mp.register_script_message('call_button_${button.id}_long', button${button.id}lo
         DateTime.now().difference(at) < const Duration(milliseconds: 1500);
   }
 
+  /// The episode ran to its end and nothing followed it.
+  bool _yhEnded = false;
+
   void _unifiedPositionHandler(Duration position) {
+    // 0.7.4: mpv stays paused after the end, so seeking back showed a still
+    // picture. 0 is a reset, not a seek.
+    if (_yhEnded &&
+        position >= YomiResumePolicy.minResume &&
+        _player.state.duration - position > const Duration(seconds: 3)) {
+      _yhEnded = false;
+      _watchStopwatch.start();
+      unawaited(_player.play());
+    }
     if (position != _yhLastPos) {
       final now = DateTime.now();
       final last = _yhPosMovedAt;
@@ -1817,6 +1830,7 @@ mp.register_script_message('call_button_${button.id}_long', button${button.id}lo
     _initialResumeTarget = start;
     _hasResumeTargetCompleted = start <= Duration.zero;
     _yhUnmetTarget = Duration.zero;
+    _yhEnded = false;
     _yhLiveStream = false;
     _yhSourceNatureResolved = widget.isLocal;
     _mediaOpenStarted = true;

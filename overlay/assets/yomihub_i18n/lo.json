@@ -1634,7 +1634,7 @@
   "không": "ບໍ່",
   "thư mục {p0}": "ໂຟນເດີ {p0}",
   "{p0} • CPU {p1} ({p2}, {p3} luồng)": "{p0} • CPU {p1} (ກະທູ້ {p2}, {p3})",
-  "Wi-Fi Gia Đình": "Wi-Fi ເຮືອນ",
+  "Android không cho ứng dụng đọc mật khẩu Wi-Fi đã lưu. Mở cài đặt Wi-Fi hệ thống để xem hoặc chia sẻ bằng mã QR.": "Android ບໍ່ໃຫ້ແອັບອ່ານລະຫັດຜ່ານ Wi-Fi ທີ່ບັນທຶກໄວ້. ເປີດການຕັ້ງຄ່າ Wi-Fi ຂອງລະບົບເພື່ອເບິ່ງ ຫຼືແບ່ງປັນດ້ວຍລະຫັດ QR.",
   "Thời gian: {p0}": "ເວລາ: {p0}",
   "Tổng số mạng: {p0}": "ເຄືອຂ່າຍທັງໝົດ: {p0}",
   "Bảo mật : {p0}": "ຄວາມປອດໄພ: {p0}",

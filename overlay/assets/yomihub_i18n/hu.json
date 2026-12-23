@@ -1634,7 +1634,7 @@
   "không": "nem",
   "thư mục {p0}": "mappa {p0}",
   "{p0} • CPU {p1} ({p2}, {p3} luồng)": "{p0} • CPU {p1} ({p2}, {p3} szál)",
-  "Wi-Fi Gia Đình": "Otthoni Wi-Fi",
+  "Android không cho ứng dụng đọc mật khẩu Wi-Fi đã lưu. Mở cài đặt Wi-Fi hệ thống để xem hoặc chia sẻ bằng mã QR.": "Az Android nem engedi, hogy az alkalmazások kiolvassák a mentett Wi-Fi-jelszavakat. Nyisd meg a rendszer Wi-Fi-beállításait a megtekintésükhöz vagy QR-kódos megosztásukhoz.",
   "Thời gian: {p0}": "Idő: {p0}",
   "Tổng số mạng: {p0}": "Összes hálózat: {p0}",
   "Bảo mật : {p0}": "Biztonság: {p0}",

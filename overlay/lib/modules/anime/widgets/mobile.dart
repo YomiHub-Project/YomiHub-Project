@@ -658,16 +658,9 @@ class _MobileControllerWidgetState
                                         _timer?.cancel();
                                       },
                                       onSeekEnd: (value) {
-                                        _timer = Timer(
-                                          controlsHoverDuration,
-                                          () {
-                                            if (mounted) {
-                                              setState(() {
-                                                visible = false;
-                                              });
-                                            }
-                                          },
-                                        );
+                                        // Cancels the running timer: a second
+                                        // one hid the controls too early.
+                                        _restartHideTimer();
                                         setState(() {
                                           showSwipeDuration = false;
                                         });

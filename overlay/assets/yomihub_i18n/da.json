@@ -1634,7 +1634,7 @@
   "không": "ingen",
   "thư mục {p0}": "mappe {p0}",
   "{p0} • CPU {p1} ({p2}, {p3} luồng)": "{p0} • CPU {p1} ({p2}, {p3} gevind)",
-  "Wi-Fi Gia Đình": "Hjemme Wi-Fi",
+  "Android không cho ứng dụng đọc mật khẩu Wi-Fi đã lưu. Mở cài đặt Wi-Fi hệ thống để xem hoặc chia sẻ bằng mã QR.": "Android lader ikke apps læse gemte wi-fi-adgangskoder. Åbn systemets wi-fi-indstillinger for at se dem eller dele dem med en QR-kode.",
   "Thời gian: {p0}": "Tid: {p0}",
   "Tổng số mạng: {p0}": "Samlede netværk: {p0}",
   "Bảo mật : {p0}": "Sikkerhed: {p0}",

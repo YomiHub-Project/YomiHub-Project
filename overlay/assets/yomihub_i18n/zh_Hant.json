@@ -1634,7 +1634,7 @@
   "không": "不",
   "thư mục {p0}": "資料夾{p0}",
   "{p0} • CPU {p1} ({p2}, {p3} luồng)": "{p0} • CPU {p1}（{p2}、{p3} 執行緒）",
-  "Wi-Fi Gia Đình": "居家無線網路",
+  "Android không cho ứng dụng đọc mật khẩu Wi-Fi đã lưu. Mở cài đặt Wi-Fi hệ thống để xem hoặc chia sẻ bằng mã QR.": "Android 不允許應用程式讀取已儲存的 Wi-Fi 密碼。請開啟系統 Wi-Fi 設定檢視，或透過 QR 碼分享。",
   "Thời gian: {p0}": "時間：{p0}",
   "Tổng số mạng: {p0}": "網路總數：{p0}",
   "Bảo mật : {p0}": "安全性：{p0}",

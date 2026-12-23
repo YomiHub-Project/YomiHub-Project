@@ -1634,7 +1634,7 @@
   "không": "නැත",
   "thư mục {p0}": "ෆෝල්ඩරය {p0}",
   "{p0} • CPU {p1} ({p2}, {p3} luồng)": "{p0} • CPU {p1} ({p2}, {p3} නූල්)",
-  "Wi-Fi Gia Đình": "නිවසේ Wi-Fi",
+  "Android không cho ứng dụng đọc mật khẩu Wi-Fi đã lưu. Mở cài đặt Wi-Fi hệ thống để xem hoặc chia sẻ bằng mã QR.": "සුරකින ලද Wi-Fi මුරපද කියවීමට Android යෙදුම්වලට ඉඩ නොදේ. ඒවා බැලීමට හෝ QR කේතයකින් බෙදා ගැනීමට පද්ධතියේ Wi-Fi සැකසීම් විවෘත කරන්න.",
   "Thời gian: {p0}": "වේලාව: {p0}",
   "Tổng số mạng: {p0}": "මුළු ජාල: {p0}",
   "Bảo mật : {p0}": "ආරක්ෂාව: {p0}",

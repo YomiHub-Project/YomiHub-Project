@@ -1634,7 +1634,7 @@
   "không": "nē",
   "thư mục {p0}": "mape {p0}",
   "{p0} • CPU {p1} ({p2}, {p3} luồng)": "{p0} • CPU {p1} (vītnes {p2}, {p3})",
-  "Wi-Fi Gia Đình": "Mājas Wi-Fi",
+  "Android không cho ứng dụng đọc mật khẩu Wi-Fi đã lưu. Mở cài đặt Wi-Fi hệ thống để xem hoặc chia sẻ bằng mã QR.": "Android neļauj lietotnēm lasīt saglabātās Wi-Fi paroles. Atveriet sistēmas Wi-Fi iestatījumus, lai tās skatītu vai kopīgotu ar QR kodu.",
   "Thời gian: {p0}": "Laiks: {p0}",
   "Tổng số mạng: {p0}": "Kopējais tīklu skaits: {p0}",
   "Bảo mật : {p0}": "Drošība: {p0}",

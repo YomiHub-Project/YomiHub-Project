@@ -1634,7 +1634,7 @@
   "không": "nej",
   "thư mục {p0}": "mapp {p0}",
   "{p0} • CPU {p1} ({p2}, {p3} luồng)": "{p0} • CPU {p1} ({p2}, {p3} trådar)",
-  "Wi-Fi Gia Đình": "Hemma Wi-Fi",
+  "Android không cho ứng dụng đọc mật khẩu Wi-Fi đã lưu. Mở cài đặt Wi-Fi hệ thống để xem hoặc chia sẻ bằng mã QR.": "Android låter inte appar läsa sparade wifi-lösenord. Öppna systemets wifi-inställningar för att se dem eller dela dem med en QR-kod.",
   "Thời gian: {p0}": "Tid: {p0}",
   "Tổng số mạng: {p0}": "Totalt antal nätverk: {p0}",
   "Bảo mật : {p0}": "Säkerhet: {p0}",

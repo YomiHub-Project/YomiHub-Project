@@ -1634,7 +1634,7 @@
   "không": "არა",
   "thư mục {p0}": "საქაღალდე {p0}",
   "{p0} • CPU {p1} ({p2}, {p3} luồng)": "{p0} • CPU {p1} ({p2}, {p3} ძაფები)",
-  "Wi-Fi Gia Đình": "სახლის Wi-Fi",
+  "Android không cho ứng dụng đọc mật khẩu Wi-Fi đã lưu. Mở cài đặt Wi-Fi hệ thống để xem hoặc chia sẻ bằng mã QR.": "Android აპებს შენახული Wi-Fi პაროლების წაკითხვის უფლებას არ აძლევს. სანახავად ან QR კოდით გასაზიარებლად გახსენით სისტემის Wi-Fi პარამეტრები.",
   "Thời gian: {p0}": "დრო: {p0}",
   "Tổng số mạng: {p0}": "საერთო ქსელები: {p0}",
   "Bảo mật : {p0}": "დაცვა: {p0}",

@@ -1634,7 +1634,7 @@
   "không": "hindi",
   "thư mục {p0}": "folder {p0}",
   "{p0} • CPU {p1} ({p2}, {p3} luồng)": "{p0} • CPU {p1} ({p2}, {p3} thread)",
-  "Wi-Fi Gia Đình": "Home Wi-Fi",
+  "Android không cho ứng dụng đọc mật khẩu Wi-Fi đã lưu. Mở cài đặt Wi-Fi hệ thống để xem hoặc chia sẻ bằng mã QR.": "Hindi pinapayagan ng Android ang mga app na basahin ang mga naka-save na password ng Wi-Fi. Buksan ang Wi-Fi settings ng system para tingnan o ibahagi ang mga ito gamit ang QR code.",
   "Thời gian: {p0}": "Oras: {p0}",
   "Tổng số mạng: {p0}": "Kabuuang mga network: {p0}",
   "Bảo mật : {p0}": "Seguridad : {p0}",
