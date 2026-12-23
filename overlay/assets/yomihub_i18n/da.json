@@ -2211,5 +2211,6 @@
   "Đã tắt {p0} kho không còn hoạt động.": "Deaktiverede {p0} inaktive repositories.",
   "Mục truyện cần di chuyển nguồn (Migrate): mở trang chi tiết truyện → menu ⋮ → Di chuyển (Migrate) sang nguồn mới hoặc cập nhật lại cùng nguồn.": "Denne post kræver migrering (Migrate): åbn titeldetaljer -> menu ⋮ -> Migrer til en ny kilde eller genmigrer inden for samme kilde.",
   "Danh sách chương trên nguồn đã thay đổi: mở trang chi tiết truyện và kéo xuống để làm mới danh sách chương (hoặc mở WebView / đổi nguồn).": "Kildens kapitelliste er ændret: åbn titeldetaljer og træk ned for at opdatere kapitler (eller åbn WebView / skift kilde).",
-  "Máy chủ nguồn hoặc tiện ích trả lỗi (HTTP 500): thử làm mới danh sách chương, mở WebView hoặc đổi/di chuyển nguồn.": "Kildeserveren eller udvidelsen returnerede HTTP 500: prøv at opdatere kapitler, åbne WebView eller skifte/migrere kilde."
+  "Máy chủ nguồn hoặc tiện ích trả lỗi (HTTP 500): thử làm mới danh sách chương, mở WebView hoặc đổi/di chuyển nguồn.": "Kildeserveren eller udvidelsen returnerede HTTP 500: prøv at opdatere kapitler, åbne WebView eller skifte/migrere kilde.",
+  "Không có quyền đọc thư mục: {p0}": "Ingen tilladelse til at læse mappen: {p0}"
 }

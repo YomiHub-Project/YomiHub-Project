@@ -2211,5 +2211,6 @@
   "Đã tắt {p0} kho không còn hoạt động.": "{p0} inactieve repositories uitgeschakeld.",
   "Mục truyện cần di chuyển nguồn (Migrate): mở trang chi tiết truyện → menu ⋮ → Di chuyển (Migrate) sang nguồn mới hoặc cập nhật lại cùng nguồn.": "Dit item moet worden gemigreerd (Migrate): open de titelgegevens -> menu ⋮ -> Migreren naar een nieuwe bron of opnieuw migreren binnen dezelfde bron.",
   "Danh sách chương trên nguồn đã thay đổi: mở trang chi tiết truyện và kéo xuống để làm mới danh sách chương (hoặc mở WebView / đổi nguồn).": "De hoofdstuklijst van de bron is gewijzigd: open de titelgegevens en trek omlaag om te vernieuwen (of open WebView / wissel van bron).",
-  "Máy chủ nguồn hoặc tiện ích trả lỗi (HTTP 500): thử làm mới danh sách chương, mở WebView hoặc đổi/di chuyển nguồn.": "De bronserver of extensie gaf HTTP 500 terug: probeer hoofdstukken te vernieuwen, WebView te openen of van bron te wisselen/migreren."
+  "Máy chủ nguồn hoặc tiện ích trả lỗi (HTTP 500): thử làm mới danh sách chương, mở WebView hoặc đổi/di chuyển nguồn.": "De bronserver of extensie gaf HTTP 500 terug: probeer hoofdstukken te vernieuwen, WebView te openen of van bron te wisselen/migreren.",
+  "Không có quyền đọc thư mục: {p0}": "Geen toestemming om de map te lezen: {p0}"
 }

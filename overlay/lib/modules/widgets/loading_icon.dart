@@ -18,7 +18,7 @@ class LoadingIcon extends StatelessWidget {
       body: Center(
         child: Image.asset(
           yomiLogoAsset,
-          fit: BoxFit.cover,
+          fit: BoxFit.contain,
           height: 100,
         ),
       ),

@@ -2211,5 +2211,6 @@
   "Đã tắt {p0} kho không còn hoạt động.": "Отключено неактивных репозиториев: {p0}.",
   "Mục truyện cần di chuyển nguồn (Migrate): mở trang chi tiết truyện → menu ⋮ → Di chuyển (Migrate) sang nguồn mới hoặc cập nhật lại cùng nguồn.": "Эту запись нужно перенести (Migrate): откройте страницу тайтла -> меню ⋮ -> Перенести на новый источник или повторно перенести в том же источнике.",
   "Danh sách chương trên nguồn đã thay đổi: mở trang chi tiết truyện và kéo xuống để làm mới danh sách chương (hoặc mở WebView / đổi nguồn).": "Список глав в источнике изменился: откройте страницу тайтла и потяните вниз для обновления (или откройте WebView / смените источник).",
-  "Máy chủ nguồn hoặc tiện ích trả lỗi (HTTP 500): thử làm mới danh sách chương, mở WebView hoặc đổi/di chuyển nguồn.": "Сервер источника или расширение вернули HTTP 500: попробуйте обновить главы, открыть WebView или сменить/перенести источник."
+  "Máy chủ nguồn hoặc tiện ích trả lỗi (HTTP 500): thử làm mới danh sách chương, mở WebView hoặc đổi/di chuyển nguồn.": "Сервер источника или расширение вернули HTTP 500: попробуйте обновить главы, открыть WebView или сменить/перенести источник.",
+  "Không có quyền đọc thư mục: {p0}": "Нет разрешения на чтение папки: {p0}"
 }

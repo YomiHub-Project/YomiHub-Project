@@ -2211,5 +2211,6 @@
   "Đã tắt {p0} kho không còn hoạt động.": "Na-disable ang {p0} hindi aktibong repository.",
   "Mục truyện cần di chuyển nguồn (Migrate): mở trang chi tiết truyện → menu ⋮ → Di chuyển (Migrate) sang nguồn mới hoặc cập nhật lại cùng nguồn.": "Kailangang i-migrate ang entry na ito: buksan ang detalye ng pamagat -> menu ⋮ -> I-migrate sa bagong source o i-re-migrate sa parehong source.",
   "Danh sách chương trên nguồn đã thay đổi: mở trang chi tiết truyện và kéo xuống để làm mới danh sách chương (hoặc mở WebView / đổi nguồn).": "Nagbago ang listahan ng kabanata sa source: buksan ang detalye ng pamagat at hilahin pababa para i-refresh (o buksan ang WebView / lumipat ng source).",
-  "Máy chủ nguồn hoặc tiện ích trả lỗi (HTTP 500): thử làm mới danh sách chương, mở WebView hoặc đổi/di chuyển nguồn.": "Nagbalik ng HTTP 500 ang source server o extension: subukang i-refresh ang mga kabanata, buksan ang WebView, o lumipat/mag-migrate ng source."
+  "Máy chủ nguồn hoặc tiện ích trả lỗi (HTTP 500): thử làm mới danh sách chương, mở WebView hoặc đổi/di chuyển nguồn.": "Nagbalik ng HTTP 500 ang source server o extension: subukang i-refresh ang mga kabanata, buksan ang WebView, o lumipat/mag-migrate ng source.",
+  "Không có quyền đọc thư mục: {p0}": "Walang pahintulot na basahin ang folder: {p0}"
 }

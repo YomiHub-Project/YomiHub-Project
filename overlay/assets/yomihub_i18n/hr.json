@@ -2211,5 +2211,6 @@
   "Đã tắt {p0} kho không còn hoạt động.": "Onemogućeno neaktivnih repozitorija: {p0}.",
   "Mục truyện cần di chuyển nguồn (Migrate): mở trang chi tiết truyện → menu ⋮ → Di chuyển (Migrate) sang nguồn mới hoặc cập nhật lại cùng nguồn.": "Ova stavka zahtijeva migraciju (Migrate): otvorite detalje naslova -> izbornik ⋮ -> Migriraj na novi izvor ili ponovno migriraj unutar istog izvora.",
   "Danh sách chương trên nguồn đã thay đổi: mở trang chi tiết truyện và kéo xuống để làm mới danh sách chương (hoặc mở WebView / đổi nguồn).": "Popis poglavlja na izvoru se promijenio: otvorite detalje naslova i povucite prema dolje za osvježavanje (ili otvorite WebView / promijenite izvor).",
-  "Máy chủ nguồn hoặc tiện ích trả lỗi (HTTP 500): thử làm mới danh sách chương, mở WebView hoặc đổi/di chuyển nguồn.": "Poslužitelj izvora ili proširenje vratilo je HTTP 500: pokušajte osvježiti poglavlja, otvoriti WebView ili promijeniti/migrirati izvor."
+  "Máy chủ nguồn hoặc tiện ích trả lỗi (HTTP 500): thử làm mới danh sách chương, mở WebView hoặc đổi/di chuyển nguồn.": "Poslužitelj izvora ili proširenje vratilo je HTTP 500: pokušajte osvježiti poglavlja, otvoriti WebView ili promijeniti/migrirati izvor.",
+  "Không có quyền đọc thư mục: {p0}": "Nema dopuštenja za čitanje mape: {p0}"
 }

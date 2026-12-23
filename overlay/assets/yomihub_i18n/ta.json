@@ -2211,5 +2211,6 @@
   "Đã tắt {p0} kho không còn hoạt động.": "{p0} செயலற்ற களஞ்சியங்கள் முடக்கப்பட்டன.",
   "Mục truyện cần di chuyển nguồn (Migrate): mở trang chi tiết truyện → menu ⋮ → Di chuyển (Migrate) sang nguồn mới hoặc cập nhật lại cùng nguồn.": "இந்தப் பதிவுக்கு இடமாற்றம் (Migrate) தேவை: தலைப்பு விவரங்களைத் திறக்கவும் -> மெனு ⋮ -> புதிய மூலத்திற்கு மாற்றவும் அல்லது அதே மூலத்தில் மீண்டும் மாற்றவும்.",
   "Danh sách chương trên nguồn đã thay đổi: mở trang chi tiết truyện và kéo xuống để làm mới danh sách chương (hoặc mở WebView / đổi nguồn).": "மூலத்தின் அத்தியாயப் பட்டியல் மாறிவிட்டது: அத்தியாயங்களைப் புதுப்பிக்கத் தலைப்பு விவரங்களைத் திறந்து கீழே இழுக்கவும் (அல்லது WebView திறக்கவும் / மூலத்தை மாற்றவும்).",
-  "Máy chủ nguồn hoặc tiện ích trả lỗi (HTTP 500): thử làm mới danh sách chương, mở WebView hoặc đổi/di chuyển nguồn.": "மூல சேவையகம் அல்லது நீட்டிப்பு HTTP 500 ஐத் திருப்பியது: அத்தியாயங்களைப் புதுப்பிக்கவும், WebView திறக்கவும் அல்லது மூலத்தை மாற்ற/இடமாற்றவும் முயற்சிக்கவும்."
+  "Máy chủ nguồn hoặc tiện ích trả lỗi (HTTP 500): thử làm mới danh sách chương, mở WebView hoặc đổi/di chuyển nguồn.": "மூல சேவையகம் அல்லது நீட்டிப்பு HTTP 500 ஐத் திருப்பியது: அத்தியாயங்களைப் புதுப்பிக்கவும், WebView திறக்கவும் அல்லது மூலத்தை மாற்ற/இடமாற்றவும் முயற்சிக்கவும்.",
+  "Không có quyền đọc thư mục: {p0}": "கோப்புறையைப் படிக்க அனுமதி இல்லை: {p0}"
 }

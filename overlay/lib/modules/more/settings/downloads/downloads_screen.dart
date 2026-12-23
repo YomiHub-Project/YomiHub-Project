@@ -367,7 +367,18 @@ class _DownloadsScreenState extends ConsumerState<DownloadsScreen> {
       } else {
         await ref.read(_scanFolderProvider(only).future);
       }
-      if (mounted) {
+      final denied = only == null
+          ? deniedLocalFolders.toList()
+          : [?only.path?.trim()].where(deniedLocalFolders.contains).toList();
+      if (mounted && denied.isNotEmpty) {
+        ScaffoldMessenger.of(context).showSnackBar(
+          SnackBar(
+            content: Text(
+              tr('Không có quyền đọc thư mục: {p0}', {'p0': denied.join(', ')}),
+            ),
+          ),
+        );
+      } else if (mounted) {
         ScaffoldMessenger.of(context).showSnackBar(
           SnackBar(content: Text(only == null ? tr('Đã quét xong các thư mục cục bộ') : tr('Đã quét xong “{p0}”', {'p0': only.name}))),
         );

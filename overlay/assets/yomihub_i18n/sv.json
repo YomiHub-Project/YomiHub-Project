@@ -2211,5 +2211,6 @@
   "Đã tắt {p0} kho không còn hoạt động.": "Inaktiverade {p0} inaktiva förråd.",
   "Mục truyện cần di chuyển nguồn (Migrate): mở trang chi tiết truyện → menu ⋮ → Di chuyển (Migrate) sang nguồn mới hoặc cập nhật lại cùng nguồn.": "Den här posten behöver migreras (Migrate): öppna titeldetaljer -> meny ⋮ -> Migrera till en ny källa eller migrera om inom samma källa.",
   "Danh sách chương trên nguồn đã thay đổi: mở trang chi tiết truyện và kéo xuống để làm mới danh sách chương (hoặc mở WebView / đổi nguồn).": "Källans kapitellista har ändrats: öppna titeldetaljer och dra nedåt för att uppdatera (eller öppna WebView / byt källa).",
-  "Máy chủ nguồn hoặc tiện ích trả lỗi (HTTP 500): thử làm mới danh sách chương, mở WebView hoặc đổi/di chuyển nguồn.": "Källservern eller tillägget returnerade HTTP 500: prova att uppdatera kapitel, öppna WebView eller byta/migrera källa."
+  "Máy chủ nguồn hoặc tiện ích trả lỗi (HTTP 500): thử làm mới danh sách chương, mở WebView hoặc đổi/di chuyển nguồn.": "Källservern eller tillägget returnerade HTTP 500: prova att uppdatera kapitel, öppna WebView eller byta/migrera källa.",
+  "Không có quyền đọc thư mục: {p0}": "Ingen behörighet att läsa mappen: {p0}"
 }

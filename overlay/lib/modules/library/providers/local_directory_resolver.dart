@@ -37,6 +37,9 @@ class DirectoryProbe {
   final Object? parentExistsError;
   final Object? statError;
 
+  /// The folder is there but the system refuses to list it.
+  final bool accessDenied;
+
   const DirectoryProbe({
     required this.path,
     required this.absolutePath,
@@ -48,6 +51,7 @@ class DirectoryProbe {
     required this.existsError,
     required this.parentExistsError,
     required this.statError,
+    this.accessDenied = false,
   });
 }
 
@@ -109,10 +113,21 @@ Future<ResolvedLocalDirectory> resolveLocalDirectoryPath(
   return ResolvedLocalDirectory(path: dirPath, probe: probe);
 }
 
+/// The error raised when reading [dir], or null when it can be listed.
+Future<Object?> directoryListError(Directory dir) async {
+  try {
+    await dir.list(followLinks: false).isEmpty;
+    return null;
+  } catch (e) {
+    return e;
+  }
+}
+
 Future<DirectoryProbe> _probeLocalDirectory(String dirPath) async {
   final dir = Directory(dirPath);
   final parent = dir.parent;
   bool dirExists = false;
+  Object? listError;
   bool parentExists = false;
   FileStat? dirStat;
   Object? dirExistsError;
@@ -122,6 +137,14 @@ Future<DirectoryProbe> _probeLocalDirectory(String dirPath) async {
     dirExists = await dir.exists();
   } catch (e) {
     dirExistsError = e;
+  }
+  // 0.7.4: on Android a folder of an SD card / USB drive can "exist" and still
+  // refuse to be listed (errno 13). It was then scanned as an empty folder and
+  // reported as done; treat it as not accessible so the permission retry and
+  // the other paths below get their turn.
+  if (dirExists && Platform.isAndroid) {
+    listError = await directoryListError(dir);
+    if (listError != null) dirExists = false;
   }
   try {
     parentExists = await parent.exists();
@@ -141,7 +164,8 @@ Future<DirectoryProbe> _probeLocalDirectory(String dirPath) async {
     exists: dirExists,
     parentExists: parentExists,
     stat: dirStat,
-    existsError: dirExistsError,
+    existsError: dirExistsError ?? listError,
+    accessDenied: listError != null,
     parentExistsError: parentExistsError,
     statError: dirStatError,
   );

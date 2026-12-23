@@ -2211,5 +2211,6 @@
   "Đã tắt {p0} kho không còn hoạt động.": "{p0}টি নিষ্ক্রিয় রিপোজিটরি বন্ধ করা হয়েছে।",
   "Mục truyện cần di chuyển nguồn (Migrate): mở trang chi tiết truyện → menu ⋮ → Di chuyển (Migrate) sang nguồn mới hoặc cập nhật lại cùng nguồn.": "এই এন্ট্রিটি মাইগ্রেট (Migrate) করা প্রয়োজন: শিরোনামের বিবরণ খুলুন -> মেনু ⋮ -> নতুন উৎসে মাইগ্রেট করুন অথবা একই উৎসের মধ্যে পুনরায় মাইগ্রেট করুন।",
   "Danh sách chương trên nguồn đã thay đổi: mở trang chi tiết truyện và kéo xuống để làm mới danh sách chương (hoặc mở WebView / đổi nguồn).": "উৎসের অধ্যায়ের তালিকা পরিবর্তিত হয়েছে: অধ্যায়গুলো রিফ্রেশ করতে শিরোনামের বিবরণ খুলুন এবং নিচে টানুন (অথবা WebView খুলুন / উৎস পরিবর্তন করুন)।",
-  "Máy chủ nguồn hoặc tiện ích trả lỗi (HTTP 500): thử làm mới danh sách chương, mở WebView hoặc đổi/di chuyển nguồn.": "উৎস সার্ভার বা এক্সটেনশন HTTP 500 ত্রুটি দিয়েছে: অধ্যায়গুলো রিফ্রেশ করার চেষ্টা করুন, WebView খুলুন, অথবা উৎস পরিবর্তন/মাইগ্রেট করুন।"
+  "Máy chủ nguồn hoặc tiện ích trả lỗi (HTTP 500): thử làm mới danh sách chương, mở WebView hoặc đổi/di chuyển nguồn.": "উৎস সার্ভার বা এক্সটেনশন HTTP 500 ত্রুটি দিয়েছে: অধ্যায়গুলো রিফ্রেশ করার চেষ্টা করুন, WebView খুলুন, অথবা উৎস পরিবর্তন/মাইগ্রেট করুন।",
+  "Không có quyền đọc thư mục: {p0}": "ফোল্ডার পড়ার অনুমতি নেই: {p0}"
 }

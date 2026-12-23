@@ -2211,5 +2211,6 @@
   "Đã tắt {p0} kho không còn hoạt động.": "အလုပ်မလုပ်သော repo {p0} ခုကို ပိတ်လိုက်ပါပြီ။",
   "Mục truyện cần di chuyển nguồn (Migrate): mở trang chi tiết truyện → menu ⋮ → Di chuyển (Migrate) sang nguồn mới hoặc cập nhật lại cùng nguồn.": "ဤစာရင်းကို ရင်းမြစ်ပြောင်းရွှေ့ရန် (Migrate) လိုအပ်ပါသည်- ခေါင်းစဉ်အသေးစိတ်ကို ဖွင့်ပါ -> မီနူး ⋮ -> ရင်းမြစ်အသစ်သို့ ပြောင်းရွှေ့ပါ သို့မဟုတ် တူညီသောရင်းမြစ်အတွင်း ပြန်လည်ပြောင်းရွှေ့ပါ။",
   "Danh sách chương trên nguồn đã thay đổi: mở trang chi tiết truyện và kéo xuống để làm mới danh sách chương (hoặc mở WebView / đổi nguồn).": "ရင်းမြစ်ပေါ်ရှိ အခန်းစာရင်း ပြောင်းလဲသွားပါပြီ- အခန်းများကို ပြန်လည်စတင်ရန် ခေါင်းစဉ်အသေးစိတ်ကို ဖွင့်ပြီး အောက်သို့ဆွဲချပါ (သို့မဟုတ် WebView ဖွင့်ပါ / ရင်းမြစ်ပြောင်းပါ)။",
-  "Máy chủ nguồn hoặc tiện ích trả lỗi (HTTP 500): thử làm mới danh sách chương, mở WebView hoặc đổi/di chuyển nguồn.": "ရင်းမြစ်ဆာဗာ သို့မဟုတ် extension မှ HTTP 500 ပြန်ပို့ပါသည်- အခန်းများကို ပြန်စစ်ရန်၊ WebView ဖွင့်ရန် သို့မဟုတ် ရင်းမြစ်ပြောင်း/ရွှေ့ရန် ကြိုးစားပါ။"
+  "Máy chủ nguồn hoặc tiện ích trả lỗi (HTTP 500): thử làm mới danh sách chương, mở WebView hoặc đổi/di chuyển nguồn.": "ရင်းမြစ်ဆာဗာ သို့မဟုတ် extension မှ HTTP 500 ပြန်ပို့ပါသည်- အခန်းများကို ပြန်စစ်ရန်၊ WebView ဖွင့်ရန် သို့မဟုတ် ရင်းမြစ်ပြောင်း/ရွှေ့ရန် ကြိုးစားပါ။",
+  "Không có quyền đọc thư mục: {p0}": "ဖိုင်တွဲကို ဖတ်ခွင့်မရှိပါ- {p0}"
 }

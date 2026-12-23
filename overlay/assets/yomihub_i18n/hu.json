@@ -2211,5 +2211,6 @@
   "Đã tắt {p0} kho không còn hoạt động.": "{p0} inaktív tároló letiltva.",
   "Mục truyện cần di chuyển nguồn (Migrate): mở trang chi tiết truyện → menu ⋮ → Di chuyển (Migrate) sang nguồn mới hoặc cập nhật lại cùng nguồn.": "Ennek a tételnek migrálásra (Migrate) van szüksége: nyissa meg a cím részleteit -> menü ⋮ -> Migrálás új forrásra vagy újramigrálás ugyanabban a forrásban.",
   "Danh sách chương trên nguồn đã thay đổi: mở trang chi tiết truyện và kéo xuống để làm mới danh sách chương (hoặc mở WebView / đổi nguồn).": "A forrás fejezetlistája megváltozott: nyissa meg a cím részleteit és húzza lefelé a frissítéshez (vagy nyissa meg a WebView-t / váltson forrást).",
-  "Máy chủ nguồn hoặc tiện ích trả lỗi (HTTP 500): thử làm mới danh sách chương, mở WebView hoặc đổi/di chuyển nguồn.": "A forrásszerver vagy a bővítmény HTTP 500 hibát adott vissza: próbálja meg frissíteni a fejezeteket, megnyitni a WebView-t vagy forrást váltani/migrálni."
+  "Máy chủ nguồn hoặc tiện ích trả lỗi (HTTP 500): thử làm mới danh sách chương, mở WebView hoặc đổi/di chuyển nguồn.": "A forrásszerver vagy a bővítmény HTTP 500 hibát adott vissza: próbálja meg frissíteni a fejezeteket, megnyitni a WebView-t vagy forrást váltani/migrálni.",
+  "Không có quyền đọc thư mục: {p0}": "Nincs engedély a mappa olvasására: {p0}"
 }

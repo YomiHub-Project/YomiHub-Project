@@ -117,15 +117,12 @@ void main() {
     });
   });
 
-  group('V13 – kUpdateMangaCache chỉ nhận lượt preload mới nhất', () {
-    test('có bộ đếm thế hệ và chỉ ghi cache khi còn là mới nhất', () {
-      expect(preload, contains('int _cacheGen = 0;'));
-      final fn = _block(preload, 'Future<List<Update>> preloadUpdateChapters(', open: ') async {');
-      expect(fn, contains('final gen = ++_cacheGen;'));
-      final i = fn.indexOf('if (gen == _cacheGen)');
-      expect(i, greaterThanOrEqualTo(0));
-      expect(fn.indexOf('kUpdateMangaCache', i), greaterThan(i));
-      expect(RegExp(r'kUpdateMangaCache\s*\.\.clear').allMatches(fn).length, 1);
+  // 0.7.4: hành vi thật được kiểm trong yh_074_updates_test.dart.
+  group('V13 – bộ nhớ đệm Cập nhật chỉ nhận lượt nạp mới nhất', () {
+    test('có bộ đếm thế hệ riêng từng tab', () {
+      final fn = _block(preload, 'Future<void> _resolveWindow(', open: ') async {');
+      expect(fn, contains('final gen = ++cache.gen;'));
+      expect(fn, contains('if (gen == cache.gen)'));
     });
   });
 

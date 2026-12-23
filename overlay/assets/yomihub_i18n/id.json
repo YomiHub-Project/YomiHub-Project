@@ -2211,5 +2211,6 @@
   "Đã tắt {p0} kho không còn hoạt động.": "Menonaktifkan {p0} repositori yang tidak aktif.",
   "Mục truyện cần di chuyển nguồn (Migrate): mở trang chi tiết truyện → menu ⋮ → Di chuyển (Migrate) sang nguồn mới hoặc cập nhật lại cùng nguồn.": "Entri ini perlu migrasi (Migrate): buka detail judul -> menu ⋮ -> Migrasi ke sumber baru atau migrasi ulang di sumber yang sama.",
   "Danh sách chương trên nguồn đã thay đổi: mở trang chi tiết truyện và kéo xuống để làm mới danh sách chương (hoặc mở WebView / đổi nguồn).": "Daftar bab di sumber telah berubah: buka detail judul dan tarik ke bawah untuk menyegarkan bab (atau buka WebView / ganti sumber).",
-  "Máy chủ nguồn hoặc tiện ích trả lỗi (HTTP 500): thử làm mới danh sách chương, mở WebView hoặc đổi/di chuyển nguồn.": "Server sumber atau ekstensi mengembalikan HTTP 500: coba segarkan bab, buka WebView, atau ganti/migrasi sumber."
+  "Máy chủ nguồn hoặc tiện ích trả lỗi (HTTP 500): thử làm mới danh sách chương, mở WebView hoặc đổi/di chuyển nguồn.": "Server sumber atau ekstensi mengembalikan HTTP 500: coba segarkan bab, buka WebView, atau ganti/migrasi sumber.",
+  "Không có quyền đọc thư mục: {p0}": "Tidak ada izin membaca folder: {p0}"
 }

@@ -177,6 +177,20 @@ class _UpdateTabState extends ConsumerState<UpdateTab>
   @override
   bool get wantKeepAlive => true;
 
+  bool _loadingMore = false;
+
+  /// Resolves the next rows off the UI thread, then shows them.
+  Future<void> _loadMore(List<Update> entries) async {
+    if (_loadingMore) return;
+    _loadingMore = true;
+    try {
+      await growUpdateWindow(entries, widget.itemType);
+    } finally {
+      _loadingMore = false;
+      if (mounted) setState(() {});
+    }
+  }
+
   @override
   Widget build(BuildContext context) {
     super.build(context);
@@ -191,36 +205,15 @@ class _UpdateTabState extends ConsumerState<UpdateTab>
       children: [
         update.when(
           data: (entries) {
-            // Resolve chapter/manga once here instead of per row in itemBuilder.
-            // 0.6.0: the provider already loaded the links in the background
-            // (preloadUpdateChapters); loadSync stays only as a fallback.
+            // Only the rows already resolved off the UI thread are shown;
+            // nothing in build() reads the database.
+            final cache = updateTabCache(widget.itemType);
+            final mangaById = cache.mangas;
+            final shown = entries.take(cache.window).toList();
             final chapterByUpdateId = <int, Chapter>{};
-            for (final e in entries) {
-              if (!e.chapter.isLoaded) e.chapter.loadSync();
-              final c = e.chapter.value;
+            for (final e in shown) {
+              final c = e.chapter.isLoaded ? e.chapter.value : null;
               if (c != null) chapterByUpdateId[e.id!] = c;
-            }
-            final mangaIds = chapterByUpdateId.values
-                .map((c) => c.mangaId)
-                .whereType<int>()
-                .toSet()
-                .toList();
-            // 0.6.3: mangas come from the provider's async preload
-            // (kUpdateMangaCache); only ids it missed are read synchronously.
-            final missing = <int>[];
-            final mangaById = <int, Manga>{};
-            for (final id in mangaIds) {
-              final m = kUpdateMangaCache[id];
-              if (m != null) {
-                mangaById[id] = m;
-              } else {
-                missing.add(id);
-              }
-            }
-            if (missing.isNotEmpty) {
-              for (final m in mangaRepository.getAllByIds(missing)) {
-                if (m?.id != null) mangaById[m!.id!] = m;
-              }
             }
 
             // Both maps above skip an entry that no longer resolves, and the
@@ -230,7 +223,7 @@ class _UpdateTabState extends ConsumerState<UpdateTab>
             // in a release build a throwing child is replaced by a plain grey
             // box, leaving the list ending in scrollable grey. Drop those
             // updates instead: the row has nothing left to show anyway.
-            final resolved = entries.where((e) {
+            final resolved = shown.where((e) {
               final chapter = chapterByUpdateId[e.id];
               return chapter != null && mangaById.containsKey(chapter.mangaId);
             }).toList();
@@ -243,8 +236,24 @@ class _UpdateTabState extends ConsumerState<UpdateTab>
                 lastUpdated = value;
               }
             }
+            final hasMore = shown.length < entries.length;
+            // Every row of the window was dropped (deleted chapters): look
+            // further down before saying there is nothing.
+            if (resolved.isEmpty && hasMore) {
+              WidgetsBinding.instance.addPostFrameCallback(
+                (_) => _loadMore(entries),
+              );
+              return const ProgressCenter();
+            }
             if (resolved.isNotEmpty) {
-              return CustomScrollView(
+              return NotificationListener<ScrollNotification>(
+                onNotification: (n) {
+                  if (hasMore && n.metrics.extentAfter < 1500) {
+                    _loadMore(entries);
+                  }
+                  return false;
+                },
+                child: CustomScrollView(
                 slivers: [
                   if (lastUpdated != null)
                     SliverPadding(
@@ -310,7 +319,15 @@ class _UpdateTabState extends ConsumerState<UpdateTab>
                         item1.date!.compareTo(item2.date!),
                     order: GroupedListOrder.DESC,
                   ),
+                  if (hasMore)
+                    const SliverToBoxAdapter(
+                      child: Padding(
+                        padding: EdgeInsets.all(16),
+                        child: ProgressCenter(),
+                      ),
+                    ),
                 ],
+                ),
               );
             }
             return Center(child: Text(l10n.no_recent_updates));

@@ -2211,5 +2211,6 @@
   "Đã tắt {p0} kho không còn hoạt động.": "S'han desactivat {p0} repositoris inactius.",
   "Mục truyện cần di chuyển nguồn (Migrate): mở trang chi tiết truyện → menu ⋮ → Di chuyển (Migrate) sang nguồn mới hoặc cập nhật lại cùng nguồn.": "Aquesta entrada necessita migració (Migrate): obriu els detalls del títol -> menú ⋮ -> Migra a una font nova o torna a migrar dins la mateixa font.",
   "Danh sách chương trên nguồn đã thay đổi: mở trang chi tiết truyện và kéo xuống để làm mới danh sách chương (hoặc mở WebView / đổi nguồn).": "La llista de capítols de la font ha canviat: obriu els detalls del títol i llisqueu cap avall per actualitzar els capítols (o obriu WebView / canvieu de font).",
-  "Máy chủ nguồn hoặc tiện ích trả lỗi (HTTP 500): thử làm mới danh sách chương, mở WebView hoặc đổi/di chuyển nguồn.": "El servidor de la font o l'extensió ha retornat HTTP 500: proveu d'actualitzar els capítols, obrir WebView o canviar/migrar la font."
+  "Máy chủ nguồn hoặc tiện ích trả lỗi (HTTP 500): thử làm mới danh sách chương, mở WebView hoặc đổi/di chuyển nguồn.": "El servidor de la font o l'extensió ha retornat HTTP 500: proveu d'actualitzar els capítols, obrir WebView o canviar/migrar la font.",
+  "Không có quyền đọc thư mục: {p0}": "Sense permís per llegir la carpeta: {p0}"
 }

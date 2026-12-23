@@ -2211,5 +2211,6 @@
   "Đã tắt {p0} kho không còn hoạt động.": "已禁用 {p0} 个无效仓库。",
   "Mục truyện cần di chuyển nguồn (Migrate): mở trang chi tiết truyện → menu ⋮ → Di chuyển (Migrate) sang nguồn mới hoặc cập nhật lại cùng nguồn.": "此条目需要迁移源（Migrate）：打开作品详情 -> 菜单 ⋮ -> 迁移到新图源或在当前图源内重新迁移。",
   "Danh sách chương trên nguồn đã thay đổi: mở trang chi tiết truyện và kéo xuống để làm mới danh sách chương (hoặc mở WebView / đổi nguồn).": "源的章节列表已更改：打开作品详情并下拉刷新章节（或打开 WebView / 切换源）。",
-  "Máy chủ nguồn hoặc tiện ích trả lỗi (HTTP 500): thử làm mới danh sách chương, mở WebView hoặc đổi/di chuyển nguồn.": "源服务器或扩展返回 HTTP 500：请尝试刷新章节、打开 WebView 或切换/迁移源。"
+  "Máy chủ nguồn hoặc tiện ích trả lỗi (HTTP 500): thử làm mới danh sách chương, mở WebView hoặc đổi/di chuyển nguồn.": "源服务器或扩展返回 HTTP 500：请尝试刷新章节、打开 WebView 或切换/迁移源。",
+  "Không có quyền đọc thư mục: {p0}": "没有读取文件夹的权限：{p0}"
 }

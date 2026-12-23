@@ -55,7 +55,7 @@ class MoreScreenState extends ConsumerState<MoreScreen> {
               padding: const EdgeInsets.symmetric(vertical: 40),
               child: Image.asset(
                 yomiLogoAsset,
-                fit: BoxFit.cover,
+                fit: BoxFit.contain,
                 height: 100,
               ),
             ),
