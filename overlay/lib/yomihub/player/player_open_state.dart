@@ -87,7 +87,12 @@ class YhPlayerOpenFailedView extends StatelessWidget {
           Wrap(
             spacing: 8,
             children: [
-              FilledButton.tonalIcon(
+              FilledButton.icon(
+                // The panel is black in every theme: a theme colour can vanish.
+                style: FilledButton.styleFrom(
+                  backgroundColor: white,
+                  foregroundColor: const Color(0xFF000000),
+                ),
                 autofocus: true,
                 onPressed: YhPlayerOpenState.retry,
                 icon: const Icon(Icons.refresh),

@@ -1973,6 +1973,7 @@ mp.register_script_message('call_button_${button.id}_long', button${button.id}lo
     var baseline = Duration.zero;
     var baselineAt = began;
     var lastPos = _player.state.position;
+    var lastMoveAt = began;
     DateTime? okSince;
     bool stale() =>
         !mounted || _mediaSessionId != sessionId || _resumeToken != token;
@@ -1985,6 +1986,7 @@ mp.register_script_message('call_button_${button.id}_long', button${button.id}lo
       // P8F-2: never seek again while the position stands still.
       final advancing = st.position != lastPos;
       lastPos = st.position;
+      if (advancing) lastMoveAt = now;
       final step = YomiResumePolicy.step(
         target: start,
         position: st.position,
@@ -2085,6 +2087,15 @@ mp.register_script_message('call_button_${button.id}_long', button${button.id}lo
     if (stale() || _hasResumeTargetCompleted) return;
     // give up: keep saving the real position from here on
     _hasResumeTargetCompleted = true;
+    // 0.7.4: the seek left the stream standing still (nothing playable at the
+    // target): step back once instead of leaving the viewer with a spinner.
+    final standing = DateTime.now().difference(lastMoveAt) > const Duration(seconds: 10);
+    if (tries > 0 && standing && _player.state.playing) {
+      final back = start - const Duration(seconds: 60);
+      unawaited(
+        _player.seek(back.isNegative ? Duration.zero : back).catchError((_) {}),
+      );
+    }
     // 0.5.7 (FC32): a resume that did not happen is a warning in the app log.
     AppLogger.log(
       '[Trình phát] Trình phát video không lưu đúng vị trí đã xem: không phát tiếp được tại ${YomiResumePolicy.clock(start)} sau $tries lần tua (tập "${widget.episode.name}"), phát từ vị trí hiện tại ${YomiResumePolicy.clock(_player.state.position)}',
