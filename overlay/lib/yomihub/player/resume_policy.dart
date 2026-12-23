@@ -120,13 +120,16 @@ class YomiResumePolicy {
     required Duration enginePosition,
     required Duration uiPosition,
     Duration unmetTarget = Duration.zero,
+    Duration lastPlayed = Duration.zero,
     bool live = false,
   }) {
     if (live) return Duration.zero;
     if (!targetCompleted && pendingTarget > Duration.zero) return pendingTarget;
     final pos = enginePosition > Duration.zero ? enginePosition : uiPosition;
     if (restartedInstead(unmetTarget, pos)) return unmetTarget;
-    return pos >= minResume ? pos : null;
+    if (pos >= minResume) return pos;
+    // 0.7.4: a failing stream ends at 0 before the switch asks for a position.
+    return lastPlayed >= minResume ? lastPlayed : null;
   }
 
   /// May the current position be written to storage?
