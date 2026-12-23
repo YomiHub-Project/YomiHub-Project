@@ -499,6 +499,12 @@ class RouterNotifier extends ChangeNotifier {
   /// True for the "Moi" UI style on non-Apple, non-TV builds (U11).
   bool get shioriTransitions => !isApple && !isTv && YomiUi.isModern;
 
+  @visibleForTesting
+  GoRoute genericRouteForTest<T>({
+    required String name,
+    required Widget Function(T extra) builder,
+  }) => _genericRoute<T>(name: name, builder: builder);
+
   GoRoute _genericRoute<T>({
     String? name,
     String? path,
@@ -515,15 +521,7 @@ class RouterNotifier extends ChangeNotifier {
           } on _MissingExtra {
             return const _LostPage();
           } on TypeError catch (e) {
-            // 0.7.2 (Issue #3 mục 2): Android khôi phục màn hình sau khi tiến
-            // trình bị đóng → extra là record có nguồn null, `id.$1!` ném
-            // "Null check operator used on a null value" @ /mangaHome.
-            AppLogger.logOnce(
-              'route-null:${state.uri.path}',
-              '[Điều hướng] ${state.uri.path}: mất dữ liệu trang sau khi ứng dụng được mở lại ($e) – hiện trang "quay lại"',
-              logLevel: LogLevel.warning,
-            );
-            return const _LostPage();
+            return _lostPageOnTypeError(state, e);
           }
         } else {
           return child!;
@@ -538,8 +536,8 @@ class RouterNotifier extends ChangeNotifier {
                     : child!;
               } on _MissingExtra {
                 pageChild = const _LostPage();
-              } on TypeError {
-                pageChild = const _LostPage(); // 0.7.2 Issue #3 mục 2
+              } on TypeError catch (e) {
+                pageChild = _lostPageOnTypeError(state, e);
               }
               return transitionPage(key: state.pageKey, child: pageChild);
             }
@@ -555,8 +553,8 @@ class RouterNotifier extends ChangeNotifier {
                   pageChild = builder(_extraOf<T>(state));
                 } on _MissingExtra {
                   pageChild = const _LostPage();
-                } on TypeError {
-                  pageChild = const _LostPage(); // 0.7.2 Issue #3 mục 2
+                } on TypeError catch (e) {
+                  pageChild = _lostPageOnTypeError(state, e);
                 }
               } else {
                 pageChild = child!;
@@ -592,6 +590,18 @@ Route createRoute({required Widget page}) {
 class _MissingExtra implements Exception {
   final String type;
   const _MissingExtra(this.type);
+}
+
+/// 0.7.2/0.7.4 (Issue #3 mục 2): Android khôi phục màn hình sau khi tiến trình
+/// bị đóng → extra là record có nguồn null, `id.$1!` ném TypeError. Mọi nhánh
+/// (mặc định, Apple, Shiori) ghi cùng một dòng cảnh báo rồi hiện [_LostPage].
+Widget _lostPageOnTypeError(GoRouterState state, TypeError e) {
+  AppLogger.logOnce(
+    'route-null:${state.uri.path}',
+    '[Điều hướng] ${state.uri.path}: mất dữ liệu trang sau khi ứng dụng được mở lại ($e) – hiện trang "quay lại"',
+    logLevel: LogLevel.warning,
+  );
+  return const _LostPage();
 }
 
 /// Shown instead of a crash when a page was restored without its data.

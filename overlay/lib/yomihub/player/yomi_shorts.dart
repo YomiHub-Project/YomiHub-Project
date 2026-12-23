@@ -354,17 +354,25 @@ class _YomiShortsScreenState extends ConsumerState<YomiShortsScreen> {
     if (resolved.tempFilePath != null) {
       _tempMediaFiles[p] = resolved.tempFilePath!;
     }
-    // 0.5.3: same network route (Tor / Mihon Proxy / custom proxy) as the
-    // extension that produced the URL – tokenised CDN links failed otherwise
+    // 0.5.3/0.7.4: same network route (Tor / Mihon Proxy / custom proxy),
+    // HTTP/2 bridge (/yh_h2) and DoH fallback (/yh_seg) for Shorts too.
+    final cleanHeaders = YomiSponsorBlock.clean(v.headers);
+    final playResource = resolved.isLocal
+        ? resolved.resource
+        : await YomiPlayerNet.resolveNetworkStreamUrl(
+            resolved.resource,
+            cleanHeaders,
+          );
+    if (!current()) return;
     final media = playbackMedia(
-      resolved.resource,
+      playResource,
       isLocal: resolved.isLocal,
-      httpHeaders: YomiSponsorBlock.clean(v.headers),
+      httpHeaders: cleanHeaders,
     );
     final proxied = await YomiPlayerNet.apply(
       p,
       widget.source.id,
-      url: resolved.resource,
+      url: playResource,
     );
     if (!current()) return;
     if (proxied) {
