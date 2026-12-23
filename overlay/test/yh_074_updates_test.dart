@@ -12,6 +12,7 @@ import 'package:mangayomi/models/source.dart';
 import 'package:mangayomi/models/track.dart';
 import 'package:mangayomi/models/update.dart';
 import 'package:mangayomi/modules/library/providers/local_directory_resolver.dart';
+import 'package:mangayomi/yomihub/library/library_template.dart';
 import 'package:mangayomi/yomihub/perf/updates_preload.dart';
 
 Manga _manga(int id, ItemType type) => Manga(
@@ -104,5 +105,20 @@ void main() {
   test('thư mục đọc được trả null, thư mục không có trả lỗi', () async {
     expect(await directoryListError(dir), isNull);
     expect(await directoryListError(Directory('${dir.path}/khong-co')), isNotNull);
+  });
+
+  test('nhận ra đường dẫn thẻ nhớ rời', () {
+    expect(removableVolumeRoot('/storage/7563-670C/Truyen'), '/storage/7563-670C');
+    expect(removableVolumeRoot('/storage/emulated/0/YomiHub'), isNull);
+    expect(removableVolumeRoot('/storage/self/primary'), isNull);
+    expect(removableVolumeRoot(r'D:\\Truyen'), isNull);
+  });
+
+  test('bề rộng thẻ hàng ngang theo kích thước lưới', () {
+    expect(yhRowCardWidth(400, null, fallback: 92), 92);
+    expect(yhRowCardWidth(400, 0, fallback: 92), 92);
+    expect(yhRowCardWidth(400, 3, fallback: 92), closeTo(118.67, 0.01));
+    expect(yhRowCardWidth(400, 7, fallback: 92), 64);
+    expect(yhRowCardWidth(1280, 1, fallback: 92), 260);
   });
 }

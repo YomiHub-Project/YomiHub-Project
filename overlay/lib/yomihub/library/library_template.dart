@@ -14,6 +14,7 @@ import 'package:mangayomi/models/chapter.dart';
 import 'package:mangayomi/models/history.dart';
 import 'package:mangayomi/models/manga.dart';
 import 'package:mangayomi/modules/history/providers/isar_providers.dart';
+import 'package:mangayomi/modules/library/providers/library_state_provider.dart';
 import 'package:mangayomi/modules/library/widgets/library_entry_utils.dart';
 import 'package:mangayomi/modules/widgets/cover_view_widget.dart';
 import 'package:mangayomi/repositories/chapter_repository.dart';
@@ -62,6 +63,15 @@ class _YhTemplateLayoutTileState extends State<YhTemplateLayoutTile> {
       },
     );
   }
+}
+
+/// 0.7.4: bề rộng thẻ của hàng ngang theo "Kích thước lưới" của thư viện
+/// ([gridSize] cột trên bề ngang [width]); 0 hoặc null = [fallback].
+double yhRowCardWidth(double width, int? gridSize, {required double fallback}) {
+  if (gridSize == null || gridSize <= 0) return fallback;
+  // Lề hai bên 12, khoảng cách giữa các thẻ 10.
+  final w = (width - 24 - 10 * (gridSize - 1)) / gridSize;
+  return w.clamp(64.0, 260.0);
 }
 
 // ---------------------------------------------------------------------------
@@ -239,6 +249,12 @@ class _YhHistoryStripState extends ConsumerState<YhHistoryStrip> {
         }
         final rows = _rows;
         if (rows.isEmpty) return const SizedBox.shrink();
+        final coverW = yhRowCardWidth(
+          MediaQuery.sizeOf(context).width,
+          ref.watch(libraryGridSizeStateProvider(itemType: widget.itemType)),
+          fallback: YhHistoryStrip.coverW,
+        );
+        final coverH = coverW * YhHistoryStrip.coverH / YhHistoryStrip.coverW;
         return Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           mainAxisSize: MainAxisSize.min,
@@ -251,7 +267,7 @@ class _YhHistoryStripState extends ConsumerState<YhHistoryStrip> {
               },
             ),
             SizedBox(
-              height: YhHistoryStrip.coverH + 26,
+              height: coverH + 26,
               child: ListView.separated(
                 scrollDirection: Axis.horizontal,
                 padding: const EdgeInsets.symmetric(horizontal: 12),
@@ -260,13 +276,13 @@ class _YhHistoryStripState extends ConsumerState<YhHistoryStrip> {
                 itemBuilder: (context, i) {
                   final r = rows[i];
                   return SizedBox(
-                    width: YhHistoryStrip.coverW,
+                    width: coverW,
                     child: Column(
                       crossAxisAlignment: CrossAxisAlignment.start,
                       children: [
                         SizedBox(
-                          width: YhHistoryStrip.coverW,
-                          height: YhHistoryStrip.coverH,
+                          width: coverW,
+                          height: coverH,
                           child: Builder(
                             builder: (itemCtx) => CoverViewWidget(
                               autofocus: false,

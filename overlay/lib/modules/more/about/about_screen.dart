@@ -43,6 +43,8 @@ class AboutScreen extends ConsumerWidget {
                       yomiLogoAsset,
                       fit: BoxFit.contain,
                       height: 100,
+                      // The file is 1024×1024; decode it at the size shown.
+                      cacheHeight: (100 * MediaQuery.devicePixelRatioOf(context)).round(),
                     ),
                   ),
                   Column(

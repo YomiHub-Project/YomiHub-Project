@@ -12,6 +12,8 @@ import 'package:mangayomi/eval/model/m_manga.dart';
 import 'package:mangayomi/eval/model/m_pages.dart';
 import 'package:mangayomi/models/manga.dart';
 import 'package:mangayomi/models/source.dart';
+import 'package:mangayomi/modules/library/providers/library_state_provider.dart';
+import 'package:mangayomi/modules/library/widgets/library_settings_sheet.dart';
 import 'package:mangayomi/modules/widgets/manga_image_card_widget.dart';
 import 'package:mangayomi/repositories/manga_repository.dart';
 import 'package:mangayomi/services/get_latest_updates.dart';
@@ -209,6 +211,20 @@ class _YhSourceOverviewScreenState
               onPressed: () => _openSettings(context),
             ),
           IconButton(
+            key: const ValueKey('yh_source_overview_grid_size'),
+            tooltip: context.l10n.grid_size,
+            icon: const Icon(Icons.photo_size_select_large_outlined),
+            onPressed: () => showModalBottomSheet<void>(
+              context: context,
+              builder: (_) => SafeArea(
+                child: Padding(
+                  padding: const EdgeInsets.symmetric(vertical: 16),
+                  child: LibraryGridSizeSlider(itemType: source.itemType),
+                ),
+              ),
+            ),
+          ),
+          IconButton(
             tooltip: tr('Bố cục cũ (danh sách đầy đủ)'),
             icon: const Icon(Icons.view_module_outlined),
             onPressed: () => _full(context),
@@ -270,7 +286,7 @@ class _YhSourceOverviewScreenState
   }
 }
 
-class _SourceRow extends StatelessWidget {
+class _SourceRow extends ConsumerWidget {
   const _SourceRow({
     required this.title,
     required this.source,
@@ -286,11 +302,19 @@ class _SourceRow extends StatelessWidget {
   final VoidCallback onMore;
   final bool autofocusFirst;
 
-  static const double cardW = 112;
-  static const double rowH = 214;
+  static const double _defaultCardW = 112;
+
+  /// Tên truyện/phim dưới bìa.
+  static const double _titleH = 46;
 
   @override
-  Widget build(BuildContext context) {
+  Widget build(BuildContext context, WidgetRef ref) {
+    final cardW = yhRowCardWidth(
+      MediaQuery.sizeOf(context).width,
+      ref.watch(libraryGridSizeStateProvider(itemType: source.itemType)),
+      fallback: _defaultCardW,
+    );
+    final rowH = cardW * 1.5 + _titleH;
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
