@@ -3,6 +3,7 @@ import 'dart:math';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_riverpod/misc.dart' show ProviderListenable;
+import 'package:mangayomi/modules/widgets/yh_radio_group.dart';
 import 'package:mangayomi/models/settings.dart';
 import 'package:mangayomi/modules/manga/reader/providers/color_filter_provider.dart';
 import 'package:mangayomi/modules/manga/reader/widgets/color_filter_widget.dart';
@@ -597,7 +598,7 @@ class _GeneralTab extends ConsumerWidget {
                     return SimpleDialog(
                       title: Text(l10n.navigation_layout),
                       children: [
-                        RadioGroup<int>(
+                        YhRadioGroup<int>(
                           groupValue: navigationLayout,
                           onChanged: (val) {
                             ref
@@ -647,7 +648,7 @@ class _GeneralTab extends ConsumerWidget {
                     return SimpleDialog(
                       title: Text(l10n.tapping_inversion),
                       children: [
-                        RadioGroup<int>(
+                        YhRadioGroup<int>(
                           groupValue: tappingInversion,
                           onChanged: (val) {
                             ref
@@ -835,7 +836,7 @@ class _GeneralTab extends ConsumerWidget {
                     return SimpleDialog(
                       title: Text(l10n.reader_hide_threshold),
                       children: [
-                        RadioGroup<int>(
+                        YhRadioGroup<int>(
                           groupValue: readerHideThreshold,
                           onChanged: (val) {
                             ref

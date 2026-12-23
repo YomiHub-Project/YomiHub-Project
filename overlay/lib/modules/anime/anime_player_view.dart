@@ -1,3 +1,5 @@
+import 'package:mangayomi/yomihub/player/youtube_link.dart';
+import 'package:mangayomi/yomihub/net/chunk_proxy.dart';
 import 'package:mangayomi/yomihub/player/mpv_async.dart';
 import 'package:mangayomi/yomihub/player/mpv_conf_fix.dart';
 import 'package:mangayomi/yomihub/player/shader_keep_dialog.dart';
@@ -589,12 +591,21 @@ class _AnimeStreamPageState extends riv.ConsumerState<AnimeStreamPage>
   Future<void> _handlePlaybackCompleted(bool completed) async {
     if (!completed || !mounted) return;
 
-    _watchStopwatch.stop();
     final reportedDuration = _currentTotalDuration.value;
     final totalDuration =
         reportedDuration != null && reportedDuration > Duration.zero
         ? reportedDuration
         : _player.state.duration;
+    if (!widget.isLocal &&
+        (_yhStreamRefused ||
+            YomiResumePolicy.endedEarly(
+              lastPlayed: _yhLastPlayed,
+              total: totalDuration,
+            ))) {
+      _yhStreamCutOff(totalDuration);
+      return;
+    }
+    _watchStopwatch.stop();
     try {
       await _streamController.completeEpisode(
         totalDuration,
@@ -618,6 +629,53 @@ class _AnimeStreamPageState extends riv.ConsumerState<AnimeStreamPage>
       ref.read(fullscreenProvider.notifier).state = false;
       widget.desktopFullScreenPlayer.call(false);
     }
+  }
+
+  int _yhRefusalsAtOpen = 0;
+
+  /// The host refused part of the file being played.
+  bool get _yhStreamRefused => YomiChunkProxy.refusals > _yhRefusalsAtOpen;
+
+  /// The stream ended although the episode did not: keep the place, then go on
+  /// with the site's own player (YouTube) or the next server.
+  void _yhStreamCutOff(Duration total) {
+    // A seek past the refused part lands on the very end.
+    final at = total - _yhLastPlayed > const Duration(minutes: 1)
+        ? _yhLastPlayed
+        : (_initialResumeTarget > Duration.zero
+              ? _initialResumeTarget
+              : _streamController.getCurrentPosition());
+    _yhLastPlayed = at;
+    _currentPosition.value = at;
+    AppLogger.log(
+      '[Trình phát] Luồng phát bị ngắt ở ${YomiResumePolicy.clock(at)}/${YomiResumePolicy.clock(total)} – tập "${widget.episode.name}"',
+      logLevel: LogLevel.warning,
+    );
+    final youtube = youtubeWatchUrl(widget.episode.url, at);
+    if (youtube != null) {
+      unawaited(
+        _yhOpenWebPlayer([
+          vid.Video('${YomiWebPlayer.prefix}$youtube', 'YouTube', youtube),
+        ]),
+      );
+    } else if (YomiPrefs.autoServerSwitch &&
+        (widget.videos.length > 1 || YomiWebPlayer.pending.isNotEmpty)) {
+      unawaited(_yhNextServer(tr('lỗi phát')));
+    } else {
+      YhPlayerOpenState.failed.value = true;
+    }
+  }
+
+  Future<void> _yhOpenWebPlayer(List<vid.Video> servers) async {
+    botToast(tr('Chuyển sang trình phát web của trang'), second: 3);
+    await _player.stop();
+    if (!mounted) return;
+    Navigator.of(context).pushReplacement(
+      MaterialPageRoute(
+        builder: (_) =>
+            YomiWebPlayer(episode: widget.episode, servers: servers),
+      ),
+    );
   }
 
   Future<void> _handleMpvEvents(Pointer<generated.mpv_event> event) async {
@@ -1545,15 +1603,7 @@ mp.register_script_message('call_button_${button.id}_long', button${button.id}lo
       if (next == null) {
         final web = YomiWebPlayer.pending;
         if (web.isNotEmpty && mounted) {
-          botToast(tr('Chuyển sang trình phát web của trang'), second: 3);
-          await _player.stop();
-          if (!mounted) return;
-          Navigator.of(context).pushReplacement(
-            MaterialPageRoute(
-              builder: (_) =>
-                  YomiWebPlayer(episode: widget.episode, servers: web),
-            ),
-          );
+          await _yhOpenWebPlayer(web);
           return;
         }
         botToast(tr('Đã thử hết các server của tập này'), second: 3);
@@ -1831,6 +1881,7 @@ mp.register_script_message('call_button_${button.id}_long', button${button.id}lo
     _hasResumeTargetCompleted = start <= Duration.zero;
     _yhUnmetTarget = Duration.zero;
     _yhEnded = false;
+    _yhRefusalsAtOpen = YomiChunkProxy.refusals;
     _yhLiveStream = false;
     _yhSourceNatureResolved = widget.isLocal;
     _mediaOpenStarted = true;
@@ -2808,11 +2859,18 @@ mp.register_script_message('call_button_${button.id}_long', button${button.id}lo
     } catch (_) {}
   }
 
+  /// At the very end only because the host refused the rest of the file.
+  bool get _yhFalseEnd =>
+      _yhStreamRefused &&
+      _player.state.duration - _currentPosition.value <
+          const Duration(minutes: 1);
+
   Future<void> _persistOnDisposeAsync(
     Duration pos,
     Duration? total,
     int elapsedSeconds,
   ) async {
+    final falseEnd = _yhFalseEnd;
     try {
       final blocker = YomiResumePolicy.persistBlocker(
         mediaOpenStarted: _mediaOpenStarted,
@@ -2829,7 +2887,7 @@ mp.register_script_message('call_button_${button.id}_long', button${button.id}lo
             elapsedSeconds: elapsedSeconds,
           );
         } else if (blocker == null) {
-          if (pos > Duration.zero) {
+          if (pos > Duration.zero && !falseEnd) {
             await _streamController.saveCurrentPositionAsync(
               pos,
               total,
@@ -2884,7 +2942,7 @@ mp.register_script_message('call_button_${button.id}_long', button${button.id}lo
     if (blocker != null) return;
     // 0.7.4: 0 is what a failing or closing stream reports. Saving it erased
     // the place the viewer had reached.
-    if (_currentPosition.value == Duration.zero) return;
+    if (_currentPosition.value == Duration.zero || _yhFalseEnd) return;
     await _streamController.saveCurrentPositionAsync(
       _currentPosition.value,
       _currentTotalDuration.value,

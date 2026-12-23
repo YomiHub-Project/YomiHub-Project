@@ -1,3 +1,4 @@
+import 'package:mangayomi/modules/widgets/yh_radio_group.dart';
 import 'package:mangayomi/yomihub/i18n/yomi_tr.dart';
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
@@ -481,7 +482,7 @@ class _ExtensionMergeScreenState extends State<ExtensionMergeScreen> {
       margin: const EdgeInsets.symmetric(horizontal: 10, vertical: 6),
       child: Padding(
         padding: const EdgeInsets.symmetric(vertical: 8),
-        child: RadioGroup<int>(
+        child: YhRadioGroup<int>(
           groupValue: _primary[k],
           onChanged: (v) => setState(() {
             _primary[k] = v!;

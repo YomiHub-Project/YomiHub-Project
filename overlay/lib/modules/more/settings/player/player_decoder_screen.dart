@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:mangayomi/modules/widgets/yh_radio_group.dart';
 import 'package:mangayomi/models/settings.dart';
 import 'package:mangayomi/modules/more/settings/player/providers/player_decoder_state_provider.dart';
 import 'package:mangayomi/providers/l10n_providers.dart';
@@ -63,7 +64,7 @@ class _PlayerDecoderScreenState extends ConsumerState<PlayerDecoderScreen> {
                       title: Text(context.l10n.hwdec),
                       content: SizedBox(
                         width: context.width(0.8),
-                        child: RadioGroup(
+                        child: YhRadioGroup(
                           groupValue: hwdecMode,
                           onChanged: (value) {
                             ref
@@ -145,7 +146,7 @@ class _PlayerDecoderScreenState extends ConsumerState<PlayerDecoderScreen> {
                       title: Text(context.l10n.debanding),
                       content: SizedBox(
                         width: context.width(0.8),
-                        child: RadioGroup(
+                        child: YhRadioGroup(
                           groupValue: debandingType,
                           onChanged: (value) {
                             ref

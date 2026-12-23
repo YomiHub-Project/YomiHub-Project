@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:mangayomi/modules/widgets/yh_radio_group.dart';
 import 'package:mangayomi/modules/widgets/tv_escapable_slider.dart';
 import 'package:mangayomi/l10n/generated/app_localizations.dart';
 import 'package:mangayomi/models/settings.dart';
@@ -71,7 +72,7 @@ class _PlayerAudioScreenState extends ConsumerState<PlayerAudioScreen> {
                       title: Text(context.l10n.audio_channels),
                       content: SizedBox(
                         width: context.width(0.8),
-                        child: RadioGroup(
+                        child: YhRadioGroup(
                           groupValue: audioChannel,
                           onChanged: (value) {
                             ref

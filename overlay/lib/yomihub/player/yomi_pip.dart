@@ -1,3 +1,4 @@
+import 'package:mangayomi/modules/widgets/yh_radio_group.dart';
 import 'package:mangayomi/yomihub/prefs/yomi_hive.dart';
 import 'package:mangayomi/yomihub/i18n/yomi_tr.dart';
 import 'package:flutter/material.dart';
@@ -132,7 +133,7 @@ class _PipSettingsScreenState extends State<PipSettingsScreen> {
             },
           ),
           const Divider(),
-          RadioGroup<String>(
+          YhRadioGroup<String>(
             groupValue: YomiPip.mode,
             onChanged: (v) async {
               await YomiPip.set(pipMode: v);

@@ -1,3 +1,4 @@
+import 'package:mangayomi/modules/widgets/yh_radio_group.dart';
 import 'package:mangayomi/yomihub/i18n/yomi_tr.dart';
 import 'package:mangayomi/yomihub/plugins/plugin_manager_screen.dart';
 import 'dart:io';
@@ -578,7 +579,7 @@ class _VpnScreenState extends State<VpnScreen> {
     final theme = Theme.of(context);
     if (Platform.isWindows) {
       return [
-        RadioGroup<WarpMode>(
+        YhRadioGroup<WarpMode>(
           groupValue: vpn.warpMode == WarpMode.apps ? WarpMode.app : vpn.warpMode,
           onChanged: (m) => m == null ? null : _run(() => vpn.setWarpMode(m)),
           child: Column(
@@ -615,7 +616,7 @@ class _VpnScreenState extends State<VpnScreen> {
       ];
     }
     return [
-      RadioGroup<WarpMode>(
+      YhRadioGroup<WarpMode>(
         groupValue: vpn.warpMode,
         onChanged: (m) => m == null ? null : _run(() => vpn.setWarpMode(m)),
         child: Column(

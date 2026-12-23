@@ -1,3 +1,4 @@
+import 'package:mangayomi/modules/widgets/yh_radio_group.dart';
 import 'package:mangayomi/yomihub/library/library_template.dart';
 import 'package:flutter/material.dart';
 import 'package:mangayomi/yomihub/ui/liquid_glass.dart';
@@ -225,7 +226,7 @@ class AppearanceScreen extends ConsumerWidget {
               title: Text(l10n.app_language),
               content: SizedBox(
                 width: context.width(0.8),
-                child: RadioGroup(
+                child: YhRadioGroup(
                   groupValue: l10nLocale,
                   onChanged: (value) {
                     ref
@@ -347,7 +348,7 @@ class AppearanceScreen extends ConsumerWidget {
                                 thickness: 12,
                                 radius: const Radius.circular(10),
                                 controller: controller,
-                                child: RadioGroup<String?>(
+                                child: YhRadioGroup<String?>(
                                   groupValue: rawFontFamily,
                                   onChanged: (value) {
                                     ref
@@ -431,7 +432,7 @@ class AppearanceScreen extends ConsumerWidget {
               title: Text(l10n.relative_timestamp),
               content: SizedBox(
                 width: context.width(0.8),
-                child: RadioGroup(
+                child: YhRadioGroup(
                   groupValue: relativeTimestamps,
                   onChanged: (value) {
                     ref
@@ -496,7 +497,7 @@ class AppearanceScreen extends ConsumerWidget {
               title: Text(l10n.date_format),
               content: SizedBox(
                 width: context.width(0.8),
-                child: RadioGroup(
+                child: YhRadioGroup(
                   groupValue: dateFormatState,
                   onChanged: (value) {
                     ref.read(dateFormatStateProvider.notifier).set(value!);

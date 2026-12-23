@@ -151,6 +151,16 @@ class YomiResumePolicy {
     return null;
   }
 
+  /// 0.7.4: did the stream stop well before the end of the episode? mpv reports
+  /// a connection that was cut as a normal end, and the episode was then marked
+  /// as watched.
+  static bool endedEarly({required Duration lastPlayed, required Duration total}) {
+    final left = total - lastPlayed;
+    return lastPlayed >= minResume &&
+        left > const Duration(minutes: 1) &&
+        left > total * 0.1;
+  }
+
   /// 0.7.4: a resume to [unmetTarget] was given up and the episode is running
   /// from its start instead. For the first minute the target is still what the
   /// viewer wants; after that they are watching from here.

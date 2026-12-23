@@ -24,6 +24,10 @@ class YomiChunkProxy {
     ..connectionTimeout = const Duration(seconds: 20)
     ..idleTimeout = const Duration(seconds: 30);
 
+  /// How often a CDN refused part of a file after it had started. The player
+  /// compares it with the value at open: mpv only sees the file end early.
+  static int refusals = 0;
+
   static bool needs(String url) =>
       url.contains('.googlevideo.com/videoplayback') && !url.contains('/manifest/');
 
@@ -147,6 +151,7 @@ class YomiChunkProxy {
       while (pos <= end) {
         final to = (pos + _chunk - 1) > end ? end : pos + _chunk - 1;
         var ok = false;
+        int? refused;
         for (var attempt = 0; attempt < 3 && !ok; attempt++) {
           try {
             final req = await _client.getUrl(target);
@@ -154,19 +159,36 @@ class YomiChunkProxy {
             req.headers.set(HttpHeaders.rangeHeader, 'bytes=$pos-$to');
             final res = await req.close();
             if (res.statusCode != 206 && res.statusCode != 200) {
+              refused = res.statusCode;
               await res.drain<void>();
               continue;
             }
-            await response.addStream(res);
-            ok = true;
+            // Counted as it goes: a retry continues after the bytes already
+            // sent instead of repeating them.
+            await response.addStream(
+              res.map((part) {
+                pos += part.length;
+                return part;
+              }),
+            );
+            ok = pos > to;
           } on HttpException {
             // client went away or upstream hiccup
           } on SocketException {
             return;
           }
         }
-        if (!ok) break;
-        pos = to + 1;
+        if (!ok) {
+          if (refused != null) {
+            refusals++;
+            AppLogger.logOnce(
+              'chunk-refused:${target.host}:$refused',
+              '[Trình phát] Máy chủ ${target.host} ngừng gửi video giữa chừng (HTTP $refused, sau ${pos ~/ 1024} KB)',
+              logLevel: LogLevel.warning,
+            );
+          }
+          break;
+        }
       }
       await response.close();
     } catch (_) {

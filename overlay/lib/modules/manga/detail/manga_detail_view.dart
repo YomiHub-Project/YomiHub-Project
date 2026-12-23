@@ -1,3 +1,4 @@
+import 'package:mangayomi/modules/widgets/yh_radio_group.dart';
 import 'package:mangayomi/yomihub/extensions/builtin_extensions.dart';
 import 'package:mangayomi/repositories/source_repository.dart';
 import 'package:mangayomi/models/source.dart';
@@ -1080,7 +1081,7 @@ class _MangaDetailViewState extends ConsumerState<MangaDetailView>
             );
           },
         ),
-        RadioGroup(
+        YhRadioGroup(
           groupValue: "e",
           onChanged: (value) {},
           child: Column(

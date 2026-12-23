@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:mangayomi/modules/widgets/yh_radio_group.dart';
 import 'package:mangayomi/yomihub/i18n/yomi_tr.dart';
 import 'package:mangayomi/yomihub/prefs/yomi_prefs.dart';
 import 'package:mangayomi/yomihub/reader/page_flip/page_flip_effect.dart';
@@ -55,7 +56,7 @@ Future<void> showPageFlipEffectDialog(
       return SimpleDialog(
         title: Text(tr('Hiệu ứng lật trang')),
         children: [
-          RadioGroup<PageFlipEffect>(
+          YhRadioGroup<PageFlipEffect>(
             groupValue: current,
             onChanged: (val) {
               if (val != null) {
