@@ -2211,5 +2211,6 @@
   "Đã tắt {p0} kho không còn hoạt động.": "비활성 저장소 {p0}개를 비활성화했습니다.",
   "Mục truyện cần di chuyển nguồn (Migrate): mở trang chi tiết truyện → menu ⋮ → Di chuyển (Migrate) sang nguồn mới hoặc cập nhật lại cùng nguồn.": "이 항목은 소스 이동(Migrate)이 필요합니다: 작품 상세 정보 열기 -> 메뉴 ⋮ -> 새 소스로 이동하거나 같은 소스 내에서 다시 이동하세요.",
   "Danh sách chương trên nguồn đã thay đổi: mở trang chi tiết truyện và kéo xuống để làm mới danh sách chương (hoặc mở WebView / đổi nguồn).": "소스의 회차 목록이 변경되었습니다: 작품 상세 정보를 열고 아래로 당겨 새로고침하세요 (또는 WebView 열기 / 소스 전환).",
-  "Máy chủ nguồn hoặc tiện ích trả lỗi (HTTP 500): thử làm mới danh sách chương, mở WebView hoặc đổi/di chuyển nguồn.": "소스 서버 또는 확장 프로그램이 HTTP 500 오류를 반환했습니다: 회차 새로고침, WebView 열기 또는 소스 전환/이동을 시도해 보세요."
+  "Máy chủ nguồn hoặc tiện ích trả lỗi (HTTP 500): thử làm mới danh sách chương, mở WebView hoặc đổi/di chuyển nguồn.": "소스 서버 또는 확장 프로그램이 HTTP 500 오류를 반환했습니다: 회차 새로고침, WebView 열기 또는 소스 전환/이동을 시도해 보세요.",
+  "Không có quyền đọc thư mục: {p0}": "폴더를 읽을 권한이 없습니다: {p0}"
 }

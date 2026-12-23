@@ -2211,5 +2211,6 @@
   "Đã tắt {p0} kho không còn hoạt động.": "Онемогућено неактивних спремишта: {p0}.",
   "Mục truyện cần di chuyển nguồn (Migrate): mở trang chi tiết truyện → menu ⋮ → Di chuyển (Migrate) sang nguồn mới hoặc cập nhật lại cùng nguồn.": "Ова ставка захтева миграцију (Migrate): отворите детаље наслова -> мени ⋮ -> Мигрирај на нови извор или поново мигрирај у оквиру истог извора.",
   "Danh sách chương trên nguồn đã thay đổi: mở trang chi tiết truyện và kéo xuống để làm mới danh sách chương (hoặc mở WebView / đổi nguồn).": "Листа поглавља на извору се променила: отворите детаље наслова и повуците надоле за освежавање (или отворите WebView / промените извор).",
-  "Máy chủ nguồn hoặc tiện ích trả lỗi (HTTP 500): thử làm mới danh sách chương, mở WebView hoặc đổi/di chuyển nguồn.": "Сервер извора или додатак је вратио HTTP 500: покушајте да освежите поглавља, отворите WebView или промените/мигрирате извор."
+  "Máy chủ nguồn hoặc tiện ích trả lỗi (HTTP 500): thử làm mới danh sách chương, mở WebView hoặc đổi/di chuyển nguồn.": "Сервер извора или додатак је вратио HTTP 500: покушајте да освежите поглавља, отворите WebView или промените/мигрирате извор.",
+  "Không có quyền đọc thư mục: {p0}": "Нема дозволе за читање фасцикле: {p0}"
 }

@@ -128,10 +128,13 @@ class HistoryRepository {
   // Stamps updatedAt for callers that just want to persist a mutated History
   // they already hold, without setting the timestamp themselves. Also saves
   // its chapter link, since every current caller needs that too.
-  Future<void> save(History history) => isar.writeTxnSyncSafe(() {
+  // 0.7.4 (Issue #4 mục 4): asynchronous. writeTxnSync waits on the UI thread
+  // while another isolate (library update, download) holds the write lock, and
+  // the player saves history while playing.
+  Future<void> save(History history) => isar.writeTxnQ(() async {
     history.updatedAt = DateTime.now().millisecondsSinceEpoch;
-    isar.historys.putSync(history);
-    history.chapter.saveSync();
+    await isar.historys.put(history);
+    await history.chapter.save();
   });
 
   Future<void> deleteAll(List<int> ids) =>

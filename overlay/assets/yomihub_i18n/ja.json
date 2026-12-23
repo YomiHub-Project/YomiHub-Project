@@ -2211,5 +2211,6 @@
   "Đã tắt {p0} kho không còn hoạt động.": "{p0}個の停止したリポジトリを無効化しました。",
   "Mục truyện cần di chuyển nguồn (Migrate): mở trang chi tiết truyện → menu ⋮ → Di chuyển (Migrate) sang nguồn mới hoặc cập nhật lại cùng nguồn.": "この作品は移行（Migrate）が必要です：作品詳細を開く → メニュー ⋮ → 新しいソースへ移行、または同じソース内で再移行してください。",
   "Danh sách chương trên nguồn đã thay đổi: mở trang chi tiết truyện và kéo xuống để làm mới danh sách chương (hoặc mở WebView / đổi nguồn).": "ソースのチャプター一覧が変更されました：作品詳細を開いて下に引っ張り更新してください（または WebView を開く / ソースを切り替える）。",
-  "Máy chủ nguồn hoặc tiện ích trả lỗi (HTTP 500): thử làm mới danh sách chương, mở WebView hoặc đổi/di chuyển nguồn.": "ソースサーバーまたは拡張機能が HTTP 500 を返しました：チャプターの更新、WebView を開く、またはソースの切り替え・移行をお試しください。"
+  "Máy chủ nguồn hoặc tiện ích trả lỗi (HTTP 500): thử làm mới danh sách chương, mở WebView hoặc đổi/di chuyển nguồn.": "ソースサーバーまたは拡張機能が HTTP 500 を返しました：チャプターの更新、WebView を開く、またはソースの切り替え・移行をお試しください。",
+  "Không có quyền đọc thư mục: {p0}": "フォルダーを読み取る権限がありません: {p0}"
 }

@@ -2211,5 +2211,6 @@
   "Đã tắt {p0} kho không còn hoạt động.": "{p0} repositórios inativos foram desativados.",
   "Mục truyện cần di chuyển nguồn (Migrate): mở trang chi tiết truyện → menu ⋮ → Di chuyển (Migrate) sang nguồn mới hoặc cập nhật lại cùng nguồn.": "Esta entrada precisa de migração (Migrate): abra os detalhes do título -> menu ⋮ -> Migrar para uma nova fonte ou migrar novamente na mesma fonte.",
   "Danh sách chương trên nguồn đã thay đổi: mở trang chi tiết truyện và kéo xuống để làm mới danh sách chương (hoặc mở WebView / đổi nguồn).": "A lista de capítulos na fonte mudou: abra os detalhes do título e puxe para baixo para atualizar (ou abra o WebView / troque de fonte).",
-  "Máy chủ nguồn hoặc tiện ích trả lỗi (HTTP 500): thử làm mới danh sách chương, mở WebView hoặc đổi/di chuyển nguồn.": "O servidor da fonte ou a extensão retornou HTTP 500: tente atualizar os capítulos, abrir o WebView ou trocar/migrar de fonte."
+  "Máy chủ nguồn hoặc tiện ích trả lỗi (HTTP 500): thử làm mới danh sách chương, mở WebView hoặc đổi/di chuyển nguồn.": "O servidor da fonte ou a extensão retornou HTTP 500: tente atualizar os capítulos, abrir o WebView ou trocar/migrar de fonte.",
+  "Không có quyền đọc thư mục: {p0}": "Sem permissão para ler a pasta: {p0}"
 }

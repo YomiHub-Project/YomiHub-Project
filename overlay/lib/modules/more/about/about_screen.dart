@@ -41,8 +41,10 @@ class AboutScreen extends ConsumerWidget {
                     padding: const EdgeInsets.symmetric(vertical: 40),
                     child: Image.asset(
                       yomiLogoAsset,
-                      fit: BoxFit.cover,
+                      fit: BoxFit.contain,
                       height: 100,
+                      // The file is 1024×1024; decode it at the size shown.
+                      cacheHeight: (100 * MediaQuery.devicePixelRatioOf(context)).round(),
                     ),
                   ),
                   Column(

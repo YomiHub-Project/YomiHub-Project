@@ -55,6 +55,6 @@ Stream<List<Update>> getAllUpdateStream(
     mangaIdsStream,
     (mangaIds) => updateRepository
         .watchByMangaIds(mangaIds)
-        .asyncMap(preloadUpdateChapters),
+        .asyncMap((list) => preloadUpdateChapters(list, itemType)),
   );
 }

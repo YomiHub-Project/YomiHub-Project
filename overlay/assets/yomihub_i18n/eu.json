@@ -2211,5 +2211,6 @@
   "Đã tắt {p0} kho không còn hoạt động.": "{p0} biltegi ez-aktibo desgaitu dira.",
   "Mục truyện cần di chuyển nguồn (Migrate): mở trang chi tiết truyện → menu ⋮ → Di chuyển (Migrate) sang nguồn mới hoặc cập nhật lại cùng nguồn.": "Sarrera honek migrazioa (Migrate) behar du: ireki izenburuaren xehetasunak -> menua ⋮ -> Migratu iturri berrira edo bir-migratu iturri berean.",
   "Danh sách chương trên nguồn đã thay đổi: mở trang chi tiết truyện và kéo xuống để làm mới danh sách chương (hoặc mở WebView / đổi nguồn).": "Iturriaren kapitulu-zerrenda aldatu da: ireki izenburuaren xehetasunak eta tiratu behera freskatzeko (edo ireki WebView / aldatu iturria).",
-  "Máy chủ nguồn hoặc tiện ích trả lỗi (HTTP 500): thử làm mới danh sách chương, mở WebView hoặc đổi/di chuyển nguồn.": "Iturriaren zerbitzariak edo hedapenak HTTP 500 itzuli du: saiatu kapituluak freskatzen, WebView irekitzen edo iturria aldatzen/migratzen."
+  "Máy chủ nguồn hoặc tiện ích trả lỗi (HTTP 500): thử làm mới danh sách chương, mở WebView hoặc đổi/di chuyển nguồn.": "Iturriaren zerbitzariak edo hedapenak HTTP 500 itzuli du: saiatu kapituluak freskatzen, WebView irekitzen edo iturria aldatzen/migratzen.",
+  "Không có quyền đọc thư mục: {p0}": "Ez dago karpeta irakurtzeko baimenik: {p0}"
 }

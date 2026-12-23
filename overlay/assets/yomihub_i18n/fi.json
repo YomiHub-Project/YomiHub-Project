@@ -2211,5 +2211,6 @@
   "Đã tắt {p0} kho không còn hoạt động.": "{p0} toimimatonta arkistoa poistettu käytöstä.",
   "Mục truyện cần di chuyển nguồn (Migrate): mở trang chi tiết truyện → menu ⋮ → Di chuyển (Migrate) sang nguồn mới hoặc cập nhật lại cùng nguồn.": "Tämä nimike vaatii siirron (Migrate): avaa nimikkeen tiedot -> valikko ⋮ -> Siirrä uuteen lähteeseen tai siirrä uudelleen samassa lähteessä.",
   "Danh sách chương trên nguồn đã thay đổi: mở trang chi tiết truyện và kéo xuống để làm mới danh sách chương (hoặc mở WebView / đổi nguồn).": "Lähteen lukuluettelo on muuttunut: avaa nimikkeen tiedot ja päivitä vetämällä alas (tai avaa WebView / vaihda lähdettä).",
-  "Máy chủ nguồn hoặc tiện ích trả lỗi (HTTP 500): thử làm mới danh sách chương, mở WebView hoặc đổi/di chuyển nguồn.": "Lähdepalvelin tai laajennus palautti HTTP 500 -virheen: kokeile lukujen päivittämistä, WebView-näkymän avaamista tai lähteen vaihtamista/siirtämistä."
+  "Máy chủ nguồn hoặc tiện ích trả lỗi (HTTP 500): thử làm mới danh sách chương, mở WebView hoặc đổi/di chuyển nguồn.": "Lähdepalvelin tai laajennus palautti HTTP 500 -virheen: kokeile lukujen päivittämistä, WebView-näkymän avaamista tai lähteen vaihtamista/siirtämistä.",
+  "Không có quyền đọc thư mục: {p0}": "Ei oikeutta lukea kansiota: {p0}"
 }

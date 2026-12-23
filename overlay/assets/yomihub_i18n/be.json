@@ -2211,5 +2211,6 @@
   "Đã tắt {p0} kho không còn hoạt động.": "Адключана неактыўных рэпазіторыяў: {p0}.",
   "Mục truyện cần di chuyển nguồn (Migrate): mở trang chi tiết truyện → menu ⋮ → Di chuyển (Migrate) sang nguồn mới hoặc cập nhật lại cùng nguồn.": "Гэты запіс патрабуе міграцыі (Migrate): адкрыйце падрабязнасці твора -> меню ⋮ -> Перанесці на новую крыніцу або паўторна міграваць у той жа крыніцы.",
   "Danh sách chương trên nguồn đã thay đổi: mở trang chi tiết truyện và kéo xuống để làm mới danh sách chương (hoặc mở WebView / đổi nguồn).": "Спіс раздзелаў на крыніцы змяніўся: адкрыйце падрабязнасці твора і пацягніце ўніз для абнаўлення (або адкрыйце WebView / змяніце крыніцу).",
-  "Máy chủ nguồn hoặc tiện ích trả lỗi (HTTP 500): thử làm mới danh sách chương, mở WebView hoặc đổi/di chuyển nguồn.": "Сервер крыніцы або пашырэнне вярнулі памылку HTTP 500: паспрабуйце абнавіць раздзелы, адкрыць WebView або змяніць/перанесці крыніцу."
+  "Máy chủ nguồn hoặc tiện ích trả lỗi (HTTP 500): thử làm mới danh sách chương, mở WebView hoặc đổi/di chuyển nguồn.": "Сервер крыніцы або пашырэнне вярнулі памылку HTTP 500: паспрабуйце абнавіць раздзелы, адкрыць WebView або змяніць/перанесці крыніцу.",
+  "Không có quyền đọc thư mục: {p0}": "Няма дазволу на чытанне папкі: {p0}"
 }

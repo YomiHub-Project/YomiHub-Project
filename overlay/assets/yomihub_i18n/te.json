@@ -2211,5 +2211,6 @@
   "Đã tắt {p0} kho không còn hoạt động.": "{p0} నిష్క్రియ రిపోజిటరీలు నిలిపివేయబడ్డాయి.",
   "Mục truyện cần di chuyển nguồn (Migrate): mở trang chi tiết truyện → menu ⋮ → Di chuyển (Migrate) sang nguồn mới hoặc cập nhật lại cùng nguồn.": "ఈ ఎంట్రీకి మైగ్రేషన్ (Migrate) అవసరం: శీర్షిక వివరాలను తెరవండి -> మెనూ ⋮ -> కొత్త మూలానికి మైగ్రేట్ చేయండి లేదా అదే మూలంలో మళ్లీ మైగ్రేట్ చేయండి.",
   "Danh sách chương trên nguồn đã thay đổi: mở trang chi tiết truyện và kéo xuống để làm mới danh sách chương (hoặc mở WebView / đổi nguồn).": "మూలంలోని అధ్యాయాల జాబితా మారింది: అధ్యాయాలను రిఫ్రెష్ చేయడానికి శీర్షిక వివరాలను తెరిచి కిందికి లాగండి (లేదా WebView తెరవండి / మూలాన్ని మార్చండి).",
-  "Máy chủ nguồn hoặc tiện ích trả lỗi (HTTP 500): thử làm mới danh sách chương, mở WebView hoặc đổi/di chuyển nguồn.": "మూల సర్వర్ లేదా ఎక్స్‌టెన్షన్ HTTP 500 తిరిగి పంపింది: అధ్యాయాలను రిఫ్రెష్ చేయడానికి, WebView తెరవడానికి లేదా మూలాన్ని మార్చడానికి/మైగ్రేట్ చేయడానికి ప్రయత్నించండి."
+  "Máy chủ nguồn hoặc tiện ích trả lỗi (HTTP 500): thử làm mới danh sách chương, mở WebView hoặc đổi/di chuyển nguồn.": "మూల సర్వర్ లేదా ఎక్స్‌టెన్షన్ HTTP 500 తిరిగి పంపింది: అధ్యాయాలను రిఫ్రెష్ చేయడానికి, WebView తెరవడానికి లేదా మూలాన్ని మార్చడానికి/మైగ్రేట్ చేయడానికి ప్రయత్నించండి.",
+  "Không có quyền đọc thư mục: {p0}": "ఫోల్డర్ చదవడానికి అనుమతి లేదు: {p0}"
 }

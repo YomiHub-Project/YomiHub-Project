@@ -2211,5 +2211,6 @@
   "Đã tắt {p0} kho không còn hoạt động.": "{p0} غیر فعال ریپوزٹریز کو غیر فعال کر دیا گیا۔",
   "Mục truyện cần di chuyển nguồn (Migrate): mở trang chi tiết truyện → menu ⋮ → Di chuyển (Migrate) sang nguồn mới hoặc cập nhật lại cùng nguồn.": "اس اندراج کو مائیگریٹ (Migrate) کرنے کی ضرورت ہے: عنوان کی تفصیلات کھولیں -> مینو ⋮ -> نئے ماخذ پر مائیگریٹ کریں یا اسی ماخذ میں دوبارہ مائیگریٹ کریں۔",
   "Danh sách chương trên nguồn đã thay đổi: mở trang chi tiết truyện và kéo xuống để làm mới danh sách chương (hoặc mở WebView / đổi nguồn).": "ماخذ پر ابواب کی فہرست بدل گئی ہے: ابواب کو ریفریش کرنے کے لیے عنوان کی تفصیلات کھولیں اور نیچے کھینچیں (یا WebView کھولیں / ماخذ تبدیل کریں)۔",
-  "Máy chủ nguồn hoặc tiện ích trả lỗi (HTTP 500): thử làm mới danh sách chương, mở WebView hoặc đổi/di chuyển nguồn.": "ماخذ سرور یا ایکسٹینشن نے HTTP 500 واپس کیا: ابواب کو ریفریش کرنے، WebView کھولنے یا ماخذ تبدیل/مائیگریٹ کرنے کی کوشش کریں۔"
+  "Máy chủ nguồn hoặc tiện ích trả lỗi (HTTP 500): thử làm mới danh sách chương, mở WebView hoặc đổi/di chuyển nguồn.": "ماخذ سرور یا ایکسٹینشن نے HTTP 500 واپس کیا: ابواب کو ریفریش کرنے، WebView کھولنے یا ماخذ تبدیل/مائیگریٹ کرنے کی کوشش کریں۔",
+  "Không có quyền đọc thư mục: {p0}": "فولڈر پڑھنے کی اجازت نہیں: {p0}"
 }

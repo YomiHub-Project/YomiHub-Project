@@ -486,7 +486,7 @@ class _DisplayTab extends ConsumerWidget {
           ),
 
           // Grid size
-          _GridSizeSlider(itemType: itemType),
+          LibraryGridSizeSlider(itemType: itemType),
 
           // Badges section
           Padding(
@@ -640,9 +640,9 @@ class _DisplayTab extends ConsumerWidget {
 
 // ─── Grid Size Slider ─────────────────────────────────────────────────────────
 
-class _GridSizeSlider extends ConsumerWidget {
+class LibraryGridSizeSlider extends ConsumerWidget {
   final ItemType itemType;
-  const _GridSizeSlider({required this.itemType});
+  const LibraryGridSizeSlider({super.key, required this.itemType});
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {

@@ -2211,5 +2211,6 @@
   "Đã tắt {p0} kho không còn hoạt động.": "Au fost dezactivate {p0} depozite inactive.",
   "Mục truyện cần di chuyển nguồn (Migrate): mở trang chi tiết truyện → menu ⋮ → Di chuyển (Migrate) sang nguồn mới hoặc cập nhật lại cùng nguồn.": "Această intrare necesită migrare (Migrate): deschideți detaliile titlului -> meniu ⋮ -> Migrați la o sursă nouă sau remigrați în aceeași sursă.",
   "Danh sách chương trên nguồn đã thay đổi: mở trang chi tiết truyện và kéo xuống để làm mới danh sách chương (hoặc mở WebView / đổi nguồn).": "Lista de capitole a sursei s-a schimbat: deschideți detaliile titlului și trageți în jos pentru reîmprospătare (sau deschideți WebView / schimbați sursa).",
-  "Máy chủ nguồn hoặc tiện ích trả lỗi (HTTP 500): thử làm mới danh sách chương, mở WebView hoặc đổi/di chuyển nguồn.": "Serverul sursei sau extensia a returnat HTTP 500: încercați să reîmprospătați capitolele, să deschideți WebView sau să schimbați/migrați sursa."
+  "Máy chủ nguồn hoặc tiện ích trả lỗi (HTTP 500): thử làm mới danh sách chương, mở WebView hoặc đổi/di chuyển nguồn.": "Serverul sursei sau extensia a returnat HTTP 500: încercați să reîmprospătați capitolele, să deschideți WebView sau să schimbați/migrați sursa.",
+  "Không có quyền đọc thư mục: {p0}": "Fără permisiune de citire a dosarului: {p0}"
 }
