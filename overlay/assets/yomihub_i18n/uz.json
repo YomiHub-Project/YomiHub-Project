@@ -2215,5 +2215,6 @@
   "Không có quyền đọc thư mục: {p0}": "Jildni o‘qishga ruxsat yo‘q: {p0}",
   "Sao lưu kho tiện ích": "Kengaytma omborlarini zaxiralash",
   "Sao lưu nhóm tiện ích đã hợp nhất": "Birlashtirilgan kengaytma guruhlarini zaxiralash",
-  "Máy này không chạy được shader. Đã tắt shader.": "Bu qurilma sheyderlarni ishga tushira olmaydi. Sheyder o'chirildi."
+  "Máy này không chạy được shader. Đã tắt shader.": "Bu qurilma sheyderlarni ishga tushira olmaydi. Sheyder o'chirildi.",
+  "Giữ shader này? Tự tắt sau {p0} giây.": "Bu sheyder qolsinmi? {p0} soniyadan keyin o‘chadi."
 }

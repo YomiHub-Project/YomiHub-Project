@@ -2215,5 +2215,6 @@
   "Không có quyền đọc thư mục: {p0}": "Chýba povolenie na čítanie priečinka: {p0}",
   "Sao lưu kho tiện ích": "Zálohovať úložiská rozšírení",
   "Sao lưu nhóm tiện ích đã hợp nhất": "Zálohovať zlúčené skupiny rozšírení",
-  "Máy này không chạy được shader. Đã tắt shader.": "Toto zariadenie nedokáže spustiť shadery. Shader bol vypnutý."
+  "Máy này không chạy được shader. Đã tắt shader.": "Toto zariadenie nedokáže spustiť shadery. Shader bol vypnutý.",
+  "Giữ shader này? Tự tắt sau {p0} giây.": "Ponechať tento shader? Vypne sa o {p0} s."
 }

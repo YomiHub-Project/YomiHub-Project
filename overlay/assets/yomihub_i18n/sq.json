@@ -2215,5 +2215,6 @@
   "Không có quyền đọc thư mục: {p0}": "Nuk ka leje për të lexuar dosjen: {p0}",
   "Sao lưu kho tiện ích": "Kopje rezervë e depove të shtesave",
   "Sao lưu nhóm tiện ích đã hợp nhất": "Kopje rezervë e grupeve të bashkuara të shtesave",
-  "Máy này không chạy được shader. Đã tắt shader.": "Kjo pajisje nuk mund të ekzekutojë shader. Shader-i u çaktivizua."
+  "Máy này không chạy được shader. Đã tắt shader.": "Kjo pajisje nuk mund të ekzekutojë shader. Shader-i u çaktivizua.",
+  "Giữ shader này? Tự tắt sau {p0} giây.": "Të mbahet ky shader? Fiket pas {p0} sekondash."
 }

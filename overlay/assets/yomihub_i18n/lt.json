@@ -2215,5 +2215,6 @@
   "Không có quyền đọc thư mục: {p0}": "Nėra leidimo skaityti aplanką: {p0}",
   "Sao lưu kho tiện ích": "Kurti plėtinių saugyklų atsarginę kopiją",
   "Sao lưu nhóm tiện ích đã hợp nhất": "Kurti sujungtų plėtinių grupių atsarginę kopiją",
-  "Máy này không chạy được shader. Đã tắt shader.": "Šis įrenginys negali vykdyti šešėliuoklių. Šešėliuoklė išjungta."
+  "Máy này không chạy được shader. Đã tắt shader.": "Šis įrenginys negali vykdyti šešėliuoklių. Šešėliuoklė išjungta.",
+  "Giữ shader này? Tự tắt sau {p0} giây.": "Palikti šį šešėliuoklį? Išsijungs po {p0} sek."
 }

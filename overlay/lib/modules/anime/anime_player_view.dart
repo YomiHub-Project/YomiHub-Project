@@ -1,4 +1,5 @@
 import 'package:mangayomi/yomihub/player/mpv_conf_fix.dart';
+import 'package:mangayomi/yomihub/player/shader_keep_dialog.dart';
 import 'package:mangayomi/yomihub/player/player_open_state.dart';
 import 'dart:async';
 import 'package:mangayomi/yomihub/net/http2_proxy.dart';
@@ -920,22 +921,63 @@ class _AnimeStreamPageState extends riv.ConsumerState<AnimeStreamPage>
       case "mangayomi/selected_shader":
         final text = _readMpvString(value);
         _selectedShader.value = text ?? '';
+        unawaited(_confirmShader(_selectedShader.value));
         break;
     }
   }
 
-  /// 0.7.4: a shader the GPU can't run leaves the video black.
-  void _turnOffFailedShader(PlayerLog log) {
-    if (_selectedShader.value.isEmpty || !isShaderFailureLog(log.text)) return;
-    AppLogger.log(
-      '[Trình phát] Tắt shader "${_selectedShader.value}": ${log.text}',
-      logLevel: LogLevel.warning,
-    );
+  // Shaders the user confirmed since the app started.
+  static final _keptShaders = <String>{};
+  bool _askingShader = false;
+
+  /// 0.7.4: a shader the GPU can't run leaves the video black, often without a
+  /// line in mpv's log, so ask and turn it off when nobody answers.
+  Future<void> _confirmShader(String shader) async {
+    if (shader.isEmpty || _askingShader || _keptShaders.contains(shader)) return;
+    _askingShader = true;
+    try {
+      // Let the settings sheet that sent the choice close first.
+      await Future<void>.delayed(const Duration(milliseconds: 400));
+      if (!mounted || _selectedShader.value != shader) return;
+      final keep = await askKeepShader(
+        context,
+        shader: shader,
+        selected: _selectedShader,
+      );
+      if (keep) {
+        _keptShaders.add(shader);
+      } else if (mounted && _selectedShader.value == shader) {
+        _clearShader();
+      }
+    } finally {
+      _askingShader = false;
+    }
+    // Another shader was picked while the question was open.
+    if (mounted && _selectedShader.value != shader) {
+      unawaited(_confirmShader(_selectedShader.value));
+    }
+  }
+
+  void _clearShader() {
     _selectedShader.value = '';
     (_player.platform as NativePlayer).command([
       'script-message',
       'clear_anime',
     ]);
+  }
+
+  void _turnOffFailedShader(PlayerLog log) {
+    if (isShaderFailureLog(log.text)) _shaderFailed(log.text);
+  }
+
+  void _shaderFailed(String why) {
+    if (!mounted || _selectedShader.value.isEmpty) return;
+    AppLogger.log(
+      '[Trình phát] Tắt shader "${_selectedShader.value}": $why',
+      logLevel: LogLevel.warning,
+    );
+    _keptShaders.remove(_selectedShader.value);
+    _clearShader();
     botToast(tr('Máy này không chạy được shader. Đã tắt shader.'));
   }
 
@@ -1436,6 +1478,7 @@ mp.register_script_message('call_button_${button.id}_long', button${button.id}lo
     _yhErrSub = _player.stream.error.listen((e) {
       if (!mounted) return;
       final msg = e.trim();
+      if (isShaderFileError(msg)) return; // 0.7.4: _reportPlaybackError
       if (msg.isEmpty || isAudioDecoderInitializationError(msg)) return;
       final lower = msg.toLowerCase();
       if (lower.contains('subtitle') || lower.contains('font')) return;
@@ -2466,6 +2509,8 @@ mp.register_script_message('call_button_${button.id}_long', button${button.id}lo
   void _reportPlaybackError(String error) {
     final message = error.trim();
     if (message.isEmpty) return;
+    // 0.7.4: a missing shader file was reported as a video that failed to load.
+    if (isShaderFileError(message)) return _shaderFailed(message);
     if (!isAudioDecoderInitializationError(message)) {
       // 0.5.7 (FC32): with a single server, a local file or a torrent – or
       // with automatic server switching off – nobody logged a video that

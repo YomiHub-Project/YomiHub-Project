@@ -2215,5 +2215,6 @@
   "Không có quyền đọc thư mục: {p0}": "Ni dovoljenja za branje mape: {p0}",
   "Sao lưu kho tiện ích": "Varnostno kopiranje skladišč razširitev",
   "Sao lưu nhóm tiện ích đã hợp nhất": "Varnostno kopiranje združenih skupin razširitev",
-  "Máy này không chạy được shader. Đã tắt shader.": "Ta naprava ne more izvajati senčilnikov. Senčilnik je izklopljen."
+  "Máy này không chạy được shader. Đã tắt shader.": "Ta naprava ne more izvajati senčilnikov. Senčilnik je izklopljen.",
+  "Giữ shader này? Tự tắt sau {p0} giây.": "Obdržati ta senčilnik? Izklopil se bo čez {p0} s."
 }

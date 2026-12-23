@@ -2215,5 +2215,6 @@
   "Không có quyền đọc thư mục: {p0}": "Nema dopuštenja za čitanje mape: {p0}",
   "Sao lưu kho tiện ích": "Sigurnosno kopiraj repozitorije proširenja",
   "Sao lưu nhóm tiện ích đã hợp nhất": "Sigurnosno kopiraj spojene grupe proširenja",
-  "Máy này không chạy được shader. Đã tắt shader.": "Ovaj uređaj ne može pokretati shadere. Shader je isključen."
+  "Máy này không chạy được shader. Đã tắt shader.": "Ovaj uređaj ne može pokretati shadere. Shader je isključen.",
+  "Giữ shader này? Tự tắt sau {p0} giây.": "Zadržati ovaj shader? Isključit će se za {p0} s."
 }

@@ -2215,5 +2215,6 @@
   "Không có quyền đọc thư mục: {p0}": "フォルダーを読み取る権限がありません: {p0}",
   "Sao lưu kho tiện ích": "拡張機能リポジトリのバックアップ",
   "Sao lưu nhóm tiện ích đã hợp nhất": "統合された拡張機能グループのバックアップ",
-  "Máy này không chạy được shader. Đã tắt shader.": "この端末ではシェーダーを実行できません。シェーダーをオフにしました。"
+  "Máy này không chạy được shader. Đã tắt shader.": "この端末ではシェーダーを実行できません。シェーダーをオフにしました。",
+  "Giữ shader này? Tự tắt sau {p0} giây.": "このシェーダーを維持しますか？{p0}秒後に自動でオフになります。"
 }

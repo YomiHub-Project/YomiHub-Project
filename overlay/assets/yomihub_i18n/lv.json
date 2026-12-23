@@ -2215,5 +2215,6 @@
   "Không có quyền đọc thư mục: {p0}": "Nav atļaujas lasīt mapi: {p0}",
   "Sao lưu kho tiện ích": "Dublēt paplašinājumu krātuves",
   "Sao lưu nhóm tiện ích đã hợp nhất": "Dublēt apvienotās paplašinājumu grupas",
-  "Máy này không chạy được shader. Đã tắt shader.": "Šī ierīce nevar izpildīt ēnotājus. Ēnotājs ir izslēgts."
+  "Máy này không chạy được shader. Đã tắt shader.": "Šī ierīce nevar izpildīt ēnotājus. Ēnotājs ir izslēgts.",
+  "Giữ shader này? Tự tắt sau {p0} giây.": "Paturēt šo ēnotāju? Izslēgsies pēc {p0} sek."
 }

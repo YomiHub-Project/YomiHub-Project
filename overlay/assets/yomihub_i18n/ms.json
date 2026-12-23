@@ -2215,5 +2215,6 @@
   "Không có quyền đọc thư mục: {p0}": "Tiada kebenaran membaca folder: {p0}",
   "Sao lưu kho tiện ích": "Sandarkan repo sambungan",
   "Sao lưu nhóm tiện ích đã hợp nhất": "Sandarkan kumpulan sambungan yang digabungkan",
-  "Máy này không chạy được shader. Đã tắt shader.": "Peranti ini tidak dapat menjalankan shader. Shader telah dimatikan."
+  "Máy này không chạy được shader. Đã tắt shader.": "Peranti ini tidak dapat menjalankan shader. Shader telah dimatikan.",
+  "Giữ shader này? Tự tắt sau {p0} giây.": "Kekalkan shader ini? Akan dimatikan dalam {p0} saat."
 }

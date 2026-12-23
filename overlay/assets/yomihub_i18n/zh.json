@@ -2215,5 +2215,6 @@
   "Không có quyền đọc thư mục: {p0}": "没有读取文件夹的权限：{p0}",
   "Sao lưu kho tiện ích": "备份扩展仓库",
   "Sao lưu nhóm tiện ích đã hợp nhất": "备份已合并的扩展组",
-  "Máy này không chạy được shader. Đã tắt shader.": "此设备无法运行着色器，已关闭着色器。"
+  "Máy này không chạy được shader. Đã tắt shader.": "此设备无法运行着色器，已关闭着色器。",
+  "Giữ shader này? Tự tắt sau {p0} giây.": "保留此着色器？{p0} 秒后自动关闭。"
 }

@@ -2215,5 +2215,6 @@
   "Không có quyền đọc thư mục: {p0}": "Ei oikeutta lukea kansiota: {p0}",
   "Sao lưu kho tiện ích": "Varmuuskopioi laajennusvarastot",
   "Sao lưu nhóm tiện ích đã hợp nhất": "Varmuuskopioi yhdistetyt laajennusryhmät",
-  "Máy này không chạy được shader. Đã tắt shader.": "Tämä laite ei pysty suorittamaan varjostimia. Varjostin poistettiin käytöstä."
+  "Máy này không chạy được shader. Đã tắt shader.": "Tämä laite ei pysty suorittamaan varjostimia. Varjostin poistettiin käytöstä.",
+  "Giữ shader này? Tự tắt sau {p0} giây.": "Säilytetäänkö tämä varjostin? Se sammuu {p0} sekunnin kuluttua."
 }

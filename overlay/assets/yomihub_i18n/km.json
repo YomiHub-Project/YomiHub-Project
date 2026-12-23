@@ -2215,5 +2215,6 @@
   "Không có quyền đọc thư mục: {p0}": "គ្មានការអនុញ្ញាតអានថតទេ៖ {p0}",
   "Sao lưu kho tiện ích": "បម្រុងទុកឃ្លាំងផ្នែកបន្ថែម",
   "Sao lưu nhóm tiện ích đã hợp nhất": "បម្រុងទុកក្រុមផ្នែកបន្ថែមដែលបានបញ្ចូលគ្នា",
-  "Máy này không chạy được shader. Đã tắt shader.": "ឧបករណ៍នេះមិនអាចដំណើរការ shader បានទេ។ បានបិទ shader។"
+  "Máy này không chạy được shader. Đã tắt shader.": "ឧបករណ៍នេះមិនអាចដំណើរការ shader បានទេ។ បានបិទ shader។",
+  "Giữ shader này? Tự tắt sau {p0} giây.": "រក្សា shader នេះទុកឬ? វានឹងបិទក្នុង {p0} វិនាទី។"
 }

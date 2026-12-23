@@ -2215,5 +2215,6 @@
   "Không có quyền đọc thư mục: {p0}": "Fără permisiune de citire a dosarului: {p0}",
   "Sao lưu kho tiện ích": "Backup depozite de extensii",
   "Sao lưu nhóm tiện ích đã hợp nhất": "Backup grupuri de extensii îmbinate",
-  "Máy này không chạy được shader. Đã tắt shader.": "Acest dispozitiv nu poate rula shadere. Shaderul a fost dezactivat."
+  "Máy này không chạy được shader. Đã tắt shader.": "Acest dispozitiv nu poate rula shadere. Shaderul a fost dezactivat.",
+  "Giữ shader này? Tự tắt sau {p0} giây.": "Păstrezi acest shader? Se oprește în {p0} secunde."
 }

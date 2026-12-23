@@ -2215,5 +2215,6 @@
   "Không có quyền đọc thư mục: {p0}": "Ingen tilladelse til at læse mappen: {p0}",
   "Sao lưu kho tiện ích": "Sikkerhedskopier udvidelsesarkiver",
   "Sao lưu nhóm tiện ích đã hợp nhất": "Sikkerhedskopier sammenlagte udvidelsesgrupper",
-  "Máy này không chạy được shader. Đã tắt shader.": "Denne enhed kan ikke køre shadere. Shaderen er slået fra."
+  "Máy này không chạy được shader. Đã tắt shader.": "Denne enhed kan ikke køre shadere. Shaderen er slået fra.",
+  "Giữ shader này? Tự tắt sau {p0} giây.": "Behold denne shader? Slukkes om {p0} sekunder."
 }

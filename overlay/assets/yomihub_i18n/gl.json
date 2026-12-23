@@ -2215,5 +2215,6 @@
   "Không có quyền đọc thư mục: {p0}": "Sen permiso para ler o cartafol: {p0}",
   "Sao lưu kho tiện ích": "Copia de seguranza dos repositorios de extensións",
   "Sao lưu nhóm tiện ích đã hợp nhất": "Copia de seguranza dos grupos de extensións combinados",
-  "Máy này không chạy được shader. Đã tắt shader.": "Este dispositivo non pode executar shaders. Desactivouse o shader."
+  "Máy này không chạy được shader. Đã tắt shader.": "Este dispositivo non pode executar shaders. Desactivouse o shader.",
+  "Giữ shader này? Tự tắt sau {p0} giây.": "Manter este shader? Apagarase en {p0} segundos."
 }

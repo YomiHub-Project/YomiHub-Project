@@ -2215,5 +2215,6 @@
   "Không có quyền đọc thư mục: {p0}": "Klasörü okuma izni yok: {p0}",
   "Sao lưu kho tiện ích": "Uzantı depolarını yedekle",
   "Sao lưu nhóm tiện ích đã hợp nhất": "Birleştirilmiş uzantı gruplarını yedekle",
-  "Máy này không chạy được shader. Đã tắt shader.": "Bu cihaz gölgelendirici çalıştıramıyor. Gölgelendirici kapatıldı."
+  "Máy này không chạy được shader. Đã tắt shader.": "Bu cihaz gölgelendirici çalıştıramıyor. Gölgelendirici kapatıldı.",
+  "Giữ shader này? Tự tắt sau {p0} giây.": "Bu shader kalsın mı? {p0} saniye içinde kapanır."
 }

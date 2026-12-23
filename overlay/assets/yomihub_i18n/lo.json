@@ -2215,5 +2215,6 @@
   "Không có quyền đọc thư mục: {p0}": "ບໍ່ມີສິດອ່ານໂຟນເດີ: {p0}",
   "Sao lưu kho tiện ích": "ສຳຮອງຄັງສ່ວນຂະຫຍາຍ",
   "Sao lưu nhóm tiện ích đã hợp nhất": "ສຳຮອງກຸ່ມສ່ວນຂະຫຍາຍທີ່ຮວມກັນ",
-  "Máy này không chạy được shader. Đã tắt shader.": "ອຸປະກອນນີ້ບໍ່ສາມາດໃຊ້ shader ໄດ້. ປິດ shader ແລ້ວ."
+  "Máy này không chạy được shader. Đã tắt shader.": "ອຸປະກອນນີ້ບໍ່ສາມາດໃຊ້ shader ໄດ້. ປິດ shader ແລ້ວ.",
+  "Giữ shader này? Tự tắt sau {p0} giây.": "ເກັບ shader ນີ້ໄວ້ບໍ? ຈະປິດເອງໃນ {p0} ວິນາທີ."
 }
