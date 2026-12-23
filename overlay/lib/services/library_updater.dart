@@ -174,6 +174,8 @@ String _shortError(Object e) {
   return text.length > 300 ? '${text.substring(0, 300)}…' : text;
 }
 
+const _progressSlot = 'library-update';
+
 Future<void> updateLibrary({
   required WidgetRef ref,
   required BuildContext context,
@@ -195,6 +197,7 @@ Future<void> updateLibrary({
   bool isDark = container.read(themeModeStateProvider);
   botToast(
     context.l10n.updating_library("0", "0", "0"),
+    slot: _progressSlot,
     fontSize: 13,
     second: 30,
     alignY: !context.isTablet ? 0.85 : 1,
@@ -210,6 +213,7 @@ Future<void> updateLibrary({
       if (!context.mounted) return;
       botToast(
         context.l10n.updating_library(done, failed, total),
+        slot: _progressSlot,
         fontSize: 13,
         second: 10,
         alignY: !context.isTablet ? 0.85 : 1,

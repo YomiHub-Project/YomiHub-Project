@@ -908,6 +908,7 @@ void Function() botToast(
   VoidCallback? onDetails,
   String? detailsLabel,
   YhNoticeKind? kind,
+  String? slot,
 }) {
   // YomiHub 0.7.2: mọi thông báo vào nút Thông báo (quả chuông), không hiện
   // đè lên màn hình (chủ dự án 13/12 + sheet "YomiHub Update").
@@ -920,6 +921,7 @@ void Function() botToast(
     actionRoute: hasCloudFlare && url != null ? '/mangawebview' : null,
     actionExtra: hasCloudFlare && url != null ? {'url': url, 'title': ''} : null,
     action: hasCloudFlare ? null : onDetails,
+    slot: slot,
   );
   return () {};
 }

@@ -37,6 +37,7 @@ class YhNotice {
     this.actionRoute,
     this.actionExtra,
     this.action,
+    this.slot,
   });
 
   final int id;
@@ -56,6 +57,9 @@ class YhNotice {
 
   /// Hành động chỉ có trong phiên hiện tại (không lưu qua lần mở app sau).
   final VoidCallback? action;
+
+  /// Thông báo tiến độ: mục mới cùng [slot] thay mục cũ (không lưu lại).
+  final String? slot;
 
   bool get hasAction =>
       actionLabel != null && (action != null || actionRoute != null);
@@ -149,6 +153,7 @@ class YhNotificationCenter {
               actionRoute: p.actionRoute,
               actionExtra: p.actionExtra,
               action: p.action,
+              slot: p.slot,
             ),
         ];
         _items
@@ -181,12 +186,16 @@ class YhNotificationCenter {
     String? actionRoute,
     Map<String, dynamic>? actionExtra,
     VoidCallback? action,
+    String? slot,
     DateTime? now,
   }) {
     final clean = _clean(text);
     final t = now ?? DateTime.now();
     final place = YomiPerf.route;
-    if (_items.isNotEmpty) {
+    // 0.7.4: a library update reports once per title; 4,377 of them filled the
+    // whole list and pushed every other notice out.
+    if (slot != null) _items.removeWhere((n) => n.slot == slot);
+    if (slot == null && _items.isNotEmpty) {
       final last = _items.first;
       if (last.text == clean &&
           last.kind == kind &&
@@ -209,6 +218,7 @@ class YhNotificationCenter {
       actionRoute: actionRoute,
       actionExtra: actionExtra,
       action: action,
+      slot: slot,
     );
     _items.insert(0, n);
     _prune();

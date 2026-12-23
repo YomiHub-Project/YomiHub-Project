@@ -8,12 +8,7 @@ import 'package:mangayomi/models/history.dart';
 import 'package:mangayomi/models/manga.dart';
 import 'package:mangayomi/models/track.dart';
 import 'package:mangayomi/models/update.dart';
-import 'package:mangayomi/repositories/category_repository.dart';
-import 'package:mangayomi/repositories/chapter_repository.dart';
 import 'package:mangayomi/repositories/db_write_queue.dart';
-import 'package:mangayomi/repositories/history_repository.dart';
-import 'package:mangayomi/repositories/manga_repository.dart';
-import 'package:mangayomi/repositories/update_repository.dart';
 
 /// Generates a `clientId`: a value made once when a synced row is created,
 /// then only ever compared, never regenerated for that row again (see
@@ -50,52 +45,60 @@ int generateClientId() {
 /// before a sync's upload is built (covers a row made earlier in the same
 /// session, which startup's sweep couldn't have seen yet).
 ///
-/// The reads happen outside any transaction (Isar allows that freely); the
-/// writes are wrapped in one `isar.writeTxnSyncSafe()` - Isar requires every
-/// write, even a single `put()`, to run inside an explicit transaction, and
-/// it does not open one of its own. Kept fully synchronous (no `await`
-/// anywhere inside the transaction) rather than the async `writeTxn` form:
-/// a sync transaction is one uninterrupted call with no event-loop turn in
-/// the middle, so there is no window for it to overlap with anything else.
-/// Routed through `dbWriteQueue` like every other write in the app, since
-/// this can run unawaited at startup (see main.dart) alongside an ordinary
-/// save or a sync - the shared queue serializes those instead of letting
-/// them collide.
+/// 0.7.4: reads through the index and works [_backfillChunk] rows at a time,
+/// off the UI thread. It used to be six synchronous full-table scans and one
+/// synchronous transaction during launch, with a frozen screen for as long as
+/// they took. Each chunk is read inside its own write transaction, so a row
+/// changed meanwhile is never overwritten with an older copy.
 Future<void> backfillMissingClientIds() async {
-  final categories = isar.categorys.filter().clientIdIsNull().findAllSync();
-  final mangas = isar.mangas.filter().clientIdIsNull().findAllSync();
-  final chapters = isar.chapters.filter().clientIdIsNull().findAllSync();
-  final tracks = isar.tracks.filter().clientIdIsNull().findAllSync();
-  final histories = isar.historys.filter().clientIdIsNull().findAllSync();
-  final updates = isar.updates.filter().clientIdIsNull().findAllSync();
+  await _backfill(
+    () => isar.categorys.where().clientIdIsNull().limit(_backfillChunk).findAll(),
+    (row) => row.clientId = generateClientId(),
+    isar.categorys.putAll,
+  );
+  await _backfill(
+    () => isar.mangas.where().clientIdIsNull().limit(_backfillChunk).findAll(),
+    (row) => row.clientId = generateClientId(),
+    isar.mangas.putAll,
+  );
+  await _backfill(
+    () => isar.chapters.where().clientIdIsNull().limit(_backfillChunk).findAll(),
+    (row) => row.clientId = generateClientId(),
+    isar.chapters.putAll,
+  );
+  await _backfill(
+    () => isar.tracks.where().clientIdIsNull().limit(_backfillChunk).findAll(),
+    (row) => row.clientId = generateClientId(),
+    isar.tracks.putAll,
+  );
+  await _backfill(
+    () => isar.historys.where().clientIdIsNull().limit(_backfillChunk).findAll(),
+    (row) => row.clientId = generateClientId(),
+    isar.historys.putAll,
+  );
+  await _backfill(
+    () => isar.updates.where().clientIdIsNull().limit(_backfillChunk).findAll(),
+    (row) => row.clientId = generateClientId(),
+    isar.updates.putAll,
+  );
+}
 
-  if (categories.isEmpty &&
-      mangas.isEmpty &&
-      chapters.isEmpty &&
-      tracks.isEmpty &&
-      histories.isEmpty &&
-      updates.isEmpty) {
-    return;
-  }
+const _backfillChunk = 500;
 
-  await isar.writeTxnSyncSafe(() {
-      for (final row in categories) {
-        categoryRepository.putSync(row..clientId = generateClientId());
-      }
-      for (final row in mangas) {
-        mangaRepository.putSync(row..clientId = generateClientId());
-      }
-      for (final row in chapters) {
-        chapterRepository.putSync(row..clientId = generateClientId());
-      }
-      for (final row in tracks) {
-        isar.tracks.putSync(row..clientId = generateClientId());
-      }
-      for (final row in histories) {
-        historyRepository.putSync(row..clientId = generateClientId());
-      }
-      for (final row in updates) {
-        updateRepository.putSync(row..clientId = generateClientId());
-      }
+Future<void> _backfill<T>(
+  Future<List<T>> Function() missing,
+  void Function(T row) assign,
+  Future<List<int>> Function(List<T> rows) putAll,
+) async {
+  // Nothing to do on nearly every launch: don't take the write lock for it.
+  if ((await missing()).isEmpty) return;
+  while (true) {
+    final done = await isar.writeTxnQ(() async {
+      final rows = await missing();
+      rows.forEach(assign);
+      await putAll(rows);
+      return rows.length;
     });
+    if (done < _backfillChunk) return;
   }
+}
