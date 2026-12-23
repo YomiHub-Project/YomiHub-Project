@@ -1,0 +1,201 @@
+diff --git a/overlay/lib/yomihub/extensions/extension_update_all.dart b/overlay/lib/yomihub/extensions/extension_update_all.dart
+--- a/overlay/lib/yomihub/extensions/extension_update_all.dart
++++ b/overlay/lib/yomihub/extensions/extension_update_all.dart
+@@ -1,7 +1,9 @@
+ import 'dart:async';
+ 
++import 'package:mangayomi/models/settings.dart';
+ import 'package:mangayomi/models/source.dart';
+ import 'package:mangayomi/services/fetch_sources_list.dart';
++import 'package:mangayomi/yomihub/extensions/repo_log_format.dart';
+ import 'package:mangayomi/services/http/rhttp/rhttp.dart'
+     show RhttpTimeoutException;
+ import 'package:mangayomi/utils/log/logger.dart';
+@@ -71,6 +73,43 @@
+     }
+   }
+ 
++  /// Updates a single extension without swallowing errors from repo refresh.
++  ///
++  /// When [targetRepo] has a valid URL, fetches only that repository so
++  /// [TimeoutException] / [YomiLoggedError] propagate directly to
++  /// [updateWithRetry]. When [targetRepo] is missing, falls back to
++  /// [refreshAll] and throws when every repository attempt fails.
++  static Future<void> runSingleSourceUpdate({
++    required Repo? targetRepo,
++    required Iterable<Repo> repos,
++    required Future<void> Function(Repo repo) fetchOne,
++    required Future<({int ok, List<RepoRefreshFailure> failures})> Function(
++      Iterable<Repo> repos,
++      Future<void> Function(Repo repo) fetchOne,
++    )
++    refreshAll,
++  }) async {
++    if (targetRepo != null && (targetRepo.jsonUrl ?? '').trim().isNotEmpty) {
++      await fetchOne(targetRepo);
++      return;
++    }
++    final result = await refreshAll(repos, fetchOne);
++    if (result.ok == 0 && result.failures.isNotEmpty) {
++      RepoRefreshFailure? timeout;
++      for (final f in result.failures) {
++        if (f.kind == RepoFailureKind.timeout) {
++          timeout = f;
++          break;
++        }
++      }
++      if (timeout != null) {
++        throw TimeoutException('${timeout.repoLabel}: ${timeout.shortReason}');
++      }
++      final first = result.failures.first;
++      throw Exception('${first.repoLabel}: ${first.shortReason}');
++    }
++  }
++
+   static Future<UpdateAllResult> runAll(
+     List<Source> sources,
+     Future<void> Function(Source) updateOne, {
+diff --git a/overlay/lib/modules/browse/extension/extension_screen.dart b/overlay/lib/modules/browse/extension/extension_screen.dart
+--- a/overlay/lib/modules/browse/extension/extension_screen.dart
++++ b/overlay/lib/modules/browse/extension/extension_screen.dart
+@@ -50,13 +50,28 @@
+   }
+ 
+   Future<void> _updateSource(Source source) {
+-    final provider = fetchItemSourcesListProvider(
+-      id: source.id,
+-      reFresh: true,
+-      itemType: source.itemType,
+-    );
+-    ref.invalidate(provider);
+-    return ref.read(provider.future);
++    // 0.7.4 (Issue #3 mục 8): fetchItemSourcesListProvider gọi
++    // refreshExtensionRepos vốn nuốt mọi lỗi (kể cả TimeoutException), khiến
++    // vòng tự thử lại trong YomiExtensionUpdateAll không bao giờ chạy.
++    final repos = ref.read(extensionsRepoStateProvider(source.itemType));
++    final proxyServer = ref.read(androidProxyServerStateProvider);
++    final autoUpdate = ref.read(autoUpdateExtensionsStateProvider);
++    return YomiExtensionUpdateAll.runSingleSourceUpdate(
++      targetRepo: source.repo,
++      repos: repos,
++      fetchOne: (repo) => fetchSourcesList(
++        id: source.id,
++        refresh: true,
++        androidProxyServer: proxyServer,
++        autoUpdateExtensions: autoUpdate,
++        itemType: source.itemType,
++        repo: repo,
++      ),
++      refreshAll: (list, fn) async {
++        final r = await refreshExtensionReposDetailed(list, fn);
++        return (ok: r.ok, failures: r.failures);
++      },
++    );
+   }
+ 
+   @override
+diff --git a/overlay/test/yh_074_update_all_real_throw_test.dart b/overlay/test/yh_074_update_all_real_throw_test.dart
+new file mode 100644
+index 0000000..0000001
+--- /dev/null
++++ b/overlay/test/yh_074_update_all_real_throw_test.dart
+@@ -0,0 +1,99 @@
++import 'dart:async';
++
++import 'package:flutter_test/flutter_test.dart';
++import 'package:mangayomi/models/settings.dart';
++import 'package:mangayomi/models/source.dart';
++import 'package:mangayomi/services/fetch_sources_list.dart';
++import 'package:mangayomi/utils/log/logger.dart';
++import 'package:mangayomi/yomihub/extensions/extension_update_all.dart';
++import 'package:mangayomi/yomihub/extensions/repo_log_format.dart';
++
++void main() {
++  setUp(() {
++    AppLogger.resetForTest(verboseMode: true);
++    AppLogger.testLogSink = (_, __) {};
++  });
++
++  tearDown(() {
++    AppLogger.resetForTest();
++  });
++
++  group('yh_074_update_all_real_throw_test (Issue #3 item 8)', () {
++    test('runSingleSourceUpdate hits only source.repo and propagates TimeoutException for retry', () async {
++      final repo = Repo(name: 'YomiHub', jsonUrl: 'https://example.invalid/repo/index.json');
++      final other = Repo(name: 'Other', jsonUrl: 'https://example.invalid/other/index.json');
++      final ext = Source()
++        ..id = 10
++        ..name = 'MotPhim'
++        ..repo = repo;
++
++      var calls = 0;
++      var refreshAllCalled = false;
++
++      final res = await YomiExtensionUpdateAll.runAll(
++        [ext],
++        (s) => YomiExtensionUpdateAll.runSingleSourceUpdate(
++          targetRepo: s.repo,
++          repos: [repo, other],
++          fetchOne: (r) async {
++            expect(r.jsonUrl, repo.jsonUrl);
++            calls++;
++            if (calls == 1) {
++              throw YomiLoggedError(
++                TimeoutException('timed out', const Duration(seconds: 35)),
++              );
++            }
++          },
++          refreshAll: (list, fn) async {
++            refreshAllCalled = true;
++            return (ok: 0, failures: const <RepoRefreshFailure>[]);
++          },
++        ),
++        wait: (_) async {},
++      );
++
++      expect(refreshAllCalled, isFalse);
++      expect(calls, 2);
++      expect(res.succeeded, 1);
++      expect(res.failed, 0);
++      expect(res.retriedCount, 1);
++    });
++
++    test('runSingleSourceUpdate fallback throws TimeoutException when all repos fail with timeout', () async {
++      final ext = Source()
++        ..id = 20
++        ..name = 'NoRepoExt';
++      var attempts = 0;
++
++      final res = await YomiExtensionUpdateAll.runAll(
++        [ext],
++        (s) => YomiExtensionUpdateAll.runSingleSourceUpdate(
++          targetRepo: s.repo,
++          repos: [Repo(name: 'R1', jsonUrl: 'https://example.invalid/r1.json')],
++          fetchOne: (_) async {},
++          refreshAll: (_, __) async {
++            attempts++;
++            return (
++              ok: 0,
++              failures: const [
++                RepoRefreshFailure(
++                  repoLabel: 'R1',
++                  repoUrl: 'https://example.invalid/r1.json',
++                  kind: RepoFailureKind.timeout,
++                  shortReason: 'hết thời gian',
++                ),
++              ],
++            );
++          },
++        ),
++        wait: (_) async {},
++      );
++
++      expect(attempts, 3); // 1 initial + 2 retries
++      expect(res.succeeded, 0);
++      expect(res.failed, 1);
++      expect(res.retriedCount, 2);
++      expect(res.failedNames, ['NoRepoExt']);
++    });
++  });
++}

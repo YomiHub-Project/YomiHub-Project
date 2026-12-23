@@ -1,0 +1,178 @@
+diff --git a/overlay/lib/yomihub/history/history_rows.dart b/overlay/lib/yomihub/history/history_rows.dart
+--- a/overlay/lib/yomihub/history/history_rows.dart
++++ b/overlay/lib/yomihub/history/history_rows.dart
+@@ -129,3 +129,27 @@
+   }
+   return out;
+ }
++
++/// Trả về các id bản ghi [History] thuộc tab [itemType] (dùng khi "Xoá tất cả"
++/// trong Lịch Sử). Giải quyết bộ theo `chapter?.mangaId ?? history.mangaId`
++/// giống [yhBuildHistoryRows] để không bỏ sót các dòng có chương đã bị xoá
++/// hoặc bản sao lưu cũ mang sai `history.itemType`.
++List<int> yhHistoryIdsForItemType({
++  required Iterable<History> entries,
++  required Map<int, Manga> mangaById,
++  required Map<int, Chapter> chapterById,
++  required ItemType itemType,
++}) {
++  final ids = <int>[];
++  for (final h in entries) {
++    final id = h.id;
++    if (id == null) continue;
++    final chapter = h.chapterId == null ? null : chapterById[h.chapterId];
++    final mangaId = chapter?.mangaId ?? h.mangaId;
++    if (mangaId == null) continue;
++    final manga = mangaById[mangaId];
++    if (manga == null || manga.itemType != itemType) continue;
++    ids.add(id);
++  }
++  return ids;
++}
+diff --git a/overlay/lib/repositories/history_repository.dart b/overlay/lib/repositories/history_repository.dart
+--- a/overlay/lib/repositories/history_repository.dart
++++ b/overlay/lib/repositories/history_repository.dart
+@@ -9,6 +9,7 @@
+ import 'package:mangayomi/models/manga.dart';
+ import 'package:mangayomi/modules/more/settings/sync/providers/sync_providers.dart';
+ import 'package:mangayomi/repositories/db_write_queue.dart';
++import 'package:mangayomi/yomihub/history/history_rows.dart';
+ 
+ class HistoryRepository {
+   History? findByMangaId(int mangaId) =>
+@@ -101,11 +102,36 @@
+       )
+       .watch(fireImmediately: true);
+ 
+-  Future<List<Id>> getIdsByItemType(ItemType itemType) => isar.historys
+-      .filter()
+-      .chapter((q) => q.manga((q) => q.itemTypeEqualTo(itemType)))
+-      .idProperty()
+-      .findAll();
++  Future<List<Id>> getIdsByItemType(ItemType itemType) async {
++    final all = await isar.historys.filter().idIsNotNull().findAll();
++    final chapterIds = all
++        .map((e) => e.chapterId)
++        .whereType<int>()
++        .toSet()
++        .toList();
++    final chapters = await isar.chapters.getAll(chapterIds);
++    final chapterById = {
++      for (final c in chapters)
++        if (c != null && c.id != null) c.id!: c,
++    };
++    final mangaIds = <int>{
++      for (final c in chapterById.values)
++        if (c.mangaId != null) c.mangaId!,
++      for (final e in all)
++        if (e.mangaId != null) e.mangaId!,
++    }.toList();
++    final mangas = await isar.mangas.getAll(mangaIds);
++    final mangaById = {
++      for (final m in mangas)
++        if (m != null && m.id != null) m.id!: m,
++    };
++    return yhHistoryIdsForItemType(
++      entries: all,
++      mangaById: mangaById,
++      chapterById: chapterById,
++      itemType: itemType,
++    );
++  }
+ 
+   Future<List<int?>> getReadingTimesByItemType(ItemType itemType) => isar
+       .historys
+diff --git a/overlay/lib/modules/history/history_screen.dart b/overlay/lib/modules/history/history_screen.dart
+--- a/overlay/lib/modules/history/history_screen.dart
++++ b/overlay/lib/modules/history/history_screen.dart
+@@ -203,7 +203,8 @@
+             final latest = yhLatestPerManga(rows);
+             final recentMangas = [for (final r in latest) r.manga];
+             final historyByManga = {
+-              for (final r in latest) r.manga.id!: r,
++              for (final r in latest)
++                if (r.manga.id != null) r.manga.id!: r,
+             };
+             final gridSize = ref.watch(
+               libraryGridSizeStateProvider(itemType: widget.itemType),
+@@ -214,7 +215,7 @@
+               itemCount: recentMangas.length,
+               itemBuilder: (context, index) {
+                 final manga = recentMangas[index];
+-                final row = historyByManga[manga.id!];
++                final row = manga.id == null ? null : historyByManga[manga.id!];
+                 final chapter = row?.chapter;
+                 final timeStr = row != null
+                     ? dateFormatHour(row.dateString, context)
+diff --git a/overlay/test/yh_074_history_clear_orphans_test.dart b/overlay/test/yh_074_history_clear_orphans_test.dart
+new file mode 100644
+index 0000000..1111111
+--- /dev/null
++++ b/overlay/test/yh_074_history_clear_orphans_test.dart
+@@ -0,0 +1,66 @@
++import 'package:flutter_test/flutter_test.dart';
++import 'package:mangayomi/models/chapter.dart';
++import 'package:mangayomi/models/history.dart';
++import 'package:mangayomi/models/manga.dart';
++import 'package:mangayomi/yomihub/history/history_rows.dart';
++
++Manga _m(int id, String name, ItemType t) => Manga(
++  id: id,
++  source: 'Src',
++  author: '',
++  artist: '',
++  genre: const [],
++  imageUrl: '',
++  lang: 'vi',
++  link: '',
++  name: name,
++  status: Status.ongoing,
++  description: '',
++  sourceId: 1,
++  itemType: t,
++);
++
++void main() {
++  group('0.7.4 Group F – yhHistoryIdsForItemType', () {
++    final mangas = {
++      1: _m(1, 'Manga A', ItemType.manga),
++      2: _m(2, 'Anime B', ItemType.anime),
++    };
++    final chapters = {
++      11: Chapter(id: 11, mangaId: 1, name: 'Ch 1'),
++      21: Chapter(id: 21, mangaId: 2, name: 'Ep 1'),
++    };
++
++    test('includes orphaned deleted-chapter rows and follows manga.itemType', () {
++      final entries = [
++        // Normal manga entry
++        History(id: 100, itemType: ItemType.manga, chapterId: 11, mangaId: 1, date: '1765600000000'),
++        // Deleted chapter, valid mangaId -> must be cleared with manga tab
++        History(id: 101, itemType: ItemType.manga, chapterId: 999, mangaId: 1, date: '1765600000000'),
++        // Legacy wrong history.itemType (0=manga) on an anime manga -> belongs to anime tab
++        History(id: 102, itemType: ItemType.manga, chapterId: 21, mangaId: 2, date: '1765600000000'),
++        // Deleted chapter with anime mangaId and corrupt date -> still cleared with anime tab
++        History(id: 103, itemType: ItemType.manga, chapterId: 888, mangaId: 2, date: ''),
++      ];
++
++      expect(
++        yhHistoryIdsForItemType(
++          entries: entries,
++          mangaById: mangas,
++          chapterById: chapters,
++          itemType: ItemType.manga,
++        ),
++        [100, 101],
++      );
++      expect(
++        yhHistoryIdsForItemType(
++          entries: entries,
++          mangaById: mangas,
++          chapterById: chapters,
++          itemType: ItemType.anime,
++        ),
++        [102, 103],
++      );
++    });
++  });
++}
