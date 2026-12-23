@@ -28,3 +28,8 @@ for k,x in enumerate(n):
 c.save(f'{ev}/PRIVATE_{out}.png')
 PY
 }
+# 0.7.4: chi bam khi YomiHub dang o truoc
+front(){ tv "dumpsys window | grep mCurrentFocus" | grep -q "com.yomihub.app/" || { echo "APP KHONG O TRUOC"; return 1; }; }
+mo(){ tv "am start -n com.yomihub.app/com.kodjodevf.mangayomi.MainActivity" >/dev/null; sleep ${1:-4}; front; }
+# di: moi phim roi chup, dung neu app khong con o truoc. di tien_to phim...
+di(){ local p=$1 n=0; shift; for k in "$@"; do front || return 1; key $k; [ $k = OK ] && sleep 2; [ $k = B ] && sleep 1; sleep .3; n=$((n+1)); snap $p$n; done; }
