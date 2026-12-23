@@ -56,3 +56,17 @@ function Measure-N9Playback([int]$samples = 5) {
     if ($s.Count) { 'mau {0}: khung={1} trungvi={2:N0}ms lonnhat={3:N0}ms >100ms={4}' -f $_, $rows.Count, $s[[int]($s.Count/2)], $s[-1], @($d | Where-Object { $_ -gt 100 }).Count } else { "mau ${_}: 0 khung (dung hinh)" }
   }
 }
+
+# Mo mot tab: khoang trong lon nhat giua hai khung hinh trong 3 s sau khi cham.
+function Measure-N9Open([int]$x, [int]$y) {
+  Assert-N9App; $l = Get-N9Layer
+  N9 "dumpsys SurfaceFlinger --latency-clear '$l'; input tap $x $y; sleep 3" | Out-Null
+  $rows = @(N9 "dumpsys SurfaceFlinger --latency '$l'" | Select-Object -Skip 1 | ForEach-Object { ($_ -split '\s+')[1] } | Where-Object { $_ -and $_ -ne '0' -and [double]$_ -lt 9e18 } | ForEach-Object { [double]$_ / 1e6 })
+  $d = @(for ($i = 1; $i -lt $rows.Count; $i++) { $rows[$i] - $rows[$i-1] })
+  'khung={0} lonnhat={1:N0}ms' -f $rows.Count, ($d | Sort-Object -Descending | Select-Object -First 1)
+}
+# Ghep nhieu anh thanh mot anh nho de xem nhanh.
+function Join-N9Shot([string[]]$files, [string]$out = "$Ev\PRIVATE_nho_op.png") {
+  $list = $files -join '|'
+  python -c "from PIL import Image; f=r'$list'.split('|'); c=Image.new('RGB',(450*len(f),900)); [c.paste((lambda i:(i.thumbnail((445,900)),i)[1])(Image.open(p).convert('RGB')),(450*k,0)) for k,p in enumerate(f)]; c.save(r'$out')"
+}
