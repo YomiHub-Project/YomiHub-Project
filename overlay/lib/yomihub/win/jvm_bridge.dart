@@ -62,7 +62,15 @@ class YomiJvmBridge {
 
   static Future<bool> _start() async {
     if (await kotatsuReady) return true; // left over from a previous run
-    if (!Directory(libDir).existsSync()) {
+    var hasBridgeJars = false;
+    try {
+      final dir = Directory(libDir);
+      hasBridgeJars = dir.existsSync() &&
+          dir.listSync(followLinks: false).any(
+                (e) => e is File && p.basename(e.path).toLowerCase().endsWith('.jar'),
+              );
+    } catch (_) {}
+    if (!hasBridgeJars) {
       lastError = tr('Thiếu thư mục yomihub_bin\\bridge – hãy cài lại YomiHub cho Windows.');
       return false;
     }

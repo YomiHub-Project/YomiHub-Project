@@ -120,6 +120,30 @@ class YomiFilterStore {
     }
   }
 
+  /// Looks up a result item in either a raw-name map or a
+  /// [YhSourceLibraryIndex.raw] map (`link:...` and `name:...` keys).
+  static Manga? _lookupLibrary(Map<String, Manga> library, MManga m) {
+    final raw = m.name;
+    final trimmed = raw?.trim();
+    if (raw != null && library.containsKey(raw)) return library[raw];
+    if (trimmed != null && library.containsKey(trimmed)) return library[trimmed];
+    final link = (m.link ?? '').trim().toLowerCase();
+    if (link.isNotEmpty) {
+      var l = link.replaceFirst(RegExp(r'^https?://(www\.)?'), '');
+      while (l.endsWith('/')) {
+        l = l.substring(0, l.length - 1);
+      }
+      final hit = library['link:$l'];
+      if (hit != null) return hit;
+    }
+    if (trimmed != null && trimmed.isNotEmpty) {
+      final norm = trimmed.toLowerCase().replaceAll(RegExp(r'\s+'), ' ');
+      final hit = library['name:$norm'];
+      if (hit != null) return hit;
+    }
+    return null;
+  }
+
   /// Applies the client-side result filters to one page of results.
   static List<MManga> apply(
     List<MManga> list,
@@ -136,7 +160,7 @@ class YomiFilterStore {
     return list.where((m) {
       final name = (m.name ?? '').toLowerCase();
       final genres = (m.genre ?? const []).map((g) => g.toLowerCase()).toList();
-      final lib = library[m.name];
+      final lib = _lookupLibrary(library, m);
       if (hide && (lib?.favorite ?? false)) return false;
       if (read && (lib?.lastRead ?? 0) > 0) return false;
       if (cover && (m.imageUrl ?? '').trim().isEmpty) return false;

@@ -129,3 +129,27 @@ List<YhHistoryRow> yhLatestPerManga(List<YhHistoryRow> sortedRows) {
   }
   return out;
 }
+
+/// Trả về các id bản ghi [History] thuộc tab [itemType] (dùng khi "Xoá tất cả"
+/// trong Lịch Sử). Giải quyết bộ theo `chapter?.mangaId ?? history.mangaId`
+/// giống [yhBuildHistoryRows] để không bỏ sót các dòng có chương đã bị xoá
+/// hoặc bản sao lưu cũ mang sai `history.itemType`.
+List<int> yhHistoryIdsForItemType({
+  required Iterable<History> entries,
+  required Map<int, Manga> mangaById,
+  required Map<int, Chapter> chapterById,
+  required ItemType itemType,
+}) {
+  final ids = <int>[];
+  for (final h in entries) {
+    final id = h.id;
+    if (id == null) continue;
+    final chapter = h.chapterId == null ? null : chapterById[h.chapterId];
+    final mangaId = chapter?.mangaId ?? h.mangaId;
+    if (mangaId == null) continue;
+    final manga = mangaById[mangaId];
+    if (manga == null || manga.itemType != itemType) continue;
+    ids.add(id);
+  }
+  return ids;
+}

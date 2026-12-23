@@ -41,6 +41,33 @@ String? withRealShaderClear(String script) {
   );
 }
 
+final _shaderString = RegExp(
+  r'mp\.set_property\("glsl-shaders", "([^"]*\.glsl[^"]*)"\)',
+);
+
+/// The script shipped until 0.7.3.1 joined the files with ";", which only
+/// Windows splits: elsewhere mpv looked for one file with that whole name and
+/// no multi-file shader (Anime4K, Luma) ever loaded. A native list works on
+/// every system. Returns null when there is nothing to change.
+String? withNativeShaderLists(String script) {
+  if (!_shaderString.hasMatch(script)) return null;
+  return script.replaceAllMapped(_shaderString, (m) {
+    final files = m[1]!.split(';').where((f) => f.isNotEmpty);
+    return 'mp.set_property_native("glsl-shaders", '
+        '{${files.map((f) => '"$f"').join(', ')}})';
+  });
+}
+
+/// Both script repairs in one pass.
+String? repairedShaderScript(String script) {
+  final cleared = withRealShaderClear(script);
+  return withNativeShaderLists(cleared ?? script) ?? cleared;
+}
+
+/// True for an mpv error about a shader file, not about the video.
+bool isShaderFileError(String message) =>
+    message.toLowerCase().contains('.glsl');
+
 /// mpv's message when the GPU could not run the selected shader (Mali-G72 on
 /// the Note 9): the video is black from then on.
 bool isShaderFailureLog(String text) => text.contains('OUT_OF_MEMORY');
@@ -54,7 +81,7 @@ Future<void> repairMpvConf(Directory mpvDirectory) async {
   );
   await _rewrite(
     File(p.join(mpvDirectory.path, 'scripts', 'init_shader_functions.lua')),
-    withRealShaderClear,
+    repairedShaderScript,
   );
 }
 

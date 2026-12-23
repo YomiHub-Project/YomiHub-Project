@@ -316,14 +316,21 @@ class _MangaHomeScreenState extends ConsumerState<MangaHomeScreen> {
           !_isLoading &&
           !(_getManga?.isLoading ?? false)) {
         setState(() => _isLoading = true);
-        _loadMore().then((value) {
-          if (mounted && value != null) {
-            setState(() {
-              _mangaList.addAll(YomiFilterStore.apply(value.list, source, _libraryIndex));
-              _isLoading = false;
-            });
-          }
-        });
+        _loadMore().then(
+          (value) {
+            if (mounted) {
+              setState(() {
+                if (value != null) {
+                  _mangaList.addAll(YomiFilterStore.apply(value.list, source, _libraryIndex));
+                }
+                _isLoading = false;
+              });
+            }
+          },
+          onError: (_) {
+            if (mounted) setState(() => _isLoading = false);
+          },
+        );
       }
     }
   }
@@ -935,14 +942,23 @@ class _MangaHomeScreenState extends ConsumerState<MangaHomeScreen> {
                                     _isLoading = true;
                                   });
                                 }
-                                _loadMore().then((value) {
-                                  if (mounted && value != null) {
-                                    setState(() {
-                                      _mangaList.addAll(YomiFilterStore.apply(value.list, source, _libraryIndex));
-                                      _isLoading = false;
-                                    });
-                                  }
-                                });
+                                _loadMore().then(
+                                  (value) {
+                                    if (mounted) {
+                                      setState(() {
+                                        if (value != null) {
+                                          _mangaList.addAll(YomiFilterStore.apply(value.list, source, _libraryIndex));
+                                        }
+                                        _isLoading = false;
+                                      });
+                                    }
+                                  },
+                                  onError: (_) {
+                                    if (mounted) {
+                                      setState(() => _isLoading = false);
+                                    }
+                                  },
+                                );
                               }
                             },
                             child: Column(

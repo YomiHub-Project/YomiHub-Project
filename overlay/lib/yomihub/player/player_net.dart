@@ -52,12 +52,55 @@ class YomiPlayerNet {
     return 'http://127.0.0.1:$cfPort/yh_seg?u=${Uri.encodeComponent(url)}&h=$enc';
   }
 
-  /// Resolves a remote stream URL through `/yh_h2` when HTTP/2 is required,
+  static ({Uri uri, Map<String, String>? headers})? _unwrapLocalProxy(
+    String url,
+    Map<String, String>? headers,
+  ) {
+    final start = Uri.tryParse(url.trim());
+    if (start == null || !(start.scheme == 'http' || start.scheme == 'https')) {
+      return null;
+    }
+    if (YomiVpnState.isLoopbackHost(start.host) &&
+        (start.path == '/yh_hls' ||
+            start.path == '/yh_seg' ||
+            start.path == '/yh_h2')) {
+      final inner = Uri.tryParse(start.queryParameters['u'] ?? '');
+      if (inner == null || !(inner.scheme == 'http' || inner.scheme == 'https')) {
+        return null;
+      }
+      Map<String, String>? merged = headers;
+      final enc = start.queryParameters['h'];
+      if (enc != null && enc.isNotEmpty) {
+        try {
+          final m = jsonDecode(utf8.decode(base64Url.decode(base64Url.normalize(enc))));
+          if (m is Map) {
+            merged = {
+              ...?headers,
+              for (final e in m.entries) '${e.key}': '${e.value}',
+            };
+          }
+        } catch (_) {}
+      }
+      return (uri: inner, headers: merged);
+    }
+    return null;
+  }
+
+  /// Resolves a remote stream URL through `/yh_h2` when HTTP/2 is required
+  /// (including when previously wrapped by `/yh_hls` or `/yh_seg`),
   /// otherwise falling back to [viaDohIfBlocked].
   static Future<String> resolveNetworkStreamUrl(
     String url,
     Map<String, String>? headers,
   ) async {
+    final unwrapped = _unwrapLocalProxy(url, headers);
+    if (unwrapped != null) {
+      final innerUrl = unwrapped.uri.toString();
+      if (YomiHttp2Proxy.needs(innerUrl)) {
+        return YomiHttp2Proxy.wrap(innerUrl, unwrapped.headers);
+      }
+      return url;
+    }
     if (YomiHttp2Proxy.needs(url)) {
       return YomiHttp2Proxy.wrap(url, headers);
     }
@@ -135,7 +178,9 @@ class YomiPlayerNet {
     Future<int?> Function(Uri uri, Map<String, String>? headers)? http1Probe,
     Future<bool> Function(Uri uri, Map<String, String>? headers)? h2Probe,
   }) async {
-    final uri = Uri.tryParse(url.trim());
+    final unwrapped = _unwrapLocalProxy(url, headers);
+    final uri = unwrapped?.uri ?? Uri.tryParse(url.trim());
+    final effectiveHeaders = unwrapped?.headers ?? headers;
     if (uri == null || uri.scheme != 'https' || uri.host.isEmpty) {
       return false;
     }
@@ -143,13 +188,13 @@ class YomiPlayerNet {
     if (YomiHttp2Proxy.isHttp2Host(uri.host)) return false;
 
     final status = http1Probe != null
-        ? await http1Probe(uri, headers)
-        : await _probeHttp1Status(uri, headers, timeout: timeout);
+        ? await http1Probe(uri, effectiveHeaders)
+        : await _probeHttp1Status(uri, effectiveHeaders, timeout: timeout);
     if (status != 403) return false;
 
     final supportsH2 = h2Probe != null
-        ? await h2Probe(uri, headers)
-        : await _probeSupportsHttp2(uri, headers, timeout: timeout);
+        ? await h2Probe(uri, effectiveHeaders)
+        : await _probeSupportsHttp2(uri, effectiveHeaders, timeout: timeout);
     if (!supportsH2) return false;
 
     YomiHttp2Proxy.markNeedsHttp2(uri.host);
@@ -333,25 +378,15 @@ class YomiPlayerNet {
     }
     // 0.7.1 (Note 9 13/12 13:05): URL là proxy nội bộ 127.0.0.1/yh_hls →
     // chẩn đoán máy chủ gốc (tham số u) với header gốc (tham số h).
-    if ((start.host == '127.0.0.1' || start.host == 'localhost') &&
+    final unwrapped = _unwrapLocalProxy(url, headers);
+    if (unwrapped != null) {
+      start = unwrapped.uri;
+      headers = unwrapped.headers;
+    } else if (YomiVpnState.isLoopbackHost(start.host) &&
         (start.path == '/yh_hls' ||
             start.path == '/yh_seg' ||
             start.path == '/yh_h2')) {
-      final inner = Uri.tryParse(start.queryParameters['u'] ?? '');
-      if (inner == null || !inner.hasScheme) return null;
-      final enc = start.queryParameters['h'];
-      if (enc != null && enc.isNotEmpty) {
-        try {
-          final m = jsonDecode(utf8.decode(base64Url.decode(enc)));
-          if (m is Map) {
-            headers = {
-              ...?headers,
-              for (final e in m.entries) '${e.key}': '${e.value}',
-            };
-          }
-        } catch (_) {}
-      }
-      start = inner;
+      return null;
     }
     // DNS trước: nhà mạng chặn tên miền là nguyên nhân hay gặp nhất ở VN.
     try {

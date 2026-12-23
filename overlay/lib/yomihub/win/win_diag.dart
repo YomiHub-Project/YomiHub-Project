@@ -62,6 +62,19 @@ class WinDiag {
     }
   }
 
+  /// True when `yomihub_bin\bridge\lib` exists and holds at least one `.jar`.
+  static bool hasBridgeJars(String exeDir) {
+    try {
+      final dir = Directory(p.join(exeDir, 'yomihub_bin', 'bridge', 'lib'));
+      if (!dir.existsSync()) return false;
+      return dir.listSync(followLinks: false).any(
+            (e) => e is File && p.basename(e.path).toLowerCase().endsWith('.jar'),
+          );
+    } catch (_) {
+      return false;
+    }
+  }
+
   /// Missing files next to YomiHub.exe → the features they switch off.
   static List<String> checkFiles(String exeDir) {
     final out = <String>[];
@@ -74,7 +87,7 @@ class WinDiag {
     }
     if (!has(p.join('yomihub_bin', 'xray.exe'))) out.add(tr('thiếu {p0} – WARP/VPN & DNS không chạy', {'p0': r'yomihub_bin\xray.exe'}));
     if (!has(p.join('yomihub_bin', 'tor', 'tor.exe'))) out.add(tr('thiếu {p0} – Tor không chạy', {'p0': r'yomihub_bin\tor\tor.exe'}));
-    if (!Directory(p.join(exeDir, 'yomihub_bin', 'bridge', 'lib')).existsSync()) {
+    if (!hasBridgeJars(exeDir)) {
       out.add(tr('thiếu {p0} – nguồn Kotatsu / IReader không chạy', {'p0': r'yomihub_bin\bridge'}));
     }
     if (!has('libmpv-2.dll')) out.add(tr('thiếu libmpv-2.dll – không phát được video'));

@@ -117,7 +117,7 @@ class YomiHttp2Proxy {
   static Map<String, String> decodeHeaders(String? enc) {
     if (enc == null || enc.isEmpty) return const {};
     try {
-      final decoded = jsonDecode(utf8.decode(base64Url.decode(enc)));
+      final decoded = jsonDecode(utf8.decode(base64Url.decode(base64Url.normalize(enc))));
       if (decoded is! Map) return const {};
       return {
         for (final e in decoded.entries)

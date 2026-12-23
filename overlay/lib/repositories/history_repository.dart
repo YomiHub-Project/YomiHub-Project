@@ -9,6 +9,7 @@ import 'package:mangayomi/models/history.dart';
 import 'package:mangayomi/models/manga.dart';
 import 'package:mangayomi/modules/more/settings/sync/providers/sync_providers.dart';
 import 'package:mangayomi/repositories/db_write_queue.dart';
+import 'package:mangayomi/yomihub/history/history_rows.dart';
 
 class HistoryRepository {
   History? findByMangaId(int mangaId) =>
@@ -101,11 +102,36 @@ class HistoryRepository {
       )
       .watch(fireImmediately: true);
 
-  Future<List<Id>> getIdsByItemType(ItemType itemType) => isar.historys
-      .filter()
-      .chapter((q) => q.manga((q) => q.itemTypeEqualTo(itemType)))
-      .idProperty()
-      .findAll();
+  Future<List<Id>> getIdsByItemType(ItemType itemType) async {
+    final all = await isar.historys.filter().idIsNotNull().findAll();
+    final chapterIds = all
+        .map((e) => e.chapterId)
+        .whereType<int>()
+        .toSet()
+        .toList();
+    final chapters = await isar.chapters.getAll(chapterIds);
+    final chapterById = {
+      for (final c in chapters)
+        if (c != null && c.id != null) c.id!: c,
+    };
+    final mangaIds = <int>{
+      for (final c in chapterById.values)
+        if (c.mangaId != null) c.mangaId!,
+      for (final e in all)
+        if (e.mangaId != null) e.mangaId!,
+    }.toList();
+    final mangas = await isar.mangas.getAll(mangaIds);
+    final mangaById = {
+      for (final m in mangas)
+        if (m != null && m.id != null) m.id!: m,
+    };
+    return yhHistoryIdsForItemType(
+      entries: all,
+      mangaById: mangaById,
+      chapterById: chapterById,
+      itemType: itemType,
+    );
+  }
 
   Future<List<int?>> getReadingTimesByItemType(ItemType itemType) => isar
       .historys

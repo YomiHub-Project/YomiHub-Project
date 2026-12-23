@@ -2215,5 +2215,6 @@
   "Không có quyền đọc thư mục: {p0}": "Geen toestemming om de map te lezen: {p0}",
   "Sao lưu kho tiện ích": "Back-up van extensierepo's",
   "Sao lưu nhóm tiện ích đã hợp nhất": "Back-up van samengevoegde extensiegroepen",
-  "Máy này không chạy được shader. Đã tắt shader.": "Dit apparaat kan geen shaders uitvoeren. De shader is uitgeschakeld."
+  "Máy này không chạy được shader. Đã tắt shader.": "Dit apparaat kan geen shaders uitvoeren. De shader is uitgeschakeld.",
+  "Giữ shader này? Tự tắt sau {p0} giây.": "Deze shader behouden? Gaat over {p0} seconden uit."
 }

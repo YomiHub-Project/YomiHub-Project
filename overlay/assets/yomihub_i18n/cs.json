@@ -2215,5 +2215,6 @@
   "Không có quyền đọc thư mục: {p0}": "Chybí oprávnění ke čtení složky: {p0}",
   "Sao lưu kho tiện ích": "Zálohovat úložiště rozšíření",
   "Sao lưu nhóm tiện ích đã hợp nhất": "Zálohovat sloučené skupiny rozšíření",
-  "Máy này không chạy được shader. Đã tắt shader.": "Toto zařízení nedokáže spustit shadery. Shader byl vypnut."
+  "Máy này không chạy được shader. Đã tắt shader.": "Toto zařízení nedokáže spustit shadery. Shader byl vypnut.",
+  "Giữ shader này? Tự tắt sau {p0} giây.": "Ponechat tento shader? Vypne se za {p0} s."
 }

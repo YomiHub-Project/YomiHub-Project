@@ -2215,5 +2215,6 @@
   "Không có quyền đọc thư mục: {p0}": "Aucune autorisation de lire le dossier : {p0}",
   "Sao lưu kho tiện ích": "Sauvegarder les dépôts d'extensions",
   "Sao lưu nhóm tiện ích đã hợp nhất": "Sauvegarder les groupes d'extensions fusionnés",
-  "Máy này không chạy được shader. Đã tắt shader.": "Cet appareil ne peut pas exécuter de shaders. Le shader a été désactivé."
+  "Máy này không chạy được shader. Đã tắt shader.": "Cet appareil ne peut pas exécuter de shaders. Le shader a été désactivé.",
+  "Giữ shader này? Tự tắt sau {p0} giây.": "Garder ce shader ? Il se désactivera dans {p0} secondes."
 }

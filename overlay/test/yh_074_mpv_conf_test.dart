@@ -50,6 +50,17 @@ void main() {
     expect(file.readAsStringSync(), now);
   });
 
+  test('shader nhiều tệp dùng danh sách thật, sửa cả script đã có trên máy', () {
+    const old = 'mp.set_property("glsl-shaders", "~~/shaders/A.glsl;~~/shaders/B.glsl")\r\n'
+        'mp.set_property("glsl-shaders", "")';
+    const now = 'mp.set_property_native("glsl-shaders", {"~~/shaders/A.glsl", "~~/shaders/B.glsl"})\r\n'
+        'mp.commandv("change-list", "glsl-shaders", "clr", "")';
+    expect(repairedShaderScript(old), now);
+    expect(repairedShaderScript(now), isNull);
+    expect(isShaderFileError("Cannot open file '/x/Anime4K_Clamp_Highlights.glsl;~~/shaders/B.glsl'"), isTrue);
+    expect(isShaderFileError('Failed to open https://a.b/c.m3u8'), isFalse);
+  });
+
   test('gói cấu hình đi kèm không còn dòng gây đen hình', () {
     final zip = ZipDecoder().decodeBytes(File('assets/mangayomi_mpv.zip').readAsBytesSync());
     final conf = zip.files.singleWhere((f) => f.name == 'mpv.conf');
@@ -57,7 +68,12 @@ void main() {
     final script = zip.files.singleWhere((f) => f.name.endsWith('init_shader_functions.lua'));
     final lua = String.fromCharCodes(script.content as List<int>);
     expect(lua, contains('"glsl-shaders", "clr"'));
-    expect(withRealShaderClear(lua), isNull);
+    expect(repairedShaderScript(lua), isNull);
+    // mọi tệp shader được gọi đều có trong gói
+    final names = zip.files.map((f) => f.name).toSet();
+    final used = RegExp(r'~~/(shaders/[^";]+\.glsl)').allMatches(lua).map((m) => m[1]!).toSet();
+    expect(used.length, greaterThan(10));
+    expect(used.difference(names), isEmpty);
     expect(zip.files.where((f) => f.name.endsWith('.glsl')).length, greaterThan(40));
   });
 }

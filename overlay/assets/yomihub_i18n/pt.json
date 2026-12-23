@@ -2215,5 +2215,6 @@
   "Không có quyền đọc thư mục: {p0}": "Sem permissão para ler a pasta: {p0}",
   "Sao lưu kho tiện ích": "Cópia de segurança dos repositórios de extensões",
   "Sao lưu nhóm tiện ích đã hợp nhất": "Cópia de segurança dos grupos de extensões unidos",
-  "Máy này không chạy được shader. Đã tắt shader.": "Este dispositivo não consegue executar shaders. O shader foi desativado."
+  "Máy này không chạy được shader. Đã tắt shader.": "Este dispositivo não consegue executar shaders. O shader foi desativado.",
+  "Giữ shader này? Tự tắt sau {p0} giây.": "Manter este shader? Desliga-se em {p0} segundos."
 }

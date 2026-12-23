@@ -2215,5 +2215,6 @@
   "Không có quyền đọc thư mục: {p0}": "Nincs engedély a mappa olvasására: {p0}",
   "Sao lưu kho tiện ích": "Bővítménytárak biztonsági mentése",
   "Sao lưu nhóm tiện ích đã hợp nhất": "Egyesített bővítménycsoportok biztonsági mentése",
-  "Máy này không chạy được shader. Đã tắt shader.": "Ez az eszköz nem tud shadereket futtatni. A shader kikapcsolva."
+  "Máy này không chạy được shader. Đã tắt shader.": "Ez az eszköz nem tud shadereket futtatni. A shader kikapcsolva.",
+  "Giữ shader này? Tự tắt sau {p0} giây.": "Megtartja ezt a shadert? {p0} másodperc múlva kikapcsol."
 }

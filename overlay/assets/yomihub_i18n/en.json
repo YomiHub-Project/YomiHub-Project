@@ -2215,5 +2215,6 @@
   "Không có quyền đọc thư mục: {p0}": "No permission to read the folder: {p0}",
   "Sao lưu kho tiện ích": "Back up extension repos",
   "Sao lưu nhóm tiện ích đã hợp nhất": "Back up merged extension groups",
-  "Máy này không chạy được shader. Đã tắt shader.": "This device can't run shaders. The shader was turned off."
+  "Máy này không chạy được shader. Đã tắt shader.": "This device can't run shaders. The shader was turned off.",
+  "Giữ shader này? Tự tắt sau {p0} giây.": "Keep this shader? It turns off in {p0} seconds."
 }

@@ -1,6 +1,6 @@
 # YumiHub Samsung TV — Tizen 3.0+ Web App (`.wgt`)
 
-Khung ứng dụng **YumiHub Samsung TV (v0.7.3)** xây dựng theo chuẩn **Tizen Web Application (`.wgt`)** tương thích TV Samsung thông minh chạy **Tizen OS 3.0 trở lên (đời 2017 như UA55MU6500, WebEngine Chromium 47/56)**.
+Khung ứng dụng **YumiHub Samsung TV (v0.7.4)** xây dựng theo chuẩn **Tizen Web Application (`.wgt`)** tương thích TV Samsung thông minh chạy **Tizen OS 3.0 trở lên (đời 2017 như UA55MU6500, WebEngine Chromium 47/56)**.
 
 ## 1. Phạm vi & Ràng buộc kỹ thuật
 - **Chỉ Phim & Điện ảnh:** Hiển thị duy nhất thư viện Phim & Điện ảnh (`ItemType.anime` / `itemType === 1`), tối ưu cho Samsung Smart TV (hỗ trợ cả bố cục Hàng kệ TV giống *YumiHub Android TV* lẫn Lưới đồng nhất).

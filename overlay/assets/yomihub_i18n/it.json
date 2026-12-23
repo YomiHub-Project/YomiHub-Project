@@ -2215,5 +2215,6 @@
   "Không có quyền đọc thư mục: {p0}": "Nessuna autorizzazione a leggere la cartella: {p0}",
   "Sao lưu kho tiện ích": "Backup repository delle estensioni",
   "Sao lưu nhóm tiện ích đã hợp nhất": "Backup gruppi di estensioni uniti",
-  "Máy này không chạy được shader. Đã tắt shader.": "Questo dispositivo non può eseguire shader. Lo shader è stato disattivato."
+  "Máy này không chạy được shader. Đã tắt shader.": "Questo dispositivo non può eseguire shader. Lo shader è stato disattivato.",
+  "Giữ shader này? Tự tắt sau {p0} giây.": "Mantenere questo shader? Si disattiverà tra {p0} secondi."
 }

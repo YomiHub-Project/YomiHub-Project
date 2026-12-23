@@ -2215,5 +2215,6 @@
   "Không có quyền đọc thư mục: {p0}": "Brak uprawnień do odczytu folderu: {p0}",
   "Sao lưu kho tiện ích": "Kopia zapasowa repozytoriów rozszerzeń",
   "Sao lưu nhóm tiện ích đã hợp nhất": "Kopia zapasowa połączonych grup rozszerzeń",
-  "Máy này không chạy được shader. Đã tắt shader.": "To urządzenie nie obsługuje shaderów. Shader został wyłączony."
+  "Máy này không chạy được shader. Đã tắt shader.": "To urządzenie nie obsługuje shaderów. Shader został wyłączony.",
+  "Giữ shader này? Tự tắt sau {p0} giây.": "Zachować ten shader? Wyłączy się za {p0} s."
 }

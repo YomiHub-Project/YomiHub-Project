@@ -2215,5 +2215,6 @@
   "Không có quyền đọc thư mục: {p0}": "Walang pahintulot na basahin ang folder: {p0}",
   "Sao lưu kho tiện ích": "I-back up ang mga extension repo",
   "Sao lưu nhóm tiện ích đã hợp nhất": "I-back up ang mga pinagsamang grupo ng extension",
-  "Máy này không chạy được shader. Đã tắt shader.": "Hindi kayang magpatakbo ng shader ang device na ito. Pinatay ang shader."
+  "Máy này không chạy được shader. Đã tắt shader.": "Hindi kayang magpatakbo ng shader ang device na ito. Pinatay ang shader.",
+  "Giữ shader này? Tự tắt sau {p0} giây.": "Panatilihin ang shader na ito? Mag-o-off ito sa loob ng {p0} segundo."
 }

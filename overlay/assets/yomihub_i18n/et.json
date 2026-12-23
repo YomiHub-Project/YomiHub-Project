@@ -2215,5 +2215,6 @@
   "Không có quyền đọc thư mục: {p0}": "Kausta lugemiseks puudub luba: {p0}",
   "Sao lưu kho tiện ích": "Varunda laienduste hoidlad",
   "Sao lưu nhóm tiện ích đã hợp nhất": "Varunda ühendatud laienduste rühmad",
-  "Máy này không chạy được shader. Đã tắt shader.": "See seade ei suuda varjutajaid käitada. Varjutaja lülitati välja."
+  "Máy này không chạy được shader. Đã tắt shader.": "See seade ei suuda varjutajaid käitada. Varjutaja lülitati välja.",
+  "Giữ shader này? Tự tắt sau {p0} giây.": "Kas jätta see varjutaja alles? Lülitub välja {p0} s pärast."
 }

@@ -311,3 +311,13 @@ un_058_main.ps1) cần hỗ trợ tham số lọc bước (-RunSteps) kết hợ
 - (15/12, 0.7.3.1) Dừng dây chuyền rồi sửa thêm: kiểm nhanh trên thư mục build đang rảnh (`D:\yh\buildwin` khi Android đang dựng; `D:\yh\build` khi đã qua bước tv) để không trộn mã với bản đang dựng. Truyền mảng PowerShell cho `dart analyze` ra "Analyzing bin..." → ghi đường dẫn tường minh.
 - (15/12, 0.7.3.1) Đầu vào dựng Android 6 (`audit/audit-0.5.8/android6/`) bị xoá **lần thứ 2** (02/12 và 15/12 14:38 – quy tắc dọn "tệp nhị phân trong audit cũ"); thư mục bị gitignore nên không có bản trên GitHub. Khôi phục: `jnilibs23/*.so` chép từ `D:\yh\build23\mangayomi\android\app\src\main\jniLibs` (đối chiếu SHA trong `MANIFEST.txt`); AAR yh23 dựng lại từ bộ đệm Gradle bằng `scripts/build/a6_cp_remap.py` (xem `audit-0.5.8/android6/AAR_YH23_README.md`). Bước sync của a6build ghi đè `build23\android\app\libs` → không coi đó là bản sao lưu AAR.
 - (15/12, 0.7.3.1) Kiểm cài đặt Windows bằng `output\<ver>\…-Setup.exe` → sau khi cài xong phải đóng trình cài (tiến trình còn mở khoá tệp) trước khi dây chuyền chạy lại bước pack ("The process cannot access the file … Setup.exe"). Tốt hơn: chép Setup.exe ra thư mục tạm rồi chạy bản chép.
+
+## Bổ sung 24/12/2026 (0.7.4)
+- **App ì mà không biết vì sao: đo trước, đừng đoán.** 0.7.4 đã nghi quét thư mục cục bộ, làm mới kho và gắn nguồn; CPU profile chỉ ra thủ phạm khác (huy hiệu Tiện ích, 74 % luồng giao diện). Cách làm: dựng APK `--profile` cùng khoá ký, cài đè `-r`, `adb forward` cổng VM service, gọi `getCpuSamples` cho giây 2–45.
+- **Không `watch()` hay `findAll()` trên bảng `Source` nếu chỉ cần đếm hoặc so phiên bản.** Mỗi dòng mang cả mã tiện ích (có cái vài MB). Dùng truy vấn thuộc tính và `watchLazy`. Không tạo luồng Isar trong `build()`.
+- **Trước khi ghi, so giá trị cũ.** Ghi lại đúng giá trị cũ vẫn kích mọi `watch()`. Nhiều dòng thì ghi theo lô.
+- **Tuỳ chọn dạng danh sách của mpv:** đặt `""` tạo một mục rỗng, không phải danh sách rỗng. Muốn xoá dùng `change-list <tuỳ chọn> clr ""`.
+- **Tệp cấu hình chép ra máy người dùng một lần thì sửa trong gói là chưa đủ:** phải có bước sửa tệp đã chép, và giữ nguyên tệp người dùng tự đổi.
+- **Ảnh chụp màn hình đen không chứng minh phim đen, cũng không bác bỏ:** đối chiếu cùng một tập với một cấu hình khác trên cùng máy.
+- **`flutter test --total-shards` chia theo từng test, không theo tệp:** tệp có các test nối tiếp nhau (`yh_063_bookshelf_test.dart`) sẽ hỏng giả. Muốn chạy song song thì chia danh sách tệp.
+- **Trong `testWidgets`, luồng và `Timer` thật bị treo:** test logic không có giao diện thì dùng `test`.
