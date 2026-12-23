@@ -1,6 +1,7 @@
 import 'dart:async';
 import 'dart:io';
 
+import 'package:mangayomi/yomihub/player/mpv_conf_fix.dart';
 import 'package:mangayomi/yomihub/merge/chapter_origins.dart';
 
 import 'package:mangayomi/repositories/download_repository.dart';
@@ -39,6 +40,7 @@ Future<(List<Video>, bool, List<String>, Directory?)> getVideoList(
     final mpvDirectory = useMpvConfig
         ? await storageProvider.getMpvDirectory()
         : null;
+    if (mpvDirectory != null) await repairMpvConf(mpvDirectory);
     final isLocalArchive =
         episode.manga.value!.isLocalArchive! &&
         episode.manga.value!.source != "torrent";
