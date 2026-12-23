@@ -79,11 +79,17 @@ class SourceRepository {
   /// sources themselves. A repository refresh used to read each full row
   /// (an installed APK extension is several MB of base64) just to compare
   /// versions. One read transaction, so the lists line up.
-  Future<Map<int, ({bool isAdded, String? version, bool badIcon})>>
+  Future<
+    Map<
+      int,
+      ({bool isAdded, String? version, String? versionLast, bool badIcon})
+    >
+  >
   versionIndexAsync() => isar.txn(() async {
     final ids = await isar.sources.where().idProperty().findAll();
     final added = await isar.sources.where().isAddedProperty().findAll();
     final versions = await isar.sources.where().versionProperty().findAll();
+    final latest = await isar.sources.where().versionLastProperty().findAll();
     final badIcons = (await isar.sources
             .filter()
             .iconUrlContains('ranchName')
@@ -95,6 +101,7 @@ class SourceRepository {
         ids[i]: (
           isAdded: added[i] ?? false,
           version: versions[i],
+          versionLast: latest[i],
           badIcon: badIcons.contains(ids[i]),
         ),
     };
@@ -126,6 +133,35 @@ class SourceRepository {
 
   Future<List<Source>> getAllByIdsAsync(List<int> ids) async =>
       (await isar.sources.getAll(ids)).nonNulls.toList();
+
+  /// 0.7.4: one source by id, else by name and language, among those that have
+  /// code. Replaces reading the whole table on the UI thread for each lookup.
+  Source? findRunnable(
+    String lang,
+    String name,
+    int? id, {
+    bool installedOnly = false,
+  }) {
+    if (id != null) {
+      final s = isar.sources.getSync(id);
+      if (s != null &&
+          s.sourceCode != null &&
+          (!installedOnly ||
+              ((s.isActive ?? false) && (s.isAdded ?? false)))) {
+        return s;
+      }
+    }
+    return isar.sources
+        .filter()
+        .nameEqualTo(name, caseSensitive: false)
+        .langEqualTo(lang)
+        .sourceCodeIsNotNull()
+        .optional(
+          installedOnly,
+          (q) => q.isActiveEqualTo(true).isAddedEqualTo(true),
+        )
+        .findFirstSync();
+  }
 
   List<Source> getAllOrInstalled({bool installedOnly = false}) {
     var sourcesFilter = isar.sources.filter().idIsNotNull();
@@ -207,19 +243,6 @@ class SourceRepository {
       .isActiveEqualTo(true)
       .watch(fireImmediately: true);
 
-  Stream<List<Source>> watchActiveExcludingHiddenItemTypes({
-    required bool hideManga,
-    required bool hideAnime,
-    required bool hideNovel,
-  }) => isar.sources
-      .where()
-      .isActiveEqualTo(true)
-      .filter()
-      .optional(hideManga, (q) => q.not().itemTypeEqualTo(ItemType.manga))
-      .optional(hideAnime, (q) => q.not().itemTypeEqualTo(ItemType.anime))
-      .optional(hideNovel, (q) => q.not().itemTypeEqualTo(ItemType.novel))
-      .watch(fireImmediately: true);
-
   List<Source> getPinnedByItemType(ItemType itemType) => isar.sources
       .filter()
       .isPinnedEqualTo(true)
@@ -244,13 +267,6 @@ class SourceRepository {
   Stream<List<Source>> watchByItemType(ItemType itemType) =>
       isar.sources.filter().itemTypeEqualTo(itemType).watch(fireImmediately: true);
 
-  Stream<List<Source>> watchActiveByItemType(ItemType itemType) => isar.sources
-      .where()
-      .isActiveEqualTo(true)
-      .filter()
-      .itemTypeEqualTo(itemType)
-      .watch(fireImmediately: true);
-
   // where().isActiveEqualTo() uses the isActive index for an efficient primary
   // scan; itemType and repo-visibility are secondary filters on the smaller set.
   Stream<List<Source>> watchActiveVisibleByItemType(ItemType itemType) => isar
@@ -274,6 +290,25 @@ class SourceRepository {
     source.updatedAt = DateTime.now().millisecondsSinceEpoch;
     await isar.sources.put(source);
   });
+
+  /// 0.7.4: sets versionLast of many sources, a few rows per transaction (a
+  /// row carries its whole script).
+  Future<void> setLatestVersions(Map<int, String?> latest) async {
+    final ids = latest.keys.toList();
+    for (var i = 0; i < ids.length; i += 20) {
+      final part = ids.sublist(i, i + 20 > ids.length ? ids.length : i + 20);
+      await isar.writeTxnQ(() async {
+        final rows = (await isar.sources.getAll(part)).nonNulls.toList();
+        final now = DateTime.now().millisecondsSinceEpoch;
+        for (final row in rows) {
+          row
+            ..versionLast = latest[row.id]
+            ..updatedAt = now;
+        }
+        await isar.sources.putAll(rows);
+      });
+    }
+  }
 
   Future<void> delete(int id) =>
       dbWriteQueue.run(() => isar.writeTxnQ(() => isar.sources.delete(id)));

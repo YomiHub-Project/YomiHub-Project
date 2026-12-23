@@ -66,7 +66,7 @@ class UpdateRepository {
   // Filter unread in the query itself — loading every linked chapter with
   // loadSync() in the builder ran N+1 sync DB reads on the always-mounted nav
   // bar for every update write.
-  Stream<List<Update>> watchUnreadExcludingHiddenItemTypes({
+  Future<int> countUnreadExcludingHiddenItemTypes({
     required bool hideManga,
     required bool hideAnime,
     required bool hideNovel,
@@ -91,7 +91,7 @@ class UpdateRepository {
         ),
       )
       .chapter((c) => c.not().isReadEqualTo(true))
-      .watch(fireImmediately: true);
+      .count();
 
   Stream<List<Update>> watchByMangaIds(List<int> mangaIds) => isar.updates
       .filter()

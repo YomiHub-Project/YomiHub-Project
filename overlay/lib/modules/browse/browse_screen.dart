@@ -4,6 +4,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:mangayomi/l10n/generated/app_localizations.dart';
 import 'package:mangayomi/repositories/source_repository.dart';
+import 'package:mangayomi/yomihub/perf/nav_counts.dart';
 import 'package:mangayomi/models/manga.dart';
 import 'package:mangayomi/modules/more/settings/reader/providers/reader_state_provider.dart';
 import 'package:mangayomi/providers/l10n_providers.dart';
@@ -538,35 +539,17 @@ class _BrowseScreenState extends ConsumerState<BrowseScreen>
   }
 }
 
-final extensionUpdateCountProvider = StreamProvider.family<int, ItemType>((
-  ref,
-  itemType,
-) {
-  return sourceRepository
-      .watchActiveByItemType(itemType)
-      .map(
-        (list) => list
-            .where(
-              (element) =>
-                  (element.isAdded ?? false) &&
-                  !(element.isObsolete ?? false) &&
-                  compareVersions(
-                    element.version ?? '',
-                    element.versionLast ?? '',
-                  ) <
-                  0,
-            )
-            .length,
-      );
-});
-
 class ExtensionUpdateNumbersBadge extends ConsumerWidget {
   final ItemType itemType;
   const ExtensionUpdateNumbersBadge({required this.itemType, super.key});
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
-    final countAsync = ref.watch(extensionUpdateCountProvider(itemType));
+    final countAsync = ref.watch(
+      extensionUpdateCountsProvider.select(
+        (counts) => counts.whenData((c) => c[itemType] ?? 0),
+      ),
+    );
     return countAsync.when(
       data: (count) {
         if (count == 0) return const SizedBox.shrink();

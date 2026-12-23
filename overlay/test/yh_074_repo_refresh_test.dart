@@ -110,6 +110,26 @@ void main() {
     expect((s.version, s.versionLast, s.sourceCode), ('1.0.0', '1.2.0', 'cũ'));
   });
 
+  test('bản mới đã biết thì lần mở app sau không ghi lại dòng nào', () async {
+    await db.writeTxn(() => db.sources.putAll([
+      for (var i = 1; i <= 50; i++) _row(i, _repoA, added: true, code: 'mã'),
+    ]));
+    served[_repoA] = [for (var i = 1; i <= 50; i++) _entry(i, version: '1.2.0')];
+    var writes = 0;
+    final sub = db.sources.watchLazy().listen((_) => writes++);
+    addTearDown(sub.cancel);
+
+    await refresh(_repoA);
+    await Future<void>.delayed(const Duration(milliseconds: 50));
+    expect((await db.sources.where().findAll()).map((s) => s.versionLast).toSet(), {'1.2.0'});
+    expect(writes, lessThanOrEqualTo(5));
+
+    writes = 0;
+    await refresh(_repoA);
+    await Future<void>.delayed(const Duration(milliseconds: 50));
+    expect(writes, 0);
+  });
+
   test('làm mới kho không khựng dù tiện ích đã cài có mã lớn', () async {
     final code = 'x' * (2 << 20);
     await db.writeTxn(() => db.sources.putAll([
