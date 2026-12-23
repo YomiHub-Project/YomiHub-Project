@@ -30,6 +30,14 @@ opencfg(){ tap 1250 2660; sleep 2; $A shell "input swipe 720 2200 720 900 200"; 
 # ve tab Thu vien Phim tu man cai dat con
 tolib(){ for i in 1 2 3; do back; sleep 0.8; done; tap 185 2660; sleep 1.5; tap 530 172; sleep 2; }
 # trong trinh phat: mo bang Cai dat > Shader, cuon xuong cuoi (nut dieu khien an/hien thay phien nen phai thu lai)
-openshader(){ for i in 1 2 3; do fg; $A shell "sleep 5; input tap 720 700; sleep 1.1; input tap 1210 2774; sleep 1.5; input tap 400 2532; sleep 1.3"; $A exec-out screencap -p > "$EV/PRIVATE_os.png"; if python -c "
-import sys; from PIL import Image,ImageStat
-sys.exit(0 if ImageStat.Stat(Image.open(sys.argv[1]).convert('L').crop((0,2300,1440,2900))).mean[0]>200 else 1)" "$EV/PRIVATE_os.png"; then echo "bang shader (lan $i)"; return; fi; done; echo "KHONG mo duoc bang shader"; }
+openshader(){ fg; $A shell "sleep 7; input tap 720 700; sleep 0.7; input tap 1205 2766; sleep 1.3; input tap 400 2532; sleep 1.3; input swipe 720 2700 720 1700 250; sleep 1"; }
+# chup lien tuc: loat <so anh> [so cot]; ghep nho vao PRIVATE_nho_op.png, in gio cua tung anh va do sang vung hinh
+loat(){ rm -f "$TEMP"/b074/s*.png; for i in $(seq -w 1 $1); do $A exec-out screencap -p > "$TEMP/b074/s$i.png"; echo -n "$i=$($A shell date +%M:%S | tr -d '\r') "; sleep ${3:-0.7}; done; echo; python - "$TEMP/b074" "$(cygpath -w "$EV")" ${2:-9} <<'P'
+import sys,glob
+from PIL import Image,ImageStat
+fs=sorted(glob.glob(sys.argv[1]+'/s*.png')); n=int(sys.argv[3]); w=1485//n; h=int(w*2.05); c=Image.new('RGB',(n*w,((len(fs)+n-1)//n)*(h+7)))
+for k,f in enumerate(fs):
+    i=Image.open(f).convert('RGB'); print('%.0f'%ImageStat.Stat(i.convert('L').crop((0,1000,1440,1900))).mean[0],end=' '); c.paste(i.resize((w-3,h)),((k%n)*w,k//n*(h+7)))
+print(); c.save(sys.argv[2]+'/PRIVATE_nho_op.png')
+P
+}
