@@ -187,6 +187,8 @@ class YomiHttp2Proxy {
     }
   }
 
+  static const Set<String> _rangeHeaders = {'range', 'if-range'};
+
   static const Set<String> _hopByHop = {
     'host',
     'connection',
@@ -269,7 +271,11 @@ class YomiHttp2Proxy {
         ..followRedirects = true
         ..maxRedirects = 8;
 
+      // A playlist is rewritten below, so a byte range of the original would
+      // point at the wrong bytes: always fetch and answer the whole of it.
+      final playlistUrl = target.path.toLowerCase().endsWith('.m3u8');
       reqHeaders.forEach((k, v) {
+        if (playlistUrl && _rangeHeaders.contains(k.toLowerCase())) return;
         if (!_hopByHop.contains(k.toLowerCase())) {
           upstreamReq.headers[k] = v;
         }
@@ -282,6 +288,7 @@ class YomiHttp2Proxy {
         final v = request.headers.value(name);
         if (v != null &&
             v.isNotEmpty &&
+            !(playlistUrl && _rangeHeaders.contains(name)) &&
             !upstreamReq.headers.keys.any(
               (k) => k.toLowerCase() == name.toLowerCase(),
             )) {
@@ -324,6 +331,18 @@ class YomiHttp2Proxy {
             ? rewritePlaylist(text, effectiveBase, enc, port: activePort)
             : text;
         final encoded = utf8.encode(bodyText);
+        // The length and validators above describe the original file. With
+        // its `Content-Range` mpv stopped reading after that many bytes and
+        // took a 10-minute episode for a live stream (0.7.4).
+        if (response.statusCode == HttpStatus.partialContent) {
+          response.statusCode = HttpStatus.ok;
+        }
+        const [
+          HttpHeaders.contentRangeHeader,
+          HttpHeaders.acceptRangesHeader,
+          HttpHeaders.etagHeader,
+          HttpHeaders.lastModifiedHeader,
+        ].forEach(response.headers.removeAll);
         response.contentLength = encoded.length;
         responseStarted = true;
         response.add(encoded);
