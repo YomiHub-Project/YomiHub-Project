@@ -1739,7 +1739,7 @@
   "Khi nhà mạng chặn một trang (lỗi TLS/DNS), tiện ích tự thử lại qua Tor – kể cả tiện ích ngoài Phạm vi VPN": "통신사가 사이트를 차단하면(TLS/DNS 오류) 확장 기능이 Tor로 다시 시도합니다 – VPN 범위 밖의 확장 기능도 포함",
   "Trang nguồn trả về dữ liệu không đúng định dạng (trang đổi giao diện, bị chặn hoặc cần vượt Cloudflare): mở bằng WebView, bật VPN/Tor hoặc thử lại sau.": "소스가 예상과 다른 형식의 데이터를 반환했습니다(사이트 변경·차단·Cloudflare 확인). WebView로 열거나 VPN/Tor를 켜거나 나중에 다시 시도하세요.",
   "Tiện ích này cần trình duyệt ẩn (headless browser) của Mangayomi để tải trang; hãy dùng tiện ích cùng trang ở kho khác (vd. LNReader) hoặc mở bằng WebView.": "이 확장 기능은 Mangayomi의 헤드리스 브라우저가 필요합니다. 다른 저장소의 같은 사이트 확장 기능(예: LNReader)을 쓰거나 WebView로 여세요.",
-  "Chứng chỉ SSL của trang không hợp lệ hoặc thiếu chứng chỉ trung gian: trang có thể đã đổi tên miền – dùng \"Đổi URL\" trong trang tiện ích, hoặc thử lại qua VPN/Tor.": "사이트의 SSL 인증서가 잘못되었거나 중간 인증서가 없습니다. 도메인이 바뀌었을 수 있으니 확장 기능 페이지의 \"Đổi URL\"을 쓰거나 VPN/Tor로 다시 시도하세요.",
+  "Chứng chỉ SSL của trang không hợp lệ hoặc thiếu chứng chỉ trung gian: trang có thể đã đổi tên miền – dùng \"Đổi URL\" trong trang tiện ích, hoặc thử lại qua VPN/Tor.": "사이트의 SSL 인증서가 잘못되었거나 중간 인증서가 없습니다. 도메인이 바뀌었을 수 있으니 확장 기능 페이지의 \"URL 변경\"을 쓰거나 VPN/Tor로 다시 시도하세요.",
   "Nhà mạng có thể đang chặn trang này. Bật Tor trong \"VPN & DNS\" – YomiHub tự chuyển tiện ích sang Tor khi phát hiện trang bị chặn (tùy chọn \"Tự chuyển qua Tor khi trang bị chặn\").": "통신사가 이 사이트를 차단하고 있을 수 있습니다. \"VPN & DNS\"에서 Tor를 켜면 차단 감지 시 YomiHub가 확장 기능을 자동으로 Tor로 전환합니다.",
   "Đã hợp nhất · {p0} nguồn": "병합됨 · 소스 {p0}개",
   "Đọc từ tiện ích trong bộ hợp nhất": "병합 세트의 확장 기능에서 읽기",

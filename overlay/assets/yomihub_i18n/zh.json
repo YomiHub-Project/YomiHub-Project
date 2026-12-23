@@ -1739,7 +1739,7 @@
   "Khi nhà mạng chặn một trang (lỗi TLS/DNS), tiện ích tự thử lại qua Tor – kể cả tiện ích ngoài Phạm vi VPN": "当运营商屏蔽网站（TLS/DNS 错误）时，扩展会改走 Tor 重试 —— 包括 VPN 范围以外的扩展",
   "Trang nguồn trả về dữ liệu không đúng định dạng (trang đổi giao diện, bị chặn hoặc cần vượt Cloudflare): mở bằng WebView, bật VPN/Tor hoặc thử lại sau.": "来源返回了格式不正确的数据（网站改版、被屏蔽或需要通过 Cloudflare）：请用 WebView 打开、开启 VPN/Tor 或稍后重试。",
   "Tiện ích này cần trình duyệt ẩn (headless browser) của Mangayomi để tải trang; hãy dùng tiện ích cùng trang ở kho khác (vd. LNReader) hoặc mở bằng WebView.": "此扩展需要 Mangayomi 的无头浏览器才能加载页面；请使用其他仓库中同一网站的扩展（如 LNReader）或用 WebView 打开。",
-  "Chứng chỉ SSL của trang không hợp lệ hoặc thiếu chứng chỉ trung gian: trang có thể đã đổi tên miền – dùng \"Đổi URL\" trong trang tiện ích, hoặc thử lại qua VPN/Tor.": "网站的 SSL 证书无效或缺少中间证书：网站可能已更换域名 —— 请在扩展页面使用“Đổi URL”，或通过 VPN/Tor 重试。",
+  "Chứng chỉ SSL của trang không hợp lệ hoặc thiếu chứng chỉ trung gian: trang có thể đã đổi tên miền – dùng \"Đổi URL\" trong trang tiện ích, hoặc thử lại qua VPN/Tor.": "网站的 SSL 证书无效或缺少中间证书：网站可能已更换域名 —— 请在扩展页面使用“更改 URL”，或通过 VPN/Tor 重试。",
   "Nhà mạng có thể đang chặn trang này. Bật Tor trong \"VPN & DNS\" – YomiHub tự chuyển tiện ích sang Tor khi phát hiện trang bị chặn (tùy chọn \"Tự chuyển qua Tor khi trang bị chặn\").": "运营商可能屏蔽了此网站。请在“VPN & DNS”中开启 Tor —— 检测到屏蔽时 YomiHub 会自动让扩展改走 Tor。",
   "Đã hợp nhất · {p0} nguồn": "已合并 · {p0} 个来源",
   "Đọc từ tiện ích trong bộ hợp nhất": "从合并组中的扩展阅读",
