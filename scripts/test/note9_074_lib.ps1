@@ -30,3 +30,17 @@ function Get-N9Main {
   $c = (N9 "cmd package resolve-activity --brief $Pkg" | Select-Object -Last 1).Trim()
   $c.Split('/')[1]
 }
+
+# Do do muot tu SurfaceFlinger (127 khung gan nhat cua SurfaceView Flutter): khoang cach giua cac khung khi dang cuon.
+function Get-N9Layer { (N9 "dumpsys SurfaceFlinger --list" | Where-Object { $_ -like "SurfaceView - $Pkg/*" } | Select-Object -Last 1).Trim() }
+function Measure-N9Swipe([int]$count = 6, [int]$y1 = 2200, [int]$y2 = 900, [int]$ms = 220) {
+  Assert-N9App
+  $l = Get-N9Layer
+  $sw = (1..$count | ForEach-Object { "input swipe 720 $y1 720 $y2 $ms" }) -join '; '
+  N9 "dumpsys SurfaceFlinger --latency-clear '$l'; $sw" | Out-Null
+  $rows = N9 "dumpsys SurfaceFlinger --latency '$l'" | Select-Object -Skip 1 | ForEach-Object { $p = $_ -split '\s+'; if ($p.Count -ge 3 -and $p[1] -match '^\d+$' -and $p[1] -ne '0' -and [double]$p[1] -lt 9e18) { [double]$p[1] / 1e6 } }
+  $d = for ($i = 1; $i -lt $rows.Count; $i++) { $rows[$i] - $rows[$i-1] }
+  $s = $d | Sort-Object
+  if (-not $s) { return 'khong co khung' }
+  'khung={0} trungvi={1:N1}ms p90={2:N1}ms lonnhat={3:N0}ms >33ms={4} >100ms={5}' -f $rows.Count, $s[[int]($s.Count/2)], $s[[int]($s.Count*0.9)], $s[-1], @($d | Where-Object { $_ -gt 33.5 }).Count, @($d | Where-Object { $_ -gt 100 }).Count
+}
