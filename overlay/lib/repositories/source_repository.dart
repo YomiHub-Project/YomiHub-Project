@@ -75,6 +75,58 @@ class SourceRepository {
 
   Future<Source?> findByIdAsync(int id) => isar.sources.get(id);
 
+  /// 0.7.4: installed flag + version of every known source, without the
+  /// sources themselves. A repository refresh used to read each full row
+  /// (an installed APK extension is several MB of base64) just to compare
+  /// versions. One read transaction, so the lists line up.
+  Future<Map<int, ({bool isAdded, String? version, bool badIcon})>>
+  versionIndexAsync() => isar.txn(() async {
+    final ids = await isar.sources.where().idProperty().findAll();
+    final added = await isar.sources.where().isAddedProperty().findAll();
+    final versions = await isar.sources.where().versionProperty().findAll();
+    final badIcons = (await isar.sources
+            .filter()
+            .iconUrlContains('ranchName')
+            .idProperty()
+            .findAll())
+        .toSet();
+    return {
+      for (var i = 0; i < ids.length; i++)
+        ids[i]: (
+          isAdded: added[i] ?? false,
+          version: versions[i],
+          badIcon: badIcons.contains(ids[i]),
+        ),
+    };
+  });
+
+  /// 0.7.4: id / installed / obsolete of the non-local sources that came from
+  /// the repository [jsonUrl], without loading the sources.
+  Future<List<({int id, bool isAdded, bool isObsolete})>> repoRowsLiteAsync(
+    ItemType itemType,
+    String? jsonUrl,
+  ) => isar.txn(() async {
+    QueryBuilder<Source, Source, QAfterFilterCondition> q() => isar.sources
+        .filter()
+        .itemTypeEqualTo(itemType)
+        .isLocalEqualTo(false)
+        .repo((r) => r.jsonUrlEqualTo(jsonUrl));
+    final ids = await q().idProperty().findAll();
+    final added = await q().isAddedProperty().findAll();
+    final obsolete = await q().isObsoleteProperty().findAll();
+    return [
+      for (var i = 0; i < ids.length; i++)
+        (
+          id: ids[i],
+          isAdded: added[i] ?? false,
+          isObsolete: obsolete[i] ?? false,
+        ),
+    ];
+  });
+
+  Future<List<Source>> getAllByIdsAsync(List<int> ids) async =>
+      (await isar.sources.getAll(ids)).nonNulls.toList();
+
   List<Source> getAllOrInstalled({bool installedOnly = false}) {
     var sourcesFilter = isar.sources.filter().idIsNotNull();
     if (installedOnly) {
@@ -82,14 +134,6 @@ class SourceRepository {
     }
     return sourcesFilter.findAllSync();
   }
-
-  Future<List<Source>> getNonLocalByItemType(ItemType itemType) => isar.sources
-      .filter()
-      .idIsNotNull()
-      .itemTypeEqualTo(itemType)
-      .and()
-      .isLocalEqualTo(false)
-      .findAll();
 
   Source? findByNameAndLang(String? name, String? lang) =>
       isar.sources.filter().nameEqualTo(name).langEqualTo(lang).findFirstSync();
@@ -224,9 +268,11 @@ class SourceRepository {
 
   // Stamps updatedAt for callers that just want to persist a mutated Source
   // they already hold, without setting the timestamp themselves.
-  Future<void> save(Source source) => isar.writeTxnSyncSafe(() {
+  // 0.7.4: asynchronous, a synchronous transaction blocks the UI thread while
+  // another isolate is writing.
+  Future<void> save(Source source) => isar.writeTxnQ(() async {
     source.updatedAt = DateTime.now().millisecondsSinceEpoch;
-    isar.sources.putSync(source);
+    await isar.sources.put(source);
   });
 
   Future<void> delete(int id) =>
@@ -260,7 +306,7 @@ class SourceRepository {
       }));
 
   Future<void> putAll(List<Source> sources) =>
-      isar.writeTxnSyncSafe(() => isar.sources.putAllSync(sources));
+      isar.writeTxnQ(() => isar.sources.putAll(sources));
 
   Future<void> deleteAll(List<int> ids) =>
       dbWriteQueue.run(() => isar.writeTxnQ(() => isar.sources.deleteAll(ids)));
