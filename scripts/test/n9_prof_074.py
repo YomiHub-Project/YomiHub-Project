@@ -28,13 +28,13 @@ def grab():
         fn=[]
         for f in r['functions']:
             g=f['function']; o=g.get('owner') or {}; c=o.get('name','') if o.get('type')=='@Class' else ''
-            u=re.sub(r'.*?(package:|dart:)',r'\1',f.get('resolvedUrl') or '')
-            fn.append((c+'.' if c else '')+g.get('name','?')+(' ['+u.replace('package:mangayomi/','mg:')+']' if u else ' [native]'))
+            u=f.get('resolvedUrl') or ''; u=re.sub(r'^.*?build/mangayomi/lib/','package:mangayomi/',u); u=re.sub(r'^org-dartlang-sdk:.*/lib/','dart:',u); u=re.sub(r'^file:.*/(pub\.dev|flutter/packages)/','',u)
+            fn.append((c+'.' if c else '')+re.sub(r'/data/app/\S*/','',g.get('name','?'))+(' ['+u.replace('package:mangayomi/','mg:')+']' if u else ' [native]'))
         names[iso['id']]=iso['name']; info[iso['id']]=r.get('samplePeriod')
         for s in r['samples']: st[iso['id']][(s['tid'],s['timestamp'])]=(tuple(fn[i] for i in s['stack']),s.get('vmTag',''))
 now=lambda: call('getVMTimelineMicros')['timestamp']
 k0=now()-int((time.time()-t0)*1e6)   # luc bam mo app theo dong ho VM
-for t in (18,32,B+2):
+for t in ((B+2,) if len(sys.argv)<5 else tuple(float(x) for x in sys.argv[4].split(','))):
     time.sleep(max(0,t-(time.time()-t0))); c=time.time(); grab(); print('lay o %.0fs, mat %.1fs'%(t,time.time()-c))
 out=[f'# {name}: {A:.0f}-{B:.0f} s sau khi mo, so mau theo isolate']
 for i in sorted(st,key=lambda i:-len(st[i])):
@@ -42,6 +42,10 @@ for i in sorted(st,key=lambda i:-len(st[i])):
     out.append(f'\n## {names[i]} – {len(sel)} mau trong khung, chu ky {info[i]} us'); 
     if not sel: continue
     sec=Counter(int((k[1]-k0)/1e6)//5*5 for k,_ in sel); out.append('mau moi 5 giay: '+' '.join(f'{a}s:{sec[a]}' for a in sorted(sec)))
+    for w in sys.argv[5].split(',') if len(sys.argv)>5 else ('_sourceDeserialize','_mangaDeserialize','_chapterDeserialize','_historyDeserialize','_updateDeserialize'):
+        cc=Counter(int((k[1]-k0)/1e6)//5*5 for k,v in sel if any(w in f for f in v[0]))
+        if cc: out.append(f'  {w}: {sum(cc.values())} mau = '+' '.join(f'{a}s:{cc[a]}' for a in sorted(cc)))
+    tt=Counter(k[0] for k,_ in sel); out.append('  theo luong (tid): '+' '.join(f'{a}:{b}' for a,b in tt.most_common(6)))
     ex,inc,ch=Counter(),Counter(),Counter()
     for _,(s,tag) in sel:
         if not s: ex[f'<{tag}>']+=1; continue
