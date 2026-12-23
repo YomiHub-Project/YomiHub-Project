@@ -2212,5 +2212,7 @@
   "Mục truyện cần di chuyển nguồn (Migrate): mở trang chi tiết truyện → menu ⋮ → Di chuyển (Migrate) sang nguồn mới hoặc cập nhật lại cùng nguồn.": "Denne oppføringen må migreres (Migrate): åpne titteldetaljer -> meny ⋮ -> Migrer til en ny kilde eller migrer på nytt i samme kilde.",
   "Danh sách chương trên nguồn đã thay đổi: mở trang chi tiết truyện và kéo xuống để làm mới danh sách chương (hoặc mở WebView / đổi nguồn).": "Kildens kapitelliste har endret seg: åpne titteldetaljer og dra ned for å oppdatere kapitler (eller åpne WebView / bytt kilde).",
   "Máy chủ nguồn hoặc tiện ích trả lỗi (HTTP 500): thử làm mới danh sách chương, mở WebView hoặc đổi/di chuyển nguồn.": "Kildeserveren eller utvidelsen returnerte HTTP 500: prøv å oppdatere kapitler, åpne WebView eller bytte/migrere kilde.",
-  "Không có quyền đọc thư mục: {p0}": "Ingen tillatelse til å lese mappen: {p0}"
+  "Không có quyền đọc thư mục: {p0}": "Ingen tillatelse til å lese mappen: {p0}",
+  "Sao lưu kho tiện ích": "Sikkerhetskopier utvidelsesarkiver",
+  "Sao lưu nhóm tiện ích đã hợp nhất": "Sikkerhetskopier sammenslåtte utvidelsesgrupper"
 }

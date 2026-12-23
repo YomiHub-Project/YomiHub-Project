@@ -2212,5 +2212,7 @@
   "Mục truyện cần di chuyển nguồn (Migrate): mở trang chi tiết truyện → menu ⋮ → Di chuyển (Migrate) sang nguồn mới hoặc cập nhật lại cùng nguồn.": "ಈ ನಮೂದಿಗೆ ವಲಸೆ (Migrate) ಅಗತ್ಯವಿದೆ: ಶೀರ್ಷಿಕೆಯ ವಿವರಗಳನ್ನು ತೆರೆಯಿರಿ -> ಮೆನು ⋮ -> ಹೊಸ ಮೂಲಕ್ಕೆ ವಲಸೆ ಮಾಡಿ ಅಥವಾ ಅದೇ ಮೂಲದಲ್ಲಿ ಮರು-ವಲಸೆ ಮಾಡಿ.",
   "Danh sách chương trên nguồn đã thay đổi: mở trang chi tiết truyện và kéo xuống để làm mới danh sách chương (hoặc mở WebView / đổi nguồn).": "ಮೂಲದ ಅಧ್ಯಾಯ ಪಟ್ಟಿಯು ಬದಲಾಗಿದೆ: ಅಧ್ಯಾಯಗಳನ್ನು ರಿಫ್ರೆಶ್ ಮಾಡಲು ಶೀರ್ಷಿಕೆಯ ವಿವರಗಳನ್ನು ತೆರೆದು ಕೆಳಗೆ ಎಳೆಯಿರಿ (ಅಥವಾ WebView ತೆರೆಯಿರಿ / ಮೂಲವನ್ನು ಬದಲಾಯಿಸಿ).",
   "Máy chủ nguồn hoặc tiện ích trả lỗi (HTTP 500): thử làm mới danh sách chương, mở WebView hoặc đổi/di chuyển nguồn.": "ಮೂಲ ಸರ್ವರ್ ಅಥವಾ ವಿಸ್ತರಣೆ HTTP 500 ಹಿಂತಿರುಗಿಸಿದೆ: ಅಧ್ಯಾಯಗಳನ್ನು ರಿಫ್ರೆಶ್ ಮಾಡಲು, WebView ತೆರೆಯಲು ಅಥವಾ ಮೂಲವನ್ನು ಬದಲಾಯಿಸಲು/ವಲಸೆ ಮಾಡಲು ಪ್ರಯತ್ನಿಸಿ.",
-  "Không có quyền đọc thư mục: {p0}": "ಫೋಲ್ಡರ್ ಓದಲು ಅನುಮತಿ ಇಲ್ಲ: {p0}"
+  "Không có quyền đọc thư mục: {p0}": "ಫೋಲ್ಡರ್ ಓದಲು ಅನುಮತಿ ಇಲ್ಲ: {p0}",
+  "Sao lưu kho tiện ích": "ವಿಸ್ತರಣೆ ರೆಪೊಸಿಟರಿಗಳನ್ನು ಬ್ಯಾಕಪ್ ಮಾಡಿ",
+  "Sao lưu nhóm tiện ích đã hợp nhất": "ವಿಲೀನಗೊಂಡ ವಿಸ್ತರಣೆ ಗುಂಪುಗಳನ್ನು ಬ್ಯಾಕಪ್ ಮಾಡಿ"
 }

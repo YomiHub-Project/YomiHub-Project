@@ -558,6 +558,10 @@ Future<void> restoreBackup(
                           : _preserveDeviceLocalSettings(
                               settings,
                               currentSettings,
+                              // 0.7.4: bản sao lưu YomiHub tắt "Sao lưu kho
+                              // tiện ích" → không xoá kho đang có trên máy.
+                              keepRepos: yomiExtras is Map &&
+                                  !yomiExtras.containsKey('repos'),
                             ),
                     )
                     .toList(),
@@ -1423,7 +1427,17 @@ Future<List<T>?> _mapJsonInBatches<T>(
   return out;
 }
 
-Settings _preserveDeviceLocalSettings(Settings incoming, Settings current) {
+Settings _preserveDeviceLocalSettings(
+  Settings incoming,
+  Settings current, {
+  bool keepRepos = false,
+}) {
+  if (keepRepos) {
+    incoming
+      ..mangaExtensionsRepo = current.mangaExtensionsRepo
+      ..animeExtensionsRepo = current.animeExtensionsRepo
+      ..novelExtensionsRepo = current.novelExtensionsRepo;
+  }
   return incoming
     ..id = current.id
     ..cookiesList = (incoming.cookiesList?.isNotEmpty ?? false)

@@ -2212,5 +2212,7 @@
   "Mục truyện cần di chuyển nguồn (Migrate): mở trang chi tiết truyện → menu ⋮ → Di chuyển (Migrate) sang nguồn mới hoặc cập nhật lại cùng nguồn.": "ਇਸ ਐਂਟਰੀ ਨੂੰ ਮਾਈਗ੍ਰੇਟ (Migrate) ਕਰਨ ਦੀ ਲੋੜ ਹੈ: ਸਿਰਲੇਖ ਦੇ ਵੇਰਵੇ ਖੋਲ੍ਹੋ -> ਮੀਨੂ ⋮ -> ਨਵੇਂ ਸਰੋਤ ਵਿੱਚ ਮਾਈਗ੍ਰੇਟ ਕਰੋ ਜਾਂ ਉਸੇ ਸਰੋਤ ਵਿੱਚ ਮੁੜ-ਮਾਈਗ੍ਰੇਟ ਕਰੋ।",
   "Danh sách chương trên nguồn đã thay đổi: mở trang chi tiết truyện và kéo xuống để làm mới danh sách chương (hoặc mở WebView / đổi nguồn).": "ਸਰੋਤ ਦੀ ਅਧਿਆਇ ਸੂਚੀ ਬਦਲ ਗਈ ਹੈ: ਅਧਿਆਇਆਂ ਨੂੰ ਤਰੋਤਾਜ਼ਾ ਕਰਨ ਲਈ ਸਿਰਲੇਖ ਦੇ ਵੇਰਵੇ ਖੋਲ੍ਹੋ ਅਤੇ ਹੇਠਾਂ ਖਿੱਚੋ (ਜਾਂ WebView ਖੋਲ੍ਹੋ / ਸਰੋਤ ਬਦਲੋ)।",
   "Máy chủ nguồn hoặc tiện ích trả lỗi (HTTP 500): thử làm mới danh sách chương, mở WebView hoặc đổi/di chuyển nguồn.": "ਸਰੋਤ ਸਰਵਰ ਜਾਂ ਐਕਸਟੈਂਸ਼ਨ ਨੇ HTTP 500 ਵਾਪਸ ਕੀਤਾ: ਅਧਿਆਇਆਂ ਨੂੰ ਤਰੋਤਾਜ਼ਾ ਕਰਨ, WebView ਖੋਲ੍ਹਣ, ਜਾਂ ਸਰੋਤ ਬਦਲਣ/ਮਾਈਗ੍ਰੇਟ ਕਰਨ ਦੀ ਕੋਸ਼ਿਸ਼ ਕਰੋ।",
-  "Không có quyền đọc thư mục: {p0}": "ਫੋਲਡਰ ਪੜ੍ਹਨ ਦੀ ਇਜਾਜ਼ਤ ਨਹੀਂ ਹੈ: {p0}"
+  "Không có quyền đọc thư mục: {p0}": "ਫੋਲਡਰ ਪੜ੍ਹਨ ਦੀ ਇਜਾਜ਼ਤ ਨਹੀਂ ਹੈ: {p0}",
+  "Sao lưu kho tiện ích": "ਐਕਸਟੈਂਸ਼ਨ ਰਿਪੋਜ਼ਟਰੀਆਂ ਦਾ ਬੈਕਅੱਪ ਲਓ",
+  "Sao lưu nhóm tiện ích đã hợp nhất": "ਮਿਲਾਏ ਗਏ ਐਕਸਟੈਂਸ਼ਨ ਗਰੁੱਪਾਂ ਦਾ ਬੈਕਅੱਪ ਲਓ"
 }

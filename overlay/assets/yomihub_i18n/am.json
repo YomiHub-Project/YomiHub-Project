@@ -2212,5 +2212,7 @@
   "Mục truyện cần di chuyển nguồn (Migrate): mở trang chi tiết truyện → menu ⋮ → Di chuyển (Migrate) sang nguồn mới hoặc cập nhật lại cùng nguồn.": "ይህ ግቤት ማዛወር (Migrate) ያስፈልገዋል፦ የርዕስ ዝርዝሮችን ይክፈቱ -> ምናሌ ⋮ -> ወደ አዲስ ምንጭ ያዛውሩ ወይም በተመሳሳይ ምንጭ ውስጥ እንደገና ያዛውሩ።",
   "Danh sách chương trên nguồn đã thay đổi: mở trang chi tiết truyện và kéo xuống để làm mới danh sách chương (hoặc mở WebView / đổi nguồn).": "የምንጩ የምዕራፎች ዝርዝር ተቀይሯል፦ ምዕራፎችን ለማደስ የርዕስ ዝርዝሮችን ይክፈቱና ወደ ታች ይጎትቱ (ወይም WebView ይክፈቱ / ምንጭ ይቀይሩ)።",
   "Máy chủ nguồn hoặc tiện ích trả lỗi (HTTP 500): thử làm mới danh sách chương, mở WebView hoặc đổi/di chuyển nguồn.": "የምንጭ አገልጋዩ ወይም ቅጥያው HTTP 500 ስህተት መልሷል፦ ምዕራፎችን ማደስ፣ WebView መክፈት ወይም ምንጭ መቀየር/ማዛወር ይሞክሩ።",
-  "Không có quyền đọc thư mục: {p0}": "አቃፊውን ለማንበብ ፈቃድ የለም፦ {p0}"
+  "Không có quyền đọc thư mục: {p0}": "አቃፊውን ለማንበብ ፈቃድ የለም፦ {p0}",
+  "Sao lưu kho tiện ích": "የኤክስቴንሽን ማከማቻዎችን ምትኬ ያስቀምጡ",
+  "Sao lưu nhóm tiện ích đã hợp nhất": "የተዋሃዱ የኤክስቴንሽን ቡድኖችን ምትኬ ያስቀምጡ"
 }

@@ -2212,5 +2212,7 @@
   "Mục truyện cần di chuyển nguồn (Migrate): mở trang chi tiết truyện → menu ⋮ → Di chuyển (Migrate) sang nguồn mới hoặc cập nhật lại cùng nguồn.": "यो प्रविष्टिलाई माइग्रेट (Migrate) गर्न आवश्यक छ: शीर्षक विवरण खोल्नुहोस् -> मेनु ⋮ -> नयाँ स्रोतमा माइग्रेट गर्नुहोस् वा सोही स्रोतभित्र पुन: माइग्रेट गर्नुहोस्।",
   "Danh sách chương trên nguồn đã thay đổi: mở trang chi tiết truyện và kéo xuống để làm mới danh sách chương (hoặc mở WebView / đổi nguồn).": "स्रोतको अध्याय सूची परिवर्तन भएको छ: अध्यायहरू ताजा गर्न शीर्षक विवरण खोलेर तल तान्नुहोस् (वा WebView खोल्नुहोस् / स्रोत बदल्नुहोस्)।",
   "Máy chủ nguồn hoặc tiện ích trả lỗi (HTTP 500): thử làm mới danh sách chương, mở WebView hoặc đổi/di chuyển nguồn.": "स्रोत सर्भर वा एक्सटेन्सनले HTTP 500 फर्कायो: अध्यायहरू ताजा गर्ने, WebView खोल्ने वा स्रोत बदल्ने/माइग्रेट गर्ने प्रयास गर्नुहोस्।",
-  "Không có quyền đọc thư mục: {p0}": "फोल्डर पढ्ने अनुमति छैन: {p0}"
+  "Không có quyền đọc thư mục: {p0}": "फोल्डर पढ्ने अनुमति छैन: {p0}",
+  "Sao lưu kho tiện ích": "विस्तार रिपोजिटरीहरू ब्याकअप लिनुहोस्",
+  "Sao lưu nhóm tiện ích đã hợp nhất": "मर्ज गरिएका विस्तार समूहहरू ब्याकअप लिनुहोस्"
 }

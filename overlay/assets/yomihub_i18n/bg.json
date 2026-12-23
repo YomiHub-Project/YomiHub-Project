@@ -2212,5 +2212,7 @@
   "Mục truyện cần di chuyển nguồn (Migrate): mở trang chi tiết truyện → menu ⋮ → Di chuyển (Migrate) sang nguồn mới hoặc cập nhật lại cùng nguồn.": "Този запис изисква миграция (Migrate): отворете подробностите за заглавието -> меню ⋮ -> Мигриране към нов източник или повторна миграция в същия източник.",
   "Danh sách chương trên nguồn đã thay đổi: mở trang chi tiết truyện và kéo xuống để làm mới danh sách chương (hoặc mở WebView / đổi nguồn).": "Списъкът с глави в източника се е променил: отворете подробностите за заглавието и дръпнете надолу за опресняване (или отворете WebView / сменете източника).",
   "Máy chủ nguồn hoặc tiện ích trả lỗi (HTTP 500): thử làm mới danh sách chương, mở WebView hoặc đổi/di chuyển nguồn.": "Сървърът на източника или разширението върна HTTP 500: опитайте да опресните главите, да отворите WebView или да смените/мигрирате източника.",
-  "Không có quyền đọc thư mục: {p0}": "Няма разрешение за четене на папката: {p0}"
+  "Không có quyền đọc thư mục: {p0}": "Няма разрешение за четене на папката: {p0}",
+  "Sao lưu kho tiện ích": "Архивиране на хранилищата с разширения",
+  "Sao lưu nhóm tiện ích đã hợp nhất": "Архивиране на обединените групи разширения"
 }

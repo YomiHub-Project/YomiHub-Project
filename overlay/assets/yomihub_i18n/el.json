@@ -2212,5 +2212,7 @@
   "Mục truyện cần di chuyển nguồn (Migrate): mở trang chi tiết truyện → menu ⋮ → Di chuyển (Migrate) sang nguồn mới hoặc cập nhật lại cùng nguồn.": "Αυτή η καταχώριση χρειάζεται μετεγκατάσταση (Migrate): ανοίξτε τις λεπτομέρειες τίτλου -> μενού ⋮ -> Μετεγκατάσταση σε νέα πηγή ή εκ νέου μετεγκατάσταση στην ίδια πηγή.",
   "Danh sách chương trên nguồn đã thay đổi: mở trang chi tiết truyện và kéo xuống để làm mới danh sách chương (hoặc mở WebView / đổi nguồn).": "Η λίστα κεφαλαίων της πηγής άλλαξε: ανοίξτε τις λεπτομέρειες τίτλου και σύρετε προς τα κάτω για ανανέωση (ή ανοίξτε το WebView / αλλάξτε πηγή).",
   "Máy chủ nguồn hoặc tiện ích trả lỗi (HTTP 500): thử làm mới danh sách chương, mở WebView hoặc đổi/di chuyển nguồn.": "Ο διακομιστής πηγής ή η επέκταση επέστρεψε HTTP 500: δοκιμάστε να ανανεώσετε τα κεφάλαια, να ανοίξετε το WebView ή να αλλάξετε/μετεγκαταστήσετε πηγή.",
-  "Không có quyền đọc thư mục: {p0}": "Δεν υπάρχει άδεια ανάγνωσης του φακέλου: {p0}"
+  "Không có quyền đọc thư mục: {p0}": "Δεν υπάρχει άδεια ανάγνωσης του φακέλου: {p0}",
+  "Sao lưu kho tiện ích": "Δημιουργία αντιγράφων ασφαλείας αποθετηρίων επεκτάσεων",
+  "Sao lưu nhóm tiện ích đã hợp nhất": "Δημιουργία αντιγράφων ασφαλείας συγχωνευμένων ομάδων επεκτάσεων"
 }

@@ -2212,5 +2212,7 @@
   "Mục truyện cần di chuyển nguồn (Migrate): mở trang chi tiết truyện → menu ⋮ → Di chuyển (Migrate) sang nguồn mới hoặc cập nhật lại cùng nguồn.": "ഈ എൻട്രി മൈഗ്രേറ്റ് (Migrate) ചെയ്യേണ്ടതുണ്ട്: ശീർഷക വിശദാംശങ്ങൾ തുറക്കുക -> മെനു ⋮ -> പുതിയ ഉറവിടത്തിലേക്ക് മൈഗ്രേറ്റ് ചെയ്യുക അല്ലെങ്കിൽ അതേ ഉറവിടത്തിൽ വീണ്ടും മൈഗ്രേറ്റ് ചെയ്യുക.",
   "Danh sách chương trên nguồn đã thay đổi: mở trang chi tiết truyện và kéo xuống để làm mới danh sách chương (hoặc mở WebView / đổi nguồn).": "ഉറവിടത്തിലെ അധ്യായങ്ങളുടെ പട്ടിക മാറിയിരിക്കുന്നു: അധ്യായങ്ങൾ പുതുക്കാൻ ശീർഷക വിശദാംശങ്ങൾ തുറന്ന് താഴേക്ക് വലിക്കുക (അല്ലെങ്കിൽ WebView തുറക്കുക / ഉറവിടം മാറ്റുക).",
   "Máy chủ nguồn hoặc tiện ích trả lỗi (HTTP 500): thử làm mới danh sách chương, mở WebView hoặc đổi/di chuyển nguồn.": "ഉറവിട സെർവർ അല്ലെങ്കിൽ എക്സ്റ്റൻഷൻ HTTP 500 നൽകി: അധ്യായങ്ങൾ പുതുക്കാനോ WebView തുറക്കാനോ ഉറവിടം മാറ്റാൻ/മൈഗ്രേറ്റ് ചെയ്യാനോ ശ്രമിക്കുക.",
-  "Không có quyền đọc thư mục: {p0}": "ഫോൾഡർ വായിക്കാൻ അനുമതിയില്ല: {p0}"
+  "Không có quyền đọc thư mục: {p0}": "ഫോൾഡർ വായിക്കാൻ അനുമതിയില്ല: {p0}",
+  "Sao lưu kho tiện ích": "വിപുലീകരണ ശേഖരങ്ങൾ ബാക്കപ്പ് ചെയ്യുക",
+  "Sao lưu nhóm tiện ích đã hợp nhất": "ലയിപ്പിച്ച വിപുലീകരണ ഗ്രൂപ്പുകൾ ബാക്കപ്പ് ചെയ്യുക"
 }

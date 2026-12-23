@@ -2212,5 +2212,7 @@
   "Mục truyện cần di chuyển nguồn (Migrate): mở trang chi tiết truyện → menu ⋮ → Di chuyển (Migrate) sang nguồn mới hoặc cập nhật lại cùng nguồn.": "ეს ჩანაწერი საჭიროებს მიგრაციას (Migrate): გახსენით სათაურის დეტალები -> მენიუ ⋮ -> გადატანა ახალ წყაროზე ან ხელახალი მიგრაცია იმავე წყაროში.",
   "Danh sách chương trên nguồn đã thay đổi: mở trang chi tiết truyện và kéo xuống để làm mới danh sách chương (hoặc mở WebView / đổi nguồn).": "წყაროზე თავების სია შეიცვალა: გახსენით სათაურის დეტალები და განაახლეთ ქვემოთ ჩამოწევით (ან გახსენით WebView / შეცვალეთ წყარო).",
   "Máy chủ nguồn hoặc tiện ích trả lỗi (HTTP 500): thử làm mới danh sách chương, mở WebView hoặc đổi/di chuyển nguồn.": "წყაროს სერვერმა ან გაფართოებამ დააბრუნა HTTP 500: სცადეთ თავების განახლება, WebView-ს გახსნა ან წყაროს შეცვლა/მიგრაცია.",
-  "Không có quyền đọc thư mục: {p0}": "საქაღალდის წაკითხვის ნებართვა არ არის: {p0}"
+  "Không có quyền đọc thư mục: {p0}": "საქაღალდის წაკითხვის ნებართვა არ არის: {p0}",
+  "Sao lưu kho tiện ích": "გაფართოებების რეპოზიტორიების სარეზერვო კოპირება",
+  "Sao lưu nhóm tiện ích đã hợp nhất": "გაერთიანებული გაფართოებების ჯგუფების სარეზერვო კოპირება"
 }

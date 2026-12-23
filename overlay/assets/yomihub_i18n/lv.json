@@ -2212,5 +2212,7 @@
   "Mục truyện cần di chuyển nguồn (Migrate): mở trang chi tiết truyện → menu ⋮ → Di chuyển (Migrate) sang nguồn mới hoặc cập nhật lại cùng nguồn.": "Šim ierakstam nepieciešama migrēšana (Migrate): atveriet darba informāciju -> izvēlne ⋮ -> Migrēt uz jaunu avotu vai atkārtoti migrēt tajā pašā avotā.",
   "Danh sách chương trên nguồn đã thay đổi: mở trang chi tiết truyện và kéo xuống để làm mới danh sách chương (hoặc mở WebView / đổi nguồn).": "Avota nodaļu saraksts ir mainījies: atveriet darba informāciju un pavelciet uz leju, lai atsvaidzinātu (vai atveriet WebView / mainiet avotu).",
   "Máy chủ nguồn hoặc tiện ích trả lỗi (HTTP 500): thử làm mới danh sách chương, mở WebView hoặc đổi/di chuyển nguồn.": "Avota serveris vai paplašinājums atgrieza HTTP 500: mēģiniet atsvaidzināt nodaļas, atvērt WebView vai nomainīt/migrēt avotu.",
-  "Không có quyền đọc thư mục: {p0}": "Nav atļaujas lasīt mapi: {p0}"
+  "Không có quyền đọc thư mục: {p0}": "Nav atļaujas lasīt mapi: {p0}",
+  "Sao lưu kho tiện ích": "Dublēt paplašinājumu krātuves",
+  "Sao lưu nhóm tiện ích đã hợp nhất": "Dublēt apvienotās paplašinājumu grupas"
 }

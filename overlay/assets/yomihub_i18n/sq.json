@@ -2212,5 +2212,7 @@
   "Mục truyện cần di chuyển nguồn (Migrate): mở trang chi tiết truyện → menu ⋮ → Di chuyển (Migrate) sang nguồn mới hoặc cập nhật lại cùng nguồn.": "Ky artikull kërkon migrim (Migrate): hapni detajet e titullit -> menuja ⋮ -> Migro në një burim të ri ose rimigro brenda të njëjtit burim.",
   "Danh sách chương trên nguồn đã thay đổi: mở trang chi tiết truyện và kéo xuống để làm mới danh sách chương (hoặc mở WebView / đổi nguồn).": "Lista e kapitujve në burim ka ndryshuar: hapni detajet e titullit dhe tërhiqni poshtë për rifreskim (ose hapni WebView / ndërroni burimin).",
   "Máy chủ nguồn hoặc tiện ích trả lỗi (HTTP 500): thử làm mới danh sách chương, mở WebView hoặc đổi/di chuyển nguồn.": "Serveri i burimit ose shtesa ktheu HTTP 500: provoni të rifreskoni kapitujt, të hapni WebView ose të ndërroni/migroni burimin.",
-  "Không có quyền đọc thư mục: {p0}": "Nuk ka leje për të lexuar dosjen: {p0}"
+  "Không có quyền đọc thư mục: {p0}": "Nuk ka leje për të lexuar dosjen: {p0}",
+  "Sao lưu kho tiện ích": "Kopje rezervë e depove të shtesave",
+  "Sao lưu nhóm tiện ích đã hợp nhất": "Kopje rezervë e grupeve të bashkuara të shtesave"
 }

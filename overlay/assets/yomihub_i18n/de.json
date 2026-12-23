@@ -2212,5 +2212,7 @@
   "Mục truyện cần di chuyển nguồn (Migrate): mở trang chi tiết truyện → menu ⋮ → Di chuyển (Migrate) sang nguồn mới hoặc cập nhật lại cùng nguồn.": "Dieser Eintrag muss migriert werden (Migrate): Öffnen Sie die Titeldetails -> Menü ⋮ -> Zu einer neuen Quelle migrieren oder innerhalb derselben Quelle erneut migrieren.",
   "Danh sách chương trên nguồn đã thay đổi: mở trang chi tiết truyện và kéo xuống để làm mới danh sách chương (hoặc mở WebView / đổi nguồn).": "Die Kapitelliste der Quelle hat sich geändert: Öffnen Sie die Titeldetails und ziehen Sie nach unten zum Aktualisieren (oder öffnen Sie WebView / wechseln Sie die Quelle).",
   "Máy chủ nguồn hoặc tiện ích trả lỗi (HTTP 500): thử làm mới danh sách chương, mở WebView hoặc đổi/di chuyển nguồn.": "Der Quellserver oder die Erweiterung hat HTTP 500 zurückgegeben: Versuchen Sie, die Kapitel zu aktualisieren, WebView zu öffnen oder die Quelle zu wechseln/migrieren.",
-  "Không có quyền đọc thư mục: {p0}": "Keine Berechtigung zum Lesen des Ordners: {p0}"
+  "Không có quyền đọc thư mục: {p0}": "Keine Berechtigung zum Lesen des Ordners: {p0}",
+  "Sao lưu kho tiện ích": "Erweiterungs-Repos sichern",
+  "Sao lưu nhóm tiện ích đã hợp nhất": "Zusammengeführte Erweiterungsgruppen sichern"
 }
