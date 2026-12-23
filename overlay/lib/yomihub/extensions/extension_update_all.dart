@@ -1,3 +1,4 @@
+import 'package:mangayomi/yomihub/i18n/yomi_tr.dart';
 import 'dart:async';
 
 import 'package:mangayomi/models/settings.dart';
@@ -164,14 +165,15 @@ class YomiExtensionUpdateAll {
 
   static String summaryMessage(UpdateAllResult result) {
     if (result.failed == 0) {
-      if (result.retriedCount > 0) {
-        return 'Đã cập nhật ${result.succeeded} tiện ích (tự thử lại ${result.retriedCount} lần).';
-      }
-      return 'Đã cập nhật ${result.succeeded} tiện ích.';
+      return tr('Đã cập nhật {p0} tiện ích.', {'p0': result.succeeded});
     }
     final preview = result.failedNames.take(3).join(', ');
     final extra = result.failedNames.length - 3;
     final suffix = extra > 0 ? '$preview, +$extra' : preview;
-    return 'Cập nhật xong: ${result.succeeded} thành công, ${result.failed} thất bại ($suffix).';
+    return tr('Cập nhật xong: {p0} thành công, {p1} thất bại ({p2}).', {
+      'p0': result.succeeded,
+      'p1': result.failed,
+      'p2': suffix,
+    });
   }
 }

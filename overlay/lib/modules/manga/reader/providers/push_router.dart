@@ -53,10 +53,22 @@ Future<void> pushMangaReaderView({
   );
 }
 
+/// 0.7.4: a SnackBar only goes to the bell (0.7.2), so a tap that opens nothing
+/// looked dead. This answers the tap where it happened.
 void _yhReaderNotice(BuildContext context, String message) {
   if (!context.mounted) return;
-  ScaffoldMessenger.maybeOf(context)?.showSnackBar(
-    SnackBar(content: Text(message), duration: const Duration(seconds: 5)),
+  showDialog<void>(
+    context: context,
+    builder: (ctx) => AlertDialog(
+      content: Text(message),
+      actions: [
+        TextButton(
+          autofocus: true,
+          onPressed: () => Navigator.of(ctx).pop(),
+          child: Text(tr('Đóng')),
+        ),
+      ],
+    ),
   );
 }
 

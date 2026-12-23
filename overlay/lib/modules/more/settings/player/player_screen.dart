@@ -108,11 +108,11 @@ class _PlayerScreenState extends ConsumerState<PlayerScreen> {
               onTap: () {
                 final cur = YomiPrefs.get('default_video_quality', 'auto');
                 final opts = [
-                  ('auto', 'Tự động (Chất lượng cao nhất)'),
+                  ('auto', tr('Tự động')),
                   ('1080', '1080p (Full HD)'),
                   ('720', '720p (HD)'),
-                  ('480', '480p (Tiêu chuẩn)'),
-                  ('360', '360p (Tiết kiệm dữ liệu)'),
+                  ('480', '480p'),
+                  ('360', '360p'),
                 ];
                 showDialog(
                   context: context,
@@ -154,9 +154,9 @@ class _PlayerScreenState extends ConsumerState<PlayerScreen> {
                 switch (YomiPrefs.get('default_video_quality', 'auto')) {
                   '1080' => '1080p (Full HD)',
                   '720' => '720p (HD)',
-                  '480' => '480p (Tiêu chuẩn)',
-                  '360' => '360p (Tiết kiệm dữ liệu)',
-                  _ => 'Tự động (Chất lượng cao nhất)',
+                  '480' => '480p',
+                  '360' => '360p',
+                  _ => tr('Tự động'),
                 },
                 style: TextStyle(fontSize: 11, color: context.secondaryColor),
               ),

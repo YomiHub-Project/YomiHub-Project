@@ -777,7 +777,7 @@ class _BrowserScreenState extends State<BrowserScreen> {
                     leading: const Icon(Icons.update),
                     title: Text(tr('Cập nhật bộ lọc')),
                     subtitle: Text('${YomiAdBlock.lists.keys.join(', ')}\n'
-                        '${YomiAdBlock.listUpdated == 0 ? 'Chưa tải' : 'Lần cuối: ${DateTime.fromMillisecondsSinceEpoch(YomiAdBlock.listUpdated).toString().substring(0, 16)}'}'),
+                        '${YomiAdBlock.listUpdated == 0 ? tr('Chưa tải') : tr('Lần cuối: {p0}', {'p0': DateTime.fromMillisecondsSinceEpoch(YomiAdBlock.listUpdated).toString().substring(0, 16)})}'),
                     onTap: () async {
                       ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text(tr('Đang tải bộ lọc…'))));
                       final n = await YomiAdBlock.updateLists();
@@ -1007,9 +1007,9 @@ class _BrowserScreenState extends State<BrowserScreen> {
                   Text(tr('Thông số thiết bị hiện tại:'), style: const TextStyle(fontWeight: FontWeight.bold, fontSize: 13)),
                   const SizedBox(height: 6),
                   Text('• User-Agent: ${AppIdentity.userAgent}', style: const TextStyle(fontSize: 12)),
-                  Text('• Nền tảng: ${Platform.operatingSystem}', style: const TextStyle(fontSize: 12)),
-                  Text('• Canvas Jitter / WebGL Noise: ${isProtected ? "Đang xáo trộn ngẫu nhiên" : "Nguyên bản"}', style: const TextStyle(fontSize: 12)),
-                  Text('• Tham khảo dự án: FingerprintJS, FingerprintJS2', style: const TextStyle(fontSize: 12, color: Colors.blueGrey)),
+                  Text('• ${tr('Nền tảng')}: ${Platform.operatingSystem}', style: const TextStyle(fontSize: 12)),
+                  Text('• Canvas Jitter / WebGL Noise: ${isProtected ? tr('Đang bật') : tr('Đang tắt')}', style: const TextStyle(fontSize: 12)),
+                  Text('• FingerprintJS, FingerprintJS2', style: const TextStyle(fontSize: 12, color: Colors.blueGrey)),
                   const SizedBox(height: 12),
                   OutlinedButton.icon(
                     icon: const Icon(Icons.speed),
