@@ -19,3 +19,7 @@ from PIL import Image,ImageStat
 print('%.1f'%ImageStat.Stat(Image.open(sys.argv[1]).convert('L')).mean[0])" "$EV/PRIVATE__s.png"; }
 # thoat trinh phat bang mui ten tren man hinh (nut Back cua may se bat hinh-trong-hinh); vuot doc de hien nut roi moi cham
 exitplayer(){ for i in 1 2 3 4 5; do s=$(sang); [ "${s%.*}" -gt 40 ] && { echo "da thoat ($s)"; return; }; fg; [ "${s%.*}" -lt 3 ] && { $A shell "input swipe 720 2200 720 900 200"; sleep 1.2; }; $A shell "input swipe 82 89 82 89 90"; sleep 2.5; done; echo "CHUA thoat"; }
+# tu Thu vien: mo Cai dat > Trinh phat > muc y ($1: 1720 Bo giai ma, 2250 Nang cao)
+opencfg(){ tap 1250 2660; sleep 2; $A shell "input swipe 720 2200 720 900 200"; sleep 1.2; tap 330 2273; sleep 1.5; tap 330 1385; sleep 1.5; tap 400 $1; sleep 1.5; }
+# ve tab Thu vien Phim tu man cai dat con
+tolib(){ for i in 1 2 3; do back; sleep 0.8; done; tap 185 2660; sleep 1.5; tap 530 172; sleep 2; }
