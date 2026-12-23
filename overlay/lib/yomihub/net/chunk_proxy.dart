@@ -6,6 +6,7 @@ import 'package:mangayomi/services/http/m_client.dart';
 import 'package:mangayomi/utils/log/logger.dart';
 import 'package:mangayomi/yomihub/browser/adblock.dart';
 import 'package:mangayomi/yomihub/net/doh_fallback.dart';
+import 'package:mangayomi/yomihub/net/http2_proxy.dart';
 import 'package:mangayomi/yomihub/prefs/yomi_prefs.dart';
 import 'package:mangayomi/yomihub/vpn/vpn_state.dart';
 
@@ -25,7 +26,24 @@ class YomiChunkProxy {
   static bool needs(String url) =>
       url.contains('.googlevideo.com/videoplayback') && !url.contains('/manifest/');
 
-  static String wrap(String url, Map<String, dynamic>? headers) {
+  static String wrap(
+    String url,
+    Map<String, dynamic>? headers, {
+    bool forceHttp2 = false,
+  }) {
+    // 0.7.4 (Issue #3 mục 7): host yêu cầu HTTP/2 (streamc.xyz hoặc http2: true
+    // từ tiện ích) PHẢI đi qua /yh_h2 trước khi YomiHlsAdFilter bọc thành /yh_hls
+    // (dùng HttpClient HTTP/1.1 → 403).
+    if (forceHttp2) {
+      YomiHttp2Proxy.markNeedsHttp2(url);
+      if (cfPort != 0) {
+        return YomiHttp2Proxy.wrap(url, headers, port: cfPort, force: true);
+      }
+      return url;
+    }
+    if (YomiHttp2Proxy.needs(url, port: cfPort)) {
+      return YomiHttp2Proxy.wrap(url, headers, port: cfPort);
+    }
     if (YomiHlsAdFilter.needs(url)) return YomiHlsAdFilter.wrap(url, headers);
     if (cfPort == 0 || !needs(url)) return url;
     final ua = (headers?['User-Agent'] ?? headers?['user-agent'] ?? '').toString();
@@ -37,14 +55,27 @@ class YomiChunkProxy {
   /// external audio tracks).
   static Map<String, dynamic> wrapVideoJson(Map<String, dynamic> v) {
     final h = (v['headers'] is Map) ? Map<String, dynamic>.from(v['headers']) : null;
+    final rawHttp2 = v['http2'];
+    final forceHttp2 = rawHttp2 == true ||
+        rawHttp2 == 1 ||
+        '$rawHttp2'.trim().toLowerCase() == 'true';
     final out = Map<String, dynamic>.from(v);
-    if (out['url'] is String) out['url'] = wrap(out['url'], h);
-    if (out['originalUrl'] is String) out['originalUrl'] = wrap(out['originalUrl'], h);
+    if (out['url'] is String) {
+      out['url'] = wrap(out['url'], h, forceHttp2: forceHttp2);
+    }
+    if (out['originalUrl'] is String) {
+      out['originalUrl'] = wrap(out['originalUrl'], h, forceHttp2: forceHttp2);
+    }
     if (out['audios'] is List) {
       out['audios'] = [
         for (final a in out['audios'])
           if (a is Map)
-            (Map<String, dynamic>.from(a)..update('file', (f) => f is String ? wrap(f, h) : f, ifAbsent: () => null))
+            (Map<String, dynamic>.from(a)
+              ..update(
+                'file',
+                (f) => f is String ? wrap(f, h, forceHttp2: forceHttp2) : f,
+                ifAbsent: () => null,
+              ))
           else
             a,
       ];
@@ -183,10 +214,18 @@ class YomiHlsAdFilter {
     // về máy chủ gốc như trước.
     if (cfPort == 0) return false;
     final u = url.toLowerCase();
-    return u.startsWith('http') &&
-        u.contains('.m3u8') &&
-        !u.contains('127.0.0.1') &&
-        !u.contains('googlevideo.com');
+    if (!u.startsWith('http') ||
+        !u.contains('.m3u8') ||
+        u.contains('127.0.0.1') ||
+        u.contains('googlevideo.com')) {
+      return false;
+    }
+    // 0.7.4 (Issue #3 mục 7): không bọc HLS của host HTTP/2 vào /yh_hls (HTTP/1.1).
+    final uri = Uri.tryParse(url);
+    if (uri != null && YomiHttp2Proxy.isHttp2Host(uri.host)) {
+      return false;
+    }
+    return true;
   }
 
   static String wrap(String url, Map<String, dynamic>? headers) {
