@@ -80,11 +80,14 @@ class StorageProvider {
     return _sdkInt!;
   }
 
+  Future<Permission> _storagePermission() async =>
+      (await androidSdkInt()) >= 30
+      ? Permission.manageExternalStorage
+      : Permission.storage;
+
   Future<bool> requestPermission({bool force = false}) async {
     if (!Platform.isAndroid) return true;
-    Permission permission = (await androidSdkInt()) >= 30
-        ? Permission.manageExternalStorage
-        : Permission.storage;
+    final permission = await _storagePermission();
     if (await permission.isGranted) return true;
     if (_declinedThisRun && !force) return false;
     // 0.5.6 (R23, Android TV QA 11/11/2026): on a television the system "All
@@ -152,7 +155,36 @@ class StorageProvider {
     // mpv defaults instead of erroring. See #740.
     await createDirectorySafely(dbDir);
     final dir = Directory(dbDir);
+    if (Platform.isAndroid) {
+      // 0.7.4: without all-files access (a TV never shows that page) there was
+      // no folder at all, and choosing a shader did nothing. The app's own
+      // folder needs no permission.
+      return pickMpvDirectory(
+        shared: dir,
+        private: Directory(
+          path.join((await getApplicationSupportDirectory()).path, 'mpv'),
+        ),
+        sharedWritable: await (await _storagePermission()).isGranted,
+      );
+    }
     return await dir.exists() ? dir : null;
+  }
+
+  /// The mpv folder on Android: the one that already holds a config, the
+  /// [shared] one first because the user can edit it, else one to fill.
+  @visibleForTesting
+  static Future<Directory> pickMpvDirectory({
+    required Directory shared,
+    required Directory private,
+    required bool sharedWritable,
+  }) async {
+    Future<bool> hasConfig(Directory dir) async =>
+        await File(path.join(dir.path, 'mpv.conf')).exists() ||
+        await File(path.join(dir.path, 'input.conf')).exists();
+    if (sharedWritable && await hasConfig(shared)) return shared;
+    if (await hasConfig(private)) return private;
+    if (sharedWritable && await shared.exists()) return shared;
+    return private.create(recursive: true);
   }
 
   Future<Directory> getExtensionServerDirectory() async {
