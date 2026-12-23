@@ -1634,7 +1634,7 @@
   "không": "nein",
   "thư mục {p0}": "Ordner {p0}",
   "{p0} • CPU {p1} ({p2}, {p3} luồng)": "{p0} • CPU {p1} ({p2}, {p3} Threads)",
-  "Wi-Fi Gia Đình": "WLAN Zuhause",
+  "Android không cho ứng dụng đọc mật khẩu Wi-Fi đã lưu. Mở cài đặt Wi-Fi hệ thống để xem hoặc chia sẻ bằng mã QR.": "Android lässt Apps gespeicherte WLAN-Passwörter nicht lesen. Öffne die WLAN-Einstellungen des Systems, um sie anzusehen oder per QR-Code zu teilen.",
   "Thời gian: {p0}": "Zeit: {p0}",
   "Tổng số mạng: {p0}": "Netzwerke gesamt: {p0}",
   "Bảo mật : {p0}": "Sicherheit : {p0}",

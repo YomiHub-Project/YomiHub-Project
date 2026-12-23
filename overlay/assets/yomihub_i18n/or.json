@@ -1634,7 +1634,7 @@
   "không": "ନା",
   "thư mục {p0}": "ଫୋଲ୍ଡର {p0}",
   "{p0} • CPU {p1} ({p2}, {p3} luồng)": "{p0} • CPU {p1} ({p2}, {p3} ସୂତ୍ର)",
-  "Wi-Fi Gia Đình": "ଘର ୱାଇ-ଫାଇ |",
+  "Android không cho ứng dụng đọc mật khẩu Wi-Fi đã lưu. Mở cài đặt Wi-Fi hệ thống để xem hoặc chia sẻ bằng mã QR.": "Android ଆପ୍‌କୁ ସେଭ୍ ହୋଇଥିବା Wi-Fi ପାସୱାର୍ଡ ପଢ଼ିବାକୁ ଦିଏ ନାହିଁ। ଦେଖିବା କିମ୍ବା QR କୋଡ୍‌ରେ ସେୟାର୍ କରିବା ପାଇଁ ସିଷ୍ଟମର Wi-Fi ସେଟିଂସ୍ ଖୋଲନ୍ତୁ।",
   "Thời gian: {p0}": "ସମୟ: {p0}",
   "Tổng số mạng: {p0}": "ସମୁଦାୟ ନେଟୱାର୍କ: {p0}",
   "Bảo mật : {p0}": "ସୁରକ୍ଷା: {p0}",

@@ -1,3 +1,4 @@
+import 'package:mangayomi/modules/widgets/yh_radio_group.dart';
 import 'package:mangayomi/modules/widgets/tv_escapable_slider.dart';
 import 'package:mangayomi/yomihub/i18n/yomi_tr.dart';
 import 'dart:io';
@@ -80,7 +81,7 @@ class _CloudScraperScreenState extends State<CloudScraperScreen> {
           ),
           if (on) ...[
             _header(tr('Cách xác minh')),
-            RadioGroup<String>(
+            YhRadioGroup<String>(
               groupValue: CloudScraper.solver,
               onChanged: (v) =>
                   v == null ? null : _set(() => CloudScraper.solver = v),

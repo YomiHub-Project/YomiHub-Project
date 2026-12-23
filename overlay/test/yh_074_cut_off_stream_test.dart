@@ -1,0 +1,72 @@
+import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
+import 'package:flutter_test/flutter_test.dart';
+import 'package:mangayomi/modules/widgets/yh_radio_group.dart';
+import 'package:mangayomi/utils/platform_utils.dart';
+import 'package:mangayomi/yomihub/player/resume_policy.dart';
+import 'package:mangayomi/yomihub/player/youtube_link.dart';
+
+void main() {
+  tearDown(() => debugIsTvOverride = null);
+
+  test('a stream cut in the middle is not the end of the episode', () {
+    bool early(Duration at, Duration total) =>
+        YomiResumePolicy.endedEarly(lastPlayed: at, total: total);
+    const ten = Duration(minutes: 9, seconds: 56);
+    expect(early(const Duration(seconds: 50), ten), isTrue);
+    expect(early(const Duration(minutes: 9, seconds: 40), ten), isFalse);
+    expect(early(const Duration(seconds: 20), const Duration(seconds: 45)), isFalse);
+    // A film whose stated length is a little too long still counts as over.
+    expect(early(const Duration(minutes: 118), const Duration(minutes: 120)), isFalse);
+    expect(early(Duration.zero, ten), isFalse);
+  });
+
+  test('YouTube page at the place reached', () {
+    const at = Duration(seconds: 50);
+    const page = 'https://www.youtube.com/watch?v=aqz-KE-bpKQ&t=50s';
+    for (final u in [
+      'https://www.youtube.com/watch?v=aqz-KE-bpKQ',
+      'https://www.youtube.com/watch?list=x&v=aqz-KE-bpKQ',
+      'https://www.youtube.com/shorts/aqz-KE-bpKQ',
+      'https://youtu.be/aqz-KE-bpKQ',
+    ]) {
+      expect(youtubeWatchUrl(u, at), page);
+    }
+    expect(youtubeWatchUrl('https://example.com/watch?v=aqz-KE-bpKQ', at), isNull);
+    expect(youtubeWatchUrl(null, at), isNull);
+  });
+
+  testWidgets('on a TV the arrows move through a radio group and OK selects', (t) async {
+    debugIsTvOverride = true;
+    final picked = <String?>[];
+    await t.pumpWidget(
+      MaterialApp(
+        home: Scaffold(
+          body: YhRadioGroup<String>(
+            groupValue: 'a',
+            onChanged: picked.add,
+            child: Column(
+              children: [
+                for (final v in ['a', 'b', 'c'])
+                  RadioListTile<String>(
+                    value: v,
+                    title: Text(v),
+                    autofocus: v == 'a',
+                  ),
+              ],
+            ),
+          ),
+        ),
+      ),
+    );
+    await t.pump();
+    await t.sendKeyEvent(LogicalKeyboardKey.arrowDown);
+    await t.pump();
+    await t.sendKeyEvent(LogicalKeyboardKey.arrowDown);
+    await t.pump();
+    expect(picked, isEmpty);
+    await t.sendKeyEvent(LogicalKeyboardKey.enter);
+    await t.pump();
+    expect(picked, ['c']);
+  });
+}

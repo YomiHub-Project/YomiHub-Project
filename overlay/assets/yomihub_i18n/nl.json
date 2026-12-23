@@ -1634,7 +1634,7 @@
   "không": "nee",
   "thư mục {p0}": "map {p0}",
   "{p0} • CPU {p1} ({p2}, {p3} luồng)": "{p0} • CPU {p1} ({p2}, {p3} threads)",
-  "Wi-Fi Gia Đình": "Wifi thuis",
+  "Android không cho ứng dụng đọc mật khẩu Wi-Fi đã lưu. Mở cài đặt Wi-Fi hệ thống để xem hoặc chia sẻ bằng mã QR.": "Android laat apps geen opgeslagen wifi-wachtwoorden lezen. Open de wifi-instellingen van het systeem om ze te bekijken of met een QR-code te delen.",
   "Thời gian: {p0}": "Tijd: {p0}",
   "Tổng số mạng: {p0}": "Totaal netwerken: {p0}",
   "Bảo mật : {p0}": "Beveiliging: {p0}",

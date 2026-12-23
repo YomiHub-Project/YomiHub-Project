@@ -1634,7 +1634,7 @@
   "không": "NIE",
   "thư mục {p0}": "folderze {p0}",
   "{p0} • CPU {p1} ({p2}, {p3} luồng)": "{p0} • CPU {p1} (wątki {p2}, {p3})",
-  "Wi-Fi Gia Đình": "Domowe Wi-Fi",
+  "Android không cho ứng dụng đọc mật khẩu Wi-Fi đã lưu. Mở cài đặt Wi-Fi hệ thống để xem hoặc chia sẻ bằng mã QR.": "Android nie pozwala aplikacjom odczytywać zapisanych haseł Wi-Fi. Otwórz systemowe ustawienia Wi-Fi, aby je zobaczyć lub udostępnić kodem QR.",
   "Thời gian: {p0}": "Czas: {p0}",
   "Tổng số mạng: {p0}": "Łączna liczba sieci: {p0}",
   "Bảo mật : {p0}": "Bezpieczeństwo: {p0}",

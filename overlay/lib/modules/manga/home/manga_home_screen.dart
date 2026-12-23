@@ -1,3 +1,4 @@
+import 'package:mangayomi/modules/widgets/yh_radio_group.dart';
 import 'package:mangayomi/yomihub/library/source_attribution.dart';
 import 'package:mangayomi/yomihub/filters/filter_loader.dart';
 import 'dart:async';
@@ -701,7 +702,7 @@ class _MangaHomeScreenState extends ConsumerState<MangaHomeScreen> {
                 return [
                   PopupMenuItem<int>(
                     value: 0,
-                    child: RadioGroup(
+                    child: YhRadioGroup(
                       groupValue: displayType,
                       onChanged: (a) {
                         context.pop();

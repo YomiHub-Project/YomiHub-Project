@@ -1634,7 +1634,7 @@
   "không": "ez",
   "thư mục {p0}": "{p0} karpeta",
   "{p0} • CPU {p1} ({p2}, {p3} luồng)": "{p0} • CPU {p1} ({p2}, {p3} hariak)",
-  "Wi-Fi Gia Đình": "Etxeko Wi-Fi",
+  "Android không cho ứng dụng đọc mật khẩu Wi-Fi đã lưu. Mở cài đặt Wi-Fi hệ thống để xem hoặc chia sẻ bằng mã QR.": "Androidek ez die aplikazioei uzten gordetako Wi-Fi pasahitzak irakurtzen. Ireki sistemaren Wi-Fi ezarpenak ikusteko edo QR kode bidez partekatzeko.",
   "Thời gian: {p0}": "Ordua: {p0}",
   "Tổng số mạng: {p0}": "Sareak guztira: {p0}",
   "Bảo mật : {p0}": "Segurtasuna: {p0}",

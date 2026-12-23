@@ -1,3 +1,4 @@
+import 'package:mangayomi/modules/widgets/yh_radio_group.dart';
 import 'package:mangayomi/yomihub/i18n/yomi_tr.dart';
 import 'package:flutter/material.dart';
 import 'package:mangayomi/yomihub/cloudscraper/cloudscraper_screen.dart';
@@ -489,7 +490,7 @@ class _GeneralStateScreen extends ConsumerState<GeneralScreen> {
         title: Text(context.l10n.auto_library_update),
         content: SizedBox(
           width: context.width(0.8),
-          child: RadioGroup(
+          child: YhRadioGroup(
             groupValue: current,
             onChanged: (value) {
               Navigator.pop(context);

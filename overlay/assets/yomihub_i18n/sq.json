@@ -1634,7 +1634,7 @@
   "không": "nr",
   "thư mục {p0}": "dosje {p0}",
   "{p0} • CPU {p1} ({p2}, {p3} luồng)": "{p0} • CPU {p1} (fije {p2}, {p3})",
-  "Wi-Fi Gia Đình": "Wi-Fi në shtëpi",
+  "Android không cho ứng dụng đọc mật khẩu Wi-Fi đã lưu. Mở cài đặt Wi-Fi hệ thống để xem hoặc chia sẻ bằng mã QR.": "Android nuk i lejon aplikacionet të lexojnë fjalëkalimet e ruajtura të Wi-Fi. Hapni cilësimet e Wi-Fi të sistemit për t'i parë ose për t'i ndarë me kod QR.",
   "Thời gian: {p0}": "Koha: {p0}",
   "Tổng số mạng: {p0}": "Totali i rrjeteve: {p0}",
   "Bảo mật : {p0}": "Siguria: {p0}",

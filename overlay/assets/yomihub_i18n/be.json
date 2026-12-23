@@ -1634,7 +1634,7 @@
   "không": "не",
   "thư mục {p0}": "папка {p0}",
   "{p0} • CPU {p1} ({p2}, {p3} luồng)": "{p0} • ЦП {p1} ({p2}, {p3} патокаў)",
-  "Wi-Fi Gia Đình": "Хатні Wi-Fi",
+  "Android không cho ứng dụng đọc mật khẩu Wi-Fi đã lưu. Mở cài đặt Wi-Fi hệ thống để xem hoặc chia sẻ bằng mã QR.": "Android не дазваляе праграмам чытаць захаваныя паролі Wi-Fi. Адкрыйце сістэмныя налады Wi-Fi, каб прагледзець іх або падзяліцца праз QR-код.",
   "Thời gian: {p0}": "Час: {p0}",
   "Tổng số mạng: {p0}": "Усяго сетак: {p0}",
   "Bảo mật : {p0}": "Бяспека: {p0}",

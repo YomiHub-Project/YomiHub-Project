@@ -1634,7 +1634,7 @@
   "không": "לא",
   "thư mục {p0}": "תיקייה {p0}",
   "{p0} • CPU {p1} ({p2}, {p3} luồng)": "{p0} • CPU {p1} ({p2}, {p3} שרשורים)",
-  "Wi-Fi Gia Đình": "Wi-Fi ביתי",
+  "Android không cho ứng dụng đọc mật khẩu Wi-Fi đã lưu. Mở cài đặt Wi-Fi hệ thống để xem hoặc chia sẻ bằng mã QR.": "Android אינו מאפשר לאפליקציות לקרוא סיסמאות Wi-Fi שמורות. פתחו את הגדרות ה-Wi-Fi של המערכת כדי לצפות בהן או לשתף אותן בקוד QR.",
   "Thời gian: {p0}": "זמן: {p0}",
   "Tổng số mạng: {p0}": "סך הרשתות: {p0}",
   "Bảo mật : {p0}": "אבטחה: {p0}",

@@ -1634,7 +1634,7 @@
   "không": "Ne",
   "thư mục {p0}": "mapa {p0}",
   "{p0} • CPU {p1} ({p2}, {p3} luồng)": "{p0} • CPU {p1} ({p2}, {p3} niti)",
-  "Wi-Fi Gia Đình": "Kućni Wi-Fi",
+  "Android không cho ứng dụng đọc mật khẩu Wi-Fi đã lưu. Mở cài đặt Wi-Fi hệ thống để xem hoặc chia sẻ bằng mã QR.": "Android ne dopušta aplikacijama čitanje spremljenih Wi-Fi lozinki. Otvorite Wi-Fi postavke sustava da biste ih vidjeli ili podijelili QR kodom.",
   "Thời gian: {p0}": "Vrijeme: {p0}",
   "Tổng số mạng: {p0}": "Ukupno mreža: {p0}",
   "Bảo mật : {p0}": "Sigurnost: {p0}",

@@ -1634,7 +1634,7 @@
   "không": "নাই",
   "thư mục {p0}": "ফোল্ডাৰ {p0}",
   "{p0} • CPU {p1} ({p2}, {p3} luồng)": "{p0} • CPU {p1} ({p2}, {p3} থ্ৰেড)",
-  "Wi-Fi Gia Đình": "ঘৰৰ Wi-Fi",
+  "Android không cho ứng dụng đọc mật khẩu Wi-Fi đã lưu. Mở cài đặt Wi-Fi hệ thống để xem hoặc chia sẻ bằng mã QR.": "Android এ এপক সংৰক্ষিত Wi-Fi পাছৱৰ্ড পঢ়িবলৈ নিদিয়ে। চাবলৈ বা QR ক'ডেৰে শ্বেয়াৰ কৰিবলৈ ছিষ্টেমৰ Wi-Fi ছেটিং খোলক।",
   "Thời gian: {p0}": "সময়: {p0}",
   "Tổng số mạng: {p0}": "মুঠ নেটৱৰ্ক: {p0}",
   "Bảo mật : {p0}": "সুৰক্ষা : {p0}",

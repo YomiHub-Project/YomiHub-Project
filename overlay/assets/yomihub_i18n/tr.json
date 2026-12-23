@@ -1634,7 +1634,7 @@
   "không": "yok",
   "thư mục {p0}": "klasör {p0}",
   "{p0} • CPU {p1} ({p2}, {p3} luồng)": "{p0} • CPU {p1} ({p2}, {p3} iş parçacığı)",
-  "Wi-Fi Gia Đình": "Ev Wi-Fi'si",
+  "Android không cho ứng dụng đọc mật khẩu Wi-Fi đã lưu. Mở cài đặt Wi-Fi hệ thống để xem hoặc chia sẻ bằng mã QR.": "Android, uygulamaların kayıtlı Wi-Fi parolalarını okumasına izin vermez. Görmek veya QR koduyla paylaşmak için sistemin Wi-Fi ayarlarını açın.",
   "Thời gian: {p0}": "Zaman: {p0}",
   "Tổng số mạng: {p0}": "Toplam ağ sayısı: {p0}",
   "Bảo mật : {p0}": "Güvenlik : {p0}",

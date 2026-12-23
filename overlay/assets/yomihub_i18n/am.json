@@ -1634,7 +1634,7 @@
   "không": "አይ",
   "thư mục {p0}": "አቃፊ {p0}",
   "{p0} • CPU {p1} ({p2}, {p3} luồng)": "{p0} • ሲፒዩ {p1} ({p2}፣ {p3} ክሮች)",
-  "Wi-Fi Gia Đình": "መነሻ Wi-Fi",
+  "Android không cho ứng dụng đọc mật khẩu Wi-Fi đã lưu. Mở cài đặt Wi-Fi hệ thống để xem hoặc chia sẻ bằng mã QR.": "Android መተግበሪያዎች የተቀመጡ የWi-Fi የይለፍ ቃሎችን እንዲያነቡ አይፈቅድም። ለማየት ወይም በQR ኮድ ለማጋራት የስርዓቱን የWi-Fi ቅንብሮች ይክፈቱ።",
   "Thời gian: {p0}": "ጊዜ፡- {p0}",
   "Tổng số mạng: {p0}": "ጠቅላላ አውታረ መረቦች: {p0}",
   "Bảo mật : {p0}": "ደህንነት: {p0}",

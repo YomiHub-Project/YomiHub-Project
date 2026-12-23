@@ -1634,7 +1634,7 @@
   "không": "نہیں",
   "thư mục {p0}": "فولڈر {p0}",
   "{p0} • CPU {p1} ({p2}, {p3} luồng)": "{p0} • CPU {p1} ({p2}, {p3} تھریڈز)",
-  "Wi-Fi Gia Đình": "ہوم وائی فائی",
+  "Android không cho ứng dụng đọc mật khẩu Wi-Fi đã lưu. Mở cài đặt Wi-Fi hệ thống để xem hoặc chia sẻ bằng mã QR.": "Android ایپس کو محفوظ شدہ Wi-Fi پاس ورڈ پڑھنے نہیں دیتا۔ انہیں دیکھنے یا QR کوڈ سے شیئر کرنے کے لیے سسٹم کی Wi-Fi ترتیبات کھولیں۔",
   "Thời gian: {p0}": "وقت: {p0}",
   "Tổng số mạng: {p0}": "کل نیٹ ورکس: {p0}",
   "Bảo mật : {p0}": "سیکورٹی: {p0}",

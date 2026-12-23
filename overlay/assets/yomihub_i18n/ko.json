@@ -1634,7 +1634,7 @@
   "không": "없음",
   "thư mục {p0}": "폴더 {p0}",
   "{p0} • CPU {p1} ({p2}, {p3} luồng)": "{p0} • CPU {p1} ({p2}, 스레드 {p3}개)",
-  "Wi-Fi Gia Đình": "집 Wi-Fi",
+  "Android không cho ứng dụng đọc mật khẩu Wi-Fi đã lưu. Mở cài đặt Wi-Fi hệ thống để xem hoặc chia sẻ bằng mã QR.": "Android에서는 앱이 저장된 Wi-Fi 비밀번호를 읽을 수 없습니다. 비밀번호를 보거나 QR 코드로 공유하려면 시스템 Wi-Fi 설정을 여세요.",
   "Thời gian: {p0}": "시간: {p0}",
   "Tổng số mạng: {p0}": "전체 네트워크 수: {p0}",
   "Bảo mật : {p0}": "보안 : {p0}",

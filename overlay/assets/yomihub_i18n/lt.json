@@ -1634,7 +1634,7 @@
   "không": "ne",
   "thư mục {p0}": "aplankas {p0}",
   "{p0} • CPU {p1} ({p2}, {p3} luồng)": "{p0} • CPU {p1} ({p2}, {p3} gijos)",
-  "Wi-Fi Gia Đình": "Namų Wi-Fi",
+  "Android không cho ứng dụng đọc mật khẩu Wi-Fi đã lưu. Mở cài đặt Wi-Fi hệ thống để xem hoặc chia sẻ bằng mã QR.": "Android neleidžia programoms skaityti išsaugotų Wi-Fi slaptažodžių. Atidarykite sistemos Wi-Fi nustatymus, kad juos peržiūrėtumėte arba bendrintumėte QR kodu.",
   "Thời gian: {p0}": "Laikas: {p0}",
   "Tổng số mạng: {p0}": "Iš viso tinklų: {p0}",
   "Bảo mật : {p0}": "Apsauga: {p0}",

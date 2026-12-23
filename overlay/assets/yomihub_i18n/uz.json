@@ -1634,7 +1634,7 @@
   "không": "yo'q",
   "thư mục {p0}": "jild {p0}",
   "{p0} • CPU {p1} ({p2}, {p3} luồng)": "{p0} • CPU {p1} ({p2}, {p3} iplar)",
-  "Wi-Fi Gia Đình": "Uydagi Wi-Fi",
+  "Android không cho ứng dụng đọc mật khẩu Wi-Fi đã lưu. Mở cài đặt Wi-Fi hệ thống để xem hoặc chia sẻ bằng mã QR.": "Android ilovalarga saqlangan Wi-Fi parollarini o'qishga ruxsat bermaydi. Ularni ko'rish yoki QR kod orqali ulashish uchun tizimning Wi-Fi sozlamalarini oching.",
   "Thời gian: {p0}": "Vaqt: {p0}",
   "Tổng số mạng: {p0}": "Jami tarmoqlar: {p0}",
   "Bảo mật : {p0}": "Xavfsizlik: {p0}",

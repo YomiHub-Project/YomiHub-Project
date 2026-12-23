@@ -1634,7 +1634,7 @@
   "không": "no",
   "thư mục {p0}": "carpeta {p0}",
   "{p0} • CPU {p1} ({p2}, {p3} luồng)": "{p0} • CPU {p1} ({p2}, {p3} fils)",
-  "Wi-Fi Gia Đình": "Wi-Fi domèstic",
+  "Android không cho ứng dụng đọc mật khẩu Wi-Fi đã lưu. Mở cài đặt Wi-Fi hệ thống để xem hoặc chia sẻ bằng mã QR.": "Android no permet que les aplicacions llegeixin les contrasenyes Wi-Fi desades. Obriu la configuració Wi-Fi del sistema per veure-les o compartir-les amb un codi QR.",
   "Thời gian: {p0}": "Hora: {p0}",
   "Tổng số mạng: {p0}": "Total de xarxes: {p0}",
   "Bảo mật : {p0}": "Seguretat: {p0}",

@@ -1634,7 +1634,7 @@
   "không": "ei",
   "thư mục {p0}": "kansio {p0}",
   "{p0} • CPU {p1} ({p2}, {p3} luồng)": "{p0} • CPU {p1} ({p2}, {p3} säiettä)",
-  "Wi-Fi Gia Đình": "Koti Wi-Fi",
+  "Android không cho ứng dụng đọc mật khẩu Wi-Fi đã lưu. Mở cài đặt Wi-Fi hệ thống để xem hoặc chia sẻ bằng mã QR.": "Android ei anna sovellusten lukea tallennettuja Wi-Fi-salasanoja. Avaa järjestelmän Wi-Fi-asetukset, niin voit katsoa niitä tai jakaa ne QR-koodilla.",
   "Thời gian: {p0}": "Aika: {p0}",
   "Tổng số mạng: {p0}": "Verkot yhteensä: {p0}",
   "Bảo mật : {p0}": "Turvallisuus: {p0}",

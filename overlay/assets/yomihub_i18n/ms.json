@@ -1634,7 +1634,7 @@
   "không": "tidak",
   "thư mục {p0}": "folder {p0}",
   "{p0} • CPU {p1} ({p2}, {p3} luồng)": "{p0} • CPU {p1} (benang {p2}, {p3})",
-  "Wi-Fi Gia Đình": "Wi-Fi rumah",
+  "Android không cho ứng dụng đọc mật khẩu Wi-Fi đã lưu. Mở cài đặt Wi-Fi hệ thống để xem hoặc chia sẻ bằng mã QR.": "Android tidak membenarkan apl membaca kata laluan Wi-Fi yang disimpan. Buka tetapan Wi-Fi sistem untuk melihat atau berkongsi dengan kod QR.",
   "Thời gian: {p0}": "Masa: {p0}",
   "Tổng số mạng: {p0}": "Jumlah rangkaian: {p0}",
   "Bảo mật : {p0}": "Keselamatan : {p0}",

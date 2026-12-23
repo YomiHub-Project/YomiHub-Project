@@ -1634,7 +1634,7 @@
   "không": "žádný",
   "thư mục {p0}": "složka {p0}",
   "{p0} • CPU {p1} ({p2}, {p3} luồng)": "{p0} • CPU {p1} (vlákna {p2}, {p3})",
-  "Wi-Fi Gia Đình": "Domácí Wi-Fi",
+  "Android không cho ứng dụng đọc mật khẩu Wi-Fi đã lưu. Mở cài đặt Wi-Fi hệ thống để xem hoặc chia sẻ bằng mã QR.": "Android nedovoluje aplikacím číst uložená hesla Wi-Fi. Otevřete systémové nastavení Wi-Fi a zobrazte je nebo sdílejte QR kódem.",
   "Thời gian: {p0}": "Čas: {p0}",
   "Tổng số mạng: {p0}": "Celkem sítí: {p0}",
   "Bảo mật : {p0}": "Zabezpečení: {p0}",
