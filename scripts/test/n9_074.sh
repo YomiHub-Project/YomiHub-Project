@@ -1,0 +1,21 @@
+# ham bash cho Note 9 (source). fg = dung neu app khong o truoc; tap/swipe deu kiem truoc.
+export MSYS_NO_PATHCONV=1; A="$LOCALAPPDATA/Android/Sdk/platform-tools/adb.exe -s 281038ac31217ece"; EV="audit/audit-0.7.4/evidence/note9"
+fg(){ $A shell "dumpsys window | grep mCurrentFocus" | grep -q "com.yomihub.app/" || { echo "APP KHONG O TRUOC - DUNG"; exit 1; }; }
+tap(){ fg; $A shell "input tap $1 $2"; }
+back(){ fg; $A shell "input keyevent 4"; }
+shot(){ $A exec-out screencap -p > "$EV/PRIVATE_$1.png"; }
+join(){ python - "$EV" "$@" <<'PY'
+import sys
+from PIL import Image,ImageStat
+ev,*n=sys.argv[1:]; w=1500//max(len(n),2); c=Image.new('RGB',(w*len(n),900))
+for k,x in enumerate(n):
+    i=Image.open(f'{ev}/PRIVATE_{x}.png').convert('RGB'); print(x,i.size,'sang TB %.1f'%ImageStat.Stat(i.convert('L')).mean[0]); i.thumbnail((w-6,895)); c.paste(i,(k*w,0))
+c.save(f'{ev}/PRIVATE_nho_op.png')
+PY
+}
+sang(){ shot _s; python -c "
+import sys
+from PIL import Image,ImageStat
+print('%.1f'%ImageStat.Stat(Image.open(sys.argv[1]).convert('L')).mean[0])" "$EV/PRIVATE__s.png"; }
+# thoat trinh phat bang mui ten tren man hinh (nut Back cua may se bat hinh-trong-hinh); vuot doc de hien nut roi moi cham
+exitplayer(){ for i in 1 2 3 4 5; do s=$(sang); [ "${s%.*}" -gt 40 ] && { echo "da thoat ($s)"; return; }; fg; [ "${s%.*}" -lt 3 ] && { $A shell "input swipe 720 2200 720 900 200"; sleep 1.2; }; $A shell "input swipe 82 89 82 89 90"; sleep 2.5; done; echo "CHUA thoat"; }
