@@ -2214,5 +2214,6 @@
   "Máy chủ nguồn hoặc tiện ích trả lỗi (HTTP 500): thử làm mới danh sách chương, mở WebView hoặc đổi/di chuyển nguồn.": "ソースサーバーまたは拡張機能が HTTP 500 を返しました：チャプターの更新、WebView を開く、またはソースの切り替え・移行をお試しください。",
   "Không có quyền đọc thư mục: {p0}": "フォルダーを読み取る権限がありません: {p0}",
   "Sao lưu kho tiện ích": "拡張機能リポジトリのバックアップ",
-  "Sao lưu nhóm tiện ích đã hợp nhất": "統合された拡張機能グループのバックアップ"
+  "Sao lưu nhóm tiện ích đã hợp nhất": "統合された拡張機能グループのバックアップ",
+  "Máy này không chạy được shader. Đã tắt shader.": "この端末ではシェーダーを実行できません。シェーダーをオフにしました。"
 }

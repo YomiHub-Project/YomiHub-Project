@@ -29,13 +29,39 @@ String? withoutEmptyShaderList(String conf) {
   return changed ? lines.join('\n') : null;
 }
 
-/// Repairs the mpv.conf already on the device. Best effort: the folder is in
+/// "Clear GLSL shaders" in the script shipped until 0.7.3.1 set the list to
+/// "", which mpv keeps as one empty entry: the picture stayed black. `clr`
+/// really empties it. Returns null when there is nothing to change.
+String? withRealShaderClear(String script) {
+  const old = 'mp.set_property("glsl-shaders", "")';
+  if (!script.contains(old)) return null;
+  return script.replaceAll(
+    old,
+    'mp.commandv("change-list", "glsl-shaders", "clr", "")',
+  );
+}
+
+/// mpv's message when the GPU could not run the selected shader (Mali-G72 on
+/// the Note 9): the video is black from then on.
+bool isShaderFailureLog(String text) => text.contains('OUT_OF_MEMORY');
+
+/// Repairs the mpv files already on the device. Best effort: the folder is in
 /// shared storage and may not be writable.
 Future<void> repairMpvConf(Directory mpvDirectory) async {
+  await _rewrite(
+    File(p.join(mpvDirectory.path, 'mpv.conf')),
+    withoutEmptyShaderList,
+  );
+  await _rewrite(
+    File(p.join(mpvDirectory.path, 'scripts', 'init_shader_functions.lua')),
+    withRealShaderClear,
+  );
+}
+
+Future<void> _rewrite(File file, String? Function(String) fix) async {
   try {
-    final file = File(p.join(mpvDirectory.path, 'mpv.conf'));
     if (!await file.exists()) return;
-    final fixed = withoutEmptyShaderList(await file.readAsString());
+    final fixed = fix(await file.readAsString());
     if (fixed != null) await file.writeAsString(fixed, flush: true);
   } catch (_) {}
 }

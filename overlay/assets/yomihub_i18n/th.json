@@ -2214,5 +2214,6 @@
   "Máy chủ nguồn hoặc tiện ích trả lỗi (HTTP 500): thử làm mới danh sách chương, mở WebView hoặc đổi/di chuyển nguồn.": "เซิร์ฟเวอร์แหล่งที่มาหรือส่วนขยายส่งคืน HTTP 500: ลองรีเฟรชตอน เปิด WebView หรือเปลี่ยน/ย้ายแหล่งที่มา",
   "Không có quyền đọc thư mục: {p0}": "ไม่มีสิทธิ์อ่านโฟลเดอร์: {p0}",
   "Sao lưu kho tiện ích": "สำรองข้อมูลคลังส่วนขยาย",
-  "Sao lưu nhóm tiện ích đã hợp nhất": "สำรองข้อมูลกลุ่มส่วนขยายที่ผสานแล้ว"
+  "Sao lưu nhóm tiện ích đã hợp nhất": "สำรองข้อมูลกลุ่มส่วนขยายที่ผสานแล้ว",
+  "Máy này không chạy được shader. Đã tắt shader.": "อุปกรณ์นี้ใช้งานเชดเดอร์ไม่ได้ ปิดเชดเดอร์แล้ว"
 }

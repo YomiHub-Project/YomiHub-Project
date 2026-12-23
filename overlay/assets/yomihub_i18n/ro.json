@@ -2214,5 +2214,6 @@
   "Máy chủ nguồn hoặc tiện ích trả lỗi (HTTP 500): thử làm mới danh sách chương, mở WebView hoặc đổi/di chuyển nguồn.": "Serverul sursei sau extensia a returnat HTTP 500: încercați să reîmprospătați capitolele, să deschideți WebView sau să schimbați/migrați sursa.",
   "Không có quyền đọc thư mục: {p0}": "Fără permisiune de citire a dosarului: {p0}",
   "Sao lưu kho tiện ích": "Backup depozite de extensii",
-  "Sao lưu nhóm tiện ích đã hợp nhất": "Backup grupuri de extensii îmbinate"
+  "Sao lưu nhóm tiện ích đã hợp nhất": "Backup grupuri de extensii îmbinate",
+  "Máy này không chạy được shader. Đã tắt shader.": "Acest dispozitiv nu poate rula shadere. Shaderul a fost dezactivat."
 }

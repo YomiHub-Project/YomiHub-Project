@@ -2214,5 +2214,6 @@
   "Máy chủ nguồn hoặc tiện ích trả lỗi (HTTP 500): thử làm mới danh sách chương, mở WebView hoặc đổi/di chuyển nguồn.": "Kaynak sunucu veya eklenti HTTP 500 döndürdü: bölümleri yenilemeyi, WebView açmayı veya kaynak değiştirmeyi/taşımayı deneyin.",
   "Không có quyền đọc thư mục: {p0}": "Klasörü okuma izni yok: {p0}",
   "Sao lưu kho tiện ích": "Uzantı depolarını yedekle",
-  "Sao lưu nhóm tiện ích đã hợp nhất": "Birleştirilmiş uzantı gruplarını yedekle"
+  "Sao lưu nhóm tiện ích đã hợp nhất": "Birleştirilmiş uzantı gruplarını yedekle",
+  "Máy này không chạy được shader. Đã tắt shader.": "Bu cihaz gölgelendirici çalıştıramıyor. Gölgelendirici kapatıldı."
 }

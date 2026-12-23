@@ -2214,5 +2214,6 @@
   "Máy chủ nguồn hoặc tiện ích trả lỗi (HTTP 500): thử làm mới danh sách chương, mở WebView hoặc đổi/di chuyển nguồn.": "The source server or extension returned HTTP 500: try refreshing chapters, opening WebView, or switching/migrating source.",
   "Không có quyền đọc thư mục: {p0}": "No permission to read the folder: {p0}",
   "Sao lưu kho tiện ích": "Back up extension repos",
-  "Sao lưu nhóm tiện ích đã hợp nhất": "Back up merged extension groups"
+  "Sao lưu nhóm tiện ích đã hợp nhất": "Back up merged extension groups",
+  "Máy này không chạy được shader. Đã tắt shader.": "This device can't run shaders. The shader was turned off."
 }

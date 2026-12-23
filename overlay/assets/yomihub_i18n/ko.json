@@ -2214,5 +2214,6 @@
   "Máy chủ nguồn hoặc tiện ích trả lỗi (HTTP 500): thử làm mới danh sách chương, mở WebView hoặc đổi/di chuyển nguồn.": "소스 서버 또는 확장 프로그램이 HTTP 500 오류를 반환했습니다: 회차 새로고침, WebView 열기 또는 소스 전환/이동을 시도해 보세요.",
   "Không có quyền đọc thư mục: {p0}": "폴더를 읽을 권한이 없습니다: {p0}",
   "Sao lưu kho tiện ích": "확장 프로그램 저장소 백업",
-  "Sao lưu nhóm tiện ích đã hợp nhất": "병합된 확장 프로그램 그룹 백업"
+  "Sao lưu nhóm tiện ích đã hợp nhất": "병합된 확장 프로그램 그룹 백업",
+  "Máy này không chạy được shader. Đã tắt shader.": "이 기기에서는 셰이더를 실행할 수 없습니다. 셰이더를 껐습니다."
 }

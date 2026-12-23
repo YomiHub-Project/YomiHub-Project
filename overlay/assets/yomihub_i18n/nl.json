@@ -2214,5 +2214,6 @@
   "Máy chủ nguồn hoặc tiện ích trả lỗi (HTTP 500): thử làm mới danh sách chương, mở WebView hoặc đổi/di chuyển nguồn.": "De bronserver of extensie gaf HTTP 500 terug: probeer hoofdstukken te vernieuwen, WebView te openen of van bron te wisselen/migreren.",
   "Không có quyền đọc thư mục: {p0}": "Geen toestemming om de map te lezen: {p0}",
   "Sao lưu kho tiện ích": "Back-up van extensierepo's",
-  "Sao lưu nhóm tiện ích đã hợp nhất": "Back-up van samengevoegde extensiegroepen"
+  "Sao lưu nhóm tiện ích đã hợp nhất": "Back-up van samengevoegde extensiegroepen",
+  "Máy này không chạy được shader. Đã tắt shader.": "Dit apparaat kan geen shaders uitvoeren. De shader is uitgeschakeld."
 }

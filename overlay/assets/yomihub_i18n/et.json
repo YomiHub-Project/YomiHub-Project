@@ -2214,5 +2214,6 @@
   "Máy chủ nguồn hoặc tiện ích trả lỗi (HTTP 500): thử làm mới danh sách chương, mở WebView hoặc đổi/di chuyển nguồn.": "Allika server või laiendus tagastas HTTP 500: proovige peatükke värskendada, avada WebView või vahetada/migreerida allikat.",
   "Không có quyền đọc thư mục: {p0}": "Kausta lugemiseks puudub luba: {p0}",
   "Sao lưu kho tiện ích": "Varunda laienduste hoidlad",
-  "Sao lưu nhóm tiện ích đã hợp nhất": "Varunda ühendatud laienduste rühmad"
+  "Sao lưu nhóm tiện ích đã hợp nhất": "Varunda ühendatud laienduste rühmad",
+  "Máy này không chạy được shader. Đã tắt shader.": "See seade ei suuda varjutajaid käitada. Varjutaja lülitati välja."
 }

@@ -2214,5 +2214,6 @@
   "Máy chủ nguồn hoặc tiện ích trả lỗi (HTTP 500): thử làm mới danh sách chương, mở WebView hoặc đổi/di chuyển nguồn.": "Server zdroja alebo rozšírenie vrátilo HTTP 500: skúste obnoviť kapitoly, otvoriť WebView alebo prepnúť/migrovať zdroj.",
   "Không có quyền đọc thư mục: {p0}": "Chýba povolenie na čítanie priečinka: {p0}",
   "Sao lưu kho tiện ích": "Zálohovať úložiská rozšírení",
-  "Sao lưu nhóm tiện ích đã hợp nhất": "Zálohovať zlúčené skupiny rozšírení"
+  "Sao lưu nhóm tiện ích đã hợp nhất": "Zálohovať zlúčené skupiny rozšírení",
+  "Máy này không chạy được shader. Đã tắt shader.": "Toto zariadenie nedokáže spustiť shadery. Shader bol vypnutý."
 }

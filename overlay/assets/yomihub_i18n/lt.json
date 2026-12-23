@@ -2214,5 +2214,6 @@
   "Máy chủ nguồn hoặc tiện ích trả lỗi (HTTP 500): thử làm mới danh sách chương, mở WebView hoặc đổi/di chuyển nguồn.": "Šaltinio serveris arba plėtinys grąžino HTTP 500: pabandykite atnaujinti skyrius, atidaryti WebView arba pakeisti/perkelti šaltinį.",
   "Không có quyền đọc thư mục: {p0}": "Nėra leidimo skaityti aplanką: {p0}",
   "Sao lưu kho tiện ích": "Kurti plėtinių saugyklų atsarginę kopiją",
-  "Sao lưu nhóm tiện ích đã hợp nhất": "Kurti sujungtų plėtinių grupių atsarginę kopiją"
+  "Sao lưu nhóm tiện ích đã hợp nhất": "Kurti sujungtų plėtinių grupių atsarginę kopiją",
+  "Máy này không chạy được shader. Đã tắt shader.": "Šis įrenginys negali vykdyti šešėliuoklių. Šešėliuoklė išjungta."
 }

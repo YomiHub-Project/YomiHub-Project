@@ -2214,5 +2214,6 @@
   "Máy chủ nguồn hoặc tiện ích trả lỗi (HTTP 500): thử làm mới danh sách chương, mở WebView hoặc đổi/di chuyển nguồn.": "A forrásszerver vagy a bővítmény HTTP 500 hibát adott vissza: próbálja meg frissíteni a fejezeteket, megnyitni a WebView-t vagy forrást váltani/migrálni.",
   "Không có quyền đọc thư mục: {p0}": "Nincs engedély a mappa olvasására: {p0}",
   "Sao lưu kho tiện ích": "Bővítménytárak biztonsági mentése",
-  "Sao lưu nhóm tiện ích đã hợp nhất": "Egyesített bővítménycsoportok biztonsági mentése"
+  "Sao lưu nhóm tiện ích đã hợp nhất": "Egyesített bővítménycsoportok biztonsági mentése",
+  "Máy này không chạy được shader. Đã tắt shader.": "Ez az eszköz nem tud shadereket futtatni. A shader kikapcsolva."
 }
