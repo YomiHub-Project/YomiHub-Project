@@ -29,3 +29,5 @@ exitplayer(){ $A shell "am force-stop com.yomihub.app; sleep 1; am start -W -n c
 opencfg(){ tap 1250 2660; sleep 2; $A shell "input swipe 720 2200 720 900 200"; sleep 1.2; tap 330 2273; sleep 1.5; tap 330 1385; sleep 1.5; tap 400 $1; sleep 1.5; }
 # ve tab Thu vien Phim tu man cai dat con
 tolib(){ for i in 1 2 3; do back; sleep 0.8; done; tap 185 2660; sleep 1.5; tap 530 172; sleep 2; }
+# trong trinh phat: mo bang Cai dat > Shader, cuon xuong cuoi (nut dieu khien an/hien thay phien nen phai thu lai)
+openshader(){ for i in 1 2 3 4 5; do fg; $A shell "input tap 720 1480; sleep 0.$((3+i)); input tap 1210 2774; sleep 1.4"; [ "$(man)" = app ] && { $A shell "input tap 400 2532; sleep 1.5; input swipe 720 2700 720 1700 250; sleep 1.2"; echo "bang shader (lan $i)"; return; }; sleep 3; done; echo "KHONG mo duoc bang shader"; }
