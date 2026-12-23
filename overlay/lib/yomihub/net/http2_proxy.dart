@@ -152,6 +152,7 @@ class YomiHttp2Proxy {
             : null,
         timeoutSettings: const rhs.TimeoutSettings(
           connectTimeout: Duration(seconds: 15),
+          // Also what makes the Rust client offer HTTP/2 (`wants_http2`).
           keepAliveTimeout: Duration(seconds: 30),
         ),
         tlsSettings: rh.TlsSettings(verifyCertificates: !insecure),
