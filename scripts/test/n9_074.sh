@@ -30,4 +30,6 @@ opencfg(){ tap 1250 2660; sleep 2; $A shell "input swipe 720 2200 720 900 200"; 
 # ve tab Thu vien Phim tu man cai dat con
 tolib(){ for i in 1 2 3; do back; sleep 0.8; done; tap 185 2660; sleep 1.5; tap 530 172; sleep 2; }
 # trong trinh phat: mo bang Cai dat > Shader, cuon xuong cuoi (nut dieu khien an/hien thay phien nen phai thu lai)
-openshader(){ for i in 1 2 3 4 5; do fg; $A shell "input tap 720 700; sleep 0.7; input tap 1210 2774; sleep 1.5"; [ "$(man)" = app ] && { $A shell "input tap 400 2532; sleep 1.5; input swipe 720 2700 720 1700 250; sleep 1.2"; echo "bang shader (lan $i)"; return; }; sleep 3; done; echo "KHONG mo duoc bang shader"; }
+openshader(){ for i in 1 2 3; do fg; $A shell "sleep 5; input tap 720 700; sleep 1.1; input tap 1210 2774; sleep 1.5; input tap 400 2532; sleep 1.3"; $A exec-out screencap -p > "$EV/PRIVATE_os.png"; if python -c "
+import sys; from PIL import Image,ImageStat
+sys.exit(0 if ImageStat.Stat(Image.open(sys.argv[1]).convert('L').crop((0,2300,1440,2900))).mean[0]>200 else 1)" "$EV/PRIVATE_os.png"; then echo "bang shader (lan $i)"; return; fi; done; echo "KHONG mo duoc bang shader"; }
