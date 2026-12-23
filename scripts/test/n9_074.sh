@@ -41,3 +41,15 @@ for k,f in enumerate(fs):
 print(); c.save(sys.argv[2]+'/PRIVATE_nho_op.png')
 P
 }
+
+# nhan <chu>: cham vao o co nhan chua chu do (uiautomator). nhans: liet ke nhan + tam
+nhans(){ $A shell "uiautomator dump /data/local/tmp/yhu.xml >/dev/null 2>&1; cat /data/local/tmp/yhu.xml; rm /data/local/tmp/yhu.xml" > "$TEMP/b074/u.xml"; python -X utf8 - "$TEMP/b074/u.xml" "$1" <<'P'
+import sys,re,html
+s=open(sys.argv[1],encoding='utf-8',errors='replace').read()
+for m in re.finditer(r'<node [^>]*>',s):
+    t=m.group(0); g=lambda k:html.unescape((re.search(k+r'="([^"]*)"',t) or [0,''])[1]); d=(g('content-desc') or g('text')).replace('\n',' | ')
+    if d and sys.argv[2].lower() in d.lower():
+        a=list(map(int,re.findall(r'\d+',g('bounds')))); print((a[0]+a[2])//2,(a[1]+a[3])//2,('[x]' if g('checked')=='true' else '[ ]') if g('checkable')=='true' else '-',d[:90])
+P
+}
+nhan(){ R=$(nhans "$1" | head -1); [ -z "$R" ] && { echo "KHONG THAY: $1"; return 1; }; echo "cham: $R"; tap $(echo $R | cut -d' ' -f1,2); }
