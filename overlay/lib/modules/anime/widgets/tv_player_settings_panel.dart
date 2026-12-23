@@ -1,3 +1,4 @@
+import 'package:mangayomi/yomihub/player/mpv_async.dart';
 import 'package:mangayomi/yomihub/i18n/yomi_tr.dart';
 import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
@@ -262,7 +263,7 @@ class _TvPlayerSettingsPanelState extends ConsumerState<TvPlayerSettingsPanel> {
                 onTap: () {
                   ref.read(hwdecModeStateProvider().notifier).set(d.$1);
                   // Live-switch mpv too, so it takes effect without a restart.
-                  _native.setProperty('hwdec', d.$1);
+                  _native.setAsync('hwdec', d.$1);
                 },
               ),
           ],

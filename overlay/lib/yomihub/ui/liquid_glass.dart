@@ -1,3 +1,4 @@
+import 'package:mangayomi/modules/widgets/tv_escapable_slider.dart';
 import 'package:mangayomi/yomihub/perf/perf_watchdog.dart';
 import 'package:mangayomi/yomihub/i18n/yomi_tr.dart';
 import 'dart:io' show Platform;
@@ -504,34 +505,34 @@ class LiquidGlassSettings extends ConsumerWidget {
         if (cfg.enabled) ...[
           ListTile(
             title: Text(tr('Độ mờ nền: {p0}', {'p0': cfg.blur.round()})),
-            subtitle: Slider(
+            subtitle: TvSliderKeys(child: Slider(
               min: 6,
               max: 30,
               divisions: 12,
               value: cfg.blur.clamp(6, 30),
               label: cfg.blur.round().toString(),
               onChanged: n.setBlur,
-            ),
+            )),
           ),
           ListTile(
             title: Text(tr('Độ trong / đục của kính')),
-            subtitle: Slider(
+            subtitle: TvSliderKeys(child: Slider(
               min: 0,
               max: 1,
               divisions: 10,
               value: cfg.frost.clamp(0, 1),
               onChanged: n.setFrost,
-            ),
+            )),
           ),
           ListTile(
             title: Text(tr('Bo góc: {p0}', {'p0': cfg.radius.round()})),
-            subtitle: Slider(
+            subtitle: TvSliderKeys(child: Slider(
               min: 8,
               max: 32,
               divisions: 12,
               value: cfg.radius.clamp(8, 32),
               onChanged: n.setRadius,
-            ),
+            )),
           ),
           LiquidGlassPanel(
             force: true,

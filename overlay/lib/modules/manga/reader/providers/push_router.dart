@@ -43,7 +43,7 @@ Future<void> pushMangaReaderView({
   _yhReaderNotice(
     context,
     tr(
-      'Nguồn "{source}" ({lang}) chưa được cài hoặc đang tắt nên không mở được chương. Vào Duyệt › Tiện ích để cài/bật lại nguồn, hoặc chuyển bộ sang nguồn khác.',
+      'Nguồn "{source}" ({lang}) chưa được cài hoặc đang tắt. Bật lại ở Duyệt › Nguồn › nút bộ lọc, hoặc chuyển bộ sang nguồn khác.',
       {'source': manga.source ?? '?', 'lang': manga.lang ?? '?'},
     ),
   );
@@ -94,7 +94,7 @@ void pushReplacementMangaReaderView({
     _yhReaderNotice(
       context,
       tr(
-        'Nguồn "{source}" ({lang}) chưa được cài hoặc đang tắt nên không mở được chương. Vào Duyệt › Tiện ích để cài/bật lại nguồn, hoặc chuyển bộ sang nguồn khác.',
+        'Nguồn "{source}" ({lang}) chưa được cài hoặc đang tắt. Bật lại ở Duyệt › Nguồn › nút bộ lọc, hoặc chuyển bộ sang nguồn khác.',
         {'source': manga.source ?? '?', 'lang': manga.lang ?? '?'},
       ),
     );

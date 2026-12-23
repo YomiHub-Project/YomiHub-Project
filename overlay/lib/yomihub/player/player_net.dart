@@ -3,6 +3,7 @@ import 'dart:convert';
 import 'dart:io';
 
 import 'package:media_kit/media_kit.dart';
+import 'package:mangayomi/yomihub/player/mpv_async.dart';
 import 'package:mangayomi/utils/log/logger.dart';
 import 'package:mangayomi/yomihub/i18n/yomi_tr.dart';
 import 'package:mangayomi/yomihub/vpn/vpn_state.dart';
@@ -245,7 +246,7 @@ class YomiPlayerNet {
     try {
       final native = player.platform;
       if (native is NativePlayer) {
-        await native.setProperty('http-proxy', proxy);
+        await native.setAsync('http-proxy', proxy);
       }
     } catch (e) {
       AppLogger.logOnce('mpv-proxy:$e', '[Trình phát] Không đặt được proxy cho trình phát: $e',
@@ -260,7 +261,7 @@ class YomiPlayerNet {
   static Future<void> clear(Player player) async {
     try {
       final native = player.platform;
-      if (native is NativePlayer) await native.setProperty('http-proxy', '');
+      if (native is NativePlayer) await native.setAsync('http-proxy', '');
     } catch (_) {}
   }
 

@@ -125,6 +125,19 @@ abstract class BaseLibraryTabScreenState<T extends ConsumerStatefulWidget>
 
   @override
   Widget build(BuildContext context) {
+    // 0.7.4: Back closes the search first; it used to leave the app.
+    return PopScope(
+      canPop: !isSearch,
+      onPopInvokedWithResult: (didPop, _) {
+        if (didPop || !isSearch) return;
+        setState(() => isSearch = false);
+        textEditingController.clear();
+      },
+      child: _buildScreen(context),
+    );
+  }
+
+  Widget _buildScreen(BuildContext context) {
     return Scaffold(
       appBar: AppBar(
         elevation: 0,

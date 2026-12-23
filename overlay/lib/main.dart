@@ -1,3 +1,4 @@
+import 'package:mangayomi/yomihub/player/mpv_async.dart';
 import 'package:mangayomi/yomihub/widget/home_widget_sync.dart';
 import 'package:mangayomi/yomihub/net/extra_roots.dart';
 import 'package:mangayomi/yomihub/perf/perf_watchdog.dart';
@@ -179,6 +180,13 @@ void main(List<String> args) async {
       // Detect Android TV / leanback so the UI can branch on form factor.
       // No-op on other platforms. See #729.
       await initIsTv();
+      if (isTv) {
+        // Some remotes report no input device, which Flutter takes for touch,
+        // and then no control shows that it has the focus.
+        FocusManager.instance.highlightStrategy =
+            FocusHighlightStrategy.alwaysTraditional;
+      }
+      if (Platform.isAndroid) await YhEmulator.detect();
       // Expensive worker isolates start lazily on first use instead of delaying
       // the first frame.
       if (!isMobile) {

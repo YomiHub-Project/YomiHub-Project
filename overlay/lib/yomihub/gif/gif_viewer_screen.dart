@@ -5,6 +5,7 @@ import 'dart:ui' as ui;
 import 'package:file_picker/file_picker.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
+import 'package:mangayomi/modules/widgets/tv_escapable_slider.dart';
 import 'package:mangayomi/utils/log/logger.dart';
 import 'package:mangayomi/yomihub/i18n/yomi_tr.dart';
 
@@ -277,7 +278,7 @@ class _GifViewerScreenState extends State<GifViewerScreen> {
                           children: [
                             Text('${_i + 1}/${g.length}'),
                             Expanded(
-                              child: Slider(
+                              child: TvSliderKeys(child: Slider(
                                 value: _i.toDouble(),
                                 max: (g.length - 1).toDouble().clamp(0, double.infinity),
                                 divisions: g.length > 1 ? g.length - 1 : null,
@@ -290,7 +291,7 @@ class _GifViewerScreenState extends State<GifViewerScreen> {
                                         });
                                       }
                                     : null,
-                              ),
+                              )),
                             ),
                             Text(_ms(g.durations[_i])),
                           ],

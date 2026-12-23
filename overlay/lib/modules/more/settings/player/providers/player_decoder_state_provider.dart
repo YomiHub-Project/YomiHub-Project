@@ -1,5 +1,6 @@
 import 'dart:io';
 
+import 'package:mangayomi/yomihub/player/mpv_async.dart';
 import 'package:mangayomi/models/settings.dart';
 import 'package:mangayomi/repositories/settings_repository.dart';
 import 'package:riverpod_annotation/riverpod_annotation.dart';
@@ -34,6 +35,7 @@ class HwdecModeState extends _$HwdecModeState {
     if (rawValue) {
       return hwdecMode;
     }
+    if (hwdecMode == 'auto' && YhEmulator.value) return 'no';
     return resolveHwdecMode(hwdecMode, Platform.operatingSystem);
   }
 

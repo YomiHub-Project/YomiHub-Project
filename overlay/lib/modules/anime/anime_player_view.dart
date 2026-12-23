@@ -1,3 +1,4 @@
+import 'package:mangayomi/yomihub/player/mpv_async.dart';
 import 'package:mangayomi/yomihub/player/mpv_conf_fix.dart';
 import 'package:mangayomi/yomihub/player/shader_keep_dialog.dart';
 import 'package:mangayomi/yomihub/player/player_open_state.dart';
@@ -387,16 +388,16 @@ class _AnimeStreamPageState extends riv.ConsumerState<AnimeStreamPage>
     if (!useLibass) return;
     try {
       final nativePlayer = _player.platform as NativePlayer;
-      nativePlayer.setProperty("sub-font-size", "${settings.fontSize ?? 45}");
-      nativePlayer.setProperty(
+      nativePlayer.setAsync("sub-font-size", "${settings.fontSize ?? 45}");
+      nativePlayer.setAsync(
         "sub-bold",
         (settings.useBold ?? true) ? "yes" : "no",
       );
-      nativePlayer.setProperty(
+      nativePlayer.setAsync(
         "sub-italic",
         (settings.useItalic ?? false) ? "yes" : "no",
       );
-      nativePlayer.setProperty(
+      nativePlayer.setAsync(
         "sub-color",
         _toMpvColor(
           settings.textColorA ?? 255,
@@ -405,7 +406,7 @@ class _AnimeStreamPageState extends riv.ConsumerState<AnimeStreamPage>
           settings.textColorB ?? 255,
         ),
       );
-      nativePlayer.setProperty(
+      nativePlayer.setAsync(
         "sub-border-color",
         _toMpvColor(
           settings.borderColorA ?? 255,
@@ -414,7 +415,7 @@ class _AnimeStreamPageState extends riv.ConsumerState<AnimeStreamPage>
           settings.borderColorB ?? 0,
         ),
       );
-      nativePlayer.setProperty(
+      nativePlayer.setAsync(
         "sub-back-color",
         _toMpvColor(
           settings.backgroundColorA ?? 0,
@@ -424,12 +425,12 @@ class _AnimeStreamPageState extends riv.ConsumerState<AnimeStreamPage>
         ),
       );
       final overrideAss = settings.overrideAssSubtitles ?? false;
-      nativePlayer.setProperty(
+      nativePlayer.setAsync(
         "sub-ass-override",
         overrideAss ? "force" : "scale",
       );
       if (overrideAss) {
-        nativePlayer.setProperty("sub-ass-justify", "yes");
+        nativePlayer.setAsync("sub-ass-justify", "yes");
       }
     } catch (_) {}
   }
@@ -689,7 +690,7 @@ class _AnimeStreamPageState extends riv.ConsumerState<AnimeStreamPage>
           ],
           showIcon: false,
         );
-        nativePlayer.setProperty("user-data/aniyomi/show_text", "");
+        nativePlayer.setAsync("user-data/aniyomi/show_text", "");
         break;
       case "aniyomi/toggle_ui":
         final text = _readMpvString(value);
@@ -703,7 +704,7 @@ class _AnimeStreamPageState extends riv.ConsumerState<AnimeStreamPage>
           case "toggle":
             break;
         }
-        nativePlayer.setProperty("user-data/aniyomi/toggle_ui", "");
+        nativePlayer.setAsync("user-data/aniyomi/toggle_ui", "");
         break;
       case "aniyomi/show_panel":
         final text = _readMpvString(value);
@@ -719,7 +720,7 @@ class _AnimeStreamPageState extends riv.ConsumerState<AnimeStreamPage>
           case "video_filters":
             break;
         }
-        nativePlayer.setProperty("user-data/aniyomi/show_panel", "");
+        nativePlayer.setAsync("user-data/aniyomi/show_panel", "");
         break;
       case "aniyomi/software_keyboard":
         final text = _readMpvString(value);
@@ -733,7 +734,7 @@ class _AnimeStreamPageState extends riv.ConsumerState<AnimeStreamPage>
           case "toggle":
             break;
         }
-        nativePlayer.setProperty("user-data/aniyomi/software_keyboard", "");
+        nativePlayer.setAsync("user-data/aniyomi/software_keyboard", "");
         break;
       case "aniyomi/set_button_title":
         final text = _readMpvString(value);
@@ -741,7 +742,7 @@ class _AnimeStreamPageState extends riv.ConsumerState<AnimeStreamPage>
         final temp = _customButton.value;
         if (temp == null) break;
         _customButton.value = temp..currentTitle = text;
-        nativePlayer.setProperty("user-data/aniyomi/set_button_title", "");
+        nativePlayer.setAsync("user-data/aniyomi/set_button_title", "");
         break;
       case "aniyomi/reset_button_title":
         final text = _readMpvString(value);
@@ -749,7 +750,7 @@ class _AnimeStreamPageState extends riv.ConsumerState<AnimeStreamPage>
         final temp = _customButton.value;
         if (temp == null) break;
         _customButton.value = temp..currentTitle = temp.button.title ?? "";
-        nativePlayer.setProperty("user-data/aniyomi/reset_button_title", "");
+        nativePlayer.setAsync("user-data/aniyomi/reset_button_title", "");
         break;
       case "aniyomi/toggle_button":
         final text = _readMpvString(value);
@@ -767,7 +768,7 @@ class _AnimeStreamPageState extends riv.ConsumerState<AnimeStreamPage>
             _customButton.value = temp..visible = !temp.visible;
             break;
         }
-        nativePlayer.setProperty("user-data/aniyomi/toggle_button", "");
+        nativePlayer.setAsync("user-data/aniyomi/toggle_button", "");
         break;
       case "aniyomi/switch_episode":
         final text = _readMpvString(value);
@@ -780,7 +781,7 @@ class _AnimeStreamPageState extends riv.ConsumerState<AnimeStreamPage>
             pushToNewEpisode(context, _streamController.getPrevEpisode());
             break;
         }
-        nativePlayer.setProperty("user-data/aniyomi/switch_episode", "");
+        nativePlayer.setAsync("user-data/aniyomi/switch_episode", "");
         break;
       case "aniyomi/pause":
         final text = _readMpvString(value);
@@ -796,21 +797,21 @@ class _AnimeStreamPageState extends riv.ConsumerState<AnimeStreamPage>
             await _player.playOrPause();
             break;
         }
-        nativePlayer.setProperty("user-data/aniyomi/pause", "");
+        nativePlayer.setAsync("user-data/aniyomi/pause", "");
         break;
       case "aniyomi/seek_by":
         final text = _readMpvString(value);
         if (text == null) break;
         final data = int.parse(text.replaceAll("\"", ""));
         await _seekBy(data);
-        nativePlayer.setProperty("user-data/aniyomi/seek_by", "");
+        nativePlayer.setAsync("user-data/aniyomi/seek_by", "");
         break;
       case "aniyomi/seek_to":
         final text = _readMpvString(value);
         if (text == null) break;
         final data = int.parse(text.replaceAll("\"", ""));
         await _seekTo(data);
-        nativePlayer.setProperty("user-data/aniyomi/seek_to", "");
+        nativePlayer.setAsync("user-data/aniyomi/seek_to", "");
         break;
       case "aniyomi/seek_by_with_text":
         final text = _readMpvString(value);
@@ -818,7 +819,7 @@ class _AnimeStreamPageState extends riv.ConsumerState<AnimeStreamPage>
         final data = text.split("|");
         await _seekBy(int.parse(data[0].replaceAll("\"", "")));
         (_player.platform as NativePlayer).command(["show-text", data[1]]);
-        nativePlayer.setProperty("user-data/aniyomi/seek_by_with_text", "");
+        nativePlayer.setAsync("user-data/aniyomi/seek_by_with_text", "");
         break;
       case "aniyomi/seek_to_with_text":
         final text = _readMpvString(value);
@@ -826,7 +827,7 @@ class _AnimeStreamPageState extends riv.ConsumerState<AnimeStreamPage>
         final data = text.split("|");
         await _seekTo(int.parse(data[0].replaceAll("\"", "")));
         (_player.platform as NativePlayer).command(["show-text", data[1]]);
-        nativePlayer.setProperty("user-data/aniyomi/seek_to_with_text", "");
+        nativePlayer.setAsync("user-data/aniyomi/seek_to_with_text", "");
         break;
       case "aniyomi/launch_int_picker":
         final text = _readMpvString(value);
@@ -900,7 +901,7 @@ class _AnimeStreamPageState extends riv.ConsumerState<AnimeStreamPage>
             );
           },
         );
-        nativePlayer.setProperty("user-data/aniyomi/launch_int_picker", "");
+        nativePlayer.setAsync("user-data/aniyomi/launch_int_picker", "");
         break;
       case "mangayomi/chapter_titles":
         if (value.ref.format == generated.mpv_format.MPV_FORMAT_STRING) {
@@ -1331,7 +1332,7 @@ mp.register_script_message('call_button_${button.id}_long', button${button.id}lo
       final defaultSkipIntroLength = ref.read(
         defaultSkipIntroLengthStateProvider,
       );
-      (_player.platform as NativePlayer).setProperty(
+      (_player.platform as NativePlayer).setAsync(
         "user-data/current-anime/intro-length",
         "$defaultSkipIntroLength",
       );
@@ -1583,6 +1584,7 @@ mp.register_script_message('call_button_${button.id}_long', button${button.id}lo
   Duration? _yhCarryPosition() => YomiResumePolicy.carryOver(
     pendingTarget: _initialResumeTarget,
     targetCompleted: _hasResumeTargetCompleted,
+    unmetTarget: _yhUnmetTarget,
     enginePosition: _player.state.position,
     uiPosition: _currentPosition.value,
     live: _yhLiveStream,
@@ -1603,18 +1605,11 @@ mp.register_script_message('call_button_${button.id}_long', button${button.id}lo
     return true;
   }
 
-  Future<String?> _querySeekable({bool allowSyncFallback = false}) async {
+  /// What mpv last reported. Never asks mpv directly: that call blocks the UI
+  /// thread, and it was made exactly when a stream had failed to start (0.7.4).
+  String? _querySeekable() {
     final cached = _nativeTracks['seekable']?.trim().toLowerCase();
-    if (cached != null && cached.isNotEmpty) return cached;
-    if (!allowSyncFallback) return null;
-    try {
-      final p = _player.platform;
-      if (p is NativePlayer) {
-        final res = await p.getProperty('seekable');
-        return res.trim().toLowerCase();
-      }
-    } catch (_) {}
-    return null;
+    return cached == null || cached.isEmpty ? null : cached;
   }
 
   /// 0.5.4: Session & token-coordinated media resume and seekability verification.
@@ -1635,7 +1630,7 @@ mp.register_script_message('call_button_${button.id}_long', button${button.id}lo
       final start = _initialResumeTarget;
 
       // 1. Query the actual seekability property from the native engine
-      String? seekable = await _querySeekable();
+      String? seekable = _querySeekable();
       if (!mounted || _mediaSessionId != sessionId || _resumeToken != token) return;
 
       // 2. Wait up to 5 seconds if demuxer is indexing (duration == 0 or seekable not yet known)
@@ -1651,12 +1646,12 @@ mp.register_script_message('call_button_${button.id}_long', button${button.id}lo
         }
         await Future<void>.delayed(const Duration(milliseconds: 500));
         if (!mounted || _mediaSessionId != sessionId || _resumeToken != token) return;
-        seekable = await _querySeekable();
+        seekable = _querySeekable();
       }
       if (!mounted || _mediaSessionId != sessionId || _resumeToken != token) return;
 
       // Always re-read seekable after waiting
-      seekable ??= await _querySeekable(allowSyncFallback: true);
+      seekable ??= _querySeekable();
       if (!mounted || _mediaSessionId != sessionId || _resumeToken != token) return;
 
       final hasKnownDuration = _player.state.duration > Duration.zero ||
@@ -1819,6 +1814,7 @@ mp.register_script_message('call_button_${button.id}_long', button${button.id}lo
     // open() can emit zero positions before its future completes.
     _initialResumeTarget = start;
     _hasResumeTargetCompleted = start <= Duration.zero;
+    _yhUnmetTarget = Duration.zero;
     _yhLiveStream = false;
     _yhSourceNatureResolved = widget.isLocal;
     _mediaOpenStarted = true;
@@ -1940,7 +1936,7 @@ mp.register_script_message('call_button_${button.id}_long', button${button.id}lo
         try {
           final p = _player.platform;
           if (p is NativePlayer) {
-            await p.setProperty('hwdec', next, waitForInitialization: false);
+            await p.setAsync('hwdec', next, waitForInitialization: false);
           }
         } catch (e) {
           AppLogger.log(
@@ -2089,6 +2085,7 @@ mp.register_script_message('call_button_${button.id}_long', button${button.id}lo
     if (stale() || _hasResumeTargetCompleted) return;
     // give up: keep saving the real position from here on
     _hasResumeTargetCompleted = true;
+    _yhUnmetTarget = start;
     // 0.7.4: the seek left the stream standing still (nothing playable at the
     // target): step back once instead of leaving the viewer with a spinner.
     final standing = DateTime.now().difference(lastMoveAt) > const Duration(seconds: 10);
@@ -2111,6 +2108,10 @@ mp.register_script_message('call_button_${button.id}_long', button${button.id}lo
   StreamSubscription<bool>? _yhPauseSub;
   Duration _initialResumeTarget = Duration.zero;
   bool _hasResumeTargetCompleted = true;
+
+  /// Where a resume that was given up wanted to go (0.7.4): the next server
+  /// tries it again, and the first seconds played from 0:00 do not replace it.
+  Duration _yhUnmetTarget = Duration.zero;
   // Permission/font setup can pause the route before open(). The initial
   // position event is zero and must not erase the previous session's progress.
   bool _mediaOpenStarted = false;
@@ -2651,11 +2652,11 @@ mp.register_script_message('call_button_${button.id}_long', button${button.id}lo
           }
           await YomiPrefs.set(fontLenKey, data.lengthInBytes);
         }
-        await (_player.platform as NativePlayer).setProperty(
+        await (_player.platform as NativePlayer).setAsync(
           'sub-fonts-dir',
           subDir.path,
         );
-        await (_player.platform as NativePlayer).setProperty(
+        await (_player.platform as NativePlayer).setAsync(
           'sub-font',
           'Droid Sans Fallback',
         );
@@ -2800,6 +2801,8 @@ mp.register_script_message('call_button_${button.id}_long', button${button.id}lo
         natureResolved: _yhSourceNatureResolved,
         targetCompleted: _hasResumeTargetCompleted,
         pendingTarget: _initialResumeTarget,
+        unmetTarget: _yhUnmetTarget,
+        position: _currentPosition.value,
       );
       if (blocker != 'not-opened') {
         if (blocker == 'live' || blocker == 'unresolved') {
@@ -2839,6 +2842,8 @@ mp.register_script_message('call_button_${button.id}_long', button${button.id}lo
       natureResolved: _yhSourceNatureResolved,
       targetCompleted: _hasResumeTargetCompleted,
       pendingTarget: _initialResumeTarget,
+      unmetTarget: _yhUnmetTarget,
+      position: _currentPosition.value,
     );
     if (blocker == 'not-opened') return;
     // 0.4.5 & 0.5.4: Live streams (including live with sliding DVR buffer duration > 0)
@@ -4485,6 +4490,9 @@ mp.register_script_message('call_button_${button.id}_long', button${button.id}lo
           canPop: !isLocked && !backPip,
           onPopInvokedWithResult: (didPop, result) {
             if (didPop) return;
+            // Every PopScope of the route hears a blocked Back: the TV settings
+            // panel handles its own, and this one left the player (0.7.4).
+            if (isTv && _tvSettingsOpen) return;
             if (isLocked) {
               _revealControls.value++;
               return;
