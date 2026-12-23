@@ -1148,6 +1148,7 @@ mp.register_script_message('call_button_${button.id}_long', button${button.id}lo
       }
       _yhPosMovedAt = now;
       _yhLastPos = position;
+      if (position >= YomiResumePolicy.minResume) _yhLastPlayed = position;
     }
     final currentSecs = position.inSeconds;
     _setCurrentAudSub(position, currentSecs);
@@ -1585,6 +1586,7 @@ mp.register_script_message('call_button_${button.id}_long', button${button.id}lo
     pendingTarget: _initialResumeTarget,
     targetCompleted: _hasResumeTargetCompleted,
     unmetTarget: _yhUnmetTarget,
+    lastPlayed: _yhLastPlayed,
     enginePosition: _player.state.position,
     uiPosition: _currentPosition.value,
     live: _yhLiveStream,
@@ -2112,6 +2114,9 @@ mp.register_script_message('call_button_${button.id}_long', button${button.id}lo
   /// Where a resume that was given up wanted to go (0.7.4): the next server
   /// tries it again, and the first seconds played from 0:00 do not replace it.
   Duration _yhUnmetTarget = Duration.zero;
+
+  /// Last position that was not a reset to 0.
+  Duration _yhLastPlayed = Duration.zero;
   // Permission/font setup can pause the route before open(). The initial
   // position event is zero and must not erase the previous session's progress.
   bool _mediaOpenStarted = false;
@@ -2810,11 +2815,13 @@ mp.register_script_message('call_button_${button.id}_long', button${button.id}lo
             elapsedSeconds: elapsedSeconds,
           );
         } else if (blocker == null) {
-          await _streamController.saveCurrentPositionAsync(
-            pos,
-            total,
-            save: true,
-          );
+          if (pos > Duration.zero) {
+            await _streamController.saveCurrentPositionAsync(
+              pos,
+              total,
+              save: true,
+            );
+          }
           await _streamController.setHistoryUpdate(
             elapsedSeconds: elapsedSeconds,
           );
@@ -2861,6 +2868,9 @@ mp.register_script_message('call_button_${button.id}_long', button${button.id}lo
     // A backend can briefly report the seek target and then restart from zero.
     // Only the resume coordinator can confirm stable playback or time out.
     if (blocker != null) return;
+    // 0.7.4: 0 is what a failing or closing stream reports. Saving it erased
+    // the place the viewer had reached.
+    if (_currentPosition.value == Duration.zero) return;
     await _streamController.saveCurrentPositionAsync(
       _currentPosition.value,
       _currentTotalDuration.value,

@@ -64,6 +64,7 @@ class YomiPlayerNet {
     if (YomiVpnState.isLoopbackHost(start.host) &&
         (start.path == '/yh_hls' ||
             start.path == '/yh_seg' ||
+            start.path == '/yh_chunk' ||
             start.path == '/yh_h2')) {
       final inner = Uri.tryParse(start.queryParameters['u'] ?? '');
       if (inner == null || !(inner.scheme == 'http' || inner.scheme == 'https')) {
