@@ -270,10 +270,16 @@ Future<String> writeMangayomiBackupZip({
     // 0.7.4: hết chỗ trống hay lỗi nén để lại JSON chưa mã hoá trong thư mục
     // sao lưu – dọn cả hai tệp tạm rồi mới báo lỗi.
     for (final leftover in [backupFilePath, '$zipPath.partial']) {
+      final f = File(leftover);
       try {
-        final f = File(leftover);
         if (await f.exists()) await f.delete();
-      } catch (_) {}
+      } catch (_) {
+        // Windows không cho xoá khi bộ nén còn giữ tệp: làm rỗng nội dung,
+        // sweepStaleBackupTemps xoá tệp rỗng ở lần tự sao lưu sau.
+        try {
+          await f.writeAsBytes(const [], flush: true);
+        } catch (_) {}
+      }
     }
     rethrow;
   }

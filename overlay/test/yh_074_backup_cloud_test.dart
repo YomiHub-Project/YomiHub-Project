@@ -99,9 +99,11 @@ void main() {
         writeMangayomiBackupZip(list: const [], directory: dir.path, compressionLevel: 99, encrypt: false),
         throwsA(anything),
       );
-      expect(dir.listSync(), isEmpty);
+      // Windows giữ tệp đang mở: không xoá được thì phải rỗng.
+      expect(dir.listSync().whereType<File>().every((f) => f.lengthSync() == 0), isTrue);
       final ok = await writeMangayomiBackupZip(list: const [], directory: dir.path, encrypt: false);
-      expect(dir.listSync().map((e) => e.path), [ok]);
+      expect(File(ok).lengthSync(), greaterThan(0));
+      expect(File('${ok.substring(0, ok.length - '.backup'.length)}.backup.db').existsSync(), isFalse);
     });
   });
 
