@@ -2214,5 +2214,6 @@
   "Máy chủ nguồn hoặc tiện ích trả lỗi (HTTP 500): thử làm mới danh sách chương, mở WebView hoặc đổi/di chuyển nguồn.": "ماخذ سرور یا ایکسٹینشن نے HTTP 500 واپس کیا: ابواب کو ریفریش کرنے، WebView کھولنے یا ماخذ تبدیل/مائیگریٹ کرنے کی کوشش کریں۔",
   "Không có quyền đọc thư mục: {p0}": "فولڈر پڑھنے کی اجازت نہیں: {p0}",
   "Sao lưu kho tiện ích": "ایکسٹینشن ریپوز کا بیک اپ لیں",
-  "Sao lưu nhóm tiện ích đã hợp nhất": "ضم شدہ ایکسٹینشن گروپس کا بیک اپ لیں"
+  "Sao lưu nhóm tiện ích đã hợp nhất": "ضم شدہ ایکسٹینشن گروپس کا بیک اپ لیں",
+  "Máy này không chạy được shader. Đã tắt shader.": "یہ ڈیوائس شیڈر نہیں چلا سکتی۔ شیڈر بند کر دیا گیا۔"
 }

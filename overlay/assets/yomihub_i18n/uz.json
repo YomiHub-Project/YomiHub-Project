@@ -2214,5 +2214,6 @@
   "Máy chủ nguồn hoặc tiện ích trả lỗi (HTTP 500): thử làm mới danh sách chương, mở WebView hoặc đổi/di chuyển nguồn.": "Manba serveri yoki kengaytma HTTP 500 qaytardi: boblarni yangilab ko'ring, WebView oching yoki manbani almashtiring/ko'chiring.",
   "Không có quyền đọc thư mục: {p0}": "Jildni o‘qishga ruxsat yo‘q: {p0}",
   "Sao lưu kho tiện ích": "Kengaytma omborlarini zaxiralash",
-  "Sao lưu nhóm tiện ích đã hợp nhất": "Birlashtirilgan kengaytma guruhlarini zaxiralash"
+  "Sao lưu nhóm tiện ích đã hợp nhất": "Birlashtirilgan kengaytma guruhlarini zaxiralash",
+  "Máy này không chạy được shader. Đã tắt shader.": "Bu qurilma sheyderlarni ishga tushira olmaydi. Sheyder o'chirildi."
 }

@@ -2214,5 +2214,6 @@
   "Máy chủ nguồn hoặc tiện ích trả lỗi (HTTP 500): thử làm mới danh sách chương, mở WebView hoặc đổi/di chuyển nguồn.": "উৎস চাৰ্ভাৰ বা এক্সটেনচনে HTTP 500 ঘূৰাই দিছে: অধ্যায়বোৰ সতেজ কৰিবলৈ চেষ্টা কৰক, WebView খোলক, বা উৎস সলনি/প্ৰব্ৰজন কৰক।",
   "Không có quyền đọc thư mục: {p0}": "ফ'ল্ডাৰ পঢ়াৰ অনুমতি নাই: {p0}",
   "Sao lưu kho tiện ích": "এক্সটেনচন ৰিপ'জিটৰি বেকআপ কৰক",
-  "Sao lưu nhóm tiện ích đã hợp nhất": "একত্ৰিত এক্সটেনচন গোটসমূহ বেকআপ কৰক"
+  "Sao lưu nhóm tiện ích đã hợp nhất": "একত্ৰিত এক্সটেনচন গোটসমূহ বেকআপ কৰক",
+  "Máy này không chạy được shader. Đã tắt shader.": "এই ডিভাইচটোৱে শ্বেডাৰ চলাব নোৱাৰে। শ্বেডাৰ বন্ধ কৰা হৈছে।"
 }

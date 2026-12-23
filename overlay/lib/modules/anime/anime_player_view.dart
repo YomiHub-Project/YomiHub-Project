@@ -1,3 +1,4 @@
+import 'package:mangayomi/yomihub/player/mpv_conf_fix.dart';
 import 'package:mangayomi/yomihub/player/player_open_state.dart';
 import 'dart:async';
 import 'package:mangayomi/yomihub/net/http2_proxy.dart';
@@ -556,6 +557,7 @@ class _AnimeStreamPageState extends riv.ConsumerState<AnimeStreamPage>
 
   late final StreamSubscription<Duration> _currentPositionSub;
   late final StreamSubscription<String> _playerErrorSub;
+  late final StreamSubscription<PlayerLog> _shaderLogSub;
   StreamSubscription<Tracks>? _tracksSub;
   StreamSubscription<Track>? _trackSub;
   final Set<String> _failedAudioTrackKeys = {};
@@ -920,6 +922,21 @@ class _AnimeStreamPageState extends riv.ConsumerState<AnimeStreamPage>
         _selectedShader.value = text ?? '';
         break;
     }
+  }
+
+  /// 0.7.4: a shader the GPU can't run leaves the video black.
+  void _turnOffFailedShader(PlayerLog log) {
+    if (_selectedShader.value.isEmpty || !isShaderFailureLog(log.text)) return;
+    AppLogger.log(
+      '[Trình phát] Tắt shader "${_selectedShader.value}": ${log.text}',
+      logLevel: LogLevel.warning,
+    );
+    _selectedShader.value = '';
+    (_player.platform as NativePlayer).command([
+      'script-message',
+      'clear_anime',
+    ]);
+    botToast(tr('Máy này không chạy được shader. Đã tắt shader.'));
   }
 
   Future<void> _handleMpvNumberEvents(String propName, int value) async {
@@ -1307,6 +1324,7 @@ mp.register_script_message('call_button_${button.id}_long', button${button.id}lo
       _unifiedPositionHandler,
     );
     _playerErrorSub = _player.stream.error.listen(_reportPlaybackError);
+    _shaderLogSub = _player.stream.log.listen(_turnOffFailedShader);
     _yhInitAutoSwitch();
     _tracksSub = _player.stream.tracks.listen((_) {
       _syncActiveAudioTrackFromMpv();
@@ -2646,6 +2664,7 @@ mp.register_script_message('call_button_${button.id}_long', button${button.id}lo
         _completed.cancel(),
         _currentPositionSub.cancel(),
         _playerErrorSub.cancel(),
+        _shaderLogSub.cancel(),
         _currentTotalDurationSub.cancel(),
         if (_yhBufSub != null) _yhBufSub!.cancel(),
         if (_yhErrSub != null) _yhErrSub!.cancel(),

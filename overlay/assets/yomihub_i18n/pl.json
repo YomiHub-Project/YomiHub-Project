@@ -2214,5 +2214,6 @@
   "Máy chủ nguồn hoặc tiện ích trả lỗi (HTTP 500): thử làm mới danh sách chương, mở WebView hoặc đổi/di chuyển nguồn.": "Serwer źródła lub rozszerzenie zwróciło HTTP 500: spróbuj odświeżyć rozdziały, otworzyć WebView lub zmienić/zmigrować źródło.",
   "Không có quyền đọc thư mục: {p0}": "Brak uprawnień do odczytu folderu: {p0}",
   "Sao lưu kho tiện ích": "Kopia zapasowa repozytoriów rozszerzeń",
-  "Sao lưu nhóm tiện ích đã hợp nhất": "Kopia zapasowa połączonych grup rozszerzeń"
+  "Sao lưu nhóm tiện ích đã hợp nhất": "Kopia zapasowa połączonych grup rozszerzeń",
+  "Máy này không chạy được shader. Đã tắt shader.": "To urządzenie nie obsługuje shaderów. Shader został wyłączony."
 }

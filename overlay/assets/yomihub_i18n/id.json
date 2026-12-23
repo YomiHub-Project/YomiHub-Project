@@ -2214,5 +2214,6 @@
   "Máy chủ nguồn hoặc tiện ích trả lỗi (HTTP 500): thử làm mới danh sách chương, mở WebView hoặc đổi/di chuyển nguồn.": "Server sumber atau ekstensi mengembalikan HTTP 500: coba segarkan bab, buka WebView, atau ganti/migrasi sumber.",
   "Không có quyền đọc thư mục: {p0}": "Tidak ada izin membaca folder: {p0}",
   "Sao lưu kho tiện ích": "Cadangkan repo ekstensi",
-  "Sao lưu nhóm tiện ích đã hợp nhất": "Cadangkan grup ekstensi yang digabungkan"
+  "Sao lưu nhóm tiện ích đã hợp nhất": "Cadangkan grup ekstensi yang digabungkan",
+  "Máy này không chạy được shader. Đã tắt shader.": "Perangkat ini tidak dapat menjalankan shader. Shader telah dimatikan."
 }

@@ -2214,5 +2214,6 @@
   "Máy chủ nguồn hoặc tiện ích trả lỗi (HTTP 500): thử làm mới danh sách chương, mở WebView hoặc đổi/di chuyển nguồn.": "Le serveur source ou l'extension a renvoyé HTTP 500 : essayez d'actualiser les chapitres, d'ouvrir WebView ou de changer/migrer de source.",
   "Không có quyền đọc thư mục: {p0}": "Aucune autorisation de lire le dossier : {p0}",
   "Sao lưu kho tiện ích": "Sauvegarder les dépôts d'extensions",
-  "Sao lưu nhóm tiện ích đã hợp nhất": "Sauvegarder les groupes d'extensions fusionnés"
+  "Sao lưu nhóm tiện ích đã hợp nhất": "Sauvegarder les groupes d'extensions fusionnés",
+  "Máy này không chạy được shader. Đã tắt shader.": "Cet appareil ne peut pas exécuter de shaders. Le shader a été désactivé."
 }

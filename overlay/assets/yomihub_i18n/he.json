@@ -2214,5 +2214,6 @@
   "Máy chủ nguồn hoặc tiện ích trả lỗi (HTTP 500): thử làm mới danh sách chương, mở WebView hoặc đổi/di chuyển nguồn.": "שרת המקור או ההרחבה החזירו HTTP 500: נסה לרענן את הפרקים, לפתוח WebView או להחליף/להעביר מקור.",
   "Không có quyền đọc thư mục: {p0}": "אין הרשאה לקרוא את התיקייה: {p0}",
   "Sao lưu kho tiện ích": "גבה מאגרי הרחבות",
-  "Sao lưu nhóm tiện ích đã hợp nhất": "גבה קבוצות הרחבות ממוזגות"
+  "Sao lưu nhóm tiện ích đã hợp nhất": "גבה קבוצות הרחבות ממוזגות",
+  "Máy này không chạy được shader. Đã tắt shader.": "המכשיר הזה לא יכול להריץ שיידרים. השיידר כובה."
 }

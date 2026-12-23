@@ -2214,5 +2214,6 @@
   "Máy chủ nguồn hoặc tiện ích trả lỗi (HTTP 500): thử làm mới danh sách chương, mở WebView hoặc đổi/di chuyển nguồn.": "ម៉ាស៊ីនមេប្រភព ឬកម្មវិធីបន្ថែមបានត្រឡប់ HTTP 500៖ សាកល្បងផ្ទុកជំពូកឡើងវិញ បើក WebView ឬប្តូរ/ផ្លាស់ប្តូរប្រភព។",
   "Không có quyền đọc thư mục: {p0}": "គ្មានការអនុញ្ញាតអានថតទេ៖ {p0}",
   "Sao lưu kho tiện ích": "បម្រុងទុកឃ្លាំងផ្នែកបន្ថែម",
-  "Sao lưu nhóm tiện ích đã hợp nhất": "បម្រុងទុកក្រុមផ្នែកបន្ថែមដែលបានបញ្ចូលគ្នា"
+  "Sao lưu nhóm tiện ích đã hợp nhất": "បម្រុងទុកក្រុមផ្នែកបន្ថែមដែលបានបញ្ចូលគ្នា",
+  "Máy này không chạy được shader. Đã tắt shader.": "ឧបករណ៍នេះមិនអាចដំណើរការ shader បានទេ។ បានបិទ shader។"
 }

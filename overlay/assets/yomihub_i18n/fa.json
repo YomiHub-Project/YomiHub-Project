@@ -2214,5 +2214,6 @@
   "Máy chủ nguồn hoặc tiện ích trả lỗi (HTTP 500): thử làm mới danh sách chương, mở WebView hoặc đổi/di chuyển nguồn.": "سرور منبع یا افزونه خطای HTTP 500 برگرداند: تازه‌سازی فصل‌ها، باز کردن WebView یا تغییر/انتقال منبع را امتحان کنید.",
   "Không có quyền đọc thư mục: {p0}": "اجازهٔ خواندن پوشه وجود ندارد: {p0}",
   "Sao lưu kho tiện ích": "پشتیبان‌گیری از مخازن افزونه",
-  "Sao lưu nhóm tiện ích đã hợp nhất": "پشتیبان‌گیری از گروه‌های افزونه ادغام‌شده"
+  "Sao lưu nhóm tiện ích đã hợp nhất": "پشتیبان‌گیری از گروه‌های افزونه ادغام‌شده",
+  "Máy này không chạy được shader. Đã tắt shader.": "این دستگاه نمی‌تواند شیدر اجرا کند. شیدر خاموش شد."
 }

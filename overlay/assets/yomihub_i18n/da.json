@@ -2214,5 +2214,6 @@
   "Máy chủ nguồn hoặc tiện ích trả lỗi (HTTP 500): thử làm mới danh sách chương, mở WebView hoặc đổi/di chuyển nguồn.": "Kildeserveren eller udvidelsen returnerede HTTP 500: prøv at opdatere kapitler, åbne WebView eller skifte/migrere kilde.",
   "Không có quyền đọc thư mục: {p0}": "Ingen tilladelse til at læse mappen: {p0}",
   "Sao lưu kho tiện ích": "Sikkerhedskopier udvidelsesarkiver",
-  "Sao lưu nhóm tiện ích đã hợp nhất": "Sikkerhedskopier sammenlagte udvidelsesgrupper"
+  "Sao lưu nhóm tiện ích đã hợp nhất": "Sikkerhedskopier sammenlagte udvidelsesgrupper",
+  "Máy này không chạy được shader. Đã tắt shader.": "Denne enhed kan ikke køre shadere. Shaderen er slået fra."
 }

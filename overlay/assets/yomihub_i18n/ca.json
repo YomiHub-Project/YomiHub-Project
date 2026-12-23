@@ -2214,5 +2214,6 @@
   "Máy chủ nguồn hoặc tiện ích trả lỗi (HTTP 500): thử làm mới danh sách chương, mở WebView hoặc đổi/di chuyển nguồn.": "El servidor de la font o l'extensió ha retornat HTTP 500: proveu d'actualitzar els capítols, obrir WebView o canviar/migrar la font.",
   "Không có quyền đọc thư mục: {p0}": "Sense permís per llegir la carpeta: {p0}",
   "Sao lưu kho tiện ích": "Fes una còpia de seguretat dels repositoris d'extensions",
-  "Sao lưu nhóm tiện ích đã hợp nhất": "Fes una còpia de seguretat dels grups d'extensions combinats"
+  "Sao lưu nhóm tiện ích đã hợp nhất": "Fes una còpia de seguretat dels grups d'extensions combinats",
+  "Máy này không chạy được shader. Đã tắt shader.": "Aquest dispositiu no pot executar shaders. S'ha desactivat el shader."
 }

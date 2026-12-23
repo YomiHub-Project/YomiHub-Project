@@ -2214,5 +2214,6 @@
   "Máy chủ nguồn hoặc tiện ích trả lỗi (HTTP 500): thử làm mới danh sách chương, mở WebView hoặc đổi/di chuyển nguồn.": "Serveri i burimit ose shtesa ktheu HTTP 500: provoni të rifreskoni kapitujt, të hapni WebView ose të ndërroni/migroni burimin.",
   "Không có quyền đọc thư mục: {p0}": "Nuk ka leje për të lexuar dosjen: {p0}",
   "Sao lưu kho tiện ích": "Kopje rezervë e depove të shtesave",
-  "Sao lưu nhóm tiện ích đã hợp nhất": "Kopje rezervë e grupeve të bashkuara të shtesave"
+  "Sao lưu nhóm tiện ích đã hợp nhất": "Kopje rezervë e grupeve të bashkuara të shtesave",
+  "Máy này không chạy được shader. Đã tắt shader.": "Kjo pajisje nuk mund të ekzekutojë shader. Shader-i u çaktivizua."
 }

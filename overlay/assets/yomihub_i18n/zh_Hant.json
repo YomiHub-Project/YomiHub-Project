@@ -2214,5 +2214,6 @@
   "Máy chủ nguồn hoặc tiện ích trả lỗi (HTTP 500): thử làm mới danh sách chương, mở WebView hoặc đổi/di chuyển nguồn.": "來源伺服器或擴充套件回傳 HTTP 500：請嘗試重新整理章節、開啟 WebView 或切換/遷移來源。",
   "Không có quyền đọc thư mục: {p0}": "沒有讀取資料夾的權限：{p0}",
   "Sao lưu kho tiện ích": "備份擴充功能儲存庫",
-  "Sao lưu nhóm tiện ích đã hợp nhất": "備份已合併的擴充功能群組"
+  "Sao lưu nhóm tiện ích đã hợp nhất": "備份已合併的擴充功能群組",
+  "Máy này không chạy được shader. Đã tắt shader.": "此裝置無法執行著色器，已關閉著色器。"
 }

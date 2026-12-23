@@ -2214,5 +2214,6 @@
   "Máy chủ nguồn hoặc tiện ích trả lỗi (HTTP 500): thử làm mới danh sách chương, mở WebView hoặc đổi/di chuyển nguồn.": "ເຊີບເວີແຫຼ່ງ ຫຼື ສ່ວນຂະຫຍາຍສົ່ງຄືນ HTTP 500: ລອງໂຫຼດຕອນຄືນໃໝ່, ເປີດ WebView ຫຼື ປ່ຽນ/ຍ້າຍແຫຼ່ງ.",
   "Không có quyền đọc thư mục: {p0}": "ບໍ່ມີສິດອ່ານໂຟນເດີ: {p0}",
   "Sao lưu kho tiện ích": "ສຳຮອງຄັງສ່ວນຂະຫຍາຍ",
-  "Sao lưu nhóm tiện ích đã hợp nhất": "ສຳຮອງກຸ່ມສ່ວນຂະຫຍາຍທີ່ຮວມກັນ"
+  "Sao lưu nhóm tiện ích đã hợp nhất": "ສຳຮອງກຸ່ມສ່ວນຂະຫຍາຍທີ່ຮວມກັນ",
+  "Máy này không chạy được shader. Đã tắt shader.": "ອຸປະກອນນີ້ບໍ່ສາມາດໃຊ້ shader ໄດ້. ປິດ shader ແລ້ວ."
 }
