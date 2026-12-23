@@ -655,6 +655,7 @@ class LibraryGridSizeSlider extends ConsumerWidget {
           Padding(
             padding: const EdgeInsets.symmetric(horizontal: 20),
             child: Column(
+              mainAxisSize: MainAxisSize.min,
               children: [
                 Text(context.l10n.grid_size),
                 Text(
