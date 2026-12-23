@@ -16,3 +16,15 @@ for k,x in enumerate(n):
 c.save(f'{ev}/PRIVATE_{out}.png')
 PY
 }
+# cat dai tren cung (thanh tieu de + hang nut) cua nhieu anh, xep doc: strip ten_ra anh...
+strip(){ python - "$EV" "$@" <<'PY'
+import sys
+from PIL import Image,ImageDraw
+ev,out,*n=sys.argv[1:]
+c=Image.new('RGB',(1500,116*len(n))); d=ImageDraw.Draw(c)
+for k,x in enumerate(n):
+    i=Image.open(f'{ev}/PRIVATE_{x}.png').convert('RGB')
+    c.paste(i.crop((0,0,700,200)).resize((390,112)),(40,k*116)); c.paste(i.crop((1560,0,1920,200)).resize((202*5,560)).crop((0,100,1010,212)) if 0 else i.crop((1580,20,1920,132)).resize((1020,336)).crop((0,60,1020,172)),(460,k*116)); d.text((2,k*116+40),x,fill='yellow')
+c.save(f'{ev}/PRIVATE_{out}.png')
+PY
+}
