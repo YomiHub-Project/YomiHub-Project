@@ -393,6 +393,7 @@ Future<void> fetchSourcesList({
       }
     }
     final pendingNew = <Source>[];
+    final latestOnly = <int, String?>{};
     // 0.7.4 (Note 9: 652 ms stalls in the first 45 s): versions are compared
     // on a light index; a full row is read only when it has to change.
     final known = await sourceRepository.versionIndexAsync();
@@ -409,6 +410,23 @@ Future<void> fetchSourcesList({
             !(row.isAdded &&
                 compareVersions(row.version ?? '0', source.version ?? '0') <
                     0)) {
+          continue;
+        }
+        // 0.7.4: nothing to install, only the newest version to note down.
+        // Written in one go below, and not at all when it is already known:
+        // each write made every screen that shows sources read them again.
+        if (row != null &&
+            !row.badIcon &&
+            (!autoUpdateExtensions ||
+                (source.sourceCodeUrl ?? '').isEmpty ||
+                IReaderBridge.isIReaderSource(source) ||
+                VBookBridge.isKnownEncrypted(
+                  source,
+                  repo: repo?.jsonUrl ?? repo?.name,
+                ))) {
+          if (row.versionLast != source.version) {
+            latestOnly[source.id!] = source.version;
+          }
           continue;
         }
         var existingSource = await sourceRepository.findByIdAsync(source.id!);
@@ -452,7 +470,11 @@ Future<void> fetchSourcesList({
             // YomiHub 0.2.1: a failed automatic update is an error in the
             // app log (it used to be a one-line "skipped" warning at most)
             _logUpdateFailure(source, repo, e, st, from: existingSource.version);
-            await sourceRepository.save(existingSource..versionLast = source.version);
+            if (existingSource.versionLast != source.version) {
+              await sourceRepository.save(
+                existingSource..versionLast = source.version,
+              );
+            }
           }
         } else {
           await sourceRepository.save(
@@ -468,6 +490,7 @@ Future<void> fetchSourcesList({
       }
     }
     await _flushNew(pendingNew);
+    await sourceRepository.setLatestVersions(latestOnly);
   }
 
   await checkIfSourceIsObsolete(sourceList, repo, itemType);

@@ -1,5 +1,6 @@
 import 'package:mangayomi/yomihub/ui/mangayomi_v2/mv2_nav_shell.dart';
 import 'package:mangayomi/yomihub/ui/mangayomi_v2/mv2_adaptive.dart';
+import 'package:mangayomi/yomihub/perf/nav_counts.dart';
 import 'package:mangayomi/yomihub/perf/perf_watchdog.dart';
 import 'package:mangayomi/yomihub/i18n/yomi_tr.dart';
 import 'package:mangayomi/yomihub/ui/liquid_glass.dart';
@@ -1543,37 +1544,18 @@ class _ExtensionBadgeWidget extends ConsumerWidget {
   Widget build(BuildContext context, WidgetRef ref) {
     final hideItems = ref.watch(hideItemsStateProvider);
 
-    return StreamBuilder(
-      stream: sourceRepository.watchActiveExcludingHiddenItemTypes(
-        hideManga: _isNavHidden("/MangaLibrary", hideItems),
-        hideAnime: _isNavHidden("/AnimeLibrary", hideItems),
-        hideNovel: _isNavHidden("/NovelLibrary", hideItems),
-      ),
-      builder: (context, snapshot) {
-        if (!snapshot.hasData || snapshot.data!.isEmpty) {
-          return icon;
-        }
-
-        final entries = snapshot.data!
-            .where(
-              (element) =>
-                  (element.isAdded ?? false) &&
-                  !(element.isObsolete ?? false) &&
-                  compareVersions(
-                        element.version ?? '',
-                        element.versionLast ?? '',
-                      ) <
-                      0,
-            )
-            .toList();
-
-        if (entries.isEmpty) {
-          return icon;
-        }
-
-        return Badge(label: Text("${entries.length}"), child: icon);
-      },
-    );
+    final counts = ref.watch(extensionUpdateCountsProvider).value ?? const {};
+    final total =
+        (_isNavHidden("/MangaLibrary", hideItems)
+            ? 0
+            : counts[ItemType.manga] ?? 0) +
+        (_isNavHidden("/AnimeLibrary", hideItems)
+            ? 0
+            : counts[ItemType.anime] ?? 0) +
+        (_isNavHidden("/NovelLibrary", hideItems)
+            ? 0
+            : counts[ItemType.novel] ?? 0);
+    return total == 0 ? icon : Badge(label: Text("$total"), child: icon);
   }
 }
 
@@ -1601,14 +1583,19 @@ class _UpdatesBadgeWidget extends ConsumerWidget {
     // 0.7.3.1 (Copilot r2 C3): TV/anime-only không hiện Truyện/Tiểu thuyết →
     // huy hiệu Cập nhật không đếm cập nhật của 2 thư viện đó.
     final tvOnly = isTv || kIsTvBuild || ref.watch(animeOnlyTvModeProvider);
-    if (!withNotices) return _updates(hideItems, 0, tvOnly);
+    if (!withNotices) return _updates(ref, hideItems, 0, tvOnly);
     return ValueListenableBuilder<int>(
       valueListenable: YhNotificationCenter.unread,
-      builder: (context, n, _) => _updates(hideItems, n, tvOnly),
+      builder: (context, n, _) => _updates(ref, hideItems, n, tvOnly),
     );
   }
 
-  Widget _updates(List<String> hideItems, int notices, bool tvOnly) {
+  Widget _updates(
+    WidgetRef ref,
+    List<String> hideItems,
+    int notices,
+    bool tvOnly,
+  ) {
     if (!_countUpdates) {
       if (notices <= 0) return icon;
       return Badge(
@@ -1617,19 +1604,20 @@ class _UpdatesBadgeWidget extends ConsumerWidget {
       );
     }
 
-    return StreamBuilder(
-      stream: updateRepository.watchUnreadExcludingHiddenItemTypes(
-        hideManga: tvOnly || _isNavHidden("/MangaLibrary", hideItems),
-        hideAnime: _isNavHidden("/AnimeLibrary", hideItems),
-        hideNovel: tvOnly || _isNavHidden("/NovelLibrary", hideItems),
-      ),
-      builder: (context, snapshot) {
-        final total =
-            notices + (snapshot.hasData ? snapshot.data!.length : 0);
-        if (total <= 0) return icon;
-        return Badge(label: Text(total > 999 ? '999+' : '$total'), child: icon);
-      },
-    );
+    final total =
+        notices +
+        (ref
+                .watch(
+                  unreadUpdateCountProvider((
+                    manga: tvOnly || _isNavHidden("/MangaLibrary", hideItems),
+                    anime: _isNavHidden("/AnimeLibrary", hideItems),
+                    novel: tvOnly || _isNavHidden("/NovelLibrary", hideItems),
+                  )),
+                )
+                .value ??
+            0);
+    if (total <= 0) return icon;
+    return Badge(label: Text(total > 999 ? '999+' : '$total'), child: icon);
   }
 }
 
