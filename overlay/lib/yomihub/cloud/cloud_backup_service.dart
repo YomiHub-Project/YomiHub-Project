@@ -553,7 +553,7 @@ class GoogleDriveProvider extends CloudProvider with _OAuth {
       }
       AppLogger.log('[Google Drive] Thư mục sao lưu đã lưu không còn trên Drive – tìm hoặc tạo lại "$folderName"', always: true);
     }
-    // 0.7.4: dấu ' và \\ trong tên thư mục phải được thoát trong truy vấn Drive.
+    // 0.7.4: dấu nháy đơn và dấu gạch chéo ngược trong tên thư mục phải được thoát trong truy vấn Drive.
     final escaped = folderName.replaceAll(r'\', r'\\').replaceAll("'", r"\'");
     final q = "name='$escaped' and mimeType='application/vnd.google-apps.folder' and trashed=false";
     final r = await _client.get(
