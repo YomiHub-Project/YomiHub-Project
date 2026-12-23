@@ -207,6 +207,46 @@ class _CreateBackupState extends ConsumerState<CreateBackup> {
                   ),
                 ),
               ],
+              // 0.7.4: công tắc riêng cho Sao lưu kho tiện ích
+              Card(
+                shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(25)),
+                child: Padding(
+                  padding: const EdgeInsets.symmetric(vertical: 15),
+                  child: StatefulBuilder(
+                    builder: (context, setLocal) {
+                      final on = YomiPrefs.get<bool>('backupExtensionRepos', true);
+                      return ListTileChapterFilter(
+                        label: tr('Sao lưu kho tiện ích'),
+                        type: on ? 1 : 0,
+                        onTap: () async {
+                          await YomiPrefs.set('backupExtensionRepos', !on);
+                          setLocal(() {});
+                        },
+                      );
+                    },
+                  ),
+                ),
+              ),
+              // 0.7.4: công tắc riêng cho Sao lưu nhóm tiện ích đã hợp nhất
+              Card(
+                shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(25)),
+                child: Padding(
+                  padding: const EdgeInsets.symmetric(vertical: 15),
+                  child: StatefulBuilder(
+                    builder: (context, setLocal) {
+                      final on = YomiPrefs.get<bool>('backupMergeGroups', true);
+                      return ListTileChapterFilter(
+                        label: tr('Sao lưu nhóm tiện ích đã hợp nhất'),
+                        type: on ? 1 : 0,
+                        onTap: () async {
+                          await YomiPrefs.set('backupMergeGroups', !on);
+                          setLocal(() {});
+                        },
+                      );
+                    },
+                  ),
+                ),
+              ),
               // 0.6.5 (YomiHub Update mục 14)
               Card(
                 shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(25)),

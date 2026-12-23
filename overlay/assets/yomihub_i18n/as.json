@@ -2212,5 +2212,7 @@
   "Mục truyện cần di chuyển nguồn (Migrate): mở trang chi tiết truyện → menu ⋮ → Di chuyển (Migrate) sang nguồn mới hoặc cập nhật lại cùng nguồn.": "এই এণ্ট্ৰিটো প্ৰব্ৰজন (Migrate) কৰাৰ প্ৰয়োজন: শিৰোনামৰ বিৱৰণ খোলক -> মেনু ⋮ -> নতুন উৎসলৈ প্ৰব্ৰজন কৰক বা একে উৎসৰ ভিতৰতে পুনৰ প্ৰব্ৰজন কৰক।",
   "Danh sách chương trên nguồn đã thay đổi: mở trang chi tiết truyện và kéo xuống để làm mới danh sách chương (hoặc mở WebView / đổi nguồn).": "উৎসৰ অধ্যায় তালিকা সলনি হৈছে: অধ্যায়বোৰ সতেজ কৰিবলৈ শিৰোনামৰ বিৱৰণ খোলক আৰু তললৈ টানক (বা WebView খোলক / উৎস সলনি কৰক)।",
   "Máy chủ nguồn hoặc tiện ích trả lỗi (HTTP 500): thử làm mới danh sách chương, mở WebView hoặc đổi/di chuyển nguồn.": "উৎস চাৰ্ভাৰ বা এক্সটেনচনে HTTP 500 ঘূৰাই দিছে: অধ্যায়বোৰ সতেজ কৰিবলৈ চেষ্টা কৰক, WebView খোলক, বা উৎস সলনি/প্ৰব্ৰজন কৰক।",
-  "Không có quyền đọc thư mục: {p0}": "ফ'ল্ডাৰ পঢ়াৰ অনুমতি নাই: {p0}"
+  "Không có quyền đọc thư mục: {p0}": "ফ'ল্ডাৰ পঢ়াৰ অনুমতি নাই: {p0}",
+  "Sao lưu kho tiện ích": "এক্সটেনচন ৰিপ'জিটৰি বেকআপ কৰক",
+  "Sao lưu nhóm tiện ích đã hợp nhất": "একত্ৰিত এক্সটেনচন গোটসমূহ বেকআপ কৰক"
 }

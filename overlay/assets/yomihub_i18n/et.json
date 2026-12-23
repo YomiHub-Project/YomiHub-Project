@@ -2212,5 +2212,7 @@
   "Mục truyện cần di chuyển nguồn (Migrate): mở trang chi tiết truyện → menu ⋮ → Di chuyển (Migrate) sang nguồn mới hoặc cập nhật lại cùng nguồn.": "See kirje vajab migreerimist (Migrate): avage teose üksikasjad -> menüü ⋮ -> Migreeri uude allikasse või migreeri uuesti samas allikas.",
   "Danh sách chương trên nguồn đã thay đổi: mở trang chi tiết truyện và kéo xuống để làm mới danh sách chương (hoặc mở WebView / đổi nguồn).": "Allika peatükkide loend on muutunud: avage teose üksikasjad ja tõmmake värskendamiseks alla (või avage WebView / vahetage allikat).",
   "Máy chủ nguồn hoặc tiện ích trả lỗi (HTTP 500): thử làm mới danh sách chương, mở WebView hoặc đổi/di chuyển nguồn.": "Allika server või laiendus tagastas HTTP 500: proovige peatükke värskendada, avada WebView või vahetada/migreerida allikat.",
-  "Không có quyền đọc thư mục: {p0}": "Kausta lugemiseks puudub luba: {p0}"
+  "Không có quyền đọc thư mục: {p0}": "Kausta lugemiseks puudub luba: {p0}",
+  "Sao lưu kho tiện ích": "Varunda laienduste hoidlad",
+  "Sao lưu nhóm tiện ích đã hợp nhất": "Varunda ühendatud laienduste rühmad"
 }

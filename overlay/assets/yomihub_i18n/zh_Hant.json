@@ -2212,5 +2212,7 @@
   "Mục truyện cần di chuyển nguồn (Migrate): mở trang chi tiết truyện → menu ⋮ → Di chuyển (Migrate) sang nguồn mới hoặc cập nhật lại cùng nguồn.": "此項目需要遷移來源（Migrate）：開啟作品詳情 -> 選單 ⋮ -> 遷移至新來源或在相同來源內重新遷移。",
   "Danh sách chương trên nguồn đã thay đổi: mở trang chi tiết truyện và kéo xuống để làm mới danh sách chương (hoặc mở WebView / đổi nguồn).": "來源的章節列表已變更：開啟作品詳情並下拉重新整理章節（或開啟 WebView / 切換來源）。",
   "Máy chủ nguồn hoặc tiện ích trả lỗi (HTTP 500): thử làm mới danh sách chương, mở WebView hoặc đổi/di chuyển nguồn.": "來源伺服器或擴充套件回傳 HTTP 500：請嘗試重新整理章節、開啟 WebView 或切換/遷移來源。",
-  "Không có quyền đọc thư mục: {p0}": "沒有讀取資料夾的權限：{p0}"
+  "Không có quyền đọc thư mục: {p0}": "沒有讀取資料夾的權限：{p0}",
+  "Sao lưu kho tiện ích": "備份擴充功能儲存庫",
+  "Sao lưu nhóm tiện ích đã hợp nhất": "備份已合併的擴充功能群組"
 }

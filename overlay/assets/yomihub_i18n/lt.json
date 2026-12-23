@@ -2212,5 +2212,7 @@
   "Mục truyện cần di chuyển nguồn (Migrate): mở trang chi tiết truyện → menu ⋮ → Di chuyển (Migrate) sang nguồn mới hoặc cập nhật lại cùng nguồn.": "Šiam įrašui reikia perkėlimo (Migrate): atidarykite kūrinio informaciją -> meniu ⋮ -> Perkelti į naują šaltinį arba perkelti iš naujo tame pačiame šaltinyje.",
   "Danh sách chương trên nguồn đã thay đổi: mở trang chi tiết truyện và kéo xuống để làm mới danh sách chương (hoặc mở WebView / đổi nguồn).": "Šaltinio skyrių sąrašas pasikeitė: atidarykite kūrinio informaciją ir patraukite žemyn, kad atnaujintumėte (arba atidarykite WebView / pakeiskite šaltinį).",
   "Máy chủ nguồn hoặc tiện ích trả lỗi (HTTP 500): thử làm mới danh sách chương, mở WebView hoặc đổi/di chuyển nguồn.": "Šaltinio serveris arba plėtinys grąžino HTTP 500: pabandykite atnaujinti skyrius, atidaryti WebView arba pakeisti/perkelti šaltinį.",
-  "Không có quyền đọc thư mục: {p0}": "Nėra leidimo skaityti aplanką: {p0}"
+  "Không có quyền đọc thư mục: {p0}": "Nėra leidimo skaityti aplanką: {p0}",
+  "Sao lưu kho tiện ích": "Kurti plėtinių saugyklų atsarginę kopiją",
+  "Sao lưu nhóm tiện ích đã hợp nhất": "Kurti sujungtų plėtinių grupių atsarginę kopiją"
 }

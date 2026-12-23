@@ -2212,5 +2212,7 @@
   "Mục truyện cần di chuyển nguồn (Migrate): mở trang chi tiết truyện → menu ⋮ → Di chuyển (Migrate) sang nguồn mới hoặc cập nhật lại cùng nguồn.": "هذا الإدخال يحتاج إلى ترحيل (Migrate): افتح تفاصيل العمل -> القائمة ⋮ -> ترحيل إلى مصدر جديد أو إعادة الترحيل ضمن نفس المصدر.",
   "Danh sách chương trên nguồn đã thay đổi: mở trang chi tiết truyện và kéo xuống để làm mới danh sách chương (hoặc mở WebView / đổi nguồn).": "تغيّرت قائمة الفصول في المصدر: افتح تفاصيل العمل واسحب للأسفل لتحديث الفصول (أو افتح WebView / بدّل المصدر).",
   "Máy chủ nguồn hoặc tiện ích trả lỗi (HTTP 500): thử làm mới danh sách chương, mở WebView hoặc đổi/di chuyển nguồn.": "أرجع خادم المصدر أو الإضافة خطأ HTTP 500: جرّب تحديث الفصول أو فتح WebView أو تبديل/ترحيل المصدر.",
-  "Không có quyền đọc thư mục: {p0}": "لا يوجد إذن لقراءة المجلد: {p0}"
+  "Không có quyền đọc thư mục: {p0}": "لا يوجد إذن لقراءة المجلد: {p0}",
+  "Sao lưu kho tiện ích": "النسخ الاحتياطي لمستودعات الإضافات",
+  "Sao lưu nhóm tiện ích đã hợp nhất": "النسخ الاحتياطي لمجموعات الإضافات المدمجة"
 }

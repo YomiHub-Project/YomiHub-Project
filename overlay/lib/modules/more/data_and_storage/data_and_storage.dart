@@ -607,6 +607,25 @@ class DataAndStorage extends ConsumerWidget {
                     : null,
               ),
             ),
+            // 0.7.4: kho tiện ích + nhóm tiện ích đã hợp nhất
+            ValueListenableBuilder<int>(
+              valueListenable: YomiPrefs.changes,
+              builder: (context, _, _) => SwitchListTile(
+                secondary: const Icon(Icons.source_outlined),
+                title: Text(tr('Sao lưu kho tiện ích')),
+                value: YomiPrefs.get<bool>('backupExtensionRepos', true),
+                onChanged: (v) => YomiPrefs.set('backupExtensionRepos', v),
+              ),
+            ),
+            ValueListenableBuilder<int>(
+              valueListenable: YomiPrefs.changes,
+              builder: (context, _, _) => SwitchListTile(
+                secondary: const Icon(Icons.merge_outlined),
+                title: Text(tr('Sao lưu nhóm tiện ích đã hợp nhất')),
+                value: YomiPrefs.get<bool>('backupMergeGroups', true),
+                onChanged: (v) => YomiPrefs.set('backupMergeGroups', v),
+              ),
+            ),
             // 0.6.5 (YomiHub Update mục 14): browser history + VPN settings
             ValueListenableBuilder<int>(
               valueListenable: YomiPrefs.changes,

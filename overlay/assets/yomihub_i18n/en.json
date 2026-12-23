@@ -2212,5 +2212,7 @@
   "Mục truyện cần di chuyển nguồn (Migrate): mở trang chi tiết truyện → menu ⋮ → Di chuyển (Migrate) sang nguồn mới hoặc cập nhật lại cùng nguồn.": "This entry needs migration: open the title details -> menu -> Migrate to a new source or re-migrate within the same source.",
   "Danh sách chương trên nguồn đã thay đổi: mở trang chi tiết truyện và kéo xuống để làm mới danh sách chương (hoặc mở WebView / đổi nguồn).": "The source chapter list has changed: open the title details and pull down to refresh chapters (or open WebView / switch source).",
   "Máy chủ nguồn hoặc tiện ích trả lỗi (HTTP 500): thử làm mới danh sách chương, mở WebView hoặc đổi/di chuyển nguồn.": "The source server or extension returned HTTP 500: try refreshing chapters, opening WebView, or switching/migrating source.",
-  "Không có quyền đọc thư mục: {p0}": "No permission to read the folder: {p0}"
+  "Không có quyền đọc thư mục: {p0}": "No permission to read the folder: {p0}",
+  "Sao lưu kho tiện ích": "Back up extension repos",
+  "Sao lưu nhóm tiện ích đã hợp nhất": "Back up merged extension groups"
 }

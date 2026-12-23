@@ -2212,5 +2212,7 @@
   "Mục truyện cần di chuyển nguồn (Migrate): mở trang chi tiết truyện → menu ⋮ → Di chuyển (Migrate) sang nguồn mới hoặc cập nhật lại cùng nguồn.": "Esta entrada precisa migración (Migrate): abre os detalles do título -> menú ⋮ -> Migrar a unha nova fonte ou volver migrar na mesma fonte.",
   "Danh sách chương trên nguồn đã thay đổi: mở trang chi tiết truyện và kéo xuống để làm mới danh sách chương (hoặc mở WebView / đổi nguồn).": "A lista de capítulos da fonte cambiou: abre os detalles do título e tira cara abaixo para actualizar (ou abre WebView / cambia de fonte).",
   "Máy chủ nguồn hoặc tiện ích trả lỗi (HTTP 500): thử làm mới danh sách chương, mở WebView hoặc đổi/di chuyển nguồn.": "O servidor da fonte ou a extensión devolveu HTTP 500: tenta actualizar os capítulos, abrir WebView ou cambiar/migrar a fonte.",
-  "Không có quyền đọc thư mục: {p0}": "Sen permiso para ler o cartafol: {p0}"
+  "Không có quyền đọc thư mục: {p0}": "Sen permiso para ler o cartafol: {p0}",
+  "Sao lưu kho tiện ích": "Copia de seguranza dos repositorios de extensións",
+  "Sao lưu nhóm tiện ích đã hợp nhất": "Copia de seguranza dos grupos de extensións combinados"
 }

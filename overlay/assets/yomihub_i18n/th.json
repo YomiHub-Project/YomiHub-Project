@@ -2212,5 +2212,7 @@
   "Mục truyện cần di chuyển nguồn (Migrate): mở trang chi tiết truyện → menu ⋮ → Di chuyển (Migrate) sang nguồn mới hoặc cập nhật lại cùng nguồn.": "รายการนี้ต้องย้ายแหล่งที่มา (Migrate): เปิดหน้ารายละเอียดเรื่อง -> เมนู ⋮ -> ย้ายไปยังแหล่งใหม่ หรือย้ายซ้ำในแหล่งเดิม",
   "Danh sách chương trên nguồn đã thay đổi: mở trang chi tiết truyện và kéo xuống để làm mới danh sách chương (hoặc mở WebView / đổi nguồn).": "รายการตอนบนแหล่งที่มาเปลี่ยนแปลงแล้ว: เปิดหน้ารายละเอียดเรื่องแล้วดึงลงเพื่อรีเฟรช (หรือเปิด WebView / เปลี่ยนแหล่งที่มา)",
   "Máy chủ nguồn hoặc tiện ích trả lỗi (HTTP 500): thử làm mới danh sách chương, mở WebView hoặc đổi/di chuyển nguồn.": "เซิร์ฟเวอร์แหล่งที่มาหรือส่วนขยายส่งคืน HTTP 500: ลองรีเฟรชตอน เปิด WebView หรือเปลี่ยน/ย้ายแหล่งที่มา",
-  "Không có quyền đọc thư mục: {p0}": "ไม่มีสิทธิ์อ่านโฟลเดอร์: {p0}"
+  "Không có quyền đọc thư mục: {p0}": "ไม่มีสิทธิ์อ่านโฟลเดอร์: {p0}",
+  "Sao lưu kho tiện ích": "สำรองข้อมูลคลังส่วนขยาย",
+  "Sao lưu nhóm tiện ích đã hợp nhất": "สำรองข้อมูลกลุ่มส่วนขยายที่ผสานแล้ว"
 }

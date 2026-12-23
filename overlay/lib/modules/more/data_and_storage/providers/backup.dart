@@ -190,6 +190,7 @@ Future<String> writeMangayomiBackupZip({
       "settings": settings.map((e) {
         final j = e.toJson();
         if (!includeSensitive) j['cookiesList'] = [];
+        YomiBackupExtras.stripReposFromSettings(j);
         return j;
       }).toList(),
     });

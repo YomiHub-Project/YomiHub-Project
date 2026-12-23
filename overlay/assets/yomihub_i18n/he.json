@@ -2212,5 +2212,7 @@
   "Mục truyện cần di chuyển nguồn (Migrate): mở trang chi tiết truyện → menu ⋮ → Di chuyển (Migrate) sang nguồn mới hoặc cập nhật lại cùng nguồn.": "פריט זה דורש העברה (Migrate): פתח את פרטי הכותר -> תפריט ⋮ -> העבר למקור חדש או בצע העברה מחדש באותו מקור.",
   "Danh sách chương trên nguồn đã thay đổi: mở trang chi tiết truyện và kéo xuống để làm mới danh sách chương (hoặc mở WebView / đổi nguồn).": "רשימת הפרקים במקור השתנתה: פתח את פרטי הכותר ומשוך למטה לרענון הפרקים (או פתח WebView / החלף מקור).",
   "Máy chủ nguồn hoặc tiện ích trả lỗi (HTTP 500): thử làm mới danh sách chương, mở WebView hoặc đổi/di chuyển nguồn.": "שרת המקור או ההרחבה החזירו HTTP 500: נסה לרענן את הפרקים, לפתוח WebView או להחליף/להעביר מקור.",
-  "Không có quyền đọc thư mục: {p0}": "אין הרשאה לקרוא את התיקייה: {p0}"
+  "Không có quyền đọc thư mục: {p0}": "אין הרשאה לקרוא את התיקייה: {p0}",
+  "Sao lưu kho tiện ích": "גבה מאגרי הרחבות",
+  "Sao lưu nhóm tiện ích đã hợp nhất": "גבה קבוצות הרחבות ממוזגות"
 }

@@ -2212,5 +2212,7 @@
   "Mục truyện cần di chuyển nguồn (Migrate): mở trang chi tiết truyện → menu ⋮ → Di chuyển (Migrate) sang nguồn mới hoặc cập nhật lại cùng nguồn.": "මෙම ඇතුළත් කිරීම සංක්‍රමණය (Migrate) කළ යුතුය: මාතෘකා විස්තර විවෘත කරන්න -> මෙනුව ⋮ -> නව මූලාශ්‍රයකට සංක්‍රමණය කරන්න හෝ එම මූලාශ්‍රය තුළම නැවත සංක්‍රමණය කරන්න.",
   "Danh sách chương trên nguồn đã thay đổi: mở trang chi tiết truyện và kéo xuống để làm mới danh sách chương (hoặc mở WebView / đổi nguồn).": "මූලාශ්‍රයේ පරිච්ඡේද ලැයිස්තුව වෙනස් වී ඇත: පරිච්ඡේද නැවුම් කිරීමට මාතෘකා විස්තර විවෘත කර පහළට අදින්න (හෝ WebView විවෘත කරන්න / මූලාශ්‍රය මාරු කරන්න).",
   "Máy chủ nguồn hoặc tiện ích trả lỗi (HTTP 500): thử làm mới danh sách chương, mở WebView hoặc đổi/di chuyển nguồn.": "මූලාශ්‍ර සේවාදායකය හෝ දිගුව HTTP 500 ලබා දුන්නේය: පරිච්ඡේද නැවුම් කිරීමට, WebView විවෘත කිරීමට, හෝ මූලාශ්‍රය මාරු කිරීමට/සංක්‍රමණය කිරීමට උත්සාහ කරන්න.",
-  "Không có quyền đọc thư mục: {p0}": "ෆෝල්ඩරය කියවීමට අවසර නැත: {p0}"
+  "Không có quyền đọc thư mục: {p0}": "ෆෝල්ඩරය කියවීමට අවසර නැත: {p0}",
+  "Sao lưu kho tiện ích": "දිගු ගබඩා උපස්ථ කරන්න",
+  "Sao lưu nhóm tiện ích đã hợp nhất": "ඒකාබද්ධ කළ දිගු කණ්ඩායම් උපස්ථ කරන්න"
 }

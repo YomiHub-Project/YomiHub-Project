@@ -2212,5 +2212,7 @@
   "Mục truyện cần di chuyển nguồn (Migrate): mở trang chi tiết truyện → menu ⋮ → Di chuyển (Migrate) sang nguồn mới hoặc cập nhật lại cùng nguồn.": "Táto položka vyžaduje migráciu (Migrate): otvorte podrobnosti titulu -> ponuka ⋮ -> Migrovať na nový zdroj alebo znova migrovať v rámci rovnakého zdroja.",
   "Danh sách chương trên nguồn đã thay đổi: mở trang chi tiết truyện và kéo xuống để làm mới danh sách chương (hoặc mở WebView / đổi nguồn).": "Zoznam kapitol na zdroji sa zmenil: otvorte podrobnosti titulu a potiahnutím nadol obnovte kapitoly (alebo otvorte WebView / prepnite zdroj).",
   "Máy chủ nguồn hoặc tiện ích trả lỗi (HTTP 500): thử làm mới danh sách chương, mở WebView hoặc đổi/di chuyển nguồn.": "Server zdroja alebo rozšírenie vrátilo HTTP 500: skúste obnoviť kapitoly, otvoriť WebView alebo prepnúť/migrovať zdroj.",
-  "Không có quyền đọc thư mục: {p0}": "Chýba povolenie na čítanie priečinka: {p0}"
+  "Không có quyền đọc thư mục: {p0}": "Chýba povolenie na čítanie priečinka: {p0}",
+  "Sao lưu kho tiện ích": "Zálohovať úložiská rozšírení",
+  "Sao lưu nhóm tiện ích đã hợp nhất": "Zálohovať zlúčené skupiny rozšírení"
 }

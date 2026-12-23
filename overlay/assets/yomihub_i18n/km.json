@@ -2212,5 +2212,7 @@
   "Mục truyện cần di chuyển nguồn (Migrate): mở trang chi tiết truyện → menu ⋮ → Di chuyển (Migrate) sang nguồn mới hoặc cập nhật lại cùng nguồn.": "ធាតុនេះត្រូវការផ្លាស់ប្តូរប្រភព (Migrate): បើកព័ត៌មានលម្អិតចំណងជើង -> ម៉ឺនុយ ⋮ -> ផ្លាស់ប្តូរទៅប្រភពថ្មី ឬផ្លាស់ប្តូរម្តងទៀតក្នុងប្រភពដដែល។",
   "Danh sách chương trên nguồn đã thay đổi: mở trang chi tiết truyện và kéo xuống để làm mới danh sách chương (hoặc mở WebView / đổi nguồn).": "បញ្ជីជំពូកនៅលើប្រភពបានផ្លាស់ប្តូរ៖ បើកព័ត៌មានលម្អិតចំណងជើង ហើយទាញចុះក្រោមដើម្បីផ្ទុកឡើងវិញ (ឬបើក WebView / ប្តូរប្រភព)។",
   "Máy chủ nguồn hoặc tiện ích trả lỗi (HTTP 500): thử làm mới danh sách chương, mở WebView hoặc đổi/di chuyển nguồn.": "ម៉ាស៊ីនមេប្រភព ឬកម្មវិធីបន្ថែមបានត្រឡប់ HTTP 500៖ សាកល្បងផ្ទុកជំពូកឡើងវិញ បើក WebView ឬប្តូរ/ផ្លាស់ប្តូរប្រភព។",
-  "Không có quyền đọc thư mục: {p0}": "គ្មានការអនុញ្ញាតអានថតទេ៖ {p0}"
+  "Không có quyền đọc thư mục: {p0}": "គ្មានការអនុញ្ញាតអានថតទេ៖ {p0}",
+  "Sao lưu kho tiện ích": "បម្រុងទុកឃ្លាំងផ្នែកបន្ថែម",
+  "Sao lưu nhóm tiện ích đã hợp nhất": "បម្រុងទុកក្រុមផ្នែកបន្ថែមដែលបានបញ្ចូលគ្នា"
 }
