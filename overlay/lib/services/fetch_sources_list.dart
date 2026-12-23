@@ -393,11 +393,25 @@ Future<void> fetchSourcesList({
       }
     }
     final pendingNew = <Source>[];
+    // 0.7.4 (Note 9: 652 ms stalls in the first 45 s): versions are compared
+    // on a light index; a full row is read only when it has to change.
+    final known = await sourceRepository.versionIndexAsync();
+    final slice = Stopwatch()..start();
     for (var source in sourceList) {
       try {
-        var existingSource = await sourceRepository.findByIdAsync(
-          source.id!,
-        );
+        if (slice.elapsedMilliseconds > 8) {
+          await Future<void>.delayed(Duration.zero); // let a frame through
+          slice.reset();
+        }
+        final row = known[source.id!];
+        if (row != null &&
+            !row.badIcon &&
+            !(row.isAdded &&
+                compareVersions(row.version ?? '0', source.version ?? '0') <
+                    0)) {
+          continue;
+        }
+        var existingSource = await sourceRepository.findByIdAsync(source.id!);
         if (existingSource == null &&
             (source.sourceCodeLanguage == SourceCodeLanguage.aidoku ||
                 source.sourceCodeLanguage == SourceCodeLanguage.lnreader)) {
@@ -712,37 +726,35 @@ Future<void> checkIfSourceIsObsolete(
 ) async {
   if (sourceList.isEmpty) return;
 
-  final sources = await sourceRepository.getNonLocalByItemType(itemType);
-
-  if (sources.isEmpty) return;
-
-  final sourceIds = sourceList
-      .where((e) => e.id != null)
-      .map((e) => e.id!)
-      .toSet();
-
+  final sourceIds = sourceList.map((e) => e.id).nonNulls.toSet();
   if (sourceIds.isEmpty) return;
 
-  final toUpdate = <Source>[];
+  // 0.7.4: only the rows of this repository. Every refresh used to load all
+  // sources of the type with their code, once per repository, and also cleared
+  // the "obsolete" mark another repository had just set.
+  final rows = await sourceRepository.repoRowsLiteAsync(itemType, repo.jsonUrl);
+  final toFlip = <int, bool>{};
   final toDelete = <int>[];
-  for (var source in sources) {
-    final isNowObsolete =
-        !sourceIds.contains(source.id) && source.repo?.jsonUrl == repo.jsonUrl;
-
-    if (!(source.isAdded ?? false) && isNowObsolete) {
+  for (final row in rows) {
+    final isNowObsolete = !sourceIds.contains(row.id);
+    if (!row.isAdded && isNowObsolete) {
       // Not installed and gone from the repo: nothing to install, so
       // remove the dead row instead of leaving it in the browse list.
-      toDelete.add(source.id!);
-      continue;
-    }
-    if (source.isObsolete != isNowObsolete) {
-      source.isObsolete = isNowObsolete;
-      source.updatedAt = DateTime.now().millisecondsSinceEpoch;
-      toUpdate.add(source);
+      toDelete.add(row.id);
+    } else if (row.isObsolete != isNowObsolete) {
+      toFlip[row.id] = isNowObsolete;
     }
   }
-  if (toUpdate.isNotEmpty) {
-    await sourceRepository.putAll(toUpdate);
+  if (toFlip.isNotEmpty) {
+    final sources = await sourceRepository.getAllByIdsAsync(
+      toFlip.keys.toList(),
+    );
+    for (final source in sources) {
+      source
+        ..isObsolete = toFlip[source.id]
+        ..updatedAt = DateTime.now().millisecondsSinceEpoch;
+    }
+    await sourceRepository.putAll(sources);
   }
   if (toDelete.isNotEmpty) {
     await sourceRepository.deleteAll(toDelete);
