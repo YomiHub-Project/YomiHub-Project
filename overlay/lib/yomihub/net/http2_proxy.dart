@@ -198,8 +198,12 @@ class YomiHttp2Proxy {
     'upgrade',
   };
 
-  /// Rewrites relative/HTTP2-host URLs inside an `.m3u8` playlist so segments,
+  /// Rewrites every remote URL inside an `.m3u8` playlist so segments,
   /// variants, keys and init maps continue through `/yh_h2`.
+  ///
+  /// All hosts, not only the playlist's own: `streamc.xyz` keeps its segments
+  /// on numbered hosts that refuse HTTP/1.1 too. The bridge still falls back to
+  /// HTTP/1.1 for a host without HTTP/2.
   static String rewritePlaylist(
     String body,
     Uri base,
@@ -211,7 +215,7 @@ class YomiHttp2Proxy {
 
     bool shouldWrap(Uri u) =>
         (u.scheme == 'http' || u.scheme == 'https') &&
-        (u.host == base.host || isHttp2Host(u.host));
+        !YomiVpnState.isLoopbackHost(u.host);
 
     final lines = const LineSplitter().convert(body);
     final out = <String>[];

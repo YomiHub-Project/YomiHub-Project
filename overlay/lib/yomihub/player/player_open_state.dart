@@ -26,6 +26,15 @@ class YhPlayerOpenState {
     nextServer = null;
   }
 
+  /// [message] with each URL cut down to its host and the numbers dropped, so
+  /// a stream whose every segment fails is logged once, not twice a second.
+  static String errorKind(String message) => message
+      .replaceAllMapped(
+        RegExp(r'https?://([^/\s?#]+)\S*'),
+        (m) => m.group(1)!,
+      )
+      .replaceAll(RegExp(r'\d+'), '#');
+
   /// Lỗi mpv/ffmpeg khi mở URL proxy cục bộ của YomiHub
   /// (yh_hls / yh_seg / yh_h2 / yh_chunk), kể cả mã lỗi Windows Winsock.
   static bool isLocalProxyOpenFailure(String message) {
