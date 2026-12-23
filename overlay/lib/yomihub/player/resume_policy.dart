@@ -60,6 +60,12 @@ class YomiResumePolicy {
   /// Seeks one resume may send (the first one + one retry).
   static const maxSeeks = 2;
 
+  /// 0.7.4: reopening an episode 16 s before its end (24:24 of 24:40, Note 9)
+  /// landed in the last HLS segment and buffered forever. What is left there is
+  /// the end card, so the episode starts over, as other players do.
+  static const endZone = Duration(seconds: 30);
+  static const longVideo = Duration(minutes: 5);
+
   /// The database write of a position can still be waiting in the write queue
   /// when the episode is opened again; a mark is only overruled by a database
   /// row that was written clearly after it.
@@ -82,6 +88,9 @@ class YomiResumePolicy {
       if (mark.totalMs > 0) total = mark.totalMs;
     }
     if (total > 0 && pos >= total) return Duration.zero;
+    if (total >= longVideo.inMilliseconds && total - pos <= endZone.inMilliseconds) {
+      return Duration.zero;
+    }
     if (pos >= minResume.inMilliseconds) return Duration(milliseconds: pos);
     return Duration.zero;
   }
