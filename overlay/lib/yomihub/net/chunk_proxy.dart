@@ -7,6 +7,7 @@ import 'package:mangayomi/utils/log/logger.dart';
 import 'package:mangayomi/yomihub/browser/adblock.dart';
 import 'package:mangayomi/yomihub/net/doh_fallback.dart';
 import 'package:mangayomi/yomihub/net/http2_proxy.dart';
+import 'package:mangayomi/yomihub/player/player_net.dart';
 import 'package:mangayomi/yomihub/prefs/yomi_prefs.dart';
 import 'package:mangayomi/yomihub/vpn/vpn_state.dart';
 
@@ -216,8 +217,10 @@ class YomiHlsAdFilter {
     final u = url.toLowerCase();
     if (!u.startsWith('http') ||
         !u.contains('.m3u8') ||
-        u.contains('127.0.0.1') ||
         u.contains('googlevideo.com')) {
+      return false;
+    }
+    if (YomiVpnState.isLoopbackHost(Uri.tryParse(url.trim())?.host ?? '')) {
       return false;
     }
     // 0.7.4 (Issue #3 mục 7): không bọc HLS của host HTTP/2 vào /yh_hls (HTTP/1.1).
@@ -240,7 +243,7 @@ class YomiHlsAdFilter {
     if (enc == null || enc.isEmpty) return {};
     try {
       return Map<String, String>.from(
-        jsonDecode(utf8.decode(base64Url.decode(enc))) as Map,
+        jsonDecode(utf8.decode(base64Url.decode(base64Url.normalize(enc)))) as Map,
       );
     } catch (_) {
       return {};
@@ -252,7 +255,10 @@ class YomiHlsAdFilter {
       ? YomiDohFallback.client
       : _client;
 
-  static Future<String?> _fetch(Uri u, Map<String, String> h) async {
+  static Future<({String? body, int? status})> _fetchWithStatus(
+    Uri u,
+    Map<String, String> h,
+  ) async {
     final req = await (await _clientFor(u)).getUrl(u);
     h.forEach((k, v) {
       if (k.toLowerCase() != 'host') req.headers.set(k, v);
@@ -260,10 +266,13 @@ class YomiHlsAdFilter {
     final res = await req.close();
     if (res.statusCode >= 400) {
       await res.drain<void>();
-      return null;
+      return (body: null, status: res.statusCode);
     }
-    return utf8.decode(await res.fold<List<int>>([], (a, b) => a..addAll(b)),
-        allowMalformed: true);
+    final body = utf8.decode(
+      await res.fold<List<int>>([], (a, b) => a..addAll(b)),
+      allowMalformed: true,
+    );
+    return (body: body, status: res.statusCode);
   }
 
   static String _sig(Uri seg) {
@@ -385,9 +394,13 @@ class YomiHlsAdFilter {
       }
     }
     final blocked = <String>{};
-    for (final host in hosts) {
-      if ((await YomiDohFallback.ipsIfBlocked(host)) != null) blocked.add(host);
-    }
+    await Future.wait(
+      hosts.map((host) async {
+        if ((await YomiDohFallback.ipsIfBlocked(host)) != null) {
+          blocked.add(host);
+        }
+      }),
+    );
     if (blocked.isEmpty) return text;
     String seg(String url) =>
         'http://127.0.0.1:$cfPort/yh_seg?u=${Uri.encodeComponent(url)}&h=$enc';
@@ -412,7 +425,14 @@ class YomiHlsAdFilter {
   static Future<void> handleSegment(HttpRequest request) async {
     final response = request.response;
     try {
-      final target = Uri.parse(request.uri.queryParameters['u'] ?? '');
+      final target = Uri.tryParse(request.uri.queryParameters['u'] ?? '');
+      if (target == null ||
+          !(target.scheme == 'http' || target.scheme == 'https') ||
+          target.host.isEmpty) {
+        response.statusCode = HttpStatus.badRequest;
+        await response.close();
+        return;
+      }
       final h = _headers(request.uri.queryParameters['h']);
       final req = await (await _clientFor(target)).getUrl(target);
       h.forEach((k, v) {
@@ -456,7 +476,17 @@ class YomiHlsAdFilter {
     final response = request.response;
     Uri? target;
     try {
-      target = Uri.parse(request.uri.queryParameters['u'] ?? '');
+      target = Uri.tryParse(request.uri.queryParameters['u'] ?? '');
+      if (target == null ||
+          !(target.scheme == 'http' || target.scheme == 'https') ||
+          target.host.isEmpty) {
+        response.statusCode = HttpStatus.badRequest;
+        await response.close();
+        return;
+      }
+      if (YomiHttp2Proxy.isHttp2Host(target.host)) {
+        return await YomiHttp2Proxy.handle(request);
+      }
       final enc = request.uri.queryParameters['h'];
       final h = _headers(enc);
       final dnsBlocked =
@@ -472,7 +502,19 @@ class YomiHlsAdFilter {
       // the playlist fetch could hang or fail (proxy/Tor/CDN reset) and the
       // 502 made mpv give up on a server that plays fine directly. Bound the
       // fetch and fall back to the origin on any failure (catch below).
-      final body = await _fetch(target, h).timeout(const Duration(seconds: 25));
+      final fetched =
+          await _fetchWithStatus(target, h).timeout(const Duration(seconds: 25));
+      if (fetched.status == 403 && target.scheme == 'https') {
+        final needsH2 = await YomiPlayerNet.checkNeedsHttp2On403(
+          target.toString(),
+          headers: h,
+          http1Probe: (_, __) async => 403,
+        );
+        if (needsH2) {
+          return await YomiHttp2Proxy.handle(request);
+        }
+      }
+      final body = fetched.body;
       if (body == null || !body.trimLeft().startsWith('#EXTM3U')) {
         // not a playlist (or refused): let the player go to the origin
         response.statusCode = HttpStatus.found;

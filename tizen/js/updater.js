@@ -3,7 +3,7 @@
   'use strict';
 
   var GITHUB_API_URL = 'https://api.github.com/repos/YomiHub-Project/YomiHub-Project/releases/latest';
-  var CURRENT_VERSION = '0.7.3';
+  var CURRENT_VERSION = '0.7.4';
 
   function parseSemver(ver) {
     var clean = String(ver || '0.0.0').trim().replace(/^v/i, '');
@@ -13,7 +13,8 @@
     return [
       parseInt(parts[0], 10) || 0,
       parseInt(parts[1], 10) || 0,
-      parseInt(parts[2], 10) || 0
+      parseInt(parts[2], 10) || 0,
+      parseInt(parts[3], 10) || 0
     ];
   }
 
@@ -24,7 +25,7 @@
     var pa = parseSemver(a);
     var pb = parseSemver(b);
     var i;
-    for (i = 0; i < 3; i++) {
+    for (i = 0; i < 4; i++) {
       if (pa[i] < pb[i]) return -1;
       if (pa[i] > pb[i]) return 1;
     }

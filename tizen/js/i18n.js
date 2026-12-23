@@ -189,7 +189,7 @@
       sys_error: 'Không thể kiểm tra GitHub API: {err}',
 
       logs_title: 'Nhật ký ứng dụng (YomiHub-log)',
-      logs_desc: 'Mỗi dòng mang tiền tố YomiHub-log, phiên bản v0.7.3 và thiết bị (Samsung TV / Browser).',
+      logs_desc: 'Mỗi dòng mang tiền tố YomiHub-log, phiên bản v0.7.4 và thiết bị (Samsung TV / Browser).',
       logs_filter_all: 'Tất cả',
       logs_add_test: 'Ghi log thử',
       logs_export: 'Xuất YomiHub-log',
@@ -302,7 +302,10 @@
       qb_latest: 'Sao lưu nhanh gần nhất: {name} ({movies} phim, {eps} tập, {bytes} B · {time})',
       qb_empty: 'Chưa có bản Sao lưu nhanh nào. Bấm nút "Sao lưu nhanh" ngay trong Thư viện hoặc nút Xuất sao lưu phía trên.',
       lbl_default_quality: 'Chất lượng video mặc định',
-      qual_auto: 'Tự động (Auto)'
+      qual_auto: 'Tự động (Auto)',
+      btn_grid_size: 'Lưới: {size}',
+      filter_grid_title: 'Kích thước lưới & kệ phim (Ô chọn)',
+      badge_in_lib: '✓ Trong thư viện'
     },
     en: {
       app_sub: 'Samsung TV',
@@ -453,7 +456,7 @@
       sys_error: 'Failed to reach GitHub API: {err}',
 
       logs_title: 'Application Logs (YomiHub-log)',
-      logs_desc: 'Every log line carries prefix YomiHub-log, version v0.7.3, and device label (Samsung TV / Browser).',
+      logs_desc: 'Every log line carries prefix YomiHub-log, version v0.7.4, and device label (Samsung TV / Browser).',
       logs_filter_all: 'All',
       logs_add_test: 'Write Test Log',
       logs_export: 'Export YomiHub-log',
@@ -566,7 +569,10 @@
       qb_latest: 'Latest quick backup: {name} ({movies} titles, {eps} eps, {bytes} B · {time})',
       qb_empty: 'No quick backup snapshot yet. Press "Quick Backup" in Library or Export Backup above.',
       lbl_default_quality: 'Default Video Quality',
-      qual_auto: 'Auto (Best)'
+      qual_auto: 'Auto (Best)',
+      btn_grid_size: 'Grid: {size}',
+      filter_grid_title: 'Grid & Shelf Card Size (Checkboxes)',
+      badge_in_lib: '✓ In Library'
     },
     ja: {
       app_sub: 'Samsung TV',

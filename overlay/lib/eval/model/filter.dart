@@ -78,7 +78,11 @@ class HeaderFilter {
   String? typeName;
   HeaderFilter(this.name, this.typeName, {this.type = ''});
   factory HeaderFilter.fromJson(Map<String, dynamic> json) {
-    return HeaderFilter(json['name'], json['type_name'], type: json['value']);
+    return HeaderFilter(
+      json['name'],
+      json['type_name'],
+      type: json['type'] ?? json['value'],
+    );
   }
   Map<String, dynamic> toJson() => {
     'type': type,
@@ -98,7 +102,7 @@ class TextFilter {
     return TextFilter(
       json['type'],
       json['name'],
-      json['type_name'],
+      json['yh_sub_type'] ?? json['type_name'],
       state: json['state'] ?? "",
     );
   }
@@ -107,6 +111,7 @@ class TextFilter {
     'name': name,
     'state': state,
     'type_name': "TextFilter",
+    if (typeName != null && typeName != "TextFilter") 'yh_sub_type': typeName,
   };
 }
 

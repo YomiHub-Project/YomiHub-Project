@@ -22,11 +22,36 @@ import 'package:mangayomi/utils/constant.dart';
 import 'package:mangayomi/utils/extensions/build_context_extensions.dart';
 import 'package:mangayomi/utils/headers.dart';
 import 'package:mangayomi/modules/more/settings/browse/providers/browse_state_provider.dart';
+import 'package:mangayomi/repositories/manga_repository.dart';
 import 'package:mangayomi/repositories/source_repository.dart';
 import 'package:mangayomi/services/get_filter_list.dart';
 import 'package:mangayomi/services/isolate_service.dart';
 import 'package:mangayomi/utils/log/logger.dart';
 import 'package:mangayomi/yomihub/i18n/yomi_tr.dart';
+
+/// True when [favorites] already contains a favorited row matching [manga]
+/// for [source.itemType] (case- and whitespace-insensitive title match).
+bool yomiSuggestionMatchesLibrary(
+  Iterable<Manga> favorites,
+  Source source,
+  MManga manga,
+) {
+  final targetName = (manga.name ?? '')
+      .toLowerCase()
+      .replaceAll(RegExp(r'\s+'), ' ')
+      .trim();
+  if (targetName.isEmpty) return false;
+  for (final m in favorites) {
+    if (!(m.favorite ?? false)) continue;
+    if (m.itemType != source.itemType) continue;
+    final mName = (m.name ?? '')
+        .toLowerCase()
+        .replaceAll(RegExp(r'\s+'), ' ')
+        .trim();
+    if (mName == targetName) return true;
+  }
+  return false;
+}
 
 /// One suggested title and why it was suggested.
 class YomiSuggestion {
@@ -152,8 +177,19 @@ class YomiSuggestionEngine {
     if (!force &&
         cached != null &&
         DateTime.now().difference(cached.$1) < const Duration(hours: 6)) {
-      progress?.call(cached.$2, cached.$3);
-      return cached.$2;
+      final inLibNow = (await isar.mangas
+              .filter()
+              .itemTypeEqualTo(type)
+              .favoriteEqualTo(true)
+              .nameProperty()
+              .findAll())
+          .map((n) => _norm(n ?? ''))
+          .toSet();
+      final fresh = cached.$2
+          .where((s) => !inLibNow.contains(_norm(s.manga.name ?? '')))
+          .toList();
+      progress?.call(fresh, cached.$3);
+      return fresh;
     }
     final sourceWeight = <String, double>{};
     final tags = await userTags(type, sourceWeight: sourceWeight);
@@ -482,17 +518,34 @@ class _SuggestionCard extends ConsumerStatefulWidget {
 
 class _SuggestionCardState extends ConsumerState<_SuggestionCard> {
   bool _focused = false;
-  bool _added = false;
+  // 0.7.4: tạo một lần, không tạo trong build() (mỗi lần dựng lại là một lần
+  // đọc lại cơ sở dữ liệu).
+  late Stream<List<Manga>> _favorites = _watchFavorites();
+
+  Stream<List<Manga>> _watchFavorites() =>
+      mangaRepository.watchFavoritesByItemTypeAndName(
+        widget.source.itemType,
+        widget.manga.name,
+      );
+
+  @override
+  void didUpdateWidget(_SuggestionCard oldWidget) {
+    super.didUpdateWidget(oldWidget);
+    if (oldWidget.manga.name != widget.manga.name ||
+        oldWidget.source.itemType != widget.source.itemType) {
+      _favorites = _watchFavorites();
+    }
+  }
 
   void _open() {
     pushToMangaReaderDetail(
       ref: ref,
       context: context,
       getManga: widget.manga,
-      lang: widget.source.lang!,
+      lang: widget.source.lang ?? '',
       itemType: widget.source.itemType,
       useMaterialRoute: true,
-      source: widget.source.name!,
+      source: widget.source.name ?? '',
       sourceId: widget.source.id,
     );
   }
@@ -502,13 +555,12 @@ class _SuggestionCardState extends ConsumerState<_SuggestionCard> {
       ref: ref,
       context: context,
       getManga: widget.manga,
-      lang: widget.source.lang!,
+      lang: widget.source.lang ?? '',
       itemType: widget.source.itemType,
-      source: widget.source.name!,
+      source: widget.source.name ?? '',
       sourceId: widget.source.id,
       addToFavourite: true,
     );
-    if (mounted) setState(() => _added = !_added);
   }
 
   @override
@@ -555,7 +607,15 @@ class _SuggestionCardState extends ConsumerState<_SuggestionCard> {
               crossAxisAlignment: CrossAxisAlignment.stretch,
               children: [
                 Expanded(
-                  child: Stack(
+                  child: StreamBuilder<List<Manga>>(
+                    stream: _favorites,
+                    builder: (context, snapshot) {
+                      final added = yomiSuggestionMatchesLibrary(
+                        snapshot.data ?? const <Manga>[],
+                        widget.source,
+                        widget.manga,
+                      );
+                      return Stack(
                     fit: StackFit.expand,
                     children: [
                       ClipRRect(
@@ -563,8 +623,8 @@ class _SuggestionCardState extends ConsumerState<_SuggestionCard> {
                         child: cachedNetworkImage(
                           headers: ref.watch(
                             headersProvider(
-                              source: widget.source.name!,
-                              lang: widget.source.lang!,
+                              source: widget.source.name ?? '',
+                              lang: widget.source.lang ?? '',
                               sourceId: widget.source.id,
                             ),
                           ),
@@ -574,7 +634,7 @@ class _SuggestionCardState extends ConsumerState<_SuggestionCard> {
                           fit: BoxFit.cover,
                         ),
                       ),
-                      if (_added)
+                      if (added)
                         Positioned(
                           top: 6,
                           right: 6,
@@ -613,6 +673,8 @@ class _SuggestionCardState extends ConsumerState<_SuggestionCard> {
                         ),
                       ),
                     ],
+                  );
+                    },
                   ),
                 ),
                 Padding(

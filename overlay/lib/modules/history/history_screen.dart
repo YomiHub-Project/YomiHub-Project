@@ -203,7 +203,8 @@ class _HistoryTabState extends ConsumerState<HistoryTab>
             final latest = yhLatestPerManga(rows);
             final recentMangas = [for (final r in latest) r.manga];
             final historyByManga = {
-              for (final r in latest) r.manga.id!: r,
+              for (final r in latest)
+                if (r.manga.id != null) r.manga.id!: r,
             };
             final gridSize = ref.watch(
               libraryGridSizeStateProvider(itemType: widget.itemType),
@@ -214,7 +215,7 @@ class _HistoryTabState extends ConsumerState<HistoryTab>
               itemCount: recentMangas.length,
               itemBuilder: (context, index) {
                 final manga = recentMangas[index];
-                final row = historyByManga[manga.id!];
+                final row = manga.id == null ? null : historyByManga[manga.id!];
                 final chapter = row?.chapter;
                 final timeStr = row != null
                     ? dateFormatHour(row.dateString, context)

@@ -39,7 +39,7 @@ Future<JsEvalResult> yomiHandleJsPromise(
 
   try {
     final future = raw.then<JsEvalResult>(
-      (dynamic res) => JsEvalResult('$res', raw),
+      (dynamic res) => res is JsEvalResult ? res : JsEvalResult('$res', raw),
     );
     return await (timeout != null ? future.timeout(timeout) : future);
   } finally {

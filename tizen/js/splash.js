@@ -56,7 +56,8 @@
         logoWrap.style.borderRadius = (50 * eased).toFixed(2) + '%';
       }
       if (logoImg) {
-        logoImg.style.transform = 'scale(' + (1 + 0.12 * eased).toFixed(3) + ')';
+        // 0.7.3.1/0.7.4 parity: show full original white-tile logo without zoom crop
+        logoImg.style.transform = 'none';
       }
 
       if (fill) {

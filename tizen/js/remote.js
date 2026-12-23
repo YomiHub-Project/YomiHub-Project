@@ -58,8 +58,10 @@
     var all = document.querySelectorAll('[data-focusable="true"]');
     var splash = document.getElementById('splash-screen');
     var player = document.getElementById('view-player');
+    var drawer = document.getElementById('player-drawer');
     var splashOpen = splash && splash.className.indexOf('is-hidden') === -1;
     var playerOpen = player && player.className.indexOf('is-hidden') === -1;
+    var drawerOpen = playerOpen && drawer && drawer.className.indexOf('is-hidden') === -1;
 
     var list = [];
     var i;
@@ -67,7 +69,11 @@
       var el = all[i];
       var zone = el.getAttribute('data-zone') || '';
       if (splashOpen && zone !== 'splash') continue;
-      if (!splashOpen && playerOpen && zone !== 'player') continue;
+      if (!splashOpen && drawerOpen) {
+        if (zone !== 'player' || !drawer.contains(el)) continue;
+      } else if (!splashOpen && playerOpen && zone !== 'player') {
+        continue;
+      }
       if (!splashOpen && !playerOpen && (zone === 'splash' || zone === 'player')) continue;
       if (isVisible(el)) {
         list.push(el);
@@ -368,8 +374,8 @@
       return;
     }
 
-    // Enter / OK
-    if (code === 13) {
+    // Enter / OK (khong chan phim Enter khi dang go trong o nhap de Samsung TV IME hoat dong)
+    if (code === 13 && !typing) {
       if (currentFocused && isVisible(currentFocused)) {
         ev.preventDefault();
         currentFocused.click();

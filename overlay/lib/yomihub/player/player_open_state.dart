@@ -26,15 +26,33 @@ class YhPlayerOpenState {
     nextServer = null;
   }
 
-  /// Lỗi mpv khi mở URL proxy cục bộ của YomiHub (yh_hls / yh_seg / yh_h2).
+  /// Lỗi mpv/ffmpeg khi mở URL proxy cục bộ của YomiHub
+  /// (yh_hls / yh_seg / yh_h2 / yh_chunk), kể cả mã lỗi Windows Winsock.
   static bool isLocalProxyOpenFailure(String message) {
     final m = message.toLowerCase();
-    return (m.contains('127.0.0.1') || m.contains('localhost')) &&
-        (m.contains('/yh_hls') || m.contains('/yh_seg') || m.contains('/yh_h2')) &&
-        (m.contains('failed to open') ||
-            m.contains('connection refused') ||
-            m.contains('timed out') ||
-            m.contains('tcp:'));
+    final isLoopback = m.contains('127.0.0.1') ||
+        m.contains('localhost') ||
+        m.contains('::1');
+    final isYhProxy = m.contains('/yh_hls') ||
+        m.contains('/yh_seg') ||
+        m.contains('/yh_h2') ||
+        m.contains('/yh_chunk');
+    final isOpenFailure = m.contains('failed to open') ||
+        m.contains('error opening') ||
+        m.contains('cannot open') ||
+        m.contains('connection refused') ||
+        m.contains('connection reset') ||
+        m.contains('timed out') ||
+        m.contains('tcp:') ||
+        m.contains('ffurl_open') ||
+        m.contains('ffurl_connect') ||
+        m.contains('http error 502') ||
+        m.contains('http error 503') ||
+        m.contains('http error 504') ||
+        m.contains('server returned 5xx') ||
+        m.contains('10061') ||
+        m.contains('10054');
+    return isLoopback && isYhProxy && isOpenFailure;
   }
 }
 
