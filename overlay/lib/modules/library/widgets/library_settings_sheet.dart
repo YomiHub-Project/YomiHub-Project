@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:mangayomi/modules/widgets/tv_escapable_slider.dart';
 import 'package:mangayomi/models/manga.dart';
 import 'package:mangayomi/models/settings.dart';
 import 'package:mangayomi/yomihub/filters/genre_filter.dart';
@@ -672,7 +673,7 @@ class LibraryGridSizeSlider extends ConsumerWidget {
               data: SliderTheme.of(context).copyWith(
                 overlayShape: const RoundSliderOverlayShape(overlayRadius: 5.0),
               ),
-              child: Slider(
+              child: TvSliderKeys(child: Slider(
                 min: 0.0,
                 max: 7,
                 divisions: 7,
@@ -694,7 +695,7 @@ class LibraryGridSizeSlider extends ConsumerWidget {
                       )
                       .set(value.toInt(), end: true);
                 },
-              ),
+              )),
             ),
           ),
         ],

@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:mangayomi/modules/widgets/tv_escapable_slider.dart';
 import 'package:mangayomi/models/settings.dart';
 import 'package:mangayomi/modules/anime/providers/state_provider.dart';
 import 'package:mangayomi/modules/anime/widgets/subtitle_view.dart';
@@ -624,13 +625,13 @@ class _ColorChannelSlider extends StatelessWidget {
                 overlayShape: const RoundSliderOverlayShape(overlayRadius: 8),
                 thumbShape: const RoundSliderThumbShape(enabledThumbRadius: 6),
               ),
-              child: Slider(
+              child: TvSliderKeys(child: Slider(
                 value: value.toDouble().clamp(0, 255),
                 min: 0,
                 max: 255,
                 divisions: 255,
                 onChanged: (v) => onChanged(v.round().clamp(0, 255)),
-              ),
+              )),
             ),
           ),
           SizedBox(

@@ -3,6 +3,7 @@ import 'package:mangayomi/yomihub/filters/filter_loader.dart';
 import 'dart:async';
 
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:mangayomi/eval/model/m_manga.dart';
@@ -315,6 +316,7 @@ class _MangaHomeScreenState extends ConsumerState<MangaHomeScreen> {
     _textEditingController.dispose();
     _searchFieldFocus.dispose();
     _postSearchFocus.dispose();
+    _searchButtonFocus.dispose();
     super.dispose();
   }
 
@@ -454,6 +456,7 @@ class _MangaHomeScreenState extends ConsumerState<MangaHomeScreen> {
   // Latest (which, on revert, would re-select and close the search field).
   final _searchFieldFocus = FocusNode();
   final _postSearchFocus = FocusNode();
+  final _searchButtonFocus = FocusNode();
   late String _query = widget.query;
   late bool _isSearch = widget.isSearch;
   AsyncValue<MPages?>? _getManga;
@@ -628,6 +631,7 @@ class _MangaHomeScreenState extends ConsumerState<MangaHomeScreen> {
                   focusNode: _searchFieldFocus,
                 )
               : IconButton(
+                  focusNode: _searchButtonFocus,
                   splashRadius: 20,
                   onPressed: () {
                     setState(() {
@@ -808,7 +812,15 @@ class _MangaHomeScreenState extends ConsumerState<MangaHomeScreen> {
           preferredSize: Size.fromHeight(AppBar().preferredSize.height * 0.8),
           child: Column(
             children: [
-              SizedBox(
+              CallbackShortcuts(
+                // 0.7.4: Up went to the back button, the nearest one above.
+                bindings: {
+                  if (isTv)
+                    const SingleActivator(LogicalKeyboardKey.arrowUp): () =>
+                        (_isSearch ? _searchFieldFocus : _searchButtonFocus)
+                            .requestFocus(),
+                },
+                child: SizedBox(
                 width: context.width(1),
                 height: 45,
                 child: SuperListView.builder(
@@ -881,6 +893,7 @@ class _MangaHomeScreenState extends ConsumerState<MangaHomeScreen> {
                     );
                   },
                 ),
+              ),
               ),
               Container(
                 color: context.primaryColor,

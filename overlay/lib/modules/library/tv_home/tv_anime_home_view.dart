@@ -988,8 +988,8 @@ class _HeroContent extends ConsumerWidget {
 
     final metaBits = <String>[
       if ((resume?.name ?? '').isNotEmpty) resume!.name!,
-      if (posMs > 0) 'at ${_fmtMs(posMs)}',
-      if (unread > 0) '$unread new',
+      if (posMs > 0) _fmtMs(posMs),
+      if (unread > 0) tr('{p0} tập mới', {'p0': unread}),
       if ((manga.source ?? '').isNotEmpty) manga.source!,
     ];
     final genreBits = (manga.genre ?? const <String>[])

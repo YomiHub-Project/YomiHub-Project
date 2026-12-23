@@ -804,7 +804,7 @@
   "debanding": "Debanding",
   "use_yuv420p": "Use YUV420P pixel format",
   "use_yuv420p_info": "May fix black screens on some video codecs, can also improve performance at the cost of quality",
-  "audio_preferred_languages": "Preferred langauages",
+  "audio_preferred_languages": "Preferred languages",
   "audio_preferred_languages_info": "Audio langauage(s) to be selected by default on a video with multiple audio streams, 2/3-letter languages codes (e.g.: en, de, fr) work. Multiple values can be delimited by a comma.",
   "enable_audio_pitch_correction": "Enable audio pitch correction",
   "enable_audio_pitch_correction_info": "Prevents the audio from becoming high-pitched at faster speeds and low-pitched at slower speeds",

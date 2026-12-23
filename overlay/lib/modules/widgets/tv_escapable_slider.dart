@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
+import 'package:mangayomi/utils/platform_utils.dart';
 
 /// Makes a Material [Slider] usable with a TV remote.
 ///
@@ -70,4 +71,23 @@ class _TvEscapableSliderState extends State<TvEscapableSlider> {
       ),
     );
   }
+}
+
+/// Lets Up/Down leave the [Slider] inside [child] on a TV, while Left/Right
+/// still change its value. Unlike [TvEscapableSlider] it needs no callbacks:
+/// Flutter's own slider does this once the screen says it is driven by a d-pad.
+class TvSliderKeys extends StatelessWidget {
+  const TvSliderKeys({super.key, required this.child});
+
+  final Widget child;
+
+  @override
+  Widget build(BuildContext context) => isTv
+      ? MediaQuery(
+          data: MediaQuery.of(
+            context,
+          ).copyWith(navigationMode: NavigationMode.directional),
+          child: child,
+        )
+      : child;
 }

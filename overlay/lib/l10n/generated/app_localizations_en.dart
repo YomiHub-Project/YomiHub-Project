@@ -2155,7 +2155,7 @@ class AppLocalizationsEn extends AppLocalizations {
       'May fix black screens on some video codecs, can also improve performance at the cost of quality';
 
   @override
-  String get audio_preferred_languages => 'Preferred langauages';
+  String get audio_preferred_languages => 'Preferred languages';
 
   @override
   String get audio_preferred_languages_info =>

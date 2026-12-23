@@ -119,11 +119,13 @@ class YomiResumePolicy {
     required bool targetCompleted,
     required Duration enginePosition,
     required Duration uiPosition,
+    Duration unmetTarget = Duration.zero,
     bool live = false,
   }) {
     if (live) return Duration.zero;
     if (!targetCompleted && pendingTarget > Duration.zero) return pendingTarget;
     final pos = enginePosition > Duration.zero ? enginePosition : uiPosition;
+    if (restartedInstead(unmetTarget, pos)) return unmetTarget;
     return pos >= minResume ? pos : null;
   }
 
@@ -135,13 +137,23 @@ class YomiResumePolicy {
     required bool natureResolved,
     required bool targetCompleted,
     required Duration pendingTarget,
+    Duration unmetTarget = Duration.zero,
+    Duration position = Duration.zero,
   }) {
     if (!mediaOpenStarted) return 'not-opened';
     if (live) return 'live';
     if (!natureResolved) return 'unresolved';
     if (!targetCompleted && pendingTarget > Duration.zero) return 'resume-pending';
+    if (restartedInstead(unmetTarget, position)) return 'resume-failed';
     return null;
   }
+
+  /// 0.7.4: a resume to [unmetTarget] was given up and the episode is running
+  /// from its start instead. For the first minute the target is still what the
+  /// viewer wants; after that they are watching from here.
+  static bool restartedInstead(Duration unmetTarget, Duration position) =>
+      unmetTarget > const Duration(minutes: 1) &&
+      position < const Duration(minutes: 1);
 
   static bool isNear({
     required Duration target,

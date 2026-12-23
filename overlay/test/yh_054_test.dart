@@ -612,8 +612,9 @@ void main() {
       expect(playerSrc, contains('final openStart = widget.isLocal ? start : Duration.zero;'));
 
       // 3. Query seekable without defaulting to yes on error, and re-read seekable after wait
-      expect(playerSrc, contains('Future<String?> _querySeekable({bool allowSyncFallback = false}) async'));
-      expect(playerSrc, contains('seekable = await _querySeekable();'));
+      // (0.7.4: only what mpv reported; asking it directly blocked the UI thread)
+      expect(playerSrc, contains('String? _querySeekable()'));
+      expect(playerSrc, contains('seekable ??= _querySeekable();'));
 
       // 4. Stale callback invalidation on episode switch and dispose
       expect(playerSrc, contains('_mediaSessionId++;'));
