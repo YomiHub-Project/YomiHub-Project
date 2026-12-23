@@ -106,3 +106,13 @@ HTTP/2 + Referer + User-Agent trình duyệt = 200 (#EXTM3U); HTTP/1.1 cùng hea
 | Tiếng Anh (đã trả về Tiếng Việt) | Cài đặt trình phát + 5 trang con, Giới thiệu, Dự án GitHub, Play Books: không còn chữ Việt của app |
 
 Lỗi nhỏ: hộp thoại nguồn tắt nói "chương" cho phim và chỉ Duyệt › Tiện ích (ô bật ở Duyệt › Nguồn › nút lọc); Play Books › Yêu thích mở /store/wishlist (400), đúng là /wishlist; "Category 564 of integrated…" dịch sai; "Preferred langauages" sai chính tả; mục YomiHub trong Dự án GitHub còn ghi "(0.5.2)".
+
+## r7 trên Note 9 (24/12 05:10–05:21)
+| Việc | Kết quả |
+|---|---|
+| Sao lưu trong app trước khi cài | 04:55, 24,7 MB, zip nguyên vẹn, đã chép về máy tính |
+| Phim nguồn thường (Conan 1221) | phát tốt |
+| Phim streamc.xyz | có hình nhưng luôn hết ở giây 6 (2/2 lần). Cầu trả danh sách phát 64193 byte kèm `Content-Range: bytes 0-994/995` khi mpv gửi Range → mpv chỉ đọc 32 KB (75/149 đoạn, mất ENDLIST) → sửa ở b91f992 |
+| Nút Thử lại, tải tập streamc.xyz | chưa thử, chuyển sang r8 |
+
+Đã trả lại: mpv.conf (md5 18f544e6…, như trước khi bật log-file tạm), giữ sáng màn hình tắt.
