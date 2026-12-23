@@ -6,6 +6,7 @@
 import 'dart:async';
 
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:mangayomi/eval/model/m_manga.dart';
@@ -133,6 +134,19 @@ class _YhSourceOverviewScreenState
     }
   }
 
+  final FocusNode _searchFocus = FocusNode(debugLabel: 'yh_source_search');
+
+  /// 0.7.4 (TV): Up from "Bộ lọc" / "Short" goes to Search. By geometry it
+  /// landed on the back button, and OK there left the page.
+  KeyEventResult _filterBarKey(FocusNode node, KeyEvent event) {
+    if (!isTv || event is KeyUpEvent) return KeyEventResult.ignored;
+    if (event.logicalKey != LogicalKeyboardKey.arrowUp) {
+      return KeyEventResult.ignored;
+    }
+    _searchFocus.requestFocus();
+    return KeyEventResult.handled;
+  }
+
   void _openWebView(BuildContext context) {
     final baseUrl = ref.read(sourceBaseUrlProvider(source: source));
     context.push(
@@ -168,6 +182,7 @@ class _YhSourceOverviewScreenState
   @override
   void dispose() {
     _mangaStreamSub?.cancel();
+    _searchFocus.dispose();
     super.dispose();
   }
 
@@ -189,6 +204,7 @@ class _YhSourceOverviewScreenState
         title: Text(source.name ?? ''),
         actions: [
           IconButton(
+            focusNode: _searchFocus,
             tooltip: tr('Tìm kiếm'),
             icon: const Icon(Icons.search),
             onPressed: () => context.push(
@@ -240,7 +256,11 @@ class _YhSourceOverviewScreenState
         },
         child: ListView(
           children: [
-            YhFilterBar(
+            Focus(
+              canRequestFocus: false,
+              skipTraversal: true,
+              onKeyEvent: _filterBarKey,
+              child: YhFilterBar(
               onFilter: () => _full(context, filter: true),
               extra: [
                 if (_shortsOk)
@@ -255,6 +275,7 @@ class _YhSourceOverviewScreenState
                     label: const Text('Short'),
                   ),
               ],
+              ),
             ),
             const SizedBox(height: 4),
             _SourceRow(

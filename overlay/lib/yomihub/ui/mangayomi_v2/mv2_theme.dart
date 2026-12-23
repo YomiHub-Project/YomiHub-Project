@@ -766,7 +766,7 @@ class Mv2Theme {
       fontFamily: fontFamily,
     );
     if (tvFocusOverride ?? isTv) {
-      themed = _applyTvFocus(themed);
+      themed = applyTvFocus(themed);
     }
     if (glass != null) {
       themed = applyLiquidGlass(themed, glass);
@@ -852,7 +852,8 @@ class Mv2Theme {
     );
   }
 
-  static ThemeData _applyTvFocus(ThemeData theme) {
+  @visibleForTesting
+  static ThemeData applyTvFocus(ThemeData theme) {
     final ring = WidgetStateProperty.resolveWith<BorderSide?>(
       (states) => states.contains(WidgetState.focused)
           ? BorderSide(color: theme.colorScheme.onSurface, width: 2.5)
@@ -873,6 +874,9 @@ class Mv2Theme {
       ),
       outlinedButtonTheme: OutlinedButtonThemeData(
         style: withRing(theme.outlinedButtonTheme.style),
+      ),
+      iconButtonTheme: IconButtonThemeData(
+        style: withRing(theme.iconButtonTheme.style),
       ),
     );
   }

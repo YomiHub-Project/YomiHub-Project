@@ -17,8 +17,10 @@ import 'package:mangayomi/yomihub/ui/mangayomi_v2/mv2_theme.dart';
 /// across a room. Tinting it with the scheme's primary makes every focusable
 /// built on an InkResponse legible with a remote: popup menu buttons and
 /// their items, list tiles, icon buttons. Off-TV the theme is untouched.
-ThemeData _tvFocus(ThemeData theme) {
-  if (!isTv) return theme;
+ThemeData _tvFocus(ThemeData theme) => isTv ? tvFocusTheme(theme) : theme;
+
+@visibleForTesting
+ThemeData tvFocusTheme(ThemeData theme) {
   // A focused button drew only a faint focusColor overlay, which is invisible on
   // a filled button (e.g. a dialog's Add/OK) — you can't tell it is focused.
   // Add a high-contrast ring on the focused state so any button reads clearly on
@@ -41,6 +43,10 @@ ThemeData _tvFocus(ThemeData theme) {
     ),
     filledButtonTheme: FilledButtonThemeData(
       style: withRing(theme.filledButtonTheme.style),
+    ),
+    // 0.7.4: icon buttons too; those in an app bar showed no focus at all.
+    iconButtonTheme: IconButtonThemeData(
+      style: withRing(theme.iconButtonTheme.style),
     ),
   );
 }
