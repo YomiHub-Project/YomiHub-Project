@@ -1,6 +1,6 @@
 # A.I Brain – Second Brain (YomiHub) — ĐỌC TRƯỚC
 
-**BẮT BUỘC:** mọi phiên/tác nhân (Claude, Antigravity/Gemini, Copilot, Codex, người) phải đọc **TOÀN BỘ** thư mục này (00 → 13) **trước khi làm bất kỳ việc gì** – sửa mã, dựng, kiểm thử, phát hành hay trả lời về dự án (yêu cầu chủ dự án 14/11, 18/11/2026). Sau đó đọc `AGENTS.md` và `TECHNICAL_UPDATE_NOTES.md` (ít nhất mục 1 "Trạng thái hiện tại" và nhật ký phiên bản đang làm).
+**BẮT BUỘC:** mọi phiên/tác nhân (Claude, Antigravity/Gemini, Copilot, Codex, người) phải đọc **TOÀN BỘ** thư mục này (00 → 17) **trước khi làm bất kỳ việc gì** – sửa mã, dựng, kiểm thử, phát hành hay trả lời về dự án (yêu cầu chủ dự án 14/11, 18/11/2026). Sau đó đọc `AGENTS.md` và `TECHNICAL_UPDATE_NOTES.md` (ít nhất mục 1 "Trạng thái hiện tại" và nhật ký phiên bản đang làm).
 
 ## Thứ tự đọc
 | Tệp | Nội dung | Khi nào cập nhật |
@@ -19,6 +19,10 @@
 | `11_project_handover_process_quy_trinh_ban_giao_du_an.md` | Quy trình bàn giao cuối phiên / cuối phiên bản / nhận bàn giao + trạng thái bàn giao hiện tại | Cuối mỗi phiên, mỗi phiên bản |
 | `12_session log_nhat_ky_phien_lam_viec.md` | Nhật ký ngắn từng phiên làm việc | **Cuối mỗi phiên** (thêm mục mới ở cuối) |
 | `13_tool_and_application_features_tinh_nang_cong_cu_ung_dung.md` | Tính năng & giới hạn của từng ứng dụng/công cụ dùng trong dự án (Claude computer use, device_bash, runner, Antigravity, Copilot, Codex, Tizen Studio, AVD…) – "bấm ở đâu, làm được gì, không làm được gì" | Khi gặp tính năng/giới hạn mới của công cụ |
+| `14_project_knowledge_tri_thuc_du_an.md` | Sản phẩm, quyết định đã chốt, giới hạn thật, cách dữ liệu chạy | Khi chủ dự án chốt điều mới hoặc giới hạn thay đổi |
+| `15_office_rules_quy_tac_van_phong.md` | Cách viết báo cáo, đặt tên, dùng Google Sheet, ghi vào tệp nào | Khi đổi quy ước giấy tờ |
+| `16_list_of_application_versions_danh_sách_phiên_bản_ứng_dụng.md` | Mọi phiên bản: số build, ngày, liên kết Release | **Sau mỗi lần phát hành** |
+| `17_readme_writing_guide_cach_viet_readme.md` | Khung và cách kiểm README | Khi đổi khung README |
 
 ## Ghi nhớ nhanh
 - Chỉ sửa mã trong `overlay/`; thư mục dựng ở `D:\yh\...` là bản sao.
