@@ -50,13 +50,28 @@ class _ExtensionScreenState extends ConsumerState<ExtensionScreen> {
   }
 
   Future<void> _updateSource(Source source) {
-    final provider = fetchItemSourcesListProvider(
-      id: source.id,
-      reFresh: true,
-      itemType: source.itemType,
+    // 0.7.4 (Issue #3 mục 8): fetchItemSourcesListProvider gọi
+    // refreshExtensionRepos vốn nuốt mọi lỗi (kể cả TimeoutException), khiến
+    // vòng tự thử lại trong YomiExtensionUpdateAll không bao giờ chạy.
+    final repos = ref.read(extensionsRepoStateProvider(source.itemType));
+    final proxyServer = ref.read(androidProxyServerStateProvider);
+    final autoUpdate = ref.read(autoUpdateExtensionsStateProvider);
+    return YomiExtensionUpdateAll.runSingleSourceUpdate(
+      targetRepo: source.repo,
+      repos: repos,
+      fetchOne: (repo) => fetchSourcesList(
+        id: source.id,
+        refresh: true,
+        androidProxyServer: proxyServer,
+        autoUpdateExtensions: autoUpdate,
+        itemType: source.itemType,
+        repo: repo,
+      ),
+      refreshAll: (list, fn) async {
+        final r = await refreshExtensionReposDetailed(list, fn);
+        return (ok: r.ok, failures: r.failures);
+      },
     );
-    ref.invalidate(provider);
-    return ref.read(provider.future);
   }
 
   @override
