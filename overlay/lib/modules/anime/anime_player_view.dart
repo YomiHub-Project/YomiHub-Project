@@ -1450,6 +1450,15 @@ mp.register_script_message('call_button_${button.id}_long', button${button.id}lo
   bool _yhSwitching = false;
 
   void _yhInitAutoSwitch() {
+    // 0.7.4: set before the early return below. With a single server, a local
+    // file or a torrent the button stayed disabled.
+    YhPlayerOpenState.retry = () {
+      final p = _video.value;
+      if (p != null && mounted) {
+        _yhLocalRetryDone = false;
+        unawaited(_openMedia(p, _yhCarryPosition()));
+      }
+    };
     if (widget.isLocal ||
         widget.isTorrent ||
         (widget.videos.length < 2 && YomiWebPlayer.pending.isEmpty)) {
@@ -1492,14 +1501,7 @@ mp.register_script_message('call_button_${button.id}_long', button${button.id}lo
       }
       _finishYhErrSwitch(msg);
     });
-    // 0.7.2: nút Thử lại / Đổi máy chủ trên khung "Không phát được video"
-    YhPlayerOpenState.retry = () {
-      final p = _video.value;
-      if (p != null && mounted) {
-        _yhLocalRetryDone = false;
-        unawaited(_openMedia(p, _yhCarryPosition()));
-      }
-    };
+    // 0.7.2: nút Đổi máy chủ trên khung "Không phát được video"
     YhPlayerOpenState.nextServer = widget.videos.length > 1
         ? () {
             _yhFailed.clear();
@@ -1774,7 +1776,7 @@ mp.register_script_message('call_button_${button.id}_long', button${button.id}lo
     final netErr = YomiPlayerNet.isPlayerNetworkError(msg);
     final netHint = YomiPlayerNet.playerNetworkHint(msg);
     AppLogger.logOnce(
-      'player-yherr-${widget.episode.id}-${msg.hashCode}',
+      'player-yherr-${widget.episode.id}-${YhPlayerOpenState.errorKind(msg)}',
       "[Trình phát] Lỗi video không tải được: $msg${netHint != null ? ' ($netHint)' : ''}",
       logLevel: netErr ? LogLevel.warning : LogLevel.error,
     );
@@ -2558,7 +2560,7 @@ mp.register_script_message('call_button_${button.id}_long', button${button.id}lo
         ? ' – ${tr('máy chủ phát trả về dữ liệu không phải video (thường là trang chặn hoặc liên kết đã hết hạn): chọn máy chủ khác, tải lại danh sách tập hoặc mở tập bằng WebView')}'
         : (netHint != null ? ' – $netHint' : '');
     AppLogger.logOnce(
-      'player-load-${widget.episode.id}-${message.hashCode}',
+      'player-load-${widget.episode.id}-${YhPlayerOpenState.errorKind(message)}',
       '[Trình phát] Lỗi video không tải được – tập "${widget.episode.name}": $message$hint',
       logLevel: netErr ? LogLevel.warning : LogLevel.error,
     );
