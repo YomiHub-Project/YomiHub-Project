@@ -2815,11 +2815,13 @@ mp.register_script_message('call_button_${button.id}_long', button${button.id}lo
             elapsedSeconds: elapsedSeconds,
           );
         } else if (blocker == null) {
-          await _streamController.saveCurrentPositionAsync(
-            pos,
-            total,
-            save: true,
-          );
+          if (pos > Duration.zero) {
+            await _streamController.saveCurrentPositionAsync(
+              pos,
+              total,
+              save: true,
+            );
+          }
           await _streamController.setHistoryUpdate(
             elapsedSeconds: elapsedSeconds,
           );
