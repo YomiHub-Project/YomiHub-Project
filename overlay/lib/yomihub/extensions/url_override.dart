@@ -709,7 +709,6 @@ class _YomiUrlOverrideCardState extends State<YomiUrlOverrideCard> {
                             controller: addCtrl,
                             autofocus: true,
                             decoration: const InputDecoration(
-                              labelText: 'URL máy chủ mới',
                               hintText: 'https://...',
                               border: OutlineInputBorder(),
                             ),

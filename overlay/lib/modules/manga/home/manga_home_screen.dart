@@ -87,6 +87,17 @@ class _MangaHomeScreenState extends ConsumerState<MangaHomeScreen> {
   late bool isLocal = source.name == "local" && source.lang == "";
   late List<dynamic> filters = isLocal ? [] : getFilterList(source: source);
   final List<MManga> _mangaList = [];
+
+  /// Results the result filters left out so far (0.7.4: an empty grid gave no
+  /// reason).
+  int _hiddenByFilter = 0;
+
+  void _addResults(List<MManga> page, {bool first = false}) {
+    final shown = YomiFilterStore.apply(page, source, _libraryIndex);
+    if (first) _hiddenByFilter = 0;
+    _hiddenByFilter += page.length - shown.length;
+    _mangaList.addAll(shown);
+  }
   late StreamSubscription<List<Manga>> _mangaStreamSub;
   YhSourceLibraryIndex _libraryWrapper = YhSourceLibraryIndex(const {});
   Map<String, Manga> get _libraryIndex => _libraryWrapper.raw;
@@ -321,7 +332,7 @@ class _MangaHomeScreenState extends ConsumerState<MangaHomeScreen> {
             if (mounted) {
               setState(() {
                 if (value != null) {
-                  _mangaList.addAll(YomiFilterStore.apply(value.list, source, _libraryIndex));
+                  _addResults(value.list);
                 }
                 _isLoading = false;
               });
@@ -913,7 +924,7 @@ class _MangaHomeScreenState extends ConsumerState<MangaHomeScreen> {
                   }
                 }
                 if (_mangaList.isEmpty && data.list.isNotEmpty) {
-                  _mangaList.addAll(YomiFilterStore.apply(data.list, source, _libraryIndex));
+                  _addResults(data.list, first: true);
                 }
                 Widget buildProgressIndicator() {
                   return !(data.list.isNotEmpty &&
@@ -947,7 +958,7 @@ class _MangaHomeScreenState extends ConsumerState<MangaHomeScreen> {
                                     if (mounted) {
                                       setState(() {
                                         if (value != null) {
-                                          _mangaList.addAll(YomiFilterStore.apply(value.list, source, _libraryIndex));
+                                          _addResults(value.list);
                                         }
                                         _isLoading = false;
                                       });
@@ -994,6 +1005,17 @@ class _MangaHomeScreenState extends ConsumerState<MangaHomeScreen> {
                   padding: const EdgeInsets.only(top: 10),
                   child: Column(
                     children: [
+                      if (_hiddenByFilter > 0)
+                        Padding(
+                          padding: const EdgeInsets.fromLTRB(12, 0, 12, 8),
+                          child: Text(
+                            tr('Bộ lọc kết quả đang ẩn {p0} mục.', {
+                              'p0': _hiddenByFilter,
+                            }),
+                            textAlign: TextAlign.center,
+                            style: TextStyle(color: context.secondaryColor),
+                          ),
+                        ),
                       Flexible(
                         child: displayType == DisplayType.list
                             ? SuperListViewWidget(

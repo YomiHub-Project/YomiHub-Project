@@ -1,3 +1,4 @@
+import 'package:mangayomi/yomihub/i18n/yomi_tr.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
@@ -78,7 +79,7 @@ class _MangaInfoHeaderState extends ConsumerState<MangaInfoHeader> {
             ),
             const SizedBox(width: 4),
             Text(
-              'Hợp nhất',
+              tr('Hợp nhất'),
               style: TextStyle(
                 fontSize: 11,
                 fontWeight: FontWeight.bold,

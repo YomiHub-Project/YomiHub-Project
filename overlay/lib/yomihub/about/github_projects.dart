@@ -2006,7 +2006,7 @@ class _GithubProjectsScreenState extends State<GithubProjectsScreen> {
                     subtitle: Text(
                       p.scopeNote == null
                           ? p.urls.join('\n')
-                          : '${p.urls.join('\n')}\n${p.scopeNote}',
+                          : '${p.urls.join('\n')}\n${tr(p.scopeNote!)}',
                       style: const TextStyle(fontSize: 11),
                     ),
                     onTap: p.urls.isEmpty ? null : () => _open(p.urls.first),

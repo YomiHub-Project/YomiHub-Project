@@ -476,7 +476,7 @@ Future<void> _mergeDuplicateManga(BuildContext context, WidgetRef ref) async {
       if (cluster.mangaList.length > 1) {
         final sources = cluster.mangaList.map((m) => m.source ?? '').toSet();
         if (sources.length > 1) {
-          final groupName = 'Đa nguồn (${sources.join(", ")})';
+          final groupName = sources.join(' + ');
           // Tránh trùng lặp cluster đã thêm ở bước 1
           final existingIds = taggedClusters.map((tc) => tc.cluster.mangaList.first.id).toSet();
           if (!existingIds.contains(cluster.mangaList.first.id)) {
@@ -756,7 +756,7 @@ Future<void> _manualMergeManga(BuildContext context, WidgetRef ref) async {
                       onChanged: (v) => setState(() => chosen = v!),
                       title: Text(m.name ?? ''),
                       subtitle: Text(
-                        '${m.source ?? ""} • ${chapterCounts[m.id!] ?? 0} chương/tập',
+                        '${m.source ?? ""} • ${tr('{p0} chương/tập', {'p0': chapterCounts[m.id!] ?? 0})}',
                       ),
                     ),
                   ),
@@ -851,7 +851,7 @@ Future<void> _customMergeSources(BuildContext context, WidgetRef ref) async {
               final g = groups[idx];
               return ListTile(
                 title: Text(g.lang != null ? '${g.sourceName} (${g.lang})' : g.sourceName),
-                subtitle: Text('${_itemTypeLabel(dialogContext, g.itemType)} • ${g.mangaCount} bộ'),
+                subtitle: Text('${_itemTypeLabel(dialogContext, g.itemType)} • ${tr('{p0} bộ', {'p0': g.mangaCount})}'),
                 onTap: () => Navigator.pop(dialogContext, g),
               );
             },

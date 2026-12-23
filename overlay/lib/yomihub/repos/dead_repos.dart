@@ -1,3 +1,4 @@
+import 'package:mangayomi/yomihub/i18n/yomi_tr.dart';
 import 'dart:async';
 
 import 'package:flutter/foundation.dart' show visibleForTesting;
@@ -130,10 +131,10 @@ class YomiDeadRepos {
     final info = entryOf(url);
     if (info == null || info.strikes < skipAfter) return null;
     if (info.isInvalid) {
-      return 'Chỉ mục kho lỗi định dạng (${info.strikes} lần) – nên kiểm tra hoặc xoá';
+      return tr('Chỉ mục kho lỗi định dạng ({p0} lần) – nên kiểm tra hoặc xoá', {'p0': info.strikes});
     }
     final codeText = info.code != null ? 'HTTP ${info.code}' : '404';
-    return 'Kho không còn tồn tại ($codeText, ${info.strikes} lần) – nên xoá';
+    return tr('Kho không còn tồn tại ({p0}, {p1} lần) – nên xoá', {'p0': codeText, 'p1': info.strikes});
   }
 
   static const _lastHintKey = '__lastHintAt__';

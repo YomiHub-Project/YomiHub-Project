@@ -306,7 +306,9 @@ class YomiLanShare {
         }
         partial = null;
         received.value = [out.path, ...received.value];
-        status.value = tr('Đã nhận {p0}{p1}', {'p0': p.basename(out.path), 'p1': r.headers.value('X-YH-From') != null ? ' từ ${r.headers.value('X-YH-From')}' : ''});
+        status.value = r.headers.value('X-YH-From') != null
+            ? tr('Đã nhận {p0} từ {p1}', {'p0': p.basename(out.path), 'p1': r.headers.value('X-YH-From')})
+            : tr('Đã nhận {p0}{p1}', {'p0': p.basename(out.path), 'p1': ''});
         res.write('ok');
       } else {
         res.statusCode = 404;

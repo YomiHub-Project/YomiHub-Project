@@ -291,7 +291,7 @@ class _YomiFilterSheetState extends State<YomiFilterSheet> {
         child: ListView(
           shrinkWrap: true,
           children: [
-            const ListTile(title: Text('Bộ lọc đã lưu', style: TextStyle(fontWeight: FontWeight.bold))),
+            ListTile(title: Text(tr('Bộ lọc đã lưu'), style: const TextStyle(fontWeight: FontWeight.bold))),
             if (widget.onLoadFilter != null)
               ListTile(
                 leading: const Icon(Icons.refresh),

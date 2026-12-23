@@ -1,3 +1,4 @@
+import 'package:mangayomi/yomihub/i18n/yomi_tr.dart';
 import 'package:mangayomi/yomihub/library/source_attribution.dart';
 import 'package:mangayomi/yomihub/library/library_badge_stats.dart';
 import 'package:mangayomi/yomihub/merge/chapter_origins.dart';
@@ -220,9 +221,9 @@ class LibraryBadgeWidget extends ConsumerWidget {
         runSpacing: 3,
         children: [
           if (isMerged)
-            const ShioriBadge(
+            ShioriBadge(
               count: 0,
-              label: 'Hợp nhất',
+              label: tr('Hợp nhất'),
               kind: ShioriStatusKind.newChapter,
             ),
           if (hasLocal)
@@ -255,9 +256,9 @@ class LibraryBadgeWidget extends ConsumerWidget {
         mainAxisSize: MainAxisSize.min,
         children: [
           if (isMerged)
-            const EntryBadgeChip(
+            EntryBadgeChip(
               icon: Icons.call_merge_rounded,
-              label: 'Hợp nhất',
+              label: tr('Hợp nhất'),
             ),
           // YomiHub 0.2.2: the badge names the source / extension
           if (hasLocal) EntryBadgeChip(label: _withOrigin('Local')),
