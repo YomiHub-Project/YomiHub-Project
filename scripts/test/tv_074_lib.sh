@@ -33,3 +33,8 @@ front(){ tv "dumpsys window | grep mCurrentFocus" | grep -q "com.yomihub.app/" |
 mo(){ tv "am start -n com.yomihub.app/com.kodjodevf.mangayomi.MainActivity" >/dev/null; sleep ${1:-4}; front; }
 # di: moi phim roi chup, dung neu app khong con o truoc. di tien_to phim...
 di(){ local p=$1 n=0; shift; for k in "$@"; do front || return 1; key $k; [ $k = OK ] && sleep 2; [ $k = B ] && sleep 1; sleep .3; n=$((n+1)); snap $p$n; done; }
+# 0.7.4: "adb input keyevent" gui phim co deviceId=-1, Flutter khong bat che do tieu diem ban phim (focus_manager.dart _isKeyMessageFromAndroidIME)
+# -> cac o Material trong nhu mat tieu diem. Ham "that" gui phim qua ban phim cua may ao (co deviceId that, nhu remote).
+that(){ for k in "$@"; do case $k in U)c=KEY_UP;;D)c=KEY_DOWN;;L)c=KEY_LEFT;;R)c=KEY_RIGHT;;OK)c=KEY_ENTER;;B)c=KEY_ESC;;esac; "$ADB" -s emulator-5554 emu event send EV_KEY:$c:1 EV_SYN:0:0 >/dev/null; "$ADB" -s emulator-5554 emu event send EV_KEY:$c:0 EV_SYN:0:0 >/dev/null; sleep .7; done; }
+dit(){ local p=$1 n=0; shift; for k in "$@"; do front || return 1; that $k; [ $k = OK ] && sleep 2; [ $k = B ] && sleep 1; sleep .2; n=$((n+1)); snap $p$n; done; }
+rc(){ python scripts/test/tv_remote_074.py "$ADB" "$EV" "$@"; }
