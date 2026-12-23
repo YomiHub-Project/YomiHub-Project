@@ -44,3 +44,15 @@ function Measure-N9Swipe([int]$count = 6, [int]$y1 = 2200, [int]$y2 = 900, [int]
   if (-not $s) { return 'khong co khung' }
   'khung={0} trungvi={1:N1}ms p90={2:N1}ms lonnhat={3:N0}ms >33ms={4} >100ms={5}' -f $rows.Count, $s[[int]($s.Count/2)], $s[[int]($s.Count*0.9)], $s[-1], @($d | Where-Object { $_ -gt 33.5 }).Count, @($d | Where-Object { $_ -gt 100 }).Count
 }
+
+# Do phat phim: lay mau khung hinh SurfaceView nhieu lan (moi mau 127 khung ~ 4 s o 30 hinh/giay).
+function Measure-N9Playback([int]$samples = 5) {
+  Assert-N9App
+  $l = Get-N9Layer
+  1..$samples | ForEach-Object {
+    N9 "dumpsys SurfaceFlinger --latency-clear '$l'; sleep 4" | Out-Null
+    $rows = @(N9 "dumpsys SurfaceFlinger --latency '$l'" | Select-Object -Skip 1 | ForEach-Object { ($_ -split '\s+')[1] } | Where-Object { $_ -and $_ -ne '0' -and [double]$_ -lt 9e18 } | ForEach-Object { [double]$_ / 1e6 })
+    $d = @(for ($i = 1; $i -lt $rows.Count; $i++) { $rows[$i] - $rows[$i-1] }); $s = @($d | Sort-Object)
+    if ($s.Count) { 'mau {0}: khung={1} trungvi={2:N0}ms lonnhat={3:N0}ms >100ms={4}' -f $_, $rows.Count, $s[[int]($s.Count/2)], $s[-1], @($d | Where-Object { $_ -gt 100 }).Count } else { "mau ${_}: 0 khung (dung hinh)" }
+  }
+}
