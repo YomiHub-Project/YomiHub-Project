@@ -58,6 +58,7 @@ Chủ dự án yêu cầu tạo và duy trì tài liệu này ngày 25/10/2026. 
   - *Rà mã của Antigravity r2 (24/12 10:52, chỉ đọc mã) và các bản sửa cho r16, chưa thử trên máy:*
     - Tua tay về phút đầu bị coi là "video tự quay về đầu" nên thoát ở đó không lưu mốc: mọi nút tua của người xem dùng `Player.userSeek` (`yomihub/player/user_seek.dart`).
     - Tải phim có nhiều chất lượng qua cầu nội bộ ghép đường dẫn vào 127.0.0.1; trang chặn có chữ `#EXT` bị nhận nhầm; đoạn tải dở của máy chủ hỏng không được dọn. Dò HTTP/2 nay chạy song song.
+    - Máy ảo r15x xác nhận lỗi tải RoPhim này (`a.kvp1202.com`, master có biến thể tương đối). Máy chủ này có lần trả 404 cả 3 lần thử liền nhau: nay nghỉ 1 giây rồi 3 giây giữa các lần, và lỗi ghi thêm hai phần cuối của đường dẫn.
     - Chuyển sang trang web: truyền thẳng mốc đang xem, huỷ các hẹn giờ trước khi dừng, không mở khi người xem đã bấm Back. Bộ đếm từ chối của YouTube tính riêng từng video. Tạm dừng ngay lúc phim đang phát im lặng thì không tự chạy lại.
     - Playlist bị chặn DNS: lần đầu hết giờ thì không thử lại thêm 5 giây.
     - TV: trang web dùng được điều khiển từ xa (OK phát/dừng, Trái/Phải tua 10 giây, Lên/Xuống mở thanh nút); Short dùng được Lên/Xuống, OK, Phải tới các nút bên, Trái tới thanh trên. Back ở ô tìm ngôn ngữ tiện ích chỉ đóng ô tìm.

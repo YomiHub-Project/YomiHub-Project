@@ -124,6 +124,14 @@ class M3u8Downloader {
     isolateChapsSendPorts.remove('${chapter.id}');
   }
 
+  /// A film host can answer 404 for a moment, until its cache holds the file:
+  /// three tries in a row all met it (a.kvp1202.com, 24/12).
+  @visibleForTesting
+  static List<Duration> retryPauses = const [
+    Duration(seconds: 1),
+    Duration(seconds: 3),
+  ];
+
   Future<T> _withRetry<T>(Future<T> Function() operation) async {
     int attempts = 0;
     while (true) {
@@ -134,6 +142,7 @@ class M3u8Downloader {
         if (attempts >= 3) {
           throw M3u8DownloaderException('Operation failed after 3 attempts', e);
         }
+        await Future<void>.delayed(retryPauses[attempts - 1]);
       }
     }
   }
@@ -416,7 +425,12 @@ class M3u8Downloader {
       return await localFile.readAsString();
     }
     final response = await _get(url);
-    final host = YomiPlayerNet.originOf(url).host;
+    // Where it failed, without the parts of the address that may hold a token.
+    final origin = YomiPlayerNet.originOf(url);
+    final parts = origin.pathSegments;
+    final host =
+        '${origin.host}${parts.length > 2 ? '/…' : ''}/'
+        '${parts.skip(parts.length > 2 ? parts.length - 2 : 0).join('/')}';
     if (response.statusCode != 200 && response.statusCode != 206) {
       throw M3u8DownloaderException(
         'Failed to load m3u8 body from $host (HTTP ${response.statusCode})',
