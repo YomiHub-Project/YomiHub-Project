@@ -60,3 +60,18 @@ Lưu ý khi thử: tắt máy ảo bằng `sync` rồi `reboot -p`; `emu kill` l
 | Phím Back trên trang YouTube | ĐẠT | vào hình trong hình theo thiết lập có sẵn; mở lại app thì trang còn nguyên | r17_w7 |
 | Hình trong hình, phim thường | ĐẠT | hình đủ khung, có phụ đề; mở lại phát tiếp | r17_nn |
 | Hình trong hình, trang YouTube | LỖI NHỎ | nửa trái ô nhỏ màu xám, phần còn lại là trang bị cắt; vẫn vậy sau 9 giây | r17_pp, r17_qq |
+
+## r18x Android 14 (7d3e4588, thử 16:00–16:20)
+
+| Mục | Kết quả | Số đo / ghi chú | Bằng chứng (evidence/avd) |
+|---|---|---|---|
+| Nguồn cục bộ Truyện, Phim, Tiểu thuyết: hiện, mở, đọc hoặc phát, Back về Nguồn | ĐẠT | mỗi loại một tệp thử | r18_c, r18_d, r18_e |
+| Trang YouTube tự phát, có tiếng | ĐẠT | `video.muted=false`, âm lượng 1; `dumpsys audio`: AAudio `state:started` | r18_f |
+| Hình trong hình, trang YouTube: hình đủ ô | ĐẠT | hết phần xám ở r17 | r18_h, r18_v |
+| Hình trong hình, trang YouTube: phim chạy tiếp | GIỚI HẠN | trình phát YouTube tự gọi dừng khi khung còn 228x128, 3/3 lần; mở lại phải bấm Phát. a3d4426 sửa phần mở lại, chưa thử | r18_v, r18_y, r18_z |
+| Phím tắt tiếng trong trang YouTube | KHÔNG THỬ | trang di động không hiện nút này | r18_g |
+| Back ở ô tìm ngôn ngữ | ĐẠT | đóng bàn phím, đóng ô tìm, rồi mới về Tiện ích | r18_m |
+| Tên máy chủ có dấu | ĐẠT | "Vietsub (Relay dự phòng)", mã RoPhim 0.6.9 do r18 tải | r18_ee |
+| RoPhim, Vision tập 04 qua mạng | ĐẠT | có hình sau 14–21 giây | r18_bb |
+
+Đã thấy một lần: ngay sau khi cài lại RoPhim, tập 04 quay hơn 35 giây chưa có hình; lần mở sau thì phát được. Chưa rõ nguyên nhân.

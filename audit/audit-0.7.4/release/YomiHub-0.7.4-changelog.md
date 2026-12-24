@@ -31,7 +31,7 @@
 19. Bổ sung bản dịch còn thiếu cho 66 ngôn ngữ.
 20. Cài đặt Wi-Fi trên Android không còn hiện mạng bịa; có nút mở cài đặt hệ thống.
 21. Ảnh truyện ở máy chủ có tên như `s34.cc3t.net` tải được. Thẻ "Lỗi" trong Thông báo hiện lại các lần tải hỏng.
-22. Liên kết thêm kho tiện ích mở thẳng YomiHub, không còn hỏi chọn giữa hai mục trùng tên. Back ở ô tìm ngôn ngữ của tiện ích đóng ô tìm thay vì thoát trang.
+22. Liên kết thêm kho tiện ích mở thẳng YomiHub, không còn hỏi chọn giữa hai mục trùng tên. Back ở ô tìm ngôn ngữ của tiện ích đóng ô tìm thay vì thoát trang. Tên máy chủ có dấu tiếng Việt trong tiện ích không còn bị vỡ chữ (tiện ích đã cài cần cập nhật hoặc cài lại).
 23. Nguồn cục bộ của Truyện tranh, Phim và Tiểu thuyết mở được, không còn trang xám.
 
 ### Giới hạn đã biết
@@ -73,7 +73,7 @@
 19. Missing translations added for 66 languages.
 20. Wi-Fi settings on Android no longer list made-up networks; a button opens the system settings.
 21. Comic images on hosts named like `s34.cc3t.net` load. The "Errors" tab in Notifications lists failed downloads again.
-22. Add-repo links open YomiHub directly instead of asking between two identical entries. Back in the extension language search closes the search instead of leaving the page.
+22. Add-repo links open YomiHub directly instead of asking between two identical entries. Back in the extension language search closes the search instead of leaving the page. Accented server names in extensions are no longer garbled (update or reinstall an extension you already have).
 23. The local sources for Comics, Films and Novels open again instead of a grey page.
 
 ### Known limits
