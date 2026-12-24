@@ -192,9 +192,12 @@ class _YomiShortsScreenState extends ConsumerState<YomiShortsScreen> {
     return KeyEventResult.handled;
   }
 
+  bool _viewerPaused = false;
+
   void _togglePlay() {
     final p = _players[0];
-    p.state.playing ? p.pause() : p.play();
+    _viewerPaused = p.state.playing;
+    _viewerPaused ? p.pause() : p.play();
     setState(() {});
   }
 
@@ -438,6 +441,7 @@ class _YomiShortsScreenState extends ConsumerState<YomiShortsScreen> {
   Future<void> _show(int index) async {
     if (!mounted || _clips.isEmpty) return;
     _index = index;
+    _viewerPaused = false;
     unawaited(ShortsStore.markSeen(widget.source, _clips[index].item.link));
     // the slot that already holds this clip becomes the current one
     final held = _loaded.indexOf(index);
@@ -603,6 +607,17 @@ class _YomiShortsScreenState extends ConsumerState<YomiShortsScreen> {
               controls: NoVideoControls,
               fit: BoxFit.contain,
               fill: Colors.transparent,
+            ),
+          if (playing && _viewerPaused && c.error == null)
+            const IgnorePointer(
+              child: Center(
+                child: Icon(
+                  Icons.play_arrow_rounded,
+                  size: 88,
+                  color: Colors.white70,
+                  shadows: [Shadow(blurRadius: 12)],
+                ),
+              ),
             ),
           if (c.error != null)
             Center(

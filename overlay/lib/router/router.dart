@@ -243,7 +243,10 @@ class RouterNotifier extends ChangeNotifier {
     // (tắt trong Cài đặt › Giao diện). "Xem thêm" → mangaHomeFull (bố cục cũ).
     _genericRoute<(Source?, bool)>(
       name: "mangaHome",
-      builder: (id) => YhTemplateLayout.enabled && !id.$2
+      // The rows of the overview need an extension; local folders have none.
+      builder: (id) => YhTemplateLayout.enabled &&
+              !id.$2 &&
+              !isLocalFolderSource(id.$1!)
           ? YhSourceOverviewScreen(source: id.$1!)
           : MangaHomeScreen(source: id.$1!, isLatest: id.$2),
     ),

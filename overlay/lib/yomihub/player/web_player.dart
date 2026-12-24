@@ -224,10 +224,15 @@ class _YomiWebPlayerState extends State<YomiWebPlayer> {
   function playQuietly(v) {
     v.muted = true;
     quiet.add(v);
-    v.play().then(() => setTimeout(() => {
+    v.play().then(() => soundOn(v)).catch(() => {});
+  }
+  function soundOn(v) {
+    setTimeout(() => {
       if (!quiet.has(v)) return;
       // Paused while still silent: that was the viewer, not the browser.
       if (v.paused) { quiet.delete(v); return; }
+      // YouTube's own player keeps its mute state and would restore it.
+      try { const y = document.getElementById('movie_player'); if (y && y.unMute) y.unMute(); } catch (e) {}
       v.muted = false;
       setTimeout(() => {
         if (!v.paused) { quiet.delete(v); return; }
@@ -235,7 +240,16 @@ class _YomiWebPlayerState extends State<YomiWebPlayer> {
         v.muted = true;
         v.play().catch(() => {});
       }, 150);
-    }, 400)).catch(() => {});
+    }, 400);
+  }
+  // YouTube's mobile page starts its video muted by itself. The viewer already
+  // pressed play in the app: turn the sound on once, then leave it to them.
+  let soundAsked = false;
+  function siteMuted(v) {
+    if (soundAsked || !v || v.tagName !== 'VIDEO') return;
+    if (!/(^|\.)youtube\.com$/.test(location.hostname)) return;
+    soundAsked = true;
+    if (v.muted && !quiet.has(v)) { quiet.add(v); soundOn(v); }
   }
   function tryPlay(force) {
     if (userPaused && !force) return;
@@ -264,15 +278,33 @@ class _YomiWebPlayerState extends State<YomiWebPlayer> {
     if (isTop) { try { window.flutter_inappwebview.callHandler('yhSize', v.videoWidth, v.videoHeight); } catch (e) {} }
     else { try { window.top.postMessage(msg, '*'); } catch (e) {} }
   }
-  let fillStyle = null;
+  // A parent with a transform, a filter or paint containment holds a fixed
+  // child inside its own box, so the video covered only a part of the PiP
+  // window on YouTube's mobile page: the parents are neutralised meanwhile.
+  const FILL_VIDEO = 'html,body{overflow:hidden!important;background:#000!important}'
+    + 'body *{visibility:hidden!important}'
+    + '[data-yh-fill="up"]{transform:none!important;translate:none!important;scale:none!important;rotate:none!important;'
+    + 'filter:none!important;backdrop-filter:none!important;perspective:none!important;contain:none!important;'
+    + 'container-type:normal!important;content-visibility:visible!important;will-change:auto!important;'
+    + 'clip-path:none!important;mask:none!important;opacity:1!important;overflow:visible!important;'
+    + 'animation:none!important;transition:none!important}'
+    + 'video[data-yh-fill="video"]{visibility:visible!important;position:fixed!important;inset:0!important;'
+    + 'width:100vw!important;height:100vh!important;min-width:0!important;min-height:0!important;'
+    + 'max-width:none!important;max-height:none!important;margin:0!important;transform:none!important;'
+    + 'transition:none!important;opacity:1!important;z-index:2147483647!important;background:#000!important;object-fit:contain!important}';
+  const FILL_FRAME = 'iframe{position:fixed!important;inset:0!important;width:100vw!important;height:100vh!important;z-index:2147483647!important;border:0!important}';
+  let fillStyle = null, fillMarked = [];
   function fill(on) {
+    for (const e of fillMarked) e.removeAttribute('data-yh-fill');
+    fillMarked = [];
+    if (!on) { if (fillStyle) fillStyle.textContent = ''; return; }
     const v = videos().find(v => v.videoWidth > 0) || videos()[0];
-    if (on) {
-      if (!fillStyle) { fillStyle = document.createElement('style'); (document.head || document.documentElement).appendChild(fillStyle); }
-      fillStyle.textContent = v
-        ? 'video{position:fixed!important;inset:0!important;width:100vw!important;height:100vh!important;z-index:2147483647!important;background:#000!important;object-fit:contain!important}'
-        : 'iframe{position:fixed!important;inset:0!important;width:100vw!important;height:100vh!important;z-index:2147483647!important;border:0!important}';
-    } else if (fillStyle) { fillStyle.textContent = ''; }
+    if (!fillStyle) { fillStyle = document.createElement('style'); (document.head || document.documentElement).appendChild(fillStyle); }
+    for (let e = v; e; e = e.parentElement) {
+      e.setAttribute('data-yh-fill', e === v ? 'video' : 'up');
+      fillMarked.push(e);
+    }
+    fillStyle.textContent = v ? FILL_VIDEO : FILL_FRAME;
   }
   function forward(msg) {
     for (const f of document.querySelectorAll('iframe')) { try { f.contentWindow.postMessage(msg, '*'); } catch (e) {} }
@@ -329,7 +361,7 @@ class _YomiWebPlayerState extends State<YomiWebPlayer> {
     else if (d.yh === 'pos' && isTop) { try { window.flutter_inappwebview.callHandler('yhPos', d.t, d.d); } catch (x) {} }
   });
   document.addEventListener('pause', (e) => { if (e.isTrusted && e.target && e.target.tagName === 'VIDEO' && started && document.visibilityState === 'visible') userPaused = true; }, true);
-  document.addEventListener('playing', () => { started = true; userPaused = false; report(); }, true);
+  document.addEventListener('playing', (e) => { started = true; userPaused = false; report(); siteMuted(e.target); }, true);
   document.addEventListener('loadedmetadata', report, true);
   document.addEventListener('loadeddata', () => tryPlay(false), true);
   document.addEventListener('canplay', () => tryPlay(false), true);
