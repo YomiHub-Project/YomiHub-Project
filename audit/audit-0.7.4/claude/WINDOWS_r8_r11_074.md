@@ -87,3 +87,11 @@ Sai số các số đo tua xa khoảng 1 giây (chụp ở 1,5 và 2,5 giây).
 | YouTube: mốc xem, dấu đã xem | ĐẠT | 0:00:51–0:00:52, không bị đánh dấu đã xem |
 
 Lưu ý: công cụ chụp màn hình từng ẩn cửa sổ WebView2; chỉ lượt 09:28 (đã được phép nhìn) là tính.
+
+## r15 Windows (fa7364b, dựng 10:41)
+
+| Mục | Kết quả | Số đo / ghi chú |
+|---|---|---|
+| YouTube mở lại từ mốc, sang trang web, tự phát | ĐẠT | bấm khoảng 10:42:39, trang phát 10:42:54 ở 00:58; chưa nghe được tiếng thật |
+| Mốc xem YouTube | ĐẠT | mở lại từ 1:23, trang phát ở 01:28 |
+| Thoát khỏi trang web | LỖI CHẶN | mất thanh điều hướng, kẹt ở Lịch sử; mở phim khác rồi thoát thì phim cũ mở lại |
