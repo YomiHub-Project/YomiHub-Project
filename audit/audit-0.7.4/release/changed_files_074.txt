@@ -216,6 +216,7 @@ overlay/test/yh_074_blocked_playlist_test.dart
 overlay/test/yh_074_coalesced_watch_test.dart
 overlay/test/yh_074_cut_off_stream_test.dart
 overlay/test/yh_074_data_uri_normalize_test.dart
+overlay/test/yh_074_direct_film_test.dart
 overlay/test/yh_074_fell_back_test.dart
 overlay/test/yh_074_film_download_test.dart
 overlay/test/yh_074_filter_model_and_multiselect_test.dart
