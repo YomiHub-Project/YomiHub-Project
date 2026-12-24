@@ -12,23 +12,28 @@
 4. **Phim có tiếng nhưng đen hình** do cấu hình mpv đi kèm: đã sửa, tệp cũ trên máy được sửa tự động. Cấu hình bạn tự đặt vẫn giữ nguyên.
 5. **Shader:** app hỏi "Giữ shader này?" và tự tắt sau 10 giây nếu không trả lời; nút xoá shader trả lại hình; bộ nhiều tệp như Anime4K dùng được trên Android.
 6. **Giữ đúng chỗ đang xem** khi đổi máy chủ, khi phim lỗi giữa chừng, khi máy chủ mới ngắn hơn, và khi thoát lúc đang lỗi. Tập dừng sát cuối thì lần sau phát lại từ đầu.
-7. **Phim bị ngắt giữa chừng không còn bị đánh dấu đã xem.** YouTube bị ngắt sau khoảng một phút thì mở tiếp bằng trang YouTube, đúng giây đang xem.
+7. **Phim bị ngắt giữa chừng không còn bị đánh dấu đã xem.** YouTube bị ngắt sau khoảng một phút thì mở tiếp bằng trang YouTube, đúng giây đang xem; Quay lại từ trang đó về đúng màn trước.
 8. Nguồn dùng `streamc.xyz` phát được trọn phim (Issue #3). Máy chủ phim bị nhà mạng chặn tên miền thì app tự tìm đường khác.
 9. **RoPhim** dùng lại được: tên miền mới, phim đã lưu tự đổi sang link mới, mỗi tập có đủ máy chủ.
 10. Nút Thử lại dễ thấy và luôn bấm được; có vòng xoay khi hình đứng; khung báo lỗi tự ẩn khi phim đã chạy.
 11. Windows: thanh điều khiển luôn hiện lại sau khi tua bằng chuột; cửa sổ video nhỏ đi đúng theo chuột.
 
+12. **Tải phim:** phim xem được mà tải báo "Failed to load m3u8 body" nay tải được; máy chủ này hỏng thì app thử máy chủ kế tiếp.
+
 ### Android TV
-12. Không còn treo khi mở phim (thử trên máy ảo). Viền tiêu điểm rõ hơn, Back trong bảng cài đặt không thoát phim, hộp chọn chỉ chọn khi bấm OK, thanh trượt không giữ phím Lên/Xuống.
+13. Không còn treo khi mở phim (thử trên máy ảo). Viền tiêu điểm rõ hơn, Back trong bảng cài đặt không thoát phim, hộp chọn chỉ chọn khi bấm OK, thanh trượt không giữ phím Lên/Xuống.
 
 ### Khác
-13. Tor trên Windows chạy được khi app nằm trong thư mục có dấu cách. Trang bị chặn kiểu treo kết nối cũng tự thử qua Tor.
-14. Thẻ SD không đọc được không còn bị coi là thư mục rỗng; thẻ đã tháo được bỏ qua ngay.
-15. Sao lưu có công tắc riêng cho kho tiện ích và nhóm tiện ích đã hợp nhất.
-16. Bấm chương hoặc tập có nguồn đang tắt thì app báo rõ. Bộ lọc kết quả ghi số mục đang ẩn.
-17. "Kích thước lưới" áp dụng cho hàng Lịch sử, Phổ biến và Mới nhất. Đóng ô tìm kiếm Thư viện thì bỏ lọc.
-18. Bổ sung bản dịch còn thiếu cho 66 ngôn ngữ.
-19. Cài đặt Wi-Fi trên Android không còn hiện mạng bịa; có nút mở cài đặt hệ thống.
+14. Tor trên Windows chạy được khi app nằm trong thư mục có dấu cách. Trang bị chặn kiểu treo kết nối cũng tự thử qua Tor.
+15. Thẻ SD không đọc được không còn bị coi là thư mục rỗng; thẻ đã tháo được bỏ qua ngay.
+16. Sao lưu có công tắc riêng cho kho tiện ích và nhóm tiện ích đã hợp nhất.
+17. Bấm chương hoặc tập có nguồn đang tắt thì app báo rõ. Bộ lọc kết quả ghi số mục đang ẩn.
+18. "Kích thước lưới" áp dụng cho hàng Lịch sử, Phổ biến và Mới nhất. Đóng ô tìm kiếm Thư viện thì bỏ lọc.
+19. Bổ sung bản dịch còn thiếu cho 66 ngôn ngữ.
+20. Cài đặt Wi-Fi trên Android không còn hiện mạng bịa; có nút mở cài đặt hệ thống.
+
+21. Ảnh truyện ở máy chủ có tên như `s34.cc3t.net` tải được. Thẻ "Lỗi" trong Thông báo hiện lại các lần tải hỏng.
+22. Liên kết thêm kho tiện ích mở thẳng YomiHub, không còn hỏi chọn giữa hai mục trùng tên.
 
 ### Giới hạn đã biết
 - YouTube từ chối phần sau của video với trình phát ngoài, nên tải video YouTube dài có thể hỏng.
@@ -48,23 +53,28 @@
 4. **Sound but a black picture**, caused by the bundled mpv config: fixed, and an existing file is repaired automatically. Your own settings are kept.
 5. **Shaders:** the app asks "Keep this shader?" and turns it off after 10 seconds without an answer; clearing shaders brings the picture back; multi-file sets such as Anime4K work on Android.
 6. **Your place is kept** when switching servers, when a video fails midway, when the new server's copy is shorter, and when leaving during an error. An episode stopped right at the end starts over next time.
-7. **A video cut off midway is no longer marked as watched.** When YouTube cuts playback after about a minute, the app continues on the YouTube page at the same second.
+7. **A video cut off midway is no longer marked as watched.** When YouTube cuts playback after about a minute, the app continues on the YouTube page at the same second, and Back returns to the previous screen.
 8. Sources on `streamc.xyz` play in full (Issue #3). When a provider blocks a video host's name, the app finds another route.
 9. **RoPhim** works again: new domain, saved films move to the new links, every episode lists all its servers.
 10. Retry is easier to see and always usable; a spinner shows while the picture is stuck; the error panel hides once the film plays.
 11. Windows: the controls always come back after seeking with the mouse; the floating video follows the pointer.
 
+12. **Film downloads:** films that played but failed to download with "Failed to load m3u8 body" now download; when one server fails, the app tries the next.
+
 ### Android TV
-12. No more freeze when opening a film (tested on an emulator). Clearer focus outline, Back in the settings panel no longer leaves the film, choice lists select only on OK, sliders no longer trap Up/Down.
+13. No more freeze when opening a film (tested on an emulator). Clearer focus outline, Back in the settings panel no longer leaves the film, choice lists select only on OK, sliders no longer trap Up/Down.
 
 ### Other
-13. Tor on Windows works when the app sits in a folder with spaces. Sites blocked by stalled connections are also retried through Tor.
-14. An unreadable SD card is no longer treated as an empty folder; a removed card is skipped at once.
-15. Backup has separate switches for extension repos and merged extension groups.
-16. Opening a chapter or episode whose source is turned off now says so. The result filter shows how many items it hides.
-17. "Grid size" also applies to the History, Popular and Latest rows. Closing Library search clears the filter.
-18. Missing translations added for 66 languages.
-19. Wi-Fi settings on Android no longer list made-up networks; a button opens the system settings.
+14. Tor on Windows works when the app sits in a folder with spaces. Sites blocked by stalled connections are also retried through Tor.
+15. An unreadable SD card is no longer treated as an empty folder; a removed card is skipped at once.
+16. Backup has separate switches for extension repos and merged extension groups.
+17. Opening a chapter or episode whose source is turned off now says so. The result filter shows how many items it hides.
+18. "Grid size" also applies to the History, Popular and Latest rows. Closing Library search clears the filter.
+19. Missing translations added for 66 languages.
+20. Wi-Fi settings on Android no longer list made-up networks; a button opens the system settings.
+
+21. Comic images on hosts named like `s34.cc3t.net` load. The "Errors" tab in Notifications lists failed downloads again.
+22. Add-repo links open YomiHub directly instead of asking between two identical entries.
 
 ### Known limits
 - YouTube refuses the later part of a video to outside players, so downloading long YouTube videos may fail.
