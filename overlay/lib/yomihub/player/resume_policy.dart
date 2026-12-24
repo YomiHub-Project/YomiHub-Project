@@ -168,6 +168,20 @@ class YomiResumePolicy {
       unmetTarget > const Duration(minutes: 1) &&
       position < const Duration(minutes: 1);
 
+  /// 0.7.4: where to go on after a stream was cut off. A seek past the refused
+  /// part lands on the very end, so that is not a place anyone watched.
+  static Duration cutOffPosition({
+    required Duration pendingTarget,
+    required Duration lastPlayed,
+    required Duration total,
+    required Duration stored,
+  }) {
+    if (pendingTarget > Duration.zero) return pendingTarget;
+    final atEnd =
+        total > Duration.zero && total - lastPlayed <= const Duration(minutes: 1);
+    return lastPlayed > Duration.zero && !atEnd ? lastPlayed : stored;
+  }
+
   /// 0.7.4: servers cut the same episode differently (24:14 on one, 23:18 on
   /// another). A place in the last seconds of this server, or past its end,
   /// left the picture standing; start a little earlier instead.

@@ -162,9 +162,26 @@ class _YomiWebPlayerState extends State<YomiWebPlayer> {
   const tried = new WeakMap();
   let userPaused = false, started = false, t0 = Date.now();
   const PLAY_SEL = '.jw-icon-display,.jw-display-icon-container,.art-control-play,.art-state,'
-    + '.vjs-big-play-button,.plyr__control--overlaid,.play-wrapper,.player-poster,'
+    + '.ytp-large-play-button,.vjs-big-play-button,.plyr__control--overlaid,.play-wrapper,.player-poster,'
     + '[class*="play-button"],[class*="btn-play"],[class*="playButton"],#play,.play';
   function videos() { return Array.from(document.querySelectorAll('video')); }
+  // Sound needs a user gesture on some sites: start without it, then try to
+  // turn it on. The browser pauses the video when it refuses that.
+  const quiet = new WeakSet();
+  function playQuietly(v) {
+    v.muted = true;
+    quiet.add(v);
+    v.play().then(() => setTimeout(() => {
+      if (!quiet.has(v)) return;
+      v.muted = false;
+      setTimeout(() => {
+        if (!v.paused) { quiet.delete(v); return; }
+        userPaused = false;
+        v.muted = true;
+        v.play().catch(() => {});
+      }, 150);
+    }, 400)).catch(() => {});
+  }
   function tryPlay(force) {
     if (userPaused && !force) return;
     let any = false;
@@ -172,11 +189,11 @@ class _YomiWebPlayerState extends State<YomiWebPlayer> {
       any = true;
       v.playsInline = true;
       v.setAttribute('playsinline', '');
-      if (!v.paused && !v.ended) { started = true; continue; }
+      if (!v.paused && !v.ended) { started = true; if (force && quiet.has(v)) { quiet.delete(v); v.muted = false; } continue; }
       const n = (tried.get(v) || 0);
       if (!force && n > 30) continue;
       tried.set(v, n + 1);
-      try { const r = v.play(); if (r && r.catch) r.catch(() => { v.muted = true; v.play().then(() => setTimeout(() => { v.muted = false; }, 400)).catch(() => {}); }); } catch (e) {}
+      try { const r = v.play(); if (r && r.catch) r.catch(() => { if (v.paused) playQuietly(v); }); } catch (e) {}
     }
     try { if (window.jwplayer) { const j = window.jwplayer(); if (j && j.getState && j.getState() !== 'playing' && j.play) j.play(true); } } catch (e) {}
     try { if (window.art && window.art.play && !window.art.playing) window.art.play(); } catch (e) {}
@@ -208,6 +225,8 @@ class _YomiWebPlayerState extends State<YomiWebPlayer> {
   // YomiHub 0.1.9: report the position (resume where the user stopped)
   let pendingSeek = 0;
   function pos() {
+    // An advert in the same <video> is not the episode (YouTube).
+    if (document.querySelector('.ad-showing')) return;
     const v = videos().find(v => v.duration > 0 && isFinite(v.duration));
     if (!v) return;
     if (pendingSeek > 0 && v.readyState >= 1) { try { v.currentTime = pendingSeek; } catch (e) {} pendingSeek = 0; }
@@ -265,6 +284,7 @@ class _YomiWebPlayerState extends State<YomiWebPlayer> {
       widget.episode;
 
   double _lastT = 0, _lastD = 0;
+  bool _playLogged = false;
 
   void _saveNow({bool force = false}) {
     if (_lastD <= 0 || _lastT <= 0) return;
@@ -358,6 +378,13 @@ class _YomiWebPlayerState extends State<YomiWebPlayer> {
   void _onPos(num t, num d) {
     if (d <= 0 || t <= 0 || !d.isFinite) return;
     if (!_resumed && _savedSec > 0 && t < 5) return; // not resumed yet
+    if (!_playLogged && _lastT > 0 && t > _lastT) {
+      _playLogged = true;
+      AppLogger.log(
+        '[Trình phát web] Đang phát ở ${_fmt(t.toDouble())} – ${_cur.quality}',
+        logLevel: LogLevel.info,
+      );
+    }
     _lastT = t.toDouble();
     _lastD = d.toDouble();
     _saveNow();
@@ -366,11 +393,16 @@ class _YomiWebPlayerState extends State<YomiWebPlayer> {
   void _post(String cmd) {
     final c = _c;
     if (c == null) return;
-    c
-        .evaluateJavascript(
-          source: "window.__yhCommand && window.__yhCommand('$cmd');",
-        )
-        .catchError((_) => null);
+    final js = "window.__yhCommand && window.__yhCommand('$cmd');";
+    // WebView2 ignores mediaPlaybackRequiresUserGesture. The viewer did press
+    // play, in the app: pass that on, or the video starts without sound.
+    final Future<dynamic> sent = Platform.isWindows && cmd == 'play'
+        ? c.callDevToolsProtocolMethod(
+            methodName: 'Runtime.evaluate',
+            parameters: {'expression': js, 'userGesture': true},
+          )
+        : c.evaluateJavascript(source: js);
+    sent.catchError((_) => null);
   }
 
   Future<void> _pip() async {

@@ -606,7 +606,7 @@ class _AnimeStreamPageState extends riv.ConsumerState<AnimeStreamPage>
       .listen(_handlePlaybackCompleted);
 
   Future<void> _handlePlaybackCompleted(bool completed) async {
-    if (!completed || !mounted) return;
+    if (!completed || !mounted || _yhLeaving) return;
 
     final reportedDuration = _currentTotalDuration.value;
     final totalDuration =
@@ -656,26 +656,22 @@ class _AnimeStreamPageState extends riv.ConsumerState<AnimeStreamPage>
   /// The stream ended although the episode did not: keep the place, then go on
   /// with the site's own player (YouTube) or the next server.
   void _yhStreamCutOff(Duration total) {
-    // A seek past the refused part lands on the very end.
-    final at = total - _yhLastPlayed > const Duration(minutes: 1)
-        ? _yhLastPlayed
-        : (_initialResumeTarget > Duration.zero
-              ? _initialResumeTarget
-              : _streamController.getCurrentPosition());
+    if (_yhLeaving) return;
+    final at = YomiResumePolicy.cutOffPosition(
+      pendingTarget: _hasResumeTargetCompleted
+          ? Duration.zero
+          : _initialResumeTarget,
+      lastPlayed: _yhLastPlayed,
+      total: total,
+      stored: _streamController.getCurrentPosition(),
+    );
     _yhLastPlayed = at;
     _currentPosition.value = at;
     AppLogger.log(
       '[Trình phát] Luồng phát bị ngắt ở ${YomiResumePolicy.clock(at)}/${YomiResumePolicy.clock(total)} – tập "${widget.episode.name}"',
       logLevel: LogLevel.warning,
     );
-    final manga = widget.episode.manga.value;
-    final youtube = youtubeWatchUrl(
-      YomiShareLink.webUrl(
-        YomiShareLink.sourceOf(manga?.lang, manga?.source, manga?.sourceId),
-        widget.episode.url,
-      ),
-      at,
-    );
+    final youtube = youtubeWatchUrl(_yhEpisodePage, at);
     if (youtube != null) {
       unawaited(
         _yhOpenWebPlayer([
@@ -690,10 +686,42 @@ class _AnimeStreamPageState extends riv.ConsumerState<AnimeStreamPage>
     }
   }
 
+  /// The episode's own page on the site.
+  late final String _yhEpisodePage = () {
+    final manga = widget.episode.manga.value;
+    return YomiShareLink.webUrl(
+      YomiShareLink.sourceOf(manga?.lang, manga?.source, manga?.sourceId),
+      widget.episode.url,
+    );
+  }();
+
+  /// The web player is taking over: whatever the engine still reports, or a
+  /// server switch still in flight, must not open anything here any more.
+  bool _yhLeaving = false;
+
   Future<void> _yhOpenWebPlayer(List<vid.Video> servers) async {
+    if (_yhLeaving) return;
+    _yhLeaving = true;
+    _mediaSessionId++;
+    _resumeToken++;
+    _yhStallTimer?.cancel();
     botToast(tr('Chuyển sang trình phát web của trang'), second: 3);
-    await _player.stop();
+    final route = ModalRoute.of(context);
+    try {
+      // stop() reports 0, and the web player starts from the stored place.
+      await _setCurrentPositionAsync(true).timeout(const Duration(seconds: 2));
+      await _player.stop().timeout(const Duration(seconds: 3));
+    } catch (e) {
+      AppLogger.log(
+        '[Trình phát] Dừng trình phát trước khi mở trang web bị lỗi: ${e.runtimeType}',
+        logLevel: LogLevel.warning,
+      );
+    }
     if (!mounted) return;
+    // A settings sheet on top would be replaced instead of the player.
+    if (route != null && !route.isCurrent) {
+      Navigator.of(context).popUntil((r) => r == route || r.isFirst);
+    }
     Navigator.of(context).pushReplacement(
       MaterialPageRoute(
         builder: (_) =>
@@ -1223,6 +1251,7 @@ mp.register_script_message('call_button_${button.id}_long', button${button.id}lo
   Timer? _yhStallPoll;
 
   void _yhCheckStall() {
+    if (_yhLeaving) return;
     final st = _player.state;
     final stood = _yhStall.update(
       position: st.position,
@@ -1238,6 +1267,12 @@ mp.register_script_message('call_button_${button.id}_long', button${button.id}lo
         '[Trình phát] Hình đứng ${stood.inSeconds} giây rồi chạy tiếp ở ${YomiResumePolicy.clock(st.position)} (đã tải tới ${YomiResumePolicy.clock(st.buffer)}, dài ${YomiResumePolicy.clock(st.duration)})',
         logLevel: LogLevel.warning,
       );
+    }
+    // YouTube refuses every quality alike: do not wait for the server switch.
+    if (_yhStall.stalled.value &&
+        _yhStreamRefused &&
+        youtubeWatchUrl(_yhEpisodePage, Duration.zero) != null) {
+      _yhStreamCutOff(st.duration);
     }
   }
 
@@ -1682,7 +1717,7 @@ mp.register_script_message('call_button_${button.id}_long', button${button.id}lo
   }
 
   Future<void> _yhNextServer(String reason) async {
-    if (_yhSwitching || !mounted) return;
+    if (_yhSwitching || _yhLeaving || !mounted) return;
     _yhSwitching = true;
     try {
       final cur = _video.value?.videoTrack?.id;
@@ -1925,7 +1960,7 @@ mp.register_script_message('call_button_${button.id}_long', button${button.id}lo
   }
 
   void _finishYhErrSwitch(String msg) {
-    if (!mounted || !YomiPrefs.autoServerSwitch) return;
+    if (!mounted || _yhLeaving || !YomiPrefs.autoServerSwitch) return;
     _checkpointOnPlaybackError();
     final netErr = YomiPlayerNet.isPlayerNetworkError(msg);
     final netHint = YomiPlayerNet.playerNetworkHint(msg);
@@ -1959,6 +1994,7 @@ mp.register_script_message('call_button_${button.id}_long', button${button.id}lo
   }
 
   Future<void> _openMedia(VideoPrefs prefs, [Duration? position]) async {
+    if (_yhLeaving) return;
     YhPlayerOpenState.failed.value = false; // 0.7.2
     final sessionId = ++_mediaSessionId;
     // 0.5.7 (U7): the position handed over by the floating mini player comes
@@ -2726,7 +2762,7 @@ mp.register_script_message('call_button_${button.id}_long', button${button.id}lo
   }
 
   void _finishReportPlaybackError(String message) {
-    if (!mounted) return;
+    if (!mounted || _yhLeaving) return;
     final lower = message.toLowerCase();
     YhPlayerOpenState.failed.value = true; // 0.7.2: ẩn vòng quay khi đã lỗi
     _checkpointOnPlaybackError();
