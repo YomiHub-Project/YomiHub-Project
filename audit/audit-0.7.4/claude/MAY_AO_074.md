@@ -146,6 +146,17 @@ Mục mở lại trên Android 6: đã thử lại 6 lần liền, đều đư�
 | Điện thoại x86_64 | XONG, librust 14.008.280 byte, không còn aws-lc | 18:40–19:04 |
 | Android 6 x86_64 (đã chạy update_rust_a6.py) | XONG | 19:04–19:25 |
 | TV x86_64 | XONG | 19:25–19:41 |
-| Điện thoại arm64 (Note 9) | đang dựng | từ 19:41 |
+| Điện thoại arm64 (Note 9) | XONG | 19:41–20:06 |
 
-Chưa thử gì trên r21: không mở máy ảo cùng lúc với dựng vì RAM ít.
+## r21x trên Android 14 (24/12, 20:07 trở đi)
+
+| Mục | Kết quả | Chi tiết |
+|---|---|---|
+| Back ở màn hình chính, mở lại từ biểu tượng, 6 lần | ĐẠT 6/6 | cùng tiến trình 4062, không lần nào kẹt ở logo |
+| Mở lại bằng `am start` và từ danh sách gần đây | ĐẠT | |
+| "Don't keep activities", mở lại 3 lần | ĐẠT 3/3 | logcat có "engine was destroyed, restarting the process" cả 3 lần; cài đặt đã trả về 0. `settings put` chỉ có hiệu lực sau khi khởi động lại máy ảo |
+| WARP toàn thiết bị, vuốt app khỏi danh sách gần đây, mở lại 3 lần | ĐẠT 3/3 | tiến trình cũ còn sống vì VPN, app tự khởi động lại; WARP tự nối lại; trang VPN hiện đúng "Đã kết nối" |
+| Mở từ liên kết trong Chrome, Back | ĐẠT | app tắt hay đang chạy đều về Chrome; mở lại từ biểu tượng vào được |
+| Back đóng trang con, ô tìm ở Duyệt | ĐẠT | |
+| NguonC 0.5.15 (18c79257): Mới Nhất | ĐẠT | có phim |
+| NguonC: tải Ultraman Orb tập 4 | **KHÔNG ĐẠT** | app báo tải xong nhưng `Tập 4.mp4` 323.472 byte là văn bản #EXTM3U (752 đoạn), không phải phim |
