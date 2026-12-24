@@ -5,11 +5,12 @@ Nguồn: GitHub Releases của `YomiHub-Project/YomiHub-Project`, đọc qua API
 **Cập nhật tệp này sau mỗi lần phát hành:** thêm 1 dòng ở đầu bảng, chỉ sau khi `post_release_<ver>.ps1` xác nhận Release đã công khai và đủ tệp. Bản đang làm để ở mục "Đang làm", không để trong bảng.
 
 ## Đang làm
-- **0.7.4**: chủ dự án yêu cầu 23/12/2026. Chưa phát hành. Mốc so sánh: tag `v0.7.3.1`.
+- Chưa có bản nào.
 
-## Bản phát hành chính thức (32 bản)
+## Bản phát hành chính thức (33 bản)
 | Phiên bản | Build | Ngày | Số tệp | Nội dung nổi bật |
 |---|---|---|---:|---|
+| [0.7.4](https://github.com/YomiHub-Project/YomiHub-Project/releases/tag/v0.7.4) | 10069 | 24/12/2026 | 20 | Hết khựng 40 giây đầu; giữ đúng chỗ đang xem; sửa tải phim; hết kẹt logo khi mở lại app trên Android; điều khiển từ xa trong YouTube trên TV |
 | [0.7.3.1](https://github.com/YomiHub-Project/YomiHub-Project/releases/tag/v0.7.3.1) | 10068 | 15/12/2026 | 20 | Logo gốc giữ tấm nền trắng; Thông báo nằm trong Hoạt động; trả lại nút Cài đặt và Short ở trang tiện ích |
 | [0.7.3](https://github.com/YomiHub-Project/YomiHub-Project/releases/tag/v0.7.3) | 10067 | 15/12/2026 | 20 | Sửa văng trình đọc khi chương 0 trang; sửa tràn ngăn xếp tiện ích JS trên Windows; cầu HTTP/2 |
 | [0.7.2](https://github.com/YomiHub-Project/YomiHub-Project/releases/tag/v0.7.2) | 10066 | 14/12/2026 | 20 | Trung tâm thông báo (quả chuông), gom mọi thông báo trong ứng dụng |

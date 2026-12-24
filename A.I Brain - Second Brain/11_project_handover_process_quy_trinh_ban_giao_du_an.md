@@ -142,3 +142,11 @@ Danh sách kiểm:
 - 23:21: symbols ≤0.7.2, qa* (trừ 2), `a6_restore` đã lưu lên Release `archive-20261215` (pre-release, 27/27 khớp SHA-256) rồi xoá. Còn lại trên máy (không được đưa lên GitHub công khai): `D:\yh\qa059win` (nhúng client secret Google), `D:\yh\qa056` (system image Android, giấy phép SDK) – chủ dự án tự quyết; giữ `symbols_073`/`0731` (+ TV).
 - Đầu vào Android 6 `audit/audit-0.5.8/android6/` đã khôi phục đủ (xem `AAR_YH23_README.md`) – không xoá.
 - Việc cho 0.7.4: chạy thử VPN WireGuard/Tor trên Android 6 thật với AAR dựng lại; `BoxFit.contain` cho logo ở Thêm/Giới thiệu/màn tải (Copilot C5 Thấp); tiêu điểm D-pad tới nút Cài đặt/Short trên TV (Copilot C3 chưa xác minh); việc tồn 0.7.3 (pending_074 C4, treo 14,6 s, LocalLibraryScanner).
+
+## Trạng thái bàn giao 24/12/2026 – YomiHub 0.7.4 ĐÃ PHÁT HÀNH
+- Release `v0.7.4` (id 496342899, 20 tệp, SHA-256 khớp). Kiểm lại bất cứ lúc nào: `python -X utf8 scripts/release/verify_release_074.py`.
+- Trang web dựng bằng `scripts/release/make_web_074.py`; ảnh thử ở `tests/0.7.4/` (chỉ ảnh máy ảo).
+- Kho tiện ích 0.1.4 CHƯA phát hành: chủ dự án tự làm riêng. Không gộp PR 1 của kho đó khi chưa được bảo.
+- Việc để sau: YouTube trên Note 9 không có tiếng tới khi chạm loa; Android 6 không tự phát trang YouTube; tải phim khi thư mục tải trỏ vào thẻ nhớ đã tháo; ô tìm của HayChill bỏ qua từ khoá. Cách lặp lại và giả thuyết ở `audit/audit-0.7.4/claude/MAY_AO_074.md`.
+- Chưa thử: tải và xem ngoại tuyến trên Note 9, cài gói appxbundle, tiếng phim trên Windows, gói Samsung TV trên TV thật.
+- Dữ liệu YomiHub trên máy trước khi cài 0.7.4: `D:\yh\sao_luu_may_truoc_074_20261224` (không xoá, không đưa lên GitHub).

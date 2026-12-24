@@ -188,3 +188,9 @@ Mỗi phiên thêm một mục MỚI Ở CUỐI: ngày · phiên bản · tác n
 - Yêu cầu chủ dự án: (1) logo = đúng `YomiHub.png`/`YomiHub_result.ico` theo sheet kích thước, giữ nền trắng, không vẽ lại; (2) gộp Thông báo vào Hoạt động; (3) trang tiện ích mẫu mới mất nút Cài đặt; (4) mất nút Short; nâng 0.7.3.1. 16:20 "có 1 phiên đang làm dở, cứ thế làm tiếp"; 19:38 quy tắc chỉ xoá tệp đã có trên GitHub; 21:06 hỏi tự lưu 5 phút (vẫn chạy).
 - Phiên 2: phát hiện bản vá Copilot r1 áp sau sync → dựng lại; Copilot r2 (lỗi huy hiệu TV) + r3 (logo trong app); Claude thấy logo trong app (7 chỗ glyph tô màu) và màn chờ (phóng 1,14 cắt mép) vẫn sai → sửa; lần 5 hỏng 2 test onboarding cũ; lần 6 hỏng a6build do đợt dọn 14:38 xoá đầu vào Android 6 → khôi phục .so (SHA MANIFEST) + dựng lại AAR (`scripts/build/a6_cp_remap.py`); lần 7 = bản phát hành (pack hỏng 1 lần do trình cài còn mở).
 - Kiểm: Note 9 N1–N8, Windows cài đè, AVD TV + Android 6 – ĐẠT. 22:22–22:38 Release v0.7.3.1 20/20 (digest 18/18), README, Website 043a256, tests/0.7.3.1. 22:41 xoá 26 tệp bản cũ sau khi khớp digest GitHub.
+
+## 23–24/12/2026 – YomiHub 0.7.4 (Claude Opus 5.6 + Google Antigravity; không dùng GitHub Copilot)
+- Yêu cầu chủ dự án: các dòng của YomiHub Update và Feature Check, Issue #3 và #4, Windows 10/11 x64. 24/12 22:37 "Xong việc thì nhớ phát hành ứng dụng lên GitHub".
+- Dựng tới r22 (mã d29f264b). Lỗi kẹt logo khi mở lại app trên Android sửa ở r21; YouTube không chạy tiếp sau hình trong hình sửa ở r22.
+- Kiểm r22: Note 9, Android 14, Android 6, Android TV (máy ảo), Windows 11 – kết quả và mục chưa thử ở `audit/audit-0.7.4/claude/MAY_AO_074.md`.
+- 23:18–23:27 Release v0.7.4 (id 496342899): 20 tệp, SHA-256 trên GitHub khớp từng tệp. Kho tiện ích giữ 0.1.3; 0.1.4 để ở issue của kho, chủ dự án tự cập nhật sau.

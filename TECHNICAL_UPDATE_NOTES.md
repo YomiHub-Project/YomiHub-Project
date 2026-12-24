@@ -6,7 +6,8 @@ Chủ dự án yêu cầu tạo và duy trì tài liệu này ngày 25/10/2026. 
 
 ## 1. Trạng thái hiện tại
 
-- **23–24/12/2026 – 0.7.4 – ĐANG LÀM (Claude Opus 5.6 + Google Antigravity; không dùng Copilot):**
+- **23–24/12/2026 – 0.7.4 – ĐÃ PHÁT HÀNH 24/12/2026 (Claude Opus 5.6 + Google Antigravity; không dùng Copilot):**
+  - *Phát hành (23:18–23:27):* mã d29f264b (r22), `release_074.ps1`: Release id 496342899, 20 tệp; `verify_release_074.py`: SHA-256 GitHub tính khớp từng tệp. Kho tiện ích giữ 0.1.3.
   - *Phạm vi đã duyệt (23/12 21:41):* mọi dòng của YomiHub Update và Feature Check, Issues #3 và #4; Windows 10/11 x64. Mốc so sánh `v0.7.3.1`. Việc kiến trúc lớn để sau 0.7.4 (Isar 4, tách hẳn 7 plugin, Windows ARM64, đọc dọc kiểu Yomihon, Nyora, Houdoku/Tiyo/Akat, giao diện Mangayomi 0.9.96).
   - *Giật 40 giây đầu sau khi mở app:* CPU profile r3 trên Note 9 (giây 2–45, 2 lượt) cho `_sourceDeserialize` 73,5 % và 74,9 %. Huy hiệu Tiện ích theo dõi cả bảng `Source` và đọc lại mọi nguồn kèm mã sau mỗi lần ghi; lượt làm mới kho ghi một lần cho từng tiện ích có bản mới, cả khi giá trị không đổi. Sửa: `lib/yomihub/perf/nav_counts.dart` (đếm bằng truy vấn thuộc tính, tối đa 1 lần/giây), `source_repository.setLatestVersions` (theo lô 20), `getSource` đọc theo id. Chưa đo lại trên Note 9.
   - *Phim có tiếng nhưng đen hình (Note 9):* `mpv.conf` đi kèm chỉ có `glsl-shaders=""`, mpv giữ thành danh sách có một mục rỗng và chuyển sang đường vẽ đầy đủ, đường này đen trên Mali-G72. Sửa gói cấu hình và tự sửa tệp đã có trên máy (`lib/yomihub/player/mpv_conf_fix.dart`). r3 trên Note 9: Trùm Cuối 09 và Đảo Hải Tặc 1180 có hình với cả `mediacodec-copy` và `no`.
