@@ -145,7 +145,8 @@ Future<void> downloadChapter(
     };
     bool hasM3U8File = false;
     bool nonM3U8File = false;
-    M3u8Downloader? m3u8Downloader;
+    // One per server, in the order the source lists them.
+    var m3u8Downloaders = <M3u8Downloader>[];
 
     Future<void> exportCoverFromDownloadedPages() async {
       if (itemType != ItemType.manga) return;
@@ -321,15 +322,21 @@ Future<void> downloadChapter(
             if (videosUrls.isNotEmpty) {
               subtitles = videosUrls.first.subtitles;
               if (hasM3U8File) {
-                m3u8Downloader = M3u8Downloader(
-                  m3u8Url: videosUrls.first.url,
-                  downloadDir: chapterDirectory.path,
-                  headers: videosUrls.first.headers ?? {},
-                  subtitles: subtitles,
-                  subDownloadDir: subtitleDirectoryBase,
-                  fileName: p.join(mangaMainDirectory.path, "$chapterName.mp4"),
-                  chapter: chapter,
-                );
+                m3u8Downloaders = [
+                  for (final video in videosUrls)
+                    M3u8Downloader(
+                      m3u8Url: video.url,
+                      downloadDir: chapterDirectory.path,
+                      headers: video.headers ?? {},
+                      subtitles: video.subtitles,
+                      subDownloadDir: subtitleDirectoryBase,
+                      fileName: p.join(
+                        mangaMainDirectory.path,
+                        "$chapterName.mp4",
+                      ),
+                      chapter: chapter,
+                    ),
+                ];
               } else {
                 pageUrls = [PageUrl(videosUrls.first.url)];
               }
@@ -539,9 +546,22 @@ Future<void> downloadChapter(
         await setProgress(DownloadProgress(1, 1, itemType, isCompleted: true));
       }
     } else if (hasM3U8File) {
-      await m3u8Downloader?.download((progress) {
-        setProgress(progress);
-      });
+      for (final (i, downloader) in m3u8Downloaders.indexed) {
+        try {
+          await downloader.download((progress) {
+            setProgress(progress);
+          });
+          break;
+        } catch (e) {
+          if (i == m3u8Downloaders.length - 1 || isDownloadCancelled(chapter)) {
+            rethrow;
+          }
+          AppLogger.log(
+            '[Tải xuống] Máy chủ ${i + 1}/${m3u8Downloaders.length} không tải được tập "${chapter.name}", thử máy chủ kế tiếp: $e',
+            logLevel: LogLevel.warning,
+          );
+        }
+      }
     }
     if (callback != null) {
       callback();

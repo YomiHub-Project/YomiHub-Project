@@ -88,6 +88,11 @@ class YomiPlayerNet {
     return null;
   }
 
+  /// The remote address behind a loopback bridge URL (`/yh_hls`, `/yh_h2`…),
+  /// or [url] itself.
+  static Uri originOf(String url) =>
+      _unwrapLocalProxy(url, null)?.uri ?? Uri.parse(url.trim());
+
   /// Resolves a remote stream URL through `/yh_h2` when HTTP/2 is required
   /// (including when previously wrapped by `/yh_hls` or `/yh_seg`),
   /// otherwise falling back to [viaDohIfBlocked].

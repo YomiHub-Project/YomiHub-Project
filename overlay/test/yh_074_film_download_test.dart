@@ -1,0 +1,89 @@
+// A film that plays must also download (RoPhim, Android emulator, 24/12).
+import 'dart:typed_data';
+
+import 'package:flutter_test/flutter_test.dart';
+import 'package:http/http.dart' as http;
+import 'package:http/testing.dart';
+import 'package:mangayomi/models/chapter.dart';
+import 'package:mangayomi/services/download_manager/download_isolate_pool.dart';
+import 'package:mangayomi/services/download_manager/m3u8/m3u8_downloader.dart';
+import 'package:mangayomi/yomihub/net/doh_fallback.dart';
+import 'package:mangayomi/yomihub/net/http2_proxy.dart';
+
+const list = '#EXTM3U\n#EXTINF:4,\n1.ts\n#EXTINF:4,\n2.ts\n#EXT-X-ENDLIST';
+
+void main() {
+  final realClient = M3u8Downloader.httpClient;
+  late List<String> asked;
+
+  void answer(http.Response Function(Uri) reply) {
+    asked = [];
+    M3u8Downloader.httpClient = MockClient((r) async {
+      asked.add('${r.url}');
+      return reply(r.url);
+    });
+  }
+
+  setUp(() => YomiDohFallback.systemLookup = (h) async => []);
+  tearDown(() {
+    M3u8Downloader.httpClient = realClient;
+    YomiHttp2Proxy.resetForTest();
+    YomiDohFallback.resetForTest();
+  });
+
+  Future<List<String>> segments(String url) async => [
+    for (final s in await M3u8Downloader(
+      m3u8Url: url,
+      downloadDir: 'x',
+      fileName: 'x.mp4',
+      chapter: Chapter(mangaId: 1, name: 'Tập 1'),
+      subtitles: null,
+    ).segmentsForTest())
+      s.url,
+  ];
+
+  test('a host that only speaks HTTP/2 goes through the bridge', () async {
+    YomiHttp2Proxy.localPort = 4321;
+    answer((_) => http.Response(list, 200));
+    final got = await segments('https://a.streamc.xyz/v/i.m3u8');
+    expect(asked.single, startsWith('http://127.0.0.1:4321/yh_h2?u='));
+    expect(got, everyElement(startsWith('http://127.0.0.1:4321/yh_h2?u=')));
+    expect(got.first, contains(Uri.encodeComponent('https://a.streamc.xyz/v/1.ts')));
+  });
+
+  test('relative segments behind a bridge belong to the film host', () async {
+    answer((_) => http.Response(list, 200));
+    final inner = Uri.encodeComponent('http://127.0.0.2/v/i.m3u8');
+    expect(await segments('http://127.0.0.1:1/yh_hls?u=$inner&h='), [
+      'http://127.0.0.2/v/1.ts',
+      'http://127.0.0.2/v/2.ts',
+    ]);
+  });
+
+  test('the error names the host and the status', () async {
+    answer((_) => http.Response('no', 404));
+    await expectLater(
+      segments('http://127.0.0.2/i.m3u8'),
+      throwsA(predicate((e) => '$e'.contains('127.0.0.2 (HTTP 404)'))),
+    );
+  });
+
+  test('a block page is not a list of segments', () async {
+    answer((_) => http.Response('<html>blocked</html>', 200));
+    await expectLater(
+      segments('http://127.0.0.2/i.m3u8'),
+      throwsA(isA<M3u8DownloaderException>()),
+    );
+  });
+
+  test('a segment disguised as a picture loses its picture header', () {
+    final ts = Uint8List(188 * 4);
+    for (var i = 0; i < 4; i++) {
+      ts[i * 188] = 0x47;
+    }
+    final png = [0x89, 0x50, 0x4E, 0x47, ...List.filled(66, 1)];
+    expect(disguisedTsOffset(Uint8List.fromList([...png, ...ts])), 70);
+    expect(disguisedTsOffset(ts), 0);
+    expect(disguisedTsOffset(Uint8List.fromList(png)), 0);
+  });
+}
