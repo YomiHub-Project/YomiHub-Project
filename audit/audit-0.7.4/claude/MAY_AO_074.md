@@ -46,3 +46,17 @@ Lưu ý khi thử: tắt máy ảo bằng `sync` rồi `reboot -p`; `emu kill` l
 | Tải phim (Vision 02) | ĐẠT qua máy chủ phụ | 686 đoạn, 617 MB, 24 phút; H.264 1080p và AAC, 45:06 |
 | Tải phim bằng máy chủ chính | LỖI | 404: app gỡ địa chỉ cầu nội bộ và để lại đuôi `&h=…`; sửa c50196a, chờ r17 |
 | Xem phim đã tải khi mất mạng | ĐẠT | tiếp gần mốc 1:33, có luồng âm thanh, tua tới 23:51 thấy hình |
+
+## r17x Android 14 (c50196a, thử 14:22–14:35)
+
+| Mục | Kết quả | Số đo / ghi chú | Bằng chứng (evidence/avd) |
+|---|---|---|---|
+| Tải phim bằng máy chủ chính (RoPhim, Vision tập 03) | ĐẠT | khoảng 1,5 phút, 579 MB, không có dòng "Máy chủ 1/2 không tải được" | r17_ct, r17_tai |
+| Độ dài tệp tải | ĐẠT | ffprobe: H.264 1080p 3119,0 s, AAC 3118,8 s; trình phát ghi 51:59 | r17_off |
+| Xem khi tắt mạng, tua | ĐẠT | tua tới khoảng 25:44 vẫn có hình | r17_off |
+| YouTube bị ngắt thì sang trang YouTube | ĐẠT | ngắt 00:48, trang phát tiếp đúng cảnh; lần hai ngắt 01:10 | r17_w1, r17_pp |
+| Tiếng trên trang YouTube | GIỚI HẠN | trang tự phát ở chế độ tắt tiếng, phải bấm nút loa trong trang; bấm xong nút biến mất | r17_pp |
+| Thoát trang YouTube bằng mũi tên | ĐẠT | về trang chi tiết, mốc 0:01:10, không bị đánh dấu đã xem | r17_xx |
+| Phím Back trên trang YouTube | ĐẠT | vào hình trong hình theo thiết lập có sẵn; mở lại app thì trang còn nguyên | r17_w7 |
+| Hình trong hình, phim thường | ĐẠT | hình đủ khung, có phụ đề; mở lại phát tiếp | r17_nn |
+| Hình trong hình, trang YouTube | LỖI NHỎ | nửa trái ô nhỏ màu xám, phần còn lại là trang bị cắt; vẫn vậy sau 9 giây | r17_pp, r17_qq |
