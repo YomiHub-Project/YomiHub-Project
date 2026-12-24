@@ -1,3 +1,4 @@
+import 'package:mangayomi/yomihub/player/user_seek.dart';
 import 'package:mangayomi/yomihub/player/player_open_state.dart';
 import 'dart:async';
 
@@ -333,37 +334,37 @@ class _DesktopControllerWidgetState
           final rate =
               widget.videoController.player.state.position -
               const Duration(seconds: 10);
-          widget.videoController.player.seek(rate);
+          widget.videoController.player.userSeek(rate);
         },
         const SingleActivator(LogicalKeyboardKey.keyL): () {
           final rate =
               widget.videoController.player.state.position +
               const Duration(seconds: 10);
-          widget.videoController.player.seek(rate);
+          widget.videoController.player.userSeek(rate);
         },
         const SingleActivator(LogicalKeyboardKey.enter): () {
           final rate =
               widget.videoController.player.state.position +
               Duration(seconds: widget.defaultSkipIntroLength);
-          widget.videoController.player.seek(rate);
+          widget.videoController.player.userSeek(rate);
         },
         const SingleActivator(LogicalKeyboardKey.keyS): () {
           final rate =
               widget.videoController.player.state.position +
               Duration(seconds: widget.defaultSkipIntroLength);
-          widget.videoController.player.seek(rate);
+          widget.videoController.player.userSeek(rate);
         },
         const SingleActivator(LogicalKeyboardKey.arrowLeft): () {
           final rate =
               widget.videoController.player.state.position -
               const Duration(seconds: 5);
-          widget.videoController.player.seek(rate);
+          widget.videoController.player.userSeek(rate);
         },
         const SingleActivator(LogicalKeyboardKey.arrowRight): () {
           final rate =
               widget.videoController.player.state.position +
               const Duration(seconds: 5);
-          widget.videoController.player.seek(rate);
+          widget.videoController.player.userSeek(rate);
         },
         const SingleActivator(LogicalKeyboardKey.arrowUp): () =>
             _changeVolume(5.0),

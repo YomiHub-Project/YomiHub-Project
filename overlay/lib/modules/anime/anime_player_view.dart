@@ -1,3 +1,4 @@
+import 'package:mangayomi/yomihub/player/user_seek.dart';
 import 'package:mangayomi/yomihub/player/stall_watch.dart';
 import 'package:mangayomi/yomihub/player/youtube_link.dart';
 import 'package:mangayomi/yomihub/share/share_link.dart';
@@ -116,6 +117,7 @@ class _AnimePlayerViewState extends riv.ConsumerState<AnimePlayerView> {
   /// its place inside this route: go_router did not know about a route replaced
   /// with Navigator, kept the player in its list and built it again later.
   List<vid.Video>? _webServers;
+  Duration? _webStart;
 
   @override
   void initState() {
@@ -200,7 +202,11 @@ class _AnimePlayerViewState extends riv.ConsumerState<AnimePlayerView> {
     }
     final handedOver = _webServers;
     if (handedOver != null) {
-      return YomiWebPlayer(episode: episode, servers: handedOver);
+      return YomiWebPlayer(
+        episode: episode,
+        servers: handedOver,
+        startAt: _webStart,
+      );
     }
     final defaultSubtitleLang = ref.watch(defaultSubtitleLangStateProvider);
     ref.listen(getVideoListProvider(episode: episode), (previous, next) {
@@ -278,8 +284,12 @@ class _AnimePlayerViewState extends riv.ConsumerState<AnimePlayerView> {
           onEpisodeReplacement: () {
             _episodeReplacementInProgress = true;
           },
-          onWebPlayer: (servers) {
-            if (mounted) setState(() => _webServers = servers);
+          onWebPlayer: (servers, at) {
+            if (!mounted) return;
+            setState(() {
+              _webServers = servers;
+              _webStart = at;
+            });
           },
           mpvDirectory: mpvDirectory,
         );
@@ -330,7 +340,7 @@ class AnimeStreamPage extends riv.ConsumerStatefulWidget {
   final Directory? mpvDirectory;
   final void Function(bool) desktopFullScreenPlayer;
   final VoidCallback onEpisodeReplacement;
-  final ValueChanged<List<vid.Video>> onWebPlayer;
+  final void Function(List<vid.Video> servers, Duration? at) onWebPlayer;
   const AnimeStreamPage({
     super.key,
     required this.defaultSubtitle,
@@ -665,7 +675,9 @@ class _AnimeStreamPageState extends riv.ConsumerState<AnimeStreamPage>
   int _yhRefusalsAtOpen = 0;
 
   /// The host refused part of the file being played.
-  bool get _yhStreamRefused => YomiChunkProxy.refusals > _yhRefusalsAtOpen;
+  bool get _yhStreamRefused =>
+      YomiChunkProxy.refusalsOf(_yhPlayedUrl) > _yhRefusalsAtOpen;
+  String _yhPlayedUrl = '';
 
   /// The stream ended although the episode did not: keep the place, then go on
   /// with the site's own player (YouTube) or the next server.
@@ -714,11 +726,15 @@ class _AnimeStreamPageState extends riv.ConsumerState<AnimeStreamPage>
   bool _yhLeaving = false;
 
   Future<void> _yhOpenWebPlayer(List<vid.Video> servers) async {
-    if (_yhLeaving) return;
+    if (_yhLeaving || _routeExitInProgress) return;
+    final at = _yhCarryPosition();
     _yhLeaving = true;
     _mediaSessionId++;
     _resumeToken++;
     _yhStallTimer?.cancel();
+    _yhStallPoll?.cancel();
+    _yhSaveTimer?.cancel();
+    unawaited(_yhPauseSub?.cancel());
     botToast(tr('Chuyển sang trình phát web của trang'), second: 3);
     final route = ModalRoute.of(context);
     try {
@@ -731,12 +747,13 @@ class _AnimeStreamPageState extends riv.ConsumerState<AnimeStreamPage>
         logLevel: LogLevel.warning,
       );
     }
-    if (!mounted) return;
+    // Back was pressed meanwhile: it closes this route.
+    if (!mounted || _routeExitInProgress) return;
     // A settings sheet would stay on top of the web page.
-    if (route != null && !route.isCurrent) {
+    if (route != null && route.isActive && !route.isCurrent) {
       Navigator.of(context).popUntil((r) => r == route || r.isFirst);
     }
-    widget.onWebPlayer(servers);
+    widget.onWebPlayer(servers, at);
   }
 
   Future<void> _handleMpvEvents(Pointer<generated.mpv_event> event) async {
@@ -782,7 +799,7 @@ class _AnimeStreamPageState extends riv.ConsumerState<AnimeStreamPage>
 
   Future<void> _seekTo(int absoluteSeconds) async {
     _tempPosition.value = Duration(seconds: absoluteSeconds);
-    await _player.seek(Duration(seconds: absoluteSeconds));
+    await _player.userSeek(Duration(seconds: absoluteSeconds));
     _tempPosition.value = null;
   }
 
@@ -1313,6 +1330,8 @@ mp.register_script_message('call_button_${button.id}_long', button${button.id}lo
   bool _yhEnded = false;
 
   void _unifiedPositionHandler(Duration position) {
+    // stop() reports 0 while the web player takes over.
+    if (_yhLeaving) return;
     // 0.7.4: mpv stays paused after the end, so seeking back showed a still
     // picture. 0 is a reset, not a seek.
     if (_yhEnded &&
@@ -1340,7 +1359,10 @@ mp.register_script_message('call_button_${button.id}_long', button${button.id}lo
       _yhPosMovedAt = now;
       _yhLastPos = position;
       if (_yhRestartAsked) {
-        if (position < const Duration(minutes: 1)) _yhRestartAsked = false;
+        if (position < const Duration(minutes: 1)) {
+          _yhRestartAsked = false;
+          _yhLastPlayed = position;
+        }
       } else if (_hasResumeTargetCompleted &&
           YomiResumePolicy.fellBack(
             last: _yhLastPlayed,
@@ -1590,6 +1612,7 @@ mp.register_script_message('call_button_${button.id}_long', button${button.id}lo
     // player it subscribes to is already gone.
     // ignore: unnecessary_statements
     _completed;
+    YhUserSeek.listen(_player, _yhOnUserSeek);
     _yhStallPoll = Timer.periodic(
       const Duration(milliseconds: 500),
       (_) => _yhCheckStall(),
@@ -2020,7 +2043,8 @@ mp.register_script_message('call_button_${button.id}_long', button${button.id}lo
     _hasResumeTargetCompleted = start <= Duration.zero;
     _yhUnmetTarget = Duration.zero;
     _yhEnded = false;
-    _yhRefusalsAtOpen = YomiChunkProxy.refusals;
+    _yhPlayedUrl = prefs.videoTrack?.id ?? '';
+    _yhRefusalsAtOpen = YomiChunkProxy.refusalsOf(_yhPlayedUrl);
     _yhLiveStream = false;
     _yhSourceNatureResolved = widget.isLocal;
     _mediaOpenStarted = true;
@@ -2202,7 +2226,12 @@ mp.register_script_message('call_button_${button.id}_long', button${button.id}lo
       final advancing = st.position != lastPos;
       lastPos = st.position;
       if (advancing) lastMoveAt = now;
-      if (tries > 0 && !backedOff && advancing && st.position != start) {
+      final userSeek = _yhUserSeekAt;
+      if (tries > 0 &&
+          !backedOff &&
+          advancing &&
+          st.position != start &&
+          (userSeek == null || userSeek.isBefore(baselineAt))) {
         final back = YomiResumePolicy.backOff(
           target: start,
           position: st.position,
@@ -2348,8 +2377,19 @@ mp.register_script_message('call_button_${button.id}_long', button${button.id}lo
   /// tries it again, and the first seconds played from 0:00 do not replace it.
   Duration _yhUnmetTarget = Duration.zero;
 
-  /// The viewer pressed "play from the start": the old place may go.
+  /// The viewer went back to the first minute: the old place may go.
   bool _yhRestartAsked = false;
+  DateTime? _yhUserSeekAt;
+
+  void _yhOnUserSeek(Duration to) {
+    _yhUserSeekAt = DateTime.now();
+    _yhRestartAsked = to < const Duration(minutes: 1);
+    // A resume that failed left the video in its first minute: moving around
+    // there is not a decision to give the old place up.
+    if (_currentPosition.value >= const Duration(minutes: 1)) {
+      _yhUnmetTarget = Duration.zero;
+    }
+  }
 
   /// Last position that was not a reset to 0.
   Duration _yhLastPlayed = Duration.zero;
@@ -3408,7 +3448,7 @@ mp.register_script_message('call_button_${button.id}_long', button${button.id}lo
     return ChaptersSectionWidget(
       chapterMarks: _chapterMarks.value,
       currentChapterMark: _currentChapterMark,
-      onSeek: (ms) => _player.seek(Duration(milliseconds: ms)),
+      onSeek: (ms) => _player.userSeek(Duration(milliseconds: ms)),
       onDone: () => _popSettings(context),
     );
   }
@@ -3699,9 +3739,8 @@ mp.register_script_message('call_button_${button.id}_long', button${button.id}lo
       // panel first.
       onBack: _goBackToDetail,
       onRestart: () {
-        _yhRestartAsked = true;
         _yhUnmetTarget = Duration.zero;
-        unawaited(_player.seek(Duration.zero));
+        unawaited(_player.userSeek(Duration.zero));
       },
       onSettings: () {
         // On TV the settings open as the docked side panel; phones/desktop keep
@@ -4791,7 +4830,7 @@ mp.register_script_message('call_button_${button.id}_long', button${button.id}lo
   /// touch input. Reuses the existing player + episode-navigation methods.
   Widget _wrapWithPlayerShortcuts(Widget child) {
     void seekBy(int seconds) {
-      _player.seek(_player.state.position + Duration(seconds: seconds));
+      _player.userSeek(_player.state.position + Duration(seconds: seconds));
     }
 
     return CallbackShortcuts(

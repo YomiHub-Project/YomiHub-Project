@@ -33,7 +33,17 @@ class _ExtensionsLangState extends ConsumerState<ExtensionsLang> {
   @override
   Widget build(BuildContext context) {
     final l10n = l10nLocalizations(context)!;
-    return Scaffold(
+    return PopScope(
+      canPop: !_isSearching,
+      onPopInvokedWithResult: (didPop, _) {
+        if (didPop) return;
+        setState(() {
+          _isSearching = false;
+          _searchQuery = '';
+          _searchController.clear();
+        });
+      },
+      child: Scaffold(
       appBar: AppBar(
         title: _isSearching
             ? TextField(
@@ -156,6 +166,7 @@ class _ExtensionsLangState extends ConsumerState<ExtensionsLang> {
             },
           );
         },
+      ),
       ),
     );
   }

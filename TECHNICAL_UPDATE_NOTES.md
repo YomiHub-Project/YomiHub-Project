@@ -55,6 +55,14 @@ Chủ dự án yêu cầu tạo và duy trì tài liệu này ngày 25/10/2026. 
     - HLS nhảy quá mốc xem 12–20 giây: lệch hơn 3 giây thì lùi lại một lần (`YomiResumePolicy.backOff`, `3652360`). Chờ thử lại.
     - Link thêm kho mở bảng chọn ứng dụng: bộ lọc `CallbackActivity` trong AndroidManifest nay chỉ nhận đúng địa chỉ đăng nhập (`3652360`). Chờ thử lại.
     - Thoát trang YouTube kẹt ở Lịch sử và mất thanh điều hướng: trang web thay cả route bằng `Navigator.pushReplacement` nên go_router lệch. Nay trang web hiện ngay trong route `/animePlayerView` (`1539482`). Chờ thử lại ở r16.
+  - *Rà mã của Antigravity r2 (24/12 10:52, chỉ đọc mã) và các bản sửa cho r16, chưa thử trên máy:*
+    - Tua tay về phút đầu bị coi là "video tự quay về đầu" nên thoát ở đó không lưu mốc: mọi nút tua của người xem dùng `Player.userSeek` (`yomihub/player/user_seek.dart`).
+    - Tải phim có nhiều chất lượng qua cầu nội bộ ghép đường dẫn vào 127.0.0.1; trang chặn có chữ `#EXT` bị nhận nhầm; đoạn tải dở của máy chủ hỏng không được dọn. Dò HTTP/2 nay chạy song song.
+    - Chuyển sang trang web: truyền thẳng mốc đang xem, huỷ các hẹn giờ trước khi dừng, không mở khi người xem đã bấm Back. Bộ đếm từ chối của YouTube tính riêng từng video. Tạm dừng ngay lúc phim đang phát im lặng thì không tự chạy lại.
+    - Playlist bị chặn DNS: lần đầu hết giờ thì không thử lại thêm 5 giây.
+    - TV: trang web dùng được điều khiển từ xa (OK phát/dừng, Trái/Phải tua 10 giây, Lên/Xuống mở thanh nút); Short dùng được Lên/Xuống, OK, Phải tới các nút bên, Trái tới thanh trên. Back ở ô tìm ngôn ngữ tiện ích chỉ đóng ô tìm.
+    - Không làm theo: bỏ thử lại với mã 403/404 (C-08), vì chính việc thử lại đã sửa lỗi 40 giây của a.kvp726.com. Để sau 0.7.4: C-12, C-13, C-14, giữ OK để thêm nhanh vào thư viện ở Đề xuất và Tìm kiếm toàn cục.
+    - Kiểm: 39 tệp test liên quan, chỉ `yh_056` không đạt (có từ trước); lệnh tua và phát/dừng của trang web chạy đúng trong Chromium.
   - *Note 9 (24/12 09:16):* adb báo "offline" dù Windows vẫn thấy máy; chủ dự án cho bỏ thử trên Note 9, chuyển sang trình mô phỏng Android. Lần cuối thử trên Note 9 là r8; mọi thay đổi sau đó chưa kiểm trên máy thật.
   - *Giao diện chờ khoá ghi:* lưu lịch sử khi đang phát dùng `writeTxnQ` (khoá bị giữ 1,5 s: đứng 1507 ms còn 23 ms, đo trên Linux). `backfillMissingClientIds` ghi theo đợt 500 dòng.
   - *Cập nhật:* mỗi tab một bộ nhớ đệm, nạp 300 dòng rồi nạp thêm khi cuộn. *Thư viện:* gộp việc đọc lại mỗi 3 giây khi đang cập nhật; đóng ô tìm kiếm thì bỏ lọc. *Thông báo:* tiến độ cập nhật thư viện chỉ một dòng.

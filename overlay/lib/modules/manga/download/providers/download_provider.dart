@@ -550,9 +550,13 @@ Future<void> downloadChapter(
     } else if (hasM3U8File) {
       for (final (i, downloader) in m3u8Downloaders.indexed) {
         try {
+          lastPersistedPercent = -1;
           await downloader.download((progress) {
             setProgress(progress);
           });
+          for (final failed in m3u8Downloaders.take(i)) {
+            await failed.discardPartial();
+          }
           break;
         } catch (e) {
           if (i == m3u8Downloaders.length - 1 || isDownloadCancelled(chapter)) {

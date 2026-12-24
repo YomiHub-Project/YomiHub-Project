@@ -162,13 +162,25 @@ class M3u8Downloader {
     }
   }
 
+  // Do not repeat the episode title: Windows directory enumeration can fail
+  // on the resulting long path even when segment writes succeeded.
+  String get _tempDir => path.join(
+    path.dirname(fileName),
+    m3u8TempDirectoryName('${chapter.id}:$m3u8Url'),
+  );
+
+  /// Drops the segments kept for a later try, once another server has the film.
+  Future<void> discardPartial() async {
+    try {
+      final dir = Directory(_tempDir);
+      if (await dir.exists()) await dir.delete(recursive: true);
+    } catch (e) {
+      _log('Warning: Failed to clean up temporary directory: $e');
+    }
+  }
+
   Future<void> download(void Function(DownloadProgress) onProgress) async {
-    // Do not repeat the episode title: Windows directory enumeration can fail
-    // on the resulting long path even when segment writes succeeded.
-    final tempDir = path.join(
-      path.dirname(fileName),
-      m3u8TempDirectoryName('${chapter.id}:$m3u8Url'),
-    );
+    final tempDir = _tempDir;
     await Directory(tempDir).create(recursive: true);
 
     try {
@@ -363,12 +375,18 @@ class M3u8Downloader {
   Future<List<TsInfo>> _routeSegments(List<TsInfo> segments) async {
     final routed = <String, bool>{};
     final out = <TsInfo>[];
+    final probes = <String, String>{};
+    for (final ts in segments) {
+      if (probes.length == 6) break;
+      probes.putIfAbsent(YomiPlayerNet.originOf(ts.url).host, () => ts.url);
+    }
+    await Future.wait([
+      for (final url in probes.values)
+        YomiPlayerNet.checkNeedsHttp2On403(url, headers: headers),
+    ]);
     for (final ts in segments) {
       final host = YomiPlayerNet.originOf(ts.url).host;
       if (!routed.containsKey(host)) {
-        if (routed.length < 6) {
-          await YomiPlayerNet.checkNeedsHttp2On403(ts.url, headers: headers);
-        }
         routed[host] =
             await YomiPlayerNet.resolveNetworkStreamUrl(ts.url, headers) !=
             ts.url;
@@ -405,7 +423,7 @@ class M3u8Downloader {
       );
     }
     // A block page answered with 200 was read as a list of segments.
-    if (!response.body.contains('#EXT')) {
+    if (!response.body.trimLeft().startsWith('#EXT')) {
       throw M3u8DownloaderException('$host did not return an m3u8 playlist');
     }
     return response.body;
@@ -419,15 +437,13 @@ class M3u8Downloader {
     // looks like a media playlist. Follow the highest-bandwidth variant before
     // interpreting playlist entries as TS segments.
     for (var depth = 0; depth < 5; depth++) {
-      final variantUrl = selectM3u8VariantUrl(playlistUri.toString(), body);
-      if (variantUrl == null) {
-        // The bridge may hand over the original list: relative entries belong
-        // to the original address, not to 127.0.0.1.
-        final base = playlistUri.scheme.startsWith('http')
-            ? YomiPlayerNet.originOf(playlistUri.toString())
-            : playlistUri;
-        return (base, body);
-      }
+      // The bridge may hand over the original list: relative entries belong
+      // to the original address, not to 127.0.0.1.
+      final base = playlistUri.scheme.startsWith('http')
+          ? YomiPlayerNet.originOf(playlistUri.toString())
+          : playlistUri;
+      final variantUrl = selectM3u8VariantUrl(base.toString(), body);
+      if (variantUrl == null) return (base, body);
       playlistUri = Uri.parse(variantUrl);
       body = await _withRetry(() => _getM3u8Body(playlistUri.toString()));
     }
