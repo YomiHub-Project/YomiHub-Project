@@ -160,3 +160,19 @@ Mục mở lại trên Android 6: đã thử lại 6 lần liền, đều đư�
 | Back đóng trang con, ô tìm ở Duyệt | ĐẠT | |
 | NguonC 0.5.15 (18c79257): Mới Nhất | ĐẠT | có phim |
 | NguonC: tải Ultraman Orb tập 4 | **KHÔNG ĐẠT** | app báo tải xong nhưng `Tập 4.mp4` 323.472 byte là văn bản #EXTM3U (752 đoạn), không phải phim |
+| RoPhim: tải Ebenezer 1,64 GB, đo lúc ghép | ĐẠT | ổ trống giữ 0,95–1,0 GB suốt lúc ghép, đoạn tạm được dọn |
+| Phát ngoại tuyến phim đó, không mạng | ĐẠT | có hình, tiếng, tua giữa và gần cuối phim |
+| Hình trong hình với phim | ĐẠT | mở lại chạy tiếp; đóng X hết tiếng; mở lại app được |
+| Hình trong hình với YouTube: đóng X | ĐẠT | hết tiếng, trang không phát ngầm |
+| Hình trong hình với YouTube: mở lại chạy tiếp | **KHÔNG ĐẠT 3/3** | app không gửi lệnh "play" sau khi mở lại. d29f264b sửa, thử ở r22 |
+| Hàng đợi báo lỗi khi hết hẳn bộ nhớ | CHƯA THỬ | thử ở r22 |
+
+## r21 trên Android 10, Android 6, TV
+
+| Máy | Mục | Kết quả |
+|---|---|---|
+| Android 10 (r21x) | Back rồi mở lại 6 lần; `am start`; danh sách gần đây | ĐẠT (ảnh riêng tư, không đưa lên) |
+| Android 10 | "Don't keep activities", mở lại 3 lần | ĐẠT 3/3, có đủ dòng log |
+| Android 6 (r21) | Back rồi mở lại 6 lần | ĐẠT 6/6 |
+| Android 6 | "Don't keep activities", mở lại 3 lần | ĐẠT 3/3, có đủ dòng log |
+| TV | r21 | CHƯA THỬ: gói r21 dựng nhầm loại x86_64, máy ảo TV chỉ chạy armeabi-v7a. Bản r18 cũ mở lại 2/2 không kẹt. Thử ở r22 |
