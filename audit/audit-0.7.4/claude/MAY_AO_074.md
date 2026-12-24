@@ -109,3 +109,20 @@ Gói Android 6 của r20 vẫn mang librust cũ (job quên chạy `scripts/build
 | logcat: FATAL, VerifyError, UnsatisfiedLinkError | ĐẠT | 0 dòng | |
 
 r19 bị bỏ: cargokit lỗi liên kết (gcc nằm trong đường dẫn có dấu cách) mà Gradle vẫn ra APK mang librust cũ. `build_074_android.ps1` nay dừng khi gặp lỗi này.
+
+## r20x Android 14 (API 34, x86_64; thử 17:59–18:27)
+
+| Mục | Kết quả | Số đo / ghi chú | Bằng chứng (evidence/avd) |
+|---|---|---|---|
+| YouTube: danh sách | ĐẠT | dưới 9 giây | |
+| RoPhim 0.6.9: danh sách | ĐẠT | tắt VPN: 15 giây (DoH tắt), 21 giây (DoH bật); tên miền đầu bị nhà mạng làm treo nên tiện ích chuyển sang tên khác | a14_rp_tatca |
+| RoPhim 0.6.9 khi bật WARP | LỖI TIỆN ÍCH | "Không có kết quả", DoH bật hay tắt đều vậy. www.rophimhd.com trả HTTP 200, không chuyển hướng, là trang giới thiệu không có phim; không phải trang chặn hay trang kiểm tra Cloudflare | a14_rp_warp_doh_web, a14_rp_warp_khongdoh, a14_rp_mobile |
+| RoPhim sửa ở kho tiện ích (16e8098e), giữ cài đặt cũ, bật WARP | ĐẠT | danh sách ra sau 6 giây | a14_rp_warp_moi (chỉ giữ trên máy) |
+| RoPhim: phát phim | ĐẠT | có hình, có tiếng (OpenSL ES started), phụ đề | a14_t |
+| NguonC (embed*.streamc.xyz, đi qua /yh_h2) | ĐẠT | có hình, có tiếng; mục Mới Nhất của tiện ích trống | a14_n4, a14_h |
+| Tải phim | ĐẠT một phần | tải đủ 1.383 đoạn; máy ảo hết bộ nhớ lúc ghép (cần chỗ gấp đôi), hàng đợi đứng ở 100% và không báo gì | a14_ket3 |
+| Back ở ô tìm trong Duyệt | ĐẠT | đóng ô tìm, không thoát app | a14_n3 |
+| WARP không nối được | ĐẠT | báo rõ các cổng UDP đã thử; lần sau nối được qua cổng 2408 | a14_v3 |
+| Back ở màn hình chính, mở lại app | **LỖI NẶNG** | kẹt ở logo, lần nào cũng bị; r18x và 0.7.3.1 đã phát hành cũng bị. Khởi động dừng ở `Isar.open`: không tệp cơ sở dữ liệu nào được mở, luồng isarworker rảnh | a14_k, ml_r18x, ml_0731, ml_fd |
+
+Ở bảng Android 6 phía trên, "mở lại 87 ms" chỉ là thời gian hệ thống báo, chưa nhìn màn hình sau đó; phải thử lại mục này trên Android 6 và Android 10.

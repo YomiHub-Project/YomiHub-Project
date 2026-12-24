@@ -35,6 +35,7 @@
 23. Nguồn cục bộ của Truyện tranh, Phim và Tiểu thuyết mở được, không còn trang xám.
 24. Tiện ích chưa cài hiện đúng tên và phiên bản mới của kho, không còn kẹt ở tên cũ như "(Ngừng hoạt động)".
 25. Back ở ô tìm trong trang Duyệt đóng ô tìm trước, không thoát app.
+26. Android 6 và máy có nhân cũ: nguồn phim, truyện không còn quay mãi.
 
 ### Giới hạn đã biết
 - YouTube từ chối phần sau của video với trình phát ngoài, nên tải video YouTube dài có thể hỏng.
@@ -79,6 +80,7 @@
 23. The local sources for Comics, Films and Novels open again instead of a grey page.
 24. Extensions you have not installed show the repository's current name and version instead of an old one such as "(Ngừng hoạt động)".
 25. Back in the Browse search closes the search first instead of leaving the app.
+26. Android 6 and devices with an old kernel: film and comic sources no longer load forever.
 
 ### Known limits
 - YouTube refuses the later part of a video to outside players, so downloading long YouTube videos may fail.
