@@ -101,6 +101,49 @@ class M3u8Downloader {
         url.toLowerCase().contains('.m3u8');
   }
 
+  /// True when the host answers [url] with a playlist, whatever its address
+  /// looks like. NguonC's hosts serve playlists without ".m3u8": the list
+  /// itself was saved as the film and marked as downloaded.
+  static Future<bool> answersWithPlaylist(
+    String url,
+    Map<String, String>? headers, {
+    Duration timeout = const Duration(seconds: 10),
+  }) async {
+    if (!url.startsWith('http')) return false;
+    Future<bool> ask({bool again = true}) async {
+      final request = http.Request(
+        'GET',
+        Uri.parse(await YomiPlayerNet.resolveNetworkStreamUrl(url, headers)),
+      )..headers.addAll(headers ?? {});
+      final response = await httpClient.send(request);
+      if (again &&
+          response.statusCode == 403 &&
+          await YomiPlayerNet.checkNeedsHttp2On403(url, headers: headers)) {
+        await response.stream.listen((_) {}).cancel();
+        return ask(again: false);
+      }
+      final isList =
+          response.statusCode >= 200 &&
+          response.statusCode < 300 &&
+          (response.headers['content-type'] ?? '').toLowerCase().contains(
+            'mpegurl',
+          );
+      // Read no further than the first bytes: it may be a whole film.
+      final head = <int>[];
+      await for (final chunk in response.stream) {
+        head.addAll(chunk.take(64));
+        if (isList || head.length >= 16) break;
+      }
+      return isList || startsLikePlaylist(head);
+    }
+
+    try {
+      return await ask().timeout(timeout);
+    } catch (_) {
+      return false;
+    }
+  }
+
   M3u8Downloader({
     required this.m3u8Url,
     required this.downloadDir,
