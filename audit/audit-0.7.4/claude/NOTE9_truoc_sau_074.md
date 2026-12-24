@@ -116,3 +116,23 @@ Lỗi nhỏ: hộp thoại nguồn tắt nói "chương" cho phim và chỉ Duy�
 | Nút Thử lại, tải tập streamc.xyz | chưa thử, chuyển sang r8 |
 
 Đã trả lại: mpv.conf (md5 18f544e6…, như trước khi bật log-file tạm), giữ sáng màn hình tắt.
+
+## r8 (cài 05:42 ngày 24/12, cập nhật đè, dữ liệu còn nguyên)
+
+| Mục | Kết quả | Chứng cứ |
+|---|---|---|
+| streamc.xyz (Lăng Thiên, tập 68): tổng thời lượng | ĐẠT, 10:08 (r7 chỉ 0:06) | ảnh 05:47 |
+| streamc.xyz: phát quá 1 phút | ĐẠT (1:09) | ảnh 05:48 |
+| streamc.xyz: tua tới giữa | ĐẠT (tới khoảng 5:10, phát tiếp 5:29) | ảnh 05:48 |
+| streamc.xyz: mở lại xem tiếp | ĐẠT (5:56, có hình sau 6 giây) | ảnh 05:49 |
+| streamc.xyz: tải một tập | CHƯA THỬ ĐƯỢC: thư mục tải trỏ tới thẻ nhớ 7563-670C không có trong máy, app báo PathAccessException, chưa tới bước tải nên chưa biết còn 403 hay không | nhật ký app 05:51:24 |
+| Nguồn thường (Conan 1221) | ĐẠT, phát liên tục hơn 7 phút | ảnh 05:54–06:05 |
+| Back khi đang phát → cửa sổ nổi (PiP), mở lại app | ĐẠT | ảnh 06:03 |
+| Đổi máy chủ giữa phim | CHƯA THỬ: cả hai phim chỉ có một máy chủ | |
+| Treo lúc đóng phim | không gặp, nhưng phim được đóng bằng buộc dừng app nên chưa kiểm được | |
+
+Quan sát thêm:
+- Thời gian mở phim streamc.xyz: khoảng 144 giây, 95 giây, 6 giây và dưới 46 giây trong bốn lần mở. Hai lần đầu chỉ có vòng xoay, nhật ký app không ghi gì. Chưa rõ nguyên nhân.
+- Chạm để hiện thanh điều khiển lúc được lúc không: có loạt 5/5 đúng (06:13:42–06:14:12, ẩn sau 3,3 giây), có loạt hỏng liên tiếp (06:08:22–06:10:20 và 06:11:20–06:12:08), lệnh ẩn chạy 0,32 giây sau cú chạm. Chạm bằng `adb input tap`, chưa kiểm được với ngón tay thật. `mobile.dart` không đổi từ 0.7.2.
+- Bảng Phụ đề trên giao diện sáng: tiêu đề "Độ trễ phụ đề" chữ trắng trên nền sáng, gần như không đọc được.
+- Sau khi phim chạy hết rồi tua lùi, phim đứng yên (tạm dừng), không tự phát tiếp.

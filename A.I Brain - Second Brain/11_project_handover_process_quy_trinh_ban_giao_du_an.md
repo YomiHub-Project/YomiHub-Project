@@ -150,3 +150,5 @@ Danh sách kiểm:
 - Việc để sau: YouTube trên Note 9 không có tiếng tới khi chạm loa; Android 6 không tự phát trang YouTube; tải phim khi thư mục tải trỏ vào thẻ nhớ đã tháo; ô tìm của HayChill bỏ qua từ khoá. Cách lặp lại và giả thuyết ở `audit/audit-0.7.4/claude/MAY_AO_074.md`.
 - Chưa thử: tải và xem ngoại tuyến trên Note 9, cài gói appxbundle, tiếng phim trên Windows, gói Samsung TV trên TV thật.
 - Dữ liệu YomiHub trên máy trước khi cài 0.7.4: `D:\yh\sao_luu_may_truoc_074_20261224` (không xoá, không đưa lên GitHub).
+- 24/12 23:50 dọn máy (chủ dự án chọn "Chỉ xoá nhóm 1"): đã xoá `output/0.7.3.1`, 5 tệp 0.7.4 trùng ở `output/`, 5 tệp r22 trùng ở `output/0.7.4_thu`, `D:\yh\plugins070`; tất cả đã khớp GitHub trước khi xoá. Giữ lại 33 bản thử r1–r21 ở `output/0.7.4_thu` và `D:\yh\qa074_*` vì không có trên GitHub: không xoá khi chưa được đồng ý.
+- Tự lưu 5 phút, nhắc mỗi giờ và máy ảo đã dừng. Phiên sau cần tự lưu thì chạy lại `scripts/autosave/autosave_progress_074.ps1`.
