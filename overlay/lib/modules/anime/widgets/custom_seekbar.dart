@@ -79,7 +79,9 @@ class CustomSeekBarState extends State<CustomSeekBar> {
 
   @override
   void dispose() {
-    if (_hovering) widget.onHoverChanged?.call(false);
+    // 0.7.4: do not report "hover ended" here. The parent's setState would run
+    // while the tree is being torn down: it stays marked dirty with no frame
+    // scheduled, and the controls never came back. The parent resets it.
     _positionSubscription?.cancel();
     _durationSubscription?.cancel();
     _bufferSubscription?.cancel();

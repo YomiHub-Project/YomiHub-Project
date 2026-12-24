@@ -2124,6 +2124,16 @@ mp.register_script_message('call_button_${button.id}_long', button${button.id}lo
       await Future<void>.delayed(const Duration(milliseconds: 500));
       if (stale()) return;
       final st = _player.state;
+      if (tries == 0) {
+        final fit = YomiResumePolicy.fitTarget(start, st.duration);
+        if (fit != start) {
+          AppLogger.log(
+            '[Trình phát] Máy chủ này chỉ dài ${YomiResumePolicy.clock(st.duration)}: phát tiếp từ ${YomiResumePolicy.clock(fit)} thay cho ${YomiResumePolicy.clock(start)}',
+            logLevel: LogLevel.info,
+          );
+          start = fit;
+        }
+      }
       final now = DateTime.now();
       final stable = okSince == null ? Duration.zero : now.difference(okSince);
       // P8F-2: never seek again while the position stands still.

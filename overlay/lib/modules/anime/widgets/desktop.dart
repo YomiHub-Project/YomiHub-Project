@@ -218,7 +218,11 @@ class _DesktopControllerWidgetState
     // persistent player node first; otherwise Flutter can fall back to the
     // root focus scope and CallbackShortcuts stops receiving hotkeys.
     restorePlayerFocusBeforeUnmount(_playerFocusNode);
-    setState(() => mount = false);
+    setState(() {
+      mount = false;
+      // The seekbar leaves the tree without a hover-exit event.
+      _hoveringSeekbar = false;
+    });
   }
 
   void onHover() {
@@ -601,16 +605,21 @@ class _DesktopControllerWidgetState
                                             _timer?.cancel();
                                           },
                                           onSeekEnd: (value) {
-                                            _timer = Timer(
-                                              controlsHoverDuration,
-                                              () {
-                                                if (mounted) {
-                                                  setState(() {
-                                                    visible = false;
-                                                  });
-                                                }
-                                              },
-                                            );
+                                            _timer?.cancel();
+                                            // Still on the bar: it stays until
+                                            // the cursor leaves it.
+                                            if (!_hoveringSeekbar) {
+                                              _timer = Timer(
+                                                controlsHoverDuration,
+                                                () {
+                                                  if (mounted) {
+                                                    setState(() {
+                                                      visible = false;
+                                                    });
+                                                  }
+                                                },
+                                              );
+                                            }
                                             setState(() {
                                               showSwipeDuration = false;
                                             });
