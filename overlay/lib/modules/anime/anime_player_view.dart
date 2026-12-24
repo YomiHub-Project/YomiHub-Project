@@ -112,6 +112,11 @@ class _AnimePlayerViewState extends riv.ConsumerState<AnimePlayerView> {
   bool desktopFullScreenPlayer = false;
   bool _episodeReplacementInProgress = false;
 
+  /// Set when the native player hands over to the site's own player. It takes
+  /// its place inside this route: go_router did not know about a route replaced
+  /// with Navigator, kept the player in its list and built it again later.
+  List<vid.Video>? _webServers;
+
   @override
   void initState() {
     super.initState();
@@ -193,6 +198,10 @@ class _AnimePlayerViewState extends riv.ConsumerState<AnimePlayerView> {
       }
       return _buildLoading();
     }
+    final handedOver = _webServers;
+    if (handedOver != null) {
+      return YomiWebPlayer(episode: episode, servers: handedOver);
+    }
     final defaultSubtitleLang = ref.watch(defaultSubtitleLangStateProvider);
     ref.listen(getVideoListProvider(episode: episode), (previous, next) {
       if (next is riv.AsyncData) {
@@ -269,6 +278,9 @@ class _AnimePlayerViewState extends riv.ConsumerState<AnimePlayerView> {
           onEpisodeReplacement: () {
             _episodeReplacementInProgress = true;
           },
+          onWebPlayer: (servers) {
+            if (mounted) setState(() => _webServers = servers);
+          },
           mpvDirectory: mpvDirectory,
         );
       },
@@ -318,6 +330,7 @@ class AnimeStreamPage extends riv.ConsumerStatefulWidget {
   final Directory? mpvDirectory;
   final void Function(bool) desktopFullScreenPlayer;
   final VoidCallback onEpisodeReplacement;
+  final ValueChanged<List<vid.Video>> onWebPlayer;
   const AnimeStreamPage({
     super.key,
     required this.defaultSubtitle,
@@ -328,6 +341,7 @@ class AnimeStreamPage extends riv.ConsumerStatefulWidget {
     this.infoHashList = const [],
     required this.desktopFullScreenPlayer,
     required this.onEpisodeReplacement,
+    required this.onWebPlayer,
     required this.mpvDirectory,
   });
 
@@ -718,16 +732,11 @@ class _AnimeStreamPageState extends riv.ConsumerState<AnimeStreamPage>
       );
     }
     if (!mounted) return;
-    // A settings sheet on top would be replaced instead of the player.
+    // A settings sheet would stay on top of the web page.
     if (route != null && !route.isCurrent) {
       Navigator.of(context).popUntil((r) => r == route || r.isFirst);
     }
-    Navigator.of(context).pushReplacement(
-      MaterialPageRoute(
-        builder: (_) =>
-            YomiWebPlayer(episode: widget.episode, servers: servers),
-      ),
-    );
+    widget.onWebPlayer(servers);
   }
 
   Future<void> _handleMpvEvents(Pointer<generated.mpv_event> event) async {
@@ -3004,7 +3013,8 @@ mp.register_script_message('call_button_${button.id}_long', button${button.id}lo
     _skipPhase.dispose();
     _subDelayController.dispose();
     _subSpeedController.dispose();
-    if (!isDesktop) _setLandscapeMode(false);
+    // The web player taking over has already asked for landscape.
+    if (!isDesktop && !_yhLeaving) _setLandscapeMode(false);
     discordRpc?.showIdleText();
     discordRpc?.showOriginalTimestamp();
     // keepAliveLink is closed inside _persistOnDisposeAsync after flush().
