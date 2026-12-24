@@ -126,3 +126,15 @@ r19 bị bỏ: cargokit lỗi liên kết (gcc nằm trong đường dẫn có d
 | Back ở màn hình chính, mở lại app | **LỖI NẶNG** | kẹt ở logo, lần nào cũng bị; r18x và 0.7.3.1 đã phát hành cũng bị. Khởi động dừng ở `Isar.open`: không tệp cơ sở dữ liệu nào được mở, luồng isarworker rảnh | a14_k, ml_r18x, ml_0731, ml_fd |
 
 Ở bảng Android 6 phía trên, "mở lại 87 ms" chỉ là thời gian hệ thống báo, chưa nhìn màn hình sau đó; phải thử lại mục này trên Android 6 và Android 10.
+
+## r20x Android 10 (API 29, x86_64, nhân 4.14; thử 18:28–18:34)
+
+Ảnh của máy này có thư viện riêng nên chỉ giữ trên máy (tệp PRIVATE_a10_*, PRIVATE_ml_a10_*).
+
+| Mục | Kết quả | Số đo / ghi chú |
+|---|---|---|
+| Cài đè 0.5.7 lên thẳng 0.7.4 | ĐẠT | thư viện, lịch sử, nguồn đã cài còn nguyên |
+| RoPhim (từ 0.1.4 lên bản ở main): danh sách | ĐẠT, chậm | khoảng 50 giây, không VPN |
+| RoPhim: phát phim | ĐẠT | có hình, tiếng `state:started` |
+| logcat: FATAL, VerifyError, UnsatisfiedLinkError | ĐẠT | 0 dòng |
+| Back ở màn hình chính, mở lại app | **LỖI NẶNG** | lần mở lại thứ nhất được, lần thứ hai kẹt ở logo, dừng cùng chỗ với Android 14 |
