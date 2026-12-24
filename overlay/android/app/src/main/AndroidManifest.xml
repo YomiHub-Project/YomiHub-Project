@@ -89,6 +89,13 @@
                 <action android:name="android.net.VpnService" />
             </intent-filter>
         </service>
+        <!-- YomiHub 0.7.4: restarts the app when the old engine is gone -->
+        <activity
+            android:name=".YomiRestartActivity"
+            android:exported="false"
+            android:excludeFromRecents="true"
+            android:process=":yhrestart"
+            android:theme="@android:style/Theme.NoDisplay" />
         <activity
             android:name=".MainActivity"
             android:exported="true"

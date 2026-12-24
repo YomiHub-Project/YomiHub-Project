@@ -559,7 +559,9 @@ Future<void> downloadChapter(
           }
           break;
         } catch (e) {
-          if (i == m3u8Downloaders.length - 1 || isDownloadCancelled(chapter)) {
+          if (i == m3u8Downloaders.length - 1 ||
+              isStorageFull(e) ||
+              isDownloadCancelled(chapter)) {
             rethrow;
           }
           AppLogger.log(

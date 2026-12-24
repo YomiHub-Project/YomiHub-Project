@@ -1,5 +1,6 @@
 package com.kodjodevf.mangayomi
 
+import androidx.activity.OnBackPressedCallback
 import androidx.annotation.NonNull
 import libmtorrentserver.Libmtorrentserver
 import io.flutter.embedding.engine.FlutterEngine
@@ -50,7 +51,33 @@ class MainActivity: FlutterFragmentActivity() {
         // must run before super.onCreate(): the Flutter fragment reads the
         // shell arguments from the intent when it is created.
         yhUseLegacyVideoTextures()
+        // YomiHub 0.7.4: Back on the first screen used to finish the activity,
+        // which destroys the engine, and the next start hung at the logo. Keep
+        // the app in the background instead (Android 12+ does the same for apps
+        // opened from the launcher). Added before super.onCreate() so that the
+        // Flutter fragment's own Back handling still comes first.
+        onBackPressedDispatcher.addCallback(object : OnBackPressedCallback(true) {
+            override fun handleOnBackPressed() {
+                if (!isTaskRoot || !moveTaskToBack(false)) finish()
+            }
+        })
+        if (yhEngineDestroyed && yhLiveActivities == 0) {
+            android.util.Log.i("YomiHub", "engine was destroyed, restarting the process")
+            YomiRestartActivity.start(this, intent)
+        }
+        yhLiveActivities++
         super.onCreate(savedInstanceState)
+    }
+
+    override fun onDestroy() {
+        super.onDestroy()
+        yhLiveActivities--
+        yhEngineDestroyed = true
+    }
+
+    companion object {
+        private var yhLiveActivities = 0
+        private var yhEngineDestroyed = false
     }
 
     // YomiHub 0.1.8: system Picture-in-Picture for the web player (servers
