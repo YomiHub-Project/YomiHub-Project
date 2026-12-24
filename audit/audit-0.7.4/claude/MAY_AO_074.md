@@ -38,3 +38,11 @@ Máy ảo không kiểm được: HDR, giải mã phần cứng thật, pin, c�
 
 Chưa thử: WireGuard (không có tệp .conf), OpenVPN, YouTube.
 Lưu ý khi thử: tắt máy ảo bằng `sync` rồi `reboot -p`; `emu kill` làm mất cài đặt vừa đổi.
+
+## r16x (0cc7da5), 13:03–13:30
+
+| Mục | Kết quả | Số đo / ghi chú |
+|---|---|---|
+| Tải phim (Vision 02) | ĐẠT qua máy chủ phụ | 686 đoạn, 617 MB, 24 phút; H.264 1080p và AAC, 45:06 |
+| Tải phim bằng máy chủ chính | LỖI | 404: app gỡ địa chỉ cầu nội bộ và để lại đuôi `&h=…`; sửa c50196a, chờ r17 |
+| Xem phim đã tải khi mất mạng | ĐẠT | tiếp gần mốc 1:33, có luồng âm thanh, tua tới 23:51 thấy hình |
