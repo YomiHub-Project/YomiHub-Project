@@ -67,3 +67,14 @@ Vision tập 01 tiếp tục ở 877 giây lúc 07:45:11 và chạy tới 14:56.
 | RoPhim c931045, Vision tập 01 | ĐẠT | có "Vietsub" và "Vietsub #1 (NguonC)" trước và sau Làm mới; đổi máy chủ giữ chỗ; mốc cũ còn |
 
 Sai số các số đo tua xa khoảng 1 giây (chụp ở 1,5 và 2,5 giây).
+
+## r12 (tiếp) và r13 Windows
+
+| Mục | Bản | Kết quả | Số đo / ghi chú |
+|---|---|---|---|
+| Trùm Cuối tập 05 khi bật Tor | r12 | GIỚI HẠN | a.kvp726.com trả 404 qua Tor, tự sang máy chủ dự phòng, tổng ~35 giây |
+| Khung "Không phát được video" khi phim đã chạy | r12 | LỖI | khung nằm lại giữa hình; sửa ở 6bf9607, chờ thử r14 |
+| Bảng Chia sẻ | r12 | ĐẠT phần mở | mở rồi đóng, không gửi; nội dung link không hiện trong bảng |
+| Thanh điều khiển sau khi tua | r13 | ĐẠT | 5/5 lần, cả khi bật/tắt toàn màn hình bằng F |
+| Mốc cũ dài hơn máy chủ đang mở | r13 | ĐẠT | "Máy chủ này chỉ dài 23:16: phát tiếp từ 22:41 thay cho 23:18", chạy sau ~6 giây |
+| Dòng "Đã lưu vị trí … khi thoát" | r13 | ĐẠT | đúng 06:46 và 23:18 |

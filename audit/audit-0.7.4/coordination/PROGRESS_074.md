@@ -69,3 +69,10 @@ Nguồn: `antigravity/S/STATUS_SHEETS_074.md` mục 5, nhóm B và C. Cột "Ki�
 - r6: Note 9 và máy ảo TV thử xong, xem `claude/NOTE9_truoc_sau_074.md`, `claude/TV_r6_074.md`. Đã gửi 11 lỗi gộp cho cloud.
 - r7 (đã trộn b745efa): `jobs/run_r7_074.ps1` chỉ dựng APK arm64, bắt đầu 04:52. TV và Windows đợi bản sửa lỗi TV.
 - Tiếp theo: Note 9 với r7 (streamc.xyz phát/tua/tải, Thử lại khi ngắt mạng), rồi trộn bản sửa TV và dựng đủ ba bản.
+
+## 24/12 08:50 (máy của chủ dự án)
+- Windows r11, r12, r13: xem `claude/WINDOWS_r8_r11_074.md`. r13 đạt phần thanh điều khiển và mốc xem gần cuối.
+- r14 (`jobs/run_r14_074.ps1`): điện thoại và TV từ 6f49fb6, Windows từ 6bf9607. Điện thoại dựng từ 08:39.
+- Nhật ký thay đổi bản nháp: `release/YomiHub-0.7.4-changelog.md`; bỏ mục chưa thử đạt trước khi phát hành.
+- Tự lưu chỉ đẩy khi nó tự commit: sau mỗi lần gộp phải tự đẩy nhánh wip/0.7.4-may.
+- Còn lại: r14 Windows (YouTube, khung báo lỗi), bản cài, Note 9 (chưa thấy qua adb), máy ảo TV, Android 6, toàn bộ test, dây chuyền phát hành.
