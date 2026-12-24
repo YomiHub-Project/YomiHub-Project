@@ -35,6 +35,8 @@ import 'package:mangayomi/utils/headers.dart';
 import 'package:mangayomi/utils/localized_message.dart';
 import 'package:mangayomi/utils/reg_exp_matcher.dart';
 import 'package:mangayomi/utils/utils.dart';
+import 'package:mangayomi/yomihub/i18n/yomi_tr.dart';
+import 'package:mangayomi/yomihub/notify/notification_center.dart' show YhNoticeKind;
 import 'package:path/path.dart' as p;
 import 'package:riverpod_annotation/riverpod_annotation.dart';
 part 'download_provider.g.dart';
@@ -575,7 +577,12 @@ Future<void> downloadChapter(
     if (isDownloadCancelled(chapter)) {
       await markDownloadFailed(chapter);
     } else {
-      botToast("Download failed: $e");
+      botToast(
+        tr('Không tải được: {p0}', {
+          'p0': '${chapter.name ?? ''} – ${shortDownloadError(e)}',
+        }),
+        kind: YhNoticeKind.error,
+      );
       await markDownloadFailed(chapter, e is MDownloaderException && e.originalError != null ? '${e.message}: ${e.originalError}' : e);
     }
     if (callback != null) callback();
