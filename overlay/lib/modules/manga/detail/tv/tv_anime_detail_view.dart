@@ -12,6 +12,7 @@ import 'package:mangayomi/modules/manga/detail/providers/isar_providers.dart';
 import 'package:mangayomi/modules/manga/detail/providers/update_manga_detail_providers.dart';
 import 'package:mangayomi/modules/more/providers/algorithm_weights_state_provider.dart';
 import 'package:mangayomi/modules/widgets/category_selection_dialog.dart';
+import 'package:mangayomi/modules/widgets/tv_back_key.dart';
 import 'package:mangayomi/repositories/history_repository.dart';
 import 'package:mangayomi/repositories/manga_repository.dart';
 import 'package:mangayomi/repositories/track_repository.dart';
@@ -71,22 +72,12 @@ class _TvAnimeDetailViewState extends ConsumerState<TvAnimeDetailView> {
     super.dispose();
   }
 
-  // Exit the detail on the remote's Back — on some Fire TV remotes it arrives as
-  // a `goBack` key event that gets swallowed rather than falling through to the
-  // system back. Consuming it here pops the route (and prevents a double pop).
-  KeyEventResult _onKeyBack(FocusNode node, KeyEvent event) {
-    if (event is KeyDownEvent) {
-      final k = event.logicalKey;
-      if (k == LogicalKeyboardKey.goBack ||
-          k == LogicalKeyboardKey.escape ||
-          k == LogicalKeyboardKey.browserBack ||
-          k == LogicalKeyboardKey.gameButtonB) {
-        Navigator.maybePop(context);
-        return KeyEventResult.handled;
-      }
-    }
-    return KeyEventResult.ignored;
-  }
+  // Exit the detail on the remote's Back: on some Fire TV remotes it arrives as
+  // a `goBack` key event that is swallowed rather than falling through to the
+  // system back.
+  final _backKey = TvBackKey();
+  KeyEventResult _onKeyBack(FocusNode node, KeyEvent event) =>
+      _backKey.handle(event, () => Navigator.maybePop(context));
 
   Future<void> _refresh() async {
     if (_refreshing) return;
