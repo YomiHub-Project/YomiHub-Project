@@ -1285,6 +1285,14 @@ mp.register_script_message('call_button_${button.id}_long', button${button.id}lo
           now.difference(last) > const Duration(milliseconds: 1500)) {
         _yhPosRunSince = now;
       }
+      final from = _yhLastPos, since = _yhPosRunSince;
+      if (since != null) {
+        YhPlayerOpenState.clearWhilePlaying(
+          from: from,
+          to: position,
+          running: now.difference(since),
+        );
+      }
       _yhPosMovedAt = now;
       _yhLastPos = position;
       if (_yhRestartAsked) {
