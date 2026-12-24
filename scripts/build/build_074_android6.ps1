@@ -239,7 +239,7 @@ dependencies {
             }
             # Android 6: Back ở màn gốc -> đưa app xuống nền (như Android 12+) thay vì finish(): finish làm engine Flutter
             # bị hủy, mở lại trong cùng tiến trình thì engine mới kẹt ở logo (đã tái hiện trên AVD API 23).
-            if ([IO.File]::ReadAllText($ma) -notmatch 'A6 finish') {
+            if ([IO.File]::ReadAllText($ma) -notmatch 'A6 finish|override fun finish\(\)') {
                 Edit-File $ma '(class MainActivity\s*:\s*FlutterFragmentActivity\(\)\s*\{)' ('$1' + "`n    // A6 finish: Android 6 - Back o man goc dua app xuong nen thay vi finish() (tranh ket logo khi mo lai)`n    override fun finish() {`n        if (android.os.Build.VERSION.SDK_INT < 24 && isTaskRoot && Thread.currentThread().stackTrace.any { it.methodName == `"onBackPressed`" || it.methodName == `"finishAfterTransition`" }) {`n            moveTaskToBack(true)`n            return`n        }`n        super.finish()`n    }`n")
             }
             $pg = "$app\proguard-rules.pro"

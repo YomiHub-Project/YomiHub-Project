@@ -125,7 +125,7 @@ r19 bị bỏ: cargokit lỗi liên kết (gcc nằm trong đường dẫn có d
 | WARP không nối được | ĐẠT | báo rõ các cổng UDP đã thử; lần sau nối được qua cổng 2408 | a14_v3 |
 | Back ở màn hình chính, mở lại app | **LỖI NẶNG** | kẹt ở logo, lần nào cũng bị; r18x và 0.7.3.1 đã phát hành cũng bị. Khởi động dừng ở `Isar.open`: không tệp cơ sở dữ liệu nào được mở, luồng isarworker rảnh | a14_k, ml_r18x, ml_0731, ml_fd |
 
-Ở bảng Android 6 phía trên, "mở lại 87 ms" chỉ là thời gian hệ thống báo, chưa nhìn màn hình sau đó; phải thử lại mục này trên Android 6 và Android 10.
+Mục mở lại trên Android 6: đã thử lại 6 lần liền, đều được (ml_a6, ml_a6_6). Gói Android 6 có sẵn đoạn vá đưa app xuống nền khi Back (build_074_android6.ps1, "A6 finish"), chỉ bật cho Android dưới 7; các gói khác không có.
 
 ## r20x Android 10 (API 29, x86_64, nhân 4.14; thử 18:28–18:34)
 
