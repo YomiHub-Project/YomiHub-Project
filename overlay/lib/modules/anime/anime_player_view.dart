@@ -1,5 +1,6 @@
 import 'package:mangayomi/yomihub/player/stall_watch.dart';
 import 'package:mangayomi/yomihub/player/youtube_link.dart';
+import 'package:mangayomi/yomihub/share/share_link.dart';
 import 'package:mangayomi/yomihub/net/chunk_proxy.dart';
 import 'package:mangayomi/yomihub/player/mpv_async.dart';
 import 'package:mangayomi/yomihub/player/mpv_conf_fix.dart';
@@ -667,7 +668,14 @@ class _AnimeStreamPageState extends riv.ConsumerState<AnimeStreamPage>
       '[Trình phát] Luồng phát bị ngắt ở ${YomiResumePolicy.clock(at)}/${YomiResumePolicy.clock(total)} – tập "${widget.episode.name}"',
       logLevel: LogLevel.warning,
     );
-    final youtube = youtubeWatchUrl(widget.episode.url, at);
+    final manga = widget.episode.manga.value;
+    final youtube = youtubeWatchUrl(
+      YomiShareLink.webUrl(
+        YomiShareLink.sourceOf(manga?.lang, manga?.source, manga?.sourceId),
+        widget.episode.url,
+      ),
+      at,
+    );
     if (youtube != null) {
       unawaited(
         _yhOpenWebPlayer([

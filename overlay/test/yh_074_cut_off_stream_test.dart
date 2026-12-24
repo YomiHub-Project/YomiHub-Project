@@ -1,6 +1,8 @@
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:mangayomi/models/source.dart';
+import 'package:mangayomi/yomihub/share/share_link.dart';
 import 'package:mangayomi/modules/widgets/yh_radio_group.dart';
 import 'package:mangayomi/utils/platform_utils.dart';
 import 'package:mangayomi/yomihub/player/resume_policy.dart';
@@ -34,6 +36,17 @@ void main() {
     }
     expect(youtubeWatchUrl('https://example.com/watch?v=aqz-KE-bpKQ', at), isNull);
     expect(youtubeWatchUrl(null, at), isNull);
+  });
+
+  test('an episode saved as a bare video id opens only for a YouTube source', () {
+    const at = Duration(seconds: 50);
+    String? open(String base) => youtubeWatchUrl(
+      YomiShareLink.webUrl(Source(baseUrl: base), 'aqz-KE-bpKQ'),
+      at,
+    );
+    expect(open('https://www.youtube.com'), 'https://www.youtube.com/watch?v=aqz-KE-bpKQ&t=50s');
+    expect(open('https://rophim.mobile'), isNull);
+    expect(open('https://notyoutube.com'), isNull);
   });
 
   testWidgets('on a TV the arrows move through a radio group and OK selects', (t) async {
