@@ -190,7 +190,6 @@ class M3u8Downloader {
 
   Future<void> download(void Function(DownloadProgress) onProgress) async {
     final tempDir = _tempDir;
-    await Directory(tempDir).create(recursive: true);
 
     try {
       final (tsList, key, iv, mediaSequence) = await _getTsList();
@@ -198,6 +197,8 @@ class M3u8Downloader {
       if (tsList.isEmpty) {
         throw M3u8DownloaderException('Playlist contains no media segments');
       }
+      // Not earlier: a server without a playlist left an empty folder behind.
+      await Directory(tempDir).create(recursive: true);
       final tsListToDownload = await _filterExistingSegments(tsList, tempDir);
       _log('Downloading ${tsListToDownload.length} segments...');
 

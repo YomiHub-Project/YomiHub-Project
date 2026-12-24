@@ -1,4 +1,5 @@
 // A film that plays must also download (RoPhim, Android emulator, 24/12).
+import 'dart:io';
 import 'dart:typed_data';
 
 import 'package:flutter_test/flutter_test.dart';
@@ -85,6 +86,23 @@ void main() {
     );
     expect(await segments('http://127.0.0.2/v/i.m3u8'), hasLength(2));
     expect(asked, hasLength(2));
+  });
+
+  test('a server without a playlist leaves no folder behind', () async {
+    final dir = Directory.systemTemp.createTempSync('yh_dl');
+    addTearDown(() => dir.deleteSync(recursive: true));
+    answer((_) => http.Response('', 404));
+    await expectLater(
+      M3u8Downloader(
+        m3u8Url: 'http://127.0.0.2/v/i.m3u8',
+        downloadDir: '${dir.path}/x',
+        fileName: '${dir.path}/x.mp4',
+        chapter: Chapter(mangaId: 1, name: 'Tập 1'),
+        subtitles: null,
+      ).download((_) {}),
+      throwsA(isA<Exception>()),
+    );
+    expect(dir.listSync(), isEmpty);
   });
 
   test('a block page that mentions #EXT is not a playlist', () async {
