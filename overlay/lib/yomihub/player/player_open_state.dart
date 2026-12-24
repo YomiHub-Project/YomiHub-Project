@@ -19,6 +19,21 @@ class YhPlayerOpenState {
   static VoidCallback? retry;
   static VoidCallback? nextServer;
 
+  /// 0.7.4: a late error of the previous server left "Không phát được video"
+  /// over a film that was playing. A picture that has moved forward for a second
+  /// is proof enough; a jump or a reset to 0 is not.
+  static void clearWhilePlaying({
+    required Duration from,
+    required Duration to,
+    required Duration running,
+  }) {
+    if (!failed.value || running < const Duration(seconds: 1)) return;
+    final step = to - from;
+    if (step > Duration.zero && step < const Duration(seconds: 2)) {
+      failed.value = false;
+    }
+  }
+
   /// Clears static callbacks and sticky failure state when the player closes.
   static void reset() {
     failed.value = false;
