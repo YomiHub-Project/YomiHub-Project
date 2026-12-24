@@ -405,6 +405,21 @@ Future<void> fetchSourcesList({
           slice.reset();
         }
         final row = known[source.id!];
+        // 0.7.4: an extension that is not installed kept the name, version and
+        // address from the day the repository was added: RoPhim stayed "ended"
+        // in the list after its repository had fixed it. Only a newer version
+        // counts, so two repositories with the same id do not take turns.
+        if (row != null &&
+            !row.isAdded &&
+            compareVersions(row.version ?? '0', source.version ?? '0') < 0) {
+          final old = await sourceRepository.findByIdAsync(source.id!);
+          if (old != null &&
+              !(old.isAdded ?? false) &&
+              !(old.isLocal ?? false)) {
+            await _addNewSource(source, repo, itemType, pendingNew, old);
+          }
+          continue;
+        }
         if (row != null &&
             !row.badIcon &&
             !(row.isAdded &&
@@ -712,7 +727,14 @@ Future<void> _flushNew(List<Source> pending) async {
   pending.clear();
 }
 
-Future<void> _addNewSource(Source source, Repo? repo, ItemType itemType, [List<Source>? pending]) async {
+/// [old] is the listed, not installed row this one replaces.
+Future<void> _addNewSource(
+  Source source,
+  Repo? repo,
+  ItemType itemType, [
+  List<Source>? pending,
+  Source? old,
+]) async {
   final newSource = Source()
     ..sourceCodeUrl = source.sourceCodeUrl
     ..id = source.id
@@ -739,6 +761,12 @@ Future<void> _addNewSource(Source source, Repo? repo, ItemType itemType, [List<S
     ..additionalParams = source.additionalParams
     ..repo = repo
     ..updatedAt = DateTime.now().millisecondsSinceEpoch;
+  if (old != null) {
+    newSource
+      ..isActive = old.isActive
+      ..isPinned = old.isPinned
+      ..lastUsed = old.lastUsed;
+  }
   if (pending != null) {
     pending.add(newSource);
     if (pending.length >= 150) await _flushNew(pending);
