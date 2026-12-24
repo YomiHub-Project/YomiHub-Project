@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:mangayomi/modules/widgets/yh_radio_group.dart';
 import 'package:mangayomi/utils/platform_utils.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:mangayomi/eval/model/m_bridge.dart';
@@ -331,7 +332,7 @@ class SyncScreen extends ConsumerWidget {
           title: Text(l10n.sync_auto),
           content: SizedBox(
             width: context.width(0.8),
-            child: RadioGroup(
+            child: YhRadioGroup(
               groupValue: syncPreference.autoSyncFrequency,
               onChanged: (value) {
                 ref

@@ -186,7 +186,13 @@ class YomiUrlOverride {
       'https://animevn.tv',
       'https://animevn.vip',
     ],
+    'rophim.mobile': [
+      'https://rophim.mobile',
+      'https://www.rophim.info',
+      'https://www.rophimhd.com',
+    ],
     'rophimhd.com': [
+      'https://rophim.mobile', // 0.7.4: www.rophim.info redirects here
       'https://www.rophimhd.com',
       'https://rophim.me',
       'https://rophim.net',
@@ -350,6 +356,10 @@ class YomiUrlOverride {
     return results.toList();
   }
 
+  static final _bridgeUrl = RegExp(
+    r'^http://(?:127\.0\.0\.1|localhost)(?::\d+)?/yh_\w+\?',
+  );
+
   /// YomiHub 0.4.1: Universal URL sanitizer and base resolver.
   /// Fixes missing domain slashes (e.g. mimihentai.net24403), double protocols,
   /// encoded concatenated URLs (e.g. sayhentaii.art/https%3A...), Kotatsu local bridge images,
@@ -361,6 +371,11 @@ class YomiUrlOverride {
   }) {
     var url = raw.trim();
     if (url.isEmpty) return baseUrl ?? '';
+
+    // 0.7.4: the app's own bridge carries the real address in `u=`. The rules
+    // below unpacked it and left the rest of the query on the end of the path
+    // (…/index.m3u8&h=…), which the film host answered with 404.
+    if (_bridgeUrl.hasMatch(url)) return url;
 
     // If the entire string is URL-encoded http/https
     if (url.startsWith('http%3A') || url.startsWith('https%3A') || url.startsWith('http%3a') || url.startsWith('https%3a')) {
@@ -390,9 +405,10 @@ class YomiUrlOverride {
     }
 
     // Fix missing slash between domain TLD and numeric ID e.g. "mimihentai.net24403" -> "mimihentai.net/24403"
+    // 0.7.4: only when the host ends there: "s34.cc3t.net" is a real host and became "s34.cc/3t.net".
     url = url.replaceFirstMapped(
       RegExp(
-        r'^(https?://[^/\s:]+?\.(?:online|store|hentai|gold|shop|info|live|site|club|help|moe|xyz|art|pro|top|org|net|com|dev|app|biz|fun|to|co|vn|ru|cc|is|pw|ws|tv|me))([0-9]+.*)$',
+        r'^(https?://[^/\s:]+?\.(?:online|store|hentai|gold|shop|info|live|site|club|help|moe|xyz|art|pro|top|org|net|com|dev|app|biz|fun|to|co|vn|ru|cc|is|pw|ws|tv|me))([0-9]+(?:[/?#].*)?)$',
         caseSensitive: false,
       ),
       (m) => '${m.group(1)}/${m.group(2)}',
@@ -709,7 +725,6 @@ class _YomiUrlOverrideCardState extends State<YomiUrlOverrideCard> {
                             controller: addCtrl,
                             autofocus: true,
                             decoration: const InputDecoration(
-                              labelText: 'URL máy chủ mới',
                               hintText: 'https://...',
                               border: OutlineInputBorder(),
                             ),

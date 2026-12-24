@@ -1,3 +1,4 @@
+import 'package:mangayomi/modules/widgets/tv_escapable_slider.dart';
 import 'package:mangayomi/yomihub/i18n/yomi_tr.dart';
 import 'package:flutter/material.dart';
 import 'package:mangayomi/yomihub/prefs/yomi_prefs.dart';
@@ -28,9 +29,9 @@ class PlayerOverviewScreen extends StatelessWidget {
                   final useTvPlayer = ref.watch(tvPlayerStyleProvider);
                   return SwitchListTile(
                     secondary: const Icon(Icons.smart_display_outlined),
-                    title: const Text('TV player (beta)'),
-                    subtitle: const Text(
-                      'On: dedicated TV player.  Off: original (desktop) player.',
+                    title: Text(tr('Trình phát dành cho TV')),
+                    subtitle: Text(
+                      tr('Bật: trình phát riêng cho TV. Tắt: trình phát giống trên máy tính.'),
                     ),
                     value: useTvPlayer,
                     onChanged: (v) =>
@@ -66,7 +67,7 @@ class PlayerOverviewScreen extends StatelessWidget {
                       title: Text(
                         tr('Chuyển khi tải quá {p0} giây', {'p0': YomiPrefs.serverStallSeconds}),
                       ),
-                      subtitle: Slider(
+                      subtitle: TvSliderKeys(child: Slider(
                         value: YomiPrefs.serverStallSeconds.toDouble(),
                         min: 5,
                         max: 60,
@@ -74,7 +75,7 @@ class PlayerOverviewScreen extends StatelessWidget {
                         label: '${YomiPrefs.serverStallSeconds}s',
                         onChanged: (v) =>
                             YomiPrefs.serverStallSeconds = v.round(),
-                      ),
+                      )),
                     ),
                   SwitchListTile(
                     secondary: const Icon(Icons.block),

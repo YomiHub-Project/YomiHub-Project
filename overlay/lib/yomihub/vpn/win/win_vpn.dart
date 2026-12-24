@@ -415,7 +415,10 @@ class WinVpnBackend {
       if (File(lyre).existsSync() && lines.isNotEmpty) {
         b
           ..writeln('UseBridges 1')
-          ..writeln('ClientTransportPlugin meek_lite,obfs2,obfs3,obfs4,scramblesuit,webtunnel,snowflake exec ${WinProc.shortPath(lyre)}');
+          // 0.7.4: relative to tor.exe's folder, the working directory below.
+          // Tor splits this line at spaces and knows no quoting, so a full path
+          // such as D:\A.I Project\… never started.
+          ..writeln('ClientTransportPlugin meek_lite,obfs2,obfs3,obfs4,scramblesuit,webtunnel,snowflake exec pluggable_transports\\lyrebird.exe');
         for (final l in lines) {
           b.writeln('Bridge $l');
         }
@@ -431,7 +434,9 @@ class WinVpnBackend {
     sub = proc.lines.listen((l) {
       final m = RegExp(r'Bootstrapped (\d+)%').firstMatch(l);
       if (m != null && m.group(1) == '100' && !done.isCompleted) done.complete(true);
-      if (l.contains('[err]') && !done.isCompleted) done.complete(false);
+      // Without its bridge program Tor would wait out the whole time limit.
+      final failed = l.contains('[err]') || (l.contains('Managed proxy') && l.contains('failed at launch'));
+      if (failed && !done.isCompleted) done.complete(false);
     }, onDone: () {
       if (!done.isCompleted) done.complete(false);
     });

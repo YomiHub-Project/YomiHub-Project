@@ -311,3 +311,32 @@ un_058_main.ps1) cần hỗ trợ tham số lọc bước (-RunSteps) kết hợ
 - (15/12, 0.7.3.1) Dừng dây chuyền rồi sửa thêm: kiểm nhanh trên thư mục build đang rảnh (`D:\yh\buildwin` khi Android đang dựng; `D:\yh\build` khi đã qua bước tv) để không trộn mã với bản đang dựng. Truyền mảng PowerShell cho `dart analyze` ra "Analyzing bin..." → ghi đường dẫn tường minh.
 - (15/12, 0.7.3.1) Đầu vào dựng Android 6 (`audit/audit-0.5.8/android6/`) bị xoá **lần thứ 2** (02/12 và 15/12 14:38 – quy tắc dọn "tệp nhị phân trong audit cũ"); thư mục bị gitignore nên không có bản trên GitHub. Khôi phục: `jnilibs23/*.so` chép từ `D:\yh\build23\mangayomi\android\app\src\main\jniLibs` (đối chiếu SHA trong `MANIFEST.txt`); AAR yh23 dựng lại từ bộ đệm Gradle bằng `scripts/build/a6_cp_remap.py` (xem `audit-0.5.8/android6/AAR_YH23_README.md`). Bước sync của a6build ghi đè `build23\android\app\libs` → không coi đó là bản sao lưu AAR.
 - (15/12, 0.7.3.1) Kiểm cài đặt Windows bằng `output\<ver>\…-Setup.exe` → sau khi cài xong phải đóng trình cài (tiến trình còn mở khoá tệp) trước khi dây chuyền chạy lại bước pack ("The process cannot access the file … Setup.exe"). Tốt hơn: chép Setup.exe ra thư mục tạm rồi chạy bản chép.
+
+## Bổ sung 24/12/2026 (0.7.4)
+- **App ì mà không biết vì sao: đo trước, đừng đoán.** 0.7.4 đã nghi quét thư mục cục bộ, làm mới kho và gắn nguồn; CPU profile chỉ ra thủ phạm khác (huy hiệu Tiện ích, 74 % luồng giao diện). Cách làm: dựng APK `--profile` cùng khoá ký, cài đè `-r`, `adb forward` cổng VM service, gọi `getCpuSamples` cho giây 2–45.
+- **Không `watch()` hay `findAll()` trên bảng `Source` nếu chỉ cần đếm hoặc so phiên bản.** Mỗi dòng mang cả mã tiện ích (có cái vài MB). Dùng truy vấn thuộc tính và `watchLazy`. Không tạo luồng Isar trong `build()`.
+- **Trước khi ghi, so giá trị cũ.** Ghi lại đúng giá trị cũ vẫn kích mọi `watch()`. Nhiều dòng thì ghi theo lô.
+- **Tuỳ chọn dạng danh sách của mpv:** đặt `""` tạo một mục rỗng, không phải danh sách rỗng. Muốn xoá dùng `change-list <tuỳ chọn> clr ""`.
+- **Tệp cấu hình chép ra máy người dùng một lần thì sửa trong gói là chưa đủ:** phải có bước sửa tệp đã chép, và giữ nguyên tệp người dùng tự đổi.
+- **Ảnh chụp màn hình đen không chứng minh phim đen, cũng không bác bỏ:** đối chiếu cùng một tập với một cấu hình khác trên cùng máy.
+- **`flutter test --total-shards` chia theo từng test, không theo tệp:** tệp có các test nối tiếp nhau (`yh_063_bookshelf_test.dart`) sẽ hỏng giả. Muốn chạy song song thì chia danh sách tệp.
+- **Trong `testWidgets`, luồng và `Timer` thật bị treo:** test logic không có giao diện thì dùng `test`.
+- **Không gọi `setState` của widget cha trong `dispose()` của widget con:** bản release không báo lỗi, nhưng widget cha bị đánh dấu chờ vẽ mà không có khung nào được hẹn, nên giao diện đứng luôn. Bản debug báo "setState() called when widget tree was locked".
+- **Chuyển từ trình phát gốc sang trang web phải khoá trước, dừng sau:** đặt cờ "đang rời" ngay dòng đầu, trước mọi `await`, để lỗi tới muộn, hết phim hay đổi máy chủ không mở thêm lần nữa.
+- **Trình duyệt dừng phim khi script bật tiếng mà người dùng chưa thao tác:** phát tắt tiếng rồi `muted = false` làm phim dừng. Kiểm `v.paused` sau khi bật tiếng, nếu dừng thì chạy tiếp không tiếng.
+- **Test với dữ liệu đúng dạng đã lưu:** test YouTube dùng link đầy đủ nên đạt, còn tập thật lưu mã video trần nên hỏng. Lấy mẫu từ tiện ích, không tự nghĩ ra.
+- **adb "offline" khác "unauthorized":** "offline" là điện thoại không trả lời, đừng nhắc chủ dự án bấm Cho phép.
+- **Không dùng `Navigator.pushReplacement` trên route của go_router:** go_router không biết route đã bị thay, nên khi quay lại dựng lại trang cũ và mất thanh điều hướng. Đổi nội dung bên trong route, hoặc dùng `context.replace`.
+- **Trình tải phải đi cùng đường mạng với trình phát** (DNS, HTTP/2, header, đổi máy chủ). Phim phát được không có nghĩa là tải được, phải thử riêng.
+- **Luật đổi địa chỉ theo tên miền phải khớp trọn tên miền:** biểu thức khớp một phần đã đổi nhầm máy chủ ảnh của trang khác.
+- **Bộ kiểm tiện ích `run-tests.mjs` cần mạng thật:** chạy trong máy đám mây sẽ ra 0/197 vì tên miền bị chặn, không phải tiện ích hỏng. Chạy trên máy chủ dự án.
+- **Trạng thái suy ra từ vị trí phát phải biết ai gây ra cú nhảy:** cùng là "từ 10:00 về 0:20", người xem tự tua khác với luồng tự khởi động lại. Đánh dấu ngay tại nơi người xem ra lệnh.
+- **Màn hình mới nào cũng phải có đường đi bằng điều khiển từ xa:** nút chỉ hiện bằng chạm thì trên TV coi như không có.
+- **Máy chủ báo 404 mà gọi tay lại được 200 thì in đúng địa chỉ đã gửi đi** trước khi nghi TLS hay vân tay trình duyệt. Hàm "làm sạch" địa chỉ ở tầng mạng có thể đã đổi nó; địa chỉ nội bộ của app phải được miễn.
+- **Bấm Back rồi mở lại app là ca thử bắt buộc, và phải nhìn màn hình thật:** 0.7.3.1 phát hành với lỗi kẹt ở logo vì chưa ai thử; `am start` báo "mở lại 87 ms" không có nghĩa là app đã vào được. Thử cả "Không giữ hoạt động" và vuốt khỏi danh sách gần đây khi VPN đang chạy.
+- **Không để engine Flutter thứ hai chạy trong cùng tiến trình:** nó dừng mãi ở `Isar.open`. Back ở màn hình gốc thì `moveTaskToBack`; activity đã bị huỷ thì mở lại bằng tiến trình mới (`YomiRestartActivity`).
+- **Thư viện mã hoá `aws-lc` treo trên Android nhân dưới 3.17** (Android 6, hộp TV cũ) vì chờ đủ 256 bit ngẫu nhiên. Android dùng `ring`. Bước verify chặn APK còn `aws_lc` hoặc `RNDGETENTCNT` trong `librust`.
+- **Cargokit báo lỗi mà Gradle vẫn ra APK với thư viện cũ:** bước dựng phải tìm dòng lỗi trong log và dừng, rồi kiểm nội dung thư viện trong APK. gcc nằm trong đường dẫn có dấu cách không liên kết được.
+- **"Tải xong" phải kiểm nội dung tệp:** máy chủ HLS không phải lúc nào cũng có `.m3u8` trong địa chỉ, nên app từng lưu danh sách phát thành `.mp4`. Nhận dạng bằng vài byte đầu; ghi vào tên tạm rồi mới đổi tên.
+- **Ghi tệp lớn có thể hết bộ nhớ thì không dùng `IOSink`:** lỗi đĩa đầy lọt ra ngoài `try`. Dùng `RandomAccessFile`; ghép đoạn nào xoá đoạn đó để không cần chỗ gấp đôi.
+- **Tên miền trả 200 chưa chắc còn dùng được:** `www.rophimhd.com` trả trang giới thiệu không có phim. Dò tên miền phải nhìn nội dung.

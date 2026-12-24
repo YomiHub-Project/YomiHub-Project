@@ -38,7 +38,7 @@
     <aside id="sidebar" class="sidebar" role="navigation" aria-label="Điều hướng chính">
       <div class="sidebar-brand">
         <div class="brand-icon-box">
-          <img src="assets/icon-glyph.png" class="brand-glyph" alt="YumiHub">
+          <img src="assets/icon.png" class="brand-glyph" alt="YumiHub">
         </div>
         <div class="brand-meta">
           <div class="brand-name">YumiHub</div>
@@ -88,7 +88,7 @@
 
       <div class="sidebar-footer">
         <div class="tv-pill" data-i18n="app_pill">Chỉ Phim &amp; Điện ảnh</div>
-        <div class="tv-ver">v0.7.3 · ES5</div>
+        <div class="tv-ver">v0.7.4 · ES5</div>
       </div>
     </aside>
 
@@ -115,6 +115,9 @@
             <button type="button" id="btn-library-filter-toggle" class="chip-btn focusable" data-focusable="true" data-zone="toolbar" data-i18n="btn_filter_checkbox">
               &#9745; Bộ lọc ô chọn
             </button>
+            <button type="button" id="btn-library-gridsize" class="chip-btn focusable" data-focusable="true" data-zone="toolbar">
+              &#9638; Lưới: Vừa
+            </button>
             <button type="button" id="btn-library-quick-backup" class="chip-btn quick-backup-btn focusable" data-focusable="true" data-zone="toolbar" data-i18n="btn_quick_backup">
               &#128190; Sao lưu nhanh
             </button>
@@ -133,6 +136,10 @@
               <button type="button" id="btn-lib-filter-reset" class="btn-secondary filter-mini-btn focusable" data-focusable="true" data-zone="toolbar" data-i18n="filter_reset">Đặt lại</button>
               <button type="button" id="btn-lib-filter-close" class="btn-primary filter-mini-btn focusable" data-focusable="true" data-zone="toolbar" data-i18n="filter_close">Đóng bộ lọc</button>
             </div>
+          </div>
+          <div class="filter-section">
+            <div class="filter-section-title" data-i18n="filter_grid_title">Kích thước lưới &amp; kệ phim (Ô chọn)</div>
+            <div id="lib-filter-density-grid" class="filter-checkbox-grid"></div>
           </div>
           <div class="filter-section">
             <div class="filter-section-title" data-i18n="filter_sort_title">Sắp xếp (bấm lại ô đang chọn để đảo ↑ / ↓)</div>
@@ -264,6 +271,9 @@
             <button type="button" id="btn-browse-filter-toggle" class="chip-btn focusable" data-focusable="true" data-zone="toolbar" data-i18n="btn_filter_checkbox">
               &#9745; Bộ lọc ô chọn
             </button>
+            <button type="button" id="btn-browse-gridsize" class="chip-btn focusable" data-focusable="true" data-zone="toolbar">
+              &#9638; Lưới: Vừa
+            </button>
             <button type="button" id="btn-browse-repos-toggle" class="chip-btn focusable" data-focusable="true" data-zone="toolbar" data-i18n="btn_browse_repos">
               Kho tiện ích
             </button>
@@ -277,6 +287,10 @@
               <button type="button" id="btn-browse-filter-reset" class="btn-secondary filter-mini-btn focusable" data-focusable="true" data-zone="toolbar" data-i18n="filter_reset">Đặt lại</button>
               <button type="button" id="btn-browse-filter-close" class="btn-primary filter-mini-btn focusable" data-focusable="true" data-zone="toolbar" data-i18n="filter_close">Đóng bộ lọc</button>
             </div>
+          </div>
+          <div class="filter-section">
+            <div class="filter-section-title" data-i18n="filter_grid_title">Kích thước lưới &amp; kệ phim (Ô chọn)</div>
+            <div id="browse-filter-density-grid" class="filter-checkbox-grid"></div>
           </div>
           <div class="filter-section">
             <div class="filter-section-title" data-i18n="filter_sort_title">Sắp xếp (bấm lại ô đang chọn để đảo ↑ / ↓)</div>
@@ -586,7 +600,7 @@
             <div class="stats-grid">
               <div class="stat-box">
                 <div class="stat-inner">
-                  <div class="stat-val">v0.7.3</div>
+                  <div class="stat-val">v0.7.4</div>
                   <div class="stat-lbl" data-i18n="sys_current_ver">Phiên bản hiện tại</div>
                 </div>
               </div>
@@ -601,7 +615,7 @@
               <button type="button" id="btn-check-update" class="btn-primary focusable" data-focusable="true" data-zone="content" data-i18n="sys_check_btn">
                 Kiểm tra cập nhật ngay
               </button>
-              <span id="sys-device-badge" class="bridge-status-pill">YH 0.7.3</span>
+              <span id="sys-device-badge" class="bridge-status-pill">YH 0.7.4</span>
             </div>
             <div id="update-status-box" class="status-box">
               https://api.github.com/repos/YomiHub-Project/YomiHub-Project/releases/latest
@@ -619,7 +633,7 @@
           <div class="more-side-col">
             <div class="more-card logs-card">
               <h3 data-i18n="logs_title">Nhật ký ứng dụng (YomiHub-log)</h3>
-              <p class="card-desc" data-i18n="logs_desc">Mỗi dòng mang tiền tố YomiHub-log, phiên bản v0.7.3 và thiết bị (Samsung TV / Browser).</p>
+              <p class="card-desc" data-i18n="logs_desc">Mỗi dòng mang tiền tố YomiHub-log, phiên bản v0.7.4 và thiết bị (Samsung TV / Browser).</p>
               <div class="toolbar-row logs-toolbar">
                 <div id="logs-filter-row" class="chip-row">
                   <button type="button" class="chip-btn focusable is-active" data-focusable="true" data-zone="content" data-level="ALL" data-i18n="logs_filter_all">Tất cả</button>

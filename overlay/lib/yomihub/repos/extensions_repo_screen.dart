@@ -528,7 +528,7 @@ class _ExtensionsRepoScreenState extends ConsumerState<ExtensionsRepoScreen> {
               child: ListTile(
                 leading: const Icon(Icons.warning_amber_rounded, color: Colors.orange),
                 title: Text(
-                  'Phát hiện ${deadEntries.length} kho không còn tồn tại (404) hoặc lỗi định dạng',
+                  tr('Phát hiện {p0} kho không còn tồn tại (404) hoặc lỗi định dạng', {'p0': deadEntries.length}),
                 ),
                 subtitle: Text(
                   deadEntries.map((e) => _displayName(e.repo)).join(', '),

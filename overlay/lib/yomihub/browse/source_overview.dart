@@ -6,12 +6,15 @@
 import 'dart:async';
 
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:mangayomi/eval/model/m_manga.dart';
 import 'package:mangayomi/eval/model/m_pages.dart';
 import 'package:mangayomi/models/manga.dart';
 import 'package:mangayomi/models/source.dart';
+import 'package:mangayomi/modules/library/providers/library_state_provider.dart';
+import 'package:mangayomi/modules/library/widgets/library_settings_sheet.dart';
 import 'package:mangayomi/modules/widgets/manga_image_card_widget.dart';
 import 'package:mangayomi/repositories/manga_repository.dart';
 import 'package:mangayomi/services/get_latest_updates.dart';
@@ -90,6 +93,11 @@ class YhSourceLibraryIndex {
   }
 }
 
+/// The built-in "Local source" row, which has no extension code behind it.
+/// `Source.isLocal` is something else: an extension written on this device.
+bool isLocalFolderSource(Source source) =>
+    source.name == 'local' && (source.lang ?? '').isEmpty;
+
 class YhSourceOverviewScreen extends ConsumerStatefulWidget {
   const YhSourceOverviewScreen({super.key, required this.source});
   final Source source;
@@ -115,7 +123,7 @@ class _YhSourceOverviewScreenState
   List<dynamic> get _filters {
     if (identical(_filtersFor, source)) return _filtersCache;
     _filtersFor = source;
-    if (source.isLocal == true) return _filtersCache = const <dynamic>[];
+    if (isLocalFolderSource(source)) return _filtersCache = const <dynamic>[];
     try {
       return _filtersCache = getFilterList(source: source);
     } catch (_) {
@@ -129,6 +137,19 @@ class _YhSourceOverviewScreenState
     } catch (_) {
       return false;
     }
+  }
+
+  final FocusNode _searchFocus = FocusNode(debugLabel: 'yh_source_search');
+
+  /// 0.7.4 (TV): Up from "Bộ lọc" / "Short" goes to Search. By geometry it
+  /// landed on the back button, and OK there left the page.
+  KeyEventResult _filterBarKey(FocusNode node, KeyEvent event) {
+    if (!isTv || event is KeyUpEvent) return KeyEventResult.ignored;
+    if (event.logicalKey != LogicalKeyboardKey.arrowUp) {
+      return KeyEventResult.ignored;
+    }
+    _searchFocus.requestFocus();
+    return KeyEventResult.handled;
   }
 
   void _openWebView(BuildContext context) {
@@ -166,6 +187,7 @@ class _YhSourceOverviewScreenState
   @override
   void dispose() {
     _mangaStreamSub?.cancel();
+    _searchFocus.dispose();
     super.dispose();
   }
 
@@ -187,6 +209,7 @@ class _YhSourceOverviewScreenState
         title: Text(source.name ?? ''),
         actions: [
           IconButton(
+            focusNode: _searchFocus,
             tooltip: tr('Tìm kiếm'),
             icon: const Icon(Icons.search),
             onPressed: () => context.push(
@@ -194,20 +217,34 @@ class _YhSourceOverviewScreenState
               extra: (source, ''),
             ),
           ),
-          if (source.isLocal != true)
+          if (!isLocalFolderSource(source))
             IconButton(
               key: const ValueKey('yh_source_overview_webview'),
               tooltip: context.l10n.open_in_browser,
               icon: const Icon(Icons.public),
               onPressed: () => _openWebView(context),
             ),
-          if (source.isLocal != true)
+          if (!isLocalFolderSource(source))
             IconButton(
               key: const ValueKey('yh_source_overview_settings'),
               tooltip: context.l10n.settings,
               icon: const Icon(Icons.settings_outlined),
               onPressed: () => _openSettings(context),
             ),
+          IconButton(
+            key: const ValueKey('yh_source_overview_grid_size'),
+            tooltip: context.l10n.grid_size,
+            icon: const Icon(Icons.photo_size_select_large_outlined),
+            onPressed: () => showModalBottomSheet<void>(
+              context: context,
+              builder: (_) => SafeArea(
+                child: Padding(
+                  padding: const EdgeInsets.symmetric(vertical: 16),
+                  child: LibraryGridSizeSlider(itemType: source.itemType),
+                ),
+              ),
+            ),
+          ),
           IconButton(
             tooltip: tr('Bố cục cũ (danh sách đầy đủ)'),
             icon: const Icon(Icons.view_module_outlined),
@@ -224,7 +261,11 @@ class _YhSourceOverviewScreenState
         },
         child: ListView(
           children: [
-            YhFilterBar(
+            Focus(
+              canRequestFocus: false,
+              skipTraversal: true,
+              onKeyEvent: _filterBarKey,
+              child: YhFilterBar(
               onFilter: () => _full(context, filter: true),
               extra: [
                 if (_shortsOk)
@@ -239,6 +280,7 @@ class _YhSourceOverviewScreenState
                     label: const Text('Short'),
                   ),
               ],
+              ),
             ),
             const SizedBox(height: 4),
             _SourceRow(
@@ -270,7 +312,7 @@ class _YhSourceOverviewScreenState
   }
 }
 
-class _SourceRow extends StatelessWidget {
+class _SourceRow extends ConsumerWidget {
   const _SourceRow({
     required this.title,
     required this.source,
@@ -286,11 +328,19 @@ class _SourceRow extends StatelessWidget {
   final VoidCallback onMore;
   final bool autofocusFirst;
 
-  static const double cardW = 112;
-  static const double rowH = 214;
+  static const double _defaultCardW = 112;
+
+  /// Tên truyện/phim dưới bìa.
+  static const double _titleH = 46;
 
   @override
-  Widget build(BuildContext context) {
+  Widget build(BuildContext context, WidgetRef ref) {
+    final cardW = yhRowCardWidth(
+      MediaQuery.sizeOf(context).width,
+      ref.watch(libraryGridSizeStateProvider(itemType: source.itemType)),
+      fallback: _defaultCardW,
+    );
+    final rowH = cardW * 1.5 + _titleH;
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [

@@ -10,6 +10,7 @@ import 'dart:isolate';
 import 'package:flutter/foundation.dart';
 import 'package:mangayomi/models/chapter.dart';
 import 'package:mangayomi/models/video.dart';
+import 'package:http/http.dart' as http;
 import 'package:mangayomi/services/http/m_client.dart';
 import 'package:mangayomi/services/http/rhttp/src/model/settings.dart';
 import 'package:mangayomi/services/download_manager/m3u8/models/download.dart';
@@ -18,6 +19,7 @@ import 'package:mangayomi/services/download_manager/download_isolate_pool.dart';
 import 'package:mangayomi/services/download_manager/m_downloader.dart';
 import 'package:mangayomi/utils/extensions/string_extensions.dart';
 import 'package:mangayomi/utils/log/logger.dart';
+import 'package:mangayomi/yomihub/player/player_net.dart';
 import 'package:path/path.dart' as path;
 import 'package:convert/convert.dart';
 
@@ -99,6 +101,49 @@ class M3u8Downloader {
         url.toLowerCase().contains('.m3u8');
   }
 
+  /// True when the host answers [url] with a playlist, whatever its address
+  /// looks like. NguonC's hosts serve playlists without ".m3u8": the list
+  /// itself was saved as the film and marked as downloaded.
+  static Future<bool> answersWithPlaylist(
+    String url,
+    Map<String, String>? headers, {
+    Duration timeout = const Duration(seconds: 10),
+  }) async {
+    if (!url.startsWith('http')) return false;
+    Future<bool> ask({bool again = true}) async {
+      final request = http.Request(
+        'GET',
+        Uri.parse(await YomiPlayerNet.resolveNetworkStreamUrl(url, headers)),
+      )..headers.addAll(headers ?? {});
+      final response = await httpClient.send(request);
+      if (again &&
+          response.statusCode == 403 &&
+          await YomiPlayerNet.checkNeedsHttp2On403(url, headers: headers)) {
+        await response.stream.listen((_) {}).cancel();
+        return ask(again: false);
+      }
+      final isList =
+          response.statusCode >= 200 &&
+          response.statusCode < 300 &&
+          (response.headers['content-type'] ?? '').toLowerCase().contains(
+            'mpegurl',
+          );
+      // Read no further than the first bytes: it may be a whole film.
+      final head = <int>[];
+      await for (final chunk in response.stream) {
+        head.addAll(chunk.take(64));
+        if (isList || head.length >= 16) break;
+      }
+      return isList || startsLikePlaylist(head);
+    }
+
+    try {
+      return await ask().timeout(timeout);
+    } catch (_) {
+      return false;
+    }
+  }
+
   M3u8Downloader({
     required this.m3u8Url,
     required this.downloadDir,
@@ -122,6 +167,14 @@ class M3u8Downloader {
     isolateChapsSendPorts.remove('${chapter.id}');
   }
 
+  /// A film host can answer 404 for a moment, until its cache holds the file:
+  /// three tries in a row all met it (a.kvp1202.com, 24/12).
+  @visibleForTesting
+  static List<Duration> retryPauses = const [
+    Duration(seconds: 1),
+    Duration(seconds: 3),
+  ];
+
   Future<T> _withRetry<T>(Future<T> Function() operation) async {
     int attempts = 0;
     while (true) {
@@ -132,14 +185,20 @@ class M3u8Downloader {
         if (attempts >= 3) {
           throw M3u8DownloaderException('Operation failed after 3 attempts', e);
         }
+        await Future<void>.delayed(retryPauses[attempts - 1]);
       }
     }
   }
 
+  @visibleForTesting
+  Future<List<TsInfo>> segmentsForTest() async => (await _getTsList()).$1;
+
   Future<(List<TsInfo>, Uint8List?, Uint8List?, int?)> _getTsList() async {
     try {
       final (playlistUri, m3u8Body) = await _getMediaPlaylist();
-      final tsList = _parseTsList(playlistUri, m3u8Body);
+      final tsList = await _routeSegments(
+        _parseTsList(playlistUri, m3u8Body),
+      );
       final mediaSequence = _extractMediaSequence(m3u8Body);
 
       _log("Total TS files to download: ${tsList.length}");
@@ -155,14 +214,25 @@ class M3u8Downloader {
     }
   }
 
+  // Do not repeat the episode title: Windows directory enumeration can fail
+  // on the resulting long path even when segment writes succeeded.
+  String get _tempDir => path.join(
+    path.dirname(fileName),
+    m3u8TempDirectoryName('${chapter.id}:$m3u8Url'),
+  );
+
+  /// Drops the segments kept for a later try, once another server has the film.
+  Future<void> discardPartial() async {
+    try {
+      final dir = Directory(_tempDir);
+      if (await dir.exists()) await dir.delete(recursive: true);
+    } catch (e) {
+      _log('Warning: Failed to clean up temporary directory: $e');
+    }
+  }
+
   Future<void> download(void Function(DownloadProgress) onProgress) async {
-    // Do not repeat the episode title: Windows directory enumeration can fail
-    // on the resulting long path even when segment writes succeeded.
-    final tempDir = path.join(
-      path.dirname(fileName),
-      m3u8TempDirectoryName('${chapter.id}:$m3u8Url'),
-    );
-    await Directory(tempDir).create(recursive: true);
+    final tempDir = _tempDir;
 
     try {
       final (tsList, key, iv, mediaSequence) = await _getTsList();
@@ -170,6 +240,11 @@ class M3u8Downloader {
       if (tsList.isEmpty) {
         throw M3u8DownloaderException('Playlist contains no media segments');
       }
+      // Not earlier: a server without a playlist left an empty folder behind.
+      await Directory(tempDir).create(recursive: true);
+      // A joining that was cut off (app closed) cannot be continued.
+      final cutOff = File('$fileName.part');
+      if (await cutOff.exists()) await cutOff.delete();
       final tsListToDownload = await _filterExistingSegments(tsList, tempDir);
       _log('Downloading ${tsListToDownload.length} segments...');
 
@@ -216,6 +291,8 @@ class M3u8Downloader {
     } catch (e) {
       AppLogger.log("Download failed", logLevel: LogLevel.error);
       AppLogger.log(e.toString(), logLevel: LogLevel.error);
+      // With no room left even the "failed" state cannot be saved.
+      if (isStorageFull(e)) await discardPartial();
       throw M3u8DownloaderException('Download failed', e);
     } finally {
       close();
@@ -335,6 +412,55 @@ class M3u8Downloader {
     }
   }
 
+  /// 0.7.4: fetches [url] by the route the player would take. A film that
+  /// played could not be downloaded, because only the player knew about hosts
+  /// that answer HTTP/2 alone or whose name the ISP blocks.
+  Future<http.Response> _get(String url) async {
+    Future<http.Response> send() async => httpClient.get(
+      Uri.parse(await YomiPlayerNet.resolveNetworkStreamUrl(url, headers)),
+      headers: headers,
+    );
+    final response = await send();
+    if (response.statusCode == 403 &&
+        await YomiPlayerNet.checkNeedsHttp2On403(url, headers: headers)) {
+      return send();
+    }
+    return response;
+  }
+
+  /// Segments often live on another host than the playlist: one probe per host
+  /// decides the route of all its segments.
+  Future<List<TsInfo>> _routeSegments(List<TsInfo> segments) async {
+    final routed = <String, bool>{};
+    final out = <TsInfo>[];
+    final probes = <String, String>{};
+    for (final ts in segments) {
+      if (probes.length == 6) break;
+      probes.putIfAbsent(YomiPlayerNet.originOf(ts.url).host, () => ts.url);
+    }
+    await Future.wait([
+      for (final url in probes.values)
+        YomiPlayerNet.checkNeedsHttp2On403(url, headers: headers),
+    ]);
+    for (final ts in segments) {
+      final host = YomiPlayerNet.originOf(ts.url).host;
+      if (!routed.containsKey(host)) {
+        routed[host] =
+            await YomiPlayerNet.resolveNetworkStreamUrl(ts.url, headers) !=
+            ts.url;
+      }
+      out.add(
+        routed[host]!
+            ? TsInfo(
+                ts.name,
+                await YomiPlayerNet.resolveNetworkStreamUrl(ts.url, headers),
+              )
+            : ts,
+      );
+    }
+    return out;
+  }
+
   Future<String> _getM3u8Body(String url) async {
     if (isDataUri(url)) {
       final decoded = decodeDataM3u8Uri(url);
@@ -347,9 +473,21 @@ class M3u8Downloader {
     if (await localFile.exists()) {
       return await localFile.readAsString();
     }
-    final response = await httpClient.get(Uri.parse(url), headers: headers);
-    if (response.statusCode != 200) {
-      throw M3u8DownloaderException('Failed to load m3u8 body');
+    final response = await _get(url);
+    // Where it failed, without the parts of the address that may hold a token.
+    final origin = YomiPlayerNet.originOf(url);
+    final parts = origin.pathSegments;
+    final host =
+        '${origin.host}${parts.length > 2 ? '/…' : ''}/'
+        '${parts.skip(parts.length > 2 ? parts.length - 2 : 0).join('/')}';
+    if (response.statusCode != 200 && response.statusCode != 206) {
+      throw M3u8DownloaderException(
+        'Failed to load m3u8 body from $host (HTTP ${response.statusCode})',
+      );
+    }
+    // A block page answered with 200 was read as a list of segments.
+    if (!response.body.trimLeft().startsWith('#EXT')) {
+      throw M3u8DownloaderException('$host did not return an m3u8 playlist');
     }
     return response.body;
   }
@@ -362,8 +500,13 @@ class M3u8Downloader {
     // looks like a media playlist. Follow the highest-bandwidth variant before
     // interpreting playlist entries as TS segments.
     for (var depth = 0; depth < 5; depth++) {
-      final variantUrl = selectM3u8VariantUrl(playlistUri.toString(), body);
-      if (variantUrl == null) return (playlistUri, body);
+      // The bridge may hand over the original list: relative entries belong
+      // to the original address, not to 127.0.0.1.
+      final base = playlistUri.scheme.startsWith('http')
+          ? YomiPlayerNet.originOf(playlistUri.toString())
+          : playlistUri;
+      final variantUrl = selectM3u8VariantUrl(base.toString(), body);
+      if (variantUrl == null) return (base, body);
       playlistUri = Uri.parse(variantUrl);
       body = await _withRetry(() => _getM3u8Body(playlistUri.toString()));
     }
@@ -402,7 +545,7 @@ class M3u8Downloader {
           break;
         }
         final response = await _withRetry(
-          () => httpClient.get(Uri.parse(keyUrl), headers: headers),
+          () => _get(keyUrl),
         );
         if (response.statusCode == 200) {
           return (Uint8List.fromList(response.bodyBytes), iv);
@@ -517,30 +660,57 @@ class M3u8DownloaderException implements Exception {
 String m3u8TempDirectoryName(String url) =>
     '.tmp_hls_${sha256.convert(utf8.encode(url)).toString().substring(0, 16)}';
 
+/// Joins the segments into [output] and removes each one as soon as it is in.
+///
+/// 0.7.4: keeping them until the end needed room for the film twice. A phone
+/// that ran out of space in the middle left the queue standing at 100%.
 Future<void> mergeM3u8Segments(
   String output,
   String directory,
   int total,
 ) async {
   if (total <= 0) throw StateError('No segments to merge');
+  final segments = [
+    for (var index = 1; index <= total; index++)
+      File(path.join(directory, 'TS_$index.ts')),
+  ];
+  // Nothing is removed before every segment is known to be there.
+  for (final (i, file) in segments.indexed) {
+    if (!await file.exists() || await file.length() == 0) {
+      throw StateError('Missing or empty segment ${i + 1}');
+    }
+  }
   final partial = File('$output.part');
-  final sink = partial.openWrite();
+  // Not an IOSink: that reports a full disk a second time, as an error that
+  // nothing can catch.
+  final out = await partial.open(mode: FileMode.write);
   try {
     try {
-      for (var index = 1; index <= total; index++) {
-        final file = File(path.join(directory, 'TS_$index.ts'));
-        if (!await file.exists() || await file.length() == 0) {
-          throw StateError('Missing or empty segment $index');
+      for (final file in segments) {
+        await for (final chunk in file.openRead()) {
+          await out.writeFrom(chunk);
         }
-        await sink.addStream(file.openRead());
+        await file.delete();
       }
-      await sink.flush();
+      await out.flush();
     } finally {
-      await sink.close();
+      await out.close();
     }
     await partial.rename(output);
   } catch (_) {
-    if (await partial.exists()) await partial.delete();
+    try {
+      if (await partial.exists()) await partial.delete();
+    } catch (_) {
+      // the first error is the one to report
+    }
     rethrow;
   }
+}
+
+/// ENOSPC, or its two Windows counterparts.
+bool isStorageFull(Object error) {
+  final text = '$error';
+  return text.contains('errno = 28)') ||
+      (Platform.isWindows &&
+          (text.contains('errno = 112)') || text.contains('errno = 39)')));
 }

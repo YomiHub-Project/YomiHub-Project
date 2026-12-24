@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:mangayomi/modules/widgets/tv_escapable_slider.dart';
 import 'package:mangayomi/models/manga.dart';
 import 'package:mangayomi/models/settings.dart';
 import 'package:mangayomi/yomihub/filters/genre_filter.dart';
@@ -486,7 +487,7 @@ class _DisplayTab extends ConsumerWidget {
           ),
 
           // Grid size
-          _GridSizeSlider(itemType: itemType),
+          LibraryGridSizeSlider(itemType: itemType),
 
           // Badges section
           Padding(
@@ -640,9 +641,9 @@ class _DisplayTab extends ConsumerWidget {
 
 // ─── Grid Size Slider ─────────────────────────────────────────────────────────
 
-class _GridSizeSlider extends ConsumerWidget {
+class LibraryGridSizeSlider extends ConsumerWidget {
   final ItemType itemType;
-  const _GridSizeSlider({required this.itemType});
+  const LibraryGridSizeSlider({super.key, required this.itemType});
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
@@ -655,6 +656,7 @@ class _GridSizeSlider extends ConsumerWidget {
           Padding(
             padding: const EdgeInsets.symmetric(horizontal: 20),
             child: Column(
+              mainAxisSize: MainAxisSize.min,
               children: [
                 Text(context.l10n.grid_size),
                 Text(
@@ -671,7 +673,7 @@ class _GridSizeSlider extends ConsumerWidget {
               data: SliderTheme.of(context).copyWith(
                 overlayShape: const RoundSliderOverlayShape(overlayRadius: 5.0),
               ),
-              child: Slider(
+              child: TvSliderKeys(child: Slider(
                 min: 0.0,
                 max: 7,
                 divisions: 7,
@@ -693,7 +695,7 @@ class _GridSizeSlider extends ConsumerWidget {
                       )
                       .set(value.toInt(), end: true);
                 },
-              ),
+              )),
             ),
           ),
         ],

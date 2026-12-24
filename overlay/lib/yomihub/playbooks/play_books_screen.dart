@@ -40,7 +40,7 @@ class _PlayBooksScreenState extends State<PlayBooksScreen>
   static const _freeUrl = 'https://play.google.com/store/search?q=free&c=books';
   static const _topUrl = 'https://play.google.com/store/books/top';
   // 0.5.7 (FC36): mục "Danh sách yêu thích" của thanh điều hướng mẫu.
-  static const _wishlistUrl = 'https://play.google.com/store/wishlist';
+  static const _wishlistUrl = 'https://play.google.com/wishlist';
 
   static const _ua =
       'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/140.0.0.0 Safari/537.36';

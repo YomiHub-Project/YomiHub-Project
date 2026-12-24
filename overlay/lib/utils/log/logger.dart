@@ -140,7 +140,7 @@ class AppLogger {
   /// by a user shows what happened, not only what failed.
   // 0.6.5: query-string secrets that must never reach logs.txt / báo lỗi.
   static final RegExp _secretParam = RegExp(
-    r'''((?:api[_-]?key|apikey|access_token|refresh_token|token|password|passwd|login|client_secret|auth|sig)=)[^&\s"'<>]+''',
+    r'''((?:api[_-]?key|apikey|access_tokens?|refresh_token|token|password|passwd|login|client_secret|private_secret|auth|sig)=)[^&\s"'<>]+''',
     caseSensitive: false,
   );
 

@@ -1,0 +1,446 @@
+diff --git a/overlay/lib/yomihub/net/chunk_proxy.dart b/overlay/lib/yomihub/net/chunk_proxy.dart
+--- a/overlay/lib/yomihub/net/chunk_proxy.dart
++++ b/overlay/lib/yomihub/net/chunk_proxy.dart
+@@ -6,6 +6,8 @@
+ import 'package:mangayomi/utils/log/logger.dart';
+ import 'package:mangayomi/yomihub/browser/adblock.dart';
+ import 'package:mangayomi/yomihub/net/doh_fallback.dart';
++import 'package:mangayomi/yomihub/net/http2_proxy.dart';
++import 'package:mangayomi/yomihub/player/player_net.dart';
+ import 'package:mangayomi/yomihub/prefs/yomi_prefs.dart';
+ import 'package:mangayomi/yomihub/vpn/vpn_state.dart';
+ 
+@@ -26,6 +28,7 @@
+       url.contains('.googlevideo.com/videoplayback') && !url.contains('/manifest/');
+ 
+   static String wrap(String url, Map<String, dynamic>? headers) {
++    if (YomiHttp2Proxy.needs(url)) return YomiHttp2Proxy.wrap(url, headers);
+     if (YomiHlsAdFilter.needs(url)) return YomiHlsAdFilter.wrap(url, headers);
+     if (cfPort == 0 || !needs(url)) return url;
+     final ua = (headers?['User-Agent'] ?? headers?['user-agent'] ?? '').toString();
+@@ -182,11 +185,13 @@
+     // tên miền bị nhà mạng chặn DNS; tắt lọc + DNS tốt → proxy chuyển 302
+     // về máy chủ gốc như trước.
+     if (cfPort == 0) return false;
++    final uri = Uri.tryParse(url.trim());
++    if (uri == null || !(uri.scheme == 'http' || uri.scheme == 'https')) {
++      return false;
++    }
++    if (YomiVpnState.isLoopbackHost(uri.host)) return false;
+     final u = url.toLowerCase();
+-    return u.startsWith('http') &&
+-        u.contains('.m3u8') &&
+-        !u.contains('127.0.0.1') &&
+-        !u.contains('googlevideo.com');
++    return u.contains('.m3u8') && !u.contains('googlevideo.com');
+   }
+ 
+   static String wrap(String url, Map<String, dynamic>? headers) {
+@@ -201,7 +206,7 @@
+     if (enc == null || enc.isEmpty) return {};
+     try {
+       return Map<String, String>.from(
+-        jsonDecode(utf8.decode(base64Url.decode(enc))) as Map,
++        jsonDecode(utf8.decode(base64Url.decode(base64Url.normalize(enc)))) as Map,
+       );
+     } catch (_) {
+       return {};
+@@ -213,7 +218,10 @@
+       ? YomiDohFallback.client
+       : _client;
+ 
+-  static Future<String?> _fetch(Uri u, Map<String, String> h) async {
++  static Future<({String? body, int? status})> _fetchWithStatus(
++    Uri u,
++    Map<String, String> h,
++  ) async {
+     final req = await (await _clientFor(u)).getUrl(u);
+     h.forEach((k, v) {
+       if (k.toLowerCase() != 'host') req.headers.set(k, v);
+@@ -221,10 +229,13 @@
+     final res = await req.close();
+     if (res.statusCode >= 400) {
+       await res.drain<void>();
+-      return null;
+-    }
+-    return utf8.decode(await res.fold<List<int>>([], (a, b) => a..addAll(b)),
+-        allowMalformed: true);
++      return (body: null, status: res.statusCode);
++    }
++    final body = utf8.decode(
++      await res.fold<List<int>>([], (a, b) => a..addAll(b)),
++      allowMalformed: true,
++    );
++    return (body: body, status: res.statusCode);
+   }
+ 
+   static String _sig(Uri seg) {
+@@ -346,9 +357,13 @@
+       }
+     }
+     final blocked = <String>{};
+-    for (final host in hosts) {
+-      if ((await YomiDohFallback.ipsIfBlocked(host)) != null) blocked.add(host);
+-    }
++    await Future.wait(
++      hosts.map((host) async {
++        if ((await YomiDohFallback.ipsIfBlocked(host)) != null) {
++          blocked.add(host);
++        }
++      }),
++    );
+     if (blocked.isEmpty) return text;
+     String seg(String url) =>
+         'http://127.0.0.1:$cfPort/yh_seg?u=${Uri.encodeComponent(url)}&h=$enc';
+@@ -373,7 +388,14 @@
+   static Future<void> handleSegment(HttpRequest request) async {
+     final response = request.response;
+     try {
+-      final target = Uri.parse(request.uri.queryParameters['u'] ?? '');
++      final target = Uri.tryParse(request.uri.queryParameters['u'] ?? '');
++      if (target == null ||
++          !(target.scheme == 'http' || target.scheme == 'https') ||
++          target.host.isEmpty) {
++        response.statusCode = HttpStatus.badRequest;
++        await response.close();
++        return;
++      }
+       final h = _headers(request.uri.queryParameters['h']);
+       final req = await (await _clientFor(target)).getUrl(target);
+       h.forEach((k, v) {
+@@ -417,7 +439,17 @@
+     final response = request.response;
+     Uri? target;
+     try {
+-      target = Uri.parse(request.uri.queryParameters['u'] ?? '');
++      target = Uri.tryParse(request.uri.queryParameters['u'] ?? '');
++      if (target == null ||
++          !(target.scheme == 'http' || target.scheme == 'https') ||
++          target.host.isEmpty) {
++        response.statusCode = HttpStatus.badRequest;
++        await response.close();
++        return;
++      }
++      if (YomiHttp2Proxy.isHttp2Host(target.host)) {
++        return YomiHttp2Proxy.handle(request);
++      }
+       final enc = request.uri.queryParameters['h'];
+       final h = _headers(enc);
+       final dnsBlocked =
+@@ -433,7 +465,19 @@
+       // the playlist fetch could hang or fail (proxy/Tor/CDN reset) and the
+       // 502 made mpv give up on a server that plays fine directly. Bound the
+       // fetch and fall back to the origin on any failure (catch below).
+-      final body = await _fetch(target, h).timeout(const Duration(seconds: 25));
++      final fetched =
++          await _fetchWithStatus(target, h).timeout(const Duration(seconds: 25));
++      if (fetched.status == 403 && target.scheme == 'https') {
++        final needsH2 = await YomiPlayerNet.checkNeedsHttp2On403(
++          target.toString(),
++          headers: h,
++          http1Probe: (_, __) async => 403,
++        );
++        if (needsH2) {
++          return YomiHttp2Proxy.handle(request);
++        }
++      }
++      final body = fetched.body;
+       if (body == null || !body.trimLeft().startsWith('#EXTM3U')) {
+         // not a playlist (or refused): let the player go to the origin
+         response.statusCode = HttpStatus.found;
+diff --git a/overlay/lib/yomihub/player/player_net.dart b/overlay/lib/yomihub/player/player_net.dart
+--- a/overlay/lib/yomihub/player/player_net.dart
++++ b/overlay/lib/yomihub/player/player_net.dart
+@@ -52,12 +52,55 @@
+     return 'http://127.0.0.1:$cfPort/yh_seg?u=${Uri.encodeComponent(url)}&h=$enc';
+   }
+ 
+-  /// Resolves a remote stream URL through `/yh_h2` when HTTP/2 is required,
++  static ({Uri uri, Map<String, String>? headers})? _unwrapLocalProxy(
++    String url,
++    Map<String, String>? headers,
++  ) {
++    final start = Uri.tryParse(url.trim());
++    if (start == null || !(start.scheme == 'http' || start.scheme == 'https')) {
++      return null;
++    }
++    if (YomiVpnState.isLoopbackHost(start.host) &&
++        (start.path == '/yh_hls' ||
++            start.path == '/yh_seg' ||
++            start.path == '/yh_h2')) {
++      final inner = Uri.tryParse(start.queryParameters['u'] ?? '');
++      if (inner == null || !(inner.scheme == 'http' || inner.scheme == 'https')) {
++        return null;
++      }
++      Map<String, String>? merged = headers;
++      final enc = start.queryParameters['h'];
++      if (enc != null && enc.isNotEmpty) {
++        try {
++          final m = jsonDecode(utf8.decode(base64Url.decode(base64Url.normalize(enc))));
++          if (m is Map) {
++            merged = {
++              ...?headers,
++              for (final e in m.entries) '${e.key}': '${e.value}',
++            };
++          }
++        } catch (_) {}
++      }
++      return (uri: inner, headers: merged);
++    }
++    return null;
++  }
++
++  /// Resolves a remote stream URL through `/yh_h2` when HTTP/2 is required
++  /// (including when previously wrapped by `/yh_hls` or `/yh_seg`),
+   /// otherwise falling back to [viaDohIfBlocked].
+   static Future<String> resolveNetworkStreamUrl(
+     String url,
+     Map<String, String>? headers,
+   ) async {
++    final unwrapped = _unwrapLocalProxy(url, headers);
++    if (unwrapped != null) {
++      final innerUrl = unwrapped.uri.toString();
++      if (YomiHttp2Proxy.needs(innerUrl)) {
++        return YomiHttp2Proxy.wrap(innerUrl, unwrapped.headers);
++      }
++      return url;
++    }
+     if (YomiHttp2Proxy.needs(url)) {
+       return YomiHttp2Proxy.wrap(url, headers);
+     }
+@@ -135,7 +178,9 @@
+     Future<int?> Function(Uri uri, Map<String, String>? headers)? http1Probe,
+     Future<bool> Function(Uri uri, Map<String, String>? headers)? h2Probe,
+   }) async {
+-    final uri = Uri.tryParse(url.trim());
++    final unwrapped = _unwrapLocalProxy(url, headers);
++    final uri = unwrapped?.uri ?? Uri.tryParse(url.trim());
++    final effectiveHeaders = unwrapped?.headers ?? headers;
+     if (uri == null || uri.scheme != 'https' || uri.host.isEmpty) {
+       return false;
+     }
+@@ -143,13 +188,13 @@
+     if (YomiHttp2Proxy.isHttp2Host(uri.host)) return false;
+ 
+     final status = http1Probe != null
+-        ? await http1Probe(uri, headers)
+-        : await _probeHttp1Status(uri, headers, timeout: timeout);
++        ? await http1Probe(uri, effectiveHeaders)
++        : await _probeHttp1Status(uri, effectiveHeaders, timeout: timeout);
+     if (status != 403) return false;
+ 
+     final supportsH2 = h2Probe != null
+-        ? await h2Probe(uri, headers)
+-        : await _probeSupportsHttp2(uri, headers, timeout: timeout);
++        ? await h2Probe(uri, effectiveHeaders)
++        : await _probeSupportsHttp2(uri, effectiveHeaders, timeout: timeout);
+     if (!supportsH2) return false;
+ 
+     YomiHttp2Proxy.markNeedsHttp2(uri.host);
+@@ -328,25 +373,15 @@
+     }
+     // 0.7.1 (Note 9 13/12 13:05): URL là proxy nội bộ 127.0.0.1/yh_hls →
+     // chẩn đoán máy chủ gốc (tham số u) với header gốc (tham số h).
+-    if ((start.host == '127.0.0.1' || start.host == 'localhost') &&
++    final unwrapped = _unwrapLocalProxy(url, headers);
++    if (unwrapped != null) {
++      start = unwrapped.uri;
++      headers = unwrapped.headers;
++    } else if (YomiVpnState.isLoopbackHost(start.host) &&
+         (start.path == '/yh_hls' ||
+             start.path == '/yh_seg' ||
+             start.path == '/yh_h2')) {
+-      final inner = Uri.tryParse(start.queryParameters['u'] ?? '');
+-      if (inner == null || !inner.hasScheme) return null;
+-      final enc = start.queryParameters['h'];
+-      if (enc != null && enc.isNotEmpty) {
+-        try {
+-          final m = jsonDecode(utf8.decode(base64Url.decode(enc)));
+-          if (m is Map) {
+-            headers = {
+-              ...?headers,
+-              for (final e in m.entries) '${e.key}': '${e.value}',
+-            };
+-          }
+-        } catch (_) {}
+-      }
+-      start = inner;
++      return null;
+     }
+     // DNS trước: nhà mạng chặn tên miền là nguyên nhân hay gặp nhất ở VN.
+     try {
+diff --git a/overlay/test/yh_074_hls_http2_unwrap_test.dart b/overlay/test/yh_074_hls_http2_unwrap_test.dart
+new file mode 100644
+--- /dev/null
++++ b/overlay/test/yh_074_hls_http2_unwrap_test.dart
+@@ -0,0 +1,170 @@
++import 'dart:async';
++import 'dart:convert';
++import 'dart:io';
++
++import 'package:flutter_test/flutter_test.dart';
++import 'package:http/http.dart' as http;
++import 'package:http/testing.dart';
++import 'package:mangayomi/utils/log/logger.dart';
++import 'package:mangayomi/yomihub/net/chunk_proxy.dart';
++import 'package:mangayomi/yomihub/net/doh_fallback.dart';
++import 'package:mangayomi/yomihub/net/http2_proxy.dart';
++import 'package:mangayomi/yomihub/player/player_net.dart';
++
++void main() {
++  setUp(() {
++    AppLogger.resetForTest(verboseMode: true);
++    AppLogger.testLogSink = (_, __) {};
++    YomiHttp2Proxy.resetForTest();
++    YomiDohFallback.resetForTest();
++  });
++
++  tearDown(() {
++    YomiHttp2Proxy.resetForTest();
++    YomiDohFallback.resetForTest();
++    AppLogger.resetForTest();
++  });
++
++  group('0.7.4 HLS / HTTP2 unwrap & DoH parallel lookup', () {
++    test('YomiChunkProxy.wrap prefers /yh_h2 over /yh_hls for HTTP/2 hosts', () {
++      YomiHttp2Proxy.localPort = 45678;
++      final wrapped = YomiChunkProxy.wrap(
++        'https://streamc.xyz/v/123/master.m3u8',
++        {'Referer': 'https://streamc.xyz/'},
++      );
++      final uri = Uri.parse(wrapped);
++      expect(uri.host, '127.0.0.1');
++      expect(uri.port, 45678);
++      expect(uri.path, '/yh_h2');
++      expect(uri.queryParameters['u'], 'https://streamc.xyz/v/123/master.m3u8');
++    });
++
++    test('resolveNetworkStreamUrl unwraps /yh_hls with unpadded base64url headers to /yh_h2', () async {
++      YomiHttp2Proxy.localPort = 45678;
++      final unpadded = base64Url
++          .encode(utf8.encode(jsonEncode({'Referer': 'https://streamc.xyz/'})))
++          .replaceAll('=', '');
++      final wrappedHls =
++          'http://127.0.0.1:45678/yh_hls?u=${Uri.encodeComponent('https://streamc.xyz/hls/master.m3u8')}&h=$unpadded';
++
++      final resolved = await YomiPlayerNet.resolveNetworkStreamUrl(
++        wrappedHls,
++        {'User-Agent': 'YomiHub-Test'},
++      );
++      final uri = Uri.parse(resolved);
++      expect(uri.path, '/yh_h2');
++      expect(uri.queryParameters['u'], 'https://streamc.xyz/hls/master.m3u8');
++      final h = YomiHttp2Proxy.decodeHeaders(uri.queryParameters['h']);
++      expect(h['Referer'], 'https://streamc.xyz/');
++      expect(h['User-Agent'], 'YomiHub-Test');
++    });
++
++    test('checkNeedsHttp2On403 unwraps /yh_hls URLs and probes the inner HTTPS host', () async {
++      YomiHttp2Proxy.localPort = 45678;
++      const inner = 'https://new-h2.example.org/stream/index.m3u8';
++      final enc = base64Url.encode(utf8.encode(jsonEncode({'Referer': 'https://new-h2.example.org/'})));
++      final wrappedHls = 'http://127.0.0.1:45678/yh_hls?u=${Uri.encodeComponent(inner)}&h=$enc';
++
++      Uri? probedUri;
++      Map<String, String>? probedHeaders;
++      final marked = await YomiPlayerNet.checkNeedsHttp2On403(
++        wrappedHls,
++        http1Probe: (uri, headers) async {
++          probedUri = uri;
++          probedHeaders = headers;
++          return 403;
++        },
++        h2Probe: (_, __) async => true,
++      );
++
++      expect(marked, isTrue);
++      expect(probedUri.toString(), inner);
++      expect(probedHeaders?['Referer'], 'https://new-h2.example.org/');
++      expect(YomiHttp2Proxy.isHttp2Host('new-h2.example.org'), isTrue);
++    });
++
++    test('YomiHlsAdFilter.handle delegates HTTP/2 hosts directly to YomiHttp2Proxy.handle', () async {
++      final server = await HttpServer.bind(InternetAddress.loopbackIPv4, 0);
++      YomiHttp2Proxy.localPort = server.port;
++      addTearDown(() => server.close(force: true));
++
++      final sub = server.listen((req) {
++        if (req.uri.path == '/yh_hls') {
++          YomiHlsAdFilter.handle(req);
++        } else {
++          req.response
++            ..statusCode = HttpStatus.notFound
++            ..close();
++        }
++      });
++      addTearDown(sub.cancel);
++
++      YomiHttp2Proxy.testClientFactory = (_) => MockClient.streaming((req, _) async {
++            final bytes = utf8.encode('#EXTM3U\n#EXTINF:4.0,\nseg0.ts\n');
++            return http.StreamedResponse(
++              Stream.value(bytes),
++              200,
++              contentLength: bytes.length,
++              headers: {'content-type': 'application/vnd.apple.mpegurl'},
++            );
++          });
++
++      final client = HttpClient();
++      addTearDown(() => client.close(force: true));
++      final req = await client.getUrl(
++        Uri.parse('http://127.0.0.1:${server.port}/yh_hls?u=${Uri.encodeComponent('https://streamc.xyz/v/index.m3u8')}&h='),
++      );
++      req.followRedirects = false;
++      final res = await req.close();
++      expect(res.statusCode, 200);
++      final body = await utf8.decodeStream(res);
++      expect(body, contains('/yh_h2?u=https%3A%2F%2Fstreamc.xyz%2Fv%2Fseg0.ts'));
++    });
++
++    test('YomiHlsAdFilter.handle returns 400 on malformed target URL', () async {
++      final server = await HttpServer.bind(InternetAddress.loopbackIPv4, 0);
++      addTearDown(() => server.close(force: true));
++      final sub = server.listen(YomiHlsAdFilter.handle);
++      addTearDown(sub.cancel);
++
++      final client = HttpClient();
++      addTearDown(() => client.close(force: true));
++      final req = await client.getUrl(Uri.parse('http://127.0.0.1:${server.port}/yh_hls?u=not-a-url'));
++      final res = await req.close();
++      expect(res.statusCode, HttpStatus.badRequest);
++      await res.drain<void>();
++    });
++
++    test('proxifyBlockedSegments checks distinct hosts concurrently', () async {
++      var active = 0;
++      var maxActive = 0;
++      final gate = Completer<void>();
++
++      YomiDohFallback.systemLookup = (host) async {
++        active++;
++        if (active > maxActive) maxActive = active;
++        if (active >= 3 && !gate.isCompleted) gate.complete();
++        await gate.future.timeout(const Duration(seconds: 2));
++        active--;
++        return [InternetAddress('1.2.3.4')];
++      };
++
++      const playlist = '#EXTM3U\n'
++          '#EXTINF:4.0,\n'
++          'https://cdn1.example.test/seg1.ts\n'
++          '#EXTINF:4.0,\n'
++          'https://cdn2.example.test/seg2.ts\n'
++          '#EXTINF:4.0,\n'
++          'https://cdn3.example.test/seg3.ts\n';
++
++      await YomiHlsAdFilter.proxifyBlockedSegments(playlist, '');
++      expect(maxActive, greaterThanOrEqualTo(3));
++    });
++
++    test('YomiHlsAdFilter.needs rejects localhost and IPv6 loopback URLs', () {
++      expect(YomiHlsAdFilter.needs('http://localhost:8080/live.m3u8'), isFalse);
++      expect(YomiHlsAdFilter.needs('http://[::1]:8080/live.m3u8'), isFalse);
++      expect(YomiHlsAdFilter.needs('http://127.0.0.1:8080/live.m3u8'), isFalse);
++    });
++  });
++}

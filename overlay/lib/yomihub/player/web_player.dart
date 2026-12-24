@@ -15,6 +15,8 @@ import 'package:mangayomi/repositories/history_repository.dart';
 import 'package:mangayomi/repositories/manga_repository.dart';
 import 'package:mangayomi/utils/log/logger.dart';
 import 'package:mangayomi/yomihub/browser/adblock.dart';
+import 'package:mangayomi/modules/widgets/tv_pill.dart';
+import 'package:mangayomi/utils/platform_utils.dart';
 import 'package:mangayomi/yomihub/player/yomi_pip.dart';
 
 /// YomiHub 0.1.4: plays a server through the site's own web player.
@@ -33,7 +35,15 @@ class YomiWebPlayer extends StatefulWidget {
   static const prefix = 'yhweb:';
   final Chapter episode;
   final List<vid.Video> servers;
-  const YomiWebPlayer({super.key, required this.episode, required this.servers});
+
+  /// Where the native player stopped; null = the stored place.
+  final Duration? startAt;
+  const YomiWebPlayer({
+    super.key,
+    required this.episode,
+    required this.servers,
+    this.startAt,
+  });
 
   static bool isWeb(vid.Video v) => v.url.startsWith(prefix);
 
@@ -94,6 +104,46 @@ class _YomiWebPlayerState extends State<YomiWebPlayer> {
   InAppWebViewController? _c;
   Timer? _hide;
   final _watch = Stopwatch()..start();
+  final _playFocus = FocusNode(debugLabel: 'webPlayerPlay');
+
+  /// The bar is opened with a tap strip, which a remote cannot reach.
+  bool _onRemoteKey(KeyEvent e) {
+    if (e is KeyUpEvent || !mounted) return false;
+    if (!(ModalRoute.of(context)?.isCurrent ?? true)) return false;
+    final k = e.logicalKey;
+    if (k == LogicalKeyboardKey.mediaPlayPause) {
+      if (e is KeyDownEvent) _post('toggle');
+      return true;
+    }
+    final side = k == LogicalKeyboardKey.arrowLeft
+        ? -10
+        : k == LogicalKeyboardKey.arrowRight
+        ? 10
+        : 0;
+    final select = tvIsSelectKey(k);
+    if (side == 0 &&
+        !select &&
+        k != LogicalKeyboardKey.arrowUp &&
+        k != LogicalKeyboardKey.arrowDown) {
+      return false;
+    }
+    if (_ui) {
+      _autoHide();
+      return false;
+    }
+    if (side != 0) {
+      _post('skip:$side');
+      return true;
+    }
+    if (e is! KeyDownEvent) return true;
+    if (select) _post('toggle');
+    setState(() => _ui = true);
+    _autoHide();
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      if (mounted && _ui) _playFocus.requestFocus();
+    });
+    return true;
+  }
 
   vid.Video get _cur => widget.servers[_i];
   String get _url => _cur.url.substring(YomiWebPlayer.prefix.length);
@@ -108,6 +158,7 @@ class _YomiWebPlayerState extends State<YomiWebPlayer> {
     ]);
     SystemChrome.setEnabledSystemUIMode(SystemUiMode.immersiveSticky);
     _autoHide();
+    if (isTv) HardwareKeyboard.instance.addHandler(_onRemoteKey);
     YomiWebPip.inPip.addListener(_onPip);
     YomiPip.open().then((_) async {
       _pipSupported = await YomiWebPip.supported();
@@ -123,17 +174,39 @@ class _YomiWebPlayerState extends State<YomiWebPlayer> {
     });
   }
 
+  Timer? _afterPip;
+
   void _onPip() {
+    _afterPip?.cancel();
     if (!mounted) return;
     final p = YomiWebPip.inPip.value;
     setState(() => _ui = !p);
     _post(p ? 'fill' : 'unfill');
-    if (p) _post('play');
+    if (p) {
+      _post('play');
+      return;
+    }
+    // YouTube's page pauses itself while the window is this small. Back at
+    // full size it goes on, but not when the window was closed instead: that
+    // would leave the sound on in the background.
+    if (!(Uri.tryParse(_url)?.host ?? '').endsWith('youtube.com')) return;
+    // Android tells "resumed" up to a few seconds after the window has grown.
+    var steady = 0;
+    _afterPip = Timer.periodic(const Duration(milliseconds: 300), (timer) {
+      final resumed =
+          WidgetsBinding.instance.lifecycleState == AppLifecycleState.resumed;
+      steady = resumed ? steady + 1 : 0;
+      if (steady == 3) _post('play');
+      if (steady == 3 || timer.tick >= 20) timer.cancel();
+    });
   }
 
   @override
   void dispose() {
     _hide?.cancel();
+    _afterPip?.cancel();
+    HardwareKeyboard.instance.removeHandler(_onRemoteKey);
+    _playFocus.dispose();
     YomiWebPip.inPip.removeListener(_onPip);
     // leaving the web player: the app must not go into PiP on Home any more
     YomiWebPip.setup(auto: false);
@@ -162,9 +235,42 @@ class _YomiWebPlayerState extends State<YomiWebPlayer> {
   const tried = new WeakMap();
   let userPaused = false, started = false, t0 = Date.now();
   const PLAY_SEL = '.jw-icon-display,.jw-display-icon-container,.art-control-play,.art-state,'
-    + '.vjs-big-play-button,.plyr__control--overlaid,.play-wrapper,.player-poster,'
+    + '.ytp-large-play-button,.vjs-big-play-button,.plyr__control--overlaid,.play-wrapper,.player-poster,'
     + '[class*="play-button"],[class*="btn-play"],[class*="playButton"],#play,.play';
   function videos() { return Array.from(document.querySelectorAll('video')); }
+  // Sound needs a user gesture on some sites: start without it, then try to
+  // turn it on. The browser pauses the video when it refuses that.
+  const quiet = new WeakSet();
+  function playQuietly(v) {
+    v.muted = true;
+    quiet.add(v);
+    v.play().then(() => soundOn(v)).catch(() => {});
+  }
+  function soundOn(v) {
+    setTimeout(() => {
+      if (!quiet.has(v)) return;
+      // Paused while still silent: that was the viewer, not the browser.
+      if (v.paused) { quiet.delete(v); return; }
+      // YouTube's own player keeps its mute state and would restore it.
+      try { const y = document.getElementById('movie_player'); if (y && y.unMute) y.unMute(); } catch (e) {}
+      v.muted = false;
+      setTimeout(() => {
+        if (!v.paused) { quiet.delete(v); return; }
+        userPaused = false;
+        v.muted = true;
+        v.play().catch(() => {});
+      }, 150);
+    }, 400);
+  }
+  // YouTube's mobile page starts its video muted by itself. The viewer already
+  // pressed play in the app: turn the sound on once, then leave it to them.
+  let soundAsked = false;
+  function siteMuted(v) {
+    if (soundAsked || !v || v.tagName !== 'VIDEO') return;
+    if (!/(^|\.)youtube\.com$/.test(location.hostname)) return;
+    soundAsked = true;
+    if (v.muted && !quiet.has(v)) { quiet.add(v); soundOn(v); }
+  }
   function tryPlay(force) {
     if (userPaused && !force) return;
     let any = false;
@@ -172,11 +278,11 @@ class _YomiWebPlayerState extends State<YomiWebPlayer> {
       any = true;
       v.playsInline = true;
       v.setAttribute('playsinline', '');
-      if (!v.paused && !v.ended) { started = true; continue; }
+      if (!v.paused && !v.ended) { started = true; if (force && quiet.has(v)) { quiet.delete(v); v.muted = false; } continue; }
       const n = (tried.get(v) || 0);
       if (!force && n > 30) continue;
       tried.set(v, n + 1);
-      try { const r = v.play(); if (r && r.catch) r.catch(() => { v.muted = true; v.play().then(() => setTimeout(() => { v.muted = false; }, 400)).catch(() => {}); }); } catch (e) {}
+      try { const r = v.play(); if (r && r.catch) r.catch(() => { if (v.paused) playQuietly(v); }); } catch (e) {}
     }
     try { if (window.jwplayer) { const j = window.jwplayer(); if (j && j.getState && j.getState() !== 'playing' && j.play) j.play(true); } } catch (e) {}
     try { if (window.art && window.art.play && !window.art.playing) window.art.play(); } catch (e) {}
@@ -192,15 +298,33 @@ class _YomiWebPlayerState extends State<YomiWebPlayer> {
     if (isTop) { try { window.flutter_inappwebview.callHandler('yhSize', v.videoWidth, v.videoHeight); } catch (e) {} }
     else { try { window.top.postMessage(msg, '*'); } catch (e) {} }
   }
-  let fillStyle = null;
+  // A parent with a transform, a filter or paint containment holds a fixed
+  // child inside its own box, so the video covered only a part of the PiP
+  // window on YouTube's mobile page: the parents are neutralised meanwhile.
+  const FILL_VIDEO = 'html,body{overflow:hidden!important;background:#000!important}'
+    + 'body *{visibility:hidden!important}'
+    + '[data-yh-fill="up"]{transform:none!important;translate:none!important;scale:none!important;rotate:none!important;'
+    + 'filter:none!important;backdrop-filter:none!important;perspective:none!important;contain:none!important;'
+    + 'container-type:normal!important;content-visibility:visible!important;will-change:auto!important;'
+    + 'clip-path:none!important;mask:none!important;opacity:1!important;overflow:visible!important;'
+    + 'animation:none!important;transition:none!important}'
+    + 'video[data-yh-fill="video"]{visibility:visible!important;position:fixed!important;inset:0!important;'
+    + 'width:100vw!important;height:100vh!important;min-width:0!important;min-height:0!important;'
+    + 'max-width:none!important;max-height:none!important;margin:0!important;transform:none!important;'
+    + 'transition:none!important;opacity:1!important;z-index:2147483647!important;background:#000!important;object-fit:contain!important}';
+  const FILL_FRAME = 'iframe{position:fixed!important;inset:0!important;width:100vw!important;height:100vh!important;z-index:2147483647!important;border:0!important}';
+  let fillStyle = null, fillMarked = [];
   function fill(on) {
+    for (const e of fillMarked) e.removeAttribute('data-yh-fill');
+    fillMarked = [];
+    if (!on) { if (fillStyle) fillStyle.textContent = ''; return; }
     const v = videos().find(v => v.videoWidth > 0) || videos()[0];
-    if (on) {
-      if (!fillStyle) { fillStyle = document.createElement('style'); (document.head || document.documentElement).appendChild(fillStyle); }
-      fillStyle.textContent = v
-        ? 'video{position:fixed!important;inset:0!important;width:100vw!important;height:100vh!important;z-index:2147483647!important;background:#000!important;object-fit:contain!important}'
-        : 'iframe{position:fixed!important;inset:0!important;width:100vw!important;height:100vh!important;z-index:2147483647!important;border:0!important}';
-    } else if (fillStyle) { fillStyle.textContent = ''; }
+    if (!fillStyle) { fillStyle = document.createElement('style'); (document.head || document.documentElement).appendChild(fillStyle); }
+    for (let e = v; e; e = e.parentElement) {
+      e.setAttribute('data-yh-fill', e === v ? 'video' : 'up');
+      fillMarked.push(e);
+    }
+    fillStyle.textContent = v ? FILL_VIDEO : FILL_FRAME;
   }
   function forward(msg) {
     for (const f of document.querySelectorAll('iframe')) { try { f.contentWindow.postMessage(msg, '*'); } catch (e) {} }
@@ -208,6 +332,8 @@ class _YomiWebPlayerState extends State<YomiWebPlayer> {
   // YomiHub 0.1.9: report the position (resume where the user stopped)
   let pendingSeek = 0;
   function pos() {
+    // An advert in the same <video> is not the episode (YouTube).
+    if (document.querySelector('.ad-showing')) return;
     const v = videos().find(v => v.duration > 0 && isFinite(v.duration));
     if (!v) return;
     if (pendingSeek > 0 && v.readyState >= 1) { try { v.currentTime = pendingSeek; } catch (e) {} pendingSeek = 0; }
@@ -219,6 +345,19 @@ class _YomiWebPlayerState extends State<YomiWebPlayer> {
   document.addEventListener('ended', pos, true);
   document.addEventListener('loadedmetadata', () => { if (pendingSeek > 0) pos(); }, true);
   function command(c) {
+    if (typeof c === 'string' && c.indexOf('skip:') === 0) {
+      const v = videos().find(v => v.duration > 0 && isFinite(v.duration));
+      if (v) { try { v.currentTime = Math.max(0, Math.min(v.duration - 1, v.currentTime + parseFloat(c.slice(5)))); } catch (e) {} }
+      forward({ yh: 'cmd', c });
+      return;
+    }
+    if (c === 'toggle') {
+      const v = videos().find(v => v.videoWidth > 0);
+      if (v && !v.paused) v.pause();
+      else if (v) { userPaused = false; tryPlay(true); }
+      forward({ yh: 'cmd', c });
+      return;
+    }
     if (typeof c === 'string' && c.indexOf('seek:') === 0) {
       pendingSeek = parseFloat(c.slice(5)) || 0;
       pos();
@@ -242,7 +381,7 @@ class _YomiWebPlayerState extends State<YomiWebPlayer> {
     else if (d.yh === 'pos' && isTop) { try { window.flutter_inappwebview.callHandler('yhPos', d.t, d.d); } catch (x) {} }
   });
   document.addEventListener('pause', (e) => { if (e.isTrusted && e.target && e.target.tagName === 'VIDEO' && started && document.visibilityState === 'visible') userPaused = true; }, true);
-  document.addEventListener('playing', () => { started = true; userPaused = false; report(); }, true);
+  document.addEventListener('playing', (e) => { started = true; userPaused = false; report(); siteMuted(e.target); }, true);
   document.addEventListener('loadedmetadata', report, true);
   document.addEventListener('loadeddata', () => tryPlay(false), true);
   document.addEventListener('canplay', () => tryPlay(false), true);
@@ -265,6 +404,7 @@ class _YomiWebPlayerState extends State<YomiWebPlayer> {
       widget.episode;
 
   double _lastT = 0, _lastD = 0;
+  bool _playLogged = false;
 
   void _saveNow({bool force = false}) {
     if (_lastD <= 0 || _lastT <= 0) return;
@@ -326,7 +466,11 @@ class _YomiWebPlayerState extends State<YomiWebPlayer> {
   /// Saved position of this episode in seconds (0 = from the start).
   late final double _savedSec = () {
     final e = _fresh;
-    final ms = int.tryParse(e.lastPageRead ?? '') ?? 0;
+    // The save made just before the hand-over may still be in the queue.
+    final ms =
+        widget.startAt?.inMilliseconds ??
+        int.tryParse(e.lastPageRead ?? '') ??
+        0;
     final total = int.tryParse(e.duration ?? '') ?? 0;
     if (ms < 10000) return 0.0;
     if (total > 0 && ms > total * 0.95) return 0.0; // finished: start over
@@ -358,6 +502,13 @@ class _YomiWebPlayerState extends State<YomiWebPlayer> {
   void _onPos(num t, num d) {
     if (d <= 0 || t <= 0 || !d.isFinite) return;
     if (!_resumed && _savedSec > 0 && t < 5) return; // not resumed yet
+    if (!_playLogged && _lastT > 0 && t > _lastT) {
+      _playLogged = true;
+      AppLogger.log(
+        '[Trình phát web] Đang phát ở ${_fmt(t.toDouble())} – ${_cur.quality}',
+        logLevel: LogLevel.info,
+      );
+    }
     _lastT = t.toDouble();
     _lastD = d.toDouble();
     _saveNow();
@@ -366,11 +517,16 @@ class _YomiWebPlayerState extends State<YomiWebPlayer> {
   void _post(String cmd) {
     final c = _c;
     if (c == null) return;
-    c
-        .evaluateJavascript(
-          source: "window.__yhCommand && window.__yhCommand('$cmd');",
-        )
-        .catchError((_) => null);
+    final js = "window.__yhCommand && window.__yhCommand('$cmd');";
+    // WebView2 ignores mediaPlaybackRequiresUserGesture. The viewer did press
+    // play, in the app: pass that on, or the video starts without sound.
+    final Future<dynamic> sent = Platform.isWindows && cmd == 'play'
+        ? c.callDevToolsProtocolMethod(
+            methodName: 'Runtime.evaluate',
+            parameters: {'expression': js, 'userGesture': true},
+          )
+        : c.evaluateJavascript(source: js);
+    sent.catchError((_) => null);
   }
 
   Future<void> _pip() async {
@@ -424,7 +580,10 @@ class _YomiWebPlayerState extends State<YomiWebPlayer> {
       backgroundColor: Colors.black,
       body: Stack(
         children: [
-          InAppWebView(
+          // With a remote the keys stay with the bar; the page would keep them.
+          ExcludeFocus(
+            excluding: isTv,
+            child: InAppWebView(
             key: ValueKey(_i),
             // 0.6.5 (log 14, Windows 23/11 09:05 "Cannot create the
             // InAppWebView instance!"): WebView2 refuses a second
@@ -536,6 +695,7 @@ class _YomiWebPlayerState extends State<YomiWebPlayer> {
               }
             },
           ),
+          ),
           // tap strip at the top toggles the overlay
           Positioned(
             top: 0,
@@ -584,9 +744,11 @@ class _YomiWebPlayerState extends State<YomiWebPlayer> {
                           onPressed: _pip,
                         ),
                       IconButton(
+                        focusNode: _playFocus,
+                        autofocus: isTv,
                         tooltip: tr('Phát'),
                         icon: const Icon(Icons.play_arrow, color: Colors.white),
-                        onPressed: () => _post('play'),
+                        onPressed: () => _post(isTv ? 'toggle' : 'play'),
                       ),
                       Flexible(
                         child: SingleChildScrollView(

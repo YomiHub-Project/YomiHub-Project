@@ -94,6 +94,13 @@ class _LibraryScreenState extends ConsumerState<LibraryScreen>
     }
   }
 
+  /// 0.7.4: opening and closing both clear the query. Closing with the back
+  /// arrow used to leave the grid filtered by a search box no longer visible.
+  void _toggleSearch() => setState(() {
+    _textEditingController.clear();
+    _isSearch = !_isSearch;
+  });
+
   @override
   void dispose() {
     YomiPrefs.changes.removeListener(_onPrefsChanged);
@@ -366,7 +373,7 @@ class _LibraryScreenState extends ConsumerState<LibraryScreen>
                   isSearch: _isSearch,
                   ignoreFiltersOnSearch: _ignoreFiltersOnSearch,
                   textEditingController: _textEditingController,
-                  onSearchToggle: () => setState(() => _isSearch = !_isSearch),
+                  onSearchToggle: _toggleSearch,
                   onSearchClear: () {
                     _searchDebounce?.cancel();
                     _searchDebounce = Timer(
@@ -486,7 +493,7 @@ class _LibraryScreenState extends ConsumerState<LibraryScreen>
           isSearch: _isSearch,
           ignoreFiltersOnSearch: _ignoreFiltersOnSearch,
           textEditingController: _textEditingController,
-          onSearchToggle: () => setState(() => _isSearch = !_isSearch),
+          onSearchToggle: _toggleSearch,
           onSearchClear: () {
             _searchDebounce?.cancel();
             _searchDebounce = Timer(const Duration(milliseconds: 300), () {

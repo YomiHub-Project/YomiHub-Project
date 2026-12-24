@@ -1,6 +1,8 @@
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:mangayomi/modules/widgets/yh_radio_group.dart';
+import 'package:mangayomi/modules/widgets/tv_escapable_slider.dart';
 import 'package:mangayomi/l10n/generated/app_localizations.dart';
 import 'package:mangayomi/models/settings.dart';
 import 'package:mangayomi/modules/more/settings/player/custom_button_screen.dart';
@@ -70,7 +72,7 @@ class _PlayerAudioScreenState extends ConsumerState<PlayerAudioScreen> {
                       title: Text(context.l10n.audio_channels),
                       content: SizedBox(
                         width: context.width(0.8),
-                        child: RadioGroup(
+                        child: YhRadioGroup(
                           groupValue: audioChannel,
                           onChanged: (value) {
                             ref
@@ -138,7 +140,7 @@ class _PlayerAudioScreenState extends ConsumerState<PlayerAudioScreen> {
                         overlayRadius: 5.0,
                       ),
                     ),
-                    child: Slider.adaptive(
+                    child: TvSliderKeys(child: Slider.adaptive(
                       min: 0,
                       max: 200,
                       value: volumeBoostCap.toDouble(),
@@ -153,7 +155,7 @@ class _PlayerAudioScreenState extends ConsumerState<PlayerAudioScreen> {
                             .read(volumeBoostCapStateProvider.notifier)
                             .set(value.toInt());
                       },
-                    ),
+                    )),
                   ),
                 ],
               ),

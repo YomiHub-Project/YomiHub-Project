@@ -3996,7 +3996,7 @@ abstract class AppLocalizations {
   /// No description provided for @audio_preferred_languages.
   ///
   /// In en, this message translates to:
-  /// **'Preferred langauages'**
+  /// **'Preferred languages'**
   String get audio_preferred_languages;
 
   /// No description provided for @audio_preferred_languages_info.

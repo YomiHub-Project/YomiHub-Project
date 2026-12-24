@@ -119,6 +119,9 @@ Future<void> _serialScan(Future<void> Function() body) async {
   unawaited(YomiSourceAttribution.refresh());
 }
 
+/// 0.7.4: folders the last scan found but was not allowed to read.
+final Set<String> deniedLocalFolders = {};
+
 /// True while a local-library scan is running.
 bool get isLocalScanRunning => _scanRunning != null;
 
@@ -170,7 +173,15 @@ Future<void> _scanDirectory(
   localFolder = LocalFolder(name: localFolder.name, path: resolvedDirPath);
   localFolders = _replaceLocalFolder(localFolders, dirPath, localFolder);
   // Don't do anything if /local doesn't exist
+  deniedLocalFolders.remove(dirPath);
   if (!resolvedDirectory.probe.exists) {
+    if (resolvedDirectory.probe.accessDenied) {
+      deniedLocalFolders.add(dirPath);
+      AppLogger.log(
+        '[Thư mục cục bộ] Android không cho đọc thư mục: $dirPath',
+        logLevel: LogLevel.warning,
+      );
+    }
     debugPrint(
       '[LocalLibraryScanner] _scanDirectory skipped: directory does not exist '
       'or is not accessible: $dirPath',

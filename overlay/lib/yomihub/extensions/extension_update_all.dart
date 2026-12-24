@@ -1,7 +1,10 @@
+import 'package:mangayomi/yomihub/i18n/yomi_tr.dart';
 import 'dart:async';
 
+import 'package:mangayomi/models/settings.dart';
 import 'package:mangayomi/models/source.dart';
 import 'package:mangayomi/services/fetch_sources_list.dart';
+import 'package:mangayomi/yomihub/extensions/repo_log_format.dart';
 import 'package:mangayomi/services/http/rhttp/rhttp.dart'
     show RhttpTimeoutException;
 import 'package:mangayomi/utils/log/logger.dart';
@@ -71,6 +74,43 @@ class YomiExtensionUpdateAll {
     }
   }
 
+  /// Updates a single extension without swallowing errors from repo refresh.
+  ///
+  /// When [targetRepo] has a valid URL, fetches only that repository so
+  /// [TimeoutException] / [YomiLoggedError] propagate directly to
+  /// [updateWithRetry]. When [targetRepo] is missing, falls back to
+  /// [refreshAll] and throws when every repository attempt fails.
+  static Future<void> runSingleSourceUpdate({
+    required Repo? targetRepo,
+    required Iterable<Repo> repos,
+    required Future<void> Function(Repo repo) fetchOne,
+    required Future<({int ok, List<RepoRefreshFailure> failures})> Function(
+      Iterable<Repo> repos,
+      Future<void> Function(Repo repo) fetchOne,
+    )
+    refreshAll,
+  }) async {
+    if (targetRepo != null && (targetRepo.jsonUrl ?? '').trim().isNotEmpty) {
+      await fetchOne(targetRepo);
+      return;
+    }
+    final result = await refreshAll(repos, fetchOne);
+    if (result.ok == 0 && result.failures.isNotEmpty) {
+      RepoRefreshFailure? timeout;
+      for (final f in result.failures) {
+        if (f.kind == RepoFailureKind.timeout) {
+          timeout = f;
+          break;
+        }
+      }
+      if (timeout != null) {
+        throw TimeoutException('${timeout.repoLabel}: ${timeout.shortReason}');
+      }
+      final first = result.failures.first;
+      throw Exception('${first.repoLabel}: ${first.shortReason}');
+    }
+  }
+
   static Future<UpdateAllResult> runAll(
     List<Source> sources,
     Future<void> Function(Source) updateOne, {
@@ -125,14 +165,15 @@ class YomiExtensionUpdateAll {
 
   static String summaryMessage(UpdateAllResult result) {
     if (result.failed == 0) {
-      if (result.retriedCount > 0) {
-        return 'Đã cập nhật ${result.succeeded} tiện ích (tự thử lại ${result.retriedCount} lần).';
-      }
-      return 'Đã cập nhật ${result.succeeded} tiện ích.';
+      return tr('Đã cập nhật {p0} tiện ích.', {'p0': result.succeeded});
     }
     final preview = result.failedNames.take(3).join(', ');
     final extra = result.failedNames.length - 3;
     final suffix = extra > 0 ? '$preview, +$extra' : preview;
-    return 'Cập nhật xong: ${result.succeeded} thành công, ${result.failed} thất bại ($suffix).';
+    return tr('Cập nhật xong: {p0} thành công, {p1} thất bại ({p2}).', {
+      'p0': result.succeeded,
+      'p1': result.failed,
+      'p2': suffix,
+    });
   }
 }

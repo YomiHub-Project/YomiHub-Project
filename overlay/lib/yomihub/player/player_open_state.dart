@@ -19,6 +19,21 @@ class YhPlayerOpenState {
   static VoidCallback? retry;
   static VoidCallback? nextServer;
 
+  /// 0.7.4: a late error of the previous server left "Không phát được video"
+  /// over a film that was playing. A picture that has moved forward for a second
+  /// is proof enough; a jump or a reset to 0 is not.
+  static void clearWhilePlaying({
+    required Duration from,
+    required Duration to,
+    required Duration running,
+  }) {
+    if (!failed.value || running < const Duration(seconds: 1)) return;
+    final step = to - from;
+    if (step > Duration.zero && step < const Duration(seconds: 2)) {
+      failed.value = false;
+    }
+  }
+
   /// Clears static callbacks and sticky failure state when the player closes.
   static void reset() {
     failed.value = false;
@@ -26,15 +41,42 @@ class YhPlayerOpenState {
     nextServer = null;
   }
 
-  /// Lỗi mpv khi mở URL proxy cục bộ của YomiHub (yh_hls / yh_seg / yh_h2).
+  /// [message] with each URL cut down to its host and the numbers dropped, so
+  /// a stream whose every segment fails is logged once, not twice a second.
+  static String errorKind(String message) => message
+      .replaceAllMapped(
+        RegExp(r'https?://([^/\s?#]+)\S*'),
+        (m) => m.group(1)!,
+      )
+      .replaceAll(RegExp(r'\d+'), '#');
+
+  /// Lỗi mpv/ffmpeg khi mở URL proxy cục bộ của YomiHub
+  /// (yh_hls / yh_seg / yh_h2 / yh_chunk), kể cả mã lỗi Windows Winsock.
   static bool isLocalProxyOpenFailure(String message) {
     final m = message.toLowerCase();
-    return (m.contains('127.0.0.1') || m.contains('localhost')) &&
-        (m.contains('/yh_hls') || m.contains('/yh_seg') || m.contains('/yh_h2')) &&
-        (m.contains('failed to open') ||
-            m.contains('connection refused') ||
-            m.contains('timed out') ||
-            m.contains('tcp:'));
+    final isLoopback = m.contains('127.0.0.1') ||
+        m.contains('localhost') ||
+        m.contains('::1');
+    final isYhProxy = m.contains('/yh_hls') ||
+        m.contains('/yh_seg') ||
+        m.contains('/yh_h2') ||
+        m.contains('/yh_chunk');
+    final isOpenFailure = m.contains('failed to open') ||
+        m.contains('error opening') ||
+        m.contains('cannot open') ||
+        m.contains('connection refused') ||
+        m.contains('connection reset') ||
+        m.contains('timed out') ||
+        m.contains('tcp:') ||
+        m.contains('ffurl_open') ||
+        m.contains('ffurl_connect') ||
+        m.contains('http error 502') ||
+        m.contains('http error 503') ||
+        m.contains('http error 504') ||
+        m.contains('server returned 5xx') ||
+        m.contains('10061') ||
+        m.contains('10054');
+    return isLoopback && isYhProxy && isOpenFailure;
   }
 }
 
@@ -69,7 +111,12 @@ class YhPlayerOpenFailedView extends StatelessWidget {
           Wrap(
             spacing: 8,
             children: [
-              FilledButton.tonalIcon(
+              FilledButton.icon(
+                // The panel is black in every theme: a theme colour can vanish.
+                style: FilledButton.styleFrom(
+                  backgroundColor: white,
+                  foregroundColor: const Color(0xFF000000),
+                ),
                 autofocus: true,
                 onPressed: YhPlayerOpenState.retry,
                 icon: const Icon(Icons.refresh),

@@ -7,6 +7,8 @@
 - i18n: kiểm đối xứng 18 tệp bằng Python/Node `json` (không dùng `ConvertFrom-Json` của PowerShell – không phân biệt hoa/thường).
 
 ## 2. Thiết bị thật Android – Samsung Galaxy Note 9 (SM-N960N, Android 10)
+- **Note 9 không có khoá màn hình (chủ dự án, 24/12/2026: "Máy Note 9 có khoá màn hình đâu, sau cứ thế mà mở").** Màn hình tắt thì tự bật (`adb -s <serial> shell input keyevent KEYCODE_WAKEUP`) rồi vuốt lên, không nhắn chủ dự án mở giúp. Nếu một ngày máy đòi PIN, hình vẽ hoặc vân tay thì dừng và báo, không nhập gì.
+- Đây là máy thật có thư viện thật: sao lưu trong app rồi chỉ cài đè `-r`; không gỡ app, không `pm clear`, không đổi cài đặt máy.
 - Điều khiển qua adb bằng `jobs/q059_dev.ps1`: `Launch`, `Stop-App`, `Tap x y`, `Swipe`, `Key`, `Shot <tên>`, `Dump <tên>` (uiautomator), `RecStart <tên> <giây>` / `RecPull`, `PullLog <tên>` (`/sdcard/YomiHub/logs.txt`).
 - **Trước chuỗi chạm: chụp/dump kiểm tra đúng màn hình** (hộp thoại hệ thống – vd. Google xác minh đăng nhập – có thể đè lên app; KHÔNG bấm vào hộp thoại tài khoản).
 - Cài bản phát hành: `adb install -r output/<ver>/YomiHub-<ver>-arm64-v8a.apk` (cài đè giữ dữ liệu); kiểm `dumpsys package` versionName/Code.

@@ -236,7 +236,7 @@ class _PlayBooksSettingsScreenState extends ConsumerState<PlayBooksSettingsScree
                 subtitle: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
-                    Text(p['desc'] ?? '', style: TextStyle(fontSize: 12, color: cs.onSurfaceVariant)),
+                    Text(tr(p['desc'] ?? ''), style: TextStyle(fontSize: 12, color: cs.onSurfaceVariant)),
                     Text(p['url'] ?? '', style: const TextStyle(fontSize: 10, color: Colors.blueAccent)),
                   ],
                 ),

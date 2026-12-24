@@ -3,6 +3,7 @@ import 'dart:convert';
 import 'dart:math';
 
 import 'package:flutter/material.dart';
+import 'package:mangayomi/modules/widgets/tv_escapable_slider.dart';
 import 'package:mangayomi/yomihub/i18n/yomi_tr.dart';
 import 'package:mangayomi/yomihub/prefs/yomi_prefs.dart';
 import 'package:mangayomi/yomihub/speedtest/speedtest_engine.dart';
@@ -212,7 +213,7 @@ class _SpeedTestScreenState extends State<SpeedTestScreen> {
             children: [
               Text(tr('Thời gian mỗi bước: {p0} giây', {'p0': _seconds})),
               Expanded(
-                child: Slider(
+                child: TvSliderKeys(child: Slider(
                   value: _seconds.toDouble(),
                   min: 5,
                   max: 20,
@@ -223,7 +224,7 @@ class _SpeedTestScreenState extends State<SpeedTestScreen> {
                           setState(() => _seconds = v.round());
                           YomiPrefs.set('speedtestSeconds', _seconds);
                         },
-                ),
+                )),
               ),
             ],
           ),

@@ -1,3 +1,4 @@
+import 'package:mangayomi/modules/widgets/yh_radio_group.dart';
 import 'package:mangayomi/yomihub/prefs/yomi_prefs.dart';
 import 'package:mangayomi/yomihub/library/download_index.dart';
 import 'package:mangayomi/yomihub/i18n/yomi_tr.dart';
@@ -111,7 +112,7 @@ class DataAndStorage extends ConsumerWidget {
                       title: Text(l10n.download_location),
                       content: SizedBox(
                         width: context.width(0.8),
-                        child: RadioGroup(
+                        child: YhRadioGroup(
                           groupValue: downloadLocationState.$2.isEmpty
                               ? downloadLocationState.$1
                               : downloadLocationState.$2,
@@ -300,7 +301,7 @@ class DataAndStorage extends ConsumerWidget {
                       title: Text(l10n.backup_frequency),
                       content: SizedBox(
                         width: context.width(0.8),
-                        child: RadioGroup(
+                        child: YhRadioGroup(
                           groupValue: backupFrequency,
                           onChanged: (value) {
                             ref
@@ -369,7 +370,7 @@ class DataAndStorage extends ConsumerWidget {
                           title: Text(tr('Số lượng bản sao lưu')),
                           content: SizedBox(
                             width: context.width(0.8),
-                            child: RadioGroup<int>(
+                            child: YhRadioGroup<int>(
                               groupValue: maxCount,
                               onChanged: (value) async {
                                 if (value != null) {
@@ -605,6 +606,25 @@ class DataAndStorage extends ConsumerWidget {
                 onChanged: YomiPrefs.get<bool>('libraryBackupButton', true)
                     ? (v) => YomiPrefs.set('libraryBackupConfirm', v)
                     : null,
+              ),
+            ),
+            // 0.7.4: kho tiện ích + nhóm tiện ích đã hợp nhất
+            ValueListenableBuilder<int>(
+              valueListenable: YomiPrefs.changes,
+              builder: (context, _, _) => SwitchListTile(
+                secondary: const Icon(Icons.source_outlined),
+                title: Text(tr('Sao lưu kho tiện ích')),
+                value: YomiPrefs.get<bool>('backupExtensionRepos', true),
+                onChanged: (v) => YomiPrefs.set('backupExtensionRepos', v),
+              ),
+            ),
+            ValueListenableBuilder<int>(
+              valueListenable: YomiPrefs.changes,
+              builder: (context, _, _) => SwitchListTile(
+                secondary: const Icon(Icons.merge_outlined),
+                title: Text(tr('Sao lưu nhóm tiện ích đã hợp nhất')),
+                value: YomiPrefs.get<bool>('backupMergeGroups', true),
+                onChanged: (v) => YomiPrefs.set('backupMergeGroups', v),
               ),
             ),
             // 0.6.5 (YomiHub Update mục 14): browser history + VPN settings

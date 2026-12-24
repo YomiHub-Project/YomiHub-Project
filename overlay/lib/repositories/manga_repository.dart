@@ -16,6 +16,7 @@ import 'package:mangayomi/models/update.dart';
 import 'package:mangayomi/modules/more/settings/sync/providers/sync_providers.dart';
 import 'package:mangayomi/repositories/chapter_repository.dart';
 import 'package:mangayomi/repositories/db_write_queue.dart';
+import 'package:mangayomi/yomihub/perf/coalesced_watch.dart';
 import 'package:mangayomi/repositories/history_repository.dart';
 import 'package:mangayomi/repositories/track_repository.dart';
 import 'package:mangayomi/repositories/update_repository.dart';
@@ -323,26 +324,26 @@ class MangaRepository {
   Stream<Manga?> watchById(int id) =>
       isar.mangas.watchObject(id, fireImmediately: true);
 
-  // Same query isar_providers.dart already runs; relocated, not changed.
+  // 0.7.4: merged reads while a library update runs (see coalesced_watch.dart).
   Stream<List<Manga>> watchFavorites(ItemType itemType, {int? categoryId}) {
     final base = isar.mangas.where().favoriteItemTypeEqualTo(true, itemType);
-    return categoryId == null
-        ? base.watch(fireImmediately: true)
-        : base
-              .filter()
-              .categoriesIsNotEmpty()
-              .categoriesElementEqualTo(categoryId)
-              .watch(fireImmediately: true);
+    if (categoryId == null) {
+      return yhCoalescedWatch(base.watchLazy(), base.findAll);
+    }
+    final inCategory = base
+        .filter()
+        .categoriesIsNotEmpty()
+        .categoriesElementEqualTo(categoryId);
+    return yhCoalescedWatch(inCategory.watchLazy(), inCategory.findAll);
   }
 
-  // Same query isar_providers.dart already runs; relocated, not changed.
   Stream<List<Manga>> watchFavoritesWithoutCategories(ItemType itemType) {
-    return isar.mangas
+    final q = isar.mangas
         .where()
         .favoriteItemTypeEqualTo(true, itemType)
         .filter()
-        .group((q) => q.categoriesIsEmpty().or().categoriesIsNull())
-        .watch(fireImmediately: true);
+        .group((q) => q.categoriesIsEmpty().or().categoriesIsNull());
+    return yhCoalescedWatch(q.watchLazy(), q.findAll);
   }
 
   // Local archives get fully wiped (via wipeManga); everything else just unfavorites.

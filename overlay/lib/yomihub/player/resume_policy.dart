@@ -60,6 +60,12 @@ class YomiResumePolicy {
   /// Seeks one resume may send (the first one + one retry).
   static const maxSeeks = 2;
 
+  /// 0.7.4: reopening an episode 16 s before its end (24:24 of 24:40, Note 9)
+  /// landed in the last HLS segment and buffered forever. What is left there is
+  /// the end card, so the episode starts over, as other players do.
+  static const endZone = Duration(seconds: 30);
+  static const longVideo = Duration(minutes: 5);
+
   /// The database write of a position can still be waiting in the write queue
   /// when the episode is opened again; a mark is only overruled by a database
   /// row that was written clearly after it.
@@ -82,6 +88,9 @@ class YomiResumePolicy {
       if (mark.totalMs > 0) total = mark.totalMs;
     }
     if (total > 0 && pos >= total) return Duration.zero;
+    if (total >= longVideo.inMilliseconds && total - pos <= endZone.inMilliseconds) {
+      return Duration.zero;
+    }
     if (pos >= minResume.inMilliseconds) return Duration(milliseconds: pos);
     return Duration.zero;
   }
@@ -110,12 +119,17 @@ class YomiResumePolicy {
     required bool targetCompleted,
     required Duration enginePosition,
     required Duration uiPosition,
+    Duration unmetTarget = Duration.zero,
+    Duration lastPlayed = Duration.zero,
     bool live = false,
   }) {
     if (live) return Duration.zero;
     if (!targetCompleted && pendingTarget > Duration.zero) return pendingTarget;
     final pos = enginePosition > Duration.zero ? enginePosition : uiPosition;
-    return pos >= minResume ? pos : null;
+    if (restartedInstead(unmetTarget, pos)) return unmetTarget;
+    if (pos >= minResume) return pos;
+    // 0.7.4: a failing stream ends at 0 before the switch asks for a position.
+    return lastPlayed >= minResume ? lastPlayed : null;
   }
 
   /// May the current position be written to storage?
@@ -126,13 +140,84 @@ class YomiResumePolicy {
     required bool natureResolved,
     required bool targetCompleted,
     required Duration pendingTarget,
+    Duration unmetTarget = Duration.zero,
+    Duration position = Duration.zero,
   }) {
     if (!mediaOpenStarted) return 'not-opened';
     if (live) return 'live';
     if (!natureResolved) return 'unresolved';
     if (!targetCompleted && pendingTarget > Duration.zero) return 'resume-pending';
+    if (restartedInstead(unmetTarget, position)) return 'resume-failed';
     return null;
   }
+
+  /// 0.7.4: did the stream stop well before the end of the episode? mpv reports
+  /// a connection that was cut as a normal end, and the episode was then marked
+  /// as watched.
+  static bool endedEarly({required Duration lastPlayed, required Duration total}) {
+    final left = total - lastPlayed;
+    return lastPlayed >= minResume &&
+        left > const Duration(minutes: 1) &&
+        left > total * 0.1;
+  }
+
+  /// 0.7.4: a resume to [unmetTarget] was given up and the episode is running
+  /// from its start instead. For the first minute the target is still what the
+  /// viewer wants; after that they are watching from here.
+  static bool restartedInstead(Duration unmetTarget, Duration position) =>
+      unmetTarget > const Duration(minutes: 1) &&
+      position < const Duration(minutes: 1);
+
+  /// 0.7.4: where to go on after a stream was cut off. A seek past the refused
+  /// part lands on the very end, so that is not a place anyone watched.
+  static Duration cutOffPosition({
+    required Duration pendingTarget,
+    required Duration lastPlayed,
+    required Duration total,
+    required Duration stored,
+  }) {
+    if (pendingTarget > Duration.zero) return pendingTarget;
+    final atEnd =
+        total > Duration.zero && total - lastPlayed <= const Duration(minutes: 1);
+    return lastPlayed > Duration.zero && !atEnd ? lastPlayed : stored;
+  }
+
+  /// 0.7.4: an HLS seek may land at the start of the next segment, up to 25 s
+  /// past the place reached (RoPhim, 24/12), and that scene was lost. Where to
+  /// seek once more so that a few seconds are seen again instead; null when the
+  /// landing is close enough.
+  static Duration? backOff({
+    required Duration target,
+    required Duration position,
+    required Duration sinceSeek,
+  }) {
+    final over = position - target;
+    if (over > landSlack || over - sinceSeek <= const Duration(seconds: 3)) {
+      return null;
+    }
+    final back = target - over - const Duration(seconds: 2);
+    return back >= minResume ? back : null;
+  }
+
+  /// 0.7.4: servers cut the same episode differently (24:14 on one, 23:18 on
+  /// another). A place in the last seconds of this server, or past its end,
+  /// left the picture standing; start a little earlier instead.
+  static Duration fitTarget(Duration target, Duration total) =>
+      total >= longVideo && total - target <= endZone
+      ? total - endZone - const Duration(seconds: 5)
+      : target;
+
+  /// 0.7.4: the stream jumped from [last] back to its first minute by itself
+  /// (a server that starts over). Not at the end of the episode, where starting
+  /// over is what the viewer wants.
+  static bool fellBack({
+    required Duration last,
+    required Duration position,
+    required Duration total,
+  }) =>
+      restartedInstead(last, position) &&
+      last - position > const Duration(minutes: 1) &&
+      endedEarly(lastPlayed: last, total: total);
 
   static bool isNear({
     required Duration target,

@@ -1,8 +1,10 @@
+import 'package:mangayomi/modules/widgets/yh_radio_group.dart';
 import 'package:mangayomi/yomihub/library/source_attribution.dart';
 import 'package:mangayomi/yomihub/filters/filter_loader.dart';
 import 'dart:async';
 
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:mangayomi/eval/model/m_manga.dart';
@@ -87,6 +89,17 @@ class _MangaHomeScreenState extends ConsumerState<MangaHomeScreen> {
   late bool isLocal = source.name == "local" && source.lang == "";
   late List<dynamic> filters = isLocal ? [] : getFilterList(source: source);
   final List<MManga> _mangaList = [];
+
+  /// Results the result filters left out so far (0.7.4: an empty grid gave no
+  /// reason).
+  int _hiddenByFilter = 0;
+
+  void _addResults(List<MManga> page, {bool first = false}) {
+    final shown = YomiFilterStore.apply(page, source, _libraryIndex);
+    if (first) _hiddenByFilter = 0;
+    _hiddenByFilter += page.length - shown.length;
+    _mangaList.addAll(shown);
+  }
   late StreamSubscription<List<Manga>> _mangaStreamSub;
   YhSourceLibraryIndex _libraryWrapper = YhSourceLibraryIndex(const {});
   Map<String, Manga> get _libraryIndex => _libraryWrapper.raw;
@@ -304,6 +317,7 @@ class _MangaHomeScreenState extends ConsumerState<MangaHomeScreen> {
     _textEditingController.dispose();
     _searchFieldFocus.dispose();
     _postSearchFocus.dispose();
+    _searchButtonFocus.dispose();
     super.dispose();
   }
 
@@ -316,14 +330,21 @@ class _MangaHomeScreenState extends ConsumerState<MangaHomeScreen> {
           !_isLoading &&
           !(_getManga?.isLoading ?? false)) {
         setState(() => _isLoading = true);
-        _loadMore().then((value) {
-          if (mounted && value != null) {
-            setState(() {
-              _mangaList.addAll(YomiFilterStore.apply(value.list, source, _libraryIndex));
-              _isLoading = false;
-            });
-          }
-        });
+        _loadMore().then(
+          (value) {
+            if (mounted) {
+              setState(() {
+                if (value != null) {
+                  _addResults(value.list);
+                }
+                _isLoading = false;
+              });
+            }
+          },
+          onError: (_) {
+            if (mounted) setState(() => _isLoading = false);
+          },
+        );
       }
     }
   }
@@ -436,6 +457,7 @@ class _MangaHomeScreenState extends ConsumerState<MangaHomeScreen> {
   // Latest (which, on revert, would re-select and close the search field).
   final _searchFieldFocus = FocusNode();
   final _postSearchFocus = FocusNode();
+  final _searchButtonFocus = FocusNode();
   late String _query = widget.query;
   late bool _isSearch = widget.isSearch;
   AsyncValue<MPages?>? _getManga;
@@ -610,6 +632,7 @@ class _MangaHomeScreenState extends ConsumerState<MangaHomeScreen> {
                   focusNode: _searchFieldFocus,
                 )
               : IconButton(
+                  focusNode: _searchButtonFocus,
                   splashRadius: 20,
                   onPressed: () {
                     setState(() {
@@ -679,7 +702,7 @@ class _MangaHomeScreenState extends ConsumerState<MangaHomeScreen> {
                 return [
                   PopupMenuItem<int>(
                     value: 0,
-                    child: RadioGroup(
+                    child: YhRadioGroup(
                       groupValue: displayType,
                       onChanged: (a) {
                         context.pop();
@@ -790,7 +813,15 @@ class _MangaHomeScreenState extends ConsumerState<MangaHomeScreen> {
           preferredSize: Size.fromHeight(AppBar().preferredSize.height * 0.8),
           child: Column(
             children: [
-              SizedBox(
+              CallbackShortcuts(
+                // 0.7.4: Up went to the back button, the nearest one above.
+                bindings: {
+                  if (isTv)
+                    const SingleActivator(LogicalKeyboardKey.arrowUp): () =>
+                        (_isSearch ? _searchFieldFocus : _searchButtonFocus)
+                            .requestFocus(),
+                },
+                child: SizedBox(
                 width: context.width(1),
                 height: 45,
                 child: SuperListView.builder(
@@ -864,6 +895,7 @@ class _MangaHomeScreenState extends ConsumerState<MangaHomeScreen> {
                   },
                 ),
               ),
+              ),
               Container(
                 color: context.primaryColor,
                 height: 0.3,
@@ -906,7 +938,7 @@ class _MangaHomeScreenState extends ConsumerState<MangaHomeScreen> {
                   }
                 }
                 if (_mangaList.isEmpty && data.list.isNotEmpty) {
-                  _mangaList.addAll(YomiFilterStore.apply(data.list, source, _libraryIndex));
+                  _addResults(data.list, first: true);
                 }
                 Widget buildProgressIndicator() {
                   return !(data.list.isNotEmpty &&
@@ -935,14 +967,23 @@ class _MangaHomeScreenState extends ConsumerState<MangaHomeScreen> {
                                     _isLoading = true;
                                   });
                                 }
-                                _loadMore().then((value) {
-                                  if (mounted && value != null) {
-                                    setState(() {
-                                      _mangaList.addAll(YomiFilterStore.apply(value.list, source, _libraryIndex));
-                                      _isLoading = false;
-                                    });
-                                  }
-                                });
+                                _loadMore().then(
+                                  (value) {
+                                    if (mounted) {
+                                      setState(() {
+                                        if (value != null) {
+                                          _addResults(value.list);
+                                        }
+                                        _isLoading = false;
+                                      });
+                                    }
+                                  },
+                                  onError: (_) {
+                                    if (mounted) {
+                                      setState(() => _isLoading = false);
+                                    }
+                                  },
+                                );
                               }
                             },
                             child: Column(
@@ -978,6 +1019,17 @@ class _MangaHomeScreenState extends ConsumerState<MangaHomeScreen> {
                   padding: const EdgeInsets.only(top: 10),
                   child: Column(
                     children: [
+                      if (_hiddenByFilter > 0)
+                        Padding(
+                          padding: const EdgeInsets.fromLTRB(12, 0, 12, 8),
+                          child: Text(
+                            tr('Bộ lọc kết quả đang ẩn {p0} mục.', {
+                              'p0': _hiddenByFilter,
+                            }),
+                            textAlign: TextAlign.center,
+                            style: TextStyle(color: context.secondaryColor),
+                          ),
+                        ),
                       Flexible(
                         child: displayType == DisplayType.list
                             ? SuperListViewWidget(

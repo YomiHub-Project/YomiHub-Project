@@ -1,3 +1,4 @@
+import 'package:mangayomi/modules/widgets/yh_radio_group.dart';
 import 'package:mangayomi/utils/platform_utils.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
@@ -86,7 +87,7 @@ class ReaderScreen extends ConsumerWidget {
                       title: Text(context.l10n.default_reading_mode),
                       content: SizedBox(
                         width: context.width(0.8),
-                        child: RadioGroup(
+                        child: YhRadioGroup(
                           groupValue: defaultReadingMode,
                           onChanged: (value) {
                             ref
@@ -149,7 +150,7 @@ class ReaderScreen extends ConsumerWidget {
                       title: Text(context.l10n.scale_type),
                       content: SizedBox(
                         width: context.width(0.8),
-                        child: RadioGroup(
+                        child: YhRadioGroup(
                           groupValue: scaleType.index,
                           onChanged: (value) {
                             ref
@@ -210,7 +211,7 @@ class ReaderScreen extends ConsumerWidget {
                       title: Text(context.l10n.background_color),
                       content: SizedBox(
                         width: context.width(0.8),
-                        child: RadioGroup(
+                        child: YhRadioGroup(
                           groupValue: backgroundColor,
                           onChanged: (value) {
                             ref
@@ -357,7 +358,7 @@ class ReaderScreen extends ConsumerWidget {
                       title: Text(context.l10n.double_tap_animation_speed),
                       content: SizedBox(
                         width: context.width(0.8),
-                        child: RadioGroup(
+                        child: YhRadioGroup(
                           groupValue: doubleTapAnimationSpeed,
                           onChanged: (value) {
                             ref
@@ -615,7 +616,7 @@ class ReaderScreen extends ConsumerWidget {
                       return SimpleDialog(
                         title: Text(context.l10n.zoom_start_position),
                         children: [
-                          RadioGroup<int>(
+                          YhRadioGroup<int>(
                             groupValue: zoomStartPosition,
                             onChanged: (val) {
                               ref
@@ -677,7 +678,7 @@ class ReaderScreen extends ConsumerWidget {
                     return SimpleDialog(
                       title: Text(context.l10n.navigation_layout),
                       children: [
-                        RadioGroup<int>(
+                        YhRadioGroup<int>(
                           groupValue: navigationLayout,
                           onChanged: (val) {
                             ref
@@ -717,7 +718,7 @@ class ReaderScreen extends ConsumerWidget {
                     return SimpleDialog(
                       title: Text(context.l10n.tapping_inversion),
                       children: [
-                        RadioGroup<int>(
+                        YhRadioGroup<int>(
                           groupValue: tappingInversion,
                           onChanged: (val) {
                             ref
@@ -777,7 +778,7 @@ class ReaderScreen extends ConsumerWidget {
                     return SimpleDialog(
                       title: Text(context.l10n.reader_hide_threshold),
                       children: [
-                        RadioGroup<int>(
+                        YhRadioGroup<int>(
                           groupValue: readerHideThreshold,
                           onChanged: (val) {
                             ref
@@ -935,7 +936,7 @@ class ReaderScreen extends ConsumerWidget {
                     return SimpleDialog(
                       title: Text(context.l10n.chapter_swipe_start),
                       children: [
-                        RadioGroup<ChapterSwipeAction>(
+                        YhRadioGroup<ChapterSwipeAction>(
                           groupValue: chapterSwipeStart,
                           onChanged: (val) {
                             if (val != null) {
@@ -980,7 +981,7 @@ class ReaderScreen extends ConsumerWidget {
                     return SimpleDialog(
                       title: Text(context.l10n.chapter_swipe_end),
                       children: [
-                        RadioGroup<ChapterSwipeAction>(
+                        YhRadioGroup<ChapterSwipeAction>(
                           groupValue: chapterSwipeEnd,
                           onChanged: (val) {
                             if (val != null) {

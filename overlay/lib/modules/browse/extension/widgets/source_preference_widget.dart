@@ -1,3 +1,4 @@
+import 'package:mangayomi/modules/widgets/yh_radio_group.dart';
 import 'package:mangayomi/yomihub/i18n/yomi_tr.dart';
 import 'package:flutter/material.dart';
 import 'package:mangayomi/eval/model/source_preference.dart';
@@ -128,7 +129,7 @@ class _SourcePreferenceWidgetState extends State<SourcePreferenceWidget> {
                         ),
                         content: SizedBox(
                           width: context.width(0.8),
-                          child: RadioGroup(
+                          child: YhRadioGroup(
                             groupValue: pref.valueIndex,
                             onChanged: (value) {
                               Navigator.pop(context, value);

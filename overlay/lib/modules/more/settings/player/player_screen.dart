@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:mangayomi/modules/widgets/yh_radio_group.dart';
 import 'package:mangayomi/modules/more/settings/player/providers/player_state_provider.dart';
 import 'package:mangayomi/providers/l10n_providers.dart';
 import 'package:mangayomi/utils/extensions/build_context_extensions.dart';
@@ -52,7 +53,7 @@ class _PlayerScreenState extends ConsumerState<PlayerScreen> {
                       title: Text(context.l10n.default_subtitle_language),
                       content: SizedBox(
                         width: context.width(0.8),
-                        child: RadioGroup(
+                        child: YhRadioGroup(
                           groupValue: defaultSubtitleLang,
                           onChanged: (value) {
                             ref
@@ -108,11 +109,11 @@ class _PlayerScreenState extends ConsumerState<PlayerScreen> {
               onTap: () {
                 final cur = YomiPrefs.get('default_video_quality', 'auto');
                 final opts = [
-                  ('auto', 'Tự động (Chất lượng cao nhất)'),
+                  ('auto', tr('Tự động')),
                   ('1080', '1080p (Full HD)'),
                   ('720', '720p (HD)'),
-                  ('480', '480p (Tiêu chuẩn)'),
-                  ('360', '360p (Tiết kiệm dữ liệu)'),
+                  ('480', '480p'),
+                  ('360', '360p'),
                 ];
                 showDialog(
                   context: context,
@@ -154,9 +155,9 @@ class _PlayerScreenState extends ConsumerState<PlayerScreen> {
                 switch (YomiPrefs.get('default_video_quality', 'auto')) {
                   '1080' => '1080p (Full HD)',
                   '720' => '720p (HD)',
-                  '480' => '480p (Tiêu chuẩn)',
-                  '360' => '360p (Tiết kiệm dữ liệu)',
-                  _ => 'Tự động (Chất lượng cao nhất)',
+                  '480' => '480p',
+                  '360' => '360p',
+                  _ => tr('Tự động'),
                 },
                 style: TextStyle(fontSize: 11, color: context.secondaryColor),
               ),
@@ -171,7 +172,7 @@ class _PlayerScreenState extends ConsumerState<PlayerScreen> {
                       title: Text(context.l10n.markEpisodeAsSeenSetting),
                       content: SizedBox(
                         width: context.width(0.8),
-                        child: RadioGroup(
+                        child: YhRadioGroup(
                           groupValue: markEpisodeAsSeenType,
                           onChanged: (value) {
                             ref
@@ -304,7 +305,7 @@ class _PlayerScreenState extends ConsumerState<PlayerScreen> {
                       ),
                       content: SizedBox(
                         width: context.width(0.8),
-                        child: RadioGroup(
+                        child: YhRadioGroup(
                           groupValue: defaultDoubleTapToSkipLength,
                           onChanged: (value) {
                             ref
@@ -367,7 +368,7 @@ class _PlayerScreenState extends ConsumerState<PlayerScreen> {
                       title: Text(context.l10n.default_playback_speed_length),
                       content: SizedBox(
                         width: context.width(0.8),
-                        child: RadioGroup(
+                        child: YhRadioGroup(
                           groupValue: defaultPlayBackSpeed,
                           onChanged: (value) {
                             ref
@@ -484,7 +485,7 @@ class _PlayerScreenState extends ConsumerState<PlayerScreen> {
                           ),
                           content: SizedBox(
                             width: context.width(0.8),
-                            child: RadioGroup(
+                            child: YhRadioGroup(
                               groupValue: aniSkipTimeoutLength,
                               onChanged: (value) {
                                 ref

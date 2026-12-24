@@ -28,7 +28,7 @@ Tra nhanh "công cụ này làm được gì, bấm ở đâu, không làm đư�
 - Không có lệnh `/swarm` thật nhưng vẫn tự chia subagent khi tin bắt đầu bằng "/swarm"; hết hạn mức "You're out of Codex and Work usage" sau ~3–25 phút.
 
 ## 5. Thiết bị & công cụ kiểm thử
-- Note 9 (SM-N960N, Android 10, màn vỡ): `scripts/test/note9_ui_<ver>.ps1` (chạm theo nhãn uiautomator, cổng foreground), scrcpy để chủ dự án tự mở khoá.
+- Note 9 (SM-N960N, Android 10, màn vỡ): `scripts/test/note9_ui_<ver>.ps1` (chạm theo nhãn uiautomator, cổng foreground), máy không có khoá màn hình nên tự bật và vuốt mở (xem 05, mục 2).
 - AVD: `OOS_Android6_API23` (android6 x86_64), `YomiHub_TV_API34` (TV armeabi-v7a, thanh bên không có trong cây AX → D-pad/tọa độ), tắt bằng `adb -s emulator-XXXX emu kill`.
 - Tizen Studio 6.1 (`tizen.bat package -s yomihub`, `sdb`), Samsung UA55MU6500 cần Developer mode + DUID trong chứng chỉ.
 - Windows Setup.exe tự viết: không có chế độ im lặng, hộp "thành công" riêng.

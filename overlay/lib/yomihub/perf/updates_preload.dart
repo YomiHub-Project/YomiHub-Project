@@ -18,60 +18,102 @@ import 'package:mangayomi/utils/log/logger.dart';
 
 const int kUpdatePreloadChunk = 150;
 
-/// 0.6.3: mangas of the Updates rows, loaded off the UI thread by
-/// [preloadUpdateChapters]; refreshed on every emit (lastUpdate may change).
-final Map<int, Manga> kUpdateMangaCache = {};
+/// 0.7.4: how many of the newest updates a tab resolves and shows at first,
+/// and how many more it adds each time the reader nears the end of the list.
+const int kUpdateWindowStep = 300;
 
-/// Generation of the newest preload: a slower, older one must not overwrite
-/// [kUpdateMangaCache] with stale data.
-int _cacheGen = 0;
+/// 0.7.4: mangas of the Updates rows, one cache per tab.
+///
+/// Issue #4 (0.7.1, 14/12 22:22): "Giao diện bị treo 3.4 giây" right after
+/// "nạp 2531/2531 chương ở nền". Up to 0.7.3.1 all tabs shared one cache and
+/// one generation counter: when Comic, Film and Novel preloaded together, only
+/// the last one kept its mangas and the others read theirs again with
+/// getAllSync inside build().
+class UpdateTabCache {
+  final Map<int, Manga> mangas = {};
 
-/// Loads `chapter` of every [Update] that is not loaded yet, [chunk] at a time.
-/// Returns the same list (for `Stream.asyncMap`).
+  /// Rows this tab currently wants; grows while scrolling.
+  int window = kUpdateWindowStep;
+
+  /// Generation of the newest preload: a slower, older one must not overwrite
+  /// [mangas] with stale data.
+  int gen = 0;
+}
+
+final Map<ItemType, UpdateTabCache> _tabCaches = {};
+
+UpdateTabCache updateTabCache(ItemType type) =>
+    _tabCaches.putIfAbsent(type, UpdateTabCache.new);
+
+/// Newest first; rows without a valid date go last. Works on a copy.
+List<Update> sortUpdatesNewestFirst(List<Update> list) {
+  final keyed = [for (final u in list) (int.tryParse(u.date ?? '') ?? 0, u)];
+  keyed.sort((a, b) => b.$1.compareTo(a.$1));
+  return [for (final k in keyed) k.$2];
+}
+
+/// Sorts [list] newest first and resolves chapter + manga of the first
+/// [UpdateTabCache.window] rows, [chunk] at a time. Rows after the window stay
+/// unloaded until the screen asks for more with [growUpdateWindow].
 Future<List<Update>> preloadUpdateChapters(
-  List<Update> list, {
+  List<Update> list,
+  ItemType type, {
   int chunk = kUpdatePreloadChunk,
 }) async {
-  final gen = ++_cacheGen;
+  final sorted = sortUpdatesNewestFirst(list);
+  await _resolveWindow(sorted, updateTabCache(type), chunk);
+  return sorted;
+}
+
+/// Resolves the next [kUpdateWindowStep] rows of [sorted].
+Future<void> growUpdateWindow(List<Update> sorted, ItemType type) {
+  final cache = updateTabCache(type);
+  if (cache.window < sorted.length) cache.window += kUpdateWindowStep;
+  return _resolveWindow(sorted, cache, kUpdatePreloadChunk);
+}
+
+Future<void> _resolveWindow(
+  List<Update> sorted,
+  UpdateTabCache cache,
+  int chunk,
+) async {
+  final gen = ++cache.gen;
   final sw = Stopwatch()..start();
-  final pending = [for (final u in list) if (!u.chapter.isLoaded) u];
+  final wanted = sorted.take(cache.window).toList();
+  final pending = [for (final u in wanted) if (!u.chapter.isLoaded) u];
   for (var i = 0; i < pending.length; i += chunk) {
     final end = (i + chunk) > pending.length ? pending.length : i + chunk;
     await Future.wait([for (final u in pending.sublist(i, end)) _load(u)]);
+    if (gen != cache.gen) return; // a newer list or window took over
   }
-  // 0.6.3 (log 20/11 08:16: 891 ms frame on /updates although the chapters
-  // were preloaded): the screen also read every manga with getAllSync on the
-  // UI thread. Load them here with Isar's async API and keep them for build().
   try {
-    final ids = <int>{};
-    for (final u in list) {
-      final c = u.chapter.value;
-      final id = c?.mangaId;
-      if (id != null) ids.add(id);
-    }
-    // 0.6.3 review (Codex): rebuild the cache from THIS emit only – a deleted
-    // manga (null from Isar) or one that left the list must not linger.
+    final ids = <int>{
+      for (final u in wanted) ?u.chapter.value?.mangaId,
+    };
+    // Rebuilt from THIS list only: a deleted manga, or one that left the list,
+    // must not linger.
     final fresh = <int, Manga>{};
     if (ids.isNotEmpty) {
-      final ms = await isar.mangas.getAll(ids.toList());
-      for (final m in ms) {
+      for (final m in await isar.mangas.getAll(ids.toList())) {
         if (m?.id != null) fresh[m!.id!] = m;
       }
     }
-    if (gen == _cacheGen) {
-      kUpdateMangaCache
+    if (gen == cache.gen) {
+      cache.mangas
         ..clear()
         ..addAll(fresh);
     }
-  } catch (_) {
-    // the screen falls back to a synchronous read
+  } catch (e) {
+    AppLogger.log(
+      '[Hiệu năng] Trang Cập nhật: không đọc được danh sách truyện/phim: $e',
+      logLevel: LogLevel.warning,
+    );
   }
   if (sw.elapsedMilliseconds > 1500) {
     AppLogger.log(
-      '[Hiệu năng] Trang Cập nhật: nạp ${pending.length}/${list.length} chương ở nền mất ${sw.elapsedMilliseconds} ms (không chặn giao diện)',
+      '[Hiệu năng] Trang Cập nhật: nạp ${pending.length}/${sorted.length} chương ở nền mất ${sw.elapsedMilliseconds} ms (không chặn giao diện)',
     );
   }
-  return list;
 }
 
 Future<void> _load(Update u) async {

@@ -102,8 +102,8 @@ void main() {
     test('TV/anime-only: huy hiệu Cập nhật không đếm Truyện/Tiểu thuyết bị ẩn', () {
       final src = File('lib/modules/main_view/main_screen.dart').readAsStringSync();
       expect(src, contains('final tvOnly = isTv || kIsTvBuild || ref.watch(animeOnlyTvModeProvider);'));
-      expect(src, contains('hideManga: tvOnly || _isNavHidden("/MangaLibrary", hideItems)'));
-      expect(src, contains('hideNovel: tvOnly || _isNavHidden("/NovelLibrary", hideItems)'));
+      expect(src, contains('manga: tvOnly || _isNavHidden("/MangaLibrary", hideItems)'));
+      expect(src, contains('novel: tvOnly || _isNavHidden("/NovelLibrary", hideItems)'));
     });
   });
   group('0.7.3.1 – logo trong ứng dụng là ảnh gốc', () {

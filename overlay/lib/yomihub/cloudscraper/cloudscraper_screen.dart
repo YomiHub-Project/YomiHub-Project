@@ -1,3 +1,5 @@
+import 'package:mangayomi/modules/widgets/yh_radio_group.dart';
+import 'package:mangayomi/modules/widgets/tv_escapable_slider.dart';
 import 'package:mangayomi/yomihub/i18n/yomi_tr.dart';
 import 'dart:io';
 
@@ -79,7 +81,7 @@ class _CloudScraperScreenState extends State<CloudScraperScreen> {
           ),
           if (on) ...[
             _header(tr('Cách xác minh')),
-            RadioGroup<String>(
+            YhRadioGroup<String>(
               groupValue: CloudScraper.solver,
               onChanged: (v) =>
                   v == null ? null : _set(() => CloudScraper.solver = v),
@@ -224,27 +226,27 @@ class _CloudScraperScreenState extends State<CloudScraperScreen> {
             _header(tr('Thử lại')),
             ListTile(
               title: Text(tr('Số lần thử lại: {p0}', {'p0': CloudScraper.retries})),
-              subtitle: Slider(
+              subtitle: TvSliderKeys(child: Slider(
                 value: CloudScraper.retries.toDouble(),
                 min: 0,
                 max: 5,
                 divisions: 5,
                 label: '${CloudScraper.retries}',
                 onChanged: (v) => _set(() => CloudScraper.retries = v.round()),
-              ),
+              )),
             ),
             ListTile(
               title: Text(
                 tr('Chờ trước khi thử lại: {p0} s', {'p0': (CloudScraper.delayMs / 1000).toStringAsFixed(1)}),
               ),
-              subtitle: Slider(
+              subtitle: TvSliderKeys(child: Slider(
                 value: CloudScraper.delayMs.toDouble(),
                 min: 0,
                 max: 10000,
                 divisions: 20,
                 onChanged: (v) =>
                     _set(() => CloudScraper.delayMs = v.round()),
-              ),
+              )),
             ),
           ],
           _header(tr('Trang đã xác minh ({p0})', {'p0': sites.length})),

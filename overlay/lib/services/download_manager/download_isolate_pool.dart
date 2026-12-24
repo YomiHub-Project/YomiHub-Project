@@ -495,7 +495,7 @@ void _workerEntryPoint(SendPort mainPort) async {
     if (message is _WorkerTask) {
       try {
         if (message.type == _TaskType.fileDownload) {
-          await _processFileDownload(
+          await processFileDownload(
             message.params as FileDownloadParams,
             message.replyPort,
             httpClient,
@@ -515,7 +515,7 @@ void _workerEntryPoint(SendPort mainPort) async {
 }
 
 /// Process a file download
-Future<void> _processFileDownload(
+Future<void> processFileDownload(
   FileDownloadParams params,
   SendPort replyPort,
   Client client,
@@ -635,7 +635,9 @@ Future<void> _downloadFile(
         int lastPercent = -1;
         final progressWatch = Stopwatch()..start();
 
-        final file = File(pageUrl.fileName!);
+        // Under another name until it is whole: a film cut off half-way was
+        // taken for a finished one at the next try.
+        final file = File('${pageUrl.fileName!}.part');
         final sink = file.openWrite();
         try {
           // Idle timeout: if no bytes arrive for 30s the connection has
@@ -647,6 +649,11 @@ Future<void> _downloadFile(
               TimeoutException('Download stalled (no data for 30s)'),
             ),
           )) {
+            if (received == 0 && isNotAFilm(value)) {
+              throw DownloadPoolException(
+                '${Uri.parse(fileUrl).host} did not return a video file',
+              );
+            }
             sink.add(value);
             received += value.length;
             final percent = total > 0 ? (received / total * 100).toInt() : -1;
@@ -672,9 +679,22 @@ Future<void> _downloadFile(
           await sink.flush();
           await sink.close();
         }
+        if (received == 0 || received < total) {
+          throw DownloadPoolException(
+            'Incomplete file ($received of $total bytes)',
+          );
+        }
+        await file.rename(pageUrl.fileName!);
       }, 3);
     }
   } catch (e) {
+    if (itemType == ItemType.anime) {
+      try {
+        await File('${pageUrl.fileName!}.part').delete();
+      } catch (_) {
+        // never created
+      }
+    }
     throw DownloadPoolException(
       'Failed to process file: ${pageUrl.fileName!}',
       e,
@@ -717,6 +737,58 @@ Future<void> processM3u8Download(
   } else {
     replyPort.send(DownloadComplete());
   }
+}
+
+bool _startsWithText(List<int> head, String text) =>
+    String.fromCharCodes(
+      head.take(64),
+    ).replaceFirst('\u00EF\u00BB\u00BF', '').trimLeft().toLowerCase().startsWith(text);
+
+/// The first bytes of an HLS playlist.
+bool startsLikePlaylist(List<int> head) => _startsWithText(head, '#extm3u');
+
+/// A playlist or a web page: text that must not be saved as a film.
+bool isNotAFilm(List<int> head) =>
+    startsLikePlaylist(head) ||
+    _startsWithText(head, '<!doctype') ||
+    _startsWithText(head, '<html');
+
+/// Where the MPEG-TS packets start in a segment that a host disguised as a
+/// PNG, JPEG or GIF picture; 0 when [head] is an ordinary segment.
+int disguisedTsOffset(Uint8List head) {
+  bool starts(List<int> magic) {
+    if (head.length < magic.length) return false;
+    for (var i = 0; i < magic.length; i++) {
+      if (head[i] != magic[i]) return false;
+    }
+    return true;
+  }
+
+  if (!starts(const [0x89, 0x50, 0x4E, 0x47]) &&
+      !starts(const [0xFF, 0xD8, 0xFF]) &&
+      !starts(const [0x47, 0x49, 0x46, 0x38])) {
+    return 0;
+  }
+  for (var i = 4; i + 376 < head.length; i++) {
+    if (head[i] == 0x47 && head[i + 188] == 0x47 && head[i + 376] == 0x47) {
+      return i;
+    }
+  }
+  return 0;
+}
+
+Future<void> _stripImageHeader(File file) async {
+  final input = await file.open();
+  final Uint8List head;
+  try {
+    head = await input.read(64 * 1024);
+  } finally {
+    await input.close();
+  }
+  final offset = disguisedTsOffset(head);
+  if (offset == 0) return;
+  final bytes = await file.readAsBytes();
+  await file.writeAsBytes(Uint8List.sublistView(bytes, offset));
 }
 
 /// Download a TS segment
@@ -772,6 +844,7 @@ Future<void> _downloadSegment(
           );
           await partial.writeAsBytes(decrypted);
         }
+        await _stripImageHeader(partial);
         // Only complete, decrypted segments may be reused after a retry.
         await partial.rename(file.path);
       } catch (_) {

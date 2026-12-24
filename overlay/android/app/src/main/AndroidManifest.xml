@@ -89,6 +89,13 @@
                 <action android:name="android.net.VpnService" />
             </intent-filter>
         </service>
+        <!-- YomiHub 0.7.4: restarts the app when the old engine is gone -->
+        <activity
+            android:name=".YomiRestartActivity"
+            android:exported="false"
+            android:excludeFromRecents="true"
+            android:process=":yhrestart"
+            android:theme="@android:style/Theme.NoDisplay" />
         <activity
             android:name=".MainActivity"
             android:exported="true"
@@ -198,7 +205,23 @@
         <activity
             android:name="com.linusu.flutter_web_auth_2.CallbackActivity"
             android:exported="true">
+            <!-- YomiHub 0.7.4: the scheme-only filter also caught add-repo and
+                 add-button links, so Android asked "Open with" and the login
+                 entry did nothing. The redirect addresses in use come first
+                 (Trakt and Simkl redirect to mangayomi:// without a host); the
+                 catch-all has a lower priority than MainActivity. -->
             <intent-filter android:label="flutter_web_auth_2">
+                <action android:name="android.intent.action.VIEW" />
+                <category android:name="android.intent.category.DEFAULT" />
+                <category android:name="android.intent.category.BROWSABLE" />
+                <data android:scheme="mangayomi" />
+                <data android:host="success" />
+                <data android:host="oauth-callback" />
+                <data android:host="" />
+            </intent-filter>
+            <intent-filter
+                android:label="flutter_web_auth_2"
+                android:priority="-1">
                 <action android:name="android.intent.action.VIEW" />
                 <category android:name="android.intent.category.DEFAULT" />
                 <category android:name="android.intent.category.BROWSABLE" />

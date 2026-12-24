@@ -43,7 +43,7 @@ Future<void> pushMangaReaderView({
   _yhReaderNotice(
     context,
     tr(
-      'Nguồn "{source}" ({lang}) chưa được cài hoặc đang tắt nên không mở được chương. Vào Duyệt › Tiện ích để cài/bật lại nguồn, hoặc chuyển bộ sang nguồn khác.',
+      'Nguồn "{source}" ({lang}) chưa được cài hoặc đang tắt. Bật lại ở Duyệt › Nguồn › nút bộ lọc, hoặc chuyển bộ sang nguồn khác.',
       {'source': manga.source ?? '?', 'lang': manga.lang ?? '?'},
     ),
   );
@@ -53,10 +53,22 @@ Future<void> pushMangaReaderView({
   );
 }
 
+/// 0.7.4: a SnackBar only goes to the bell (0.7.2), so a tap that opens nothing
+/// looked dead. This answers the tap where it happened.
 void _yhReaderNotice(BuildContext context, String message) {
   if (!context.mounted) return;
-  ScaffoldMessenger.maybeOf(context)?.showSnackBar(
-    SnackBar(content: Text(message), duration: const Duration(seconds: 5)),
+  showDialog<void>(
+    context: context,
+    builder: (ctx) => AlertDialog(
+      content: Text(message),
+      actions: [
+        TextButton(
+          autofocus: true,
+          onPressed: () => Navigator.of(ctx).pop(),
+          child: Text(tr('Đóng')),
+        ),
+      ],
+    ),
   );
 }
 
@@ -82,7 +94,7 @@ void pushReplacementMangaReaderView({
     _yhReaderNotice(
       context,
       tr(
-        'Nguồn "{source}" ({lang}) chưa được cài hoặc đang tắt nên không mở được chương. Vào Duyệt › Tiện ích để cài/bật lại nguồn, hoặc chuyển bộ sang nguồn khác.',
+        'Nguồn "{source}" ({lang}) chưa được cài hoặc đang tắt. Bật lại ở Duyệt › Nguồn › nút bộ lọc, hoặc chuyển bộ sang nguồn khác.',
         {'source': manga.source ?? '?', 'lang': manga.lang ?? '?'},
       ),
     );

@@ -35,6 +35,8 @@ import 'package:mangayomi/utils/headers.dart';
 import 'package:mangayomi/utils/localized_message.dart';
 import 'package:mangayomi/utils/reg_exp_matcher.dart';
 import 'package:mangayomi/utils/utils.dart';
+import 'package:mangayomi/yomihub/i18n/yomi_tr.dart';
+import 'package:mangayomi/yomihub/notify/notification_center.dart' show YhNoticeKind;
 import 'package:path/path.dart' as p;
 import 'package:riverpod_annotation/riverpod_annotation.dart';
 part 'download_provider.g.dart';
@@ -145,7 +147,8 @@ Future<void> downloadChapter(
     };
     bool hasM3U8File = false;
     bool nonM3U8File = false;
-    M3u8Downloader? m3u8Downloader;
+    // One per server, in the order the source lists them.
+    var m3u8Downloaders = <M3u8Downloader>[];
 
     Future<void> exportCoverFromDownloadedPages() async {
       if (itemType != ItemType.manga) return;
@@ -305,7 +308,14 @@ Future<void> downloadChapter(
               hasM3U8File = true;
             } else if (value.$1.isNotEmpty) {
               final fallbackHasM3u8 = value.$1.any((e) => isM3u8Url(e.url) || isM3u8Url(e.originalUrl) || e.url.contains(".m3u") || e.originalUrl.contains(".m3u"));
-              if (fallbackHasM3u8) {
+              if (fallbackHasM3u8 ||
+                  (await Future.wait([
+                    for (final video in value.$1.take(4))
+                      M3u8Downloader.answersWithPlaylist(
+                        video.url,
+                        video.headers,
+                      ),
+                  ])).contains(true)) {
                 hasM3U8File = true;
                 nonM3U8File = false;
               } else {
@@ -321,15 +331,21 @@ Future<void> downloadChapter(
             if (videosUrls.isNotEmpty) {
               subtitles = videosUrls.first.subtitles;
               if (hasM3U8File) {
-                m3u8Downloader = M3u8Downloader(
-                  m3u8Url: videosUrls.first.url,
-                  downloadDir: chapterDirectory.path,
-                  headers: videosUrls.first.headers ?? {},
-                  subtitles: subtitles,
-                  subDownloadDir: subtitleDirectoryBase,
-                  fileName: p.join(mangaMainDirectory.path, "$chapterName.mp4"),
-                  chapter: chapter,
-                );
+                m3u8Downloaders = [
+                  for (final video in videosUrls)
+                    M3u8Downloader(
+                      m3u8Url: video.url,
+                      downloadDir: chapterDirectory.path,
+                      headers: video.headers ?? {},
+                      subtitles: video.subtitles,
+                      subDownloadDir: subtitleDirectoryBase,
+                      fileName: p.join(
+                        mangaMainDirectory.path,
+                        "$chapterName.mp4",
+                      ),
+                      chapter: chapter,
+                    ),
+                ];
               } else {
                 pageUrls = [PageUrl(videosUrls.first.url)];
               }
@@ -539,9 +555,28 @@ Future<void> downloadChapter(
         await setProgress(DownloadProgress(1, 1, itemType, isCompleted: true));
       }
     } else if (hasM3U8File) {
-      await m3u8Downloader?.download((progress) {
-        setProgress(progress);
-      });
+      for (final (i, downloader) in m3u8Downloaders.indexed) {
+        try {
+          lastPersistedPercent = -1;
+          await downloader.download((progress) {
+            setProgress(progress);
+          });
+          for (final failed in m3u8Downloaders.take(i)) {
+            await failed.discardPartial();
+          }
+          break;
+        } catch (e) {
+          if (i == m3u8Downloaders.length - 1 ||
+              isStorageFull(e) ||
+              isDownloadCancelled(chapter)) {
+            rethrow;
+          }
+          AppLogger.log(
+            '[Tải xuống] Máy chủ ${i + 1}/${m3u8Downloaders.length} không tải được tập "${chapter.name}", thử máy chủ kế tiếp: $e',
+            logLevel: LogLevel.warning,
+          );
+        }
+      }
     }
     if (callback != null) {
       callback();
@@ -555,7 +590,12 @@ Future<void> downloadChapter(
     if (isDownloadCancelled(chapter)) {
       await markDownloadFailed(chapter);
     } else {
-      botToast("Download failed: $e");
+      botToast(
+        tr('Không tải được: {p0}', {
+          'p0': '${chapter.name ?? ''} – ${shortDownloadError(e)}',
+        }),
+        kind: YhNoticeKind.error,
+      );
       await markDownloadFailed(chapter, e is MDownloaderException && e.originalError != null ? '${e.message}: ${e.originalError}' : e);
     }
     if (callback != null) callback();

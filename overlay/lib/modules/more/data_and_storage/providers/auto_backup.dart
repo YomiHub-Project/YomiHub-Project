@@ -10,6 +10,7 @@ import 'package:mangayomi/utils/log/logger.dart';
 import 'package:mangayomi/yomihub/prefs/yomi_prefs.dart';
 import 'package:riverpod_annotation/riverpod_annotation.dart';
 import 'package:path/path.dart' as p;
+import 'package:path_provider/path_provider.dart';
 part 'auto_backup.g.dart';
 
 @riverpod
@@ -79,9 +80,33 @@ bool isActiveMediaRoute(String? screen) {
       screen.startsWith('/novelReaderView');
 }
 
+/// 0.7.4: chờ bao lâu rồi thử lại khi một lần tự sao lưu không xong.
+const kAutoBackupRetryDelay = Duration(minutes: 30);
+
+/// Called every 5 minutes by the main screen.
+///
+/// 0.7.4: the keep-alive link is closed when a check ends. It used to stay
+/// open, so the finished provider was cached and every later `ref.read` got
+/// the old result: one check per app launch, and a backup skipped because a
+/// film was playing was not tried again until the app was restarted. While a
+/// check runs the link is held, so two ticks never start two backups.
 @riverpod
 Future<void> checkAndBackup(Ref ref) async {
-  ref.keepAlive();
+  final link = ref.keepAlive();
+  try {
+    await _checkAndBackup(ref);
+  } catch (e) {
+    // doBackUp đã ghi chi tiết; lịch đã được dời sang lần thử lại gần.
+    AppLogger.log(
+      '[Sao lưu] Tự sao lưu chưa xong, thử lại sau ${kAutoBackupRetryDelay.inMinutes} phút: $e',
+      logLevel: LogLevel.warning,
+    );
+  } finally {
+    link.close();
+  }
+}
+
+Future<void> _checkAndBackup(Ref ref) async {
   final settings = settingsRepository.current;
   final backupFrequency = _duration(settings.backupFrequency);
   if (backupFrequency == null || settings.startDatebackup == null) return;
@@ -91,7 +116,10 @@ Future<void> checkAndBackup(Ref ref) async {
   );
   if (!DateTime.now().isAfter(startDatebackup)) return;
   if (isActiveMediaRoute(CrashReports.screen)) return;
-  _setBackupFrequency(settings.backupFrequency!);
+  // 0.7.4: hẹn lần thử lại trước, chỉ hẹn đủ chu kỳ khi sao lưu xong. Trước
+  // đây lịch dời cả chu kỳ (tới 7 ngày) ngay cả khi lần sao lưu thất bại.
+  settingsRepository.update((s) => s.startDatebackup =
+      DateTime.now().add(kAutoBackupRetryDelay).millisecondsSinceEpoch);
   final storageProvider = StorageProvider();
   final backupLocation = ref.read(autoBackupLocationStateProvider).$2;
   Directory? backupDirectory;
@@ -119,15 +147,72 @@ Future<void> checkAndBackup(Ref ref) async {
       usable ? backupLocation : p.join(defaultDirectory!.path, "backup"),
     );
   }
-  final dir = automaticBackupDirectory(backupDirectory!.path);
-  if (dir == null) return;
-  await storageProvider.createDirectorySafely(dir.path);
+  final wanted = automaticBackupDirectory(backupDirectory!.path);
+  if (wanted == null) return;
+  final dir = await writableBackupDirectory(wanted);
+  await sweepStaleBackupTemps(dir.path);
   await ref.read(doBackUpProvider(
     list: ref.read(backupFrequencyOptionsStateProvider),
     path: dir.path,
     context: null,
   ).future);
+  // Người dùng có thể đã đổi hoặc tắt chu kỳ trong lúc đang sao lưu.
+  _setBackupFrequency(settingsRepository.current.backupFrequency ?? 0);
   await pruneOldBackups(dir.path);
+}
+
+/// Returns [dir] when the app can write there, else (Android only) the app's
+/// own external folder, which needs no permission.
+///
+/// 0.6.8 (TC068_TV_07 r5): Android 11+ TVs rarely grant "All files access".
+/// 0.7.4: shared with the automatic backup, which used to fail there on every
+/// run while the "Sao Lưu" button already fell back.
+Future<Directory> writableBackupDirectory(Directory dir) async {
+  try {
+    await StorageProvider().createDirectorySafely(dir.path);
+    final probe = File(p.join(dir.path, '.yh_write_test'));
+    await probe.writeAsString('ok', flush: true);
+    await probe.delete();
+    return dir;
+  } catch (_) {
+    if (!Platform.isAndroid) rethrow;
+    final ext = await getExternalStorageDirectory();
+    if (ext == null) rethrow;
+    final fb = Directory(p.join(ext.path, 'backup', 'autobackup'));
+    await fb.create(recursive: true);
+    AppLogger.logOnce(
+      'backup-dir-fallback',
+      '[Sao lưu] Không ghi được vào ${dir.path} (chưa cấp quyền truy cập mọi tệp?) – dùng thư mục của ứng dụng ${fb.path}',
+      logLevel: LogLevel.warning,
+    );
+    return fb;
+  }
+}
+
+// Tệp tạm của writeMangayomiBackupZip: JSON chưa nén (.backup.db) và zip dở.
+final _staleBackupTemp = RegExp(
+  r'^yomihub_\d{4}-\d{2}-\d{2}_\d{2}_\d{2}_\d{2}\.(?:\d{3}|\d{6})\.backup\.(?:db|partial)$',
+);
+
+/// 0.7.4: a backup cut short by the system killing the app leaves its
+/// unencrypted JSON behind. Removes such files once they are a day old.
+Future<void> sweepStaleBackupTemps(
+  String backupDirPath, {
+  Duration maxAge = const Duration(days: 1),
+}) async {
+  if (!p.isAbsolute(backupDirPath) ||
+      p.basename(p.normalize(backupDirPath)) != 'autobackup') {
+    return;
+  }
+  try {
+    final limit = DateTime.now().subtract(maxAge);
+    await for (final e in Directory(backupDirPath).list(followLinks: false)) {
+      if (e is! File || !_staleBackupTemp.hasMatch(p.basename(e.path))) continue;
+      try {
+        if ((await e.lastModified()).isBefore(limit)) await e.delete();
+      } catch (_) {}
+    }
+  } catch (_) {}
 }
 
 Directory? automaticBackupDirectory(String location) {

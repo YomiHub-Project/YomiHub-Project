@@ -202,7 +202,15 @@ class _MiniWindowState extends State<_MiniWindow> {
           if (_controls) _autoHide();
         },
         onDoubleTap: YomiMiniPlayer.expand,
-        onPanUpdate: (d) => setState(() => _pos = pos + d.delta),
+        // 0.7.4: from the latest place, not the last built one: a mouse sends
+        // several moves per frame and all but one were lost.
+        onPanUpdate: (d) => setState(() {
+          final next = (_pos ?? pos) + d.delta;
+          _pos = Offset(
+            next.dx.clamp(0, (size.width - _w).clamp(0, double.infinity)),
+            next.dy.clamp(pad.top, (size.height - h).clamp(pad.top, double.infinity)),
+          );
+        }),
         onPanEnd: (_) {
           // snap to the nearest side
           final p = _pos ?? pos;

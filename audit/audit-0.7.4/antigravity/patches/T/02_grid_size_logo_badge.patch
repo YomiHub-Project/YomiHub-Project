@@ -1,0 +1,408 @@
+diff --git a/tizen/index.html b/tizen/index.html
+index 4ab78ab..58b77b0 100644
+--- a/tizen/index.html
++++ b/tizen/index.html
+@@ -38,7 +38,7 @@
+     <aside id="sidebar" class="sidebar" role="navigation" aria-label="Điều hướng chính">
+       <div class="sidebar-brand">
+         <div class="brand-icon-box">
+-          <img src="assets/icon-glyph.png" class="brand-glyph" alt="YumiHub">
++          <img src="assets/icon.png" class="brand-glyph" alt="YumiHub">
+         </div>
+         <div class="brand-meta">
+           <div class="brand-name">YumiHub</div>
+@@ -115,6 +115,9 @@
+             <button type="button" id="btn-library-filter-toggle" class="chip-btn focusable" data-focusable="true" data-zone="toolbar" data-i18n="btn_filter_checkbox">
+               &#9745; Bộ lọc ô chọn
+             </button>
++            <button type="button" id="btn-library-gridsize" class="chip-btn focusable" data-focusable="true" data-zone="toolbar">
++              &#9638; Lưới: Vừa
++            </button>
+             <button type="button" id="btn-library-quick-backup" class="chip-btn quick-backup-btn focusable" data-focusable="true" data-zone="toolbar" data-i18n="btn_quick_backup">
+               &#128190; Sao lưu nhanh
+             </button>
+@@ -134,6 +137,10 @@
+               <button type="button" id="btn-lib-filter-close" class="btn-primary filter-mini-btn focusable" data-focusable="true" data-zone="toolbar" data-i18n="filter_close">Đóng bộ lọc</button>
+             </div>
+           </div>
++          <div class="filter-section">
++            <div class="filter-section-title" data-i18n="filter_grid_title">Kích thước lưới &amp; kệ phim (Ô chọn)</div>
++            <div id="lib-filter-density-grid" class="filter-checkbox-grid"></div>
++          </div>
+           <div class="filter-section">
+             <div class="filter-section-title" data-i18n="filter_sort_title">Sắp xếp (bấm lại ô đang chọn để đảo ↑ / ↓)</div>
+             <div id="lib-filter-sort-grid" class="filter-checkbox-grid"></div>
+@@ -264,6 +271,9 @@
+             <button type="button" id="btn-browse-filter-toggle" class="chip-btn focusable" data-focusable="true" data-zone="toolbar" data-i18n="btn_filter_checkbox">
+               &#9745; Bộ lọc ô chọn
+             </button>
++            <button type="button" id="btn-browse-gridsize" class="chip-btn focusable" data-focusable="true" data-zone="toolbar">
++              &#9638; Lưới: Vừa
++            </button>
+             <button type="button" id="btn-browse-repos-toggle" class="chip-btn focusable" data-focusable="true" data-zone="toolbar" data-i18n="btn_browse_repos">
+               Kho tiện ích
+             </button>
+@@ -278,6 +288,10 @@
+               <button type="button" id="btn-browse-filter-close" class="btn-primary filter-mini-btn focusable" data-focusable="true" data-zone="toolbar" data-i18n="filter_close">Đóng bộ lọc</button>
+             </div>
+           </div>
++          <div class="filter-section">
++            <div class="filter-section-title" data-i18n="filter_grid_title">Kích thước lưới &amp; kệ phim (Ô chọn)</div>
++            <div id="browse-filter-density-grid" class="filter-checkbox-grid"></div>
++          </div>
+           <div class="filter-section">
+             <div class="filter-section-title" data-i18n="filter_sort_title">Sắp xếp (bấm lại ô đang chọn để đảo ↑ / ↓)</div>
+             <div id="browse-filter-sort-grid" class="filter-checkbox-grid"></div>
+diff --git a/tizen/css/style.css b/tizen/css/style.css
+index bd1641d..e2a1767 100644
+--- a/tizen/css/style.css
++++ b/tizen/css/style.css
+@@ -94,14 +94,14 @@ button, input {
+   overflow: hidden;
+   border-radius: 0px;
+   box-shadow: 0 0 44px rgba(79, 163, 255, 0.48);
+-  background: #171823;
++  background: #FFFFFF;
+ }
+ 
+ .splash-logo-img {
+   width: 100%;
+   height: 100%;
+   display: block;
+-  object-fit: cover;
++  object-fit: contain;
+ }
+ 
+ .splash-badge {
+@@ -207,18 +207,20 @@ button, input {
+   width: 52px;
+   height: 52px;
+   border-radius: 14px;
+-  background: linear-gradient(135deg, #4FA3FF, #B36BFF);
++  background: #FFFFFF;
+   display: flex;
+   align-items: center;
+   justify-content: center;
+   margin-right: 14px;
+   flex-shrink: 0;
++  overflow: hidden;
+ }
+ 
+ .brand-glyph {
+-  width: 34px;
+-  height: 34px;
++  width: 100%;
++  height: 100%;
+   display: block;
++  object-fit: contain;
+ }
+ 
+ .brand-name {
+@@ -1566,6 +1568,18 @@ button, input {
+   border-radius: 6px;
+ }
+ 
++.movie-badge-inlib {
++  position: absolute;
++  bottom: 12px;
++  right: 10px;
++  background: rgba(0, 189, 166, 0.94);
++  color: #0B1024;
++  font-size: 13px;
++  font-weight: 800;
++  padding: 3px 9px;
++  border-radius: 6px;
++}
++
+ .movie-badge-scope.is-lib {
+   background: rgba(0, 189, 166, 0.9);
+   color: #0B1024;
+@@ -1821,14 +1835,50 @@ body.density-compact .movie-card-wrap {
+   width: 16.666%;
+ }
+ 
++body.density-compact .movie-poster-box {
++  height: 310px;
++}
++
++body.density-compact .tv-shelf-row .movie-card-wrap {
++  width: 184px;
++}
++
++body.density-compact .tv-shelf-row .movie-poster-box {
++  height: 268px;
++}
++
+ body.density-comfortable .movie-card-wrap {
+   width: 20%;
+ }
+ 
++body.density-comfortable .movie-poster-box {
++  height: 380px;
++}
++
++body.density-comfortable .tv-shelf-row .movie-card-wrap {
++  width: 220px;
++}
++
++body.density-comfortable .tv-shelf-row .movie-poster-box {
++  height: 318px;
++}
++
+ body.density-large .movie-card-wrap {
+   width: 25%;
+ }
+ 
++body.density-large .movie-poster-box {
++  height: 440px;
++}
++
++body.density-large .tv-shelf-row .movie-card-wrap {
++  width: 268px;
++}
++
++body.density-large .tv-shelf-row .movie-poster-box {
++  height: 380px;
++}
++
+ body.font-large .page-title {
+   font-size: 36px;
+ }
+diff --git a/tizen/js/app.js b/tizen/js/app.js
+index 63c9337..b73ba3a 100644
+--- a/tizen/js/app.js
++++ b/tizen/js/app.js
+@@ -335,6 +335,9 @@
+       html += '<div class="movie-poster-box">';
+       html += '<img class="movie-poster-img" src="' + escapeHtml(item.imageUrl) + '" alt="' + escapeHtml(item.name) + '">';
+       html += '<span class="movie-badge-ep">' + s.totalEps + ' ' + escapeHtml(t('episodes_unit')) + '</span>';
++      if (attrName === 'data-browse-id' && isMovieInLibrary(item.id)) {
++        html += '<span class="movie-badge-inlib">' + escapeHtml(t('badge_in_lib')) + '</span>';
++      }
+       if (s.resumeSec > 0) {
+         html += '<span class="movie-badge-resume">' + escapeHtml(t('history_resume_at', { time: root.YumiPlayer.formatTime(s.resumeSec) })) + '</span>';
+       }
+@@ -364,9 +367,78 @@
+     return count;
+   }
+ 
++  function getGridDensityLabel(density) {
++    var d = density || 'comfortable';
++    var raw = t('density_' + d);
++    var parenIdx = raw.indexOf('(');
++    return parenIdx > 0 ? raw.slice(0, parenIdx).trim() : raw;
++  }
++
++  function syncGridSizeButton(btnId) {
++    var btn = el(btnId);
++    if (!btn) return;
++    var cfg = root.YumiStorage.getSettings();
++    var lbl = getGridDensityLabel(cfg.tvDensity || 'comfortable');
++    btn.textContent = '\u25A6 ' + t('btn_grid_size', { size: lbl });
++  }
++
++  function cycleGridDensity(btnId) {
++    var order = ['compact', 'comfortable', 'large'];
++    var cfg = root.YumiStorage.getSettings();
++    var cur = cfg.tvDensity || 'comfortable';
++    var idx = order.indexOf(cur);
++    var next = order[(idx + 1) % order.length];
++    root.YumiStorage.saveSettings({ tvDensity: next });
++    applyVisualPreferences(root.YumiStorage.getSettings());
++    syncGridSizeButton('btn-library-gridsize');
++    syncGridSizeButton('btn-browse-gridsize');
++    if (state.tab === 'library') renderLibrary('#' + btnId);
++    else if (state.tab === 'browse') renderBrowse('#' + btnId);
++    if (root.YumiLogger) root.YumiLogger.info('Grid size changed: ' + next);
++    showToast(t('settings_saved_toast', { val: t('density_' + next) }));
++  }
++
++  function renderDensityCheckboxes(containerId, attrName, onPick) {
++    var grid = el(containerId);
++    if (!grid) return;
++    var cfg = root.YumiStorage.getSettings();
++    var cur = cfg.tvDensity || 'comfortable';
++    var opts = [
++      { id: 'compact', label: t('density_compact') },
++      { id: 'comfortable', label: t('density_comfortable') },
++      { id: 'large', label: t('density_large') }
++    ];
++    var html = '';
++    var i;
++    for (i = 0; i < opts.length; i++) {
++      var opt = opts[i];
++      var isSel = cur === opt.id;
++      html += '<button type="button" class="filter-cb-btn focusable' + (isSel ? ' is-checked' : '') + '" data-focusable="true" data-zone="toolbar" ' + attrName + '="' + opt.id + '">';
++      html += '<span class="filter-cb-box">' + (isSel ? '&#10003;' : '') + '</span>';
++      html += '<span>' + escapeHtml(opt.label) + '</span>';
++      html += '</button>';
++    }
++    grid.innerHTML = html;
++    var btns = grid.querySelectorAll('.filter-cb-btn');
++    for (i = 0; i < btns.length; i++) {
++      (function (btn) {
++        btn.addEventListener('click', function () {
++          var next = btn.getAttribute(attrName) || 'comfortable';
++          root.YumiStorage.saveSettings({ tvDensity: next });
++          applyVisualPreferences(root.YumiStorage.getSettings());
++          syncGridSizeButton('btn-library-gridsize');
++          syncGridSizeButton('btn-browse-gridsize');
++          if (root.YumiLogger) root.YumiLogger.info('Grid size changed: ' + next);
++          if (typeof onPick === 'function') onPick('[' + attrName + '="' + next + '"]');
++        });
++      })(btns[i]);
++    }
++  }
++
+   function renderLibraryFilterPanel(movies) {
+     var panel = el('library-filter-panel');
+     var toggleBtn = el('btn-library-filter-toggle');
++    syncGridSizeButton('btn-library-gridsize');
+     var activeCount = countActiveLibFilters();
+     if (toggleBtn) {
+       toggleBtn.textContent = t('btn_filter_checkbox') + (activeCount > 0 ? (' (' + activeCount + ')') : '');
+@@ -376,6 +448,10 @@
+     panel.className = state.libFilterOpen ? 'filter-panel' : 'filter-panel is-hidden';
+     if (!state.libFilterOpen) return;
+ 
++    renderDensityCheckboxes('lib-filter-density-grid', 'data-lib-density', function (sel) {
++      renderLibrary(sel);
++    });
++
+     var sortOpts = [
+       { id: 'recent', label: root.YumiI18n.getLang() === 'en' ? 'Recently Updated' : 'Mới cập nhật' },
+       { id: 'alpha', label: root.YumiI18n.getLang() === 'en' ? 'Title A-Z' : 'Tên phim A-Z' },
+@@ -970,6 +1046,9 @@
+         html += '<img class="movie-poster-img" src="' + escapeHtml(item.imageUrl) + '" alt="' + escapeHtml(item.name) + '">';
+         html += '<span class="movie-badge-ep">' + epsCount + ' ' + escapeHtml(t('episodes_unit')) + '</span>';
+         html += '<span class="movie-badge-scope' + (me.origin === 'library' ? ' is-lib' : '') + '">' + escapeHtml(scopeLbl) + '</span>';
++        if (me.origin !== 'library' && isMovieInLibrary(item.id)) {
++          html += '<span class="movie-badge-inlib">' + escapeHtml(t('badge_in_lib')) + '</span>';
++        }
+         html += '</div>';
+         html += '<div class="movie-card-body">';
+         html += '<div class="movie-card-title">' + escapeHtml(item.name) + '</div>';
+@@ -1397,6 +1476,7 @@
+   function renderBrowseFilterPanel(genreNames) {
+     var panel = el('browse-filter-panel');
+     var toggleBtn = el('btn-browse-filter-toggle');
++    syncGridSizeButton('btn-browse-gridsize');
+     var activeCount = 0;
+     var k;
+     for (k in state.browseGenreStates) {
+@@ -1410,6 +1490,10 @@
+     panel.className = state.browseFilterOpen ? 'filter-panel' : 'filter-panel is-hidden';
+     if (!state.browseFilterOpen) return;
+ 
++    renderDensityCheckboxes('browse-filter-density-grid', 'data-browse-density', function (sel) {
++      renderBrowse(sel);
++    });
++
+     var sortOpts = [
+       { id: 'name', label: root.YumiI18n.getLang() === 'en' ? 'Title A-Z' : 'Tên phim A-Z' },
+       { id: 'episodes', label: root.YumiI18n.getLang() === 'en' ? 'Episode Count' : 'Số tập' },
+@@ -1702,7 +1786,7 @@
+     }
+   }
+ 
+-  function renderBrowse() {
++  function renderBrowse(focusSelector) {
+     var catalog = state.browseCatalog;
+     var genresMap = { 'Tất cả': true };
+     var i;
+@@ -1842,6 +1926,7 @@
+           latRow.innerHTML = '<div class="shelf-empty-hint">' + escapeHtml(t('search_empty')) + '</div>';
+         }
+       }
++      restoreFocusIn(el('view-browse'), focusSelector);
+       return;
+     }
+ 
+@@ -1869,6 +1954,9 @@
+       html += '<div class="movie-poster-box">';
+       html += '<img class="movie-poster-img" src="' + escapeHtml(m.imageUrl) + '" alt="' + escapeHtml(m.name) + '">';
+       html += '<span class="movie-badge-ep">' + (m.episodes ? m.episodes.length : 1) + ' ' + escapeHtml(t('episodes_unit')) + '</span>';
++      if (isMovieInLibrary(m.id)) {
++        html += '<span class="movie-badge-inlib">' + escapeHtml(t('badge_in_lib')) + '</span>';
++      }
+       html += '</div>';
+       html += '<div class="movie-card-body">';
+       html += '<div class="movie-card-title">' + escapeHtml(m.name) + '</div>';
+@@ -1881,6 +1969,7 @@
+       grid.innerHTML = html;
+       bindBrowseCards(grid, catalog);
+     }
++    restoreFocusIn(el('view-browse'), focusSelector);
+   }
+ 
+   var DNS_PRESETS = {
+@@ -2532,6 +2621,13 @@
+       });
+     }
+ 
++    var libGridSizeBtn = el('btn-library-gridsize');
++    if (libGridSizeBtn) {
++      libGridSizeBtn.addEventListener('click', function () {
++        cycleGridDensity('btn-library-gridsize');
++      });
++    }
++
+     var libFilterClose = el('btn-lib-filter-close');
+     if (libFilterClose) {
+       libFilterClose.addEventListener('click', function () {
+@@ -2569,6 +2665,13 @@
+       });
+     }
+ 
++    var browseGridSizeBtn = el('btn-browse-gridsize');
++    if (browseGridSizeBtn) {
++      browseGridSizeBtn.addEventListener('click', function () {
++        cycleGridDensity('btn-browse-gridsize');
++      });
++    }
++
+     var browseFilterClose = el('btn-browse-filter-close');
+     if (browseFilterClose) {
+       browseFilterClose.addEventListener('click', function () {
+diff --git a/tizen/js/i18n.js b/tizen/js/i18n.js
+index 62cb466..e23f6f1 100644
+--- a/tizen/js/i18n.js
++++ b/tizen/js/i18n.js
+@@ -302,7 +302,10 @@
+       qb_latest: 'Sao lưu nhanh gần nhất: {name} ({movies} phim, {eps} tập, {bytes} B · {time})',
+       qb_empty: 'Chưa có bản Sao lưu nhanh nào. Bấm nút "Sao lưu nhanh" ngay trong Thư viện hoặc nút Xuất sao lưu phía trên.',
+       lbl_default_quality: 'Chất lượng video mặc định',
+-      qual_auto: 'Tự động (Auto)'
++      qual_auto: 'Tự động (Auto)',
++      btn_grid_size: 'Lưới: {size}',
++      filter_grid_title: 'Kích thước lưới & kệ phim (Ô chọn)',
++      badge_in_lib: '✓ Trong thư viện'
+     },
+     en: {
+       app_sub: 'Samsung TV',
+@@ -566,7 +569,10 @@
+       qb_latest: 'Latest quick backup: {name} ({movies} titles, {eps} eps, {bytes} B · {time})',
+       qb_empty: 'No quick backup snapshot yet. Press "Quick Backup" in Library or Export Backup above.',
+       lbl_default_quality: 'Default Video Quality',
+-      qual_auto: 'Auto (Best)'
++      qual_auto: 'Auto (Best)',
++      btn_grid_size: 'Grid: {size}',
++      filter_grid_title: 'Grid & Shelf Card Size (Checkboxes)',
++      badge_in_lib: '✓ In Library'
+     },
+     ja: {
+       app_sub: 'Samsung TV',
+diff --git a/tizen/js/splash.js b/tizen/js/splash.js
+index 81c56f7..b823a8c 100644
+--- a/tizen/js/splash.js
++++ b/tizen/js/splash.js
+@@ -56,7 +56,8 @@
+         logoWrap.style.borderRadius = (50 * eased).toFixed(2) + '%';
+       }
+       if (logoImg) {
+-        logoImg.style.transform = 'scale(' + (1 + 0.12 * eased).toFixed(3) + ')';
++        // 0.7.3.1/0.7.4 parity: show full original white-tile logo without zoom crop
++        logoImg.style.transform = 'none';
+       }
+ 
+       if (fill) {

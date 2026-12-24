@@ -11,7 +11,6 @@ import 'package:mangayomi/yomihub/cloud/cloud_backup_service.dart';
 import 'package:mangayomi/yomihub/i18n/yomi_tr.dart';
 import 'package:mangayomi/yomihub/prefs/yomi_prefs.dart';
 import 'package:path/path.dart' as p;
-import 'package:path_provider/path_provider.dart';
 import 'package:mangayomi/yomihub/notify/notification_center.dart';
 
 /// YomiHub 0.6.5 (sheet "YomiHub Update" mục 14): a "Sao Lưu" button in the
@@ -69,33 +68,6 @@ class YomiQuickBackup {
     return automaticBackupDirectory(p.join(def.path, 'backup'));
   }
 
-  /// 0.6.8 (TC068_TV_07 r5): Android 11+ TVs rarely grant "All files
-  /// access", so writing to /storage/emulated/0/YomiHub fails with
-  /// "Operation not permitted". Test the folder first and fall back to the
-  /// app's own external folder (Android/data/<app>/files/backup/autobackup),
-  /// which needs no permission.
-  static Future<Directory> _writableOrFallback(Directory dir) async {
-    try {
-      await StorageProvider().createDirectorySafely(dir.path);
-      final probe = File(p.join(dir.path, '.yh_write_test'));
-      await probe.writeAsString('ok', flush: true);
-      await probe.delete();
-      return dir;
-    } catch (e) {
-      if (!Platform.isAndroid) rethrow;
-      final ext = await getExternalStorageDirectory();
-      if (ext == null) rethrow;
-      final fb = Directory(p.join(ext.path, 'backup', 'autobackup'));
-      await fb.create(recursive: true);
-      AppLogger.logOnce(
-        'quick-backup-fallback',
-        '[Sao lưu] Không ghi được vào ${dir.path} (chưa cấp quyền truy cập mọi tệp?) – dùng thư mục của ứng dụng ${fb.path}',
-        logLevel: LogLevel.warning,
-      );
-      return fb;
-    }
-  }
-
   /// Runs a backup now. Returns the folder, or null when it failed.
   static Future<String?> run(WidgetRef ref, BuildContext context) async {
     // The widget may be disposed while the backup runs (user leaves the
@@ -127,7 +99,7 @@ class YomiQuickBackup {
       if (dir0 == null) {
         throw Exception(tr('Chưa có thư mục sao lưu dùng được – hãy chọn vị trí trong Sao Lưu & Khôi Phục.'));
       }
-      final dir = await _writableOrFallback(dir0);
+      final dir = await writableBackupDirectory(dir0);
       final cloud = CloudBackupService.instance;
       await cloud.load();
       final pending = cloud.providers.any((e) => e.isConnected && cloud.autoUpload(e));

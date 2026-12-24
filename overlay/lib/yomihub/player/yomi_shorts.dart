@@ -14,6 +14,8 @@ import 'package:mangayomi/models/manga.dart' show ItemType;
 import 'package:mangayomi/models/video.dart' as vid;
 import 'package:mangayomi/modules/more/settings/browse/providers/browse_state_provider.dart';
 import 'package:mangayomi/modules/widgets/manga_image_card_widget.dart';
+import 'package:mangayomi/modules/widgets/tv_pill.dart';
+import 'package:mangayomi/utils/platform_utils.dart';
 import 'package:mangayomi/services/get_filter_list.dart';
 import 'package:mangayomi/services/isolate_service.dart';
 import 'package:mangayomi/utils/log/logger.dart';
@@ -155,8 +157,55 @@ class _YomiShortsScreenState extends ConsumerState<YomiShortsScreen> {
     });
   }
 
+  // 0.7.4: remote control. Up/Down change the clip, OK pauses, Right goes to
+  // the side buttons, Left to the top bar (and back from the side buttons).
+  final _clipFocus = FocusNode(debugLabel: 'shortsClip');
+  final _sideFocus = FocusNode(debugLabel: 'shortsSide');
+  final _topFocus = FocusNode(debugLabel: 'shortsTop');
+
+  KeyEventResult _onClipKey(FocusNode node, KeyEvent e) {
+    if (e is KeyUpEvent) return KeyEventResult.ignored;
+    final k = e.logicalKey;
+    if (!node.hasPrimaryFocus) {
+      if (k != LogicalKeyboardKey.arrowLeft) return KeyEventResult.ignored;
+      node.requestFocus();
+      return KeyEventResult.handled;
+    }
+    if (k == LogicalKeyboardKey.arrowDown || k == LogicalKeyboardKey.arrowUp) {
+      final to = _index + (k == LogicalKeyboardKey.arrowDown ? 1 : -1);
+      if (to >= 0 && to < _clips.length) {
+        _pages.animateToPage(
+          to,
+          duration: const Duration(milliseconds: 300),
+          curve: Curves.easeOut,
+        );
+      }
+    } else if (k == LogicalKeyboardKey.arrowRight) {
+      _sideFocus.requestFocus();
+    } else if (k == LogicalKeyboardKey.arrowLeft) {
+      _topFocus.requestFocus();
+    } else if (tvIsSelectKey(k) || k == LogicalKeyboardKey.mediaPlayPause) {
+      if (e is KeyDownEvent) _togglePlay();
+    } else {
+      return KeyEventResult.ignored;
+    }
+    return KeyEventResult.handled;
+  }
+
+  bool _viewerPaused = false;
+
+  void _togglePlay() {
+    final p = _players[0];
+    _viewerPaused = p.state.playing;
+    _viewerPaused ? p.pause() : p.play();
+    setState(() {});
+  }
+
   @override
   void dispose() {
+    _clipFocus.dispose();
+    _sideFocus.dispose();
+    _topFocus.dispose();
     _completed?.cancel();
     for (final s in _errorSubs) {
       s.cancel();
@@ -354,17 +403,25 @@ class _YomiShortsScreenState extends ConsumerState<YomiShortsScreen> {
     if (resolved.tempFilePath != null) {
       _tempMediaFiles[p] = resolved.tempFilePath!;
     }
-    // 0.5.3: same network route (Tor / Mihon Proxy / custom proxy) as the
-    // extension that produced the URL – tokenised CDN links failed otherwise
+    // 0.5.3/0.7.4: same network route (Tor / Mihon Proxy / custom proxy),
+    // HTTP/2 bridge (/yh_h2) and DoH fallback (/yh_seg) for Shorts too.
+    final cleanHeaders = YomiSponsorBlock.clean(v.headers);
+    final playResource = resolved.isLocal
+        ? resolved.resource
+        : await YomiPlayerNet.resolveNetworkStreamUrl(
+            resolved.resource,
+            cleanHeaders,
+          );
+    if (!current()) return;
     final media = playbackMedia(
-      resolved.resource,
+      playResource,
       isLocal: resolved.isLocal,
-      httpHeaders: YomiSponsorBlock.clean(v.headers),
+      httpHeaders: cleanHeaders,
     );
     final proxied = await YomiPlayerNet.apply(
       p,
       widget.source.id,
-      url: resolved.resource,
+      url: playResource,
     );
     if (!current()) return;
     if (proxied) {
@@ -384,6 +441,7 @@ class _YomiShortsScreenState extends ConsumerState<YomiShortsScreen> {
   Future<void> _show(int index) async {
     if (!mounted || _clips.isEmpty) return;
     _index = index;
+    _viewerPaused = false;
     unawaited(ShortsStore.markSeen(widget.source, _clips[index].item.link));
     // the slot that already holds this clip becomes the current one
     final held = _loaded.indexOf(index);
@@ -452,19 +510,36 @@ class _YomiShortsScreenState extends ConsumerState<YomiShortsScreen> {
                   : const CircularProgressIndicator(),
             )
           else
-            PageView.builder(
-              controller: _pages,
-              scrollDirection: Axis.vertical,
-              itemCount: _clips.length,
-              onPageChanged: _show,
-              itemBuilder: (context, i) => _clipView(i),
+            Focus(
+              focusNode: _clipFocus,
+              canRequestFocus: isTv,
+              autofocus: isTv,
+              onKeyEvent: isTv ? _onClipKey : null,
+              child: PageView.builder(
+                controller: _pages,
+                scrollDirection: Axis.vertical,
+                itemCount: _clips.length,
+                onPageChanged: (i) {
+                  // The button that had the focus leaves with its page.
+                  if (isTv) _clipFocus.requestFocus();
+                  _show(i);
+                },
+                itemBuilder: (context, i) => _clipView(i),
+              ),
             ),
           SafeArea(
             child: Padding(
               padding: const EdgeInsets.symmetric(horizontal: 4),
-              child: Row(
+              child: CallbackShortcuts(
+                bindings: {
+                  if (isTv)
+                    const SingleActivator(LogicalKeyboardKey.arrowDown):
+                        _clipFocus.requestFocus,
+                },
+                child: Row(
                 children: [
                   IconButton(
+                    focusNode: _topFocus,
                     icon: const Icon(Icons.arrow_back, color: Colors.white),
                     onPressed: () => Navigator.pop(context),
                   ),
@@ -492,6 +567,7 @@ class _YomiShortsScreenState extends ConsumerState<YomiShortsScreen> {
                   ),
                 ],
               ),
+              ),
             ),
           ),
         ],
@@ -505,10 +581,7 @@ class _YomiShortsScreenState extends ConsumerState<YomiShortsScreen> {
     final playing = i == _index && slot >= 0;
     return GestureDetector(
       onTap: () {
-        if (i != _index) return;
-        final p = _players[0];
-        p.state.playing ? p.pause() : p.play();
-        setState(() {});
+        if (i == _index) _togglePlay();
       },
       onDoubleTap: () => pushToMangaReaderDetail(
         ref: ref,
@@ -534,6 +607,17 @@ class _YomiShortsScreenState extends ConsumerState<YomiShortsScreen> {
               controls: NoVideoControls,
               fit: BoxFit.contain,
               fill: Colors.transparent,
+            ),
+          if (playing && _viewerPaused && c.error == null)
+            const IgnorePointer(
+              child: Center(
+                child: Icon(
+                  Icons.play_arrow_rounded,
+                  size: 88,
+                  color: Colors.white70,
+                  shadows: [Shadow(blurRadius: 12)],
+                ),
+              ),
             ),
           if (c.error != null)
             Center(
@@ -590,7 +674,7 @@ class _YomiShortsScreenState extends ConsumerState<YomiShortsScreen> {
                       source: widget.source.name!,
                       sourceId: widget.source.id,
                       useMaterialRoute: true,
-                    )),
+                    ), focusNode: i == _index ? _sideFocus : null),
                 // YomiHub 0.1.9: Yêu thích (own category), Thêm vào thư viện
                 // (category picker), Tải xuống (right below it)
                 _side(
@@ -667,10 +751,13 @@ class _YomiShortsScreenState extends ConsumerState<YomiShortsScreen> {
     }
   }
 
-  Widget _side(IconData icon, String label, VoidCallback onTap, {Color color = Colors.white}) => Padding(
+  Widget _side(IconData icon, String label, VoidCallback onTap, {Color color = Colors.white, FocusNode? focusNode}) => Padding(
         padding: const EdgeInsets.only(bottom: 14),
         child: InkWell(
           onTap: onTap,
+          focusNode: focusNode,
+          focusColor: Colors.white38,
+          borderRadius: BorderRadius.circular(8),
           child: Column(
             children: [
               Icon(icon, color: color, size: 30, shadows: const [Shadow(blurRadius: 6)]),

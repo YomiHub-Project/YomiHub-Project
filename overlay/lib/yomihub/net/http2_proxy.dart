@@ -117,7 +117,7 @@ class YomiHttp2Proxy {
   static Map<String, String> decodeHeaders(String? enc) {
     if (enc == null || enc.isEmpty) return const {};
     try {
-      final decoded = jsonDecode(utf8.decode(base64Url.decode(enc)));
+      final decoded = jsonDecode(utf8.decode(base64Url.decode(base64Url.normalize(enc))));
       if (decoded is! Map) return const {};
       return {
         for (final e in decoded.entries)
@@ -152,6 +152,7 @@ class YomiHttp2Proxy {
             : null,
         timeoutSettings: const rhs.TimeoutSettings(
           connectTimeout: Duration(seconds: 15),
+          // Also what makes the Rust client offer HTTP/2 (`wants_http2`).
           keepAliveTimeout: Duration(seconds: 30),
         ),
         tlsSettings: rh.TlsSettings(verifyCertificates: !insecure),
@@ -186,6 +187,8 @@ class YomiHttp2Proxy {
     }
   }
 
+  static const Set<String> _rangeHeaders = {'range', 'if-range'};
+
   static const Set<String> _hopByHop = {
     'host',
     'connection',
@@ -197,8 +200,12 @@ class YomiHttp2Proxy {
     'upgrade',
   };
 
-  /// Rewrites relative/HTTP2-host URLs inside an `.m3u8` playlist so segments,
+  /// Rewrites every remote URL inside an `.m3u8` playlist so segments,
   /// variants, keys and init maps continue through `/yh_h2`.
+  ///
+  /// All hosts, not only the playlist's own: `streamc.xyz` keeps its segments
+  /// on numbered hosts that refuse HTTP/1.1 too. The bridge still falls back to
+  /// HTTP/1.1 for a host without HTTP/2.
   static String rewritePlaylist(
     String body,
     Uri base,
@@ -210,7 +217,7 @@ class YomiHttp2Proxy {
 
     bool shouldWrap(Uri u) =>
         (u.scheme == 'http' || u.scheme == 'https') &&
-        (u.host == base.host || isHttp2Host(u.host));
+        !YomiVpnState.isLoopbackHost(u.host);
 
     final lines = const LineSplitter().convert(body);
     final out = <String>[];
@@ -264,7 +271,11 @@ class YomiHttp2Proxy {
         ..followRedirects = true
         ..maxRedirects = 8;
 
+      // A playlist is rewritten below, so a byte range of the original would
+      // point at the wrong bytes: always fetch and answer the whole of it.
+      final playlistUrl = target.path.toLowerCase().endsWith('.m3u8');
       reqHeaders.forEach((k, v) {
+        if (playlistUrl && _rangeHeaders.contains(k.toLowerCase())) return;
         if (!_hopByHop.contains(k.toLowerCase())) {
           upstreamReq.headers[k] = v;
         }
@@ -277,6 +288,7 @@ class YomiHttp2Proxy {
         final v = request.headers.value(name);
         if (v != null &&
             v.isNotEmpty &&
+            !(playlistUrl && _rangeHeaders.contains(name)) &&
             !upstreamReq.headers.keys.any(
               (k) => k.toLowerCase() == name.toLowerCase(),
             )) {
@@ -319,6 +331,18 @@ class YomiHttp2Proxy {
             ? rewritePlaylist(text, effectiveBase, enc, port: activePort)
             : text;
         final encoded = utf8.encode(bodyText);
+        // The length and validators above describe the original file. With
+        // its `Content-Range` mpv stopped reading after that many bytes and
+        // took a 10-minute episode for a live stream (0.7.4).
+        if (response.statusCode == HttpStatus.partialContent) {
+          response.statusCode = HttpStatus.ok;
+        }
+        const [
+          HttpHeaders.contentRangeHeader,
+          HttpHeaders.acceptRangesHeader,
+          HttpHeaders.etagHeader,
+          HttpHeaders.lastModifiedHeader,
+        ].forEach(response.headers.removeAll);
         response.contentLength = encoded.length;
         responseStarted = true;
         response.add(encoded);

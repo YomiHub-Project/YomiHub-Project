@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:mangayomi/modules/widgets/yh_radio_group.dart';
 import 'package:mangayomi/models/manga.dart';
 import 'package:mangayomi/models/track.dart';
 import 'package:mangayomi/models/track_search.dart';
@@ -172,7 +173,7 @@ class _TrackerWidgetState extends ConsumerState<TrackerWidget> {
                           title: Text(l10n!.status),
                           content: SizedBox(
                             width: context.width(0.8),
-                            child: RadioGroup(
+                            child: YhRadioGroup(
                               groupValue: toTrackStatus(
                                 widget.trackRes.status,
                                 widget.itemType,

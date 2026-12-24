@@ -37,6 +37,9 @@ class DirectoryProbe {
   final Object? parentExistsError;
   final Object? statError;
 
+  /// The folder is there but the system refuses to list it.
+  final bool accessDenied;
+
   const DirectoryProbe({
     required this.path,
     required this.absolutePath,
@@ -48,6 +51,7 @@ class DirectoryProbe {
     required this.existsError,
     required this.parentExistsError,
     required this.statError,
+    this.accessDenied = false,
   });
 }
 
@@ -55,6 +59,34 @@ Future<ResolvedLocalDirectory> resolveLocalDirectoryPath(
   String dirPath, {
   required String logContext,
 }) async {
+  // 0.7.4 (Note 9): a card or USB drive that was taken out. Asking for the
+  // permission and trying every alternative path cannot bring it back, and
+  // wrote 130 log lines per scan.
+  final volume = removableVolumeRoot(dirPath);
+  if (Platform.isAndroid &&
+      volume != null &&
+      !await Directory(volume).exists()) {
+    debugPrint(
+      '[LocalLibraryScanner] $logContext skipped: storage not mounted: $volume',
+    );
+    final path = normalizePath(dirPath);
+    return ResolvedLocalDirectory(
+      path: dirPath,
+      probe: DirectoryProbe(
+        path: dirPath,
+        absolutePath: path,
+        normalizedPath: path,
+        parentPath: p.posix.dirname(path),
+        exists: false,
+        parentExists: false,
+        stat: null,
+        existsError: null,
+        parentExistsError: null,
+        statError: null,
+      ),
+    );
+  }
+
   var probe = await _probeLocalDirectory(dirPath);
   _logDirectoryProbe(logContext, 'initial', probe);
   if (probe.exists) {
@@ -109,10 +141,33 @@ Future<ResolvedLocalDirectory> resolveLocalDirectoryPath(
   return ResolvedLocalDirectory(path: dirPath, probe: probe);
 }
 
+/// `/storage/<volume>` for a path on an SD card or USB drive, else null.
+String? removableVolumeRoot(String path) {
+  final parts = path
+      .replaceAll(r'\', '/')
+      .split('/')
+      .where((part) => part.isNotEmpty)
+      .toList();
+  if (parts.length < 2 || parts.first != 'storage') return null;
+  if (parts[1] == 'emulated' || parts[1] == 'self') return null;
+  return '/storage/${parts[1]}';
+}
+
+/// The error raised when reading [dir], or null when it can be listed.
+Future<Object?> directoryListError(Directory dir) async {
+  try {
+    await dir.list(followLinks: false).isEmpty;
+    return null;
+  } catch (e) {
+    return e;
+  }
+}
+
 Future<DirectoryProbe> _probeLocalDirectory(String dirPath) async {
   final dir = Directory(dirPath);
   final parent = dir.parent;
   bool dirExists = false;
+  Object? listError;
   bool parentExists = false;
   FileStat? dirStat;
   Object? dirExistsError;
@@ -122,6 +177,14 @@ Future<DirectoryProbe> _probeLocalDirectory(String dirPath) async {
     dirExists = await dir.exists();
   } catch (e) {
     dirExistsError = e;
+  }
+  // 0.7.4: on Android a folder of an SD card / USB drive can "exist" and still
+  // refuse to be listed (errno 13). It was then scanned as an empty folder and
+  // reported as done; treat it as not accessible so the permission retry and
+  // the other paths below get their turn.
+  if (dirExists && Platform.isAndroid) {
+    listError = await directoryListError(dir);
+    if (listError != null) dirExists = false;
   }
   try {
     parentExists = await parent.exists();
@@ -141,7 +204,8 @@ Future<DirectoryProbe> _probeLocalDirectory(String dirPath) async {
     exists: dirExists,
     parentExists: parentExists,
     stat: dirStat,
-    existsError: dirExistsError,
+    existsError: dirExistsError ?? listError,
+    accessDenied: listError != null,
     parentExistsError: parentExistsError,
     statError: dirStatError,
   );

@@ -57,6 +57,11 @@ class YomiShareLink {
         _ => id.startsWith('@') ? 'https://www.youtube.com/$id' : 'https://www.youtube.com/channel/$id',
       };
     }
+    // 0.7.4: its episodes are saved as the bare video id.
+    if (RegExp(r'^[\w-]{11}$').hasMatch(l) &&
+        RegExp(r'(^|\.)youtube\.com$').hasMatch(Uri.tryParse(base)?.host ?? '')) {
+      return 'https://www.youtube.com/watch?v=$l';
+    }
     // "yhweb:" (site web player), "yh_..." internal prefixes
     l = l.replaceFirst(RegExp(r'^yhweb:'), '');
     if (RegExp(r'^https?://', caseSensitive: false).hasMatch(l)) {

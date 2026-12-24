@@ -66,6 +66,26 @@ class YomiBackupExtras {
   // (restoring torStartPending=true would count a crash that never happened).
   static const _runtimeKeys = {'torStartPending', 'torCrashStrikes'};
 
+  /// 0.7.4: danh sách kho tiện ích đi kèm bản sao lưu (mặc định bật).
+  static bool get includeRepos => YomiPrefs.get<bool>('backupExtensionRepos', true);
+
+  /// 0.7.4: các nhóm tiện ích đã hợp nhất đi kèm bản sao lưu (mặc định bật).
+  static bool get includeMergeGroups => YomiPrefs.get<bool>('backupMergeGroups', true);
+
+  static const _repoSettingsKeys = [
+    'mangaExtensionsRepo',
+    'animeExtensionsRepo',
+    'novelExtensionsRepo',
+  ];
+
+  /// Bảng Cài đặt cũng chứa danh sách kho – bỏ khỏi bản sao lưu khi tắt.
+  static void stripReposFromSettings(Map<String, dynamic> settings) {
+    if (includeRepos) return;
+    for (final k in _repoSettingsKeys) {
+      settings[k] = null;
+    }
+  }
+
   static dynamic _safe(dynamic v) {
     if (v == null || v is num || v is bool || v is String) return v;
     if (v is List) return v.map(_safe).toList();
@@ -93,11 +113,14 @@ class YomiBackupExtras {
     s ??= settingsRepository.currentOrNull;
     final out = <String, dynamic>{
       'version': 1,
-      'repos': {
-        'manga': (s?.mangaExtensionsRepo ?? []).map((e) => e.toJson()).toList(),
-        'anime': (s?.animeExtensionsRepo ?? []).map((e) => e.toJson()).toList(),
-        'novel': (s?.novelExtensionsRepo ?? []).map((e) => e.toJson()).toList(),
-      },
+      // 0.7.4: công tắc "Sao lưu kho tiện ích". Tắt → KHÔNG có khoá 'repos',
+      // restore hiểu là giữ nguyên kho đang có trên máy.
+      if (includeRepos)
+        'repos': {
+          'manga': (s?.mangaExtensionsRepo ?? []).map((e) => e.toJson()).toList(),
+          'anime': (s?.animeExtensionsRepo ?? []).map((e) => e.toJson()).toList(),
+          'novel': (s?.novelExtensionsRepo ?? []).map((e) => e.toJson()).toList(),
+        },
     };
     if (!hasExtensions) {
       try {
@@ -119,6 +142,7 @@ class YomiBackupExtras {
       }
     }
     final backupVpn = YomiPrefs.get<bool>('backupVpn', true);
+    final mergeGroups = includeMergeGroups;
     final data = <String, dynamic>{};
     for (final name in boxes) {
       // 0.5.3: "Sao lưu dữ liệu Booru App" switch in Sao Lưu & Đồng Bộ
@@ -144,6 +168,7 @@ class YomiBackupExtras {
         data[name] = {
           for (final k in box.keys)
             if (!_runtimeKeys.contains('$k') &&
+                (mergeGroups || name != 'yomihub_prefs' || '$k' != 'mergeGroups') &&
                 (backupVpn || name != 'yomihub_prefs' || !_vpnPrefKeys.contains('$k')) &&
                 (includeSensitive || !_sensitiveKeys.contains('$k')))
               '$k': _safe(box.get(k)),

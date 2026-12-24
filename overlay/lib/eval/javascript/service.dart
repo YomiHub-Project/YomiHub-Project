@@ -23,6 +23,8 @@ import 'package:mangayomi/eval/interface.dart';
 import 'package:mangayomi/yomihub/kotatsu/kotatsu_bridge.dart';
 
 class JsExtensionService implements ExtensionService {
+  static const Duration jsPromiseTimeout = Duration(seconds: 120);
+
   late JavascriptRuntime runtime;
   @override
   late Source source;
@@ -314,6 +316,7 @@ if (typeof yhText === 'undefined') {
       await runtime.evaluateAsync(
         'jsonStringify(() => extention.getHtmlContent(${jsonEncode(name)}, ${jsonEncode(url)}))',
       ),
+      timeout: jsPromiseTimeout,
     )).stringResult;
     return res;
   }
@@ -326,6 +329,7 @@ if (typeof yhText === 'undefined') {
       await runtime.evaluateAsync(
         'jsonStringify(() => extention.cleanHtmlContent(${jsonEncode(html)}))',
       ),
+      timeout: jsPromiseTimeout,
     )).stringResult;
     return res;
   }
@@ -380,7 +384,11 @@ if (typeof yhText === 'undefined') {
     );
     _throwIfError(evaluated, call);
 
-    final promised = await yomiHandleJsPromise(runtime, evaluated);
+    final promised = await yomiHandleJsPromise(
+      runtime,
+      evaluated,
+      timeout: jsPromiseTimeout,
+    );
     _throwIfError(promised, call);
 
     return jsonDecode(promised.stringResult) as T;

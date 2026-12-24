@@ -22,7 +22,7 @@ class YomiGhGroup {
 const yomiGithubProjects = <YomiGhGroup>[
   YomiGhGroup('Nền tảng & thư viện tích hợp trong YomiHub', [
     // 0.5.2: the only link of Project GitHub.xlsx (576 unique) still missing.
-    YomiGhProject('YomiHub – mã nguồn và bản phát hành (0.5.2)', [
+    YomiGhProject('YomiHub – mã nguồn và bản phát hành', [
       'https://github.com/kiritokmn1403/YomiHub-Project',
     ]),
     YomiGhProject('Mangayomi (nhân ứng dụng)', [
@@ -2006,7 +2006,7 @@ class _GithubProjectsScreenState extends State<GithubProjectsScreen> {
                     subtitle: Text(
                       p.scopeNote == null
                           ? p.urls.join('\n')
-                          : '${p.urls.join('\n')}\n${p.scopeNote}',
+                          : '${p.urls.join('\n')}\n${tr(p.scopeNote!)}',
                       style: const TextStyle(fontSize: 11),
                     ),
                     onTap: p.urls.isEmpty ? null : () => _open(p.urls.first),

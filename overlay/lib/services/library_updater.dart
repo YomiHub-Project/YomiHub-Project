@@ -13,6 +13,7 @@ import 'package:mangayomi/models/manga.dart';
 import 'package:mangayomi/repositories/manga_repository.dart';
 import 'package:mangayomi/repositories/settings_repository.dart';
 import 'package:mangayomi/services/update_errors_provider.dart';
+import 'package:mangayomi/yomihub/perf/coalesced_watch.dart';
 import 'package:mangayomi/yomihub/perf/perf_watchdog.dart';
 
 /// Tracks whether a library update is running and lets the UI request its
@@ -35,12 +36,19 @@ class LibraryUpdateState {
 class LibraryUpdateNotifier extends Notifier<LibraryUpdateState> {
   @override
   LibraryUpdateState build() => const LibraryUpdateState();
-  void begin() => state = const LibraryUpdateState(running: true);
+  void begin() {
+    yhBulkLibraryWrite = true;
+    state = const LibraryUpdateState(running: true);
+  }
+
   void requestCancel() {
     if (state.running) state = state.copyWith(cancelRequested: true);
   }
 
-  void end() => state = const LibraryUpdateState();
+  void end() {
+    yhBulkLibraryWrite = false;
+    state = const LibraryUpdateState();
+  }
 }
 
 final libraryUpdateProvider =
@@ -166,6 +174,8 @@ String _shortError(Object e) {
   return text.length > 300 ? '${text.substring(0, 300)}…' : text;
 }
 
+const _progressSlot = 'library-update';
+
 Future<void> updateLibrary({
   required WidgetRef ref,
   required BuildContext context,
@@ -187,6 +197,7 @@ Future<void> updateLibrary({
   bool isDark = container.read(themeModeStateProvider);
   botToast(
     context.l10n.updating_library("0", "0", "0"),
+    slot: _progressSlot,
     fontSize: 13,
     second: 30,
     alignY: !context.isTablet ? 0.85 : 1,
@@ -202,6 +213,7 @@ Future<void> updateLibrary({
       if (!context.mounted) return;
       botToast(
         context.l10n.updating_library(done, failed, total),
+        slot: _progressSlot,
         fontSize: 13,
         second: 10,
         alignY: !context.isTablet ? 0.85 : 1,

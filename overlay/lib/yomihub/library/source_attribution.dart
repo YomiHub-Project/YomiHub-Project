@@ -31,6 +31,8 @@ class YomiOrigin {
   }
 }
 
+typedef _SourceRow = ({int id, String name, String lang, ItemType itemType});
+
 /// YomiHub 0.2.2 – YomiHub Update: "Thêm tính năng xem trong các nguồn cục
 /// bộ và tải xuống, bộ truyện nào, phim nào thuộc nguồn nào thì tích hợp nó
 /// vào bộ extension đó" + "Khi tải truyện/phim xuống nhớ gắn nhãn
@@ -85,19 +87,18 @@ class YomiSourceAttribution {
     var found = 0;
     try {
       await open();
-      // 0.5.1: async (was findAllSync of every source with its script)
-      final installed = await isar.sources.filter().isAddedEqualTo(true).findAll();
-      final byName = <String, List<Source>>{};
-      for (final s in installed) {
-        byName.putIfAbsent(_norm(s.name ?? ''), () => []).add(s);
-      }
       final locals = await mangaRepository.getAllLocal();
-      // titles from real extensions, by normalised name + type
-      final online = <String, Manga>{};
-      for (final m in await isar.mangas.filter().not().sourceEqualTo('local').findAll()) {
-        if (m.isLocalArchive ?? false) continue;
-        online.putIfAbsent('${m.itemType.index}|${_norm(m.name ?? '')}', () => m);
+      // 0.7.4: runs twice in the first 25 s after launch. Without local titles
+      // there is nothing to match, and names are read as properties: whole rows
+      // carry every extension script and every stored cover, all of it decoded
+      // on the UI thread.
+      if (locals.isEmpty) return 0;
+      final byName = <String, List<_SourceRow>>{};
+      for (final s in await _installedSources()) {
+        byName.putIfAbsent(_norm(s.name), () => []).add(s);
       }
+      // titles from real extensions, by normalised name + type
+      final online = await _onlineTitles();
       for (final m in locals) {
         if (m.id == null) continue;
         YomiOrigin? o;
@@ -111,10 +112,10 @@ class YomiSourceAttribution {
           final cands = byName[_norm(name)];
           if (cands != null && cands.isNotEmpty) {
             final s = cands.firstWhere(
-              (c) => lang.isEmpty || (c.lang ?? '').toLowerCase() == lang && c.itemType == m.itemType,
+              (c) => lang.isEmpty || c.lang.toLowerCase() == lang && c.itemType == m.itemType,
               orElse: () => cands.firstWhere((c) => c.itemType == m.itemType, orElse: () => cands.first),
             );
-            o = YomiOrigin(s.name ?? name, s.lang ?? lang, s.id);
+            o = YomiOrigin(s.name, s.lang, s.id);
           } else if (mm != null) {
             // "<Source (LANG)>" of an extension that is not installed here
             o = YomiOrigin(name, lang, null);
@@ -122,7 +123,7 @@ class YomiSourceAttribution {
         }
         if (o == null) {
           final hit = online['${m.itemType.index}|${_norm(m.name ?? '')}'];
-          if (hit != null) o = YomiOrigin(hit.source ?? '', hit.lang ?? '', hit.sourceId);
+          if (hit != null) o = hit;
         }
         final old = _map[m.id!];
         if (o != null && (old == null || old.encode() != o.encode())) {
@@ -139,6 +140,37 @@ class YomiSourceAttribution {
     }
     return found;
   }
+
+  static Future<List<_SourceRow>> _installedSources() => isar.txn(() async {
+    final q = isar.sources.filter().isAddedEqualTo(true);
+    final ids = await q.idProperty().findAll();
+    final names = await q.nameProperty().findAll();
+    final langs = await q.langProperty().findAll();
+    final types = await q.itemTypeProperty().findAll();
+    return [
+      for (var i = 0; i < ids.length; i++)
+        (id: ids[i], name: names[i] ?? '', lang: langs[i] ?? '', itemType: types[i]),
+    ];
+  });
+
+  static Future<Map<String, YomiOrigin>> _onlineTitles() => isar.txn(() async {
+    final q = isar.mangas.filter().not().sourceEqualTo('local');
+    final names = await q.nameProperty().findAll();
+    final sources = await q.sourceProperty().findAll();
+    final langs = await q.langProperty().findAll();
+    final sourceIds = await q.sourceIdProperty().findAll();
+    final types = await q.itemTypeProperty().findAll();
+    final archives = await q.isLocalArchiveProperty().findAll();
+    final out = <String, YomiOrigin>{};
+    for (var i = 0; i < names.length; i++) {
+      if (archives[i] ?? false) continue;
+      out.putIfAbsent(
+        '${types[i].index}|${_norm(names[i] ?? '')}',
+        () => YomiOrigin(sources[i] ?? '', langs[i] ?? '', sourceIds[i]),
+      );
+    }
+    return out;
+  });
 
   /// Local + downloaded titles that belong to [source].
   static List<Manga> titlesOf(Source source, Set<int> downloadedChapterIds) {

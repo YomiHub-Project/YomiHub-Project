@@ -4,6 +4,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:mangayomi/l10n/generated/app_localizations.dart';
 import 'package:mangayomi/repositories/source_repository.dart';
+import 'package:mangayomi/yomihub/perf/nav_counts.dart';
 import 'package:mangayomi/models/manga.dart';
 import 'package:mangayomi/modules/more/settings/reader/providers/reader_state_provider.dart';
 import 'package:mangayomi/providers/l10n_providers.dart';
@@ -169,6 +170,20 @@ class _BrowseScreenState extends ConsumerState<BrowseScreen>
   }
 
   bool _isSearch = false;
+
+  void _closeSearch() {
+    setState(() => _isSearch = false);
+    _textEditingController.clear();
+  }
+
+  /// 0.7.4: Back closes the search field first; it used to leave the app.
+  Widget _backClosesSearch(Widget child) => PopScope(
+    canPop: !_isSearch,
+    onPopInvokedWithResult: (didPop, _) {
+      if (!didPop && _isSearch) _closeSearch();
+    },
+    child: child,
+  );
   bool _checkingExtensions = false;
 
   /// The top-bar action icons, which differ per tab (see #729): Sources =
@@ -188,12 +203,7 @@ class _BrowseScreenState extends ConsumerState<BrowseScreen>
                 _textEditingController.clear();
                 setState(() {});
               },
-              onPressed: () {
-                setState(() {
-                  _isSearch = false;
-                });
-                _textEditingController.clear();
-              },
+              onPressed: _closeSearch,
               controller: _textEditingController,
             )
           : Row(
@@ -501,9 +511,11 @@ class _BrowseScreenState extends ConsumerState<BrowseScreen>
 
     final l10n = l10nLocalizations(context)!;
     if (isTv) {
-      return _buildTvLayout(context, currentTab, isExtensionTab, l10n);
+      return _backClosesSearch(
+        _buildTvLayout(context, currentTab, isExtensionTab, l10n),
+      );
     }
-    return DefaultTabController(
+    return _backClosesSearch(DefaultTabController(
       animationDuration: Duration.zero,
       length: _types.length,
       child: Scaffold(
@@ -534,31 +546,9 @@ class _BrowseScreenState extends ConsumerState<BrowseScreen>
         ),
         body: TabBarView(controller: _tabBarController, children: _tabViews()),
       ),
-    );
+    ));
   }
 }
-
-final extensionUpdateCountProvider = StreamProvider.family<int, ItemType>((
-  ref,
-  itemType,
-) {
-  return sourceRepository
-      .watchActiveByItemType(itemType)
-      .map(
-        (list) => list
-            .where(
-              (element) =>
-                  (element.isAdded ?? false) &&
-                  !(element.isObsolete ?? false) &&
-                  compareVersions(
-                    element.version ?? '',
-                    element.versionLast ?? '',
-                  ) <
-                  0,
-            )
-            .length,
-      );
-});
 
 class ExtensionUpdateNumbersBadge extends ConsumerWidget {
   final ItemType itemType;
@@ -566,7 +556,11 @@ class ExtensionUpdateNumbersBadge extends ConsumerWidget {
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
-    final countAsync = ref.watch(extensionUpdateCountProvider(itemType));
+    final countAsync = ref.watch(
+      extensionUpdateCountsProvider.select(
+        (counts) => counts.whenData((c) => c[itemType] ?? 0),
+      ),
+    );
     return countAsync.when(
       data: (count) {
         if (count == 0) return const SizedBox.shrink();

@@ -212,10 +212,7 @@ class LibraryAppBar extends ConsumerWidget implements PreferredSizeWidget {
               )
             : IconButton(
                 splashRadius: 20,
-                onPressed: () {
-                  textEditingController.clear();
-                  onSearchToggle();
-                },
+                onPressed: onSearchToggle,
                 icon: const Icon(Icons.search),
               ),
         // Checkbox when searching library to ignore filters

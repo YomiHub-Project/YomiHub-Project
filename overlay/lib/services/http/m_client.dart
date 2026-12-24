@@ -64,6 +64,14 @@ class MClient {
   /// setting – used to retry requests the ISP's DNS refuses to resolve.
   static InterceptedClient dohFallback({bool showCloudFlareError = false}) =>
       init(showCloudFlareError: showCloudFlareError, forceDoh: true);
+
+  /// 0.7.4: a server that never answers used to hold a request until the
+  /// system gave up (21 s an address on Windows, two minutes on Android), so a
+  /// film with a few dead servers ended in an empty list after 100 s. Tor
+  /// needs longer to open a circuit.
+  static const directConnectTimeout = Duration(seconds: 15);
+  static const proxyConnectTimeout = Duration(seconds: 60);
+
   static Client httpClient({
     Map<String, dynamic>? reqcopyWith,
     rhttp.ClientSettings? settings,
@@ -99,7 +107,9 @@ class MClient {
           timeoutSettings: TimeoutSettings(
             connectTimeout: reqcopyWith?["connectTimeout"] != null
                 ? Duration(seconds: reqcopyWith?["connectTimeout"])
-                : null,
+                : torProxy == null
+                ? directConnectTimeout
+                : proxyConnectTimeout,
           ),
           tlsSettings: rhttp.TlsSettings(
             verifyCertificates: reqcopyWith?["verifyCertificates"] ?? false,
@@ -166,6 +176,8 @@ class MClient {
   static Client torClientFor(String tor, rhttp.ClientSettings? base) {
     try {
       final s = (base ?? rhttp.ClientSettings(throwOnStatusCode: false)).copyWith(
+        timeoutSettings: (base?.timeoutSettings ?? const TimeoutSettings())
+            .copyWith(connectTimeout: proxyConnectTimeout),
         proxySettings: rhttp.StaticProxy(url: tor, condition: rhttp.ProxyCondition.all),
       );
       final key = 'autotor|$tor|${base == null ? 'd' : identityHashCode(base)}';
@@ -1282,7 +1294,17 @@ class YomiAutoTorClient extends BaseClient {
     try {
       return await _inner.send(request);
     } catch (e, st) {
-      if (spare == null || !YomiAutoTor.safeToResend(request.method, e)) rethrow;
+      final noAnswer = YomiAutoTor.connectTimedOut(
+        e,
+        hasTotalTimeout:
+            _settings == null ||
+            _settings.timeout != null ||
+            _settings.timeoutSettings?.timeout != null,
+      );
+      if (spare == null ||
+          !(noAnswer || YomiAutoTor.safeToResend(request.method, e))) {
+        rethrow;
+      }
       try {
         final res = await MClient.torClientFor(tor!, _settings).send(spare);
         YomiAutoTor.remember(host, e);

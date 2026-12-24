@@ -161,7 +161,7 @@ Future<void> fetchSourcesList({
         } else {
           try {
             // 0.6.8: tolerate hand-edited indexes (trailing/missing commas).
-            decoded = YomiLenientJson.decode(req.body);
+            decoded = YomiLenientJson.decode(repoText(req));
           } catch (_) {
             decoded = null;
           }
@@ -393,11 +393,58 @@ Future<void> fetchSourcesList({
       }
     }
     final pendingNew = <Source>[];
+    final latestOnly = <int, String?>{};
+    // 0.7.4 (Note 9: 652 ms stalls in the first 45 s): versions are compared
+    // on a light index; a full row is read only when it has to change.
+    final known = await sourceRepository.versionIndexAsync();
+    final slice = Stopwatch()..start();
     for (var source in sourceList) {
       try {
-        var existingSource = await sourceRepository.findByIdAsync(
-          source.id!,
-        );
+        if (slice.elapsedMilliseconds > 8) {
+          await Future<void>.delayed(Duration.zero); // let a frame through
+          slice.reset();
+        }
+        final row = known[source.id!];
+        // 0.7.4: an extension that is not installed kept the name, version and
+        // address from the day the repository was added: RoPhim stayed "ended"
+        // in the list after its repository had fixed it. Only a newer version
+        // counts, so two repositories with the same id do not take turns.
+        if (row != null &&
+            !row.isAdded &&
+            compareVersions(row.version ?? '0', source.version ?? '0') < 0) {
+          final old = await sourceRepository.findByIdAsync(source.id!);
+          if (old != null &&
+              !(old.isAdded ?? false) &&
+              !(old.isLocal ?? false)) {
+            await _addNewSource(source, repo, itemType, pendingNew, old);
+          }
+          continue;
+        }
+        if (row != null &&
+            !row.badIcon &&
+            !(row.isAdded &&
+                compareVersions(row.version ?? '0', source.version ?? '0') <
+                    0)) {
+          continue;
+        }
+        // 0.7.4: nothing to install, only the newest version to note down.
+        // Written in one go below, and not at all when it is already known:
+        // each write made every screen that shows sources read them again.
+        if (row != null &&
+            !row.badIcon &&
+            (!autoUpdateExtensions ||
+                (source.sourceCodeUrl ?? '').isEmpty ||
+                IReaderBridge.isIReaderSource(source) ||
+                VBookBridge.isKnownEncrypted(
+                  source,
+                  repo: repo?.jsonUrl ?? repo?.name,
+                ))) {
+          if (row.versionLast != source.version) {
+            latestOnly[source.id!] = source.version;
+          }
+          continue;
+        }
+        var existingSource = await sourceRepository.findByIdAsync(source.id!);
         if (existingSource == null &&
             (source.sourceCodeLanguage == SourceCodeLanguage.aidoku ||
                 source.sourceCodeLanguage == SourceCodeLanguage.lnreader)) {
@@ -438,7 +485,11 @@ Future<void> fetchSourcesList({
             // YomiHub 0.2.1: a failed automatic update is an error in the
             // app log (it used to be a one-line "skipped" warning at most)
             _logUpdateFailure(source, repo, e, st, from: existingSource.version);
-            await sourceRepository.save(existingSource..versionLast = source.version);
+            if (existingSource.versionLast != source.version) {
+              await sourceRepository.save(
+                existingSource..versionLast = source.version,
+              );
+            }
           }
         } else {
           await sourceRepository.save(
@@ -454,6 +505,7 @@ Future<void> fetchSourcesList({
       }
     }
     await _flushNew(pendingNew);
+    await sourceRepository.setLatestVersions(latestOnly);
   }
 
   await checkIfSourceIsObsolete(sourceList, repo, itemType);
@@ -655,8 +707,13 @@ Future<String> _downloadCode(Source source, dynamic http) async {
       (source.sourceCodeLanguage == SourceCodeLanguage.mihon ||
           source.sourceCodeLanguage == SourceCodeLanguage.aidoku)
       ? base64.encode(req.bodyBytes)
-      : req.body;
+      : repoText(req);
 }
+
+/// 0.7.4: the text of a repository file. A mirror that names no charset made
+/// `Response.body` read it as Latin-1 ("Relay dự phòng" came out garbled).
+String repoText(Response r) =>
+    utf8.decode(r.bodyBytes, allowMalformed: true);
 
 /// YomiHub 0.2.1: new rows of a repository refresh are written in batches
 /// (keiyoushi / Kotatsu add 1 000+ rows; one write transaction per row on
@@ -670,7 +727,14 @@ Future<void> _flushNew(List<Source> pending) async {
   pending.clear();
 }
 
-Future<void> _addNewSource(Source source, Repo? repo, ItemType itemType, [List<Source>? pending]) async {
+/// [old] is the listed, not installed row this one replaces.
+Future<void> _addNewSource(
+  Source source,
+  Repo? repo,
+  ItemType itemType, [
+  List<Source>? pending,
+  Source? old,
+]) async {
   final newSource = Source()
     ..sourceCodeUrl = source.sourceCodeUrl
     ..id = source.id
@@ -697,6 +761,12 @@ Future<void> _addNewSource(Source source, Repo? repo, ItemType itemType, [List<S
     ..additionalParams = source.additionalParams
     ..repo = repo
     ..updatedAt = DateTime.now().millisecondsSinceEpoch;
+  if (old != null) {
+    newSource
+      ..isActive = old.isActive
+      ..isPinned = old.isPinned
+      ..lastUsed = old.lastUsed;
+  }
   if (pending != null) {
     pending.add(newSource);
     if (pending.length >= 150) await _flushNew(pending);
@@ -712,37 +782,35 @@ Future<void> checkIfSourceIsObsolete(
 ) async {
   if (sourceList.isEmpty) return;
 
-  final sources = await sourceRepository.getNonLocalByItemType(itemType);
-
-  if (sources.isEmpty) return;
-
-  final sourceIds = sourceList
-      .where((e) => e.id != null)
-      .map((e) => e.id!)
-      .toSet();
-
+  final sourceIds = sourceList.map((e) => e.id).nonNulls.toSet();
   if (sourceIds.isEmpty) return;
 
-  final toUpdate = <Source>[];
+  // 0.7.4: only the rows of this repository. Every refresh used to load all
+  // sources of the type with their code, once per repository, and also cleared
+  // the "obsolete" mark another repository had just set.
+  final rows = await sourceRepository.repoRowsLiteAsync(itemType, repo.jsonUrl);
+  final toFlip = <int, bool>{};
   final toDelete = <int>[];
-  for (var source in sources) {
-    final isNowObsolete =
-        !sourceIds.contains(source.id) && source.repo?.jsonUrl == repo.jsonUrl;
-
-    if (!(source.isAdded ?? false) && isNowObsolete) {
+  for (final row in rows) {
+    final isNowObsolete = !sourceIds.contains(row.id);
+    if (!row.isAdded && isNowObsolete) {
       // Not installed and gone from the repo: nothing to install, so
       // remove the dead row instead of leaving it in the browse list.
-      toDelete.add(source.id!);
-      continue;
-    }
-    if (source.isObsolete != isNowObsolete) {
-      source.isObsolete = isNowObsolete;
-      source.updatedAt = DateTime.now().millisecondsSinceEpoch;
-      toUpdate.add(source);
+      toDelete.add(row.id);
+    } else if (row.isObsolete != isNowObsolete) {
+      toFlip[row.id] = isNowObsolete;
     }
   }
-  if (toUpdate.isNotEmpty) {
-    await sourceRepository.putAll(toUpdate);
+  if (toFlip.isNotEmpty) {
+    final sources = await sourceRepository.getAllByIdsAsync(
+      toFlip.keys.toList(),
+    );
+    for (final source in sources) {
+      source
+        ..isObsolete = toFlip[source.id]
+        ..updatedAt = DateTime.now().millisecondsSinceEpoch;
+    }
+    await sourceRepository.putAll(sources);
   }
   if (toDelete.isNotEmpty) {
     await sourceRepository.deleteAll(toDelete);

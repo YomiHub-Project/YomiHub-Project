@@ -1,3 +1,4 @@
+import 'package:mangayomi/modules/widgets/yh_radio_group.dart';
 import 'package:mangayomi/yomihub/i18n/yomi_tr.dart';
 import 'package:flutter/material.dart';
 import 'package:mangayomi/yomihub/cloudscraper/cloudscraper_screen.dart';
@@ -102,7 +103,7 @@ class _GeneralStateScreen extends ConsumerState<GeneralScreen> {
               leading: const Icon(Icons.dns_outlined),
               title: Text(l10n.dns_over_https),
               subtitle: Text(
-                tr('{p0} · đã chuyển sang VPN & DNS › DNS', {'p0': doHState.enabled ? 'Đang bật' : 'Đang tắt'}),
+                tr('{p0} · đã chuyển sang VPN & DNS › DNS', {'p0': doHState.enabled ? tr('Đang bật') : tr('Đang tắt')}),
                 style: TextStyle(fontSize: 11, color: context.secondaryColor),
               ),
               trailing: const Icon(Icons.chevron_right),
@@ -489,7 +490,7 @@ class _GeneralStateScreen extends ConsumerState<GeneralScreen> {
         title: Text(context.l10n.auto_library_update),
         content: SizedBox(
           width: context.width(0.8),
-          child: RadioGroup(
+          child: YhRadioGroup(
             groupValue: current,
             onChanged: (value) {
               Navigator.pop(context);
