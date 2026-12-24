@@ -224,10 +224,15 @@ class _YomiWebPlayerState extends State<YomiWebPlayer> {
   function playQuietly(v) {
     v.muted = true;
     quiet.add(v);
-    v.play().then(() => setTimeout(() => {
+    v.play().then(() => soundOn(v)).catch(() => {});
+  }
+  function soundOn(v) {
+    setTimeout(() => {
       if (!quiet.has(v)) return;
       // Paused while still silent: that was the viewer, not the browser.
       if (v.paused) { quiet.delete(v); return; }
+      // YouTube's own player keeps its mute state and would restore it.
+      try { const y = document.getElementById('movie_player'); if (y && y.unMute) y.unMute(); } catch (e) {}
       v.muted = false;
       setTimeout(() => {
         if (!v.paused) { quiet.delete(v); return; }
@@ -235,7 +240,16 @@ class _YomiWebPlayerState extends State<YomiWebPlayer> {
         v.muted = true;
         v.play().catch(() => {});
       }, 150);
-    }, 400)).catch(() => {});
+    }, 400);
+  }
+  // YouTube's mobile page starts its video muted by itself. The viewer already
+  // pressed play in the app: turn the sound on once, then leave it to them.
+  let soundAsked = false;
+  function siteMuted(v) {
+    if (soundAsked || !v || v.tagName !== 'VIDEO') return;
+    if (!/(^|\.)youtube\.com$/.test(location.hostname)) return;
+    soundAsked = true;
+    if (v.muted && !quiet.has(v)) { quiet.add(v); soundOn(v); }
   }
   function tryPlay(force) {
     if (userPaused && !force) return;
@@ -347,7 +361,7 @@ class _YomiWebPlayerState extends State<YomiWebPlayer> {
     else if (d.yh === 'pos' && isTop) { try { window.flutter_inappwebview.callHandler('yhPos', d.t, d.d); } catch (x) {} }
   });
   document.addEventListener('pause', (e) => { if (e.isTrusted && e.target && e.target.tagName === 'VIDEO' && started && document.visibilityState === 'visible') userPaused = true; }, true);
-  document.addEventListener('playing', () => { started = true; userPaused = false; report(); }, true);
+  document.addEventListener('playing', (e) => { started = true; userPaused = false; report(); siteMuted(e.target); }, true);
   document.addEventListener('loadedmetadata', report, true);
   document.addEventListener('loadeddata', () => tryPlay(false), true);
   document.addEventListener('canplay', () => tryPlay(false), true);
