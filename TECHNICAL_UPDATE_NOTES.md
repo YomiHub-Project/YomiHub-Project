@@ -51,7 +51,7 @@ Chủ dự án yêu cầu tạo và duy trì tài liệu này ngày 25/10/2026. 
     - Đạt trên máy ảo: nâng cấp 0.6.2 lên 0.7.4, RoPhim (phát, phụ đề, tua, xoay, hình trong hình, đổi máy chủ), đọc LuotTruyen và nhớ trang, Tor toàn thiết bị (Chrome ngoài app đi qua Tor, tắt thì về IP cũ).
     - Đạt trên Windows r15: YouTube chuyển sang trang web, tự phát, giữ mốc.
     - Tải phim hỏng vì trình tải không đi cùng đường mạng với trình phát: nay dùng chung (`_routeSegments`), tự thử máy chủ kế tiếp, không nhận trang chặn làm phim, gỡ đầu tệp ảnh giả ở đoạn TS (`disguisedTsOffset`), lỗi ghi tên máy chủ và mã HTTP (`a57b954`). Chờ thử lại.
-    - Ảnh `s34.cc3t.net` hỏng vì luật đổi địa chỉ của Kiryuu khớp cả tên miền này: đã thu hẹp (`fa7364b`). Chờ thử lại.
+    - Ảnh `s34.cc3t.net` hỏng vì luật thêm dấu `/` còn thiếu sau tên miền đổi nó thành `s34.cc/3t.net`: nay chỉ áp dụng khi sau tên miền toàn chữ số (`fa7364b`). Chờ thử lại.
     - HLS nhảy quá mốc xem 12–20 giây: lệch hơn 3 giây thì lùi lại một lần (`YomiResumePolicy.backOff`, `3652360`). Chờ thử lại.
     - Link thêm kho mở bảng chọn ứng dụng: bộ lọc `CallbackActivity` trong AndroidManifest nay chỉ nhận đúng địa chỉ đăng nhập (`3652360`). Chờ thử lại.
     - Thoát trang YouTube kẹt ở Lịch sử và mất thanh điều hướng: trang web thay cả route bằng `Navigator.pushReplacement` nên go_router lệch. Nay trang web hiện ngay trong route `/animePlayerView` (`1539482`). Chờ thử lại ở r16.
