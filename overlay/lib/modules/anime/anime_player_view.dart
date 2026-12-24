@@ -1279,6 +1279,20 @@ mp.register_script_message('call_button_${button.id}_long', button${button.id}lo
       }
       _yhPosMovedAt = now;
       _yhLastPos = position;
+      if (_yhRestartAsked) {
+        if (position < const Duration(minutes: 1)) _yhRestartAsked = false;
+      } else if (_hasResumeTargetCompleted &&
+          YomiResumePolicy.fellBack(
+            last: _yhLastPlayed,
+            position: position,
+            total: _player.state.duration,
+          )) {
+        _yhUnmetTarget = _yhLastPlayed;
+        AppLogger.log(
+          '[Trình phát] Video quay về ${YomiResumePolicy.clock(position)} khi đang ở ${YomiResumePolicy.clock(_yhLastPlayed)} – giữ mốc cũ trong phút đầu – tập "${widget.episode.name}"',
+          logLevel: LogLevel.info,
+        );
+      }
       if (position >= YomiResumePolicy.minResume) _yhLastPlayed = position;
     }
     final currentSecs = position.inSeconds;
@@ -2244,6 +2258,9 @@ mp.register_script_message('call_button_${button.id}_long', button${button.id}lo
   /// tries it again, and the first seconds played from 0:00 do not replace it.
   Duration _yhUnmetTarget = Duration.zero;
 
+  /// The viewer pressed "play from the start": the old place may go.
+  bool _yhRestartAsked = false;
+
   /// Last position that was not a reset to 0.
   Duration _yhLastPlayed = Duration.zero;
   // Permission/font setup can pause the route before open(). The initial
@@ -2959,6 +2976,10 @@ mp.register_script_message('call_button_${button.id}_long', button${button.id}lo
               total,
               save: true,
             );
+            AppLogger.log(
+              '[Trình phát] Đã lưu vị trí ${YomiResumePolicy.clock(pos)} khi thoát – tập "${widget.episode.name}"',
+              logLevel: LogLevel.info,
+            );
           }
           await _streamController.setHistoryUpdate(
             elapsedSeconds: elapsedSeconds,
@@ -3586,7 +3607,11 @@ mp.register_script_message('call_button_${button.id}_long', button${button.id}lo
       // player, bypassing the PopScope that makes the remote Back hide the
       // panel first.
       onBack: _goBackToDetail,
-      onRestart: () => _player.seek(Duration.zero),
+      onRestart: () {
+        _yhRestartAsked = true;
+        _yhUnmetTarget = Duration.zero;
+        unawaited(_player.seek(Duration.zero));
+      },
       onSettings: () {
         // On TV the settings open as the docked side panel; phones/desktop keep
         // the bottom-sheet menu.
