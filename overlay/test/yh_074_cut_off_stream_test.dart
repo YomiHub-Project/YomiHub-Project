@@ -1,3 +1,5 @@
+import 'dart:io';
+
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
@@ -62,6 +64,15 @@ void main() {
     expect(at(0, 634, 634), const Duration(seconds: 33));
     expect(at(0, 0, 634), const Duration(seconds: 33));
     expect(at(0, 52, 0), const Duration(seconds: 52));
+  });
+
+  test('the web player takes over inside the player route', () {
+    // go_router keeps a route that Navigator replaced: the navigation bar
+    // stayed hidden and the old player was built again (Windows, 24/12).
+    final src = File('lib/modules/anime/anime_player_view.dart').readAsStringSync();
+    expect(src, contains('widget.onWebPlayer(servers);'));
+    expect(RegExp(r'YomiWebPlayer\(').allMatches(src).length, 2);
+    expect(src, isNot(contains('MaterialPageRoute(\n        builder: (_) =>\n            YomiWebPlayer')));
   });
 
   testWidgets('on a TV the arrows move through a radio group and OK selects', (t) async {
