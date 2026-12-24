@@ -73,7 +73,8 @@ EN = block('What’s new in', 'December 24, 2026', 'Improvements &amp; new featu
 
 def index(r, vi):
     s = rd(r)
-    s = one(s, '<meta name="description" content="YomiHub 0.7.3.1', '<meta name="description" content="YomiHub 0.7.4')
+    if vi: s = one(s, '<meta name="description" content="YomiHub 0.7.3.1', '<meta name="description" content="YomiHub 0.7.4')
+    else: s = one(s, 'content="YomiHub 0.7.1 brings', 'content="YomiHub 0.7.4 brings')
     a = '<p class="shelf-note">' + ('Bản' if vi else 'Version') + ' 0.7.3.1: <a href="https://github.com/YomiHub-Project/YomiHub-Project/releases/tag/v0.7.3.1">'
     s = one(s, a, a.replace('0.7.3.1', '0.7.4'))
     s = one(s, 'Các mục 0.7.3, 0.7.2,' if vi else 'Items from 0.7.2,', 'Các mục 0.7.3.1, 0.7.3, 0.7.2,' if vi else 'Items from 0.7.3.1, 0.7.3, 0.7.2,')
