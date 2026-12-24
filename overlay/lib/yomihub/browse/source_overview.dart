@@ -93,6 +93,11 @@ class YhSourceLibraryIndex {
   }
 }
 
+/// The built-in "Local source" row, which has no extension code behind it.
+/// `Source.isLocal` is something else: an extension written on this device.
+bool isLocalFolderSource(Source source) =>
+    source.name == 'local' && (source.lang ?? '').isEmpty;
+
 class YhSourceOverviewScreen extends ConsumerStatefulWidget {
   const YhSourceOverviewScreen({super.key, required this.source});
   final Source source;
@@ -118,7 +123,7 @@ class _YhSourceOverviewScreenState
   List<dynamic> get _filters {
     if (identical(_filtersFor, source)) return _filtersCache;
     _filtersFor = source;
-    if (source.isLocal == true) return _filtersCache = const <dynamic>[];
+    if (isLocalFolderSource(source)) return _filtersCache = const <dynamic>[];
     try {
       return _filtersCache = getFilterList(source: source);
     } catch (_) {
@@ -212,14 +217,14 @@ class _YhSourceOverviewScreenState
               extra: (source, ''),
             ),
           ),
-          if (source.isLocal != true)
+          if (!isLocalFolderSource(source))
             IconButton(
               key: const ValueKey('yh_source_overview_webview'),
               tooltip: context.l10n.open_in_browser,
               icon: const Icon(Icons.public),
               onPressed: () => _openWebView(context),
             ),
-          if (source.isLocal != true)
+          if (!isLocalFolderSource(source))
             IconButton(
               key: const ValueKey('yh_source_overview_settings'),
               tooltip: context.l10n.settings,
