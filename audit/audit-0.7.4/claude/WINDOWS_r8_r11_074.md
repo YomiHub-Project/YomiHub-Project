@@ -95,3 +95,16 @@ Lưu ý: công cụ chụp màn hình từng ẩn cửa sổ WebView2; chỉ lư
 | YouTube mở lại từ mốc, sang trang web, tự phát | ĐẠT | bấm khoảng 10:42:39, trang phát 10:42:54 ở 00:58; chưa nghe được tiếng thật |
 | Mốc xem YouTube | ĐẠT | mở lại từ 1:23, trang phát ở 01:28 |
 | Thoát khỏi trang web | LỖI CHẶN | mất thanh điều hướng, kẹt ở Lịch sử; mở phim khác rồi thoát thì phim cũ mở lại |
+
+## r16 Windows (0cc7da5, thử 13:51–13:57)
+
+| Mục | Kết quả | Số đo / ghi chú |
+|---|---|---|
+| YouTube chạy rồi tự sang trang web | ĐẠT | trang phát tiếp ở 01:38 (ngắt 01:33) và 02:12 (ngắt 02:07) |
+| Thoát trang YouTube về Lịch sử (hai lượt, cửa sổ thường) | ĐẠT | đủ thanh điều hướng |
+| Mở phim khác rồi Quay lại | ĐẠT | Rìu Vàng tập 10, YouTube không tự mở lại |
+| Thoát trang YouTube khi đang toàn màn hình | ĐẠT | cửa sổ về cỡ cũ, đủ thanh điều hướng, một lượt |
+| Tua tay 10:06 về khoảng 0:20, thoát, mở lại | ĐẠT | lưu 00:31, mở lại ở 31 giây (nhật ký 13:55:14 và 13:55:31) |
+| Tên máy chủ RoPhim | LỖI NHỎ | "Relay dự phòng" bị vỡ dấu; mã nguồn tiện ích đúng dấu |
+
+Hình trong trang web không kiểm được ở lượt này: công cụ chụp ẩn cửa sổ WebView2, chỉ dựa vào nhật ký. Chưa nghe tiếng.
