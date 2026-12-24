@@ -64,6 +64,8 @@ Chủ dự án yêu cầu tạo và duy trì tài liệu này ngày 25/10/2026. 
     - TV: trang web dùng được điều khiển từ xa (OK phát/dừng, Trái/Phải tua 10 giây, Lên/Xuống mở thanh nút); Short dùng được Lên/Xuống, OK, Phải tới các nút bên, Trái tới thanh trên. Back ở ô tìm ngôn ngữ tiện ích chỉ đóng ô tìm.
     - Không làm theo: bỏ thử lại với mã 403/404 (C-08), vì chính việc thử lại đã sửa lỗi 40 giây của a.kvp726.com. Để sau 0.7.4: C-12, C-13, C-14, giữ OK để thêm nhanh vào thư viện ở Đề xuất và Tìm kiếm toàn cục.
     - Kiểm: 39 tệp test liên quan, chỉ `yh_056` không đạt (có từ trước); lệnh tua và phát/dừng của trang web chạy đúng trong Chromium.
+  - *r16 (24/12 13:00–14:00):* xem phim đã tải khi mất mạng đạt (45 phút, tua được). Windows: thoát trang YouTube 3/3 lần về Lịch sử còn thanh điều hướng, tua từ 10:06 về 0:20 rồi thoát ở 0:31, mở lại đúng 0:31. Hình trong trang web chưa kiểm được vì công cụ chụp ẩn phần đó.
+    - Tên máy chủ RoPhim vỡ dấu: tệp của kho tiện ích đọc bằng `Response.body` (Latin-1 khi máy chủ không ghi bảng mã); nay luôn đọc UTF-8 (`repoText`). Tiện ích đã lưu sai chỉ đúng lại sau khi cập nhật.
   - *Note 9 (24/12 09:16):* adb báo "offline" dù Windows vẫn thấy máy; chủ dự án cho bỏ thử trên Note 9, chuyển sang trình mô phỏng Android. Lần cuối thử trên Note 9 là r8; mọi thay đổi sau đó chưa kiểm trên máy thật.
   - *Giao diện chờ khoá ghi:* lưu lịch sử khi đang phát dùng `writeTxnQ` (khoá bị giữ 1,5 s: đứng 1507 ms còn 23 ms, đo trên Linux). `backfillMissingClientIds` ghi theo đợt 500 dòng.
   - *Cập nhật:* mỗi tab một bộ nhớ đệm, nạp 300 dòng rồi nạp thêm khi cuộn. *Thư viện:* gộp việc đọc lại mỗi 3 giây khi đang cập nhật; đóng ô tìm kiếm thì bỏ lọc. *Thông báo:* tiến độ cập nhật thư viện chỉ một dòng.
