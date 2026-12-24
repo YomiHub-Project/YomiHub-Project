@@ -321,3 +321,8 @@ un_058_main.ps1) cần hỗ trợ tham số lọc bước (-RunSteps) kết hợ
 - **Ảnh chụp màn hình đen không chứng minh phim đen, cũng không bác bỏ:** đối chiếu cùng một tập với một cấu hình khác trên cùng máy.
 - **`flutter test --total-shards` chia theo từng test, không theo tệp:** tệp có các test nối tiếp nhau (`yh_063_bookshelf_test.dart`) sẽ hỏng giả. Muốn chạy song song thì chia danh sách tệp.
 - **Trong `testWidgets`, luồng và `Timer` thật bị treo:** test logic không có giao diện thì dùng `test`.
+- **Không gọi `setState` của widget cha trong `dispose()` của widget con:** bản release không báo lỗi, nhưng widget cha bị đánh dấu chờ vẽ mà không có khung nào được hẹn, nên giao diện đứng luôn. Bản debug báo "setState() called when widget tree was locked".
+- **Chuyển từ trình phát gốc sang trang web phải khoá trước, dừng sau:** đặt cờ "đang rời" ngay dòng đầu, trước mọi `await`, để lỗi tới muộn, hết phim hay đổi máy chủ không mở thêm lần nữa.
+- **Trình duyệt dừng phim khi script bật tiếng mà người dùng chưa thao tác:** phát tắt tiếng rồi `muted = false` làm phim dừng. Kiểm `v.paused` sau khi bật tiếng, nếu dừng thì chạy tiếp không tiếng.
+- **Test với dữ liệu đúng dạng đã lưu:** test YouTube dùng link đầy đủ nên đạt, còn tập thật lưu mã video trần nên hỏng. Lấy mẫu từ tiện ích, không tự nghĩ ra.
+- **adb "offline" khác "unauthorized":** "offline" là điện thoại không trả lời, đừng nhắc chủ dự án bấm Cho phép.

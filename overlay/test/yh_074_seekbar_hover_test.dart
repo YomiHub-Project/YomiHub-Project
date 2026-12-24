@@ -78,4 +78,19 @@ void main() {
     expect(fit(900), const Duration(seconds: 900));
     expect(fit(1397, Duration.zero), const Duration(seconds: 1397));
   });
+
+  test('a seek that lands far past the place goes back once', () {
+    Duration? back(int target, int position, int since) =>
+        YomiResumePolicy.backOff(
+          target: Duration(seconds: target),
+          position: Duration(seconds: position),
+          sinceSeek: Duration(seconds: since),
+        );
+    expect(back(1696, 1720, 2), const Duration(seconds: 1670));
+    expect(back(1696, 1700, 2), isNull);
+    expect(back(1696, 1706, 9), isNull, reason: 'it simply played on');
+    expect(back(1696, 1400, 2), isNull);
+    expect(back(1696, 2400, 2), isNull, reason: 'the viewer went there');
+    expect(back(12, 30, 1), isNull);
+  });
 }

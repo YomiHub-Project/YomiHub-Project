@@ -719,6 +719,44 @@ Future<void> processM3u8Download(
   }
 }
 
+/// Where the MPEG-TS packets start in a segment that a host disguised as a
+/// PNG, JPEG or GIF picture; 0 when [head] is an ordinary segment.
+int disguisedTsOffset(Uint8List head) {
+  bool starts(List<int> magic) {
+    if (head.length < magic.length) return false;
+    for (var i = 0; i < magic.length; i++) {
+      if (head[i] != magic[i]) return false;
+    }
+    return true;
+  }
+
+  if (!starts(const [0x89, 0x50, 0x4E, 0x47]) &&
+      !starts(const [0xFF, 0xD8, 0xFF]) &&
+      !starts(const [0x47, 0x49, 0x46, 0x38])) {
+    return 0;
+  }
+  for (var i = 4; i + 376 < head.length; i++) {
+    if (head[i] == 0x47 && head[i + 188] == 0x47 && head[i + 376] == 0x47) {
+      return i;
+    }
+  }
+  return 0;
+}
+
+Future<void> _stripImageHeader(File file) async {
+  final input = await file.open();
+  final Uint8List head;
+  try {
+    head = await input.read(64 * 1024);
+  } finally {
+    await input.close();
+  }
+  final offset = disguisedTsOffset(head);
+  if (offset == 0) return;
+  final bytes = await file.readAsBytes();
+  await file.writeAsBytes(Uint8List.sublistView(bytes, offset));
+}
+
 /// Download a TS segment
 Future<void> _downloadSegment(
   TsInfo ts,
@@ -772,6 +810,7 @@ Future<void> _downloadSegment(
           );
           await partial.writeAsBytes(decrypted);
         }
+        await _stripImageHeader(partial);
         // Only complete, decrypted segments may be reused after a retry.
         await partial.rename(file.path);
       } catch (_) {

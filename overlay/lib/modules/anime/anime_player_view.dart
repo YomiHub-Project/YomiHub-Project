@@ -2164,6 +2164,7 @@ mp.register_script_message('call_button_${button.id}_long', button${button.id}lo
     final until = began.add(const Duration(seconds: 45));
     final hardLimit = began.add(const Duration(minutes: 3));
     var tries = 0;
+    var backedOff = false;
     var reached = false;
     var baseline = Duration.zero;
     var baselineAt = began;
@@ -2192,6 +2193,24 @@ mp.register_script_message('call_button_${button.id}_long', button${button.id}lo
       final advancing = st.position != lastPos;
       lastPos = st.position;
       if (advancing) lastMoveAt = now;
+      if (tries > 0 && !backedOff && advancing && st.position != start) {
+        final back = YomiResumePolicy.backOff(
+          target: start,
+          position: st.position,
+          sinceSeek: now.difference(baselineAt),
+        );
+        if (back != null) {
+          AppLogger.log(
+            '[Trình phát] Nguồn tua quá mốc (${YomiResumePolicy.clock(st.position)} thay cho ${YomiResumePolicy.clock(start)}): lùi về ${YomiResumePolicy.clock(back)}',
+            logLevel: LogLevel.info,
+          );
+          backedOff = true;
+          start = back;
+          tries = 0;
+          reached = false;
+          okSince = null;
+        }
+      }
       final step = YomiResumePolicy.step(
         target: start,
         position: st.position,

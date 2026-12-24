@@ -10,6 +10,7 @@ import 'dart:isolate';
 import 'package:flutter/foundation.dart';
 import 'package:mangayomi/models/chapter.dart';
 import 'package:mangayomi/models/video.dart';
+import 'package:http/http.dart' as http;
 import 'package:mangayomi/services/http/m_client.dart';
 import 'package:mangayomi/services/http/rhttp/src/model/settings.dart';
 import 'package:mangayomi/services/download_manager/m3u8/models/download.dart';
@@ -18,6 +19,7 @@ import 'package:mangayomi/services/download_manager/download_isolate_pool.dart';
 import 'package:mangayomi/services/download_manager/m_downloader.dart';
 import 'package:mangayomi/utils/extensions/string_extensions.dart';
 import 'package:mangayomi/utils/log/logger.dart';
+import 'package:mangayomi/yomihub/player/player_net.dart';
 import 'package:path/path.dart' as path;
 import 'package:convert/convert.dart';
 
@@ -136,10 +138,15 @@ class M3u8Downloader {
     }
   }
 
+  @visibleForTesting
+  Future<List<TsInfo>> segmentsForTest() async => (await _getTsList()).$1;
+
   Future<(List<TsInfo>, Uint8List?, Uint8List?, int?)> _getTsList() async {
     try {
       final (playlistUri, m3u8Body) = await _getMediaPlaylist();
-      final tsList = _parseTsList(playlistUri, m3u8Body);
+      final tsList = await _routeSegments(
+        _parseTsList(playlistUri, m3u8Body),
+      );
       final mediaSequence = _extractMediaSequence(m3u8Body);
 
       _log("Total TS files to download: ${tsList.length}");
@@ -335,6 +342,49 @@ class M3u8Downloader {
     }
   }
 
+  /// 0.7.4: fetches [url] by the route the player would take. A film that
+  /// played could not be downloaded, because only the player knew about hosts
+  /// that answer HTTP/2 alone or whose name the ISP blocks.
+  Future<http.Response> _get(String url) async {
+    Future<http.Response> send() async => httpClient.get(
+      Uri.parse(await YomiPlayerNet.resolveNetworkStreamUrl(url, headers)),
+      headers: headers,
+    );
+    final response = await send();
+    if (response.statusCode == 403 &&
+        await YomiPlayerNet.checkNeedsHttp2On403(url, headers: headers)) {
+      return send();
+    }
+    return response;
+  }
+
+  /// Segments often live on another host than the playlist: one probe per host
+  /// decides the route of all its segments.
+  Future<List<TsInfo>> _routeSegments(List<TsInfo> segments) async {
+    final routed = <String, bool>{};
+    final out = <TsInfo>[];
+    for (final ts in segments) {
+      final host = YomiPlayerNet.originOf(ts.url).host;
+      if (!routed.containsKey(host)) {
+        if (routed.length < 6) {
+          await YomiPlayerNet.checkNeedsHttp2On403(ts.url, headers: headers);
+        }
+        routed[host] =
+            await YomiPlayerNet.resolveNetworkStreamUrl(ts.url, headers) !=
+            ts.url;
+      }
+      out.add(
+        routed[host]!
+            ? TsInfo(
+                ts.name,
+                await YomiPlayerNet.resolveNetworkStreamUrl(ts.url, headers),
+              )
+            : ts,
+      );
+    }
+    return out;
+  }
+
   Future<String> _getM3u8Body(String url) async {
     if (isDataUri(url)) {
       final decoded = decodeDataM3u8Uri(url);
@@ -347,9 +397,16 @@ class M3u8Downloader {
     if (await localFile.exists()) {
       return await localFile.readAsString();
     }
-    final response = await httpClient.get(Uri.parse(url), headers: headers);
-    if (response.statusCode != 200) {
-      throw M3u8DownloaderException('Failed to load m3u8 body');
+    final response = await _get(url);
+    final host = YomiPlayerNet.originOf(url).host;
+    if (response.statusCode != 200 && response.statusCode != 206) {
+      throw M3u8DownloaderException(
+        'Failed to load m3u8 body from $host (HTTP ${response.statusCode})',
+      );
+    }
+    // A block page answered with 200 was read as a list of segments.
+    if (!response.body.contains('#EXT')) {
+      throw M3u8DownloaderException('$host did not return an m3u8 playlist');
     }
     return response.body;
   }
@@ -363,7 +420,14 @@ class M3u8Downloader {
     // interpreting playlist entries as TS segments.
     for (var depth = 0; depth < 5; depth++) {
       final variantUrl = selectM3u8VariantUrl(playlistUri.toString(), body);
-      if (variantUrl == null) return (playlistUri, body);
+      if (variantUrl == null) {
+        // The bridge may hand over the original list: relative entries belong
+        // to the original address, not to 127.0.0.1.
+        final base = playlistUri.scheme.startsWith('http')
+            ? YomiPlayerNet.originOf(playlistUri.toString())
+            : playlistUri;
+        return (base, body);
+      }
       playlistUri = Uri.parse(variantUrl);
       body = await _withRetry(() => _getM3u8Body(playlistUri.toString()));
     }
@@ -402,7 +466,7 @@ class M3u8Downloader {
           break;
         }
         final response = await _withRetry(
-          () => httpClient.get(Uri.parse(keyUrl), headers: headers),
+          () => _get(keyUrl),
         );
         if (response.statusCode == 200) {
           return (Uint8List.fromList(response.bodyBytes), iv);

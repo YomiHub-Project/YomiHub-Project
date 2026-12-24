@@ -39,6 +39,15 @@ Chủ dự án yêu cầu tạo và duy trì tài liệu này ngày 25/10/2026. 
     - RoPhim: phim lưu từ bản cũ giữ link kiểu cũ, kho tiện ích 0.1.4 (PR #1 của YomiHub-Extension-Repo) tự đổi sang link mới. Mạng thật: `run-tests` rophim đạt đủ 6 bước.
     - Máy chủ phim bị chặn DNS (a.kvp726.com): khi lần tải danh sách phát đầu bị từ chối, cầu `/yh_hls` đẩy trình phát về tên miền mà chỉ cầu phân giải được, mất 40 giây mới phát. Nay cầu tự tải lại tối đa 3 lần, hỏng hẳn mới báo lỗi, và nhật ký ghi mã HTTP (test `yh_074_blocked_playlist_test.dart`).
     - Windows r11: Tor nối được trong thư mục có dấu cách; 4 phim RoPhim đã lưu phát lại được khi bật Tor.
+  - *Thử r12–r14 trên Windows (24/12 08:00–09:30):*
+    - RoPhim khi tắt Tor: 4 phim đã lưu phát được. Tua xa 12 lần trên 3 phim lúc máy không dựng gì: có hình lại sau 1,5–2,5 giây, nên lần đứng 25 giây ở 07:35 có thể do máy đang dựng (chưa chứng minh). Khi bật Tor, Trùm Cuối tập 05 mất khoảng 35 giây vì máy chủ đầu trả 404 qua Tor.
+    - RoPhim liệt kê mỗi tập hai lần (hai nhóm máy chủ), app giữ link nhóm sau nên chỉ còn "Server Embed". Kho tiện ích giữ một link cho mỗi số tập, ưu tiên nhóm đầu, và lấy các máy chủ khác từ nút đổi máy chủ trên trang xem. Đạt trên r12.
+    - Mốc xem 14:56 thành 0:08 (gặp một lần, chưa rõ nguyên nhân): khi video tự về phút đầu, mốc cũ được giữ trong phút đầu và có nhật ký; lúc thoát cũng ghi mốc đã lưu (`YomiResumePolicy.fellBack`).
+    - Thanh điều khiển không hiện lại sau khi bấm thanh tua rồi để yên chuột: `CustomSeekBar.dispose()` gọi `setState` của widget cha lúc cây đang khoá, widget cha kẹt ở trạng thái chờ vẽ. Có từ 0.4.4. r13 đạt 5/5 lần.
+    - Máy chủ ngắn hơn mốc cũ (23:18 so với 24:14) làm hình đứng ở cuối: nay phát từ 35 giây trước cuối (`fitTarget`). r13 đạt.
+    - Khung "Không phát được video" nằm lại trên phim đang chạy vì lỗi của máy chủ cũ tới muộn: nay ẩn khi hình đã chạy tiến quá 1 giây (`YhPlayerOpenState.clearWhilePlaying`). Chờ thử lại.
+    - YouTube bị ngắt ở khoảng 0:50: tập lưu bằng mã video trần nên không nhận ra là YouTube; trang web mở hai lần vì trình phát gốc còn sống; phim không tự chạy vì trình duyệt dừng phim khi script bật tiếng mà chưa có thao tác. Nay chuyển đúng một lần, không chờ 12 giây, và lệnh phát trên Windows gửi kèm thao tác người dùng (`Runtime.evaluate` với `userGesture`). Tái hiện và kiểm bằng Chromium trên Linux; chờ thử lại ở r15.
+  - *Note 9 (24/12 09:16):* adb báo "offline" dù Windows vẫn thấy máy; chủ dự án cho bỏ thử trên Note 9, chuyển sang trình mô phỏng Android. Lần cuối thử trên Note 9 là r8; mọi thay đổi sau đó chưa kiểm trên máy thật.
   - *Giao diện chờ khoá ghi:* lưu lịch sử khi đang phát dùng `writeTxnQ` (khoá bị giữ 1,5 s: đứng 1507 ms còn 23 ms, đo trên Linux). `backfillMissingClientIds` ghi theo đợt 500 dòng.
   - *Cập nhật:* mỗi tab một bộ nhớ đệm, nạp 300 dòng rồi nạp thêm khi cuộn. *Thư viện:* gộp việc đọc lại mỗi 3 giây khi đang cập nhật; đóng ô tìm kiếm thì bỏ lọc. *Thông báo:* tiến độ cập nhật thư viện chỉ một dòng.
   - *Làm mới kho:* so phiên bản trên chỉ mục nhẹ (1.500 nguồn: 1488 ms còn 72 ms, Linux); dấu "lỗi thời" không bị kho khác xoá.

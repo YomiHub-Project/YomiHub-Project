@@ -182,6 +182,23 @@ class YomiResumePolicy {
     return lastPlayed > Duration.zero && !atEnd ? lastPlayed : stored;
   }
 
+  /// 0.7.4: an HLS seek may land at the start of the next segment, up to 25 s
+  /// past the place reached (RoPhim, 24/12), and that scene was lost. Where to
+  /// seek once more so that a few seconds are seen again instead; null when the
+  /// landing is close enough.
+  static Duration? backOff({
+    required Duration target,
+    required Duration position,
+    required Duration sinceSeek,
+  }) {
+    final over = position - target;
+    if (over > landSlack || over - sinceSeek <= const Duration(seconds: 3)) {
+      return null;
+    }
+    final back = target - over - const Duration(seconds: 2);
+    return back >= minResume ? back : null;
+  }
+
   /// 0.7.4: servers cut the same episode differently (24:14 on one, 23:18 on
   /// another). A place in the last seconds of this server, or past its end,
   /// left the picture standing; start a little earlier instead.
