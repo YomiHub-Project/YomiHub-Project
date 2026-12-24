@@ -78,3 +78,12 @@ Sai số các số đo tua xa khoảng 1 giây (chụp ở 1,5 và 2,5 giây).
 | Thanh điều khiển sau khi tua | r13 | ĐẠT | 5/5 lần, cả khi bật/tắt toàn màn hình bằng F |
 | Mốc cũ dài hơn máy chủ đang mở | r13 | ĐẠT | "Máy chủ này chỉ dài 23:16: phát tiếp từ 22:41 thay cho 23:18", chạy sau ~6 giây |
 | Dòng "Đã lưu vị trí … khi thoát" | r13 | ĐẠT | đúng 06:46 và 23:18 |
+
+## r14 Windows (6bf9607, dựng 09:20)
+
+| Mục | Kết quả | Số đo / ghi chú |
+|---|---|---|
+| YouTube quá 1 phút | LỖI | trang YouTube mở đúng phim, không có hộp cookie, nhưng không tự phát; trình phát gốc còn sống bên dưới và mở trang lần hai, màn đen; Quay lại ra trình phát gốc |
+| YouTube: mốc xem, dấu đã xem | ĐẠT | 0:00:51–0:00:52, không bị đánh dấu đã xem |
+
+Lưu ý: công cụ chụp màn hình từng ẩn cửa sổ WebView2; chỉ lượt 09:28 (đã được phép nhìn) là tính.

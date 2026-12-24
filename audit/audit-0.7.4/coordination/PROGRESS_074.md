@@ -70,9 +70,13 @@ Nguồn: `antigravity/S/STATUS_SHEETS_074.md` mục 5, nhóm B và C. Cột "Ki�
 - r7 (đã trộn b745efa): `jobs/run_r7_074.ps1` chỉ dựng APK arm64, bắt đầu 04:52. TV và Windows đợi bản sửa lỗi TV.
 - Tiếp theo: Note 9 với r7 (streamc.xyz phát/tua/tải, Thử lại khi ngắt mạng), rồi trộn bản sửa TV và dựng đủ ba bản.
 
-## 24/12 08:50 (máy của chủ dự án)
+## 24/12 08:44 (máy của chủ dự án)
 - Windows r11, r12, r13: xem `claude/WINDOWS_r8_r11_074.md`. r13 đạt phần thanh điều khiển và mốc xem gần cuối.
 - r14 (`jobs/run_r14_074.ps1`): điện thoại và TV từ 6f49fb6, Windows từ 6bf9607. Điện thoại dựng từ 08:39.
 - Nhật ký thay đổi bản nháp: `release/YomiHub-0.7.4-changelog.md`; bỏ mục chưa thử đạt trước khi phát hành.
 - Tự lưu chỉ đẩy khi nó tự commit: sau mỗi lần gộp phải tự đẩy nhánh wip/0.7.4-may.
 - Còn lại: r14 Windows (YouTube, khung báo lỗi), bản cài, Note 9 (chưa thấy qua adb), máy ảo TV, Android 6, toàn bộ test, dây chuyền phát hành.
+
+## 24/12 09:17
+- Chủ dự án (09:16): không thử trên Note 9 nữa, thử trên trình mô phỏng. Note 9 lúc đó: Windows thấy đủ, adb báo offline.
+- Máy ảo điện thoại: `YomiHub056_Phone_API34` (chạy được APK arm64 qua lớp dịch), `YH_Android10_API29` (cần APK x86_64).
