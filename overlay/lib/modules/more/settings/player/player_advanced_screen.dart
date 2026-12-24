@@ -65,11 +65,12 @@ class _PlayerAdvancedScreenState extends ConsumerState<PlayerAdvancedScreen> {
     bool redownload = false,
   }) async {
     final provider = StorageProvider();
-    if (!(await provider.requestPermission(force: true))) {
-      return false;
-    }
+    // Refused, or on a TV, where the system page can't be left: the files then
+    // go to the app's own folder.
+    if (!isTv) await provider.requestPermission(force: true);
     final dir = await provider.getMpvDirectory();
-    final mpvFile = File('${dir!.path}/mpv.conf');
+    if (dir == null) return false;
+    final mpvFile = File('${dir.path}/mpv.conf');
     final inputFile = File('${dir.path}/input.conf');
     final filesMissing =
         !(await mpvFile.exists()) && !(await inputFile.exists());

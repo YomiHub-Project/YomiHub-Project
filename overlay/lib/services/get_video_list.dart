@@ -3,6 +3,7 @@ import 'dart:io';
 
 import 'package:mangayomi/yomihub/player/mpv_conf_fix.dart';
 import 'package:mangayomi/yomihub/merge/chapter_origins.dart';
+import 'package:mangayomi/utils/log/logger.dart';
 
 import 'package:mangayomi/repositories/download_repository.dart';
 
@@ -167,12 +168,19 @@ Future<(List<Video>, bool, List<String>, Directory?)> getVideoList(
       return (torrentList, false, infoHashes, mpvDirectory);
     }
 
+    final asked = Stopwatch()..start();
     List<Video> list = await getIsolateService.get<List<Video>>(
       url: episode.url!,
       source: source,
       serviceType: 'getVideoList',
       proxyServer: proxyServer,
     );
+    if (list.isEmpty) {
+      AppLogger.log(
+        '[Trình phát] Nguồn "${source?.name}" không trả về máy chủ nào sau ${asked.elapsed.inSeconds} giây – tập "${episode.name}"',
+        logLevel: LogLevel.warning,
+      );
+    }
     List<Video> videos = [];
 
     for (var video in list) {

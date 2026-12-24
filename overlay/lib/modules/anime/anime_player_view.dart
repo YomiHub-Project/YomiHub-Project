@@ -74,6 +74,7 @@ import 'package:mangayomi/services/torrent_server.dart';
 import 'package:mangayomi/utils/extensions/build_context_extensions.dart';
 import 'package:mangayomi/utils/language.dart';
 import 'package:mangayomi/utils/log/logger.dart';
+import 'package:mangayomi/yomihub/merge/chapter_origins.dart';
 import 'package:mangayomi/utils/platform_utils.dart';
 import 'package:mangayomi/yomihub/player/yomi_pip.dart';
 import 'package:mangayomi/yomihub/player/rejected_seek.dart';
@@ -219,13 +220,27 @@ class _AnimePlayerViewState extends riv.ConsumerState<AnimePlayerView> {
             backgroundColor: Theme.of(context).scaffoldBackgroundColor,
             appBar: AppBar(
               title: const Text(''),
-              leading: BackButton(
+              leading: IconButton(
+                autofocus: isTv,
+                icon: const BackButtonIcon(),
                 onPressed: () {
+                  restoreSystemUI();
                   Navigator.pop(context);
                 },
               ),
             ),
-            body: Center(child: Text(context.l10n.video_list_empty)),
+            body: serversData.isLoading
+                ? const ProgressCenter()
+                : ErrorState(
+                    autofocusRetry: false,
+                    message: context.l10n.video_list_empty,
+                    detail: [
+                      ?ChapterOrigins.sourceFor(episode)?.name,
+                      episode.name ?? '',
+                    ].join(' – '),
+                    onRetry: () =>
+                        ref.invalidate(getVideoListProvider(episode: episode)),
+                  ),
           );
         }
 
@@ -1056,12 +1071,10 @@ class _AnimeStreamPageState extends riv.ConsumerState<AnimeStreamPage>
     final primaryButton =
         customButtons.firstWhereOrNull((e) => e.isFavourite ?? false) ??
         customButtons.first;
-    final provider = StorageProvider();
-    if (!(await provider.requestPermission())) {
-      return;
-    }
-    final dir = await provider.getMpvDirectory();
-    String scriptsDir = path.join(dir!.path, 'scripts');
+    final dir = await StorageProvider().getMpvDirectory();
+    if (dir == null) return;
+    String scriptsDir = path.join(dir.path, 'scripts');
+    await Directory(scriptsDir).create(recursive: true);
     final mpvFile = File('$scriptsDir/init_custom_buttons.lua');
     final content = StringBuffer();
     content.writeln("""local lua_modules = mp.find_config_file('scripts')

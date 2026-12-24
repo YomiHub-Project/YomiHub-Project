@@ -30,6 +30,10 @@ Chủ dự án yêu cầu tạo và duy trì tài liệu này ngày 25/10/2026. 
     - YouTube dừng sau 40–50 giây và tập bị tính là đã xem. Nhiều dự án khác báo cùng hiện tượng (yt-dlp #17348, anxdpanic/plugin.video.youtube #1481): YouTube từ chối phần sau của video với trình phát không có mã chứng thực (PO token). YomiHub không tạo mã giả; khi bị ngắt, app giữ mốc xem, không đánh dấu đã xem và mở tiếp bằng trang YouTube trong trình phát web. Nguồn khác bị ngắt giữa chừng thì đổi máy chủ hoặc hiện nút Thử lại. Tải video YouTube dài vẫn có thể hỏng: ghi vào giới hạn.
     - Hộp chọn (bộ giải mã, giao diện…) trên TV tự chọn khi bấm Xuống: `YhRadioGroup` nay chỉ di chuyển tiêu điểm, bấm OK mới chọn.
     - Proxy chia khúc gửi lại từ đầu khúc khi kết nối đứt giữa khúc, làm lặp dữ liệu: đã sửa.
+  - *Thử r8 trên Windows (24/12 06:50), mã đã sửa, chờ thử lại:*
+    - Tor không chạy được cầu nối khi YomiHub nằm trong thư mục có dấu cách (`D:\A.I Project\…`): Tor cắt dòng `ClientTransportPlugin` ở dấu cách. Nay dùng đường dẫn tương đối `pluggable_transports\lyrebird.exe`; cầu nối không khởi động được thì báo ngay thay vì chờ 240 giây.
+    - "Danh sách video trống" không có nút Thử lại và không ghi nhật ký: nay có cả hai, nhật ký kèm số giây chờ. Nguyên nhân 2 phim quay 45–100 giây rồi trống chưa rõ.
+    - TV không có quyền truy cập tệp thì không có thư mục mpv, chọn shader không có tác dụng: nay dùng thư mục riêng của app (`StorageProvider.pickMpvDirectory`).
   - *Giao diện chờ khoá ghi:* lưu lịch sử khi đang phát dùng `writeTxnQ` (khoá bị giữ 1,5 s: đứng 1507 ms còn 23 ms, đo trên Linux). `backfillMissingClientIds` ghi theo đợt 500 dòng.
   - *Cập nhật:* mỗi tab một bộ nhớ đệm, nạp 300 dòng rồi nạp thêm khi cuộn. *Thư viện:* gộp việc đọc lại mỗi 3 giây khi đang cập nhật; đóng ô tìm kiếm thì bỏ lọc. *Thông báo:* tiến độ cập nhật thư viện chỉ một dòng.
   - *Làm mới kho:* so phiên bản trên chỉ mục nhẹ (1.500 nguồn: 1488 ms còn 72 ms, Linux); dấu "lỗi thời" không bị kho khác xoá.
