@@ -36,8 +36,12 @@
 24. Tiện ích chưa cài hiện đúng tên và phiên bản mới của kho, không còn kẹt ở tên cũ như "(Ngừng hoạt động)".
 25. Back ở ô tìm trong trang Duyệt đóng ô tìm trước, không thoát app.
 26. Android 6 và máy có nhân cũ: nguồn phim, truyện không còn quay mãi.
+27. Android: mở lại app sau khi bấm Back, hoặc khi hệ thống đã đóng màn hình app mà VPN hay lượt tải còn chạy, không còn kẹt ở logo.
+28. Tải phim: ghép xong đoạn nào xoá đoạn đó nên không còn cần gấp đôi bộ nhớ; hết bộ nhớ thì báo lỗi. Phim NguonC (streamc.xyz) tải về là phim thật, không còn là tệp hỏng mà vẫn báo tải xong.
 
 ### Giới hạn đã biết
+
+- Phim NguonC tải bằng bản cũ có thể là tệp hỏng. App không tự sửa tệp này: hãy xoá rồi tải lại.
 - YouTube từ chối phần sau của video với trình phát ngoài, nên tải video YouTube dài có thể hỏng.
 - Trang có CAPTCHA/Cloudflare Turnstile: bạn tự giải trong app. Anime47 cần đăng nhập.
 - 234 tiện ích vBook mã hoá không chạy được.
@@ -81,8 +85,12 @@
 24. Extensions you have not installed show the repository's current name and version instead of an old one such as "(Ngừng hoạt động)".
 25. Back in the Browse search closes the search first instead of leaving the app.
 26. Android 6 and devices with an old kernel: film and comic sources no longer load forever.
+27. Android: reopening the app after Back, or after the system closed its screen while a VPN or a download kept running, no longer hangs at the logo.
+28. Film downloads: each piece is removed as soon as it is merged, so a film no longer needs twice its size in storage; running out of space now shows an error. NguonC films (streamc.xyz) are saved as real films instead of a broken file marked as downloaded.
 
 ### Known limits
+
+- NguonC films downloaded with an older version may be broken files. The app does not repair them: delete them and download again.
 - YouTube refuses the later part of a video to outside players, so downloading long YouTube videos may fail.
 - Pages with a CAPTCHA/Cloudflare Turnstile must be solved by you in the app. Anime47 needs a login.
 - 234 encrypted vBook extensions cannot run.
