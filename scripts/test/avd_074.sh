@@ -28,3 +28,6 @@ c.save(f'{ev}/{out}.png')
 P
 }
 log(){ A shell "cat /sdcard/YomiHub/YomiHub-log.txt 2>/dev/null || cat /sdcard/Android/data/com.yomihub.app/files/YomiHub-log.txt" | tr -d '\r'; }
+# ve_tab: quay lai toi khi thay thanh tab duoi; tab <1..7>
+ve_tab(){ for k in 1 2 3 4 5; do nhans "Tab 7 trong" | grep -q . && return 0; back || return 1; sleep 1.5; done; return 1; }
+tab(){ ve_tab && tap $((77+(${1}-1)*154)) 1752; sleep 2; }
