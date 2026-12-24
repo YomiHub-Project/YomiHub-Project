@@ -186,7 +186,13 @@ class YomiUrlOverride {
       'https://animevn.tv',
       'https://animevn.vip',
     ],
+    'rophim.mobile': [
+      'https://rophim.mobile',
+      'https://www.rophim.info',
+      'https://www.rophimhd.com',
+    ],
     'rophimhd.com': [
+      'https://rophim.mobile', // 0.7.4: www.rophim.info redirects here
       'https://www.rophimhd.com',
       'https://rophim.me',
       'https://rophim.net',

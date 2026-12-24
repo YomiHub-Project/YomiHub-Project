@@ -8,6 +8,14 @@ import 'package:mangayomi/yomihub/vpn/tor_fallback.dart';
 import 'package:mangayomi/yomihub/vpn/vpn_state.dart';
 
 void main() {
+  test('0.7.4: a connection that never opens counts as blocked', () {
+    final e = Exception('[RhttpTimeoutException] Request timed out. URL: https://www.rophimhd.com/');
+    expect(YomiAutoTor.connectTimedOut(e, hasTotalTimeout: false), isTrue);
+    // With a limit on the whole request it may just be a slow server.
+    expect(YomiAutoTor.connectTimedOut(e, hasTotalTimeout: true), isFalse);
+    expect(YomiAutoTor.connectTimedOut(Exception('HTTP error 404'), hasTotalTimeout: false), isFalse);
+  });
+
   test('looksBlocked recognises the log errors (TLS EOF, DNS, reset, handshake)', () {
     const blocked = [
       'RhttpConnectionException: Connection error. URL: https://animevietsub.nl/ (hyper_util::client::legacy::Error(Connect, Custom { kind: Other, error: Custom { kind: UnexpectedEof, error: "tls handshake eof" } }))',
