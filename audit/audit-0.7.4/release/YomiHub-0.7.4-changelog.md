@@ -33,6 +33,8 @@
 21. Ảnh truyện ở máy chủ có tên như `s34.cc3t.net` tải được. Thẻ "Lỗi" trong Thông báo hiện lại các lần tải hỏng.
 22. Liên kết thêm kho tiện ích mở thẳng YomiHub, không còn hỏi chọn giữa hai mục trùng tên. Back ở ô tìm ngôn ngữ của tiện ích đóng ô tìm thay vì thoát trang. Tên máy chủ có dấu tiếng Việt trong tiện ích không còn bị vỡ chữ (tiện ích đã cài cần cập nhật hoặc cài lại).
 23. Nguồn cục bộ của Truyện tranh, Phim và Tiểu thuyết mở được, không còn trang xám.
+24. Tiện ích chưa cài hiện đúng tên và phiên bản mới của kho, không còn kẹt ở tên cũ như "(Ngừng hoạt động)".
+25. Back ở ô tìm trong trang Duyệt đóng ô tìm trước, không thoát app.
 
 ### Giới hạn đã biết
 - YouTube từ chối phần sau của video với trình phát ngoài, nên tải video YouTube dài có thể hỏng.
@@ -75,6 +77,8 @@
 21. Comic images on hosts named like `s34.cc3t.net` load. The "Errors" tab in Notifications lists failed downloads again.
 22. Add-repo links open YomiHub directly instead of asking between two identical entries. Back in the extension language search closes the search instead of leaving the page. Accented server names in extensions are no longer garbled (update or reinstall an extension you already have).
 23. The local sources for Comics, Films and Novels open again instead of a grey page.
+24. Extensions you have not installed show the repository's current name and version instead of an old one such as "(Ngừng hoạt động)".
+25. Back in the Browse search closes the search first instead of leaving the app.
 
 ### Known limits
 - YouTube refuses the later part of a video to outside players, so downloading long YouTube videos may fail.

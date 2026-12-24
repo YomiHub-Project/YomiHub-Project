@@ -75,3 +75,22 @@ Lưu ý khi thử: tắt máy ảo bằng `sync` rồi `reboot -p`; `emu kill` l
 | RoPhim, Vision tập 04 qua mạng | ĐẠT | có hình sau 14–21 giây | r18_bb |
 
 Đã thấy một lần: ngay sau khi cài lại RoPhim, tập 04 quay hơn 35 giây chưa có hình; lần mở sau thì phát được. Chưa rõ nguyên nhân.
+
+## r18 Android 6 (API 23, x86_64, nhân 3.10; thử 16:22–16:46)
+
+| Mục | Kết quả | Số đo / ghi chú | Bằng chứng (evidence/avd) |
+|---|---|---|---|
+| Cài đè lên 0.7.3.1, dữ liệu còn nguyên | ĐẠT | | |
+| Mở app, Back, mở lại | ĐẠT | mở 826 ms, mở lại 87 ms; logcat không có VerifyError, UnsatisfiedLinkError, NoSuchMethodError | |
+| Tải kho, cài tiện ích | ĐẠT | client Dart | |
+| Nguồn mạng (RoPhim, YouTube) | **LỖI CHẶN** | quay mãi rồi "Không tải được danh sách". aws-lc chờ `RNDGETENTCNT >= 256`, máy đo được 153–190. Nạp đủ ngẫu nhiên thì danh sách YouTube hiện sau 14 giây | a6_24, a6_25 |
+| RoPhim: danh sách, phát, tua, cửa sổ nhỏ trong app, vào lại | ĐẠT (kho ngẫu nhiên được nạp bằng tay) | bật DoH, tắt VPN; tua từ 0:33 tới giữa phim 1:18:28 | a6_v, a6_w, a6_x, a6_y |
+| YouTube ngắt giữa chừng thì sang trang YouTube | ĐẠT một phần | ngắt ở 0:04 với HTTP 403, trang mở ra; WebView cũ không tự phát, phải bấm Phát | a6_j, a6_k |
+| Tor trong app | ĐẠT | "Đã kết nối", HTTP 8118, SOCKS 9050 trong 45 giây | a6_n2 |
+| WARP | ĐẠT | có tun0, bắt tay xong, nguồn YouTube tải qua WARP | a6_q |
+| RoPhim khi bật WARP | GHI NHẬN | "Không có kết quả"; tắt WARP, bật DoH thì có danh sách. Chưa xem nội dung trang trả về | a6_r, a6_v |
+| Tiếng của phim | KHÔNG KIỂM ĐƯỢC | media_kit đặt `ao=null` cho máy ảo API 25 trở xuống; máy thật dùng `opensles` | |
+| Tor cho toàn thiết bị, phim và truyện cục bộ | CHƯA THỬ | thử trên r19 | |
+
+Hai lỗi khác thấy ở đây, có trên mọi máy, đã sửa ở 18165e93: tiện ích chưa cài giữ tên và phiên bản cũ; Back ở ô tìm trong Duyệt thoát app.
+Bản sửa lỗi chặn: 4b49c8f4 (Android dùng ring), chưa thử.
