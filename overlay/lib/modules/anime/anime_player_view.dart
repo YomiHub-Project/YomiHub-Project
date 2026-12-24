@@ -1,3 +1,4 @@
+import 'package:mangayomi/yomihub/player/stall_watch.dart';
 import 'package:mangayomi/yomihub/player/youtube_link.dart';
 import 'package:mangayomi/yomihub/net/chunk_proxy.dart';
 import 'package:mangayomi/yomihub/player/mpv_async.dart';
@@ -1210,6 +1211,52 @@ mp.register_script_message('call_button_${button.id}_long', button${button.id}lo
         DateTime.now().difference(at) < const Duration(milliseconds: 1500);
   }
 
+  final _yhStall = YhStallWatch();
+  Timer? _yhStallPoll;
+
+  void _yhCheckStall() {
+    final st = _player.state;
+    final stood = _yhStall.update(
+      position: st.position,
+      playing:
+          st.playing &&
+          !st.completed &&
+          !_yhEnded &&
+          !YhPlayerOpenState.failed.value,
+      now: DateTime.now(),
+    );
+    if (stood != null) {
+      AppLogger.log(
+        '[Trình phát] Hình đứng ${stood.inSeconds} giây rồi chạy tiếp ở ${YomiResumePolicy.clock(st.position)} (đã tải tới ${YomiResumePolicy.clock(st.buffer)}, dài ${YomiResumePolicy.clock(st.duration)})',
+        logLevel: LogLevel.warning,
+      );
+    }
+  }
+
+  /// The controls draw their own spinner while media_kit reports buffering;
+  /// the TV controls have none.
+  Widget _stallIndicator() => Positioned.fill(
+    child: IgnorePointer(
+      child: ValueListenableBuilder<bool>(
+        valueListenable: _yhStall.stalled,
+        builder: (context, stalled, _) => StreamBuilder<bool>(
+          stream: _player.stream.buffering,
+          initialData: _player.state.buffering,
+          builder: (context, buffering) {
+            final drawn =
+                buffering.data == true &&
+                !(isTv && ref.read(tvPlayerStyleProvider));
+            return stalled && !drawn && !_inPip
+                ? const Center(
+                    child: CircularProgressIndicator(color: Color(0xFFFFFFFF)),
+                  )
+                : const SizedBox.shrink();
+          },
+        ),
+      ),
+    ),
+  );
+
   /// The episode ran to its end and nothing followed it.
   bool _yhEnded = false;
 
@@ -1469,6 +1516,10 @@ mp.register_script_message('call_button_${button.id}_long', button${button.id}lo
     // player it subscribes to is already gone.
     // ignore: unnecessary_statements
     _completed;
+    _yhStallPoll = Timer.periodic(
+      const Duration(milliseconds: 500),
+      (_) => _yhCheckStall(),
+    );
     // ignore: unnecessary_statements
     _currentTotalDurationSub;
     // 0.5.7 (U7): the side store of positions is loaded before the stored
@@ -2782,6 +2833,8 @@ mp.register_script_message('call_button_${button.id}_long', button${button.id}lo
   @override
   void dispose() {
     YhPlayerOpenState.reset();
+    _yhStallPoll?.cancel();
+    _yhStall.dispose();
     _mediaSessionId++;
     _activeResumeSession = 0;
     _resumeToken++;
@@ -4291,6 +4344,7 @@ mp.register_script_message('call_button_${button.id}_long', button${button.id}lo
           )
         else
           const SizedBox.expand(),
+        _stallIndicator(),
         Stack(
           alignment: AlignmentDirectional.center,
           children: [
