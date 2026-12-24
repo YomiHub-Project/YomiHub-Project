@@ -15,6 +15,7 @@ import 'package:mangayomi/providers/storage_provider.dart';
 import 'package:mangayomi/services/http/m_client.dart';
 import 'package:mangayomi/utils/cryptoaes/js_unpacker.dart';
 import 'package:mangayomi/utils/log/log.dart';
+import 'package:mangayomi/utils/log/logger.dart';
 
 class JsUtils {
   late JavascriptRuntime runtime;
@@ -26,6 +27,16 @@ class JsUtils {
     }
 
     runtime.onMessage('log', (dynamic args) {
+      // 0.7.4: why a server of a film gave nothing ("track <server>: …"); the
+      // source goes on with the next one and only an empty list was left.
+      final text = "${args[0]}";
+      if (text.startsWith('track ')) {
+        AppLogger.logOnce(
+          text,
+          '[Tiện ích] Máy chủ phim lỗi – ${text.substring(6)}',
+          logLevel: LogLevel.warning,
+        );
+      }
       if (kDebugMode || useLogger) {
         // ignore: avoid_print
         print("LoggerLevel.warning:${args[0]}");

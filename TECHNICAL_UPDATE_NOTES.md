@@ -32,7 +32,7 @@ Chủ dự án yêu cầu tạo và duy trì tài liệu này ngày 25/10/2026. 
     - Proxy chia khúc gửi lại từ đầu khúc khi kết nối đứt giữa khúc, làm lặp dữ liệu: đã sửa.
   - *Thử r8 trên Windows (24/12 06:50), mã đã sửa, chờ thử lại:*
     - Tor không chạy được cầu nối khi YomiHub nằm trong thư mục có dấu cách (`D:\A.I Project\…`): Tor cắt dòng `ClientTransportPlugin` ở dấu cách. Nay dùng đường dẫn tương đối `pluggable_transports\lyrebird.exe`; cầu nối không khởi động được thì báo ngay thay vì chờ 240 giây.
-    - "Danh sách video trống" không có nút Thử lại và không ghi nhật ký: nay có cả hai, nhật ký kèm số giây chờ. Nguyên nhân 2 phim quay 45–100 giây rồi trống chưa rõ.
+    - "Danh sách video trống" không có nút Thử lại và không ghi nhật ký: nay có cả hai, nhật ký kèm số giây chờ. Hai phim quay 45–100 giây rồi trống đều là nguồn RoPhim, tắt VPN/Tor vẫn vậy (24/12 07:07). Nguồn này hỏi lần lượt từng máy chủ, còn app không đặt giới hạn thời gian kết nối. Nghi máy chủ không trả lời (chưa xác nhận): nay giới hạn 15 giây khi đi thẳng, 60 giây qua Tor/VPN, và nhật ký ghi máy chủ nào lỗi vì sao (`track …`).
     - TV không có quyền truy cập tệp thì không có thư mục mpv, chọn shader không có tác dụng: nay dùng thư mục riêng của app (`StorageProvider.pickMpvDirectory`).
   - *Giao diện chờ khoá ghi:* lưu lịch sử khi đang phát dùng `writeTxnQ` (khoá bị giữ 1,5 s: đứng 1507 ms còn 23 ms, đo trên Linux). `backfillMissingClientIds` ghi theo đợt 500 dòng.
   - *Cập nhật:* mỗi tab một bộ nhớ đệm, nạp 300 dòng rồi nạp thêm khi cuộn. *Thư viện:* gộp việc đọc lại mỗi 3 giây khi đang cập nhật; đóng ô tìm kiếm thì bỏ lọc. *Thông báo:* tiến độ cập nhật thư viện chỉ một dòng.
