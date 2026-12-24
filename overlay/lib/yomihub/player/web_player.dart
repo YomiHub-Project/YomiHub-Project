@@ -174,7 +174,10 @@ class _YomiWebPlayerState extends State<YomiWebPlayer> {
     });
   }
 
+  Timer? _afterPip;
+
   void _onPip() {
+    _afterPip?.cancel();
     if (!mounted) return;
     final p = YomiWebPip.inPip.value;
     setState(() => _ui = !p);
@@ -187,18 +190,21 @@ class _YomiWebPlayerState extends State<YomiWebPlayer> {
     // full size it goes on, but not when the window was closed instead: that
     // would leave the sound on in the background.
     if (!(Uri.tryParse(_url)?.host ?? '').endsWith('youtube.com')) return;
-    Future.delayed(const Duration(milliseconds: 600), () {
-      if (mounted &&
-          !YomiWebPip.inPip.value &&
-          WidgetsBinding.instance.lifecycleState == AppLifecycleState.resumed) {
-        _post('play');
-      }
+    // Android tells "resumed" up to a few seconds after the window has grown.
+    var steady = 0;
+    _afterPip = Timer.periodic(const Duration(milliseconds: 300), (timer) {
+      final resumed =
+          WidgetsBinding.instance.lifecycleState == AppLifecycleState.resumed;
+      steady = resumed ? steady + 1 : 0;
+      if (steady == 3) _post('play');
+      if (steady == 3 || timer.tick >= 20) timer.cancel();
     });
   }
 
   @override
   void dispose() {
     _hide?.cancel();
+    _afterPip?.cancel();
     HardwareKeyboard.instance.removeHandler(_onRemoteKey);
     _playFocus.dispose();
     YomiWebPip.inPip.removeListener(_onPip);
