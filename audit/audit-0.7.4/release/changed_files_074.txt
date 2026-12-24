@@ -1,4 +1,6 @@
 overlay/android/app/src/main/AndroidManifest.xml
+overlay/android/app/src/main/kotlin/com/kodjodevf/mangayomi/MainActivity.kt
+overlay/android/app/src/main/kotlin/com/kodjodevf/mangayomi/YomiRestartActivity.kt
 overlay/assets/mangayomi_mpv.zip
 overlay/assets/yomihub_i18n/am.json
 overlay/assets/yomihub_i18n/ar.json
@@ -227,6 +229,7 @@ overlay/test/yh_074_late_error_test.dart
 overlay/test/yh_074_launch_backfill_test.dart
 overlay/test/yh_074_local_proxy_open_state_test.dart
 overlay/test/yh_074_local_source_page_test.dart
+overlay/test/yh_074_merge_segments_test.dart
 overlay/test/yh_074_mpv_conf_test.dart
 overlay/test/yh_074_mpv_folder_test.dart
 overlay/test/yh_074_nav_counts_test.dart

@@ -138,3 +138,14 @@ Mục mở lại trên Android 6: đã thử lại 6 lần liền, đều đư�
 | RoPhim: phát phim | ĐẠT | có hình, tiếng `state:started` |
 | logcat: FATAL, VerifyError, UnsatisfiedLinkError | ĐẠT | 0 dòng |
 | Back ở màn hình chính, mở lại app | **LỖI NẶNG** | lần mở lại thứ nhất được, lần thứ hai kẹt ở logo, dừng cùng chỗ với Android 14 |
+
+## r21 (mã 62a68de5, gộp ở wip/0.7.4-may): trạng thái dựng 24/12
+
+| Gói | Kết quả | Giờ |
+|---|---|---|
+| Điện thoại x86_64 | XONG, librust 14.008.280 byte, không còn aws-lc | 18:40–19:04 |
+| Android 6 x86_64 (đã chạy update_rust_a6.py) | XONG | 19:04–19:25 |
+| TV x86_64 | XONG | 19:25–19:41 |
+| Điện thoại arm64 (Note 9) | đang dựng | từ 19:41 |
+
+Chưa thử gì trên r21: không mở máy ảo cùng lúc với dựng vì RAM ít.
