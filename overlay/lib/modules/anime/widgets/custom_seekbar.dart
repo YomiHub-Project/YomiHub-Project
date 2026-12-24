@@ -1,3 +1,4 @@
+import 'package:mangayomi/yomihub/player/user_seek.dart';
 import 'dart:async';
 import 'dart:math';
 
@@ -233,7 +234,7 @@ class CustomSeekBarState extends State<CustomSeekBar> {
                                   value.toInt() - position.inMilliseconds,
                             ),
                           );
-                          widget.player.seek(
+                          widget.player.userSeek(
                             Duration(milliseconds: value.toInt()),
                           );
                           setState(() {

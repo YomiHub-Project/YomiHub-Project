@@ -26,7 +26,10 @@ void main() {
     });
   }
 
-  setUp(() => YomiDohFallback.systemLookup = (h) async => []);
+  setUp(() {
+    YomiDohFallback.systemLookup = (h) async => [];
+    M3u8Downloader.retryPauses = List.filled(2, Duration.zero);
+  });
   tearDown(() {
     M3u8Downloader.httpClient = realClient;
     YomiHttp2Proxy.resetForTest();
@@ -53,6 +56,45 @@ void main() {
     expect(got.first, contains(Uri.encodeComponent('https://a.streamc.xyz/v/1.ts')));
   });
 
+  test('a relative variant behind a bridge belongs to the film host', () async {
+    answer(
+      (u) => http.Response(
+        u.path == '/yh_hls'
+            ? '#EXTM3U\n#EXT-X-STREAM-INF:BANDWIDTH=1000000\n720p/i.m3u8'
+            : list,
+        200,
+      ),
+    );
+    final inner = Uri.encodeComponent('http://127.0.0.2/v/master.m3u8');
+    expect(await segments('http://127.0.0.1:1/yh_hls?u=$inner&h='), [
+      'http://127.0.0.2/v/720p/1.ts',
+      'http://127.0.0.2/v/720p/2.ts',
+    ]);
+  });
+
+  test('a host that answers 404 at first still downloads', () async {
+    M3u8Downloader.retryPauses = const [
+      Duration(milliseconds: 60),
+      Duration(milliseconds: 60),
+    ];
+    final began = DateTime.now();
+    answer(
+      (_) => DateTime.now().difference(began).inMilliseconds < 50
+          ? http.Response('', 404)
+          : http.Response(list, 200),
+    );
+    expect(await segments('http://127.0.0.2/v/i.m3u8'), hasLength(2));
+    expect(asked, hasLength(2));
+  });
+
+  test('a block page that mentions #EXT is not a playlist', () async {
+    answer((_) => http.Response('<html>/* #EXT */ blocked</html>', 200));
+    await expectLater(
+      segments('http://127.0.0.2/v/i.m3u8'),
+      throwsA(isA<Exception>()),
+    );
+  });
+
   test('relative segments behind a bridge belong to the film host', () async {
     answer((_) => http.Response(list, 200));
     final inner = Uri.encodeComponent('http://127.0.0.2/v/i.m3u8');
@@ -66,7 +108,7 @@ void main() {
     answer((_) => http.Response('no', 404));
     await expectLater(
       segments('http://127.0.0.2/i.m3u8'),
-      throwsA(predicate((e) => '$e'.contains('127.0.0.2 (HTTP 404)'))),
+      throwsA(predicate((e) => '$e'.contains('127.0.0.2/i.m3u8 (HTTP 404)'))),
     );
   });
 

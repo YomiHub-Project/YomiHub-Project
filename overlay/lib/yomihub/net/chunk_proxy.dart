@@ -27,7 +27,18 @@ class YomiChunkProxy {
 
   /// How often a CDN refused part of a file after it had started. The player
   /// compares it with the value at open: mpv only sees the file end early.
-  static int refusals = 0;
+  /// Kept per video: a request of the previous one may still be refused.
+  static final _refusals = <String, int>{};
+
+  static String _videoKey(Uri u) => u.queryParameters['id'] ?? u.host;
+
+  /// [url] as given to the player, through the bridge or not.
+  static int refusalsOf(String url) {
+    var u = Uri.tryParse(url);
+    if (u == null) return 0;
+    if (u.path == '/yh_chunk') u = Uri.tryParse(u.queryParameters['u'] ?? '');
+    return u == null ? 0 : _refusals[_videoKey(u)] ?? 0;
+  }
 
   static bool needs(String url) =>
       url.contains('.googlevideo.com/videoplayback') && !url.contains('/manifest/');
@@ -181,7 +192,7 @@ class YomiChunkProxy {
         }
         if (!ok) {
           if (refused != null) {
-            refusals++;
+            _refusals.update(_videoKey(target), (n) => n + 1, ifAbsent: () => 1);
             AppLogger.logOnce(
               'chunk-refused:${target.host}:$refused',
               '[Trình phát] Máy chủ ${target.host} ngừng gửi video giữa chừng (HTTP $refused, sau ${pos ~/ 1024} KB)',
@@ -317,7 +328,8 @@ class YomiHlsAdFilter {
         ).timeout(Duration(seconds: max(5, 25 - spent.elapsed.inSeconds)));
         if (last || r.body != null) return r;
       } catch (_) {
-        if (last) rethrow;
+        // A host that let the first request time out has used up the wait.
+        if (last || spent.elapsed > const Duration(seconds: 12)) rethrow;
       }
       await Future<void>.delayed(Duration(milliseconds: 500 * attempt));
     }

@@ -15,6 +15,8 @@ import 'package:mangayomi/repositories/history_repository.dart';
 import 'package:mangayomi/repositories/manga_repository.dart';
 import 'package:mangayomi/utils/log/logger.dart';
 import 'package:mangayomi/yomihub/browser/adblock.dart';
+import 'package:mangayomi/modules/widgets/tv_pill.dart';
+import 'package:mangayomi/utils/platform_utils.dart';
 import 'package:mangayomi/yomihub/player/yomi_pip.dart';
 
 /// YomiHub 0.1.4: plays a server through the site's own web player.
@@ -33,7 +35,15 @@ class YomiWebPlayer extends StatefulWidget {
   static const prefix = 'yhweb:';
   final Chapter episode;
   final List<vid.Video> servers;
-  const YomiWebPlayer({super.key, required this.episode, required this.servers});
+
+  /// Where the native player stopped; null = the stored place.
+  final Duration? startAt;
+  const YomiWebPlayer({
+    super.key,
+    required this.episode,
+    required this.servers,
+    this.startAt,
+  });
 
   static bool isWeb(vid.Video v) => v.url.startsWith(prefix);
 
@@ -94,6 +104,46 @@ class _YomiWebPlayerState extends State<YomiWebPlayer> {
   InAppWebViewController? _c;
   Timer? _hide;
   final _watch = Stopwatch()..start();
+  final _playFocus = FocusNode(debugLabel: 'webPlayerPlay');
+
+  /// The bar is opened with a tap strip, which a remote cannot reach.
+  bool _onRemoteKey(KeyEvent e) {
+    if (e is KeyUpEvent || !mounted) return false;
+    if (!(ModalRoute.of(context)?.isCurrent ?? true)) return false;
+    final k = e.logicalKey;
+    if (k == LogicalKeyboardKey.mediaPlayPause) {
+      if (e is KeyDownEvent) _post('toggle');
+      return true;
+    }
+    final side = k == LogicalKeyboardKey.arrowLeft
+        ? -10
+        : k == LogicalKeyboardKey.arrowRight
+        ? 10
+        : 0;
+    final select = tvIsSelectKey(k);
+    if (side == 0 &&
+        !select &&
+        k != LogicalKeyboardKey.arrowUp &&
+        k != LogicalKeyboardKey.arrowDown) {
+      return false;
+    }
+    if (_ui) {
+      _autoHide();
+      return false;
+    }
+    if (side != 0) {
+      _post('skip:$side');
+      return true;
+    }
+    if (e is! KeyDownEvent) return true;
+    if (select) _post('toggle');
+    setState(() => _ui = true);
+    _autoHide();
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      if (mounted && _ui) _playFocus.requestFocus();
+    });
+    return true;
+  }
 
   vid.Video get _cur => widget.servers[_i];
   String get _url => _cur.url.substring(YomiWebPlayer.prefix.length);
@@ -108,6 +158,7 @@ class _YomiWebPlayerState extends State<YomiWebPlayer> {
     ]);
     SystemChrome.setEnabledSystemUIMode(SystemUiMode.immersiveSticky);
     _autoHide();
+    if (isTv) HardwareKeyboard.instance.addHandler(_onRemoteKey);
     YomiWebPip.inPip.addListener(_onPip);
     YomiPip.open().then((_) async {
       _pipSupported = await YomiWebPip.supported();
@@ -134,6 +185,8 @@ class _YomiWebPlayerState extends State<YomiWebPlayer> {
   @override
   void dispose() {
     _hide?.cancel();
+    HardwareKeyboard.instance.removeHandler(_onRemoteKey);
+    _playFocus.dispose();
     YomiWebPip.inPip.removeListener(_onPip);
     // leaving the web player: the app must not go into PiP on Home any more
     YomiWebPip.setup(auto: false);
@@ -173,6 +226,8 @@ class _YomiWebPlayerState extends State<YomiWebPlayer> {
     quiet.add(v);
     v.play().then(() => setTimeout(() => {
       if (!quiet.has(v)) return;
+      // Paused while still silent: that was the viewer, not the browser.
+      if (v.paused) { quiet.delete(v); return; }
       v.muted = false;
       setTimeout(() => {
         if (!v.paused) { quiet.delete(v); return; }
@@ -238,6 +293,19 @@ class _YomiWebPlayerState extends State<YomiWebPlayer> {
   document.addEventListener('ended', pos, true);
   document.addEventListener('loadedmetadata', () => { if (pendingSeek > 0) pos(); }, true);
   function command(c) {
+    if (typeof c === 'string' && c.indexOf('skip:') === 0) {
+      const v = videos().find(v => v.duration > 0 && isFinite(v.duration));
+      if (v) { try { v.currentTime = Math.max(0, Math.min(v.duration - 1, v.currentTime + parseFloat(c.slice(5)))); } catch (e) {} }
+      forward({ yh: 'cmd', c });
+      return;
+    }
+    if (c === 'toggle') {
+      const v = videos().find(v => v.videoWidth > 0);
+      if (v && !v.paused) v.pause();
+      else if (v) { userPaused = false; tryPlay(true); }
+      forward({ yh: 'cmd', c });
+      return;
+    }
     if (typeof c === 'string' && c.indexOf('seek:') === 0) {
       pendingSeek = parseFloat(c.slice(5)) || 0;
       pos();
@@ -346,7 +414,11 @@ class _YomiWebPlayerState extends State<YomiWebPlayer> {
   /// Saved position of this episode in seconds (0 = from the start).
   late final double _savedSec = () {
     final e = _fresh;
-    final ms = int.tryParse(e.lastPageRead ?? '') ?? 0;
+    // The save made just before the hand-over may still be in the queue.
+    final ms =
+        widget.startAt?.inMilliseconds ??
+        int.tryParse(e.lastPageRead ?? '') ??
+        0;
     final total = int.tryParse(e.duration ?? '') ?? 0;
     if (ms < 10000) return 0.0;
     if (total > 0 && ms > total * 0.95) return 0.0; // finished: start over
@@ -456,7 +528,10 @@ class _YomiWebPlayerState extends State<YomiWebPlayer> {
       backgroundColor: Colors.black,
       body: Stack(
         children: [
-          InAppWebView(
+          // With a remote the keys stay with the bar; the page would keep them.
+          ExcludeFocus(
+            excluding: isTv,
+            child: InAppWebView(
             key: ValueKey(_i),
             // 0.6.5 (log 14, Windows 23/11 09:05 "Cannot create the
             // InAppWebView instance!"): WebView2 refuses a second
@@ -568,6 +643,7 @@ class _YomiWebPlayerState extends State<YomiWebPlayer> {
               }
             },
           ),
+          ),
           // tap strip at the top toggles the overlay
           Positioned(
             top: 0,
@@ -616,9 +692,11 @@ class _YomiWebPlayerState extends State<YomiWebPlayer> {
                           onPressed: _pip,
                         ),
                       IconButton(
+                        focusNode: _playFocus,
+                        autofocus: isTv,
                         tooltip: tr('Phát'),
                         icon: const Icon(Icons.play_arrow, color: Colors.white),
-                        onPressed: () => _post('play'),
+                        onPressed: () => _post(isTv ? 'toggle' : 'play'),
                       ),
                       Flexible(
                         child: SingleChildScrollView(

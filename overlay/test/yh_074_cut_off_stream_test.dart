@@ -70,7 +70,7 @@ void main() {
     // go_router keeps a route that Navigator replaced: the navigation bar
     // stayed hidden and the old player was built again (Windows, 24/12).
     final src = File('lib/modules/anime/anime_player_view.dart').readAsStringSync();
-    expect(src, contains('widget.onWebPlayer(servers);'));
+    expect(src, contains('widget.onWebPlayer(servers, at);'));
     expect(RegExp(r'YomiWebPlayer\(').allMatches(src).length, 2);
     expect(src, isNot(contains('MaterialPageRoute(\n        builder: (_) =>\n            YomiWebPlayer')));
   });

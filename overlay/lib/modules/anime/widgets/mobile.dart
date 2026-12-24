@@ -1,3 +1,4 @@
+import 'package:mangayomi/yomihub/player/user_seek.dart';
 import 'package:mangayomi/yomihub/player/player_open_state.dart';
 // ignore_for_file: depend_on_referenced_packages
 import 'dart:async';
@@ -314,7 +315,7 @@ class _MobileControllerWidgetState
         Duration.zero,
         widget.videoController.player.state.duration,
       );
-      widget.videoController.player.seek(newPosition);
+      widget.videoController.player.userSeek(newPosition);
     }
 
     setState(() {
@@ -844,7 +845,7 @@ class _MobileControllerWidgetState
                                           .state
                                           .duration,
                                     );
-                                    widget.videoController.player.seek(result);
+                                    widget.videoController.player.userSeek(result);
                                   },
                                   skipDuration: skipDuration,
                                 ),
@@ -900,7 +901,7 @@ class _MobileControllerWidgetState
                                           .state
                                           .duration,
                                     );
-                                    widget.videoController.player.seek(result);
+                                    widget.videoController.player.userSeek(result);
                                   },
                                   skipDuration: skipDuration,
                                 ),

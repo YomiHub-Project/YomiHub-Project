@@ -1,3 +1,4 @@
+import 'package:mangayomi/yomihub/player/user_seek.dart';
 import 'package:mangayomi/yomihub/i18n/yomi_tr.dart';
 import 'dart:async';
 
@@ -1047,7 +1048,7 @@ class _TvSeekBarState extends State<_TvSeekBar> {
     if (target < Duration.zero) target = Duration.zero;
     final dur = widget.player.state.duration;
     if (dur > Duration.zero && target > dur) target = dur;
-    widget.player.seek(target);
+    widget.player.userSeek(target);
   }
 
   // Mouse tap / drag on the bar seeks to that fraction of the duration.
@@ -1055,7 +1056,7 @@ class _TvSeekBarState extends State<_TvSeekBar> {
     final dur = widget.player.state.duration;
     if (dur <= Duration.zero) return;
     if (!_node.hasFocus) _node.requestFocus();
-    widget.player.seek(dur * frac.clamp(0.0, 1.0));
+    widget.player.userSeek(dur * frac.clamp(0.0, 1.0));
   }
 
   @override
