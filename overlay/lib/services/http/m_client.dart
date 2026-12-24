@@ -1294,7 +1294,17 @@ class YomiAutoTorClient extends BaseClient {
     try {
       return await _inner.send(request);
     } catch (e, st) {
-      if (spare == null || !YomiAutoTor.safeToResend(request.method, e)) rethrow;
+      final noAnswer = YomiAutoTor.connectTimedOut(
+        e,
+        hasTotalTimeout:
+            _settings == null ||
+            _settings.timeout != null ||
+            _settings.timeoutSettings?.timeout != null,
+      );
+      if (spare == null ||
+          !(noAnswer || YomiAutoTor.safeToResend(request.method, e))) {
+        rethrow;
+      }
       try {
         final res = await MClient.torClientFor(tor!, _settings).send(spare);
         YomiAutoTor.remember(host, e);

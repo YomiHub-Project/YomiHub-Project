@@ -112,6 +112,13 @@ class YomiAutoTor {
     return needles.any(m.contains);
   }
 
+  /// 0.7.4: some ISPs swallow the TLS hello instead of resetting it, so a
+  /// blocked site only shows as a connection that never opens (RoPhim 24/12).
+  /// Only for clients without a limit on the whole request: there a timeout
+  /// can't mean a slow answer.
+  static bool connectTimedOut(Object e, {required bool hasTotalTimeout}) =>
+      !hasTotalTimeout && e.toString().contains('Request timed out.');
+
   /// 0.6.3 (review Codex): resend through Tor only when that cannot repeat a
   /// write – idempotent reads always, other methods only when the request
   /// never reached the server.
@@ -127,6 +134,7 @@ class YomiAutoTor {
     final m = e.toString().toLowerCase();
     if (m.contains('lookup') || m.contains('resolve') || m.contains('dns')) return 'DNS';
     if (m.contains('handshake')) return 'TLS';
+    if (m.contains('timed out')) return 'không kết nối được';
     if (m.contains('reset') || m.contains('closed') || m.contains('abort')) return 'kết nối bị ngắt';
     return 'mạng';
   }
