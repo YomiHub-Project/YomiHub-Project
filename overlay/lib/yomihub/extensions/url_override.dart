@@ -396,9 +396,10 @@ class YomiUrlOverride {
     }
 
     // Fix missing slash between domain TLD and numeric ID e.g. "mimihentai.net24403" -> "mimihentai.net/24403"
+    // 0.7.4: only when the host ends there: "s34.cc3t.net" is a real host and became "s34.cc/3t.net".
     url = url.replaceFirstMapped(
       RegExp(
-        r'^(https?://[^/\s:]+?\.(?:online|store|hentai|gold|shop|info|live|site|club|help|moe|xyz|art|pro|top|org|net|com|dev|app|biz|fun|to|co|vn|ru|cc|is|pw|ws|tv|me))([0-9]+.*)$',
+        r'^(https?://[^/\s:]+?\.(?:online|store|hentai|gold|shop|info|live|site|club|help|moe|xyz|art|pro|top|org|net|com|dev|app|biz|fun|to|co|vn|ru|cc|is|pw|ws|tv|me))([0-9]+(?:[/?#].*)?)$',
         caseSensitive: false,
       ),
       (m) => '${m.group(1)}/${m.group(2)}',

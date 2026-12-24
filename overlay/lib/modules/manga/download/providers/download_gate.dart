@@ -167,6 +167,17 @@ class DownloadGate {
 }
 
 
+/// 0.7.4: the innermost cause of a nested exception, for a notice: the whole
+/// chain filled 17 lines and is in the app log anyway.
+String shortDownloadError(Object error) {
+  var why = '$error'.split(RegExp(r'\b\w*Exception: ')).last.trim();
+  while (why.endsWith(')') &&
+      ')'.allMatches(why).length > '('.allMatches(why).length) {
+    why = why.substring(0, why.length - 1).trimRight();
+  }
+  return why.length > 140 ? '${why.substring(0, 140)}…' : why;
+}
+
 /// YomiHub 0.2.3 – "Trong tính năng Tải Xuống, nếu tải xuống bị lỗi hoặc
 /// không tải được thì phải ghi lỗi vào mục Nhật Ký Ứng Dụng".
 void yomiLogDownloadError(Chapter chapter, Object? reason) {

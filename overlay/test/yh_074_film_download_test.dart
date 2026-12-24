@@ -7,6 +7,8 @@ import 'package:http/testing.dart';
 import 'package:mangayomi/models/chapter.dart';
 import 'package:mangayomi/services/download_manager/download_isolate_pool.dart';
 import 'package:mangayomi/services/download_manager/m3u8/m3u8_downloader.dart';
+import 'package:mangayomi/modules/manga/download/providers/download_gate.dart';
+import 'package:mangayomi/yomihub/extensions/url_override.dart';
 import 'package:mangayomi/yomihub/net/doh_fallback.dart';
 import 'package:mangayomi/yomihub/net/http2_proxy.dart';
 
@@ -85,5 +87,28 @@ void main() {
     expect(disguisedTsOffset(Uint8List.fromList([...png, ...ts])), 70);
     expect(disguisedTsOffset(ts), 0);
     expect(disguisedTsOffset(Uint8List.fromList(png)), 0);
+  });
+
+  test('a notice shows the cause, not the chain of exceptions', () {
+    final e = M3u8DownloaderException(
+      'Failed to get TS list',
+      M3u8DownloaderException(
+        'Operation failed after 3 attempts',
+        M3u8DownloaderException('Failed to load m3u8 body from a.b (HTTP 404)'),
+      ),
+    );
+    expect(shortDownloadError(e), 'Failed to load m3u8 body from a.b (HTTP 404)');
+  });
+
+  test('a digit after a short ending inside a host is not a missing slash', () {
+    String fix(String u) => YomiUrlOverride.sanitizeUrl(u);
+    for (final u in [
+      'https://s34.cc3t.net/chapters/b1/1.jpg',
+      'https://s1.to1.example.com/a',
+    ]) {
+      expect(fix(u), u);
+    }
+    expect(fix('https://mimihentai.net24403'), 'https://mimihentai.net/24403');
+    expect(fix('https://mimihentai.net24403/x?p=1'), 'https://mimihentai.net/24403/x?p=1');
   });
 }
