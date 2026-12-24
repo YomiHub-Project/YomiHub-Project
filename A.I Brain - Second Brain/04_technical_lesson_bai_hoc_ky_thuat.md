@@ -333,3 +333,10 @@ un_058_main.ps1) cần hỗ trợ tham số lọc bước (-RunSteps) kết hợ
 - **Trạng thái suy ra từ vị trí phát phải biết ai gây ra cú nhảy:** cùng là "từ 10:00 về 0:20", người xem tự tua khác với luồng tự khởi động lại. Đánh dấu ngay tại nơi người xem ra lệnh.
 - **Màn hình mới nào cũng phải có đường đi bằng điều khiển từ xa:** nút chỉ hiện bằng chạm thì trên TV coi như không có.
 - **Máy chủ báo 404 mà gọi tay lại được 200 thì in đúng địa chỉ đã gửi đi** trước khi nghi TLS hay vân tay trình duyệt. Hàm "làm sạch" địa chỉ ở tầng mạng có thể đã đổi nó; địa chỉ nội bộ của app phải được miễn.
+- **Bấm Back rồi mở lại app là ca thử bắt buộc, và phải nhìn màn hình thật:** 0.7.3.1 phát hành với lỗi kẹt ở logo vì chưa ai thử; `am start` báo "mở lại 87 ms" không có nghĩa là app đã vào được. Thử cả "Không giữ hoạt động" và vuốt khỏi danh sách gần đây khi VPN đang chạy.
+- **Không để engine Flutter thứ hai chạy trong cùng tiến trình:** nó dừng mãi ở `Isar.open`. Back ở màn hình gốc thì `moveTaskToBack`; activity đã bị huỷ thì mở lại bằng tiến trình mới (`YomiRestartActivity`).
+- **Thư viện mã hoá `aws-lc` treo trên Android nhân dưới 3.17** (Android 6, hộp TV cũ) vì chờ đủ 256 bit ngẫu nhiên. Android dùng `ring`. Bước verify chặn APK còn `aws_lc` hoặc `RNDGETENTCNT` trong `librust`.
+- **Cargokit báo lỗi mà Gradle vẫn ra APK với thư viện cũ:** bước dựng phải tìm dòng lỗi trong log và dừng, rồi kiểm nội dung thư viện trong APK. gcc nằm trong đường dẫn có dấu cách không liên kết được.
+- **"Tải xong" phải kiểm nội dung tệp:** máy chủ HLS không phải lúc nào cũng có `.m3u8` trong địa chỉ, nên app từng lưu danh sách phát thành `.mp4`. Nhận dạng bằng vài byte đầu; ghi vào tên tạm rồi mới đổi tên.
+- **Ghi tệp lớn có thể hết bộ nhớ thì không dùng `IOSink`:** lỗi đĩa đầy lọt ra ngoài `try`. Dùng `RandomAccessFile`; ghép đoạn nào xoá đoạn đó để không cần chỗ gấp đôi.
+- **Tên miền trả 200 chưa chắc còn dùng được:** `www.rophimhd.com` trả trang giới thiệu không có phim. Dò tên miền phải nhìn nội dung.
