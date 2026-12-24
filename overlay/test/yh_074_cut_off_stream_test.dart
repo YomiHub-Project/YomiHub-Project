@@ -49,6 +49,21 @@ void main() {
     expect(open('https://notyoutube.com'), isNull);
   });
 
+  test('the place to go on from after a cut-off', () {
+    Duration at(int pending, int last, int total) =>
+        YomiResumePolicy.cutOffPosition(
+          pendingTarget: Duration(seconds: pending),
+          lastPlayed: Duration(seconds: last),
+          total: Duration(seconds: total),
+          stored: const Duration(seconds: 33),
+        );
+    expect(at(0, 52, 634), const Duration(seconds: 52));
+    expect(at(51, 0, 634), const Duration(seconds: 51));
+    expect(at(0, 634, 634), const Duration(seconds: 33));
+    expect(at(0, 0, 634), const Duration(seconds: 33));
+    expect(at(0, 52, 0), const Duration(seconds: 52));
+  });
+
   testWidgets('on a TV the arrows move through a radio group and OK selects', (t) async {
     debugIsTvOverride = true;
     final picked = <String?>[];
