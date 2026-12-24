@@ -138,3 +138,7 @@ scripts/lib/yh_defines.ps1
 /tests/**/n9_*.png
 /tests/**/frames_n9*/
 /tests/**/dex_*.jpg
+/tests/**/xiaomi/**/*.jpg
+/tests/**/phone/**/*.jpg
+/tests/**/note9*/**/*.txt
+/tests/**/note9*/**/*.log
