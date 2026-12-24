@@ -168,6 +168,26 @@ class YomiResumePolicy {
       unmetTarget > const Duration(minutes: 1) &&
       position < const Duration(minutes: 1);
 
+  /// 0.7.4: servers cut the same episode differently (24:14 on one, 23:18 on
+  /// another). A place in the last seconds of this server, or past its end,
+  /// left the picture standing; start a little earlier instead.
+  static Duration fitTarget(Duration target, Duration total) =>
+      total >= longVideo && total - target <= endZone
+      ? total - endZone - const Duration(seconds: 5)
+      : target;
+
+  /// 0.7.4: the stream jumped from [last] back to its first minute by itself
+  /// (a server that starts over). Not at the end of the episode, where starting
+  /// over is what the viewer wants.
+  static bool fellBack({
+    required Duration last,
+    required Duration position,
+    required Duration total,
+  }) =>
+      restartedInstead(last, position) &&
+      last - position > const Duration(minutes: 1) &&
+      endedEarly(lastPlayed: last, total: total);
+
   static bool isNear({
     required Duration target,
     required Duration position,

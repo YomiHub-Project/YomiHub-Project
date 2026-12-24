@@ -1279,6 +1279,20 @@ mp.register_script_message('call_button_${button.id}_long', button${button.id}lo
       }
       _yhPosMovedAt = now;
       _yhLastPos = position;
+      if (_yhRestartAsked) {
+        if (position < const Duration(minutes: 1)) _yhRestartAsked = false;
+      } else if (_hasResumeTargetCompleted &&
+          YomiResumePolicy.fellBack(
+            last: _yhLastPlayed,
+            position: position,
+            total: _player.state.duration,
+          )) {
+        _yhUnmetTarget = _yhLastPlayed;
+        AppLogger.log(
+          '[Trình phát] Video quay về ${YomiResumePolicy.clock(position)} khi đang ở ${YomiResumePolicy.clock(_yhLastPlayed)} – giữ mốc cũ trong phút đầu – tập "${widget.episode.name}"',
+          logLevel: LogLevel.info,
+        );
+      }
       if (position >= YomiResumePolicy.minResume) _yhLastPlayed = position;
     }
     final currentSecs = position.inSeconds;
@@ -2110,6 +2124,16 @@ mp.register_script_message('call_button_${button.id}_long', button${button.id}lo
       await Future<void>.delayed(const Duration(milliseconds: 500));
       if (stale()) return;
       final st = _player.state;
+      if (tries == 0) {
+        final fit = YomiResumePolicy.fitTarget(start, st.duration);
+        if (fit != start) {
+          AppLogger.log(
+            '[Trình phát] Máy chủ này chỉ dài ${YomiResumePolicy.clock(st.duration)}: phát tiếp từ ${YomiResumePolicy.clock(fit)} thay cho ${YomiResumePolicy.clock(start)}',
+            logLevel: LogLevel.info,
+          );
+          start = fit;
+        }
+      }
       final now = DateTime.now();
       final stable = okSince == null ? Duration.zero : now.difference(okSince);
       // P8F-2: never seek again while the position stands still.
@@ -2243,6 +2267,9 @@ mp.register_script_message('call_button_${button.id}_long', button${button.id}lo
   /// Where a resume that was given up wanted to go (0.7.4): the next server
   /// tries it again, and the first seconds played from 0:00 do not replace it.
   Duration _yhUnmetTarget = Duration.zero;
+
+  /// The viewer pressed "play from the start": the old place may go.
+  bool _yhRestartAsked = false;
 
   /// Last position that was not a reset to 0.
   Duration _yhLastPlayed = Duration.zero;
@@ -2959,6 +2986,10 @@ mp.register_script_message('call_button_${button.id}_long', button${button.id}lo
               total,
               save: true,
             );
+            AppLogger.log(
+              '[Trình phát] Đã lưu vị trí ${YomiResumePolicy.clock(pos)} khi thoát – tập "${widget.episode.name}"',
+              logLevel: LogLevel.info,
+            );
           }
           await _streamController.setHistoryUpdate(
             elapsedSeconds: elapsedSeconds,
@@ -3586,7 +3617,11 @@ mp.register_script_message('call_button_${button.id}_long', button${button.id}lo
       // player, bypassing the PopScope that makes the remote Back hide the
       // panel first.
       onBack: _goBackToDetail,
-      onRestart: () => _player.seek(Duration.zero),
+      onRestart: () {
+        _yhRestartAsked = true;
+        _yhUnmetTarget = Duration.zero;
+        unawaited(_player.seek(Duration.zero));
+      },
       onSettings: () {
         // On TV the settings open as the docked side panel; phones/desktop keep
         // the bottom-sheet menu.
