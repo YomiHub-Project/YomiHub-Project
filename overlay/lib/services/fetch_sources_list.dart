@@ -161,7 +161,7 @@ Future<void> fetchSourcesList({
         } else {
           try {
             // 0.6.8: tolerate hand-edited indexes (trailing/missing commas).
-            decoded = YomiLenientJson.decode(req.body);
+            decoded = YomiLenientJson.decode(repoText(req));
           } catch (_) {
             decoded = null;
           }
@@ -692,8 +692,13 @@ Future<String> _downloadCode(Source source, dynamic http) async {
       (source.sourceCodeLanguage == SourceCodeLanguage.mihon ||
           source.sourceCodeLanguage == SourceCodeLanguage.aidoku)
       ? base64.encode(req.bodyBytes)
-      : req.body;
+      : repoText(req);
 }
+
+/// 0.7.4: the text of a repository file. A mirror that names no charset made
+/// `Response.body` read it as Latin-1 ("Relay dự phòng" came out garbled).
+String repoText(Response r) =>
+    utf8.decode(r.bodyBytes, allowMalformed: true);
 
 /// YomiHub 0.2.1: new rows of a repository refresh are written in batches
 /// (keiyoushi / Kotatsu add 1 000+ rows; one write transaction per row on
