@@ -80,3 +80,10 @@ Nguồn: `antigravity/S/STATUS_SHEETS_074.md` mục 5, nhóm B và C. Cột "Ki�
 ## 24/12 09:17
 - Chủ dự án (09:16): không thử trên Note 9 nữa, thử trên trình mô phỏng. Note 9 lúc đó: Windows thấy đủ, adb báo offline.
 - Máy ảo điện thoại: `YomiHub056_Phone_API34` (chạy được APK arm64 qua lớp dịch), `YH_Android10_API29` (cần APK x86_64).
+
+## 24/12 14:36–15:00 (máy)
+- r17 (c50196a): máy ảo Android 14 và TV đã thử, kết quả ở `claude/MAY_AO_074.md`, `claude/TV_r6_074.md`.
+- Lỗi tìm ra: Back ở trang chi tiết TV thoát app (sửa f1663ab); Nguồn cục bộ ra màn xám (sửa 0f29ad9).
+- r18 = 7d3e4588, dựng từ 14:54 bằng `jobs/run_r18_074.ps1`: APK x86_64, TV armeabi-v7a, Android 6 x86_64; không dựng Windows (phần chuột dồn vào bản cuối). Trạng thái: `logs/r18_074_status.txt`.
+- Tệp thử Nguồn cục bộ: `%TEMP%\b074\local` (phim 90 s, CBZ 4 trang, EPUB).
+- Kho tiện ích 0.1.4: chưa đóng gói APK, chờ chủ dự án trả lời về khoá ký. Không chạy `android/build_apks.ps1` trong thư mục không có khoá: script tự tạo khoá mới.
