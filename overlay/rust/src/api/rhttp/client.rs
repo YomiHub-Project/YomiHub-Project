@@ -107,6 +107,25 @@ impl RequestClient {
     }
 }
 
+/// The one crypto provider of the process, installed on first use.
+///
+/// reqwest is built without a provider on Android (see Cargo.toml), so its own
+/// TLS set-up panics unless one is installed before.
+fn crypto_provider() -> Arc<rustls::crypto::CryptoProvider> {
+    #[cfg(target_os = "android")]
+    use rustls::crypto::ring as provider;
+    #[cfg(not(target_os = "android"))]
+    use rustls::crypto::aws_lc_rs as provider;
+
+    if rustls::crypto::CryptoProvider::get_default().is_none() {
+        // An error means another thread was faster, which is just as good.
+        let _ = provider::default_provider().install_default();
+    }
+    rustls::crypto::CryptoProvider::get_default()
+        .cloned()
+        .unwrap_or_else(|| Arc::new(provider::default_provider()))
+}
+
 /// A TLS config that trusts the bundled Mozilla root store instead of the
 /// platform's.
 ///
@@ -127,13 +146,7 @@ fn webpki_tls_config(http2: bool) -> Result<rustls::ClientConfig, RhttpError> {
     let mut roots = rustls::RootCertStore::empty();
     roots.extend(webpki_roots::TLS_SERVER_ROOTS.iter().cloned());
 
-    // Reuse whichever provider is already installed rather than installing a
-    // second one; fall back to the one compiled in when nothing has yet.
-    let provider = rustls::crypto::CryptoProvider::get_default()
-        .cloned()
-        .unwrap_or_else(|| std::sync::Arc::new(rustls::crypto::aws_lc_rs::default_provider()));
-
-    rustls::ClientConfig::builder_with_provider(provider)
+    rustls::ClientConfig::builder_with_provider(crypto_provider())
         .with_safe_default_protocol_versions()
         .map_err(|e| RhttpError::RhttpUnknownError(format!("TLS setup failed: {e:?}")))
         .map(|builder| {
@@ -177,6 +190,7 @@ fn wants_custom_tls(settings: &Option<TlsSettings>) -> bool {
 }
 
 fn create_client(settings: ClientSettings) -> Result<RequestClient, RhttpError> {
+    crypto_provider();
     let custom_tls = wants_custom_tls(&settings.tls_settings);
     let client: reqwest::Client = {
         let mut client = reqwest::Client::builder();

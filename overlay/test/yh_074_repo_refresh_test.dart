@@ -110,6 +110,35 @@ void main() {
     expect((s.version, s.versionLast, s.sourceCode), ('1.0.0', '1.2.0', 'cũ'));
   });
 
+  test('tiện ích chưa cài nhận tên và số bản mới của kho', () async {
+    await db.writeTxn(() => db.sources.putAll([
+      _row(1, _repoA)
+        ..name = 'S1 (Ngừng hoạt động)'
+        ..isActive = false,
+      _row(2, _repoA, version: '2.0.0'),
+      _row(3, _repoA, added: true, code: 'cũ')..name = 'Tên cũ',
+    ]));
+    served[_repoA] = [for (var i = 1; i <= 3; i++) _entry(i, version: '1.2.0')];
+    await refresh(_repoA);
+    final s = (await db.sources.get(1))!;
+    expect((s.name, s.version, s.versionLast), ('S1', '1.2.0', '1.2.0'));
+    expect(s.sourceCodeUrl, 'https://example.invalid/1.js');
+    expect((s.isAdded ?? false, s.isActive), (false, false));
+    // An older copy in another repository does not win.
+    expect((await db.sources.get(2))!.version, '2.0.0');
+    final own = (await db.sources.get(3))!;
+    expect((own.name, own.version, own.sourceCode), ('Tên cũ', '1.0.0', 'cũ'));
+
+    var writes = 0;
+    final sub = db.sources.watchLazy().listen((_) => writes++);
+    addTearDown(sub.cancel);
+    await Future<void>.delayed(const Duration(milliseconds: 50));
+    writes = 0;
+    await refresh(_repoA);
+    await Future<void>.delayed(const Duration(milliseconds: 50));
+    expect(writes, 0);
+  });
+
   test('bản mới đã biết thì lần mở app sau không ghi lại dòng nào', () async {
     await db.writeTxn(() => db.sources.putAll([
       for (var i = 1; i <= 50; i++) _row(i, _repoA, added: true, code: 'mã'),
