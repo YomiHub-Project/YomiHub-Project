@@ -199,6 +199,9 @@ class M3u8Downloader {
       }
       // Not earlier: a server without a playlist left an empty folder behind.
       await Directory(tempDir).create(recursive: true);
+      // A joining that was cut off (app closed) cannot be continued.
+      final cutOff = File('$fileName.part');
+      if (await cutOff.exists()) await cutOff.delete();
       final tsListToDownload = await _filterExistingSegments(tsList, tempDir);
       _log('Downloading ${tsListToDownload.length} segments...');
 
@@ -245,6 +248,8 @@ class M3u8Downloader {
     } catch (e) {
       AppLogger.log("Download failed", logLevel: LogLevel.error);
       AppLogger.log(e.toString(), logLevel: LogLevel.error);
+      // With no room left even the "failed" state cannot be saved.
+      if (isStorageFull(e)) await discardPartial();
       throw M3u8DownloaderException('Download failed', e);
     } finally {
       close();
@@ -612,30 +617,57 @@ class M3u8DownloaderException implements Exception {
 String m3u8TempDirectoryName(String url) =>
     '.tmp_hls_${sha256.convert(utf8.encode(url)).toString().substring(0, 16)}';
 
+/// Joins the segments into [output] and removes each one as soon as it is in.
+///
+/// 0.7.4: keeping them until the end needed room for the film twice. A phone
+/// that ran out of space in the middle left the queue standing at 100%.
 Future<void> mergeM3u8Segments(
   String output,
   String directory,
   int total,
 ) async {
   if (total <= 0) throw StateError('No segments to merge');
+  final segments = [
+    for (var index = 1; index <= total; index++)
+      File(path.join(directory, 'TS_$index.ts')),
+  ];
+  // Nothing is removed before every segment is known to be there.
+  for (final (i, file) in segments.indexed) {
+    if (!await file.exists() || await file.length() == 0) {
+      throw StateError('Missing or empty segment ${i + 1}');
+    }
+  }
   final partial = File('$output.part');
-  final sink = partial.openWrite();
+  // Not an IOSink: that reports a full disk a second time, as an error that
+  // nothing can catch.
+  final out = await partial.open(mode: FileMode.write);
   try {
     try {
-      for (var index = 1; index <= total; index++) {
-        final file = File(path.join(directory, 'TS_$index.ts'));
-        if (!await file.exists() || await file.length() == 0) {
-          throw StateError('Missing or empty segment $index');
+      for (final file in segments) {
+        await for (final chunk in file.openRead()) {
+          await out.writeFrom(chunk);
         }
-        await sink.addStream(file.openRead());
+        await file.delete();
       }
-      await sink.flush();
+      await out.flush();
     } finally {
-      await sink.close();
+      await out.close();
     }
     await partial.rename(output);
   } catch (_) {
-    if (await partial.exists()) await partial.delete();
+    try {
+      if (await partial.exists()) await partial.delete();
+    } catch (_) {
+      // the first error is the one to report
+    }
     rethrow;
   }
+}
+
+/// ENOSPC, or its two Windows counterparts.
+bool isStorageFull(Object error) {
+  final text = '$error';
+  return text.contains('errno = 28)') ||
+      (Platform.isWindows &&
+          (text.contains('errno = 112)') || text.contains('errno = 39)')));
 }
