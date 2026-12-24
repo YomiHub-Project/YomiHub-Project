@@ -47,6 +47,14 @@ Chủ dự án yêu cầu tạo và duy trì tài liệu này ngày 25/10/2026. 
     - Máy chủ ngắn hơn mốc cũ (23:18 so với 24:14) làm hình đứng ở cuối: nay phát từ 35 giây trước cuối (`fitTarget`). r13 đạt.
     - Khung "Không phát được video" nằm lại trên phim đang chạy vì lỗi của máy chủ cũ tới muộn: nay ẩn khi hình đã chạy tiến quá 1 giây (`YhPlayerOpenState.clearWhilePlaying`). Chờ thử lại.
     - YouTube bị ngắt ở khoảng 0:50: tập lưu bằng mã video trần nên không nhận ra là YouTube; trang web mở hai lần vì trình phát gốc còn sống; phim không tự chạy vì trình duyệt dừng phim khi script bật tiếng mà chưa có thao tác. Nay chuyển đúng một lần, không chờ 12 giây, và lệnh phát trên Windows gửi kèm thao tác người dùng (`Runtime.evaluate` với `userGesture`). Tái hiện và kiểm bằng Chromium trên Linux; chờ thử lại ở r15.
+  - *Thử r14 trên máy ảo Android 14 và r15 trên Windows (24/12 09:30–10:40):*
+    - Đạt trên máy ảo: nâng cấp 0.6.2 lên 0.7.4, RoPhim (phát, phụ đề, tua, xoay, hình trong hình, đổi máy chủ), đọc LuotTruyen và nhớ trang, Tor toàn thiết bị (Chrome ngoài app đi qua Tor, tắt thì về IP cũ).
+    - Đạt trên Windows r15: YouTube chuyển sang trang web, tự phát, giữ mốc.
+    - Tải phim hỏng vì trình tải không đi cùng đường mạng với trình phát: nay dùng chung (`_routeSegments`), tự thử máy chủ kế tiếp, không nhận trang chặn làm phim, gỡ đầu tệp ảnh giả ở đoạn TS (`disguisedTsOffset`), lỗi ghi tên máy chủ và mã HTTP (`a57b954`). Chờ thử lại.
+    - Ảnh `s34.cc3t.net` hỏng vì luật đổi địa chỉ của Kiryuu khớp cả tên miền này: đã thu hẹp (`fa7364b`). Chờ thử lại.
+    - HLS nhảy quá mốc xem 12–20 giây: lệch hơn 3 giây thì lùi lại một lần (`YomiResumePolicy.backOff`, `3652360`). Chờ thử lại.
+    - Link thêm kho mở bảng chọn ứng dụng: bộ lọc `CallbackActivity` trong AndroidManifest nay chỉ nhận đúng địa chỉ đăng nhập (`3652360`). Chờ thử lại.
+    - Thoát trang YouTube kẹt ở Lịch sử và mất thanh điều hướng: trang web thay cả route bằng `Navigator.pushReplacement` nên go_router lệch. Nay trang web hiện ngay trong route `/animePlayerView` (`1539482`). Chờ thử lại ở r16.
   - *Note 9 (24/12 09:16):* adb báo "offline" dù Windows vẫn thấy máy; chủ dự án cho bỏ thử trên Note 9, chuyển sang trình mô phỏng Android. Lần cuối thử trên Note 9 là r8; mọi thay đổi sau đó chưa kiểm trên máy thật.
   - *Giao diện chờ khoá ghi:* lưu lịch sử khi đang phát dùng `writeTxnQ` (khoá bị giữ 1,5 s: đứng 1507 ms còn 23 ms, đo trên Linux). `backfillMissingClientIds` ghi theo đợt 500 dòng.
   - *Cập nhật:* mỗi tab một bộ nhớ đệm, nạp 300 dòng rồi nạp thêm khi cuộn. *Thư viện:* gộp việc đọc lại mỗi 3 giây khi đang cập nhật; đóng ô tìm kiếm thì bỏ lọc. *Thông báo:* tiến độ cập nhật thư viện chỉ một dòng.

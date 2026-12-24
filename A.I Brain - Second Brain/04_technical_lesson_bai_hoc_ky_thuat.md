@@ -326,3 +326,7 @@ un_058_main.ps1) cần hỗ trợ tham số lọc bước (-RunSteps) kết hợ
 - **Trình duyệt dừng phim khi script bật tiếng mà người dùng chưa thao tác:** phát tắt tiếng rồi `muted = false` làm phim dừng. Kiểm `v.paused` sau khi bật tiếng, nếu dừng thì chạy tiếp không tiếng.
 - **Test với dữ liệu đúng dạng đã lưu:** test YouTube dùng link đầy đủ nên đạt, còn tập thật lưu mã video trần nên hỏng. Lấy mẫu từ tiện ích, không tự nghĩ ra.
 - **adb "offline" khác "unauthorized":** "offline" là điện thoại không trả lời, đừng nhắc chủ dự án bấm Cho phép.
+- **Không dùng `Navigator.pushReplacement` trên route của go_router:** go_router không biết route đã bị thay, nên khi quay lại dựng lại trang cũ và mất thanh điều hướng. Đổi nội dung bên trong route, hoặc dùng `context.replace`.
+- **Trình tải phải đi cùng đường mạng với trình phát** (DNS, HTTP/2, header, đổi máy chủ). Phim phát được không có nghĩa là tải được, phải thử riêng.
+- **Luật đổi địa chỉ theo tên miền phải khớp trọn tên miền:** biểu thức khớp một phần đã đổi nhầm máy chủ ảnh của trang khác.
+- **Bộ kiểm tiện ích `run-tests.mjs` cần mạng thật:** chạy trong máy đám mây sẽ ra 0/197 vì tên miền bị chặn, không phải tiện ích hỏng. Chạy trên máy chủ dự án.
