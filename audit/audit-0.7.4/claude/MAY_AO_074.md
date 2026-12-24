@@ -16,5 +16,25 @@ Không dùng Note 9 nữa theo yêu cầu của chủ dự án lúc 09:16.
 | Thông báo: thẻ "Lỗi" | LỖI | trống dù có hai lần tải lỗi; sửa fa7364b |
 | Tor cho toàn thiết bị | ĐẠT | nối khoảng 40 giây; Chrome ngoài app đi qua Tor; tắt xong về VNPT |
 
-Chưa thử: tiểu thuyết, cài đặt, WARP, WireGuard, OpenVPN, DNS, YouTube.
 Máy ảo không kiểm được: HDR, giải mã phần cứng thật, pin, cử chỉ thật.
+
+## r15x (fa7364b), 11:12–12:34
+
+| Mục | Kết quả | Số đo / ghi chú |
+|---|---|---|
+| Năm liên kết `mangayomi://` | ĐẠT | add-repo và add-button mở YomiHub, hiện hộp "Thêm kho tiện ích"; ba liên kết đăng nhập vào CallbackActivity, không hỏi |
+| Mở lại phim (Vision 01) | ĐẠT | lưu 31:05, mở lại vào khoảng 31:00 |
+| Luồng phim đứt giữa chừng | ĐẠT | tự nối lại sau 18 giây, chạy tiếp ở 29:49 |
+| Tải phim (Vision 02) | LỖI | master có biến thể tương đối `3500kb/hls/index.m3u8` bị ghép vào 127.0.0.1 (404); sửa 513aac0. Một lần 404 thẳng từ máy chủ, chưa rõ nguyên nhân; 0cc7da5 thêm nghỉ giữa các lần thử |
+| Ảnh cc3t.net | ĐẠT | trang 1 và 2 trên 30 hiện đủ |
+| Tải chương 139, đọc khi tắt mạng | ĐẠT | 8 ảnh |
+| Thông báo: thẻ "Lỗi" | ĐẠT | một dòng |
+| WARP toàn thiết bị | ĐẠT | cổng 2408 không được, tự sang 500; Chrome đi qua Cloudflare; tắt sạch |
+| Từ chối hộp quyền VPN | ĐẠT | báo "Bạn chưa cho phép", Tor trong app vẫn chạy |
+| DNS-over-HTTPS | ĐẠT | bật, nguồn phim tải bình thường |
+| Tiểu thuyết (Mọt Truyện) | ĐẠT | đọc, cuộn, mở lại đúng 41% |
+| 10 trang con Cài đặt | ĐẠT (mở và hiển thị) | chưa đổi từng mục |
+| NovelFull.Net | trang chặn | Cloudflare chặn hẳn, không vượt |
+
+Chưa thử: WireGuard (không có tệp .conf), OpenVPN, YouTube.
+Lưu ý khi thử: tắt máy ảo bằng `sync` rồi `reboot -p`; `emu kill` làm mất cài đặt vừa đổi.
