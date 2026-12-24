@@ -46,11 +46,12 @@ YomiHub tập hợp trình đọc truyện tranh, trình phát phim/anime, trìn
 
 **Có gì mới ở 0.7.4** (chi tiết: [YomiHub-0.7.4-changelog.md](https://github.com/YomiHub-Project/YomiHub-Project/releases/download/v0.7.4/YomiHub-0.7.4-changelog.md)):
 
+- **Android:** mở lại app sau khi bấm Back, hoặc khi VPN còn chạy nền, không còn kẹt ở logo.
 - **Bớt giật:** khoảng 40 giây đầu sau khi mở app không còn khựng; trang Cập nhật nạp dần khi cuộn nên không treo khi có nhiều chương.
 - **Phim có tiếng nhưng đen hình** do cấu hình mpv đi kèm đã được sửa; cấu hình bạn tự đặt vẫn giữ nguyên.
 - **Giữ đúng chỗ đang xem** khi đổi máy chủ, khi phim lỗi giữa chừng và khi tua lại về đầu phim. Phim bị ngắt giữa chừng không còn bị đánh dấu đã xem.
 - **YouTube** bị ngắt sau khoảng một phút thì mở tiếp bằng trang YouTube, gần đúng giây đang xem.
-- **Tải phim:** nhiều phim xem được mà tải báo lỗi nay tải được; máy chủ này hỏng thì app thử máy chủ kế tiếp.
+- **Tải phim:** nhiều phim xem được mà tải báo lỗi nay tải được; máy chủ này hỏng thì app thử máy chủ kế tiếp. Lúc ghép phim không còn cần gấp đôi bộ nhớ.
 - **RoPhim** và các nguồn dùng `streamc.xyz` phát lại được.
 - **Shader** có câu hỏi giữ hay bỏ và tự tắt sau 10 giây nếu không trả lời; bộ nhiều tệp như Anime4K dùng được trên Android.
 - **Android TV:** không còn treo khi mở phim (thử trên máy ảo), viền tiêu điểm rõ hơn, Back trong bảng cài đặt không thoát phim.
