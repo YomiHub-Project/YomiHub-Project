@@ -149,6 +149,46 @@ void main() {
     expect(disguisedTsOffset(Uint8List.fromList(png)), 0);
   });
 
+  test('a playlist is recognised by its content, not its address', () async {
+    Future<bool> probe(http.Response Function(Uri) reply) {
+      answer(reply);
+      return M3u8Downloader.answersWithPlaylist('http://127.0.0.2/v/stream', {});
+    }
+
+    expect(await probe((_) => http.Response(list, 200)), isTrue);
+    expect(
+      await probe(
+        (_) => http.Response(
+          '',
+          200,
+          headers: {'content-type': 'application/vnd.apple.mpegurl'},
+        ),
+      ),
+      isTrue,
+    );
+    expect(await probe((_) => http.Response('\x00\x00\x00 ftypisom', 200)), isFalse);
+    expect(await probe((_) => http.Response('<html>', 200)), isFalse);
+    expect(
+      await probe((_) => throw const SocketException('refused')),
+      isFalse,
+    );
+  });
+
+  test('a playlist or a web page is not a film', () {
+    List<int> bytes(String s) => s.codeUnits;
+    for (final text in [
+      '#EXTM3U\n#EXTINF:4,',
+      '\u00EF\u00BB\u00BF#EXTM3U',
+      '\n<!DOCTYPE html>',
+      '<html lang="vi">',
+    ]) {
+      expect(isNotAFilm(bytes(text)), isTrue, reason: text);
+    }
+    expect(isNotAFilm([0, 0, 0, 0x20, ...bytes('ftypisom')]), isFalse);
+    expect(isNotAFilm([0x1A, 0x45, 0xDF, 0xA3]), isFalse);
+    expect(isNotAFilm([0x47, 0x40, 0x11]), isFalse);
+  });
+
   test('a notice shows the cause, not the chain of exceptions', () {
     final e = M3u8DownloaderException(
       'Failed to get TS list',

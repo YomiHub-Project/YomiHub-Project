@@ -308,7 +308,14 @@ Future<void> downloadChapter(
               hasM3U8File = true;
             } else if (value.$1.isNotEmpty) {
               final fallbackHasM3u8 = value.$1.any((e) => isM3u8Url(e.url) || isM3u8Url(e.originalUrl) || e.url.contains(".m3u") || e.originalUrl.contains(".m3u"));
-              if (fallbackHasM3u8) {
+              if (fallbackHasM3u8 ||
+                  (await Future.wait([
+                    for (final video in value.$1.take(4))
+                      M3u8Downloader.answersWithPlaylist(
+                        video.url,
+                        video.headers,
+                      ),
+                  ])).contains(true)) {
                 hasM3U8File = true;
                 nonM3U8File = false;
               } else {
