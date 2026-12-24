@@ -142,6 +142,18 @@ void main() {
     expect(shortDownloadError(e), 'Failed to load m3u8 body from a.b (HTTP 404)');
   });
 
+  test("the app's own bridge address is sent as it is", () {
+    final film = Uri.encodeComponent('https://a.kvp1202.com/x/index.m3u8');
+    for (final path in ['yh_hls', 'yh_seg', 'yh_h2', 'yh_chunk']) {
+      final url = 'http://127.0.0.1:4321/$path?u=$film&h=e30=';
+      expect(YomiUrlOverride.sanitizeUrl(url), url);
+    }
+    expect(
+      YomiUrlOverride.sanitizeUrl('https://a.b/$film'),
+      'https://a.kvp1202.com/x/index.m3u8',
+    );
+  });
+
   test('a digit after a short ending inside a host is not a missing slash', () {
     String fix(String u) => YomiUrlOverride.sanitizeUrl(u);
     for (final u in [

@@ -332,3 +332,4 @@ un_058_main.ps1) cần hỗ trợ tham số lọc bước (-RunSteps) kết hợ
 - **Bộ kiểm tiện ích `run-tests.mjs` cần mạng thật:** chạy trong máy đám mây sẽ ra 0/197 vì tên miền bị chặn, không phải tiện ích hỏng. Chạy trên máy chủ dự án.
 - **Trạng thái suy ra từ vị trí phát phải biết ai gây ra cú nhảy:** cùng là "từ 10:00 về 0:20", người xem tự tua khác với luồng tự khởi động lại. Đánh dấu ngay tại nơi người xem ra lệnh.
 - **Màn hình mới nào cũng phải có đường đi bằng điều khiển từ xa:** nút chỉ hiện bằng chạm thì trên TV coi như không có.
+- **Máy chủ báo 404 mà gọi tay lại được 200 thì in đúng địa chỉ đã gửi đi** trước khi nghi TLS hay vân tay trình duyệt. Hàm "làm sạch" địa chỉ ở tầng mạng có thể đã đổi nó; địa chỉ nội bộ của app phải được miễn.
