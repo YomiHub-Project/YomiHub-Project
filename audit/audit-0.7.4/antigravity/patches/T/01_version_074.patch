@@ -1,0 +1,225 @@
+diff --git a/tizen/config.xml b/tizen/config.xml
+index ea225a7..7e6034f 100644
+--- a/tizen/config.xml
++++ b/tizen/config.xml
+@@ -1,5 +1,5 @@
+ <?xml version="1.0" encoding="UTF-8"?>
+-<widget xmlns="http://www.w3.org/ns/widgets" xmlns:tizen="http://tizen.org/ns/widgets" id="https://yomihub.app/tv" version="0.7.3" viewmodes="maximized">
++<widget xmlns="http://www.w3.org/ns/widgets" xmlns:tizen="http://tizen.org/ns/widgets" id="https://yomihub.app/tv" version="0.7.4" viewmodes="maximized">
+     <tizen:application id="yomihubTV1.YumiHubTV" package="yomihubTV1" required_version="3.0"/>
+     <content src="index.html"/>
+     <feature name="http://tizen.org/feature/screen.size.normal.1080.1920"/>
+diff --git a/tizen/index.html b/tizen/index.html
+index 9912501..4ab78ab 100644
+--- a/tizen/index.html
++++ b/tizen/index.html
+@@ -88,7 +88,7 @@
+ 
+       <div class="sidebar-footer">
+         <div class="tv-pill" data-i18n="app_pill">Chỉ Phim &amp; Điện ảnh</div>
+-        <div class="tv-ver">v0.7.3 · ES5</div>
++        <div class="tv-ver">v0.7.4 · ES5</div>
+       </div>
+     </aside>
+ 
+@@ -586,7 +586,7 @@
+             <div class="stats-grid">
+               <div class="stat-box">
+                 <div class="stat-inner">
+-                  <div class="stat-val">v0.7.3</div>
++                  <div class="stat-val">v0.7.4</div>
+                   <div class="stat-lbl" data-i18n="sys_current_ver">Phiên bản hiện tại</div>
+                 </div>
+               </div>
+@@ -601,7 +601,7 @@
+               <button type="button" id="btn-check-update" class="btn-primary focusable" data-focusable="true" data-zone="content" data-i18n="sys_check_btn">
+                 Kiểm tra cập nhật ngay
+               </button>
+-              <span id="sys-device-badge" class="bridge-status-pill">YH 0.7.3</span>
++              <span id="sys-device-badge" class="bridge-status-pill">YH 0.7.4</span>
+             </div>
+             <div id="update-status-box" class="status-box">
+               https://api.github.com/repos/YomiHub-Project/YomiHub-Project/releases/latest
+@@ -619,7 +619,7 @@
+           <div class="more-side-col">
+             <div class="more-card logs-card">
+               <h3 data-i18n="logs_title">Nhật ký ứng dụng (YomiHub-log)</h3>
+-              <p class="card-desc" data-i18n="logs_desc">Mỗi dòng mang tiền tố YomiHub-log, phiên bản v0.7.3 và thiết bị (Samsung TV / Browser).</p>
++              <p class="card-desc" data-i18n="logs_desc">Mỗi dòng mang tiền tố YomiHub-log, phiên bản v0.7.4 và thiết bị (Samsung TV / Browser).</p>
+               <div class="toolbar-row logs-toolbar">
+                 <div id="logs-filter-row" class="chip-row">
+                   <button type="button" class="chip-btn focusable is-active" data-focusable="true" data-zone="content" data-level="ALL" data-i18n="logs_filter_all">Tất cả</button>
+diff --git a/tizen/js/app.js b/tizen/js/app.js
+index 81e5e15..63c9337 100644
+--- a/tizen/js/app.js
++++ b/tizen/js/app.js
+@@ -1,4 +1,4 @@
+-/* Pure ES5 Main App Controller for YumiHub Samsung TV v0.7.3 */
++/* Pure ES5 Main App Controller for YumiHub Samsung TV v0.7.4 */
+ (function (root) {
+   'use strict';
+ 
+@@ -1895,7 +1895,7 @@
+     var settings = root.YumiStorage.getSettings();
+     var countEl = el('page-count');
+     var langLabel = root.YumiI18n ? root.YumiI18n.getLangLabel(settings.lang) : settings.lang;
+-    if (countEl) countEl.textContent = 'v0.7.3 · ' + langLabel;
++    if (countEl) countEl.textContent = 'v0.7.4 · ' + langLabel;
+ 
+     function syncActiveButtons(groupId, attr, curVal) {
+       var wrap = el(groupId);
+@@ -1952,7 +1952,7 @@
+       var deviceStr = root.YumiLogger ? root.YumiLogger.detectDeviceLabel() : 'Samsung TV / Browser';
+       var dnsInfo = DNS_PRESETS[settings.dnsPreset] || DNS_PRESETS.system;
+       summaryEl.innerHTML =
+-        '<div class="setting-summary-row"><span>App Version</span><strong>YumiHub Samsung TV v0.7.3</strong></div>' +
++        '<div class="setting-summary-row"><span>App Version</span><strong>YumiHub Samsung TV v0.7.4</strong></div>' +
+         '<div class="setting-summary-row"><span>Device</span><strong>' + escapeHtml(deviceStr) + '</strong></div>' +
+         '<div class="setting-summary-row"><span>' + escapeHtml(t('lbl_theme')) + '</span><strong>' + escapeHtml(t('theme_' + settings.theme)) + ' · ' + escapeHtml(t('density_' + settings.tvDensity)) + '</strong></div>' +
+         '<div class="setting-summary-row"><span>' + escapeHtml(t('lbl_playback_speed')) + '</span><strong>' + settings.playbackRate + 'x · ' + String(settings.defaultQuality || 'auto').toUpperCase() + '</strong></div>' +
+@@ -2032,10 +2032,10 @@
+   function renderSystem() {
+     var countEl = el('page-count');
+     var entries = root.YumiLogger ? root.YumiLogger.getAll('ALL') : [];
+-    if (countEl) countEl.textContent = 'v0.7.3 · ' + entries.length + ' logs';
++    if (countEl) countEl.textContent = 'v0.7.4 · ' + entries.length + ' logs';
+     var devBadge = el('sys-device-badge');
+     if (devBadge && root.YumiLogger) {
+-      devBadge.textContent = 'YomiHub-log • YH 0.7.3 • ' + root.YumiLogger.detectDeviceLabel();
++      devBadge.textContent = 'YomiHub-log • YH 0.7.4 • ' + root.YumiLogger.detectDeviceLabel();
+     }
+     renderUpdateBox();
+     renderLogs();
+@@ -2087,7 +2087,7 @@
+     var countEl = el('page-count');
+     var fmt = (state.library && state.library.stats && state.library.stats.formatLabel)
+       ? state.library.stats.formatLabel
+-      : 'v0.7.3';
++      : 'v0.7.4';
+     if (countEl) countEl.textContent = fmt;
+     var qbMetaEl = el('quickbackup-meta-line');
+     if (qbMetaEl) {
+@@ -2842,7 +2842,7 @@
+         if (root.YumiLogger) {
+           root.YumiLogger.info('Manual diagnostic check OK');
+           renderSystem();
+-          showToast('Đã ghi 1 dòng YomiHub-log v0.7.3');
++          showToast('Đã ghi 1 dòng YomiHub-log v0.7.4');
+         }
+       });
+     }
+@@ -3086,7 +3086,7 @@
+     reloadFromStorage();
+     if (root.YumiLogger) {
+       root.YumiLogger.logSessionHeader();
+-      root.YumiLogger.info('YumiHub Samsung TV v0.7.3 started');
++      root.YumiLogger.info('YumiHub Samsung TV v0.7.4 started');
+     }
+     bindUiEvents();
+ 
+diff --git a/tizen/js/backup.js b/tizen/js/backup.js
+index 5a9b9be..28abb8b 100644
+--- a/tizen/js/backup.js
++++ b/tizen/js/backup.js
+@@ -424,7 +424,7 @@
+       chapters: outChapters,
+       history: outHistory,
+       yomihub: {
+-        exportedFrom: 'YumiHub Samsung TV 0.7.3',
++        exportedFrom: 'YumiHub Samsung TV 0.7.4',
+         exportedAt: Date.now(),
+         filmOnly: true,
+         repos: {
+@@ -473,7 +473,7 @@
+       pad2(d.getDate()) + '-' +
+       pad2(d.getHours()) +
+       pad2(d.getMinutes());
+-    var filename = 'YomiHub-TV-0.7.3-quickbackup-' + stamp + '.backup.json';
++    var filename = 'YomiHub-TV-0.7.4-quickbackup-' + stamp + '.backup.json';
+ 
+     var meta = {
+       createdAt: now,
+diff --git a/tizen/js/i18n.js b/tizen/js/i18n.js
+index d2cf398..62cb466 100644
+--- a/tizen/js/i18n.js
++++ b/tizen/js/i18n.js
+@@ -189,7 +189,7 @@
+       sys_error: 'Không thể kiểm tra GitHub API: {err}',
+ 
+       logs_title: 'Nhật ký ứng dụng (YomiHub-log)',
+-      logs_desc: 'Mỗi dòng mang tiền tố YomiHub-log, phiên bản v0.7.3 và thiết bị (Samsung TV / Browser).',
++      logs_desc: 'Mỗi dòng mang tiền tố YomiHub-log, phiên bản v0.7.4 và thiết bị (Samsung TV / Browser).',
+       logs_filter_all: 'Tất cả',
+       logs_add_test: 'Ghi log thử',
+       logs_export: 'Xuất YomiHub-log',
+@@ -453,7 +453,7 @@
+       sys_error: 'Failed to reach GitHub API: {err}',
+ 
+       logs_title: 'Application Logs (YomiHub-log)',
+-      logs_desc: 'Every log line carries prefix YomiHub-log, version v0.7.3, and device label (Samsung TV / Browser).',
++      logs_desc: 'Every log line carries prefix YomiHub-log, version v0.7.4, and device label (Samsung TV / Browser).',
+       logs_filter_all: 'All',
+       logs_add_test: 'Write Test Log',
+       logs_export: 'Export YomiHub-log',
+diff --git a/tizen/js/logger.js b/tizen/js/logger.js
+index b37b674..46bc7b0 100644
+--- a/tizen/js/logger.js
++++ b/tizen/js/logger.js
+@@ -2,7 +2,7 @@
+ (function (root) {
+   'use strict';
+ 
+-  var APP_VERSION = '0.7.3';
++  var APP_VERSION = '0.7.4';
+   var LOG_PREFIX = 'YomiHub-log';
+   var LOG_FILENAME = 'YomiHub-log.txt';
+   var LOG_STORAGE_KEY = 'yumihub_tv_logs_v1';
+diff --git a/tizen/js/storage.js b/tizen/js/storage.js
+index 5be0dbb..cde1d66 100644
+--- a/tizen/js/storage.js
++++ b/tizen/js/storage.js
+@@ -436,9 +436,9 @@
+     if (Array.isArray(list)) return list;
+     var seed = [
+       {
+-        id: 'notif_welcome_073',
+-        title: 'YumiHub TV 0.7.3',
+-        body: 'Phiên bản v0.7.3: Chuông thông báo, Mẫu Thư Viện / Mẫu Extension và chọn chất lượng video mặc định.',
++        id: 'notif_welcome_074',
++        title: 'YumiHub TV 0.7.4',
++        body: 'Phiên bản v0.7.4: Đổi kích thước lưới ngay trong Thư viện/Duyệt, huy hiệu đã thêm vào Thư viện, logo gốc và tối ưu điều hướng D-pad.',
+         targetTab: 'library',
+         createdAt: Date.now(),
+         read: false
+diff --git a/tizen/js/updater.js b/tizen/js/updater.js
+index c0f5636..cde9f3b 100644
+--- a/tizen/js/updater.js
++++ b/tizen/js/updater.js
+@@ -3,7 +3,7 @@
+   'use strict';
+ 
+   var GITHUB_API_URL = 'https://api.github.com/repos/YomiHub-Project/YomiHub-Project/releases/latest';
+-  var CURRENT_VERSION = '0.7.3';
++  var CURRENT_VERSION = '0.7.4';
+ 
+   function parseSemver(ver) {
+     var clean = String(ver || '0.0.0').trim().replace(/^v/i, '');
+@@ -13,7 +13,8 @@
+     return [
+       parseInt(parts[0], 10) || 0,
+       parseInt(parts[1], 10) || 0,
+-      parseInt(parts[2], 10) || 0
++      parseInt(parts[2], 10) || 0,
++      parseInt(parts[3], 10) || 0
+     ];
+   }
+ 
+@@ -24,7 +25,7 @@
+     var pa = parseSemver(a);
+     var pb = parseSemver(b);
+     var i;
+-    for (i = 0; i < 3; i++) {
++    for (i = 0; i < 4; i++) {
+       if (pa[i] < pb[i]) return -1;
+       if (pa[i] > pb[i]) return 1;
+     }

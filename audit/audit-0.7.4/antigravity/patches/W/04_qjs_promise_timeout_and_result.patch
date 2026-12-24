@@ -1,0 +1,114 @@
+diff --git a/overlay/lib/eval/javascript/qjs_promise_safe.dart b/overlay/lib/eval/javascript/qjs_promise_safe.dart
+--- a/overlay/lib/eval/javascript/qjs_promise_safe.dart
++++ b/overlay/lib/eval/javascript/qjs_promise_safe.dart
+@@ -39,7 +39,7 @@
+ 
+   try {
+     final future = raw.then<JsEvalResult>(
+-      (dynamic res) => JsEvalResult('$res', raw),
++      (dynamic res) => res is JsEvalResult ? res : JsEvalResult('$res', raw),
+     );
+     return await (timeout != null ? future.timeout(timeout) : future);
+   } finally {
+diff --git a/overlay/lib/eval/javascript/service.dart b/overlay/lib/eval/javascript/service.dart
+--- a/overlay/lib/eval/javascript/service.dart
++++ b/overlay/lib/eval/javascript/service.dart
+@@ -23,6 +23,8 @@
+ import 'package:mangayomi/yomihub/kotatsu/kotatsu_bridge.dart';
+ 
+ class JsExtensionService implements ExtensionService {
++  static const Duration jsPromiseTimeout = Duration(seconds: 120);
++
+   late JavascriptRuntime runtime;
+   @override
+   late Source source;
+@@ -314,6 +316,7 @@
+       await runtime.evaluateAsync(
+         'jsonStringify(() => extention.getHtmlContent(${jsonEncode(name)}, ${jsonEncode(url)}))',
+       ),
++      timeout: jsPromiseTimeout,
+     )).stringResult;
+     return res;
+   }
+@@ -326,6 +329,7 @@
+       await runtime.evaluateAsync(
+         'jsonStringify(() => extention.cleanHtmlContent(${jsonEncode(html)}))',
+       ),
++      timeout: jsPromiseTimeout,
+     )).stringResult;
+     return res;
+   }
+@@ -380,7 +384,11 @@
+     );
+     _throwIfError(evaluated, call);
+ 
+-    final promised = await yomiHandleJsPromise(runtime, evaluated);
++    final promised = await yomiHandleJsPromise(
++      runtime,
++      evaluated,
++      timeout: jsPromiseTimeout,
++    );
+     _throwIfError(promised, call);
+ 
+     return jsonDecode(promised.stringResult) as T;
+diff --git a/overlay/test/yh_074_qjs_promise_edge_test.dart b/overlay/test/yh_074_qjs_promise_edge_test.dart
+new file mode 100644
+--- /dev/null
++++ b/overlay/test/yh_074_qjs_promise_edge_test.dart
+@@ -0,0 +1,56 @@
++import 'dart:async';
++import 'dart:io';
++
++import 'package:flutter_qjs/flutter_qjs.dart';
++import 'package:flutter_test/flutter_test.dart';
++import 'package:mangayomi/eval/javascript/qjs_promise_safe.dart';
++
++class _FakeJsRuntime extends FlutterJsPlatformEmpty {
++  @override
++  int executePendingJob() => 0;
++}
++
++void main() {
++  group('0.7.4 yomiHandleJsPromise result preservation & timeout guard', () {
++    test('preserves JsEvalResult when future resolves with one', () async {
++      final rt = _FakeJsRuntime();
++      final errResult = JsEvalResult('boom', 'boom', isError: true);
++      final res = await yomiHandleJsPromise(
++        rt,
++        JsEvalResult('pending', Future<dynamic>.value(errResult)),
++        pollInterval: const Duration(milliseconds: 1),
++      );
++      expect(identical(res, errResult), isTrue);
++      expect(res.isError, isTrue);
++      expect(res.stringResult, 'boom');
++    });
++
++    test('stops polling timer when a stalled JS promise times out', () async {
++      final rt = _FakeJsRuntime();
++      final never = Completer<String>();
++      var ticks = 0;
++
++      await expectLater(
++        () => yomiHandleJsPromise(
++          rt,
++          JsEvalResult('pending', never.future),
++          timeout: const Duration(milliseconds: 25),
++          pollInterval: const Duration(milliseconds: 2),
++          onPollTick: () => ticks++,
++        ),
++        throwsA(isA<TimeoutException>()),
++      );
++
++      final stoppedAt = ticks;
++      await Future<void>.delayed(const Duration(milliseconds: 30));
++      expect(ticks, stoppedAt);
++    });
++
++    test('JsExtensionService passes jsPromiseTimeout to all yomiHandleJsPromise calls', () {
++      final src = File('lib/eval/javascript/service.dart').readAsStringSync();
++      expect(src, contains('static const Duration jsPromiseTimeout = Duration(seconds: 120);'));
++      expect('yomiHandleJsPromise('.allMatches(src).length, 3);
++      expect('timeout: jsPromiseTimeout'.allMatches(src).length, 3);
++    });
++  });
++}

@@ -25,7 +25,10 @@ $steps = @(
   @('wintest',  { & "$root\scripts\build\build_074.ps1" -step test }),
   @('win',      { & "$root\scripts\build\build_074.ps1" -step win }),
   @('pack',     { & "$root\scripts\build\build_074.ps1" -step pack }),
-  @('a6build',  { & "$root\scripts\build\build_074_android6.ps1" -step all }),
+  # Android 6 dùng thư viện Rust của APK chính vừa dựng, không phải bản cũ còn trong jnilibs23
+  @('a6build',  { & python -X utf8 -I "$root\scripts\build\a6\update_rust_a6.py" "$root\audit\audit-0.5.8\android6\jnilibs23" "$root\output\0.7.4\YomiHub-0.7.4-arm64-v8a.apk" "$root\output\0.7.4\YomiHub-0.7.4-armeabi-v7a.apk" "$root\output\0.7.4\YomiHub-0.7.4-x86_64.apk"
+                  if ($LASTEXITCODE -ne 0) { throw 'Khong dua duoc thu vien Rust 0.7.4 vao ban Android 6' }
+                  & "$root\scripts\build\build_074_android6.ps1" -step all }),
   @('a6copy',   { & "$root\scripts\build\build_074_android.ps1" -step a6 }),
   @('verify',   { & "$root\scripts\build\build_074.ps1" -step verify })
 )

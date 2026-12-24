@@ -1,0 +1,201 @@
+diff --git a/overlay/lib/yomihub/filters/filter_sheet.dart b/overlay/lib/yomihub/filters/filter_sheet.dart
+--- a/overlay/lib/yomihub/filters/filter_sheet.dart
++++ b/overlay/lib/yomihub/filters/filter_sheet.dart
+@@ -118,6 +118,30 @@
+     } catch (_) {
+       return 0;
+     }
++  }
++
++  /// Looks up a result item in either a raw-name map or a
++  /// [YhSourceLibraryIndex.raw] map (`link:...` and `name:...` keys).
++  static Manga? _lookupLibrary(Map<String, Manga> library, MManga m) {
++    final raw = m.name;
++    final trimmed = raw?.trim();
++    if (raw != null && library.containsKey(raw)) return library[raw];
++    if (trimmed != null && library.containsKey(trimmed)) return library[trimmed];
++    final link = (m.link ?? '').trim().toLowerCase();
++    if (link.isNotEmpty) {
++      var l = link.replaceFirst(RegExp(r'^https?://(www\.)?'), '');
++      while (l.endsWith('/')) {
++        l = l.substring(0, l.length - 1);
++      }
++      final hit = library['link:$l'];
++      if (hit != null) return hit;
++    }
++    if (trimmed != null && trimmed.isNotEmpty) {
++      final norm = trimmed.toLowerCase().replaceAll(RegExp(r'\s+'), ' ');
++      final hit = library['name:$norm'];
++      if (hit != null) return hit;
++    }
++    return null;
+   }
+ 
+   /// Applies the client-side result filters to one page of results.
+@@ -136,7 +160,7 @@
+     return list.where((m) {
+       final name = (m.name ?? '').toLowerCase();
+       final genres = (m.genre ?? const []).map((g) => g.toLowerCase()).toList();
+-      final lib = library[m.name];
++      final lib = _lookupLibrary(library, m);
+       if (hide && (lib?.favorite ?? false)) return false;
+       if (read && (lib?.lastRead ?? 0) > 0) return false;
+       if (cover && (m.imageUrl ?? '').trim().isEmpty) return false;
+diff --git a/overlay/lib/modules/manga/home/manga_home_screen.dart b/overlay/lib/modules/manga/home/manga_home_screen.dart
+--- a/overlay/lib/modules/manga/home/manga_home_screen.dart
++++ b/overlay/lib/modules/manga/home/manga_home_screen.dart
+@@ -316,14 +316,21 @@
+           !_isLoading &&
+           !(_getManga?.isLoading ?? false)) {
+         setState(() => _isLoading = true);
+-        _loadMore().then((value) {
+-          if (mounted && value != null) {
+-            setState(() {
+-              _mangaList.addAll(YomiFilterStore.apply(value.list, source, _libraryIndex));
+-              _isLoading = false;
+-            });
+-          }
+-        });
++        _loadMore().then(
++          (value) {
++            if (mounted) {
++              setState(() {
++                if (value != null) {
++                  _mangaList.addAll(YomiFilterStore.apply(value.list, source, _libraryIndex));
++                }
++                _isLoading = false;
++              });
++            }
++          },
++          onError: (_) {
++            if (mounted) setState(() => _isLoading = false);
++          },
++        );
+       }
+     }
+   }
+@@ -935,14 +942,23 @@
+                                     _isLoading = true;
+                                   });
+                                 }
+-                                _loadMore().then((value) {
+-                                  if (mounted && value != null) {
+-                                    setState(() {
+-                                      _mangaList.addAll(YomiFilterStore.apply(value.list, source, _libraryIndex));
+-                                      _isLoading = false;
+-                                    });
+-                                  }
+-                                });
++                                _loadMore().then(
++                                  (value) {
++                                    if (mounted) {
++                                      setState(() {
++                                        if (value != null) {
++                                          _mangaList.addAll(YomiFilterStore.apply(value.list, source, _libraryIndex));
++                                        }
++                                        _isLoading = false;
++                                      });
++                                    }
++                                  },
++                                  onError: (_) {
++                                    if (mounted) {
++                                      setState(() => _isLoading = false);
++                                    }
++                                  },
++                                );
+                               }
+                             },
+                             child: Column(
+diff --git a/overlay/test/yh_074_filter_result_lookup_test.dart b/overlay/test/yh_074_filter_result_lookup_test.dart
+new file mode 100644
+index 0000000..1111111
+--- /dev/null
++++ b/overlay/test/yh_074_filter_result_lookup_test.dart
+@@ -0,0 +1,87 @@
++import 'dart:io';
++
++import 'package:flutter/services.dart';
++import 'package:flutter_test/flutter_test.dart';
++import 'package:mangayomi/eval/model/m_manga.dart';
++import 'package:mangayomi/models/manga.dart';
++import 'package:mangayomi/models/source.dart';
++import 'package:mangayomi/yomihub/browse/source_overview.dart';
++import 'package:mangayomi/yomihub/filters/filter_sheet.dart';
++
++Manga _manga({
++  required int id,
++  required String name,
++  required String link,
++  bool favorite = false,
++  int lastRead = 0,
++}) => Manga(
++  id: id,
++  source: 'TestSrc',
++  author: '',
++  artist: '',
++  genre: const [],
++  imageUrl: '',
++  lang: 'vi',
++  link: link,
++  name: name,
++  status: Status.ongoing,
++  description: '',
++  sourceId: 42,
++  favorite: favorite,
++  lastRead: lastRead,
++);
++
++void main() {
++  late Directory temp;
++  final source = Source(id: 42, name: 'TestSrc', lang: 'vi');
++
++  setUpAll(() async {
++    TestWidgetsFlutterBinding.ensureInitialized();
++    temp = await Directory.systemTemp.createTemp('yomihub-074-filter-lookup-');
++    TestDefaultBinaryMessengerBinding.instance.defaultBinaryMessenger
++        .setMockMethodCallHandler(
++          const MethodChannel('plugins.flutter.io/path_provider'),
++          (_) async => temp.path,
++        );
++    await YomiFilterStore.open();
++  });
++
++  tearDown(() async {
++    await YomiFilterStore.setGlobal(42, false);
++    await YomiFilterStore.setHideLibrary(42, false);
++    await YomiFilterStore.setHideRead(42, false);
++  });
++
++  test('YomiFilterStore.apply matches YhSourceLibraryIndex normalized name and link keys', () async {
++    final index = YhSourceLibraryIndex.build([
++      _manga(
++        id: 1,
++        name: 'Frieren: Beyond Journey',
++        link: 'https://www.example.com/manga/frieren/',
++        favorite: true,
++        lastRead: 1700000000000,
++      ),
++      _manga(
++        id: 2,
++        name: 'One   Piece',
++        link: 'https://example.com/manga/one-piece',
++        favorite: true,
++      ),
++    ], 42);
++
++    final items = [
++      MManga(name: 'Alias Name', link: 'http://example.com/manga/frieren', imageUrl: 'x'),
++      MManga(name: 'one piece ', link: 'https://other.example/op', imageUrl: 'x'),
++      MManga(name: 'Unseen Series', link: 'https://example.com/manga/unseen', imageUrl: 'x'),
++    ];
++
++    await YomiFilterStore.setHideLibrary(42, true);
++    final hiddenFavs = YomiFilterStore.apply(items, source, index.raw);
++    expect(hiddenFavs.map((e) => e.name), ['Unseen Series']);
++
++    await YomiFilterStore.setHideLibrary(42, false);
++    await YomiFilterStore.setHideRead(42, true);
++    final hiddenRead = YomiFilterStore.apply(items, source, index.raw);
++    expect(hiddenRead.map((e) => e.name), ['one piece ', 'Unseen Series']);
++  });
++}

@@ -1,0 +1,87 @@
+diff --git a/overlay/lib/yomihub/player/player_open_state.dart b/overlay/lib/yomihub/player/player_open_state.dart
+--- a/overlay/lib/yomihub/player/player_open_state.dart
++++ b/overlay/lib/yomihub/player/player_open_state.dart
+@@ -26,15 +26,33 @@
+     nextServer = null;
+   }
+ 
+-  /// Lỗi mpv khi mở URL proxy cục bộ của YomiHub (yh_hls / yh_seg / yh_h2).
++  /// Lỗi mpv/ffmpeg khi mở URL proxy cục bộ của YomiHub
++  /// (yh_hls / yh_seg / yh_h2 / yh_chunk), kể cả mã lỗi Windows Winsock.
+   static bool isLocalProxyOpenFailure(String message) {
+     final m = message.toLowerCase();
+-    return (m.contains('127.0.0.1') || m.contains('localhost')) &&
+-        (m.contains('/yh_hls') || m.contains('/yh_seg') || m.contains('/yh_h2')) &&
+-        (m.contains('failed to open') ||
+-            m.contains('connection refused') ||
+-            m.contains('timed out') ||
+-            m.contains('tcp:'));
++    final isLoopback = m.contains('127.0.0.1') ||
++        m.contains('localhost') ||
++        m.contains('::1');
++    final isYhProxy = m.contains('/yh_hls') ||
++        m.contains('/yh_seg') ||
++        m.contains('/yh_h2') ||
++        m.contains('/yh_chunk');
++    final isOpenFailure = m.contains('failed to open') ||
++        m.contains('error opening') ||
++        m.contains('cannot open') ||
++        m.contains('connection refused') ||
++        m.contains('connection reset') ||
++        m.contains('timed out') ||
++        m.contains('tcp:') ||
++        m.contains('ffurl_open') ||
++        m.contains('ffurl_connect') ||
++        m.contains('http error 502') ||
++        m.contains('http error 503') ||
++        m.contains('http error 504') ||
++        m.contains('server returned 5xx') ||
++        m.contains('10061') ||
++        m.contains('10054');
++    return isLoopback && isYhProxy && isOpenFailure;
+   }
+ }
+ 
+diff --git a/overlay/test/yh_074_local_proxy_open_state_test.dart b/overlay/test/yh_074_local_proxy_open_state_test.dart
+new file mode 100644
+--- /dev/null
++++ b/overlay/test/yh_074_local_proxy_open_state_test.dart
+@@ -0,0 +1,38 @@
++import 'package:flutter_test/flutter_test.dart';
++import 'package:mangayomi/yomihub/player/player_open_state.dart';
++
++void main() {
++  group('0.7.4 YhPlayerOpenState.isLocalProxyOpenFailure', () {
++    test('matches transient loopback proxy open failures on Windows', () {
++      const positives = [
++        'Failed to open http://127.0.0.1:47321/yh_hls?u=https%3A%2F%2Fexample.com%2Fa.m3u8',
++        'Error opening http://localhost:47321/yh_seg?u=x',
++        'Cannot open http://[::1]:47321/yh_h2?u=x',
++        'HTTP error 502 Bad Gateway http://127.0.0.1:47321/yh_hls?u=x',
++        'HTTP error 503 Service Unavailable http://127.0.0.1:47321/yh_chunk?u=x',
++        'HTTP error 504 Gateway Timeout http://127.0.0.1:47321/yh_h2?u=x',
++        'tcp: Connection reset by peer 10054 http://127.0.0.1:47321/yh_hls?u=x',
++        'Error 10061 opening http://127.0.0.1:47321/yh_hls?u=x',
++        'ffurl_open failed for http://127.0.0.1:47321/yh_seg?u=x',
++        'ffurl_connect timed out http://127.0.0.1:47321/yh_hls?u=x',
++      ];
++      for (final msg in positives) {
++        expect(YhPlayerOpenState.isLocalProxyOpenFailure(msg), isTrue, reason: msg);
++      }
++    });
++
++    test('rejects non-loopback or non-transient errors', () {
++      const negatives = [
++        '',
++        'Failed to open https://cdn.example.com/video.m3u8',
++        'HTTP error 403 Forbidden http://127.0.0.1:47321/yh_hls?u=x',
++        'HTTP error 404 Not Found http://127.0.0.1:47321/yh_hls?u=x',
++        'Subtitle font missing at http://127.0.0.1:47321/yh_hls?u=x',
++        'Connection refused http://127.0.0.1:9999/other',
++      ];
++      for (final msg in negatives) {
++        expect(YhPlayerOpenState.isLocalProxyOpenFailure(msg), isFalse, reason: msg);
++      }
++    });
++  });
++}

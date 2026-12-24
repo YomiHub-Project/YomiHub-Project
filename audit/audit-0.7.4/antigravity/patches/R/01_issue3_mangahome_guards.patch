@@ -1,0 +1,187 @@
+diff --git a/overlay/lib/router/router.dart b/overlay/lib/router/router.dart
+--- a/overlay/lib/router/router.dart
++++ b/overlay/lib/router/router.dart
+@@ -243,23 +243,35 @@
+     // (tắt trong Cài đặt › Giao diện). "Xem thêm" → mangaHomeFull (bố cục cũ).
+     _genericRoute<(Source?, bool)>(
+       name: "mangaHome",
+-      builder: (id) => YhTemplateLayout.enabled && !id.$2
+-          ? YhSourceOverviewScreen(source: id.$1!)
+-          : MangaHomeScreen(source: id.$1!, isLatest: id.$2),
++      builder: (id) {
++        final src = id.$1;
++        if (src == null) return const _LostPage();
++        return YhTemplateLayout.enabled && !id.$2
++            ? YhSourceOverviewScreen(source: src)
++            : MangaHomeScreen(source: src, isLatest: id.$2);
++      },
+     ),
+     _genericRoute<(Source?, bool, bool)>(
+       name: "mangaHomeFull",
+-      builder: (id) => MangaHomeScreen(
+-        source: id.$1!,
+-        isLatest: id.$2,
+-        openFilter: id.$3,
+-      ),
++      builder: (id) {
++        final src = id.$1;
++        if (src == null) return const _LostPage();
++        return MangaHomeScreen(
++          source: src,
++          isLatest: id.$2,
++          openFilter: id.$3,
++        );
++      },
+     ),
+     // 0.6.0 (Mangayomi v0.9.96 "browse a genre in the source from its chip"):
+     // the genre chip's "search in source" opened the source without the genre.
+     _genericRoute<(Source?, String)>(
+       name: "mangaHomeGenre",
+-      builder: (id) => MangaHomeScreen(source: id.$1!, query: id.$2, isSearch: true),
++      builder: (id) {
++        final src = id.$1;
++        if (src == null) return const _LostPage();
++        return MangaHomeScreen(source: src, query: id.$2, isSearch: true);
++      },
+     ),
+     _genericRoute<int>(
+       path: "/manga-reader/detail",
+@@ -515,15 +527,7 @@
+           } on _MissingExtra {
+             return const _LostPage();
+           } on TypeError catch (e) {
+-            // 0.7.2 (Issue #3 mục 2): Android khôi phục màn hình sau khi tiến
+-            // trình bị đóng → extra là record có nguồn null, `id.$1!` ném
+-            // "Null check operator used on a null value" @ /mangaHome.
+-            AppLogger.logOnce(
+-              'route-null:${state.uri.path}',
+-              '[Điều hướng] ${state.uri.path}: mất dữ liệu trang sau khi ứng dụng được mở lại ($e) – hiện trang "quay lại"',
+-              logLevel: LogLevel.warning,
+-            );
+-            return const _LostPage();
++            return _lostPageOnTypeError(state, e);
+           }
+         } else {
+           return child!;
+@@ -538,8 +542,8 @@
+                     : child!;
+               } on _MissingExtra {
+                 pageChild = const _LostPage();
+-              } on TypeError {
+-                pageChild = const _LostPage(); // 0.7.2 Issue #3 mục 2
++              } on TypeError catch (e) {
++                pageChild = _lostPageOnTypeError(state, e);
+               }
+               return transitionPage(key: state.pageKey, child: pageChild);
+             }
+@@ -555,8 +559,8 @@
+                   pageChild = builder(_extraOf<T>(state));
+                 } on _MissingExtra {
+                   pageChild = const _LostPage();
+-                } on TypeError {
+-                  pageChild = const _LostPage(); // 0.7.2 Issue #3 mục 2
++                } on TypeError catch (e) {
++                  pageChild = _lostPageOnTypeError(state, e);
+                 }
+               } else {
+                 pageChild = child!;
+@@ -587,6 +591,17 @@
+   return isApple
+       ? CupertinoPageRoute(builder: (context) => page)
+       : MaterialPageRoute(builder: (context) => page);
++}
++
++Widget _lostPageOnTypeError(GoRouterState state, TypeError e) {
++  // 0.7.2/0.7.4 (Issue #3 mục 2): Android khôi phục màn hình sau khi tiến
++  // trình bị đóng → ghi log cảnh báo nhất quán trên cả builder, iOS và Shiori.
++  AppLogger.logOnce(
++    'route-null:${state.uri.path}',
++    '[Điều hướng] ${state.uri.path}: mất dữ liệu trang sau khi ứng dụng được mở lại ($e) – hiện trang "quay lại"',
++    logLevel: LogLevel.warning,
++  );
++  return const _LostPage();
+ }
+ 
+ class _MissingExtra implements Exception {
+diff --git a/overlay/lib/modules/manga/home/manga_home_screen.dart b/overlay/lib/modules/manga/home/manga_home_screen.dart
+--- a/overlay/lib/modules/manga/home/manga_home_screen.dart
++++ b/overlay/lib/modules/manga/home/manga_home_screen.dart
+@@ -139,7 +139,7 @@
+         if (mounted) {
+           setState(() {
+             _page = _page + 1;
+-            _hasNextPage = mangaRes!.hasNextPage;
++            _hasNextPage = mangaRes.hasNextPage;
+           });
+         }
+       }
+@@ -798,11 +798,15 @@
+                   shrinkWrap: true,
+                   itemCount: YomiShorts.supports(source, filters: filters) ? 4 : 3,
+                   itemBuilder: (context, index) {
++                    final types = _types(context);
++                    if (index < 0 || index >= types.length) {
++                      return const SizedBox.shrink();
++                    }
+                     if (index == 3) {
+                       return MangasCardSelector(
+-                        icon: _types(context)[3].icon,
++                        icon: types[3].icon,
+                         selected: false,
+-                        text: _types(context)[3].title,
++                        text: types[3].title,
+                         onPressed: () => Navigator.of(context).push(
+                           MaterialPageRoute(
+                             builder: (_) => YomiShortsScreen(source: source, query: _query),
+@@ -811,9 +815,9 @@
+                       );
+                     }
+                     return MangasCardSelector(
+-                      icon: _types(context)[index].icon,
++                      icon: types[index].icon,
+                       selected: _selectedIndex == index,
+-                      text: _types(context)[index].title,
++                      text: types[index].title,
+                       onPressed: () async {
+                         if (index == 1 && !supportsLatest) {
+                           // YomiHub 0.1.8: "Latest" from the source's own
+diff --git a/overlay/test/yh_074_mangahome_guards_test.dart b/overlay/test/yh_074_mangahome_guards_test.dart
+new file mode 100644
+index 0000000..0000001
+--- /dev/null
++++ b/overlay/test/yh_074_mangahome_guards_test.dart
+@@ -0,0 +1,34 @@
++import 'dart:io';
++
++import 'package:flutter_test/flutter_test.dart';
++
++void main() {
++  group('yh_074_mangahome_guards_test (Issue #3 item 2)', () {
++    test('router guards null Source directly on mangaHome routes and logs TypeError on all builders', () {
++      final src = File('lib/router/router.dart')
++          .readAsStringSync()
++          .replaceAll('\r\n', '\n');
++
++      expect(src.contains('YhSourceOverviewScreen(source: id.\$1!)'), isFalse);
++      expect(src.contains('MangaHomeScreen(source: id.\$1!, isLatest: id.\$2)'), isFalse);
++      expect(src.contains('source: id.\$1!,'), isFalse);
++      expect(src.contains('MangaHomeScreen(source: id.\$1!, query: id.\$2, isSearch: true)'), isFalse);
++      expect(src.contains('Widget _lostPageOnTypeError(GoRouterState state, TypeError e)'), isTrue);
++      expect(
++        RegExp(r'_lostPageOnTypeError\(state, e\)').allMatches(src).length,
++        greaterThanOrEqualTo(3),
++      );
++    });
++
++    test('manga_home_screen guards empty _types(context) and removes redundant mangaRes! assertion', () {
++      final src = File('lib/modules/manga/home/manga_home_screen.dart')
++          .readAsStringSync()
++          .replaceAll('\r\n', '\n');
++
++      expect(src.contains('mangaRes!.hasNextPage'), isFalse);
++      expect(src.contains('_hasNextPage = mangaRes.hasNextPage;'), isTrue);
++      expect(src.contains('final types = _types(context);'), isTrue);
++      expect(src.contains('if (index < 0 || index >= types.length)'), isTrue);
++    });
++  });
++}
