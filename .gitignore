@@ -129,3 +129,12 @@ scripts/lib/yh_defines.ps1
 /archive/
 /bug/
 /_to_delete/
+
+# Phone test pictures show a personal library: keep them off this public repo
+/tests/**/PRIVATE_*
+/tests/**/note9*/**/*.jpg
+/tests/**/note9*/**/*.png
+/tests/**/n9_*.jpg
+/tests/**/n9_*.png
+/tests/**/frames_n9*/
+/tests/**/dex_*.jpg
