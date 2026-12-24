@@ -20,7 +20,7 @@
 12. **Tải phim:** phim xem được mà tải báo "Failed to load m3u8 body" nay tải được; máy chủ này hỏng thì app thử máy chủ kế tiếp. Máy chủ chính của một số phim RoPhim trước đây báo 404 khi tải, nay tải được.
 
 ### Android TV
-13. Không còn treo khi mở phim (thử trên máy ảo). Viền tiêu điểm rõ hơn, Back trong bảng cài đặt không thoát phim, hộp chọn chỉ chọn khi bấm OK, thanh trượt không giữ phím Lên/Xuống, điều khiển từ xa dùng được trong trang YouTube và Shorts.
+13. Không còn treo khi mở phim (thử trên máy ảo). Viền tiêu điểm rõ hơn, Back trong bảng cài đặt không thoát phim, hộp chọn chỉ chọn khi bấm OK, thanh trượt không giữ phím Lên/Xuống, điều khiển từ xa dùng được trong trang YouTube và Shorts. Back ở trang chi tiết phim về màn trước thay vì thoát app.
 
 ### Khác
 14. Tor trên Windows chạy được khi app nằm trong thư mục có dấu cách. Trang bị chặn kiểu treo kết nối cũng tự thử qua Tor.
@@ -31,13 +31,15 @@
 19. Bổ sung bản dịch còn thiếu cho 66 ngôn ngữ.
 20. Cài đặt Wi-Fi trên Android không còn hiện mạng bịa; có nút mở cài đặt hệ thống.
 21. Ảnh truyện ở máy chủ có tên như `s34.cc3t.net` tải được. Thẻ "Lỗi" trong Thông báo hiện lại các lần tải hỏng.
-22. Liên kết thêm kho tiện ích mở thẳng YomiHub, không còn hỏi chọn giữa hai mục trùng tên.
+22. Liên kết thêm kho tiện ích mở thẳng YomiHub, không còn hỏi chọn giữa hai mục trùng tên. Back ở ô tìm ngôn ngữ của tiện ích đóng ô tìm thay vì thoát trang.
+23. Nguồn cục bộ của Truyện tranh, Phim và Tiểu thuyết mở được, không còn trang xám.
 
 ### Giới hạn đã biết
 - YouTube từ chối phần sau của video với trình phát ngoài, nên tải video YouTube dài có thể hỏng.
 - Trang có CAPTCHA/Cloudflare Turnstile: bạn tự giải trong app. Anime47 cần đăng nhập.
 - 234 tiện ích vBook mã hoá không chạy được.
 - Một số máy chủ phim từ chối Tor; app tự sang máy chủ khác, có thể chờ khoảng nửa phút.
+- Hình trong hình ở trang YouTube: YouTube tự dừng phim khi ô quá nhỏ; mở lại toàn màn hình thì phim chạy tiếp.
 - Windows 10/11 x64. ARM64 chưa kiểm trên máy thật; không có bản Windows 7, x86, ARM 32-bit.
 - Bản Android 0.7.4 cuối thử trên máy ảo, chưa thử lại trên điện thoại thật.
 
@@ -60,7 +62,7 @@
 12. **Film downloads:** films that played but failed to download with "Failed to load m3u8 body" now download; when one server fails, the app tries the next. The main server of some RoPhim films, which used to answer 404 to downloads, now works.
 
 ### Android TV
-13. No more freeze when opening a film (tested on an emulator). Clearer focus outline, Back in the settings panel no longer leaves the film, choice lists select only on OK, sliders no longer trap Up/Down, and the remote works in the YouTube page and Shorts.
+13. No more freeze when opening a film (tested on an emulator). Clearer focus outline, Back in the settings panel no longer leaves the film, choice lists select only on OK, sliders no longer trap Up/Down, and the remote works in the YouTube page and Shorts. Back on a film's detail page returns to the previous screen instead of leaving the app.
 
 ### Other
 14. Tor on Windows works when the app sits in a folder with spaces. Sites blocked by stalled connections are also retried through Tor.
@@ -71,12 +73,14 @@
 19. Missing translations added for 66 languages.
 20. Wi-Fi settings on Android no longer list made-up networks; a button opens the system settings.
 21. Comic images on hosts named like `s34.cc3t.net` load. The "Errors" tab in Notifications lists failed downloads again.
-22. Add-repo links open YomiHub directly instead of asking between two identical entries.
+22. Add-repo links open YomiHub directly instead of asking between two identical entries. Back in the extension language search closes the search instead of leaving the page.
+23. The local sources for Comics, Films and Novels open again instead of a grey page.
 
 ### Known limits
 - YouTube refuses the later part of a video to outside players, so downloading long YouTube videos may fail.
 - Pages with a CAPTCHA/Cloudflare Turnstile must be solved by you in the app. Anime47 needs a login.
 - 234 encrypted vBook extensions cannot run.
 - Some video hosts refuse Tor; the app moves to another server, which can take about half a minute.
+- Picture-in-picture on the YouTube page: YouTube pauses the video when the window is too small; it goes on when you open it full size again.
 - Windows 10/11 x64. ARM64 not tested on real hardware; no Windows 7, x86 or ARM32 build.
 - The final Android 0.7.4 build was tested on emulators, not again on a real phone.

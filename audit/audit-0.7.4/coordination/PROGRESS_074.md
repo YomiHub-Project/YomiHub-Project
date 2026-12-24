@@ -87,3 +87,9 @@ Nguồn: `antigravity/S/STATUS_SHEETS_074.md` mục 5, nhóm B và C. Cột "Ki�
 - r18 = 7d3e4588, dựng từ 14:54 bằng `jobs/run_r18_074.ps1`: APK x86_64, TV armeabi-v7a, Android 6 x86_64; không dựng Windows (phần chuột dồn vào bản cuối). Trạng thái: `logs/r18_074_status.txt`.
 - Tệp thử Nguồn cục bộ: `%TEMP%\b074\local` (phim 90 s, CBZ 4 trang, EPUB).
 - Kho tiện ích 0.1.4: chưa đóng gói APK, chờ chủ dự án trả lời về khoá ký. Không chạy `android/build_apks.ps1` trong thư mục không có khoá: script tự tạo khoá mới.
+
+## 24/12 16:12 (máy): phần để sau 0.7.4
+- TV: khung phim nhỏ che vài nút của Short; chưa thử đóng khung bằng điều khiển.
+- TV: đóng ô tìm kiếm Lịch sử thì tiêu điểm rơi vào "Xoá tất cả".
+- Nguồn cục bộ: thiếu quyền truy cập tệp chỉ ghi "Không có kết quả"; chép phim lúc app đang mở phải mở lại app mới thấy.
+Bản dựng cuối thử thêm (a3d4426): mở lại từ ô nhỏ thì YouTube chạy tiếp; đóng ô nhỏ bằng nút X thì không còn tiếng chạy nền.
