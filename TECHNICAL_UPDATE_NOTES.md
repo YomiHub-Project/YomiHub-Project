@@ -37,6 +37,8 @@ Chủ dự án yêu cầu tạo và duy trì tài liệu này ngày 25/10/2026. 
     - Tua xa rồi hình đứng tới 25 giây mà không có vòng xoay (Windows 07:35, từng gặp trên TV): mpv báo hết chờ bộ đệm trong lúc còn tải. Nay `YhStallWatch` hiện vòng xoay khi hình đứng quá 1,5 giây và ghi nhật ký số giây, mốc đã tải. Vì sao tải lâu thì chưa rõ.
     - Cửa sổ thu nhỏ tụt lại sau chuột khi kéo: nay cộng dồn mọi lần di chuyển.
     - RoPhim: phim lưu từ bản cũ giữ link kiểu cũ, kho tiện ích 0.1.4 (PR #1 của YomiHub-Extension-Repo) tự đổi sang link mới. Mạng thật: `run-tests` rophim đạt đủ 6 bước.
+    - Máy chủ phim bị chặn DNS (a.kvp726.com): khi lần tải danh sách phát đầu bị từ chối, cầu `/yh_hls` đẩy trình phát về tên miền mà chỉ cầu phân giải được, mất 40 giây mới phát. Nay cầu tự tải lại tối đa 3 lần, hỏng hẳn mới báo lỗi, và nhật ký ghi mã HTTP (test `yh_074_blocked_playlist_test.dart`).
+    - Windows r11: Tor nối được trong thư mục có dấu cách; 4 phim RoPhim đã lưu phát lại được khi bật Tor.
   - *Giao diện chờ khoá ghi:* lưu lịch sử khi đang phát dùng `writeTxnQ` (khoá bị giữ 1,5 s: đứng 1507 ms còn 23 ms, đo trên Linux). `backfillMissingClientIds` ghi theo đợt 500 dòng.
   - *Cập nhật:* mỗi tab một bộ nhớ đệm, nạp 300 dòng rồi nạp thêm khi cuộn. *Thư viện:* gộp việc đọc lại mỗi 3 giây khi đang cập nhật; đóng ô tìm kiếm thì bỏ lọc. *Thông báo:* tiến độ cập nhật thư viện chỉ một dòng.
   - *Làm mới kho:* so phiên bản trên chỉ mục nhẹ (1.500 nguồn: 1488 ms còn 72 ms, Linux); dấu "lỗi thời" không bị kho khác xoá.

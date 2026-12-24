@@ -1,6 +1,7 @@
 import 'dart:async';
 import 'dart:convert';
 import 'dart:io';
+import 'dart:math';
 
 import 'package:mangayomi/services/http/m_client.dart';
 import 'package:mangayomi/utils/log/logger.dart';
@@ -297,6 +298,54 @@ class YomiHlsAdFilter {
     return (body: body, status: res.statusCode);
   }
 
+  /// 0.7.4: a host whose name the ISP blocks is only reachable from here, so a
+  /// refused or broken first answer is asked for again before giving up (a
+  /// film through Tor needed 40 s because the player was sent to the host).
+  static Future<({String? body, int? status})> _fetchPlaylist(
+    Uri u,
+    Map<String, String> h, {
+    required bool retry,
+  }) async {
+    final spent = Stopwatch()..start();
+    for (var attempt = 1; ; attempt++) {
+      final last =
+          !retry || attempt == 3 || spent.elapsed > const Duration(seconds: 12);
+      try {
+        final r = await _fetchWithStatus(
+          u,
+          h,
+        ).timeout(Duration(seconds: max(5, 25 - spent.elapsed.inSeconds)));
+        if (last || r.body != null) return r;
+      } catch (_) {
+        if (last) rethrow;
+      }
+      await Future<void>.delayed(Duration(milliseconds: 500 * attempt));
+    }
+  }
+
+  /// Ends a playlist request that gave no playlist. The player may go to the
+  /// origin itself, except when only this bridge can resolve the name.
+  static Future<void> _toOrigin(
+    HttpResponse response,
+    Uri target, {
+    required bool dnsBlocked,
+    required bool reachable,
+    required String enc,
+  }) async {
+    if (dnsBlocked && !reachable) {
+      response.statusCode = HttpStatus.badGateway;
+    } else {
+      response.statusCode = HttpStatus.found;
+      response.headers.set(
+        HttpHeaders.locationHeader,
+        dnsBlocked
+            ? 'http://127.0.0.1:$cfPort/yh_seg?u=${Uri.encodeComponent(target.toString())}&h=$enc'
+            : target.toString(),
+      );
+    }
+    await response.close();
+  }
+
   static String _sig(Uri seg) {
     final dir = seg.path.contains('/')
         ? seg.path.substring(0, seg.path.lastIndexOf('/'))
@@ -497,6 +546,7 @@ class YomiHlsAdFilter {
   static Future<void> handle(HttpRequest request) async {
     final response = request.response;
     Uri? target;
+    var dnsBlocked = false;
     try {
       target = Uri.tryParse(request.uri.queryParameters['u'] ?? '');
       if (target == null ||
@@ -511,7 +561,7 @@ class YomiHlsAdFilter {
       }
       final enc = request.uri.queryParameters['h'];
       final h = _headers(enc);
-      final dnsBlocked =
+      dnsBlocked =
           (await YomiDohFallback.ipsIfBlocked(target.host)) != null;
       if (!enabled && !dnsBlocked) {
         // Tắt lọc quảng cáo, DNS tốt: để trình phát đi thẳng như trước.
@@ -525,7 +575,7 @@ class YomiHlsAdFilter {
       // 502 made mpv give up on a server that plays fine directly. Bound the
       // fetch and fall back to the origin on any failure (catch below).
       final fetched =
-          await _fetchWithStatus(target, h).timeout(const Duration(seconds: 25));
+          await _fetchPlaylist(target, h, retry: dnsBlocked);
       if (fetched.status == 403 && target.scheme == 'https') {
         final needsH2 = await YomiPlayerNet.checkNeedsHttp2On403(
           target.toString(),
@@ -539,10 +589,18 @@ class YomiHlsAdFilter {
       final body = fetched.body;
       if (body == null || !body.trimLeft().startsWith('#EXTM3U')) {
         // not a playlist (or refused): let the player go to the origin
-        response.statusCode = HttpStatus.found;
-        response.headers.set(HttpHeaders.locationHeader, target.toString());
-        await response.close();
-        return;
+        AppLogger.logOnce(
+          'hls-no-playlist:${target.host}:${fetched.status}',
+          '[Trình phát] Máy chủ ${target.host} không trả về playlist (HTTP ${fetched.status}${body == null ? '' : ', ${body.length} ký tự'})',
+          logLevel: LogLevel.warning,
+        );
+        return await _toOrigin(
+          response,
+          target,
+          dnsBlocked: dnsBlocked,
+          reachable: body != null,
+          enc: enc ?? '',
+        );
       }
       var text = filterPlaylist(
         body,
@@ -565,16 +623,21 @@ class YomiHlsAdFilter {
       // 0.6.5 (REVIEW_CODE_064 #3): once per host – variant/live playlists
       // would otherwise repeat the line.
       AppLogger.logOnce('hls-fallback:${origin?.host ?? ''}',
-          '[Trình phát] Bộ lọc quảng cáo HLS không đọc được playlist (${e.runtimeType}) – phát thẳng từ máy chủ gốc ${origin?.host ?? ''}',
+          '[Trình phát] Bộ lọc quảng cáo HLS không đọc được playlist (${e.runtimeType}) – ${dnsBlocked ? 'không tới được' : 'phát thẳng từ'} máy chủ gốc ${origin?.host ?? ''}',
           logLevel: LogLevel.warning);
       try {
         if (origin != null && origin.hasScheme && origin.host.isNotEmpty) {
-          response.statusCode = HttpStatus.found;
-          response.headers.set(HttpHeaders.locationHeader, origin.toString());
+          await _toOrigin(
+            response,
+            origin,
+            dnsBlocked: dnsBlocked,
+            reachable: false,
+            enc: '',
+          );
         } else {
           response.statusCode = HttpStatus.badGateway;
+          await response.close();
         }
-        await response.close();
       } catch (_) {}
     }
   }
