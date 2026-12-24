@@ -53,7 +53,7 @@ function WatchdogCycle {
     if ($briefs.Count) {
       $rr = ([regex]::Match($briefs[-1].Name, '_(r\d+)\.md')).Groups[1].Value
       $grp = @([regex]::Matches((Get-Content $briefs[-1].FullName -Raw -Encoding UTF8), '(?m)^## Nhóm (\w)') | ForEach-Object { $_.Groups[1].Value })
-      $done = @($grp | Where-Object { Test-Path (Join-Path $ag "DONE_074_${rr}_$_.txt") })
+      $done = @($grp | Where-Object { (Test-Path (Join-Path $ag "DONE_074_${rr}_$_.txt")) -or (Test-Path (Join-Path $ag "$rr\DONE_074_${rr}_$_.txt")) })
       if ($grp.Count -and $done.Count -lt $grp.Count) {
         $recent = Get-ChildItem $ag -Recurse -File -ErrorAction SilentlyContinue | Where-Object { $_.LastWriteTime -gt (Get-Date).AddMinutes(-30) } | Select-Object -First 1
         $miss = ($grp | Where-Object { $done -notcontains $_ }) -join ''
