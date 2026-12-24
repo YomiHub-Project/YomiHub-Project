@@ -179,7 +179,21 @@ class _YomiWebPlayerState extends State<YomiWebPlayer> {
     final p = YomiWebPip.inPip.value;
     setState(() => _ui = !p);
     _post(p ? 'fill' : 'unfill');
-    if (p) _post('play');
+    if (p) {
+      _post('play');
+      return;
+    }
+    // YouTube's page pauses itself while the window is this small. Back at
+    // full size it goes on, but not when the window was closed instead: that
+    // would leave the sound on in the background.
+    if (!(Uri.tryParse(_url)?.host ?? '').endsWith('youtube.com')) return;
+    Future.delayed(const Duration(milliseconds: 600), () {
+      if (mounted &&
+          !YomiWebPip.inPip.value &&
+          WidgetsBinding.instance.lifecycleState == AppLifecycleState.resumed) {
+        _post('play');
+      }
+    });
   }
 
   @override
