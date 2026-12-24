@@ -94,3 +94,18 @@ Lưu ý khi thử: tắt máy ảo bằng `sync` rồi `reboot -p`; `emu kill` l
 
 Hai lỗi khác thấy ở đây, có trên mọi máy, đã sửa ở 18165e93: tiện ích chưa cài giữ tên và phiên bản cũ; Back ở ô tìm trong Duyệt thoát app.
 Bản sửa lỗi chặn: 4b49c8f4 (Android dùng ring), chưa thử.
+
+## r20 Android 6 (615afdc9, thử 17:48–17:58, khởi động lạnh, không nạp ngẫu nhiên)
+
+Gói Android 6 của r20 vẫn mang librust cũ (job quên chạy `scripts/build/a6/update_rust_a6.py`), nên đã thay riêng tệp `librust_lib_mangayomi.so` mới (14.008.280 byte, không còn "aws_lc", "RNDGETENTCNT") vào app trên máy ảo. Gói đúng sẽ có ở bản ứng viên cuối.
+
+| Mục | Kết quả | Số đo / ghi chú | Bằng chứng (evidence/avd) |
+|---|---|---|---|
+| YouTube, librust cũ | LỖI | quay mãi; entropy 130 | |
+| YouTube, librust mới (ring) | ĐẠT | danh sách hiện trong 9 giây; entropy 130–174, ngưỡng đọc 64 | a6r20_a |
+| RoPhim, librust mới, DoH bật | ĐẠT | có danh sách, có bìa, phim phát | a6r20_b, a6r20_c |
+| Truyện cục bộ (cbz), phim cục bộ (mp4) | ĐẠT | | a6r20_d |
+| Tor cho toàn thiết bị | ĐẠT | tun0; tiến trình ngoài app ra mạng bằng 185.220.100.249, có trong danh sách nút Tor; tắt thì về mạng thường | a6r20_e2 |
+| logcat: FATAL, VerifyError, UnsatisfiedLinkError | ĐẠT | 0 dòng | |
+
+r19 bị bỏ: cargokit lỗi liên kết (gcc nằm trong đường dẫn có dấu cách) mà Gradle vẫn ra APK mang librust cũ. `build_074_android.ps1` nay dừng khi gặp lỗi này.
