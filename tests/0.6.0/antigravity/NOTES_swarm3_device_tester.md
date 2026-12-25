@@ -4,7 +4,7 @@
 - 19/11/2026 14:12: Verified Note 9 (SM-N960N), confirmed in MoeTruyen page.
 - 19/11/2026 14:12: Scenario 1: Kotatsu-like filters - Located "Bộ lọc" button.
 - 19/11/2026 14:12: Scenario 1: Kotatsu-like filters - Confirmed filter screen uses CheckBox, no chips. DA.
-- 19/11/2026 14:52: Start Swarm 4 full re-test of all 6 scenarios on Note 9 (281038ac31217ece).
+- 19/11/2026 14:52: Start Swarm 4 full re-test of all 6 scenarios on Note 9 (<SERIAL_NOTE9>).
 - 19/11/2026 14:53: Verified Note 9 connected, YomiHub 0.6.0 running in foreground (MainActivity).
 - 19/11/2026 15:00: Scenario 1: Installed ComicK (Kotatsu) 0.1.9 parser from Tiện ích tab (s1_tienich_kotatsu.png, s1_comick_installing.png).
 - 19/11/2026 15:03: Scenario 1: Opened ComicK (Kotatsu) source home (s1_comick_home.png).

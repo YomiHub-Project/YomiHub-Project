@@ -1,6 +1,6 @@
 # qa050.ps1 - YomiHub 0.5.0 device QA helper (adb). Usage:
 #   qa050.ps1 -dev <serial> -cmds "shot:01_name","tap:540,1200","text:Cài đặt","key:BACK","wait:2","type:abc","rec:on:clip1","rec:off","dump:name","swipe:x1,y1,x2,y2"
-param([string]$dev = '281038ac31217ece', [string[]]$cmds)
+param([string]$dev = $env:NOTE9_SERIAL, [string[]]$cmds)
 $adb = "D:\yh\tools\android-sdk\platform-tools\adb.exe"
 $qa = "D:\A.I Project\A.I Project - YomiHub Project\YomiHub-Project\audit-0.5.0\qa"
 New-Item -ItemType Directory -Force $qa | Out-Null

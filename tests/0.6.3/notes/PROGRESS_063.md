@@ -32,7 +32,7 @@
   - animevietsub.nl, phimmoii.mom: lỗi DNS.
   - animevui.com/api: 404.
 
-## Note 9 (adb serial 281038ac31217ece) – ĐANG VƯỚNG
+## Note 9 (adb serial <SERIAL_NOTE9>) – ĐANG VƯỚNG
 - Windows nhận thiết bị (SAMSUNG Android ADB Interface OK) nhưng adb báo `offline` hoặc mất hẳn. Người dùng xác nhận đã tick "Luôn cho phép".
 - Runner nhanh từng bị treo: job dùng `Start-Process -Wait adb start-server`, mà `-Wait` chờ cả tiến trình daemon con. Đã đóng cửa sổ runner; ensure_runners bật lại lúc 10:13.
 - Job f063_d11_waitdev (≤12 phút) đang chờ thiết bị chuyển sang trạng thái `device`, khi đó tự mở scrcpy (`D:\yh\tools\scrcpy\scrcpy-win64-v5.0.1`, đặt `ADB` trỏ về adb của SDK).

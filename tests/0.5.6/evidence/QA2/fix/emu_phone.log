@@ -4,7 +4,7 @@ INFO         | Found systemPath C:\Users\nguye\AppData\Local\Android\Sdk\system-
 INFO         | Changing default hw.initialOrientation to portrait
 
 INFO         | Increasing RAM size to 2560MB
-INFO         | IPv4 server found: 192.168.1.1
+INFO         | IPv4 server found: 192.168.1.x
 INFO         | Ignore IPv6 address: 601d:5329:7802:0:601d:5329:7802:0
 INFO         | Ignore IPv6 address: 601d:5329:7802:0:601d:5329:7802:0
 INFO         | Ignore IPv6 address: 601d:5329:7802:0:601d:5329:7802:0
@@ -129,7 +129,7 @@ netsim I 11-11 10:27:17.308 netsimd.rs:386 - Args {
     tcp_port: None,
     ws_port: None,
     host_dns: Some(
-        "192.168.1.1",
+        "192.168.1.x",
     ),
     forward_host_mdns: false,
     test_beacons: false,

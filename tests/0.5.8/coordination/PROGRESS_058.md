@@ -1,7 +1,7 @@
 # YomiHub 0.5.8 — TIẾN ĐỘ & THEO DÕI KIỂM THỬ (17/11/2026)
 
 ## Thiết bị & Môi trường kiểm thử
-- **Samsung Galaxy Note 9**: model `SM_N960N` (crownlteks), Android 10 (API 29), adb ID `281038ac31217ece`, Pin: 100%, Bộ nhớ trống: 15GB.
+- **Samsung Galaxy Note 9**: model `SM_N960N` (crownlteks), Android 10 (API 29), adb ID `<SERIAL_NOTE9>`, Pin: 100%, Bộ nhớ trống: 15GB.
 - **Windows Desktop**: Windows 11 x64, Flutter stable, MSVC C++ toolchain.
 - **Hạ tầng runner**: `jobs/pending_fast/` và `jobs/pending/` đang hoạt động tốt.
 - **Thư viện runner 0.5.8**: `jobs/q058_lib.ps1` (hỗ trợ `Sync-Overlay`, `Run-Tests`, `Run-Analyze`).
@@ -34,7 +34,7 @@
 - Tổng số test tự động mới + hồi quy: **78/78 tests ĐẠT** (0 trượt).
 
 ### 4. Kiểm thử thiết bị Samsung Galaxy Note 9 (SM-N960N, Android 10) — ĐÃ ĐẠT 100%
-- [x] Kết nối thiết bị qua adb: Đạt (`281038ac31217ece`, battery 100%, storage 15GB).
+- [x] Kết nối thiết bị qua adb: Đạt (`<SERIAL_NOTE9>`, battery 100%, storage 15GB).
 - [x] Dựng dev APK `YomiHub-0.5.8-dev-arm64-v8a.apk`: Đạt (dung lượng 168.9 MB, 177,159,850 bytes, BUILD APK EXIT 0).
 - [x] Cài đặt APK lên máy thật Note 9: Đạt (`adb install -r -d`, versionName=0.5.8, versionCode=2051).
 - [x] Khởi chạy app và kiểm tra tính ổn định: Đạt (chạy thành công qua monkey, không gặp sự cố, IsarCore, media_kit, TTS và LocalLibraryScanner khởi tạo mượt mà).

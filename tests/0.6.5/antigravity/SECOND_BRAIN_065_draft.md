@@ -75,7 +75,7 @@ Các đoạn dưới đây được phân chia rõ ràng để chủ dự án ho
 ```markdown
 ### 9. Bộ công cụ kiểm thử thiết bị và tự động hóa ADB (Bổ sung 0.6.5 — 25/11/2026)
 
-- **Android Platform-Tools (adb)**: Quản lý thiết bị ngoại vi Samsung Galaxy Note 9 (`281038ac31217ece`) và các máy ảo AVD.
+- **Android Platform-Tools (adb)**: Quản lý thiết bị ngoại vi Samsung Galaxy Note 9 (`<SERIAL_NOTE9>`) và các máy ảo AVD.
   - Lệnh kiểm tra danh sách thiết bị: `adb devices -l`
   - Lệnh cài đặt cập nhật đè: `adb -s <SERIAL> install -r -d <APK_PATH>`
   - Lệnh chụp màn hình trực tiếp ra tệp ảnh nhị phân: `adb -s <SERIAL> exec-out screencap -p > <DEST_PNG>`

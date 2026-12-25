@@ -13,7 +13,7 @@
 
 1. **Cổng thực thi (`GO_DEVICE_066.txt`)**:
    - Tuyệt đối **KHÔNG** chạy `adb`, khởi động AVD/emulator hoặc mở ứng dụng khi chưa có tệp `audit/audit-0.6.6/antigravity/GO_DEVICE_066.txt`.
-2. **Bảo vệ thiết bị thật của chủ dự án (`Samsung Galaxy Note 9` — `281038ac31217ece`)**:
+2. **Bảo vệ thiết bị thật của chủ dự án (`Samsung Galaxy Note 9` — `<SERIAL_NOTE9>`)**:
    - Tuân thủ tuyệt đối `STOP_DEVICE.txt` và `05_testing_kiem_tra.md` (mục 8): mọi tác tử Antigravity **CHỈ** kiểm thử trên **AVD** và **Windows cô lập**, tuyệt đối không thao tác trên Note 9.
 3. **Quy tắc bằng chứng thật (`fg=`, không trùng ảnh, không ảnh chữ tự dựng)**:
    - Không tạo hoặc nộp ảnh chữ tự dựng (`[PASSED] ...`).

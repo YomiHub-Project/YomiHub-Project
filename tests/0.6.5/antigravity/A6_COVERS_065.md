@@ -1,7 +1,7 @@
 # Báo cáo kiểm tra ảnh bìa & TLS trên AVD Android 6.0 (OOS_Android6_API23) — YomiHub 0.6.5
 
 - **Thời điểm thực hiện**: `25/11/2026 09:55 – 10:06` (giờ hệ thống).
-- **Thiết bị / bản dựng**: `emulator-5554` (`OOS_Android6_API23`, Android 6.0 API 23 `x86_64`), gói `com.yomihub.app` bản `YomiHub-0.6.5-android6-x86_64.apk` (đã cài ở Đợt 7). **Không chạm Note 9 (`281038ac31217ece`).**
+- **Thiết bị / bản dựng**: `emulator-5554` (`OOS_Android6_API23`, Android 6.0 API 23 `x86_64`), gói `com.yomihub.app` bản `YomiHub-0.6.5-android6-x86_64.apk` (đã cài ở Đợt 7). **Không chạm Note 9 (`<SERIAL_NOTE9>`).**
 - **Biện pháp tiết kiệm RAM**: Đã tắt AVD sau khi hoàn tất (`adb -s emulator-5554 emu kill` lúc `10:06`, `adb devices` chỉ còn máy thật ở trạng thái không đụng tới).
 
 ---

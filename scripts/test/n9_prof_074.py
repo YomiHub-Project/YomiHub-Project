@@ -2,7 +2,7 @@
 #   python scripts/test/n9_prof_074.py <ten lan do> [giay dau] [giay cuoi]
 import subprocess,sys,time,re,json,os,urllib.request
 from collections import Counter,defaultdict
-ADB=[os.path.expandvars(r'%LOCALAPPDATA%\Android\Sdk\platform-tools\adb.exe'),'-s','281038ac31217ece']
+ADB=[os.path.expandvars(r'%LOCALAPPDATA%\Android\Sdk\platform-tools\adb.exe'),'-s',os.environ['NOTE9_SERIAL']]
 def adb(*a): return subprocess.run(ADB+list(a),capture_output=True).stdout.decode('utf-8','replace')
 name=sys.argv[1]; A=float(sys.argv[2]) if len(sys.argv)>2 else 2; B=float(sys.argv[3]) if len(sys.argv)>3 else 45
 ACT='com.yomihub.app/com.kodjodevf.mangayomi.MainActivity'

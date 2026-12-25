@@ -1,5 +1,5 @@
 # Antigravity — đợt 6: kiểm thử AVD Android TV + Windows (giao 08:12 25/11/2026)
-Note 9 (thiết bị thật của chủ dự án) do **Claude** tự kiểm — Antigravity KHÔNG chạm vào 281038ac31217ece (STOP_DEVICE.txt vẫn hiệu lực).
+Note 9 (thiết bị thật của chủ dự án) do **Claude** tự kiểm — Antigravity KHÔNG chạm vào <SERIAL_NOTE9> (STOP_DEVICE.txt vẫn hiệu lực).
 
 ## Phạm vi của Antigravity
 A. **AVD Android TV** (YomiHub_TV_API34) với `output\0.6.5\YumiHub-Android-TV-0.6.5-x86_64.apk` — CHỈ khi tệp có thời gian sửa **sau 07:48 25/11** (bước tv đang dựng; hiện vẫn là bản 24/11 → chờ).

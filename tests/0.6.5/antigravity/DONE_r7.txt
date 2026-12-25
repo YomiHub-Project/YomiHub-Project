@@ -1,6 +1,6 @@
 DONE_r7 09:44 25/11/2026 (Antigravity @device_tester)
 Hoàn tất kiểm thử Đợt 7 (AVD Android 6.0 OOS_Android6_API23) theo BRIEF_antigravity_065_r7.md:
-- Note 9 (281038ac31217ece): Không chạm (tuân thủ STOP_DEVICE.txt).
+- Note 9 (<SERIAL_NOTE9>): Không chạm (tuân thủ STOP_DEVICE.txt).
 - Android 6.0 (YomiHub-0.6.5-android6-x86_64.apk, 203.944.390 B, 09:20:41 25/11):
   * A6-1: ĐẠT (mở ổn định, versionName=0.6.5, code=4058, a6_01_library.png)
   * A6-2: ĐẠT (tab Thêm logo sách+play a6_02a_more_logo.png, Giới thiệu Beta 0.6.5 a6_02b_about.png)

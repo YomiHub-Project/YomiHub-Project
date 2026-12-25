@@ -2,7 +2,7 @@ INFO         | Android emulator version 37.2.12.0 (build_id 16428233) (CL:N/A)
 INFO         | Graphics backend: gfxstream
 INFO         | Found systemPath C:\Users\nguye\AppData\Local\Android\Sdk\system-images\android-23\google_apis\x86_64\
 INFO         | Saving last run QEMU version for the AVD to 2
-INFO         | IPv4 server found: 192.168.1.1
+INFO         | IPv4 server found: 192.168.1.x
 INFO         | Ignore IPv6 address: 80d5:90b3:d401:0:80d5:90b3:d401:0
 INFO         | Ignore IPv6 address: 80d5:90b3:d401:0:80d5:90b3:d401:0
 INFO         | Ignore IPv6 address: 80d5:90b3:d401:0:80d5:90b3:d401:0

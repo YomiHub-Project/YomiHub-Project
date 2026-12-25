@@ -3,7 +3,7 @@
 - 14:39 bat dau; doc tai lieu.
 - 14:55 flow01 OK (video+timeline anh, splash~2s + loading~4s)
 
-## Phuong phap (14/11/2026, may that Note 9 SM-N960N, serial 281038ac31217ece)
+## Phuong phap (14/11/2026, may that Note 9 SM-N960N, serial <SERIAL_NOTE9>)
 - qa/qa_lib.ps1: thu vien adb (Shot, Ui dump, TapText theo regex nhan semantics, Back, Swipe, Launch/Stop, Result...). Moi flow la mot "body" qa/flow_NN_*.ps1; qa/submit.sh <ten> <phut> <body> ghep tieu de + CRLF/BOM thanh jobs/pending_fast/qa1_<ten>.ps1 roi doi log.
 - Chay lai tren APK moi: qa/run_all.sh (xem cuoi tep). Ket qua: qa/results_qa1.txt, qa/run_qa1.log, anh trong evidence/phone/qa1/.
 - Van de: runner fast chung, job dai cua tac nhan khac (p7f_q1 45 phut) chan hang doi -> flow cho.

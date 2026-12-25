@@ -1,5 +1,5 @@
 # ham bash cho Note 9 (source). fg = dung neu app khong o truoc; tap/swipe deu kiem truoc.
-export MSYS_NO_PATHCONV=1; A="$LOCALAPPDATA/Android/Sdk/platform-tools/adb.exe -s 281038ac31217ece"; EV="audit/audit-0.7.4/evidence/note9"
+export MSYS_NO_PATHCONV=1; A="$LOCALAPPDATA/Android/Sdk/platform-tools/adb.exe -s ${NOTE9_SERIAL:?}"; EV="audit/audit-0.7.4/evidence/note9"
 fg(){ $A shell "dumpsys window | grep mCurrentFocus" | grep -q "com.yomihub.app/" || { echo "APP KHONG O TRUOC - DUNG"; exit 1; }; }
 tap(){ fg; $A shell "input tap $1 $2"; }
 back(){ fg; $A shell "input keyevent 4"; }

@@ -1,6 +1,6 @@
 # NOTES /swarm 5 – YomiHub 0.6.4 (Kiểm thử Note 9 + Nháp tài liệu Hướng Dẫn)
 - [20:59] [@coordinator] Đã đọc BRIEF_swarm5_064.md; khởi tạo thư mục evidence/note9_ag và antigravity/web; phân công @device_tester (Phần 1: 7 kịch bản S1-S7 trên Note 9), @doc_writer (Phần 2: nháp guide_064 VI/EN + SOURCES) và @reviewer (rà soát).
-- [21:00] [@device_tester] adb devices: ket noi thanh cong Note 9 (281038ac31217ece); dumpsys xac nhan app da cai dat: versionCode=2057, versionName=0.6.4.
+- [21:00] [@device_tester] adb devices: ket noi thanh cong Note 9 (<SERIAL_NOTE9>); dumpsys xac nhan app da cai dat: versionCode=2057, versionName=0.6.4.
 - [21:03] [@device_tester] S1: Vao Cai dat -> Gioi thieu: hien ro 'Phien ban Beta (0.6.4)'; da chup anh S1_gioi_thieu_064.png. DAT.
 - [21:06] [@device_tester] S2: Tu Sach co thanh 'An pham lien quan tu sach cua ban', nut cai dat nguon tin mo hop thoai (NXB Kim Dong, Tre, IPM, AMAK...), nut Tai lai tin phat hanh hoat dong; them bo thu Tham Tu Lung Danh Conan -> tai lai tin -> chup anh -> da xoa bo thu sach se; da quay video S2_video.mp4 (6.8MB) va chup 3 anh (S2_tu_sach_tong_the.png, S2_cai_dat_nguon_tin.png, S2_tin_phat_hanh.png). DAT.
 - [21:07] [@device_tester] S3: Tu Sach -> menu ⋮ -> 'Nhan dien bia bang anh': mo thanh cong bo chon anh he thong DocumentsUI; da chup S3_menu_tuy_chon.png va S3_bo_chon_anh.png; da nhan Back an toan (khong chon anh ca nhan). DAT.

@@ -3,7 +3,7 @@
 ĐỌC TRƯỚC KHI LÀM TIẾP: `AGENTS.md`, `A.I Brain - Second Brain/`, `audit-0.5.7/00_DECISIONS.md` (mục 0.5.7), `coordination/BRIEF.md`, `coordination/MATRIX_0571.md`, tệp này.
 
 ## Quyết định (chủ dự án, 14/11 ~09:40)
-Windows 10/11 x64 (Setup.exe, .appxbundle, portable); Android 7.0+ chính; android6 APK riêng; YumiHub Android TV (không Comic/Novel/Play Books/Booru); giữ nền Mangayomi; Claude Opus điều phối + Fable/Sonnet/Haiku. Kiểm thử cả trên điện thoại đang cắm (hiện là Samsung Note 9 SM-N960N, Android 10, arm64, adb `281038ac31217ece`; đã cài com.yomihub.app). Đã được cấp quyền điều khiển máy (10 ứng dụng) và quyền xóa trong 2 thư mục dự án (chỉ trong phiên 14/11).
+Windows 10/11 x64 (Setup.exe, .appxbundle, portable); Android 7.0+ chính; android6 APK riêng; YumiHub Android TV (không Comic/Novel/Play Books/Booru); giữ nền Mangayomi; Claude Opus điều phối + Fable/Sonnet/Haiku. Kiểm thử cả trên điện thoại đang cắm (hiện là Samsung Note 9 SM-N960N, Android 10, arm64, adb `<SERIAL_NOTE9>`; đã cài com.yomihub.app). Đã được cấp quyền điều khiển máy (10 ứng dụng) và quyền xóa trong 2 thư mục dự án (chỉ trong phiên 14/11).
 
 ## Đã xong
 | Mục | Tác nhân | Kết quả | Ghi chú |
@@ -35,7 +35,7 @@ Chủ dự án dặn 15:32: theo dõi hạn mức 5 giờ, gần hết thì lưu
 ### Sự thật đã kiểm lúc 15:36 (đọc log, không suy đoán)
 - Không còn job chờ (`jobs/pending`, `jobs/pending_fast` trống); hai runner còn sống. Không tệp nào trong `overlay/` đổi sau 15:11 → không thấy tác nhân khác đang sửa mã. (NOTES_P3/NOTES_P5 "lượt 2" tạo 15:11–15:12 rồi dừng, chưa có nội dung.)
 - `jobs/done/z057_t02_i18n.log` 15:19:46: `yh_049` **15/15 đạt** sau khi gộp i18n (18 tệp × 1598 khóa; mọi khóa của `notes/i18n_{P1,P3,P5,T4}.json` đã có trong `en.json`). → lỗi duy nhất của lượt test tổng 14:48 (768 đạt / 1 trượt) đã hết; CHƯA chạy lại toàn bộ test sau khi gộp.
-- `devbuild/YomiHub-0.5.7-dev-arm64-v8a.apk` dựng xong 15:32:10 (BUILD EXIT 0, 168,9 MB). Note 9 (adb `281038ac31217ece`) lúc đó vẫn là 0.5.5/2047; phần cài + chụp ảnh của job chưa thấy kết quả trong log.
+- `devbuild/YomiHub-0.5.7-dev-arm64-v8a.apk` dựng xong 15:32:10 (BUILD EXIT 0, 168,9 MB). Note 9 (adb `<SERIAL_NOTE9>`) lúc đó vẫn là 0.5.5/2047; phần cài + chụp ảnh của job chưa thấy kết quả trong log.
 - Log 13–14/11 là của **APK android6 chạy trên máy Android đời mới** (build-id `d6bf8bd5…` = `D:\yh\build23\symbols`, đã đối chiếu bằng `readelf -n`). Hệ quả: tiện ích Mihon mới ("MiMi") lỗi `abstract method … typeParametersSerializers()` – nhiều khả năng do thư viện bản android6 (minSdk 23) không giữ được phương thức mặc định của interface; CHƯA chạy thật để xác nhận.
 
 ### Việc phiên x1 đã làm sáng 14/11 (10:35–10:58; PROGRESS phía trên ghi là "P1 lượt 1 / P5 lượt 1 / P7")

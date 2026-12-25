@@ -4,7 +4,7 @@
 **KHÔNG triển khai toàn bộ kế hoạch 0.6.4. Claude đang dựng (APK Android 6), kiểm Windows và sẽ phát hành. Bạn chỉ làm 2 phần dưới. Claude KHÔNG dùng Note 9 trong lúc bạn kiểm thử.**
 
 ## Phần 1 – @device_tester: kiểm thử YomiHub 0.6.4 trên Samsung Galaxy Note 9 qua adb
-- Thiết bị: serial `281038ac31217ece` (Android 10), đã cài **0.6.4 (versionCode 2057)** – kiểm lại bằng `adb shell dumpsys package com.yomihub.app | findstr version`.
+- Thiết bị: serial `<SERIAL_NOTE9>` (Android 10), đã cài **0.6.4 (versionCode 2057)** – kiểm lại bằng `adb shell dumpsys package com.yomihub.app | findstr version`.
 - adb: `D:\yh\tools\...` theo `scripts\lib\common.ps1` (hoặc `adb` trong PATH). Nếu `adb devices` không thấy máy: KHÔNG kill-server lặp lại; ghi NOTES và báo (Samsung DeX trên PC làm mất adb – không mở DeX).
 - Ảnh: `adb shell screencap -p /sdcard/yh_<tên>.png` → `adb pull` → `YomiHub-Project\audit\audit-0.6.4\evidence\note9_ag\<tên>.png`; video: `adb shell screenrecord --time-limit 60 /sdcard/yh_<tên>.mp4` rồi pull. Trước chuỗi chạm: chụp/`uiautomator dump` kiểm đúng màn hình (hộp thoại Google có thể đè – KHÔNG bấm hộp thoại tài khoản).
 - Kịch bản (mỗi kịch bản ≥ 1 PNG, tên tệp bắt đầu bằng mã kịch bản; KHÔNG dừng trước khi đủ 7 kịch bản):

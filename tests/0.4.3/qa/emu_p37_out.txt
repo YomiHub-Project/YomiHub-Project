@@ -3,7 +3,7 @@ INFO         | Graphics backend: gfxstream
 INFO         | Found systemPath C:\Users\nguye\AppData\Local\Android\Sdk\system-images\android-37.0\google_apis_playstore\x86_64\
 INFO         | Guest usage of host flag 'VulkanVirtualQueue' will be ignored.
 INFO         | Increasing RAM size to 4096MB
-INFO         | IPv4 server found: 192.168.1.1
+INFO         | IPv4 server found: 192.168.1.x
 INFO         | Ignore IPv6 address: b030:6a42:e801:0:b030:6a42:e801:0
 INFO         | Ignore IPv6 address: b030:6a42:e801:0:b030:6a42:e801:0
 INFO         | Ignore IPv6 address: b030:6a42:e801:0:b030:6a42:e801:0

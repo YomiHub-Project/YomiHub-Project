@@ -1,5 +1,5 @@
 # n9_074_play.sh <ten> <x> <y> [giay_cho]: tu tab Thu vien Phim, cham the (x,y), doi, do do sang cac anh. Chi dung khi app dang o truoc.
-export MSYS_NO_PATHCONV=1; A="$LOCALAPPDATA/Android/Sdk/platform-tools/adb.exe -s 281038ac31217ece"; EV="audit/audit-0.7.4/evidence/note9"
+export MSYS_NO_PATHCONV=1; A="$LOCALAPPDATA/Android/Sdk/platform-tools/adb.exe -s ${NOTE9_SERIAL:?}"; EV="audit/audit-0.7.4/evidence/note9"
 fg(){ $A shell "dumpsys window | grep mCurrentFocus" | grep -q "com.yomihub.app/" || { echo "APP KHONG O TRUOC - DUNG"; exit 1; }; }
 fg; $A logcat -c; $A shell "input tap $2 $3"; sleep ${4:-15}
 for i in 1 2 3 4; do fg; $A exec-out screencap -p > "$EV/PRIVATE_$1_$i.png"; sleep 1.5; done

@@ -2022,7 +2022,7 @@
 10-29 07:18:25.683 I/libprocessgroup( 2210): Removed cgroup /sys/fs/cgroup/apps/uid_10235/pid_1193
 10-29 07:18:25.684 D/InetDiagMessage( 2210): Destroyed 0 sockets, proto=IPPROTO_TCP, family=AF_INET6, states=14
 10-29 07:18:25.684 D/InetDiagMessage( 2210): Destroyed live tcp sockets for uids={10227} in 2ms
-10-29 07:18:25.684 D/QuicConnectionCloser( 2210): Close QUIC socket for QuicConnectionCloseInfo{uid: 10227, netId: 102, cookie: 15983, src: /192.168.1.17:43297, dst: /172.217.113.4:443, payload length: 72}, destroySocket=true
+10-29 07:18:25.684 D/QuicConnectionCloser( 2210): Close QUIC socket for QuicConnectionCloseInfo{uid: 10227, netId: 102, cookie: 15983, src: /192.168.1.x:43297, dst: /172.217.113.4:443, payload length: 72}, destroySocket=true
 10-29 07:18:25.684 D/MMUD    (20747): mtk_memory_debug_init com.yomihub.app 0xb400007a941f7230
 10-29 07:18:25.684 D/FreeformUtil( 7811): retrieveFirstNoFreeformRootTaskInfo: windowMode = 1
 10-29 07:18:25.684 I/VideoToolBoxService( 7811): not support vtb. skipExit : false
@@ -2059,7 +2059,7 @@
 10-29 07:18:25.698 I/AiCrEngine_CognitionMainController( 7230): sendSceneChange: sendBroadcast success capability : 4001 bundle :Bundle[{Status=0, update_timestamp=1793233105677, data={"app_list":[{"is_xspace":false,"package_name":"com.android.settings"},{"is_xspace":false,"package_name":"com.yomihub.app"},{"is_xspace":false,"package_name":"com.anthropic.claude"},{"is_xspace":false,"package_name":"com.google.android.apps.nbu.files"},{"is_xspace":false,"package_name":"com.zing.zalo"},{"is_xspace":false,"package_name":"com.google.android.apps.docs"},{"is_xspace":false,"package_name":"com.facebook.katana"},{"is_xspace":false,"package_name":"com.google.android.youtube"},{"is_xspace":false,"package_name":"com.halo.wifikey.wifilocating"},{"is_xspace":false,"package_name":"com.xiaomi.wearable"}]}, Event=4001, Capability=4001, Domain=2}]
 10-29 07:18:25.699 I/GameBoosterService( 7811): addThermal:2
 10-29 07:18:25.700 I/ActivityManager( 2210): unbindService com.android.server.am.ActiveServices@bc1a80d conn=android.os.BinderProxy@4233b89 callingPid=7811
-10-29 07:18:25.702 D/QuicConnectionCloser( 2210): Close QUIC socket for QuicConnectionCloseInfo{uid: 10227, netId: 102, cookie: 24110, src: /192.168.1.17:48795, dst: /192.178.41.6:443, payload length: 72}, destroySocket=true
+10-29 07:18:25.702 D/QuicConnectionCloser( 2210): Close QUIC socket for QuicConnectionCloseInfo{uid: 10227, netId: 102, cookie: 24110, src: /192.168.1.x:48795, dst: /192.178.41.6:443, payload length: 72}, destroySocket=true
 10-29 07:18:25.703 E/mpbe@boost-v2( 5707): [mpbe_boost_inference] notify: g_curBoost=0,disable_count_down=500000
 10-29 07:18:25.703 I/mpbe@boost-v2( 5707): [mpbe_boost_v2] wl 54 , top 40 , req_r 967 , req_w 8 , top_r_sz_mb 24 , top_w_sz_mb 0 , reqc_rand 72, fuse_req_cnt 0, 0, pid 0 0
 10-29 07:18:25.703 I/mpbe@boost-v2( 5707): [mpbe_boost_v2] init_w_threshold_accu_mb 0 ,   0 , perf_rsc_init_w_to_set 0

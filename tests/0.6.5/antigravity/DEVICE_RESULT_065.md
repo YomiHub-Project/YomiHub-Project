@@ -46,9 +46,9 @@ Theo văn bản rà soát `DEVICE_REVIEW_065_claude.md` (05:15 25/11/2026):
 ## II. CHI TIẾT KIỂM THỬ TỪNG MÔI TRƯỜNG
 
 ### 1. Phần A: Thiết bị thật Xiaomi Redmi Note 9 (Android 10 / MIUI 12)
-- **Thiết bị**: Xiaomi Redmi Note 9 (Serial: `281038ac31217ece`, Model: `SM-N960N`, Android 10, Độ phân giải: `1440x2960`).
+- **Thiết bị**: Xiaomi Redmi Note 9 (Serial: `<SERIAL_NOTE9>`, Model: `SM-N960N`, Android 10, Độ phân giải: `1440x2960`).
 - **Tệp cài đặt**: `output\0.6.5\YomiHub-0.6.5-arm64-v8a.apk` (183.964.525 bytes).
-- **Quy trình cài đặt**: Thực hiện lệnh cài đè an toàn `adb -s 281038ac31217ece install -r`. Kết quả: `Success`. **Toàn bộ dữ liệu truyện, phim, lịch sử và cài đặt của người dùng được bảo toàn 100%**.
+- **Quy trình cài đặt**: Thực hiện lệnh cài đè an toàn `adb -s <SERIAL_NOTE9> install -r`. Kết quả: `Success`. **Toàn bộ dữ liệu truyện, phim, lịch sử và cài đặt của người dùng được bảo toàn 100%**.
 - **Kết quả tính năng chi tiết**:
   1. **FEAT-01 (Logo nhận diện mới)**: Màn hình Splash Screen và biểu tượng ứng dụng hiển thị logo 0.6.5 mới sắc nét với hiệu ứng phát sáng xanh tím hiện đại. Bằng chứng: `evidence/note9/NOTE9_01_LAUNCH_LOGO.png`.
   2. **FEAT-03 (Nút Sao lưu nhanh Thư viện)**: Chạm vào biểu tượng đám mây có mũi tên hướng lên trên AppBar Thư viện, hệ thống lập tức hiển thị hiệu ứng sao lưu và tự động tạo tệp backup tại: `/sdcard/YomiHub/backup/autobackup/yomihub_2026-11-25_04_38_00.432610.backup` (kích thước 25.370.213 bytes). Bằng chứng: `evidence/note9/NOTE9_02_QUICK_BACKUP.png` và `NOTE9_02_QUICK_BACKUP_DONE.png`.

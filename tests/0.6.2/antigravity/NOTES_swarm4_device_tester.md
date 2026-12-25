@@ -1,4 +1,4 @@
-00:31:38 Bắt đầu kiểm thử thiết bị Note 9 (281038ac31217ece) cho YomiHub 0.6.2
+00:31:38 Bắt đầu kiểm thử thiết bị Note 9 (<SERIAL_NOTE9>) cho YomiHub 0.6.2
 00:44:28 Kịch bản 1: Mở Thêm > Giới thiệu
 00:44:41 Kịch bản 1: Mở Thêm > Giới thiệu
 00:45:52 Shot 01_about_062.png

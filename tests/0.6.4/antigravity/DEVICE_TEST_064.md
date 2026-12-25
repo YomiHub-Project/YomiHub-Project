@@ -1,7 +1,7 @@
 # BÁO CÁO KIỂM THỬ THIẾT BỊ SAMSUNG GALAXY NOTE 9 (ADB) – YOMIHUB 0.6.4
 **Người thực hiện**: @device_tester (Antigravity Swarm)  
 **Thời gian hoàn thành**: 21:30 21/11/2026  
-**Thiết bị kiểm thử**: Samsung Galaxy Note 9 (SM-N960N), Android 10 (API 29), Màn hình 1440x2960, Serial `281038ac31217ece`  
+**Thiết bị kiểm thử**: Samsung Galaxy Note 9 (SM-N960N), Android 10 (API 29), Màn hình 1440x2960, Serial `<SERIAL_NOTE9>`  
 **Phiên bản ứng dụng**: YomiHub 0.6.4, Build `versionCode=2057`
 
 ---

@@ -3,7 +3,7 @@ $PSScriptRoot = if ($PSScriptRoot) { $PSScriptRoot } else { "D:\A.I Project\A.I 
 $adb = "D:\yh\tools\android-sdk\platform-tools\adb.exe"
 $QA  = "$PSScriptRoot\output\0.4.8\qa"
 New-Item -ItemType Directory -Force $QA | Out-Null
-$global:SER = '281038ac31217ece'
+$global:SER = $env:NOTE9_SERIAL
 $env:QA_SERIAL = $global:SER
 
 function A { & $adb -s $global:SER @args 2>&1 }

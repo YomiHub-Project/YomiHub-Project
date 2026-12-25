@@ -1,7 +1,7 @@
 # note9_074_lib.ps1 - YomiHub 0.7.4: ham dung chung khi kiem tren Note 9 (nap bang dau cham).
 # Rao chan: moi thao tac cham/phim deu kiem com.yomihub.app dang o truoc, neu khong thi DUNG (throw).
 $Adb = "$env:LOCALAPPDATA\Android\Sdk\platform-tools\adb.exe"
-$Serial = '281038ac31217ece'
+$Serial = $env:NOTE9_SERIAL
 $Pkg = 'com.yomihub.app'
 $Ev = 'D:\A.I Project\A.I Project - YomiHub Project\YomiHub-Project\audit\audit-0.7.4\evidence\note9'
 New-Item -ItemType Directory -Force $Ev | Out-Null
