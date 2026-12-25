@@ -80,4 +80,4 @@ await step('resume from history', async () => { await click('[data-nav=history]'
 await step('Search tab asks the sources', async () => { await click('[data-nav=search]'); await js('YumiApp.setSearchQuery("hai số")'); await until('document.querySelectorAll("#search-grid [data-ext-movie]").length+document.querySelectorAll("#search-grid img").length>=6', 60000); await shot('7_search_all'); });
 await step('D-pad reaches the sources', async () => { await click('[data-nav=browse]'); await key(10009); await click('[data-nav=browse]'); await js('YumiRemote.setFocus(document.querySelector("[data-nav=browse]"))'); await key(39); await key(40); await key(40); return js('document.activeElement.getAttribute("data-ext-source")||document.activeElement.id'); });
 console.log(bad ? bad + ' failed' : 'all passed');
-ws.close(); try { process.kill(-chrome.pid); } catch (e) { } bridge.kill(); fs.rmSync(profile, { recursive: true, force: true }); process.exit(bad ? 1 : 0);
+ws.close(); try { process.kill(-chrome.pid); } catch (e) { } bridge.kill(); fs.rmSync(profile, { recursive: true, maxRetries: 5, retryDelay: 200, force: true }); process.exit(bad ? 1 : 0);

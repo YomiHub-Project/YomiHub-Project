@@ -27,10 +27,10 @@ Khung ứng dụng **YumiHub Samsung TV (v0.7.4)** xây dựng theo chuẩn **Ti
 
 ## 1.1. Chạy tiện ích ngay trên TV
 - `service/bridge.js`: dịch vụ web Tizen (Node.js có sẵn của TV, bản 4.4.3 trên Tizen 3.0), chỉ nghe ở `127.0.0.1` và đòi mã riêng của app. Nó tải trang và chuyển luồng phim kèm Referer, User-Agent, Cookie (trình duyệt TV và AVPlay không tự gửi được), viết lại danh sách HLS/DASH, bỏ ảnh giả ở đầu đoạn phim, và hỏi DNS qua HTTPS khi nhà mạng chặn tên miền. `service/roots.js` là chứng chỉ gốc hiện hành.
-- `ext/host.js`: phần chạy tiện ích trong Web Worker, cùng hàm với app điện thoại (`MProvider`, `Client`, `SharedPreferences`, `Document`). `ext/src/*.js`: 39 nguồn phim đã chuyển sang ES5. **Không sửa tay thư mục `ext/`**, dựng lại bằng:
+- `ext/host.js`: phần chạy tiện ích trong Web Worker, cùng hàm với app điện thoại (`MProvider`, `Client`, `SharedPreferences`, `Document`). `ext/src/*.js`: 41 nguồn phim đã chuyển sang ES5. **Không sửa tay thư mục `ext/`**, dựng lại bằng:
   `cd tizen/tools/ext && npm install && node build.mjs --repo <thư mục YomiHub-Extension-Repo> --ref origin/main`
 - `js/extensions.js` mở dịch vụ và quản lý worker; `js/ext_ui.js` là màn Duyệt.
-- Thử: `node tizen/tools/test/bridge.test.mjs` (dịch vụ), `tv_e2e.mjs` (cả luồng trên Chromium 47), `sources.mjs` (39 nguồn với trang thật, cần mạng Việt Nam). Đặt `NODE_TV` trỏ tới Node 4.4.3 để thử đúng bản của TV.
+- Thử: `node tizen/tools/test/bridge.test.mjs` (dịch vụ), `tv_e2e.mjs` (cả luồng trên Chromium 47), `sources.mjs` (41 nguồn với trang thật, cần mạng Việt Nam). Đặt `NODE_TV` trỏ tới Node 4.4.3 để thử đúng bản của TV.
 - Giới hạn: tập chỉ xem được trên trang web của nguồn, `xpath`, WebView và video có tệp tiếng riêng chưa có trên TV. TV trước đời 2022 chỉ chạy nguồn có bản dựng cho TV.
 
 ## 2. Cấu trúc thư mục
