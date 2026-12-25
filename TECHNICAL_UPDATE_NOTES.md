@@ -6,6 +6,13 @@ Chủ dự án yêu cầu tạo và duy trì tài liệu này ngày 25/10/2026. 
 
 ## 1. Trạng thái hiện tại
 
+- **25/12/2026 – Samsung TV chạy tiện ích phim ngay trên TV – CHƯA PHÁT HÀNH (Claude Opus 5.6, PR 10):**
+  - *Cách làm:* `tizen/service/bridge.js` (dịch vụ web Tizen, Node của TV, bản 4.4.3 trên Tizen 3.0) tải trang và chuyển luồng phim kèm header; `tizen/ext/` là phần chạy tiện ích và 39 nguồn 0.1.3 hạ xuống ES5, chạy trong Web Worker. Cách dựng và thử: `tizen/README_tizen.md` mục 1.1.
+  - *Đo với trang thật từ mạng nhà (cầu mạng trên Node 24):* 21/39 nguồn trả dữ liệu phim. Chạy lại bằng mã gốc của kho cho 10 nguồn còn lỗi: 9 nguồn lỗi y như bản ES5; HotPhim chậm và chập chờn, đã tăng thời gian chờ lên 40 giây.
+  - *Chưa phát được:* NguonC và MotPhim dùng `streamc.xyz`, máy chủ này chỉ nhận HTTP/2 mà Node 4.4.3 không có. Video có tệp tiếng riêng (Bilibili, một phần YouTube) phát không có tiếng. Tập chỉ có trình phát web (`yhweb:`) thì không mở được.
+  - *Header chữ thường bị vài trang từ chối:* cầu mạng nay viết tên header như trình duyệt; sau lượt sửa này Dailymotion và xFree hết 403.
+  - *Thẻ phim bị co hẹp trên Chromium 47:* `display: flex` theo cột trong thẻ `<button>` co theo độ dài tên phim; đổi sang `display: block`.
+  - *Chưa thử:* TV thật (AVPlay, chứng chỉ có cho cài dịch vụ hay không) và đo trang thật bằng Node 4.4.3. Chủ dự án tạm bỏ bước cài lên TV (25/12 11:06).
 - **23–24/12/2026 – 0.7.4 – ĐÃ PHÁT HÀNH 24/12/2026 (Claude Opus 5.6 + Google Antigravity; không dùng Copilot):**
   - *Phát hành (23:18–23:27):* mã d29f264b (r22), `release_074.ps1`: Release id 496342899, 20 tệp; `verify_release_074.py`: SHA-256 GitHub tính khớp từng tệp. Kho tiện ích giữ 0.1.3.
   - *Phạm vi đã duyệt (23/12 21:41):* mọi dòng của YomiHub Update và Feature Check, Issues #3 và #4; Windows 10/11 x64. Mốc so sánh `v0.7.3.1`. Việc kiến trúc lớn để sau 0.7.4 (Isar 4, tách hẳn 7 plugin, Windows ARM64, đọc dọc kiểu Yomihon, Nyora, Houdoku/Tiyo/Akat, giao diện Mangayomi 0.9.96).

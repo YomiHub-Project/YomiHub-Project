@@ -52,7 +52,7 @@ async function send(method, url, headers, body, opts) {
   if (u.indexOf('//') === 0) u = 'https:' + u;
   else if (!/^https?:/i.test(u) && source.baseUrl) u = source.baseUrl.replace(/\/+$/, '') + (u.charAt(0) === '/' ? '' : '/') + u;
   const follow = !(opts && opts.followRedirects === false);
-  const r = await post('/fetch', { method, url: u, headers: h, body: data, follow, timeout: 25000 }, 70000);
+  const r = await post('/fetch', { method, url: u, headers: h, body: data, follow, timeout: 40000 }, 85000);
   return { statusCode: r.statusCode, body: r.body, headers: r.headers, isRedirect: r.url !== u, request: { url: r.url, method, headers: h } };
 }
 class Client {
