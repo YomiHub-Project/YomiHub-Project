@@ -15,13 +15,16 @@ const ts = Buffer.alloc(188 * 40); for (let i = 0; i < 40; i++) ts[i * 188] = 0x
 const png = Buffer.concat([Buffer.from([0x89, 0x50, 0x4e, 0x47, 13, 10, 26, 10]), Buffer.alloc(204, 1), ts]);
 const film = Buffer.alloc(200000, 7);
 const seen = [];
+let mute = false; const known = new WeakSet();
 const site = http.createServer((q, r) => {
   seen.push({ url: q.url, h: q.headers, method: q.method });
+  const old = known.has(q.socket); known.add(q.socket); if (mute && old) return;
   const send = (code, type, body, h = {}) => { r.writeHead(code, { 'Content-Type': type, 'Content-Length': body.length, ...h }); r.end(body); };
   let m = '';
   q.on('data', c => { m += c; }); q.on('end', () => {
     const p = q.url.split('?')[0];
     if (p === '/echo') return send(200, 'application/json', Buffer.from(JSON.stringify({ h: q.headers, body: m, method: q.method })));
+    if (p === '/raw') return send(200, 'application/json', Buffer.from(JSON.stringify(q.rawHeaders)));
     if (p === '/gz') return send(200, 'text/html; charset=utf-8', zlib.gzipSync('<p>Phim tiếng Việt</p>'), { 'Content-Encoding': 'gzip' });
     if (p === '/login') return send(302, 'text/plain', Buffer.from(''), { Location: '/echo', 'Set-Cookie': ['sid=42; Path=/', 'gone=1; Max-Age=0'] });
     if (p === '/loop') return send(302, 'text/plain', Buffer.from(''), { Location: '/loop' });
@@ -72,6 +75,8 @@ await test('sends the headers a browser can not', async () => {
   const h = JSON.parse((await get({ url: SITE + '/echo', headers: { Referer: 'https://a.example/', 'User-Agent': 'X', Origin: 'https://a.example', cookie: 'a=1', Host: 'evil', 'X-Ten': 'Việt' } })).body).h;
   assert.equal(h.referer, 'https://a.example/'); assert.equal(h['user-agent'], 'X'); assert.equal(h.origin, 'https://a.example'); assert.equal(h.cookie, 'a=1'); assert.equal(h.host, SITE.slice(7));
 });
+await test('writes header names like a browser', async () => { const r = JSON.parse((await get({ url: SITE + '/raw', headers: { referer: 'https://a.example/' } })).body); assert.equal(r[0], 'Host'); assert.ok(r.includes('Referer') && r.includes('User-Agent') && r.includes('Accept-Encoding'), r.join()); });
+await test('does not wait for a dead kept-alive connection', async () => { await get({ url: SITE + '/echo' }); mute = true; const t = Date.now(); const r = await get({ url: SITE + '/echo' }); mute = false; assert.equal(r.statusCode, 200, r.error); assert.ok(Date.now() - t < 12000); });
 await test('posts a UTF-8 body', async () => { const r = JSON.parse((await get({ url: SITE + '/echo', method: 'POST', body: 'q=phim lẻ', headers: { 'content-type': 'text/plain' } })).body); assert.equal(r.body, 'q=phim lẻ'); assert.equal(r.method, 'POST'); });
 await test('unzips and decodes', async () => { const r = await get({ url: SITE + '/gz' }); assert.equal(r.body, '<p>Phim tiếng Việt</p>'); });
 await test('follows redirects with cookies, stops at loops', async () => {

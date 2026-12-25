@@ -1,7 +1,7 @@
 #!/usr/bin/env node
 // Runs the bundled ES5 sources against their real sites through the bridge, the way the TV does:
 // films -> detail -> servers -> first bytes of the film. Needs a network that reaches the sites (Vietnam).
-//   NODE_TV=<node 4.4.3> node tools/test/sources.mjs [--nsfw] [--out result.json] [source file names without .js…]
+//   NODE_TV=<node 4.4.3> node tools/test/sources.mjs [--nsfw] [--out result.json] [--original <YomiHub-Extension-Repo>] [source file names without .js…]
 import fs from 'node:fs';
 import path from 'node:path';
 import vm from 'node:vm';
@@ -14,6 +14,9 @@ const args = process.argv.slice(2);
 const flag = n => { const i = args.indexOf(n); if (i < 0) return false; args.splice(i, 1); return true; };
 const nsfw = flag('--nsfw');
 const oi = args.indexOf('--out'); const out = oi < 0 ? '' : args.splice(oi, 2)[1];
+const ri = args.indexOf('--original'); const original = ri < 0 ? '' : args.splice(ri, 2)[1]; // the repo's own files instead of the ES5 build
+const originals = original ? JSON.parse(fs.readFileSync(path.join(original, 'anime_index.json'), 'utf8')) : [];
+const codeOf = src => fs.readFileSync(original ? path.join(original, originals.find(s => s.id === src.id).pkgPath) : path.join(TV, 'ext/src', src.tvFile), 'utf8');
 const host = fs.readFileSync(path.join(TV, 'ext/host.js'), 'utf8');
 const list = JSON.parse(fs.readFileSync(path.join(TV, 'ext/index.json'), 'utf8')).filter(s => (args.length ? args.includes(s.tvFile.replace('.js', '')) : nsfw || !s.isNsfw));
 
@@ -32,7 +35,7 @@ function worker(src) {
   self.postMessage = m => { if (m.op === 'log') logs.push(m.text); if (pending[m.id]) { const p = pending[m.id]; delete pending[m.id]; m.ok ? p[0](JSON.parse(m.json)) : p[1](new Error(m.error)); } };
   vm.createContext(self); vm.runInContext(host, self, { filename: 'host.js' });
   const ask = msg => new Promise((ok, no) => { msg.id = ++seq; pending[msg.id] = [ok, no]; setTimeout(() => no(new Error('timeout')), 90000).unref(); self.onmessage({ data: msg }); });
-  return { logs, load: () => ask({ op: 'load', bridge: { base: B, token: TOKEN }, source: src, prefs: {}, code: fs.readFileSync(path.join(TV, 'ext/src', src.tvFile), 'utf8') }), call: (method, ...a) => ask({ op: 'call', method, args: a }) };
+  return { logs, load: () => ask({ op: 'load', bridge: { base: B, token: TOKEN }, source: src, prefs: {}, code: codeOf(src) }), call: (method, ...a) => ask({ op: 'call', method, args: a }) };
 }
 async function firstBytes(v) {
   const o = await (await fetch(`${B}/open?k=${TOKEN}`, { method: 'POST', body: JSON.stringify({ url: v.url || v.originalUrl, headers: v.headers || {}, probe: true }) })).json();
@@ -41,11 +44,12 @@ async function firstBytes(v) {
   for (let i = 0; i < 4; i++) {
     const c = new AbortController(); const t = setTimeout(() => c.abort(), 30000);
     try {
-      const r = await fetch(url, { signal: c.signal, headers: /_\.m3u8$/.test(url) ? {} : { Range: 'bytes=0-65535' } });
+      const r = await fetch(url, { signal: c.signal, headers: /_\.(m3u8|ts)$/.test(url) ? {} : { Range: 'bytes=0-65535' } });
       if (r.status >= 400) throw new Error('HTTP ' + r.status + ' at ' + (i ? 'step ' + i : 'the first address'));
       if (/mpegurl/.test(r.headers.get('content-type') || '')) { kind = 'm3u8'; const x = (await r.text()).split('\n').find(l => l && l[0] !== '#'); if (!x) throw new Error('empty playlist'); url = new URL(x, url).href; continue; }
       const { value } = await r.body.getReader().read(); const b = Buffer.from(value || []); c.abort();
       const what = b[0] === 0x47 ? 'ts' : b.slice(4, 8).toString() === 'ftyp' || b.slice(4, 8).toString() === 'styp' ? 'mp4' : b.slice(0, 3).toString() === 'ID3' ? 'aac' : b.slice(0, 40).toString('hex');
+      if (!/^(ts|mp4|aac)$/.test(what) && what.indexOf('1a45dfa3') !== 0) throw new Error('not a film: ' + (r.headers.get('content-type') || '') + ' ' + what);
       return kind + ' -> ' + what;
     } finally { clearTimeout(t); }
   }

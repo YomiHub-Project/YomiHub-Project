@@ -298,6 +298,11 @@ function normalizeHeaders(headers) {
   return out;
 }
 
+/* Header names as a browser writes them on HTTP/1.1: some sites refuse all-lowercase names. */
+function wireName(k) {
+  return k.replace(/(^|-)([a-z])/g, function (all, dash, c) { return dash + c.toUpperCase(); });
+}
+
 /* opts: {url, method, headers, body(Buffer), timeout, follow, gzip}; cb(err, res, finalUrl, req) */
 function request(opts, cb) {
   var redirects = 0;
@@ -330,25 +335,25 @@ function request(opts, cb) {
       if (aborted) return;
       if (err) { finish(err); return; }
       var secure = u.protocol === 'https:';
-      var h = {};
+      var h = { Host: u.host };
       var k;
-      for (k in headers) h[k] = headers[k];
-      h.host = u.host;
-      h['accept-encoding'] = opts.gzip ? 'gzip, deflate' : 'identity';
+      for (k in headers) h[wireName(k)] = headers[k];
+      h['Accept-Encoding'] = opts.gzip ? 'gzip, deflate' : 'identity';
       var ck = cookieHeader(u.hostname, headers.cookie);
-      if (ck) h.cookie = ck;
-      if (body && body.length) h['content-length'] = body.length;
-      else if (method === 'POST' || method === 'PUT' || method === 'PATCH') h['content-length'] = 0;
+      if (ck) h.Cookie = ck;
+      if (body && body.length) h['Content-Length'] = body.length;
+      else if (method === 'POST' || method === 'PUT' || method === 'PATCH') h['Content-Length'] = 0;
       var ro = {
         host: ip,
         port: u.port || (secure ? 443 : 80),
         path: u.path || '/',
         method: method,
         headers: h,
-        agent: secure ? httpsAgent : httpAgent
+        agent: retried ? new (secure ? https : http).Agent(secure ? { ca: roots } : {}) : (secure ? httpsAgent : httpAgent)
       };
       if (secure) ro.servername = net.isIP(u.hostname) ? '' : u.hostname;
       var answered = false;
+      var retired = false;
       var req;
       try {
         req = (secure ? https : http).request(ro, function (res) {
@@ -375,11 +380,29 @@ function request(opts, cb) {
         return;
       }
       current = req;
+      var reused = false;
+      var spare = null;
+      function anew() {
+        retired = true;
+        req.abort();
+        go(target, method, body, true);
+      }
+      req.on('socket', function (s) {
+        reused = !!s.yhUsed;
+        s.yhUsed = true;
+        /* a kept-alive connection the server silently dropped never answers: do not wait the whole time for it */
+        if (reused && !retried && (method === 'GET' || method === 'HEAD')) {
+          spare = setTimeout(function () { if (!answered && !aborted && !retired) anew(); }, 8000);
+        }
+      });
+      req.on('response', function () { clearTimeout(spare); });
       req.setTimeout(opts.timeout || 25000, function () {
         if (!answered) finish(new Error('Máy chủ không trả lời: ' + u.hostname));
         req.abort();
       });
       req.on('error', function (e) {
+        clearTimeout(spare);
+        if (retired) return;
         /* a kept-alive socket that the server closed meanwhile: once more on a fresh one */
         if (!answered && !retried && !aborted && (e.code === 'ECONNRESET' || e.code === 'EPIPE')) {
           go(target, method, body, true);
@@ -533,7 +556,8 @@ function serveStream(req, res, parts) {
   var headers = {};
   var k;
   for (k in session.headers) headers[k] = session.headers[k];
-  if (req.headers.range) headers.Range = req.headers.range;
+  /* a whole HLS segment asked as "bytes=0-" is fetched whole, so that a fake picture in front can be cut off */
+  if (req.headers.range && !(ext === 'ts' && req.headers.range === 'bytes=0-')) headers.Range = req.headers.range;
   var closed = false;
   var up = request({ url: target, method: req.method, headers: headers, timeout: 30000 }, function (err, r, finalUrl) {
     if (closed) { if (r) r.destroy(); return; }
