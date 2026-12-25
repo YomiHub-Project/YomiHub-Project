@@ -74,6 +74,9 @@
     subTimer: null,
     videoEl: null,
     subTrack: null,
+    pending: false,
+    pendingRun: 0,
+    isExt: false,
     subEnabled: true,
     onCloseCallback: null,
     onToast: null
@@ -120,6 +123,9 @@
     if (srv === 'primary') return t('srv_primary');
     if (srv === 'lan') return t('srv_lan');
     if (srv === 'mirror') return t('srv_mirror');
+    var list = state.isExt ? currentStreams().servers : [];
+    var i;
+    for (i = 0; i < list.length; i++) if (list[i].id === srv && srv !== 'auto') return list[i].label;
     return t('srv_auto');
   }
 
@@ -573,7 +579,7 @@
   function selectServer(serverId) {
     var curSec = getCurrentTimeSec();
     state.currentServer = serverId || 'auto';
-    root.YumiStorage.saveSettings({ defaultServer: state.currentServer });
+    if (!state.isExt) root.YumiStorage.saveSettings({ defaultServer: state.currentServer });
     updateSubtitleControlLabels();
     if (!switchToStream(currentStreams().servers, state.currentServer, curSec)) {
       if (!isAvplayEngine() && state.videoEl) {
@@ -673,7 +679,7 @@
   }
 
   function handlePlaybackError() {
-    if (!state.isOpen) return;
+    if (!state.isOpen || state.pending) return;
     var curSec = getCurrentTimeSec();
     if (state.autoServerSwitch) {
       state.failedServerIds[state.currentServer || 'auto'] = true;
@@ -713,7 +719,7 @@
   }
 
   function handlePlaybackEnded() {
-    if (!state.isOpen) return;
+    if (!state.isOpen || state.pending) return;
     persistPosition(true, true);
     updateHud();
     showOsd();
@@ -864,6 +870,47 @@
     return fallback;
   }
 
+  /* Films of a source: ask the source for the servers of the episode first, then open it like any other film. */
+  function openPending(ep) {
+    var run = ++state.pendingRun;
+    var extra = [state.movie, state.episodes, state.epIndex, state.onCloseCallback, state.onToast];
+    state.pending = true;
+    state.isOpen = true;
+    state.epKey = '';
+    state.subTrack = null;
+    tryAvplayClose();
+    if (state.videoEl) {
+      try { state.videoEl.pause(); state.videoEl.removeAttribute('src'); state.videoEl.load(); } catch (e) {}
+    }
+    var overlay = getEl('view-player');
+    if (overlay) overlay.className = 'player-overlay';
+    var mTitle = getEl('player-movie-title');
+    var eTitle = getEl('player-ep-title');
+    if (mTitle) mTitle.textContent = extra[0].name || '';
+    if (eTitle) eTitle.textContent = (ep.name || '') + ' · ' + t('ext_getting_servers');
+    showOsd();
+    root.YumiExtUi.resolveEpisode(extra[0], ep, function (err, found) {
+      if (run !== state.pendingRun || !state.isOpen) return;
+      if (err) {
+        if (eTitle) eTitle.textContent = (ep.name || '') + ' · ' + err.message;
+        showOsd();
+        notify(err.message);
+        return;
+      }
+      state.pending = false;
+      var copy = {};
+      var k;
+      for (k in ep) if (Object.prototype.hasOwnProperty.call(ep, k)) copy[k] = ep[k];
+      copy.url = found.servers[0].url;
+      copy.servers = found.servers;
+      copy.subtitleUrl = found.subtitles.length ? found.subtitles[0].url : '';
+      copy.resolvedAt = Date.now();
+      var list = extra[1].slice(0);
+      list[extra[2]] = copy;
+      open(extra[0], list, extra[2], extra[3], extra[4]);
+    });
+  }
+
   function open(movie, episodes, epIndex, onClose, onToast) {
     ensureWebapisLoaded();
     bindVideoEvents();
@@ -875,11 +922,19 @@
 
     var ep = state.episodes[state.epIndex];
     if (!ep) return;
+    var isExt = !!(root.YumiExtUi && root.YumiExtUi.isExt(movie));
+    if (isExt && !(ep.resolvedAt && Date.now() - ep.resolvedAt < 15 * 60 * 1000)) {
+      openPending(ep);
+      return;
+    }
+    state.pending = false;
 
     var settings = root.YumiStorage.getSettings();
     state.subEnabled = settings.subtitleEnabled;
-    state.currentServer = settings.defaultServer || 'auto';
-    state.currentQuality = settings.defaultQuality || 'auto';
+    /* the saved server belongs to another site's list */
+    state.isExt = isExt;
+    state.currentServer = isExt ? 'auto' : (settings.defaultServer || 'auto');
+    state.currentQuality = isExt ? 'auto' : (settings.defaultQuality || 'auto');
     state.videoFit = settings.videoFit || 'contain';
     state.seekStepSec = settings.seekStepSec || 10;
     state.skipIntroSec = settings.skipIntroSec || 85;
@@ -897,13 +952,13 @@
 
     if (root.YumiSubtitles) {
       if (ep.subtitleUrl) {
-        state.subTrack = root.YumiSubtitles.getSampleTrack(settings.lang);
+        state.subTrack = isExt ? null : root.YumiSubtitles.getSampleTrack(settings.lang);
         root.YumiSubtitles.loadFromUrl(ep.subtitleUrl, function (track) {
           state.subTrack = track;
           renderSubtitleAt(getCurrentTimeSec());
         });
       } else {
-        state.subTrack = root.YumiSubtitles.getSampleTrack(settings.lang);
+        state.subTrack = isExt ? null : root.YumiSubtitles.getSampleTrack(settings.lang);
       }
     }
 
@@ -1146,6 +1201,7 @@
 
   function close() {
     if (!state.isOpen) return;
+    state.pendingRun++;
     persistPosition(true, false);
     if (state.osdTimer) clearTimeout(state.osdTimer);
     if (state.seekBadgeTimer) clearTimeout(state.seekBadgeTimer);

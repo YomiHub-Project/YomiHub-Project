@@ -72,3 +72,5 @@
 - **Duyệt ảnh AVD của tác nhân:** luôn ghép bảng (PIL) và mở xem; 0.7.3 lần 1 có 4/8 ảnh sai nhãn (Duyệt thay trình đọc, Thư viện thay Cài đặt/Sao lưu, launcher Android TV thay app). Hai ảnh cùng md5 giữa 2 lần chạy là dấu hiệu chụp lại cùng màn – kiểm kỹ.
 - Ca tối thiểu AVD đã dùng: A6 – mở app, Thư viện, trình đọc trang 1/4 → 2/4, Back còn trong app; TV – màn chính chỉ phim, D-pad, Cài đặt, Tạo bản sao lưu (không Booru/Tủ Sách). Tệp CBZ test tự tạo `yh_test_073.cbz` ("YomiHub A6 Test – Page n / 4") dùng được làm nguồn cục bộ.
 - `tests/<ver>/` công khai chỉ đưa ảnh AVD (không có thư viện cá nhân); Note 9/Windows ghi bảng kết quả, ảnh giữ nội bộ.
+
+- **Thử app Samsung TV không cần TV (25/12/2026):** dùng Chromium 47 thật (`chromium-browser-snapshots/Linux_x64/352221`) và Node 4.4.3, chạy `tizen/tools/test/tv_e2e.mjs` và `bridge.test.mjs`. Trình duyệt mới không lộ lỗi bố cục và cú pháp của TV 2017. `sources.mjs` đo nguồn với trang thật, thêm `--original <kho tiện ích>` để biết lỗi do bản ES5 hay do chính nguồn. AVPlay và chứng chỉ chỉ thử được trên TV.

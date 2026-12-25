@@ -19,11 +19,19 @@ Khung ứng dụng **YumiHub Samsung TV (v0.7.4)** xây dựng theo chuẩn **Ti
   - Trình phát video (`js/player.js`): `webapis.avplay` + HTML5 `<video>`, tốc độ phát 0.25x–2.0x, 4 chế độ tỉ lệ khung hình (`Contain` / `Cover` / `Fill` / `Scale-Down`), bước tua D-pad & Skip Intro tùy chỉnh, tự chuyển máy chủ dự phòng khi lỗi, ngưỡng đánh dấu đã xem (`70–100%`), tùy biến phụ đề `.srt`/`.vtt` (màu/nền/vị trí/cỡ chữ/lệch giờ).
   - Giao diện & Quản lý TV: bố cục Hàng kệ TV / Lưới đồng nhất, gán danh mục & đánh dấu tập đã xem, tải JSON từ Kho tiện ích (lọc NSFW theo cài đặt), tìm kiếm qua Cầu nối LAN, và thống kê lịch sử/dung lượng `localStorage`.
 - **Giới hạn cố hữu của Tizen 3.0 Web App (so với Android TV):**
-  - Không chạy được tiện ích APK/Dalvik hay JS ES6+ bên ngoài (Seller Office cấm `eval` mã ngoài) → cần **Cầu nối LAN** (`ApkBridge` / `M-Extension-Server`) hoặc kho JSON.
+  - Không chạy được tiện ích APK/Dalvik. Tiện ích JavaScript thì chạy được ngay trên TV, xem mục 1.1.
   - Không có `VpnService`/TUN (Xray/Tor/WireGuard) hay API đổi DNS toàn hệ thống → cấu hình Proxy/LAN Bridge hoặc chỉnh DNS tĩnh trong Cài đặt mạng TV Samsung.
   - Điều khiển Remote Samsung TV đầy đủ (`tizen.tvinputdevice.registerKeyBatch` + fallback `registerKey` bọc trong `try/catch`):
     - Phím đã đăng ký: `MediaPlayPause` (`10252`), `MediaPlay` (`415`), `MediaPause` (`19`), `MediaStop` (`413`), `MediaRewind` (`412`), `MediaFastForward` (`417`), và 4 phím màu `ColorF0Red` (`403` → Thư viện), `ColorF1Green` (`404` → Cập nhật), `ColorF2Yellow` (`405` → Duyệt), `ColorF3Blue` (`406` → Thêm).
     - Phím hệ thống TV tự động nhận (không cần `registerKey`): `Return` (`10009`), D-pad (`37–40`), `Enter` (`13`).
+
+## 1.1. Chạy tiện ích ngay trên TV
+- `service/bridge.js`: dịch vụ web Tizen (Node.js có sẵn của TV, bản 4.4.3 trên Tizen 3.0), chỉ nghe ở `127.0.0.1` và đòi mã riêng của app. Nó tải trang và chuyển luồng phim kèm Referer, User-Agent, Cookie (trình duyệt TV và AVPlay không tự gửi được), viết lại danh sách HLS/DASH, bỏ ảnh giả ở đầu đoạn phim, và hỏi DNS qua HTTPS khi nhà mạng chặn tên miền. `service/roots.js` là chứng chỉ gốc hiện hành.
+- `ext/host.js`: phần chạy tiện ích trong Web Worker, cùng hàm với app điện thoại (`MProvider`, `Client`, `SharedPreferences`, `Document`). `ext/src/*.js`: 41 nguồn phim đã chuyển sang ES5. **Không sửa tay thư mục `ext/`**, dựng lại bằng:
+  `cd tizen/tools/ext && npm install && node build.mjs --repo <thư mục YomiHub-Extension-Repo> --ref origin/main`
+- `js/extensions.js` mở dịch vụ và quản lý worker; `js/ext_ui.js` là màn Duyệt.
+- Thử: `node tizen/tools/test/bridge.test.mjs` (dịch vụ), `tv_e2e.mjs` (cả luồng trên Chromium 47), `sources.mjs` (41 nguồn với trang thật, cần mạng Việt Nam). Đặt `NODE_TV` trỏ tới Node 4.4.3 để thử đúng bản của TV.
+- Giới hạn: tập chỉ xem được trên trang web của nguồn, `xpath`, WebView và video có tệp tiếng riêng chưa có trên TV. TV trước đời 2022 chỉ chạy nguồn có bản dựng cho TV.
 
 ## 2. Cấu trúc thư mục
 ```text

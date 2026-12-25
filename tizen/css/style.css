@@ -427,8 +427,9 @@ button, input {
 
 .movie-card {
   width: 100%;
-  display: flex;
-  flex-direction: column;
+  /* not a column flexbox: inside a <button>, Chromium 47 shrinks its children to the width of the title */
+  display: block;
+  padding: 0;
   background: #171823;
   border: 3px solid #292A3A;
   border-radius: 14px;
@@ -2100,4 +2101,78 @@ body.theme-light .shelf-empty-hint {
   background: #F4F6FB;
   border-color: #CBD4E4;
   color: #535A73;
+}
+
+/* ================= FILM SOURCES (ext_ui.js) ================= */
+.ext-source-grid {
+  display: flex;
+  flex-direction: row;
+  flex-wrap: wrap;
+  margin: 0 -8px 28px -8px;
+}
+
+.ext-source {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  width: 23%;
+  margin: 0 1% 18px 1%;
+  padding: 16px;
+  background: #171823;
+  border: 3px solid #292A3A;
+  border-radius: 14px;
+  color: #FFFFFF;
+  text-align: left;
+  cursor: pointer;
+}
+
+.ext-source-icon {
+  width: 56px;
+  height: 56px;
+  margin-right: 16px;
+  border-radius: 12px;
+  flex-shrink: 0;
+}
+
+.ext-source-text {
+  flex: 1 1 auto;
+  min-width: 0;
+}
+
+.ext-source-name,
+.ext-source-meta {
+  display: block;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.ext-source-name {
+  font-size: 19px;
+  font-weight: 700;
+}
+
+.ext-source-meta {
+  margin-top: 4px;
+  font-size: 15px;
+  color: #A3A5B8;
+}
+
+.ext-head {
+  margin-bottom: 18px;
+}
+
+.ext-title {
+  margin: 0 22px 8px 8px;
+  font-size: 22px;
+  font-weight: 700;
+}
+
+.ext-search {
+  margin-bottom: 18px;
+}
+
+.ext-pref-input {
+  width: 420px;
+  margin-right: 12px;
 }
