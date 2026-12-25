@@ -2,11 +2,20 @@
 <widget xmlns="http://www.w3.org/ns/widgets" xmlns:tizen="http://tizen.org/ns/widgets" id="https://yomihub.app/tv" version="0.7.4" viewmodes="maximized">
     <tizen:application id="yomihubTV1.YumiHubTV" package="yomihubTV1" required_version="3.0"/>
     <content src="index.html"/>
+    <!-- Cầu mạng cho tiện ích và trình phát: service/bridge.js, chạy bằng Node.js của TV (4.4.3 trên Tizen 3.0) -->
+    <tizen:service id="yomihubTV1.BridgeService">
+        <tizen:content src="service/bridge.js"/>
+        <tizen:name>YumiHub Bridge</tizen:name>
+        <tizen:icon src="assets/icon.png"/>
+        <tizen:description>Loads pages and streams for the film sources on this TV</tizen:description>
+    </tizen:service>
     <feature name="http://tizen.org/feature/screen.size.normal.1080.1920"/>
+    <feature name="http://tizen.org/feature/web.service"/>
     <icon src="assets/icon.png"/>
     <name>YumiHub Samsung TV</name>
     <tizen:privilege name="http://tizen.org/privilege/tv.inputdevice"/>
     <tizen:privilege name="http://tizen.org/privilege/internet"/>
+    <tizen:privilege name="http://tizen.org/privilege/application.launch"/>
     <access origin="*" subdomains="true"/>
     <tizen:allow-navigation>*</tizen:allow-navigation>
     <tizen:profile name="tv"/>

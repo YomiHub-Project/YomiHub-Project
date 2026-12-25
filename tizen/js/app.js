@@ -17,25 +17,18 @@
   var state = {
     tab: 'library',
     selectedCatId: 'all',
-    selectedBrowseGenre: 'Tất cả',
     sortBy: 'recent',
     sortDir: 'desc',
     libFilterOpen: false,
     libGenreStates: {},
     libStatusFilters: { ongoing: false, completed: false, resuming: false, unwatched: false },
-    browseFilterOpen: false,
     browseReposOpen: false,
-    browseGenreStates: {},
-    browseSortBy: 'name',
-    browseSortDir: 'asc',
     searchQuery: '',
     searchScopes: { library: true, browse: true, bridge: false },
     updatesFilter: 'all',
     updatesLastCheckedAt: 0,
     logFilter: 'ALL',
     notifFilter: 'all',
-    browseSubView: null,
-    browseSourceSupportsLatest: true,
     lastUpdateCheck: null,
     activeMovie: null,
     returnTab: 'library',
@@ -45,8 +38,7 @@
     bridgeSearchResults: [],
     bridgeSearchStatus: null,
     bridgeSearchQuery: '',
-    library: null,
-    browseCatalog: []
+    library: null
   };
 
   function el(id) {
@@ -90,6 +82,24 @@
     return String(rawType).toLowerCase() === 'anime';
   }
 
+  /* Film of a source whose poster has this address: the picture is asked again with the headers of its site. */
+  function findExtMovieByImage(url) {
+    var lists = [(state.library && state.library.movies) || [], state.activeMovie ? [state.activeMovie] : []];
+    var hist = root.YumiStorage.getWatchHistory();
+    var i;
+    var j;
+    for (i = 0; i < lists.length; i++) {
+      for (j = 0; j < lists[i].length; j++) {
+        if (lists[i][j].imageUrl === url && root.YumiExtUi.isExt(lists[i][j])) return lists[i][j];
+      }
+    }
+    for (i = 0; i < hist.length; i++) {
+      var entry = { id: hist[i].movieId, imageUrl: hist[i].imageUrl };
+      if (entry.imageUrl === url && root.YumiExtUi.isExt(entry)) return entry;
+    }
+    return null;
+  }
+
   function bindPosterFallbacks(container) {
     if (!container || !root.YumiSampleData) return;
     var imgs = container.querySelectorAll('img.movie-poster-img, img.update-thumb, img.detail-poster');
@@ -100,6 +110,12 @@
         img.setAttribute('data-fb-bound', '1');
         img.addEventListener('error', function () {
           if (img.getAttribute('data-fb-applied') === '1') return;
+          var owner = img.getAttribute('data-ext-tried') === '1' ? null : findExtMovieByImage(img.getAttribute('src'));
+          if (owner) {
+            img.setAttribute('data-ext-tried', '1');
+            root.YumiExtUi.loadPoster(owner, img);
+            return;
+          }
           img.setAttribute('data-fb-applied', '1');
           var title = img.getAttribute('alt') || 'YumiHub';
           img.src = root.YumiSampleData.makePosterSvg(title, 'YumiHub TV', '#172554', '#3B1D63', 'PHIM TV');
@@ -889,7 +905,6 @@
   function renderSearch(focusSelector) {
     var lib = state.library;
     var libMovies = lib && Array.isArray(lib.movies) ? lib.movies : [];
-    var browseMovies = Array.isArray(state.browseCatalog) ? state.browseCatalog : [];
     var input = el('search-input');
     if (input && input.value !== state.searchQuery) {
       input.value = state.searchQuery;
@@ -900,7 +915,7 @@
     if (scopeRow) {
       var scopes = [
         { id: 'library', label: root.YumiI18n.getLang() === 'en' ? 'Library' : 'Thư viện' },
-        { id: 'browse', label: root.YumiI18n.getLang() === 'en' ? 'Browse Catalog' : 'Duyệt nguồn' },
+        { id: 'browse', label: root.YumiI18n.getLang() === 'en' ? 'Film sources' : 'Các nguồn phim' },
         { id: 'bridge', label: root.YumiI18n.getLang() === 'en' ? 'LAN Bridge' : 'Cầu nối LAN' }
       ];
       var scHtml = '';
@@ -932,7 +947,7 @@
     }
 
     var quickEl = el('search-quick-chips');
-    var quickTerms = ['Tinh Van', 'Rung Dem', '2088', 'Tuyet Trang', 'Ve Tinh', 'Hai Dang'];
+    var quickTerms = ['One Piece', 'Conan', 'Doraemon', 'Naruto'];
     if (quickEl) {
       var qHtml = '';
       for (i = 0; i < quickTerms.length; i++) {
@@ -961,14 +976,6 @@
         pool.push({ item: libMovies[i], origin: 'library' });
       }
     }
-    if (state.searchScopes.browse) {
-      for (i = 0; i < browseMovies.length; i++) {
-        if (seenIds[String(browseMovies[i].id)]) continue;
-        seenIds[String(browseMovies[i].id)] = true;
-        pool.push({ item: browseMovies[i], origin: 'browse' });
-      }
-    }
-
     var cfg = root.YumiStorage.getSettings();
     var bridgeBase = String(cfg.bridgeUrl || cfg.proxyUrl || '').replace(/\/+$/, '');
     var bridgeStatusEl = el('search-bridge-status');
@@ -1021,6 +1028,27 @@
       }
     }
 
+    var extStatus = el('search-ext-status');
+    var extQuery = trimmedQuery.length >= 2 && state.searchScopes.browse ? trimmedQuery : '';
+    if (state.searchTimer) clearTimeout(state.searchTimer);
+    var extState = root.YumiExtUi.searchState();
+    if (extQuery && extState.query !== extQuery) {
+      /* wait until the typing stops */
+      state.searchTimer = setTimeout(function () {
+        root.YumiExtUi.searchAll(extQuery, function () { if (state.tab === 'search' && !state.activeMovie) renderSearch(); });
+        if (state.tab === 'search' && !state.activeMovie) renderSearch();
+      }, 1200);
+    } else if (extQuery) {
+      for (i = 0; i < extState.items.length; i++) {
+        if (!seenIds[extState.items[i].id]) matched.push({ item: extState.items[i], origin: 'browse' });
+      }
+    }
+    if (extStatus) {
+      var searching = extQuery && (extState.query !== extQuery || extState.left > 0);
+      extStatus.className = searching ? 'status-box' : 'status-box is-hidden';
+      extStatus.textContent = searching ? t('search_ext_loading') : '';
+    }
+
     var countEl = el('page-count');
     if (countEl) countEl.textContent = matched.length + ' ' + t('results_unit');
 
@@ -1050,8 +1078,8 @@
         html += '<div class="movie-card-wrap">';
         html += '<button type="button" class="movie-card focusable" data-focusable="true" data-zone="content" data-search-idx="' + i + '">';
         html += '<div class="movie-poster-box">';
-        html += '<img class="movie-poster-img" src="' + escapeHtml(item.imageUrl) + '" alt="' + escapeHtml(item.name) + '">';
-        html += '<span class="movie-badge-ep">' + epsCount + ' ' + escapeHtml(t('episodes_unit')) + '</span>';
+        html += '<img class="movie-poster-img" ' + (me.origin === 'browse' ? 'src="' + root.YumiExtUi.EMPTY_IMG + '" data-ext-movie="' + i + '"' : 'src="' + escapeHtml(item.imageUrl) + '"') + ' alt="' + escapeHtml(item.name) + '">';
+        if (me.origin !== 'browse') html += '<span class="movie-badge-ep">' + epsCount + ' ' + escapeHtml(t('episodes_unit')) + '</span>';
         html += '<span class="movie-badge-scope' + (me.origin === 'library' ? ' is-lib' : '') + '">' + escapeHtml(scopeLbl) + '</span>';
         if (me.origin !== 'library' && isMovieInLibrary(item.id)) {
           html += '<span class="movie-badge-inlib">' + escapeHtml(t('badge_in_lib')) + '</span>';
@@ -1066,6 +1094,7 @@
       }
       grid.innerHTML = html;
       bindPosterFallbacks(grid);
+      root.YumiExtUi.fillSearchImages(grid, matched.map(function (x) { return x.item; }));
       var cards = grid.querySelectorAll('.movie-card');
       for (i = 0; i < cards.length; i++) {
         (function (card) {
@@ -1246,6 +1275,10 @@
       };
     }
     var eps = getEpisodesForMovie(targetMovie.id);
+    if (!eps.length && root.YumiExtUi.isExt(targetMovie)) {
+      eps = [{ id: entry.epId, mangaId: targetMovie.id, name: entry.epName || 'Tập 1', duration: '' }];
+      targetMovie.episodes = eps;
+    }
     if (!eps.length) {
       eps = [{
         id: entry.epId || 1,
@@ -1484,95 +1517,6 @@
     restoreFocusIn(el('view-updates'), focusSelector);
   }
 
-  function renderBrowseFilterPanel(genreNames) {
-    var panel = el('browse-filter-panel');
-    var toggleBtn = el('btn-browse-filter-toggle');
-    syncGridSizeButton('btn-browse-gridsize');
-    var activeCount = 0;
-    var k;
-    for (k in state.browseGenreStates) {
-      if (state.browseGenreStates.hasOwnProperty(k) && state.browseGenreStates[k] > 0) activeCount++;
-    }
-    if (toggleBtn) {
-      toggleBtn.textContent = t('btn_filter_checkbox') + (activeCount > 0 ? (' (' + activeCount + ')') : '');
-      toggleBtn.className = 'chip-btn focusable' + ((state.browseFilterOpen || activeCount > 0) ? ' is-active' : '');
-    }
-    if (!panel) return;
-    panel.className = state.browseFilterOpen ? 'filter-panel' : 'filter-panel is-hidden';
-    if (!state.browseFilterOpen) return;
-
-    renderDensityCheckboxes('browse-filter-density-grid', 'data-browse-density', function (sel) {
-      renderBrowse(sel);
-    });
-
-    var sortOpts = [
-      { id: 'name', label: root.YumiI18n.getLang() === 'en' ? 'Title A-Z' : 'Tên phim A-Z' },
-      { id: 'episodes', label: root.YumiI18n.getLang() === 'en' ? 'Episode Count' : 'Số tập' },
-      { id: 'status', label: root.YumiI18n.getLang() === 'en' ? 'Completed First' : 'Hoàn thành trước' }
-    ];
-    var sGrid = el('browse-filter-sort-grid');
-    var i;
-    if (sGrid) {
-      var sHtml = '';
-      for (i = 0; i < sortOpts.length; i++) {
-        var so = sortOpts[i];
-        var isCur = state.browseSortBy === so.id;
-        var dirArrow = isCur ? (state.browseSortDir === 'asc' ? '↑' : '↓') : '';
-        sHtml += '<button type="button" class="filter-cb-btn focusable' + (isCur ? ' is-checked' : '') + '" data-focusable="true" data-zone="toolbar" data-browse-sort="' + so.id + '">';
-        sHtml += '<span class="filter-cb-box">' + (isCur ? '&#10003;' : '') + '</span>';
-        sHtml += '<span>' + escapeHtml(so.label) + '</span>';
-        if (dirArrow) sHtml += '<span class="filter-cb-dir">' + dirArrow + '</span>';
-        sHtml += '</button>';
-      }
-      sGrid.innerHTML = sHtml;
-      var sBtns = sGrid.querySelectorAll('.filter-cb-btn');
-      for (i = 0; i < sBtns.length; i++) {
-        (function (btn) {
-          btn.addEventListener('click', function () {
-            var sid = btn.getAttribute('data-browse-sort');
-            if (state.browseSortBy === sid) {
-              state.browseSortDir = state.browseSortDir === 'asc' ? 'desc' : 'asc';
-            } else {
-              state.browseSortBy = sid;
-              state.browseSortDir = 'asc';
-            }
-            renderBrowse('[data-browse-sort="' + sid + '"]');
-          });
-        })(sBtns[i]);
-      }
-    }
-
-    var gGrid = el('browse-filter-genre-grid');
-    if (gGrid) {
-      var gHtml = '';
-      for (i = 0; i < genreNames.length; i++) {
-        var g = genreNames[i];
-        if (g === 'Tất cả') continue;
-        var tri = state.browseGenreStates[g] || 0;
-        var cls = 'filter-cb-btn focusable';
-        var mark = '';
-        if (tri === 1) { cls += ' is-checked'; mark = '&#10003;'; }
-        else if (tri === 2) { cls += ' is-excluded'; mark = '&#10005;'; }
-        gHtml += '<button type="button" class="' + cls + '" data-focusable="true" data-zone="toolbar" data-browse-tri="' + escapeHtml(g) + '">';
-        gHtml += '<span class="filter-cb-box">' + mark + '</span>';
-        gHtml += '<span>' + escapeHtml(g) + '</span>';
-        gHtml += '</button>';
-      }
-      gGrid.innerHTML = gHtml;
-      var gBtns = gGrid.querySelectorAll('.filter-cb-btn');
-      for (i = 0; i < gBtns.length; i++) {
-        (function (btn) {
-          btn.addEventListener('click', function () {
-            var gn = btn.getAttribute('data-browse-tri');
-            var cur = state.browseGenreStates[gn] || 0;
-            state.browseGenreStates[gn] = (cur + 1) % 3;
-            renderBrowse('[data-browse-tri="' + gn + '"]');
-          });
-        })(gBtns[i]);
-      }
-    }
-  }
-
   function parseRepoSourcesPayload(rawJson, showNsfw, repoName) {
     var list = [];
     if (Array.isArray(rawJson)) list = rawJson;
@@ -1657,6 +1601,7 @@
             if (xhr.status >= 200 && xhr.status < 300) {
               try {
                 var json = JSON.parse(xhr.responseText || '[]');
+                if (root.YumiExt.addRepoEntries(json, repo.url)) root.YumiExtUi.refreshSources();
                 var parsed = parseRepoSourcesPayload(json, settings.showNsfw, repo.name);
                 var pIdx;
                 for (pIdx = 0; pIdx < parsed.length; pIdx++) {
@@ -1798,190 +1743,10 @@
   }
 
   function renderBrowse(focusSelector) {
-    var catalog = state.browseCatalog;
-    var genresMap = { 'Tất cả': true };
-    var i;
-    var j;
-    for (i = 0; i < catalog.length; i++) {
-      var gs = catalog[i].genre || [];
-      for (j = 0; j < gs.length; j++) genresMap[gs[j]] = true;
-    }
-
-    var genreNames = Object.keys(genresMap);
-    renderBrowseFilterPanel(genreNames);
+    syncGridSizeButton('btn-browse-gridsize');
     renderBrowseReposPanel();
-
-    var gHtml = '';
-    for (i = 0; i < genreNames.length; i++) {
-      var g = genreNames[i];
-      var label = g === 'Tất cả' ? t('chip_all') : g;
-      gHtml += '<button type="button" class="chip-btn focusable' + (state.selectedBrowseGenre === g ? ' is-active' : '') + '" data-focusable="true" data-zone="toolbar" data-genre="' + escapeHtml(g) + '">' + escapeHtml(label) + '</button>';
-    }
-    var gRow = el('browse-genres');
-    if (gRow) {
-      gRow.innerHTML = gHtml;
-      var btns = gRow.querySelectorAll('.chip-btn');
-      for (i = 0; i < btns.length; i++) {
-        (function (btn) {
-          btn.addEventListener('click', function () {
-            var pickedGenre = btn.getAttribute('data-genre');
-            state.selectedBrowseGenre = pickedGenre;
-            renderBrowse('[data-genre="' + pickedGenre + '"]');
-          });
-        })(btns[i]);
-      }
-    }
-
-    var inc = [];
-    var exc = [];
-    var gk;
-    for (gk in state.browseGenreStates) {
-      if (!state.browseGenreStates.hasOwnProperty(gk)) continue;
-      if (state.browseGenreStates[gk] === 1) inc.push(gk);
-      else if (state.browseGenreStates[gk] === 2) exc.push(gk);
-    }
-
-    var filtered = [];
-    for (i = 0; i < catalog.length; i++) {
-      var item = catalog[i];
-      if (state.selectedBrowseGenre !== 'Tất cả' && (!item.genre || item.genre.indexOf(state.selectedBrowseGenre) === -1)) {
-        continue;
-      }
-      var ig = Array.isArray(item.genre) ? item.genre : [];
-      var ok = true;
-      var gi;
-      for (gi = 0; gi < inc.length; gi++) {
-        if (ig.indexOf(inc[gi]) === -1) { ok = false; break; }
-      }
-      if (!ok) continue;
-      for (gi = 0; gi < exc.length; gi++) {
-        if (ig.indexOf(exc[gi]) !== -1) { ok = false; break; }
-      }
-      if (!ok) continue;
-      filtered.push(item);
-    }
-
-    var bMult = state.browseSortDir === 'asc' ? 1 : -1;
-    filtered.sort(function (a, b) {
-      if (state.browseSortBy === 'episodes') {
-        var ea = a.episodes ? a.episodes.length : 1;
-        var eb = b.episodes ? b.episodes.length : 1;
-        return (ea - eb) * bMult;
-      }
-      if (state.browseSortBy === 'status') {
-        return ((b.status || 0) - (a.status || 0)) * bMult;
-      }
-      return String(a.name || '').localeCompare(String(b.name || '')) * bMult;
-    });
-
-    var countEl = el('page-count');
-    if (countEl) countEl.textContent = filtered.length + ' ' + t('browse_unit');
-
-    var cfg = root.YumiStorage.getSettings();
-    var useNewBrowse = cfg.libExtLayout !== 'old';
-    var browseNewWrap = el('browse-new-layout');
-    var subBar = el('browse-subview-bar');
-    var subTitle = el('browse-subview-title');
-    var popShelf = el('browse-popular-shelf');
-    var latShelf = el('browse-latest-shelf');
-    var popRow = el('browse-popular-row');
-    var latRow = el('browse-latest-row');
-    var grid = el('browse-grid');
-
-    function bindBrowseCards(container, listRef) {
-      if (!container) return;
-      bindPosterFallbacks(container);
-      var cards = container.querySelectorAll('.movie-card');
-      var ci;
-      for (ci = 0; ci < cards.length; ci++) {
-        (function (card) {
-          card.addEventListener('click', function () {
-            var bid = card.getAttribute('data-browse-id');
-            var k;
-            for (k = 0; k < listRef.length; k++) {
-              if (String(listRef[k].id) === String(bid)) {
-                openDetail(listRef[k], 'browse');
-                break;
-              }
-            }
-          });
-        })(cards[ci]);
-      }
-    }
-
-    if (useNewBrowse && browseNewWrap && !state.browseSubView) {
-      browseNewWrap.className = 'new-layout-wrap';
-      if (subBar) subBar.className = 'tv-shelf-header is-hidden';
-      if (popShelf) popShelf.className = 'tv-shelf';
-      if (latShelf) {
-        latShelf.className = state.browseSourceSupportsLatest ? 'tv-shelf' : 'tv-shelf is-hidden';
-      }
-      if (grid) {
-        grid.innerHTML = '';
-        grid.className = 'movie-grid is-hidden';
-      }
-      var popItems = filtered.slice(0);
-      var latItems = filtered.slice(0).reverse();
-      if (popRow) {
-        if (popItems.length) {
-          popRow.innerHTML = renderMovieCardsHtml(popItems, 'data-browse-id');
-          bindBrowseCards(popRow, catalog);
-        } else {
-          popRow.innerHTML = '<div class="shelf-empty-hint">' + escapeHtml(t('search_empty')) + '</div>';
-        }
-      }
-      if (latRow && state.browseSourceSupportsLatest) {
-        if (latItems.length) {
-          latRow.innerHTML = renderMovieCardsHtml(latItems, 'data-browse-id');
-          bindBrowseCards(latRow, catalog);
-        } else {
-          latRow.innerHTML = '<div class="shelf-empty-hint">' + escapeHtml(t('search_empty')) + '</div>';
-        }
-      }
-      restoreFocusIn(el('view-browse'), focusSelector);
-      return;
-    }
-
-    if (browseNewWrap) {
-      if (useNewBrowse && state.browseSubView) {
-        browseNewWrap.className = 'new-layout-wrap';
-        if (subBar) subBar.className = 'tv-shelf-header';
-        if (subTitle) {
-          subTitle.textContent = state.browseSubView === 'latest' ? t('ext_latest') : t('ext_popular');
-        }
-        if (popShelf) popShelf.className = 'tv-shelf is-hidden';
-        if (latShelf) latShelf.className = 'tv-shelf is-hidden';
-      } else {
-        browseNewWrap.className = 'new-layout-wrap is-hidden';
-      }
-    }
-
-    if (grid) grid.className = 'movie-grid';
-    var displayList = (useNewBrowse && state.browseSubView === 'latest') ? filtered.slice(0).reverse() : filtered;
-    var html = '';
-    for (i = 0; i < displayList.length; i++) {
-      var m = displayList[i];
-      html += '<div class="movie-card-wrap">';
-      html += '<button type="button" class="movie-card focusable" data-focusable="true" data-zone="content" data-browse-id="' + escapeHtml(m.id) + '">';
-      html += '<div class="movie-poster-box">';
-      html += '<img class="movie-poster-img" src="' + escapeHtml(m.imageUrl) + '" alt="' + escapeHtml(m.name) + '">';
-      html += '<span class="movie-badge-ep">' + (m.episodes ? m.episodes.length : 1) + ' ' + escapeHtml(t('episodes_unit')) + '</span>';
-      if (isMovieInLibrary(m.id)) {
-        html += '<span class="movie-badge-inlib">' + escapeHtml(t('badge_in_lib')) + '</span>';
-      }
-      html += '</div>';
-      html += '<div class="movie-card-body">';
-      html += '<div class="movie-card-title">' + escapeHtml(m.name) + '</div>';
-      html += '<div class="movie-card-meta">' + escapeHtml((m.genre || []).join(' · ')) + '</div>';
-      html += '</div>';
-      html += '</button>';
-      html += '</div>';
-    }
-    if (grid) {
-      grid.innerHTML = html;
-      bindBrowseCards(grid, catalog);
-    }
-    restoreFocusIn(el('view-browse'), focusSelector);
+    root.YumiExtUi.render(state.browseReposOpen ? '' : focusSelector);
+    if (focusSelector) restoreFocusIn(el('view-browse'), focusSelector);
   }
 
   var DNS_PRESETS = {
@@ -2248,6 +2013,38 @@
     return false;
   }
 
+  function replaceEpisodes(chapters, movieId, eps) {
+    var out = chapters.filter(function (c) { return String(c.mangaId) !== String(movieId); });
+    return out.concat(eps);
+  }
+
+  /* Films of a source: description and episodes come from the site, then the open screen is drawn again. */
+  function loadExtDetail(movie) {
+    root.YumiExtUi.loadDetail(movie, function (err, changed) {
+      if (err) state.detailError = err.message;
+      else if (!changed) return;
+      if (!err && isMovieInLibrary(movie.id)) {
+        var movies = state.library.movies;
+        var i;
+        for (i = 0; i < movies.length; i++) {
+          if (String(movies[i].id) !== String(movie.id)) continue;
+          movies[i].description = movie.description;
+          movies[i].genre = movie.genre;
+          movies[i].status = movie.status;
+          movies[i].author = movie.author;
+          movies[i].imageUrl = movie.imageUrl;
+        }
+        if (movie.episodes.length) {
+          state.library.chapters = replaceEpisodes(state.library.chapters || [], movie.id, movie.episodes);
+          root.YumiStorage.saveLibrary(state.library);
+        }
+      }
+      if (state.activeMovie !== movie || root.YumiPlayer.isOpen()) return;
+      var f = root.YumiRemote ? root.YumiRemote.getCurrentFocused() : null;
+      openDetail(movie, state.returnTab, f && f.id === 'btn-detail-lib' ? '#btn-detail-lib' : null);
+    });
+  }
+
   function toggleMovieInLibrary(movie) {
     if (!state.library) reloadFromStorage();
     var movies = state.library.movies || [];
@@ -2281,9 +2078,7 @@
       };
       movies.unshift(copy);
       var eps = movie.episodes || [];
-      for (i = 0; i < eps.length; i++) {
-        chapters.push(eps[i]);
-      }
+      if (eps.length) chapters = replaceEpisodes(chapters, movie.id, eps);
       showToast('Đã thêm "' + movie.name + '" vào Thư viện');
     }
     state.library.movies = movies;
@@ -2293,7 +2088,10 @@
   }
 
   function openDetail(movie, returnTab, focusSelector) {
+    if (state.activeMovie !== movie) state.detailError = '';
     state.activeMovie = movie;
+    var isExt = root.YumiExtUi.isExt(movie);
+    if (isExt && !state.detailError) loadExtDetail(movie);
     state.returnTab = returnTab || state.tab;
     setVisibleView('detail');
 
@@ -2330,7 +2128,7 @@
         '<div class="detail-title">' + escapeHtml(movie.name) + '</div>' +
         '<div class="detail-sub">' + escapeHtml(movie.author || 'YumiHub') + ' · ' + escapeHtml(statusLabel) + ' · ' + escapeHtml(movie.source || t('app_pill')) + '</div>' +
         '<div class="detail-genres">' + gHtml + '</div>' +
-        '<div class="detail-desc">' + escapeHtml(movie.description || '') + '</div>' +
+        '<div class="detail-desc">' + escapeHtml(state.detailError || movie.description || (isExt && root.YumiExtUi.isLoading(movie) ? t('ext_loading_detail') : '')) + '</div>' +
         '</div>' +
         '<div class="detail-cta-row">' +
         '<button type="button" id="btn-detail-play" class="btn-primary focusable" data-focusable="true" data-zone="detail">' + escapeHtml(ctaLabel) + '</button>' +
@@ -2343,6 +2141,11 @@
       var libBtn = el('btn-detail-lib');
       if (playBtn) {
         playBtn.addEventListener('click', function () {
+          if (isExt && !eps.length) {
+            if (state.detailError) { state.detailError = ''; openDetail(movie, state.returnTab); }
+            else showToast(t(root.YumiExtUi.isLoading(movie) ? 'ext_loading_detail' : 'ext_no_episodes'));
+            return;
+          }
           launchPlayer(movie, eps, sum.resumeEpIdx);
         });
       }
@@ -2444,7 +2247,7 @@
         epHtml += '<button type="button" class="episode-row focusable" data-focusable="true" data-zone="detail" data-ep-idx="' + origIdx + '">';
         epHtml += '<div class="ep-left">';
         epHtml += '<div class="ep-name">' + escapeHtml(ep.name) + '</div>';
-        epHtml += '<div class="ep-sub">' + escapeHtml(ep.duration || '00:10') + '</div>';
+        epHtml += '<div class="ep-sub">' + escapeHtml(ep.duration || (isExt ? '' : '00:10')) + '</div>';
         epHtml += '</div>';
         epHtml += '<div class="ep-right"><span class="' + stClass + '">' + escapeHtml(stText) + '</span></div>';
         epHtml += '</button>';
@@ -2669,15 +2472,6 @@
       });
     }
 
-    var browseFilterToggle = el('btn-browse-filter-toggle');
-    if (browseFilterToggle) {
-      browseFilterToggle.addEventListener('click', function () {
-        state.browseFilterOpen = !state.browseFilterOpen;
-        if (state.browseFilterOpen) state.browseReposOpen = false;
-        renderBrowse(state.browseFilterOpen ? '#browse-filter-density-grid .filter-cb-btn' : '#btn-browse-filter-toggle');
-      });
-    }
-
     var browseGridSizeBtn = el('btn-browse-gridsize');
     if (browseGridSizeBtn) {
       browseGridSizeBtn.addEventListener('click', function () {
@@ -2685,31 +2479,10 @@
       });
     }
 
-    var browseFilterClose = el('btn-browse-filter-close');
-    if (browseFilterClose) {
-      browseFilterClose.addEventListener('click', function () {
-        state.browseFilterOpen = false;
-        renderBrowse('#btn-browse-filter-toggle');
-      });
-    }
-
-    var browseFilterReset = el('btn-browse-filter-reset');
-    if (browseFilterReset) {
-      browseFilterReset.addEventListener('click', function () {
-        state.browseGenreStates = {};
-        state.browseSortBy = 'name';
-        state.browseSortDir = 'asc';
-        state.selectedBrowseGenre = 'Tất cả';
-        renderBrowse();
-        showToast('Đã đặt lại bộ lọc Duyệt nguồn');
-      });
-    }
-
     var browseReposToggle = el('btn-browse-repos-toggle');
     if (browseReposToggle) {
       browseReposToggle.addEventListener('click', function () {
         state.browseReposOpen = !state.browseReposOpen;
-        if (state.browseReposOpen) state.browseFilterOpen = false;
         renderBrowse(state.browseReposOpen ? '#btn-browse-repos-fetch' : '#btn-browse-repos-toggle');
       });
     }
@@ -2866,33 +2639,6 @@
     if (libHistMoreBtn) {
       libHistMoreBtn.addEventListener('click', function () {
         switchTab('history', false);
-      });
-    }
-
-    var popMoreBtn = el('btn-browse-popular-more');
-    if (popMoreBtn) {
-      popMoreBtn.addEventListener('click', function () {
-        state.browseSubView = 'popular';
-        renderBrowse();
-        restoreFocusIn(el('view-browse'), '#btn-browse-subview-back');
-      });
-    }
-
-    var latMoreBtn = el('btn-browse-latest-more');
-    if (latMoreBtn) {
-      latMoreBtn.addEventListener('click', function () {
-        state.browseSubView = 'latest';
-        renderBrowse();
-        restoreFocusIn(el('view-browse'), '#btn-browse-subview-back');
-      });
-    }
-
-    var browseSubBackBtn = el('btn-browse-subview-back');
-    if (browseSubBackBtn) {
-      browseSubBackBtn.addEventListener('click', function () {
-        state.browseSubView = null;
-        renderBrowse();
-        restoreFocusIn(el('view-browse'), '#btn-browse-popular-more');
       });
     }
 
@@ -3142,21 +2888,12 @@
         renderLibrary('#btn-library-filter-toggle');
         return;
       }
-      if (state.tab === 'browse' && (state.browseFilterOpen || state.browseReposOpen)) {
-        var wasRepos = state.browseReposOpen;
-        state.browseFilterOpen = false;
+      if (state.tab === 'browse' && state.browseReposOpen) {
         state.browseReposOpen = false;
-        renderBrowse();
-        restoreFocusIn(el('view-browse'), wasRepos ? '#btn-browse-repos-toggle' : '#btn-browse-filter-toggle');
+        renderBrowse('#btn-browse-repos-toggle');
         return;
       }
-      if (state.tab === 'browse' && state.browseSubView) {
-        var prevSub = state.browseSubView;
-        state.browseSubView = null;
-        renderBrowse();
-        restoreFocusIn(el('view-browse'), prevSub === 'latest' ? '#btn-browse-latest-more' : '#btn-browse-popular-more');
-        return;
-      }
+      if (state.tab === 'browse' && root.YumiExtUi.back()) return;
     }
     if (state.activeMovie) {
       switchTab(state.returnTab || 'library', false);
@@ -3200,13 +2937,23 @@
   }
 
   function bootstrap() {
-    state.browseCatalog = root.YumiSampleData.getBrowseCatalog();
     reloadFromStorage();
     if (root.YumiLogger) {
       root.YumiLogger.logSessionHeader();
       root.YumiLogger.info('YumiHub Samsung TV v0.7.4 started');
     }
     bindUiEvents();
+    root.YumiExtUi.init({
+      t: t,
+      escapeHtml: escapeHtml,
+      toast: showToast,
+      openDetail: openDetail,
+      isMovieInLibrary: isMovieInLibrary,
+      bindPosterFallbacks: bindPosterFallbacks,
+      restoreFocus: restoreFocusIn,
+      isBrowsing: function () { return state.tab === 'browse' && !state.activeMovie; },
+      setCount: function (text) { var c = el('page-count'); if (c) c.textContent = text; }
+    });
 
     var splashCtrl = null;
     root.YumiRemote.init({
@@ -3249,10 +2996,6 @@
     toggleLibFilter: function (open) {
       state.libFilterOpen = (typeof open === 'boolean') ? open : !state.libFilterOpen;
       renderLibrary();
-    },
-    toggleBrowseFilter: function (open) {
-      state.browseFilterOpen = (typeof open === 'boolean') ? open : !state.browseFilterOpen;
-      renderBrowse();
     },
     setSearchQuery: function (q) {
       state.searchQuery = String(q || '');

@@ -220,6 +220,7 @@
             <div id="search-quick-chips" class="chip-row"></div>
           </div>
           <div id="search-bridge-status" class="status-box is-hidden"></div>
+          <div id="search-ext-status" class="status-box is-hidden"></div>
         </div>
         <div id="search-grid" class="movie-grid"></div>
         <div id="search-empty" class="empty-state is-hidden">
@@ -266,39 +267,14 @@
       <!-- 5. Duyet -->
       <section id="view-browse" class="view-panel is-hidden">
         <div class="toolbar-row">
-          <div id="browse-genres" class="chip-row"></div>
+          <div class="chip-row"></div>
           <div class="toolbar-actions">
-            <button type="button" id="btn-browse-filter-toggle" class="chip-btn focusable" data-focusable="true" data-zone="toolbar" data-i18n="btn_filter_checkbox">
-              &#9745; Bộ lọc ô chọn
-            </button>
             <button type="button" id="btn-browse-gridsize" class="chip-btn focusable" data-focusable="true" data-zone="toolbar">
               &#9638; Lưới: Vừa
             </button>
             <button type="button" id="btn-browse-repos-toggle" class="chip-btn focusable" data-focusable="true" data-zone="toolbar" data-i18n="btn_browse_repos">
               Kho tiện ích
             </button>
-            <span id="browse-bridge-badge" class="bridge-status-pill">Nguồn mẫu cục bộ</span>
-          </div>
-        </div>
-        <div id="browse-filter-panel" class="filter-panel is-hidden">
-          <div class="filter-panel-header">
-            <div class="filter-panel-title" data-i18n="filter_browse_title">Lọc &amp; Sắp xếp Duyệt nguồn (Ô chọn 3 trạng thái)</div>
-            <div class="filter-panel-actions">
-              <button type="button" id="btn-browse-filter-reset" class="btn-secondary filter-mini-btn focusable" data-focusable="true" data-zone="toolbar" data-i18n="filter_reset">Đặt lại</button>
-              <button type="button" id="btn-browse-filter-close" class="btn-primary filter-mini-btn focusable" data-focusable="true" data-zone="toolbar" data-i18n="filter_close">Đóng bộ lọc</button>
-            </div>
-          </div>
-          <div class="filter-section">
-            <div class="filter-section-title" data-i18n="filter_grid_title">Kích thước lưới &amp; kệ phim (Ô chọn)</div>
-            <div id="browse-filter-density-grid" class="filter-checkbox-grid"></div>
-          </div>
-          <div class="filter-section">
-            <div class="filter-section-title" data-i18n="filter_sort_title">Sắp xếp (bấm lại ô đang chọn để đảo ↑ / ↓)</div>
-            <div id="browse-filter-sort-grid" class="filter-checkbox-grid"></div>
-          </div>
-          <div class="filter-section">
-            <div class="filter-section-title" data-i18n="filter_genre_title">Thể loại (Ô chọn 3 trạng thái: [ ] Tắt → [✓] Bao gồm → [✕] Loại trừ)</div>
-            <div id="browse-filter-genre-grid" class="filter-checkbox-grid"></div>
           </div>
         </div>
         <div id="browse-repos-panel" class="filter-panel is-hidden">
@@ -310,7 +286,7 @@
             </div>
           </div>
           <div class="repo-note-box" data-i18n="repos_tizen_limit">
-            Lưu ý Tizen 3.0 ES5: TV không thể nạp tiện ích APK Dalvik hay chạy JS ES6+ trực tiếp (và Seller Office cấm eval mã ngoài). Kho JSON ES5 hoặc Cầu nối LAN (ApkBridge / M-Extension-Server) trên PC/Android giúp đồng bộ nguồn Phim &amp; Điện ảnh an toàn.
+            App đã kèm sẵn các nguồn của YomiHub và chạy ngay trên TV. Thêm kho và tải danh sách để lấy bản mới hơn; TV trước đời 2022 chỉ chạy được nguồn có bản dựng cho TV.
           </div>
           <div class="bridge-form-row" style="margin-bottom: 12px;">
             <input type="text" id="browse-repo-url-input" class="tv-input focusable" data-focusable="true" data-zone="content" placeholder="https://raw.githubusercontent.com/.../anime_index.json" value="">
@@ -321,27 +297,7 @@
           <div id="browse-repos-status" class="status-box is-hidden" style="margin-top: 10px;"></div>
           <div id="browse-repo-sources-list" class="repos-list" style="margin-top: 10px;"></div>
         </div>
-        <div id="browse-new-layout" class="new-layout-wrap is-hidden">
-          <div id="browse-subview-bar" class="tv-shelf-header is-hidden">
-            <button type="button" id="btn-browse-subview-back" class="chip-btn focusable" data-focusable="true" data-zone="content" data-i18n="detail_back">&larr; Quay lại (Back)</button>
-            <h3 id="browse-subview-title" class="tv-shelf-title"></h3>
-          </div>
-          <div id="browse-popular-shelf" class="tv-shelf">
-            <div class="tv-shelf-header">
-              <h3 class="tv-shelf-title" data-i18n="ext_popular">Phổ Biến</h3>
-              <button type="button" id="btn-browse-popular-more" class="chip-btn see-more-btn focusable" data-focusable="true" data-zone="content" data-browse-more="popular" data-i18n="btn_see_more">Xem thêm &rarr;</button>
-            </div>
-            <div id="browse-popular-row" class="tv-shelf-row"></div>
-          </div>
-          <div id="browse-latest-shelf" class="tv-shelf">
-            <div class="tv-shelf-header">
-              <h3 class="tv-shelf-title" data-i18n="ext_latest">Mới Nhất</h3>
-              <button type="button" id="btn-browse-latest-more" class="chip-btn see-more-btn focusable" data-focusable="true" data-zone="content" data-browse-more="latest" data-i18n="btn_see_more">Xem thêm &rarr;</button>
-            </div>
-            <div id="browse-latest-row" class="tv-shelf-row"></div>
-          </div>
-        </div>
-        <div id="browse-grid" class="movie-grid"></div>
+        <div id="ext-root"></div>
       </section>
 
       <!-- 6. Cai dat (Da ngon ngu + Giao dien TV + Trinh phat + Mang/Proxy/DNS) -->
@@ -824,6 +780,8 @@
   <script src="js/updater.js"></script>
   <script src="js/player.js"></script>
   <script src="js/remote.js"></script>
+  <script src="js/extensions.js"></script>
+  <script src="js/ext_ui.js"></script>
   <script src="js/splash.js"></script>
   <script src="js/app.js"></script>
 </body>
