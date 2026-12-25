@@ -14,7 +14,7 @@
 1. **Cổng thực thi (`GO_DEVICE_067.txt`)**:
    - Tuyệt đối **KHÔNG** chạy `adb`, khởi động AVD/Tizen Emulator, hoặc thao tác trên thiết bị thật/môi trường cài đặt khi chưa có tệp `audit/audit-0.6.7/antigravity/GO_DEVICE_067.txt`.
    - Không chạy `flutter` / `dart` / `gradle` trong `D:\yh` (khu vực dựng của Claude), không `git commit`/`push`, không chạy `ls -R` / `Get-ChildItem -Recurse` trên `D:\A.I Project`, `D:\yh`, `src/`, không mở `secrets/`, `*.jks`, `input\*.xlsx`.
-2. **Bảo vệ thiết bị thật của chủ dự án (`Samsung Galaxy Note 9` — `281038ac31217ece`)**:
+2. **Bảo vệ thiết bị thật của chủ dự án (`Samsung Galaxy Note 9` — `<SERIAL_NOTE9>`)**:
    - Tuân thủ `STOP_DEVICE.txt` và `A.I Brain - Second Brain/05_testing_kiem_tra.md` (mục 8): tác nhân Antigravity **CHỈ** kiểm thử trên **AVD**, **Windows cô lập** và **Tizen (trình duyệt PC / Tizen TV Emulator)**; không chạm vào Note 9.
 3. **Tiêu chí ĐẠT chung cho mọi ca kiểm thử (bắt buộc ở tất cả 4 nhóm)**:
    - **Đúng phiên bản `0.6.7`**: `versionName` / `ProductVersion` / `version.json` / `AppxBundleManifest.xml` / tiêu đề ứng dụng phải là `0.6.7` (dựng sau mốc biên dịch chính thức của đợt `0.6.7`); thời gian tạo ảnh/video/log phải **sau** thời điểm tạo gói cài đặt.

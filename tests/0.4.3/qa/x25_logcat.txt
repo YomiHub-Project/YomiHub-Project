@@ -1706,13 +1706,13 @@
 10-29 08:10:42.649 I/libc    ( 2210): kill: send 9 to pid -7293
 10-29 08:10:42.649 I/libc    ( 2210): debug pid reuse, real pid -7293
 10-29 08:10:42.649 D/ConnectivityService( 2210): releasing NetworkRequest [ REQUEST id=2473, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED&NOT_VCN_MANAGED&NOT_BANDWIDTH_CONSTRAINED Uid: 10170 RequestorUid: 10170 RequestorPkg: com.android.vending UnderlyingNetworks: Null] ] (release request)
-10-29 08:10:42.649 D/QuicConnectionCloser( 2210): Close QUIC socket for QuicConnectionCloseInfo{uid: 10170, netId: 102, cookie: 46470, src: /192.168.1.17:60804, dst: /142.250.71.174:443, payload length: 72}, destroySocket=false
+10-29 08:10:42.649 D/QuicConnectionCloser( 2210): Close QUIC socket for QuicConnectionCloseInfo{uid: 10170, netId: 102, cookie: 46470, src: /192.168.1.x:60804, dst: /142.250.71.174:443, payload length: 72}, destroySocket=false
 10-29 08:10:42.650 I/com.yomihub.app( 8164): AssetManager2(0xb40000786133eb78) locale list changing from [] to [vi-VN]
 10-29 08:10:42.650 W/AppContinuityRouterStub( 2210): mNotificationPolicyService is null.
 10-29 08:10:42.654 D/skia    ( 8164): [SkFontMgr Android Parser] '/product/etc/fonts_customization.xml' could not be opened
 10-29 08:10:42.654 I/Zygote  ( 1489): Process 7293 exited due to signal 9 (Killed)
 10-29 08:10:42.652 W/com.yomihub.app( 8164): type=1400 audit(0.0:16879): avc:  denied  { read } for  name="max_map_count" dev="proc" ino=1323461 scontext=u:r:untrusted_app:s0:c127,c257,c512,c768 tcontext=u:object_r:proc_max_map_count:s0 tclass=file permissive=0 app=com.yomihub.app
-10-29 08:10:42.655 D/QuicConnectionCloser( 2210): Close QUIC socket for QuicConnectionCloseInfo{uid: 10170, netId: 102, cookie: 42585, src: /192.168.1.17:33129, dst: /142.250.71.174:443, payload length: 72}, destroySocket=false
+10-29 08:10:42.655 D/QuicConnectionCloser( 2210): Close QUIC socket for QuicConnectionCloseInfo{uid: 10170, netId: 102, cookie: 42585, src: /192.168.1.x:33129, dst: /142.250.71.174:443, payload length: 72}, destroySocket=false
 10-29 08:10:42.656 E/AppOps  ( 2210): Bad call made by uid 1000. Package "com.google.android.apps.photos" does not belong to uid 1000.
 10-29 08:10:42.656 W/BinderNative( 2210): Uncaught exception from death notification
 10-29 08:10:42.656 W/BinderNative( 2210): java.lang.SecurityException: Specified package "com.google.android.apps.photos" under uid 1000 but it is not

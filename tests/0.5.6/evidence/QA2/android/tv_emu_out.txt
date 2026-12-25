@@ -4,7 +4,7 @@ INFO         | Found systemPath C:\Users\nguye\AppData\Local\Android\Sdk\system-
 INFO         | Found systemPath C:\Users\nguye\AppData\Local\Android\Sdk\system-images\android-34\android-tv\x86\
 INFO         | Changing default hw.initialOrientation to landscape
 
-INFO         | IPv4 server found: 192.168.1.1
+INFO         | IPv4 server found: 192.168.1.x
 INFO         | Ignore IPv6 address: 3042:ed6c:4502:0:3042:ed6c:4502:0
 INFO         | Ignore IPv6 address: 3042:ed6c:4502:0:3042:ed6c:4502:0
 INFO         | Ignore IPv6 address: 3042:ed6c:4502:0:3042:ed6c:4502:0
@@ -129,7 +129,7 @@ netsim I 11-11 08:56:45.431 netsimd.rs:386 - Args {
     tcp_port: None,
     ws_port: None,
     host_dns: Some(
-        "192.168.1.1",
+        "192.168.1.x",
     ),
     forward_host_mdns: false,
     test_beacons: false,

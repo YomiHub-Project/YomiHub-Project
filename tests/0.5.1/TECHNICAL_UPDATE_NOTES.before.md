@@ -1392,7 +1392,7 @@ Kèm theo: YomiHub-RootCA.cer, Install-YomiHub.bat, Install-YomiHub.ps1, YomiHub
 3. Khắc phục triệt để lỗi người dùng phản hồi:
    - "Khoan đã, tại sao khi tắt tính năng truyện tranh đi mà mục Truyện Tranh vẫn hiện? Kể cả các mục còn lại cũng lỗi tương tự? Hãy sửa lại".
    - Cơ chế Bật/Tắt tính năng & Nguồn mở rộng phải phản ứng tức thì (reactive dynamic feature toggle) trên cả Thanh điều hướng (Bottom Navigation Bar & Tablet/Desktop Rail), Màn hình Duyệt nguồn mở rộng (Browse Screen), và Màn hình Cài đặt (Settings Screen).
-4. Kiểm thử trực tiếp và xác thực trên thiết bị thật Samsung Galaxy Note 9 (`SM-N960F`, Device ID: `281038ac31217ece`, Android 10).
+4. Kiểm thử trực tiếp và xác thực trên thiết bị thật Samsung Galaxy Note 9 (`SM-N960F`, Device ID: `<SERIAL_NOTE9>`, Android 10).
 5. Đóng gói đầy đủ các bộ cài:
    - Android Mobile APK (`arm64-v8a`, `armeabi-v7a`, `x86_64`)
    - Android TV APK (`YumiHub-Android-TV-0.4.8-*.apk`)

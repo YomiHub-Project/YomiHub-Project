@@ -10,7 +10,7 @@
 
 ## I. THÔNG BÁO DỪNG & ĐIỀU CHỈNH KIỂM THỬ NOTE 9 (THEO STOP_DEVICE.txt)
 
-- **Lệnh dừng từ Claude (08:03 25/11/2026)**: Tác tử `@device_tester` đã **DỪNG NGAY LẬP TỨC** toàn bộ mọi thao tác lệnh `adb` trên điện thoại Samsung Galaxy Note 9 (`281038ac31217ece`).
+- **Lệnh dừng từ Claude (08:03 25/11/2026)**: Tác tử `@device_tester` đã **DỪNG NGAY LẬP TỨC** toàn bộ mọi thao tác lệnh `adb` trên điện thoại Samsung Galaxy Note 9 (`<SERIAL_NOTE9>`).
 - **Nguyên nhân**: Kịch bản tọa độ chạm mù khiến ứng dụng bị trôi ra ngoài các màn hình khác của hệ thống/ứng dụng cá nhân của chủ dự án (n03 = màn hình đăng ký TikTok, n07 = cài đặt TeamViewer, n02 = ngăn ứng dụng, n04 = Mangayomi gốc v0.9.96).
 - **Kết luận**: **TOÀN BỘ KẾT QUẢ KIỂM THỬ TRÊN NOTE 9 DO ANTIGRAVITY THỰC HIỆN ĐƯỢC ĐÁNH DẤU LÀ KHÔNG HỢP LỆ**.
 - **Chuyển giao**: Claude sẽ tự thực hiện kiểm thử Note 9 bằng `uiautomator` (chạm theo text/package cụ thể, xác nhận đúng tiến trình `com.kodjodevf.mangayomi` trước khi chụp ảnh).

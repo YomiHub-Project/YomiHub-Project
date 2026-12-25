@@ -4,7 +4,7 @@
 **Tác nhân thực hiện**: `@device_tester` / `@antigravity`  
 **Thời gian hoàn thành**: `09:45` ngày `25/11/2026` (Đợt 6 + Đợt 7)  
 **Phạm vi**: AVD Android TV (`YomiHub_TV_API34`), Windows Portable (`YomiHub-0.6.5-windows-x64.zip`) và AVD Android 6.0 (`OOS_Android6_API23`)  
-**Ghi chú quan trọng**: Điện thoại thật Note 9 (`281038ac31217ece`) do Claude tự kiểm thử — Antigravity tuyệt đối không chạm theo `STOP_DEVICE.txt`.
+**Ghi chú quan trọng**: Điện thoại thật Note 9 (`<SERIAL_NOTE9>`) do Claude tự kiểm thử — Antigravity tuyệt đối không chạm theo `STOP_DEVICE.txt`.
 
 ---
 

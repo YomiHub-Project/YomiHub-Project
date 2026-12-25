@@ -1,7 +1,7 @@
 # Chay mot chuoi lenh tren Note 9, chen 'C' = chup raw nhanh; ghep thanh anh nho. python n9_chup_nhanh.py "sleep 5; input tap 720 700; C; ..."
 import subprocess,sys,os
 from PIL import Image
-ADB=[os.path.expandvars(r'%LOCALAPPDATA%\Android\Sdk\platform-tools\adb.exe'),'-s','281038ac31217ece']; T='/data/local/tmp/yhc'
+ADB=[os.path.expandvars(r'%LOCALAPPDATA%\Android\Sdk\platform-tools\adb.exe'),'-s',os.environ['NOTE9_SERIAL']]; T='/data/local/tmp/yhc'
 n=0; parts=[]
 for s in sys.argv[1].split(';'):
     if s.strip()=='C': parts.append(f'screencap {T}{n}.raw'); n+=1

@@ -29,7 +29,7 @@
 ## 2. KẾT QUẢ PHẦN 1 — KIỂM THỬ THIẾT BỊ NOTE 9 (@device_tester)
 
 - [x] **Xác nhận thiết bị & phiên bản**:
-  - Serial: `281038ac31217ece` (Samsung Galaxy Note 9, Android 10, SDK 29).
+  - Serial: `<SERIAL_NOTE9>` (Samsung Galaxy Note 9, Android 10, SDK 29).
   - Gói ứng dụng: `com.yomihub.app`, `versionCode=2057`, `versionName=0.6.4`.
 - [x] **Đủ 7 kịch bản S1–S7 với đầy đủ tệp bằng chứng**:
   - **S1**: Thấy nhãn `Phiên bản Beta (0.6.4)` tại Cài đặt › Giới thiệu. Có `S1_gioi_thieu_064.png`. -> **ĐẠT**.

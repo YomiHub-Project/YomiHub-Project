@@ -2,7 +2,7 @@
 
 - **Phạm vi Đợt 8**: theo [BRIEF_antigravity_065_r8.md](file:///D:/A.I%20Project/A.I%20Project%20-%20YomiHub%20Project/YomiHub-Project/audit/audit-0.6.5/antigravity/BRIEF_antigravity_065_r8.md) và [GO_DEVICE_3.txt](file:///D:/A.I%20Project/A.I%20Project%20-%20YomiHub%20Project/YomiHub-Project/audit/audit-0.6.5/antigravity/GO_DEVICE_3.txt).
 - **Quy tắc tuân thủ**:
-  - **Note 9 (`281038ac31217ece`)**: **KHÔNG CHẠM** (giữ nguyên hiệu lực `STOP_DEVICE.txt`; Claude đã tự kiểm bộ lọc Quốc Gia ĐẠT trên Note 9).
+  - **Note 9 (`<SERIAL_NOTE9>`)**: **KHÔNG CHẠM** (giữ nguyên hiệu lực `STOP_DEVICE.txt`; Claude đã tự kiểm bộ lọc Quốc Gia ĐẠT trên Note 9).
   - Mọi thao tác trên AVD đều kiểm `fg` chứa `com.yomihub.app`, ghi rõ `fg=` cho từng ảnh, chạm theo nhãn `uiautomator`, mỗi ca 1 ảnh riêng, không tự vẽ ảnh chữ.
 
 ---

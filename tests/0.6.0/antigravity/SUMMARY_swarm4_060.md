@@ -2,7 +2,7 @@
 
 - **Thời gian hoàn thành**: 19/11/2026 15:44
 - **Thiết bị**: Samsung Galaxy Note 9 (`SM-N960N`, Android 10, SDK 29)
-- **Serial ADB**: `281038ac31217ece`
+- **Serial ADB**: `<SERIAL_NOTE9>`
 - **Phiên bản thử nghiệm**: `YomiHub 0.6.0 (2053)` (bản phát hành chính thức `v0.6.0`)
 - **Tác nhân thực hiện**: `@device_tester-2` | **Điều phối**: `@coordinator` (Claude thay mặt Kiệt)
 
@@ -13,7 +13,7 @@
 Toàn bộ **6/6 kịch bản** theo yêu cầu tại [BRIEF_swarm4_060.md](file:///D:/A.I%20Project/A.I%20Project%20-%20YomiHub%20Project/YomiHub-Project/audit/audit-0.6.0/antigravity/BRIEF_swarm4_060.md) đã được thực hiện đầy đủ, trung thực và **ĐẠT 100%**. 
 
 Mỗi kịch bản đều có ít nhất 1 (và lên đến 8) ảnh chụp màn hình PNG thực tế từ thiết bị thông qua lệnh:
-`cmd /c "adb -s 281038ac31217ece exec-out screencap -p > ..."` (không làm hỏng dữ liệu nhị phân của PNG, tất cả ảnh đều đã được xem và đối soát nội dung trực tiếp).
+`cmd /c "adb -s <SERIAL_NOTE9> exec-out screencap -p > ..."` (không làm hỏng dữ liệu nhị phân của PNG, tất cả ảnh đều đã được xem và đối soát nội dung trực tiếp).
 
 ---
 

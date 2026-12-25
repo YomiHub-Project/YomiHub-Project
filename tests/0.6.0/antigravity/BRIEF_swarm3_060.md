@@ -12,7 +12,7 @@
 - Không ghi "ĐẠT" khi không có ảnh/log thật.
 
 ## @device_tester – Kiểm thử YomiHub 0.6.0 (2053) trên Samsung Note 9 qua adb
-- adb: `D:\yh\tools\android-sdk\platform-tools\adb.exe -s 281038ac31217ece`. Ứng dụng đã cài sẵn 0.6.0 (`com.yomihub.app`). Claude KHÔNG dùng Note 9 trong lúc này.
+- adb: `D:\yh\tools\android-sdk\platform-tools\adb.exe -s <SERIAL_NOTE9>`. Ứng dụng đã cài sẵn 0.6.0 (`com.yomihub.app`). Claude KHÔNG dùng Note 9 trong lúc này.
 - KHÔNG cài/gỡ app, KHÔNG xóa dữ liệu, KHÔNG xóa/sửa mục thư viện, KHÔNG đăng nhập tài khoản. Trước mỗi chuỗi chạm: chụp màn hình/`uiautomator dump` để chắc đúng màn (có thể có hộp thoại hệ thống đè lên).
 - Ảnh: `adb exec-out screencap -p > audit\audit-0.6.0\antigravity\test_note9\<số>_<tên>.png`; dump xml cùng thư mục. Tự mở ảnh xem trước khi kết luận. Thư viện có bìa 18+ → ghi chú ảnh nào KHÔNG dùng công khai.
 - Kịch bản:

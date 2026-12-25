@@ -1,7 +1,7 @@
 # Báo Cáo Kiểm Thử Thiết Bị Thực Tế: YomiHub 0.6.0 (Build 2053) trên Samsung Galaxy Note 9
 
 - **Thiết bị**: Samsung Galaxy Note 9 (`SM-N960N`, Android 10, SDK 29)
-- **Serial ADB**: `281038ac31217ece`
+- **Serial ADB**: `<SERIAL_NOTE9>`
 - **Phiên bản ứng dụng**: `YomiHub 0.6.0 (2053)` (bản phát hành chính thức 19/11/2026)
 - **Ngày thực hiện**: 19/11/2026
 - **Điều phối viên Swarm**: `@coordinator` | **Agent thực hiện**: `@device_tester-2`

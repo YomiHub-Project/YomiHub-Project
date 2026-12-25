@@ -1,7 +1,7 @@
 # Nhật Ký Rà Soát Lỗi (Log Review) - YomiHub 0.6.0 (Build 2053) trên Samsung Galaxy Note 9
 
 - **Thiết bị**: Samsung Galaxy Note 9 (`SM-N960N`, Android 10, SDK 29)
-- **Serial ADB**: `281038ac31217ece`
+- **Serial ADB**: `<SERIAL_NOTE9>`
 - **Phiên bản app**: `YomiHub 0.6.0 (2053)`
 - **Nguồn log**: `/sdcard/YomiHub/logs.txt` (kéo về lúc 15:41 ngày 19/11/2026)
 - **Vị trí bắt đầu phiên**: Dòng 1586:
