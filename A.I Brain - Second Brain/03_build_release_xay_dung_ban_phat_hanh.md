@@ -36,7 +36,7 @@
 
 ## Bổ sung 20/11/2026 (0.6.3 – website 4 trang)
 - Mỗi phiên bản mới, cập nhật website trong `docs/`:
-  1. `download.html`: 18 tệp – sửa `href` tĩnh `releases/download/v<ver>/…`, dung lượng (MB = byte/1048576, 1 chữ số; tệp < 1 MB ghi byte/KB) và SHA-256 (`data-sha`, `data-copy` của nút Chép) lấy từ `output/<ver>/SHA256SUMS-<ver>.txt`; giữ `data-pat` (`{v}`) để script tự đổi sang bản mới nhất. Kiểm khớp API `releases/latest` (size + `digest`) – có thể giao Codex (@verifier, xem `audit/audit-0.6.3/web/codex_dl/CHECK_dl.md`).
+  1. `download.html` (repo Yomi-Website; số tệp theo bản phát hành, 0.7.4 có 20) – sửa `href` tĩnh `releases/download/v<ver>/…`, dung lượng (MB = byte/1048576, 1 chữ số; tệp < 1 MB ghi byte/KB) và SHA-256 (`data-sha`, `data-copy` của nút Chép) lấy từ `output/<ver>/SHA256SUMS-<ver>.txt`; giữ `data-pat` (`{v}`) để script tự đổi sang bản mới nhất. Kiểm khớp API `releases/latest` (size + `digest`) – có thể giao Codex (@verifier, xem `audit/audit-0.6.3/web/codex_dl/CHECK_dl.md`).
   2. `index.html`: mục "Có gì mới trong <ver>" + nhãn "Mới/Cập nhật <ver>" trên thẻ tính năng; KHÔNG thêm lại bảng/link tải (chủ dự án 20/11 20:29: link tải chỉ ở trang Tải Về).
   3. `guide.html`: thêm/sửa chương khi tính năng đổi (tên menu phải có bằng chứng `tệp:dòng`).
   4. `privacy.html`: chỉ sửa nội dung khi app xử lý dữ liệu mới; KHÔNG đổi tên tệp/URL.

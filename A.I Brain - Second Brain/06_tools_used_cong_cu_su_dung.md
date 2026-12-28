@@ -32,7 +32,7 @@ Ghi lại các công cụ Claude/tác nhân đã dùng để làm YomiHub, cách
 | Công cụ | Dùng để | Lưu ý |
 |---|---|---|
 | `WebFetch` | Đọc API công khai GitHub (`api.github.com/repos/.../releases/tags/<tag>`), trang GitHub Pages | Không dùng cho trang cần đăng nhập. |
-| GitHub (repo `kiritokmn1403/YomiHub-Project`, `kiritokmn1403/Kiritokmn---Extension-Repo`, Pages `/docs`) | Mã nguồn, Release, trang chủ + chính sách quyền riêng tư | `gh` CLI KHÔNG có trên máy; push qua git trong job. |
+| GitHub (repo `YomiHub-Project/YomiHub-Project`, `YomiHub-Project/YomiHub-Extension-Repo`, `YomiHub-Project/Yomi-Website`) | Mã nguồn, Release, trang chủ + chính sách quyền riêng tư | `gh` CLI KHÔNG có trên máy; push qua git trong job. |
 | Google Cloud project `yomihub` | OAuth client "YomiHub Windows" (Desktop) + "YomiHub Android TV" (TV/Limited Input), Drive API; app OAuth "In production" | Giá trị client chỉ ở `secrets/google_oauth.json` (git-ignored). |
 | Lịch hẹn (`send_later`, `update_trigger`) | Tự kiểm tra lại bản dựng/Release | Lịch gắn máy KHÔNG đổi được nội dung lời nhắc từ chat (chỉ giờ/tên/bật-tắt); tắt lịch khi xong. |
 | `SendUserMessage`, `TaskCreate/TaskUpdate` | Báo tiến độ cho chủ dự án, danh sách việc | Chủ dự án muốn thấy quá trình: mỗi bước 1 câu tiếng Việt. |

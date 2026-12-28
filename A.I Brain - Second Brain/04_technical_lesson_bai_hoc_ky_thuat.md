@@ -6,7 +6,7 @@ Lỗi đã gặp, nguyên nhân gốc và cách xử lý đúng – xếp theo �
 - "Null check" ở `_IndicatorPainter.paint` (tabs.dart:633) = TabBar vẽ bằng TabController đã dispose; đừng dispose controller ngay sau `await` mở sheet/route – để State của widget sở hữu nó.
 - Yêu cầu tới cầu nối nội bộ (127.0.0.1) phải bỏ qua proxy VPN/Tor (lỗi "127.0.0.1:9").
 - Flutter Windows chỉ nhận build-name 3 phần (x.y.z); 4 phần (0.5.6.1) bị thay bằng 1.0.0.
-- Chuỗi `tr()` mới phải có trong 18 tệp `assets/yomihub_i18n/*.json`, nếu không `yh_049` trượt.
+- Chuỗi `tr()` mới phải có trong cả 66 tệp `assets/yomihub_i18n/*.json` (đếm lại 28/12/2026), nếu không `yh_049` trượt.
 - (15/11) `DbWriteQueue`: lệnh ghi "tách rời" (Timer, `then` không await) thừa hưởng Zone của tác vụ nên bị coi là lồng → chạy chen vào giao dịch Isar đang mở ("async write transaction already in progress"). Test chỉ lộ khi máy tải nặng (chạy riêng 3/3 đạt). Sửa: Zone mang `_Frame`, lệnh lồng FIFO, tác vụ giữ hàng đợi tới khi lệnh con xong.
 - (15/11) `AImageDecoder` (NDK) chỉ có từ API 30 → bộ giải mã trang native trả NULL trên Android 6–10 ("Không tải được ảnh này"). Cần nhánh dự phòng Dart (`ImageDescriptor` → `instantiateCodec`), và PHẢI `getNextFrame()` trước khi `dispose()` descriptor/buffer, nếu không "Codec failed to produce an image".
 - (15/11) Android 6: mỗi `System.loadLibrary` đặt lại LD_LIBRARY_PATH → `DynamicLibrary.open('libx.so')` tên trần hỏng sau khi WebView nạp thư viện. Mở bằng đường dẫn tuyệt đối (thư mục lib lấy từ /proc/self/maps) và nạp sẵn lúc khởi động.
