@@ -163,6 +163,8 @@ class _YomiWebPlayerState extends State<YomiWebPlayer> {
     YomiWebPip.inPip.addListener(_onPip);
     YomiPip.open().then((_) async {
       _pipSupported = await YomiWebPip.supported();
+      // Left already: Home must not open the small window any more.
+      if (!mounted) return;
       await YomiWebPip.setup(auto: YomiPip.autoEnter && _pipSupported);
       if (mounted) setState(() {});
     });
@@ -198,6 +200,26 @@ class _YomiWebPlayerState extends State<YomiWebPlayer> {
     });
   }
 
+  void _openServer(int k) {
+    // The same page is not built again, so its controller would be lost.
+    if (k == _i) return;
+    // The new server goes on where this one was.
+    _saveNow(force: true);
+    if (_lastT >= 10) _savedSec = _lastT;
+    setState(() {
+      _i = k;
+      _c = null;
+      _lastT = 0;
+      _lastD = 0;
+      _lastSaveMs = 0;
+      _resumed = false;
+      _playLogged = false;
+    });
+    _wait.reset();
+    _autoHide();
+    _watchSilent();
+  }
+
   void _onHover() {
     if (YomiWebPip.inPip.value) return;
     if (!_ui) setState(() => _ui = true);
@@ -216,6 +238,7 @@ class _YomiWebPlayerState extends State<YomiWebPlayer> {
       _post('play');
       return;
     }
+    _autoHide();
     // YouTube's page pauses itself while the window is this small. Back at
     // full size it goes on, but not when the window was closed instead: that
     // would leave the sound on in the background.
@@ -502,7 +525,7 @@ class _YomiWebPlayerState extends State<YomiWebPlayer> {
   }
 
   /// Saved position of this episode in seconds (0 = from the start).
-  late final double _savedSec = () {
+  late double _savedSec = () {
     final e = _fresh;
     // The save made just before the hand-over may still be in the queue.
     final ms =
@@ -675,6 +698,7 @@ class _YomiWebPlayerState extends State<YomiWebPlayer> {
               c.addJavaScriptHandler(
                 handlerName: 'yhPos',
                 callback: (a) {
+                  if (!mounted || _c != c) return null;
                   _onPos(
                     (a.isNotEmpty ? a[0] : 0) as num,
                     (a.length > 1 ? a[1] : 0) as num,
@@ -685,6 +709,7 @@ class _YomiWebPlayerState extends State<YomiWebPlayer> {
               c.addJavaScriptHandler(
                 handlerName: 'yhSize',
                 callback: (a) {
+                  if (!mounted || _c != c) return null;
                   _resumeOnce();
                   final w = (a.isNotEmpty ? a[0] : 16) as num;
                   final h = (a.length > 1 ? a[1] : 9) as num;
@@ -802,16 +827,7 @@ class _YomiWebPlayerState extends State<YomiWebPlayer> {
                                   child: ChoiceChip(
                                     label: Text(widget.servers[k].quality),
                                     selected: k == _i,
-                                    onSelected: (_) => setState(() {
-                                      _i = k;
-                                      _c = null;
-                                      _lastT = 0;
-                                      _lastD = 0;
-                                      _playLogged = false;
-                                      _wait.reset();
-                                      _autoHide();
-                                      _watchSilent();
-                                    }),
+                                    onSelected: (_) => _openServer(k),
                                   ),
                                 ),
                             ],

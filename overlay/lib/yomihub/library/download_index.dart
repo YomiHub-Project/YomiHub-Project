@@ -12,6 +12,7 @@ import 'package:mangayomi/repositories/chapter_repository.dart';
 import 'package:mangayomi/repositories/db_write_queue.dart';
 import 'package:mangayomi/repositories/download_repository.dart';
 import 'package:mangayomi/services/downloaded_chapter.dart';
+import 'package:mangayomi/utils/downloaded_page_file.dart';
 import 'package:mangayomi/utils/extensions/string_extensions.dart';
 import 'package:mangayomi/utils/log/logger.dart';
 import 'package:mangayomi/yomihub/prefs/yomi_prefs.dart';
@@ -58,7 +59,8 @@ Set<String> yhChapterDiskNames(String name, String? scanlator, {bool? windows}) 
       ? '${scanlator!.replaceForbiddenCharacters('_')}_'
       : '';
   return {
-    yhDiskName(scan + name.replaceForbiddenCharacters('_'), windows: windows),
+    // Trimmed before the group goes in front, as the downloader does.
+    yhDiskName(scan + name.replaceForbiddenCharacters('_').trim(), windows: windows),
     yhDiskName(name.replaceForbiddenCharacters('_'), windows: windows),
     yhDiskName(name.replaceForbiddenCharacters(' '), windows: windows),
   }..remove('');
@@ -75,7 +77,9 @@ class YomiDownloadIndex {
   static int get lastRun => YomiPrefs.get<int>('downloadIndexAt', 0);
   static int get lastFiles => YomiPrefs.get<int>('downloadIndexFiles', 0);
 
-  static const _media = {'.cbz', '.zip', '.mp4', '.mkv', '.webm', '.ts', '.m4v', '.html', '.epub'};
+  static const _media = {
+    '.cbz', '.zip', '.mp4', '.mkv', '.webm', '.ts', '.m4v', '.avi', '.mov', '.flv', '.wmv', '.html', '.epub',
+  };
 
   static String _typeFolder(ItemType t) => switch (t) {
         ItemType.manga => 'Manga',
@@ -99,8 +103,10 @@ class YomiDownloadIndex {
     });
   }
 
-  /// "<type>/<source (LANG)>/<title>" → name on disk → folder path, or '' for
-  /// a file. [unreadable] gets the folders that could not be listed.
+  /// "<type>/<source (LANG)>/<title>" → name on disk → path of the folder or
+  /// media file, or '' for any other file: that is no download, but a record
+  /// with that name is not cleared either. [unreadable] gets the folders that
+  /// could not be listed.
   @visibleForTesting
   static Future<Map<String, Map<String, String>>> scan(
     Directory downloads,
@@ -130,9 +136,17 @@ class YomiDownloadIndex {
           for (final e in await list(title)) {
             final base = p.basename(e.path);
             if (e is Directory) {
-              names.putIfAbsent(yhDiskName(base, windows: windows), () => e.path);
-            } else if (_media.contains(p.extension(base).toLowerCase())) {
-              names[yhDiskName(p.basenameWithoutExtension(base), windows: windows)] = '';
+              // "Chapter 1.mp4_subtitles" and the parts of a running download.
+              if (base.startsWith('.') || base.endsWith('_subtitles')) continue;
+              final key = yhDiskName(base, windows: windows);
+              if (names[key]?.isEmpty ?? true) names[key] = e.path;
+            } else {
+              final key = yhDiskName(p.basenameWithoutExtension(base), windows: windows);
+              if (_media.contains(p.extension(base).toLowerCase())) {
+                names[key] = e.path;
+              } else {
+                names.putIfAbsent(key, () => '');
+              }
             }
           }
         }
@@ -153,7 +167,14 @@ class YomiDownloadIndex {
       }
       final unreadable = <String>[];
       final index = await scan(Directory(p.join(root.path, 'downloads')), unreadable);
-      final files = index.values.fold<int>(0, (n, names) => n + names.length);
+      // Counted per type: one comic on disk says nothing about films on a card
+      // that is not mounted.
+      final perType = <String, int>{};
+      for (final MapEntry(:key, value: names) in index.entries) {
+        final type = key.split('/').first;
+        perType[type] = (perType[type] ?? 0) + names.values.where((v) => v.isNotEmpty).length;
+      }
+      final files = perType.values.fold<int>(0, (a, b) => a + b);
       if (unreadable.isNotEmpty) {
         AppLogger.log(
           'Download index: ${unreadable.length} folders could not be read, e.g. ${unreadable.first}',
@@ -203,10 +224,16 @@ class YomiDownloadIndex {
                 ];
           if (hits.isNotEmpty) {
             if (rec?.isDownload == true || rec?.isStartDownload == true) continue;
-            // An empty folder is a download that never got its first page.
-            if (!hits.contains('') && await _isEmpty(hits.first)) continue;
-            toAdd.add(c);
-          } else if (files > 0 && unreadable.isEmpty && rec?.isDownload == true) {
+            // A folder of a download that was cut short stays unfinished: its
+            // record says so. A file is written whole.
+            for (final path in hits) {
+              if (path.isEmpty || !await _holdsDownload(path, folders: rec == null)) continue;
+              toAdd.add(c);
+              break;
+            }
+          } else if ((perType[_typeFolder(m.itemType)] ?? 0) > 0 &&
+              unreadable.isEmpty &&
+              rec?.isDownload == true) {
             if (await findDownloadedChapter(c) == null) toRemove.add(c.id!);
           }
         }
@@ -224,6 +251,8 @@ class YomiDownloadIndex {
       if (toAdd.isNotEmpty || toRemove.isNotEmpty) {
         await isar.writeTxnQ(() async {
           for (final c in toAdd) {
+            // The pass takes a while: a download started meanwhile goes first.
+            if ((await isar.downloads.get(c.id!))?.isStartDownload ?? false) continue;
             final d = Download(
               id: c.id,
               succeeded: 1,
@@ -253,11 +282,25 @@ class YomiDownloadIndex {
     }
   }
 
-  static Future<bool> _isEmpty(String path) async {
+  /// Whether [path] is a file with content, or (with [folders]) a folder that
+  /// holds at least one page. "Thumbs.db" or an empty file is not a download.
+  static Future<bool> _holdsDownload(String path, {required bool folders}) async {
+    Future<bool> filled(File f) async => await f.length() > 0;
     try {
-      return await Directory(path).list().isEmpty;
+      if (!await FileSystemEntity.isDirectory(path)) return await filled(File(path));
+      if (!folders) return false;
+      await for (final e in Directory(path).list(followLinks: false)) {
+        if (e is! File) continue;
+        final ext = p.extension(e.path).toLowerCase();
+        if ((isRecognizedImageFile(e.path) || _media.contains(ext)) && await filled(e)) return true;
+      }
+      return false;
     } on FileSystemException {
-      return true;
+      return false;
     }
   }
+
+  @visibleForTesting
+  static Future<bool> holdsDownload(String path, {bool folders = true}) =>
+      _holdsDownload(path, folders: folders);
 }
