@@ -1,3 +1,4 @@
+import 'package:mangayomi/yomihub/ui/yh_on_accent.dart';
 import 'package:flutter/material.dart';
 import 'package:mangayomi/utils/extensions/build_context_extensions.dart';
 
@@ -24,7 +25,7 @@ class CustomFloatingActionBtn extends StatelessWidget {
       alignment: Alignment.centerRight,
       child: FloatingActionButton.extended(
         backgroundColor: context.primaryColor,
-        foregroundColor: Colors.white,
+        foregroundColor: yhOnAccent(context.primaryColor),
         elevation: 4,
         highlightElevation: 8,
         onPressed: onPressed,

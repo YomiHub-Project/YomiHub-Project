@@ -1,3 +1,4 @@
+import 'package:mangayomi/yomihub/ui/yh_on_accent.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:mangayomi/utils/extensions/build_context_extensions.dart';
@@ -112,7 +113,7 @@ class _TvPillState extends State<TvPill> {
         ? accent.withValues(alpha: 0.22)
         : Theme.of(context).hintColor.withValues(alpha: 0.14);
     final fg = _focused
-        ? Colors.white
+        ? yhOnAccent(accent)
         : widget.selected
         ? accent
         : Theme.of(context).colorScheme.onSurface;

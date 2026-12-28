@@ -1,3 +1,4 @@
+import 'package:mangayomi/yomihub/ui/yh_on_accent.dart';
 import 'package:mangayomi/yomihub/library/library_badge_stats.dart';
 import 'dart:ui' as ui;
 
@@ -789,7 +790,7 @@ class _LibrarySettingsButtonState extends ConsumerState<_LibrarySettingsButton>
           child: Icon(
             Icons.filter_list_sharp,
             size: 22,
-            color: _focused ? Colors.white : accent,
+            color: _focused ? yhOnAccent(accent) : accent,
           ),
         ),
       ),
@@ -1214,12 +1215,15 @@ class _HeroContinueButtonState extends State<_HeroContinueButton> {
           child: Row(
             mainAxisSize: MainAxisSize.min,
             children: [
-              const Icon(Icons.play_arrow, color: Colors.white),
+              Icon(
+                Icons.play_arrow,
+                color: _focused ? yhOnAccent(accent) : Colors.white,
+              ),
               const SizedBox(width: 8),
               Text(
                 tr('Xem tiếp'),
-                style: const TextStyle(
-                  color: Colors.white,
+                style: TextStyle(
+                  color: _focused ? yhOnAccent(accent) : Colors.white,
                   fontWeight: FontWeight.w600,
                   fontSize: 15,
                 ),
@@ -1634,13 +1638,13 @@ class _EmptyHomeState extends State<_EmptyHome> {
                   children: [
                     Icon(
                       Icons.explore_outlined,
-                      color: _focused ? Colors.white : accent,
+                      color: _focused ? yhOnAccent(accent) : accent,
                     ),
                     const SizedBox(width: 8),
                     Text(
                       tr('Duyệt phim'),
                       style: TextStyle(
-                        color: _focused ? Colors.white : accent,
+                        color: _focused ? yhOnAccent(accent) : accent,
                         fontWeight: FontWeight.w600,
                       ),
                     ),
