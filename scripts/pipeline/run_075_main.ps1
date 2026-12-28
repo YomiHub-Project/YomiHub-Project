@@ -5,6 +5,8 @@ param(
 $ErrorActionPreference = 'Continue'
 # 28/12: gcc trong 'D:\A.I Project' (co dau cach) khong lien ket duoc build script Rust; dung ban sao o duong dan khong dau cach.
 if (-not $env:YH_MINGW -and (Test-Path 'D:\yhmingw64\bin\x86_64-w64-mingw32-gcc.exe')) { $env:YH_MINGW = 'D:\yhmingw64' }
+# 28/12: buoc win chay rieng (khong qua buoc apk) cung can trinh lien ket nay cho Rust
+if ($env:YH_MINGW) { $env:CARGO_TARGET_X86_64_PC_WINDOWS_GNU_LINKER = "$env:YH_MINGW\bin\x86_64-w64-mingw32-gcc.exe" }
 $root = Split-Path -Parent (Split-Path -Parent (Split-Path -Parent $MyInvocation.MyCommand.Path))  # 0.7.5: scripts\pipeline -> goc du an
 $lock = Join-Path $root 'audit\audit-0.5.6\coordination\BUILD_LOCK.txt'
 $st   = Join-Path $root 'audit\audit-0.7.5\release\main_build_status_075.txt'
