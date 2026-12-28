@@ -82,7 +82,7 @@ Future<(String, EpubNovel?)> getHtmlContent(
         result = (_buildHtml(stripped), null);
       } else {
         // Not downloaded: fetch from the source (needs network).
-        final early = _prefetched.remove(chapter.id);
+        final early = _takePrefetched(chapter);
         final proxyServer = ref.read(androidProxyServerStateProvider);
         final html =
             (early == null ? null : await early) ??
@@ -178,22 +178,39 @@ Future<String> _fetchHtml(Chapter chapter, String proxyServer) {
 /// 0.7.5: the next chapter, fetched while the current one is being read. On a
 /// slow phone a source can need well over ten seconds for one chapter. Each
 /// entry is used once, so "reload" always asks the source again.
-final _prefetched = <int, Future<String?>>{};
+final _prefetched = <String, Future<String?>>{};
+
+/// The chapter together with the source it is read from: a merged title can
+/// change its source between the head start and the moment it is opened.
+String _prefetchKey(Chapter chapter) =>
+    '${chapter.id}|${ChapterOrigins.sourceFor(chapter)?.id}|${chapter.url}';
+
+Future<String?>? _takePrefetched(Chapter chapter) =>
+    _prefetched.isEmpty ? null : _prefetched.remove(_prefetchKey(chapter));
 
 Future<void> prefetchHtmlContent(Chapter chapter, String proxyServer) async {
-  final id = chapter.id;
-  if (id == null || _prefetched.containsKey(id)) return;
+  if (chapter.id == null) return;
   try {
     if (!chapter.manga.isLoaded) chapter.manga.loadSync();
     if ((chapter.archivePath ?? '').isNotEmpty) return;
-    if (await _downloadedHtml(chapter) != null) return;
+    final key = _prefetchKey(chapter);
+    if (_prefetched.containsKey(key)) return;
     if (_prefetched.length >= 2) _prefetched.remove(_prefetched.keys.first);
-    _prefetched[id] = _fetchHtml(
-      chapter,
-      proxyServer,
-    ).then<String?>((h) => h.length < 40 ? null : h, onError: (_) => null);
+    // Entered before the first wait, so that opening the chapter meanwhile
+    // joins this request instead of sending a second one.
+    await (_prefetched[key] = _headStart(chapter, proxyServer));
   } catch (_) {
     // Only a head start: opening the chapter reports what is wrong.
+  }
+}
+
+Future<String?> _headStart(Chapter chapter, String proxyServer) async {
+  try {
+    if (await _downloadedHtml(chapter) != null) return null;
+    final html = await _fetchHtml(chapter, proxyServer);
+    return html.length < 40 ? null : html;
+  } catch (_) {
+    return null;
   }
 }
 
