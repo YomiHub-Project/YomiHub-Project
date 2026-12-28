@@ -376,6 +376,12 @@ class _DownloadsScreenState extends ConsumerState<DownloadsScreen> {
             content: Text(
               tr('Không có quyền đọc thư mục: {p0}', {'p0': denied.join(', ')}),
             ),
+            action: Platform.isAndroid
+                ? SnackBarAction(
+                    label: tr('Mở cài đặt ứng dụng'),
+                    onPressed: () => StorageProvider().openPermissionSettings(),
+                  )
+                : null,
           ),
         );
       } else if (mounted) {

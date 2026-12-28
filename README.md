@@ -169,6 +169,7 @@ Kênh chính thức: [GitHub Issues](https://github.com/YomiHub-Project/YomiHub-
 
 - Xây dựng trên [Mangayomi](https://github.com/kodjodevf/mangayomi) và cộng đồng tiện ích Mihon/Aniyomi/Kotatsu.
 - Danh sách đầy đủ dự án GitHub và tài liệu tham khảo có trong ứng dụng: **Thêm › Giới thiệu › Dự án GitHub đã sử dụng**.
+- Phụ đề từ [TheSubtitleDB](https://thesubtitledb.org): This product uses the TSDB API but is not endorsed by or affiliated with TSDB.
 - Các nhà cung cấp dịch vụ tuỳ chọn (Google, Microsoft, Dropbox, Telegram, AniList, MyAnimeList…) thuộc chính sách của từng bên.
 
 ## 🔗 Liên kết <a name="links"></a>

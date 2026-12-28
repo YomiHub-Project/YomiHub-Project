@@ -3,6 +3,7 @@ import 'package:mangayomi/utils/platform_utils.dart';
 
 class GridViewWidget extends StatelessWidget {
   final ScrollController? controller;
+  final ScrollPhysics? physics;
   final int? itemCount;
   final bool reverse;
   final double? childAspectRatio;
@@ -11,6 +12,7 @@ class GridViewWidget extends StatelessWidget {
   const GridViewWidget({
     super.key,
     this.controller,
+    this.physics,
     required this.itemCount,
     required this.itemBuilder,
     this.reverse = false,
@@ -31,6 +33,7 @@ class GridViewWidget extends StatelessWidget {
             ? const EdgeInsets.fromLTRB(12, 13, 12, 12)
             : const EdgeInsets.only(top: 13),
         controller: controller,
+        physics: physics,
         gridDelegate: (gridSize == null || gridSize == 0)
             ? SliverGridDelegateWithMaxCrossAxisExtent(
                 childAspectRatio: childAspectRatio!,

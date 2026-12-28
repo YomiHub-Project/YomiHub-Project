@@ -10,6 +10,7 @@ import 'package:mangayomi/services/fetch_sources_list.dart';
 import 'package:mangayomi/services/http/m_client.dart';
 import 'package:mangayomi/services/isolate_service.dart';
 import 'package:mangayomi/utils/log/logger.dart';
+import 'package:mangayomi/yomihub/i18n/yomi_tr.dart';
 import 'package:mangayomi/yomihub/mes/yomi_mes.dart';
 
 /// YomiHub 0.2.1: Aniyomi / Nekoyomi / Mihon extensions whose filters say
@@ -82,7 +83,7 @@ class YomiFilterRefresh {
         final fl = await fetchFilterListDalvik(client, source, mes).timeout(
           const Duration(seconds: 20),
           onTimeout: () {
-            yomiLastFilterFetchError = 'hết thời gian chờ 20 giây';
+            yomiLastFilterFetchError = tr('hết thời gian chờ 20 giây');
             return null;
           },
         );
@@ -96,7 +97,7 @@ class YomiFilterRefresh {
         }
         if (fl != null && fl.filters.isNotEmpty) lastFl = fl;
         if (fl == null && yomiLastFilterFetchError != null) {
-          lastError[source.id!] = 'lỗi khi tải bộ lọc: $yomiLastFilterFetchError';
+          lastError[source.id!] = tr('lỗi khi tải bộ lọc: {p0}', {'p0': yomiLastFilterFetchError});
         }
         if (fl != null && fl.filters.isNotEmpty && !needsLoad(fl.filters)) {
           source.filterList = jsonEncode(fl.toJson());
@@ -134,7 +135,7 @@ class YomiFilterRefresh {
                 .timeout(const Duration(seconds: 25));
           }
         } catch (e) {
-          lastError[source.id!] = 'trang nguồn không tải được (${'$e'.split('\n').first})';
+          lastError[source.id!] = tr('trang nguồn không tải được ({p0})', {'p0': '$e'.split('\n').first});
         }
         await Future.delayed(Duration(milliseconds: 400 * (attempt + 1)));
       }
@@ -145,7 +146,7 @@ class YomiFilterRefresh {
       if (partial != null && partial.isNotEmpty) {
         _failedAt[source.id!] = DateTime.now();
         partialOnly.add(source.id!);
-        lastError[source.id!] ??= 'tiện ích chưa nạp được danh sách thể loại từ trang nguồn';
+        lastError[source.id!] ??= tr('tiện ích chưa nạp được danh sách thể loại từ trang nguồn');
         return lastFl!.filters;
       }
     } catch (e) {

@@ -5,6 +5,7 @@ import 'package:mangayomi/models/track.dart';
 import 'package:mangayomi/providers/storage_provider.dart';
 import 'package:mangayomi/repositories/track_repository.dart';
 import 'package:mangayomi/utils/log/logger.dart';
+import 'package:mangayomi/yomihub/i18n/yomi_tr.dart';
 import 'package:path/path.dart' as p;
 
 /// YomiHub 0.5.3 (sheet "YomiHub Update" mục 7, from Tankobun's
@@ -166,8 +167,12 @@ class YomiMalExport {
       await f.writeAsString(document(mangaXml.values.toList(), manga: true));
       files.add(f.path);
     }
-    final summary = 'anime ${animeXml.length}, manga ${mangaXml.length}, bỏ qua $skipped'
-        '${aniError.isEmpty ? '' : ' (AniList: $aniError)'}';
+    final summary = tr('anime {p0}, manga {p1}, bỏ qua {p2}', {
+          'p0': animeXml.length,
+          'p1': mangaXml.length,
+          'p2': skipped,
+        }) +
+        (aniError.isEmpty ? '' : ' (AniList: $aniError)');
     AppLogger.log('[Tracker] Xuất MyAnimeList XML: $summary → ${files.join(', ')}',
         logLevel: aniError.isEmpty ? LogLevel.info : LogLevel.warning, always: true);
     // empty = nothing tracked on MAL / AniList (Note 9 test: no tracker

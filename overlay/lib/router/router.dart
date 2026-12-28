@@ -120,7 +120,7 @@ GoRouter router(Ref ref) {
       : ((isTv || kIsTvBuild) ? '/AnimeLibrary' : '/MangaLibrary');
 
   return GoRouter(
-    observers: [BotToastNavigatorObserver(), CrashRouteObserver()],
+    observers: [BotToastNavigatorObserver(), CrashRouteObserver(), yhRouteObserver],
     initialLocation: initLocation,
     debugLogDiagnostics: kDebugMode,
     refreshListenable: router,

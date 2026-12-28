@@ -119,7 +119,7 @@ class _BooruSettingsScreenState extends ConsumerState<BooruSettingsScreen> {
     final ok = await showDialog<bool>(
       context: context,
       builder: (ctx) => AlertDialog(
-        title: Text(s.name),
+        title: Text(s.id == 'konachan_net' ? tr('Konachan (an toàn)') : s.name),
         content: Column(mainAxisSize: MainAxisSize.min, children: [
           TextField(controller: l, decoration: InputDecoration(labelText: idLabel)),
           TextField(controller: k, obscureText: true, decoration: InputDecoration(labelText: keyLabel)),
@@ -245,7 +245,7 @@ class _BooruSettingsScreenState extends ConsumerState<BooruSettingsScreen> {
         for (final s in keySites)
           ListTile(
             leading: Icon(store.apiKey(s.id).isNotEmpty ? Icons.key : Icons.key_off_outlined),
-            title: Text(s.name),
+            title: Text(s.id == 'konachan_net' ? tr('Konachan (an toàn)') : s.name),
             subtitle: Text('${s.host}${s.needsKey ? ' · ${tr('cần API key')}' : ''}${s.nsfwOnly ? ' · 18+' : ''}'),
             onTap: () => _editCreds(s),
             trailing: s.custom

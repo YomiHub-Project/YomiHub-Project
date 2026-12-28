@@ -44,8 +44,7 @@ class YomiFilterLoader {
           // fetchFilterData) – trang bị nhà mạng chặn (DamCoNuong 19/11:
           // DNS NXDOMAIN + TLS bị cắt) thì không nạp được → nói rõ cách xử lý.
           err = YomiFilterRefresh.lastError[source.id] ??
-              'tiện ích không trả về danh sách bộ lọc (sau 3 lần thử) – danh sách thể loại được tải từ trang nguồn, '
-                  'nếu trang không vào được (bị chặn/lỗi mạng) hãy bật VPN/Tor cho tiện ích này rồi bấm "Đặt lại"';
+              tr('tiện ích không trả về danh sách bộ lọc (sau 3 lần thử) – danh sách thể loại được tải từ trang nguồn, nếu trang không vào được (bị chặn/lỗi mạng) hãy bật VPN/Tor cho tiện ích này rồi bấm "Đặt lại"');
         }
       } else {
         // JS / Dart / Aidoku / LNReader: build the list again from a fresh
@@ -57,7 +56,7 @@ class YomiFilterLoader {
         if (out.isEmpty) out = null; // the extension has no filters
       }
     } on TimeoutException {
-      err = 'hết thời gian chờ';
+      err = tr('hết thời gian chờ');
     } catch (e) {
       err = e;
     }
@@ -65,7 +64,7 @@ class YomiFilterLoader {
       // 0.6.2: còn bộ lọc khác dùng được → hiện chúng + cảnh báo thể loại
       final usable = out.where((f) => !YomiFilterRefresh.needsLoad([f])).isNotEmpty;
       if (usable) {
-        final why = YomiFilterRefresh.lastError[source.id] ?? 'thể loại chưa tải';
+        final why = YomiFilterRefresh.lastError[source.id] ?? tr('thể loại chưa tải');
         AppLogger.logOnce(
           'filter_partial:${source.id}',
           '[Bộ lọc] "${source.name}" (${source.lang}, ${source.sourceCodeLanguage.name}): '
@@ -79,7 +78,7 @@ class YomiFilterLoader {
           ),
         );
       }
-      err ??= 'bộ lọc vẫn chỉ là dòng "Tap Reset to load filters"';
+      err ??= tr('bộ lọc vẫn chỉ là dòng "Tap Reset to load filters"');
       out = null;
     }
     if (out == null && current.isNotEmpty && !YomiFilterRefresh.needsLoad(current)) {

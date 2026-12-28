@@ -85,6 +85,28 @@ class StorageProvider {
       ? Permission.manageExternalStorage
       : Permission.storage;
 
+  /// Checks whether storage/all-files permission is currently granted without
+  /// triggering any system prompt. Always returns `true` off Android.
+  Future<bool> hasPermission() async {
+    if (!Platform.isAndroid) return true;
+    final permission = await _storagePermission();
+    return await permission.isGranted;
+  }
+
+  /// Returns `true` on Android when the storage permission is permanently
+  /// denied (so the user must enable it in system App Settings).
+  Future<bool> isPermissionPermanentlyDenied() async {
+    if (!Platform.isAndroid) return false;
+    final permission = await _storagePermission();
+    return await permission.isPermanentlyDenied;
+  }
+
+  /// Opens the system App Settings page so the user can grant file access.
+  Future<bool> openPermissionSettings() async {
+    if (!Platform.isAndroid) return false;
+    return await openAppSettings();
+  }
+
   Future<bool> requestPermission({bool force = false}) async {
     if (!Platform.isAndroid) return true;
     final permission = await _storagePermission();

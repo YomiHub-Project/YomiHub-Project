@@ -31,6 +31,10 @@ class BooruScreen extends ConsumerStatefulWidget {
   ConsumerState<BooruScreen> createState() => _BooruScreenState();
 }
 
+/// Display name of a Booru site with built-in Vietnamese label translated.
+String booruSiteName(BooruSite s) =>
+    s.id == 'konachan_net' ? tr('Konachan (an toàn)') : s.name;
+
 /// Shared HTTP client: follows "VPN & DNS" (Tor/WARP/proxy, DoH).
 http.Client booruClient({String? siteId, String? baseUrl}) => MClient.init(reqcopyWith: {
       'useDartHttpClient': true,
@@ -176,17 +180,17 @@ class _BooruScreenState extends ConsumerState<BooruScreen> with SingleTickerProv
     if (e is BooruException) {
       switch (e.kind) {
         case BooruError.needsKey:
-          return tr('{p0} yêu cầu tài khoản / API key. Nhập trong Cài đặt › Booru App › Tài khoản.', {'p0': e.site.name});
+          return tr('{p0} yêu cầu tài khoản / API key. Nhập trong Cài đặt › Booru App › Tài khoản.', {'p0': booruSiteName(e.site)});
         case BooruError.cloudflare:
-          return tr('{p0} đang chặn bằng Cloudflare. Bật WARP/VPN trong "VPN & DNS" rồi thử lại.', {'p0': e.site.name});
+          return tr('{p0} đang chặn bằng Cloudflare. Bật WARP/VPN trong "VPN & DNS" rồi thử lại.', {'p0': booruSiteName(e.site)});
         case BooruError.blocked:
-          return tr('{p0} từ chối truy cập (có thể bị nhà mạng chặn). Thử bật VPN & DNS.', {'p0': e.site.name});
+          return tr('{p0} từ chối truy cập (có thể bị nhà mạng chặn). Thử bật VPN & DNS.', {'p0': booruSiteName(e.site)});
         default:
           return tr('Lỗi máy chủ: {p0}', {'p0': e.message});
       }
     }
     if (e is TimeoutException) {
-      return tr('{p0} không phản hồi kịp (có thể đang chờ xác minh Cloudflare). Thử lại hoặc bấm "Vượt Cloudflare bằng WebView".', {'p0': _site.name});
+      return tr('{p0} không phản hồi kịp (có thể đang chờ xác minh Cloudflare). Thử lại hoặc bấm "Vượt Cloudflare bằng WebView".', {'p0': booruSiteName(_site)});
     }
     return tr('Không tải được: {p0}', {'p0': YomiExtErrors.short(e)});
   }
@@ -258,13 +262,13 @@ class _BooruScreenState extends ConsumerState<BooruScreen> with SingleTickerProv
           },
           itemBuilder: (_) => [
             for (final s in sites)
-              CheckedPopupMenuItem(value: s.id, checked: s.id == site.id, child: Text(s.name)),
+              CheckedPopupMenuItem(value: s.id, checked: s.id == site.id, child: Text(booruSiteName(s))),
           ],
           child: Row(mainAxisSize: MainAxisSize.min, children: [
             const Text('Booru'),
             const SizedBox(width: 8),
             Flexible(
-              child: Text('· ${site.name}',
+              child: Text('· ${booruSiteName(site)}',
                   overflow: TextOverflow.ellipsis,
                   style: Theme.of(context).textTheme.titleSmall?.copyWith(color: Theme.of(context).colorScheme.primary)),
             ),

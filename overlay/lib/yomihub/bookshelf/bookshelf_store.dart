@@ -9,6 +9,7 @@ import 'package:http/http.dart' as http;
 import 'package:mangayomi/utils/log/logger.dart';
 import 'package:mangayomi/yomihub/bookshelf/bookshelf_logic.dart';
 import 'package:mangayomi/yomihub/bookshelf/bookshelf_models.dart';
+import 'package:mangayomi/yomihub/i18n/yomi_tr.dart';
 import 'package:mangayomi/yomihub/prefs/yomi_hive.dart';
 import 'package:path/path.dart' as p;
 import 'package:path_provider/path_provider.dart';
@@ -672,13 +673,52 @@ class BookshelfStore extends ChangeNotifier {
     'Số bản', 'Người mượn', 'Hạn trả', 'Tác giả', 'Trạng thái bộ',
   ];
 
+  /// Translated CSV header row for the active app language.
+  static List<String> get localizedCsvHeader => [
+        tr('Tên bộ'),
+        tr('Tập'),
+        tr('Phiên bản'),
+        'ISBN',
+        tr('Giá'),
+        tr('Ngày mua'),
+        tr('Nơi mua'),
+        tr('NXB'),
+        tr('Trạng thái đọc'),
+        tr('Số bản'),
+        tr('Người mượn'),
+        tr('Hạn trả'),
+        tr('Tác giả'),
+        tr('Trạng thái bộ'),
+      ];
+
+  /// Recognizes legacy Vietnamese, active-language translated, and English CSV
+  /// header rows without accidentally skipping a real volume row.
+  static bool isCsvHeaderRow(List<String> row) {
+    if (row.isEmpty) return false;
+    final first = bsNormalize(bsCsvUnguard(row.first.trim()));
+    if (first.isEmpty) return false;
+    if (first.startsWith('ten bo')) return true;
+    final second = row.length > 1 ? bsCsvUnguard(row[1].trim()) : '';
+    if (second.isNotEmpty && bsParseRange(second).isNotEmpty) return false;
+    final trFirst = bsNormalize(tr('Tên bộ'));
+    final trSecond = bsNormalize(tr('Tập'));
+    if (first == trFirst || first == 'series title') return true;
+    if (row.length >= 2) {
+      final normSecond = bsNormalize(second);
+      final isTitleAlias = first == 'series' || first == trFirst || first == 'series title';
+      final isVolAlias = normSecond == 'tap' || normSecond == 'volume' || normSecond == trSecond;
+      if (isTitleAlias && isVolAlias) return true;
+    }
+    return false;
+  }
+
   static String _dateText(int? ms) =>
       ms == null ? '' : DateTime.fromMillisecondsSinceEpoch(ms).toIso8601String().substring(0, 10);
 
   /// Exports every series – also those without a volume yet (empty "Tập") –
   /// with copies, loan and series columns (0.6.6, FN-30 / FN-28 / FN-26).
   String exportCsv() {
-    final b = StringBuffer('﻿${csvHeader.map(bsCsvEscape).join(',')}\r\n');
+    final b = StringBuffer('﻿${localizedCsvHeader.map(bsCsvEscape).join(',')}\r\n');
     for (final s in series) {
       final vols = volumesOf(s.id);
       if (vols.isEmpty) {
@@ -734,7 +774,7 @@ class BookshelfStore extends ChangeNotifier {
     var addedV = 0, addedS = 0, skipped = 0;
     for (var i = 0; i < rows.length; i++) {
       final r = rows[i];
-      if (i == 0 && r.isNotEmpty && bsNormalize(r.first).startsWith('ten bo')) continue;
+      if (i == 0 && isCsvHeaderRow(r)) continue;
       String col(int k) => k < r.length ? bsCsvUnguard(r[k].trim()) : '';
       final title = col(0);
       final nums = bsParseRange(col(1));
@@ -795,7 +835,7 @@ class BookshelfStore extends ChangeNotifier {
         ..clear()
         ..addAll(volumesBefore);
       notifyListeners();
-      throw StateError('Không lưu được dữ liệu Tủ Sách: $lastSaveError');
+      throw StateError(tr('Không lưu được dữ liệu Tủ Sách: {p0}', {'p0': lastSaveError}));
     }
     return (volumes: addedV, series: addedS, skipped: skipped);
   }

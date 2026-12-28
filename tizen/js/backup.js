@@ -424,7 +424,7 @@
       chapters: outChapters,
       history: outHistory,
       yomihub: {
-        exportedFrom: 'YumiHub Samsung TV 0.7.4',
+        exportedFrom: 'YumiHub Samsung TV 0.7.5',
         exportedAt: Date.now(),
         filmOnly: true,
         repos: {
@@ -473,7 +473,7 @@
       pad2(d.getDate()) + '-' +
       pad2(d.getHours()) +
       pad2(d.getMinutes());
-    var filename = 'YomiHub-TV-0.7.4-quickbackup-' + stamp + '.backup.json';
+    var filename = 'YomiHub-TV-0.7.5-quickbackup-' + stamp + '.backup.json';
 
     var meta = {
       createdAt: now,
