@@ -70,21 +70,6 @@ class YomiWebPip {
     });
   }
 
-  /// 0.7.5: [inPip] then follows Activity.onPictureInPictureModeChanged.
-  static void listen() {
-    if (Platform.isAndroid) _listen();
-  }
-
-  /// What Android says right now; null when it cannot be asked.
-  static Future<bool?> current() async {
-    if (!Platform.isAndroid) return null;
-    try {
-      return await _ch.invokeMethod<bool>('inPip');
-    } catch (_) {
-      return null;
-    }
-  }
-
   static Future<bool> supported() async {
     if (!Platform.isAndroid) return false;
     try {
