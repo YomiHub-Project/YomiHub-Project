@@ -61,23 +61,20 @@ class MainActivity: FlutterFragmentActivity() {
                 if (!isTaskRoot || !moveTaskToBack(false)) finish()
             }
         })
-        if (yhEngineDestroyed && yhLiveActivities == 0) {
-            android.util.Log.i("YomiHub", "engine was destroyed, restarting the process")
+        // 0.7.5: any second engine in this process, also while the first
+        // activity is still there (a file opened from another app, a start with
+        // CLEAR_TASK creates the new one first): database streams never answer
+        // in it and the library stays on its loading circle.
+        if (yhEngineStarted) {
+            android.util.Log.i("YomiHub", "second engine in this process, restarting it")
             YomiRestartActivity.start(this, intent)
         }
-        yhLiveActivities++
+        yhEngineStarted = true
         super.onCreate(savedInstanceState)
     }
 
-    override fun onDestroy() {
-        super.onDestroy()
-        yhLiveActivities--
-        yhEngineDestroyed = true
-    }
-
     companion object {
-        private var yhLiveActivities = 0
-        private var yhEngineDestroyed = false
+        private var yhEngineStarted = false
     }
 
     // YomiHub 0.1.8: system Picture-in-Picture for the web player (servers

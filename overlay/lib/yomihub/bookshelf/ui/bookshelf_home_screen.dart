@@ -196,7 +196,7 @@ class _BookshelfHomeScreenState extends State<BookshelfHomeScreen> {
   @override
   Widget build(BuildContext context) {
     final floatingNav = Mv2FloatingNavScope.enabledOf(context);
-    final bottomInset = MediaQuery.paddingOf(context).bottom + 16;
+    const bottomInset = 16.0;
 
     return ListenableBuilder(
       listenable: Listenable.merge([_store, YomiTr.version]),

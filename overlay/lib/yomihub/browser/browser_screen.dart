@@ -1,3 +1,4 @@
+import 'package:mangayomi/yomihub/ui/yh_bottom_action.dart';
 import 'package:mangayomi/yomihub/savior/video_url_extractor.dart';
 import 'package:mangayomi/utils/log/logger.dart';
 import 'package:mangayomi/yomihub/browser/webview_safe.dart';
@@ -1236,16 +1237,17 @@ class _BrowserScreenState extends State<BrowserScreen> {
           index: _cur,
           children: [for (final x in _tabs) _webView(x)],
         ),
-        floatingActionButton: t.media.isEmpty
+        // 0.7.5: in a strip under the page, not on top of the page's buttons
+        bottomNavigationBar: t.media.isEmpty
             ? null
-            : FloatingActionButton.small(
+            : YhBottomAction(child: FloatingActionButton.small(
                 tooltip: tr('Savior – tải media trên trang'),
                 onPressed: () => _saviorSheet(t),
                 child: Badge(
                   label: Text('${t.media.length}'),
                   child: const Icon(Icons.download),
                 ),
-              ),
+              )),
       ),
     );
   }
