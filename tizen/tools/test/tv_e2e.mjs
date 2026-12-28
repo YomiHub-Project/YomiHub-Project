@@ -77,6 +77,19 @@ await step('film plays, second server after the broken one', async () => { await
 await step('next episode asks the source again', async () => { await js('YumiPlayer.stepEpisode(1)'); await until('/Tập 2/.test(document.getElementById("player-ep-title").textContent)&&!/máy chủ/.test(document.getElementById("player-ep-title").textContent)&&document.getElementById("tv-video").currentTime>0.2', 20000); if (!log.some(u => u.startsWith('/v/2.webm'))) throw new Error('not loaded'); });
 await step('Back goes player -> detail -> films -> sources', async () => { await js('YumiPlayer.close()'); await until('document.getElementById("view-detail").className.indexOf("is-hidden")===-1'); await key(10009); await until('document.querySelectorAll("[data-ext-item]").length===6'); await key(10009); await until('document.querySelector("[data-ext-source]")!==null'); });
 await step('resume from history', async () => { await click('[data-nav=history]'); await shot('6_history'); await click('#view-history .update-row'); await until('YumiPlayer.isOpen()&&document.getElementById("tv-video").currentTime>0.2', 20000); await js('YumiPlayer.close()'); });
+await step('nothing opaque covers the AVPlay picture', async () => {
+  await js(`window.__wa=window.webapis;window.webapis={avplay:{open:function(){},close:function(){},stop:function(){},play:function(){},setDisplayRect:function(){},prepareAsync:function(ok){ok()},getState:function(){return 'PLAYING'}}};1`);
+  try {
+    for (const theme of ['theme-dark', 'theme-oled', 'theme-light']) {
+      await js(`window.__bc=document.body.className;document.body.className='${theme}';1`);
+      await click('#view-history .update-row'); await until('YumiPlayer.isOpen()&&/is-avplay/.test(document.getElementById("view-player").className)');
+      const cover = await js(`[document.documentElement,document.body].filter(function(e){var c=getComputedStyle(e);return c.backgroundColor!=='rgba(0, 0, 0, 0)'&&c.backgroundColor!=='transparent'||c.backgroundImage!=='none'}).length+(getComputedStyle(document.getElementById('app-shell')).opacity==='0'?0:1)`);
+      await js('YumiPlayer.close();1'); const back = await js(`getComputedStyle(document.getElementById('app-shell')).opacity+' '+/is-tv-video/.test(document.documentElement.className)`);
+      await js('document.body.className=window.__bc;1');
+      if (cover) throw new Error(theme + ': ' + cover + ' opaque layers'); if (back !== '1 false') throw new Error(theme + ': app stays hidden, ' + back);
+    }
+  } finally { await js('window.webapis=window.__wa;1'); }
+});
 await step('Search tab asks the sources', async () => { await click('[data-nav=search]'); await js('YumiApp.setSearchQuery("hai số")'); await until('document.querySelectorAll("#search-grid [data-ext-movie]").length+document.querySelectorAll("#search-grid img").length>=6', 60000); await shot('7_search_all'); });
 await step('D-pad reaches the sources', async () => { await click('[data-nav=browse]'); await key(10009); await click('[data-nav=browse]'); await js('YumiRemote.setFocus(document.querySelector("[data-nav=browse]"))'); await key(39); await key(40); await key(40); return js('document.activeElement.getAttribute("data-ext-source")||document.activeElement.id'); });
 console.log(bad ? bad + ' failed' : 'all passed');

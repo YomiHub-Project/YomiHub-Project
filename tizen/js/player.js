@@ -734,6 +734,16 @@
     }
   }
 
+  /* AVPlay draws on a plane behind the web page, so every layer above it has to be see-through while it plays
+   * (css: html.is-tv-video); otherwise the film has sound but no picture. */
+  function showOverlay(className) {
+    var overlay = getEl('view-player');
+    if (overlay) overlay.className = className;
+    var page = document.documentElement;
+    var rest = String(page.className || '').replace(/(^|\s+)is-tv-video(?=\s|$)/g, '');
+    page.className = className.indexOf('is-avplay') !== -1 ? (rest + ' is-tv-video').replace(/^\s+/, '') : rest;
+  }
+
   function tryAvplayOpen(url, resumeSec) {
     if (!hasAvplay()) return false;
     try {
@@ -882,8 +892,7 @@
     if (state.videoEl) {
       try { state.videoEl.pause(); state.videoEl.removeAttribute('src'); state.videoEl.load(); } catch (e) {}
     }
-    var overlay = getEl('view-player');
-    if (overlay) overlay.className = 'player-overlay';
+    showOverlay('player-overlay');
     var mTitle = getEl('player-movie-title');
     var eTitle = getEl('player-ep-title');
     if (mTitle) mTitle.textContent = extra[0].name || '';
@@ -987,8 +996,7 @@
     var usedAvplay = tryAvplayOpen(streamUrl, resumeSec);
     state.engine = usedAvplay ? 'Samsung AVPlay' : 'HTML5 Video';
 
-    var overlay = getEl('view-player');
-    if (overlay) overlay.className = usedAvplay ? 'player-overlay is-avplay' : 'player-overlay';
+    showOverlay(usedAvplay ? 'player-overlay is-avplay' : 'player-overlay');
     state.isOpen = true;
 
     var mTitle = getEl('player-movie-title');
@@ -1243,8 +1251,7 @@
       subBox.textContent = '';
       subBox.className = 'player-subtitle-box is-hidden';
     }
-    var overlay = getEl('view-player');
-    if (overlay) overlay.className = 'player-overlay is-hidden';
+    showOverlay('player-overlay is-hidden');
     state.isOpen = false;
     if (typeof state.onCloseCallback === 'function') {
       state.onCloseCallback();

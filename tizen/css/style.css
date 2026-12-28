@@ -977,6 +977,16 @@ button, input {
   opacity: 0;
 }
 
+/* AVPlay shows its picture behind the page: nothing opaque may stay above it, whatever the theme */
+html.is-tv-video,
+html.is-tv-video body {
+  background: transparent !important;
+}
+
+html.is-tv-video .app-shell {
+  opacity: 0 !important;
+}
+
 .tv-video.fit-contain { object-fit: contain; }
 .tv-video.fit-cover { object-fit: cover; }
 .tv-video.fit-fill { object-fit: fill; }
