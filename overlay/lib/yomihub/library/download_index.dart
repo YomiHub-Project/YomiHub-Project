@@ -151,8 +151,9 @@ class YomiDownloadIndex {
         for (final e in await list(title)) {
           final base = p.basename(e.path);
           if (e is Directory) {
-            // "Chapter 1.mp4_subtitles" and the parts of a running download.
-            if (base.startsWith('.') || base.endsWith('_subtitles')) continue;
+            // "Chapter 1.mp4_subtitles" and the parts of a running download
+            // ("Chapter 1_tmp" with Mihon).
+            if (base.startsWith('.') || base.endsWith('_subtitles') || base.endsWith('_tmp')) continue;
             final key = yhDiskName(base, windows: windows);
             if (names[key]?.isEmpty ?? true) names[key] = e.path;
           } else {

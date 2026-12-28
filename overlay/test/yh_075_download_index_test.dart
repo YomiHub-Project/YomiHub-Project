@@ -60,6 +60,7 @@ void main() {
     addTearDown(() => root.delete(recursive: true));
     final title = await Directory(p.join(root.path, 'CBHentai (VI)', 'Bộ_ B')).create(recursive: true);
     await File(p.join(title.path, 'Nhóm A_Chap 1.cbz')).writeAsString('x');
+    await Directory(p.join(title.path, 'Oneshot_tmp')).create();
     await Directory(p.join(root.path, 'linh tinh', 'x')).create(recursive: true);
     final index = await YomiDownloadIndex.scan(root, [], windows: true);
     expect(index.keys, ['${YomiDownloadIndex.flat}/cbhentai (vi)/bộ_ b']);
