@@ -45,11 +45,12 @@ function WatchdogCycle {
     $script:wdStall++; if (-not $script:wdStallSince) { $script:wdStallSince = (Get-Date).AddMinutes(-5) }
   } else { $script:wdStall = 0; $script:wdStallSince = $null }
   $what = if ($pipes.Count) { ($pipes | ForEach-Object { ([regex]::Match($_.CommandLine, '(run_0\d+_main|build_0\d+\w*)\.ps1[^"]*')).Value } | Select-Object -First 2) -join ' + ' } elseif ($jobs.Count) { ($jobs | Select-Object -First 3 | ForEach-Object Name) -join ', ' } else { '(khong co viec dung)' }
-  # (b) Antigravity: chua du DONE ma 30 phut khong cap nhat NOTES/patches/r*
-  $ag = Join-Path $root 'audit\audit-0.7.5\antigravity'
+  # (b) Antigravity + Copilot: chua du DONE ma 30 phut khong cap nhat NOTES/patches/r*
   $agNote = ''
-  if (Test-Path $ag) {
-    $briefs = @(Get-ChildItem $ag -Filter 'BRIEF_antigravity_075_r*.md' -ErrorAction SilentlyContinue | Sort-Object Name)
+  foreach ($who in 'antigravity','copilot') {
+    $ag = Join-Path $root "audit\audit-0.7.5\$who"
+    if (-not (Test-Path $ag)) { continue }
+    $briefs = @(Get-ChildItem $ag -Filter "BRIEF_${who}_075_r*.md" -ErrorAction SilentlyContinue | Sort-Object Name)
     if ($briefs.Count) {
       $rr = ([regex]::Match($briefs[-1].Name, '_(r\d+)\.md')).Groups[1].Value
       $grp = @([regex]::Matches((Get-Content $briefs[-1].FullName -Raw -Encoding UTF8), '(?m)^## Nhóm (\w)') | ForEach-Object { $_.Groups[1].Value })
@@ -57,8 +58,8 @@ function WatchdogCycle {
       if ($grp.Count -and $done.Count -lt $grp.Count) {
         $recent = Get-ChildItem $ag -Recurse -File -ErrorAction SilentlyContinue | Where-Object { $_.LastWriteTime -gt (Get-Date).AddMinutes(-30) } | Select-Object -First 1
         $miss = ($grp | Where-Object { $done -notcontains $_ }) -join ''
-        if (-not $recent) { $agNote = " | AGENT_IDLE Antigravity $rr (chua xong nhom $miss, 30 phut khong ghi tep)" }
-        else { $agNote = " | Antigravity $rr dang lam (thieu $miss)" }
+        if (-not $recent) { $agNote += " | AGENT_IDLE $who $rr (chua xong nhom $miss, 30 phut khong ghi tep)" }
+        else { $agNote += " | $who $rr dang lam (thieu $miss)" }
       }
     }
   }
