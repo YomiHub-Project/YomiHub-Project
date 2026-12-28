@@ -289,6 +289,21 @@ class StorageProvider {
     return directory;
   }
 
+  /// Every "downloads" folder that can hold chapters. The chosen location may
+  /// be the folder of Mihon / Aniyomi itself: its "downloads" is not below
+  /// "YomiHub" (0.7.5).
+  Future<List<Directory>> getDownloadRoots() async {
+    final root = await getDirectory();
+    final chosen = settingsRepository.currentOrNull?.downloadLocation ?? '';
+    return [
+      for (final dir in {
+        if (root != null) path.normalize(path.join(root.path, 'downloads')),
+        if (chosen.isNotEmpty) path.normalize(path.join(chosen, 'downloads')),
+      })
+        Directory(dir),
+    ];
+  }
+
   Future<Directory?> getMangaMainDirectory(Chapter chapter) async {
     final manga = chapter.manga.value!;
     final itemType = chapter.manga.value!.itemType;

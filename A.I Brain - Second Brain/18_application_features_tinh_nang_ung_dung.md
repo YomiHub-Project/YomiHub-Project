@@ -92,7 +92,7 @@ Danh sách này lập ngày 28/12/2026 từ mã nguồn 0.7.5 (`overlay/lib`, `t
 - Mã: `modules/more/data_and_storage`, `yomihub/backup`, `yomihub/cloud`, `services/sync`.
 
 ## 10. Tải xuống (TV: ✓)
-- Hàng đợi, tải song song, độ trễ, chỉ khi có Wi-Fi, lưu CBZ, xoá sau khi đọc, thư mục tải tuỳ chọn, lập chỉ mục tải xuống.
+- Hàng đợi, tải song song, độ trễ, chỉ khi có Wi-Fi, lưu CBZ, xoá sau khi đọc, thư mục tải tuỳ chọn, lập chỉ mục tải xuống (nhận cả thư mục tải của Mihon/Aniyomi `downloads/<nguồn>/<bộ>/`; báo và cho chọn lại khi ổ đĩa đổi chữ cái).
 - Tải phim HLS/MP4, thử máy chủ kế tiếp khi lỗi. Mã: `services/download_manager`, `modules/more/settings/downloads`.
 
 ## 11. Dịch vụ theo dõi

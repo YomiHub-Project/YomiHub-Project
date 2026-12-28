@@ -43,6 +43,21 @@ class DownloadIndexResult {
 ///  * records whose files were deleted outside the app are cleared, so
 ///    "Downloaded" filters and badges stay right.
 /// Runs after start-up (at most every 6 h) and from the settings button.
+/// The chosen folder on another drive: a USB disk or a new partition table
+/// changes "E:" to "D:" and every download was gone (0.7.5). Null when the
+/// folder is still there or on no other drive.
+String? yhMovedDrive(String path, {bool Function(String)? exists, bool? windows}) {
+  if (!(windows ?? Platform.isWindows)) return null;
+  if (!RegExp(r'^[A-Za-z]:[\\/].').hasMatch(path)) return null;
+  final there = exists ?? (d) => Directory(d).existsSync();
+  if (there(path)) return null;
+  for (var c = 0x43; c <= 0x5A; c++) {
+    final other = String.fromCharCode(c) + path.substring(1);
+    if (other[0] != path[0].toUpperCase() && there(other)) return other;
+  }
+  return null;
+}
+
 /// A file or folder name as the disk gives it back. Windows drops the dots and
 /// spaces at the end of a folder name and ignores the case, so "Hết rồi..."
 /// is stored as "Hết rồi" and never matched the chapter (0.7.5).
@@ -80,6 +95,9 @@ class YomiDownloadIndex {
   static const _media = {
     '.cbz', '.zip', '.mp4', '.mkv', '.webm', '.ts', '.m4v', '.avi', '.mov', '.flv', '.wmv', '.html', '.epub',
   };
+
+  /// Key of titles stored without a type folder (Mihon, Aniyomi).
+  static const flat = '*';
 
   static String _typeFolder(ItemType t) => switch (t) {
         ItemType.manga => 'Manga',
@@ -124,32 +142,41 @@ class YomiDownloadIndex {
 
     final index = <String, Map<String, String>>{};
     if (!await downloads.exists()) return index;
-    for (final t in ItemType.values) {
-      final typeDir = Directory(p.join(downloads.path, _typeFolder(t)));
-      if (!await typeDir.exists()) continue;
-      for (final src in (await list(typeDir)).whereType<Directory>()) {
-        for (final title in (await list(src)).whereType<Directory>()) {
-          final names = index.putIfAbsent(
-            '${_typeFolder(t)}/${yhDiskName(p.basename(src.path), windows: windows)}/${yhDiskName(p.basename(title.path), windows: windows)}',
-            () => {},
-          );
-          for (final e in await list(title)) {
-            final base = p.basename(e.path);
-            if (e is Directory) {
-              // "Chapter 1.mp4_subtitles" and the parts of a running download.
-              if (base.startsWith('.') || base.endsWith('_subtitles')) continue;
-              final key = yhDiskName(base, windows: windows);
-              if (names[key]?.isEmpty ?? true) names[key] = e.path;
+    Future<void> source(String type, Directory src) async {
+      for (final title in (await list(src)).whereType<Directory>()) {
+        final names = index.putIfAbsent(
+          '$type/${yhDiskName(p.basename(src.path), windows: windows)}/${yhDiskName(p.basename(title.path), windows: windows)}',
+          () => {},
+        );
+        for (final e in await list(title)) {
+          final base = p.basename(e.path);
+          if (e is Directory) {
+            // "Chapter 1.mp4_subtitles" and the parts of a running download.
+            if (base.startsWith('.') || base.endsWith('_subtitles')) continue;
+            final key = yhDiskName(base, windows: windows);
+            if (names[key]?.isEmpty ?? true) names[key] = e.path;
+          } else {
+            final key = yhDiskName(p.basenameWithoutExtension(base), windows: windows);
+            if (_media.contains(p.extension(base).toLowerCase())) {
+              names[key] = e.path;
             } else {
-              final key = yhDiskName(p.basenameWithoutExtension(base), windows: windows);
-              if (_media.contains(p.extension(base).toLowerCase())) {
-                names[key] = e.path;
-              } else {
-                names.putIfAbsent(key, () => '');
-              }
+              names.putIfAbsent(key, () => '');
             }
           }
         }
+      }
+    }
+
+    final types = {for (final t in ItemType.values) _typeFolder(t)};
+    for (final dir in (await list(downloads)).whereType<Directory>()) {
+      final name = p.basename(dir.path);
+      if (types.contains(name)) {
+        for (final src in (await list(dir)).whereType<Directory>()) {
+          await source(name, src);
+        }
+      } else if (name.endsWith(')')) {
+        // "<source> (LANG)" right here: the folder of Mihon / Aniyomi.
+        await source(flat, dir);
       }
     }
     return index;
@@ -166,7 +193,12 @@ class YomiDownloadIndex {
         return null;
       }
       final unreadable = <String>[];
-      final index = await scan(Directory(p.join(root.path, 'downloads')), unreadable);
+      final index = <String, Map<String, String>>{};
+      for (final dir in await StorageProvider().getDownloadRoots()) {
+        for (final MapEntry(:key, :value) in (await scan(dir, unreadable)).entries) {
+          (index[key] ??= {}).addAll(value);
+        }
+      }
       // Counted per type: one comic on disk says nothing about films on a card
       // that is not mounted.
       final perType = <String, int>{};
@@ -203,8 +235,11 @@ class YomiDownloadIndex {
       final pause = Stopwatch()..start();
       for (final MapEntry(key: mid, value: m) in titles.entries) {
         if (m.name == null || m.source == null || (m.isLocalArchive ?? false)) continue;
-        final names = index[
-            '${_typeFolder(m.itemType)}/${yhDiskName('${m.source} (${(m.lang ?? '').toUpperCase()})')}/${yhDiskName(m.name!.replaceForbiddenCharacters('_'))}'];
+        final title =
+            '${yhDiskName('${m.source} (${(m.lang ?? '').toUpperCase()})')}/${yhDiskName(m.name!.replaceForbiddenCharacters('_'))}';
+        final own = index['${_typeFolder(m.itemType)}/$title'];
+        final other = index['$flat/$title'];
+        final names = own == null || other == null ? own ?? other : {...other, ...own};
         if (names == null && !recordedTitles.contains(mid)) continue;
         for (final c in await chapterRepository.getAllByMangaIdAsync(mid)) {
           // Let the interface draw. Counted in time: a 2 ms wait lasts about

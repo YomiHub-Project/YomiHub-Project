@@ -1,6 +1,7 @@
 import 'dart:io';
 
 import 'package:flutter_test/flutter_test.dart';
+import 'package:mangayomi/services/downloaded_chapter.dart';
 import 'package:mangayomi/yomihub/library/download_index.dart';
 import 'package:path/path.dart' as p;
 
@@ -52,6 +53,29 @@ void main() {
     expect(await YomiDownloadIndex.holdsDownload(cbz.path), isFalse);
     await cbz.writeAsString('x');
     expect(await YomiDownloadIndex.holdsDownload(cbz.path, folders: false), isTrue);
+  });
+
+  test('the folder of Mihon has no type folder', () async {
+    final root = await Directory.systemTemp.createTemp('yh_index');
+    addTearDown(() => root.delete(recursive: true));
+    final title = await Directory(p.join(root.path, 'CBHentai (VI)', 'Bộ_ B')).create(recursive: true);
+    await File(p.join(title.path, 'Nhóm A_Chap 1.cbz')).writeAsString('x');
+    await Directory(p.join(root.path, 'linh tinh', 'x')).create(recursive: true);
+    final index = await YomiDownloadIndex.scan(root, [], windows: true);
+    expect(index.keys, ['${YomiDownloadIndex.flat}/cbhentai (vi)/bộ_ b']);
+    // What is indexed must also open in the reader.
+    expect(yhChapterDiskNames('Chap 1', 'Nhóm A', windows: true), contains(index.values.single.keys.single));
+    expect(findChapterArchive(title, 'Chap 1', folderName: 'Nhóm A_Chap 1'), isNotNull);
+    expect(findChapterArchive(title, 'Chap 2', folderName: 'Nhóm A_Chap 2'), isNull);
+  });
+
+  test('the same folder under another drive letter is offered', () {
+    bool on(String d) => d == r'D:\Backup\Apps';
+    expect(yhMovedDrive(r'E:\Backup\Apps', exists: on, windows: true), r'D:\Backup\Apps');
+    expect(yhMovedDrive(r'D:\Backup\Apps', exists: on, windows: true), isNull);
+    expect(yhMovedDrive(r'E:\Khac', exists: on, windows: true), isNull);
+    expect(yhMovedDrive(r'E:\', exists: (_) => true, windows: true), isNull);
+    expect(yhMovedDrive('/storage/7563-670C', exists: on, windows: false), isNull);
   });
 
   test('a missing download folder is empty, not an error', () async {
