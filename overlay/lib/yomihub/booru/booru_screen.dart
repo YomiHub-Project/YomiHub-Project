@@ -1,3 +1,4 @@
+import 'package:mangayomi/yomihub/ui/yh_tabs.dart';
 import 'dart:async';
 
 import 'package:flutter/material.dart';
@@ -287,7 +288,11 @@ class _BooruScreenState extends ConsumerState<BooruScreen> with SingleTickerProv
             onPressed: () => context.push('/booruSettings'),
           ),
         ],
-        bottom: TabBar(controller: _tabs, tabs: [
+        bottom: TabBar(
+          controller: _tabs,
+          isScrollable: yhTabsScroll(context, 3),
+          tabAlignment: yhTabsScroll(context, 3) ? TabAlignment.center : null,
+          tabs: [
           Tab(text: tr('Duyệt')),
           Tab(text: tr('Yêu thích')),
           Tab(text: tr('Lịch sử tìm')),

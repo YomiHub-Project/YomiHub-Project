@@ -167,9 +167,12 @@ class LibraryAppBar extends ConsumerWidget implements PreferredSizeWidget {
           ? null
           : Row(
               children: [
-                Text(
-                  itemType.localized(l10n),
-                  style: TextStyle(color: Theme.of(context).hintColor),
+                Flexible(
+                  child: Text(
+                    itemType.localized(l10n),
+                    overflow: TextOverflow.ellipsis,
+                    style: TextStyle(color: Theme.of(context).hintColor),
+                  ),
                 ),
                 const SizedBox(width: 10),
                 if (showNumbersOfItems)

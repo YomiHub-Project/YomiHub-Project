@@ -365,24 +365,24 @@ class _BrowseScreenState extends ConsumerState<BrowseScreen>
                 ButtonSegment(
                   value: _segSources,
                   icon: const Icon(Icons.explore_outlined, size: 18),
-                  label: Text(tr('Nguồn')),
+                  label: FittedBox(fit: BoxFit.scaleDown, child: Text(tr('Nguồn'))),
                 ),
                 ButtonSegment(
                   value: _segExtensions,
                   icon: const Icon(Icons.extension_outlined, size: 18),
-                  label: Row(
+                  label: FittedBox(fit: BoxFit.scaleDown, child: Row(
                     mainAxisSize: MainAxisSize.min,
                     children: [
                       Text(tr('Tiện ích')),
                       const SizedBox(width: 4),
                       ExtensionUpdateNumbersBadge(itemType: type),
                     ],
-                  ),
+                  )),
                 ),
                 ButtonSegment(
                   value: _segSuggest,
                   icon: const Icon(Icons.auto_awesome_outlined, size: 18),
-                  label: Text(tr('Đề xuất')),
+                  label: FittedBox(fit: BoxFit.scaleDown, child: Text(tr('Đề xuất'))),
                 ),
               ],
               selected: {seg},

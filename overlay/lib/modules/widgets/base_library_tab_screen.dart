@@ -1,3 +1,4 @@
+import 'package:mangayomi/yomihub/ui/yh_tabs.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:mangayomi/models/manga.dart';
@@ -133,8 +134,11 @@ abstract class BaseLibraryTabScreenState<T extends ConsumerStatefulWidget>
         ),
       );
     }
+    final scroll = yhTabsScroll(context, visibleTabTypes.length);
     return TabBar(
       controller: tabController,
+      isScrollable: scroll,
+      tabAlignment: scroll ? TabAlignment.center : null,
       indicatorSize: TabBarIndicatorSize.tab,
       onTap: (i) => onTabChanged(visibleTabTypes[i]),
       tabs: visibleTabTypes.map((type) {

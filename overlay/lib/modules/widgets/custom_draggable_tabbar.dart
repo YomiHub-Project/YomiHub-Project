@@ -1,3 +1,4 @@
+import 'package:mangayomi/yomihub/ui/yh_tabs.dart';
 import 'dart:io';
 import 'dart:math';
 
@@ -161,6 +162,10 @@ Future<void> customDraggableTabBar({
                             Flexible(
                               flex: 9,
                               child: TabBar(
+                                isScrollable: yhTabsScroll(context, tabs.length),
+                                tabAlignment: yhTabsScroll(context, tabs.length)
+                                    ? TabAlignment.center
+                                    : null,
                                 unselectedLabelStyle: const TextStyle(
                                   fontWeight: FontWeight.w500,
                                 ),
