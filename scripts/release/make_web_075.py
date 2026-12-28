@@ -52,22 +52,26 @@ def block(title, date, h1, h2, a, b):
 '''
 # Chỉ ghi mục đã kiểm; đối chiếu lại với changelog trước khi đăng.
 VI = block('Có gì mới trong', DAY_VI, 'Cải tiến &amp; tính năng mới', 'Lỗi đã sửa', [
- '<strong>Thư Viện và Tiện ích có giao diện mẫu mới</strong>, chỉnh được kích thước lưới ngay tại chỗ.',
+ '<strong>Mẫu Thư Viện và Mẫu Extension</strong>: chỉnh được kích thước lưới ngay tại chỗ; nút chính không còn đè lên danh sách.',
+ '<strong>Trang Thống kê</strong> và <strong>Lập chỉ mục tải xuống</strong> chạy nhanh với thư viện lớn.',
  '<strong>Nguồn cục bộ</strong>: kéo xuống để làm mới, tự nhận tệp mới, có nút cấp quyền khi app chưa đọc được bộ nhớ.',
  '<strong>Android TV</strong>: giữ nút OK để thêm nhanh vào thư viện ở Đề xuất và Tìm kiếm toàn cục.',
  '<strong>Samsung TV</strong> (bản xem trước): chạy tiện ích phim ngay trên TV.',
  'Bổ sung bản dịch còn thiếu cho 66 ngôn ngữ.'], [
  '<strong>Phụ đề TheSubtitleDB</strong> hoạt động trở lại, ưu tiên tiếng Việt và tiếng Anh.',
+ '<strong>Phim trên tên miền bị nhà mạng chặn</strong> mở được cả khi vài địa chỉ máy chủ không trả lời.',
  '<strong>Ảnh bìa từ máy chủ hỏng</strong> không còn làm chậm app mỗi lần mở lại.',
  '<strong>Android TV</strong>: cửa sổ phim thu nhỏ không còn che nút trong Shorts; đóng ô tìm kiếm không còn nhảy sang nút "Xoá tất cả".',
  '<strong>Tải xuống</strong>: báo rõ khi thư mục tải không còn (thẻ nhớ đã tháo hoặc đổi).'])
 EN = block('What’s new in', DAY_EN, 'Improvements &amp; new features', 'Fixes', [
- '<strong>New template layouts for Library and Extensions</strong>, with the grid size adjustable in place.',
+ '<strong>Library and Extension template layouts</strong>: adjust the grid size in place; main buttons no longer cover lists.',
+ '<strong>Statistics</strong> and <strong>download indexing</strong> are fast with large libraries.',
  '<strong>Local source</strong>: pull to refresh, new files are picked up automatically, and a grant button appears when the app cannot read storage.',
  '<strong>Android TV</strong>: hold OK to quickly add to the library in Suggestions and Global Search.',
  '<strong>Samsung TV</strong> (preview): film extensions run directly on the TV.',
  'Missing translations added for 66 languages.'], [
  '<strong>TheSubtitleDB subtitles</strong> work again, with Vietnamese and English first.',
+ '<strong>Films on ISP-blocked domains</strong> open even when some server addresses do not answer.',
  '<strong>Covers from broken hosts</strong> no longer slow the app down on every launch.',
  '<strong>Android TV</strong>: the mini player no longer covers buttons in Shorts; closing search no longer jumps to "Delete all".',
  '<strong>Downloads</strong>: a clear message when the download folder is gone (memory card removed or replaced).'])
