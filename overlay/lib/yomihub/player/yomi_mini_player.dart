@@ -30,6 +30,52 @@ class YomiMiniPlayer {
 
   static bool get active => current.value != null;
 
+  /// Non-zero while a full-screen feed (such as Shorts) is mounted, so the
+  /// floating mini window hides instead of covering its action buttons.
+  static final suppressed = ValueNotifier<bool>(false);
+  static int _suppressionCount = 0;
+  static bool _pausedBySuppression = false;
+
+  static bool get isSuppressed => suppressed.value;
+
+  /// True when the mini player has an active video and is not suppressed.
+  static bool get isVisible => active && !isSuppressed;
+
+  /// Hides the floating mini window while a full-screen feed is open.
+  /// Ref-counted so overlapping screens stay suppressed until all dispose.
+  static void acquireSuppression() {
+    _suppressionCount++;
+    if (_suppressionCount == 1) {
+      suppressed.value = true;
+      final p = _player;
+      if (p != null && p.state.playing) {
+        _pausedBySuppression = true;
+        unawaited(p.pause());
+      }
+    }
+  }
+
+  /// Matches [acquireSuppression] when the full-screen feed closes.
+  static void releaseSuppression() {
+    if (_suppressionCount <= 0) return;
+    _suppressionCount--;
+    if (_suppressionCount == 0) {
+      suppressed.value = false;
+      final p = _player;
+      if (_pausedBySuppression) {
+        _pausedBySuppression = false;
+        if (p != null) unawaited(p.play());
+      }
+    }
+  }
+
+  @visibleForTesting
+  static void resetSuppressionForTest() {
+    _suppressionCount = 0;
+    _pausedBySuppression = false;
+    suppressed.value = false;
+  }
+
   /// Position to resume at when the full player reopens [episodeId].
   static (int, Duration)? _resume;
 
@@ -59,6 +105,12 @@ class YomiMiniPlayer {
     _tempFiles.addAll(tempFiles);
     _player = player;
     _episodeId = episodeId;
+    if (isSuppressed) {
+      _pausedBySuppression = player.state.playing;
+      if (_pausedBySuppression) unawaited(player.pause());
+    } else {
+      _pausedBySuppression = false;
+    }
     current.value = (controller, title);
   }
 
@@ -96,6 +148,7 @@ class YomiMiniPlayer {
     final files = List<String>.of(_tempFiles);
     _player = null;
     _episodeId = null;
+    _pausedBySuppression = false;
     _tempFiles.clear();
     if (p != null) {
       await _dispose(p, files);
@@ -134,17 +187,25 @@ class YomiMiniPlayerLayer extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return ValueListenableBuilder<(VideoController, String)?>(
-      valueListenable: YomiMiniPlayer.current,
-      builder: (context, v, _) => v == null
-          ? child
-          : Stack(
-              fit: StackFit.expand,
-              children: [
-                child,
-                _MiniWindow(key: ValueKey(v.$1), controller: v.$1, title: v.$2),
-              ],
-            ),
+    return ListenableBuilder(
+      listenable: Listenable.merge([
+        YomiMiniPlayer.current,
+        YomiMiniPlayer.suppressed,
+      ]),
+      child: child,
+      builder: (context, appChild) {
+        final v = YomiMiniPlayer.current.value;
+        if (v == null) return appChild!;
+        final hidden = YomiMiniPlayer.suppressed.value;
+        return Stack(
+          fit: StackFit.expand,
+          children: [
+            appChild!,
+            if (!hidden)
+              _MiniWindow(key: ValueKey(v.$1), controller: v.$1, title: v.$2),
+          ],
+        );
+      },
     );
   }
 }

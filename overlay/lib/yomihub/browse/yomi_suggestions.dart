@@ -13,10 +13,9 @@ import 'package:mangayomi/main.dart';
 import 'package:mangayomi/models/history.dart';
 import 'package:mangayomi/models/manga.dart';
 import 'package:mangayomi/models/source.dart';
-import 'package:flutter/services.dart';
 import 'package:mangayomi/modules/widgets/manga_image_card_widget.dart'
     show pushToMangaReaderDetail;
-import 'package:mangayomi/modules/widgets/tv_pill.dart' show tvIsSelectKey;
+import 'package:mangayomi/modules/widgets/tv_pill.dart' show TvSelectKey;
 import 'package:mangayomi/utils/cached_network.dart';
 import 'package:mangayomi/utils/constant.dart';
 import 'package:mangayomi/utils/extensions/build_context_extensions.dart';
@@ -518,6 +517,7 @@ class _SuggestionCard extends ConsumerStatefulWidget {
 
 class _SuggestionCardState extends ConsumerState<_SuggestionCard> {
   bool _focused = false;
+  final _selectKey = TvSelectKey();
   // 0.7.4: tạo một lần, không tạo trong build() (mỗi lần dựng lại là một lần
   // đọc lại cơ sở dữ liệu).
   late Stream<List<Manga>> _favorites = _watchFavorites();
@@ -568,6 +568,7 @@ class _SuggestionCardState extends ConsumerState<_SuggestionCard> {
     final theme = Theme.of(context);
     return Focus(
       onFocusChange: (f) {
+        if (!f) _selectKey.reset();
         setState(() => _focused = f);
         if (f && context.mounted && Scrollable.maybeOf(context) != null) {
           Scrollable.ensureVisible(
@@ -578,13 +579,11 @@ class _SuggestionCardState extends ConsumerState<_SuggestionCard> {
           );
         }
       },
-      onKeyEvent: (node, event) {
-        if (event is KeyDownEvent && tvIsSelectKey(event.logicalKey)) {
-          _open();
-          return KeyEventResult.handled;
-        }
-        return KeyEventResult.ignored;
-      },
+      onKeyEvent: (node, event) => _selectKey.handle(
+        event,
+        onTap: _open,
+        onLongPress: _quickAddToLibrary,
+      ),
       child: AnimatedContainer(
         duration: const Duration(milliseconds: 130),
         curve: Curves.easeOut,

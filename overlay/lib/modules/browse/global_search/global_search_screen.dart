@@ -1,7 +1,6 @@
 import 'dart:async';
 
 import 'package:flutter/material.dart';
-import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:mangayomi/eval/model/m_manga.dart';
 import 'package:mangayomi/eval/model/m_pages.dart';
@@ -560,6 +559,7 @@ const _cardHeight = 220.0;
 class _MangaGlobalImageCardState extends ConsumerState<MangaGlobalImageCard>
     with AutomaticKeepAliveClientMixin<MangaGlobalImageCard> {
   bool _focused = false;
+  final _selectKey = TvSelectKey();
 
   void _open() {
     pushToMangaReaderDetail(
@@ -602,6 +602,7 @@ class _MangaGlobalImageCardState extends ConsumerState<MangaGlobalImageCard>
     // scrollable, so it moves the horizontal strip and the source list both.
     return Focus(
       onFocusChange: (f) {
+        if (!f) _selectKey.reset();
         setState(() => _focused = f);
         if (f && context.mounted && Scrollable.maybeOf(context) != null) {
           Scrollable.ensureVisible(
@@ -612,13 +613,11 @@ class _MangaGlobalImageCardState extends ConsumerState<MangaGlobalImageCard>
           );
         }
       },
-      onKeyEvent: (node, event) {
-        if (event is KeyDownEvent && tvIsSelectKey(event.logicalKey)) {
-          _open();
-          return KeyEventResult.handled;
-        }
-        return KeyEventResult.ignored;
-      },
+      onKeyEvent: (node, event) => _selectKey.handle(
+        event,
+        onTap: _open,
+        onLongPress: _quickAddToLibrary,
+      ),
       // The padding sits outside the scale deliberately: it is the room the
       // focused cover grows into. Inside, it would scale along with the card
       // and buy nothing, which is why the block had to be stretched before.

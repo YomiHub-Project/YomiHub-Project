@@ -14,7 +14,6 @@ import 'package:mangayomi/eval/model/m_pages.dart';
 import 'package:mangayomi/models/manga.dart';
 import 'package:mangayomi/models/source.dart';
 import 'package:mangayomi/modules/library/providers/library_state_provider.dart';
-import 'package:mangayomi/modules/library/widgets/library_settings_sheet.dart';
 import 'package:mangayomi/modules/widgets/manga_image_card_widget.dart';
 import 'package:mangayomi/repositories/manga_repository.dart';
 import 'package:mangayomi/services/get_latest_updates.dart';
@@ -224,26 +223,11 @@ class _YhSourceOverviewScreenState
               icon: const Icon(Icons.public),
               onPressed: () => _openWebView(context),
             ),
-          if (!isLocalFolderSource(source))
-            IconButton(
-              key: const ValueKey('yh_source_overview_settings'),
-              tooltip: context.l10n.settings,
-              icon: const Icon(Icons.settings_outlined),
-              onPressed: () => _openSettings(context),
-            ),
           IconButton(
             key: const ValueKey('yh_source_overview_grid_size'),
             tooltip: context.l10n.grid_size,
             icon: const Icon(Icons.photo_size_select_large_outlined),
-            onPressed: () => showModalBottomSheet<void>(
-              context: context,
-              builder: (_) => SafeArea(
-                child: Padding(
-                  padding: const EdgeInsets.symmetric(vertical: 16),
-                  child: LibraryGridSizeSlider(itemType: source.itemType),
-                ),
-              ),
-            ),
+            onPressed: () => yhShowGridSizeSheet(context, source.itemType),
           ),
           IconButton(
             tooltip: tr('Bố cục cũ (danh sách đầy đủ)'),
@@ -260,6 +244,7 @@ class _YhSourceOverviewScreenState
           }
         },
         child: ListView(
+          physics: const AlwaysScrollableScrollPhysics(),
           children: [
             Focus(
               canRequestFocus: false,
@@ -267,6 +252,15 @@ class _YhSourceOverviewScreenState
               onKeyEvent: _filterBarKey,
               child: YhFilterBar(
               onFilter: () => _full(context, filter: true),
+              // 0.7.5 ("Mẫu Extension"): Cài Đặt ở mép phải, ngang hàng Bộ lọc.
+              trailing: isLocalFolderSource(source)
+                  ? null
+                  : FilledButton.tonalIcon(
+                      key: const ValueKey('yh_source_overview_settings'),
+                      onPressed: () => _openSettings(context),
+                      icon: const Icon(Icons.settings_outlined),
+                      label: Text(context.l10n.settings),
+                    ),
               extra: [
                 if (_shortsOk)
                   FilledButton.tonalIcon(
@@ -282,7 +276,10 @@ class _YhSourceOverviewScreenState
               ],
               ),
             ),
-            const SizedBox(height: 4),
+            const Padding(
+              padding: EdgeInsets.symmetric(horizontal: 10, vertical: 6),
+              child: Divider(height: 1, thickness: 1.2),
+            ),
             _SourceRow(
               title: tr('Phổ Biến'),
               source: source,
@@ -328,8 +325,6 @@ class _SourceRow extends ConsumerWidget {
   final VoidCallback onMore;
   final bool autofocusFirst;
 
-  static const double _defaultCardW = 112;
-
   /// Tên truyện/phim dưới bìa.
   static const double _titleH = 46;
 
@@ -338,7 +333,7 @@ class _SourceRow extends ConsumerWidget {
     final cardW = yhRowCardWidth(
       MediaQuery.sizeOf(context).width,
       ref.watch(libraryGridSizeStateProvider(itemType: source.itemType)),
-      fallback: _defaultCardW,
+      fallback: yhDefaultCardWidth(MediaQuery.sizeOf(context).width),
     );
     final rowH = cardW * 1.5 + _titleH;
     return Column(

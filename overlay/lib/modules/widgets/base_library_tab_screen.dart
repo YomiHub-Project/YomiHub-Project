@@ -14,6 +14,9 @@ abstract class BaseLibraryTabScreenState<T extends ConsumerStatefulWidget>
     extends ConsumerState<T>
     with TickerProviderStateMixin {
   final textEditingController = TextEditingController();
+  final FocusNode _searchButtonFocusNode = FocusNode(
+    debugLabel: 'tabSearchButton',
+  );
   late TabController tabController;
   late List<ItemType> visibleTabTypes;
   late final List<String> hideItems;
@@ -64,9 +67,26 @@ abstract class BaseLibraryTabScreenState<T extends ConsumerStatefulWidget>
 
   @override
   void dispose() {
+    _searchButtonFocusNode.dispose();
     tabController.dispose();
     textEditingController.dispose();
     super.dispose();
+  }
+
+  void _closeSearch({bool restoreFocus = true}) {
+    if (!isSearch) return;
+    // Release focus before removing the search field so FocusManager does not
+    // fall through to the next AppBar action (e.g. "Xoá tất cả" in History).
+    FocusManager.instance.primaryFocus?.unfocus();
+    setState(() => isSearch = false);
+    textEditingController.clear();
+    if (restoreFocus) {
+      WidgetsBinding.instance.addPostFrameCallback((_) {
+        if (mounted && !isSearch && _searchButtonFocusNode.canRequestFocus) {
+          _searchButtonFocusNode.requestFocus();
+        }
+      });
+    }
   }
 
   ItemType getCurrentItemType() => visibleTabTypes[tabController.index];
@@ -130,8 +150,7 @@ abstract class BaseLibraryTabScreenState<T extends ConsumerStatefulWidget>
       canPop: !isSearch,
       onPopInvokedWithResult: (didPop, _) {
         if (didPop || !isSearch) return;
-        setState(() => isSearch = false);
-        textEditingController.clear();
+        _closeSearch();
       },
       child: _buildScreen(context),
     );
@@ -154,12 +173,10 @@ abstract class BaseLibraryTabScreenState<T extends ConsumerStatefulWidget>
                     textEditingController.clear();
                     setState(() {});
                   },
-                  onPressed: () {
-                    setState(() => isSearch = false);
-                    textEditingController.clear();
-                  },
+                  onPressed: _closeSearch,
                 )
               : IconButton(
+                  focusNode: _searchButtonFocusNode,
                   splashRadius: 20,
                   focusColor: tvIconFocusColor(context),
                   onPressed: () => setState(() => isSearch = true),

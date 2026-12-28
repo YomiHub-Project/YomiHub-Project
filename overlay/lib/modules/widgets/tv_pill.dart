@@ -10,6 +10,54 @@ bool tvIsSelectKey(LogicalKeyboardKey k) =>
     k == LogicalKeyboardKey.gameButtonA ||
     k == LogicalKeyboardKey.space;
 
+/// Turns a remote / keyboard OK press into a tap on quick release or a
+/// long-press when held (reported as [KeyRepeatEvent]s).
+///
+/// Mirrors `TvBackKey` and the inline handling in `TvPill` / `CoverViewWidget`:
+/// - Both tap and hold resolve on [KeyUpEvent], so whatever a hold triggers
+///   never inherits the rest of that press.
+/// - A [KeyUpEvent] without a matching [KeyDownEvent] on this widget is
+///   ignored (guards against leaked key releases after another screen pops).
+/// - Call [reset] when focus leaves so an interrupted press cannot fire later.
+class TvSelectKey {
+  bool _pressed = false;
+  bool _held = false;
+
+  void reset() {
+    _pressed = false;
+    _held = false;
+  }
+
+  KeyEventResult handle(
+    KeyEvent event, {
+    required VoidCallback onTap,
+    VoidCallback? onLongPress,
+  }) {
+    if (!tvIsSelectKey(event.logicalKey)) return KeyEventResult.ignored;
+    if (event is KeyDownEvent) {
+      _pressed = true;
+      _held = false;
+      return KeyEventResult.handled;
+    }
+    if (event is KeyRepeatEvent) {
+      if (_pressed) _held = true;
+      return KeyEventResult.handled;
+    }
+    if (event is KeyUpEvent) {
+      if (!_pressed) return KeyEventResult.ignored;
+      final held = _held;
+      reset();
+      if (held && onLongPress != null) {
+        onLongPress();
+      } else {
+        onTap();
+      }
+      return KeyEventResult.handled;
+    }
+    return KeyEventResult.ignored;
+  }
+}
+
 /// A focusable TV pill (chip) with the accent focused / selected / idle states
 /// shared by the TV home category filter and the Browse tab switcher.
 ///
