@@ -74,8 +74,16 @@ class DataAndStorage extends ConsumerWidget {
                     value: YomiPrefs.downloadIndexing,
                     onChanged: (value) => YomiPrefs.set('downloadIndexing', value),
                   ),
-                  ListTile(
+                  ValueListenableBuilder<bool>(
+                    valueListenable: YomiDownloadIndex.running,
+                    builder: (context, running, _) => ListTile(
                     leading: const Icon(Icons.refresh),
+                    trailing: running
+                        ? const SizedBox.square(
+                            dimension: 20,
+                            child: CircularProgressIndicator(strokeWidth: 2),
+                          )
+                        : null,
                     title: Text(tr('Lập chỉ mục ngay')),
                     subtitle: Text(
                       YomiDownloadIndex.lastRun == 0
@@ -91,6 +99,8 @@ class DataAndStorage extends ConsumerWidget {
                       yhToastText(
                         text: r == null
                             ? tr('Không lập chỉ mục được (xem Nhật ký ứng dụng)')
+                            : r.files == 0
+                            ? tr('Chưa thấy mục tải xuống nào trong {p0}', {'p0': r.folder})
                             : tr('Xong: {n} mục trên máy, thêm {a}, gỡ {r} ({s} giây)', {
                                 'n': r.files,
                                 'a': r.added,
@@ -99,6 +109,7 @@ class DataAndStorage extends ConsumerWidget {
                               }),
                       );
                     },
+                  ),
                   ),
                 ],
               ),

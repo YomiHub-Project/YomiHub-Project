@@ -158,6 +158,7 @@ class _YomiWebPlayerState extends State<YomiWebPlayer> {
     ]);
     SystemChrome.setEnabledSystemUIMode(SystemUiMode.immersiveSticky);
     _autoHide();
+    _watchSilent();
     if (isTv) HardwareKeyboard.instance.addHandler(_onRemoteKey);
     YomiWebPip.inPip.addListener(_onPip);
     YomiPip.open().then((_) async {
@@ -170,8 +171,37 @@ class _YomiWebPlayerState extends State<YomiWebPlayer> {
   void _autoHide() {
     _hide?.cancel();
     _hide = Timer(const Duration(seconds: 4), () {
-      if (mounted) setState(() => _ui = false);
+      if (!mounted) return;
+      // 0.7.5: a page that shows nothing yet left a black screen without a
+      // way back. The bar stays until the video runs.
+      if (_ui && yhKeepWebBar(playing: _lastT > 0, waited: _wait.elapsed)) {
+        _autoHide();
+        return;
+      }
+      setState(() => _ui = false);
     });
+  }
+
+  /// Time since this server was opened.
+  final _wait = Stopwatch()..start();
+  Timer? _silent;
+
+  void _watchSilent() {
+    _silent?.cancel();
+    _silent = Timer(const Duration(seconds: 20), () {
+      if (!mounted || _lastT > 0) return;
+      AppLogger.log(
+        '[Trình phát web] Sau 20 giây vẫn chưa phát – ${_cur.quality} – '
+        '${Uri.tryParse(_url)?.host ?? ''}',
+        logLevel: LogLevel.warning,
+      );
+    });
+  }
+
+  void _onHover() {
+    if (YomiWebPip.inPip.value) return;
+    if (!_ui) setState(() => _ui = true);
+    _autoHide();
   }
 
   Timer? _afterPip;
@@ -203,6 +233,7 @@ class _YomiWebPlayerState extends State<YomiWebPlayer> {
 
   @override
   void dispose() {
+    _silent?.cancel();
     _hide?.cancel();
     _afterPip?.cancel();
     HardwareKeyboard.instance.removeHandler(_onRemoteKey);
@@ -585,7 +616,10 @@ class _YomiWebPlayerState extends State<YomiWebPlayer> {
     final block = _block;
     return Scaffold(
       backgroundColor: Colors.black,
-      body: Stack(
+      body: MouseRegion(
+        // A mouse has no reason to click the invisible strip at the top.
+        onHover: isTv ? null : (_) => _onHover(),
+        child: Stack(
         children: [
           // With a remote the keys stay with the bar; the page would keep them.
           ExcludeFocus(
@@ -771,6 +805,12 @@ class _YomiWebPlayerState extends State<YomiWebPlayer> {
                                     onSelected: (_) => setState(() {
                                       _i = k;
                                       _c = null;
+                                      _lastT = 0;
+                                      _lastD = 0;
+                                      _playLogged = false;
+                                      _wait.reset();
+                                      _autoHide();
+                                      _watchSilent();
                                     }),
                                   ),
                                 ),
@@ -784,10 +824,16 @@ class _YomiWebPlayerState extends State<YomiWebPlayer> {
               ),
             ),
         ],
+        ),
       ),
     );
   }
 }
+
+/// 0.7.5: whether the web player's bar must stay on screen. It leaves once the
+/// video runs, or after 45 s for pages that never report a position.
+bool yhKeepWebBar({required bool playing, required Duration waited}) =>
+    !playing && waited < const Duration(seconds: 45);
 
 /// YomiHub 0.2.0: hides the signals sites use to detect "DevTools open"
 /// (window outer size vs inner size, `debugger` loops, devtools-detector /

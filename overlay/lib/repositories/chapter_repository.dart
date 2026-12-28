@@ -67,8 +67,17 @@ class ChapterRepository {
 
   Future<List<Chapter?>> getAllByIdsAsync(List<int> ids) => isar.chapters.getAll(ids);
 
-  List<Chapter> getAllByMangaId(int? mangaId) =>
-      isar.chapters.filter().mangaIdEqualTo(mangaId).findAllSync();
+  /// In the order they were stored. 0.7.5: through the index; the filter read
+  /// the whole chapter table for one title.
+  List<Chapter> getAllByMangaId(int? mangaId) => isar.chapters
+      .where()
+      .mangaIdEqualToAnyIsRead(mangaId)
+      .findAllSync()
+    ..sort((a, b) => a.id!.compareTo(b.id!));
+
+  Future<List<Chapter>> getAllByMangaIdAsync(int? mangaId) async =>
+      (await isar.chapters.where().mangaIdEqualToAnyIsRead(mangaId).findAll())
+        ..sort((a, b) => a.id!.compareTo(b.id!));
 
   Chapter? findLatestByMangaId(int? mangaId) => isar.chapters
       .filter()

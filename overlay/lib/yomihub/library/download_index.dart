@@ -1,6 +1,8 @@
 import 'dart:async';
 import 'dart:io';
 
+import 'package:flutter/foundation.dart';
+import 'package:isar_community/isar.dart';
 import 'package:mangayomi/main.dart';
 import 'package:mangayomi/models/chapter.dart';
 import 'package:mangayomi/models/download.dart';
@@ -9,7 +11,6 @@ import 'package:mangayomi/providers/storage_provider.dart';
 import 'package:mangayomi/repositories/chapter_repository.dart';
 import 'package:mangayomi/repositories/db_write_queue.dart';
 import 'package:mangayomi/repositories/download_repository.dart';
-import 'package:mangayomi/repositories/manga_repository.dart';
 import 'package:mangayomi/services/downloaded_chapter.dart';
 import 'package:mangayomi/utils/extensions/string_extensions.dart';
 import 'package:mangayomi/utils/log/logger.dart';
@@ -22,7 +23,10 @@ class DownloadIndexResult {
   final int added;
   final int removed;
   final Duration took;
-  DownloadIndexResult(this.files, this.added, this.removed, this.took);
+
+  /// The folder that was scanned.
+  final String folder;
+  DownloadIndexResult(this.files, this.added, this.removed, this.took, this.folder);
 }
 
 /// YomiHub 0.1.8: download index (Data & storage › "Lập chỉ mục tải xuống",
@@ -38,9 +42,34 @@ class DownloadIndexResult {
 ///  * records whose files were deleted outside the app are cleared, so
 ///    "Downloaded" filters and badges stay right.
 /// Runs after start-up (at most every 6 h) and from the settings button.
+/// A file or folder name as the disk gives it back. Windows drops the dots and
+/// spaces at the end of a folder name and ignores the case, so "Hết rồi..."
+/// is stored as "Hết rồi" and never matched the chapter (0.7.5).
+String yhDiskName(String name, {bool? windows}) {
+  final n = name.trim();
+  if (!(windows ?? Platform.isWindows)) return n;
+  return n.replaceFirst(RegExp(r'[. ]+$'), '').toLowerCase();
+}
+
+/// Every name the downloader may have given to a chapter: the page folder has
+/// the group in front and "_" for forbidden characters, the .cbz has spaces.
+Set<String> yhChapterDiskNames(String name, String? scanlator, {bool? windows}) {
+  final scan = scanlator?.isNotEmpty ?? false
+      ? '${scanlator!.replaceForbiddenCharacters('_')}_'
+      : '';
+  return {
+    yhDiskName(scan + name.replaceForbiddenCharacters('_'), windows: windows),
+    yhDiskName(name.replaceForbiddenCharacters('_'), windows: windows),
+    yhDiskName(name.replaceForbiddenCharacters(' '), windows: windows),
+  }..remove('');
+}
+
 class YomiDownloadIndex {
   YomiDownloadIndex._();
-  static bool _running = false;
+
+  /// True while a pass is running (the settings page shows it).
+  static final running = ValueNotifier<bool>(false);
+  static Future<DownloadIndexResult?>? _current;
 
   static bool get enabled => YomiPrefs.downloadIndexing;
   static int get lastRun => YomiPrefs.get<int>('downloadIndexAt', 0);
@@ -61,76 +90,123 @@ class YomiDownloadIndex {
     await run();
   }
 
-  static Future<DownloadIndexResult?> run() async {
-    if (_running) return null;
-    _running = true;
-    final sw = Stopwatch()..start();
-    var files = 0, added = 0, removed = 0;
-    try {
-      final root = await StorageProvider().getDirectory();
-      if (root == null) return null;
-      final downloads = Directory(p.join(root.path, 'downloads'));
-      // "<type>/<source (LANG)>/<title>" → names (without extension) inside
-      final index = <String, Set<String>>{};
-      if (await downloads.exists()) {
-        for (final t in ItemType.values) {
-          final typeDir = Directory(p.join(downloads.path, _typeFolder(t)));
-          if (!await typeDir.exists()) continue;
-          await for (final src in typeDir.list(followLinks: false)) {
-            if (src is! Directory) continue;
-            await for (final title in src.list(followLinks: false)) {
-              if (title is! Directory) continue;
-              final names = <String>{};
-              await for (final e in title.list(followLinks: false)) {
-                final base = p.basename(e.path);
-                if (e is Directory) {
-                  names.add(base.trim());
-                  files++;
-                } else if (_media.contains(p.extension(base).toLowerCase())) {
-                  names.add(p.basenameWithoutExtension(base).trim());
-                  files++;
-                }
-              }
-              index['${_typeFolder(t)}/${p.basename(src.path)}/${p.basename(title.path)}'] = names;
+  /// One pass at a time. A second caller gets the result of the running one
+  /// (0.7.5: it got null, shown as a failure with nothing in the log).
+  static Future<DownloadIndexResult?> run() {
+    return _current ??= _run().whenComplete(() {
+      _current = null;
+      running.value = false;
+    });
+  }
+
+  /// "<type>/<source (LANG)>/<title>" → name on disk → folder path, or '' for
+  /// a file. [unreadable] gets the folders that could not be listed.
+  @visibleForTesting
+  static Future<Map<String, Map<String, String>>> scan(
+    Directory downloads,
+    List<String> unreadable, {
+    bool? windows,
+  }) async {
+    Future<List<FileSystemEntity>> list(Directory d) async {
+      try {
+        return await d.list(followLinks: false).toList();
+      } on FileSystemException catch (e) {
+        unreadable.add('${d.path}: ${e.osError?.message ?? e.message}');
+        return const [];
+      }
+    }
+
+    final index = <String, Map<String, String>>{};
+    if (!await downloads.exists()) return index;
+    for (final t in ItemType.values) {
+      final typeDir = Directory(p.join(downloads.path, _typeFolder(t)));
+      if (!await typeDir.exists()) continue;
+      for (final src in (await list(typeDir)).whereType<Directory>()) {
+        for (final title in (await list(src)).whereType<Directory>()) {
+          final names = index.putIfAbsent(
+            '${_typeFolder(t)}/${yhDiskName(p.basename(src.path), windows: windows)}/${yhDiskName(p.basename(title.path), windows: windows)}',
+            () => {},
+          );
+          for (final e in await list(title)) {
+            final base = p.basename(e.path);
+            if (e is Directory) {
+              names.putIfAbsent(yhDiskName(base, windows: windows), () => e.path);
+            } else if (_media.contains(p.extension(base).toLowerCase())) {
+              names[yhDiskName(p.basenameWithoutExtension(base), windows: windows)] = '';
             }
           }
         }
       }
-      // titles that can have downloads: library + every title with a record
-      final recorded = downloadRepository.getAll();
+    }
+    return index;
+  }
+
+  static Future<DownloadIndexResult?> _run() async {
+    running.value = true;
+    final sw = Stopwatch()..start();
+    var added = 0, removed = 0;
+    try {
+      final root = await StorageProvider().getDirectory();
+      if (root == null) {
+        AppLogger.log('Download index: no download folder', logLevel: LogLevel.warning);
+        return null;
+      }
+      final unreadable = <String>[];
+      final index = await scan(Directory(p.join(root.path, 'downloads')), unreadable);
+      final files = index.values.fold<int>(0, (n, names) => n + names.length);
+      if (unreadable.isNotEmpty) {
+        AppLogger.log(
+          'Download index: ${unreadable.length} folders could not be read, e.g. ${unreadable.first}',
+          logLevel: LogLevel.warning,
+        );
+      }
+      // Titles worth reading: those with a folder on disk or a record. 0.7.5:
+      // the chapters of every library title were read, each time through the
+      // whole chapter table and on the UI thread. With thousands of titles the
+      // app froze and the pass never came to an end.
+      final recorded = await downloadRepository.getAllAsync();
       final recordedIds = {for (final d in recorded) d.id!: d};
-      final mangaIds = <int>{
-        ...mangaRepository.getFavorites().map((m) => m.id!).whereType<int>(),
+      final recordedTitles = <int>{
+        for (final c in await isar.chapters.getAll(recordedIds.keys.toList()))
+          if (c?.mangaId != null) c!.mangaId!,
       };
-      for (final d in recorded) {
-        final c = chapterRepository.findByIdSync(d.id!);
-        final mid = c?.mangaId;
-        if (mid != null) mangaIds.add(mid);
+      final titles = <int, Manga>{
+        for (final m in await isar.mangas.filter().favoriteEqualTo(true).findAll()) m.id!: m,
+      };
+      final others = recordedTitles.where((id) => !titles.containsKey(id)).toList();
+      for (final m in await isar.mangas.getAll(others)) {
+        if (m != null) titles[m.id!] = m;
       }
       final toAdd = <Chapter>[];
       final toRemove = <int>[];
-      int scannedCount = 0;
-      for (final mid in mangaIds) {
-        await Future.delayed(Duration.zero);
-        final m = mangaRepository.findById(mid);
-        if (m == null || m.name == null || m.source == null) continue;
-        if (m.isLocalArchive ?? false) continue;
-        final key =
-            '${_typeFolder(m.itemType)}/${m.source} (${(m.lang ?? '').toUpperCase()})/${m.name!.replaceForbiddenCharacters('_')}';
-        final names = index[key] ?? const <String>{};
-        for (final c in chapterRepository.getAllByMangaId(mid)) {
-          scannedCount++;
-          if (scannedCount % 20 == 0) {
-            await Future.delayed(const Duration(milliseconds: 2));
+      final pause = Stopwatch()..start();
+      for (final MapEntry(key: mid, value: m) in titles.entries) {
+        if (m.name == null || m.source == null || (m.isLocalArchive ?? false)) continue;
+        final names = index[
+            '${_typeFolder(m.itemType)}/${yhDiskName('${m.source} (${(m.lang ?? '').toUpperCase()})')}/${yhDiskName(m.name!.replaceForbiddenCharacters('_'))}'];
+        if (names == null && !recordedTitles.contains(mid)) continue;
+        for (final c in await chapterRepository.getAllByMangaIdAsync(mid)) {
+          // Let the interface draw. Counted in time: a 2 ms wait lasts about
+          // 15 ms on Windows.
+          if (pause.elapsedMilliseconds > 8) {
+            await Future.delayed(Duration.zero);
+            pause.reset();
           }
           if (c.id == null || c.name == null) continue;
-          final scan = c.scanlator?.isNotEmpty ?? false ? '${c.scanlator!.replaceForbiddenCharacters('_')}_' : '';
-          final entry = (scan + c.name!.replaceForbiddenCharacters('_')).trim();
-          final onDisk = names.contains(entry);
           final rec = recordedIds[c.id!];
-          if (onDisk && (rec == null || rec.isDownload != true) && rec?.isStartDownload != true) {
+          if (names == null && rec == null) continue;
+          final hits = names == null
+              ? const <String>[]
+              : [
+                  for (final n in yhChapterDiskNames(c.name!, c.scanlator))
+                    if (names[n] case final path?) path,
+                ];
+          if (hits.isNotEmpty) {
+            if (rec?.isDownload == true || rec?.isStartDownload == true) continue;
+            // An empty folder is a download that never got its first page.
+            if (!hits.contains('') && await _isEmpty(hits.first)) continue;
             toAdd.add(c);
-          } else if (files > 0 && !onDisk && rec?.isDownload == true) {
+          } else if (files > 0 && unreadable.isEmpty && rec?.isDownload == true) {
             if (await findDownloadedChapter(c) == null) toRemove.add(c.id!);
           }
         }
@@ -139,12 +215,11 @@ class YomiDownloadIndex {
       // permission not granted yet, SD card / OneDrive folder not mounted,
       // download location changed) must not wipe every "downloaded" mark.
       // Records are only cleared when the folder really holds downloads.
-      if (files == 0 && toRemove.isNotEmpty) {
+      if (files == 0 && recorded.any((d) => d.isDownload == true)) {
         AppLogger.log(
-          'Download index: download folder is empty or unreadable – kept ${toRemove.length} records',
+          'Download index: ${root.path} is empty or unreadable – kept the records',
           logLevel: LogLevel.warning,
         );
-        toRemove.clear();
       }
       if (toAdd.isNotEmpty || toRemove.isNotEmpty) {
         await isar.writeTxnQ(() async {
@@ -160,24 +235,29 @@ class YomiDownloadIndex {
             await isar.downloads.put(d);
             await d.chapter.save();
           }
-          for (final id in toRemove) {
-            await isar.downloads.delete(id);
-          }
+          await isar.downloads.deleteAll(toRemove);
         });
       }
       added = toAdd.length;
       removed = toRemove.length;
       await YomiPrefs.set('downloadIndexAt', DateTime.now().millisecondsSinceEpoch);
       await YomiPrefs.set('downloadIndexFiles', files);
-      if (added > 0 || removed > 0) {
-        AppLogger.log('Download index: $files on disk, +$added, -$removed', logLevel: LogLevel.warning);
-      }
-      return DownloadIndexResult(files, added, removed, sw.elapsed);
+      AppLogger.log(
+        'Download index: $files on disk, +$added, -$removed, ${sw.elapsedMilliseconds} ms',
+        logLevel: LogLevel.info,
+      );
+      return DownloadIndexResult(files, added, removed, sw.elapsed, root.path);
     } catch (e, st) {
       AppLogger.log('Download index failed: $e\n$st', logLevel: LogLevel.error);
       return null;
-    } finally {
-      _running = false;
+    }
+  }
+
+  static Future<bool> _isEmpty(String path) async {
+    try {
+      return await Directory(path).list().isEmpty;
+    } on FileSystemException {
+      return true;
     }
   }
 }
