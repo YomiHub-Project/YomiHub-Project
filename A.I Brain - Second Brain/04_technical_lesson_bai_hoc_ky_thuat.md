@@ -347,3 +347,5 @@ un_058_main.ps1) cần hỗ trợ tham số lọc bước (-RunSteps) kết hợ
 - **Bản dựng "đứng" chưa chắc là treo (28/12/2026):** Gradle ít CPU, nhật ký im. Xem `jstack <pid>` (luồng nằm ở `FileDispatcherImpl.read0` là đang đọc đĩa) và hàng đợi đĩa (`Win32_PerfFormattedData_PerfDisk_PhysicalDisk`). Lần này ổ D là đĩa cơ, hàng đợi 31 vì tác nhân khác quét tệp cùng lúc. Không dừng bản dựng khi số MB đọc vẫn tăng.
 - **Thanh ẩn bằng `height: 0` vẫn vẽ các nút con ra ngoài** nếu không đặt `clipBehavior`. Dời nút sang `bottomNavigationBar` làm lộ thanh ẩn bên dưới; phải mở màn thật để kiểm, bài kiểm bố cục không bắt được.
 - **Ngưỡng bề rộng theo dp phải thử đúng 411 dp:** 411/3 = 137 nên ngưỡng 136 bỏ lọt Note 9.
+
+- **28/12/2026, dựng Windows riêng lẻ báo `linking with x86_64-w64-mingw32-gcc failed`:** biến `CARGO_TARGET_X86_64_PC_WINDOWS_GNU_LINKER` trước đây chỉ được đặt ở bước Android, nên bước Windows chỉ chạy được khi nối sau bước đó. Nay `run_075_main.ps1` đặt ngay đầu. `-RunSteps` luôn chạy theo thứ tự cố định trong script, không theo thứ tự gõ vào.
