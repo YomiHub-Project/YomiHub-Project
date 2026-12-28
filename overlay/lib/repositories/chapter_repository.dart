@@ -87,25 +87,38 @@ class ChapterRepository {
       .mangaIdIsReadEqualTo(mangaId, false)
       .count();
 
-  // 0.7.5: counting through the `manga` link reads every chapter row and
-  // follows its link; a library with hundreds of thousands of chapters kept
-  // the statistics page loading for more than 30 s. Uses the
-  // (mangaId, isRead) index instead.
-  Future<int> countByMangaIdsIndexed(List<int> mangaIds, {bool? isRead}) async {
-    var sum = 0;
-    for (var i = 0; i < mangaIds.length; i += 200) {
-      final part = mangaIds.sublist(i, min(i + 200, mangaIds.length));
-      sum += await isar.chapters
-          .where()
-          .anyOf(
-            part,
-            (q, id) => isRead == null
-                ? q.mangaIdEqualToAnyIsRead(id)
-                : q.mangaIdIsReadEqualTo(id, isRead),
-          )
-          .count();
+  // 0.7.5: the entry id of every read (or not read) chapter of [mangaIds], from
+  // the (mangaId, isRead) index. Isar loads the row behind each index entry, so
+  // on a library with 80,000 chapters every extra pass costs seconds: ask once
+  // and count in Dart. Four queries at a time keep the storage busy.
+  Future<List<int?>> getMangaIdsByReadState(
+    List<int> mangaIds, {
+    required bool read,
+  }) async {
+    final parts = [
+      for (var i = 0; i < mangaIds.length; i += 100)
+        mangaIds.sublist(i, min(i + 100, mangaIds.length)),
+    ];
+    final out = <int?>[];
+    for (var i = 0; i < parts.length; i += 4) {
+      final found = await Future.wait([
+        for (final part in parts.sublist(i, min(i + 4, parts.length)))
+          isar.chapters
+              .where()
+              .anyOf(
+                part,
+                (q, id) => read
+                    ? q.mangaIdIsReadEqualTo(id, true)
+                    : q.mangaIdEqualToIsReadNotEqualTo(id, true),
+              )
+              .mangaIdProperty()
+              .findAll(),
+      ]);
+      for (final ids in found) {
+        out.addAll(ids);
+      }
     }
-    return sum;
+    return out;
   }
 
   int countByMangaIds(List<int> mangaIds) => isar.chapters
