@@ -2,7 +2,7 @@
 export MSYS_NO_PATHCONV=1
 ADB="$LOCALAPPDATA/Android/Sdk/platform-tools/adb.exe"; EV="audit/audit-0.7.5/evidence/tv"
 tv(){ "$ADB" -s emulator-5554 shell "$@"; }
-key(){ for k in "$@"; do case $k in U)c=19;;D)c=20;;L)c=21;;R)c=22;;OK)c=23;;B)c=4;;esac; tv input keyevent $c; sleep 0.7; done; }
+key(){ for k in "$@"; do front || return 1; case $k in U)c=19;;D)c=20;;L)c=21;;R)c=22;;OK)c=23;;B)c=4;;esac; tv input keyevent $c; sleep 0.7; done; }
 snap(){ "$ADB" -s emulator-5554 exec-out screencap -p > "$EV/PRIVATE_$1.png"; }
 # ghep luoi: sheet ten_ra cot anh1 anh2 ...
 sheet(){ python - "$EV" "$@" <<'PY'
