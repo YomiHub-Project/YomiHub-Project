@@ -351,3 +351,5 @@ un_058_main.ps1) cần hỗ trợ tham số lọc bước (-RunSteps) kết hợ
 - **28/12/2026, dựng Windows riêng lẻ báo `linking with x86_64-w64-mingw32-gcc failed`:** biến `CARGO_TARGET_X86_64_PC_WINDOWS_GNU_LINKER` trước đây chỉ được đặt ở bước Android, nên bước Windows chỉ chạy được khi nối sau bước đó. Nay `run_075_main.ps1` đặt ngay đầu. `-RunSteps` luôn chạy theo thứ tự cố định trong script, không theo thứ tự gõ vào.
 
 - **28/12/2026, tính năng "không chạy" mà mã đúng:** Lập chỉ mục tải xuống ra 0 mục vì dữ liệu thật khác giả định (vị trí lưu trỏ ổ `E:` nay là `D:`, thư mục kiểu Mihon). Đọc mã và kiểm thử tự động không thấy được; phải thử với dữ liệu thật trên máy người dùng trước khi báo đã sửa.
+- **28/12/2026, phim bị chặn DNS không mở dù máy chủ còn sống:** DNS-over-HTTPS trả nhiều địa chỉ, vài địa chỉ chết. Đừng kết luận "tên miền đã chết" từ nhật ký; dùng `curl --doh-url` thử thẳng. Cách sửa là thử nhiều địa chỉ lệch nhau 300 ms, không thử từng cái.
+- **28/12/2026, trình phát web trông đen trên ảnh chụp:** ảnh chụp toàn màn hình ẩn cửa sổ WebView2. Chụp riêng cửa sổ ứng dụng và đo âm thanh của `msedgewebview2` trước khi kết luận.
