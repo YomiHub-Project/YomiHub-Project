@@ -18,6 +18,7 @@ import 'package:mangayomi/yomihub/browser/adblock.dart';
 import 'package:mangayomi/modules/widgets/tv_pill.dart';
 import 'package:mangayomi/utils/platform_utils.dart';
 import 'package:mangayomi/yomihub/player/yomi_pip.dart';
+import 'package:mangayomi/yomihub/player/youtube_link.dart';
 
 /// YomiHub 0.1.4: plays a server through the site's own web player.
 ///
@@ -146,7 +147,7 @@ class _YomiWebPlayerState extends State<YomiWebPlayer> {
   }
 
   vid.Video get _cur => widget.servers[_i];
-  String get _url => _cur.url.substring(YomiWebPlayer.prefix.length);
+  String get _url => webPlayerPage(_cur.url.substring(YomiWebPlayer.prefix.length));
   bool get _block => YomiAdBlock.activeFor(_url);
 
   @override

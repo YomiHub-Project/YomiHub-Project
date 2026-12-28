@@ -327,9 +327,18 @@ class YomiHlsAdFilter {
           h,
         ).timeout(Duration(seconds: max(5, 25 - spent.elapsed.inSeconds)));
         if (last || r.body != null) return r;
-      } catch (_) {
+      } catch (e) {
+        // 0.7.5: the server had closed the kept connection. A new one works at
+        // once; without it the film took 17 s to start (Windows, 28/12).
+        final dropped =
+            e is HttpException &&
+            attempt == 1 &&
+            spent.elapsed < const Duration(seconds: 5);
         // A host that let the first request time out has used up the wait.
-        if (last || spent.elapsed > const Duration(seconds: 12)) rethrow;
+        if (!dropped &&
+            (last || spent.elapsed > const Duration(seconds: 12))) {
+          rethrow;
+        }
       }
       await Future<void>.delayed(Duration(milliseconds: 500 * attempt));
     }
