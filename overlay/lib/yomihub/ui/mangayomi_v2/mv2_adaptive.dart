@@ -638,6 +638,10 @@ class _Mv2AdaptiveRailState extends State<Mv2AdaptiveRail> {
                                           destination: widget.destinations[i],
                                           selected: i == clampedIndex,
                                           expanded: showRow,
+                                          iconOnly: !_isTv &&
+                                              listConstraints.maxHeight < 360 &&
+                                              widget.destinations.length * 76.0 >
+                                                  listConstraints.maxHeight,
                                           isTv: _isTv,
                                           pillColor: pillColor,
                                           selectedFg: selectedFg,
@@ -949,8 +953,12 @@ class _Mv2AdaptiveRailItem extends StatefulWidget {
     this.focusNode,
     this.autofocus = false,
     this.showFocusHighlight,
+    this.iconOnly = false,
   });
 
+  /// 0.7.5: a phone held sideways is too low for the labels; without them every
+  /// section stays visible (the name is still in the tooltip).
+  final bool iconOnly;
   final Mv2NavDestination destination;
   final bool selected;
   final bool expanded;
@@ -1076,7 +1084,9 @@ class _Mv2AdaptiveRailItemState extends State<_Mv2AdaptiveRailItem> {
         child: Row(
           children: [
             themedIcon,
-            const SizedBox(width: Mv2Space.s12),
+            // 0.7.5: a count such as 583 sticks out about 24 px past the icon
+            // and used to cover the first letters of the label.
+            const SizedBox(width: 26),
             Expanded(
               child: Text(
                 _singleLineLabel(d.label),
@@ -1096,9 +1106,9 @@ class _Mv2AdaptiveRailItemState extends State<_Mv2AdaptiveRailItem> {
       content = AnimatedContainer(
         duration: motion,
         curve: Mv2Motion.standardCurve,
-        padding: const EdgeInsets.symmetric(
+        padding: EdgeInsets.symmetric(
           horizontal: Mv2Space.s4,
-          vertical: Mv2Space.s8,
+          vertical: widget.iconOnly ? 2.0 : Mv2Space.s8,
         ),
         transform: Matrix4.identity()..scaleByDouble(pop, pop, pop, 1.0),
         transformAlignment: Alignment.center,
@@ -1130,17 +1140,20 @@ class _Mv2AdaptiveRailItemState extends State<_Mv2AdaptiveRailItem> {
               ),
               child: themedIcon,
             ),
-            const SizedBox(height: Mv2Space.s4),
-            Text(
-              d.label,
-              maxLines: 2,
-              overflow: TextOverflow.ellipsis,
-              textAlign: TextAlign.center,
-              style: tokens.text.meta.copyWith(
-                color: widget.selected ? c.fg : c.fgMuted,
-                fontWeight: widget.selected ? FontWeight.w700 : FontWeight.w500,
+            if (!widget.iconOnly) ...[
+              const SizedBox(height: Mv2Space.s4),
+              Text(
+                d.label,
+                maxLines: 2,
+                overflow: TextOverflow.ellipsis,
+                textAlign: TextAlign.center,
+                style: tokens.text.meta.copyWith(
+                  color: widget.selected ? c.fg : c.fgMuted,
+                  fontWeight:
+                      widget.selected ? FontWeight.w700 : FontWeight.w500,
+                ),
               ),
-            ),
+            ],
           ],
         ),
       );
