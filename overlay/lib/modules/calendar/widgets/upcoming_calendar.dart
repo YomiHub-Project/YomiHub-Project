@@ -1,3 +1,4 @@
+import 'package:mangayomi/yomihub/i18n/yomi_tr.dart';
 import 'dart:math';
 
 import 'package:flutter/material.dart';
@@ -53,6 +54,11 @@ class _UpcomingCalendarState extends State<UpcomingCalendar> {
       focusedDay: _focusedDay,
       locale: locale.toLanguageTag(),
       calendarFormat: _calendarFormat,
+      availableCalendarFormats: {
+        CalendarFormat.month: tr('Tháng'),
+        CalendarFormat.twoWeeks: tr('2 tuần'),
+        CalendarFormat.week: tr('Tuần'),
+      },
       startingDayOfWeek: StartingDayOfWeek.monday,
       headerStyle: HeaderStyle(
         formatButtonVisible: true,

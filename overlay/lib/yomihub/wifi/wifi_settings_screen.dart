@@ -220,18 +220,17 @@ class _WifiSettingsScreenState extends State<WifiSettingsScreen>
           ),
         ],
         bottom: TabBar(
+          isScrollable: true,
+          tabAlignment: TabAlignment.start,
           controller: _tabs,
           tabs: [
             Tab(
-              icon: const Icon(Icons.password_rounded),
               text: tr('Mật khẩu đã lưu'),
             ),
             Tab(
-              icon: const Icon(Icons.qr_code_2_rounded),
               text: tr('Khôi phục & QR'),
             ),
             Tab(
-              icon: const Icon(Icons.settings_ethernet_rounded),
               text: tr('NetSetMan'),
             ),
           ],

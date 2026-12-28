@@ -66,32 +66,7 @@ Future<(String, EpubNovel?)> getHtmlContent(
       result ??= (_buildHtml("Local epub file not found!"), null);
     }
     if (result == null) {
-      final storageProvider = StorageProvider();
-      final mangaMainDirectory = await storageProvider.getMangaMainDirectory(
-        chapter,
-      );
-      final chapterDirectory = (await storageProvider.getMangaChapterDirectory(
-        chapter,
-        mangaMainDirectory: mangaMainDirectory,
-      ))!;
-
-      // Locate the downloaded file by globbing for the single *.html in the
-      // chapter directory rather than reconstructing its name. The downloader
-      // sanitises forbidden characters to spaces while getMangaChapterDirectory
-      // uses underscores, and the old lookup used the raw chapter.name, so any
-      // title containing a colon (etc.) never matched: htmlFile.exists() was
-      // always false and offline reading fell through to the network and hung.
-      // A folder holds exactly one file, so a glob is correct regardless of
-      // which sanitiser wrote it. See #817.
-      File? localFile;
-      if (await chapterDirectory.exists()) {
-        await for (final entity in chapterDirectory.list()) {
-          if (entity is File && entity.path.toLowerCase().endsWith('.html')) {
-            localFile = entity;
-            break;
-          }
-        }
-      }
+      final localFile = await _downloadedHtml(chapter);
 
       if (localFile != null) {
         // Downloaded: render straight from disk, so it works fully offline with
@@ -107,17 +82,11 @@ Future<(String, EpubNovel?)> getHtmlContent(
         result = (_buildHtml(stripped), null);
       } else {
         // Not downloaded: fetch from the source (needs network).
-        final source = ChapterOrigins.sourceFor(chapter);
-        if (source == null) throw StateError('Chapter source is not installed');
+        final early = _prefetched.remove(chapter.id);
         final proxyServer = ref.read(androidProxyServerStateProvider);
-        final html = await withExtensionService(
-          source,
-          proxyServer,
-          (service) async => await service.getHtmlContent(
-            chapter.manga.value!.name!,
-            chapter.url!,
-          ),
-        );
+        final html =
+            (early == null ? null : await early) ??
+            await _fetchHtml(chapter, proxyServer);
         final stripped =
             html.length >= 2 && html.startsWith('"') && html.endsWith('"')
             ? html.substring(1, html.length - 1)
@@ -159,6 +128,72 @@ Future<(String, EpubNovel?)> getHtmlContent(
       }
     } catch (_) {}
     rethrow;
+  }
+}
+
+/// The downloaded chapter file, or null when it has to come from the source.
+Future<File?> _downloadedHtml(Chapter chapter) async {
+  final storageProvider = StorageProvider();
+  final mangaMainDirectory = await storageProvider.getMangaMainDirectory(
+    chapter,
+  );
+  final chapterDirectory = (await storageProvider.getMangaChapterDirectory(
+    chapter,
+    mangaMainDirectory: mangaMainDirectory,
+  ))!;
+
+  // Locate the downloaded file by globbing for the single *.html in the
+  // chapter directory rather than reconstructing its name. The downloader
+  // sanitises forbidden characters to spaces while getMangaChapterDirectory
+  // uses underscores, and the old lookup used the raw chapter.name, so any
+  // title containing a colon (etc.) never matched: htmlFile.exists() was
+  // always false and offline reading fell through to the network and hung.
+  // A folder holds exactly one file, so a glob is correct regardless of
+  // which sanitiser wrote it. See #817.
+  File? localFile;
+  if (await chapterDirectory.exists()) {
+    await for (final entity in chapterDirectory.list()) {
+      if (entity is File && entity.path.toLowerCase().endsWith('.html')) {
+        localFile = entity;
+        break;
+      }
+    }
+  }
+  return localFile;
+}
+
+Future<String> _fetchHtml(Chapter chapter, String proxyServer) {
+  final source = ChapterOrigins.sourceFor(chapter);
+  if (source == null) throw StateError('Chapter source is not installed');
+  return withExtensionService(
+    source,
+    proxyServer,
+    (service) async => await service.getHtmlContent(
+      chapter.manga.value!.name!,
+      chapter.url!,
+    ),
+  );
+}
+
+/// 0.7.5: the next chapter, fetched while the current one is being read. On a
+/// slow phone a source can need well over ten seconds for one chapter. Each
+/// entry is used once, so "reload" always asks the source again.
+final _prefetched = <int, Future<String?>>{};
+
+Future<void> prefetchHtmlContent(Chapter chapter, String proxyServer) async {
+  final id = chapter.id;
+  if (id == null || _prefetched.containsKey(id)) return;
+  try {
+    if (!chapter.manga.isLoaded) chapter.manga.loadSync();
+    if ((chapter.archivePath ?? '').isNotEmpty) return;
+    if (await _downloadedHtml(chapter) != null) return;
+    if (_prefetched.length >= 2) _prefetched.remove(_prefetched.keys.first);
+    _prefetched[id] = _fetchHtml(
+      chapter,
+      proxyServer,
+    ).then<String?>((h) => h.length < 40 ? null : h, onError: (_) => null);
+  } catch (_) {
+    // Only a head start: opening the chapter reports what is wrong.
   }
 }
 

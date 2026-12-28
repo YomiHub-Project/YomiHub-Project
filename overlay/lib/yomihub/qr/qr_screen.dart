@@ -314,11 +314,13 @@ class _YomiQrScreenState extends ConsumerState<YomiQrScreen>
       appBar: AppBar(
         title: Text(tr('Mã QR')),
         bottom: TabBar(
+          isScrollable: true,
+          tabAlignment: TabAlignment.start,
           controller: _tabs,
           tabs: [
-            Tab(icon: const Icon(Icons.qr_code_scanner), text: tr('Quét mã')),
-            Tab(icon: const Icon(Icons.qr_code_2), text: tr('Tạo mã')),
-            Tab(icon: const Icon(Icons.view_week_outlined), text: tr('Tạo mã vạch')),
+            Tab(text: tr('Quét mã')),
+            Tab(text: tr('Tạo mã')),
+            Tab(text: tr('Tạo mã vạch')),
           ],
         ),
       ),

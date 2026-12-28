@@ -2351,5 +2351,8 @@
   "Cấp quyền truy cập tệp": "Grant file access",
   "Không có quyền đọc thư mục cục bộ": "No permission to read the local folder",
   "Mở cài đặt ứng dụng": "Open app settings",
-  "Quản lý thư mục cục bộ": "Manage local folders"
+  "Quản lý thư mục cục bộ": "Manage local folders",
+  "Tháng": "Month",
+  "2 tuần": "2 weeks",
+  "Tuần": "Week"
 }

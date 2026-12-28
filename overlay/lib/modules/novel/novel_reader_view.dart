@@ -1,3 +1,4 @@
+import 'package:mangayomi/modules/more/settings/browse/providers/browse_state_provider.dart';
 import 'package:mangayomi/yomihub/i18n/yomi_tr.dart';
 import 'dart:async';
 import 'dart:io';
@@ -484,6 +485,19 @@ class _NovelWebViewState extends ConsumerState<NovelWebView>
 
   final StreamController<double> _rebuildDetail =
       StreamController<double>.broadcast();
+  Future<void> _yhPrefetchNext() async {
+    try {
+      await ref.read(getHtmlContentProvider(chapter: chapter).future);
+      if (!mounted || !_readerController.hasNextChapter) return;
+      await prefetchHtmlContent(
+        _readerController.getNextChapter(),
+        ref.read(androidProxyServerStateProvider),
+      );
+    } catch (_) {
+      // The reader itself shows why this chapter did not load.
+    }
+  }
+
   @override
   void initState() {
     _yhOpenReaders++;
@@ -510,6 +524,7 @@ class _NovelWebViewState extends ConsumerState<NovelWebView>
         _startAutoScroll();
       }
     });
+    _yhPrefetchNext();
     if (!isDesktop) SystemChrome.setEnabledSystemUIMode(SystemUiMode.immersive);
     _discordReaderSession = discordRpc?.beginReaderSession();
     discordRpc?.showChapterDetails(ref, chapter);

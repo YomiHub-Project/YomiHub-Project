@@ -2351,5 +2351,8 @@
   "Cấp quyền truy cập tệp": "授予檔案存取權限",
   "Không có quyền đọc thư mục cục bộ": "沒有權限讀取本機資料夾",
   "Mở cài đặt ứng dụng": "開啟應用程式設定",
-  "Quản lý thư mục cục bộ": "管理本機資料夾"
+  "Quản lý thư mục cục bộ": "管理本機資料夾",
+  "Tháng": "月",
+  "2 tuần": "兩週",
+  "Tuần": "週"
 }

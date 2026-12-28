@@ -1,3 +1,4 @@
+import 'package:mangayomi/yomihub/ui/yh_bottom_action.dart';
 import 'dart:isolate';
 
 import 'package:file_picker/file_picker.dart';
@@ -58,15 +59,15 @@ class _ApkInspectorScreenState extends State<ApkInspectorScreen> {
     final i = _info;
     return Scaffold(
       appBar: AppBar(title: Text(tr('Kiểm tra tệp APK tiện ích'))),
-      floatingActionButton: FloatingActionButton.extended(
+      bottomNavigationBar: YhBottomAction(child: FloatingActionButton.extended(
         onPressed: _busy ? null : _pick,
         icon: const Icon(Icons.file_open_outlined),
         label: Text(tr('Chọn tệp APK')),
-      ),
+      ),),
       body: _busy
           ? const Center(child: CircularProgressIndicator())
           : ListView(
-              padding: const EdgeInsets.only(bottom: 96),
+              padding: const EdgeInsets.only(bottom: 16),
               children: [
                 Padding(
                   padding: const EdgeInsets.all(16),

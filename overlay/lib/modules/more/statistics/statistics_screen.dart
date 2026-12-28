@@ -56,6 +56,8 @@ class _StatisticsScreenState extends ConsumerState<StatisticsScreen>
       appBar: AppBar(
         title: Text(l10n.statistics),
         bottom: TabBar(
+          isScrollable: true,
+          tabAlignment: TabAlignment.start,
           controller: _tabController,
           tabs: _visibleTabTypes.map((type) {
             return Tab(text: type.localized(l10n));

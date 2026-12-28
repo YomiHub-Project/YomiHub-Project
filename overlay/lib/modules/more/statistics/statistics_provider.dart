@@ -36,12 +36,14 @@ Future<StatisticsData> getStatistics(
 
   final totalItems = await mangaRepository.countFavoritesByItemType(itemType);
 
-  final totalChapters = await chapterRepository.countByFavoriteItemType(
-    itemType,
+  final favoriteIds = await mangaRepository.getFavoriteIds(itemType);
+  final totalChapters = await chapterRepository.countByMangaIdsIndexed(
+    favoriteIds,
   );
 
-  final readChapters = await chapterRepository.countReadByFavoriteItemType(
-    itemType,
+  final readChapters = await chapterRepository.countByMangaIdsIndexed(
+    favoriteIds,
+    isRead: true,
   );
 
   final downloadedCount = await downloadRepository

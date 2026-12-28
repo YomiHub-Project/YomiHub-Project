@@ -366,15 +366,10 @@ class _ExtensionMergeScreenState extends State<ExtensionMergeScreen> {
           ),
         ],
       ),
-      floatingActionButton: FloatingActionButton.extended(
-        onPressed: _pickCustom,
-        icon: const Icon(Icons.playlist_add_check),
-        label: Text(tr('Tự chọn tiện ích')),
-      ),
       body: _all.isEmpty
           ? Center(child: Text(tr('Không có tiện ích nào trùng tên miền. Bấm "Tự chọn tiện ích" để hợp nhất các tiện ích bất kỳ.'), textAlign: TextAlign.center))
           : ListView(
-              padding: const EdgeInsets.only(bottom: 96),
+              padding: const EdgeInsets.only(bottom: 16),
               children: [
                 Padding(
                   padding: const EdgeInsets.fromLTRB(16, 12, 16, 4),

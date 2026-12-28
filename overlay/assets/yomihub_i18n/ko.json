@@ -2351,5 +2351,8 @@
   "Cấp quyền truy cập tệp": "파일 접근 권한 허용",
   "Không có quyền đọc thư mục cục bộ": "로컬 폴더를 읽을 권한이 없습니다",
   "Mở cài đặt ứng dụng": "앱 설정 열기",
-  "Quản lý thư mục cục bộ": "로컬 폴더 관리"
+  "Quản lý thư mục cục bộ": "로컬 폴더 관리",
+  "Tháng": "월",
+  "2 tuần": "2주",
+  "Tuần": "주"
 }

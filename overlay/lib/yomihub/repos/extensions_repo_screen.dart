@@ -1,3 +1,4 @@
+import 'package:mangayomi/yomihub/ui/yh_bottom_action.dart';
 import 'package:mangayomi/yomihub/i18n/yomi_tr.dart';
 import 'dart:convert';
 
@@ -569,18 +570,18 @@ class _ExtensionsRepoScreenState extends ConsumerState<ExtensionsRepoScreen> {
                     ),
                   )
                 : ListView.builder(
-                    padding: const EdgeInsets.only(bottom: 96),
+                    padding: const EdgeInsets.only(bottom: 16),
                     itemCount: shown.length,
                     itemBuilder: (context, i) => _tile(context, shown[i]),
                   ),
           ),
         ],
       ),
-      floatingActionButton: FloatingActionButton.extended(
+      bottomNavigationBar: YhBottomAction(child: FloatingActionButton.extended(
         onPressed: () => _showAdd(context),
         icon: const Icon(Icons.add),
         label: Text(tr('Thêm')),
-      ),
+      ),),
     );
   }
 

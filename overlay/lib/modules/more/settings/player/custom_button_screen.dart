@@ -1,3 +1,4 @@
+import 'package:mangayomi/yomihub/ui/yh_bottom_action.dart';
 import 'package:mangayomi/yomihub/i18n/yomi_tr.dart';
 import 'package:flutter/material.dart';
 import 'package:mangayomi/yomihub/player/custom_buttons_gallery.dart';
@@ -53,7 +54,7 @@ class _CustomButtonScreenState extends ConsumerState<CustomButtonScreen> {
           return Padding(
             padding: const EdgeInsets.symmetric(horizontal: 15),
             child: ReorderableListView.builder(
-              padding: const EdgeInsets.only(bottom: 96),
+              padding: const EdgeInsets.only(bottom: 16),
               buildDefaultDragHandles: false,
               itemCount: data.length,
               itemBuilder: (context, index) {
@@ -160,7 +161,7 @@ class _CustomButtonScreenState extends ConsumerState<CustomButtonScreen> {
           return const ProgressCenter();
         },
       ),
-      floatingActionButton: FloatingActionButton.extended(
+      bottomNavigationBar: YhBottomAction(child: FloatingActionButton.extended(
         onPressed: () async {
           await _showEditForm(null);
         },
@@ -171,7 +172,7 @@ class _CustomButtonScreenState extends ConsumerState<CustomButtonScreen> {
             Text(l10n.add),
           ],
         ),
-      ),
+      ),),
     );
   }
 

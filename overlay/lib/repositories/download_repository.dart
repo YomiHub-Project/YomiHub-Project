@@ -38,12 +38,13 @@ class DownloadRepository {
 
   Future<int> countDownloadedByFavoriteItemType(ItemType itemType) => isar
       .downloads
+      .where()
+      .isDownloadEqualTo(true)
       .filter()
       .chapter(
         (q) =>
             q.manga((m) => m.favoriteEqualTo(true).itemTypeEqualTo(itemType)),
       )
-      .isDownloadEqualTo(true)
       .count();
 
   Stream<List<Download>> watchDownloaded() =>

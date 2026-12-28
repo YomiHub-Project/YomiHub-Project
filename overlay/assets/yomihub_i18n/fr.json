@@ -2351,5 +2351,8 @@
   "Cấp quyền truy cập tệp": "Autoriser l’accès aux fichiers",
   "Không có quyền đọc thư mục cục bộ": "Impossible de lire le dossier local (autorisation refusée)",
   "Mở cài đặt ứng dụng": "Ouvrir les paramètres de l’application",
-  "Quản lý thư mục cục bộ": "Gérer les dossiers locaux"
+  "Quản lý thư mục cục bộ": "Gérer les dossiers locaux",
+  "Tháng": "Mois",
+  "2 tuần": "2 semaines",
+  "Tuần": "Semaine"
 }
