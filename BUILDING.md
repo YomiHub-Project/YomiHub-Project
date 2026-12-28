@@ -1,8 +1,8 @@
 # Dựng YomiHub từ mã nguồn (BUILDING)
 
-Hướng dẫn cho người phát triển. Người dùng chỉ cần tải bộ cài ở [Releases](https://github.com/kiritokmn1403/YomiHub-Project/releases/latest).
+Hướng dẫn cho người phát triển. Người dùng chỉ cần tải bộ cài ở [Releases](https://github.com/YomiHub-Project/YomiHub-Project/releases/latest).
 
-> **Trạng thái 0.6.1:** repo chưa phải một dự án Flutter chạy được ngay bằng `flutter run`. Mã riêng của YomiHub nằm ở `overlay/` và được chép đè lên mã gốc Mangayomi trong một thư mục dựng riêng. Các mục đánh dấu **[cần hỏi tác giả]** là chỗ chưa được kiểm chứng trên máy sạch.
+> **Trạng thái 0.7.5:** repo chưa phải một dự án Flutter chạy được ngay bằng `flutter run`. Mã riêng của YomiHub nằm ở `overlay/` và được chép đè lên mã gốc Mangayomi trong một thư mục dựng riêng. Các mục đánh dấu **[cần hỏi tác giả]** là chỗ chưa được kiểm chứng trên máy sạch.
 
 ## 1. Cấu trúc mã
 
@@ -11,6 +11,7 @@ Hướng dẫn cho người phát triển. Người dùng chỉ cần tải bộ
 | `overlay/` | **Nguồn duy nhất được sửa**: `lib/`, `lib/yomihub/`, `android/`, `windows/`, `assets/`, `test/`, `pubspec.yaml`. Chỉ là một nửa dự án (thiếu `rust/`, `go/`, `hook/`, `proto/`, `ios/`, `l10n.yaml`, `ffigen.yaml`… – nằm ở upstream). |
 | `src/` | Mã Mangayomi upstream để đối chiếu (`src/mangayomi`, `src/mangayomi-0.9.95`, `src/mangayomi-0.9.96`). |
 | `scripts/` | PowerShell: `setup/` (cài công cụ), `sync/` (chép overlay → thư mục dựng), `build/`, `packaging/`, `pipeline/`, `release/`, `runner/`, `autosave/`, `lib/common.ps1`. |
+| `tizen/` | Bản Samsung TV (Tizen Web App, ES5): ứng dụng, dịch vụ nền `service/bridge.js`, bộ chạy tiện ích `ext/`, công cụ và bài kiểm trong `tools/`. |
 | `docs/` | Trang chủ + chính sách quyền riêng tư (GitHub Pages). |
 
 Thư mục dựng (ngoài repo, mặc định `D:\yh`, đổi bằng biến môi trường `YH_ROOT`):
@@ -26,7 +27,7 @@ Thư mục dựng (ngoài repo, mặc định `D:\yh`, đổi bằng biến môi
 | JDK | 17 (Microsoft OpenJDK) |
 | Android SDK | platform-tools, `platforms;android-35`, `android-36`, `build-tools;35.0.0`, `ndk;27.0.12077973`, `cmake;3.22.1` (`compileSdk 37` → cần thêm `platforms;android-37`) |
 | Rust | stable, host `x86_64-pc-windows-gnu` + đích `aarch64/armv7/x86_64-linux-android` |
-| MinGW-w64 | winlibs (dlltool/ld cho Rust GNU) |
+| MinGW-w64 | winlibs (dlltool/ld cho Rust GNU). **Đường dẫn không được có dấu cách**: nếu có, đặt `YH_MINGW` trỏ tới bản sao ở nơi khác, nếu không Rust báo `ld.exe: file format not recognized` |
 | Visual Studio 2022 Build Tools | "Desktop development with C++" (MSVC 19.44) – **bắt buộc** cho `flutter build windows`, script không cài |
 | Windows SDK | `signtool`, `makeappx` cho `.appxbundle` – script không cài |
 | Git | Git for Windows (script tải thêm MinGit – không cần nếu đã có git) |
@@ -39,7 +40,7 @@ Mọi lệnh chạy trong PowerShell, sau khi nạp môi trường: `. .\scripts
 
 1. **Lấy mã gốc + đồng bộ overlay** (tạo/cập nhật thư mục dựng):
    ```powershell
-   .\scripts\sync\sync_060.ps1 -Regen      # đổi số theo phiên bản; 0.6.1 dùng sync_061.ps1
+   .\scripts\sync\sync_075.ps1 -Regen      # đổi số theo phiên bản
    ```
 2. **Chạy thử khi phát triển** (sau khi đồng bộ):
    ```powershell
@@ -51,13 +52,19 @@ Mọi lệnh chạy trong PowerShell, sau khi nạp môi trường: `. .\scripts
 4. **Dựng từng nền tảng** (lệnh lõi, script đã bọc sẵn trong `scripts/build/build_<ver>*.ps1`):
    ```powershell
    # APK thường (Android 7.0+), tách ABI
-   flutter build apk --release --split-per-abi --target-platform android-arm,android-arm64,android-x64 --build-name 0.6.1 --build-number 54
+   flutter build apk --release --split-per-abi --target-platform android-arm,android-arm64,android-x64 --build-name 0.7.5 --build-number 10070
    # APK "YumiHub Android TV" (bỏ Comic, Novel, Google Play Books, Booru)
    flutter build apk ... --dart-define=IS_TV_BUILD=true "--dart-define=APP_NAME=YumiHub Android TV"
    # Windows x64
-   flutter build windows --release --build-name 0.6.1 --build-number 54
+   flutter build windows --release --build-name 0.7.5 --build-number 10070
    ```
    APK Android 6.0 dựng trong `build23` bằng `scripts\build\build_<ver>_android6.ps1`.
+
+   Samsung TV (cần Tizen Studio và hồ sơ chứng chỉ của riêng bạn): kiểm ES5 rồi đóng gói thư mục `tizen/`, bỏ `tools/` và `README_tizen.md`:
+   ```powershell
+   node tizen\tools\check_es5.mjs
+   tizen package -t wgt -s <hồ sơ chứng chỉ> -- <thư mục đã chép>
+   ```
 5. **Cả bộ phát hành:** `.\scripts\pipeline\run_<ver>_main.ps1` (sync → test → apk → tv → wintest → win → pack → a6build → a6copy → verify; chọn bước bằng `-RunSteps apk,tv`). Sản phẩm ở `output\<ver>\`.
 
 ## 4. Khóa và bí mật (không có trong repo)
@@ -69,4 +76,4 @@ Mọi lệnh chạy trong PowerShell, sau khi nạp môi trường: `. .\scripts
 
 - Windows 7/8, x86 và Windows ARM không được Flutter/Isar hỗ trợ ở cấu hình hiện tại.
 - Đường dẫn Windows dài: bật Long Paths hoặc dùng `subst Y: <thư mục>` rồi đặt `YH_ROOT=Y:`.
-- Nhiều script đời cũ (≤ 0.5.x) còn ghi cứng `D:\yh`; script 0.6.x dùng `common.ps1` (`$YH` ← `YH_ROOT`).
+- Nhiều script (cả `sync_075.ps1`, `tizen_pack_075.ps1`) còn ghi cứng `D:\yh`; các script dựng dùng `common.ps1` (`$YH` ← `YH_ROOT`).
