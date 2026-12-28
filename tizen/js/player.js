@@ -892,18 +892,37 @@
     root.YumiExtUi.resolveEpisode(extra[0], ep, function (err, found) {
       if (run !== state.pendingRun || !state.isOpen) return;
       if (err) {
+        state.pending = false;
         if (eTitle) eTitle.textContent = (ep.name || '') + ' · ' + err.message;
         showOsd();
         notify(err.message);
         return;
       }
       state.pending = false;
+      var rawServers = found && Array.isArray(found.servers) ? found.servers : [];
+      var servers = [];
+      var i;
+      for (i = 0; i < rawServers.length; i++) {
+        if (rawServers[i] && typeof rawServers[i].url === 'string' && rawServers[i].url.trim()) {
+          servers.push(rawServers[i]);
+        }
+      }
+      if (!servers.length) {
+        var message = root.YumiI18n && root.YumiI18n.getLang() === 'en'
+          ? 'The source returned no playable server'
+          : 'Nguồn không trả về máy chủ phát hợp lệ';
+        if (eTitle) eTitle.textContent = (ep.name || '') + ' · ' + message;
+        showOsd();
+        notify(message);
+        return;
+      }
+      var subtitles = found && Array.isArray(found.subtitles) ? found.subtitles : [];
       var copy = {};
       var k;
       for (k in ep) if (Object.prototype.hasOwnProperty.call(ep, k)) copy[k] = ep[k];
-      copy.url = found.servers[0].url;
-      copy.servers = found.servers;
-      copy.subtitleUrl = found.subtitles.length ? found.subtitles[0].url : '';
+      copy.url = servers[0].url;
+      copy.servers = servers;
+      copy.subtitleUrl = subtitles.length && subtitles[0] && subtitles[0].url ? subtitles[0].url : '';
       copy.resolvedAt = Date.now();
       var list = extra[1].slice(0);
       list[extra[2]] = copy;

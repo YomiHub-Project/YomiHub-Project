@@ -263,13 +263,20 @@ class _YomiWebPlayerState extends State<YomiWebPlayer> {
     }, 400);
   }
   // YouTube's mobile page starts its video muted by itself. The viewer already
-  // pressed play in the app: turn the sound on once, then leave it to them.
-  let soundAsked = false;
+  // pressed play in the app: turn the sound on, then leave it to them. The page
+  // may mute a moment after "playing" or mute again (0.7.5), so this keeps
+  // watching for 10 s, three times at most, and stops at the viewer's first tap.
+  let soundFrom = 0, soundTries = 0;
   function siteMuted(v) {
-    if (soundAsked || !v || v.tagName !== 'VIDEO') return;
+    if (!v || v.tagName !== 'VIDEO' || !started) return;
     if (!/(^|\.)youtube\.com$/.test(location.hostname)) return;
-    soundAsked = true;
-    if (v.muted && !quiet.has(v)) { quiet.add(v); soundOn(v); }
+    if (!soundFrom) {
+      soundFrom = Date.now();
+      for (const ms of [1000, 3000, 6000]) setTimeout(() => siteMuted(v), ms);
+    }
+    if (soundTries >= 3 || Date.now() - soundFrom > 10000) return;
+    if (navigator.userActivation && navigator.userActivation.hasBeenActive) return;
+    if (v.muted && !v.paused && !quiet.has(v)) { soundTries++; quiet.add(v); soundOn(v); }
   }
   function tryPlay(force) {
     if (userPaused && !force) return;

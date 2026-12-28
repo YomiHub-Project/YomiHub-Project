@@ -218,6 +218,7 @@ void main() {
         LogicalKeyboardKey.gameButtonA,
         LogicalKeyboardKey.space,
       ]) {
+        final before = holds;
         key.handle(
           _down(selectKey),
           onTap: () => taps++,
@@ -229,7 +230,7 @@ void main() {
           onLongPress: () => holds++,
         );
         expect(taps, 0);
-        expect(holds, 0);
+        expect(holds, before); // chưa nhả phím thì chưa gọi
         key.handle(
           _up(selectKey),
           onTap: () => taps++,

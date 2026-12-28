@@ -9,7 +9,7 @@ def human(n):
 lines = open(p, encoding='utf-8').read().split('\n'); miss = []
 for i, l in enumerate(lines):
     if not l.startswith('| ') or '/releases/download/v0.7.5/' not in l: continue
-    m = re.search(r'\[([^\]]+)\]\(https://github\.com/[^)]*/releases/download/v0\.7\.4/([^)]+)\)', l)
+    m = re.search(r'\[([^\]]+)\]\(https://github\.com/[^)]*/releases/download/v0\.7\.5/([^)]+)\)', l)
     if not m: miss.append(l[:80]); continue
     f = os.path.join(out, m.group(2))
     if not os.path.isfile(f):
