@@ -585,6 +585,9 @@ class _EbookReaderScreenState extends State<EbookReaderScreen> {
       backgroundColor: _bg[_theme],
       appBar: _ui
           ? AppBar(
+              // 0.7.5: the app theme has a clear bar; over a light page its
+              // title and buttons could not be seen
+              backgroundColor: Theme.of(context).scaffoldBackgroundColor,
               leading: const BackButton(),
               title: Text(
                 book == null

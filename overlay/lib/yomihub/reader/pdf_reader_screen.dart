@@ -244,6 +244,9 @@ class _PdfReaderScreenState extends State<PdfReaderScreen> {
       backgroundColor: _night ? const Color(0xFF111111) : const Color(0xFFE0E0E0),
       appBar: _ui
           ? AppBar(
+              // 0.7.5: the app theme has a clear bar; over a light page its
+              // title and buttons could not be seen
+              backgroundColor: Theme.of(context).scaffoldBackgroundColor,
               title: Text(name, overflow: TextOverflow.ellipsis),
               actions: [
                 IconButton(
