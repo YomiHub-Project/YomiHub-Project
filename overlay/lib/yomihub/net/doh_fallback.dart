@@ -109,25 +109,118 @@ class YomiDohFallback {
       // Có proxy: HttpClient tự CONNECT + TLS qua proxy.
       return Socket.startConnect(proxyHost, proxyPort);
     }
-    final ips = _blocked[uri.host.toLowerCase()];
-    final target = (ips == null || ips.isEmpty)
-        ? uri.host
-        : ips[(_rr++) % ips.length];
+    final host = uri.host.toLowerCase();
+    final ips = _blocked[host];
     final port = uri.hasPort ? uri.port : (uri.scheme == 'https' ? 443 : 80);
     if (uri.scheme == 'https') {
       // Không proxy + https: HttpClient cần socket đã TLS.
-      final task = await Socket.startConnect(target, port);
-      final secured = task.socket.then<Socket>(
-        (s) => SecureSocket.secure(s, host: uri.host),
-      );
+      final task = await _open(uri.host, host, ips, port);
+      final secured = task.socket.then<Socket>((s) async {
+        try {
+          return await SecureSocket.secure(s, host: uri.host);
+        } catch (_) {
+          _good.remove(host);
+          rethrow;
+        }
+      });
       return ConnectionTask.fromSocket(secured, task.cancel);
     }
-    return Socket.startConnect(target, port);
+    return _open(uri.host, host, ips, port);
+  }
+
+  /// The address that answered last, by host.
+  static final Map<String, String> _good = {};
+
+  /// Wait before the next address is tried beside the ones still open.
+  static const _stagger = Duration(milliseconds: 300);
+
+  /// 0.7.5: a film host had 13 addresses and some were dead. One address was
+  /// tried for 20 seconds, so the film never opened. Now the next address
+  /// starts after [_stagger] and the first one that answers is kept.
+  static Future<ConnectionTask<Socket>> _open(
+    String name,
+    String host,
+    List<String>? ips,
+    int port,
+  ) {
+    if (ips == null || ips.isEmpty) return Socket.startConnect(name, port);
+    final start = _rr++ % ips.length;
+    final good = _good[host];
+    final order = <String>{
+      if (good != null && ips.contains(good)) good,
+      for (var i = 0; i < ips.length; i++) ips[(start + i) % ips.length],
+    }.toList();
+    final won = Completer<Socket>();
+    final open = <ConnectionTask<Socket>>[];
+    Timer? timer;
+    var next = 0;
+    var failed = 0;
+
+    void stop() {
+      timer?.cancel();
+      for (final t in open) {
+        t.cancel();
+      }
+    }
+
+    late void Function() tryNext;
+
+    Future<void> one(String ip) async {
+      ConnectionTask<Socket>? task;
+      try {
+        task = await Socket.startConnect(ip, port);
+        if (won.isCompleted) {
+          task.socket.then((s) => s.destroy(), onError: (_) {});
+          task.cancel();
+          return;
+        }
+        open.add(task);
+        final s = await task.socket;
+        open.remove(task);
+        if (won.isCompleted) {
+          s.destroy();
+          return;
+        }
+        _good[host] = ip;
+        won.complete(s);
+        stop();
+      } catch (e, st) {
+        open.remove(task);
+        if (won.isCompleted) return;
+        if (++failed == order.length) {
+          timer?.cancel();
+          // The addresses may be old: ask again at the next request.
+          _good.remove(host);
+          _blocked.remove(host);
+          won.completeError(e, st);
+        } else {
+          tryNext();
+        }
+      }
+    }
+
+    tryNext = () {
+      timer?.cancel();
+      if (won.isCompleted || next >= order.length) return;
+      final ip = order[next++];
+      if (next < order.length) timer = Timer(_stagger, tryNext);
+      unawaited(one(ip));
+    };
+    tryNext();
+    return Future.value(
+      ConnectionTask.fromSocket(won.future, () {
+        if (!won.isCompleted) {
+          won.completeError(const SocketException('Connection cancelled'));
+        }
+        stop();
+      }),
+    );
   }
 
   /// Chỉ cho kiểm thử.
   static void resetForTest() {
     _blocked.clear();
+    _good.clear();
     _okUntil.clear();
     _inflight.clear();
     systemLookup = (h) =>
