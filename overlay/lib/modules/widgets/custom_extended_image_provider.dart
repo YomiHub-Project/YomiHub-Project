@@ -6,6 +6,7 @@ import 'dart:io';
 import 'dart:typed_data';
 import 'dart:ui' as ui show Codec, ImmutableBuffer;
 
+import 'package:connectivity_plus/connectivity_plus.dart';
 import 'package:extended_image_library/src/extended_image_provider.dart';
 import 'package:extended_image_library/src/platform.dart';
 import 'package:flutter/foundation.dart';
@@ -19,6 +20,7 @@ import 'package:mangayomi/utils/image_load_timeout.dart';
 import 'package:mangayomi/utils/log/logger.dart';
 import 'package:mangayomi/yomihub/a6/a6_native.dart';
 import 'package:mangayomi/yomihub/library/local_image_uri.dart';
+import 'package:mangayomi/yomihub/prefs/yomi_prefs.dart';
 import 'package:path/path.dart';
 import 'package:extended_image_library/src/network/extended_network_image_provider.dart'
     as image_provider;
@@ -125,9 +127,62 @@ class _CacheManager {
   }
 }
 
+/// Callback hook allowing an extension runtime/bridge to fetch bytes for
+/// synthetic extension-only image hosts (e.g. `damconuong-cache.local`).
+typedef ExtensionImageFetcher = Future<Uint8List?> Function(
+  Uri uri, {
+  Map<String, String>? headers,
+});
+
+const String _kImageHostBreakerPrefsKey = 'imageHostBreaker075';
+bool _isNetworkOnline = true;
+bool _breakerHydrated = false;
+Timer? _breakerPersistTimer;
+Map<String, dynamic>? _pendingBreakerSnapshot;
+StreamSubscription<List<ConnectivityResult>>? _connectivitySub;
+ExtensionImageFetcher? _extensionImageFetcher;
+
+bool _isOnlineFromResults(List<ConnectivityResult> results) =>
+    results.any((r) => r != ConnectivityResult.none);
+
+void _schedulePersistBreaker(Map<String, dynamic> snapshot) {
+  _pendingBreakerSnapshot = snapshot;
+  if (!YomiPrefs.isOpen) return;
+  _breakerPersistTimer ??= Timer(const Duration(milliseconds: 400), () {
+    _breakerPersistTimer = null;
+    final snap = _pendingBreakerSnapshot;
+    _pendingBreakerSnapshot = null;
+    if (snap == null || !YomiPrefs.isOpen) return;
+    unawaited(YomiPrefs.set(_kImageHostBreakerPrefsKey, snap));
+  });
+}
+
+void _ensureBreakerHydrated() {
+  if (_breakerHydrated || !YomiPrefs.isOpen) return;
+  _breakerHydrated = true;
+  final saved = YomiPrefs.get<Map>(_kImageHostBreakerPrefsKey, const {});
+  if (saved.isNotEmpty) {
+    _imageHostBreaker.importState(saved);
+  }
+}
+
 /// YomiHub 0.5.7 (QA3): one WARNING per host per minute for images that fail.
 /// 0.6.7: ngắt tạm host ảnh lỗi liên tục (xem [ImageHostBreaker]).
-final ImageHostBreaker _imageHostBreaker = ImageHostBreaker();
+/// 0.7.5: lưu trạng thái host hỏng qua các lần mở app (TTL 6 giờ) + bảo vệ mất
+/// mạng chung qua [Connectivity] và giới hạn số host lỗi mạng đồng thời.
+final ImageHostBreaker _imageHostBreaker = ImageHostBreaker(
+  cooldownLadder: const <Duration>[
+    Duration(seconds: 30),
+    Duration(minutes: 2),
+    Duration(minutes: 5),
+    Duration(minutes: 15),
+    Duration(minutes: 30),
+  ],
+  persistenceTtl: const Duration(hours: 6),
+  maxPersistedCooldown: const Duration(minutes: 30),
+  isOnline: () => _isNetworkOnline,
+  onChanged: _schedulePersistBreaker,
+);
 
 final ImageFailWarnLog _imageWarnLog = ImageFailWarnLog(
   emit: (line) => AppLogger.log(line, logLevel: LogLevel.warning),
@@ -139,6 +194,35 @@ class CustomExtendedNetworkImageProvider
     implements image_provider.ExtendedNetworkImageProvider {
   /// Deduplication map for in-flight image downloads to prevent multiple concurrent HTTP GET requests for the same URL
   static final Map<String, Future<Uint8List?>> _inFlightRequests = {};
+
+  /// Registers an extension bridge callback used to fetch synthetic local
+  /// image hosts (e.g. `damconuong-cache.local`). Pass `null` to clear.
+  static void registerExtensionImageFetcher(ExtensionImageFetcher? fetcher) {
+    _extensionImageFetcher = fetcher;
+  }
+
+  /// Hydrates persisted broken image hosts from [YomiPrefs] and attaches a
+  /// lightweight connectivity listener so offline conditions do not trip
+  /// per-host breakers. Safe to call multiple times.
+  static Future<void> initImageHostBreakerPersistence() async {
+    _ensureBreakerHydrated();
+    if (_connectivitySub == null) {
+      try {
+        final conn = Connectivity();
+        final current = await conn.checkConnectivity();
+        if (current.isNotEmpty) {
+          _isNetworkOnline = _isOnlineFromResults(current);
+        }
+        _connectivitySub = conn.onConnectivityChanged.listen((results) {
+          if (results.isNotEmpty) {
+            _isNetworkOnline = _isOnlineFromResults(results);
+          }
+        });
+      } catch (_) {
+        // Leave _isNetworkOnline = true when the platform channel is absent.
+      }
+    }
+  }
 
   /// Decode Base64 or URL-encoded data URI (e.g. data:image/gif;base64,...)
   static Uint8List? tryDecodeDataUri(String url) {
@@ -177,6 +261,7 @@ class CustomExtendedNetworkImageProvider
     this.imageCacheFolderName,
     this.cacheMaxAge = const Duration(days: 30),
     this.showCloudFlareError = false,
+    this.isCover = false,
   });
 
   /// The name of [ImageCache], you can define custom [ImageCache] to store this provider.
@@ -236,6 +321,10 @@ class CustomExtendedNetworkImageProvider
   final Duration? cacheMaxAge;
 
   final bool showCloudFlareError;
+
+  /// True for cover/thumbnail images, which use shorter timeouts and prefer
+  /// stale on-disk cache when the host is degraded or offline.
+  final bool isCover;
 
   /// Last network error of this provider (reason shown to the user).
   Object? _lastNetError;
@@ -340,9 +429,12 @@ class CustomExtendedNetworkImageProvider
       // Kept so the final error, if any, says why instead of just "failed" —
       // both attempts below were previously swallowing the real exception.
       Object? lastError;
+      bool networkAttempted = false;
       if (cache) {
         try {
-          final Uint8List? data = await _loadCache(key, chunkEvents, md5Key);
+          final cached = await _loadCacheWithStatus(key, chunkEvents, md5Key);
+          networkAttempted = cached.attemptedNetwork;
+          final Uint8List? data = cached.data;
           if (data != null) {
             result = await instantiateImageCodec(data, decode);
           }
@@ -354,8 +446,11 @@ class CustomExtendedNetworkImageProvider
         }
       }
 
-      // A timed-out host would just burn another full timeout on the second try.
-      if (result == null && !isImageLoadTimeout(lastError)) {
+      // A timed-out host (or a cache miss that already tried the network)
+      // must not burn a second back-to-back request.
+      if (result == null &&
+          !networkAttempted &&
+          !isImageLoadTimeout(lastError)) {
         try {
           final Uint8List? data = await _loadNetworkWithDeduplication(
             key,
@@ -415,35 +510,66 @@ class CustomExtendedNetworkImageProvider
     CustomExtendedNetworkImageProvider key,
     StreamController<ImageChunkEvent>? chunkEvents,
     String md5Key,
+  ) async => (await _loadCacheWithStatus(key, chunkEvents, md5Key)).data;
+
+  Future<({Uint8List? data, bool attemptedNetwork})> _loadCacheWithStatus(
+    CustomExtendedNetworkImageProvider key,
+    StreamController<ImageChunkEvent>? chunkEvents,
+    String md5Key,
   ) async {
+    _ensureBreakerHydrated();
     final Directory cacheImagesDirectory = await StorageProvider()
         .createCacheDirectory(imageCacheFolderName);
     Uint8List? data;
+    Uint8List? staleData;
     final File cacheFile = File(join(cacheImagesDirectory.path, md5Key));
 
     // exist, try to find cache image file
     if (await cacheFile.exists()) {
+      final now = DateTime.now();
+      bool expired = false;
       if (key.cacheMaxAge != null) {
-        final DateTime now = DateTime.now();
         final DateTime lastModified = await cacheFile.lastModified();
-        if (now.difference(lastModified) > key.cacheMaxAge!) {
-          try {
-            await cacheFile.delete();
-          } catch (_) {}
-        } else {
-          data = await cacheFile.readAsBytes();
-          // Update last modified timestamp asynchronously for LRU tracking
-          unawaited(cacheFile.setLastModified(now).catchError((_) {}));
-        }
-      } else {
-        data = await cacheFile.readAsBytes();
-        unawaited(cacheFile.setLastModified(DateTime.now()).catchError((_) {}));
+        expired = now.difference(lastModified) > key.cacheMaxAge!;
       }
-      if (data != null && data.isEmpty) {
-        data = null;
+      Uint8List? diskBytes;
+      try {
+        diskBytes = await cacheFile.readAsBytes();
+      } catch (_) {}
+      if (diskBytes != null && diskBytes.isEmpty) {
         try {
           await cacheFile.delete();
         } catch (_) {}
+      } else if (diskBytes != null) {
+        if (!expired) {
+          data = diskBytes;
+          // Update last modified timestamp asynchronously for LRU tracking
+          unawaited(cacheFile.setLastModified(now).catchError((_) {}));
+        } else {
+          // Keep expired cover/page bytes on disk until fresh bytes replace
+          // them so a degraded or offline host never leaves a cached image blank.
+          if (shouldKeepExpiredCacheFile(
+                isCover: key.isCover,
+                hasValidBytes: true,
+              ) ||
+              diskBytes.isNotEmpty) {
+            staleData = diskBytes;
+          }
+          final uri = _resolveImageUri(key);
+          final targetHost = uri == null ? '' : effectiveImageHost(uri);
+          final isHostBlocked = targetHost.isNotEmpty &&
+              _imageHostBreaker.blockedFor(targetHost) != null;
+          final isFakeHost = uri != null &&
+              isFakeLocalImageHost(uri.host) &&
+              _extensionImageFetcher == null;
+          if (shouldPreferStaleCache(
+            isHostBlocked: isHostBlocked,
+            isOffline: !_isNetworkOnline,
+            isFakeLocalHost: isFakeHost,
+          )) {
+            return (data: staleData, attemptedNetwork: false);
+          }
+        }
       }
     }
 
@@ -451,7 +577,8 @@ class CustomExtendedNetworkImageProvider
     if (data == null) {
       final existingRequest = _inFlightRequests[md5Key];
       if (existingRequest != null) {
-        return await existingRequest;
+        final fetched = await existingRequest;
+        return (data: fetched ?? staleData, attemptedNetwork: true);
       }
 
       final future = _loadNetwork(key, chunkEvents);
@@ -467,13 +594,47 @@ class CustomExtendedNetworkImageProvider
             // Evict old cache in background if needed (throttled)
             _CacheManager.evictOldestIfNeededThrottled(cacheImagesDirectory);
           } catch (_) {}
+        } else if (staleData != null) {
+          return (data: staleData, attemptedNetwork: true);
         }
+      } catch (e) {
+        if (staleData != null && e is! OperationCanceledError) {
+          return (data: staleData, attemptedNetwork: true);
+        }
+        rethrow;
       } finally {
         _inFlightRequests.remove(md5Key);
       }
     }
 
-    return data;
+    return (data: data, attemptedNetwork: data == null);
+  }
+
+  Uri? _resolveImageUri(CustomExtendedNetworkImageProvider key) {
+    String resolvedUrl = key.url.trim();
+    if (resolvedUrl.startsWith('//')) {
+      resolvedUrl = 'https:$resolvedUrl';
+    } else if (resolvedUrl.startsWith('/') ||
+        (!resolvedUrl.startsWith('http://') &&
+            !resolvedUrl.startsWith('https://'))) {
+      final ref =
+          key.headers?['Referer'] ??
+          key.headers?['referer'] ??
+          key.headers?['Origin'] ??
+          key.headers?['origin'];
+      if (ref != null && ref.isNotEmpty) {
+        final refUri = Uri.tryParse(ref);
+        if (refUri != null && refUri.hasScheme && refUri.hasAuthority) {
+          final slash = resolvedUrl.startsWith('/') ? '' : '/';
+          resolvedUrl = '${refUri.scheme}://${refUri.authority}$slash$resolvedUrl';
+        }
+      }
+    }
+    final Uri? resolved = Uri.tryParse(resolvedUrl);
+    if (resolved == null || !resolved.hasScheme || !resolved.hasAuthority) {
+      return null;
+    }
+    return resolved;
   }
 
   /// Get the image from network.
@@ -501,22 +662,48 @@ class CustomExtendedNetworkImageProvider
       }
     }
     try {
-      String resolvedUrl = key.url.trim();
-      if (resolvedUrl.startsWith('//')) {
-        resolvedUrl = 'https:$resolvedUrl';
-      } else if (resolvedUrl.startsWith('/') || (!resolvedUrl.startsWith('http://') && !resolvedUrl.startsWith('https://'))) {
-        final ref = key.headers?['Referer'] ?? key.headers?['referer'] ?? key.headers?['Origin'] ?? key.headers?['origin'];
-        if (ref != null && ref.isNotEmpty) {
-          final refUri = Uri.tryParse(ref);
-          if (refUri != null && refUri.hasScheme && refUri.hasAuthority) {
-            final slash = resolvedUrl.startsWith('/') ? '' : '/';
-            resolvedUrl = '${refUri.scheme}://${refUri.authority}$slash$resolvedUrl';
-          }
-        }
-      }
-      final Uri? resolved = Uri.tryParse(resolvedUrl);
-      if (resolved == null || !resolved.hasScheme || !resolved.hasAuthority) {
+      _ensureBreakerHydrated();
+      final Uri? resolved = _resolveImageUri(key);
+      if (resolved == null) {
         return null;
+      }
+      // 0.7.5: synthetic extension-only local hosts (e.g. damconuong-cache.local)
+      // cannot be resolved over DNS. Route through the extension bridge hook if
+      // registered, otherwise fail fast without retries or breaker pollution.
+      if (isFakeLocalImageHost(resolved.host)) {
+        final fetcher = _extensionImageFetcher;
+        if (fetcher == null) {
+          final msg =
+              'Tên miền ảnh nội bộ giả (${resolved.host}) cần tiện ích xử lý';
+          _lastNetError = msg;
+          key._lastNetError = msg;
+          AppLogger.logOnce(
+            'fake-local-img:${resolved.host.toLowerCase()}',
+            '[Ảnh] Bỏ qua tên miền nội bộ giả ${resolved.host} (chưa có cầu nối tiện ích)',
+            logLevel: LogLevel.warning,
+          );
+          return null;
+        }
+        try {
+          final limit = imageTimeoutFor(resolved, isCover: key.isCover);
+          final extBytes = await withImageTimeout(
+            fetcher(resolved, headers: key.headers),
+            host: resolved.host,
+            phase: 'extension',
+            timeout: limit,
+          );
+          if (extBytes != null && extBytes.isNotEmpty) return extBytes;
+          return null;
+        } catch (e) {
+          _lastNetError = e;
+          key._lastNetError = e;
+          AppLogger.logOnce(
+            'fake-local-img-err:${resolved.host.toLowerCase()}',
+            '[Ảnh] Không tải được ${resolved.host} qua cầu nối tiện ích: $e',
+            logLevel: LogLevel.warning,
+          );
+          return null;
+        }
       }
       final cosmeticIcon = isCosmeticIconFailure(resolved.toString());
       if (cosmeticIcon && isKnownFailedIconUrl(resolved.toString())) {
@@ -530,7 +717,14 @@ class CustomExtendedNetworkImageProvider
         key._lastNetError = msg;
         return null;
       }
-      final StreamedResponse? response = await _tryGetResponse(resolved);
+      final StreamedResponse? response = await _tryGetResponse(
+        resolved,
+        isCover: key.isCover,
+      );
+
+      if (response != null) {
+        _imageHostBreaker.noteHttpResponse(response.statusCode);
+      }
 
       if (response == null || response.statusCode != HttpStatus.ok) {
         yhA6Diag('img ${resolved.host} HTTP ${response?.statusCode} ${response?.headers['server'] ?? ''} ${response?.headers['content-type'] ?? ''}');
@@ -544,7 +738,7 @@ class CustomExtendedNetworkImageProvider
         _imageWarnLog.record(logImageHost(resolved.toString()), '${logImageHost(resolved.toString())} $httpErr');
         if (targetHost.isNotEmpty &&
             ImageHostBreaker.countsAsHostFailure(response?.statusCode) &&
-            _imageHostBreaker.fail(targetHost)) {
+            _imageHostBreaker.fail(targetHost, statusCode: response?.statusCode)) {
           final dur = _imageHostBreaker.lastCooldownFor(targetHost);
           final lvl = _imageHostBreaker.tripLevel(targetHost);
           final durLabel = dur.inMinutes >= 1
@@ -563,10 +757,11 @@ class CustomExtendedNetworkImageProvider
       final BytesBuilder bytesBuilder = BytesBuilder(copy: false);
       int received = 0;
 
+      final recvLimit = imageTimeoutFor(resolved, isCover: key.isCover);
       await for (final chunk in response.stream.timeout(
-        imageTimeoutFor(resolved),
+        recvLimit,
         onTimeout: (sink) => sink.addError(
-          ImageLoadTimeoutException(resolved.host, imageTimeoutFor(resolved), phase: 'receive'),
+          ImageLoadTimeoutException(resolved.host, recvLimit, phase: 'receive'),
         ),
       )) {
         bytesBuilder.add(chunk);
@@ -627,9 +822,9 @@ class CustomExtendedNetworkImageProvider
         logImageHost(key.url),
         e is ImageLoadTimeoutException ? e : '${key.url} $e',
       );
-      final keyUri = Uri.tryParse(key.url.trim());
+      final keyUri = _resolveImageUri(key);
       final failedHost = keyUri == null ? '' : effectiveImageHost(keyUri);
-      if (failedHost.isNotEmpty && _imageHostBreaker.fail(failedHost)) {
+      if (failedHost.isNotEmpty && _imageHostBreaker.fail(failedHost, statusCode: null)) {
         final dur = _imageHostBreaker.lastCooldownFor(failedHost);
         final lvl = _imageHostBreaker.tripLevel(failedHost);
         final durLabel = dur.inMinutes >= 1
@@ -658,7 +853,10 @@ class CustomExtendedNetworkImageProvider
   ///    response): retried once through DNS-over-HTTPS;
   ///  * Cloudflare challenge on the image host: handled by MClient (cookie +
   ///    matching User-Agent, see YomiCf).
-  Future<StreamedResponse> _getResponse(Uri resolved) async {
+  Future<StreamedResponse> _getResponse(
+    Uri resolved, {
+    bool isCover = false,
+  }) async {
     final base = <String, String>{
       ...?headers,
       'Accept-Encoding': 'gzip, deflate, br',
@@ -674,6 +872,7 @@ class CustomExtendedNetworkImageProvider
       resolved,
       priorHostFailures:
           targetHost.isEmpty ? 0 : _imageHostBreaker.failCountFor(targetHost),
+      isCover: isCover,
     );
     Future<StreamedResponse> send(
       Map<String, String> h, {
@@ -759,11 +958,14 @@ class CustomExtendedNetworkImageProvider
   }
 
   // Http get with cancel, exponential backoff retry
-  Future<StreamedResponse?> _tryGetResponse(Uri resolved) async {
+  Future<StreamedResponse?> _tryGetResponse(
+    Uri resolved, {
+    bool isCover = false,
+  }) async {
     cancelToken?.throwIfCancellationRequested();
 
     int attempt = 0;
-    final limit = imageTimeoutFor(resolved); // 0.6.2: cổng Kotatsu chờ lâu hơn
+    final limit = imageTimeoutFor(resolved, isCover: isCover); // 0.6.2: cổng Kotatsu chờ lâu hơn; 0.7.5: ảnh bìa ngắn hơn
     final deadline = DateTime.now().add(limit);
     while (attempt < retries) {
       try {
@@ -774,7 +976,7 @@ class CustomExtendedNetworkImageProvider
         return await CancellationTokenSource.register(
           cancelToken,
           withImageTimeout(
-            _getResponse(resolved),
+            _getResponse(resolved, isCover: isCover),
             host: resolved.host,
             timeout: remaining,
           ),

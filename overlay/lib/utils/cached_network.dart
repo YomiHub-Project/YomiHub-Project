@@ -50,6 +50,7 @@ ImageProvider coverProvider(
       headers: headers,
       cache: cache,
       cacheMaxAge: cacheMaxAge,
+      isCover: true,
     ),
     maxBytes: maxBytes,
   );
@@ -64,6 +65,7 @@ Widget cachedNetworkImage({
   AlignmentGeometry? alignment,
   bool useCustomNetworkImage = true,
   bool suppressRepeatedFailures = false,
+  bool isCover = true,
   Widget errorWidget = const Icon(Icons.error, size: 50),
 }) {
   final suppress = suppressRepeatedFailures || isCosmeticIconFailure(imageUrl);
@@ -72,7 +74,11 @@ Widget cachedNetworkImage({
   }
   return ExtendedImage(
     image: useCustomNetworkImage
-        ? CustomExtendedNetworkImageProvider(imageUrl, headers: headers)
+        ? CustomExtendedNetworkImageProvider(
+            imageUrl,
+            headers: headers,
+            isCover: isCover,
+          )
         : ExtendedNetworkImageProvider(imageUrl, headers: headers),
     width: width,
     height: height,
@@ -100,6 +106,7 @@ Widget cachedCompressedNetworkImage({
   required BoxFit? fit,
   AlignmentGeometry? alignment,
   bool useCustomNetworkImage = true,
+  bool isCover = true,
   Widget errorWidget = const Icon(Icons.error, size: 50),
   int maxBytes = 5 << 10,
 }) {
@@ -110,7 +117,11 @@ Widget cachedCompressedNetworkImage({
   return ExtendedImage(
     image: ExtendedResizeImage(
       useCustomNetworkImage
-          ? CustomExtendedNetworkImageProvider(imageUrl, headers: headers)
+          ? CustomExtendedNetworkImageProvider(
+              imageUrl,
+              headers: headers,
+              isCover: isCover,
+            )
           : ExtendedNetworkImageProvider(imageUrl, headers: headers),
       maxBytes: maxBytes,
     ),

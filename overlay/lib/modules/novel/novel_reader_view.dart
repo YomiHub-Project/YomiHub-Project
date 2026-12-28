@@ -2541,6 +2541,7 @@ class _NovelWebViewState extends ConsumerState<NovelWebView>
         width: null,
         height: null,
         fit: BoxFit.contain,
+        isCover: false,
         errorWidget: _yhImageError(src.split('/').last),
       ),
     );

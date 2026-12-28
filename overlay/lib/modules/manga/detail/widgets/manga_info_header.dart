@@ -515,6 +515,7 @@ class _MangaInfoHeaderState extends ConsumerState<MangaInfoHeader> {
                   widget.manga.imageUrl ??
                   "",
             ),
+            isCover: true,
             headers: widget.manga.isLocalArchive!
                 ? null
                 : ref.watch(
