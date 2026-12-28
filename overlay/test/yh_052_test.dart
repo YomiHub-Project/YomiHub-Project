@@ -11,7 +11,8 @@ import 'package:mangayomi/yomihub/win/win_diag.dart';
 import 'package:mangayomi/services/crash_report.dart';
 import 'package:path/path.dart' as p;
 
-String _read(String path) => File(path).readAsStringSync();
+String _read(String path) =>
+    File(path).readAsStringSync().replaceAll("\r\n", "\n");
 
 // 0.5.3: the website extensions moved to the Kiritokmn Extension Repo
 // (sources-yomihub/); older checkouts still have them in assets/.

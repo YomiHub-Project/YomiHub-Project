@@ -380,10 +380,14 @@ void main() {
       expect(kt, contains('Build.VERSION.SDK_INT > 29'));
       expect(kt, contains('"enable-impeller", false'));
       // must run before the Flutter fragment is created
+      final call = kt.indexOf(
+        'yhUseLegacyVideoTextures()',
+        kt.indexOf('override fun onCreate('),
+      );
+      expect(call, greaterThan(0));
       expect(
-        kt.indexOf('yhUseLegacyVideoTextures()\n        super.onCreate') > 0 ||
-            kt.indexOf('yhUseLegacyVideoTextures()\r\n        super.onCreate') > 0,
-        isTrue,
+        kt.indexOf('super.onCreate(savedInstanceState)'),
+        greaterThan(call),
       );
     });
   });

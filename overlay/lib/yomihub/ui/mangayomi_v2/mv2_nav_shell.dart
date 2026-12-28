@@ -866,7 +866,15 @@ class _Mv2FloatingNavBarState extends State<Mv2FloatingNavBar> {
                     heightFactor: 1,
                     child: ConstrainedBox(
                       constraints: BoxConstraints(maxWidth: outer.maxWidth),
-                      child: IntrinsicWidth(child: _bar(context, height, null)),
+                      // 0.7.5: labels wider than the screen shrink the bar
+                      // instead of pushing buttons off its edge.
+                      child: FittedBox(
+                        fit: BoxFit.scaleDown,
+                        alignment: Alignment.bottomCenter,
+                        child: IntrinsicWidth(
+                          child: _bar(context, height, null),
+                        ),
+                      ),
                     ),
                   )
                 : _bar(context, height, outer.maxWidth),

@@ -19,7 +19,8 @@ import 'package:mangayomi/yomihub/app_identity.dart';
 import 'package:mangayomi/yomihub/player/player_net.dart';
 import 'package:mangayomi/modules/more/settings/player/providers/player_decoder_state_provider.dart';
 
-String _read(String path) => File(path).readAsStringSync();
+String _read(String path) =>
+    File(path).readAsStringSync().replaceAll("\r\n", "\n");
 
 /// Emulates the session & token-aware coordinator and save logic from AnimePlayerView
 class ResumeCoordinatorSimulator {
