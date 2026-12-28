@@ -105,7 +105,8 @@ if (-not $cert) {
         -TextExtension @("2.5.29.37={text}1.3.6.1.5.5.7.3.3")
 }
 
-$pfxPass = "YomiHub2026"
+# The PFX only lives while this script signs: random password, file removed below.
+$pfxPass = [guid]::NewGuid().ToString("N")
 $secPass = ConvertTo-SecureString -String $pfxPass -Force -AsPlainText
 $pfxPath = "$YH\buildwin\yomihub_appx.pfx"
 Export-PfxCertificate -Cert $cert -FilePath $pfxPath -Password $secPass | Out-Null
@@ -143,6 +144,7 @@ if ($LASTEXITCODE -ne 0) { throw "makeappx bundle failed (exit $LASTEXITCODE)" }
 Say "Signing $bundlePath"
 & $signtool sign /fd SHA256 /a /f $pfxPath /p $pfxPass $bundlePath
 if ($LASTEXITCODE -ne 0) { throw "signtool sign failed on .appxbundle (exit $LASTEXITCODE)" }
+Remove-Item -LiteralPath $pfxPath -Force -ErrorAction SilentlyContinue
 
 # 9) Helper install scripts
 $installBat = "$out\Install-YomiHub.bat"

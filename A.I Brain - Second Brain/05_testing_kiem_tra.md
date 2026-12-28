@@ -4,7 +4,7 @@
 - `dart analyze` các tệp đã sửa (0 lỗi) → test mới `overlay/test/yh_<ver>_*_test.dart` + test hồi quy liên quan, chạy qua job `pending_fast` (không chạy 2 `flutter test` cùng lúc trên một thư mục dựng).
 - Bước `test` của dây chuyền chạy toàn bộ bộ test; test mạng (vd. Website Scan) có thể trượt do mạng → đọc mục "Failing tests" trong log trước khi kết luận lỗi mã.
 - Lần biên dịch test đầu (Windows MSVC) mất 5–7 phút → job test đặt `# timeout: 15–20`.
-- i18n: kiểm đối xứng 18 tệp bằng Python/Node `json` (không dùng `ConvertFrom-Json` của PowerShell – không phân biệt hoa/thường).
+- i18n: kiểm đối xứng 66 tệp bằng Python/Node `json` (không dùng `ConvertFrom-Json` của PowerShell – không phân biệt hoa/thường).
 
 ## 2. Thiết bị thật Android – Samsung Galaxy Note 9 (SM-N960N, Android 10)
 - **Note 9 không có khoá màn hình (chủ dự án, 24/12/2026: "Máy Note 9 có khoá màn hình đâu, sau cứ thế mà mở").** Màn hình tắt thì tự bật (`adb -s <serial> shell input keyevent KEYCODE_WAKEUP`) rồi vuốt lên, không nhắn chủ dự án mở giúp. Nếu một ngày máy đòi PIN, hình vẽ hoặc vân tay thì dừng và báo, không nhập gì.

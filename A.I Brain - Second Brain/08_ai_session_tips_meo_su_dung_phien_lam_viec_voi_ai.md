@@ -33,3 +33,4 @@
 - Yêu cầu quyền đang chờ mà chủ dự án gửi tin mới/ngắt → yêu cầu bị huỷ ("not completed"), không phải bị từ chối → xin lại khi cần.
 - Lời nhắc `send_later` đã nổ trước khi xoá vẫn có thể giao vào phiên sau đó – đọc ReadNotifications, nếu việc đã xong thì chỉ ghi nhận, không đặt lại.
 - Ô chat Electron (Antigravity, Copilot) không gõ được ở chế độ nền → `app_release` rồi dùng công cụ toàn màn hình (bấm biểu tượng thanh tác vụ, bấm ô nhập, Ctrl+V, kiểm ảnh trước khi gửi).
+- **Gõ qua clipboard có thể dán nhầm (28/12/2026):** chủ dự án sao chép tin nhắn đúng lúc Claude gõ vào Copilot, nên ô nhập nhận tin của chủ dự án. Luôn chụp ô nhập và đọc lại TRƯỚC khi gửi, không gộp gõ và gửi vào một lượt.

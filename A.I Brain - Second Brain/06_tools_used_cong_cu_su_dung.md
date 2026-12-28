@@ -13,7 +13,7 @@ Ghi lại các công cụ Claude/tác nhân đã dùng để làm YomiHub, cách
 | `scripts/autosave/autosave_progress_<ver>.ps1` | Tự commit + push tiến độ mỗi 3 phút (chạy nền) | Dừng: tạo `jobs/STOP_AUTOSAVE`; tự dừng sau 8 giờ; log `logs/autosave_<ver>.txt`. |
 | Toolchain trên máy | Flutter 3.47.6 / Dart 3.13.5, MSVC 19.44, Gradle 9.3.1, Android SDK (adb, aapt2), Rust (cargokit), Java (M-Extension-Server), `D:\yh` (pub-cache, tools, build, buildwin, build23) | `D:\yh\build\mangayomi` (Android), `D:\yh\buildwin\mangayomi` (Windows), `D:\yh\build23\mangayomi` (Android 6) là bản sao — chỉ sửa `overlay/`. |
 | `adb` (Samsung Galaxy Note 9 SM-N960N, Android 10, serial trong `q059_dev.ps1`) | Cài APK, chạy kịch bản chạm, chụp màn hình, quay video, kéo nhật ký `/sdcard/YomiHub/logs.txt` | Chụp bằng `screencap -p` + `pull` (không `exec-out >` trong PS5). Chụp/dump kiểm tra màn hình trước chuỗi chạm (hộp thoại Google có thể đè lên). |
-| Python 3 trong VM (json, PIL), `iconv`, `sed` | Sửa i18n 18 ngôn ngữ (dùng `json`, không ConvertFrom-Json của PS), xử lý log, ghép ảnh | Giữ BOM/CRLF khi sửa script .ps1 (đọc/ghi dạng byte). |
+| Python 3 trong VM (json, PIL), `iconv`, `sed` | Sửa i18n 66 tệp ngôn ngữ (dùng `json`, không ConvertFrom-Json của PS), xử lý log, ghép ảnh | Giữ BOM/CRLF khi sửa script .ps1 (đọc/ghi dạng byte). |
 
 ## 2. Điều khiển giao diện máy tính
 | Công cụ | Dùng để | Lưu ý |

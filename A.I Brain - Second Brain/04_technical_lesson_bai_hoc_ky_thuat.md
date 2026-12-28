@@ -344,3 +344,6 @@ un_058_main.ps1) cần hỗ trợ tham số lọc bước (-RunSteps) kết hợ
 ## Bổ sung 28/12/2026 (0.7.5 – nhật ký cài tiện ích)
 - **Lỗi bị nuốt ở tầng gom kho:** `refreshExtensionRepos` bắt lỗi từng kho rồi trả về bình thường, nên nút Cài tưởng đã xong. Cách chắc chắn là kiểm kết quả sau khi chạy (tiện ích có mã trong máy chưa), không chỉ dựa vào `catch`.
 - `logOnce` cho lỗi mạng làm lần bấm cài thứ hai trong cùng phiên không để lại dấu vết.
+- **Bản dựng "đứng" chưa chắc là treo (28/12/2026):** Gradle ít CPU, nhật ký im. Xem `jstack <pid>` (luồng nằm ở `FileDispatcherImpl.read0` là đang đọc đĩa) và hàng đợi đĩa (`Win32_PerfFormattedData_PerfDisk_PhysicalDisk`). Lần này ổ D là đĩa cơ, hàng đợi 31 vì tác nhân khác quét tệp cùng lúc. Không dừng bản dựng khi số MB đọc vẫn tăng.
+- **Thanh ẩn bằng `height: 0` vẫn vẽ các nút con ra ngoài** nếu không đặt `clipBehavior`. Dời nút sang `bottomNavigationBar` làm lộ thanh ẩn bên dưới; phải mở màn thật để kiểm, bài kiểm bố cục không bắt được.
+- **Ngưỡng bề rộng theo dp phải thử đúng 411 dp:** 411/3 = 137 nên ngưỡng 136 bỏ lọt Note 9.
