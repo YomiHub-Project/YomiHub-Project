@@ -1,0 +1,15 @@
+# Việc cần làm
+
+Các hạng mục còn mở cho các phiên bản tiếp theo:
+
+- [ ] Ứng dụng phụ thuộc trực tiếp vào 7 package plugin (hiện mã vẫn dựng từ mã nguồn chính; dữ liệu plugin đã tải/cập nhật được).
+- [ ] Đăng nhập Microsoft/Dropbox/TeraBox bằng tài khoản không cần Client ID: chờ đăng ký ứng dụng của nhà phát triển (Azure, Dropbox production, TeraBox Open Platform).
+- [ ] Đưa YumiHub Samsung TV lên Samsung Apps (hiện gói `.wgt` chỉ cài được trên TV có DUID trong chứng chỉ) và thử trên TV thật.
+- [ ] Windows ARM64 gốc (Flutter/Isar/`libmpv`/JRE chưa có bản nhị phân ARM64 gốc; gói x64 chạy qua giả lập trên Windows 11 ARM64).
+- [ ] Android 6: một số nguồn vẫn bị giới hạn TLS.
+- [ ] Giao diện Mangayomi v0.9.96 nguyên khối (cần Flutter 3.50) và nâng Isar 4.
+- [ ] Yomihon đọc dọc (Tate-gaki), Nyora làm kho nguồn.
+
+Đề xuất mới: mở [Issue](https://github.com/YomiHub-Project/YomiHub-Project/issues).
+
+Quay lại [README](README.md).
