@@ -51,22 +51,54 @@ class LibraryHubTabBar extends StatelessWidget {
                   borderRadius: BorderRadius.circular(ShioriShape.pill),
                 )
               : null,
-          child: Row(
-            children: [
-              for (final t in tabs)
-                Expanded(child: _tab(context, scheme, t, t.route == current)),
-            ],
+          child: LayoutBuilder(
+            builder: (context, box) {
+              final widths = [for (final t in tabs) _labelWidth(context, t)];
+              final slot = box.maxWidth / (tabs.isEmpty ? 1 : tabs.length);
+              // icon 19 + gap 6 + the pill's own padding
+              final roomy = widths.every((w) => w + 25 + 12 <= slot);
+              return Row(
+                children: [
+                  for (final (i, t) in tabs.indexed)
+                    Expanded(
+                      flex: roomy ? 1 : (widths[i] + 16).round(),
+                      child: _tab(context, scheme, t, t.route == current, roomy),
+                    ),
+                ],
+              );
+            },
           ),
         ),
       ),
     );
   }
 
+  /// Width of the label in the bold style of the selected tab.
+  double _labelWidth(BuildContext context, LibraryHubTab t) {
+    final painter = TextPainter(
+      text: TextSpan(
+        text: t.label,
+        style: DefaultTextStyle.of(
+          context,
+        ).style.merge(const TextStyle(fontWeight: FontWeight.w700)),
+      ),
+      maxLines: 1,
+      textDirection: Directionality.of(context),
+      textScaler: MediaQuery.textScalerOf(context),
+    )..layout();
+    final width = painter.width;
+    painter.dispose();
+    return width;
+  }
+
+  /// 0.7.5: with [roomy] false the four names were cut to "Phim & ..." on a
+  /// phone. The icons go, and the whole name is scaled down to its slot.
   Widget _tab(
     BuildContext context,
     ColorScheme scheme,
     LibraryHubTab t,
     bool selected,
+    bool roomy,
   ) {
     final fg = selected
         ? (pill ? scheme.primary : scheme.primary)
@@ -104,16 +136,25 @@ class LibraryHubTabBar extends StatelessWidget {
             child: Row(
               mainAxisAlignment: MainAxisAlignment.center,
               children: [
-                Icon(selected ? t.selectedIcon : t.icon, size: 19, color: fg),
-                const SizedBox(width: 6),
+                if (roomy) ...[
+                  Icon(selected ? t.selectedIcon : t.icon, size: 19, color: fg),
+                  const SizedBox(width: 6),
+                ],
                 Flexible(
-                  child: Text(
-                    t.label,
-                    maxLines: 1,
-                    overflow: TextOverflow.ellipsis,
-                    style: TextStyle(
-                      color: fg,
-                      fontWeight: selected ? FontWeight.w700 : FontWeight.w500,
+                  child: Padding(
+                    padding: EdgeInsets.symmetric(horizontal: roomy ? 0 : 4),
+                    child: FittedBox(
+                      fit: BoxFit.scaleDown,
+                      child: Text(
+                        t.label,
+                        maxLines: 1,
+                        style: TextStyle(
+                          color: fg,
+                          fontWeight: selected
+                              ? FontWeight.w700
+                              : FontWeight.w500,
+                        ),
+                      ),
                     ),
                   ),
                 ),
