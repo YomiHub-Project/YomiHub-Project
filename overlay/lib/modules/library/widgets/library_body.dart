@@ -13,6 +13,7 @@ import 'package:mangayomi/modules/widgets/error_text.dart';
 import 'package:mangayomi/modules/widgets/progress_center.dart';
 import 'package:mangayomi/providers/l10n_providers.dart';
 import 'package:mangayomi/services/library_updater.dart';
+import 'package:mangayomi/yomihub/library/library_template.dart';
 
 /// Displays the library body content for a given category (or uncategorized).
 ///
@@ -44,6 +45,10 @@ class LibraryBody extends ConsumerWidget {
   /// 0.6.6 (A7): sort chosen for this category only (null = library setting).
   final int? sortOverride;
 
+  /// 0.7.5 ("Mẫu Thư Viện"): một hàng bìa cuộn ngang thay cho lưới. Kéo để làm
+  /// mới do trang bên ngoài lo (hàng ngang không cuộn dọc được).
+  final double? stripCardWidth;
+
   const LibraryBody({
     super.key,
     required this.itemType,
@@ -67,6 +72,7 @@ class LibraryBody extends ConsumerWidget {
     required this.ignoreFiltersOnSearch,
     required this.sourceIds,
     this.sortOverride,
+    this.stripCardWidth,
   });
 
   @override
@@ -122,7 +128,12 @@ class LibraryBody extends ConsumerWidget {
         );
 
         if (entries.isEmpty) {
-          return Center(child: Text(l10n.empty_library));
+          return Center(
+            child: Padding(
+              padding: EdgeInsets.all(stripCardWidth == null ? 0 : 24),
+              child: Text(l10n.empty_library),
+            ),
+          );
         }
 
         final badgeStats = (reverse && sortType == 3)
@@ -149,6 +160,31 @@ class LibraryBody extends ConsumerWidget {
                     )
                   : entries.reversed.toList()
             : entries;
+        if (stripCardWidth != null) {
+          return LibraryGridViewWidget(
+            entriesManga: entriesManga,
+            isCoverOnlyGrid: displayType == DisplayType.coverOnlyGrid,
+            isComfortableGrid:
+                displayType == DisplayType.comfortableGrid ||
+                displayType == DisplayType.list,
+            continueReaderBtn: continueReaderBtn,
+            downloadedChapter: downloadedChapter,
+            language: language,
+            sourceBadge: sourceBadge,
+            mangaIdsList: mangaIdsList,
+            localSource: localSource,
+            itemType: itemType,
+            settings: settings,
+            stripCardWidth: stripCardWidth,
+            scrollKey: PageStorageKey<String>(
+              yhLibraryStripKey(
+                itemType,
+                categoryId: categoryId,
+                withoutCategories: withoutCategories,
+              ),
+            ),
+          );
+        }
         return RefreshIndicator(
           onRefresh: () async {
             await updateLibrary(
@@ -167,6 +203,14 @@ class LibraryBody extends ConsumerWidget {
                   mangaIdsList: mangaIdsList,
                   localSource: localSource,
                   settings: settings,
+                  scrollKey: PageStorageKey<String>(
+                    yhLibraryVerticalKey(
+                      itemType,
+                      categoryId: categoryId,
+                      withoutCategories: withoutCategories,
+                      isList: true,
+                    ),
+                  ),
                 )
               : LibraryGridViewWidget(
                   entriesManga: entriesManga,
@@ -180,6 +224,13 @@ class LibraryBody extends ConsumerWidget {
                   localSource: localSource,
                   itemType: itemType,
                   settings: settings,
+                  scrollKey: PageStorageKey<String>(
+                    yhLibraryVerticalKey(
+                      itemType,
+                      categoryId: categoryId,
+                      withoutCategories: withoutCategories,
+                    ),
+                  ),
                 ),
         );
       },

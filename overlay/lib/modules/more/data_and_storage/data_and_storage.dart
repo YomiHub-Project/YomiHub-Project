@@ -53,6 +53,10 @@ class DataAndStorage extends ConsumerWidget {
     final l10n = l10nLocalizations(context)!;
     final compression = ref.watch(backupCompressionLevelProvider);
     final backupEncryptionEnabled = ref.watch(backupEncryptionEnabledProvider);
+    final missingLocation = !backupSync &&
+        downloadLocationState.$2.isNotEmpty &&
+        !Directory(downloadLocationState.$2).existsSync();
+    final movedLocation = missingLocation ? yhMovedDrive(downloadLocationState.$2) : null;
     return Scaffold(
       appBar: AppBar(
         title: Text(backupSync ? tr('Sao Lưu & Đồng Bộ') : l10n.data_and_storage),
@@ -74,8 +78,16 @@ class DataAndStorage extends ConsumerWidget {
                     value: YomiPrefs.downloadIndexing,
                     onChanged: (value) => YomiPrefs.set('downloadIndexing', value),
                   ),
-                  ListTile(
+                  ValueListenableBuilder<bool>(
+                    valueListenable: YomiDownloadIndex.running,
+                    builder: (context, running, _) => ListTile(
                     leading: const Icon(Icons.refresh),
+                    trailing: running
+                        ? const SizedBox.square(
+                            dimension: 20,
+                            child: CircularProgressIndicator(strokeWidth: 2),
+                          )
+                        : null,
                     title: Text(tr('Lập chỉ mục ngay')),
                     subtitle: Text(
                       YomiDownloadIndex.lastRun == 0
@@ -91,6 +103,10 @@ class DataAndStorage extends ConsumerWidget {
                       yhToastText(
                         text: r == null
                             ? tr('Không lập chỉ mục được (xem Nhật ký ứng dụng)')
+                            : r.files == 0 && missingLocation
+                            ? '${downloadLocationState.$2}\n${tr('Thư mục này không còn tồn tại (thẻ nhớ đã tháo hoặc đổi?) – chọn lại vị trí tải xuống.')}'
+                            : r.files == 0
+                            ? tr('Chưa thấy mục tải xuống nào trong {p0}', {'p0': r.folder})
                             : tr('Xong: {n} mục trên máy, thêm {a}, gỡ {r} ({s} giây)', {
                                 'n': r.files,
                                 'a': r.added,
@@ -99,6 +115,7 @@ class DataAndStorage extends ConsumerWidget {
                               }),
                       );
                     },
+                  ),
                   ),
                 ],
               ),
@@ -189,20 +206,33 @@ class DataAndStorage extends ConsumerWidget {
                   // 0.5.2: a custom folder on a removed/replaced SD card
                   // (Note 9: /storage/7563-670C gone, card now 0000-0000)
                   // silently broke downloads - say so under the path.
-                  final missing = downloadLocationState.$2.isNotEmpty &&
-                      !Directory(downloadLocationState.$2).existsSync();
                   return Text(
-                    missing
+                    missingLocation
                         ? '$loc\n${tr('Thư mục này không còn tồn tại (thẻ nhớ đã tháo hoặc đổi?) – chọn lại vị trí tải xuống.')}'
                         : loc,
                     style: TextStyle(
                       fontSize: 11,
-                      color: missing ? Colors.red : context.secondaryColor,
+                      color: missingLocation ? Colors.red : context.secondaryColor,
                     ),
                   );
                 },
               ),
             ),
+            // 0.7.5: the same folder is there under another drive letter.
+            if (movedLocation != null)
+              Align(
+                alignment: AlignmentDirectional.centerStart,
+                child: Padding(
+                  padding: const EdgeInsets.symmetric(horizontal: 12),
+                  child: OutlinedButton.icon(
+                    icon: const Icon(Icons.drive_file_move_outline),
+                    label: Text(movedLocation),
+                    onPressed: () => ref
+                        .read(downloadLocationStateProvider.notifier)
+                        .set(movedLocation),
+                  ),
+                ),
+              ),
             // 0.5.2: icon and note on one line (the icon alone looked like a
             // row whose title was missing, e.g. on a DeX/tablet screen).
             ListTile(

@@ -34,6 +34,7 @@ import 'package:mangayomi/yomihub/i18n/yomi_tr.dart';
 import 'package:mangayomi/yomihub/prefs/yomi_prefs.dart';
 import 'package:mangayomi/yomihub/library/category_display_store.dart';
 import 'package:mangayomi/providers/l10n_providers.dart';
+import 'package:mangayomi/services/library_updater.dart';
 import 'package:mangayomi/utils/extensions/build_context_extensions.dart';
 import 'package:riverpod_annotation/riverpod_annotation.dart';
 
@@ -74,6 +75,10 @@ class _LibraryScreenState extends ConsumerState<LibraryScreen>
   bool _restoredLastCategory = false;
   String get _lastCatKey => 'libLastCat_${widget.itemType.name}';
   Timer? _searchDebounce;
+  // 0.7.5 (F-11): Tách bucket PageStorage cho TabBar danh mục bên trong
+  // _templatePage để Scrollable nội bộ của TabBar không dùng chung khóa với
+  // ListView dọc bên ngoài.
+  final PageStorageBucket _categoryTabsBucket = PageStorageBucket();
 
   bool _templateEnabled = YhTemplateLayout.enabled;
 
@@ -156,6 +161,66 @@ class _LibraryScreenState extends ConsumerState<LibraryScreen>
       YhTemplateLayout.enabled &&
       !_isSearch &&
       !ref.read(isLongPressedStateProvider);
+
+  /// 0.7.5: "Xem thêm" ở hàng Danh mục mở lưới đầy đủ ngay tại chỗ.
+  bool _categoryExpanded = false;
+
+  /// Bố cục mẫu đang bật (kể cả khi tìm kiếm / chọn nhiều): tab đầu là "Tất cả"
+  /// chứ không phải Lịch sử, vì Lịch sử đã có hàng riêng ở trên.
+  bool get _templateOn => _templateEnabled && YhTemplateLayout.enabled;
+
+  void _toggleExpanded() =>
+      setState(() => _categoryExpanded = !_categoryExpanded);
+
+  double _stripCardWidth(BuildContext context) {
+    final width = MediaQuery.sizeOf(context).width;
+    return yhRowCardWidth(
+      width,
+      ref.watch(libraryGridSizeStateProvider(itemType: widget.itemType)),
+      fallback: yhDefaultCardWidth(width),
+    );
+  }
+
+  /// Trang mẫu: Lịch sử · đường kẻ · Danh mục · hàng bìa. Cuộn dọc được nên màn
+  /// thấp (xoay ngang, cửa sổ nhỏ) vẫn tới được mọi nút.
+  Widget _templatePage({
+    required Widget categoryRow,
+    required Widget strip,
+    required List<Manga> updateList,
+    required bool filterActive,
+    required VoidCallback onFilter,
+  }) {
+    return RefreshIndicator(
+      onRefresh: () async => updateLibrary(
+        ref: ref,
+        context: context,
+        mangaList: updateList,
+        itemType: widget.itemType,
+      ),
+      child: ListView(
+        key: PageStorageKey<String>(
+          yhLibraryTemplateVerticalKey(widget.itemType),
+        ),
+        physics: const AlwaysScrollableScrollPhysics(),
+        padding: EdgeInsets.only(
+          bottom: MediaQuery.paddingOf(context).bottom + 16,
+        ),
+        children: [
+          YhLibraryTemplateHeader(
+            itemType: widget.itemType,
+            filterActive: filterActive,
+            onFilter: onFilter,
+          ),
+          PageStorage(
+            bucket: _categoryTabsBucket,
+            child: categoryRow,
+          ),
+          const SizedBox(height: 4),
+          strip,
+        ],
+      ),
+    );
+  }
 
   Widget _buildWithSettings(Settings settings) {
     // On Android TV the anime library shows the dedicated rows-based home
@@ -276,6 +341,7 @@ class _LibraryScreenState extends ConsumerState<LibraryScreen>
               Widget bodyForCategory({
                 int? categoryId,
                 bool withoutCategories = false,
+                double? stripCardWidth,
               }) {
                 // 0.6.6 (A7): display / sort / order saved for this category
                 final cd = CategoryDisplayStore.of(widget.itemType, _categoryName(categoryId));
@@ -301,6 +367,7 @@ class _LibraryScreenState extends ConsumerState<LibraryScreen>
                   ignoreFiltersOnSearch: _ignoreFiltersOnSearch,
                   sourceIds: sourceFilterIds,
                   sortOverride: cd?.sort,
+                  stripCardWidth: stripCardWidth,
                 );
               }
 
@@ -387,25 +454,43 @@ class _LibraryScreenState extends ConsumerState<LibraryScreen>
                       setState(() => _ignoreFiltersOnSearch = val),
                   vsync: this,
                 ),
-                body: _useTemplate
-                    ? Column(
-                        crossAxisAlignment: CrossAxisAlignment.stretch,
-                        children: [
-                          YhLibraryTemplateHeader(
-                            itemType: widget.itemType,
-                            filterActive: !isNotFiltering,
-                            onFilter: () => showLibrarySettingsSheet(
-                              context: context,
-                              vsync: this,
-                              settings: settings,
+                body: !_useTemplate
+                    ? bodyForCategory()
+                    : _withCollapseOnBack(
+                        Builder(
+                          builder: (context) {
+                            final row = YhCategoryRow(
                               itemType: widget.itemType,
-                              entries: man,
-                            ),
-                          ),
-                          Expanded(child: bodyForCategory()),
-                        ],
-                      )
-                    : bodyForCategory(),
+                              expanded: _categoryExpanded,
+                              onToggle: _toggleExpanded,
+                              chips: YhRowHeader(title: tr('Tất cả')),
+                            );
+                            if (_categoryExpanded) {
+                              return Column(
+                                children: [
+                                  row,
+                                  Expanded(child: bodyForCategory()),
+                                ],
+                              );
+                            }
+                            return _templatePage(
+                              categoryRow: row,
+                              strip: bodyForCategory(
+                                stripCardWidth: _stripCardWidth(context),
+                              ),
+                              updateList: man,
+                              filterActive: !isNotFiltering,
+                              onFilter: () => showLibrarySettingsSheet(
+                                context: context,
+                                vsync: this,
+                                settings: settings,
+                                itemType: widget.itemType,
+                                entries: man,
+                              ),
+                            );
+                          },
+                        ),
+                      ),
               );
             },
             error: (error, _) => ErrorText(error),
@@ -420,6 +505,15 @@ class _LibraryScreenState extends ConsumerState<LibraryScreen>
     );
   }
 
+  /// Nút Back khi đang mở lưới đầy đủ: về lại trang mẫu, không thoát ứng dụng.
+  Widget _withCollapseOnBack(Widget child) => PopScope(
+    canPop: !_categoryExpanded,
+    onPopInvokedWithResult: (didPop, _) {
+      if (!didPop && _categoryExpanded) _toggleExpanded();
+    },
+    child: child,
+  );
+
   Widget _buildWithCategories({
     required List data,
     required List<Manga> withoutCategory,
@@ -428,7 +522,11 @@ class _LibraryScreenState extends ConsumerState<LibraryScreen>
     required bool showNumbersOfItems,
     required bool isNotFiltering,
     required int numberOfItems,
-    required Widget Function({int? categoryId, bool withoutCategories})
+    required Widget Function({
+      int? categoryId,
+      bool withoutCategories,
+      double? stripCardWidth,
+    })
     bodyForCategory,
     required Widget Function(int categoryId) badgeForCategory,
     required int downloadFilterType,
@@ -479,7 +577,8 @@ class _LibraryScreenState extends ConsumerState<LibraryScreen>
           showNumbersOfItems: showNumbersOfItems,
           numberOfItems: numberOfItems,
           entries: man,
-          isCategory: true,
+          // Mẫu: tab đầu là "Tất cả"; bố cục cũ: tab đầu là Lịch sử.
+          isCategory: !(_templateOn && _tabIndex == 0),
           categoryId: _tabIndex == 0
               ? null
               : () {
@@ -509,45 +608,100 @@ class _LibraryScreenState extends ConsumerState<LibraryScreen>
         // into/out of the grid - which is why the anime tab couldn't reach the
         // grid while Browse (a direct grid) works. So for one category, render
         // the grid directly like Browse; keep the tabs only for 2+ categories.
-        body: Column(
-          crossAxisAlignment: CrossAxisAlignment.start,
-          children: [
-            // YomiHub 0.7.2 – sheet "Mẫu Thư Viện": Bộ lọc · Lịch sử · đường kẻ.
-            if (_useTemplate)
-              YhLibraryTemplateHeader(
-                itemType: widget.itemType,
-                filterActive: !isNotFiltering,
-                onFilter: () => showLibrarySettingsSheet(
-                  context: context,
-                  vsync: this,
-                  settings: settings,
-                  itemType: widget.itemType,
-                  entries: man,
-                ),
-              ),
-            _buildCategoryTabs(
-              entr: entr,
-              showNumbersOfItems: showNumbersOfItems,
-              badgeForCategory: badgeForCategory,
-            ),
-            Flexible(
-              child: TabBarView(
-                controller: tabBarController,
-                children: _buildCategoryBodies(
-                  entr: entr,
-                  bodyForCategory: bodyForCategory,
-                  isComfortableGrid: widget.itemType == ItemType.anime
-                      ? settings.animeDisplayType == DisplayType.comfortableGrid
-                      : widget.itemType == ItemType.novel
-                          ? settings.novelDisplayType ==
-                              DisplayType.comfortableGrid
-                          : settings.displayType == DisplayType.comfortableGrid,
-                ),
-              ),
-            ),
-          ],
+        body: _buildCategoryPage(
+          entr: entr,
+          man: man,
+          settings: settings,
+          isNotFiltering: isNotFiltering,
+          showNumbersOfItems: showNumbersOfItems,
+          bodyForCategory: bodyForCategory,
+          badgeForCategory: badgeForCategory,
         ),
       );
+  }
+
+  Widget _buildCategoryPage({
+    required List entr,
+    required List<Manga> man,
+    required Settings settings,
+    required bool isNotFiltering,
+    required bool showNumbersOfItems,
+    required Widget Function({
+      int? categoryId,
+      bool withoutCategories,
+      double? stripCardWidth,
+    })
+    bodyForCategory,
+    required Widget Function(int categoryId) badgeForCategory,
+  }) {
+    final tabs = _buildCategoryTabs(
+      entr: entr,
+      showNumbersOfItems: showNumbersOfItems,
+      badgeForCategory: badgeForCategory,
+    );
+    final template = _useTemplate;
+    final categoryRow = template
+        ? YhCategoryRow(
+            itemType: widget.itemType,
+            expanded: _categoryExpanded,
+            onToggle: _toggleExpanded,
+            chips: tabs,
+          )
+        : tabs;
+
+    // YomiHub 0.7.5 – sheet "Mẫu Thư Viện": Lịch sử · đường kẻ · Danh mục ·
+    // một hàng bìa cuộn ngang của danh mục đang chọn.
+    if (template && !_categoryExpanded) {
+      final i = _tabIndex - 1;
+      final int? categoryId = i >= 0 && i < entr.length
+          ? entr[i].id as int?
+          : null;
+      return _templatePage(
+        categoryRow: categoryRow,
+        strip: KeyedSubtree(
+          key: ValueKey('yh_strip_${categoryId ?? 'all'}'),
+          child: bodyForCategory(
+            categoryId: categoryId,
+            stripCardWidth: _stripCardWidth(context),
+          ),
+        ),
+        updateList: categoryId == null
+            ? man
+            : man
+                  .where((m) => m.categories?.contains(categoryId) ?? false)
+                  .toList(),
+        filterActive: !isNotFiltering,
+        onFilter: () => showLibrarySettingsSheet(
+          context: context,
+          vsync: this,
+          settings: settings,
+          itemType: widget.itemType,
+          entries: man,
+        ),
+      );
+    }
+
+    final page = Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        categoryRow,
+        Flexible(
+          child: TabBarView(
+            controller: tabBarController,
+            children: _buildCategoryBodies(
+              entr: entr,
+              bodyForCategory: bodyForCategory,
+              isComfortableGrid: widget.itemType == ItemType.anime
+                  ? settings.animeDisplayType == DisplayType.comfortableGrid
+                  : widget.itemType == ItemType.novel
+                  ? settings.novelDisplayType == DisplayType.comfortableGrid
+                  : settings.displayType == DisplayType.comfortableGrid,
+            ),
+          ),
+        ),
+      ],
+    );
+    return template ? _withCollapseOnBack(page) : page;
   }
 
   Widget _buildCategoryTabs({
@@ -555,10 +709,13 @@ class _LibraryScreenState extends ConsumerState<LibraryScreen>
     required bool showNumbersOfItems,
     required Widget Function(int categoryId) badgeForCategory,
   }) {
-    final historyTitle = widget.itemType == ItemType.anime
+    final templateOn = _templateOn;
+    final firstTitle = templateOn
+        ? tr('Tất cả')
+        : widget.itemType == ItemType.anime
         ? tr('Lịch Sử Xem')
         : tr('Lịch Sử Đọc');
-    final chips = _useTemplate;
+    final chips = templateOn;
     Widget chip(Widget t) => chips ? YhChipTabStyle.wrap(context, t) : t;
     return TabBar(
       isScrollable: true,
@@ -573,8 +730,8 @@ class _LibraryScreenState extends ConsumerState<LibraryScreen>
       tabs: [
         chip(Row(
           children: [
-            Tab(text: historyTitle),
-            if (showNumbersOfItems) ...[
+            Tab(text: firstTitle),
+            if (showNumbersOfItems && !templateOn) ...[
               const SizedBox(width: 4),
               _DefaultCategoryBadge(itemType: widget.itemType),
             ],
@@ -709,11 +866,14 @@ class _LibraryScreenState extends ConsumerState<LibraryScreen>
     bool isComfortableGrid = true,
   }) {
     return [
-      HistoryTab(
-        itemType: widget.itemType,
-        query: _textEditingController.text,
-        isComfortableGrid: isComfortableGrid,
-      ),
+      if (_templateOn)
+        bodyForCategory()
+      else
+        HistoryTab(
+          itemType: widget.itemType,
+          query: _textEditingController.text,
+          isComfortableGrid: isComfortableGrid,
+        ),
       for (var i = 0; i < entr.length; i++)
         bodyForCategory(categoryId: entr[i].id),
     ];

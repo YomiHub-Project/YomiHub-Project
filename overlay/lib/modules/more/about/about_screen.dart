@@ -115,6 +115,14 @@ class AboutScreen extends ConsumerWidget {
                           ),
                         ),
                       ),
+                      // 0.7.5: TheSubtitleDB yêu cầu ghi nguồn nguyên văn.
+                      const ListTile(
+                        leading: Icon(Icons.subtitles_outlined),
+                        title: Text('TheSubtitleDB'),
+                        subtitle: Text(
+                          'This product uses the TSDB API but is not endorsed by or affiliated with TSDB. thesubtitledb.org',
+                        ),
+                      ),
                       ListTile(
                         onTap: () => context.push('/errorReports'),
                         title: Text(l10n.error_reports),

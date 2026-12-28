@@ -2,6 +2,7 @@ import 'dart:convert';
 
 import 'package:http/http.dart' as http;
 import 'package:mangayomi/yomihub/booru/booru_models.dart';
+import 'package:mangayomi/yomihub/i18n/yomi_tr.dart';
 
 /// YomiHub 0.4.4 – Booru App: one client for the four booru API families.
 ///
@@ -109,7 +110,7 @@ class BooruApi {
       // HTML error page / Gelbooru XML "missing authentication"
       throw BooruException(
           s,
-          lower.contains('authentication') || lower.contains('api key') ? 'missing authentication' : 'HTML thay vì JSON',
+          lower.contains('authentication') || lower.contains('api key') ? 'missing authentication' : tr('HTML thay vì JSON'),
           lower.contains('authentication') || lower.contains('api key')
               ? BooruError.needsKey
               : (lower.contains('cloudflare') ? BooruError.cloudflare : BooruError.format));
@@ -118,7 +119,7 @@ class BooruApi {
     try {
       json = jsonDecode(body);
     } on FormatException catch (e) {
-      throw BooruException(s, 'JSON không hợp lệ (${e.message})', BooruError.format);
+      throw BooruException(s, tr('JSON không hợp lệ ({p0})', {'p0': e.message}), BooruError.format);
     }
     return parsePosts(s, json);
   }
@@ -312,7 +313,7 @@ class BooruApi {
     try {
       return parseTags(jsonDecode(body));
     } on FormatException catch (e) {
-      throw BooruException(s, 'JSON gợi ý thẻ không hợp lệ (${e.message})', BooruError.format);
+      throw BooruException(s, tr('JSON gợi ý thẻ không hợp lệ ({p0})', {'p0': e.message}), BooruError.format);
     }
   }
 

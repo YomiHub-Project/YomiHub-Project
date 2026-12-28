@@ -4,6 +4,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:mangayomi/modules/more/settings/browse/providers/browse_state_provider.dart';
 import 'package:mangayomi/modules/widgets/custom_sliver_grouped_list_view.dart';
 import 'package:mangayomi/models/manga.dart';
+import 'package:mangayomi/models/settings.dart';
 import 'package:mangayomi/models/source.dart';
 import 'package:mangayomi/modules/browse/extension/providers/extensions_provider.dart';
 import 'package:mangayomi/services/fetch_item_sources.dart';
@@ -32,7 +33,6 @@ class ExtensionScreen extends ConsumerStatefulWidget {
 
 class _ExtensionScreenState extends ConsumerState<ExtensionScreen> {
   final ScrollController controller = ScrollController();
-  bool isUpdating = false;
   Future<void> _refreshSources() {
     return ref.refresh(
       fetchItemSourcesListProvider(
@@ -49,13 +49,33 @@ class _ExtensionScreenState extends ConsumerState<ExtensionScreen> {
     super.dispose();
   }
 
-  Future<void> _updateSource(Source source) {
+  /// 0.7.5: đọc hết provider TRƯỚC khi chạy. Trước đây mỗi tiện ích lại gọi
+  /// `ref.read`, nên rời màn Tiện ích giữa chừng làm mọi tiện ích còn lại hỏng
+  /// ("Using ref when a widget is ... unmounted", log 25/12).
+  Future<void> Function(Source) _prepareUpdater(List<Source> targets) {
+    final reposByType = {
+      for (final type in {for (final s in targets) s.itemType})
+        type: List<Repo>.of(ref.read(extensionsRepoStateProvider(type))),
+    };
+    final proxyServer = ref.read(androidProxyServerStateProvider);
+    final autoUpdate = ref.read(autoUpdateExtensionsStateProvider);
+    return (source) => _updateSource(
+      source,
+      repos: reposByType[source.itemType] ?? const <Repo>[],
+      proxyServer: proxyServer,
+      autoUpdate: autoUpdate,
+    );
+  }
+
+  static Future<void> _updateSource(
+    Source source, {
+    required List<Repo> repos,
+    required String proxyServer,
+    required bool autoUpdate,
+  }) {
     // 0.7.4 (Issue #3 mục 8): fetchItemSourcesListProvider gọi
     // refreshExtensionRepos vốn nuốt mọi lỗi (kể cả TimeoutException), khiến
     // vòng tự thử lại trong YomiExtensionUpdateAll không bao giờ chạy.
-    final repos = ref.read(extensionsRepoStateProvider(source.itemType));
-    final proxyServer = ref.read(androidProxyServerStateProvider);
-    final autoUpdate = ref.read(autoUpdateExtensionsStateProvider);
     return YomiExtensionUpdateAll.runSingleSourceUpdate(
       targetRepo: source.repo,
       repos: repos,
@@ -206,36 +226,34 @@ class _ExtensionScreenState extends ConsumerState<ExtensionScreen> {
                     fontSize: 13,
                   ),
                 ),
-                ElevatedButton(
-                  onPressed: isUpdating
-                      ? null
-                      : () async {
-                          final targets = List<Source>.of(updateEntries);
-                          if (mounted) this.setState(() => isUpdating = true);
-                          try {
-                            final result = await YomiExtensionUpdateAll.runAll(
-                              targets,
-                              _updateSource,
+                ValueListenableBuilder<bool>(
+                  valueListenable: YomiExtensionUpdateAll.running,
+                  builder: (context, isUpdating, _) => ElevatedButton(
+                    onPressed: isUpdating
+                        ? null
+                        : () async {
+                            final targets = List<Source>.of(updateEntries);
+                            final updateOne = _prepareUpdater(targets);
+                            // Chạy tiếp ở nền kể cả khi người dùng rời màn này.
+                            final result =
+                                await YomiExtensionUpdateAll.runAllExclusive(
+                                  targets,
+                                  updateOne,
+                                );
+                            if (result == null) return;
+                            botToast(
+                              YomiExtensionUpdateAll.summaryMessage(result),
+                              second: result.failed > 0 ? 5 : 3,
                             );
-                            if (mounted) {
-                              botToast(
-                                YomiExtensionUpdateAll.summaryMessage(result),
-                                second: result.failed > 0 ? 5 : 3,
-                              );
-                            }
-                          } finally {
-                            if (mounted) {
-                              this.setState(() => isUpdating = false);
-                            }
-                          }
-                        },
-                  child: isUpdating
-                      ? const SizedBox(
-                          width: 16,
-                          height: 16,
-                          child: CircularProgressIndicator(strokeWidth: 2),
-                        )
-                      : Text(l10n.update_all),
+                          },
+                    child: isUpdating
+                        ? const SizedBox(
+                            width: 16,
+                            height: 16,
+                            child: CircularProgressIndicator(strokeWidth: 2),
+                          )
+                        : Text(l10n.update_all),
+                  ),
                 ),
               ],
             ),

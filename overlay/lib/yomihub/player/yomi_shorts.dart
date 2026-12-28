@@ -24,6 +24,7 @@ import 'package:mangayomi/yomihub/i18n/yomi_tr.dart';
 import 'package:mangayomi/yomihub/player/sponsorblock.dart';
 import 'package:mangayomi/modules/anime/utils/playback_media.dart';
 import 'package:mangayomi/yomihub/player/player_net.dart';
+import 'package:mangayomi/yomihub/player/yomi_mini_player.dart';
 import 'package:mangayomi/yomihub/player/shorts_store.dart';
 import 'package:mangayomi/yomihub/player/shorts_detect.dart';
 import 'package:mangayomi/modules/manga/download/providers/download_provider.dart';
@@ -129,6 +130,7 @@ class _YomiShortsScreenState extends ConsumerState<YomiShortsScreen> {
   @override
   void initState() {
     super.initState();
+    YomiMiniPlayer.acquireSuppression();
     _cachedProxy = ref.read(androidProxyServerStateProvider);
     SystemChrome.setEnabledSystemUIMode(SystemUiMode.immersiveSticky);
     for (var i = 0; i < 2; i++) {
@@ -213,6 +215,7 @@ class _YomiShortsScreenState extends ConsumerState<YomiShortsScreen> {
     for (final p in _players) {
       p.dispose();
     }
+    YomiMiniPlayer.releaseSuppression();
     for (final path in _tempMediaFiles.values) {
       _deleteTempFile(path);
     }

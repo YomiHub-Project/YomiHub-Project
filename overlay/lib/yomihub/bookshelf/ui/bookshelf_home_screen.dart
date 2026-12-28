@@ -1,3 +1,4 @@
+import 'package:mangayomi/yomihub/ui/yh_bottom_action.dart';
 import 'dart:convert';
 import 'dart:io';
 
@@ -195,7 +196,7 @@ class _BookshelfHomeScreenState extends State<BookshelfHomeScreen> {
   @override
   Widget build(BuildContext context) {
     final floatingNav = Mv2FloatingNavScope.enabledOf(context);
-    final bottomInset = MediaQuery.paddingOf(context).bottom + (floatingNav ? 148 : 88);
+    const bottomInset = 16.0;
 
     return ListenableBuilder(
       listenable: Listenable.merge([_store, YomiTr.version]),
@@ -294,12 +295,15 @@ class _BookshelfHomeScreenState extends State<BookshelfHomeScreen> {
             ],
           ),
           drawer: _buildDrawer(context),
-          floatingActionButton: Padding(
+          // 0.7.5: it used to lie on "Thêm bộ mới" and "Nhập CSV"
+          bottomNavigationBar: Padding(
             padding: EdgeInsets.only(bottom: floatingNav ? 72 : 0),
-            child: FloatingActionButton.extended(
-              onPressed: _openScanner,
-              icon: const Icon(Icons.qr_code_scanner),
-              label: Text(tr('Quét mã vạch')),
+            child: YhBottomAction(
+              child: FloatingActionButton.extended(
+                onPressed: _openScanner,
+                icon: const Icon(Icons.qr_code_scanner),
+                label: Text(tr('Quét mã vạch')),
+              ),
             ),
           ),
           body: Column(

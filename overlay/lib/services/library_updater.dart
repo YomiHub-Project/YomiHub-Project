@@ -240,14 +240,13 @@ Future<void> updateLibrary({
   // screen, in addition to the dialog below.
   container.read(updateErrorsProvider.notifier).set(failures);
   if (context.mounted && failures.isNotEmpty) {
-    final plural = failed == 1 ? itemtype : "${itemtype}s";
     // Show the failures in a dismissible dialog rather than a transient toast,
     // so the list can be reviewed at the user's pace and isn't missed when many
     // entries fail. See #623.
     await showDialog(
       context: context,
       builder: (context) => AlertDialog(
-        title: Text("Failed to update $failed $plural"),
+        title: Text('${context.l10n.error} – ${context.l10n.update_library} ($failed)'),
         content: SizedBox(
           width: context.width(0.8),
           child: ConstrainedBox(

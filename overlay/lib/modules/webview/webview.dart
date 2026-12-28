@@ -45,7 +45,30 @@ class _MangaWebViewState extends ConsumerState<MangaWebView> {
       setState(() {
         isNotWebviewWindow = true;
       });
+      _attachAfterTransition();
     }
+  }
+
+  /// 0.7.5: tạo WebView giữ luồng giao diện tới vài giây ở lần mở đầu (nạp
+  /// Chromium, log 25/12: 3,3 s). Chờ hiệu ứng mở trang xong mới tạo, để người
+  /// dùng thấy ngay thanh công cụ và vòng chờ thay vì trang trước bị đứng hình.
+  bool _attachWebView = false;
+  Animation<double>? _routeAnimation;
+
+  void _attachAfterTransition() {
+    final animation = ModalRoute.of(context)?.animation;
+    if (animation == null || animation.isCompleted) {
+      _attachWebView = true;
+      return;
+    }
+    _routeAnimation = animation..addStatusListener(_onRouteAnimation);
+  }
+
+  void _onRouteAnimation(AnimationStatus status) {
+    if (status != AnimationStatus.completed) return;
+    _routeAnimation?.removeStatusListener(_onRouteAnimation);
+    _routeAnimation = null;
+    if (mounted) setState(() => _attachWebView = true);
   }
 
   @override
@@ -54,6 +77,7 @@ class _MangaWebViewState extends ConsumerState<MangaWebView> {
     // (e.g. router/back) without going through _popWebviewRoute — otherwise the
     // periodic timer keeps hitting a closed WebView and pins this State.
     _cookieTimer?.cancel();
+    _routeAnimation?.removeStatusListener(_onRouteAnimation);
     if (Platform.isLinux) {
       _closeDesktopWebview();
     } else {
@@ -144,13 +168,13 @@ class _MangaWebViewState extends ConsumerState<MangaWebView> {
         onProgress: (progress) async {
           final canGoback = await _webViewController?.safeCanGoBack();
           final canGoForward = await _webViewController?.safeCanGoForward();
-          final title = await _webViewController?.getTitle();
-          final url = await _webViewController?.getUrl();
+          final title = await _webViewController?.safeTitle();
+          final url = await _webViewController?.safeUrl();
           if (mounted) {
             setState(() {
               _progress = progress / 100;
-              _url = url.toString();
-              _title = title!;
+              _url = url?.toString() ?? _url;
+              _title = title ?? _title;
               _canGoback = canGoback ?? false;
               _canGoForward = canGoForward ?? false;
             });
@@ -328,7 +352,11 @@ class _MangaWebViewState extends ConsumerState<MangaWebView> {
                     _progress < 1.0
                         ? LinearProgressIndicator(value: _progress)
                         : Container(),
-                    if (!Platform.isWindows)
+                    if (!Platform.isWindows && !_attachWebView)
+                      const Expanded(
+                        child: Center(child: CircularProgressIndicator()),
+                      )
+                    else if (!Platform.isWindows)
                       Expanded(
                         // Android's WebView drives its own d-pad focus once it
                         // has focus, but nothing here ever gave it any, so on a
@@ -351,6 +379,7 @@ class _MangaWebViewState extends ConsumerState<MangaWebView> {
                               _webViewController = controller;
                             },
                             onLoadStart: (controller, url) async {
+                              if (!mounted) return;
                               setState(() {
                                 _url = url.toString();
                               });
@@ -417,11 +446,11 @@ class _MangaWebViewState extends ConsumerState<MangaWebView> {
                                       .safeCanGoBack();
                                   final canGoForward = await controller
                                       .safeCanGoForward();
-                                  final title = await controller.getTitle();
+                                  final title = await controller.safeTitle();
                                   if (mounted) {
                                     setState(() {
                                       _url = url.toString();
-                                      _title = title!;
+                                      _title = title ?? _title;
                                       _canGoback = canGoback;
                                       _canGoForward = canGoForward;
                                     });

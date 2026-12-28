@@ -82,3 +82,9 @@
 - Tệp bị `.gitignore` (ví dụ cả `audit/`) và không có trong Release thì **chưa lên GitHub → KHÔNG xoá**; muốn xoá thì phải đưa lên GitHub trước (commit `-f` nếu không chứa bí mật, hoặc đính vào Release), hoặc hỏi chủ dự án. Không bao giờ đưa bí mật (`secrets/`, keystore, mật khẩu, tài khoản trong sheet) lên GitHub – các tệp đó không xoá.
 
 - Cách làm đã dùng (15/12 23:21): nén thư mục → Release lưu trữ riêng (pre-release, `make_latest=false`, ví dụ `archive-20261215`) → đối chiếu kích thước + digest SHA-256 từng tệp (`scripts/release/archive_upload_0731.ps1`) → kiểm lại độc lập qua API → xoá đúng danh sách đã khớp. Trước khi tải: rà bí mật (client secret `GOCSPX-`, token, mật khẩu) và giấy phép (không phân phối lại system image/SDK của Google) – có thì KHÔNG tải và KHÔNG xoá, báo chủ dự án.
+
+## Bổ sung 28/12/2026 (yêu cầu của chủ dự án, áp dụng cho mọi bản sau)
+- **Tiện ích không cài đặt được cũng phải ghi lỗi vào Nhật ký ứng dụng.** Chỉ hiện thông báo nổi là chưa đủ.
+  - Thêm đường cài mới (bộ chạy mới, cài từ tệp, kho mới) thì phải gọi `YomiExtInstallLog` khi thất bại, kèm test.
+  - Ghi ở **mỗi** lần người dùng bấm, không dùng `logOnce`. `logOnce` chỉ dành cho việc chạy nền lặp lại.
+  - Không ghi tài khoản, token trong địa chỉ kho: dùng `sanitizeRepoUrl`.

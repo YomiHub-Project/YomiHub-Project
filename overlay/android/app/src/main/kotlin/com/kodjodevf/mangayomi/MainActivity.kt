@@ -13,6 +13,7 @@ import android.content.Context
 import android.content.Intent
 import android.content.pm.PackageManager
 import android.content.res.Configuration
+import android.opengl.EGL14
 import android.os.Build
 import android.net.Uri
 import java.io.File
@@ -61,23 +62,48 @@ class MainActivity: FlutterFragmentActivity() {
                 if (!isTaskRoot || !moveTaskToBack(false)) finish()
             }
         })
-        if (yhEngineDestroyed && yhLiveActivities == 0) {
-            android.util.Log.i("YomiHub", "engine was destroyed, restarting the process")
+        // 0.7.5: any second engine in this process, also while the first
+        // activity is still there (a file opened from another app, a start with
+        // CLEAR_TASK creates the new one first): database streams never answer
+        // in it and the library stays on its loading circle.
+        if (yhEngineStarted) {
+            android.util.Log.i("YomiHub", "second engine in this process, restarting it")
             YomiRestartActivity.start(this, intent)
         }
-        yhLiveActivities++
+        yhEngineStarted = true
         super.onCreate(savedInstanceState)
     }
 
-    override fun onDestroy() {
-        super.onDestroy()
-        yhLiveActivities--
-        yhEngineDestroyed = true
+    // YomiHub 0.7.5: black screen after "web player, Home, open again". While a
+    // WebView is shown Flutter draws on this (the platform) thread. Its OpenGL
+    // context stayed current here when the surface went away, so the raster
+    // thread got EGL_BAD_ACCESS for every frame afterwards. Flutter makes the
+    // context current again before each frame, letting it go here is safe.
+    private fun yhReleaseGlContext() {
+        try {
+            if (EGL14.eglGetCurrentContext() == EGL14.EGL_NO_CONTEXT) return
+            EGL14.eglMakeCurrent(
+                EGL14.eglGetDisplay(EGL14.EGL_DEFAULT_DISPLAY),
+                EGL14.EGL_NO_SURFACE, EGL14.EGL_NO_SURFACE, EGL14.EGL_NO_CONTEXT
+            )
+            android.util.Log.i("YomiHub", "released the OpenGL context of the platform thread")
+        } catch (e: Throwable) {
+            android.util.Log.w("YomiHub", "could not release the OpenGL context: $e")
+        }
+    }
+
+    override fun onStart() {
+        yhReleaseGlContext()
+        super.onStart()
+    }
+
+    override fun onStop() {
+        super.onStop()
+        yhReleaseGlContext()
     }
 
     companion object {
-        private var yhLiveActivities = 0
-        private var yhEngineDestroyed = false
+        private var yhEngineStarted = false
     }
 
     // YomiHub 0.1.8: system Picture-in-Picture for the web player (servers

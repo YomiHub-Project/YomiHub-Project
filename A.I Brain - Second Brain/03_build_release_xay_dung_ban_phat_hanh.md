@@ -27,7 +27,7 @@
 - Dừng dây chuyền giữa chừng (khi chủ dự án đổi yêu cầu): job nhanh `taskkill /T /F` PowerShell của job + xóa nội dung `BUILD_LOCK.txt`; chạy lại một phần bằng `run_<ver>_main.ps1 -RunSteps 'apk,tv,...'`.
 - Thời gian 0.6.0 trên máy quá tải: test 3–26' → apk 34' → tv 30' → wintest 2–4' → win ~20' → pack 3' → a6build ~25' → verify 2'; tải 19 asset (~2,3 GB) ~7 phút (5–6 MB/s).
 - Thêm phần tiếng Anh vào changelog SAU bước verify → phải cập nhật dòng băm changelog trong `SHA256SUMS-<ver>.txt` (hoặc chạy lại `-RunSteps verify`) trước khi chạy release.
-- README (19/11) theo mẫu "Standard" của The Documentation Compendium: logo `assets/logo/yomihub_logo_1024.png`, huy hiệu, nút Download → `releases/latest`, Mục lục, Giới thiệu, Bắt đầu, Kiểm thử, Sử dụng, Dựng & phát hành, Công nghệ, Tác giả, Ghi nhận. Mọi tính năng ghi trong README phải grep được trong `overlay/lib`.
+- **README: khung hiện hành ở tệp 17 (28/12/2026, bắt buộc theo mẫu gốc "Standard").** Bản đầu (19/11) theo mẫu "Standard" của The Documentation Compendium: logo `assets/logo/yomihub_logo_1024.png`, huy hiệu, nút Download → `releases/latest`, Mục lục, Giới thiệu, Bắt đầu, Kiểm thử, Sử dụng, Dựng & phát hành, Công nghệ, Tác giả, Ghi nhận. Mọi tính năng ghi trong README phải grep được trong `overlay/lib`.
 
 ## Bổ sung 19/11/2026 (0.6.1)
 - Trước khi chạy `release_<ver>.ps1`: README ← bản nháp `audit/audit-<ver>/release/README_<ver>.md`; `docs/index.html` đổi mọi link tĩnh + chữ "phiên bản" sang bản mới (grep không còn số bản cũ); để autosave hoặc job git đẩy lên trước khi tạo Release.
@@ -36,7 +36,7 @@
 
 ## Bổ sung 20/11/2026 (0.6.3 – website 4 trang)
 - Mỗi phiên bản mới, cập nhật website trong `docs/`:
-  1. `download.html`: 18 tệp – sửa `href` tĩnh `releases/download/v<ver>/…`, dung lượng (MB = byte/1048576, 1 chữ số; tệp < 1 MB ghi byte/KB) và SHA-256 (`data-sha`, `data-copy` của nút Chép) lấy từ `output/<ver>/SHA256SUMS-<ver>.txt`; giữ `data-pat` (`{v}`) để script tự đổi sang bản mới nhất. Kiểm khớp API `releases/latest` (size + `digest`) – có thể giao Codex (@verifier, xem `audit/audit-0.6.3/web/codex_dl/CHECK_dl.md`).
+  1. `download.html` (repo Yomi-Website; số tệp theo bản phát hành, 0.7.4 có 20) – sửa `href` tĩnh `releases/download/v<ver>/…`, dung lượng (MB = byte/1048576, 1 chữ số; tệp < 1 MB ghi byte/KB) và SHA-256 (`data-sha`, `data-copy` của nút Chép) lấy từ `output/<ver>/SHA256SUMS-<ver>.txt`; giữ `data-pat` (`{v}`) để script tự đổi sang bản mới nhất. Kiểm khớp API `releases/latest` (size + `digest`) – có thể giao Codex (@verifier, xem `audit/audit-0.6.3/web/codex_dl/CHECK_dl.md`).
   2. `index.html`: mục "Có gì mới trong <ver>" + nhãn "Mới/Cập nhật <ver>" trên thẻ tính năng; KHÔNG thêm lại bảng/link tải (chủ dự án 20/11 20:29: link tải chỉ ở trang Tải Về).
   3. `guide.html`: thêm/sửa chương khi tính năng đổi (tên menu phải có bằng chứng `tệp:dòng`).
   4. `privacy.html`: chỉ sửa nội dung khi app xử lý dữ liệu mới; KHÔNG đổi tên tệp/URL.
@@ -85,3 +85,4 @@
 - Job phát hành `jobs/pending/f<ver>_release.ps1`: commit + push `TECHNICAL_UPDATE_NOTES.md` + `tests/<ver>` rồi gọi `release_<ver>.ps1`. 0.7.3: 20 asset ~3,3 GB trong 9 phút (TV arm64 có lúc chỉ 1,3 MB/s).
 - Sau đó: `post_release_<ver>.ps1` (API, latest, HEAD SHA256SUMS, README ← README_<ver>, push) → job kiểm `digest` API (không token) với SHA cục bộ + `download.html` trên Pages (200, đếm `v<ver>`) → Yomi-Website (pull, chép 4 trang `download.html`, `en/download.html`, `index.html`, `en/index.html`, commit, push).
 - Trang chủ Yomi-Website: thêm khối "Có gì mới trong <ver>" lên trên, đổi `id="moi"` của bản trước thành `id="moi-<ver cũ>"`, sửa `shelf-note` (link release + danh sách bản trước) và `meta description`.
+- **28/12/2026 (0.7.5) Rust báo `ld.exe:D:/A.I: file format not recognized`:** gcc nằm trong `D:\A.I Project\yh` (có dấu cách) không liên kết được build script. Phải có `YH_MINGW=D:\yhmingw64` (bản sao gcc ở đường dẫn không dấu cách, đừng xoá); từ 0.7.5 `scripts/pipeline/run_075_main.ps1` tự đặt. Gradle vẫn chạy tiếp sau lỗi này, nên sau khi bắt đầu bước `apk` khoảng 7 phút phải tìm `Cargokit BuildTool failed` trong `logs/b<ver>_apk.txt`, đừng đợi hết 25 phút.

@@ -1,3 +1,4 @@
+import 'package:mangayomi/modules/more/settings/browse/providers/browse_state_provider.dart';
 import 'package:mangayomi/yomihub/i18n/yomi_tr.dart';
 import 'dart:async';
 import 'dart:io';
@@ -394,8 +395,14 @@ class _NovelWebViewState extends ConsumerState<NovelWebView>
     return const SizedBox(height: 24);
   }
 
+  /// 0.7.5: going to the next chapter opens the new reader before the old one is
+  /// disposed. Without this count the old one brought the status bar back over
+  /// the new chapter's first line and let the screen go to sleep.
+  static int _yhOpenReaders = 0;
+
   @override
   void dispose() {
+    _yhOpenReaders--;
     _yhSaveTimer?.cancel();
     _readingStopwatch.stop();
     WidgetsBinding.instance.removeObserver(this);
@@ -432,7 +439,9 @@ class _NovelWebViewState extends ConsumerState<NovelWebView>
     _ttsWordSub?.cancel();
     _ttsProgress.dispose();
     NovelTtsService.instance.stop();
-    if (isDesktop) {
+    if (_yhOpenReaders > 0) {
+      // Another chapter is already open and owns the screen.
+    } else if (isDesktop) {
       setFullScreen(value: false);
     } else {
       restoreSystemUI();
@@ -441,7 +450,7 @@ class _NovelWebViewState extends ConsumerState<NovelWebView>
     if (discordReaderSession != null) {
       unawaited(discordRpc?.endReaderSession(discordReaderSession));
     }
-    WakelockPlus.disable();
+    if (_yhOpenReaders <= 0) WakelockPlus.disable();
     super.dispose();
   }
 
@@ -476,8 +485,22 @@ class _NovelWebViewState extends ConsumerState<NovelWebView>
 
   final StreamController<double> _rebuildDetail =
       StreamController<double>.broadcast();
+  Future<void> _yhPrefetchNext() async {
+    try {
+      await ref.read(getHtmlContentProvider(chapter: chapter).future);
+      if (!mounted || !_readerController.hasNextChapter) return;
+      await prefetchHtmlContent(
+        _readerController.getNextChapter(),
+        ref.read(androidProxyServerStateProvider),
+      );
+    } catch (_) {
+      // The reader itself shows why this chapter did not load.
+    }
+  }
+
   @override
   void initState() {
+    _yhOpenReaders++;
     super.initState();
     // Before anything that can fail, so the controller dispose() needs is
     // always there: this is the whole point of not leaving it lazy.
@@ -501,6 +524,7 @@ class _NovelWebViewState extends ConsumerState<NovelWebView>
         _startAutoScroll();
       }
     });
+    _yhPrefetchNext();
     if (!isDesktop) SystemChrome.setEnabledSystemUIMode(SystemUiMode.immersive);
     _discordReaderSession = discordRpc?.beginReaderSession();
     discordRpc?.showChapterDetails(ref, chapter);
@@ -1654,7 +1678,7 @@ class _NovelWebViewState extends ConsumerState<NovelWebView>
                 ],
               ),
               padding: const EdgeInsets.fromLTRB(16, 8, 16, 18),
-              child: Column(
+              child: SingleChildScrollView(child: Column(
                 mainAxisSize: MainAxisSize.min,
                 children: [
                   Center(
@@ -1813,7 +1837,7 @@ class _NovelWebViewState extends ConsumerState<NovelWebView>
                     ),
                   ),
                 ],
-              ),
+              ),),
             );
           },
         );
@@ -2541,6 +2565,7 @@ class _NovelWebViewState extends ConsumerState<NovelWebView>
         width: null,
         height: null,
         fit: BoxFit.contain,
+        isCover: false,
         errorWidget: _yhImageError(src.split('/').last),
       ),
     );

@@ -999,6 +999,7 @@ class _VpnScreenState extends State<VpnScreen> {
             final ok = await showDialog<bool>(
               context: context,
               builder: (ctx) => AlertDialog(
+                scrollable: true,
                 title: Text(tr('SOCKS5 của AdGuard VPN')),
                 content: Column(
                   mainAxisSize: MainAxisSize.min,
@@ -1245,9 +1246,11 @@ class _VpnScreenState extends State<VpnScreen> {
     final picked = await showModalBottomSheet<String>(
       context: context,
       isScrollControlled: true,
-      builder: (ctx) => SizedBox(
-        height: MediaQuery.of(ctx).size.height * 0.75,
-        child: ListView(
+      builder: (ctx) => SafeArea(
+        top: false,
+        child: SizedBox(
+          height: MediaQuery.of(ctx).size.height * 0.75,
+          child: ListView(
           children: [
             for (final l in all)
               ListTile(
@@ -1258,6 +1261,7 @@ class _VpnScreenState extends State<VpnScreen> {
                 onTap: () => Navigator.pop(ctx, l.cc),
               ),
           ],
+          ),
         ),
       ),
     );
@@ -1293,6 +1297,7 @@ class _VpnScreenState extends State<VpnScreen> {
     final text = await showDialog<String>(
       context: context,
       builder: (ctx) => AlertDialog(
+        scrollable: true,
         title: Text(tr('Thêm {p0}', {'p0': type.label})),
         content: TextField(
           controller: ctrl,
@@ -1343,6 +1348,7 @@ class _VpnScreenState extends State<VpnScreen> {
     final ok = await showDialog<bool>(
       context: context,
       builder: (ctx) => AlertDialog(
+        scrollable: true,
         title: Text(tr('Hồ sơ VPN')),
         content: Column(
           mainAxisSize: MainAxisSize.min,

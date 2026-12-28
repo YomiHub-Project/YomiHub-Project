@@ -52,4 +52,4 @@ Tên trên TV là **YumiHub**, không phải lỗi gõ. Ứng dụng không kèm
 3. GitHub Issues, thường kèm nhật ký ứng dụng.
 4. Mục bàn giao mới nhất trong 11 và mục 1 của `TECHNICAL_UPDATE_NOTES.md`.
 
-Trước khi kết luận "chưa có", hãy tìm trong mã: nhiều dòng trong sheet đã làm từ bản trước.
+Trước khi kết luận "chưa có", hãy xem danh sách tính năng ở 18 rồi tìm trong mã: nhiều dòng trong sheet đã làm từ bản trước.

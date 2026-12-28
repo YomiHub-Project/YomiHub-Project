@@ -3,7 +3,8 @@
 // tắc về bố cục cũ trong Cài đặt › Giao diện; hàng Lịch sử theo từng thư viện).
 //
 // Mẫu Thư Viện (trên → dưới): thanh "Bộ lọc" · hàng ngang "Lịch sử" + "Xem thêm →"
-// · đường kẻ · hàng "Danh mục" dạng nút bo tròn cuộn ngang · lưới bìa.
+// · đường kẻ · hàng "Danh mục" dạng nút bo tròn cuộn ngang + "Xem thêm →" · hàng bìa
+// cuộn ngang của danh mục đang chọn (0.7.5; "Xem thêm" mở lưới đầy đủ).
 // Mẫu Extension: xem yomihub/browse/source_overview.dart.
 import 'dart:async';
 
@@ -16,7 +17,9 @@ import 'package:mangayomi/models/manga.dart';
 import 'package:mangayomi/modules/history/providers/isar_providers.dart';
 import 'package:mangayomi/modules/library/providers/library_state_provider.dart';
 import 'package:mangayomi/modules/library/widgets/library_entry_utils.dart';
+import 'package:mangayomi/modules/library/widgets/library_settings_sheet.dart';
 import 'package:mangayomi/modules/widgets/cover_view_widget.dart';
+import 'package:mangayomi/providers/l10n_providers.dart';
 import 'package:mangayomi/repositories/chapter_repository.dart';
 import 'package:mangayomi/repositories/manga_repository.dart';
 import 'package:mangayomi/utils/extensions/chapter_extensions.dart';
@@ -54,7 +57,7 @@ class _YhTemplateLayoutTileState extends State<YhTemplateLayoutTile> {
           title: Text(tr('Bố cục Thư viện & Tiện ích theo mẫu mới')),
           subtitle: Text(
             on
-                ? tr('Bộ lọc · Lịch sử · Danh mục · lưới bìa; tiện ích: Phổ Biến / Mới Nhất')
+                ? tr('Lịch sử · Danh mục · lưới bìa; tiện ích: Phổ Biến / Mới Nhất')
                 : tr('Đang dùng bố cục cũ'),
           ),
           value: on,
@@ -72,6 +75,138 @@ double yhRowCardWidth(double width, int? gridSize, {required double fallback}) {
   // Lề hai bên 12, khoảng cách giữa các thẻ 10.
   final w = (width - 24 - 10 * (gridSize - 1)) / gridSize;
   return w.clamp(64.0, 260.0);
+}
+
+/// Bề rộng thẻ mặc định của các hàng ngang (Kích thước lưới = Mặc định).
+double yhDefaultCardWidth(double width) => width >= 600 ? 140 : 112;
+
+/// 0.7.5 (F-11): Khoá danh mục ổn định, tránh trùng id số với 'all'/'uncat'.
+String yhLibraryCategoryKey({
+  int? categoryId,
+  bool withoutCategories = false,
+}) => withoutCategories
+    ? 'uncat'
+    : (categoryId != null ? 'c$categoryId' : 'all');
+
+/// 0.7.5 (F-11): Khoá PageStorage cho ListView dọc của Mẫu Thư Viện.
+/// Chỉ theo [itemType] để không remount/nhấp nháy [YhHistoryStrip] khi đổi tab.
+String yhLibraryTemplateVerticalKey(ItemType itemType) =>
+    'yh_lib_tpl_v_${itemType.name}';
+
+/// 0.7.5 (F-11): Khoá PageStorage cho dải bìa Lịch sử ngang.
+String yhLibraryHistoryKey(ItemType itemType) =>
+    'yh_lib_hist_${itemType.name}';
+
+/// 0.7.5 (F-11): Khoá PageStorage cho dải bìa ngang của từng danh mục.
+String yhLibraryStripKey(
+  ItemType itemType, {
+  int? categoryId,
+  bool withoutCategories = false,
+}) =>
+    'yh_lib_h_${itemType.name}_${yhLibraryCategoryKey(categoryId: categoryId, withoutCategories: withoutCategories)}';
+
+/// 0.7.5 (F-11): Khoá PageStorage cho lưới/danh sách dọc của từng danh mục.
+String yhLibraryVerticalKey(
+  ItemType itemType, {
+  int? categoryId,
+  bool withoutCategories = false,
+  bool isList = false,
+}) =>
+    'yh_lib_${isList ? 'list' : 'v'}_${itemType.name}_${yhLibraryCategoryKey(categoryId: categoryId, withoutCategories: withoutCategories)}';
+
+/// 0.7.5: thanh trượt "Kích thước lưới" mở ngay trong bố cục mẫu.
+Future<void> yhShowGridSizeSheet(BuildContext context, ItemType itemType) =>
+    showModalBottomSheet<void>(
+      context: context,
+      useRootNavigator: true, // không để thanh điều hướng nổi che thanh trượt
+      builder: (_) => SafeArea(
+        child: Padding(
+          padding: const EdgeInsets.symmetric(vertical: 16),
+          child: LibraryGridSizeSlider(itemType: itemType),
+        ),
+      ),
+    );
+
+/// Hàng "Danh mục" của mẫu: các nút cuộn ngang bên trái, "Kích thước lưới" và
+/// "Xem thêm →" (hoặc "Thu gọn") đứng yên bên phải nên không bao giờ bị đẩy mất.
+class YhCategoryRow extends StatelessWidget {
+  const YhCategoryRow({
+    super.key,
+    required this.chips,
+    required this.itemType,
+    required this.expanded,
+    required this.onToggle,
+  });
+  final Widget chips;
+  final ItemType itemType;
+  final bool expanded;
+  final VoidCallback onToggle;
+
+  @override
+  Widget build(BuildContext context) {
+    return LayoutBuilder(
+      builder: (context, constraints) {
+        final compactMore =
+            constraints.maxWidth < 360 &&
+            MediaQuery.textScalerOf(context).scale(14.0) >= 19.0;
+        final moreLabel = expanded ? tr('Thu gọn') : tr('Xem thêm');
+        return Row(
+          children: [
+            Expanded(child: chips),
+            IconButton(
+              key: const ValueKey('yh_library_grid_size'),
+              tooltip: context.l10n.grid_size,
+              visualDensity: VisualDensity.compact,
+              icon: const Icon(
+                Icons.photo_size_select_large_outlined,
+                size: 20,
+              ),
+              onPressed: () => yhShowGridSizeSheet(context, itemType),
+            ),
+            if (compactMore)
+              IconButton(
+                key: const ValueKey('yh_library_more'),
+                tooltip: moreLabel,
+                visualDensity: VisualDensity.compact,
+                icon: Icon(
+                  expanded ? Icons.expand_less : Icons.arrow_forward,
+                  size: 20,
+                ),
+                onPressed: onToggle,
+              )
+            else
+              ConstrainedBox(
+                constraints: BoxConstraints(
+                  maxWidth: constraints.maxWidth * 0.45,
+                ),
+                child: TextButton(
+                  key: const ValueKey('yh_library_more'),
+                  onPressed: onToggle,
+                  child: Row(
+                    mainAxisSize: MainAxisSize.min,
+                    children: [
+                      Flexible(
+                        child: Text(
+                          moreLabel,
+                          maxLines: 1,
+                          overflow: TextOverflow.ellipsis,
+                        ),
+                      ),
+                      const SizedBox(width: 2),
+                      Icon(
+                        expanded ? Icons.expand_less : Icons.arrow_forward,
+                        size: 16,
+                      ),
+                    ],
+                  ),
+                ),
+              ),
+            const SizedBox(width: 4),
+          ],
+        );
+      },
+    );
+  }
 }
 
 // ---------------------------------------------------------------------------
@@ -119,27 +254,61 @@ class YhRowHeader extends StatelessWidget {
 
 /// Thanh "Bộ lọc" đầu Thư viện / tiện ích.
 class YhFilterBar extends StatelessWidget {
-  const YhFilterBar({super.key, required this.onFilter, this.active = false, this.extra = const []});
+  const YhFilterBar({
+    super.key,
+    required this.onFilter,
+    this.active = false,
+    this.extra = const [],
+    this.trailing,
+  });
   final VoidCallback onFilter;
   final bool active;
   final List<Widget> extra;
 
+  /// Nút nằm sát mép phải ("Cài Đặt" trong "Mẫu Extension").
+  final Widget? trailing;
+
   @override
   Widget build(BuildContext context) {
     final cs = Theme.of(context).colorScheme;
+    final filterButton = FilledButton.tonalIcon(
+      onPressed: onFilter,
+      icon: Icon(Icons.filter_list, color: active ? cs.tertiary : null),
+      label: Text(tr('Bộ lọc')),
+    );
     return Padding(
       padding: const EdgeInsets.fromLTRB(10, 6, 10, 2),
-      child: Row(
-        children: [
-          FilledButton.tonalIcon(
-            onPressed: onFilter,
-            icon: Icon(Icons.filter_list, color: active ? cs.tertiary : null),
-            label: Text(tr('Bộ lọc')),
-          ),
-          const SizedBox(width: 8),
-          ...extra,
-        ],
-      ),
+      child: trailing == null
+          ? Wrap(
+              spacing: 8,
+              runSpacing: 4,
+              children: [filterButton, ...extra],
+            )
+          : LayoutBuilder(
+              builder: (context, constraints) {
+                return Row(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    // Màn hẹp / chữ to: xuống dòng thay vì tràn ra ngoài.
+                    Expanded(
+                      child: Wrap(
+                        spacing: 8,
+                        runSpacing: 4,
+                        children: [filterButton, ...extra],
+                      ),
+                    ),
+                    const SizedBox(width: 8),
+                    // Luôn ở mép phải như mẫu; chữ dài tự xuống dòng trong nút.
+                    ConstrainedBox(
+                      constraints: BoxConstraints(
+                        maxWidth: constraints.maxWidth * 0.5,
+                      ),
+                      child: trailing!,
+                    ),
+                  ],
+                );
+              },
+            ),
     );
   }
 }
@@ -252,9 +421,11 @@ class _YhHistoryStripState extends ConsumerState<YhHistoryStrip> {
         final coverW = yhRowCardWidth(
           MediaQuery.sizeOf(context).width,
           ref.watch(libraryGridSizeStateProvider(itemType: widget.itemType)),
-          fallback: YhHistoryStrip.coverW,
+          fallback: yhDefaultCardWidth(MediaQuery.sizeOf(context).width),
         );
         final coverH = coverW * YhHistoryStrip.coverH / YhHistoryStrip.coverW;
+        final rawTitleH = 4 + MediaQuery.textScalerOf(context).scale(12.0) * 1.6;
+        final titleH = rawTitleH < 26.0 ? 26.0 : rawTitleH;
         return Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           mainAxisSize: MainAxisSize.min,
@@ -267,8 +438,11 @@ class _YhHistoryStripState extends ConsumerState<YhHistoryStrip> {
               },
             ),
             SizedBox(
-              height: coverH + 26,
+              height: coverH + titleH,
               child: ListView.separated(
+                key: PageStorageKey<String>(
+                  yhLibraryHistoryKey(widget.itemType),
+                ),
                 scrollDirection: Axis.horizontal,
                 padding: const EdgeInsets.symmetric(horizontal: 12),
                 itemCount: rows.length,

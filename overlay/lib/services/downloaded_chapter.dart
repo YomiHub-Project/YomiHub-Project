@@ -47,8 +47,21 @@ Future<List<Directory>> downloadedMangaDirectories(Chapter chapter) async {
   );
   if (defaultDirectory != null) directories.add(defaultDirectory);
 
-  final mangaName = chapter.manga.value?.name;
+  final manga = chapter.manga.value;
+  final mangaName = manga?.name;
   if (mangaName == null) return directories;
+  // Mihon / Aniyomi: `<downloads>/<source> (LANG)/<title>/`, without the type.
+  for (final root in await StorageProvider().getDownloadRoots()) {
+    directories.add(
+      Directory(
+        p.join(
+          root.path,
+          '${manga!.source} (${(manga.lang ?? '').toUpperCase()})',
+          mangaName.replaceForbiddenCharacters('_'),
+        ),
+      ),
+    );
+  }
   for (final folder in await getAllLocalFolders()) {
     final folderPath = folder.path;
     if (folderPath == null || folderPath.isEmpty) continue;
@@ -99,7 +112,11 @@ DownloadedChapter? findDownloadedChapterIn(
   required bool isComplete,
 }) {
   for (final mangaDirectory in mangaDirectories) {
-    final archive = findChapterArchive(mangaDirectory, chapterName);
+    final archive = findChapterArchive(
+      mangaDirectory,
+      chapterName,
+      folderName: chapterDirectoryName,
+    );
     if (archive != null) return DownloadedChapter.fromArchive(archive);
 
     if (!isComplete) continue;
@@ -121,10 +138,19 @@ DownloadedChapter? findDownloadedChapterIn(
 /// by spaces, while the reader used to rebuild the raw name. That is why a
 /// chapter whose title holds a colon never resolved locally and fell through to
 /// the network.
-File? findChapterArchive(Directory mangaDirectory, String chapterName) {
+///
+/// Mihon names its archive like the page folder, [folderName]: the group in
+/// front and "_" for forbidden characters.
+File? findChapterArchive(
+  Directory mangaDirectory,
+  String chapterName, {
+  String? folderName,
+}) {
   for (final name in {
     chapterName,
     chapterName.replaceForbiddenCharacters(' '),
+    ?folderName,
+    chapterName.replaceForbiddenCharacters('_').trim(),
   }) {
     final file = File(p.join(mangaDirectory.path, '$name.cbz'));
     if (file.existsSync()) return file;

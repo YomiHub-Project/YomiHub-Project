@@ -85,6 +85,28 @@ class StorageProvider {
       ? Permission.manageExternalStorage
       : Permission.storage;
 
+  /// Checks whether storage/all-files permission is currently granted without
+  /// triggering any system prompt. Always returns `true` off Android.
+  Future<bool> hasPermission() async {
+    if (!Platform.isAndroid) return true;
+    final permission = await _storagePermission();
+    return await permission.isGranted;
+  }
+
+  /// Returns `true` on Android when the storage permission is permanently
+  /// denied (so the user must enable it in system App Settings).
+  Future<bool> isPermissionPermanentlyDenied() async {
+    if (!Platform.isAndroid) return false;
+    final permission = await _storagePermission();
+    return await permission.isPermanentlyDenied;
+  }
+
+  /// Opens the system App Settings page so the user can grant file access.
+  Future<bool> openPermissionSettings() async {
+    if (!Platform.isAndroid) return false;
+    return await openAppSettings();
+  }
+
   Future<bool> requestPermission({bool force = false}) async {
     if (!Platform.isAndroid) return true;
     final permission = await _storagePermission();
@@ -265,6 +287,21 @@ class StorageProvider {
       directory = Directory(path.join(p, AppIdentity.dirName));
     }
     return directory;
+  }
+
+  /// Every "downloads" folder that can hold chapters. The chosen location may
+  /// be the folder of Mihon / Aniyomi itself: its "downloads" is not below
+  /// "YomiHub" (0.7.5).
+  Future<List<Directory>> getDownloadRoots() async {
+    final root = await getDirectory();
+    final chosen = settingsRepository.currentOrNull?.downloadLocation ?? '';
+    return [
+      for (final dir in {
+        if (root != null) path.normalize(path.join(root.path, 'downloads')),
+        if (chosen.isNotEmpty) path.normalize(path.join(chosen, 'downloads')),
+      })
+        Directory(dir),
+    ];
   }
 
   Future<Directory?> getMangaMainDirectory(Chapter chapter) async {

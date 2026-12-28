@@ -248,7 +248,7 @@ class BuiltinExtensions {
       id: 920260018,
       name: 'HayChill',
       asset: 'haychill.js',
-      baseUrl: 'https://phimhaychill.org',
+      baseUrl: 'https://phimhaychillb.top',
       itemType: ItemType.anime,
       version: '0.2.7',
       iconUrl: 'https://haychill.tv/favicon.ico',

@@ -234,10 +234,16 @@ class MangaRepository {
       .itemTypeEqualTo(itemType)
       .count();
 
+  Future<List<int>> getFavoriteIds(ItemType itemType) => isar.mangas
+      .where()
+      .favoriteItemTypeEqualTo(true, itemType)
+      .idProperty()
+      .findAll();
+
   Future<List<int>> getCompletedFavoriteIds(ItemType itemType) => isar.mangas
+      .where()
+      .favoriteItemTypeEqualTo(true, itemType)
       .filter()
-      .favoriteEqualTo(true)
-      .itemTypeEqualTo(itemType)
       .statusEqualTo(Status.completed)
       .idProperty()
       .findAll();

@@ -17,6 +17,9 @@ class BottomSelectBar extends StatelessWidget {
   Widget build(BuildContext context) {
     return AnimatedContainer(
       curve: Curves.easeIn,
+      // 0.7.5: hidden means height 0, but the 70 px buttons were still painted
+      // below it, over the Read button strip of the details page.
+      clipBehavior: Clip.hardEdge,
       decoration: BoxDecoration(
         color: context.primaryColor.withValues(alpha: 0.2),
         borderRadius: const BorderRadius.only(

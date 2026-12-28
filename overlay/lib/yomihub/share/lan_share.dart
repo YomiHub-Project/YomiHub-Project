@@ -335,6 +335,11 @@ class YomiLanShare {
   }
 
   String _esc(String s) => const HtmlEscape().convert(s);
+  String _jsStr(String s) => jsonEncode(s).replaceAll('</', r'<\/');
+
+  /// Renders the LAN share HTML page (exposed for unit tests).
+  @visibleForTesting
+  String buildPageHtml() => _page();
 
   String _page() {
     final items = StringBuffer();
@@ -345,12 +350,16 @@ class YomiLanShare {
     }
     final mediaCard = currentMedia == null
         ? ''
-        : '''<div class="card"><b>🎬 Nội dung đang xem / đọc</b>
+        : '''<div class="card"><b>🎬 ${_esc(tr('Nội dung đang xem / đọc'))}</b>
 <p><b>${_esc(currentMedia!.$1)}</b> (${_esc(currentMedia!.$3)})</p>
-<a href="${_esc(currentMedia!.$2)}" target="_blank" class="btn" style="text-decoration:none;display:inline-block;margin-top:8px">Mở xem ngay</a>
+<a href="${_esc(currentMedia!.$2)}" target="_blank" class="btn" style="text-decoration:none;display:inline-block;margin-top:8px">${_esc(tr('Mở xem ngay'))}</a>
 </div>''';
+    final msgSending = _jsStr(tr('Đang gửi {p0}…'));
+    final msgDone = _jsStr(tr('✓ Xong: {p0}'));
+    final errText = tr('Lỗi: {p0}');
+    final msgErr = _jsStr('✗ $errText');
 
-    return '''<!doctype html><html lang="vi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+    return '''<!doctype html><html lang="${_esc(YomiTr.lang)}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>YomiHub – ${_esc(deviceName)}</title>
 <style>body{font-family:-apple-system,Segoe UI,Roboto,sans-serif;max-width:640px;margin:0 auto;padding:16px;background:#101418;color:#e8eaed}
 h1{font-size:20px}.card{background:#1c2128;border-radius:14px;padding:16px;margin:12px 0}a{color:#8ab4f8}li{margin:8px 0}
@@ -358,12 +367,15 @@ button,label.btn{background:#8ab4f8;color:#0b1b33;border:0;border-radius:20px;pa
 #log{white-space:pre-line;font-size:13px;color:#9aa0a6}</style></head><body>
 <h1>YomiHub · ${_esc(deviceName)}</h1>
 $mediaCard
-<div class="card"><b>Gửi tệp tới thiết bị này</b><p>Chọn tệp (ảnh, video, PDF, EPUB, sao lưu…) rồi chờ báo xong.</p>
-<label class="btn">Chọn tệp<input id="f" type="file" multiple hidden></label><div id="log"></div></div>
-<div class="card"><b>Tải tệp từ thiết bị này</b><ul>${items.isEmpty ? '<li><small>Chưa có tệp nào được chia sẻ.</small></li>' : items}</ul></div>
+<div class="card"><b>${_esc(tr('Gửi tệp tới thiết bị này'))}</b><p>${_esc(tr('Chọn tệp (ảnh, video, PDF, EPUB, sao lưu…) rồi chờ báo xong.'))}</p>
+<label class="btn">${_esc(tr('Chọn tệp'))}<input id="f" type="file" multiple hidden></label><div id="log"></div></div>
+<div class="card"><b>${_esc(tr('Tải tệp từ thiết bị này'))}</b><ul>${items.isEmpty ? '<li><small>${_esc(tr('Chưa có tệp nào được chia sẻ.'))}</small></li>' : items}</ul></div>
 <script>
-document.getElementById('f').onchange=async function(){var log=document.getElementById('log');for(const file of this.files){log.textContent+='Đang gửi '+file.name+'…\\n';
-try{const r=await fetch('upload?name='+encodeURIComponent(file.name),{method:'PUT',body:file});log.textContent+=(r.ok?'✓ Xong: ':'✗ Lỗi: ')+file.name+'\\n';}catch(e){log.textContent+='✗ '+file.name+': '+e+'\\n';}}};
+const yhSending=$msgSending;
+const yhDone=$msgDone;
+const yhErr=$msgErr;
+document.getElementById('f').onchange=async function(){var log=document.getElementById('log');for(const file of this.files){log.textContent+=yhSending.replace('{p0}',()=>file.name)+'\\n';
+try{const r=await fetch('upload?name='+encodeURIComponent(file.name),{method:'PUT',body:file});log.textContent+=(r.ok?yhDone:yhErr).replace('{p0}',()=>file.name)+'\\n';}catch(e){log.textContent+='✗ '+file.name+': '+e+'\\n';}}};
 </script></body></html>''';
   }
 }

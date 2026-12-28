@@ -16,6 +16,7 @@ class LibraryListViewWidget extends StatelessWidget {
   final bool continueReaderBtn;
   final bool localSource;
   final Settings settings;
+  final Key? scrollKey;
   const LibraryListViewWidget({
     super.key,
     required this.entriesManga,
@@ -25,11 +26,15 @@ class LibraryListViewWidget extends StatelessWidget {
     required this.mangaIdsList,
     required this.localSource,
     required this.settings,
+    this.scrollKey,
   });
 
   @override
   Widget build(BuildContext context) {
     return SuperListViewWidget(
+      scrollKey: scrollKey,
+      // 45 px row + 3 px padding above and below.
+      estimatedItemExtent: 51,
       itemCount: entriesManga.length,
       itemBuilder: (context, index) {
         final entry = entriesManga[index];

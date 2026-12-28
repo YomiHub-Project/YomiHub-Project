@@ -19,6 +19,8 @@ class NovelReaderScreen extends ConsumerWidget {
         appBar: AppBar(
           title: Text('${context.l10n.novel} ${context.l10n.reader}'),
           bottom: TabBar(
+            isScrollable: true,
+            tabAlignment: TabAlignment.start,
             indicatorSize: TabBarIndicatorSize.tab,
             tabs: [
               Tab(text: context.l10n.reader),

@@ -44,6 +44,7 @@ class _SaviorScreenState extends State<SaviorScreen> {
     final ok = await showDialog<bool>(
       context: context,
       builder: (ctx) => AlertDialog(
+        scrollable: true,
         title: Text(tr('Tải bằng link')),
         content: Column(
           mainAxisSize: MainAxisSize.min,

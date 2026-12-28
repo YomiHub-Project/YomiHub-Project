@@ -127,60 +127,135 @@ Future<List<ImdbSubtitle>> _fetchWyzieSubtitles(String imdbId) async {
   }
 }
 
-/// Queries TheSubtitleDB public JSON endpoint by IMDb ID (no API key required).
+/// TheSubtitleDB, developer API (`/v1/by-imdb/{id}`, no key needed).
+///
+/// 0.7.5: the old `/app/*` route belongs to their own site and is closed now
+/// (HTTP 403, GitHub issue 8). Lookups are unlimited; downloads count towards
+/// 500 per hour per IP. Vietnamese and English are asked for first, because a
+/// page holds at most 100 files sorted by language code.
 Future<List<ImdbSubtitle>> fetchTheSubtitleDbByImdb(String imdbId) async {
+  final base =
+      'https://api.thesubtitledb.org/v1/by-imdb/${Uri.encodeComponent(imdbId)}?limit=100';
+  final pages = await Future.wait([
+    _fetchTheSubtitleDbPage('$base&lang=vi,en', imdbId),
+    _fetchTheSubtitleDbPage(base, imdbId),
+  ]);
+  final seen = <String>{};
+  return [
+    for (final s in [...pages[0], ...pages[1]])
+      if (seen.add(s.url ?? '')) s,
+  ];
+}
+
+Future<List<ImdbSubtitle>> _fetchTheSubtitleDbPage(
+  String url,
+  String imdbId,
+) async {
   final http = MClient.init(reqcopyWith: {'useDartHttpClient': true});
   try {
-    final url =
-        "https://api.thesubtitledb.org/app/titles/by-imdb/${Uri.encodeComponent(imdbId)}/subtitles?limit=50";
     final res = await http
         .get(
           Uri.parse(url),
-          headers: const {
+          headers: {
             "Accept": "application/json",
-            "User-Agent": _subBrowserUa,
+            "User-Agent": metadataApiUserAgent,
           },
         )
         .timeout(const Duration(seconds: 12));
-    if (res.statusCode != 200) return const [];
-    final data = json.decode(res.body);
-    if (data is! Map<String, dynamic>) return const [];
-    final list = data["subtitles"] as List? ?? const [];
-    final out = <ImdbSubtitle>[];
-    for (final raw in list) {
-      if (raw is! Map<String, dynamic>) continue;
+    if (res.statusCode != 200) {
+      // 404 = title unknown to them, nothing to report.
+      if (res.statusCode != 404) {
+        AppLogger.log(
+          '[Subtitles] TheSubtitleDB HTTP ${res.statusCode} ($imdbId)',
+          logLevel: LogLevel.warning,
+        );
+      }
+      return const [];
+    }
+    return parseTheSubtitleDb(json.decode(res.body));
+  } catch (e) {
+    AppLogger.log('[Subtitles] TheSubtitleDB error ($imdbId): $e',
+        logLevel: LogLevel.warning);
+    return const [];
+  }
+}
+
+/// Reads a `/v1/by-imdb` answer: `{title: {...}, subtitles: {items: [...]}}`
+/// for films and episodes, `{title, seasons: [{episodes: [...]}]}` for shows.
+@visibleForTesting
+List<ImdbSubtitle> parseTheSubtitleDb(dynamic data) {
+  if (data is! Map) return const [];
+  final titleInfo = data["title"];
+  final title = titleInfo is Map ? titleInfo["name"]?.toString() : null;
+  final out = <ImdbSubtitle>[];
+  final seen = <String>{};
+
+  void addAll(dynamic subtitles, String epLabel) {
+    final items = subtitles is Map ? subtitles["items"] : null;
+    if (items is! List) return;
+    for (final raw in items) {
+      if (raw is! Map) continue;
       final dl = raw["download_url"]?.toString() ?? '';
-      if (dl.isEmpty) continue;
+      if (dl.isEmpty || !seen.add(dl)) continue;
       final lang = raw["language"]?.toString() ?? 'unknown';
-      final fmt = raw["format"]?.toString() ?? 'srt';
-      final rel = raw["release_name"]?.toString();
-      final title = raw["title"]?.toString();
-      final epLabel = raw["season"] != null && raw["episode"] != null
-          ? 'S${raw["season"]}E${raw["episode"]}'
-          : (raw["season"] != null ? 'S${raw["season"]}' : '');
+      final rel = raw["release_name"]
+          ?.toString()
+          .replaceAll(RegExp(r'\s+'), ' ')
+          .trim();
       out.add(
         ImdbSubtitle(
           id: 'tsdb_${raw["id"] ?? dl}',
           url: dl,
-          format: fmt,
+          format: raw["format"]?.toString() ?? 'srt',
           encoding: raw["encoding"]?.toString() ?? 'utf-8',
           displayLang: lang.toUpperCase(),
           language: lang,
           name: [
             if (rel != null && rel.isNotEmpty) rel else if (title != null) title,
-            if (epLabel.isNotEmpty && !(rel ?? '').contains(epLabel)) epLabel,
+            if (epLabel.isNotEmpty &&
+                !(rel ?? '').toUpperCase().contains(epLabel))
+              epLabel,
           ].join(' · '),
           isHearingImpaired: raw["hearing_impaired"] == true,
           source: 'TheSubtitleDB',
         ),
       );
     }
-    return out;
-  } catch (e) {
-    AppLogger.log('[Subtitles] TheSubtitleDB error ($imdbId): $e',
-        logLevel: LogLevel.warning);
-    return const [];
   }
+
+  String? two(Object? n) {
+    if (n == null) return null;
+    final s = n.toString().trim();
+    if (s.isEmpty) return null;
+    return s.padLeft(2, '0');
+  }
+  String epTag(Object? season, Object? episode) {
+    final s = two(season);
+    final e = two(episode);
+    if (s != null && e != null) return 'S${s}E$e';
+    if (s != null) return 'S$s';
+    if (e != null) return 'E$e';
+    return '';
+  }
+  final seasons = data["seasons"];
+  if (seasons is List) {
+    for (final season in seasons) {
+      if (season is! Map) continue;
+      final episodes = season["episodes"];
+      if (episodes is List) {
+        for (final ep in episodes) {
+          if (ep is! Map) continue;
+          addAll(
+            ep["subtitles"],
+            epTag(ep["season"] ?? season["season"], ep["episode"]),
+          );
+        }
+      }
+      addAll(season["subtitles"], epTag(season["season"], null));
+    }
+  }
+  addAll(data["subtitles"], '');
+  return out;
 }
 
 Future<List<ImdbSubtitle>?> fetchImdbSubtitles(String imdbId) async {

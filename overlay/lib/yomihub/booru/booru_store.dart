@@ -6,6 +6,7 @@ import 'package:http/http.dart' as http;
 import 'package:mangayomi/providers/storage_provider.dart';
 import 'package:mangayomi/utils/log/logger.dart';
 import 'package:mangayomi/yomihub/booru/booru_models.dart';
+import 'package:mangayomi/yomihub/i18n/yomi_tr.dart';
 import 'package:mangayomi/yomihub/prefs/yomi_hive.dart';
 import 'package:path/path.dart' as p;
 
@@ -167,7 +168,7 @@ class BooruStore extends ChangeNotifier {
     if (s == null) return null;
     try {
       final dir = await downloadDir(s);
-      if (dir == null) throw 'không có thư mục lưu';
+      if (dir == null) throw tr('không có thư mục lưu');
       final ext = post.ext.isEmpty ? 'jpg' : post.ext;
       final f = File(p.join(dir.path, '${s.id}_${post.id}.$ext'));
       if (await f.exists() && await f.length() > 0) return f.path;

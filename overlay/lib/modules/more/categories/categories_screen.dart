@@ -1,3 +1,4 @@
+import 'package:mangayomi/yomihub/ui/yh_bottom_action.dart';
 import 'package:mangayomi/modules/main_view/providers/tv_mode_provider.dart';
 import 'package:mangayomi/yomihub/library/category_display_store.dart';
 import 'package:flutter/material.dart';
@@ -71,6 +72,8 @@ class _CategoriesScreenState extends ConsumerState<CategoriesScreen>
             style: TextStyle(color: Theme.of(context).hintColor),
           ),
           bottom: TabBar(
+            isScrollable: true,
+            tabAlignment: TabAlignment.start,
             indicatorSize: TabBarIndicatorSize.label,
             controller: _tabBarController,
             tabs: _visibleTabTypes.map((type) {
@@ -128,7 +131,7 @@ class _CategoriesTabState extends ConsumerState<CategoriesTab> {
           return ReorderableListView.builder(
             buildDefaultDragHandles: false,
             itemCount: _entries.length,
-            padding: const EdgeInsets.only(bottom: 100),
+            padding: const EdgeInsets.only(bottom: 16),
             onReorderItem: (int oldIndex, int newIndex) async {
               final item = _entries.removeAt(oldIndex);
               _entries.insert(newIndex, item);
@@ -162,7 +165,7 @@ class _CategoriesTabState extends ConsumerState<CategoriesTab> {
           return const ProgressCenter();
         },
       ),
-      floatingActionButton: FloatingActionButton.extended(
+      bottomNavigationBar: YhBottomAction(child: FloatingActionButton.extended(
         onPressed: () {
           bool isExist = false;
           final controller = TextEditingController();
@@ -240,7 +243,7 @@ class _CategoriesTabState extends ConsumerState<CategoriesTab> {
             Text(l10n.add),
           ],
         ),
-      ),
+      ),),
     );
   }
 

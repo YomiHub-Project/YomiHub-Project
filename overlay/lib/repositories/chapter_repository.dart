@@ -1,3 +1,5 @@
+import 'dart:math' show min;
+
 import 'dart:async';
 
 import 'package:isar_community/isar.dart';
@@ -65,8 +67,17 @@ class ChapterRepository {
 
   Future<List<Chapter?>> getAllByIdsAsync(List<int> ids) => isar.chapters.getAll(ids);
 
-  List<Chapter> getAllByMangaId(int? mangaId) =>
-      isar.chapters.filter().mangaIdEqualTo(mangaId).findAllSync();
+  /// In the order they were stored. 0.7.5: through the index; the filter read
+  /// the whole chapter table for one title.
+  List<Chapter> getAllByMangaId(int? mangaId) => isar.chapters
+      .where()
+      .mangaIdEqualToAnyIsRead(mangaId)
+      .findAllSync()
+    ..sort((a, b) => a.id!.compareTo(b.id!));
+
+  Future<List<Chapter>> getAllByMangaIdAsync(int? mangaId) async =>
+      (await isar.chapters.where().mangaIdEqualToAnyIsRead(mangaId).findAll())
+        ..sort((a, b) => a.id!.compareTo(b.id!));
 
   Chapter? findLatestByMangaId(int? mangaId) => isar.chapters
       .filter()
@@ -78,24 +89,46 @@ class ChapterRepository {
       isar.chapters.filter().mangaIdEqualTo(mangaId).countSync();
 
   Future<int> countByMangaIdAsync(int? mangaId) =>
-      isar.chapters.filter().mangaIdEqualTo(mangaId).count();
+      isar.chapters.where().mangaIdEqualToAnyIsRead(mangaId).count();
 
   Future<int> countUnreadByMangaId(int? mangaId) => isar.chapters
-      .filter()
-      .mangaIdEqualTo(mangaId)
-      .isReadEqualTo(false)
+      .where()
+      .mangaIdIsReadEqualTo(mangaId, false)
       .count();
 
-  Future<int> countByFavoriteItemType(ItemType itemType) => isar.chapters
-      .filter()
-      .manga((q) => q.favoriteEqualTo(true).itemTypeEqualTo(itemType))
-      .count();
-
-  Future<int> countReadByFavoriteItemType(ItemType itemType) => isar.chapters
-      .filter()
-      .manga((q) => q.favoriteEqualTo(true).itemTypeEqualTo(itemType))
-      .isReadEqualTo(true)
-      .count();
+  // 0.7.5: the entry id of every read (or not read) chapter of [mangaIds], from
+  // the (mangaId, isRead) index. Isar loads the row behind each index entry, so
+  // on a library with 80,000 chapters every extra pass costs seconds: ask once
+  // and count in Dart. Four queries at a time keep the storage busy.
+  Future<List<int?>> getMangaIdsByReadState(
+    List<int> mangaIds, {
+    required bool read,
+  }) async {
+    final parts = [
+      for (var i = 0; i < mangaIds.length; i += 100)
+        mangaIds.sublist(i, min(i + 100, mangaIds.length)),
+    ];
+    final out = <int?>[];
+    for (var i = 0; i < parts.length; i += 4) {
+      final found = await Future.wait([
+        for (final part in parts.sublist(i, min(i + 4, parts.length)))
+          isar.chapters
+              .where()
+              .anyOf(
+                part,
+                (q, id) => read
+                    ? q.mangaIdIsReadEqualTo(id, true)
+                    : q.mangaIdEqualToIsReadNotEqualTo(id, true),
+              )
+              .mangaIdProperty()
+              .findAll(),
+      ]);
+      for (final ids in found) {
+        out.addAll(ids);
+      }
+    }
+    return out;
+  }
 
   int countByMangaIds(List<int> mangaIds) => isar.chapters
       .filter()

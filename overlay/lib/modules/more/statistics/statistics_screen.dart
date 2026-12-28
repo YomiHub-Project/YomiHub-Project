@@ -21,6 +21,7 @@ class _StatisticsScreenState extends ConsumerState<StatisticsScreen>
     with SingleTickerProviderStateMixin {
   late TabController _tabController;
   late final List<ItemType> _visibleTabTypes;
+  final _last = <ItemType, StatisticsData>{};
 
   @override
   void initState() {
@@ -35,6 +36,10 @@ class _StatisticsScreenState extends ConsumerState<StatisticsScreen>
       length: _visibleTabTypes.length,
       vsync: this,
     );
+    for (final type in _visibleTabTypes) {
+      final d = loadLastStatistics(type);
+      if (d != null) _last[type] = d;
+    }
   }
 
   @override
@@ -56,6 +61,8 @@ class _StatisticsScreenState extends ConsumerState<StatisticsScreen>
       appBar: AppBar(
         title: Text(l10n.statistics),
         bottom: TabBar(
+          isScrollable: true,
+          tabAlignment: TabAlignment.start,
           controller: _tabController,
           tabs: _visibleTabTypes.map((type) {
             return Tab(text: type.localized(l10n));
@@ -84,63 +91,73 @@ class _StatisticsScreenState extends ConsumerState<StatisticsScreen>
       _ => l10n.unread,
     };
 
+    Widget content(StatisticsData stats) {
+      final totalItems = stats.totalItems;
+      final totalChapters = stats.totalChapters;
+      final readChapters = stats.readChapters;
+      final unreadChapters = totalChapters - readChapters;
+      final completedItems = stats.completedItems;
+      final downloadedItems = stats.downloadedItems;
+
+      final averageChapters = totalItems > 0 ? totalChapters / totalItems : 0;
+      final readPercentage = totalChapters > 0
+          ? (readChapters / totalChapters) * 100
+          : 0;
+      final completedPercentage = totalItems > 0
+          ? (completedItems / totalItems) * 100
+          : 0;
+      final totalReadingTimeSeconds = stats.totalReadingTimeSeconds;
+      return SingleChildScrollView(
+        padding: const EdgeInsets.all(16.0),
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.stretch,
+          children: [
+            _buildSectionHeader(l10n.entries),
+            _buildEntriesCard(
+              totalItems: totalItems,
+              completedItems: completedItems,
+              completedPercentage: completedPercentage.toDouble(),
+            ),
+            const SizedBox(height: 10),
+            _buildSectionHeader(chapterLabel),
+            _buildChaptersCard(
+              totalChapters: totalChapters,
+              readChapters: readChapters,
+              unreadChapters: unreadChapters,
+              downloadedItems: downloadedItems,
+              averageChapters: averageChapters.toDouble(),
+              readPercentage: readPercentage.toDouble(),
+              title: itemType.localized(l10n),
+              context: context,
+              unreadLabel: unreadLabel,
+              l10n: l10n,
+            ),
+            const SizedBox(height: 10),
+            _buildSectionHeader(_trackingTimeLabel(itemType, l10n)),
+            _buildTrackingTimeCard(
+              totalSeconds: totalReadingTimeSeconds,
+              totalItems: totalItems,
+              itemType: itemType,
+              l10n: l10n,
+            ),
+          ],
+        ),
+      );
+    }
+
+    final last = _last[itemType];
     return stats.when(
-      loading: () => const Center(child: CircularProgressIndicator()),
+      loading: () => last == null
+          ? const Center(child: CircularProgressIndicator())
+          : Column(
+              children: [
+                const LinearProgressIndicator(minHeight: 2),
+                Expanded(child: content(last)),
+              ],
+            ),
       error: (err, stack) =>
           Center(child: Text(context.l10n.error_with_message(err))),
-      data: (stats) {
-        final totalItems = stats.totalItems;
-        final totalChapters = stats.totalChapters;
-        final readChapters = stats.readChapters;
-        final unreadChapters = totalChapters - readChapters;
-        final completedItems = stats.completedItems;
-        final downloadedItems = stats.downloadedItems;
-
-        final averageChapters = totalItems > 0 ? totalChapters / totalItems : 0;
-        final readPercentage = totalChapters > 0
-            ? (readChapters / totalChapters) * 100
-            : 0;
-        final completedPercentage = totalItems > 0
-            ? (completedItems / totalItems) * 100
-            : 0;
-        final totalReadingTimeSeconds = stats.totalReadingTimeSeconds;
-        return SingleChildScrollView(
-          padding: const EdgeInsets.all(16.0),
-          child: Column(
-            crossAxisAlignment: CrossAxisAlignment.stretch,
-            children: [
-              _buildSectionHeader(l10n.entries),
-              _buildEntriesCard(
-                totalItems: totalItems,
-                completedItems: completedItems,
-                completedPercentage: completedPercentage.toDouble(),
-              ),
-              const SizedBox(height: 10),
-              _buildSectionHeader(chapterLabel),
-              _buildChaptersCard(
-                totalChapters: totalChapters,
-                readChapters: readChapters,
-                unreadChapters: unreadChapters,
-                downloadedItems: downloadedItems,
-                averageChapters: averageChapters.toDouble(),
-                readPercentage: readPercentage.toDouble(),
-                title: itemType.localized(l10n),
-                context: context,
-                unreadLabel: unreadLabel,
-                l10n: l10n,
-              ),
-              const SizedBox(height: 10),
-              _buildSectionHeader(_trackingTimeLabel(itemType, l10n)),
-              _buildTrackingTimeCard(
-                totalSeconds: totalReadingTimeSeconds,
-                totalItems: totalItems,
-                itemType: itemType,
-                l10n: l10n,
-              ),
-            ],
-          ),
-        );
-      },
+      data: content,
     );
   }
 

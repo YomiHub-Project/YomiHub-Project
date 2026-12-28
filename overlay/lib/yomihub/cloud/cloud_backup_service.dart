@@ -1508,21 +1508,30 @@ class TeraBoxProvider extends CloudProvider {
   @override
   Future<List<CloudFile>> list() async {
     final tok = await accessToken();
-    final r = await _client.get(
-      Uri.parse('$_apiDomain/openapi/api/list?${_q({'access_tokens': tok, 'dir': _dir, 'path': '1', 'num': '200'})}'),
-    );
-    final d = _tbJson(r, 'list', allowErrno: {-9});
-    if ((d['errno'] as num?)?.toInt() == -9) return const [];
     final items = <CloudFile>[];
-    for (final f in ((d['list'] as List?) ?? const []).whereType<Map>()) {
-      if ((f['isdir'] as num?)?.toInt() == 1) continue;
-      final mtime = (f['server_mtime'] as num?)?.toInt();
-      items.add(CloudFile(
-        '${f['path'] ?? ''}',
-        '${f['server_filename'] ?? ''}',
-        (f['size'] as num?)?.toInt() ?? 0,
-        mtime != null ? DateTime.fromMillisecondsSinceEpoch(mtime * 1000) : null,
-      ));
+    const pageSize = 200;
+    final seen = <String>{};
+    for (var page = 1; page <= _maxListPages; page++) {
+      final r = await _client.get(
+        Uri.parse('$_apiDomain/openapi/api/list?${_q({'access_tokens': tok, 'dir': _dir, 'path': '$page', 'num': '$pageSize'})}'),
+      );
+      final d = _tbJson(r, 'list page $page', allowErrno: {-9});
+      if ((d['errno'] as num?)?.toInt() == -9) break;
+      final pageItems = (d['list'] as List?) ?? const [];
+      // Máy chủ bỏ qua số trang thì trang sau lặp lại trang trước: dừng, không nhân đôi.
+      final fresh = pageItems.whereType<Map>().where((f) => seen.add('${f['path'] ?? f['fs_id'] ?? ''}')).toList();
+      if (fresh.isEmpty) break;
+      for (final f in fresh) {
+        if ((f['isdir'] as num?)?.toInt() == 1) continue;
+        final mtime = (f['server_mtime'] as num?)?.toInt();
+        items.add(CloudFile(
+          '${f['path'] ?? ''}',
+          '${f['server_filename'] ?? ''}',
+          (f['size'] as num?)?.toInt() ?? 0,
+          mtime != null ? DateTime.fromMillisecondsSinceEpoch(mtime * 1000) : null,
+        ));
+      }
+      if (pageItems.length < pageSize) break;
     }
     items.sort((a, b) => (b.modified ?? DateTime(0)).compareTo(a.modified ?? DateTime(0)));
     return items;

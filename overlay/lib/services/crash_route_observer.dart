@@ -2,6 +2,11 @@ import 'package:flutter/widgets.dart';
 import 'package:mangayomi/services/crash_native.dart';
 import 'package:mangayomi/services/crash_report.dart';
 
+/// Shared observer so screens (e.g. local source) can react via [RouteAware]
+/// when a pushed route pops back to them.
+final RouteObserver<ModalRoute<dynamic>> yhRouteObserver =
+    RouteObserver<ModalRoute<dynamic>>();
+
 /// Tells [CrashReports] which screen the app is on, so a recorded error says
 /// where it happened.
 ///

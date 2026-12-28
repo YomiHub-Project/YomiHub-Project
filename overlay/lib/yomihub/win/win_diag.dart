@@ -20,6 +20,17 @@ import 'package:mangayomi/yomihub/prefs/yomi_prefs.dart';
 import 'package:mangayomi/yomihub/win/win_render.dart';
 import 'package:path/path.dart' as p;
 
+/// Windows 11 still calls itself "Windows 10" in the registry; its builds
+/// start at 22000.
+String yhWindowsName(String raw) {
+  final build = int.tryParse(
+    RegExp(r'Build (\d+)').firstMatch(raw)?.group(1) ?? '',
+  );
+  return build != null && build >= 22000 && !raw.contains('Server')
+      ? raw.replaceFirst('Windows 10', 'Windows 11')
+      : raw;
+}
+
 class WinDiag {
   WinDiag._();
 
@@ -120,7 +131,7 @@ class WinDiag {
         problems.add(tr('chưa có Java của M-Extension-Server – tiện ích Mihon/Aniyomi (ApkBridge), Kotatsu, IReader không chạy (Cài đặt › Duyệt › M-Extension-Server › Cài tự động, hoặc dùng gói Setup/-full)'));
       }
       final head = tr('{p0} • CPU {p1} ({p2}, {p3} luồng)', {
-        'p0': Platform.operatingSystemVersion,
+        'p0': yhWindowsName(Platform.operatingSystemVersion),
         'p1': cpu,
         'p2': arch,
         'p3': Platform.numberOfProcessors,

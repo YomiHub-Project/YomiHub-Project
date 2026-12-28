@@ -151,10 +151,13 @@ class _HealthConnectScreenState extends State<HealthConnectScreen> {
                   Row(
                     mainAxisAlignment: MainAxisAlignment.spaceBetween,
                     children: [
-                      Text(
-                        tr('Mục tiêu hàng ngày ({p0} phút)', {'p0': _goalMinutes}),
-                        style: theme.textTheme.bodySmall,
+                      Expanded(
+                        child: Text(
+                          tr('Mục tiêu hàng ngày ({p0} phút)', {'p0': _goalMinutes}),
+                          style: theme.textTheme.bodySmall,
+                        ),
                       ),
+                      const SizedBox(width: 8),
                       Text(
                         '${(progress * 100).toInt()}%',
                         style: theme.textTheme.bodySmall?.copyWith(fontWeight: FontWeight.bold, color: cs.primary),

@@ -41,6 +41,8 @@
 
   var DICT = {
     vi: {
+      ext_error_challenge: 'Nguồn báo yêu cầu xác minh Cloudflare; TV chưa hỗ trợ bước này.',
+      ext_error_http: 'Yêu cầu nhận HTTP {code}.',
       app_sub: 'Samsung TV',
       app_pill: 'Chỉ Phim & Điện ảnh',
       splash_subtitle: 'Phim & Điện ảnh · Tizen 3.0+ Smart TV',
@@ -117,7 +119,11 @@
       filter_reset: 'Đặt lại',
       filter_close: 'Đóng bộ lọc',
       repos_panel_title: 'Kho tiện ích Phim & Điện ảnh (JSON / Cầu nối LAN)',
-      repos_tizen_limit: 'Lưu ý Tizen 3.0 ES5: TV không thể nạp tiện ích APK Dalvik hay chạy JS ES6+ trực tiếp (và Seller Office cấm eval mã ngoài). Kho JSON ES5 hoặc Cầu nối LAN (ApkBridge / M-Extension-Server) trên PC/Android giúp đồng bộ nguồn Phim & Điện ảnh an toàn.',
+      repos_tizen_limit: 'App đã kèm sẵn các nguồn của YomiHub và chạy ngay trên TV. Thêm kho và tải danh sách để lấy bản mới hơn; TV trước đời 2022 chỉ chạy được nguồn có bản dựng cho TV.',
+      ext_loading_detail: 'Đang tải thông tin phim…',
+      ext_no_episodes: 'Nguồn chưa có tập nào cho phim này',
+      ext_getting_servers: 'Đang lấy máy chủ phim…',
+      search_ext_loading: 'Đang tìm trong các nguồn phim…',
       repos_add_btn: 'Thêm kho',
       backup_export_btn: 'Xuất sao lưu (.backup.json)',
       backup_restore_quick: 'Khôi phục Sao lưu nhanh',
@@ -189,7 +195,7 @@
       sys_error: 'Không thể kiểm tra GitHub API: {err}',
 
       logs_title: 'Nhật ký ứng dụng (YomiHub-log)',
-      logs_desc: 'Mỗi dòng mang tiền tố YomiHub-log, phiên bản v0.7.4 và thiết bị (Samsung TV / Browser).',
+      logs_desc: 'Mỗi dòng mang tiền tố YomiHub-log, phiên bản v0.7.5 và thiết bị (Samsung TV / Browser).',
       logs_filter_all: 'Tất cả',
       logs_add_test: 'Ghi log thử',
       logs_export: 'Xuất YomiHub-log',
@@ -308,6 +314,8 @@
       badge_in_lib: '✓ Trong thư viện'
     },
     en: {
+      ext_error_challenge: 'The source reports a Cloudflare verification requirement; this TV does not support it.',
+      ext_error_http: 'The request returned HTTP {code}.',
       app_sub: 'Samsung TV',
       app_pill: 'Movies & Anime Only',
       splash_subtitle: 'Movies & Anime · Tizen 3.0+ Smart TV',
@@ -384,7 +392,11 @@
       filter_reset: 'Reset',
       filter_close: 'Close Filter',
       repos_panel_title: 'Film & Anime Extension Repos (JSON / LAN Bridge)',
-      repos_tizen_limit: 'Tizen 3.0 ES5 Note: TV cannot load Dalvik APK extensions or run raw ES6+ JS (and Seller Office forbids dynamic eval). Use ES5 JSON repos or LAN Bridge (ApkBridge / M-Extension-Server) on PC/Android.',
+      repos_tizen_limit: 'The YomiHub sources ship with the app and run on the TV. Add a repo and load its list for newer versions; TVs before 2022 only run sources with a TV build.',
+      ext_loading_detail: 'Loading film details…',
+      ext_no_episodes: 'The source has no episodes for this film',
+      ext_getting_servers: 'Getting film servers…',
+      search_ext_loading: 'Searching the film sources…',
       repos_add_btn: 'Add Repo',
       backup_export_btn: 'Export Backup (.backup.json)',
       backup_restore_quick: 'Restore Quick Backup',
@@ -456,7 +468,7 @@
       sys_error: 'Failed to reach GitHub API: {err}',
 
       logs_title: 'Application Logs (YomiHub-log)',
-      logs_desc: 'Every log line carries prefix YomiHub-log, version v0.7.4, and device label (Samsung TV / Browser).',
+      logs_desc: 'Every log line carries prefix YomiHub-log, version v0.7.5, and device label (Samsung TV / Browser).',
       logs_filter_all: 'All',
       logs_add_test: 'Write Test Log',
       logs_export: 'Export YomiHub-log',
@@ -575,6 +587,8 @@
       badge_in_lib: '✓ In Library'
     },
     ja: {
+      ext_error_challenge: 'ソースからCloudflareの確認が必要と報告されました。このテレビは対応していません。',
+      ext_error_http: 'リクエストはHTTP {code}を返しました。',
       app_sub: 'Samsung TV',
       app_pill: '映画・アニメ専用',
       splash_subtitle: '映画・アニメ · Tizen 3.0+ Smart TV',
@@ -655,6 +669,8 @@
       detail_add_lib: '+ ライブラリに追加'
     },
     ko: {
+      ext_error_challenge: '소스에서 Cloudflare 확인이 필요하다고 보고했습니다. 이 TV는 이를 지원하지 않습니다.',
+      ext_error_http: '요청이 HTTP {code}를 반환했습니다.',
       app_sub: 'Samsung TV',
       app_pill: '영화 및 애니메이션 전용',
       splash_subtitle: '영화 및 애니메이션 · Tizen 3.0+ Smart TV',
@@ -735,6 +751,8 @@
       detail_add_lib: '+ 라이브러리에 추가'
     },
     zh: {
+      ext_error_challenge: '来源报告需要进行 Cloudflare 验证；此电视不支持该验证。',
+      ext_error_http: '请求返回了 HTTP {code}。',
       app_sub: 'Samsung TV',
       app_pill: '仅限影视与动画',
       splash_subtitle: '影视与动画 · Tizen 3.0+ Smart TV',
@@ -815,6 +833,8 @@
       detail_add_lib: '+ 加入影视库'
     },
     fr: {
+      ext_error_challenge: 'La source signale une vérification Cloudflare que ce téléviseur ne prend pas en charge.',
+      ext_error_http: 'La requête a renvoyé HTTP {code}.',
       app_sub: 'Samsung TV',
       app_pill: 'Films & Anime uniquement',
       splash_subtitle: 'Films & Anime · Tizen 3.0+ Smart TV',

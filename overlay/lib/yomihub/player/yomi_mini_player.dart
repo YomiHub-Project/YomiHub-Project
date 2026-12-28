@@ -30,6 +30,52 @@ class YomiMiniPlayer {
 
   static bool get active => current.value != null;
 
+  /// Non-zero while a full-screen feed (such as Shorts) is mounted, so the
+  /// floating mini window hides instead of covering its action buttons.
+  static final suppressed = ValueNotifier<bool>(false);
+  static int _suppressionCount = 0;
+  static bool _pausedBySuppression = false;
+
+  static bool get isSuppressed => suppressed.value;
+
+  /// True when the mini player has an active video and is not suppressed.
+  static bool get isVisible => active && !isSuppressed;
+
+  /// Hides the floating mini window while a full-screen feed is open.
+  /// Ref-counted so overlapping screens stay suppressed until all dispose.
+  static void acquireSuppression() {
+    _suppressionCount++;
+    if (_suppressionCount == 1) {
+      suppressed.value = true;
+      final p = _player;
+      if (p != null && p.state.playing) {
+        _pausedBySuppression = true;
+        unawaited(p.pause());
+      }
+    }
+  }
+
+  /// Matches [acquireSuppression] when the full-screen feed closes.
+  static void releaseSuppression() {
+    if (_suppressionCount <= 0) return;
+    _suppressionCount--;
+    if (_suppressionCount == 0) {
+      suppressed.value = false;
+      final p = _player;
+      if (_pausedBySuppression) {
+        _pausedBySuppression = false;
+        if (p != null) unawaited(p.play());
+      }
+    }
+  }
+
+  @visibleForTesting
+  static void resetSuppressionForTest() {
+    _suppressionCount = 0;
+    _pausedBySuppression = false;
+    suppressed.value = false;
+  }
+
   /// Position to resume at when the full player reopens [episodeId].
   static (int, Duration)? _resume;
 
@@ -59,6 +105,12 @@ class YomiMiniPlayer {
     _tempFiles.addAll(tempFiles);
     _player = player;
     _episodeId = episodeId;
+    if (isSuppressed) {
+      _pausedBySuppression = player.state.playing;
+      if (_pausedBySuppression) unawaited(player.pause());
+    } else {
+      _pausedBySuppression = false;
+    }
     current.value = (controller, title);
   }
 
@@ -96,6 +148,7 @@ class YomiMiniPlayer {
     final files = List<String>.of(_tempFiles);
     _player = null;
     _episodeId = null;
+    _pausedBySuppression = false;
     _tempFiles.clear();
     if (p != null) {
       await _dispose(p, files);
@@ -134,17 +187,25 @@ class YomiMiniPlayerLayer extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return ValueListenableBuilder<(VideoController, String)?>(
-      valueListenable: YomiMiniPlayer.current,
-      builder: (context, v, _) => v == null
-          ? child
-          : Stack(
-              fit: StackFit.expand,
-              children: [
-                child,
-                _MiniWindow(key: ValueKey(v.$1), controller: v.$1, title: v.$2),
-              ],
-            ),
+    return ListenableBuilder(
+      listenable: Listenable.merge([
+        YomiMiniPlayer.current,
+        YomiMiniPlayer.suppressed,
+      ]),
+      child: child,
+      builder: (context, appChild) {
+        final v = YomiMiniPlayer.current.value;
+        if (v == null) return appChild!;
+        final hidden = YomiMiniPlayer.suppressed.value;
+        return Stack(
+          fit: StackFit.expand,
+          children: [
+            appChild!,
+            if (!hidden)
+              _MiniWindow(key: ValueKey(v.$1), controller: v.$1, title: v.$2),
+          ],
+        );
+      },
     );
   }
 }
@@ -187,14 +248,23 @@ class _MiniWindowState extends State<_MiniWindow> {
   Widget build(BuildContext context) {
     final size = MediaQuery.sizeOf(context);
     final pad = MediaQuery.paddingOf(context);
-    final h = _w * 9 / 16;
+    final kb = MediaQuery.viewInsetsOf(context).bottom;
+    final safeW = (size.width - pad.left - pad.right).clamp(0.0, double.infinity);
+    final effW = safeW > 0 ? _w.clamp(safeW < 160 ? safeW : 160.0, safeW) : _w;
+    final h = effW * 9 / 16;
+    final minX = pad.left;
+    final maxX = (size.width - pad.right - effW).clamp(minX, double.infinity);
+    final maxY = (size.height - pad.bottom - kb - h).clamp(pad.top, double.infinity);
     final pos = _pos ??
-        Offset(size.width - _w - 12, size.height - h - pad.bottom - 96);
+        Offset(
+          (size.width - pad.right - effW - 12).clamp(minX, maxX),
+          (size.height - h - pad.bottom - kb - 96).clamp(pad.top, maxY),
+        );
     final player = YomiMiniPlayer.player;
     return Positioned(
-      left: pos.dx.clamp(0, (size.width - _w).clamp(0, double.infinity)),
-      top: pos.dy.clamp(pad.top, (size.height - h).clamp(pad.top, double.infinity)),
-      width: _w,
+      left: pos.dx.clamp(minX, maxX),
+      top: pos.dy.clamp(pad.top, maxY),
+      width: effW,
       height: h,
       child: GestureDetector(
         onTap: () {
@@ -207,16 +277,19 @@ class _MiniWindowState extends State<_MiniWindow> {
         onPanUpdate: (d) => setState(() {
           final next = (_pos ?? pos) + d.delta;
           _pos = Offset(
-            next.dx.clamp(0, (size.width - _w).clamp(0, double.infinity)),
-            next.dy.clamp(pad.top, (size.height - h).clamp(pad.top, double.infinity)),
+            next.dx.clamp(minX, maxX),
+            next.dy.clamp(pad.top, maxY),
           );
         }),
         onPanEnd: (_) {
           // snap to the nearest side
           final p = _pos ?? pos;
           setState(() => _pos = Offset(
-                p.dx + _w / 2 < size.width / 2 ? 12 : size.width - _w - 12,
-                p.dy,
+                (p.dx + effW / 2 < size.width / 2
+                        ? minX + 12
+                        : size.width - pad.right - effW - 12)
+                    .clamp(minX, maxX),
+                p.dy.clamp(pad.top, maxY),
               ));
         },
         child: Material(

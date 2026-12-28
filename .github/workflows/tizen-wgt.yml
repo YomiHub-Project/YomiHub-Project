@@ -45,7 +45,7 @@ jobs:
 
       - name: Run pure-ES5 syntax check
         run: |
-          node "${{ steps.locate.outputs.tizen_dir }}/tools/check_es5.mjs" "${{ steps.locate.outputs.tizen_dir }}/js"
+          node "${{ steps.locate.outputs.tizen_dir }}/tools/check_es5.mjs" "${{ steps.locate.outputs.tizen_dir }}/js" "${{ steps.locate.outputs.tizen_dir }}/service" "${{ steps.locate.outputs.tizen_dir }}/ext"
 
       - name: Validate config.xml, icon, and resolve version
         id: meta
@@ -95,6 +95,8 @@ jobs:
           cp "${TIZEN_DIR}/config.xml" "${STAGE_DIR}/"
           cp -r "${TIZEN_DIR}/js" "${STAGE_DIR}/"
           cp -r "${TIZEN_DIR}/css" "${STAGE_DIR}/"
+          cp -r "${TIZEN_DIR}/service" "${STAGE_DIR}/"
+          cp -r "${TIZEN_DIR}/ext" "${STAGE_DIR}/"
           if [ -d "${TIZEN_DIR}/assets" ]; then
             cp -r "${TIZEN_DIR}/assets" "${STAGE_DIR}/"
           fi

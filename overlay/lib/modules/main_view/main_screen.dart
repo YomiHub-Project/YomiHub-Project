@@ -600,6 +600,7 @@ class _MainScreenState extends ConsumerState<MainScreen> {
                     _IncognitoModeBar(incognitoMode: incognitoMode, l10n: l10n),
                   Flexible(
                     child: Scaffold(
+                      resizeToAvoidBottomInset: !useV2,
                       body: useV2
                           ? v2Shell()
                           : context.isTablet
@@ -1079,7 +1080,9 @@ class _DownloadedOnlyBar extends StatelessWidget {
       child: AnimatedContainer(
         height: downloadedOnly
             ? isMobile
-                  ? MediaQuery.paddingOf(context).top * 2
+                  ? (MediaQuery.paddingOf(context).top > 0
+                        ? MediaQuery.paddingOf(context).top * 2
+                        : MediaQuery.textScalerOf(context).scale(14.0) * 1.4 + 16)
                   : 50
             : 0,
         curve: Curves.easeIn,
@@ -1089,13 +1092,17 @@ class _DownloadedOnlyBar extends StatelessWidget {
           crossAxisAlignment: CrossAxisAlignment.end,
           mainAxisAlignment: MainAxisAlignment.center,
           children: [
-            Padding(
-              padding: const EdgeInsets.all(8.0),
-              child: Text(
-                l10n.downloaded_only,
-                style: TextStyle(
-                  color: Colors.white,
-                  fontFamily: _barFontFamily,
+            Flexible(
+              child: Padding(
+                padding: const EdgeInsets.all(8.0),
+                child: Text(
+                  l10n.downloaded_only,
+                  maxLines: 1,
+                  overflow: TextOverflow.ellipsis,
+                  style: TextStyle(
+                    color: Colors.white,
+                    fontFamily: _barFontFamily,
+                  ),
                 ),
               ),
             ),
@@ -1118,7 +1125,9 @@ class _IncognitoModeBar extends StatelessWidget {
       child: AnimatedContainer(
         height: incognitoMode
             ? isMobile
-                  ? MediaQuery.paddingOf(context).top * 2
+                  ? (MediaQuery.paddingOf(context).top > 0
+                        ? MediaQuery.paddingOf(context).top * 2
+                        : MediaQuery.textScalerOf(context).scale(14.0) * 1.4 + 16)
                   : 50
             : 0,
         curve: Curves.easeIn,
@@ -1128,13 +1137,17 @@ class _IncognitoModeBar extends StatelessWidget {
           crossAxisAlignment: CrossAxisAlignment.end,
           mainAxisAlignment: MainAxisAlignment.center,
           children: [
-            Padding(
-              padding: const EdgeInsets.all(8.0),
-              child: Text(
-                l10n.incognito_mode,
-                style: TextStyle(
-                  color: Colors.white,
-                  fontFamily: _barFontFamily,
+            Flexible(
+              child: Padding(
+                padding: const EdgeInsets.all(8.0),
+                child: Text(
+                  l10n.incognito_mode,
+                  maxLines: 1,
+                  overflow: TextOverflow.ellipsis,
+                  style: TextStyle(
+                    color: Colors.white,
+                    fontFamily: _barFontFamily,
+                  ),
                 ),
               ),
             ),

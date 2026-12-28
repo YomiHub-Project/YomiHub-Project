@@ -41,10 +41,14 @@ Future<BsPublisherInfo?> showBsPublisherPickerDialog(
             .toList();
         return AlertDialog(
           title: Text(tr('Chọn nhà xuất bản ({p0} NXB)', {'p0': list.length})),
-          content: SizedBox(
-            width: 500,
-            height: 440,
-            child: Column(
+          content: ConstrainedBox(
+            constraints: BoxConstraints(
+              maxWidth: 500,
+              maxHeight: (MediaQuery.sizeOf(ctx).height * 0.6).clamp(160.0, 440.0),
+            ),
+            child: SizedBox(
+              width: 500,
+              child: Column(
               children: [
                 TextField(
                   controller: searchCtrl,
@@ -105,6 +109,7 @@ Future<BsPublisherInfo?> showBsPublisherPickerDialog(
                         ),
                 ),
               ],
+              ),
             ),
           ),
           actions: [
@@ -1063,6 +1068,7 @@ Future<int> showBsBulkSelectDialog(
       builder: (ctx, setState) {
         final nums = bsParseRange(rangeCtrl.text);
         return AlertDialog(
+          scrollable: true,
           title: Text(tr('Chọn hàng loạt')),
           content: SizedBox(
             width: 380,

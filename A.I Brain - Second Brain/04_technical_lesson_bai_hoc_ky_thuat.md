@@ -6,7 +6,7 @@ Lỗi đã gặp, nguyên nhân gốc và cách xử lý đúng – xếp theo �
 - "Null check" ở `_IndicatorPainter.paint` (tabs.dart:633) = TabBar vẽ bằng TabController đã dispose; đừng dispose controller ngay sau `await` mở sheet/route – để State của widget sở hữu nó.
 - Yêu cầu tới cầu nối nội bộ (127.0.0.1) phải bỏ qua proxy VPN/Tor (lỗi "127.0.0.1:9").
 - Flutter Windows chỉ nhận build-name 3 phần (x.y.z); 4 phần (0.5.6.1) bị thay bằng 1.0.0.
-- Chuỗi `tr()` mới phải có trong 18 tệp `assets/yomihub_i18n/*.json`, nếu không `yh_049` trượt.
+- Chuỗi `tr()` mới phải có trong cả 66 tệp `assets/yomihub_i18n/*.json` (đếm lại 28/12/2026), nếu không `yh_049` trượt.
 - (15/11) `DbWriteQueue`: lệnh ghi "tách rời" (Timer, `then` không await) thừa hưởng Zone của tác vụ nên bị coi là lồng → chạy chen vào giao dịch Isar đang mở ("async write transaction already in progress"). Test chỉ lộ khi máy tải nặng (chạy riêng 3/3 đạt). Sửa: Zone mang `_Frame`, lệnh lồng FIFO, tác vụ giữ hàng đợi tới khi lệnh con xong.
 - (15/11) `AImageDecoder` (NDK) chỉ có từ API 30 → bộ giải mã trang native trả NULL trên Android 6–10 ("Không tải được ảnh này"). Cần nhánh dự phòng Dart (`ImageDescriptor` → `instantiateCodec`), và PHẢI `getNextFrame()` trước khi `dispose()` descriptor/buffer, nếu không "Codec failed to produce an image".
 - (15/11) Android 6: mỗi `System.loadLibrary` đặt lại LD_LIBRARY_PATH → `DynamicLibrary.open('libx.so')` tên trần hỏng sau khi WebView nạp thư viện. Mở bằng đường dẫn tuyệt đối (thư mục lib lấy từ /proc/self/maps) và nạp sẵn lúc khởi động.
@@ -340,3 +340,16 @@ un_058_main.ps1) cần hỗ trợ tham số lọc bước (-RunSteps) kết hợ
 - **"Tải xong" phải kiểm nội dung tệp:** máy chủ HLS không phải lúc nào cũng có `.m3u8` trong địa chỉ, nên app từng lưu danh sách phát thành `.mp4`. Nhận dạng bằng vài byte đầu; ghi vào tên tạm rồi mới đổi tên.
 - **Ghi tệp lớn có thể hết bộ nhớ thì không dùng `IOSink`:** lỗi đĩa đầy lọt ra ngoài `try`. Dùng `RandomAccessFile`; ghép đoạn nào xoá đoạn đó để không cần chỗ gấp đôi.
 - **Tên miền trả 200 chưa chắc còn dùng được:** `www.rophimhd.com` trả trang giới thiệu không có phim. Dò tên miền phải nhìn nội dung.
+
+## Bổ sung 28/12/2026 (0.7.5 – nhật ký cài tiện ích)
+- **Lỗi bị nuốt ở tầng gom kho:** `refreshExtensionRepos` bắt lỗi từng kho rồi trả về bình thường, nên nút Cài tưởng đã xong. Cách chắc chắn là kiểm kết quả sau khi chạy (tiện ích có mã trong máy chưa), không chỉ dựa vào `catch`.
+- `logOnce` cho lỗi mạng làm lần bấm cài thứ hai trong cùng phiên không để lại dấu vết.
+- **Bản dựng "đứng" chưa chắc là treo (28/12/2026):** Gradle ít CPU, nhật ký im. Xem `jstack <pid>` (luồng nằm ở `FileDispatcherImpl.read0` là đang đọc đĩa) và hàng đợi đĩa (`Win32_PerfFormattedData_PerfDisk_PhysicalDisk`). Lần này ổ D là đĩa cơ, hàng đợi 31 vì tác nhân khác quét tệp cùng lúc. Không dừng bản dựng khi số MB đọc vẫn tăng.
+- **Thanh ẩn bằng `height: 0` vẫn vẽ các nút con ra ngoài** nếu không đặt `clipBehavior`. Dời nút sang `bottomNavigationBar` làm lộ thanh ẩn bên dưới; phải mở màn thật để kiểm, bài kiểm bố cục không bắt được.
+- **Ngưỡng bề rộng theo dp phải thử đúng 411 dp:** 411/3 = 137 nên ngưỡng 136 bỏ lọt Note 9.
+
+- **28/12/2026, dựng Windows riêng lẻ báo `linking with x86_64-w64-mingw32-gcc failed`:** biến `CARGO_TARGET_X86_64_PC_WINDOWS_GNU_LINKER` trước đây chỉ được đặt ở bước Android, nên bước Windows chỉ chạy được khi nối sau bước đó. Nay `run_075_main.ps1` đặt ngay đầu. `-RunSteps` luôn chạy theo thứ tự cố định trong script, không theo thứ tự gõ vào.
+
+- **28/12/2026, tính năng "không chạy" mà mã đúng:** Lập chỉ mục tải xuống ra 0 mục vì dữ liệu thật khác giả định (vị trí lưu trỏ ổ `E:` nay là `D:`, thư mục kiểu Mihon). Đọc mã và kiểm thử tự động không thấy được; phải thử với dữ liệu thật trên máy người dùng trước khi báo đã sửa.
+- **28/12/2026, phim bị chặn DNS không mở dù máy chủ còn sống:** DNS-over-HTTPS trả nhiều địa chỉ, vài địa chỉ chết. Đừng kết luận "tên miền đã chết" từ nhật ký; dùng `curl --doh-url` thử thẳng. Cách sửa là thử nhiều địa chỉ lệch nhau 300 ms, không thử từng cái.
+- **28/12/2026, trình phát web trông đen trên ảnh chụp:** ảnh chụp toàn màn hình ẩn cửa sổ WebView2. Chụp riêng cửa sổ ứng dụng và đo âm thanh của `msedgewebview2` trước khi kết luận.

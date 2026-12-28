@@ -27,6 +27,13 @@ class LibraryGridViewWidget extends StatefulWidget {
   final bool localSource;
   final ItemType itemType;
   final Settings settings;
+
+  /// 0.7.5 ("Mẫu Thư Viện"): khác null = một hàng bìa cuộn ngang, mỗi thẻ rộng
+  /// chừng này, thay cho lưới cuộn dọc.
+  final double? stripCardWidth;
+
+  /// 0.7.5 (F-11): Khoá PageStorage truyền thẳng cho Scrollable bên trong.
+  final Key? scrollKey;
   const LibraryGridViewWidget({
     super.key,
     required this.entriesManga,
@@ -40,6 +47,8 @@ class LibraryGridViewWidget extends StatefulWidget {
     required this.localSource,
     required this.itemType,
     required this.settings,
+    this.stripCardWidth,
+    this.scrollKey,
   });
 
   @override
@@ -54,11 +63,8 @@ class _LibraryGridViewWidgetState extends State<LibraryGridViewWidget> {
         final gridSize = ref.watch(
           libraryGridSizeStateProvider(itemType: widget.itemType),
         );
-        return GridViewWidget(
-          gridSize: gridSize,
-          childAspectRatio: widget.isComfortableGrid ? 0.642 : 0.69,
-          itemCount: widget.entriesManga.length,
-          itemBuilder: (context, index) {
+        final aspect = widget.isComfortableGrid ? 0.642 : 0.69;
+        Widget buildCard(BuildContext context, int index) {
             final entry = widget.entriesManga[index];
             return Consumer(
               builder: (context, ref, child) {
@@ -231,7 +237,29 @@ class _LibraryGridViewWidgetState extends State<LibraryGridViewWidget> {
                 );
               },
             );
-          },
+        }
+
+        final cardWidth = widget.stripCardWidth;
+        if (cardWidth != null) {
+          return SizedBox(
+            height: cardWidth / aspect,
+            child: ListView.separated(
+              key: widget.scrollKey,
+              scrollDirection: Axis.horizontal,
+              padding: const EdgeInsets.symmetric(horizontal: 12),
+              itemCount: widget.entriesManga.length,
+              separatorBuilder: (_, _) => const SizedBox(width: 6),
+              itemBuilder: (context, index) =>
+                  SizedBox(width: cardWidth, child: buildCard(context, index)),
+            ),
+          );
+        }
+        return GridViewWidget(
+          scrollKey: widget.scrollKey,
+          gridSize: gridSize,
+          childAspectRatio: aspect,
+          itemCount: widget.entriesManga.length,
+          itemBuilder: buildCard,
         );
       },
     );

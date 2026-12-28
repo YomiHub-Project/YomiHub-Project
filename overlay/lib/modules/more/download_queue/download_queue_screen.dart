@@ -1,3 +1,4 @@
+import 'package:mangayomi/yomihub/ui/yh_bottom_action.dart';
 import 'package:mangayomi/yomihub/library/source_attribution.dart';
 import 'package:mangayomi/yomihub/i18n/yomi_tr.dart';
 import 'package:flutter/material.dart';
@@ -105,7 +106,7 @@ class _DownloadQueueScreenState extends ConsumerState<DownloadQueueScreen> {
             ),
           ),
           body: ReorderableListView.builder(
-            padding: const EdgeInsets.only(bottom: 96),
+            padding: const EdgeInsets.only(bottom: 16),
             buildDefaultDragHandles: false,
             itemCount: entries.length,
             // onReorderItem already accounts for the item being lifted out at
@@ -123,7 +124,7 @@ class _DownloadQueueScreenState extends ConsumerState<DownloadQueueScreen> {
               return _buildRow(context, l10n, entries, element, index);
             },
           ),
-          floatingActionButton: CustomFloatingActionBtn(
+          bottomNavigationBar: YhBottomAction(child: CustomFloatingActionBtn(
             isExtended: false,
             label: l10n.download_queue,
             onPressed: () async {
@@ -137,7 +138,7 @@ class _DownloadQueueScreenState extends ConsumerState<DownloadQueueScreen> {
               ref.invalidate(processDownloadsProvider());
               ref.read(processDownloadsProvider());
             },
-          ),
+          ),),
         );
       },
     );
@@ -189,7 +190,7 @@ class _DownloadQueueScreenState extends ConsumerState<DownloadQueueScreen> {
                     ),
                     Text(
                       (element.failed ?? 0) > 0
-                          ? 'Failed — retry'
+                          ? '${tr('Lỗi')} – ${tr('Thử lại')}'
                           : '${element.succeeded ?? 0}%',
                       style: const TextStyle(fontSize: 10),
                     ),

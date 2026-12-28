@@ -377,7 +377,7 @@ class _EbookReaderScreenState extends State<EbookReaderScreen> {
           return SafeArea(
             child: Padding(
               padding: const EdgeInsets.all(16),
-              child: Column(
+              child: SingleChildScrollView(child: Column(
                 mainAxisSize: MainAxisSize.min,
                 children: [
                   slider(tr('Cỡ chữ'), _font, 12, 36, 24, (v) {
@@ -456,7 +456,7 @@ class _EbookReaderScreenState extends State<EbookReaderScreen> {
                     },
                   ),
                 ],
-              ),
+              ),),
             ),
           );
         },
@@ -518,9 +518,11 @@ class _EbookReaderScreenState extends State<EbookReaderScreen> {
     await showModalBottomSheet(
       context: context,
       isScrollControlled: true,
-      builder: (ctx) => SizedBox(
-        height: MediaQuery.of(ctx).size.height * 0.7,
-        child: hits.isEmpty
+      builder: (ctx) => SafeArea(
+        top: false,
+        child: SizedBox(
+          height: MediaQuery.of(ctx).size.height * 0.7,
+          child: hits.isEmpty
             ? Center(child: Text(tr('Không tìm thấy')))
             : ListView.builder(
                 itemCount: hits.length,
@@ -533,7 +535,8 @@ class _EbookReaderScreenState extends State<EbookReaderScreen> {
                     _go(hits[k].$1, offset: hits[k].$2);
                   },
                 ),
-              ),
+                ),
+        ),
       ),
     );
   }
@@ -582,6 +585,9 @@ class _EbookReaderScreenState extends State<EbookReaderScreen> {
       backgroundColor: _bg[_theme],
       appBar: _ui
           ? AppBar(
+              // 0.7.5: the app theme has a clear bar; over a light page its
+              // title and buttons could not be seen
+              backgroundColor: Theme.of(context).scaffoldBackgroundColor,
               leading: const BackButton(),
               title: Text(
                 book == null

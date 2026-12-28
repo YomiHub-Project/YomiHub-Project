@@ -159,6 +159,7 @@ class _UserScriptsScreenState extends State<UserScriptsScreen> {
     final ok = await showDialog<bool>(
       context: context,
       builder: (ctx) => AlertDialog(
+        scrollable: true,
         title: Text(index == null ? tr('Thêm userscript') : tr('Sửa userscript')),
         content: SizedBox(
           width: 520,

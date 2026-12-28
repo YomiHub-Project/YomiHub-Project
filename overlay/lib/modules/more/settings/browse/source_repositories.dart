@@ -1,3 +1,4 @@
+import 'package:mangayomi/yomihub/ui/yh_bottom_action.dart';
 import 'package:mangayomi/yomihub/i18n/yomi_tr.dart';
 import 'package:flutter/material.dart';
 import 'package:mangayomi/yomihub/repos/dead_repos.dart';
@@ -114,7 +115,7 @@ class _SourceRepositoriesState extends ConsumerState<SourceRepositories> {
           _entries = data;
 
           return SuperListView.builder(
-            padding: const EdgeInsets.only(bottom: 96),
+            padding: const EdgeInsets.only(bottom: 16),
             itemCount: _entries.length,
             itemBuilder: (context, index) {
               final repo = _entries[index];
@@ -295,7 +296,7 @@ class _SourceRepositoriesState extends ConsumerState<SourceRepositories> {
           return const ProgressCenter();
         },
       ),
-      floatingActionButton: FloatingActionButton.extended(
+      bottomNavigationBar: YhBottomAction(child: FloatingActionButton.extended(
         onPressed: () => _showAddRepoDialog(context),
         label: Row(
           children: [
@@ -304,7 +305,7 @@ class _SourceRepositoriesState extends ConsumerState<SourceRepositories> {
             Text(l10n.add),
           ],
         ),
-      ),
+      ),),
     );
   }
 

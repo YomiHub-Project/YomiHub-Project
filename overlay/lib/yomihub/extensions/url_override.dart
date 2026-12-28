@@ -202,8 +202,11 @@ class YomiUrlOverride {
       'https://hotphim.net',
       'https://hotphim.tv',
     ],
-    'haychill.tv': ['https://phimhaychill.org', 'https://phimhaychill.top'],
+    // 0.7.5: tên miền cũ chuyển về trang chủ và làm mất từ khoá tìm kiếm.
+    'haychill.tv': ['https://phimhaychillb.top', 'https://phimhaychill.org', 'https://phimhaychill.top'],
+    'phimhaychill.top': ['https://phimhaychillb.top', 'https://phimhaychill.top'],
     'phimhaychill.org': [
+      'https://phimhaychillb.top',
       'https://phimhaychill.org',
       'https://phimhaychill.top',
     ],
@@ -670,6 +673,7 @@ class _YomiUrlOverrideCardState extends State<YomiUrlOverrideCard> {
       context: context,
       builder: (ctx) => StatefulBuilder(
         builder: (ctx, set) => AlertDialog(
+          scrollable: true,
           title: Text(force ? tr('Cưỡng chế đổi URL') : tr('Đổi URL')),
           content: Column(
             mainAxisSize: MainAxisSize.min,

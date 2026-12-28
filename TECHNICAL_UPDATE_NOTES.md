@@ -6,6 +6,175 @@ Chủ dự án yêu cầu tạo và duy trì tài liệu này ngày 25/10/2026. 
 
 ## 1. Trạng thái hiện tại
 
+- **28/12/2026 – 0.7.5 (0.7.5+10070) – Claude điều phối, Google Antigravity (/swarm r1–r10) và GitHub Copilot (r1–r5) soát chéo:**
+  - *Mục tiêu & phạm vi:* `audit/audit-0.7.5/input/REQUEST_075.md` (`overlay/pubspec.yaml:5` = `0.7.5+10070`). Bao gồm: Issue #8 (TheSubtitleDB API v1), PR 10 (Samsung TV chạy tiện ích phim trên TV, 41 nguồn từ kho 0.1.4, đã nâng chuỗi phiên bản `tizen/` lên `0.7.5`), Mẫu Thư Viện / Mẫu Extension kèm nút chỉnh kích thước lưới (`R14`), 6 công tắc sao lưu YomiHub (`R26`), giảm giải mã logo `/more`, khoá chạy độc quyền cập nhật tiện ích, sửa `Content-Range` ở proxy HTTP/2, và 4 nhóm sửa r1 của Antigravity đã gộp vào cây mã (A: máy chủ ảnh hỏng, B: Android TV, C: 40 khoá i18n cho 66 ngôn ngữ, E: Nguồn cục bộ). Chưa làm trong 0.7.5: Isar 4 (`isar_community: ^3.3.2`), tách hẳn 7 plugin, thay nguyên giao diện Mangayomi 0.9.96.
+  - *Mốc git (`git --no-pager log --oneline v0.7.4..HEAD`):* PR 10 (`6757308c`, `cc9e0198`, `e1373708`, `dfe42c0c`, `cadc9528`), dọn ảnh/ID riêng tư (`e068d6dd`, `82077c5d`, `18a2e933`, merge PR #6/#7/#9), cùng các commit tự lưu `wip(0.7.5)` tới `8b106713`.
+  - *Phát hành:* id Release, số tệp và giờ đăng ở Brain tệp 11 và 16; kiểm SHA-256 từng tệp bằng `scripts/release/verify_release_075.py`. Thời gian dựng bản cuối: Điện thoại 46 phút, Android TV 23 phút, Android 6.0 34 phút, Windows 12 phút, đóng gói 13 phút.
+  - *TheSubtitleDB API v1 (Issue #8):*
+    - *Lỗi & nguyên nhân:* route cũ `/app/*` của TheSubtitleDB bị đóng (HTTP 403).
+    - *Tệp đã đổi:* `overlay/lib/services/fetch_subtitles.dart:138-140` (gọi `https://api.thesubtitledb.org/v1/by-imdb/{id}?limit=100`, ưu tiên thêm lượt `lang=vi,en`), `169` (ghi log cảnh báo cho HTTP khác 404).
+  - *Hiệu năng `/more`, cập nhật tiện ích, proxy HTTP/2, R14 & R26:*
+    - `/more`: `overlay/lib/modules/more/more_screen.dart:61` thêm `cacheHeight: (100 * MediaQuery.devicePixelRatioOf(context)).round()` cho logo `1024×1024`.
+    - Cập nhật tất cả tiện ích: `overlay/lib/yomihub/extensions/extension_update_all.dart:35,39,42,55` thêm `ValueNotifier<bool> running`, `runAllExclusive`, retry tối đa `defaultMaxRetries = 2` và `backoffForAttempt`.
+    - Proxy HTTP/2 (`/yh_h2`): `overlay/lib/yomihub/net/http2_proxy.dart:30,52,58` (`_insecureCertAllowlist` theo tên miền: có hàm nhưng chưa nơi nào gọi, danh sách luôn rỗng, chứng chỉ vẫn được kiểm như thường), `329-344` (đổi 206 về 200 và xoá `Content-Range`, `Accept-Ranges`, `ETag`, `Last-Modified` cho playlist HLS viết lại), `359-363` (`logOnce`).
+    - R14 (Mẫu Thư Viện & Mẫu Extension): `overlay/lib/yomihub/library/library_template.dart:73,84-94,335,417` (`yhRowCardWidth`, `yhShowGridSizeSheet` với `useRootNavigator: true` để thanh điều hướng nổi không che thanh trượt); `overlay/lib/modules/library/library_screen.dart:173,202`; `overlay/lib/yomihub/browse/source_overview.dart:227-231` (nút chỉnh kích thước lưới), `256-263` (nút Cài đặt ở mép phải ngang hàng Bộ lọc), `265-275` (nút Short), `333` (`yhRowCardWidth`).
+    - R26 (Sao lưu từng mục): `overlay/lib/modules/more/data_and_storage/create_backup.dart:176-282` có 6 công tắc YomiHub (`backupBooru`, `backupBookshelf`, `backupExtensionRepos`, `backupMergeGroups`, `backupBrowserHistory`, `backupVpn`); `overlay/lib/yomihub/backup/yomi_backup_extras.dart:70,73,144-155`.
+  - *Nhóm A — Ảnh bìa từ máy chủ hỏng (đã có trong cây mã):*
+    - *Lỗi & nguyên nhân:* `ImageHostBreaker` trước đây chỉ nằm trong RAM nên mỗi lần mở app đều thử lại từ đầu; ảnh bìa dùng chung timeout 30 giây với trang đọc; cache hết hạn bị xoá trước khi kiểm breaker; `_loadAsync` gọi mạng lặp đôi khi HTTP 522/503 trả về `null`. Chuỗi `damconuong-cache.local` không tồn tại trong `overlay/lib`, `overlay/assets/yomihub_extensions` hay `overlay/android` (`*.kt`/`*.java`/`*.xml`) — khả năng do tiện ích ngoài trả lúc chạy.
+    - *Tệp đã đổi:*
+      - `overlay/lib/utils/image_load_timeout.dart:14,20-21` (timeout bìa `12s/6s/4s`), `48,62` (`isFakeLocalImageHost`, `isExtensionOnlyImageUri`), `66,74` (`shouldPreferStaleCache`, `shouldKeepExpiredCacheFile`), `102-119` (tách timeout bìa/trang đọc, miễn trừ loopback và host giả), `280,286-287,311-312,333,338,425,470,476,497,518,523` (`ImageHostBreaker` với `persistenceTtl = 6h`, `maxPersistedCooldown = 30m`, `exportState`/`importState`, `isOfflineOrOutage`).
+      - `overlay/lib/modules/widgets/custom_extended_image_provider.dart:137` (khoá `imageHostBreaker075`), `174` (`cooldownLadder`), `200` (`registerExtensionImageFetcher`), `207` (`initImageHostBreakerPersistence`), `435-436,515,570,581,598,602` (`_loadCacheWithStatus` + cờ `attemptedNetwork` chặn gọi lặp đôi, giữ cache quá hạn).
+      - `overlay/lib/main.dart:327-328` (gọi `initImageHostBreakerPersistence()` sau `await YomiPrefs.open()`).
+      - `overlay/lib/utils/cached_network.dart:53,68,80,109,123` (`isCover: true` mặc định); `overlay/lib/modules/manga/detail/widgets/manga_info_header.dart:518` (`isCover: true`); `overlay/lib/modules/novel/novel_reader_view.dart:2544` (`isCover: false` để giữ hạn 30s cho ảnh trong chương).
+      - Test mới: `overlay/test/yh_075_image_host_test.dart` (251 dòng).
+  - *Nhóm B — Android TV (đã có trong cây mã, đã sửa lỗi `Uint8List` của `B.patch` đứng riêng):*
+    - *Lỗi & nguyên nhân:* `YomiMiniPlayerLayer` gắn trên router che cột nút bên phải của `YomiShortsScreen` và phát chồng tiếng; đóng ô tìm trong `BaseLibraryTabScreenState` huỷ `SeachFormTextField` khi `IconButton(Icons.search)` không có `FocusNode` nên tiêu điểm rơi sang nút "Xoá tất cả" ở Lịch sử; giữ OK trên TV phát `KeyRepeatEvent` nhưng thẻ Đề xuất và Tìm toàn cục mở chi tiết ngay ở `KeyDownEvent`.
+    - *Tệp đã đổi:*
+      - `overlay/lib/yomihub/player/yomi_mini_player.dart:35,37,39,42,46,59` (tạm ẩn đếm tham chiếu `suppressed`, `isSuppressed`, `isVisible`, `acquireSuppression`, `releaseSuppression`, `_pausedBySuppression`).
+      - `overlay/lib/yomihub/player/yomi_shorts.dart:133,218` (gọi `acquireSuppression()` / `releaseSuppression()`).
+      - `overlay/lib/modules/widgets/base_library_tab_screen.dart:17,70,76,85-86,153,176,179` (`_searchButtonFocusNode`, `_closeSearch()` unfocus trước `setState` và `requestFocus` sau frame).
+      - `overlay/lib/modules/widgets/tv_pill.dart:22,26,49` (`TvSelectKey` với `reset()`).
+      - `overlay/lib/yomihub/browse/yomi_suggestions.dart:18,520,553,571,582-585,604` (nối `TvSelectKey` vào `_quickAddToLibrary`).
+      - `overlay/lib/modules/browse/global_search/global_search_screen.dart:2` (**trạng thái sau r1:** đã thêm `import 'dart:typed_data';` khắc phục lỗi thiếu `Uint8List` ở dòng `677` trong `B.patch` bản đứng riêng), `563,582,606,617-620,650`.
+      - Test mới: `overlay/test/yh_075_tv_fixes_test.dart` (310 dòng).
+  - *Nhóm C (+8 khoá Nhóm E) — Đa ngôn ngữ (đã gộp đủ vào cây mã):*
+    - *Lỗi & nguyên nhân:* một số lỗi Booru, tên *Konachan (an toàn)*, lý do lỗi tải bộ lọc, trang HTML chia sẻ LAN, tiêu đề cột CSV Tủ Sách, tóm tắt xuất MAL và thông báo thiếu quyền Nguồn cục bộ chưa bọc `tr()`.
+    - *Tệp đã đổi:*
+      - `overlay/lib/yomihub/booru/booru_api.dart:113,122`, `overlay/lib/yomihub/booru/booru_store.dart:171`, `overlay/lib/yomihub/booru/booru_screen.dart:35-36,183-193,265,271`, `overlay/lib/yomihub/booru/booru_settings_screen.dart:122,248`.
+      - `overlay/lib/yomihub/filters/filter_loader.dart:47,59,67,76,81,101`, `overlay/lib/yomihub/filters/filter_refresh.dart:86,100,138,149`.
+      - `overlay/lib/yomihub/share/lan_share.dart:337-379` (`_esc`, `_jsStr`, `buildPageHtml()`, `<html lang="${_esc(YomiTr.lang)}">`, thay `{p0}` an toàn qua callback).
+      - `overlay/lib/yomihub/bookshelf/bookshelf_store.dart:671-710` (giữ `csvHeader` cũ, thêm `localizedCsvHeader` và `isCsvHeaderRow` chấp nhận VI cũ, locale hiện tại và EN), `838` (`StateError` qua `tr()`).
+      - `overlay/lib/yomihub/trackers/mal_export.dart:170`.
+      - `overlay/assets/yomihub_i18n/*.json`: **66 tệp × 2.353 khoá/tệp** (`2.313` khoá cũ + `40` khoá mới = 32 Nhóm C + 8 Nhóm E; verifier r1 đối chiếu `0/2.640` sai lệch).
+      - Test mới: `overlay/test/yh_075_i18n_strings_test.dart` (78 dòng).
+  - *Nhóm E — Nguồn cục bộ (đã có trong cây mã, đã siết điều kiện giữ vị trí cuộn):*
+    - *Lỗi & nguyên nhân:* `StorageProvider._storagePermission()` trước là private, thiếu kiểm trạng thái/mở Cài đặt; `_probeLocalDirectory()` sót `PathAccessException`/errno 13 từ `dir.exists()`; `MangaHomeScreen` không nghe `AppLifecycleState.resumed`, `RouteAware`, hay sự kiện quét xong và thiếu nút làm mới / `RefreshIndicator`; `local_source_page.dart` đặt cứng `hasNextPage: true`.
+    - *Tệp đã đổi:*
+      - `overlay/lib/yomihub/library/local_source_refresh.dart:4-59` (mới: `LocalSourceEmptyReason`, `LocalSourceAccessState`, `isPermissionDeniedError`, `LocalSourceRefreshGate`).
+      - `overlay/lib/providers/storage_provider.dart:90,98,105` (`hasPermission`, `isPermissionPermanentlyDenied`, `openPermissionSettings`).
+      - `overlay/lib/modules/library/providers/local_directory_resolver.dart:42,55,200,210` (`existsDenied` gộp vào `accessDenied`).
+      - `overlay/lib/modules/library/providers/file_scanner.dart:104,123,130,134,187,190` (`localLibraryScanVersion`, dọn `deniedLocalFolders` cũ).
+      - `overlay/lib/services/local_source_page.dart:7,19-20,24` (`localSourcePageSize = 50`, `hasNextPage: result.length >= localSourcePageSize`).
+      - `overlay/lib/services/crash_route_observer.dart:7` (`yhRouteObserver`), `overlay/lib/router/router.dart:123` (gắn observer).
+      - `overlay/lib/modules/widgets/listview_widget.dart:6,13,26` và `overlay/lib/modules/widgets/gridview_widget.dart:6,15,36` (thêm tham số `physics`).
+      - `overlay/lib/modules/manga/home/manga_home_screen.dart:89,321-325,352-367,377,421,461,522-602` (**trạng thái sau r1:** đã siết `didPopNext()` ở dòng `355` chỉ quét lại khi `_mangaList.isEmpty || _localWaitingPermission`, và `didChangeAppLifecycleState()` ở dòng `364-367` giữ `force: waitPerm` để tránh mất vị trí cuộn).
+      - `overlay/lib/modules/more/settings/downloads/downloads_screen.dart:381-382` (`SnackBarAction` mở Cài đặt ứng dụng).
+      - Test mới: `overlay/test/yh_075_local_source_test.dart` (191 dòng).
+  - *Samsung TV (Tizen, PR 10):*
+    - *Trạng thái sau r1:* đã nâng phiên bản lên `0.7.5` tại `tizen/config.xml:2`, `tizen/js/updater.js:6`, `tizen/js/logger.js:5`, `tizen/js/app.js:1,1764,1821,1902,1905,1957,2709,2943`, `tizen/index.html:91,559,574,592`, `tizen/README_tizen.md:3`.
+    - `tizen/ext/src/`: **41 tệp `.js`** nguồn phim dựng từ kho 0.1.4; cầu mạng `tizen/service/bridge.js`; kiểm nguồn thật: 22/31 nguồn phim chạy; chưa thử trên TV thật (lưu ý `node.exe` 4.4.3 trước đó sập trên Windows 11, chỉ chạy được trên Linux).
+  - *Sửa ngày 28/12/2026 sau khi thử trên Note 9 (Android 10):*
+    - `overlay/lib/eval/mihon/service.dart` (getPopular, getLatestUpdates): `page + 1` -> `max(1, page)`. Giao diện đếm từ 1 và `MihonInvoker` truyền thẳng, nên bản cũ xin trang 2 trước. Đối chiếu AnimeXin với trang web: trước sửa hiện trang 2, sau sửa hiện trang 1. Bản gốc Mangayomi 0.9.96 cũng có lỗi này. Windows (MES) chưa đối chiếu.
+    - `overlay/lib/modules/anime/anime_player_view.dart`: tập YouTube gặp HTTP 403 từ googlevideo lần đầu -> gọi `_yhStreamCutOff` (trình phát web). Đo 1 video: có tiếng sau ~11 s (bản dựng trước ~22 s).
+    - `overlay/lib/yomihub/ui/mangayomi_v2/mv2_adaptive.dart`: thanh bên mở rộng cách 32 px; thanh thu gọn chỉ hiện biểu tượng khi thấp hơn 360 dp và không đủ chỗ (trừ TV).
+    - `overlay/lib/modules/novel/novel_reader_view.dart`, `overlay/lib/modules/manga/reader/reader_view.dart`: trình đọc cũ không trả lại thanh trạng thái / khoá giữ sáng khi chương mới đang mở.
+    - `overlay/lib/services/get_html_content.dart`: `prefetchHtmlContent` tải sẵn 1 chương kế, mỗi mục dùng một lần, giữ tối đa 2 mục.
+    - `overlay/lib/repositories/chapter_repository.dart`, `download_repository.dart`, `manga_repository.dart`, `statistics_provider.dart`: đếm bằng chỉ mục (mangaId, isRead) thay cho lọc qua liên kết `manga`. Trước sửa trang Thống kê quay hơn 30 s trên Note 9.
+    - `overlay/lib/services/isolate_service.dart`: ghi nhật ký một lần khi trang 1 của Phổ Biến / Mới Nhất rỗng.
+    - `overlay/lib/yomihub/ui/yh_bottom_action.dart` (mới) thay nút nổi ở 6 màn; bỏ nút nổi trùng ở `merge_screen.dart`; 14 `AlertDialog` có `scrollable: true`; 2 bảng trượt cuộn được; 5 `TabBar` cuộn ngang.
+    - `overlay/assets/yomihub_i18n/*.json`: thêm 3 khoá (`Tháng`, `2 tuần`, `Tuần`), tổng 2.356 khoá (cộng 1 khoá của Lập chỉ mục tải xuống: 2.357).
+    - Test mới `overlay/test/yh_075_side_rail_test.dart`: 2/2 đạt.
+  - *Sửa chiều 28/12/2026 sau khi thử trên máy ảo Android 14 và Android TV 14:*
+    - `overlay/android/app/src/main/kotlin/com/kodjodevf/mangayomi/MainActivity.kt`:
+      - `yhReleaseGlContext()` gọi trong `onStart` và `onStop`. Triệu chứng: trình phát web, Back, Home, mở lại thì màn đen (tái hiện 2/2; không qua trình phát web thì bình thường). Log: `eglMakeCurrent: EGL_BAD_ACCESS: context current to another thread`. Khi có WebView, Flutter vẽ trên luồng chính và ngữ cảnh OpenGL mắc lại ở đó.
+      - `yhEngineStarted` thay `yhLiveActivities`/`yhEngineDestroyed`. Bản 0.7.4 chỉ khởi động lại tiến trình khi activity cũ đã huỷ hẳn; nếu activity mới tạo trước (CLEAR_TASK, mở tệp từ ứng dụng khác) thì luồng Isar trong engine thứ hai không trả dữ liệu (tái hiện 2/2).
+    - `manga_details_view.dart`, `bookshelf_home_screen.dart`, `browser_screen.dart`, `foreign_downloads.dart`, `merge_screen.dart`: nút nổi chuyển sang `YhBottomAction`.
+    - `ebook_reader_screen.dart`, `pdf_reader_screen.dart`: `AppBar.backgroundColor` theo nền ứng dụng (chủ đề đặt thanh trong suốt).
+    - `overlay/lib/yomihub/ui/yh_tabs.dart` (mới, `yhTabsScroll`): `TabBar` cuộn khi mỗi thẻ hẹp hơn 136 px nhân cỡ chữ; dùng ở `base_library_tab_screen.dart`, `custom_draggable_tabbar.dart`, `booru_screen.dart`. `library_app_bar.dart` cắt tiêu đề dài; `browse_screen.dart` thu nhãn vừa ô.
+    - `overlay/lib/yomihub/ui/yh_on_accent.dart` (mới, `yhOnAccent`): chữ tối trên màu nhấn sáng; dùng ở `tv_pill.dart`, `tv_anime_home_view.dart`, `tv_anime_detail_view.dart`, `custom_floating_action_btn.dart`.
+    - `statistics_provider.dart`, `statistics_screen.dart`, `chapter_repository.dart` (`getMangaIdsByReadState`), `manga_repository.dart`: đọc chương một lượt, 4 truy vấn song song, hiện số liệu lần trước. Trước sửa trên Note 9: hơn 45 s (4.377 bộ, 82.536 chương). Test mới `yh_075_statistics_test.dart`: 1/1 đạt.
+    - Đo lại trên Galaxy Note 9 (bản dựng 14:33): trang Thống kê truyện tranh từ hơn 45 giây còn 2,1 giây, năm con số khớp bản cũ (4.377 bộ, 1.482 hoàn thành, 82.536 chương, 33.183 đã đọc, 49.353 chưa đọc).
+    - `overlay/lib/modules/widgets/bottom_select_bar.dart`: thêm `clipBehavior: Clip.hardEdge`. Khi dời nút Đọc xuống dải riêng, thanh chọn chương đang ẩn (cao 0) vẫn vẽ các nút 70 px ra ngoài, nằm dưới nút Đọc. Tìm thấy khi kiểm trên Note 9.
+    - `overlay/lib/services/get_html_content.dart`: ghi chỗ cho chương tải sẵn trước lần chờ đầu tiên (mở chương đúng lúc đó không gửi yêu cầu thứ hai); khoá theo chương + nguồn + địa chỉ, nên đổi nguồn của truyện đã gộp không dùng nhầm nội dung.
+    - `overlay/lib/yomihub/ui/yh_tabs.dart`: ngưỡng cuộn mỗi tab từ 136 lên 150 dp; màn 411 dp chia ba là 137 dp nên trước đó không cuộn và tên dài bị sát mép.
+    - `overlay/lib/yomihub/ui/yh_on_accent.dart`: chọn chữ trắng hay chữ tối theo tỷ lệ tương phản WCAG thay cho ngưỡng độ sáng cố định.
+    - `overlay/lib/yomihub/library/library_hub_bar.dart`: trên điện thoại bốn mục của Thư viện bị cắt thành "Phim & …". Khi không đủ chỗ thì bỏ biểu tượng, chia bề rộng theo độ dài tên và thu chữ vừa ô.
+    - Test mới: `yh_075_statistics_test.dart`, `yh_075_select_bar_test.dart`, `yh_075_accent_tabs_test.dart`, `yh_075_hub_bar_test.dart`. Nguồn phát hiện: Antigravity đợt r6 (nhóm P, Q, S) và GitHub Copilot đợt r4 (nhóm R), Claude đối chiếu với mã trước khi sửa.
+    - `library_updater.dart`, `update_errors_screen.dart`, `updates_screen.dart`, `anime_player_view.dart`, `library_settings_sheet.dart`: chuỗi tiếng Anh cứng chuyển sang chuỗi dịch có sẵn.
+  - *Công cụ sử dụng:* Google Antigravity `/swarm` (r1–r7), GitHub Copilot (r1, r2, r4, r5; r3 dừng vì hết hạn mức), Python 3 (kiểm tĩnh Dart, i18n JSON, đối chiếu `file:line`), read-only `git`, Flutter 3.47.6 / Dart 3.13.5, Gradle 9.3.1, MSVC 19.44, Android SDK (adb, máy ảo API 23/34 và TV API 34), Tizen Studio, scrcpy, `jstack`.
+  - *Rà mã Nhóm F (r2):* 0 lỗi chặn phát hành, 6 điểm nên sửa, 5 điểm nhỏ; đã áp dụng bản vá cho 7 tệp.
+  - *Chuẩn bị công khai (28/12/2026, Antigravity r7 nhóm T quét 271 tệp):* không có token, khoá, email, số sê-ri. Đã sửa: `make_appxbundle_075.ps1` sinh mật khẩu PFX ngẫu nhiên mỗi lần và xoá tệp PFX sau khi ký; `yh_054_test.dart` bỏ tên người dùng Windows; `.gitignore` thêm `__pycache__/`, `*.pyc`, `src/mangayomi-0.9.96/`, `/YomiHub-Project/`.
+  - *Lập chỉ mục tải xuống trên máy tính (chủ dự án yêu cầu 28/12 16:08):*
+    - Nguyên nhân (đọc từ mã): `getAllByMangaId` dùng `filter()` nên mỗi bộ quét cả bảng chương, đồng bộ trên luồng giao diện; lần gọi thứ hai khi đang chạy trả `null` và hiện là lỗi; chờ 2 ms mỗi 20 chương thành khoảng 15 ms trên Windows; Windows bỏ dấu chấm và dấu cách cuối tên thư mục nên tên không khớp; tệp `.cbz` dùng dấu cách thay ký tự cấm còn chỉ mục tìm dấu gạch dưới.
+    - Đã đổi: `overlay/lib/yomihub/library/download_index.dart` (`scan`, `yhDiskName`, `yhChapterDiskNames`, `running`), `overlay/lib/repositories/chapter_repository.dart` (đọc qua chỉ mục `mangaId_isRead`, thêm `getAllByMangaIdAsync`), `overlay/lib/modules/more/data_and_storage/data_and_storage.dart` (vòng xoay, câu báo thư mục trống). Test: `overlay/test/yh_075_download_index_test.dart`.
+    - Thử thật 28/12 17:01 (bản Windows 16:51, thư viện thật): chạy xong trong 1.396 ms nhưng ra 0 mục, vì vị trí tải xuống trỏ `E:` (ổ đổi chữ cái thành `D:`) và thư mục đó theo kiểu Mihon (`downloads/<nguồn (NGÔN NGỮ)>/<bộ>/<chương>.cbz`, không có tầng `Manga`).
+    - Sửa thêm: `storage_provider.dart` (`getDownloadRoots`), `downloaded_chapter.dart` (tìm cả thư mục kiểu Mihon, tên `.cbz` có tên nhóm và dấu gạch dưới), `download_index.dart` (khoá `flat`, `yhMovedDrive`), `data_and_storage.dart` (nút chọn lại thư mục khi ổ đổi chữ cái). Theo bản soát chéo r9 của Antigravity: chỉ gỡ dấu "đã tải" khi loại đó (truyện, phim, tiểu thuyết) thật sự có tệp trên đĩa; thư mục phải có trang thật; bản tải dở không bị tính là xong; không ghi đè mục vừa bấm tải.
+    - Trình phát web (r9): đổi máy chủ giữ vị trí xem, bấm lại máy chủ đang chọn không làm mất điều khiển, thoát sớm không để lại chế độ tự vào cửa sổ nhỏ.
+  - *Trình phát web trên Windows (thanh tự ẩn sau 4 giây; YouTube nhúng báo Error 153):* `overlay/lib/yomihub/player/web_player.dart` (`yhKeepWebBar`, `MouseRegion`, nhật ký khi 20 giây chưa phát). Test: `overlay/test/yh_075_web_bar_test.dart` 1/1. Công cụ đo mới: `scripts/test/do_am_thanh.ps1`, `scripts/test/chup_cua_so_win.ps1`.
+    - *YouTube Error 153:* trang nhúng cần Referer; `overlay/lib/yomihub/player/youtube_link.dart` (`webPlayerPage`) đổi `/embed/ID` thành `watch?v=ID`. Test: `yh_075_web_page_test.dart`. Kiểm thật trên Windows 17:46 ngày 28/12: có hình, đỉnh âm thanh 0,771. Màn đen thấy trên ảnh chụp toàn màn hình là do công cụ chụp ẩn cửa sổ `msedgewebview2.exe`.
+  - *Phim không mở khi DNS nhà mạng chặn tên miền:* DNS-over-HTTPS trả về 13 địa chỉ, một số đã chết; `overlay/lib/yomihub/net/doh_fallback.dart` chỉ thử một địa chỉ tới 20 giây. Nay `_open` thử địa chỉ kế tiếp sau 300 ms, giữ địa chỉ trả lời trước, quên danh sách khi tất cả đều hỏng. Test: `yh_075_doh_race_test.dart` 3/3.
+  - *Phim mở chậm 17 giây:* máy chủ đóng kết nối giữ sẵn (`HttpException`); `overlay/lib/yomihub/net/chunk_proxy.dart` (`_fetchPlaylist`) thử lại một lần ngay.
+  - *Thời gian dựng (máy chủ dự án):* kiểm thử đơn vị 7 phút, Android 29 phút, Android TV 33 phút (lâu hơn lần trước vì ổ D đang bị đọc nhiều; xem Brain 04).
+  - *Kết quả kiểm thử thực tế:*
+    - `dart analyze` toàn bộ mã: 0 lỗi, 191 cảnh báo nhẹ (phần lớn là mã thừa), 77 gợi ý
+    - Toàn bộ test đơn vị (17:40 ngày 28/12): 1.557 đạt, 2 bỏ qua, 0 hỏng. Lượt 17:15 hỏng 2 bài do chính bài kiểm (cửa sổ thử rộng 800 px, `.single` ở bài Lập chỉ mục), đã sửa bài kiểm.
+    - Android, Galaxy Note 9 thật (Android 10), APK arm64 bản cuối: cài đè giữ dữ liệu; Thư viện, đọc truyện tiếp đúng trang, phim có hình, tiếng và phụ đề, cửa sổ nhỏ, trang chi tiết, lối tắt `yomihub://open`, Thống kê 2,1 giây, Lập chỉ mục đều đạt. Chưa thử tải ngoại tuyến. Máy ảo Android 14: màn 320 dp với cỡ chữ 1,5 lần, sao lưu và khôi phục, cập nhật tất cả tiện ích, Nguồn cục bộ đều đạt. Máy ảo Android 6.0: nâng cấp từ 0.7.4, đọc truyện và phát YouTube đạt (phải chạm Phát một lần). Chưa thử: tải ngoại tuyến trên máy thật, đăng nhập các dịch vụ, VPN WARP.
+    - Android TV: Máy ảo Android TV 14: chỉ hiện các mục phim, phát phim, tua bằng điều khiển, cửa sổ nhỏ ẩn khi vào Short, đóng ô tìm trả tiêu điểm về kính lúp, về màn chính rồi mở lại không còn màn đen. Chưa thử trên TV thật.
+    - Windows: Windows 11 x64: bộ cài nâng cấp từ 0.7.4 giữ nguyên dữ liệu, bản zip chạy, phim trên tên miền bị nhà mạng chặn phát được, trailer YouTube, Lập chỉ mục tải xuống, cửa sổ 800×600 trên 17 màn, thoát sạch tiến trình. Gói appxbundle: chữ ký khớp chứng chỉ kèm theo, chưa cài thử vì cần quyền quản trị. Phim trên tên miền bị chặn bắt đầu sau khoảng 11 giây, đỉnh âm thanh 0,209.
+    - Samsung TV: Đi hết các màn bằng điều khiển giả lập trong trình duyệt máy tính: 14/14 bước đạt; cầu mạng 19/19; 22/31 nguồn phim lấy được phim. Chưa thử trên TV thật. Lệnh: `node tizen/tools/test/tv_e2e.mjs` (chạy trên nhân Chrome hiện hành, chưa chạy trên Chromium 47 và Node 4.4.3).
+  - *Giới hạn & bước tiếp theo:*
+    - `damconuong-cache.local` chưa xác định được nguồn gốc (chỉ fail-fast + hook `registerExtensionImageFetcher`).
+    - `ForeignDownloadsScreen` khi thiếu quyền bộ nhớ chưa hiển thị giao diện chuyên biệt như màn Nguồn cục bộ.
+    - Brain tệp 16 đã viết lại thành danh sách các phiên bản ứng dụng.
+    - `B.patch` lưu trữ ở r1 (bản đứng riêng) thiếu `import 'dart:typed_data';` ở `global_search_screen.dart` — **không áp đè** lên `ROOT` vì `ROOT` đã sửa sẵn dòng `2`.
+    - Chưa kiểm chất lượng dịch bản ngữ cho các ngôn ngữ ít phổ biến trong 66 ngôn ngữ; nhập CSV từ ngôn ngữ thứ ba chưa hỗ trợ nhận diện tự động.
+    - Để sang 0.7.6: isolate ở `library_badge_stats.dart:79` giữ `Timer` nên dấu "đã tải" cập nhật chậm; trình phát màn đen khi tệp trên máy thiếu quyền mà không báo; khôi phục "Thay thế" bỏ lịch sử của bộ ngoài Thư viện; YouTube trên Android 6 cần chạm Phát.
+  - *Tệp khác có đổi trong 0.7.5 (lấy từ `git diff v0.7.4`):*
+    - `overlay/lib/modules/browse/extension/`: `extension_screen.dart` (+52/-34).
+    - `overlay/lib/modules/browse/extension/widgets/`: `extension_list_tile_widget.dart` (+9/-1).
+    - `overlay/lib/modules/calendar/widgets/`: `upcoming_calendar.dart` (+6/-0).
+    - `overlay/lib/modules/library/widgets/`: `library_body.dart` (+52/-1), `library_gridview_widget.dart` (+34/-6), `library_listview_widget.dart` (+5/-0).
+    - `overlay/lib/modules/main_view/`: `main_screen.dart` (+29/-16).
+    - `overlay/lib/modules/manga/download/providers/`: `download_provider.dart` (+5/-0).
+    - `overlay/lib/modules/more/about/`: `about_screen.dart` (+8/-0).
+    - `overlay/lib/modules/more/about/providers/`: `download_file_screen.dart` (+21/-11).
+    - `overlay/lib/modules/more/categories/`: `categories_screen.dart` (+6/-3).
+    - `overlay/lib/modules/more/data_and_storage/widgets/`: `backup_encryption_password_dialog.dart` (+2/-0), `source_management_tiles.dart` (+3/-0), `unified_restore.dart` (+1/-0).
+    - `overlay/lib/modules/more/download_queue/`: `download_queue_screen.dart` (+5/-4).
+    - `overlay/lib/modules/more/settings/browse/extension_server/`: `android_proxy_server_dialog.dart` (+3/-2).
+    - `overlay/lib/modules/more/settings/browse/`: `source_repositories.dart` (+4/-3).
+    - `overlay/lib/modules/more/settings/player/`: `custom_button_screen.dart` (+4/-3), `player_audio_screen.dart` (+1/-0), `player_decoder_screen.dart` (+3/-7), `player_screen.dart` (+2/-1).
+    - `overlay/lib/modules/more/settings/reader/`: `novel_reader_screen.dart` (+2/-0).
+    - `overlay/lib/modules/more/settings/security/`: `app_lock_screen.dart` (+10/-5).
+    - `overlay/lib/modules/webview/`: `webview.dart` (+36/-7).
+    - `overlay/lib/services/`: `fetch_item_sources.dart` (+19/-1).
+    - `overlay/lib/yomihub/apk/`: `apk_inspector_screen.dart` (+4/-3).
+    - `overlay/lib/yomihub/bookshelf/ui/`: `bookshelf_dialogs.dart` (+10/-4).
+    - `overlay/lib/yomihub/browser/`: `userscripts_screen.dart` (+1/-0).
+    - `overlay/lib/yomihub/cloud/`: `cloud_backup_service.dart` (+23/-14).
+    - `overlay/lib/yomihub/extensions/`: `builtin_extensions.dart` (+1/-1), `ext_install_log.dart` (mới, +105/-0), `repo_log_format.dart` (+4/-0), `url_override.dart` (+5/-1).
+    - `overlay/lib/yomihub/features/`: `feature_toggle_screen.dart` (+7/-5).
+    - `overlay/lib/yomihub/health/`: `health_connect_screen.dart` (+6/-3).
+    - `overlay/lib/yomihub/kotatsu/`: `kotatsu_screen.dart` (+11/-1).
+    - `overlay/lib/yomihub/playbooks/`: `playbooks_settings_screen.dart` (+5/-3).
+    - `overlay/lib/yomihub/player/`: `web_player.dart` (+12/-5).
+    - `overlay/lib/yomihub/qr/`: `qr_screen.dart` (+5/-3).
+    - `overlay/lib/yomihub/reader/`: `ilovepdf.dart` (+1/-0).
+    - `overlay/lib/yomihub/repos/`: `extensions_repo_screen.dart` (+5/-3).
+    - `overlay/lib/yomihub/savior/`: `savior_screen.dart` (+1/-0).
+    - `overlay/lib/yomihub/ui/mangayomi_v2/`: `mv2_nav_shell.dart` (+20/-10).
+    - `overlay/lib/yomihub/ui/shiori/`: `shiori_nav_bar.dart` (+15/-11).
+    - `overlay/lib/yomihub/vpn/`: `vpn_screen.dart` (+9/-3).
+    - `overlay/lib/yomihub/wifi/`: `wifi_settings_screen.dart` (+20/-13).
+    - `overlay/test/`: `yh_052_test.dart` (+2/-1), `yh_054_test.dart` (+2/-1), `yh_057_p8f_test.dart` (+7/-3), `yh_075_covered_buttons_test.dart` (mới, +97/-0), `yh_075_install_log_test.dart` (mới, +77/-0), `yh_075_layout_test.dart` (mới, +211/-0), `yh_075_library_scroll_key_test.dart` (mới, +440/-0), `yh_075_review_fixes_test.dart` (mới, +109/-0).
+    - `scripts/autosave/`: `autosave_progress_075.ps1` (mới, +149/-0).
+    - `scripts/packaging/`: `make_appxbundle_075.ps1` (mới, +197/-0), `make_installer_exe_075.ps1` (mới, +82/-0).
+    - `scripts/pipeline/`: `run_075_main.ps1` (mới, +58/-0).
+    - `scripts/release/`: `fill_readme_075.py` (mới, +24/-0), `make_readme_standard.py` (mới, +157/-0), `make_web_075.py` (mới, +89/-0), `plugin_sync_075.ps1` (mới, +759/-0), `post_release_075.ps1` (mới, +35/-0), `release_075.ps1` (mới, +127/-0), `verify_release_075.py` (mới, +21/-0).
+    - `scripts/sync/`: `sync_075.ps1` (mới, +137/-0).
+    - `scripts/test/`: `avd_075.sh` (mới, +34/-0), `make_samples_075.py` (mới, +30/-0), `n9_075.sh` (mới, +55/-0), `tv_075_lib.sh` (mới, +40/-0).
+    - `tizen/js/`: `backup.js` (+2/-2), `ext_ui.js` (+32/-4), `i18n.js` (+14/-2), `player.js` (+23/-3), `storage.js` (+3/-3).
+    - `tizen/tools/test/`: `detail_cancel.test.mjs` (mới, +41/-0), `source_errors.test.mjs` (mới, +43/-0).
+
+- **25/12/2026 – Samsung TV chạy tiện ích phim ngay trên TV – CHƯA PHÁT HÀNH (Claude Opus 5.6, PR 10):**
+  - *Cách làm:* `tizen/service/bridge.js` (dịch vụ web Tizen, Node của TV, bản 4.4.3 trên Tizen 3.0) tải trang và chuyển luồng phim kèm header; `tizen/ext/` là phần chạy tiện ích và 39 nguồn 0.1.3 hạ xuống ES5, chạy trong Web Worker. Cách dựng và thử: `tizen/README_tizen.md` mục 1.1.
+  - *Đo với trang thật từ mạng nhà (cầu mạng trên Node 24):* 21/39 nguồn trả dữ liệu phim. Chạy lại bằng mã gốc của kho cho 10 nguồn còn lỗi: 9 nguồn lỗi y như bản ES5; HotPhim chậm và chập chờn, đã tăng thời gian chờ lên 40 giây.
+  - *Đo lại sau khi sửa (e137370):* 22/39 nguồn, và vẫn đúng 22 nguồn đó khi giới hạn TLS 1.2 và bộ mã hoá kiểu Node 4. `node.exe` 4.4.3 sập ngay khi chạy trên Windows 11 của chủ dự án, nên trang thật chưa đo được bằng Node 4.4.3; `bridge.test.mjs` với Node 4.4.3 đạt 16/16 trên Linux.
+  - *Dựng lại với kho 0.1.4 (chủ dự án gộp ngày 25/12):* 41 nguồn (thêm Phimmoi, PhimMoiHD). Cả bản dựng của app lẫn các tệp `repo/tv/*.js` do kho cung cấp (`tvPkgPath`, SHA-256 khớp 41/41) đều nạp đủ 41 nguồn trên Chromium 47 + Node 4.4.3, `tv_e2e.mjs` đạt hết. Chưa đo lại với trang thật bằng 0.1.4.
+  - *Chưa phát được:* NguonC và MotPhim dùng `streamc.xyz`, máy chủ này chỉ nhận HTTP/2 mà Node 4.4.3 không có. Video có tệp tiếng riêng (Bilibili, một phần YouTube) phát không có tiếng. Tập chỉ có trình phát web (`yhweb:`) thì không mở được.
+  - *Header chữ thường bị vài trang từ chối:* cầu mạng nay viết tên header như trình duyệt; sau lượt sửa này Dailymotion và xFree hết 403.
+  - *Thẻ phim bị co hẹp trên Chromium 47:* `display: flex` theo cột trong thẻ `<button>` co theo độ dài tên phim; đổi sang `display: block`.
+  - *Chưa thử:* TV thật (AVPlay, chứng chỉ có cho cài dịch vụ hay không) và đo trang thật bằng Node 4.4.3. Chủ dự án tạm bỏ bước cài lên TV (25/12 11:06).
 - **23–24/12/2026 – 0.7.4 – ĐÃ PHÁT HÀNH 24/12/2026 (Claude Opus 5.6 + Google Antigravity; không dùng Copilot):**
   - *Phát hành (23:18–23:27):* mã d29f264b (r22), `release_074.ps1`: Release id 496342899, 20 tệp; `verify_release_074.py`: SHA-256 GitHub tính khớp từng tệp. Kho tiện ích giữ 0.1.3.
   - *Phạm vi đã duyệt (23/12 21:41):* mọi dòng của YomiHub Update và Feature Check, Issues #3 và #4; Windows 10/11 x64. Mốc so sánh `v0.7.3.1`. Việc kiến trúc lớn để sau 0.7.4 (Isar 4, tách hẳn 7 plugin, Windows ARM64, đọc dọc kiểu Yomihon, Nyora, Houdoku/Tiyo/Akat, giao diện Mangayomi 0.9.96).

@@ -92,10 +92,16 @@ Future<void> scanLocalLibrary(Ref ref) async {
   final defaultFolder = await getDefaultLocalFolder();
   final customFolders = ref.read(localFoldersStateProvider);
   final localFolders = [?defaultFolder, ...customFolders];
+  final configuredPaths = localFolders
+      .map((f) => f.path?.trim() ?? '')
+      .where((path) => path.isNotEmpty)
+      .toSet();
   await _serialScan(() async {
     for (final folder in localFolders) {
       await _scanDirectory(ref, folder, localFolders);
     }
+    // Drop stale entries for folders that were removed or changed.
+    deniedLocalFolders.removeWhere((path) => !configuredPaths.contains(path));
   });
 }
 
@@ -114,6 +120,7 @@ Future<void> _serialScan(Future<void> Function() body) async {
     await f;
   } finally {
     if (identical(_scanRunning, f)) _scanRunning = null;
+    localLibraryScanVersion.value++;
   }
   // YomiHub 0.2.2: attach new local titles to their extension
   unawaited(YomiSourceAttribution.refresh());
@@ -121,6 +128,10 @@ Future<void> _serialScan(Future<void> Function() body) async {
 
 /// 0.7.4: folders the last scan found but was not allowed to read.
 final Set<String> deniedLocalFolders = {};
+
+/// 0.7.5: incremented whenever a local-library scan finishes so open local
+/// source screens can refresh newly copied files and permission status.
+final ValueNotifier<int> localLibraryScanVersion = ValueNotifier<int>(0);
 
 /// True while a local-library scan is running.
 bool get isLocalScanRunning => _scanRunning != null;

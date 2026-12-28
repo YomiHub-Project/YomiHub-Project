@@ -1,3 +1,4 @@
+import 'package:mangayomi/providers/l10n_providers.dart';
 import 'dart:typed_data';
 
 import 'package:flutter/material.dart';
@@ -18,18 +19,18 @@ class UpdateErrorsScreen extends ConsumerWidget {
     final errors = ref.watch(updateErrorsProvider);
     return Scaffold(
       appBar: AppBar(
-        title: const Text('Update errors'),
+        title: Text('${context.l10n.error} – ${context.l10n.update_library}'),
         actions: [
           if (errors.isNotEmpty)
             IconButton(
-              tooltip: 'Clear all',
+              tooltip: context.l10n.error_reports_clear,
               icon: const Icon(Icons.clear_all),
               onPressed: () => ref.read(updateErrorsProvider.notifier).clear(),
             ),
         ],
       ),
       body: errors.isEmpty
-          ? const Center(child: Text('No update errors'))
+          ? Center(child: Text(context.l10n.no_result))
           : ListView.builder(
               itemCount: errors.length,
               itemBuilder: (context, index) {
@@ -52,7 +53,7 @@ class UpdateErrorsScreen extends ConsumerWidget {
                     children: [
                       if (manga != null)
                         IconButton(
-                          tooltip: 'Migrate',
+                          tooltip: context.l10n.migrate,
                           icon: const Icon(Icons.swap_horiz),
                           onPressed: () => Navigator.push(
                             context,
@@ -62,7 +63,7 @@ class UpdateErrorsScreen extends ConsumerWidget {
                           ),
                         ),
                       IconButton(
-                        tooltip: 'Dismiss',
+                        tooltip: context.l10n.remove,
                         icon: const Icon(Icons.close),
                         onPressed: () => ref
                             .read(updateErrorsProvider.notifier)

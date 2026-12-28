@@ -107,6 +107,11 @@ Future<void> downloadChapter(
       chapter,
     ))!;
     await storageProvider.createDirectorySafely(mangaMainDirectory.path);
+    if (!await mangaMainDirectory.exists()) {
+      throw Exception(
+        tr('Thư mục này không còn tồn tại (thẻ nhớ đã tháo hoặc đổi?) – chọn lại vị trí tải xuống.'),
+      );
+    }
     final metadataHeaders = (manga.isLocalArchive ?? false)
         ? null
         : ref.read(

@@ -9,10 +9,16 @@ import 'package:mangayomi/utils/log/log_rate_limiter.dart';
 /// in-flight request.
 const Duration kImageLoadTimeout = Duration(seconds: 30);
 
+/// YomiHub 0.7.5: shorter budget for cover/thumbnail grids so unreachable
+/// hosts fail fast instead of stalling every card for the full reader timeout.
+const Duration kCoverImageLoadTimeout = Duration(seconds: 12);
+
 /// Shorter connect timeout so unreachable image CDNs fail fast instead of
 /// stalling covers/pages for the full 30 s budget before tripping the breaker.
 const Duration kImageConnectTimeout = Duration(seconds: 10);
 const Duration kImageDegradedConnectTimeout = Duration(seconds: 6);
+const Duration kCoverImageConnectTimeout = Duration(seconds: 6);
+const Duration kCoverImageDegradedConnectTimeout = Duration(seconds: 4);
 
 /// Extra slack the reader widgets wait on top of [kImageLoadTimeout] before
 /// they give up on the image stream themselves (backstop only: the provider
@@ -35,6 +41,41 @@ bool isLoopbackImageHost(String host) {
   return h.isEmpty || h == '127.0.0.1' || h == 'localhost' || h == '::1';
 }
 
+/// True when [host] is a synthetic extension-only fake local host (e.g.
+/// `damconuong-cache.local`, `*-cache.local`, `*.cache.local`,
+/// `*.extension.local`, `*.invalid`) that cannot be resolved via public DNS.
+/// Ordinary mDNS LAN names like `nas.local` are intentionally not matched.
+bool isFakeLocalImageHost(String host) {
+  var h = host.trim().toLowerCase();
+  while (h.endsWith('.')) {
+    h = h.substring(0, h.length - 1);
+  }
+  if (h.isEmpty || isLoopbackImageHost(h)) return false;
+  return h.endsWith('-cache.local') ||
+      h.endsWith('.cache.local') ||
+      h.endsWith('.extension.local') ||
+      h.endsWith('.invalid');
+}
+
+/// True when [u] uses a synthetic host that only an extension runtime/bridge
+/// can supply bytes for.
+bool isExtensionOnlyImageUri(Uri u) => isFakeLocalImageHost(u.host);
+
+/// Whether an expired on-disk image should be served immediately instead of
+/// attempting a network fetch first.
+bool shouldPreferStaleCache({
+  required bool isHostBlocked,
+  required bool isOffline,
+  required bool isFakeLocalHost,
+}) => isHostBlocked || isOffline || isFakeLocalHost;
+
+/// Whether an expired cache file with valid decoded bytes should be retained on
+/// disk until fresh bytes successfully replace it.
+bool shouldKeepExpiredCacheFile({
+  required bool isCover,
+  required bool hasValidBytes,
+}) => isCover && hasValidBytes;
+
 /// Unwraps the target remote host from local proxy image URLs (`/kotatsu/image`,
 /// `/yh_h2`, `/yh_hls`, `/yh_seg`, etc.), returning empty string if the inner
 /// parameter was a relative path.
@@ -51,20 +92,31 @@ String effectiveImageHost(Uri u) {
   return u.host;
 }
 
-/// Connect timeout for an image request (null for loopback bridges; shorter
-/// when the host already has prior failures recorded by [ImageHostBreaker]).
-Duration? imageConnectTimeoutFor(Uri u, {int priorHostFailures = 0}) {
-  if (isLoopbackImageHost(u.host)) return null;
+/// Connect timeout for an image request (null for loopback bridges or fake
+/// extension-only hosts; shorter for covers and degraded hosts).
+Duration? imageConnectTimeoutFor(
+  Uri u, {
+  int priorHostFailures = 0,
+  bool isCover = false,
+}) {
+  if (isLoopbackImageHost(u.host) || isFakeLocalImageHost(u.host)) return null;
+  if (isCover) {
+    return priorHostFailures > 0
+        ? kCoverImageDegradedConnectTimeout
+        : kCoverImageConnectTimeout;
+  }
   return priorHostFailures > 0
       ? kImageDegradedConnectTimeout
       : kImageConnectTimeout;
 }
 
-/// Hạn chờ cho một URL ảnh (cổng nội bộ Kotatsu được chờ lâu hơn).
-Duration imageTimeoutFor(Uri u) {
+/// Hạn chờ cho một URL ảnh (cổng nội bộ Kotatsu được chờ lâu hơn; ảnh bìa
+/// dùng hạn ngắn hơn ảnh trang đọc).
+Duration imageTimeoutFor(Uri u, {bool isCover = false}) {
   final h = u.host.toLowerCase();
   final local = h == '127.0.0.1' || h == 'localhost' || h == '::1';
-  return local && u.path.startsWith('/kotatsu/') ? kImageLocalBridgeTimeout : kImageLoadTimeout;
+  if (local && u.path.startsWith('/kotatsu/')) return kImageLocalBridgeTimeout;
+  return isCover ? kCoverImageLoadTimeout : kImageLoadTimeout;
 }
 
 /// Thrown when an image request exceeded [timeout].
@@ -156,6 +208,7 @@ String logImageHost(String url) {
 String describeImageLoadError(
   Object? e, {
   String host = '',
+  Duration? timeout,
   String Function(String vi, Map<String, Object?>? args)? translate,
 }) {
   String t(String vi, [Map<String, Object?>? a]) {
@@ -166,7 +219,9 @@ String describeImageLoadError(
   }
 
   final h = host.isNotEmpty ? host : imageHostOf(e?.toString() ?? '');
-  final args = {'host': h.isEmpty ? '?' : h, 'sec': kImageLoadTimeout.inSeconds};
+  final effectiveTimeout = timeout ??
+      (e is ImageLoadTimeoutException ? e.timeout : kImageLoadTimeout);
+  final args = {'host': h.isEmpty ? '?' : h, 'sec': effectiveTimeout.inSeconds};
   switch (classifyImageLoadError(e)) {
     case ImageLoadFailure.timeout:
       return t('Hết thời gian chờ ({sec} giây): máy chủ {host} không phản hồi', args);
@@ -228,6 +283,13 @@ class ImageHostBreaker {
     this.window = const Duration(seconds: 60),
     Duration? cooldown,
     List<Duration>? cooldownLadder,
+    this.persistenceTtl = const Duration(hours: 6),
+    this.maxPersistedCooldown = const Duration(minutes: 30),
+    this.globalFailureHostThreshold = 3,
+    this.globalFailureWindow = const Duration(seconds: 20),
+    this.globalOutageGrace = const Duration(seconds: 30),
+    bool Function()? isOnline,
+    void Function(Map<String, dynamic> snapshot)? onChanged,
     DateTime Function()? clock,
   }) : cooldown = cooldown ?? const Duration(seconds: 30),
        cooldownLadder = cooldownLadder ??
@@ -238,39 +300,76 @@ class ImageHostBreaker {
                    Duration(minutes: 2),
                    Duration(minutes: 5),
                  ]),
+       _isOnline = isOnline,
+       _onChanged = onChanged,
        _now = clock ?? DateTime.now;
 
   final int threshold;
   final Duration window;
   final Duration cooldown;
   final List<Duration> cooldownLadder;
+  final Duration persistenceTtl;
+  final Duration maxPersistedCooldown;
+  final int globalFailureHostThreshold;
+  final Duration globalFailureWindow;
+  final Duration globalOutageGrace;
+  final bool Function()? _isOnline;
+  final void Function(Map<String, dynamic> snapshot)? _onChanged;
   final DateTime Function() _now;
   final Map<
     String,
-    ({int fails, DateTime first, DateTime? openUntil, int level})
+    ({int fails, DateTime first, DateTime? openUntil, int level, DateTime updatedAt})
   >
   _s = {};
+  final Map<String, DateTime> _recentNetFailures = {};
+  DateTime? _globalOutageUntil;
 
   static bool _exempt(String host) {
     final h = host.toLowerCase();
-    return h.isEmpty || h == '127.0.0.1' || h == 'localhost' || h == '::1';
+    return h.isEmpty ||
+        h == '127.0.0.1' ||
+        h == 'localhost' ||
+        h == '::1' ||
+        isFakeLocalImageHost(h);
+  }
+
+  /// True while connectivity reports offline or multiple distinct hosts failed
+  /// with network errors (no HTTP response) in a short burst.
+  bool get isOfflineOrOutage {
+    if (_isOnline != null && !_isOnline()) return true;
+    final until = _globalOutageUntil;
+    if (until == null) return false;
+    if (_now().isBefore(until)) return true;
+    _globalOutageUntil = null;
+    return false;
+  }
+
+  /// Confirms the network can reach remote HTTP servers, clearing any global
+  /// outage suspicion (even for 4xx/5xx responses like 503 or 522).
+  void noteHttpResponse(int? statusCode) {
+    if (statusCode == null) return;
+    _recentNetFailures.clear();
+    _globalOutageUntil = null;
   }
 
   /// Còn bao lâu nữa host mới được thử lại (null = được gọi ngay).
   Duration? blockedFor(String host) {
     if (_exempt(host)) return null;
-    final st = _s[host.toLowerCase()];
+    final k = host.toLowerCase();
+    final st = _s[k];
     final until = st?.openUntil;
     if (until == null) return null;
-    final left = until.difference(_now());
+    final now = _now();
+    final left = until.difference(now);
     if (left <= Duration.zero) {
       // hết thời gian ngắt: giữ bậc [level] để nếu thử lại vẫn lỗi thì tăng
-      // thời gian ngắt lũy tiến (30s -> 2m -> 5m).
-      _s[host.toLowerCase()] = (
+      // thời gian ngắt lũy tiến (30s -> 2m -> 5m...).
+      _s[k] = (
         fails: threshold - 1,
-        first: _now(),
+        first: now,
         openUntil: null,
         level: st?.level ?? 0,
+        updatedAt: now,
       );
       return null;
     }
@@ -278,10 +377,26 @@ class ImageHostBreaker {
   }
 
   /// Trả true khi lần lỗi này vừa làm host bị ngắt.
-  bool fail(String host) {
+  bool fail(String host, {int? statusCode}) {
     if (_exempt(host)) return false;
+    if (_isOnline != null && !_isOnline()) return false;
     final k = host.toLowerCase();
     final now = _now();
+    if (statusCode != null) {
+      noteHttpResponse(statusCode);
+    } else {
+      _recentNetFailures.removeWhere(
+        (_, at) => now.difference(at) > globalFailureWindow,
+      );
+      final untilOutage = _globalOutageUntil;
+      if (untilOutage != null && now.isBefore(untilOutage)) return false;
+      _recentNetFailures[k] = now;
+      if (globalFailureHostThreshold > 0 &&
+          _recentNetFailures.length >= globalFailureHostThreshold) {
+        _globalOutageUntil = now.add(globalOutageGrace);
+        return false;
+      }
+    }
     final st = _s[k];
     // 0.6.7 (Codex REVIEW_CODE_067 – Cao): một yêu cầu đang bay từ trước khi
     // ngắt báo lỗi muộn không được đóng lại khoảng ngắt đang mở.
@@ -305,10 +420,18 @@ class ImageHostBreaker {
         first: first,
         openUntil: now.add(dur),
         level: nextLevel,
+        updatedAt: now,
       );
+      _onChanged?.call(exportState(now: now));
       return true;
     }
-    _s[k] = (fails: fails, first: first, openUntil: null, level: level);
+    _s[k] = (
+      fails: fails,
+      first: first,
+      openUntil: null,
+      level: level,
+      updatedAt: now,
+    );
     if (_s.length > 200) _s.remove(_s.keys.first);
     return false;
   }
@@ -336,11 +459,96 @@ class ImageHostBreaker {
   }
 
   void success(String host) {
+    _recentNetFailures.clear();
+    _globalOutageUntil = null;
     final k = host.toLowerCase();
     final until = _s[k]?.openUntil;
     // một yêu cầu cũ thành công muộn không mở khoá host đang bị ngắt
     if (until != null && _now().isBefore(until)) return;
-    _s.remove(k);
+    final removed = _s.remove(k);
+    if (removed != null && (removed.level > 0 || removed.openUntil != null)) {
+      _onChanged?.call(exportState(now: _now()));
+    }
+  }
+
+  /// Serializes degraded/tripped host states into a Hive/JSON-safe map:
+  /// `host: [fails, firstMs, openUntilMsOr0, level, updatedAtMs]`.
+  Map<String, dynamic> exportState({DateTime? now}) {
+    final ref = now ?? _now();
+    final out = <String, dynamic>{};
+    for (final entry in _s.entries) {
+      final st = entry.value;
+      if (st.level <= 0 && st.openUntil == null) continue;
+      if (ref.difference(st.updatedAt) >= persistenceTtl) continue;
+      out[entry.key] = <int>[
+        st.fails,
+        st.first.millisecondsSinceEpoch,
+        st.openUntil?.millisecondsSinceEpoch ?? 0,
+        st.level,
+        st.updatedAt.millisecondsSinceEpoch,
+      ];
+    }
+    return out;
+  }
+
+  /// Restores persisted host states produced by [exportState], purging stale
+  /// entries older than [persistenceTtl] and clamping future cooldowns against
+  /// clock skew.
+  int importState(Map<dynamic, dynamic> raw, {DateTime? now}) {
+    final ref = now ?? _now();
+    var loaded = 0;
+    for (final entry in raw.entries) {
+      final host = '${entry.key}'.trim().toLowerCase();
+      if (_exempt(host)) continue;
+      final v = entry.value;
+      if (v is! List || v.length < 5) continue;
+      final fails = v[0] is int ? v[0] as int : null;
+      final firstMs = v[1] is int ? v[1] as int : null;
+      final openMs = v[2] is int ? v[2] as int : null;
+      final level = v[3] is int ? v[3] as int : null;
+      final updatedMs = v[4] is int ? v[4] as int : null;
+      if (fails == null ||
+          firstMs == null ||
+          openMs == null ||
+          level == null ||
+          updatedMs == null) {
+        continue;
+      }
+      final updatedAt = DateTime.fromMillisecondsSinceEpoch(updatedMs);
+      if (ref.difference(updatedAt) >= persistenceTtl) continue;
+      if (updatedAt.isAfter(ref.add(const Duration(minutes: 5)))) continue;
+      final rawOpenUntil =
+          openMs > 0 ? DateTime.fromMillisecondsSinceEpoch(openMs) : null;
+      if (rawOpenUntil != null && rawOpenUntil.isAfter(ref)) {
+        final maxUntil = ref.add(maxPersistedCooldown);
+        final clampedUntil =
+            rawOpenUntil.isAfter(maxUntil) ? maxUntil : rawOpenUntil;
+        final rawFirst = DateTime.fromMillisecondsSinceEpoch(firstMs);
+        _s[host] = (
+          fails: fails < threshold ? threshold : fails,
+          first: rawFirst.isAfter(ref) ? ref : rawFirst,
+          openUntil: clampedUntil,
+          level: level < 1 ? 1 : level,
+          updatedAt: updatedAt,
+        );
+        loaded++;
+      } else if (level > 0) {
+        // Cooldown expired while closed: allow one automatic retry probe,
+        // keeping elevated level so an immediate failure re-trips right away.
+        _s[host] = (
+          fails: threshold > 1 ? threshold - 1 : 0,
+          first: ref,
+          openUntil: null,
+          level: level,
+          updatedAt: updatedAt,
+        );
+        loaded++;
+      }
+    }
+    while (_s.length > 200) {
+      _s.remove(_s.keys.first);
+    }
+    return loaded;
   }
 
   /// 0.6.7: chỉ lỗi phía máy chủ/kết nối mới tính cho bộ ngắt; 404/410/400 là

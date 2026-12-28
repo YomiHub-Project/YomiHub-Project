@@ -102,6 +102,7 @@ class _BackupDecryptPasswordDialogState
   Widget build(BuildContext context) {
     final l10n = l10nLocalizations(context)!;
     return AlertDialog(
+      scrollable: true,
       title: Text(l10n.enter_backup_password),
       content: Column(
         mainAxisSize: MainAxisSize.min,
@@ -198,6 +199,7 @@ class _BackupEncryptionPasswordDialogState
   Widget build(BuildContext context) {
     final l10n = l10nLocalizations(context)!;
     return AlertDialog(
+      scrollable: true,
       title: Text(l10n.set_backup_password),
       content: Column(
         mainAxisSize: MainAxisSize.min,

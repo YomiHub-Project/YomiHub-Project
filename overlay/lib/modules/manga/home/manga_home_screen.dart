@@ -2,6 +2,7 @@ import 'package:mangayomi/modules/widgets/yh_radio_group.dart';
 import 'package:mangayomi/yomihub/library/source_attribution.dart';
 import 'package:mangayomi/yomihub/filters/filter_loader.dart';
 import 'dart:async';
+import 'dart:io';
 
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
@@ -13,7 +14,11 @@ import 'package:mangayomi/models/manga.dart';
 import 'package:mangayomi/models/settings.dart';
 import 'package:mangayomi/models/source.dart';
 import 'package:mangayomi/repositories/manga_repository.dart';
+import 'package:mangayomi/modules/library/providers/file_scanner.dart';
 import 'package:mangayomi/modules/library/providers/library_state_provider.dart';
+import 'package:mangayomi/providers/storage_provider.dart';
+import 'package:mangayomi/services/crash_route_observer.dart';
+import 'package:mangayomi/yomihub/library/local_source_refresh.dart';
 import 'package:mangayomi/modules/manga/home/providers/state_provider.dart';
 import 'package:mangayomi/yomihub/browse/source_overview.dart';
 import 'package:mangayomi/yomihub/filters/filter_sheet.dart';
@@ -74,8 +79,18 @@ class TypeMangaSelector {
   TypeMangaSelector(this.icon, this.title);
 }
 
-class _MangaHomeScreenState extends ConsumerState<MangaHomeScreen> {
+class _MangaHomeScreenState extends ConsumerState<MangaHomeScreen>
+    with WidgetsBindingObserver, RouteAware {
   bool _isLoading = false;
+  bool _localPermGranted = true;
+  bool _localPermPermanentlyDenied = false;
+  bool _localRefreshing = false;
+  bool _localSelfScanning = false;
+  bool _localWaitingPermission = false;
+  bool _localPromptingPermission = false;
+  final LocalSourceRefreshGate _localRefreshGate = LocalSourceRefreshGate();
+  VoidCallback? _localScanListener;
+  ModalRoute<dynamic>? _subscribedRoute;
   final ScrollController _scrollController = ScrollController();
   int _fullDataLength = 50;
   int _page = 1;
@@ -178,7 +193,9 @@ class _MangaHomeScreenState extends ConsumerState<MangaHomeScreen> {
       context: context,
       isScrollControlled: true,
       backgroundColor: ref.read(liquidGlassProvider).enabled
-          ? Colors.transparent
+          // 0.7.5 (sheet Filter Error): nền gần đục để bìa truyện phía sau không
+          // lẫn vào danh sách thể loại.
+          ? Theme.of(context).colorScheme.surface.withValues(alpha: 0.95)
           : null,
       builder: (context) => StatefulBuilder(
         builder: (context, setState) {
@@ -298,6 +315,17 @@ class _MangaHomeScreenState extends ConsumerState<MangaHomeScreen> {
       });
     }
     _scrollController.addListener(_onScroll);
+    if (isLocal) {
+      WidgetsBinding.instance.addObserver(this);
+      _localScanListener = () {
+        if (!mounted || _localSelfScanning) return;
+        unawaited(_refreshLocalSource(rescan: false, force: true));
+      };
+      localLibraryScanVersion.addListener(_localScanListener!);
+      WidgetsBinding.instance.addPostFrameCallback((_) {
+        if (mounted) unawaited(_refreshLocalSource(rescan: true, force: true));
+      });
+    }
     _mangaStreamSub = mangaRepository
         .watchBySourceAndLang(source.name, source.lang)
         .listen((mangas) {
@@ -310,7 +338,48 @@ class _MangaHomeScreenState extends ConsumerState<MangaHomeScreen> {
   }
 
   @override
+  void didChangeDependencies() {
+    super.didChangeDependencies();
+    if (!isLocal) return;
+    final route = ModalRoute.of(context);
+    if (route != null && !identical(route, _subscribedRoute)) {
+      if (_subscribedRoute != null) yhRouteObserver.unsubscribe(this);
+      _subscribedRoute = route;
+      yhRouteObserver.subscribe(this, route);
+    }
+  }
+
+  @override
+  void didPopNext() {
+    // Quay lại từ trang chi tiết / trình đọc: chỉ quét khi danh sách đang trống
+    // hoặc vừa cấp quyền; danh sách đang có truyện thì giữ nguyên vị trí cuộn.
+    if (isLocal && mounted && !_localPromptingPermission &&
+        (_mangaList.isEmpty || _localWaitingPermission)) {
+      _localWaitingPermission = false;
+      unawaited(_refreshLocalSource(rescan: true));
+    }
+  }
+
+  @override
+  void didChangeAppLifecycleState(AppLifecycleState state) {
+    if (isLocal && state == AppLifecycleState.resumed && mounted) {
+      if (_localPromptingPermission) return;
+      final waitPerm = _localWaitingPermission;
+      _localWaitingPermission = false;
+      if (!waitPerm && _mangaList.isNotEmpty) return;
+      unawaited(_refreshLocalSource(rescan: true, force: waitPerm));
+    }
+  }
+
+  @override
   void dispose() {
+    if (isLocal) {
+      WidgetsBinding.instance.removeObserver(this);
+      if (_subscribedRoute != null) yhRouteObserver.unsubscribe(this);
+      if (_localScanListener != null) {
+        localLibraryScanVersion.removeListener(_localScanListener!);
+      }
+    }
     _mangaStreamSub.cancel();
     _scrollController.removeListener(_onScroll);
     _scrollController.dispose();
@@ -319,6 +388,288 @@ class _MangaHomeScreenState extends ConsumerState<MangaHomeScreen> {
     _postSearchFocus.dispose();
     _searchButtonFocus.dispose();
     super.dispose();
+  }
+
+  void _invalidateCurrentSourcePage() {
+    if (_selectedIndex == 2 && (_isSearch && _query.isNotEmpty) ||
+        _isFiltering) {
+      ref.invalidate(
+        searchProvider(
+          source: source,
+          query: _query,
+          page: 1,
+          filterList: filters,
+        ),
+      );
+    } else if (_selectedIndex == 1 &&
+        !_isSearch &&
+        _query.isEmpty &&
+        supportsLatest) {
+      ref.invalidate(getLatestUpdatesProvider(source: source, page: 1));
+    } else {
+      ref.invalidate(getPopularProvider(source: source, page: 1));
+    }
+  }
+
+  Future<void> _updateLocalPermissionState() async {
+    final storage = StorageProvider();
+    final granted = await storage.hasPermission();
+    final permanentlyDenied =
+        granted ? false : await storage.isPermissionPermanentlyDenied();
+    if (!mounted) return;
+    _localPermGranted = granted;
+    _localPermPermanentlyDenied = permanentlyDenied;
+  }
+
+  Future<void> _refreshLocalSource({
+    required bool rescan,
+    bool force = false,
+  }) async {
+    if (!isLocal || !mounted) return;
+    await _localRefreshGate.run(() async {
+      if (!mounted) return;
+      setState(() => _localRefreshing = true);
+      try {
+        await _updateLocalPermissionState();
+        if (rescan) {
+          _localSelfScanning = true;
+          try {
+            ref.invalidate(scanLocalLibraryProvider);
+            await ref.read(scanLocalLibraryProvider.future);
+          } catch (_) {
+            // Keep UI responsive; permission/denied state is shown below.
+          } finally {
+            _localSelfScanning = false;
+          }
+          await _updateLocalPermissionState();
+        }
+        if (!mounted) return;
+        setState(() {
+          _mangaList.clear();
+          _hiddenByFilter = 0;
+          _page = 1;
+          _hasNextPage = true;
+          _isLoading = false;
+        });
+        _invalidateCurrentSourcePage();
+      } finally {
+        if (mounted) {
+          setState(() => _localRefreshing = false);
+        }
+      }
+    }, force: force);
+  }
+
+  Future<void> _requestLocalPermission() async {
+    if (_localPromptingPermission) return;
+    _localPromptingPermission = true;
+    _localWaitingPermission = true;
+    try {
+      final granted = await StorageProvider().requestPermission(force: true);
+      if (!mounted) return;
+      if (granted) {
+        _localWaitingPermission = false;
+      }
+    } finally {
+      _localPromptingPermission = false;
+    }
+    if (!mounted) return;
+    await _refreshLocalSource(rescan: true, force: true);
+  }
+
+  Future<void> _openLocalPermissionSettings() async {
+    _localWaitingPermission = true;
+    await StorageProvider().openPermissionSettings();
+  }
+
+  LocalSourceAccessState _currentLocalAccessState() => LocalSourceAccessState(
+    isAndroid: Platform.isAndroid,
+    storagePermissionGranted: _localPermGranted,
+    deniedFolders: deniedLocalFolders.toList()..sort(),
+    isPermanentlyDenied: _localPermPermanentlyDenied,
+  );
+
+  Widget _buildLocalPermissionBanner(LocalSourceAccessState access) {
+    final message = access.hasDeniedFolders
+        ? tr('Không có quyền đọc thư mục: {p0}', {
+            'p0': access.deniedFolders.join(', '),
+          })
+        : tr(
+            'Chưa cấp quyền truy cập bộ nhớ. Một số tệp mới có thể không hiển thị.',
+          );
+    return Material(
+      color: Theme.of(context).colorScheme.errorContainer.withValues(alpha: 0.6),
+      child: Padding(
+        padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 8),
+        child: LayoutBuilder(
+          builder: (context, constraints) {
+            final scaledLabel = MediaQuery.textScalerOf(context).scale(14.0);
+            final stackVertically =
+                constraints.maxWidth < 400 || scaledLabel > 18.0;
+            final icon = Icon(
+              Icons.folder_off_outlined,
+              size: 20,
+              color: Theme.of(context).colorScheme.onErrorContainer,
+            );
+            final text = Text(
+              message,
+              style: Theme.of(context).textTheme.bodySmall?.copyWith(
+                color: Theme.of(context).colorScheme.onErrorContainer,
+              ),
+            );
+            final action = TextButton(
+              onPressed: _requestLocalPermission,
+              child: Text(tr('Cấp quyền truy cập tệp')),
+            );
+            if (stackVertically) {
+              return Column(
+                crossAxisAlignment: CrossAxisAlignment.stretch,
+                mainAxisSize: MainAxisSize.min,
+                children: [
+                  Row(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      icon,
+                      const SizedBox(width: 8),
+                      Expanded(child: text),
+                    ],
+                  ),
+                  Align(
+                    alignment: AlignmentDirectional.centerEnd,
+                    child: action,
+                  ),
+                ],
+              );
+            }
+            return Row(
+              children: [
+                icon,
+                const SizedBox(width: 8),
+                Expanded(child: text),
+                const SizedBox(width: 8),
+                action,
+              ],
+            );
+          },
+        ),
+      ),
+    );
+  }
+
+  Widget _buildLocalEmptyState(
+    LocalSourceEmptyReason reason,
+    LocalSourceAccessState access,
+  ) {
+    final l10n = context.l10n;
+    final theme = Theme.of(context);
+    final isDenied =
+        reason == LocalSourceEmptyReason.permissionDenied ||
+        reason == LocalSourceEmptyReason.folderDenied;
+    return RefreshIndicator(
+      onRefresh: () => _refreshLocalSource(rescan: true, force: true),
+      child: LayoutBuilder(
+        builder: (context, constraints) => SingleChildScrollView(
+          physics: const AlwaysScrollableScrollPhysics(),
+          child: ConstrainedBox(
+            constraints: BoxConstraints(minHeight: constraints.maxHeight),
+            child: Center(
+              child: Padding(
+                padding: const EdgeInsets.all(24),
+                child: Column(
+                  mainAxisSize: MainAxisSize.min,
+                  children: [
+                    Icon(
+                      isDenied
+                          ? Icons.folder_off_outlined
+                          : Icons.folder_open_outlined,
+                      size: 48,
+                      color: isDenied
+                          ? theme.colorScheme.error
+                          : theme.hintColor,
+                    ),
+                    const SizedBox(height: 12),
+                    Text(
+                      switch (reason) {
+                        LocalSourceEmptyReason.permissionDenied => tr(
+                          'Chưa có quyền truy cập tệp cục bộ',
+                        ),
+                        LocalSourceEmptyReason.folderDenied => tr(
+                          'Không có quyền đọc thư mục cục bộ',
+                        ),
+                        _ => l10n.no_result,
+                      },
+                      textAlign: TextAlign.center,
+                      style: theme.textTheme.titleMedium,
+                    ),
+                    const SizedBox(height: 8),
+                    Text(
+                      switch (reason) {
+                        LocalSourceEmptyReason.permissionDenied => tr(
+                          'Cấp quyền truy cập bộ nhớ để YomiHub đọc truyện, phim và sách trong thư mục cục bộ.',
+                        ),
+                        LocalSourceEmptyReason.folderDenied => tr(
+                          'Không có quyền đọc thư mục: {p0}',
+                          {'p0': access.deniedFolders.join(', ')},
+                        ),
+                        _ => tr(
+                          'Chép tệp vào thư mục cục bộ rồi kéo xuống để làm mới.',
+                        ),
+                      },
+                      textAlign: TextAlign.center,
+                      style: theme.textTheme.bodyMedium?.copyWith(
+                        color: theme.textTheme.bodyMedium?.color?.withValues(
+                          alpha: 0.75,
+                        ),
+                      ),
+                    ),
+                    const SizedBox(height: 16),
+                    Wrap(
+                      alignment: WrapAlignment.center,
+                      spacing: 8,
+                      runSpacing: 8,
+                      children: [
+                        if (isDenied)
+                          FilledButton.icon(
+                            autofocus: isTv,
+                            onPressed: _requestLocalPermission,
+                            icon: const Icon(Icons.lock_open_outlined),
+                            label: Text(tr('Cấp quyền truy cập tệp')),
+                          ),
+                        if (reason == LocalSourceEmptyReason.folderDenied ||
+                            (reason ==
+                                    LocalSourceEmptyReason.permissionDenied &&
+                                access.isPermanentlyDenied))
+                          OutlinedButton.icon(
+                            onPressed: _openLocalPermissionSettings,
+                            icon: const Icon(Icons.settings_outlined),
+                            label: Text(tr('Mở cài đặt ứng dụng')),
+                          ),
+                        TextButton.icon(
+                          autofocus: isTv && !isDenied,
+                          onPressed: _localRefreshing
+                              ? null
+                              : () => _refreshLocalSource(
+                                  rescan: true,
+                                  force: true,
+                                ),
+                          icon: const Icon(Icons.refresh),
+                          label: Text(l10n.refresh),
+                        ),
+                        TextButton.icon(
+                          onPressed: () => context.push('/downloads'),
+                          icon: const Icon(Icons.folder_outlined),
+                          label: Text(tr('Quản lý thư mục cục bộ')),
+                        ),
+                      ],
+                    ),
+                  ],
+                ),
+              ),
+            ),
+          ),
+        ),
+      ),
+    );
   }
 
   void _onScroll() {
@@ -574,6 +925,25 @@ class _MangaHomeScreenState extends ConsumerState<MangaHomeScreen> {
               ),
         leading: !_isSearch ? null : Container(),
         actions: [
+          // YomiHub 0.7.5: explicit refresh for newly copied local files
+          if (isLocal && !_isSearch)
+            IconButton(
+              splashRadius: 20,
+              tooltip: l10n.refresh,
+              focusColor: isTv
+                  ? context.primaryColor.withValues(alpha: 0.4)
+                  : null,
+              icon: _localRefreshing
+                  ? const SizedBox(
+                      width: 18,
+                      height: 18,
+                      child: CircularProgressIndicator(strokeWidth: 2),
+                    )
+                  : Icon(Icons.refresh, color: Theme.of(context).hintColor),
+              onPressed: _localRefreshing
+                  ? null
+                  : () => _refreshLocalSource(rescan: true, force: true),
+            ),
           // YomiHub 0.2.2: this extension's downloaded + local titles
           if (!isLocal && !_isSearch)
             IconButton(
@@ -925,7 +1295,14 @@ class _MangaHomeScreenState extends ConsumerState<MangaHomeScreen> {
                   ))
           : _getManga!.when(
               data: (data) {
+                final localAccess = isLocal ? _currentLocalAccessState() : null;
                 if (data == null) {
+                  if (localAccess != null) {
+                    return _buildLocalEmptyState(
+                      localAccess.emptyReason(hasItems: false),
+                      localAccess,
+                    );
+                  }
                   return Center(child: Text(l10n.no_result));
                 }
                 if (_hasNextPage) {
@@ -1005,6 +1382,12 @@ class _MangaHomeScreenState extends ConsumerState<MangaHomeScreen> {
                 }
 
                 if (data.list.isEmpty) {
+                  if (localAccess != null) {
+                    return _buildLocalEmptyState(
+                      localAccess.emptyReason(hasItems: false),
+                      localAccess,
+                    );
+                  }
                   return Center(child: Text(l10n.no_result));
                 }
                 _length = (source.isFullData ?? false)
@@ -1015,10 +1398,66 @@ class _MangaHomeScreenState extends ConsumerState<MangaHomeScreen> {
                     : _length);
                 final isComfortableGrid =
                     displayType == DisplayType.comfortableGrid;
+                final listBody = displayType == DisplayType.list
+                    ? SuperListViewWidget(
+                        controller: _scrollController,
+                        physics: isLocal
+                            ? const AlwaysScrollableScrollPhysics()
+                            : null,
+                        itemCount: _length + 1,
+                        itemBuilder: (context, index) {
+                          if (index == _length) {
+                            return buildProgressIndicator();
+                          }
+                          return MangaHomeImageCardListTile(
+                            itemType: source.itemType,
+                            manga: _mangaList[index],
+                            source: source,
+                            libraryManga: _libFor(_mangaList[index]),
+                          );
+                        },
+                      )
+                    : Consumer(
+                        builder: (context, ref, child) {
+                          final gridSize = ref.watch(
+                            libraryGridSizeStateProvider(
+                              itemType: source.itemType,
+                            ),
+                          );
+
+                          return GridViewWidget(
+                            gridSize: gridSize,
+                            controller: _scrollController,
+                            physics: isLocal
+                                ? const AlwaysScrollableScrollPhysics()
+                                : null,
+                            itemCount: _length + 1,
+                            childAspectRatio: isComfortableGrid
+                                ? 0.642
+                                : 0.69,
+                            itemBuilder: (context, index) {
+                              if (index == _length) {
+                                return buildProgressIndicator();
+                              }
+                              return MangaHomeImageCard(
+                                autofocus:
+                                    isTv && index == 0 && !_isSearch,
+                                itemType: source.itemType,
+                                manga: _mangaList[index],
+                                source: source,
+                                isComfortableGrid: isComfortableGrid,
+                                libraryManga: _libFor(_mangaList[index]),
+                              );
+                            },
+                          );
+                        },
+                      );
                 return Padding(
                   padding: const EdgeInsets.only(top: 10),
                   child: Column(
                     children: [
+                      if (localAccess != null && localAccess.needsPermission)
+                        _buildLocalPermissionBanner(localAccess),
                       if (_hiddenByFilter > 0)
                         Padding(
                           padding: const EdgeInsets.fromLTRB(12, 0, 12, 8),
@@ -1031,54 +1470,15 @@ class _MangaHomeScreenState extends ConsumerState<MangaHomeScreen> {
                           ),
                         ),
                       Flexible(
-                        child: displayType == DisplayType.list
-                            ? SuperListViewWidget(
-                                controller: _scrollController,
-                                itemCount: _length + 1,
-                                itemBuilder: (context, index) {
-                                  if (index == _length) {
-                                    return buildProgressIndicator();
-                                  }
-                                  return MangaHomeImageCardListTile(
-                                    itemType: source.itemType,
-                                    manga: _mangaList[index],
-                                    source: source,
-                                    libraryManga: _libFor(_mangaList[index]),
-                                  );
-                                },
+                        child: isLocal
+                            ? RefreshIndicator(
+                                onRefresh: () => _refreshLocalSource(
+                                  rescan: true,
+                                  force: true,
+                                ),
+                                child: listBody,
                               )
-                            : Consumer(
-                                builder: (context, ref, child) {
-                                  final gridSize = ref.watch(
-                                    libraryGridSizeStateProvider(
-                                      itemType: source.itemType,
-                                    ),
-                                  );
-
-                                  return GridViewWidget(
-                                    gridSize: gridSize,
-                                    controller: _scrollController,
-                                    itemCount: _length + 1,
-                                    childAspectRatio: isComfortableGrid
-                                        ? 0.642
-                                        : 0.69,
-                                    itemBuilder: (context, index) {
-                                      if (index == _length) {
-                                        return buildProgressIndicator();
-                                      }
-                                      return MangaHomeImageCard(
-                                        autofocus:
-                                            isTv && index == 0 && !_isSearch,
-                                        itemType: source.itemType,
-                                        manga: _mangaList[index],
-                                        source: source,
-                                        isComfortableGrid: isComfortableGrid,
-                                        libraryManga: _libFor(_mangaList[index]),
-                                      );
-                                    },
-                                  );
-                                },
-                              ),
+                            : listBody,
                       ),
                     ],
                   ),

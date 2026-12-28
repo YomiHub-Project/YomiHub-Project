@@ -13,7 +13,7 @@ Ghi lại các công cụ Claude/tác nhân đã dùng để làm YomiHub, cách
 | `scripts/autosave/autosave_progress_<ver>.ps1` | Tự commit + push tiến độ mỗi 3 phút (chạy nền) | Dừng: tạo `jobs/STOP_AUTOSAVE`; tự dừng sau 8 giờ; log `logs/autosave_<ver>.txt`. |
 | Toolchain trên máy | Flutter 3.47.6 / Dart 3.13.5, MSVC 19.44, Gradle 9.3.1, Android SDK (adb, aapt2), Rust (cargokit), Java (M-Extension-Server), `D:\yh` (pub-cache, tools, build, buildwin, build23) | `D:\yh\build\mangayomi` (Android), `D:\yh\buildwin\mangayomi` (Windows), `D:\yh\build23\mangayomi` (Android 6) là bản sao — chỉ sửa `overlay/`. |
 | `adb` (Samsung Galaxy Note 9 SM-N960N, Android 10, serial trong `q059_dev.ps1`) | Cài APK, chạy kịch bản chạm, chụp màn hình, quay video, kéo nhật ký `/sdcard/YomiHub/logs.txt` | Chụp bằng `screencap -p` + `pull` (không `exec-out >` trong PS5). Chụp/dump kiểm tra màn hình trước chuỗi chạm (hộp thoại Google có thể đè lên). |
-| Python 3 trong VM (json, PIL), `iconv`, `sed` | Sửa i18n 18 ngôn ngữ (dùng `json`, không ConvertFrom-Json của PS), xử lý log, ghép ảnh | Giữ BOM/CRLF khi sửa script .ps1 (đọc/ghi dạng byte). |
+| Python 3 trong VM (json, PIL), `iconv`, `sed` | Sửa i18n 66 tệp ngôn ngữ (dùng `json`, không ConvertFrom-Json của PS), xử lý log, ghép ảnh | Giữ BOM/CRLF khi sửa script .ps1 (đọc/ghi dạng byte). |
 
 ## 2. Điều khiển giao diện máy tính
 | Công cụ | Dùng để | Lưu ý |
@@ -32,7 +32,7 @@ Ghi lại các công cụ Claude/tác nhân đã dùng để làm YomiHub, cách
 | Công cụ | Dùng để | Lưu ý |
 |---|---|---|
 | `WebFetch` | Đọc API công khai GitHub (`api.github.com/repos/.../releases/tags/<tag>`), trang GitHub Pages | Không dùng cho trang cần đăng nhập. |
-| GitHub (repo `kiritokmn1403/YomiHub-Project`, `kiritokmn1403/Kiritokmn---Extension-Repo`, Pages `/docs`) | Mã nguồn, Release, trang chủ + chính sách quyền riêng tư | `gh` CLI KHÔNG có trên máy; push qua git trong job. |
+| GitHub (repo `YomiHub-Project/YomiHub-Project`, `YomiHub-Project/YomiHub-Extension-Repo`, `YomiHub-Project/Yomi-Website`) | Mã nguồn, Release, trang chủ + chính sách quyền riêng tư | `gh` CLI KHÔNG có trên máy; push qua git trong job. |
 | Google Cloud project `yomihub` | OAuth client "YomiHub Windows" (Desktop) + "YomiHub Android TV" (TV/Limited Input), Drive API; app OAuth "In production" | Giá trị client chỉ ở `secrets/google_oauth.json` (git-ignored). |
 | Lịch hẹn (`send_later`, `update_trigger`) | Tự kiểm tra lại bản dựng/Release | Lịch gắn máy KHÔNG đổi được nội dung lời nhắc từ chat (chỉ giờ/tên/bật-tắt); tắt lịch khi xong. |
 | `SendUserMessage`, `TaskCreate/TaskUpdate` | Báo tiến độ cho chủ dự án, danh sách việc | Chủ dự án muốn thấy quá trình: mỗi bước 1 câu tiếng Việt. |

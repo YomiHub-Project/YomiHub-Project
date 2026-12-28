@@ -1,3 +1,4 @@
+import 'package:mangayomi/yomihub/ui/yh_tabs.dart';
 import 'dart:io';
 import 'dart:math';
 
@@ -70,25 +71,27 @@ Future<void> customDraggableTabBar({
     context: context,
     builder: (context) {
       return Material(
-        child: Column(
-          children: [
-            for (var i = 0; i < children.length; i++) ...[
-              MeasureWidgetSize(
-                onCalculateSize: (size) {
-                  final additionnalHeight = Random().nextDouble() * 0.01;
-                  double newHeight = size!.height + 52.0 + additionnalHeight;
-                  if (!(newHeight <= maxHeight)) {
-                    newHeight = maxHeight + additionnalHeight;
-                  }
-                  widgetsHeight.add({"index": i, "height": newHeight});
-                  if (widgetsHeight.length == children.length) {
-                    Navigator.pop(context);
-                  }
-                },
-                child: children[i],
-              ),
+        child: SingleChildScrollView(
+          child: Column(
+            children: [
+              for (var i = 0; i < children.length; i++) ...[
+                MeasureWidgetSize(
+                  onCalculateSize: (size) {
+                    final additionnalHeight = Random().nextDouble() * 0.01;
+                    double newHeight = size!.height + 52.0 + additionnalHeight;
+                    if (!(newHeight <= maxHeight)) {
+                      newHeight = maxHeight + additionnalHeight;
+                    }
+                    widgetsHeight.add({"index": i, "height": newHeight});
+                    if (widgetsHeight.length == children.length) {
+                      Navigator.pop(context);
+                    }
+                  },
+                  child: children[i],
+                ),
+              ],
             ],
-          ],
+          ),
         ),
       );
     },
@@ -110,14 +113,21 @@ Future<void> customDraggableTabBar({
             final location = ref.watch(routerCurrentLocationStateProvider);
             final width = context.isTablet && !fullWidth
                 ? switch (location) {
-                    null => 100,
-                    != '/MangaLibrary' &&
-                        != '/AnimeLibrary' &&
-                        != '/history' &&
-                        != '/browse' &&
-                        != '/more' =>
-                      0,
-                    _ => 100,
+                    null ||
+                    '/MangaLibrary' ||
+                    '/AnimeLibrary' ||
+                    '/NovelLibrary' ||
+                    '/playBooks' ||
+                    '/booru' ||
+                    '/bookshelf' ||
+                    '/trackerLibrary' ||
+                    '/history' ||
+                    '/updates' ||
+                    '/browse' ||
+                    '/more' ||
+                    '/notifications' =>
+                      100,
+                    _ => 0,
                   }
                 : 0;
             return Scaffold(
@@ -132,7 +142,13 @@ Future<void> customDraggableTabBar({
                       topRight: Radius.circular(20),
                     ),
                   ),
-                  child: DraggableTabsHost(
+                  child: SafeArea(
+                    top: false,
+                    child: Padding(
+                      padding: EdgeInsets.only(
+                        bottom: MediaQuery.viewInsetsOf(context).bottom,
+                      ),
+                      child: DraggableTabsHost(
                     length: tabs.length,
                     onIndexChanged: (i) {
                       index = i;
@@ -146,6 +162,10 @@ Future<void> customDraggableTabBar({
                             Flexible(
                               flex: 9,
                               child: TabBar(
+                                isScrollable: yhTabsScroll(context, tabs.length),
+                                tabAlignment: yhTabsScroll(context, tabs.length)
+                                    ? TabAlignment.center
+                                    : null,
                                 unselectedLabelStyle: const TextStyle(
                                   fontWeight: FontWeight.w500,
                                 ),
@@ -196,6 +216,8 @@ Future<void> customDraggableTabBar({
                           ),
                         ),
                       ],
+                    ),
+                      ),
                     ),
                   ),
                 ),

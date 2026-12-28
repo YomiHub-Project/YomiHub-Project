@@ -1,0 +1,16 @@
+{
+  "name": "yumihub-tv-extension-build",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Builds tizen/ext (extension host + ES5 sources) for old Samsung TVs. See README_tizen.md.",
+  "scripts": { "build": "node build.mjs" },
+  "devDependencies": {
+    "cheerio-select": "2.1.0",
+    "dom-serializer": "2.0.0",
+    "domutils": "3.1.0",
+    "esbuild": "0.25.12",
+    "htmlparser2": "9.1.0",
+    "typescript": "5.9.3"
+  }
+}

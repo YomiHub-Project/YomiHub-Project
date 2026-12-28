@@ -79,6 +79,7 @@ import 'package:mangayomi/yomihub/health/health_connect_service.dart';
 import 'package:mangayomi/yomihub/a6/a6_notice.dart';
 import 'package:mangayomi/yomihub/a6/a6_native.dart';
 import 'package:mangayomi/utils/cached_network.dart';
+import 'package:mangayomi/modules/widgets/custom_extended_image_provider.dart';
 import 'package:mangayomi/utils/log/logger.dart';
 import 'package:mangayomi/utils/log/log_rate_limiter.dart';
 import 'package:mangayomi/utils/client_id.dart';
@@ -324,6 +325,7 @@ Future<void> _postLaunchInit(StorageProvider storage) async {
   // 0.2.1: Hive is initialised before runApp (see main); just make sure.
   await YomiHive.ensure();
   await YomiPrefs.open();
+  unawaited(CustomExtendedNetworkImageProvider.initImageHostBreakerPersistence());
   unawaited(YhNotificationCenter.load()); // 0.7.2: nút Thông báo
   YomiUrlOverride.init(); // 0.2.1: forced URL map → native extension runtimes
   YomiPrefs.changes.value++; // theme (Liquid Glass) re-reads its prefs

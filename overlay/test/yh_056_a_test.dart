@@ -256,6 +256,11 @@ void main() {
     }
 
     testWidgets('shows one tab per library and reports taps', (tester) async {
+      // 0.7.5: the icons are only there when every name fits beside them; the
+      // letters of the test font are square, so 800 is too narrow.
+      tester.view.physicalSize = const Size(1200, 800);
+      tester.view.devicePixelRatio = 1;
+      addTearDown(tester.view.reset);
       final taps = await pump(tester, tabs: _hubTabs, current: '/MangaLibrary');
       expect(find.text('Comic'), findsOneWidget);
       expect(find.text('Film & Movie'), findsOneWidget);

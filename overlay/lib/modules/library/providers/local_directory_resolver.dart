@@ -12,6 +12,7 @@ import 'dart:io';
 import 'package:external_path/external_path.dart';
 import 'package:flutter/foundation.dart';
 import 'package:mangayomi/providers/storage_provider.dart';
+import 'package:mangayomi/yomihub/library/local_source_refresh.dart';
 import 'package:path/path.dart' as p;
 
 String normalizePath(String path) {
@@ -196,6 +197,7 @@ Future<DirectoryProbe> _probeLocalDirectory(String dirPath) async {
   } catch (e) {
     dirStatError = e;
   }
+  final existsDenied = isPermissionDeniedError(dirExistsError);
   return DirectoryProbe(
     path: dirPath,
     absolutePath: dir.absolute.path,
@@ -205,7 +207,7 @@ Future<DirectoryProbe> _probeLocalDirectory(String dirPath) async {
     parentExists: parentExists,
     stat: dirStat,
     existsError: dirExistsError ?? listError,
-    accessDenied: listError != null,
+    accessDenied: listError != null || existsDenied,
     parentExistsError: parentExistsError,
     statError: dirStatError,
   );

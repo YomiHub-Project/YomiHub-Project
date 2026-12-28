@@ -64,7 +64,7 @@ class _UpdatesScreenState extends BaseLibraryTabScreenState<UpdatesScreen> {
       if (ref.watch(updateErrorsProvider).isNotEmpty)
         IconButton(
           splashRadius: 20,
-          tooltip: 'Update errors',
+          tooltip: context.l10n.error,
           icon: Icon(
             Icons.error_outline,
             color: Theme.of(context).colorScheme.error,

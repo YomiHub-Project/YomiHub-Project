@@ -4,6 +4,7 @@ import 'package:mangayomi/yomihub/i18n/yomi_tr.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:mangayomi/modules/more/settings/browse/providers/browse_state_provider.dart';
+import 'package:mangayomi/yomihub/extensions/ext_install_log.dart';
 import 'package:mangayomi/yomihub/kotatsu/kotatsu_bridge.dart';
 
 /// Browse / enable the Kotatsu Multi Parsers sources (YomiHub 0.1.4).
@@ -68,7 +69,16 @@ class _KotatsuScreenState extends ConsumerState<KotatsuScreen> {
         await KotatsuBridge.uninstall(s);
       }
     } catch (e) {
-      _toast('$e');
+      if (on) {
+        YomiExtInstallLog.failedNamed(
+          name: s.title,
+          lang: s.lang,
+          engine: 'kotatsu',
+          repoName: s.repo,
+          error: e,
+        );
+      }
+      if (mounted) _toast('$e');
     }
     if (mounted) setState(() => _busy.remove(s.id));
   }

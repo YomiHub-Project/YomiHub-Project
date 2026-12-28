@@ -18,6 +18,7 @@ import 'package:mangayomi/yomihub/browser/adblock.dart';
 import 'package:mangayomi/modules/widgets/tv_pill.dart';
 import 'package:mangayomi/utils/platform_utils.dart';
 import 'package:mangayomi/yomihub/player/yomi_pip.dart';
+import 'package:mangayomi/yomihub/player/youtube_link.dart';
 
 /// YomiHub 0.1.4: plays a server through the site's own web player.
 ///
@@ -146,7 +147,7 @@ class _YomiWebPlayerState extends State<YomiWebPlayer> {
   }
 
   vid.Video get _cur => widget.servers[_i];
-  String get _url => _cur.url.substring(YomiWebPlayer.prefix.length);
+  String get _url => webPlayerPage(_cur.url.substring(YomiWebPlayer.prefix.length));
   bool get _block => YomiAdBlock.activeFor(_url);
 
   @override
@@ -158,10 +159,13 @@ class _YomiWebPlayerState extends State<YomiWebPlayer> {
     ]);
     SystemChrome.setEnabledSystemUIMode(SystemUiMode.immersiveSticky);
     _autoHide();
+    _watchSilent();
     if (isTv) HardwareKeyboard.instance.addHandler(_onRemoteKey);
     YomiWebPip.inPip.addListener(_onPip);
     YomiPip.open().then((_) async {
       _pipSupported = await YomiWebPip.supported();
+      // Left already: Home must not open the small window any more.
+      if (!mounted) return;
       await YomiWebPip.setup(auto: YomiPip.autoEnter && _pipSupported);
       if (mounted) setState(() {});
     });
@@ -170,8 +174,57 @@ class _YomiWebPlayerState extends State<YomiWebPlayer> {
   void _autoHide() {
     _hide?.cancel();
     _hide = Timer(const Duration(seconds: 4), () {
-      if (mounted) setState(() => _ui = false);
+      if (!mounted) return;
+      // 0.7.5: a page that shows nothing yet left a black screen without a
+      // way back. The bar stays until the video runs.
+      if (_ui && yhKeepWebBar(playing: _lastT > 0, waited: _wait.elapsed)) {
+        _autoHide();
+        return;
+      }
+      setState(() => _ui = false);
     });
+  }
+
+  /// Time since this server was opened.
+  final _wait = Stopwatch()..start();
+  Timer? _silent;
+
+  void _watchSilent() {
+    _silent?.cancel();
+    _silent = Timer(const Duration(seconds: 20), () {
+      if (!mounted || _lastT > 0) return;
+      AppLogger.log(
+        '[Trình phát web] Sau 20 giây vẫn chưa phát – ${_cur.quality} – '
+        '${Uri.tryParse(_url)?.host ?? ''}',
+        logLevel: LogLevel.warning,
+      );
+    });
+  }
+
+  void _openServer(int k) {
+    // The same page is not built again, so its controller would be lost.
+    if (k == _i) return;
+    // The new server goes on where this one was.
+    _saveNow(force: true);
+    if (_lastT >= 10) _savedSec = _lastT;
+    setState(() {
+      _i = k;
+      _c = null;
+      _lastT = 0;
+      _lastD = 0;
+      _lastSaveMs = 0;
+      _resumed = false;
+      _playLogged = false;
+    });
+    _wait.reset();
+    _autoHide();
+    _watchSilent();
+  }
+
+  void _onHover() {
+    if (YomiWebPip.inPip.value) return;
+    if (!_ui) setState(() => _ui = true);
+    _autoHide();
   }
 
   Timer? _afterPip;
@@ -186,6 +239,7 @@ class _YomiWebPlayerState extends State<YomiWebPlayer> {
       _post('play');
       return;
     }
+    _autoHide();
     // YouTube's page pauses itself while the window is this small. Back at
     // full size it goes on, but not when the window was closed instead: that
     // would leave the sound on in the background.
@@ -203,6 +257,7 @@ class _YomiWebPlayerState extends State<YomiWebPlayer> {
 
   @override
   void dispose() {
+    _silent?.cancel();
     _hide?.cancel();
     _afterPip?.cancel();
     HardwareKeyboard.instance.removeHandler(_onRemoteKey);
@@ -263,13 +318,20 @@ class _YomiWebPlayerState extends State<YomiWebPlayer> {
     }, 400);
   }
   // YouTube's mobile page starts its video muted by itself. The viewer already
-  // pressed play in the app: turn the sound on once, then leave it to them.
-  let soundAsked = false;
+  // pressed play in the app: turn the sound on, then leave it to them. The page
+  // may mute a moment after "playing" or mute again (0.7.5), so this keeps
+  // watching for 10 s, three times at most, and stops at the viewer's first tap.
+  let soundFrom = 0, soundTries = 0;
   function siteMuted(v) {
-    if (soundAsked || !v || v.tagName !== 'VIDEO') return;
+    if (!v || v.tagName !== 'VIDEO' || !started) return;
     if (!/(^|\.)youtube\.com$/.test(location.hostname)) return;
-    soundAsked = true;
-    if (v.muted && !quiet.has(v)) { quiet.add(v); soundOn(v); }
+    if (!soundFrom) {
+      soundFrom = Date.now();
+      for (const ms of [1000, 3000, 6000]) setTimeout(() => siteMuted(v), ms);
+    }
+    if (soundTries >= 3 || Date.now() - soundFrom > 10000) return;
+    if (navigator.userActivation && navigator.userActivation.hasBeenActive) return;
+    if (v.muted && !v.paused && !quiet.has(v)) { soundTries++; quiet.add(v); soundOn(v); }
   }
   function tryPlay(force) {
     if (userPaused && !force) return;
@@ -464,7 +526,7 @@ class _YomiWebPlayerState extends State<YomiWebPlayer> {
   }
 
   /// Saved position of this episode in seconds (0 = from the start).
-  late final double _savedSec = () {
+  late double _savedSec = () {
     final e = _fresh;
     // The save made just before the hand-over may still be in the queue.
     final ms =
@@ -578,7 +640,10 @@ class _YomiWebPlayerState extends State<YomiWebPlayer> {
     final block = _block;
     return Scaffold(
       backgroundColor: Colors.black,
-      body: Stack(
+      body: MouseRegion(
+        // A mouse has no reason to click the invisible strip at the top.
+        onHover: isTv ? null : (_) => _onHover(),
+        child: Stack(
         children: [
           // With a remote the keys stay with the bar; the page would keep them.
           ExcludeFocus(
@@ -634,6 +699,7 @@ class _YomiWebPlayerState extends State<YomiWebPlayer> {
               c.addJavaScriptHandler(
                 handlerName: 'yhPos',
                 callback: (a) {
+                  if (!mounted || _c != c) return null;
                   _onPos(
                     (a.isNotEmpty ? a[0] : 0) as num,
                     (a.length > 1 ? a[1] : 0) as num,
@@ -644,6 +710,7 @@ class _YomiWebPlayerState extends State<YomiWebPlayer> {
               c.addJavaScriptHandler(
                 handlerName: 'yhSize',
                 callback: (a) {
+                  if (!mounted || _c != c) return null;
                   _resumeOnce();
                   final w = (a.isNotEmpty ? a[0] : 16) as num;
                   final h = (a.length > 1 ? a[1] : 9) as num;
@@ -761,10 +828,7 @@ class _YomiWebPlayerState extends State<YomiWebPlayer> {
                                   child: ChoiceChip(
                                     label: Text(widget.servers[k].quality),
                                     selected: k == _i,
-                                    onSelected: (_) => setState(() {
-                                      _i = k;
-                                      _c = null;
-                                    }),
+                                    onSelected: (_) => _openServer(k),
                                   ),
                                 ),
                             ],
@@ -777,10 +841,16 @@ class _YomiWebPlayerState extends State<YomiWebPlayer> {
               ),
             ),
         ],
+        ),
       ),
     );
   }
 }
+
+/// 0.7.5: whether the web player's bar must stay on screen. It leaves once the
+/// video runs, or after 45 s for pages that never report a position.
+bool yhKeepWebBar({required bool playing, required Duration waited}) =>
+    !playing && waited < const Duration(seconds: 45);
 
 /// YomiHub 0.2.0: hides the signals sites use to detect "DevTools open"
 /// (window outer size vs inner size, `debugger` loops, devtools-detector /

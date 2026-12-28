@@ -1,3 +1,4 @@
+import 'package:mangayomi/yomihub/ui/yh_on_accent.dart';
 import 'dart:ui' as ui;
 
 import 'package:flutter/material.dart';
@@ -399,7 +400,7 @@ class _TopBarButtonState extends State<_TopBarButton> {
           child: Icon(
             widget.icon,
             size: 22,
-            color: _focused ? Colors.white : accent,
+            color: _focused ? yhOnAccent(accent) : accent,
           ),
         ),
       ),
@@ -703,7 +704,7 @@ class _VActionButtonState extends State<_VActionButton> {
         ? accent.withValues(alpha: 0.18)
         : Colors.white.withValues(alpha: 0.05);
     final fg = _focused
-        ? Colors.white
+        ? yhOnAccent(accent)
         : widget.primary
         ? accent
         : Theme.of(context).textTheme.bodyLarge!.color;
@@ -746,7 +747,7 @@ class _VActionButtonState extends State<_VActionButton> {
             children: [
               Icon(
                 widget.icon,
-                color: _focused ? Colors.white : accent,
+                color: _focused ? yhOnAccent(accent) : accent,
                 size: 22,
               ),
               const SizedBox(width: 14),
