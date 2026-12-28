@@ -983,6 +983,19 @@ html.is-tv-video body {
   background: transparent !important;
 }
 
+.av-player {
+  display: none;
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.player-overlay.is-avplay .av-player {
+  display: block;
+}
+
 html.is-tv-video .app-shell {
   opacity: 0 !important;
 }

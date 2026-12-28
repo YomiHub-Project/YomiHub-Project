@@ -84,6 +84,7 @@ await step('nothing opaque covers the AVPlay picture', async () => {
       await js(`window.__bc=document.body.className;document.body.className='${theme}';1`);
       await click('#view-history .update-row'); await until('YumiPlayer.isOpen()&&/is-avplay/.test(document.getElementById("view-player").className)');
       const cover = await js(`[document.documentElement,document.body].filter(function(e){var c=getComputedStyle(e);return c.backgroundColor!=='rgba(0, 0, 0, 0)'&&c.backgroundColor!=='transparent'||c.backgroundImage!=='none'}).length+(getComputedStyle(document.getElementById('app-shell')).opacity==='0'?0:1)`);
+      if (!await js(`(function(){var o=document.querySelector('object[type="application/avplayer"]');return !!o&&o.offsetWidth===innerWidth&&o.offsetHeight===innerHeight})()`)) throw new Error('no AVPlay object on screen');
       await js('YumiPlayer.close();1'); const back = await js(`getComputedStyle(document.getElementById('app-shell')).opacity+' '+/is-tv-video/.test(document.documentElement.className)`);
       await js('document.body.className=window.__bc;1');
       if (cover) throw new Error(theme + ': ' + cover + ' opaque layers'); if (back !== '1 false') throw new Error(theme + ': app stays hidden, ' + back);

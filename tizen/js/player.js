@@ -993,6 +993,8 @@
 
     var streamUrl = resolveInitialStreamUrl(ep, state.currentServer);
     state.currentUrl = streamUrl;
+    /* the <object> of AVPlay must be on screen before the film is opened */
+    if (hasAvplay()) showOverlay('player-overlay is-avplay');
     var usedAvplay = tryAvplayOpen(streamUrl, resumeSec);
     state.engine = usedAvplay ? 'Samsung AVPlay' : 'HTML5 Video';
 
