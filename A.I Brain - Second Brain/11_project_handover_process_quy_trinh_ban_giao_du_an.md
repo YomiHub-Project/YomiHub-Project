@@ -152,3 +152,14 @@ Danh sách kiểm:
 - Dữ liệu YomiHub trên máy trước khi cài 0.7.4: `D:\yh\sao_luu_may_truoc_074_20261224` (không xoá, không đưa lên GitHub).
 - 24/12 23:50 dọn máy (chủ dự án chọn "Chỉ xoá nhóm 1"): đã xoá `output/0.7.3.1`, 5 tệp 0.7.4 trùng ở `output/`, 5 tệp r22 trùng ở `output/0.7.4_thu`, `D:\yh\plugins070`; tất cả đã khớp GitHub trước khi xoá. Giữ lại 33 bản thử r1–r21 ở `output/0.7.4_thu` và `D:\yh\qa074_*` vì không có trên GitHub: không xoá khi chưa được đồng ý.
 - Tự lưu 5 phút, nhắc mỗi giờ và máy ảo đã dừng. Phiên sau cần tự lưu thì chạy lại `scripts/autosave/autosave_progress_074.ps1`.
+
+## Trạng thái bàn giao 28/12/2026 – YomiHub 0.7.5 ĐÃ PHÁT HÀNH
+- Release `v0.7.5` (0.7.5+10070, id 500944414, 20 tệp, đăng 20:51 28/12/2026, commit `ff265857`). Kiểm lại: `python -X utf8 scripts/release/verify_release_075.py`.
+- Web: `scripts/release/make_web_075.py`, commit `5b7b03a`. README, TODO, CONTRIBUTING theo mẫu Standard, sinh bằng `make_readme_standard.py`. Kết quả kiểm công khai: `tests/0.7.5/` (chỉ máy ảo).
+- 7 kho plugin đã đồng bộ mã nguồn 0.7.5. APKPure: bản arm64 gửi 28/12, chờ duyệt.
+- Khi đẩy mã: `.gitignore` có `**/build/` nên cần `git add -f` cho `scripts/build/*075*.ps1`.
+- **Để sang 0.7.6:** dấu "đã tải" cập nhật chậm (`library_badge_stats.dart:79`); trình phát màn đen khi tệp trên máy thiếu quyền; khôi phục "Thay thế" bỏ lịch sử của bộ ngoài Thư viện; YouTube trên Android 6 cần chạm Phát; bắt tay TLS khi thử nhiều địa chỉ (`doh_fallback.dart`); huỷ yêu cầu quá giờ (`chunk_proxy.dart`). Ngoài phạm vi 0.7.5 theo chủ dự án: Isar 4, tách hẳn 7 tính năng, thay toàn bộ giao diện Mangayomi 0.9.96.
+- **Chưa thử:** tải ngoại tuyến trên Note 9, cài appxbundle, quét QR, WARP/WireGuard/OpenVPN, TV Android và Samsung thật, Windows ARM64.
+- **Chủ dự án làm:** cài chứng chỉ gốc nếu dùng appxbundle (quyền quản trị); bật chế độ nhà phát triển trên Samsung TV; chọn lại thư mục tải trên Note 9 (đang trỏ thẻ nhớ đã tháo).
+- Dọn máy: đã xoá gói 0.7.4 và bản chép 0.7.5 trùng (khớp SHA-256 với GitHub, 3,4 GB). Giữ `output/0.7.5`, `output/0.7.4_thu`, `D:\yh\qa074_*`, `D:\yh\qa075win` và ảnh thử có dữ liệu riêng trong `audit/audit-0.7.5/evidence`.
+- Dữ liệu trên máy trước 0.7.5: `D:\yh\sao_luu_may_truoc_075_20261228` (không xoá, không đưa lên GitHub).
