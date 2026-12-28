@@ -206,7 +206,8 @@ class _MangaChapterPageGalleryState
     _listController.dispose();
 
     _extendedController.dispose();
-    if (_isNavigatingToChapter) {
+    final toNextChapter = _isNavigatingToChapter;
+    if (toNextChapter) {
       _isNavigatingToChapter = false;
     } else if (isDesktop) {
       setFullScreen(value: false);
@@ -227,7 +228,8 @@ class _MangaChapterPageGalleryState
     _pageControllers.clear();
     disposePreloadManager();
     _readerController.keepAliveLink?.close();
-    WakelockPlus.disable();
+    // 0.7.5: the next chapter is already open and keeps the screen on.
+    if (!toNextChapter) WakelockPlus.disable();
     super.dispose();
   }
 
