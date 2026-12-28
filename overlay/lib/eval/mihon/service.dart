@@ -64,7 +64,9 @@ class MihonExtensionService implements ExtensionService {
       androidProxyServer,
       jsonEncode({
         "method": "getPopular$name",
-        "page": page + 1,
+        // 0.7.5: callers count from 1, like the extensions. "page + 1" asked for
+        // page 2 first, so the first page of every APK source was never shown.
+        "page": max(1, page),
         "search": "",
         "preferences": getSourcePreferences(),
         "data": source.sourceCode,
@@ -103,7 +105,9 @@ class MihonExtensionService implements ExtensionService {
       androidProxyServer,
       jsonEncode({
         "method": "getLatest$name",
-        "page": page + 1,
+        // 0.7.5: callers count from 1, like the extensions. "page + 1" asked for
+        // page 2 first, so the first page of every APK source was never shown.
+        "page": max(1, page),
         "search": "",
         "preferences": getSourcePreferences(),
         "data": source.sourceCode,
