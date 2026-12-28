@@ -163,3 +163,4 @@ Danh sách kiểm:
 - **Chủ dự án làm:** cài chứng chỉ gốc nếu dùng appxbundle (quyền quản trị); bật chế độ nhà phát triển trên Samsung TV; chọn lại thư mục tải trên Note 9 (đang trỏ thẻ nhớ đã tháo).
 - Dọn máy: đã xoá gói 0.7.4 và bản chép 0.7.5 trùng (khớp SHA-256 với GitHub, 3,4 GB). Giữ `output/0.7.5`, `output/0.7.4_thu`, `D:\yh\qa074_*`, `D:\yh\qa075win` và ảnh thử có dữ liệu riêng trong `audit/audit-0.7.5/evidence`.
 - Dữ liệu trên máy trước 0.7.5: `D:\yh\sao_luu_may_truoc_075_20261228` (không xoá, không đưa lên GitHub).
+- 28/12 đêm: đã thay gói Samsung TV trên Release v0.7.5 (SHA-256 `eb8ea733…`, cùng số phiên bản) sau khi Kiệt xác nhận trên TV thật UA55MU6500. Bản đầu lưu ở `output/0.7.5_samsungtv_goc`. Các gói khác không đổi.
