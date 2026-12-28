@@ -223,7 +223,20 @@ List<ImdbSubtitle> parseTheSubtitleDb(dynamic data) {
     }
   }
 
-  String two(Object? n) => n.toString().padLeft(2, '0');
+  String? two(Object? n) {
+    if (n == null) return null;
+    final s = n.toString().trim();
+    if (s.isEmpty) return null;
+    return s.padLeft(2, '0');
+  }
+  String epTag(Object? season, Object? episode) {
+    final s = two(season);
+    final e = two(episode);
+    if (s != null && e != null) return 'S${s}E$e';
+    if (s != null) return 'S$s';
+    if (e != null) return 'E$e';
+    return '';
+  }
   final seasons = data["seasons"];
   if (seasons is List) {
     for (final season in seasons) {
@@ -234,11 +247,11 @@ List<ImdbSubtitle> parseTheSubtitleDb(dynamic data) {
           if (ep is! Map) continue;
           addAll(
             ep["subtitles"],
-            'S${two(ep["season"] ?? season["season"])}E${two(ep["episode"])}',
+            epTag(ep["season"] ?? season["season"], ep["episode"]),
           );
         }
       }
-      addAll(season["subtitles"], 'S${two(season["season"])}');
+      addAll(season["subtitles"], epTag(season["season"], null));
     }
   }
   addAll(data["subtitles"], '');

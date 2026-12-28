@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Tạo trang Yomi-Website 0.7.5 (download + index VI/EN) từ bản 0.7.3.1 đang chạy, ghi vào audit-0.7.5/release/web_075."""
+"""Tạo trang Yomi-Website 0.7.5 (download + index VI/EN) từ bản 0.7.4 đang chạy, ghi vào audit-0.7.5/release/web_075."""
 import hashlib, os, re
 root = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 web = os.path.join(os.path.dirname(root), 'Yomi-Website')
@@ -7,6 +7,8 @@ out = os.path.join(root, 'output', '0.7.5')
 dst = os.path.join(root, 'audit', 'audit-0.7.5', 'release', 'web_075')
 sha = {f: hashlib.sha256(open(os.path.join(out, f), 'rb').read()).hexdigest() for f in os.listdir(out)}
 size = {f: os.path.getsize(os.path.join(out, f)) for f in os.listdir(out)}
+# Ngày phát hành: sửa ở đây nếu đăng sang ngày khác.
+DAY_VI, DAY_EN = '28/12/2026', 'December 28, 2026'
 def human(n, vi):
     s = f'{n/1048576:.1f} MB' if n >= 1048576 else f'{n/1024:.1f} KB'
     return s.replace('.', ',') if vi else s
@@ -18,8 +20,8 @@ def one(s, a, b):
     assert s.count(a) == 1, (s.count(a), a); return s.replace(a, b)
 
 def download(r, vi):
-    s = rd(r).replace('0.7.3.1', '0.7.5')
-    s = one(s, 'v0.7.5 (15/12/2026)' if vi else 'v0.7.5 (December 15, 2026)', 'v0.7.5 (24/12/2026)' if vi else 'v0.7.5 (December 24, 2026)')
+    s = rd(r).replace('0.7.4', '0.7.5')
+    s = one(s, 'v0.7.5 (24/12/2026)' if vi else 'v0.7.5 (December 24, 2026)', f'v0.7.5 ({DAY_VI})' if vi else f'v0.7.5 ({DAY_EN})')
     items = s.split('<li class="dl-item">'); n = 0
     for i in range(1, len(items)):
         m = re.search(r'/releases/download/v0\.7\.5/([^"]+)"', items[i])
@@ -48,41 +50,40 @@ def block(title, date, h1, h2, a, b):
     </div>
   </div>
 '''
-VI = block('Có gì mới trong', '24/12/2026', 'Cải tiến &amp; tính năng mới', 'Lỗi đã sửa', [
- '<strong>Nhanh hơn</strong>: 40 giây đầu sau khi mở app không còn khựng; trang Cập nhật không còn treo khi có nhiều chương.',
- '<strong>Giữ đúng chỗ đang xem</strong> khi đổi máy chủ hoặc khi phim lỗi giữa chừng. YouTube bị ngắt thì mở tiếp bằng trang YouTube, đúng giây đang xem.',
- '<strong>Shader</strong>: app hỏi "Giữ shader này?" và tự tắt sau 10 giây nếu không trả lời.',
- '<strong>Android TV</strong>: viền tiêu điểm rõ hơn; điều khiển từ xa dùng được trong trang YouTube và Shorts.',
+# Chỉ ghi mục đã kiểm; đối chiếu lại với changelog trước khi đăng.
+VI = block('Có gì mới trong', DAY_VI, 'Cải tiến &amp; tính năng mới', 'Lỗi đã sửa', [
+ '<strong>Thư Viện và Tiện ích có giao diện mẫu mới</strong>, chỉnh được kích thước lưới ngay tại chỗ.',
+ '<strong>Nguồn cục bộ</strong>: kéo xuống để làm mới, tự nhận tệp mới, có nút cấp quyền khi app chưa đọc được bộ nhớ.',
+ '<strong>Android TV</strong>: giữ nút OK để thêm nhanh vào thư viện ở Đề xuất và Tìm kiếm toàn cục.',
+ '<strong>Samsung TV</strong> (bản xem trước): chạy tiện ích phim ngay trên TV.',
  'Bổ sung bản dịch còn thiếu cho 66 ngôn ngữ.'], [
- '<strong>Phim có tiếng nhưng đen hình</strong> do cấu hình mpv đi kèm.',
- '<strong>Tải phim</strong>: hết lỗi "Failed to load m3u8 body"; không còn cần gấp đôi bộ nhớ; phim NguonC tải về là phim thật.',
- '<strong>Android</strong>: mở lại app sau khi bấm Back không còn kẹt ở logo.',
- '<strong>Android 6</strong>: nguồn phim, truyện không còn quay mãi.',
- '<strong>RoPhim</strong> xem lại được khi chọn tên miền <code>rophim.mobile</code> trong Cài đặt của tiện ích.'])
-EN = block('What’s new in', 'December 24, 2026', 'Improvements &amp; new features', 'Fixes', [
- '<strong>Faster</strong>: no more stutter in the first 40 seconds after launch; the Updates page no longer freezes with many chapters.',
- '<strong>Your place is kept</strong> when switching servers or when a video fails midway. If YouTube cuts playback, the app continues on the YouTube page at the same second.',
- '<strong>Shaders</strong>: the app asks "Keep this shader?" and turns it off after 10 seconds without an answer.',
- '<strong>Android TV</strong>: clearer focus outline; the remote works in the YouTube page and Shorts.',
+ '<strong>Phụ đề TheSubtitleDB</strong> hoạt động trở lại, ưu tiên tiếng Việt và tiếng Anh.',
+ '<strong>Ảnh bìa từ máy chủ hỏng</strong> không còn làm chậm app mỗi lần mở lại.',
+ '<strong>Android TV</strong>: cửa sổ phim thu nhỏ không còn che nút trong Shorts; đóng ô tìm kiếm không còn nhảy sang nút "Xoá tất cả".',
+ '<strong>Tải xuống</strong>: báo rõ khi thư mục tải không còn (thẻ nhớ đã tháo hoặc đổi).'])
+EN = block('What’s new in', DAY_EN, 'Improvements &amp; new features', 'Fixes', [
+ '<strong>New template layouts for Library and Extensions</strong>, with the grid size adjustable in place.',
+ '<strong>Local source</strong>: pull to refresh, new files are picked up automatically, and a grant button appears when the app cannot read storage.',
+ '<strong>Android TV</strong>: hold OK to quickly add to the library in Suggestions and Global Search.',
+ '<strong>Samsung TV</strong> (preview): film extensions run directly on the TV.',
  'Missing translations added for 66 languages.'], [
- '<strong>Sound but a black picture</strong>, caused by the bundled mpv config.',
- '<strong>Film downloads</strong>: no more "Failed to load m3u8 body"; no longer needs twice the storage; NguonC downloads are real films.',
- '<strong>Android</strong>: reopening the app after Back no longer gets stuck on the logo.',
- '<strong>Android 6</strong>: film and comic sources no longer load forever.',
- '<strong>RoPhim</strong> plays again once you choose <code>rophim.mobile</code> in the extension settings.'])
+ '<strong>TheSubtitleDB subtitles</strong> work again, with Vietnamese and English first.',
+ '<strong>Covers from broken hosts</strong> no longer slow the app down on every launch.',
+ '<strong>Android TV</strong>: the mini player no longer covers buttons in Shorts; closing search no longer jumps to "Delete all".',
+ '<strong>Downloads</strong>: a clear message when the download folder is gone (memory card removed or replaced).'])
 
 def index(r, vi):
     s = rd(r)
-    if vi: s = one(s, '<meta name="description" content="YomiHub 0.7.3.1', '<meta name="description" content="YomiHub 0.7.5')
-    else: s = one(s, 'content="YomiHub 0.7.1 brings', 'content="YomiHub 0.7.5 brings')
-    a = '<p class="shelf-note">' + ('Bản' if vi else 'Version') + ' 0.7.3.1: <a href="https://github.com/YomiHub-Project/YomiHub-Project/releases/tag/v0.7.3.1">'
-    s = one(s, a, a.replace('0.7.3.1', '0.7.5'))
-    s = one(s, 'Các mục 0.7.3, 0.7.2,' if vi else 'Items from 0.7.2,', 'Các mục 0.7.3.1, 0.7.3, 0.7.2,' if vi else 'Items from 0.7.3.1, 0.7.3, 0.7.2,')
-    h = '        <h2 id="moi">' + ('Có gì mới trong' if vi else 'What’s new in') + ' 0.7.3.1 <small>'
-    s = one(s, h, (VI if vi else EN) + h.replace('id="moi"', 'id="moi-0731"'))
+    if vi: s = one(s, '<meta name="description" content="YomiHub 0.7.4', '<meta name="description" content="YomiHub 0.7.5')
+    else: s = one(s, 'content="YomiHub 0.7.4 brings', 'content="YomiHub 0.7.5 brings')
+    a = '<p class="shelf-note">' + ('Bản' if vi else 'Version') + ' 0.7.4: <a href="https://github.com/YomiHub-Project/YomiHub-Project/releases/tag/v0.7.4">'
+    s = one(s, a, a.replace('0.7.4', '0.7.5'))
+    s = one(s, 'Các mục 0.7.3.1,' if vi else 'Items from 0.7.3.1,', 'Các mục 0.7.4, 0.7.3.1,' if vi else 'Items from 0.7.4, 0.7.3.1,')
+    h = '        <h2 id="moi">' + ('Có gì mới trong' if vi else 'What’s new in') + ' 0.7.4 <small>'
+    s = one(s, h, (VI if vi else EN) + h.replace('id="moi"', 'id="moi-074"'))
     wr(r, s)
 print('download', download('download.html', True), download('en/download.html', False))
 index('index.html', True); index('en/index.html', False)
 for r in ('download.html', 'en/download.html'):
     t = open(os.path.join(dst, r), encoding='utf-8').read()
-    print(r, 'con 0.7.3:', t.count('0.7.3'), '| sha la:', set(re.findall(r'\b[0-9a-f]{64}\b', t)) - set(sha.values()))
+    print(r, 'con 0.7.4:', t.count('0.7.4'), '| sha la:', set(re.findall(r'\b[0-9a-f]{64}\b', t)) - set(sha.values()))

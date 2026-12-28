@@ -697,9 +697,9 @@ class BookshelfStore extends ChangeNotifier {
     if (row.isEmpty) return false;
     final first = bsNormalize(bsCsvUnguard(row.first.trim()));
     if (first.isEmpty) return false;
-    if (first.startsWith('ten bo')) return true;
     final second = row.length > 1 ? bsCsvUnguard(row[1].trim()) : '';
     if (second.isNotEmpty && bsParseRange(second).isNotEmpty) return false;
+    if (first.startsWith('ten bo')) return true;
     final trFirst = bsNormalize(tr('Tên bộ'));
     final trSecond = bsNormalize(tr('Tập'));
     if (first == trFirst || first == 'series title') return true;

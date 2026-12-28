@@ -110,30 +110,67 @@ class YhCategoryRow extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return Row(
-      children: [
-        Expanded(child: chips),
-        IconButton(
-          key: const ValueKey('yh_library_grid_size'),
-          tooltip: context.l10n.grid_size,
-          visualDensity: VisualDensity.compact,
-          icon: const Icon(Icons.photo_size_select_large_outlined, size: 20),
-          onPressed: () => yhShowGridSizeSheet(context, itemType),
-        ),
-        TextButton(
-          key: const ValueKey('yh_library_more'),
-          onPressed: onToggle,
-          child: Row(
-            mainAxisSize: MainAxisSize.min,
-            children: [
-              Text(expanded ? tr('Thu gọn') : tr('Xem thêm')),
-              const SizedBox(width: 2),
-              Icon(expanded ? Icons.expand_less : Icons.arrow_forward, size: 16),
-            ],
-          ),
-        ),
-        const SizedBox(width: 4),
-      ],
+    return LayoutBuilder(
+      builder: (context, constraints) {
+        final compactMore =
+            constraints.maxWidth < 360 &&
+            MediaQuery.textScalerOf(context).scale(14.0) >= 19.0;
+        final moreLabel = expanded ? tr('Thu gọn') : tr('Xem thêm');
+        return Row(
+          children: [
+            Expanded(child: chips),
+            IconButton(
+              key: const ValueKey('yh_library_grid_size'),
+              tooltip: context.l10n.grid_size,
+              visualDensity: VisualDensity.compact,
+              icon: const Icon(
+                Icons.photo_size_select_large_outlined,
+                size: 20,
+              ),
+              onPressed: () => yhShowGridSizeSheet(context, itemType),
+            ),
+            if (compactMore)
+              IconButton(
+                key: const ValueKey('yh_library_more'),
+                tooltip: moreLabel,
+                visualDensity: VisualDensity.compact,
+                icon: Icon(
+                  expanded ? Icons.expand_less : Icons.arrow_forward,
+                  size: 20,
+                ),
+                onPressed: onToggle,
+              )
+            else
+              ConstrainedBox(
+                constraints: BoxConstraints(
+                  maxWidth: constraints.maxWidth * 0.45,
+                ),
+                child: TextButton(
+                  key: const ValueKey('yh_library_more'),
+                  onPressed: onToggle,
+                  child: Row(
+                    mainAxisSize: MainAxisSize.min,
+                    children: [
+                      Flexible(
+                        child: Text(
+                          moreLabel,
+                          maxLines: 1,
+                          overflow: TextOverflow.ellipsis,
+                        ),
+                      ),
+                      const SizedBox(width: 2),
+                      Icon(
+                        expanded ? Icons.expand_less : Icons.arrow_forward,
+                        size: 16,
+                      ),
+                    ],
+                  ),
+                ),
+              ),
+            const SizedBox(width: 4),
+          ],
+        );
+      },
     );
   }
 }
@@ -200,29 +237,48 @@ class YhFilterBar extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final cs = Theme.of(context).colorScheme;
+    final filterButton = FilledButton.tonalIcon(
+      onPressed: onFilter,
+      icon: Icon(Icons.filter_list, color: active ? cs.tertiary : null),
+      label: Text(tr('Bộ lọc')),
+    );
     return Padding(
       padding: const EdgeInsets.fromLTRB(10, 6, 10, 2),
-      child: Row(
-        crossAxisAlignment: CrossAxisAlignment.start,
-        children: [
-          // Màn hẹp / chữ to: xuống dòng thay vì tràn ra ngoài.
-          Expanded(
-            child: Wrap(
+      child: trailing == null
+          ? Wrap(
               spacing: 8,
               runSpacing: 4,
-              children: [
-                FilledButton.tonalIcon(
-                  onPressed: onFilter,
-                  icon: Icon(Icons.filter_list, color: active ? cs.tertiary : null),
-                  label: Text(tr('Bộ lọc')),
-                ),
-                ...extra,
-              ],
+              children: [filterButton, ...extra],
+            )
+          : LayoutBuilder(
+              builder: (context, constraints) {
+                final scaledLabel = MediaQuery.textScalerOf(context).scale(14.0);
+                final stack = constraints.maxWidth < 380 || scaledLabel > 18.0;
+                if (stack) {
+                  return Wrap(
+                    spacing: 8,
+                    runSpacing: 4,
+                    crossAxisAlignment: WrapCrossAlignment.center,
+                    children: [filterButton, ...extra, trailing!],
+                  );
+                }
+                return Row(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    // Màn hẹp / chữ to: xuống dòng thay vì tràn ra ngoài.
+                    Expanded(
+                      child: Wrap(
+                        spacing: 8,
+                        runSpacing: 4,
+                        children: [filterButton, ...extra],
+                      ),
+                    ),
+                    const SizedBox(width: 8),
+                    trailing!,
+                  ],
+                );
+              },
             ),
-          ),
-          if (trailing != null) ...[const SizedBox(width: 8), trailing!],
-        ],
-      ),
     );
   }
 }
@@ -338,6 +394,8 @@ class _YhHistoryStripState extends ConsumerState<YhHistoryStrip> {
           fallback: yhDefaultCardWidth(MediaQuery.sizeOf(context).width),
         );
         final coverH = coverW * YhHistoryStrip.coverH / YhHistoryStrip.coverW;
+        final rawTitleH = 4 + MediaQuery.textScalerOf(context).scale(12.0) * 1.6;
+        final titleH = rawTitleH < 26.0 ? 26.0 : rawTitleH;
         return Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           mainAxisSize: MainAxisSize.min,
@@ -350,7 +408,7 @@ class _YhHistoryStripState extends ConsumerState<YhHistoryStrip> {
               },
             ),
             SizedBox(
-              height: coverH + 26,
+              height: coverH + titleH,
               child: ListView.separated(
                 scrollDirection: Axis.horizontal,
                 padding: const EdgeInsets.symmetric(horizontal: 12),

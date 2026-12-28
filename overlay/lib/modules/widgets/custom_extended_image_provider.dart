@@ -140,6 +140,7 @@ bool _breakerHydrated = false;
 Timer? _breakerPersistTimer;
 Map<String, dynamic>? _pendingBreakerSnapshot;
 StreamSubscription<List<ConnectivityResult>>? _connectivitySub;
+Future<void>? _connectivityInitFuture;
 ExtensionImageFetcher? _extensionImageFetcher;
 
 bool _isOnlineFromResults(List<ConnectivityResult> results) =>
@@ -204,23 +205,28 @@ class CustomExtendedNetworkImageProvider
   /// Hydrates persisted broken image hosts from [YomiPrefs] and attaches a
   /// lightweight connectivity listener so offline conditions do not trip
   /// per-host breakers. Safe to call multiple times.
-  static Future<void> initImageHostBreakerPersistence() async {
+  static Future<void> initImageHostBreakerPersistence() {
     _ensureBreakerHydrated();
-    if (_connectivitySub == null) {
-      try {
-        final conn = Connectivity();
-        final current = await conn.checkConnectivity();
-        if (current.isNotEmpty) {
-          _isNetworkOnline = _isOnlineFromResults(current);
-        }
-        _connectivitySub = conn.onConnectivityChanged.listen((results) {
-          if (results.isNotEmpty) {
-            _isNetworkOnline = _isOnlineFromResults(results);
-          }
-        });
-      } catch (_) {
-        // Leave _isNetworkOnline = true when the platform channel is absent.
+    if (_connectivitySub != null) return Future<void>.value();
+    return _connectivityInitFuture ??= _attachConnectivityListener();
+  }
+
+  static Future<void> _attachConnectivityListener() async {
+    try {
+      final conn = Connectivity();
+      final current = await conn.checkConnectivity();
+      if (current.isNotEmpty) {
+        _isNetworkOnline = _isOnlineFromResults(current);
       }
+      _connectivitySub ??= conn.onConnectivityChanged.listen((results) {
+        if (results.isNotEmpty) {
+          _isNetworkOnline = _isOnlineFromResults(results);
+        }
+      });
+    } catch (_) {
+      // Leave _isNetworkOnline = true when the platform channel is absent.
+    } finally {
+      _connectivityInitFuture = null;
     }
   }
 

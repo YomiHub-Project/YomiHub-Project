@@ -87,6 +87,7 @@ class _MangaHomeScreenState extends ConsumerState<MangaHomeScreen>
   bool _localRefreshing = false;
   bool _localSelfScanning = false;
   bool _localWaitingPermission = false;
+  bool _localPromptingPermission = false;
   final LocalSourceRefreshGate _localRefreshGate = LocalSourceRefreshGate();
   VoidCallback? _localScanListener;
   ModalRoute<dynamic>? _subscribedRoute;
@@ -352,7 +353,8 @@ class _MangaHomeScreenState extends ConsumerState<MangaHomeScreen>
   void didPopNext() {
     // Quay lại từ trang chi tiết / trình đọc: chỉ quét khi danh sách đang trống
     // hoặc vừa cấp quyền; danh sách đang có truyện thì giữ nguyên vị trí cuộn.
-    if (isLocal && mounted && (_mangaList.isEmpty || _localWaitingPermission)) {
+    if (isLocal && mounted && !_localPromptingPermission &&
+        (_mangaList.isEmpty || _localWaitingPermission)) {
       _localWaitingPermission = false;
       unawaited(_refreshLocalSource(rescan: true));
     }
@@ -361,6 +363,7 @@ class _MangaHomeScreenState extends ConsumerState<MangaHomeScreen>
   @override
   void didChangeAppLifecycleState(AppLifecycleState state) {
     if (isLocal && state == AppLifecycleState.resumed && mounted) {
+      if (_localPromptingPermission) return;
       final waitPerm = _localWaitingPermission;
       _localWaitingPermission = false;
       if (!waitPerm && _mangaList.isNotEmpty) return;
@@ -458,12 +461,19 @@ class _MangaHomeScreenState extends ConsumerState<MangaHomeScreen>
   }
 
   Future<void> _requestLocalPermission() async {
+    if (_localPromptingPermission) return;
+    _localPromptingPermission = true;
     _localWaitingPermission = true;
-    final granted = await StorageProvider().requestPermission(force: true);
-    if (!mounted) return;
-    if (granted) {
-      _localWaitingPermission = false;
+    try {
+      final granted = await StorageProvider().requestPermission(force: true);
+      if (!mounted) return;
+      if (granted) {
+        _localWaitingPermission = false;
+      }
+    } finally {
+      _localPromptingPermission = false;
     }
+    if (!mounted) return;
     await _refreshLocalSource(rescan: true, force: true);
   }
 
@@ -491,28 +501,56 @@ class _MangaHomeScreenState extends ConsumerState<MangaHomeScreen>
       color: Theme.of(context).colorScheme.errorContainer.withValues(alpha: 0.6),
       child: Padding(
         padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 8),
-        child: Row(
-          children: [
-            Icon(
+        child: LayoutBuilder(
+          builder: (context, constraints) {
+            final scaledLabel = MediaQuery.textScalerOf(context).scale(14.0);
+            final stackVertically =
+                constraints.maxWidth < 400 || scaledLabel > 18.0;
+            final icon = Icon(
               Icons.folder_off_outlined,
               size: 20,
               color: Theme.of(context).colorScheme.onErrorContainer,
-            ),
-            const SizedBox(width: 8),
-            Expanded(
-              child: Text(
-                message,
-                style: Theme.of(context).textTheme.bodySmall?.copyWith(
-                  color: Theme.of(context).colorScheme.onErrorContainer,
-                ),
+            );
+            final text = Text(
+              message,
+              style: Theme.of(context).textTheme.bodySmall?.copyWith(
+                color: Theme.of(context).colorScheme.onErrorContainer,
               ),
-            ),
-            const SizedBox(width: 8),
-            TextButton(
+            );
+            final action = TextButton(
               onPressed: _requestLocalPermission,
               child: Text(tr('Cấp quyền truy cập tệp')),
-            ),
-          ],
+            );
+            if (stackVertically) {
+              return Column(
+                crossAxisAlignment: CrossAxisAlignment.stretch,
+                mainAxisSize: MainAxisSize.min,
+                children: [
+                  Row(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      icon,
+                      const SizedBox(width: 8),
+                      Expanded(child: text),
+                    ],
+                  ),
+                  Align(
+                    alignment: AlignmentDirectional.centerEnd,
+                    child: action,
+                  ),
+                ],
+              );
+            }
+            return Row(
+              children: [
+                icon,
+                const SizedBox(width: 8),
+                Expanded(child: text),
+                const SizedBox(width: 8),
+                action,
+              ],
+            );
+          },
         ),
       ),
     );

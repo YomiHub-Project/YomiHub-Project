@@ -335,7 +335,9 @@ class _SourceRow extends ConsumerWidget {
       ref.watch(libraryGridSizeStateProvider(itemType: source.itemType)),
       fallback: yhDefaultCardWidth(MediaQuery.sizeOf(context).width),
     );
-    final rowH = cardW * 1.5 + _titleH;
+    final rawTitleH = 12.0 + MediaQuery.textScalerOf(context).scale(12.0) * 2.8;
+    final titleH = rawTitleH < _titleH ? _titleH : rawTitleH;
+    final rowH = cardW * 1.5 + titleH;
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
