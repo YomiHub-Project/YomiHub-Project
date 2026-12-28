@@ -1,3 +1,5 @@
+import 'dart:math' show min;
+
 import 'dart:async';
 
 import 'package:isar_community/isar.dart';
@@ -78,24 +80,33 @@ class ChapterRepository {
       isar.chapters.filter().mangaIdEqualTo(mangaId).countSync();
 
   Future<int> countByMangaIdAsync(int? mangaId) =>
-      isar.chapters.filter().mangaIdEqualTo(mangaId).count();
+      isar.chapters.where().mangaIdEqualToAnyIsRead(mangaId).count();
 
   Future<int> countUnreadByMangaId(int? mangaId) => isar.chapters
-      .filter()
-      .mangaIdEqualTo(mangaId)
-      .isReadEqualTo(false)
+      .where()
+      .mangaIdIsReadEqualTo(mangaId, false)
       .count();
 
-  Future<int> countByFavoriteItemType(ItemType itemType) => isar.chapters
-      .filter()
-      .manga((q) => q.favoriteEqualTo(true).itemTypeEqualTo(itemType))
-      .count();
-
-  Future<int> countReadByFavoriteItemType(ItemType itemType) => isar.chapters
-      .filter()
-      .manga((q) => q.favoriteEqualTo(true).itemTypeEqualTo(itemType))
-      .isReadEqualTo(true)
-      .count();
+  // 0.7.5: counting through the `manga` link reads every chapter row and
+  // follows its link; a library with hundreds of thousands of chapters kept
+  // the statistics page loading for more than 30 s. Uses the
+  // (mangaId, isRead) index instead.
+  Future<int> countByMangaIdsIndexed(List<int> mangaIds, {bool? isRead}) async {
+    var sum = 0;
+    for (var i = 0; i < mangaIds.length; i += 200) {
+      final part = mangaIds.sublist(i, min(i + 200, mangaIds.length));
+      sum += await isar.chapters
+          .where()
+          .anyOf(
+            part,
+            (q, id) => isRead == null
+                ? q.mangaIdEqualToAnyIsRead(id)
+                : q.mangaIdIsReadEqualTo(id, isRead),
+          )
+          .count();
+    }
+    return sum;
+  }
 
   int countByMangaIds(List<int> mangaIds) => isar.chapters
       .filter()
