@@ -19,7 +19,7 @@
     <access origin="*" subdomains="true"/>
     <tizen:allow-navigation>*</tizen:allow-navigation>
     <!-- Không khai thì TV dùng script-src 'self': worker từ blob và mã tiện ích (new Function) đều bị chặn, 0 nguồn chạy -->
-    <tizen:content-security-policy>default-src * data: blob:; script-src 'self' blob: 'unsafe-eval'; style-src 'self' 'unsafe-inline'; object-src 'none'</tizen:content-security-policy>
+    <tizen:content-security-policy>default-src * data: blob:; script-src 'self' blob: 'unsafe-eval'; style-src 'self' 'unsafe-inline'; object-src *</tizen:content-security-policy>
     <tizen:profile name="tv"/>
     <tizen:setting screen-orientation="landscape" context-menu="disable" background-support="disable" encryption="disable" install-location="auto" hwkey-event="enable"/>
 </widget>

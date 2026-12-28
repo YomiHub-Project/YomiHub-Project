@@ -705,6 +705,8 @@
 
   <!-- 10. Trinh phat video HTML5 + Adapter webapis.avplay + Phu de SRT/VTT -->
   <div id="view-player" class="player-overlay is-hidden">
+    <!-- TV chỉ hiện hình của AVPlay qua thẻ này; thiếu nó thì có tiếng mà không có hình -->
+    <object id="av-player" class="av-player" type="application/avplayer" tabindex="-1"></object>
     <video id="tv-video" class="tv-video" preload="metadata" playsinline></video>
 
     <div id="player-subtitle-box" class="player-subtitle-box sub-medium is-hidden"></div>
