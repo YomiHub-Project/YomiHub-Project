@@ -2021,6 +2021,7 @@
   /* Films of a source: description and episodes come from the site, then the open screen is drawn again. */
   function loadExtDetail(movie) {
     root.YumiExtUi.loadDetail(movie, function (err, changed) {
+      if (state.activeMovie !== movie || root.YumiPlayer.isOpen()) return;
       if (err) state.detailError = err.message;
       else if (!changed) return;
       if (!err && isMovieInLibrary(movie.id)) {
@@ -2088,7 +2089,10 @@
   }
 
   function openDetail(movie, returnTab, focusSelector) {
-    if (state.activeMovie !== movie) state.detailError = '';
+    if (state.activeMovie !== movie) {
+      root.YumiExtUi.cancelDetail();
+      state.detailError = '';
+    }
     state.activeMovie = movie;
     var isExt = root.YumiExtUi.isExt(movie);
     if (isExt && !state.detailError) loadExtDetail(movie);
@@ -2292,6 +2296,7 @@
   }
 
   function launchPlayer(movie, episodes, epIndex) {
+    root.YumiExtUi.cancelDetail();
     root.YumiPlayer.open(
       movie,
       episodes,
@@ -2315,6 +2320,7 @@
   }
 
   function switchTab(tabName, keepFocusInSidebar) {
+    root.YumiExtUi.cancelDetail();
     state.tab = tabName;
     state.activeMovie = null;
     updateSidebarActive();

@@ -31,6 +31,9 @@ class LibraryGridViewWidget extends StatefulWidget {
   /// 0.7.5 ("Mẫu Thư Viện"): khác null = một hàng bìa cuộn ngang, mỗi thẻ rộng
   /// chừng này, thay cho lưới cuộn dọc.
   final double? stripCardWidth;
+
+  /// 0.7.5 (F-11): Khoá PageStorage truyền thẳng cho Scrollable bên trong.
+  final Key? scrollKey;
   const LibraryGridViewWidget({
     super.key,
     required this.entriesManga,
@@ -45,6 +48,7 @@ class LibraryGridViewWidget extends StatefulWidget {
     required this.itemType,
     required this.settings,
     this.stripCardWidth,
+    this.scrollKey,
   });
 
   @override
@@ -240,6 +244,7 @@ class _LibraryGridViewWidgetState extends State<LibraryGridViewWidget> {
           return SizedBox(
             height: cardWidth / aspect,
             child: ListView.separated(
+              key: widget.scrollKey,
               scrollDirection: Axis.horizontal,
               padding: const EdgeInsets.symmetric(horizontal: 12),
               itemCount: widget.entriesManga.length,
@@ -250,6 +255,7 @@ class _LibraryGridViewWidgetState extends State<LibraryGridViewWidget> {
           );
         }
         return GridViewWidget(
+          scrollKey: widget.scrollKey,
           gridSize: gridSize,
           childAspectRatio: aspect,
           itemCount: widget.entriesManga.length,

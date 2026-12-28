@@ -13,6 +13,7 @@ import 'package:mangayomi/modules/widgets/error_text.dart';
 import 'package:mangayomi/modules/widgets/progress_center.dart';
 import 'package:mangayomi/providers/l10n_providers.dart';
 import 'package:mangayomi/services/library_updater.dart';
+import 'package:mangayomi/yomihub/library/library_template.dart';
 
 /// Displays the library body content for a given category (or uncategorized).
 ///
@@ -175,6 +176,13 @@ class LibraryBody extends ConsumerWidget {
             itemType: itemType,
             settings: settings,
             stripCardWidth: stripCardWidth,
+            scrollKey: PageStorageKey<String>(
+              yhLibraryStripKey(
+                itemType,
+                categoryId: categoryId,
+                withoutCategories: withoutCategories,
+              ),
+            ),
           );
         }
         return RefreshIndicator(
@@ -195,6 +203,14 @@ class LibraryBody extends ConsumerWidget {
                   mangaIdsList: mangaIdsList,
                   localSource: localSource,
                   settings: settings,
+                  scrollKey: PageStorageKey<String>(
+                    yhLibraryVerticalKey(
+                      itemType,
+                      categoryId: categoryId,
+                      withoutCategories: withoutCategories,
+                      isList: true,
+                    ),
+                  ),
                 )
               : LibraryGridViewWidget(
                   entriesManga: entriesManga,
@@ -208,6 +224,13 @@ class LibraryBody extends ConsumerWidget {
                   localSource: localSource,
                   itemType: itemType,
                   settings: settings,
+                  scrollKey: PageStorageKey<String>(
+                    yhLibraryVerticalKey(
+                      itemType,
+                      categoryId: categoryId,
+                      withoutCategories: withoutCategories,
+                    ),
+                  ),
                 ),
         );
       },

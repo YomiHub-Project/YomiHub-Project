@@ -69,7 +69,9 @@ class _ShioriFloatingNavBarState extends State<ShioriFloatingNavBar> {
     return LayoutBuilder(
       builder: (context, constraints) {
         final availableWidth = constraints.maxWidth;
-        final barWidth = availableWidth > widget.maxWidth ? widget.maxWidth : availableWidth - 32;
+        final barWidth = (availableWidth > widget.maxWidth ? widget.maxWidth : availableWidth - 32)
+            .clamp(0.0, widget.maxWidth)
+            .toDouble();
 
         // R25: heightFactor 1 — in Scaffold.bottomNavigationBar a plain Center
         // takes the whole height, centring the bar and zeroing the body.

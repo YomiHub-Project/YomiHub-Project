@@ -4,6 +4,7 @@ import 'package:mangayomi/utils/platform_utils.dart';
 class GridViewWidget extends StatelessWidget {
   final ScrollController? controller;
   final ScrollPhysics? physics;
+  final Key? scrollKey;
   final int? itemCount;
   final bool reverse;
   final double? childAspectRatio;
@@ -13,6 +14,7 @@ class GridViewWidget extends StatelessWidget {
     super.key,
     this.controller,
     this.physics,
+    this.scrollKey,
     required this.itemCount,
     required this.itemBuilder,
     this.reverse = false,
@@ -25,6 +27,7 @@ class GridViewWidget extends StatelessWidget {
     return Container(
       color: Theme.of(context).scaffoldBackgroundColor,
       child: GridView.builder(
+        key: scrollKey,
         // Grid spacing defaults to zero, so covers sat flush against each other
         // and the grid ran to the screen edges. On TV the focused cover scales
         // up, and with no gap it had nowhere to grow: give it room, and keep

@@ -248,14 +248,23 @@ class _MiniWindowState extends State<_MiniWindow> {
   Widget build(BuildContext context) {
     final size = MediaQuery.sizeOf(context);
     final pad = MediaQuery.paddingOf(context);
-    final h = _w * 9 / 16;
+    final kb = MediaQuery.viewInsetsOf(context).bottom;
+    final safeW = (size.width - pad.left - pad.right).clamp(0.0, double.infinity);
+    final effW = safeW > 0 ? _w.clamp(safeW < 160 ? safeW : 160.0, safeW) : _w;
+    final h = effW * 9 / 16;
+    final minX = pad.left;
+    final maxX = (size.width - pad.right - effW).clamp(minX, double.infinity);
+    final maxY = (size.height - pad.bottom - kb - h).clamp(pad.top, double.infinity);
     final pos = _pos ??
-        Offset(size.width - _w - 12, size.height - h - pad.bottom - 96);
+        Offset(
+          (size.width - pad.right - effW - 12).clamp(minX, maxX),
+          (size.height - h - pad.bottom - kb - 96).clamp(pad.top, maxY),
+        );
     final player = YomiMiniPlayer.player;
     return Positioned(
-      left: pos.dx.clamp(0, (size.width - _w).clamp(0, double.infinity)),
-      top: pos.dy.clamp(pad.top, (size.height - h).clamp(pad.top, double.infinity)),
-      width: _w,
+      left: pos.dx.clamp(minX, maxX),
+      top: pos.dy.clamp(pad.top, maxY),
+      width: effW,
       height: h,
       child: GestureDetector(
         onTap: () {
@@ -268,16 +277,19 @@ class _MiniWindowState extends State<_MiniWindow> {
         onPanUpdate: (d) => setState(() {
           final next = (_pos ?? pos) + d.delta;
           _pos = Offset(
-            next.dx.clamp(0, (size.width - _w).clamp(0, double.infinity)),
-            next.dy.clamp(pad.top, (size.height - h).clamp(pad.top, double.infinity)),
+            next.dx.clamp(minX, maxX),
+            next.dy.clamp(pad.top, maxY),
           );
         }),
         onPanEnd: (_) {
           // snap to the nearest side
           final p = _pos ?? pos;
           setState(() => _pos = Offset(
-                p.dx + _w / 2 < size.width / 2 ? 12 : size.width - _w - 12,
-                p.dy,
+                (p.dx + effW / 2 < size.width / 2
+                        ? minX + 12
+                        : size.width - pad.right - effW - 12)
+                    .clamp(minX, maxX),
+                p.dy.clamp(pad.top, maxY),
               ));
         },
         child: Material(

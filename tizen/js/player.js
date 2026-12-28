@@ -931,6 +931,7 @@
   }
 
   function open(movie, episodes, epIndex, onClose, onToast) {
+    state.pendingRun++;
     ensureWebapisLoaded();
     bindVideoEvents();
     state.movie = movie;

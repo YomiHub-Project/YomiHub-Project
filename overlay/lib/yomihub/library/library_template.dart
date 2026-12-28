@@ -80,6 +80,40 @@ double yhRowCardWidth(double width, int? gridSize, {required double fallback}) {
 /// Bề rộng thẻ mặc định của các hàng ngang (Kích thước lưới = Mặc định).
 double yhDefaultCardWidth(double width) => width >= 600 ? 140 : 112;
 
+/// 0.7.5 (F-11): Khoá danh mục ổn định, tránh trùng id số với 'all'/'uncat'.
+String yhLibraryCategoryKey({
+  int? categoryId,
+  bool withoutCategories = false,
+}) => withoutCategories
+    ? 'uncat'
+    : (categoryId != null ? 'c$categoryId' : 'all');
+
+/// 0.7.5 (F-11): Khoá PageStorage cho ListView dọc của Mẫu Thư Viện.
+/// Chỉ theo [itemType] để không remount/nhấp nháy [YhHistoryStrip] khi đổi tab.
+String yhLibraryTemplateVerticalKey(ItemType itemType) =>
+    'yh_lib_tpl_v_${itemType.name}';
+
+/// 0.7.5 (F-11): Khoá PageStorage cho dải bìa Lịch sử ngang.
+String yhLibraryHistoryKey(ItemType itemType) =>
+    'yh_lib_hist_${itemType.name}';
+
+/// 0.7.5 (F-11): Khoá PageStorage cho dải bìa ngang của từng danh mục.
+String yhLibraryStripKey(
+  ItemType itemType, {
+  int? categoryId,
+  bool withoutCategories = false,
+}) =>
+    'yh_lib_h_${itemType.name}_${yhLibraryCategoryKey(categoryId: categoryId, withoutCategories: withoutCategories)}';
+
+/// 0.7.5 (F-11): Khoá PageStorage cho lưới/danh sách dọc của từng danh mục.
+String yhLibraryVerticalKey(
+  ItemType itemType, {
+  int? categoryId,
+  bool withoutCategories = false,
+  bool isList = false,
+}) =>
+    'yh_lib_${isList ? 'list' : 'v'}_${itemType.name}_${yhLibraryCategoryKey(categoryId: categoryId, withoutCategories: withoutCategories)}';
+
 /// 0.7.5: thanh trượt "Kích thước lưới" mở ngay trong bố cục mẫu.
 Future<void> yhShowGridSizeSheet(BuildContext context, ItemType itemType) =>
     showModalBottomSheet<void>(
@@ -410,6 +444,9 @@ class _YhHistoryStripState extends ConsumerState<YhHistoryStrip> {
             SizedBox(
               height: coverH + titleH,
               child: ListView.separated(
+                key: PageStorageKey<String>(
+                  yhLibraryHistoryKey(widget.itemType),
+                ),
                 scrollDirection: Axis.horizontal,
                 padding: const EdgeInsets.symmetric(horizontal: 12),
                 itemCount: rows.length,

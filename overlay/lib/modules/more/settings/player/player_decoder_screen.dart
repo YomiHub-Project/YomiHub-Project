@@ -83,12 +83,8 @@ class _PlayerDecoderScreenState extends ConsumerState<PlayerDecoderScreen> {
                                 dense: true,
                                 contentPadding: const EdgeInsets.all(0),
                                 value: values[index].$1,
-                                title: Row(
-                                  children: [
-                                    Text(
-                                      "${values[index].$1} ${values[index].$2}",
-                                    ),
-                                  ],
+                                title: Text(
+                                  "${values[index].$1} ${values[index].$2}",
                                 ),
                               );
                             },
@@ -162,7 +158,7 @@ class _PlayerDecoderScreenState extends ConsumerState<PlayerDecoderScreen> {
                                 dense: true,
                                 contentPadding: const EdgeInsets.all(0),
                                 value: values[index].$1,
-                                title: Row(children: [Text(values[index].$2)]),
+                                title: Text(values[index].$2),
                               );
                             },
                           ),

@@ -308,10 +308,16 @@ function request(opts, cb) {
   var redirects = 0;
   var called = false;
   var current = null;
+  var currentResponse = null;
+  var retryTimer = null;
   var aborted = false;
   var headers = normalizeHeaders(opts.headers);
 
   function finish(err, res, finalUrl) {
+    if (aborted) {
+      if (res) res.destroy();
+      return;
+    }
     if (called) {
       if (res) res.resume();
       return;
@@ -357,6 +363,8 @@ function request(opts, cb) {
       var req;
       try {
         req = (secure ? https : http).request(ro, function (res) {
+          if (aborted) { res.destroy(); return; }
+          currentResponse = res;
           answered = true;
           storeCookies(u.hostname, res.headers['set-cookie']);
           var loc = res.headers.location;
@@ -391,8 +399,9 @@ function request(opts, cb) {
         reused = !!s.yhUsed;
         s.yhUsed = true;
         /* a kept-alive connection the server silently dropped never answers: do not wait the whole time for it */
-        if (reused && !retried && (method === 'GET' || method === 'HEAD')) {
+        if (!aborted && reused && !retried && (method === 'GET' || method === 'HEAD')) {
           spare = setTimeout(function () { if (!answered && !aborted && !retired) anew(); }, 8000);
+          retryTimer = spare;
         }
       });
       req.on('response', function () { clearTimeout(spare); });
@@ -418,8 +427,14 @@ function request(opts, cb) {
   go(encodeSpaces(String(opts.url || '').trim()), String(opts.method || 'GET').toUpperCase(), opts.body, false);
   return {
     abort: function () {
+      if (aborted) return;
       aborted = true;
-      if (current) { try { current.abort(); } catch (e) {} }
+      clearTimeout(retryTimer);
+      if (currentResponse) {
+        currentResponse.on('error', function () {});
+        try { currentResponse.destroy(); } catch (e) {}
+      }
+      if (current) { try { current.abort(); } catch (e2) {} }
     }
   };
 }
@@ -732,7 +747,10 @@ function handle(req, res) {
     return;
   }
   if (req.method !== 'POST') { sendError(res, 405, 'method'); return; }
+  var clientGone = false;
+  res.on('close', function () { clientGone = true; });
   readJson(req, function (v) {
+    if (clientGone) return;
     if (!v) { sendError(res, 400, 'json'); return; }
     if (path === '/config') {
       state.dns = DOH[v.dns] ? v.dns : 'system';
@@ -804,6 +822,13 @@ function openStream(v, res) {
   var answered = false;
   var up = null;
   var timer = setTimeout(function () { once('mp4'); }, 9000);
+  res.on('close', function () {
+    if (answered) return;
+    answered = true;
+    clearTimeout(timer);
+    delete state.sessions[sid];
+    if (up) up.abort();
+  });
   up = request({ url: list[0], headers: headers, timeout: 8000 }, function (err, r) {
     if (err) { once('mp4'); return; }
     var type = String(r.headers['content-type'] || '').toLowerCase();

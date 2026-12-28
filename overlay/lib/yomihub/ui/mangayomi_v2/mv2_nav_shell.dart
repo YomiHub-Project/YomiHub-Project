@@ -859,16 +859,18 @@ class _Mv2FloatingNavBarState extends State<Mv2FloatingNavBar> {
             alignment: Alignment.bottomCenter,
             child: child,
           ),
-          child: widget.showLabels
-              ? Align(
-                  alignment: Alignment.bottomCenter,
-                  heightFactor: 1,
-                  child: IntrinsicWidth(child: _bar(context, height, null)),
-                )
-              : LayoutBuilder(
-                  builder: (context, outer) =>
-                      _bar(context, height, outer.maxWidth),
-                ),
+          child: LayoutBuilder(
+            builder: (context, outer) => widget.showLabels
+                ? Align(
+                    alignment: Alignment.bottomCenter,
+                    heightFactor: 1,
+                    child: ConstrainedBox(
+                      constraints: BoxConstraints(maxWidth: outer.maxWidth),
+                      child: IntrinsicWidth(child: _bar(context, height, null)),
+                    ),
+                  )
+                : _bar(context, height, outer.maxWidth),
+          ),
         ),
       ),
     );

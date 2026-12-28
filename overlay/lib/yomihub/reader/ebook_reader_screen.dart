@@ -518,9 +518,11 @@ class _EbookReaderScreenState extends State<EbookReaderScreen> {
     await showModalBottomSheet(
       context: context,
       isScrollControlled: true,
-      builder: (ctx) => SizedBox(
-        height: MediaQuery.of(ctx).size.height * 0.7,
-        child: hits.isEmpty
+      builder: (ctx) => SafeArea(
+        top: false,
+        child: SizedBox(
+          height: MediaQuery.of(ctx).size.height * 0.7,
+          child: hits.isEmpty
             ? Center(child: Text(tr('Không tìm thấy')))
             : ListView.builder(
                 itemCount: hits.length,
@@ -533,7 +535,8 @@ class _EbookReaderScreenState extends State<EbookReaderScreen> {
                     _go(hits[k].$1, offset: hits[k].$2);
                   },
                 ),
-              ),
+                ),
+        ),
       ),
     );
   }

@@ -41,6 +41,8 @@
 
   var DICT = {
     vi: {
+      ext_error_challenge: 'Nguồn báo yêu cầu xác minh Cloudflare; TV chưa hỗ trợ bước này.',
+      ext_error_http: 'Yêu cầu nhận HTTP {code}.',
       app_sub: 'Samsung TV',
       app_pill: 'Chỉ Phim & Điện ảnh',
       splash_subtitle: 'Phim & Điện ảnh · Tizen 3.0+ Smart TV',
@@ -312,6 +314,8 @@
       badge_in_lib: '✓ Trong thư viện'
     },
     en: {
+      ext_error_challenge: 'The source reports a Cloudflare verification requirement; this TV does not support it.',
+      ext_error_http: 'The request returned HTTP {code}.',
       app_sub: 'Samsung TV',
       app_pill: 'Movies & Anime Only',
       splash_subtitle: 'Movies & Anime · Tizen 3.0+ Smart TV',
@@ -583,6 +587,8 @@
       badge_in_lib: '✓ In Library'
     },
     ja: {
+      ext_error_challenge: 'ソースからCloudflareの確認が必要と報告されました。このテレビは対応していません。',
+      ext_error_http: 'リクエストはHTTP {code}を返しました。',
       app_sub: 'Samsung TV',
       app_pill: '映画・アニメ専用',
       splash_subtitle: '映画・アニメ · Tizen 3.0+ Smart TV',
@@ -663,6 +669,8 @@
       detail_add_lib: '+ ライブラリに追加'
     },
     ko: {
+      ext_error_challenge: '소스에서 Cloudflare 확인이 필요하다고 보고했습니다. 이 TV는 이를 지원하지 않습니다.',
+      ext_error_http: '요청이 HTTP {code}를 반환했습니다.',
       app_sub: 'Samsung TV',
       app_pill: '영화 및 애니메이션 전용',
       splash_subtitle: '영화 및 애니메이션 · Tizen 3.0+ Smart TV',
@@ -743,6 +751,8 @@
       detail_add_lib: '+ 라이브러리에 추가'
     },
     zh: {
+      ext_error_challenge: '来源报告需要进行 Cloudflare 验证；此电视不支持该验证。',
+      ext_error_http: '请求返回了 HTTP {code}。',
       app_sub: 'Samsung TV',
       app_pill: '仅限影视与动画',
       splash_subtitle: '影视与动画 · Tizen 3.0+ Smart TV',
@@ -823,6 +833,8 @@
       detail_add_lib: '+ 加入影视库'
     },
     fr: {
+      ext_error_challenge: 'La source signale une vérification Cloudflare que ce téléviseur ne prend pas en charge.',
+      ext_error_http: 'La requête a renvoyé HTTP {code}.',
       app_sub: 'Samsung TV',
       app_pill: 'Films & Anime uniquement',
       splash_subtitle: 'Films & Anime · Tizen 3.0+ Smart TV',

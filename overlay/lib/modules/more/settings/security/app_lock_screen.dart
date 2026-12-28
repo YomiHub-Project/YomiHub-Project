@@ -48,10 +48,13 @@ class _AppLockScreenState extends ConsumerState<AppLockScreen> {
     return PopScope(
       canPop: false,
       child: Scaffold(
-        body: Center(
-          child: Column(
-            mainAxisAlignment: MainAxisAlignment.center,
-            children: [
+        body: SafeArea(
+          child: Center(
+            child: SingleChildScrollView(
+              padding: const EdgeInsets.all(24),
+              child: Column(
+                mainAxisAlignment: MainAxisAlignment.center,
+                children: [
               Icon(
                 Icons.lock_outline,
                 size: 80,
@@ -76,7 +79,9 @@ class _AppLockScreenState extends ConsumerState<AppLockScreen> {
                   _isAuthenticating ? l10n.authenticating : l10n.unlock,
                 ),
               ),
-            ],
+                ],
+              ),
+            ),
           ),
         ),
       ),

@@ -16,14 +16,15 @@ void showAndroidProxyServerDialog(
     builder: (context) => StatefulBuilder(
       builder: (context, setState) {
         return AlertDialog(
+          scrollable: true,
           title: Text(
             l10n.android_proxy_server,
-            style: const TextStyle(fontSize: 30),
+            style: const TextStyle(fontSize: 24),
           ),
           content: SizedBox(
             width: context.width(0.8),
-            height: context.height(0.3),
             child: Column(
+              mainAxisSize: MainAxisSize.min,
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
                 const SizedBox(height: 10),

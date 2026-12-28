@@ -16,6 +16,24 @@ const png = Buffer.concat([Buffer.from([0x89, 0x50, 0x4e, 0x47, 13, 10, 26, 10])
 const film = Buffer.alloc(200000, 7);
 const seen = [];
 let mute = false; const known = new WeakSet();
+const holds = {};
+function held(path) {
+  const h = {};
+  h.started = new Promise(resolve => { h.start = resolve; });
+  h.closed = new Promise(resolve => { h.close = resolve; });
+  holds[path] = h;
+  return h;
+}
+function deadline(p) {
+  let timer;
+  return Promise.race([p, new Promise((_, reject) => { timer = setTimeout(() => reject(new Error('upstream did not close')), 3000); })]).finally(() => clearTimeout(timer));
+}
+function cancelRequest(endpoint, payload) {
+  const req = http.request(B + endpoint, { method: 'POST' });
+  req.on('error', () => {});
+  req.end(JSON.stringify(payload));
+  return req;
+}
 const site = http.createServer((q, r) => {
   seen.push({ url: q.url, h: q.headers, method: q.method });
   const old = known.has(q.socket); known.add(q.socket); if (mute && old) return;
@@ -23,6 +41,13 @@ const site = http.createServer((q, r) => {
   let m = '';
   q.on('data', c => { m += c; }); q.on('end', () => {
     const p = q.url.split('?')[0];
+    if (holds[p]) {
+      const h = holds[p];
+      r.on('close', h.close);
+      if (p === '/hold-body') { r.writeHead(200, { 'Content-Type': 'text/plain' }); r.write('partial'); }
+      h.start();
+      return;
+    }
     if (p === '/echo') return send(200, 'application/json', Buffer.from(JSON.stringify({ h: q.headers, body: m, method: q.method })));
     if (p === '/raw') return send(200, 'application/json', Buffer.from(JSON.stringify(q.rawHeaders)));
     if (p === '/gz') return send(200, 'text/html; charset=utf-8', zlib.gzipSync('<p>Phim tiếng Việt</p>'), { 'Content-Encoding': 'gzip' });
@@ -84,6 +109,24 @@ await test('follows redirects with cookies, stops at loops', async () => {
   assert.equal((await get({ url: SITE + '/login', follow: false })).statusCode, 302); assert.match((await get({ url: SITE + '/loop' })).error, /Chuyển hướng/);
 });
 await test('reports a cut page instead of hanging', async () => { assert.ok((await get({ url: SITE + '/cut' })).error); });
+await test('cancelling fetch closes an upstream waiting for headers', async () => {
+  const h = held('/hold-before');
+  const req = cancelRequest('/fetch?k=' + TOKEN, { url: SITE + '/hold-before' });
+  try { await deadline(h.started); req.destroy(); await deadline(h.closed); } finally { req.destroy(); }
+});
+await test('cancelling fetch closes a partially received upstream body', async () => {
+  const h = held('/hold-body');
+  const req = cancelRequest('/fetch?k=' + TOKEN, { url: SITE + '/hold-body' });
+  try {
+    await deadline(h.started); await new Promise(resolve => setTimeout(resolve, 200));
+    req.destroy(); await deadline(h.closed);
+  } finally { req.destroy(); }
+});
+await test('cancelling an open probe closes the upstream request', async () => {
+  const h = held('/hold-probe');
+  const req = cancelRequest('/open?k=' + TOKEN, { url: SITE + '/hold-probe', probe: true });
+  try { await deadline(h.started); req.destroy(); await deadline(h.closed); } finally { req.destroy(); }
+});
 await test('keeps the headers through a whole HLS film', async () => {
   const o = await open({ url: SITE + '/list/master.m3u8', headers: { Referer: 'https://film.example/' } });
   const base = B + o.path; assert.match(base, /_\.m3u8$/);

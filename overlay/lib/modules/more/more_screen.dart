@@ -46,11 +46,11 @@ class MoreScreenState extends ConsumerState<MoreScreen> {
   Widget build(BuildContext context) {
     final l10n = l10nLocalizations(context)!;
     return Scaffold(
-      body: LiquidGlassBackdrop(child: SingleChildScrollView(
+      body: LiquidGlassBackdrop(child: SafeArea(bottom: false, child: SingleChildScrollView(
         padding: tvPageInsets,
         child: Column(
           children: [
-            SizedBox(height: AppBar().preferredSize.height),
+            const SizedBox(height: 16),
             Padding(
               padding: const EdgeInsets.symmetric(vertical: 40),
               child: Image.asset(
@@ -198,7 +198,7 @@ class MoreScreenState extends ConsumerState<MoreScreen> {
             // ),
           ],
         ),
-      )),
+      ))),
     );
   }
 }

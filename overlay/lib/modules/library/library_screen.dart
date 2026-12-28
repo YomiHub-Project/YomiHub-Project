@@ -75,6 +75,10 @@ class _LibraryScreenState extends ConsumerState<LibraryScreen>
   bool _restoredLastCategory = false;
   String get _lastCatKey => 'libLastCat_${widget.itemType.name}';
   Timer? _searchDebounce;
+  // 0.7.5 (F-11): Tách bucket PageStorage cho TabBar danh mục bên trong
+  // _templatePage để Scrollable nội bộ của TabBar không dùng chung khóa với
+  // ListView dọc bên ngoài.
+  final PageStorageBucket _categoryTabsBucket = PageStorageBucket();
 
   bool _templateEnabled = YhTemplateLayout.enabled;
 
@@ -194,6 +198,9 @@ class _LibraryScreenState extends ConsumerState<LibraryScreen>
         itemType: widget.itemType,
       ),
       child: ListView(
+        key: PageStorageKey<String>(
+          yhLibraryTemplateVerticalKey(widget.itemType),
+        ),
         physics: const AlwaysScrollableScrollPhysics(),
         padding: EdgeInsets.only(
           bottom: MediaQuery.paddingOf(context).bottom + 16,
@@ -204,7 +211,10 @@ class _LibraryScreenState extends ConsumerState<LibraryScreen>
             filterActive: filterActive,
             onFilter: onFilter,
           ),
-          categoryRow,
+          PageStorage(
+            bucket: _categoryTabsBucket,
+            child: categoryRow,
+          ),
           const SizedBox(height: 4),
           strip,
         ],

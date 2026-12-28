@@ -96,6 +96,7 @@ class _BooruSettingsScreenState extends ConsumerState<BooruSettingsScreen> {
     final ok = await showDialog<bool>(
       context: context,
       builder: (ctx) => AlertDialog(
+        scrollable: true,
         title: Text(tr('Thẻ bị chặn')),
         content: TextField(
           controller: c,
@@ -119,6 +120,7 @@ class _BooruSettingsScreenState extends ConsumerState<BooruSettingsScreen> {
     final ok = await showDialog<bool>(
       context: context,
       builder: (ctx) => AlertDialog(
+        scrollable: true,
         title: Text(s.id == 'konachan_net' ? tr('Konachan (an toàn)') : s.name),
         content: Column(mainAxisSize: MainAxisSize.min, children: [
           TextField(controller: l, decoration: InputDecoration(labelText: idLabel)),
@@ -145,6 +147,7 @@ class _BooruSettingsScreenState extends ConsumerState<BooruSettingsScreen> {
       context: context,
       builder: (ctx) => StatefulBuilder(
         builder: (ctx, setD) => AlertDialog(
+          scrollable: true,
           title: Text(tr('Thêm trang Booru')),
           content: Column(mainAxisSize: MainAxisSize.min, children: [
             TextField(controller: name, decoration: InputDecoration(labelText: tr('Tên'))),

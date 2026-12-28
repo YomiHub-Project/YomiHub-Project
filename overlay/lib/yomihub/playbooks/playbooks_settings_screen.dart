@@ -216,9 +216,11 @@ class _PlayBooksSettingsScreenState extends ConsumerState<PlayBooksSettingsScree
               children: [
                 const Icon(Icons.code_rounded, color: Colors.blue, size: 20),
                 const SizedBox(width: 8),
-                Text(
-                  tr('Dự án GitHub Google Play Books đã tích hợp ({p0})', {'p0': '${playBooksProjects.length}'}),
-                  style: theme.textTheme.titleSmall?.copyWith(fontWeight: FontWeight.bold, color: cs.primary),
+                Expanded(
+                  child: Text(
+                    tr('Dự án GitHub Google Play Books đã tích hợp ({p0})', {'p0': '${playBooksProjects.length}'}),
+                    style: theme.textTheme.titleSmall?.copyWith(fontWeight: FontWeight.bold, color: cs.primary),
+                  ),
                 ),
               ],
             ),

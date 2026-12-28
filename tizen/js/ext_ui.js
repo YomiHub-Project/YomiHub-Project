@@ -13,9 +13,22 @@
   var app = null;
   var view = { name: 'sources', sources: null, error: '', src: null, tab: 'popular', query: '', page: 0, items: [], more: false, loading: false, latest: true, prefs: null, run: 0 };
   var loadedAt = {};
+  var detailRun = 0;
+  var detailLoading = null;
   var found = { query: '', items: [], run: 0, left: 0 };
 
   function L(vi, en) { return root.YumiI18n && root.YumiI18n.getLang() === 'en' ? en : vi; }
+  function tr(key, params) { return app.t(key, params); }
+  function displayError(err) {
+    if (!err) return err;
+    var message = String(err.message || '');
+    if (message.indexOf('CLOUDFLARE: ') === 0 || message === 'Trang đang bật kiểm tra Cloudflare, TV chưa mở được') {
+      return new Error(tr('ext_error_challenge'));
+    }
+    var http = /^HTTP ([45][0-9]{2})$/.exec(message);
+    if (http) return new Error(tr('ext_error_http', { code: http[1] }));
+    return err;
+  }
   function esc(s) { return app.escapeHtml(s === null || s === undefined ? '' : String(s)); }
   function box() { return document.getElementById('ext-root'); }
 
@@ -153,7 +166,7 @@
       view.loading = false;
       if (info) view.latest = info.supportsLatest !== false;
       var firstNew = view.items.length;
-      if (err) view.error = err.message;
+      if (err) view.error = displayError(err).message;
       else {
         var seen = {};
         var list = (r && r.list) || [];
@@ -313,15 +326,27 @@
 
   /* ---- detail and playing ---- */
 
+  function cancelDetail() {
+    detailRun++;
+    if (detailLoading) loadedAt[detailLoading] = 0;
+    detailLoading = null;
+  }
+
   /* Fills name, description and episodes of a film; cb(error, changed). Asks the site again after 30 minutes. */
   function loadDetail(movie, cb) {
     var id = parseId(movie.id);
     if (loadedAt[movie.id] && Date.now() - loadedAt[movie.id] < DETAIL_TTL) { cb(null, false); return false; }
+    cancelDetail();
+    var run = detailRun;
+    detailLoading = movie.id;
     loadedAt[movie.id] = Date.now();
     root.YumiExt.findSource(id.sourceId, function (err, src) {
-      if (err) { loadedAt[movie.id] = 0; cb(err); return; }
+      if (run !== detailRun) return;
+      if (err) { detailLoading = null; loadedAt[movie.id] = 0; cb(err); return; }
       root.YumiExt.call(src, 'getDetail', [id.link], function (e2, d) {
-        if (e2) { loadedAt[movie.id] = 0; cb(e2); return; }
+        if (run !== detailRun) return;
+        detailLoading = null;
+        if (e2) { loadedAt[movie.id] = 0; cb(displayError(e2)); return; }
         d = d || {};
         if (d.name) movie.name = String(d.name);
         if (d.imageUrl) movie.imageUrl = String(d.imageUrl);
@@ -347,7 +372,9 @@
     var id = parseId(movie.id);
     root.YumiExt.findSource(id.sourceId, function (err, src) {
       if (err) { cb(err); return; }
-      root.YumiExt.videos(src, ep.id, cb);
+      root.YumiExt.videos(src, ep.id, function (e2, result) {
+        cb(displayError(e2), result);
+      });
     });
   }
 
@@ -397,6 +424,7 @@
     refreshSources: refreshSources,
     isExt: isExt,
     loadDetail: loadDetail,
+    cancelDetail: cancelDetail,
     isLoading: function (movie) { return !!loadedAt[movie.id] && !(movie.episodes && movie.episodes.length); },
     resolveEpisode: resolveEpisode,
     loadPoster: loadPoster,

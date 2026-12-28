@@ -423,9 +423,11 @@ class _WifiSettingsScreenState extends State<WifiSettingsScreen>
                   children: [
                     const Icon(Icons.tune_rounded),
                     const SizedBox(width: 8),
-                    Text(
-                      tr('Hồ sơ mạng NetSetMan'),
-                      style: theme.textTheme.titleMedium?.copyWith(fontWeight: FontWeight.bold),
+                    Expanded(
+                      child: Text(
+                        tr('Hồ sơ mạng NetSetMan'),
+                        style: theme.textTheme.titleMedium?.copyWith(fontWeight: FontWeight.bold),
+                      ),
                     ),
                   ],
                 ),
@@ -477,9 +479,11 @@ class _WifiSettingsScreenState extends State<WifiSettingsScreen>
                   children: [
                     const Icon(Icons.dns_outlined),
                     const SizedBox(width: 8),
-                    Text(
-                      tr('Cấu hình DNS An Toàn (NetSetMan DNS)'),
-                      style: theme.textTheme.titleMedium?.copyWith(fontWeight: FontWeight.bold),
+                    Expanded(
+                      child: Text(
+                        tr('Cấu hình DNS An Toàn (NetSetMan DNS)'),
+                        style: theme.textTheme.titleMedium?.copyWith(fontWeight: FontWeight.bold),
+                      ),
                     ),
                   ],
                 ),
@@ -541,9 +545,11 @@ class _WifiSettingsScreenState extends State<WifiSettingsScreen>
                   children: [
                     const Icon(Icons.network_check_rounded),
                     const SizedBox(width: 8),
-                    Text(
-                      tr('Chẩn đoán mạng (Ping / Latency)'),
-                      style: theme.textTheme.titleMedium?.copyWith(fontWeight: FontWeight.bold),
+                    Expanded(
+                      child: Text(
+                        tr('Chẩn đoán mạng (Ping / Latency)'),
+                        style: theme.textTheme.titleMedium?.copyWith(fontWeight: FontWeight.bold),
+                      ),
                     ),
                   ],
                 ),
@@ -736,7 +742,8 @@ class _WifiSettingsScreenState extends State<WifiSettingsScreen>
                 Row(
                   mainAxisAlignment: MainAxisAlignment.center,
                   children: [
-                    FilledButton.tonalIcon(
+                    Flexible(
+                      child: FilledButton.tonalIcon(
                       icon: const Icon(Icons.copy_rounded, size: 18),
                       label: Text(tr('Sao chép chuỗi kết nối')),
                       onPressed: () async {
@@ -746,6 +753,7 @@ class _WifiSettingsScreenState extends State<WifiSettingsScreen>
                           SnackBar(content: Text(tr('Đã sao chép chuỗi kết nối Wi-Fi'))),
                         );
                       },
+                    ),
                     ),
                   ],
                 ),
