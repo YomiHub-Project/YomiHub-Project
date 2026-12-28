@@ -31,6 +31,7 @@ var PORTS = [18474, 18475, 18476];
 var DEFAULT_UA = 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36';
 var MAX_TEXT = 12 * 1024 * 1024;
 var MAX_REDIRECTS = 8;
+var CONNECT_WAIT = 4000;
 var IDLE_EXIT_MS = 10 * 60 * 1000;
 
 /* DNS over HTTPS servers, reached by IP so that a blocked or rewritten DNS does not matter. */
@@ -173,8 +174,8 @@ function b64urlFromBuffer(buf) {
 }
 
 function lookupSystem(host, cb) {
-  dns.lookup(host, 4, function (err, ip) {
-    if (!err && ip) { cb(null, [ip]); return; }
+  dns.lookup(host, { family: 4, all: true }, function (err, found) {
+    if (!err && found && found.length) { cb(null, found.map(function (a) { return a.address; })); return; }
     dns.lookup(host, function (err2, ip2) {
       if (err2 || !ip2) cb(err2 || new Error('DNS: ' + host));
       else cb(null, [ip2]);
@@ -188,18 +189,15 @@ function resolveHost(host, cb) {
   if (net.isIP(host)) { cb(null, host); return; }
   var key = state.dns + '|' + host;
   var hit = state.dnsCache[key];
-  if (hit && hit.until > Date.now()) { cb(null, hit.ip); return; }
+  if (hit && hit.until > Date.now()) { cb(null, hit.ips[0]); return; }
 
   function usable(list) {
-    var i;
-    for (i = 0; i < (list || []).length; i++) {
-      if (state.allowPrivate || !isPrivateAddress(list[i])) return list[i];
-    }
-    return '';
+    var out = (list || []).filter(function (ip) { return state.allowPrivate || !isPrivateAddress(ip); });
+    return out.length ? out : null;
   }
-  function keep(ip) {
-    state.dnsCache[key] = { ip: ip, until: Date.now() + 5 * 60 * 1000 };
-    cb(null, ip);
+  function keep(ips) {
+    state.dnsCache[key] = { ips: ips, until: Date.now() + 5 * 60 * 1000 };
+    cb(null, ips[0]);
   }
   var preset = !!DOH[state.dns];
   var first = preset ? function (n) { lookupDoh(state.dns, host, n); } : function (n) { lookupSystem(host, n); };
@@ -213,6 +211,16 @@ function resolveHost(host, cb) {
       else cb(new Error('Không tìm thấy địa chỉ của ' + host + ' (DNS): ' + ((err && err.message) || (err2 && err2.message) || 'địa chỉ nội bộ')));
     });
   });
+}
+
+/* A film host often has several addresses and one of them may be dead: put it last, so that the next request
+ * starts with a live one. */
+function demoteAddress(host, ip) {
+  var hit = state.dnsCache[state.dns + '|' + host];
+  if (!hit || hit.ips.length < 2) return 0;
+  var at = hit.ips.indexOf(ip);
+  if (at !== -1) hit.ips.push(hit.ips.splice(at, 1)[0]);
+  return hit.ips.length;
 }
 
 /* ---- cookies ---------------------------------------------------------------------------------------- */
@@ -311,6 +319,7 @@ function request(opts, cb) {
   var currentResponse = null;
   var retryTimer = null;
   var aborted = false;
+  var dead = {};
   var headers = normalizeHeaders(opts.headers);
 
   function finish(err, res, finalUrl) {
@@ -395,9 +404,26 @@ function request(opts, cb) {
         req.abort();
         go(target, method, body, true);
       }
+      var linked = false;
+      var linkTimer = null;
+      /* true when another address of the host takes over; nothing has been sent on this one */
+      function otherAddress() {
+        if (linked || answered || retired || aborted) return false;
+        dead[ip] = true;
+        if (Object.keys(dead).length >= demoteAddress(u.hostname, ip)) return false;
+        retired = true;
+        req.abort();
+        go(target, method, body, retried);
+        return true;
+      }
       req.on('socket', function (s) {
         reused = !!s.yhUsed;
         s.yhUsed = true;
+        if (reused) linked = true;
+        else {
+          s.once('connect', function () { linked = true; clearTimeout(linkTimer); });
+          linkTimer = setTimeout(otherAddress, CONNECT_WAIT);
+        }
         /* a kept-alive connection the server silently dropped never answers: do not wait the whole time for it */
         if (!aborted && reused && !retried && (method === 'GET' || method === 'HEAD')) {
           spare = setTimeout(function () { if (!answered && !aborted && !retired) anew(); }, 8000);
@@ -411,7 +437,8 @@ function request(opts, cb) {
       });
       req.on('error', function (e) {
         clearTimeout(spare);
-        if (retired) return;
+        clearTimeout(linkTimer);
+        if (retired || otherAddress()) return;
         /* a kept-alive socket that the server closed meanwhile: once more on a fresh one */
         if (!answered && !retried && !aborted && (e.code === 'ECONNRESET' || e.code === 'EPIPE')) {
           go(target, method, body, true);
