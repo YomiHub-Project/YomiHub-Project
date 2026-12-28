@@ -71,7 +71,7 @@ Mọi lệnh chạy trong PowerShell, sau khi nạp môi trường: `. .\scripts
 ## 4. Khóa và bí mật (không có trong repo)
 
 - Ký APK: `yomihub-release.jks` + `keystore-password.txt` ở gốc (git-ignored). Không có thì dựng bản debug hoặc tự tạo keystore riêng.
-- Google Sign-In/Drive: `secrets/google_oauth.json` → `scripts/lib/yh_defines.ps1` (git-ignored) sinh `--dart-define`. Thiếu tệp này app vẫn dựng được, chỉ tắt đăng nhập Google.
+- Google Sign-In/Drive: `secrets/google_oauth.json` → `scripts/lib/yh_defines.ps1` (git-ignored) sinh `--dart-define`. Thiếu tệp này app vẫn dựng được, chỉ tắt đăng nhập Google; riêng bước `verify` của bộ phát hành sẽ dừng.
 
 ## 5. Giới hạn đã biết
 
