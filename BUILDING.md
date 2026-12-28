@@ -8,8 +8,8 @@ Hướng dẫn cho người phát triển. Người dùng chỉ cần tải bộ
 
 | Thư mục | Vai trò |
 |---|---|
-| `overlay/` | **Nguồn duy nhất được sửa**: `lib/`, `lib/yomihub/`, `android/`, `windows/`, `assets/`, `test/`, `pubspec.yaml`. Chỉ là một nửa dự án (thiếu `rust/`, `go/`, `hook/`, `proto/`, `ios/`, `l10n.yaml`, `ffigen.yaml`… – nằm ở upstream). |
-| `src/` | Mã Mangayomi upstream để đối chiếu (`src/mangayomi`, `src/mangayomi-0.9.95`, `src/mangayomi-0.9.96`). |
+| `overlay/` | **Nguồn duy nhất được sửa**: `lib/`, `lib/yomihub/`, `android/`, `windows/`, `assets/`, `test/`, `pubspec.yaml`. Chỉ là một nửa dự án (thiếu `go/`, `hook/`, `proto/`, `ios/`, `l10n.yaml`, `ffigen.yaml`… – nằm ở upstream). |
+| `src/` | Mã Mangayomi upstream; `src/mangayomi` là gốc để tạo thư mục dựng lần đầu, các bản khác để đối chiếu (`src/mangayomi`, `src/mangayomi-0.9.95`, `src/mangayomi-0.9.96`). |
 | `scripts/` | PowerShell: `setup/` (cài công cụ), `sync/` (chép overlay → thư mục dựng), `build/`, `packaging/`, `pipeline/`, `release/`, `runner/`, `autosave/`, `lib/common.ps1`. |
 | `tizen/` | Bản Samsung TV (Tizen Web App, ES5): ứng dụng, dịch vụ nền `service/bridge.js`, bộ chạy tiện ích `ext/`, công cụ và bài kiểm trong `tools/`. |
 | `docs/` | Trang chủ + chính sách quyền riêng tư (GitHub Pages). |
@@ -25,11 +25,12 @@ Thư mục dựng (ngoài repo, mặc định `D:\yh`, đổi bằng biến môi
 |---|---|
 | Flutter / Dart | **3.47.6** / 3.13.5 (kênh stable) – script cài "stable mới nhất", nên ghim bằng `git checkout 3.47.6` trong `tools\flutter` |
 | JDK | 17 (Microsoft OpenJDK) |
-| Android SDK | platform-tools, `platforms;android-35`, `android-36`, `build-tools;35.0.0`, `ndk;27.0.12077973`, `cmake;3.22.1` (`compileSdk 37` → cần thêm `platforms;android-37`) |
+| Android SDK | platform-tools, `platforms;android-35`, `android-36`, `build-tools;35.0.0`, `ndk;27.0.12077973`, `cmake;3.22.1` (`compileSdk 37` → cần thêm `platforms;android-37.0`; một số plugin cần `build-tools;34.0.0`) |
 | Rust | stable, host `x86_64-pc-windows-gnu` + đích `aarch64/armv7/x86_64-linux-android` |
 | MinGW-w64 | winlibs (dlltool/ld cho Rust GNU). **Đường dẫn không được có dấu cách**: nếu có, đặt `YH_MINGW` trỏ tới bản sao ở nơi khác, nếu không Rust báo `ld.exe: file format not recognized` |
 | Visual Studio 2022 Build Tools | "Desktop development with C++" (MSVC 19.44) – **bắt buộc** cho `flutter build windows`, script không cài |
 | Windows SDK | `signtool`, `makeappx` cho `.appxbundle` – script không cài |
+| Node.js, Python 3, Tizen Studio | kiểm ES5 của bản Samsung TV, script đóng gói và gói `.wgt` – script không cài |
 | Git | Git for Windows (script tải thêm MinGit – không cần nếu đã có git) |
 
 Không cần cho việc dựng nhưng cần cho kiểm thử: Android Studio (Emulator + system image) hoặc máy Android thật qua `adb`.
@@ -38,14 +39,14 @@ Không cần cho việc dựng nhưng cần cho kiểm thử: Android Studio (Em
 
 Mọi lệnh chạy trong PowerShell, sau khi nạp môi trường: `. .\scripts\lib\common.ps1`.
 
-1. **Lấy mã gốc + đồng bộ overlay** (tạo/cập nhật thư mục dựng):
+1. **Đồng bộ overlay.** Lần đầu, chép `src/mangayomi` vào `build\mangayomi` và `buildwin\mangayomi` dưới `YH_ROOT` (script không tự tạo, chỉ cảnh báo rồi bỏ qua). Sau đó:
    ```powershell
    .\scripts\sync\sync_075.ps1 -Regen      # đổi số theo phiên bản
    ```
 2. **Chạy thử khi phát triển** (sau khi đồng bộ):
    ```powershell
-   cd $env:YH_ROOT\buildwin\mangayomi; flutter run -d windows
-   cd $env:YH_ROOT\build\mangayomi;    flutter run -d <id thiết bị Android>
+   cd $YH\buildwin\mangayomi; flutter run -d windows
+   cd $YH\build\mangayomi;    flutter run -d <id thiết bị Android>
    ```
    Sửa mã ở `overlay/` rồi đồng bộ lại; hot reload chỉ thấy thay đổi đã chép sang thư mục dựng. **[cần hỏi tác giả]**: chưa có script đồng bộ tự động khi lưu tệp.
 3. **Kiểm thử tự động:** `flutter test --no-pub` trong thư mục dựng (test ở `overlay/test/`).
@@ -62,7 +63,7 @@ Mọi lệnh chạy trong PowerShell, sau khi nạp môi trường: `. .\scripts
 
    Samsung TV (cần Tizen Studio và hồ sơ chứng chỉ của riêng bạn): kiểm ES5 rồi đóng gói thư mục `tizen/`, bỏ `tools/` và `README_tizen.md`:
    ```powershell
-   node tizen\tools\check_es5.mjs
+   node tizen\tools\check_es5.mjs tizen\js tizen\service tizen\ext
    tizen package -t wgt -s <hồ sơ chứng chỉ> -- <thư mục đã chép>
    ```
 5. **Cả bộ phát hành:** `.\scripts\pipeline\run_<ver>_main.ps1` (sync → test → apk → tv → wintest → win → pack → a6build → a6copy → verify; chọn bước bằng `-RunSteps apk,tv`). Sản phẩm ở `output\<ver>\`.

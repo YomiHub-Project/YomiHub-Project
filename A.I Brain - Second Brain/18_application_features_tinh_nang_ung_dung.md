@@ -33,7 +33,7 @@ Danh sách này lập ngày 28/12/2026 từ mã nguồn 0.7.5 (`overlay/lib`, `t
 | Đổi URL, thêm URL phụ, cưỡng chế đổi URL của nguồn | `yomihub/extensions/url_override.dart` |
 | Hợp nhất tiện ích, tách nhóm | `yomihub/extensions/merge_screen.dart`, `yomihub/merge` |
 | Tìm kiếm toàn cục, đề xuất, bộ liên quan, thứ tự xem | `modules/browse/global_search`, `yomihub/browse`, `modules/manga/detail` |
-| Bộ lọc cũ và **Bộ lọc mới** (10 nhóm, toàn ô chọn 3 trạng thái), lưu bộ lọc, ẩn mục đã xem / đã có / không bìa, loại từ khoá | `yomihub/filters` |
+| Bộ lọc cũ và **Bộ lọc mới** (10 nhóm, ô chọn 2 hoặc 3 trạng thái tuỳ loại lọc, riêng lọc chữ là ô nhập), lưu bộ lọc, ẩn mục đã xem / đã có / không bìa, loại từ khoá | `yomihub/filters` |
 | M-Extension-Server + ApkBridge để chạy tiện ích APK trên Windows; cài tự động, tìm trong LAN | `yomihub/mes`, `services/m_extension_server.dart` |
 | Kiểm tra tệp APK tiện ích; tạo và sửa mã tiện ích trong app | `yomihub/apk`, `modules/browse/extension/edit_code.dart` |
 

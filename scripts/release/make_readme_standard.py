@@ -106,7 +106,7 @@ Phân tích mã Dart trong thư mục dựng, và kiểm mã Samsung TV chỉ d�
 
 ```powershell
 flutter analyze
-node tizen\\tools\\check_es5.mjs
+node tizen\\tools\\check_es5.mjs tizen\\js tizen\\service tizen\\ext
 ```
 
 ## 🎈 Sử dụng <a name="usage"></a>
