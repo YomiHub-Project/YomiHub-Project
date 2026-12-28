@@ -1657,6 +1657,8 @@ mp.register_script_message('call_button_${button.id}_long', button${button.id}lo
       });
     }
     WidgetsBinding.instance.addObserver(this);
+    YomiWebPip.listen();
+    YomiWebPip.inPip.addListener(_yhPipModeChanged);
   }
 
   @override
@@ -1667,6 +1669,7 @@ mp.register_script_message('call_button_${button.id}_long', button${button.id}lo
       unawaited(_setCurrentPositionAsync(true));
     } else if (state == AppLifecycleState.resumed) {
       _watchStopwatch.start();
+      unawaited(_yhSyncPip());
     }
   }
 
@@ -3010,6 +3013,7 @@ mp.register_script_message('call_button_${button.id}_long', button${button.id}lo
     _subSpeedController.removeListener(_onSubSpeedChanged);
     _subSettingsSub?.close();
     WidgetsBinding.instance.removeObserver(this);
+    YomiWebPip.inPip.removeListener(_yhPipModeChanged);
     final exitPos = _currentPosition.value;
     final exitTotal = _currentTotalDuration.value;
     final exitElapsed = _watchStopwatch.elapsed.inSeconds;
@@ -4304,11 +4308,31 @@ mp.register_script_message('call_button_${button.id}_long', button${button.id}lo
 
   bool _pipEntering = false;
 
+  /// 0.7.5: media_kit reads the PiP state while the configuration changes.
+  /// Reopening the app from its icon (Note 9, Android 10) still answers "in
+  /// PiP" at that moment, so its "stopped" event never came and the controls
+  /// stayed hidden. The activity's own callback is the reliable signal.
+  void _yhPipModeChanged() {
+    _onPipEvent(
+      YomiWebPip.inPip.value ? const PipDidStart() : const PipDidStop(),
+    );
+  }
+
+  Future<void> _yhSyncPip() async {
+    if (!_inPip) return;
+    await Future<void>.delayed(const Duration(milliseconds: 400));
+    if (!mounted || !_inPip) return;
+    if (await YomiWebPip.current() == false) _onPipEvent(const PipDidStop());
+  }
+
   void _onPipEvent(PipEvent e) {
     if (!mounted) return;
     if (e is PipDidStart || e is PipWillStart) {
       if (!_inPip) setState(() => _inPip = true);
-    } else if (e is PipDidStop || e is PipClosed || e is PipRestore) {
+    } else if (e is PipDidStop ||
+        e is PipClosed ||
+        e is PipRestore ||
+        e is PipFailed) {
       if (_inPip) setState(() => _inPip = false);
       // 0.5.7 (U7): closing the PiP window is an exit – keep the position.
       unawaited(_setCurrentPositionAsync(true).catchError((_) {}));
