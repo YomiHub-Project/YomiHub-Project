@@ -1,10 +1,11 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:mangayomi/yomihub/ui/mangayomi_v2/mv2_nav_shell.dart';
 import 'package:mangayomi/yomihub/ui/shiori/shiori_nav_bar.dart';
 
 Widget _wrap(Widget child, {double textScale = 1.0, EdgeInsets padding = EdgeInsets.zero}) =>
-    MaterialApp(
+    ProviderScope(child: MaterialApp(
       home: Builder(
         builder: (context) => MediaQuery(
           data: MediaQuery.of(context).copyWith(
@@ -17,7 +18,7 @@ Widget _wrap(Widget child, {double textScale = 1.0, EdgeInsets padding = EdgeIns
           ),
         ),
       ),
-    );
+    ));
 
 void main() {
   group('0.7.5 r3 Nhóm H – Không nút nào bị che / tràn', () {

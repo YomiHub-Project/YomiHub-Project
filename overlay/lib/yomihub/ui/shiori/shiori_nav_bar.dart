@@ -188,16 +188,18 @@ class _ShioriFloatingNavBarState extends State<ShioriFloatingNavBar> {
                     const SizedBox(height: 2),
                     // QA3 0.5.7: "Hoạt động" was cut to "Hoạt độ..." – shrink
                     // the label to the cell instead of ellipsizing it.
-                    FittedBox(
-                      fit: BoxFit.scaleDown,
-                      child: Text(
-                        destination.label,
-                        maxLines: 1,
-                        softWrap: false,
-                        style: TextStyle(
-                          fontSize: 10.5,
-                          fontWeight: isSelected ? FontWeight.w700 : FontWeight.w500,
-                          color: isSelected ? activeColor : inactiveColor,
+                    Flexible(
+                      child: FittedBox(
+                        fit: BoxFit.scaleDown,
+                        child: Text(
+                          destination.label,
+                          maxLines: 1,
+                          softWrap: false,
+                          style: TextStyle(
+                            fontSize: 10.5,
+                            fontWeight: isSelected ? FontWeight.w700 : FontWeight.w500,
+                            color: isSelected ? activeColor : inactiveColor,
+                          ),
                         ),
                       ),
                     ),

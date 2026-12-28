@@ -7,6 +7,10 @@ class SuperListViewWidget extends StatelessWidget {
   final Key? scrollKey;
   final int? itemCount;
   final bool reverse;
+
+  /// Row height when known. A saved scroll offset is restored before any row is
+  /// measured, so a wrong guess lands on another row.
+  final double? estimatedItemExtent;
   final Widget? Function(BuildContext, int) itemBuilder;
   const SuperListViewWidget({
     super.key,
@@ -16,6 +20,7 @@ class SuperListViewWidget extends StatelessWidget {
     required this.itemCount,
     required this.itemBuilder,
     this.reverse = false,
+    this.estimatedItemExtent,
   });
 
   @override
@@ -28,6 +33,9 @@ class SuperListViewWidget extends StatelessWidget {
         controller: controller,
         physics: physics,
         itemCount: itemCount,
+        extentEstimation: estimatedItemExtent == null
+            ? null
+            : (index, crossAxisExtent) => estimatedItemExtent!,
         itemBuilder: itemBuilder,
       ),
     );

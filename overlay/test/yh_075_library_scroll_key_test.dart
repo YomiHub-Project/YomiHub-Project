@@ -68,6 +68,7 @@ class _CategorySwitchHarnessState extends State<_CategorySwitchHarness> {
         child: widget.useList
             ? SuperListViewWidget(
                 scrollKey: key,
+                estimatedItemExtent: 60,
                 itemCount: 80,
                 itemBuilder: (context, index) => SizedBox(
                   height: 60,
@@ -108,7 +109,7 @@ class _TemplateScrollHarnessState extends State<_TemplateScrollHarness>
   void initState() {
     super.initState();
     _tabController = TabController(
-      length: _categories.length,
+      length: 12,
       vsync: this,
       initialIndex: _tabIndex,
     );
@@ -130,7 +131,9 @@ class _TemplateScrollHarnessState extends State<_TemplateScrollHarness>
             controller: _tabController,
             isScrollable: true,
             tabAlignment: TabAlignment.start,
-            onTap: (index) => setState(() => _tabIndex = index),
+            onTap: (index) => setState(
+              () => _tabIndex = index % _categories.length,
+            ),
             tabs: [
               for (var i = 0; i < 12; i++)
                 Tab(text: 'Danh mục dài $i'),

@@ -33,6 +33,8 @@ class LibraryListViewWidget extends StatelessWidget {
   Widget build(BuildContext context) {
     return SuperListViewWidget(
       scrollKey: scrollKey,
+      // 45 px row + 3 px padding above and below.
+      estimatedItemExtent: 51,
       itemCount: entriesManga.length,
       itemBuilder: (context, index) {
         final entry = entriesManga[index];

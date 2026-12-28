@@ -286,16 +286,6 @@ class YhFilterBar extends StatelessWidget {
             )
           : LayoutBuilder(
               builder: (context, constraints) {
-                final scaledLabel = MediaQuery.textScalerOf(context).scale(14.0);
-                final stack = constraints.maxWidth < 380 || scaledLabel > 18.0;
-                if (stack) {
-                  return Wrap(
-                    spacing: 8,
-                    runSpacing: 4,
-                    crossAxisAlignment: WrapCrossAlignment.center,
-                    children: [filterButton, ...extra, trailing!],
-                  );
-                }
                 return Row(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
@@ -308,7 +298,13 @@ class YhFilterBar extends StatelessWidget {
                       ),
                     ),
                     const SizedBox(width: 8),
-                    trailing!,
+                    // Luôn ở mép phải như mẫu; chữ dài tự xuống dòng trong nút.
+                    ConstrainedBox(
+                      constraints: BoxConstraints(
+                        maxWidth: constraints.maxWidth * 0.5,
+                      ),
+                      child: trailing!,
+                    ),
                   ],
                 );
               },
