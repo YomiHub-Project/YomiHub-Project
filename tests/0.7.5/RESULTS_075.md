@@ -6,9 +6,9 @@
 | Kiểm thử đơn vị | 1.557 đạt, 2 bỏ qua, 0 hỏng |
 | `dart analyze` (`lib`, `test`) | 0 lỗi, 191 cảnh báo nhẹ, 77 gợi ý |
 | Samsung TV `bridge.test.mjs`, `detail_cancel.test.mjs`, `source_errors.test.mjs` | Đạt (cầu mạng 20/20) |
-| Samsung TV `tv_e2e.mjs` (nhân Chrome hiện hành) | 14/14 bước đạt |
+| Samsung TV `tv_e2e.mjs` (nhân Chrome hiện hành) | Bản phát hành 14/14 bước; bản sửa đạt hết, thêm bước kiểm lớp che hình |
 | Nguồn phim Samsung TV với trang thật, đo trên máy tính | 22/31 nguồn không phải 18+ lấy được phim |
-| Samsung TV thật (UA55MU6500, Tizen 3.0), bản sửa sau phát hành | Cài đè được; nạp 41/41 nguồn (gói trên Release lúc 20:51 nạp 0/41 do thiếu CSP); kênh trực tiếp phát đều |
+| Samsung TV thật (UA55MU6500, Tizen 3.0), bản sửa sau phát hành | Cài đè được; nạp 41/41 nguồn (gói trên Release lúc 20:51 nạp 0/41 do thiếu CSP); sửa lỗi có tiếng không có hình do nền app che trình phát |
 
 ## Galaxy Note 9 (Android 10, arm64)
 Đạt: cài đè 0.7.4 giữ dữ liệu, Thư viện, đọc truyện tiếp, Thống kê, Lập chỉ mục tải xuống, phim có hình, tiếng và phụ đề, cửa sổ nhỏ, trang chi tiết, lối tắt.
