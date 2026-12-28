@@ -1,3 +1,4 @@
+import 'package:mangayomi/yomihub/i18n/yomi_tr.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
@@ -616,14 +617,14 @@ class _DisplayTab extends ConsumerWidget {
           if (isTv && itemType == ItemType.anime) ...[
             Padding(
               padding: const EdgeInsets.only(left: 20, right: 20, top: 10),
-              child: Row(children: [const Text('Rows')]),
+              child: Row(children: [Text(context.l10n.display)]),
             ),
             Padding(
               padding: const EdgeInsets.only(top: 5),
               child: Column(
                 children: [
                   ListTileChapterFilter(
-                    label: 'Genre rows',
+                    label: tr('Thể Loại'),
                     type: ref.watch(tvHomeGenreRowsProvider) ? 1 : 0,
                     onTap: () => ref
                         .read(tvHomeGenreRowsProvider.notifier)
