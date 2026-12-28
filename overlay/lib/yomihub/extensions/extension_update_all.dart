@@ -1,6 +1,7 @@
 import 'package:mangayomi/yomihub/i18n/yomi_tr.dart';
 import 'dart:async';
 
+import 'package:flutter/foundation.dart';
 import 'package:mangayomi/models/settings.dart';
 import 'package:mangayomi/models/source.dart';
 import 'package:mangayomi/services/fetch_sources_list.dart';
@@ -32,6 +33,24 @@ class YomiExtensionUpdateAll {
   YomiExtensionUpdateAll._();
 
   static const int defaultMaxRetries = 2;
+
+  /// 0.7.5: trạng thái chung, không gắn với một màn hình, để quay lại màn Tiện
+  /// ích vẫn thấy đang cập nhật và không bấm chạy lần hai.
+  static final ValueNotifier<bool> running = ValueNotifier<bool>(false);
+
+  /// Như [runAll], nhưng trả null khi đã có một lượt đang chạy.
+  static Future<UpdateAllResult?> runAllExclusive(
+    List<Source> sources,
+    Future<void> Function(Source) updateOne,
+  ) async {
+    if (running.value) return null;
+    running.value = true;
+    try {
+      return await runAll(sources, updateOne);
+    } finally {
+      running.value = false;
+    }
+  }
 
   static Duration backoffForAttempt(int retryNumber) =>
       Duration(seconds: 2 * retryNumber);
