@@ -25,6 +25,7 @@ $r = Invoke-WebRequest -Method Head -UseBasicParsing -MaximumRedirection 5 "http
 
 # 2) README
 Copy-Item "$root\audit\audit-0.7.5\release\README_075.md" "$root\README.md" -Force
+foreach ($f in 'TODO.md', 'CONTRIBUTING.md') { Copy-Item "$root\audit\audit-0.7.5\release\$f" "$root\$f" -Force }  # README theo mau Standard tro toi 2 tep nay
 Log "README.md <- README_075.md (autosave/git day len main)"
 
 # 3) Issue #2
