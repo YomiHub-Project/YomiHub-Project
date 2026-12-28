@@ -357,3 +357,6 @@ un_058_main.ps1) cần hỗ trợ tham số lọc bước (-RunSteps) kết hợ
 - **28/12/2026, phim trên máy hiện đen 00:00 sau khi cài mới:** kiểm quyền bộ nhớ trước khi nghi bộ giải mã. Cài mới là mất quyền đã cấp.
 - **28/12/2026, không in dòng lệnh của tiến trình dựng** (`CommandLine`): trong đó có Client Secret của Google. Chỉ in tên, mã tiến trình và CPU.
 - **28/12/2026, kiểm gói Samsung TV không cần TV:** `tizen/tools/test/tv_e2e.mjs` chạy được trên Windows bằng Chrome `--headless=new --remote-debugging-port=9347`; cần đổi đường dẫn `file:///` và bỏ `detached`.
+- **28/12/2026, Samsung TV thật cấm mã động khi không khai CSP:** Tizen 3.0 mặc định `script-src 'self'`, nên worker từ `blob:` và `new Function` bị chặn, 0/41 nguồn chạy dù thử trên Chrome đạt hết. Khai `tizen:content-security-policy` trong `config.xml`. Chrome trên máy tính không thay được TV thật cho lỗi này.
+- **28/12/2026, một địa chỉ IP của máy chủ phim có thể chết:** cầu mạng TV phải thử địa chỉ kế tiếp khi 4 giây chưa kết nối được (`CONNECT_WAIT` trong `tizen/service/bridge.js`).
+- **28/12/2026, gỡ lỗi app trên TV:** `sdb shell 0 debug <appid> 10` trả về cổng; `sdb forward tcp:9555 tcp:<cổng>` rồi nối CDP. TV Tizen 3.0 không chụp màn hình được qua CDP. Trước khi bấm giao diện hoặc cài lại, xem `YumiPlayer.isOpen()` vì có thể đang có người xem.

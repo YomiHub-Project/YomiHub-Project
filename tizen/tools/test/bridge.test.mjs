@@ -76,7 +76,7 @@ const SITE = `http://127.0.0.1:${site.address().port}`;
 const child = spawn(process.env.NODE_TV || process.execPath, ['-e', `var b=require(${JSON.stringify(path.join(HERE, '../../service/bridge.js'))});
 var P=b.isPrivateAddress;var bad=['127.0.0.1','10.1.2.3','192.168.1.1','172.16.0.1','169.254.1.1','::1','fe80::1','::ffff:10.0.0.1'].filter(function(x){return !P(x)}).concat(['1.1.1.1','172.32.0.1','2606:4700::1'].filter(P));
 if(bad.length)throw new Error('addresses '+bad);
-process.on('message',function(m){b.state.allowPrivate=m});
+process.on('message',function(m){if(m&&m.ips)b.state.dnsCache['system|'+m.host]={ips:m.ips,until:Date.now()+60000};else b.state.allowPrivate=m});
 b.start(function(e,p){console.log('PORT '+(e?e.message:p)+' '+process.version)})`], { stdio: ['ignore', 'pipe', 'inherit', 'ipc'] });
 const B = await new Promise((ok, no) => { child.stdout.on('data', d => { const m = /PORT (\d+) (\S+)/.exec(d); if (m) { console.log('bridge on Node', m[2]); ok(`http://127.0.0.1:${m[1]}`); } }); child.on('exit', c => no(new Error('bridge stopped ' + c))); });
 
@@ -102,6 +102,15 @@ await test('sends the headers a browser can not', async () => {
 });
 await test('writes header names like a browser', async () => { const r = JSON.parse((await get({ url: SITE + '/raw', headers: { referer: 'https://a.example/' } })).body); assert.equal(r[0], 'Host'); assert.ok(r.includes('Referer') && r.includes('User-Agent') && r.includes('Accept-Encoding'), r.join()); });
 await test('does not wait for a dead kept-alive connection', async () => { await get({ url: SITE + '/echo' }); mute = true; const t = Date.now(); const r = await get({ url: SITE + '/echo' }); mute = false; assert.equal(r.statusCode, 200, r.error); assert.ok(Date.now() - t < 12000); });
+await test('goes on to the next address when one is dead', async () => {
+  const port = new URL(SITE).port;
+  for (const [host, bad] of [['refused.test', '127.0.0.9'], ['silent.test', '192.0.2.1']]) {
+    child.send({ host, ips: [bad, '127.0.0.1'] }); await new Promise(r => setTimeout(r, 100));
+    const url = 'http://' + host + ':' + port + '/echo';
+    let t = Date.now(); let r = await get({ url, timeout: 12000 }); assert.equal(r.statusCode, 200, r.error); assert.ok(Date.now() - t < 6500, 'too slow');
+    t = Date.now(); r = await get({ url, timeout: 12000 }); assert.equal(r.statusCode, 200); assert.ok(Date.now() - t < 1500, 'dead address used again');
+  }
+});
 await test('posts a UTF-8 body', async () => { const r = JSON.parse((await get({ url: SITE + '/echo', method: 'POST', body: 'q=phim lẻ', headers: { 'content-type': 'text/plain' } })).body); assert.equal(r.body, 'q=phim lẻ'); assert.equal(r.method, 'POST'); });
 await test('unzips and decodes', async () => { const r = await get({ url: SITE + '/gz' }); assert.equal(r.body, '<p>Phim tiếng Việt</p>'); });
 await test('follows redirects with cookies, stops at loops', async () => {
