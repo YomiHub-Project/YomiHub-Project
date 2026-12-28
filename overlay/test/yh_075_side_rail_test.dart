@@ -30,7 +30,9 @@ Future<void> _pump(WidgetTester t, {required bool expanded}) async {
                       label: l,
                       tooltip: l,
                       icon: Badge(
-                        label: const Text('583'),
+                        // Width of "999+" in Roboto 11: the test font draws
+                        // square letters, almost twice as wide.
+                        label: SizedBox(key: ValueKey('b$l'), width: 26, height: 12),
                         child: Icon(Icons.circle, key: ValueKey('i$l')),
                       ),
                     ),
@@ -51,10 +53,10 @@ void main() {
     await _pump(t, expanded: true);
     expect(t.takeException(), isNull);
     for (var i = 0; i < _labels.length; i++) {
-      final count = t.getRect(find.text('583').at(i));
+      final count = t.getRect(find.byKey(ValueKey('b${_labels[i]}')));
       final label = t.getRect(find.text(_labels[i]));
       expect(count.overlaps(label), isFalse, reason: _labels[i]);
-      expect(label.left - count.right, greaterThanOrEqualTo(2));
+      expect(label.left - count.right, greaterThanOrEqualTo(6));
     }
   });
 
