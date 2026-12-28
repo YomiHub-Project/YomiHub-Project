@@ -2757,6 +2757,10 @@ mp.register_script_message('call_button_${button.id}_long', button${button.id}lo
     return hasVideoCodec && !hasAudioCodec;
   }
 
+  bool get _yhHasAudioTrack =>
+      _player.state.track.audio.id != 'no' &&
+      _player.state.tracks.audio.any((t) => t.id != 'auto' && t.id != 'no');
+
   final Set<String> _yhDiagnosedUrls = <String>{};
 
   /// 0.7.1: "Failed to open http…" → hỏi lại máy chủ (playlist + đoạn đầu)
@@ -2780,6 +2784,15 @@ mp.register_script_message('call_button_${button.id}_long', button${button.id}lo
       '[Trình phát] Chẩn đoán tập "${widget.episode.name}": $why',
       logLevel: LogLevel.warning,
     );
+    // 0.7.5: YouTube refuses every quality of a video alike. Trying them one
+    // by one left the viewer about 20 seconds without sound, so the first
+    // refusal already hands over to the site's own player.
+    if (why.contains('403') &&
+        (stillSame || !_yhHasAudioTrack) &&
+        youtubeWatchUrl(_yhEpisodePage, Duration.zero) != null) {
+      _yhStreamCutOff(_player.state.duration);
+      return;
+    }
     if (!stillSame) return;
     ScaffoldMessenger.maybeOf(context)?.showSnackBar(
       SnackBar(
