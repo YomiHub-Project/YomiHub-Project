@@ -1,3 +1,4 @@
+import 'package:mangayomi/yomihub/extensions/ext_install_log.dart';
 import 'package:mangayomi/yomihub/ireader/ireader_bridge.dart';
 import 'package:flutter/material.dart';
 import 'package:mangayomi/yomihub/ui/liquid_glass.dart';
@@ -49,7 +50,9 @@ class _ExtensionListTileWidgetState
 
   Future<void> _handleSourceFetch() async {
     if (_vbookLocked) {
-      botToast(VBookEncryptedException(widget.source.name ?? '').toString(), second: 4);
+      final locked = VBookEncryptedException(widget.source.name ?? '');
+      YomiExtInstallLog.failed(widget.source, locked, engine: 'vbook');
+      botToast(locked.toString(), second: 4);
       return;
     }
     setState(() => _isLoading = true);
@@ -60,6 +63,7 @@ class _ExtensionListTileWidgetState
         try {
           await KotatsuBridge.installSource(widget.source);
         } catch (e) {
+          YomiExtInstallLog.failed(widget.source, e, engine: 'kotatsu');
           botToast('Kotatsu: $e', second: 4);
         }
         return;
@@ -69,6 +73,7 @@ class _ExtensionListTileWidgetState
         try {
           await IReaderBridge.installSource(widget.source);
         } catch (e) {
+          YomiExtInstallLog.failed(widget.source, e, engine: 'ireader');
           botToast('IReader: $e', second: 5);
         }
         return;
@@ -81,6 +86,9 @@ class _ExtensionListTileWidgetState
 
       ref.invalidate(provider);
       await ref.read(provider.future);
+    } catch (e) {
+      YomiExtInstallLog.failed(widget.source, e);
+      botToast('${widget.source.name ?? ''}: $e', second: 5);
     } finally {
       if (mounted) setState(() => _isLoading = false);
     }

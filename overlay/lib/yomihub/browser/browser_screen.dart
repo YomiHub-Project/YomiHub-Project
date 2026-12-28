@@ -473,6 +473,7 @@ class _BrowserScreenState extends State<BrowserScreen> {
         if (mounted) setState(() => t.canForward = v);
       },
       onNewWindow: (u) {
+        if (!mounted) return;
         if (YomiAdBlock.activeFor(t.url) && YomiAdBlock.isAd(u)) {
           t.adsBlocked++;
           _toast(tr('Đã chặn cửa sổ bật lên'));
@@ -545,6 +546,7 @@ class _BrowserScreenState extends State<BrowserScreen> {
         setState(() => t.progress = p / 100);
       },
       onCreateWindow: (controller, action) async {
+        if (!mounted) return false;
         final url = action.request.url?.toString() ?? '';
         if (YomiAdBlock.activeFor(t.url)) {
           if (action.hasGesture != true || (url.isNotEmpty && YomiAdBlock.isAd(url))) {
@@ -557,6 +559,7 @@ class _BrowserScreenState extends State<BrowserScreen> {
         return true;
       },
       onCloseWindow: (controller) {
+        if (!mounted) return;
         final i = _tabs.indexWhere((x) => x.c == controller);
         if (i >= 0 && _tabs.length > 1) _closeTab(i);
       },
@@ -652,7 +655,9 @@ class _BrowserScreenState extends State<BrowserScreen> {
         }
       },
       onLoadStop: (controller, url) async {
-        t.title = await controller.getTitle() ?? '';
+        final title = await controller.safeTitle();
+        if (!mounted) return;
+        t.title = title ?? '';
         try {
           await controller.evaluateJavascript(source: _saviorJs);
         } catch (_) {}

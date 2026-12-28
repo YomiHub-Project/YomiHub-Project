@@ -80,12 +80,16 @@ class RepoRefreshFailure {
   final int? httpStatus;
   final String shortReason;
 
+  /// 0.7.5: lỗi gốc, để nhật ký cài tiện ích ghi đúng lý do.
+  final Object? cause;
+
   const RepoRefreshFailure({
     required this.repoLabel,
     required this.repoUrl,
     required this.kind,
     this.httpStatus,
     required this.shortReason,
+    this.cause,
   });
 }
 

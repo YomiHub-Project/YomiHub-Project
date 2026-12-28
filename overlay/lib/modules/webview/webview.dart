@@ -168,13 +168,13 @@ class _MangaWebViewState extends ConsumerState<MangaWebView> {
         onProgress: (progress) async {
           final canGoback = await _webViewController?.safeCanGoBack();
           final canGoForward = await _webViewController?.safeCanGoForward();
-          final title = await _webViewController?.getTitle();
-          final url = await _webViewController?.getUrl();
+          final title = await _webViewController?.safeTitle();
+          final url = await _webViewController?.safeUrl();
           if (mounted) {
             setState(() {
               _progress = progress / 100;
-              _url = url.toString();
-              _title = title!;
+              _url = url?.toString() ?? _url;
+              _title = title ?? _title;
               _canGoback = canGoback ?? false;
               _canGoForward = canGoForward ?? false;
             });
@@ -379,6 +379,7 @@ class _MangaWebViewState extends ConsumerState<MangaWebView> {
                               _webViewController = controller;
                             },
                             onLoadStart: (controller, url) async {
+                              if (!mounted) return;
                               setState(() {
                                 _url = url.toString();
                               });
@@ -445,11 +446,11 @@ class _MangaWebViewState extends ConsumerState<MangaWebView> {
                                       .safeCanGoBack();
                                   final canGoForward = await controller
                                       .safeCanGoForward();
-                                  final title = await controller.getTitle();
+                                  final title = await controller.safeTitle();
                                   if (mounted) {
                                     setState(() {
                                       _url = url.toString();
-                                      _title = title!;
+                                      _title = title ?? _title;
                                       _canGoback = canGoback;
                                       _canGoForward = canGoForward;
                                     });

@@ -340,3 +340,7 @@ un_058_main.ps1) cần hỗ trợ tham số lọc bước (-RunSteps) kết hợ
 - **"Tải xong" phải kiểm nội dung tệp:** máy chủ HLS không phải lúc nào cũng có `.m3u8` trong địa chỉ, nên app từng lưu danh sách phát thành `.mp4`. Nhận dạng bằng vài byte đầu; ghi vào tên tạm rồi mới đổi tên.
 - **Ghi tệp lớn có thể hết bộ nhớ thì không dùng `IOSink`:** lỗi đĩa đầy lọt ra ngoài `try`. Dùng `RandomAccessFile`; ghép đoạn nào xoá đoạn đó để không cần chỗ gấp đôi.
 - **Tên miền trả 200 chưa chắc còn dùng được:** `www.rophimhd.com` trả trang giới thiệu không có phim. Dò tên miền phải nhìn nội dung.
+
+## Bổ sung 28/12/2026 (0.7.5 – nhật ký cài tiện ích)
+- **Lỗi bị nuốt ở tầng gom kho:** `refreshExtensionRepos` bắt lỗi từng kho rồi trả về bình thường, nên nút Cài tưởng đã xong. Cách chắc chắn là kiểm kết quả sau khi chạy (tiện ích có mã trong máy chưa), không chỉ dựa vào `catch`.
+- `logOnce` cho lỗi mạng làm lần bấm cài thứ hai trong cùng phiên không để lại dấu vết.
