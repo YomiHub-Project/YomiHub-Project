@@ -358,6 +358,7 @@ Future<void> _deleteSource(BuildContext context, WidgetRef ref) async {
       return StatefulBuilder(
         builder: (dialogContext, setState) {
           return AlertDialog(
+            scrollable: true,
             title: Text(
               l10n.delete_source_confirm_title(
                 "${group.sourceName} (${_itemTypeLabel(context, group.itemType)})",
@@ -547,6 +548,7 @@ Future<void> _mergeDuplicateManga(BuildContext context, WidgetRef ref) async {
       return StatefulBuilder(
         builder: (dialogContext, setState) {
           return AlertDialog(
+            scrollable: true,
             title: Text(l10n.merge_manga_choose_primary_title),
             content: SizedBox(
               width: double.maxFinite,
@@ -738,6 +740,7 @@ Future<void> _manualMergeManga(BuildContext context, WidgetRef ref) async {
       return StatefulBuilder(
         builder: (dialogContext, setState) {
           return AlertDialog(
+            scrollable: true,
             title: Text(tr('Chọn bộ làm thông tin chính (Primary)')),
             content: SizedBox(
               width: double.maxFinite,

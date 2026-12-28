@@ -673,6 +673,7 @@ class _YomiUrlOverrideCardState extends State<YomiUrlOverrideCard> {
       context: context,
       builder: (ctx) => StatefulBuilder(
         builder: (ctx, set) => AlertDialog(
+          scrollable: true,
           title: Text(force ? tr('Cưỡng chế đổi URL') : tr('Đổi URL')),
           content: Column(
             mainAxisSize: MainAxisSize.min,

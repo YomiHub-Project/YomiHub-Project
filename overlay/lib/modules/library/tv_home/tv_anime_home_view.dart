@@ -1394,6 +1394,7 @@ void _showHiddenCategoriesDialog(BuildContext context, List<Category> hidden) {
   showDialog(
     context: context,
     builder: (dialogContext) => AlertDialog(
+      scrollable: true,
       title: Text(tr('Danh mục đang ẩn')),
       content: SizedBox(
         width: 380,

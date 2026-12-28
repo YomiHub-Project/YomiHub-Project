@@ -1068,6 +1068,7 @@ Future<int> showBsBulkSelectDialog(
       builder: (ctx, setState) {
         final nums = bsParseRange(rangeCtrl.text);
         return AlertDialog(
+          scrollable: true,
           title: Text(tr('Chọn hàng loạt')),
           content: SizedBox(
             width: 380,

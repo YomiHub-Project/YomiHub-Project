@@ -377,7 +377,7 @@ class _EbookReaderScreenState extends State<EbookReaderScreen> {
           return SafeArea(
             child: Padding(
               padding: const EdgeInsets.all(16),
-              child: Column(
+              child: SingleChildScrollView(child: Column(
                 mainAxisSize: MainAxisSize.min,
                 children: [
                   slider(tr('Cỡ chữ'), _font, 12, 36, 24, (v) {
@@ -456,7 +456,7 @@ class _EbookReaderScreenState extends State<EbookReaderScreen> {
                     },
                   ),
                 ],
-              ),
+              ),),
             ),
           );
         },

@@ -776,6 +776,7 @@ class _ExtensionsRepoScreenState extends ConsumerState<ExtensionsRepoScreen> {
       context: context,
       builder: (ctx) => StatefulBuilder(
         builder: (ctx, setD) => AlertDialog(
+          scrollable: true,
           title: Text(tr('Phân loại kho')),
           content: Column(
             mainAxisSize: MainAxisSize.min,

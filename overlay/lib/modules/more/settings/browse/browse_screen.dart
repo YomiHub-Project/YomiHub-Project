@@ -407,6 +407,7 @@ void _showClearLibraryDialog(BuildContext context, WidgetRef ref) {
       return StatefulBuilder(
         builder: (context, setState) {
           return AlertDialog(
+            scrollable: true,
             title: Column(
               children: [
                 Text(context.l10n.clear_library),

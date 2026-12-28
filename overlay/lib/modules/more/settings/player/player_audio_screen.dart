@@ -179,6 +179,7 @@ class _PlayerAudioScreenState extends ConsumerState<PlayerAudioScreen> {
         return StatefulBuilder(
           builder: (context, setState) {
             return AlertDialog(
+              scrollable: true,
               title: Column(
                 children: [
                   Text(context.l10n.audio_preferred_languages),

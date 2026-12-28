@@ -13,6 +13,7 @@ import 'package:flutter/foundation.dart';
 import 'package:flutter/services.dart';
 import 'package:intl/date_symbol_data_local.dart';
 import 'package:mangayomi/eval/lib.dart';
+import 'package:mangayomi/eval/model/m_pages.dart';
 import 'package:mangayomi/main.dart';
 import 'package:mangayomi/models/source.dart';
 import 'package:mangayomi/providers/storage_provider.dart';
@@ -226,7 +227,7 @@ class GetIsolateService {
     bool? useLogger,
   }) async {
     try {
-      return await _get<T>(
+      final result = await _get<T>(
         url: url,
         page: page,
         query: query,
@@ -238,6 +239,18 @@ class GetIsolateService {
         androidProxyServer: androidProxyServer,
         useLogger: useLogger,
       );
+      // 0.7.5: a source that answers with an empty first page showed "no
+      // results" and left no trace. Once per source and list.
+      if ((serviceType == 'getPopular' || serviceType == 'getLatestUpdates') &&
+          (page ?? 1) <= 1 &&
+          (result == null || (result is MPages && result.list.isEmpty))) {
+        AppLogger.logOnce(
+          'ext-empty-${source?.id}-$serviceType',
+          '[Nguồn] "${source?.name}" (id: ${source?.id}, v${source?.version}, ${source?.lang}, engine: ${source?.sourceCodeLanguage.name}) $serviceType: trang 1 không có mục nào – trang web có thể đã đổi giao diện hoặc chặn',
+          logLevel: LogLevel.warning,
+        );
+      }
+      return result;
     } catch (e, st) {
       logFailure(
         e,

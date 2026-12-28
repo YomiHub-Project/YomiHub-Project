@@ -367,6 +367,7 @@ Future<bool?> _chooseImportMode(BuildContext context) {
     context: context,
     builder: (dialogContext) {
       return AlertDialog(
+        scrollable: true,
         title: Text(l10n.import_mode_title),
         content: Column(
           mainAxisSize: MainAxisSize.min,

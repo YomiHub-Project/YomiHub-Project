@@ -266,6 +266,7 @@ class ILovePdfSheet {
     final ok = await showDialog<bool>(
       context: context,
       builder: (ctx) => AlertDialog(
+        scrollable: true,
         title: const Text('iLovePDF Public key'),
         content: Column(
           mainAxisSize: MainAxisSize.min,

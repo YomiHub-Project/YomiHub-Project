@@ -756,11 +756,11 @@ class _MangaInfoHeaderState extends ConsumerState<MangaInfoHeader> {
       context: context,
       builder: (context) {
         return AlertDialog(
+          scrollable: true,
           title: Text(l10n.edit),
           content: SizedBox(
-            height: 200,
             child: Column(
-              mainAxisAlignment: MainAxisAlignment.center,
+              mainAxisSize: MainAxisSize.min,
               children: [
                 Padding(
                   padding: const EdgeInsets.only(top: 10),

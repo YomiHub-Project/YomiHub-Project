@@ -641,7 +641,8 @@ class _Mv2AdaptiveRailState extends State<Mv2AdaptiveRail> {
                                           iconOnly: !_isTv &&
                                               listConstraints.maxHeight < 360 &&
                                               widget.destinations.length * 76.0 >
-                                                  listConstraints.maxHeight,
+                                                  listConstraints.maxHeight -
+                                                      Mv2Space.s16,
                                           isTv: _isTv,
                                           pillColor: pillColor,
                                           selectedFg: selectedFg,
@@ -1084,9 +1085,9 @@ class _Mv2AdaptiveRailItemState extends State<_Mv2AdaptiveRailItem> {
         child: Row(
           children: [
             themedIcon,
-            // 0.7.5: a count such as 583 sticks out about 24 px past the icon
+            // 0.7.5: a count such as 999+ sticks out about 30 px past the icon
             // and used to cover the first letters of the label.
-            const SizedBox(width: 26),
+            const SizedBox(width: 32),
             Expanded(
               child: Text(
                 _singleLineLabel(d.label),

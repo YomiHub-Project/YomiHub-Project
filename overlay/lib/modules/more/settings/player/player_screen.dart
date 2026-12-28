@@ -119,6 +119,7 @@ class _PlayerScreenState extends ConsumerState<PlayerScreen> {
                   context: context,
                   builder: (ctx) {
                     return AlertDialog(
+                      scrollable: true,
                       title: Text(tr('Chất lượng xem video mặc định')),
                       content: Column(
                         mainAxisSize: MainAxisSize.min,
@@ -142,7 +143,7 @@ class _PlayerScreenState extends ConsumerState<PlayerScreen> {
                       ),
                       actions: [
                         TextButton(
-                          onPressed: () => Navigator.pop(context),
+                          onPressed: () => Navigator.pop(ctx),
                           child: Text(tr('Đóng')),
                         ),
                       ],

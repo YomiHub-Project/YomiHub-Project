@@ -1663,7 +1663,7 @@ class _NovelWebViewState extends ConsumerState<NovelWebView>
                 ],
               ),
               padding: const EdgeInsets.fromLTRB(16, 8, 16, 18),
-              child: Column(
+              child: SingleChildScrollView(child: Column(
                 mainAxisSize: MainAxisSize.min,
                 children: [
                   Center(
@@ -1822,7 +1822,7 @@ class _NovelWebViewState extends ConsumerState<NovelWebView>
                     ),
                   ),
                 ],
-              ),
+              ),),
             );
           },
         );
