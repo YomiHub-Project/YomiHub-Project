@@ -1,3 +1,4 @@
+import 'package:mangayomi/yomihub/ui/yh_bottom_action.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:mangayomi/eval/model/m_manga.dart';
@@ -176,12 +177,15 @@ class _MangaDetailsViewState extends ConsumerState<MangaDetailsView> {
     final l10n = l10nLocalizations(context)!;
     bool? isLocalArchive = widget.manga.isLocalArchive ?? false;
     return Scaffold(
-      floatingActionButton: Consumer(
+      // 0.7.5: under the chapter list, not on top of the share and download
+      // buttons of its last rows. The empty state still keeps clear of the
+      // system navigation bar.
+      bottomNavigationBar: Consumer(
         builder: (context, ref, child) {
           final chaptersList = ref.watch(chaptersListttStateProvider);
           final isExtended = ref.watch(isExtendedStateProvider);
           return ref.watch(isLongPressedStateProvider)
-              ? Container()
+              ? const _NoAction()
               : chaptersList.isNotEmpty &&
                     chaptersList
                         .where((element) => !element.isRead!)
@@ -207,16 +211,16 @@ class _MangaDetailsViewState extends ConsumerState<MangaDetailsView> {
 
                       if (entries.isNotEmpty && !incognitoMode) {
                         final chap = entries.last.chapter.value!;
-                        return CustomFloatingActionBtn(
+                        return YhBottomAction(child: CustomFloatingActionBtn(
                           isExtended: !isExtended,
                           label: l10n.resume,
                           onPressed: () {
                             chap.pushToReaderView(context);
                           },
-                        );
+                        ),);
                       }
                     }
-                    return CustomFloatingActionBtn(
+                    return YhBottomAction(child: CustomFloatingActionBtn(
                       isExtended: !isExtended,
                       label: buttonLabel,
                       onPressed: () {
@@ -230,10 +234,10 @@ class _MangaDetailsViewState extends ConsumerState<MangaDetailsView> {
                             : (widget.manga.getChapterListForReading().firstOrNull ?? all.first);
                         first.pushToReaderView(context);
                       },
-                    );
+                    ),);
                   },
                 )
-              : Container();
+              : const _NoAction();
         },
       ),
       body: MangaDetailView(
@@ -337,4 +341,12 @@ class _MangaDetailsViewState extends ConsumerState<MangaDetailsView> {
       ),
     );
   }
+}
+
+class _NoAction extends StatelessWidget {
+  const _NoAction();
+
+  @override
+  Widget build(BuildContext context) =>
+      const SafeArea(top: false, child: SizedBox.shrink());
 }

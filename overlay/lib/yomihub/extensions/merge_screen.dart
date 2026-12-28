@@ -1,3 +1,4 @@
+import 'package:mangayomi/yomihub/ui/yh_bottom_action.dart';
 import 'package:mangayomi/modules/widgets/yh_radio_group.dart';
 import 'package:mangayomi/yomihub/i18n/yomi_tr.dart';
 import 'package:flutter/material.dart';
@@ -366,6 +367,15 @@ class _ExtensionMergeScreenState extends State<ExtensionMergeScreen> {
           ),
         ],
       ),
+      bottomNavigationBar: _all.isEmpty
+          ? YhBottomAction(
+              child: FloatingActionButton.extended(
+                onPressed: _pickCustom,
+                icon: const Icon(Icons.playlist_add_check),
+                label: Text(tr('Tự chọn tiện ích')),
+              ),
+            )
+          : null,
       body: _all.isEmpty
           ? Center(child: Text(tr('Không có tiện ích nào trùng tên miền. Bấm "Tự chọn tiện ích" để hợp nhất các tiện ích bất kỳ.'), textAlign: TextAlign.center))
           : ListView(

@@ -1,3 +1,4 @@
+import 'package:mangayomi/yomihub/ui/yh_bottom_action.dart';
 import 'package:mangayomi/yomihub/i18n/yomi_tr.dart';
 import 'dart:io';
 
@@ -227,14 +228,14 @@ class _ForeignDownloadsScreenState extends ConsumerState<ForeignDownloadsScreen>
         title: Text(tr('Chương đã tải từ ứng dụng khác')),
         actions: [IconButton(onPressed: _scan, icon: const Icon(Icons.refresh))],
       ),
-      floatingActionButton: (_dirs?.isNotEmpty ?? false) && _sel.isNotEmpty
-          ? FloatingActionButton.extended(
+      bottomNavigationBar: (_dirs?.isNotEmpty ?? false) && _sel.isNotEmpty
+          ? YhBottomAction(child: FloatingActionButton.extended(
               onPressed: _busy ? null : _add,
               icon: _busy
                   ? const SizedBox(width: 18, height: 18, child: CircularProgressIndicator(strokeWidth: 2))
                   : const Icon(Icons.library_add),
               label: Text(tr('Thêm {p0} thư mục', {'p0': _sel.length})),
-            )
+            ))
           : null,
       body: _dirs == null
           ? const Center(child: CircularProgressIndicator())
@@ -249,7 +250,7 @@ class _ForeignDownloadsScreenState extends ConsumerState<ForeignDownloadsScreen>
               ),
             )
           : ListView(
-              padding: const EdgeInsets.only(bottom: 96),
+              padding: const EdgeInsets.only(bottom: 16),
               children: [
                 Padding(
                   padding: EdgeInsets.all(16),
