@@ -692,7 +692,7 @@ String? selectM3u8VariantUrl(String playlistUrl, String body) {
     if (line.isEmpty) continue;
     if (line.toUpperCase().startsWith('#EXT-X-STREAM-INF:')) {
       final bandwidth = RegExp(
-        r'(?:^|,)BANDWIDTH=(\d+)',
+        r'[:,]\s*BANDWIDTH=(\d+)',
         caseSensitive: false,
       ).firstMatch(line)?.group(1);
       pendingBandwidth = int.tryParse(bandwidth ?? '') ?? 0;
