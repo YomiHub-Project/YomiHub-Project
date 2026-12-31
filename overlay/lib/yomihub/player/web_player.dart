@@ -464,17 +464,18 @@ class _YomiWebPlayerState extends State<YomiWebPlayer> {
     + 'container-type:normal!important;content-visibility:visible!important;will-change:auto!important;'
     + 'clip-path:none!important;mask:none!important;opacity:1!important;overflow:visible!important;'
     + 'animation:none!important;transition:none!important}'
-    + 'video[data-yh-fill="video"]{visibility:visible!important;position:fixed!important;inset:0!important;'
+    + 'video[data-yh-fill="video"],iframe[data-yh-fill="video"]{visibility:visible!important;position:fixed!important;inset:0!important;'
     + 'width:100vw!important;height:100vh!important;min-width:0!important;min-height:0!important;'
     + 'max-width:none!important;max-height:none!important;margin:0!important;transform:none!important;'
     + 'transition:none!important;opacity:1!important;z-index:2147483647!important;background:#000!important;object-fit:contain!important}';
   var FILL_FRAME = 'iframe{position:fixed!important;inset:0!important;width:100vw!important;height:100vh!important;z-index:2147483647!important;border:0!important}';
-  var fillStyle = null, fillMarked = [];
+  var fillStyle = null, fillMarked = [], filmFrame = null;
   function fill(on) {
     fillMarked.forEach(function (e) { e.removeAttribute('data-yh-fill'); });
     fillMarked = [];
-    if (!on) { if (fillStyle) fillStyle.textContent = ''; return; }
-    var v = first(sized) || videos()[0];
+    // 0.7.6: a film embedded from another page keeps the whole view to itself.
+    if (!on && !filmFrame) { if (fillStyle) fillStyle.textContent = ''; return; }
+    var v = (on && (first(sized) || videos()[0])) || filmFrame;
     if (!fillStyle) { fillStyle = document.createElement('style'); (document.head || document.documentElement).appendChild(fillStyle); }
     for (var e = v; e; e = e.parentElement) {
       e.setAttribute('data-yh-fill', e === v ? 'video' : 'up');
@@ -482,12 +483,31 @@ class _YomiWebPlayerState extends State<YomiWebPlayer> {
     }
     fillStyle.textContent = v ? FILL_VIDEO : FILL_FRAME;
   }
+  // The frame a message came from; it may sit deeper than one level.
+  function frameOf(w) {
+    try {
+      for (var i = 0; w && i < 6; i++, w = w.parent) {
+        var hit = list('iframe').filter(function (f) { return f.contentWindow === w; })[0];
+        if (hit || w === w.parent) return hit || null;
+      }
+    } catch (e) {}
+    return null;
+  }
+  function filmIn(w) {
+    if (first(sized)) return;
+    var f = frameOf(w);
+    if (!f || f === filmFrame) return;
+    filmFrame = f;
+    fill(false);
+  }
   function forward(msg) {
     list('iframe').forEach(function (f) { try { f.contentWindow.postMessage(msg, '*'); } catch (e) {} });
   }
   // YomiHub 0.1.9: report the position (resume where the user stopped)
   var pendingSeek = 0;
   function pos() {
+    // The page put another player there: show the page again.
+    if (filmFrame && !document.documentElement.contains(filmFrame)) { filmFrame = null; fill(false); }
     // An advert in the same <video> is not the episode (YouTube).
     if (document.querySelector('.ad-showing')) return;
     var v = first(timed);
@@ -547,7 +567,11 @@ class _YomiWebPlayerState extends State<YomiWebPlayer> {
     if (!d || typeof d !== 'object') return;
     if (d.yh === 'cmd') command(d.c);
     else if (d.yh === 'size' && isTop) { try { window.flutter_inappwebview.callHandler('yhSize', d.w, d.h); } catch (x) {} }
-    else if (d.yh === 'pos' && isTop) { try { window.flutter_inappwebview.callHandler('yhPos', d.t, d.d, !!d.p, !!d.e); } catch (x) {} }
+    else if (d.yh === 'pos' && isTop) {
+      // A minute or longer and running: the film, not an advert.
+      if (d.d >= 60 && !d.p) filmIn(e.source);
+      try { window.flutter_inappwebview.callHandler('yhPos', d.t, d.d, !!d.p, !!d.e); } catch (x) {}
+    }
   });
   document.addEventListener('pause', function (e) { if (e.isTrusted && e.target && e.target.tagName === 'VIDEO' && started && document.visibilityState === 'visible') userPaused = true; }, true);
   document.addEventListener('playing', function (e) { started = true; userPaused = false; report(); siteMuted(e.target); }, true);
