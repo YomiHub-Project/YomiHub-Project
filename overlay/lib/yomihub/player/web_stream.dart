@@ -33,8 +33,10 @@ class YomiWebStream {
 
   /// YouTube has its own route: its servers stop serving other players.
   static bool canLookInto(String page) {
-    final host = (Uri.tryParse(page)?.host ?? '').toLowerCase();
+    final uri = Uri.tryParse(page);
+    final host = (uri?.host ?? '').toLowerCase();
     return host.isNotEmpty &&
+        const {'http', 'https'}.contains(uri!.scheme) &&
         !RegExp(r'(^|\.)(youtube(-nocookie)?\.com|youtu\.be)$').hasMatch(host);
   }
 
@@ -80,6 +82,7 @@ class YomiWebStream {
   static Future<vid.Video?> resolve(
     vid.Video server, {
     Duration timeout = const Duration(seconds: 40),
+    bool Function()? cancelled,
   }) async {
     final page = pageOf(server);
     if (!canLookInto(page)) return null;
@@ -90,6 +93,10 @@ class YomiWebStream {
     final mine = Completer<void>();
     _turn = mine.future;
     await before;
+    if (cancelled?.call() ?? false) {
+      mine.complete();
+      return null;
+    }
     HeadlessInAppWebView? web;
     final done = Completer<vid.Video?>();
     final finder = YomiWebStreamFinder(
@@ -129,8 +136,18 @@ class YomiWebStream {
         },
         onCreateWindow: (c, action) async => false,
       );
-      await web.run();
-      final video = await done.future.timeout(timeout, onTimeout: () => null);
+      await web.run().timeout(timeout);
+      final watch = Timer.periodic(const Duration(seconds: 1), (_) {
+        if (!done.isCompleted && (cancelled?.call() ?? false)) {
+          done.complete(null);
+        }
+      });
+      final vid.Video? video;
+      try {
+        video = await done.future.timeout(timeout, onTimeout: () => null);
+      } finally {
+        watch.cancel();
+      }
       if (video != null) remember(page, video);
       return video;
     } on ProtectedFilmException {
@@ -144,7 +161,7 @@ class YomiWebStream {
     } finally {
       finder.close();
       try {
-        await web?.dispose();
+        await web?.dispose().timeout(const Duration(seconds: 5));
       } catch (_) {}
       mine.complete();
     }
@@ -161,7 +178,8 @@ class YomiWebStream {
     catch (e) { if (n < 20) setTimeout(function(){ call(m, n + 1); }, 250); }
   }
   function tell(m){
-    var k = m.kind + ':' + ('' + (m.url || '')).slice(0, 600) + ':' + (m.text ? m.text.length : 0);
+    var u = '' + (m.url || '');
+    var k = m.kind + ':' + u.slice(0, 400) + ':' + u.slice(-200) + ':' + u.length + ':' + (m.text ? m.text.length + m.text.slice(-80) : 0);
     if (sent[k] || count > 300) return;
     sent[k] = 1; count++;
     m.yh = 'stream'; m.page = location.href; m.ua = navigator.userAgent;
@@ -219,6 +237,8 @@ class YomiWebStream {
   wrap(window, 'fetch', function(s, a){ url(typeof a[0] === 'string' ? a[0] : (a[0] && (a[0].url || a[0].href))); });
   wrap(XMLHttpRequest.prototype, 'open', function(x, a){
     url('' + a[1]);
+    if (x.__yhSeen) return;
+    x.__yhSeen = true;
     x.addEventListener('load', function(){
       try {
         if (x.responseType === '' || x.responseType === 'text') { if (x.responseText.slice(0, 40).indexOf('#EXTM3U') >= 0) list(x.responseText, x.responseURL); }
@@ -383,8 +403,31 @@ class YomiWebStreamFinder {
     }
   }
 
+  static final _named = RegExp(
+    r'\.(m3u8|mpd|mp4|m4v|webm|mkv)([?#&/]|$)|^data:',
+    caseSensitive: false,
+  );
+
+  /// A page may not send the app to the device itself or to the home network,
+  /// unless it lives there too.
+  static bool isInside(String url) {
+    final host = (Uri.tryParse(url)?.host ?? '').toLowerCase();
+    return host == 'localhost' ||
+        host.endsWith('.localhost') ||
+        host.endsWith('.local') ||
+        host == '::1' ||
+        host.startsWith('fe80:') ||
+        RegExp(r'^f[cd][0-9a-f]{2}:').hasMatch(host) ||
+        RegExp(
+          r'^(0|10|127|169\.254|192\.168|172\.(1[6-9]|2\d|3[01]))\.[\d.]+$',
+        ).hasMatch(host);
+  }
+
   void _add(String url, String page, String ua) {
-    if (_seen.length > 80 || !_seen.add(url)) return;
+    // Addresses that only sound like a list leave room for the real ones.
+    if (_seen.length > (_named.hasMatch(url) ? 120 : 60)) return;
+    if (!url.startsWith('data:') && isInside(url) && !isInside(page)) return;
+    if (!_seen.add(url)) return;
     _queue.add((url: url, page: page, ua: ua));
     unawaited(_work());
   }
@@ -450,7 +493,7 @@ class YomiWebStreamFinder {
           _finish(video);
         } else if (_clip == null) {
           _clip = video;
-          _clipTimer = Timer(clipPatience, () => _finish(video));
+          _clipTimer = Timer(clipPatience, () => _takeClip(video));
         }
       }
     } on ProtectedFilmException {
@@ -460,6 +503,16 @@ class YomiWebStreamFinder {
       }
     } finally {
       _busy = false;
+    }
+  }
+
+  /// Not while something longer is still being tried.
+  void _takeClip(vid.Video video) {
+    if (_over) return;
+    if (_busy) {
+      _clipTimer = Timer(clipPatience ~/ 10, () => _takeClip(video));
+    } else {
+      _finish(video);
     }
   }
 
@@ -489,7 +542,7 @@ Future<WebStreamKind> probeWebStream(
             Uri.parse(await YomiPlayerNet.resolveNetworkStreamUrl(u, headers)),
           )
           ..headers.addAll(headers)
-          ..headers.addAll({if (range) 'Range': 'bytes=0-1023'});
+          ..headers.addAll({if (range) 'Range': 'bytes=0-4095'});
     final response = await M3u8Downloader.httpClient
         .send(request)
         .timeout(timeout);
@@ -505,7 +558,7 @@ Future<WebStreamKind> probeWebStream(
           int.tryParse(
             (response.headers['content-range'] ?? '').split('/').last,
           ) ??
-          response.contentLength,
+          (response.statusCode == 200 ? response.contentLength : null),
       body: body,
     );
   }
@@ -521,10 +574,10 @@ Future<WebStreamKind> probeWebStream(
     var base = url;
     if (text == null) {
       if (!url.startsWith('http')) return WebStreamKind.no;
-      var r = await get(url, range: true, limit: 1024);
+      var r = await get(url, range: true, limit: 4096);
       if (r.status == 403 &&
           await YomiPlayerNet.checkNeedsHttp2On403(url, headers: headers)) {
-        r = await get(url, range: true, limit: 1024);
+        r = await get(url, range: true, limit: 4096);
       }
       if (!media(r)) return WebStreamKind.no;
       final head = utf8.decode(r.body, allowMalformed: true).trimLeft();
@@ -532,14 +585,17 @@ Future<WebStreamKind> probeWebStream(
       if (!head.startsWith('#EXTM3U') && !dash) {
         final webm = r.body[0] == 0x1A && r.body[1] == 0x45;
         if (!webm && !looksLikeMp4(r.body)) return WebStreamKind.no;
-        return (r.total ?? 0) > 20 << 20
+        // Without a stated length it is not a small file on a file host.
+        return (r.total ?? 1 << 30) > 20 << 20
             ? WebStreamKind.film
             : WebStreamKind.clip;
       }
-      text = utf8.decode((await get(url)).body, allowMalformed: true);
+      final whole = await get(url);
+      if (!media(whole)) return WebStreamKind.no;
+      text = utf8.decode(whole.body, allowMalformed: true);
       if (dash) {
         final film = parseDashFilm(url, text);
-        final first = await get(film.video.first.url, range: true, limit: 1024);
+        final first = await get(film.video.first.url, range: true, limit: 4096);
         return media(first) ? WebStreamKind.film : WebStreamKind.no;
       }
     }
@@ -547,15 +603,25 @@ Future<WebStreamKind> probeWebStream(
       final variant = selectM3u8VariantUrl(base, text!);
       if (variant == null) break;
       base = variant;
-      text =
-          M3u8Downloader.decodeDataM3u8Uri(variant) ??
-          utf8.decode((await get(variant)).body, allowMalformed: true);
+      text = M3u8Downloader.decodeDataM3u8Uri(variant);
+      if (text == null) {
+        final next = await get(variant);
+        if (!media(next)) return WebStreamKind.no;
+        text = utf8.decode(next.body, allowMalformed: true);
+      }
     }
     final parts = parseHlsParts(base, text!);
     if (parts.isEmpty) return WebStreamKind.no;
-    if (parts.first.url.startsWith('http') &&
-        !media(await get(parts.first.url, range: true, limit: 1024))) {
+    // The header is often open to everyone when the parts are not.
+    final film = parts.firstWhere((p) => !p.isMap, orElse: () => parts.first);
+    if (film.url.startsWith('http') &&
+        !media(await get(film.url, range: true, limit: 4096))) {
       return WebStreamKind.no;
+    }
+    final key = film.keyUrl;
+    if (key != null && key.startsWith('http')) {
+      final k = await get(key, limit: 64);
+      if (k.status != 200 || k.body.length != 16) return WebStreamKind.no;
     }
     return hlsSeconds(text) >= 120 || !text.contains('#EXT-X-ENDLIST')
         ? WebStreamKind.film

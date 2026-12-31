@@ -19,6 +19,7 @@ import 'package:mangayomi/utils/avif.dart';
 import 'package:mangayomi/utils/image_load_timeout.dart';
 import 'package:mangayomi/utils/log/logger.dart';
 import 'package:mangayomi/yomihub/a6/a6_native.dart';
+import 'package:mangayomi/yomihub/cloudflare/cf_backoff.dart';
 import 'package:mangayomi/yomihub/library/local_image_uri.dart';
 import 'package:mangayomi/yomihub/prefs/yomi_prefs.dart';
 import 'package:path/path.dart';
@@ -716,6 +717,17 @@ class CustomExtendedNetworkImageProvider
         return null;
       }
       final targetHost = effectiveImageHost(resolved);
+      final cfHostKey = targetHost.isEmpty ? '' : CfBackoff.hostKey(targetHost);
+      if (key.isCover && !showCloudFlareError && cfHostKey.isNotEmpty) {
+        final cfWait = CfBackoff.instance.remainingCooldown(cfHostKey);
+        if (cfWait != null) {
+          CfBackoff.instance.recordSuppressed(cfHostKey, label: targetHost);
+          final msg = '$targetHost tạm nghỉ Cloudflare ${CfBackoff.formatDurationVi(cfWait)}';
+          _lastNetError = msg;
+          key._lastNetError = msg;
+          return null;
+        }
+      }
       final pause = targetHost.isEmpty ? null : _imageHostBreaker.blockedFor(targetHost);
       if (pause != null) {
         final msg = '$targetHost tạm ngưng ${pause.inSeconds}s sau nhiều lần lỗi liên tiếp';
@@ -806,7 +818,10 @@ class CustomExtendedNetworkImageProvider
       }
 
       final okHost = effectiveImageHost(resolved);
-      if (okHost.isNotEmpty) _imageHostBreaker.success(okHost);
+      if (okHost.isNotEmpty) {
+        _imageHostBreaker.success(okHost);
+        CfBackoff.clearBoth(okHost);
+      }
       return bytes;
     } on OperationCanceledError catch (_) {
       if (kDebugMode) {
@@ -921,6 +936,19 @@ class CustomExtendedNetworkImageProvider
       }
     }
     if (response.statusCode == HttpStatus.ok) return response;
+
+    // 0.7.6 (Nhóm I): a Cloudflare challenge cannot be solved by trying
+    // different Referer headers — avoid sending 4 extra useless requests per
+    // blocked cover/page and rest silent background fetches.
+    if (isCloudflareChallengeResponse(response.statusCode, response.headers)) {
+      if (!showCloudFlareError) {
+        final cfKey = CfBackoff.hostKey(effectiveImageHost(resolved));
+        if (cfKey.isNotEmpty) {
+          CfBackoff.instance.recordBlock(cfKey, label: cfKey);
+        }
+      }
+      return response;
+    }
 
     final variants = <Map<String, String>>[];
     if (response.statusCode == HttpStatus.forbidden ||

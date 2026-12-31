@@ -4,6 +4,7 @@ import 'package:mangayomi/yomihub/vpn/auto_tor.dart';
 import 'dart:io';
 import 'package:mangayomi/yomihub/vpn/vpn_state.dart';
 import 'package:mangayomi/utils/log/logger.dart';
+import 'package:mangayomi/yomihub/cloudflare/cf_backoff.dart';
 import 'package:mangayomi/yomihub/cloudflare/cf_challenge.dart';
 import 'package:mangayomi/yomihub/i18n/yomi_tr.dart';
 import 'dart:convert';
@@ -449,6 +450,7 @@ class MihonExtensionService implements ExtensionService {
     String proxy,
     String body, {
     Map<String, String>? headers,
+    bool manualRetry = false,
   }) async {
     // 0.6.4 (logs 13, 20/11 16:10 CBHentai, 23:06 DamCoNuong): getPageList
     // waited the bridge's full 3 minutes on a dead/blocked site. Browsing and
@@ -495,9 +497,39 @@ class MihonExtensionService implements ExtensionService {
         res = await YomiMes.dalvik(proxy, body, headers: headers ?? getCookie());
       }
     }
-    if (!_isCf(res)) return res;
     final url = source.baseUrl ?? '';
+    final host = Uri.tryParse(url)?.host ?? url;
+    final cfHostKey = CfBackoff.hostKey(host);
+    final cfSourceKey = CfBackoff.sourceKey(
+      id: source.id,
+      name: source.name,
+      lang: source.lang,
+    );
+    if (!_isCf(res)) {
+      if (cfHostKey.isNotEmpty) CfBackoff.clearBoth(cfHostKey);
+      if (cfSourceKey.isNotEmpty) CfBackoff.clearBoth(cfSourceKey);
+      return res;
+    }
     if (url.isEmpty || cfPort == 0) return res;
+    if (manualRetry) {
+      if (cfHostKey.isNotEmpty) CfBackoff.clearBoth(cfHostKey);
+      if (cfSourceKey.isNotEmpty) CfBackoff.clearBoth(cfSourceKey);
+    } else if (cfHostKey.isNotEmpty &&
+        CfBackoff.foreground.remainingCooldown(cfHostKey) != null) {
+      final sup = CfBackoff.foreground.recordSuppressed(
+        cfHostKey,
+        label: '"${source.name}" ($host)',
+      );
+      if (sup.shouldLog && sup.logMessage != null) {
+        AppLogger.log(sup.logMessage!, logLevel: LogLevel.error);
+      }
+      return http.Response(
+        jsonEncode({'code': 403, 'error': 'Failed to bypass Cloudflare ($url).'}),
+        res.statusCode,
+        headers: res.headers,
+      );
+    }
+    final prevLevel = cfHostKey.isEmpty ? 0 : CfBackoff.foreground.levelOf(cfHostKey);
     try {
       final r = await http
           .post(
@@ -514,22 +546,60 @@ class MihonExtensionService implements ExtensionService {
         res = await YomiMes.dalvik(proxy, body, headers: getCookie());
         if (_isCf(res)) {
           // 0.2.2: solved in the WebView, still blocked → app log
-          final host = Uri.tryParse(url)?.host ?? url;
+          // 0.7.6 (Nhóm I): exponential backoff + consolidated log line so a
+          // stale/fingerprint-rejected cookie does not emit 15 identical ERRORs
+          // in a minute (Log 10: CBHentai ×15 in 51s).
           final moved = YomiCf.redirectOf(host);
-          AppLogger.log(
-            '[Cloudflare] Tiện ích "${source.name}" (${source.lang}): đã giải xong Cloudflare trên WebView '
-            'nhưng vẫn không tải được trang ($host).'
-            '${moved != null ? ' Trang đã chuyển sang $moved – dùng "Đổi URL".' : (solved['page'] == 'blocked' ? ' WebView cũng chỉ nhận trang chặn của Cloudflare (Access denied) – trang chặn địa chỉ IP/quốc gia này chứ không phải bài xác minh; đổi VPN/WARP hoặc tên miền.' : ' Có thể trang kiểm tra dấu vân tay trình duyệt; mở bằng WebView hoặc bật VPN/WARP.')}'
-            // 0.5.7: which identity was sent + whether both sides share a route
-            ' [đã gửi: cf_clearance ${(getCookie()[HttpHeaders.cookieHeader] ?? '').contains('cf_clearance=') ? 'có' : 'KHÔNG'}, '
-            'User-Agent của WebView ${YomiCf.uaFor(host) != null ? 'có' : 'KHÔNG'}]'
-            '${YomiVpnState.routeNote(YomiVpnState.proxyFor(null))}',
-            logLevel: LogLevel.error,
+          final detail = '[Cloudflare] Tiện ích "${source.name}" (${source.lang}): đã giải xong Cloudflare trên WebView '
+              'nhưng vẫn không tải được trang ($host).'
+              '${moved != null ? ' Trang đã chuyển sang $moved – dùng "Đổi URL".' : (solved['page'] == 'blocked' ? ' WebView cũng chỉ nhận trang chặn của Cloudflare (Access denied) – trang chặn địa chỉ IP/quốc gia này chứ không phải bài xác minh; đổi VPN/WARP hoặc tên miền.' : ' Có thể trang kiểm tra dấu vân tay trình duyệt; mở bằng WebView hoặc bật VPN/WARP.')}'
+              // 0.5.7: which identity was sent + whether both sides share a route
+              ' [đã gửi: cf_clearance ${(getCookie()[HttpHeaders.cookieHeader] ?? '').contains('cf_clearance=') ? 'có' : 'KHÔNG'}, '
+              'User-Agent của WebView ${YomiCf.uaFor(host) != null ? 'có' : 'KHÔNG'}]'
+              '${YomiVpnState.routeNote(YomiVpnState.proxyFor(null))}';
+          final block = CfBackoff.foreground.recordBlock(
+            cfHostKey.isEmpty ? host : cfHostKey,
+            label: '"${source.name}" ($host)',
+            message: detail,
+            minLevel: prevLevel + 1,
           );
+          if (cfSourceKey.isNotEmpty) {
+            CfBackoff.instance.recordBlock(
+              cfSourceKey,
+              label: '${source.name} (${source.lang})',
+              minLevel: prevLevel + 1,
+            );
+          }
+          if (block.shouldLog && block.logMessage != null) {
+            AppLogger.log(block.logMessage!, logLevel: LogLevel.error);
+          }
+        } else {
+          final summary = cfHostKey.isEmpty
+              ? null
+              : CfBackoff.foreground.flushSummary(cfHostKey);
+          if (summary != null) {
+            AppLogger.log(summary, logLevel: LogLevel.warning);
+          }
+          if (cfHostKey.isNotEmpty) CfBackoff.clearBoth(cfHostKey);
+          if (cfSourceKey.isNotEmpty) CfBackoff.clearBoth(cfSourceKey);
         }
       } else {
         // 0.7.3: propagate target URL in the 403 payload so hasError ->
         // isolate_service logs a single deduplicated Cloudflare warning.
+        if (cfHostKey.isNotEmpty) {
+          CfBackoff.foreground.recordBlock(
+            cfHostKey,
+            label: '"${source.name}" ($host)',
+            minLevel: prevLevel + 1,
+          );
+        }
+        if (cfSourceKey.isNotEmpty) {
+          CfBackoff.instance.recordBlock(
+            cfSourceKey,
+            label: '${source.name} (${source.lang})',
+            minLevel: prevLevel + 1,
+          );
+        }
         return http.Response(
           jsonEncode({'code': 403, 'error': 'Failed to bypass Cloudflare ($url).'}),
           res.statusCode,

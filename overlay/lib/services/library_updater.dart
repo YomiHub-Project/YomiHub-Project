@@ -13,6 +13,7 @@ import 'package:mangayomi/models/manga.dart';
 import 'package:mangayomi/repositories/manga_repository.dart';
 import 'package:mangayomi/repositories/settings_repository.dart';
 import 'package:mangayomi/services/update_errors_provider.dart';
+import 'package:mangayomi/yomihub/cloudflare/cf_backoff.dart';
 import 'package:mangayomi/yomihub/perf/coalesced_watch.dart';
 import 'package:mangayomi/yomihub/perf/perf_watchdog.dart';
 
@@ -93,12 +94,52 @@ Future<List<UpdateError>> _runUpdate({
   // a row instead of being retried for every entry.
   final strikes = <String, int>{};
   final skipped = <String>{};
+  // 0.7.6 (Nhóm I): per-source Cloudflare/403 summary (1 consolidated log line
+  // per source per run instead of spamming every anime/manga entry).
+  final cfSummary = <String, ({String name, String lang, String firstError, String srcKey, int count})>{};
   for (var i = 0; i < mangaList.length; i++) {
     // Stop early if the user pressed Stop.
     if (container.read(libraryUpdateProvider).cancelRequested) break;
     final manga = mangaList[i];
     final key = '${manga.source}|${manga.lang}';
+    final srcKey = CfBackoff.sourceKey(
+      id: manga.sourceId,
+      name: manga.source,
+      lang: manga.lang,
+    );
+    final cfWait = srcKey.isEmpty ? null : CfBackoff.instance.remainingCooldown(srcKey);
+    if (cfWait != null) {
+      final prev = cfSummary[key];
+      cfSummary[key] = (
+        name: manga.source ?? '',
+        lang: manga.lang ?? '',
+        firstError: prev?.firstError ?? 'Cloudflare/403 đang tạm nghỉ',
+        srcKey: srcKey,
+        count: (prev?.count ?? 0) + 1,
+      );
+      skipped.add(key);
+      failures.add(
+        UpdateError(
+          mangaId: manga.id ?? 0,
+          name: manga.name ?? "Unknown $itemtype",
+          error:
+              'Tạm nghỉ: nguồn "${manga.source}" đang bị Cloudflare/403 chặn (${CfBackoff.formatDurationVi(cfWait)})',
+        ),
+      );
+      onProgress?.call(i + 1, failures.length, mangaList.length);
+      continue;
+    }
     if (skipped.contains(key)) {
+      final prevCf = cfSummary[key];
+      if (prevCf != null) {
+        cfSummary[key] = (
+          name: prevCf.name,
+          lang: prevCf.lang,
+          firstError: prevCf.firstError,
+          srcKey: prevCf.srcKey,
+          count: prevCf.count + 1,
+        );
+      }
       failures.add(
         UpdateError(
           mangaId: manga.id ?? 0,
@@ -129,8 +170,37 @@ Future<List<UpdateError>> _runUpdate({
         sub.close();
       }
       strikes.remove(key);
+      if (srcKey.isNotEmpty) CfBackoff.instance.markSolved(srcKey);
     } catch (e) {
       final msg = _shortError(e);
+      if (CfBackoff.isChallengeError(e)) {
+        skipped.add(key);
+        if (srcKey.isNotEmpty) {
+          CfBackoff.instance.recordBlock(
+            srcKey,
+            label: '${manga.source} (${manga.lang})',
+            message: msg,
+          );
+        }
+        final prev = cfSummary[key];
+        cfSummary[key] = (
+          name: manga.source ?? '',
+          lang: manga.lang ?? '',
+          firstError: prev?.firstError ?? msg,
+          srcKey: srcKey,
+          count: (prev?.count ?? 0) + 1,
+        );
+        failures.add(
+          UpdateError(
+            mangaId: manga.id ?? 0,
+            name: manga.name ?? "Unknown $itemtype",
+            error: msg,
+          ),
+        );
+        onProgress?.call(i + 1, failures.length, mangaList.length);
+        await Future<void>.delayed(const Duration(milliseconds: 30));
+        continue;
+      }
       AppLogger.log(
         '[Cập nhật thư viện] Không cập nhật được $itemtype "${manga.name}" • '
         'nguồn: ${manga.source} (${manga.lang}) • lỗi: $msg',
@@ -157,6 +227,19 @@ Future<List<UpdateError>> _runUpdate({
     onProgress?.call(i + 1, failures.length, mangaList.length);
     // YomiHub 0.4.1: Cooperative delay to prevent UI freezing during library update
     await Future<void>.delayed(const Duration(milliseconds: 30));
+  }
+  for (final info in cfSummary.values) {
+    final wait = info.srcKey.isEmpty
+        ? null
+        : CfBackoff.instance.remainingCooldown(info.srcKey);
+    final restText = wait != null
+        ? ', tạm nghỉ ${CfBackoff.formatDurationVi(wait)}'
+        : '';
+    AppLogger.log(
+      '[Cập nhật thư viện] Nguồn "${info.name}" (${info.lang}) bị Cloudflare/403 chặn '
+      '(đã lặp ${info.count} lần$restText) – tạm bỏ qua các mục còn lại: ${info.firstError}',
+      logLevel: LogLevel.warning,
+    );
   }
   YomiPerf.activityDone('cập nhật thư viện');
   return failures;

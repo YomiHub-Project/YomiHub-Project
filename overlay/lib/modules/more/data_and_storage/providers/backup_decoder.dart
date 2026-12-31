@@ -28,17 +28,17 @@ Map<String, dynamic> _decodeBackupFile(String path, String? password) {
 
 /// Whether the backup's (first) zip entry is password-protected: bit 0 of
 /// the general purpose flag in the local file header.
-bool _firstZipEntryEncrypted(String path) {
+Future<bool> _firstZipEntryEncrypted(String path) async {
   try {
-    final raf = File(path).openSync();
+    final raf = await File(path).open();
     try {
-      final h = raf.readSync(8);
+      final h = await raf.read(8);
       if (h.length < 8) return false;
       final sig = h[0] | (h[1] << 8) | (h[2] << 16) | (h[3] << 24);
       if (sig != 0x04034b50) return false;
       return (h[6] & 1) == 1;
     } finally {
-      raf.closeSync();
+      await raf.close();
     }
   } catch (_) {
     return false;
@@ -68,7 +68,7 @@ Future<Map<String, dynamic>> decodeMangayomiBackup(
   var triedStoredPassword = false;
   var wasIncorrect = false;
   final l10n = l10nLocalizations(context)!;
-  final encrypted = _firstZipEntryEncrypted(path);
+  final encrypted = await _firstZipEntryEncrypted(path);
 
   while (true) {
     try {

@@ -144,7 +144,11 @@ class _YomiWebPlayerState extends State<YomiWebPlayer> {
     _finder?.close();
     _stream = null;
     final page = _url;
-    if (widget.onStream == null || !YomiWebStream.canLookInto(page)) return;
+    if (widget.onStream == null ||
+        YomiWebStream.isWebOnly(page) ||
+        !YomiWebStream.canLookInto(page)) {
+      return;
+    }
     _finder = YomiWebStreamFinder(
       quality: _cur.quality,
       onFound: (v) {
@@ -280,6 +284,7 @@ class _YomiWebPlayerState extends State<YomiWebPlayer> {
       _resumed = false;
       _playLogged = false;
       _stream = null;
+      _endSeen = false;
     });
     _finder?.close();
     _bar.value = (0, 0, false);
@@ -651,8 +656,14 @@ class _YomiWebPlayerState extends State<YomiWebPlayer> {
 
   bool _endSeen = false;
 
+  /// What the page says is only a claim.
+  static num _number(List<dynamic> a, int i) {
+    final v = i < a.length ? a[i] : null;
+    return v is num && v.isFinite ? v : 0;
+  }
+
   void _onPos(num t, num d, {bool paused = false, bool ended = false}) {
-    if (d <= 0 || t <= 0 || !d.isFinite) return;
+    if (d <= 0 || t <= 0 || !d.isFinite || !t.isFinite) return;
     _bar.value = (t.toDouble(), d.toDouble(), paused);
     if (ended && !_endSeen && d > 120 && (_resumed || _savedSec <= 0)) {
       _endSeen = true;
@@ -905,8 +916,8 @@ class _YomiWebPlayerState extends State<YomiWebPlayer> {
                 callback: (a) {
                   if (!mounted || _c != c) return null;
                   _onPos(
-                    (a.isNotEmpty ? a[0] : 0) as num,
-                    (a.length > 1 ? a[1] : 0) as num,
+                    _number(a, 0),
+                    _number(a, 1),
                     paused: a.length > 2 && a[2] == true,
                     ended: a.length > 3 && a[3] == true,
                   );
@@ -918,8 +929,8 @@ class _YomiWebPlayerState extends State<YomiWebPlayer> {
                 callback: (a) {
                   if (!mounted || _c != c) return null;
                   _resumeOnce();
-                  final w = (a.isNotEmpty ? a[0] : 16) as num;
-                  final h = (a.length > 1 ? a[1] : 9) as num;
+                  final w = _number(a, 0), h = _number(a, 1);
+                  if (w <= 0 || h <= 0) return null;
                   YomiWebPip.setup(
                     auto: YomiPip.autoEnter && _pipSupported,
                     w: w.round(),

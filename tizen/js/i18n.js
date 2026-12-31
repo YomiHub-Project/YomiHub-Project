@@ -195,7 +195,7 @@
       sys_error: 'Không thể kiểm tra GitHub API: {err}',
 
       logs_title: 'Nhật ký ứng dụng (YomiHub-log)',
-      logs_desc: 'Mỗi dòng mang tiền tố YomiHub-log, phiên bản v0.7.5 và thiết bị (Samsung TV / Browser).',
+      logs_desc: 'Mỗi dòng mang tiền tố YomiHub-log, phiên bản v0.7.6 và thiết bị (Samsung TV / Browser).',
       logs_filter_all: 'Tất cả',
       logs_add_test: 'Ghi log thử',
       logs_export: 'Xuất YomiHub-log',
@@ -468,7 +468,7 @@
       sys_error: 'Failed to reach GitHub API: {err}',
 
       logs_title: 'Application Logs (YomiHub-log)',
-      logs_desc: 'Every log line carries prefix YomiHub-log, version v0.7.5, and device label (Samsung TV / Browser).',
+      logs_desc: 'Every log line carries prefix YomiHub-log, version v0.7.6, and device label (Samsung TV / Browser).',
       logs_filter_all: 'All',
       logs_add_test: 'Write Test Log',
       logs_export: 'Export YomiHub-log',

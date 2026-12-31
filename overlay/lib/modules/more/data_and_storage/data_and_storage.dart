@@ -2,6 +2,7 @@ import 'package:mangayomi/modules/widgets/yh_radio_group.dart';
 import 'package:mangayomi/yomihub/prefs/yomi_prefs.dart';
 import 'package:mangayomi/yomihub/library/download_index.dart';
 import 'package:mangayomi/yomihub/i18n/yomi_tr.dart';
+import 'package:mangayomi/yomihub/backup/backup_dir_probe.dart';
 import 'package:mangayomi/yomihub/backup/foreign_path.dart';
 import 'dart:async';
 import 'dart:io';
@@ -42,14 +43,17 @@ class DataAndStorage extends ConsumerWidget {
   Widget build(BuildContext context, WidgetRef ref) {
     final backupFrequency = ref.watch(backupFrequencyStateProvider);
     final autoBackupLocation = ref.watch(autoBackupLocationStateProvider);
-    final downloadLocationState = ref.watch(downloadLocationStateProvider);
+    // 0.7.6: /backupSync never renders download location or cache settings -
+    // avoid triggering unnecessary provider reads/async directory lookups.
+    final downloadLocationState =
+        backupSync ? const ('', '') : ref.watch(downloadLocationStateProvider);
     // 0.6.5: /backupSync never shows the cache size - watching it there
     // started a full scan of the image/chapter cache on every open.
     final totalChapterCacheSize =
         backupSync ? '' : ref.watch(totalChapterCacheSizeStateProvider);
-    final clearChapterCacheOnAppLaunch = ref.watch(
-      clearChapterCacheOnAppLaunchStateProvider,
-    );
+    final clearChapterCacheOnAppLaunch = backupSync
+        ? false
+        : ref.watch(clearChapterCacheOnAppLaunchStateProvider);
     final l10n = l10nLocalizations(context)!;
     final compression = ref.watch(backupCompressionLevelProvider);
     final backupEncryptionEnabled = ref.watch(backupEncryptionEnabledProvider);
@@ -61,9 +65,18 @@ class DataAndStorage extends ConsumerWidget {
       appBar: AppBar(
         title: Text(backupSync ? tr('Sao Lưu & Đồng Bộ') : l10n.data_and_storage),
       ),
-      body: SingleChildScrollView(
-        child: Column(
-          children: [
+      body: backupSync
+          ? _buildBackupSyncList(
+              context,
+              ref,
+              backupFrequency: backupFrequency,
+              autoBackupLocation: autoBackupLocation,
+              compression: compression,
+              backupEncryptionEnabled: backupEncryptionEnabled,
+            )
+          : SingleChildScrollView(
+              child: Column(
+                children: [
             if (!backupSync) ...[
             // YomiHub 0.1.8: download index (on by default, only the user
             // can turn it off)
@@ -268,7 +281,56 @@ class DataAndStorage extends ConsumerWidget {
               onTap: () => context.push('/backupSync'),
             ),
             ],
-            if (backupSync) ...[
+            if (!backupSync) ...[
+            Padding(
+              padding: const EdgeInsets.symmetric(horizontal: 15, vertical: 20),
+              child: Row(
+                children: [
+                  Text(
+                    l10n.storage,
+                    style: TextStyle(fontSize: 13, color: context.primaryColor),
+                  ),
+                ],
+              ),
+            ),
+            ListTile(
+              title: Text(l10n.clear_chapter_and_episode_cache),
+              onTap: () => ref
+                  .read(totalChapterCacheSizeStateProvider.notifier)
+                  .clearCache(),
+              subtitle: Text(
+                totalChapterCacheSize,
+                style: TextStyle(fontSize: 11, color: context.secondaryColor),
+              ),
+            ),
+            SwitchListTile(
+              value: clearChapterCacheOnAppLaunch,
+              title: Text(
+                context.l10n.clear_chapter_or_episode_cache_on_app_launch,
+              ),
+              onChanged: (value) {
+                ref
+                    .read(clearChapterCacheOnAppLaunchStateProvider.notifier)
+                    .set(value);
+              },
+            ),
+            ],
+          ],
+        ),
+      ),
+    );
+  }
+  Widget _buildBackupSyncList(
+    BuildContext context,
+    WidgetRef ref, {
+    required int backupFrequency,
+    required (String, String) autoBackupLocation,
+    required int compression,
+    required bool backupEncryptionEnabled,
+  }) {
+    final l10n = l10nLocalizations(context)!;
+    final items = <WidgetBuilder>[
+      (context) =>
             Padding(
               padding: const EdgeInsets.symmetric(horizontal: 15, vertical: 20),
               child: Row(
@@ -280,6 +342,7 @@ class DataAndStorage extends ConsumerWidget {
                 ],
               ),
             ),
+      (context) =>
             Padding(
               padding: const EdgeInsets.symmetric(horizontal: 15),
               child: Row(
@@ -322,7 +385,9 @@ class DataAndStorage extends ConsumerWidget {
                 ],
               ),
             ),
+      (context) =>
             const RollbackLastChangeTile(),
+      (context) =>
             ListTile(
               onTap: () {
                 showDialog(
@@ -381,6 +446,7 @@ class DataAndStorage extends ConsumerWidget {
                 style: TextStyle(fontSize: 11, color: context.secondaryColor),
               ),
             ),
+      (context) =>
             ValueListenableBuilder<int>(
               valueListenable: YomiPrefs.changes,
               builder: (context, _, _) {
@@ -407,7 +473,7 @@ class DataAndStorage extends ConsumerWidget {
                               onChanged: (value) async {
                                 if (value != null) {
                                   final locations = ref.read(autoBackupLocationStateProvider);
-                                  final dir = automaticBackupDirectory(
+                                  final dir = await automaticBackupDirectoryAsync(
                                     locations.$2.isEmpty ? locations.$1 : locations.$2,
                                   );
                                   await YomiPrefs.set('backupMaxCount', value);
@@ -447,6 +513,7 @@ class DataAndStorage extends ConsumerWidget {
                 );
               },
             ),
+      (context) =>
             SwitchListTile(
               title: Text(l10n.encrypt_backups),
               subtitle: Text(
@@ -470,6 +537,7 @@ class DataAndStorage extends ConsumerWidget {
                 }
               },
             ),
+      (context) =>
             ListTile(
               title: Text(l10n.compression_level),
               subtitle: Column(
@@ -512,6 +580,7 @@ class DataAndStorage extends ConsumerWidget {
               ),
             ),
             if (!Platform.isIOS)
+        (context) =>
               ListTile(
                 onTap: () async {
                   String? result = await FilePicker.getDirectoryPath(
@@ -519,6 +588,10 @@ class DataAndStorage extends ConsumerWidget {
                   );
 
                   if (result != null) {
+                    YhAsyncDirStatusCache.shared.invalidate(result);
+                    if (autoBackupLocation.$2.isNotEmpty) {
+                      YhAsyncDirStatusCache.shared.invalidate(autoBackupLocation.$2);
+                    }
                     ref
                         .read(autoBackupLocationStateProvider.notifier)
                         .set(result);
@@ -528,33 +601,12 @@ class DataAndStorage extends ConsumerWidget {
                 // 0.5.3 (Note 9 test): the backup folder on the removed SD
                 // card was shown as if it still worked; auto-backup now falls
                 // back to the default folder and the path is shown in red.
-                subtitle: Builder(
-                  builder: (context) {
-                    // 0.6.9: vị trí nhập từ bản sao lưu của nền tảng khác (vd.
-                    // "/storage/emulated/0/..." trên Windows, "D:\..." trên Android)
-                    // – trước hiện nguyên đường dẫn lạ; nay hiện thư mục mặc định
-                    // đang thực sự dùng + ghi chú.
-                    final custom = autoBackupLocation.$2;
-                    final foreign = isForeignPlatformPath(custom, windows: Platform.isWindows);
-                    final missing = custom.isNotEmpty &&
-                        !foreign &&
-                        !yhSafeDirExists(custom);
-                    final shown = custom.isEmpty || foreign ? autoBackupLocation.$1 : custom;
-                    // (dùng lại chuỗi đã dịch đủ 66 ngôn ngữ; đường dẫn lạ ghi trong ngoặc)
-                    return Text(
-                      foreign
-                          ? '$shown\n($custom)\n${tr('Thư mục này không còn tồn tại – bản tự sao lưu được lưu vào thư mục mặc định. Chọn lại vị trí sao lưu.')}'
-                          : missing
-                              ? '$shown\n${tr('Thư mục này không còn tồn tại – bản tự sao lưu được lưu vào thư mục mặc định. Chọn lại vị trí sao lưu.')}'
-                              : shown,
-                      style: TextStyle(
-                        fontSize: 11,
-                        color: missing ? Colors.red : context.secondaryColor,
-                      ),
-                    );
-                  },
+                subtitle: _BackupLocationSubtitle(
+                  defaultPath: autoBackupLocation.$1,
+                  customPath: autoBackupLocation.$2,
                 ),
               ),
+      (context) =>
             ListTile(
               title: Padding(
                 padding: const EdgeInsets.only(bottom: 8),
@@ -572,15 +624,14 @@ class DataAndStorage extends ConsumerWidget {
                 style: TextStyle(fontSize: 11, color: context.secondaryColor),
               ),
             ),
-            // 0.6.0 (sheet YomiHub Update): its own entry with the Google
-            // logo – sign in with a Google account, then back up to Drive.
+      (context) =>
             ListTile(
               leading: const GoogleLogo(size: 24),
               title: Text(tr('Sao Lưu Lên Google Drive')),
               subtitle: Text(tr('Đăng nhập bằng tài khoản Google rồi sao lưu, khôi phục qua Google Drive')),
               onTap: () => context.push('/cloudBackup'),
             ),
-            // YomiHub: cloud targets + "send to other apps"
+      (context) =>
             ListTile(
               leading: const Icon(Icons.cloud_upload_outlined),
               title: Text(tr('Sao lưu đám mây')),
@@ -589,7 +640,7 @@ class DataAndStorage extends ConsumerWidget {
               ),
               onTap: () => context.push('/cloudBackup'),
             ),
-            // 0.5.3: sync + Booru App backup in the same place
+      (context) =>
             ListTile(
               leading: const Icon(Icons.cloud_sync_outlined),
               title: Text(l10n.syncing),
@@ -597,6 +648,7 @@ class DataAndStorage extends ConsumerWidget {
               onTap: () => context.push('/sync'),
             ),
             if (!(isTv || kIsTvBuild))
+        (context) =>
               ValueListenableBuilder<int>(
                 valueListenable: YomiPrefs.changes,
                 builder: (context, _, _) => SwitchListTile(
@@ -608,6 +660,7 @@ class DataAndStorage extends ConsumerWidget {
                 ),
               ),
             if (!(isTv || kIsTvBuild))
+        (context) =>
               ValueListenableBuilder<int>(
                 valueListenable: YomiPrefs.changes,
                 builder: (context, _, _) => SwitchListTile(
@@ -618,7 +671,7 @@ class DataAndStorage extends ConsumerWidget {
                   onChanged: (v) => YomiPrefs.set('backupBookshelf', v),
                 ),
               ),
-            // 0.6.5 (YomiHub Update mục 14): "Sao Lưu" button in the Library
+      (context) =>
             ValueListenableBuilder<int>(
               valueListenable: YomiPrefs.changes,
               builder: (context, _, _) => SwitchListTile(
@@ -629,6 +682,7 @@ class DataAndStorage extends ConsumerWidget {
                 onChanged: (v) => YomiPrefs.set('libraryBackupButton', v),
               ),
             ),
+      (context) =>
             ValueListenableBuilder<int>(
               valueListenable: YomiPrefs.changes,
               builder: (context, _, _) => SwitchListTile(
@@ -640,7 +694,7 @@ class DataAndStorage extends ConsumerWidget {
                     : null,
               ),
             ),
-            // 0.7.4: kho tiện ích + nhóm tiện ích đã hợp nhất
+      (context) =>
             ValueListenableBuilder<int>(
               valueListenable: YomiPrefs.changes,
               builder: (context, _, _) => SwitchListTile(
@@ -650,6 +704,7 @@ class DataAndStorage extends ConsumerWidget {
                 onChanged: (v) => YomiPrefs.set('backupExtensionRepos', v),
               ),
             ),
+      (context) =>
             ValueListenableBuilder<int>(
               valueListenable: YomiPrefs.changes,
               builder: (context, _, _) => SwitchListTile(
@@ -659,7 +714,7 @@ class DataAndStorage extends ConsumerWidget {
                 onChanged: (v) => YomiPrefs.set('backupMergeGroups', v),
               ),
             ),
-            // 0.6.5 (YomiHub Update mục 14): browser history + VPN settings
+      (context) =>
             ValueListenableBuilder<int>(
               valueListenable: YomiPrefs.changes,
               builder: (context, _, _) => SwitchListTile(
@@ -670,6 +725,7 @@ class DataAndStorage extends ConsumerWidget {
                 onChanged: (v) => YomiPrefs.set('backupBrowserHistory', v),
               ),
             ),
+      (context) =>
             ValueListenableBuilder<int>(
               valueListenable: YomiPrefs.changes,
               builder: (context, _, _) => SwitchListTile(
@@ -680,43 +736,98 @@ class DataAndStorage extends ConsumerWidget {
                 onChanged: (v) => YomiPrefs.set('backupVpn', v),
               ),
             ),
-            ],
-            if (!backupSync) ...[
-            Padding(
-              padding: const EdgeInsets.symmetric(horizontal: 15, vertical: 20),
-              child: Row(
-                children: [
-                  Text(
-                    l10n.storage,
-                    style: TextStyle(fontSize: 13, color: context.primaryColor),
-                  ),
-                ],
-              ),
-            ),
-            ListTile(
-              title: Text(l10n.clear_chapter_and_episode_cache),
-              onTap: () => ref
-                  .read(totalChapterCacheSizeStateProvider.notifier)
-                  .clearCache(),
-              subtitle: Text(
-                totalChapterCacheSize,
-                style: TextStyle(fontSize: 11, color: context.secondaryColor),
-              ),
-            ),
-            SwitchListTile(
-              value: clearChapterCacheOnAppLaunch,
-              title: Text(
-                context.l10n.clear_chapter_or_episode_cache_on_app_launch,
-              ),
-              onChanged: (value) {
-                ref
-                    .read(clearChapterCacheOnAppLaunchStateProvider.notifier)
-                    .set(value);
-              },
-            ),
-            ],
-          ],
-        ),
+    ];
+    return ListView.builder(
+      padding: EdgeInsets.zero,
+      itemCount: items.length,
+      itemBuilder: (context, index) => items[index](context),
+    );
+  }
+}
+
+class _BackupLocationSubtitle extends StatefulWidget {
+  const _BackupLocationSubtitle({
+    required this.defaultPath,
+    required this.customPath,
+  });
+
+  final String defaultPath;
+  final String customPath;
+
+  @override
+  State<_BackupLocationSubtitle> createState() =>
+      _BackupLocationSubtitleState();
+}
+
+class _BackupLocationSubtitleState extends State<_BackupLocationSubtitle> {
+  bool _missing = false;
+
+  @override
+  void initState() {
+    super.initState();
+    _syncOrProbe();
+  }
+
+  @override
+  void didUpdateWidget(covariant _BackupLocationSubtitle oldWidget) {
+    super.didUpdateWidget(oldWidget);
+    if (oldWidget.customPath != widget.customPath ||
+        YhAsyncDirStatusCache.shared.cached(widget.customPath) == null) {
+      _syncOrProbe();
+    }
+  }
+
+  void _syncOrProbe() {
+    final custom = widget.customPath;
+    final foreign = isForeignPlatformPath(custom, windows: Platform.isWindows);
+    if (custom.isEmpty || foreign) {
+      _missing = false;
+      return;
+    }
+    final cached = YhAsyncDirStatusCache.shared.cached(custom);
+    if (cached != null) {
+      _missing = !cached;
+      return;
+    }
+    // Non-blocking initial state while the async existence probe runs.
+    _missing = false;
+    unawaited(
+      YhAsyncDirStatusCache.shared
+          .check(
+            custom,
+            normalizePath: (path) =>
+                yhWinExtendedPath(path, windows: Platform.isWindows),
+          )
+          .then((exists) {
+        if (!mounted || widget.customPath != custom) return;
+        final nextMissing = !exists;
+        if (_missing != nextMissing) {
+          setState(() => _missing = nextMissing);
+        }
+      }),
+    );
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    // 0.6.9: vị trí nhập từ bản sao lưu của nền tảng khác (vd.
+    // "/storage/emulated/0/..." trên Windows, "D:\..." trên Android)
+    // – trước hiện nguyên đường dẫn lạ; nay hiện thư mục mặc định
+    // đang thực sự dùng + ghi chú.
+    final custom = widget.customPath;
+    final foreign = isForeignPlatformPath(custom, windows: Platform.isWindows);
+    final missing = !foreign && custom.isNotEmpty && _missing;
+    final shown = custom.isEmpty || foreign ? widget.defaultPath : custom;
+    // (dùng lại chuỗi đã dịch đủ 66 ngôn ngữ; đường dẫn lạ ghi trong ngoặc)
+    return Text(
+      foreign
+          ? '$shown\n($custom)\n${tr('Thư mục này không còn tồn tại – bản tự sao lưu được lưu vào thư mục mặc định. Chọn lại vị trí sao lưu.')}'
+          : missing
+              ? '$shown\n${tr('Thư mục này không còn tồn tại – bản tự sao lưu được lưu vào thư mục mặc định. Chọn lại vị trí sao lưu.')}'
+              : shown,
+      style: TextStyle(
+        fontSize: 11,
+        color: missing ? Colors.red : context.secondaryColor,
       ),
     );
   }

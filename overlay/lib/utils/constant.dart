@@ -16,8 +16,9 @@ const metadataApiUserAgent =
 
 /// `icon-black.png`, `icon-red.png`, `icon.png`
 const appIconAssets = [
-  'assets/app_icons/icon-black.png',
-  'assets/app_icons/icon-red.png',
+  // 0.7.6: the black and red variants were the very same picture (2.8 MB more).
+  yomiLogoAsset,
+  yomiLogoAsset,
   // 0.6.5: index 2 is always drawn tinted (color:) - the new full-colour
   // logo became a solid blob, so use the white book/play glyph instead.
   'assets/app_icons/icon-glyph.png',

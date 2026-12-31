@@ -196,7 +196,7 @@ void main() {
           '||cdn-mix.example.com^',
           r'@@||cdn-mix.example.com^$domain=site.com|~sub.site.com',
           '||ad.yieldlab.net^',
-          '@@||ad.yieldlab.net^$script,domain=spiegel.de,badfilter',
+          r'@@||ad.yieldlab.net^$script,domain=spiegel.de,badfilter',
           '||eh.example.com^',
           r'@@||eh.example.com^$elemhide',
           r'@@||eh.example.com^$generichide',

@@ -225,15 +225,13 @@ Future<TachiBkImportPreview?> previewTachiBkImport(String path) async {
   final swPreview = Stopwatch()..start();
   var yieldN = 0; // 0.5.2: let the progress dialog draw between entries
 
-  final existingCategoryNames = categoryRepository
-      .getAll()
+  final existingCategoryNames = (await categoryRepository.getAllAsync())
       .map((c) => c.name)
       .whereType<String>()
       .toSet();
   final categoryNames = <String>{for (var c in backup.backupCategories) c.name};
 
-  final installedSourceNames = sourceRepository
-      .getAll()
+  final installedSourceNames = (await sourceRepository.getAllAsync())
       .where((s) => s.isAdded ?? false)
       .map((s) => (s.itemType, s.name?.toLowerCase()))
       .toSet();
@@ -347,6 +345,23 @@ List<Source> installedSourcesFor(ItemType itemType) => sourceRepository
     .where((s) => s.itemType == itemType && (s.isAdded ?? false))
     .toList();
 
+/// Loads installed sources once off the UI thread and groups them by [types].
+Future<Map<ItemType, List<Source>>> installedSourcesByTypeAsync(
+  Set<ItemType> types,
+) async {
+  if (types.isEmpty) return const {};
+  final all = await sourceRepository.getAllAsync();
+  final grouped = <ItemType, List<Source>>{
+    for (final t in types) t: <Source>[],
+  };
+  for (final s in all) {
+    if ((s.isAdded ?? false) && grouped.containsKey(s.itemType)) {
+      grouped[s.itemType]!.add(s);
+    }
+  }
+  return grouped;
+}
+
 /// Same preview shape as previewTachiBkImport, but for the native
 /// mangayomi backup format - already-decoded (and, for encrypted backups,
 /// already-decrypted) JSON rather than a path to re-read from disk.
@@ -374,8 +389,7 @@ Future<TachiBkImportPreview> previewMangayomiBackup(Map<String, dynamic> backup)
       )
       .toList();
 
-  final existingCategoryNames = categoryRepository
-      .getAll()
+  final existingCategoryNames = (await categoryRepository.getAllAsync())
       .map((c) => c.name)
       .whereType<String>()
       .toSet();
@@ -384,8 +398,7 @@ Future<TachiBkImportPreview> previewMangayomiBackup(Map<String, dynamic> backup)
       if (c.name != null) c.name!,
   };
 
-  final installedSourceNames = sourceRepository
-      .getAll()
+  final installedSourceNames = (await sourceRepository.getAllAsync())
       .where((s) => s.isAdded ?? false)
       .map((s) => (s.itemType, s.name?.toLowerCase()))
       .toSet();
@@ -455,6 +468,14 @@ Future<TachiBkImportPreview> previewMangayomiBackup(Map<String, dynamic> backup)
 }
 
 int currentFavoriteMangaCount() => mangaRepository.countFavorites();
+
+Future<int> currentFavoriteMangaCountAsync() async {
+  var total = 0;
+  for (final type in ItemType.values) {
+    total += await mangaRepository.countFavoritesByItemType(type);
+  }
+  return total;
+}
 
 ItemType convertToItemType(Map<String, dynamic> backup) {
   final isManga = backup['isManga'];

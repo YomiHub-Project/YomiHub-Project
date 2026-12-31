@@ -164,10 +164,13 @@ Future<void> downloadChapter(
       Object? protected;
       while (webServers.isNotEmpty) {
         final server = webServers.removeAt(0);
-        if (isDownloadCancelled(chapter)) return null;
+        if (startFailure != null || isDownloadCancelled(chapter)) return null;
         startDeadline = DateTime.now().add(const Duration(minutes: 5));
         try {
-          final film = await YomiWebStream.resolve(server);
+          final film = await YomiWebStream.resolve(
+            server,
+            cancelled: () => isDownloadCancelled(chapter),
+          );
           if (film != null) return film;
         } on ProtectedFilmException catch (e) {
           protected = e;
@@ -457,6 +460,31 @@ Future<void> downloadChapter(
       return;
     }
 
+    // A film found inside a server's web page, after the other servers failed.
+    Future<void> downloadFoundFilm(Video film) async {
+      void progress(DownloadProgress p) {
+        setProgress(p);
+      }
+
+      lastPersistedPercent = -1;
+      if (M3u8Downloader.isM3u8Source(film.url)) {
+        await listDownloader(film).download(progress);
+        return;
+      }
+      await MDownloader(
+        chapter: chapter,
+        pageUrls: [
+          PageUrl(
+            film.url,
+            headers: film.headers,
+            fileName: p.join(mangaMainDirectory.path, "$chapterName.mp4"),
+          ),
+        ],
+        subtitles: film.subtitles,
+        subDownloadDir: subtitleDirectoryBase,
+      ).download(progress);
+    }
+
     if (pageUrls.isNotEmpty) {
       // A stalled or failed attempt can leave a partial single-file download
       // (anime .mp4, novel .html) on disk. The existence check below would then
@@ -560,14 +588,30 @@ Future<void> downloadChapter(
         await setProgress(DownloadProgress(1, 1, itemType, isCompleted: true));
       } else {
         savePageUrls();
-        await MDownloader(
-          chapter: chapter,
-          pageUrls: pages,
-          subtitles: subtitles,
-          subDownloadDir: subtitleDirectoryBase,
-        ).download((progress) {
-          setProgress(progress);
-        });
+        try {
+          await MDownloader(
+            chapter: chapter,
+            pageUrls: pages,
+            subtitles: subtitles,
+            subDownloadDir: subtitleDirectoryBase,
+          ).download((progress) {
+            setProgress(progress);
+          });
+        } catch (e) {
+          if (itemType != ItemType.anime ||
+              webServers.isEmpty ||
+              isStorageFull(e) ||
+              isDownloadCancelled(chapter)) {
+            rethrow;
+          }
+          AppLogger.log(
+            '[Tải xuống] Không tải được tệp phim của tập "${chapter.name}", tìm phim trong trang web của máy chủ: $e',
+            logLevel: LogLevel.warning,
+          );
+          final film = await filmFromWeb();
+          if (film == null) rethrow;
+          await downloadFoundFilm(film);
+        }
         await exportCoverFromDownloadedPages();
       }
     } else if (itemType == ItemType.novel) {
@@ -613,9 +657,14 @@ Future<void> downloadChapter(
         } catch (e) {
           if (isStorageFull(e) || isDownloadCancelled(chapter)) rethrow;
           if (i == m3u8Downloaders.length - 1) {
-            final film = await filmFromWeb().catchError((_) => null);
-            if (film == null || !M3u8Downloader.isM3u8Source(film.url)) {
-              rethrow;
+            final film = await filmFromWeb();
+            if (film == null) rethrow;
+            if (!M3u8Downloader.isM3u8Source(film.url)) {
+              await downloadFoundFilm(film);
+              for (final failed in m3u8Downloaders) {
+                await failed.discardPartial();
+              }
+              break;
             }
             m3u8Downloaders.add(listDownloader(film));
           }

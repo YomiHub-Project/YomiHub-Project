@@ -173,7 +173,9 @@ flutter:
     - path: assets/fonts/
       platforms: [android]
     - assets/trackers_icons/
-    - assets/app_icons/
+    - assets/app_icons/icon.png
+    - assets/app_icons/icon-glyph.png
+    - assets/app_icons/yomihub_splash.png
     - assets/yomihub_extensions/
     - assets/yomihub_i18n/
     - assets/yomihub_vpn/

@@ -10,6 +10,7 @@ import 'package:mangayomi/main.dart' show webViewEnvironment;
 import 'package:mangayomi/router/router.dart' show navigatorKey;
 import 'package:mangayomi/services/http/m_client.dart';
 import 'package:mangayomi/yomihub/cloudscraper/cloudscraper.dart';
+import 'package:mangayomi/yomihub/cloudflare/cf_backoff.dart';
 import 'package:mangayomi/yomihub/cloudflare/cf_humanize.dart';
 import 'package:mangayomi/yomihub/cloudflare/cf_identity.dart';
 import 'package:mangayomi/yomihub/cloudflare/cloak_solver.dart';
@@ -139,6 +140,7 @@ class YomiCf {
     _redirect.remove(h);
     _failed.remove(h);
     _declined.remove(h);
+    CfBackoff.clearBoth(h);
     await _box?.delete(h);
     await _box?.delete('$_idPrefix$h');
     await MClient.deleteAllCookies('https://$h/');
@@ -218,7 +220,11 @@ class YomiCf {
     rememberUa(orig.host, ua);
     if (identity != null) rememberIdentity(orig.host, identity);
     _solvedAt[_key(orig.host)] = DateTime.now();
-    if (cur != null) _solvedAt[_key(cur.host)] = DateTime.now();
+    CfBackoff.clearBoth(orig.host);
+    if (cur != null) {
+      _solvedAt[_key(cur.host)] = DateTime.now();
+      CfBackoff.clearBoth(cur.host);
+    }
   }
 
   static Future<void> forgetAll() async {
@@ -228,29 +234,74 @@ class YomiCf {
     _redirect.clear();
     _failed.clear();
     _declined.clear();
+    CfBackoff.instance.clearAll();
+    CfBackoff.foreground.clearAll();
     await _box?.clear();
   }
 
   /// Runs [headless] once per host; if it fails, optionally asks the user.
-  static Future<bool> solve(String url, Future<bool> Function() headless) {
+  ///
+  /// 0.7.6 (Nhóm I): uses [CfBackoff] for exponential per-host cooldown and
+  /// consolidated logging. Background callers pass [background]: true so they
+  /// never pop interactive UI or retry during cooldown. Manual retries pass
+  /// [manual]: true to bypass and clear cooldown immediately.
+  static Future<bool> solve(
+    String url,
+    Future<bool> Function() headless, {
+    bool manual = false,
+    bool background = false,
+  }) {
     final host = _key(Uri.parse(url).host);
     final running = _inflight[host];
     if (running != null) return running;
-    final failed = _failed[host];
-    if (failed != null && DateTime.now().difference(failed).inSeconds < 60) {
+    if (manual) {
+      _failed.remove(host);
+      _declined.remove(host);
+      CfBackoff.clearBoth(host);
+    } else if (CfBackoff.foreground.remainingCooldown(host) != null) {
+      final sup = CfBackoff.foreground.recordSuppressed(
+        host,
+        label: host,
+        message: '[Cloudflare] $host chưa vượt được xác minh – tạm nghỉ',
+      );
+      if (sup.shouldLog && sup.logMessage != null) {
+        AppLogger.log(sup.logMessage!, logLevel: LogLevel.warning);
+      }
       return Future.value(false);
     }
     final f = () async {
       try {
-        final ok = await headless() || await _interactive(url, host);
+        final ok =
+            await headless() || (!background && await _interactive(url, host));
         if (ok) {
           _failed.remove(host);
+          final summary = CfBackoff.foreground.flushSummary(host);
+          if (summary != null) {
+            AppLogger.log(summary, logLevel: LogLevel.warning);
+          }
+          CfBackoff.clearBoth(host);
         } else {
           _failed[host] = DateTime.now();
+          final block = CfBackoff.foreground.recordBlock(
+            host,
+            label: host,
+            message: '[Cloudflare] $host chưa vượt được xác minh',
+          );
+          if (block.shouldLog && block.logMessage != null) {
+            AppLogger.log(block.logMessage!, logLevel: LogLevel.warning);
+          }
         }
         return ok;
       } catch (_) {
         _failed[host] = DateTime.now();
+        final block = CfBackoff.foreground.recordBlock(
+          host,
+          label: host,
+          message: '[Cloudflare] $host lỗi khi xác minh',
+        );
+        if (block.shouldLog && block.logMessage != null) {
+          AppLogger.log(block.logMessage!, logLevel: LogLevel.warning);
+        }
         return false;
       } finally {
         // ignore: unawaited_futures

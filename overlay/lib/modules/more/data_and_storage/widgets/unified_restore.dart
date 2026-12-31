@@ -4,6 +4,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:mangayomi/eval/model/m_bridge.dart';
 import 'package:mangayomi/models/manga.dart';
+import 'package:mangayomi/models/source.dart';
 import 'package:mangayomi/modules/more/data_and_storage/providers/backup_decoder.dart';
 import 'package:mangayomi/modules/more/data_and_storage/providers/backup_format.dart';
 import 'package:mangayomi/modules/more/data_and_storage/providers/pre_import_backup.dart';
@@ -438,29 +439,29 @@ Future<Map<String, bool>?> _resolveCategoryConflicts(
                   ),
                   const SizedBox(height: 8),
                   Flexible(
-                    child: ListView(
+                    child: ListView.builder(
                       shrinkWrap: true,
-                      children: conflicts
-                          .map(
-                            (name) => CheckboxListTile(
-                              contentPadding: EdgeInsets.zero,
-                              title: Text(name),
-                              subtitle: Text(
-                                decisions[name]!
-                                    ? l10n.category_conflict_keep
-                                    : l10n.category_conflict_delete,
-                                style: TextStyle(
-                                  fontSize: 11,
-                                  color: context.secondaryColor,
-                                ),
-                              ),
-                              value: decisions[name],
-                              onChanged: (value) => setState(
-                                () => decisions[name] = value ?? true,
-                              ),
+                      itemCount: conflicts.length,
+                      itemBuilder: (context, index) {
+                        final name = conflicts[index];
+                        return CheckboxListTile(
+                          contentPadding: EdgeInsets.zero,
+                          title: Text(name),
+                          subtitle: Text(
+                            decisions[name]!
+                                ? l10n.category_conflict_keep
+                                : l10n.category_conflict_delete,
+                            style: TextStyle(
+                              fontSize: 11,
+                              color: context.secondaryColor,
                             ),
-                          )
-                          .toList(),
+                          ),
+                          value: decisions[name],
+                          onChanged: (value) => setState(
+                            () => decisions[name] = value ?? true,
+                          ),
+                        );
+                      },
                     ),
                   ),
                 ],
@@ -487,6 +488,11 @@ Future<Map<String, int>?> _resolveSourceConflicts(
   final selections = <String, int?>{
     for (final name in unmatched.keys) name: null,
   };
+  final optionsByType = await installedSourcesByTypeAsync(
+    unmatched.values.toSet(),
+  );
+  if (!context.mounted) return null;
+  final entries = unmatched.entries.toList();
   return showDialog<Map<String, int>>(
     context: context,
     builder: (dialogContext) {
@@ -508,12 +514,15 @@ Future<Map<String, int>?> _resolveSourceConflicts(
                   ),
                   const SizedBox(height: 8),
                   Flexible(
-                    child: ListView(
+                    child: ListView.builder(
                       shrinkWrap: true,
-                      children: unmatched.entries.map((entry) {
+                      itemCount: entries.length,
+                      itemBuilder: (context, index) {
+                        final entry = entries[index];
                         final name = entry.key;
                         final itemType = entry.value;
-                        final options = installedSourcesFor(itemType);
+                        final options =
+                            optionsByType[itemType] ?? const <Source>[];
                         return Padding(
                           padding: const EdgeInsets.symmetric(vertical: 6),
                           child: DropdownButtonFormField<int?>(
@@ -583,7 +592,7 @@ Future<Map<String, int>?> _resolveSourceConflicts(
                                 setState(() => selections[name] = value),
                           ),
                         );
-                      }).toList(),
+                      },
                     ),
                   ),
                 ],
@@ -634,9 +643,10 @@ Future<bool?> _confirmImportSummary(
 Future<bool?> _confirmReplaceSummary(
   BuildContext context,
   TachiBkImportPreview preview,
-) {
+) async {
   final l10n = context.l10n;
-  final currentCount = currentFavoriteMangaCount();
+  final currentCount = await currentFavoriteMangaCountAsync();
+  if (!context.mounted) return null;
   final backupCount = preview.newSeriesCount + preview.updatedSeriesCount;
   return showDialog<bool>(
     context: context,

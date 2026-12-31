@@ -33,6 +33,7 @@ import 'package:mangayomi/services/http/doh/doh_custom_store.dart';
 import 'package:mangayomi/services/http/cf_proxy_store.dart';
 import 'package:mangayomi/yomihub/vpn/auto_tor.dart';
 import 'package:mangayomi/yomihub/cloudscraper/cloudscraper.dart';
+import 'package:mangayomi/yomihub/cloudflare/cf_backoff.dart';
 import 'package:mangayomi/yomihub/cloudflare/cf_challenge.dart';
 import 'package:mangayomi/yomihub/cloudflare/cf_identity.dart';
 import 'package:mangayomi/yomihub/cloudflare/cf_webfetch.dart';
@@ -543,7 +544,15 @@ class LoggerInterceptor extends InterceptorContract {
         final message = 'Giải CloudFlare thất bại (HTTP ${response.statusCode}): '
             'không mở được giao diện xác minh.';
         Never failWithoutUi() {
-          AppLogger.log('[Cloudflare] ${uri?.host ?? ""} $message', logLevel: LogLevel.error);
+          final host = CfBackoff.hostKey(uri?.host ?? '');
+          final block = CfBackoff.foreground.recordBlock(
+            host.isEmpty ? 'unknown' : host,
+            label: uri?.host ?? '',
+            message: '[Cloudflare] ${uri?.host ?? ""} $message',
+          );
+          if (block.shouldLog && block.logMessage != null) {
+            AppLogger.log(block.logMessage!, logLevel: LogLevel.error);
+          }
           throw HttpException(message);
         }
         if (uri == null || navigatorKey.currentState?.mounted != true) failWithoutUi();
@@ -598,8 +607,16 @@ class ResolveCloudFlareChallenge extends RetryPolicy {
   int get maxRetryAttempts => CloudScraper.retries.clamp(0, 5);
   @override
   Future<bool> shouldAttemptRetryOnResponse(BaseResponse response) async {
-    if (!showCloudFlareError) return false;
     if (!isCloudflare(response)) return false;
+    if (!showCloudFlareError) {
+      // Background request: record Cloudflare block so other background calls
+      // rest during cooldown, without launching any WebView or logging spam.
+      final host = CfBackoff.hostKey(response.request?.url.host ?? '');
+      if (host.isNotEmpty) {
+        CfBackoff.instance.recordBlock(host, label: host);
+      }
+      return false;
+    }
     // YomiHub CloudScraper settings: solver choice and retry delay.
     if (!CloudScraper.enabled || CloudScraper.solver == 'off') return false;
     if (CloudScraper.delayMs > 0) {

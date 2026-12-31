@@ -7,6 +7,8 @@ import 'package:mangayomi/services/crash_report.dart';
 import 'package:mangayomi/providers/storage_provider.dart';
 import 'package:mangayomi/repositories/settings_repository.dart';
 import 'package:mangayomi/utils/log/logger.dart';
+import 'package:mangayomi/yomihub/backup/backup_dir_probe.dart';
+import 'package:mangayomi/yomihub/library/download_index.dart';
 import 'package:mangayomi/yomihub/prefs/yomi_prefs.dart';
 import 'package:riverpod_annotation/riverpod_annotation.dart';
 import 'package:path/path.dart' as p;
@@ -133,7 +135,7 @@ Future<void> _checkAndBackup(Ref ref) async {
     // A location that does not belong to this platform falls back to the
     // default folder (and is logged once) instead of being created.
     final usable = backupLocation.isNotEmpty &&
-        _isUsableBackupLocation(backupLocation);
+        await _isUsableBackupLocationAsync(backupLocation);
     if (backupLocation.isNotEmpty && !usable) {
       AppLogger.logOnce(
         'autobackup-foreign-path:$backupLocation',
@@ -147,7 +149,7 @@ Future<void> _checkAndBackup(Ref ref) async {
       usable ? backupLocation : p.join(defaultDirectory!.path, "backup"),
     );
   }
-  final wanted = automaticBackupDirectory(backupDirectory!.path);
+  final wanted = await automaticBackupDirectoryAsync(backupDirectory!.path);
   if (wanted == null) return;
   final dir = await writableBackupDirectory(wanted);
   await sweepStaleBackupTemps(dir.path);
@@ -217,6 +219,14 @@ Future<void> sweepStaleBackupTemps(
 
 Directory? automaticBackupDirectory(String location) {
   if (location.trim().isEmpty || !_isUsableBackupLocation(location)) return null;
+  final base = p.normalize(location);
+  return Directory(p.basename(base) == 'autobackup' ? base : p.join(base, 'autobackup'));
+}
+
+Future<Directory?> automaticBackupDirectoryAsync(String location) async {
+  if (location.trim().isEmpty || !await _isUsableBackupLocationAsync(location)) {
+    return null;
+  }
   final base = p.normalize(location);
   return Directory(p.basename(base) == 'autobackup' ? base : p.join(base, 'autobackup'));
 }
@@ -291,7 +301,29 @@ bool _isUsableBackupLocation(String location) {
     if (vol != null &&
         vol != 'emulated' &&
         vol != 'self' &&
-        !Directory('/storage/$vol').existsSync()) {
+        !yhSafeDirExists('/storage/$vol')) {
+      return false;
+    }
+  }
+  if (!Platform.isAndroid &&
+      (location.startsWith('/storage/') || location.startsWith('/sdcard'))) {
+    return false;
+  }
+  return true;
+}
+
+Future<bool> _isUsableBackupLocationAsync(String location) async {
+  if (Platform.isWindows) {
+    return RegExp(r'^[a-zA-Z]:[\\/]').hasMatch(location) ||
+        location.startsWith(r'\\');
+  }
+  if (!location.startsWith('/')) return false;
+  if (Platform.isAndroid) {
+    final vol = RegExp(r'^/storage/([^/]+)').firstMatch(location)?.group(1);
+    if (vol != null &&
+        vol != 'emulated' &&
+        vol != 'self' &&
+        !await yhSafeDirExistsAsync('/storage/$vol')) {
       return false;
     }
   }

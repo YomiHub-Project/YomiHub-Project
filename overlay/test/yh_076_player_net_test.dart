@@ -168,14 +168,18 @@ void main() {
       expect(asked, 1);
 
       final upstreamReq = await received.future;
-      await Future<void>.delayed(const Duration(milliseconds: 50));
+      // The first write after a reset may still be accepted by the system.
       var aborted = false;
-      try {
-        upstreamReq.response.write('late');
-        await upstreamReq.response.flush();
-        await upstreamReq.response.close();
-      } catch (_) {
-        aborted = true;
+      for (var i = 0; i < 40 && !aborted; i++) {
+        await Future<void>.delayed(const Duration(milliseconds: 50));
+        aborted = upstreamReq.response.connectionInfo == null;
+        if (aborted) break;
+        try {
+          upstreamReq.response.write('late' * 4096);
+          await upstreamReq.response.flush();
+        } catch (_) {
+          aborted = true;
+        }
       }
       expect(aborted, isTrue);
     });

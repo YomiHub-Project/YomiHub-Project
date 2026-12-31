@@ -119,7 +119,7 @@ class ChapterPageDownload extends ConsumerWidget {
                   child: Icon(
                     size: 25,
                     Icons.check_circle,
-                    color: Theme.of(context).iconTheme.color!
+                    color: (IconTheme.of(context).color ?? Theme.of(context).iconTheme.color!)
                         .withValues(alpha: 0.7),
                   ),
                   onSelected: (value) {
@@ -183,7 +183,7 @@ class ChapterPageDownload extends ConsumerWidget {
                               child: CircularProgressIndicator(
                                 strokeWidth: 19,
                                 value: value,
-                                color: Theme.of(context).iconTheme.color!
+                                color: (IconTheme.of(context).color ?? Theme.of(context).iconTheme.color!)
                                     .withValues(alpha: 0.7),
                               ),
                             ),
@@ -195,7 +195,7 @@ class ChapterPageDownload extends ConsumerWidget {
                             Icons.arrow_downward_sharp,
                             color: progress > 0.5
                                 ? Theme.of(context).scaffoldBackgroundColor
-                                : Theme.of(context).iconTheme.color!
+                                : (IconTheme.of(context).color ?? Theme.of(context).iconTheme.color!)
                                       .withValues(alpha: 0.7),
                           ),
                         ),
@@ -274,7 +274,7 @@ class _DownloadProgressIcon extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final color = Theme.of(context).iconTheme.color!.withValues(alpha: 0.7);
+    final color = (IconTheme.of(context).color ?? Theme.of(context).iconTheme.color!).withValues(alpha: 0.7);
     return Stack(
       children: [
         Align(
