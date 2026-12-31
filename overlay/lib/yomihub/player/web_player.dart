@@ -233,6 +233,12 @@ class _YomiWebPlayerState extends State<YomiWebPlayer> {
     SystemChrome.setEnabledSystemUIMode(SystemUiMode.immersiveSticky);
     _autoHide();
     _watchSilent();
+    // The page is opened once the ad lists are there (a moment, the first time).
+    YomiAdBlock.ensureLoaded()
+        .timeout(const Duration(seconds: 4), onTimeout: () {})
+        .whenComplete(() {
+          if (mounted) setState(() => _listsReady = true);
+        });
     if (isTv) HardwareKeyboard.instance.addHandler(_onRemoteKey);
     YomiWebPip.inPip.addListener(_onPip);
     YomiPip.open().then((_) async {
@@ -243,6 +249,8 @@ class _YomiWebPlayerState extends State<YomiWebPlayer> {
       if (mounted) setState(() {});
     });
   }
+
+  bool _listsReady = false;
 
   void _autoHide() {
     _hide?.cancel();
@@ -919,7 +927,7 @@ class _YomiWebPlayerState extends State<YomiWebPlayer> {
           // With a remote the keys stay with the bar; the page would keep them.
           ExcludeFocus(
             excluding: isTv,
-            child: InAppWebView(
+            child: !_listsReady ? const SizedBox.expand() : InAppWebView(
             key: ValueKey(_i),
             // 0.6.5 (log 14, Windows 23/11 09:05 "Cannot create the
             // InAppWebView instance!"): WebView2 refuses a second
@@ -942,7 +950,9 @@ class _YomiWebPlayerState extends State<YomiWebPlayer> {
               // AdBlock lists (AdGuard, EasyList, ABPVN…) on sub-resources;
               // the built-in ad hosts are also blocked natively
               useShouldInterceptRequest:
-                  Platform.isAndroid && (block || widget.onStream != null),
+                  Platform.isAndroid
+                  ? block || widget.onStream != null
+                  : Platform.isWindows && block,
               contentBlockers: block ? YomiAdBlock.contentBlockers() : [],
             ),
             initialUserScripts: UnmodifiableListView([
@@ -975,6 +985,7 @@ class _YomiWebPlayerState extends State<YomiWebPlayer> {
             onWebViewCreated: (c) {
               _c = c;
               _look(c);
+              YomiAdBlock.attach(c);
               c.addJavaScriptHandler(
                 handlerName: 'yhPos',
                 callback: (a) {
@@ -1006,7 +1017,7 @@ class _YomiWebPlayerState extends State<YomiWebPlayer> {
             },
             shouldInterceptRequest: (c, r) async {
               final blocked = YomiAdBlock.intercept(_url, r.url.toString());
-              if (blocked == null) {
+              if (blocked == null && Platform.isAndroid) {
                 _finder?.onRequest(r.url.toString(), r.headers);
               }
               return blocked;

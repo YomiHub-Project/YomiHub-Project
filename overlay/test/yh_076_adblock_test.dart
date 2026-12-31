@@ -31,6 +31,36 @@ void main() {
   setUp(_resetAdBlock);
   tearDown(_resetAdBlock);
 
+  group('rules the web player needs', () {
+    test('a site keeps its rules when its address ends differently', () {
+      expect(YomiAdBlock.siteName('www.site.zone'), 'site');
+      expect(YomiAdBlock.siteName('a.site.co.uk'), 'site');
+      _applyParsed([
+        ['filmsite.*##.banner', 'filmsite.zone##.catfish', 'bad*.zone##.x'],
+      ]);
+      expect(YomiAdBlock.selectorsFor('filmsite.zone'), ['.catfish', '.banner']);
+      expect(YomiAdBlock.selectorsFor('filmsite.cam'), ['.banner']);
+      expect(YomiAdBlock.selectorsFor('othersite.cam'), isEmpty);
+    });
+
+    test('picture rules for some sites become selectors', () {
+      final r = YomiAdBlock.pictureRule(r'||cdn.example.com/*banner\$image,domain=site.a.vn|~not.vn')!;
+      expect(r.$2, ['site.a.vn']);
+      expect(r.$1, 'img[src*="cdn.example.com/"][src*="banner"],iframe[src*="cdn.example.com/"][src*="banner"]');
+      expect(YomiAdBlock.pictureRule(r'||cdn.example.com^\$script,domain=site.vn'), isNull);
+      expect(YomiAdBlock.pictureRule(r'||cdn.example.com^\$image'), isNull);
+      expect(YomiAdBlock.pictureRule(r'||cdn.example.com^\$image,domain=~site.vn'), isNull);
+      expect(YomiAdBlock.pictureRule('||cdn.example.com^'), isNull);
+    });
+
+    test('the page script asks for the rules of an embedded player', () {
+      final s = YomiAdBlock.pageScript('filmsite.zone');
+      expect(s, contains("callHandler('yhAdRules'"));
+      expect(s, contains(r"join('\n')"));
+      expect(s, isNot(contains('=>')));
+    });
+  });
+
   group('@@ global exception rules & subdomain boundary', () {
     test('@@||cdn.example.com^ allows host and subdomains without prefix leaks', () {
       _applyParsed([

@@ -163,8 +163,7 @@ class _BrowserScreenState extends State<BrowserScreen> {
     // VPN & DNS: the browser's own scope applies while it is on screen.
     await YomiVpnService.instance.setBrowserForeground(true);
     _geckoOk = await GeckoController.supported();
-    await YomiAdBlock.load();
-    YomiAdBlock.autoUpdate();
+    await YomiAdBlock.ensureLoaded();
     List<String> saved = [];
     int savedCur = 0;
     try {
@@ -519,6 +518,7 @@ class _BrowserScreenState extends State<BrowserScreen> {
       ]),
       onWebViewCreated: (c) {
         t.c = c;
+        YomiAdBlock.attach(c);
         c.addJavaScriptHandler(
           handlerName: 'yhSavior',
           callback: (a) {

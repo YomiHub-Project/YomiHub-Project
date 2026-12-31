@@ -377,6 +377,7 @@ class _MangaWebViewState extends ConsumerState<MangaWebView> {
                                 YomiAdBlock.intercept(_url, request.url.toString()),
                             onWebViewCreated: (controller) async {
                               _webViewController = controller;
+                              YomiAdBlock.attach(controller);
                             },
                             onLoadStart: (controller, url) async {
                               if (!mounted) return;

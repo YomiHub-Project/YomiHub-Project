@@ -233,6 +233,8 @@ class YomiAdBlock {
           e.key: [for (final r in e.value) r.toJson()],
       }));
       await b.put('adblock_list_updated', listUpdated);
+      // Every refresh left the old lists behind in the file.
+      await b.compact();
     } catch (_) {}
     return out.length;
   }
@@ -272,7 +274,9 @@ class YomiAdBlock {
           } else {
             for (final d in doms.split(',')) {
               final dd = d.trim().toLowerCase();
-              if (dd.isEmpty || dd.startsWith('~') || dd.contains('*')) continue;
+              // `site.*##.ad`: the site under any ending
+              final entity = dd.endsWith('.*') && dd.indexOf('*') == dd.length - 1;
+              if (dd.isEmpty || dd.startsWith('~') || (dd.contains('*') && !entity)) continue;
               site.putIfAbsent(dd, () => <String>{}).add(sel);
             }
           }
@@ -282,6 +286,13 @@ class YomiAdBlock {
         if (line.startsWith('#')) continue;
         if (line.startsWith('@@')) {
           if (line.startsWith('@@||')) _addAllowRule(line, allow, allowRules);
+          continue;
+        }
+        final picture = pictureRule(raw);
+        if (picture != null) {
+          for (final d in picture.$2) {
+            site.putIfAbsent(d, () => <String>{}).add(picture.$1);
+          }
           continue;
         }
         final m = _netRule.firstMatch(line);
@@ -308,6 +319,35 @@ class YomiAdBlock {
       allow,
       allowRules,
     );
+  }
+
+  /// `||cdn.example/*banner$image,domain=site.a|site.b` as a selector for the
+  /// pictures and frames on those sites. The network layer only knows whole
+  /// hosts, and adverts often come from a host that also serves real pictures.
+  static (String, List<String>)? pictureRule(String raw) {
+    if (!raw.startsWith('||')) return null;
+    final cut = raw.lastIndexOf(r'$');
+    if (cut < 0) return null;
+    final domains = <String>[];
+    var picture = false, typed = false;
+    for (final o in raw.substring(cut + 1).toLowerCase().split(',')) {
+      if (o.startsWith('domain=')) {
+        for (final d in o.substring(7).split('|')) {
+          if (RegExp(r'^[a-z0-9.-]+\.[a-z]{2,}$').hasMatch(d)) domains.add(d.replaceFirst(RegExp(r'^www\.'), ''));
+        }
+      } else if (o == 'image' || o == 'subdocument') {
+        picture = typed = true;
+      } else if (const {'script', 'media', 'stylesheet', 'font', 'xmlhttprequest', 'websocket', 'popup'}.contains(o)) {
+        typed = true;
+      } else if (!const {'third-party', '3p', '~third-party', '1p'}.contains(o)) {
+        return null;
+      }
+    }
+    if (domains.isEmpty || (typed && !picture)) return null;
+    final parts = raw.substring(2, cut).split(RegExp(r'[*^]')).where((x) => x.isNotEmpty).toList();
+    if (parts.isEmpty || !parts.first.contains('.') || parts.any((x) => x.contains(RegExp(r'''["'\\\]|]''')))) return null;
+    final src = [for (final x in parts) '[src*="$x"]'].join();
+    return ('img$src,iframe$src', domains);
   }
 
   static void _addAllowRule(
@@ -451,6 +491,13 @@ class YomiAdBlock {
     );
   }
 
+  static Future<void>? _loading;
+
+  /// 0.7.6: the lists were read only when the built-in browser was opened, so
+  /// the web player ran with the short built-in list and showed the adverts
+  /// every subscribed list knows. Reads them once and keeps them fresh.
+  static Future<void> ensureLoaded() => _loading ??= load().then((_) => autoUpdate());
+
   /// Refreshes the lists in the background once a week.
   static void autoUpdate() {
     final age = DateTime.now().millisecondsSinceEpoch - listUpdated;
@@ -537,7 +584,10 @@ class YomiAdBlock {
     for (final e in tmSites.entries) {
       if (e.key == '*') continue;
       final k = e.key.toLowerCase().replaceFirst(RegExp(r'^www\.'), '');
-      if (host == k || host.endsWith('.$k')) site = Map<String, dynamic>.from(e.value as Map);
+      final name = siteName(k);
+      if (host == k || host.endsWith('.$k') || (name.length >= 5 && name == siteName(host) && site == null)) {
+        site = Map<String, dynamic>.from(e.value as Map);
+      }
     }
     final all = tmSites['*'] is Map ? Map<String, dynamic>.from(tmSites['*'] as Map) : null;
     if (site == null && all == null) return null;
@@ -660,6 +710,14 @@ class YomiAdBlock {
       return prev3 < 0 ? host : host.substring(prev3 + 1);
     }
     return tail2;
+  }
+
+  /// "www.site.zone" and "site.co.uk" -> "site": film sites keep their name and
+  /// change the ending every few months.
+  static String siteName(String host) {
+    final base = _baseDomain(host.toLowerCase());
+    final dot = base.indexOf('.');
+    return dot <= 0 ? '' : base.substring(0, dot);
   }
 
   static bool _sameSite(String a, String b) =>
@@ -865,6 +923,8 @@ class YomiAdBlock {
       if (r != null) out.addAll(r);
       h = h.substring(h.indexOf('.') + 1);
     }
+    final name = siteName(host);
+    if (name.isNotEmpty) out.addAll(listSite['$name.*'] ?? const []);
     for (final r in userRules) {
       final i = r.indexOf('##');
       if (i < 0) continue;
@@ -874,6 +934,17 @@ class YomiAdBlock {
       if (domains.isEmpty || domains.any((d) => host == d || host.endsWith('.$d'))) out.add(sel);
     }
     return out;
+  }
+
+  /// Answers [pageScript] running in an embedded page of another host: the
+  /// lists have rules of their own for the hosts of embedded players.
+  static void attach(InAppWebViewController c) {
+    c.addJavaScriptHandler(
+      handlerName: 'yhAdRules',
+      callback: (a) => a.isEmpty || a.first is! String || !enabled
+          ? const <String>[]
+          : selectorsFor(hostOf('https://${a.first}')).take(300).toList(),
+    );
   }
 
   /// Script run in each page: removes ads that show up late (interval), like
@@ -899,7 +970,25 @@ class YomiAdBlock {
       (document.head || document.documentElement).appendChild(st);
     }
   } catch (e) {}
+  var OWN = '';
+  if (window !== window.top && location.hostname) {
+    var asked = 0;
+    var ask = function(){
+      try {
+        window.flutter_inappwebview.callHandler('yhAdRules', location.hostname).then(function(r){
+          if (!r || !r.length) return;
+          var s = document.createElement('style');
+          s.textContent = r.map(function(x){ return x + '{display:none!important}'; }).join('\\n');
+          (document.head || document.documentElement).appendChild(s);
+          OWN = r.filter(function(x){ return x.indexOf(':') < 0 || x.indexOf('[src') >= 0; }).join(', ');
+          clean();
+        }, function(){});
+      } catch (e) { if (asked++ < 10) setTimeout(ask, 500); }
+    };
+    ask();
+  }
   function clean(){
+    try { if (OWN) document.querySelectorAll(OWN).forEach(function(e){ e.remove(); }); } catch (e) {}
     try {
       document.querySelectorAll(SEL).forEach(function(e){ e.remove(); });
       document.querySelectorAll('iframe').forEach(function(f){
