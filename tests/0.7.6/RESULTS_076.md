@@ -57,3 +57,5 @@ Luật ngôn ngữ còn được kiểm bằng `source_errors.test.mjs`. Tiếng
 
 ## Chưa thử
 Cài trực tiếp tệp `.appxbundle`; Windows 10; Windows ARM64; Android TV thật; tải và xem ngoại tuyến trên Note 9; quét QR; VPN WARP, WireGuard, OpenVPN.
+
+**01/01/2027 – đăng lại gói TV 0.7.6:** chủ dự án yêu cầu tên hiển thị là YomiHub và cập nhật Release. Samsung TV: `YomiHub-SamsungTV-0.7.6.wgt` (`b0df9477…`), 41 nguồn từ kho 0.1.6.2, thêm `tizen/js/mse.js`, đã cài và thử trên TV thật. Android TV: ba APK dựng lại, so với thẻ `v0.7.6` chỉ khác chuỗi tên; kiểm nhãn, phiên bản, chữ ký; **không thử máy ảo theo lời chủ dự án, chỉ lần này**. Tệp `YumiHub-*` đã gỡ khỏi Release, bản cũ còn ở `output/0.7.6_ten_cu/` trên máy. Phiên bản giữ 0.7.6 nên TV đã cài không tự báo có bản mới.

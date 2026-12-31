@@ -61,6 +61,8 @@ function Run($exe, [string[]]$a, $logName) {
     if ($yhNew -match 'Cargokit BuildTool failed') { throw "LỖI RUST: cargokit không dựng được librust (APK sẽ mang thư viện cũ) - xem logs\$logName" }
 }
 
+# 01/01/2027: chay thang script nay (khong qua run_076_main.ps1) thi thieu YH_MINGW, gcc o duong dan co dau cach khong lien ket duoc Rust
+if (-not $env:YH_MINGW -and (Test-Path 'D:\yhmingw64\bin\x86_64-w64-mingw32-gcc.exe')) { $env:YH_MINGW = 'D:\yhmingw64' }
 $lockFile = Join-Path $root "audit\audit-0.5.6\coordination\BUILD_LOCK.txt"
 $lockWaitMin = 60
 $script:locked = $false
