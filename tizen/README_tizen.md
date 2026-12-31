@@ -31,7 +31,8 @@ Khung ứng dụng **YomiHub Samsung TV (v0.7.5)** xây dựng theo chuẩn **Ti
   `cd tizen/tools/ext && npm install && node build.mjs --repo <thư mục YomiHub-Extension-Repo> --ref origin/main`
 - `js/extensions.js` mở dịch vụ và quản lý worker; `js/ext_ui.js` là màn Duyệt.
 - Thử: `node tizen/tools/test/bridge.test.mjs` (dịch vụ), `tv_e2e.mjs` (cả luồng trên Chromium 47), `sources.mjs` (41 nguồn với trang thật, cần mạng Việt Nam). Đặt `NODE_TV` trỏ tới Node 4.4.3 để thử đúng bản của TV.
-- Giới hạn: tập chỉ xem được trên trang web của nguồn, `xpath`, WebView và video có tệp tiếng riêng chưa có trên TV. TV trước đời 2022 chỉ chạy nguồn có bản dựng cho TV.
+- Tập chỉ xem được trên trang web của nguồn (`yhweb:`) mở bằng `js/webplayer.js`: trang nằm trong khung của ứng dụng, là máy chủ cuối, tự đổi qua lại với trình phát của TV khi một bên hỏng. Trang không cho nhúng thì mở bằng trình duyệt của TV. Chưa thử trên TV thật.
+- Giới hạn: `xpath` và video có tệp tiếng riêng chưa có trên TV. TV trước đời 2022 chỉ chạy nguồn có bản dựng cho TV.
 
 ## 2. Cấu trúc thư mục
 ```text
