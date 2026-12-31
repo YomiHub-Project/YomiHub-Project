@@ -14,6 +14,8 @@ import 'package:mangayomi/modules/more/settings/browse/providers/browse_state_pr
 import 'package:mangayomi/modules/more/settings/player/providers/player_state_provider.dart';
 import 'package:mangayomi/providers/storage_provider.dart';
 import 'package:mangayomi/services/downloaded_chapter.dart';
+import 'package:mangayomi/services/download_manager/m3u8/m3u8_downloader.dart'
+    show filmSoundPath;
 import 'package:mangayomi/services/isolate_service.dart';
 import 'package:mangayomi/services/torrent_server.dart';
 import 'package:mangayomi/utils/utils.dart';
@@ -23,6 +25,29 @@ import 'package:path/path.dart' as p;
 
 import '../models/source.dart';
 part 'get_video_list.g.dart';
+
+/// The film is on the device, but the app may not read it. The player only
+/// showed a black picture at 00:00 (0.7.5).
+class LocalFilmDeniedException implements Exception {
+  const LocalFilmDeniedException();
+  @override
+  String toString() => 'LocalFilmDeniedException';
+}
+
+/// Throws [LocalFilmDeniedException] when the system refuses to open [path].
+Future<void> checkLocalFilmReadable(
+  String path, {
+  Future<void> Function(String path)? open,
+}) async {
+  try {
+    await (open ?? (p) async => (await File(p).open()).close())(path);
+  } on FileSystemException catch (e) {
+    // EPERM, EACCES; anything else is told by the player.
+    if (const {1, 13}.contains(e.osError?.errorCode)) {
+      throw const LocalFilmDeniedException();
+    }
+  }
+}
 
 @riverpod
 Future<(List<Video>, bool, List<String>, Directory?)> getVideoList(
@@ -76,6 +101,9 @@ Future<(List<Video>, bool, List<String>, Directory?)> getVideoList(
         mangaMainDirectory: animeDir ?? downloadedDirectory,
       ))!;
       final path = isLocalArchive ? resolvedArchivePath : mp4animePath;
+      if (Platform.isAndroid && path != null) {
+        await checkLocalFilmReadable(path);
+      }
       final subtitlesDir = Directory(
         p.join('${chapterDirectory.path}_subtitles'),
       );
@@ -93,7 +121,19 @@ Future<(List<Video>, bool, List<String>, Directory?)> getVideoList(
       }
       keepAlive.close();
       return (
-        [Video(path!, episode.name!, path, subtitles: subtitles)],
+        [
+          Video(
+            path!,
+            episode.name!,
+            path,
+            subtitles: subtitles,
+            // 0.7.6: sound that could not be put into the film's own file.
+            audios: [
+              if (await File(filmSoundPath(path)).exists())
+                Track(file: filmSoundPath(path), label: 'Audio'),
+            ],
+          ),
+        ],
         true,
         infoHashes,
         mpvDirectory,

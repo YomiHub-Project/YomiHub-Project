@@ -6,6 +6,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:mangayomi/models/settings.dart';
 import 'package:mangayomi/modules/library/providers/file_scanner.dart';
+import 'package:mangayomi/modules/widgets/error_state.dart';
 import 'package:mangayomi/providers/storage_provider.dart';
 import 'package:mangayomi/repositories/manga_repository.dart';
 import 'package:path/path.dart' as p;
@@ -111,8 +112,12 @@ class ForeignDownloads {
     return out;
   }
 
+  /// The last [scan] was not allowed to look at the device's folders.
+  static bool denied = false;
+
   static Future<List<ForeignDownloadDir>> scan() async {
-    if (Platform.isAndroid) await StorageProvider().requestPermission(force: true);
+    denied = !await StorageProvider().requestPermission(force: true);
+    if (denied) return const [];
     final found = <ForeignDownloadDir>[];
     final seen = <String>{};
     for (final root in await _roots()) {
@@ -239,6 +244,16 @@ class _ForeignDownloadsScreenState extends ConsumerState<ForeignDownloadsScreen>
           : null,
       body: _dirs == null
           ? const Center(child: CircularProgressIndicator())
+          : _dirs!.isEmpty && ForeignDownloads.denied
+          ? ErrorState(
+              message: tr('Chưa có quyền truy cập tệp cục bộ'),
+              detail: tr(
+                'Cấp quyền truy cập bộ nhớ để YomiHub đọc truyện, phim và sách trong thư mục cục bộ.',
+              ),
+              retryLabel: tr('Cấp quyền truy cập tệp'),
+              retryIcon: Icons.lock_open_outlined,
+              onRetry: _scan,
+            )
           : _dirs!.isEmpty
           ? Center(
               child: Padding(

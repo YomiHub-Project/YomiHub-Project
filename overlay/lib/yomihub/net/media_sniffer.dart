@@ -24,7 +24,7 @@ class YomiMediaSniffer {
     caseSensitive: false,
   );
 
-  static const _frameScript = r'''
+  static const frameScript = r'''
 (function(){
   if (window.__yhSniff) return; window.__yhSniff = 1;
   // Players that stream through a Service Worker hide the real media
@@ -103,7 +103,7 @@ class YomiMediaSniffer {
         ),
         initialUserScripts: UnmodifiableListView([
           UserScript(
-            source: _frameScript,
+            source: frameScript,
             injectionTime: UserScriptInjectionTime.AT_DOCUMENT_START,
             forMainFrameOnly: false,
           ),
@@ -129,7 +129,7 @@ class YomiMediaSniffer {
         onCreateWindow: (c, action) async => false,
         onLoadStop: (c, u) async {
           try {
-            await c.evaluateJavascript(source: _frameScript);
+            await c.evaluateJavascript(source: frameScript);
           } catch (_) {}
         },
       );

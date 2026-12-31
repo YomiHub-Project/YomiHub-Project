@@ -1,0 +1,573 @@
+import 'dart:async';
+import 'dart:collection';
+import 'dart:convert';
+
+import 'package:flutter/foundation.dart';
+import 'package:flutter_inappwebview/flutter_inappwebview.dart';
+import 'package:http/http.dart' as http;
+import 'package:mangayomi/main.dart' show webViewEnvironment;
+import 'package:mangayomi/models/video.dart' as vid;
+import 'package:mangayomi/services/download_manager/m3u8/m3u8_downloader.dart';
+import 'package:mangayomi/utils/log/logger.dart';
+import 'package:mangayomi/yomihub/net/media_sniffer.dart';
+import 'package:mangayomi/yomihub/player/player_net.dart';
+import 'package:mangayomi/yomihub/player/youtube_link.dart';
+import 'package:mangayomi/yomihub/video/dash_media.dart';
+import 'package:mangayomi/yomihub/video/fmp4_join.dart';
+import 'package:mangayomi/yomihub/video/hls_media.dart';
+
+/// 0.7.6: finds the film a site's web player is playing, so that the app's own
+/// player can show it and it can be downloaded.
+///
+/// The page is left alone: a script notes which streams it asks for, and lists
+/// of parts it puts together by itself (they never have an address of their
+/// own). Every candidate is tried the way the player would open it before it is
+/// handed over. Films under DRM are refused.
+class YomiWebStream {
+  YomiWebStream._();
+
+  static const prefix = 'yhweb:';
+
+  static String pageOf(vid.Video server) =>
+      webPlayerPage(server.url.substring(prefix.length));
+
+  /// YouTube has its own route: its servers stop serving other players.
+  static bool canLookInto(String page) {
+    final host = (Uri.tryParse(page)?.host ?? '').toLowerCase();
+    return host.isNotEmpty &&
+        !RegExp(r'(^|\.)(youtube(-nocookie)?\.com|youtu\.be)$').hasMatch(host);
+  }
+
+  static final _found = <String, (vid.Video, DateTime)>{};
+  static final _webOnly = <String>{};
+
+  /// Stream addresses carry tokens that run out.
+  @visibleForTesting
+  static Duration keepFor = const Duration(minutes: 10);
+
+  static void remember(String page, vid.Video video) {
+    if (_found.length > 60) _found.remove(_found.keys.first);
+    _found[page] = (video, DateTime.now());
+  }
+
+  static vid.Video? cached(String page) {
+    final hit = _found[page];
+    if (hit == null) return null;
+    if (DateTime.now().difference(hit.$2) < keepFor) return hit.$1;
+    _found.remove(page);
+    return null;
+  }
+
+  /// The app's player could not play what was found on [page]: the site's own
+  /// player keeps this page until the app is started again.
+  static void markWebOnly(String page) {
+    _found.remove(page);
+    _webOnly.add(page);
+  }
+
+  static bool isWebOnly(String page) => _webOnly.contains(page);
+
+  @visibleForTesting
+  static void resetForTest() {
+    _found.clear();
+    _webOnly.clear();
+  }
+
+  static Future<void> _turn = Future.value();
+
+  /// Opens the page of [server] unseen and without sound, for a download.
+  /// Null when nothing playable showed up; [ProtectedFilmException] for DRM.
+  static Future<vid.Video?> resolve(
+    vid.Video server, {
+    Duration timeout = const Duration(seconds: 40),
+  }) async {
+    final page = pageOf(server);
+    if (!canLookInto(page)) return null;
+    final known = cached(page);
+    if (known != null) return known;
+    // One hidden page at a time: each is a browser of its own.
+    final before = _turn;
+    final mine = Completer<void>();
+    _turn = mine.future;
+    await before;
+    HeadlessInAppWebView? web;
+    final done = Completer<vid.Video?>();
+    final finder = YomiWebStreamFinder(
+      quality: server.quality,
+      onFound: (v) {
+        if (!done.isCompleted) done.complete(v);
+      },
+      onProtected: () {
+        if (!done.isCompleted) done.completeError(const ProtectedFilmException());
+      },
+    );
+    try {
+      web = HeadlessInAppWebView(
+        webViewEnvironment: webViewEnvironment,
+        initialSettings: InAppWebViewSettings(
+          mediaPlaybackRequiresUserGesture: false,
+          useShouldInterceptRequest: true,
+          javaScriptCanOpenWindowsAutomatically: false,
+          supportMultipleWindows: false,
+        ),
+        initialUserScripts: UnmodifiableListView([
+          for (final source in const [script, YomiMediaSniffer.frameScript])
+            UserScript(
+              source: source,
+              injectionTime: UserScriptInjectionTime.AT_DOCUMENT_START,
+              forMainFrameOnly: false,
+            ),
+        ]),
+        initialUrlRequest: URLRequest(
+          url: WebUri(page),
+          headers: server.headers,
+        ),
+        onWebViewCreated: finder.attach,
+        shouldInterceptRequest: (c, req) async {
+          finder.onRequest(req.url.toString(), req.headers);
+          return null;
+        },
+        onCreateWindow: (c, action) async => false,
+      );
+      await web.run();
+      final video = await done.future.timeout(timeout, onTimeout: () => null);
+      if (video != null) remember(page, video);
+      return video;
+    } on ProtectedFilmException {
+      rethrow;
+    } catch (e) {
+      AppLogger.log(
+        '[Trình phát web] Không mở được trang ${Uri.tryParse(page)?.host ?? ''} để tìm phim: ${e.runtimeType}',
+        logLevel: LogLevel.warning,
+      );
+      return null;
+    } finally {
+      finder.close();
+      try {
+        await web?.dispose();
+      } catch (_) {}
+      mine.complete();
+    }
+  }
+
+  /// Runs in every frame before the page's own scripts.
+  static const script = r'''
+(function(){
+  if (window.__yhStream) return; window.__yhStream = true;
+  var isTop = window === window.top, sent = {}, count = 0, MAX = 3000000;
+  var MEDIA = /\.(m3u8|m3u|mpd|mp4|m4v|webm|mkv)([?#&\/]|$)|\/hls\/|playlist|master|manifest|videoplayback|mime=video/i;
+  function call(m, n){
+    try { window.flutter_inappwebview.callHandler('yhStream', m); }
+    catch (e) { if (n < 20) setTimeout(function(){ call(m, n + 1); }, 250); }
+  }
+  function tell(m){
+    var k = m.kind + ':' + ('' + (m.url || '')).slice(0, 600) + ':' + (m.text ? m.text.length : 0);
+    if (sent[k] || count > 300) return;
+    sent[k] = 1; count++;
+    m.yh = 'stream'; m.page = location.href; m.ua = navigator.userAgent;
+    call(m, 0);
+    if (!isTop) { try { window.top.postMessage(m, '*'); } catch (e) {} }
+  }
+  if (isTop) window.addEventListener('message', function(e){
+    var d = e.data;
+    if (d && typeof d === 'object' && d.yh === 'stream') call(d, 0);
+  });
+  function full(u, base){ try { return new URL(u, base || document.baseURI).href; } catch (e) { return ''; } }
+  function url(u){
+    try {
+      if (!u || typeof u !== 'string' || !MEDIA.test(u)) return;
+      u = full(u);
+      if (/^https?:/.test(u)) tell({ kind: 'url', url: u });
+    } catch (e) {}
+  }
+  // A list the page made itself: its parts need full addresses.
+  function list(text, from){
+    try {
+      if (typeof text !== 'string' || text.length > MAX || !/^\s*#EXTM3U/.test(text)) return;
+      var base = from && /^https?:/.test(from) ? from : '';
+      var whole = function(u){ return /^(https?|data):/.test(u) ? u : (base ? full(u, base) : ''); };
+      var ok = true;
+      var out = text.split(/\r?\n/).map(function(l){
+        var t = l.trim();
+        if (!t) return '';
+        if (t.charAt(0) !== '#') { var w = whole(t); if (!w) ok = false; return w; }
+        return t.replace(/URI="([^"]*)"/g, function(a, u){ var w = whole(u); if (!w) ok = false; return 'URI="' + w + '"'; });
+      }).join('\n');
+      if (ok) tell({ kind: 'list', url: base, text: out });
+    } catch (e) {}
+  }
+  function bytes(b, from){
+    try {
+      var u = b instanceof ArrayBuffer ? new Uint8Array(b) : new Uint8Array(b.buffer, b.byteOffset, b.byteLength);
+      if (u.length < 8 || u.length > MAX || u[0] !== 35 || u[1] !== 69 || u[2] !== 88 || u[3] !== 84) return;
+      list(decode.call(new TextDecoder(), u), from);
+    } catch (e) {}
+  }
+  function wrap(obj, name, before, after){
+    try {
+      var o = obj[name];
+      if (typeof o !== 'function') return;
+      obj[name] = new Proxy(o, { apply: function(f, self, args){
+        if (before) { try { before(self, args); } catch (e) {} }
+        var r = Reflect.apply(f, self, args);
+        if (after) { try { after(self, args, r); } catch (e) {} }
+        return r;
+      } });
+    } catch (e) {}
+  }
+  var decode = window.TextDecoder ? TextDecoder.prototype.decode : null;
+  wrap(window, 'fetch', function(s, a){ url(typeof a[0] === 'string' ? a[0] : (a[0] && (a[0].url || a[0].href))); });
+  wrap(XMLHttpRequest.prototype, 'open', function(x, a){
+    url('' + a[1]);
+    x.addEventListener('load', function(){
+      try {
+        if (x.responseType === '' || x.responseType === 'text') { if (x.responseText.slice(0, 40).indexOf('#EXTM3U') >= 0) list(x.responseText, x.responseURL); }
+        else if (x.responseType === 'arraybuffer' && x.response) bytes(x.response, x.responseURL);
+      } catch (e) {}
+    });
+  });
+  if (window.Response) {
+    wrap(Response.prototype, 'text', null, function(s, a, r){ r.then(function(t){ list(t, s.url); }, function(){}); });
+    wrap(Response.prototype, 'arrayBuffer', null, function(s, a, r){ r.then(function(b){ bytes(b, s.url); }, function(){}); });
+  }
+  if (decode) wrap(TextDecoder.prototype, 'decode', null, function(s, a, r){ if (r && r.length > 40 && r.charCodeAt(0) === 35) list(r, ''); });
+  wrap(window, 'atob', null, function(s, a, r){ if (r && r.length > 40 && r.charCodeAt(0) === 35) list(r, ''); });
+  wrap(URL, 'createObjectURL', function(s, a){
+    var b = a[0];
+    if (b instanceof Blob && b.size > 40 && b.size < MAX) {
+      b.slice(0, 40).text().then(function(h){ if (/^\s*#EXTM3U/.test(h)) b.text().then(function(t){ list(t, ''); }); });
+    }
+  });
+  // DRM in use, not only asked about.
+  if (window.HTMLMediaElement) wrap(HTMLMediaElement.prototype, 'setMediaKeys', function(s, a){ if (a[0]) tell({ kind: 'drm' }); });
+  document.addEventListener('encrypted', function(){ tell({ kind: 'drm' }); }, true);
+  var n = 0;
+  var t = setInterval(function(){
+    if (++n > 90) clearInterval(t);
+    try {
+      document.querySelectorAll('video').forEach(function(v){
+        [v.currentSrc, v.src].concat(Array.from(v.querySelectorAll('source')).map(function(s){ return s.src; })).forEach(function(u){
+          if (u && /^https?:/.test(u)) tell({ kind: 'url', url: u, video: true });
+        });
+        v.querySelectorAll('track').forEach(function(k){
+          if (k.src && /^(subtitles|captions)?$/.test(k.kind || '')) tell({ kind: 'sub', url: k.src, label: k.label || k.srclang || '' });
+        });
+      });
+      if (window.jwplayer) {
+        var p = window.jwplayer(), it = p && p.getPlaylistItem && p.getPlaylistItem();
+        if (it) {
+          [it.file].concat((it.sources || []).map(function(s){ return s.file; })).forEach(url);
+          (it.tracks || []).forEach(function(k){ if (k.file && /^(captions|subtitles)$/.test(k.kind || 'captions')) tell({ kind: 'sub', url: full(k.file), label: k.label || '' }); });
+        }
+      }
+    } catch (e) {}
+  }, 1000);
+})();
+''';
+}
+
+/// What one candidate turned out to be.
+enum WebStreamKind { film, clip, no }
+
+/// Gathers what one page asks for and tries it, one after the other.
+class YomiWebStreamFinder {
+  YomiWebStreamFinder({
+    required this.quality,
+    required this.onFound,
+    this.onProtected,
+    Future<WebStreamKind> Function(String url, Map<String, String> headers)?
+    probe,
+    Future<String> Function(String url)? cookies,
+    this.clipPatience = const Duration(seconds: 10),
+  }) : _probe = probe ?? probeWebStream,
+       _cookies = cookies ?? _webViewCookies;
+
+  final String quality;
+  final void Function(vid.Video video) onFound;
+  final VoidCallback? onProtected;
+
+  /// A short video may be an advert before the film. It is only taken when
+  /// nothing longer shows up for this long.
+  final Duration clipPatience;
+  final Future<WebStreamKind> Function(String, Map<String, String>) _probe;
+  final Future<String> Function(String) _cookies;
+
+  final _seen = <String>{};
+  final _queue = Queue<({String url, String page, String ua})>();
+  final _requestHeaders = <String, Map<String, String>>{};
+  final _subtitles = <String, vid.Track>{};
+  bool _busy = false, _over = false;
+  Timer? _clipTimer;
+  vid.Video? _clip;
+
+  static final _ignore = RegExp(
+    r'googlesyndication|doubleclick|google-analytics|googletagmanager|'
+    r'(^|[/._-])(vast|vpaid|preroll|midroll|adserver|ads?)([/._?-]|$)|'
+    r'\.(jpe?g|png|gif|webp|svg|css|js|woff2?|vtt|srt|ts|m4s|key)([?#]|$)',
+    caseSensitive: false,
+  );
+  static final _media = RegExp(
+    r'\.(m3u8|m3u|mpd|mp4|m4v|webm|mkv)([?#&/]|$)|/hls/|playlist|master|'
+    r'manifest|videoplayback|mime=video',
+    caseSensitive: false,
+  );
+
+  void attach(InAppWebViewController controller) {
+    controller.addJavaScriptHandler(
+      handlerName: 'yhStream',
+      callback: (args) {
+        if (args.isNotEmpty) onMessage(args.first);
+        return null;
+      },
+    );
+  }
+
+  void close() {
+    _over = true;
+    _clipTimer?.cancel();
+    _queue.clear();
+  }
+
+  /// Android shows every request with the headers the page really sent.
+  void onRequest(String url, Map<String, String>? headers) {
+    if (_over || !_media.hasMatch(url) || _ignore.hasMatch(url)) return;
+    final kept = <String, String>{
+      for (final e in (headers ?? const <String, String>{}).entries)
+        if (const {
+          'referer',
+          'origin',
+          'user-agent',
+        }.contains(e.key.toLowerCase()))
+          e.key: e.value,
+    };
+    if (kept.isEmpty) return;
+    if (_requestHeaders.length > 200) _requestHeaders.clear();
+    _requestHeaders[url] = kept;
+  }
+
+  void onMessage(Object? message) {
+    if (_over || message is! Map) return;
+    final url = '${message['url'] ?? ''}';
+    final page = '${message['page'] ?? ''}';
+    final ua = '${message['ua'] ?? ''}';
+    switch (message['kind']) {
+      case 'drm':
+        close();
+        onProtected?.call();
+      case 'sub':
+        if (url.startsWith('http') && !url.contains('thumb')) {
+          final label = '${message['label'] ?? ''}'.trim();
+          _subtitles[url] = vid.Track(
+            file: url,
+            label: label.isEmpty ? 'Sub ${_subtitles.length + 1}' : label,
+          );
+        }
+      case 'url':
+        if (_ignore.hasMatch(url) ||
+            !(message['video'] == true || _media.hasMatch(url))) {
+          return;
+        }
+        _add(url, page, ua);
+      case 'list':
+        final text = '${message['text'] ?? ''}';
+        if (!text.contains('#EXTINF') && !text.contains('#EXT-X-STREAM-INF')) {
+          return;
+        }
+        // The address itself comes first: it can be renewed and seeks better.
+        if (url.startsWith('http')) _add(url, page, ua);
+        _add(
+          'data:application/x-mpegurl;base64,${base64Encode(utf8.encode(text))}',
+          page,
+          ua,
+        );
+    }
+  }
+
+  void _add(String url, String page, String ua) {
+    if (_seen.length > 80 || !_seen.add(url)) return;
+    _queue.add((url: url, page: page, ua: ua));
+    unawaited(_work());
+  }
+
+  /// The headers a browser would send for [url] from a frame at [page].
+  static Map<String, String> headersFor(
+    String page,
+    String ua, {
+    Map<String, String>? seen,
+    String cookie = '',
+  }) {
+    final from = Uri.tryParse(page);
+    return {
+      if (from != null && from.scheme.startsWith('http'))
+        'Referer': '${from.origin}/',
+      if (ua.isNotEmpty) 'User-Agent': ua,
+      for (final e in (seen ?? const <String, String>{}).entries)
+        switch (e.key.toLowerCase()) {
+          'referer' => 'Referer',
+          'user-agent' => 'User-Agent',
+          'origin' => 'Origin',
+          _ => e.key,
+        }: e.value,
+      if (cookie.isNotEmpty) 'Cookie': cookie,
+    };
+  }
+
+  static Future<String> _webViewCookies(String url) async {
+    if (!url.startsWith('http')) return '';
+    try {
+      final all = await CookieManager.instance(
+        webViewEnvironment: webViewEnvironment,
+      ).getCookies(url: WebUri(url));
+      return all.map((c) => '${c.name}=${c.value}').join('; ');
+    } catch (_) {
+      return '';
+    }
+  }
+
+  Future<void> _work() async {
+    if (_busy) return;
+    _busy = true;
+    try {
+      while (_queue.isNotEmpty && !_over) {
+        final c = _queue.removeFirst();
+        final headers = headersFor(
+          c.page,
+          c.ua,
+          seen: _requestHeaders[c.url],
+          cookie: await _cookies(c.url),
+        );
+        var kind = await _probe(c.url, headers);
+        if (kind == WebStreamKind.no && !headers.containsKey('Origin')) {
+          final from = Uri.tryParse(c.page);
+          if (from != null && from.scheme.startsWith('http')) {
+            headers['Origin'] = from.origin;
+            kind = await _probe(c.url, headers);
+          }
+        }
+        if (_over || kind == WebStreamKind.no) continue;
+        final video = vid.Video(c.url, quality, c.url, headers: headers);
+        if (kind == WebStreamKind.film) {
+          _finish(video);
+        } else if (_clip == null) {
+          _clip = video;
+          _clipTimer = Timer(clipPatience, () => _finish(video));
+        }
+      }
+    } on ProtectedFilmException {
+      if (!_over) {
+        close();
+        onProtected?.call();
+      }
+    } finally {
+      _busy = false;
+    }
+  }
+
+  void _finish(vid.Video video) {
+    if (_over) return;
+    close();
+    video.subtitles = _subtitles.values.toList();
+    onFound(video);
+  }
+}
+
+/// Opens [url] the way the app's player and downloader would: the list, then
+/// the first bytes of its first part.
+Future<WebStreamKind> probeWebStream(
+  String url,
+  Map<String, String> headers,
+) async {
+  const timeout = Duration(seconds: 12);
+  Future<({int status, String type, int? total, List<int> body})> get(
+    String u, {
+    int limit = 4 << 20,
+    bool range = false,
+  }) async {
+    final request =
+        http.Request(
+            'GET',
+            Uri.parse(await YomiPlayerNet.resolveNetworkStreamUrl(u, headers)),
+          )
+          ..headers.addAll(headers)
+          ..headers.addAll({if (range) 'Range': 'bytes=0-1023'});
+    final response = await M3u8Downloader.httpClient
+        .send(request)
+        .timeout(timeout);
+    final body = <int>[];
+    await for (final chunk in response.stream.timeout(timeout)) {
+      body.addAll(chunk);
+      if (body.length >= limit) break;
+    }
+    return (
+      status: response.statusCode,
+      type: (response.headers['content-type'] ?? '').toLowerCase(),
+      total:
+          int.tryParse(
+            (response.headers['content-range'] ?? '').split('/').last,
+          ) ??
+          response.contentLength,
+      body: body,
+    );
+  }
+
+  bool media(({int status, String type, int? total, List<int> body}) r) =>
+      (r.status == 200 || r.status == 206) &&
+      r.body.length > 16 &&
+      !r.type.contains('html') &&
+      !r.type.contains('json');
+
+  try {
+    String? text = M3u8Downloader.decodeDataM3u8Uri(url);
+    var base = url;
+    if (text == null) {
+      if (!url.startsWith('http')) return WebStreamKind.no;
+      var r = await get(url, range: true, limit: 1024);
+      if (r.status == 403 &&
+          await YomiPlayerNet.checkNeedsHttp2On403(url, headers: headers)) {
+        r = await get(url, range: true, limit: 1024);
+      }
+      if (!media(r)) return WebStreamKind.no;
+      final head = utf8.decode(r.body, allowMalformed: true).trimLeft();
+      final dash = head.contains('<MPD');
+      if (!head.startsWith('#EXTM3U') && !dash) {
+        final webm = r.body[0] == 0x1A && r.body[1] == 0x45;
+        if (!webm && !looksLikeMp4(r.body)) return WebStreamKind.no;
+        return (r.total ?? 0) > 20 << 20
+            ? WebStreamKind.film
+            : WebStreamKind.clip;
+      }
+      text = utf8.decode((await get(url)).body, allowMalformed: true);
+      if (dash) {
+        final film = parseDashFilm(url, text);
+        final first = await get(film.video.first.url, range: true, limit: 1024);
+        return media(first) ? WebStreamKind.film : WebStreamKind.no;
+      }
+    }
+    for (var depth = 0; depth < 4; depth++) {
+      final variant = selectM3u8VariantUrl(base, text!);
+      if (variant == null) break;
+      base = variant;
+      text =
+          M3u8Downloader.decodeDataM3u8Uri(variant) ??
+          utf8.decode((await get(variant)).body, allowMalformed: true);
+    }
+    final parts = parseHlsParts(base, text!);
+    if (parts.isEmpty) return WebStreamKind.no;
+    if (parts.first.url.startsWith('http') &&
+        !media(await get(parts.first.url, range: true, limit: 1024))) {
+      return WebStreamKind.no;
+    }
+    return hlsSeconds(text) >= 120 || !text.contains('#EXT-X-ENDLIST')
+        ? WebStreamKind.film
+        : WebStreamKind.clip;
+  } on ProtectedFilmException {
+    rethrow;
+  } catch (_) {
+    return WebStreamKind.no;
+  }
+}
+
+/// How long the parts of a list play together.
+double hlsSeconds(String body) => RegExp(r'#EXTINF:\s*([\d.]+)')
+    .allMatches(body)
+    .fold(0, (sum, m) => sum + (double.tryParse(m.group(1)!) ?? 0));

@@ -76,6 +76,7 @@ class ChapterPageDownload extends ConsumerWidget {
         File(p.join(mangaDir.path, "$name.cbz")),
         File(p.join(mangaDir.path, "$chapterName.cbz")),
         File(p.join(mangaDir.path, "$chapterName.mp4")),
+        File(p.join(mangaDir.path, "$chapterName.yhaudio")),
         File(p.join(mangaDir.path, "$name.html")),
       ]);
       final chapterDir = await storageProvider.getMangaChapterDirectory(

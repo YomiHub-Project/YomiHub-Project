@@ -78,6 +78,15 @@ class PlayerOverviewScreen extends StatelessWidget {
                       )),
                     ),
                   SwitchListTile(
+                    secondary: const Icon(Icons.smart_display_outlined),
+                    title: Text(tr('Phát video web bằng trình phát của ứng dụng')),
+                    subtitle: Text(
+                      tr('Tìm luồng phim bên trong trang web của máy chủ rồi phát bằng trình phát của ứng dụng; không được thì giữ trình phát web'),
+                    ),
+                    value: YomiPrefs.get<bool>('webToNative', true),
+                    onChanged: (v) => YomiPrefs.set('webToNative', v),
+                  ),
+                  SwitchListTile(
                     secondary: const Icon(Icons.block),
                     title: Text(tr('Chặn quảng cáo mạng trong trình phát web')),
                     subtitle: Text(

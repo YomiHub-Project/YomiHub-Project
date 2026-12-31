@@ -41,6 +41,24 @@ void resetLibraryBadgeStatsCacheForTest() {
   _cachedDownloadedKey = const <int>{};
 }
 
+/// 0.7.6 (log Xiaomi "object is unsendable"): a closure written inside the
+/// provider takes the provider's Timer and stream along to the other isolate.
+/// Here only the three lists can go.
+Future<Map<int, int>> countDownloadedApart(
+  List<int> allIds,
+  List<int?> mangaIds,
+  Set<int> downloaded,
+) => Isolate.run(
+  () => LibraryChapterStats.countForChapters(allIds, mangaIds, downloaded),
+);
+
+/// 0.7.6: how long to wait after a change. Watching a film saves its place
+/// every few seconds, and each save counted 100 000 chapters again (3 s on the
+/// phone): a slow count now rests ten times as long as it took.
+Duration badgeStatsPause(int lastRunMs) => Duration(
+  milliseconds: lastRunMs < 200 ? 800 : (lastRunMs * 10).clamp(2000, 30000),
+);
+
 /// Thống kê chương của cả thư viện (null khi đang đọc lần đầu).
 final libraryBadgeStatsProvider = StreamProvider<LibraryChapterStats?>((ref) {
   ref.keepAlive();
@@ -55,6 +73,7 @@ final libraryBadgeStatsProvider = StreamProvider<LibraryChapterStats?>((ref) {
   }
   Timer? debounce;
   var busy = false, again = false, disposed = false;
+  var lastRunMs = 0;
 
   Future<void> run({bool onlyDownloads = false}) async {
     if (disposed) return;
@@ -76,9 +95,7 @@ final libraryBadgeStatsProvider = StreamProvider<LibraryChapterStats?>((ref) {
         final mids = _cachedMangaIds!;
         final dl = dlCopy.isEmpty
             ? const <int, int>{}
-            : await Isolate.run(
-                () => LibraryChapterStats.countForChapters(allIds, mids, dlCopy),
-              );
+            : await countDownloadedApart(allIds, mids, dlCopy);
         st = LibraryChapterStats(
           total: prev.total,
           read: prev.read,
@@ -110,9 +127,11 @@ final libraryBadgeStatsProvider = StreamProvider<LibraryChapterStats?>((ref) {
       if (!disposed) ctrl.add(_cachedStats);
     } finally {
       busy = false;
+      lastRunMs = sw.elapsedMilliseconds;
       if (again && !disposed) {
         again = false;
-        unawaited(run());
+        debounce?.cancel();
+        debounce = Timer(badgeStatsPause(lastRunMs), () => run());
       }
     }
   }
@@ -130,8 +149,9 @@ final libraryBadgeStatsProvider = StreamProvider<LibraryChapterStats?>((ref) {
     unawaited(run(onlyDownloads: _cachedStats != null));
   }
   final sub = isar.chapters.watchLazy().listen((_) {
-    debounce?.cancel();
-    debounce = Timer(const Duration(milliseconds: 800), () => run());
+    // Not started over at every change, or a film would put it off for ever.
+    if (debounce?.isActive ?? false) return;
+    debounce = Timer(badgeStatsPause(lastRunMs), () => run());
   });
   ref.onDispose(() {
     disposed = true;

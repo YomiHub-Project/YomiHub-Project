@@ -92,6 +92,7 @@ extension ChapterExtension on Chapter {
         File(p.join(mangaDir.path, "$name.cbz")),
         File(p.join(mangaDir.path, "$chapterName.cbz")),
         File(p.join(mangaDir.path, "$chapterName.mp4")),
+        File(p.join(mangaDir.path, "$chapterName.yhaudio")),
         File(p.join(mangaDir.path, "$name.html")),
         File(p.join(chapterDir!.path, "$chapterName.html")),
         chapterDir,

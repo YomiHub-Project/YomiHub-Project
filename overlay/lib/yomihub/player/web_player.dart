@@ -19,6 +19,11 @@ import 'package:mangayomi/modules/widgets/tv_pill.dart';
 import 'package:mangayomi/utils/platform_utils.dart';
 import 'package:mangayomi/yomihub/player/yomi_pip.dart';
 import 'package:mangayomi/yomihub/player/youtube_link.dart';
+import 'package:mangayomi/yomihub/player/resume_store.dart';
+import 'package:mangayomi/yomihub/player/web_stream.dart';
+import 'package:mangayomi/modules/manga/download/download_page_widget.dart';
+import 'package:mangayomi/utils/extensions/build_context_extensions.dart';
+import 'package:mangayomi/yomihub/prefs/yomi_prefs.dart';
 
 /// YomiHub 0.1.4: plays a server through the site's own web player.
 ///
@@ -39,12 +44,31 @@ class YomiWebPlayer extends StatefulWidget {
 
   /// Where the native player stopped; null = the stored place.
   final Duration? startAt;
+
+  /// 0.7.6: takes the film found inside the page into the app's own player.
+  /// Null when that was tried already.
+  final void Function(vid.Video video, String page)? onStream;
+
+  /// Opens the next (1) or the previous (-1) episode.
+  final void Function(int step)? onNeighbour;
+  final bool hasNext, hasPrevious;
+
+  /// The episode is over; true when the next one should start by itself.
+  final bool Function()? autoNext;
   const YomiWebPlayer({
     super.key,
     required this.episode,
     required this.servers,
     this.startAt,
+    this.onStream,
+    this.onNeighbour,
+    this.hasNext = false,
+    this.hasPrevious = false,
+    this.autoNext,
   });
+
+  /// Whether films found in web pages go to the app's player by themselves.
+  static bool get autoNative => YomiPrefs.get<bool>('webToNative', true);
 
   static bool isWeb(vid.Video v) => v.url.startsWith(prefix);
 
@@ -108,6 +132,45 @@ class _YomiWebPlayerState extends State<YomiWebPlayer> {
   final _playFocus = FocusNode(debugLabel: 'webPlayerPlay');
 
   /// The bar is opened with a tap strip, which a remote cannot reach.
+  /// Position, length and whether it is paused, for the bar.
+  final _bar = ValueNotifier<(double, double, bool)>((0, 0, false));
+  double? _drag;
+  double _speed = 1;
+  YomiWebStreamFinder? _finder;
+  vid.Video? _stream;
+
+  void _look(InAppWebViewController c) {
+    _finder?.close();
+    _stream = null;
+    final page = _url;
+    if (widget.onStream == null || !YomiWebStream.canLookInto(page)) return;
+    _finder = YomiWebStreamFinder(
+      quality: _cur.quality,
+      onFound: (v) {
+        YomiWebStream.remember(page, v);
+        if (!mounted || _c != c) return;
+        AppLogger.log(
+          '[Trình phát web] Tìm thấy luồng phim trong trang ${Uri.tryParse(page)?.host ?? ''} – ${_cur.quality}',
+          logLevel: LogLevel.info,
+        );
+        setState(() => _stream = v);
+        if (YomiWebPlayer.autoNative && !YomiWebPip.inPip.value) _toNative();
+      },
+      onProtected: () => AppLogger.log(
+        '[Trình phát web] Trang ${Uri.tryParse(page)?.host ?? ''} dùng khoá bản quyền (DRM) – chỉ phát được trong trang',
+        logLevel: LogLevel.info,
+      ),
+    )..attach(c);
+  }
+
+  void _toNative() {
+    final v = _stream;
+    if (v == null) return;
+    _post('pause');
+    _saveNow(force: true);
+    widget.onStream?.call(v, _url);
+  }
+
   bool _onRemoteKey(KeyEvent e) {
     if (e is KeyUpEvent || !mounted) return false;
     if (!(ModalRoute.of(context)?.isCurrent ?? true)) return false;
@@ -215,7 +278,10 @@ class _YomiWebPlayerState extends State<YomiWebPlayer> {
       _lastSaveMs = 0;
       _resumed = false;
       _playLogged = false;
+      _stream = null;
     });
+    _finder?.close();
+    _bar.value = (0, 0, false);
     _wait.reset();
     _autoHide();
     _watchSilent();
@@ -262,6 +328,7 @@ class _YomiWebPlayerState extends State<YomiWebPlayer> {
     _afterPip?.cancel();
     HardwareKeyboard.instance.removeHandler(_onRemoteKey);
     _playFocus.dispose();
+    _finder?.close();
     YomiWebPip.inPip.removeListener(_onPip);
     // leaving the web player: the app must not go into PiP on Home any more
     YomiWebPip.setup(auto: false);
@@ -274,6 +341,7 @@ class _YomiWebPlayerState extends State<YomiWebPlayer> {
     // native player does (History tab / Comic-Anime-Novel history in sync).
     _saveNow(force: true);
     _touchHistory(_watch.elapsed.inSeconds);
+    _bar.dispose();
     super.dispose();
   }
 
@@ -399,10 +467,12 @@ class _YomiWebPlayerState extends State<YomiWebPlayer> {
     const v = videos().find(v => v.duration > 0 && isFinite(v.duration));
     if (!v) return;
     if (pendingSeek > 0 && v.readyState >= 1) { try { v.currentTime = pendingSeek; } catch (e) {} pendingSeek = 0; }
-    if (isTop) { try { window.flutter_inappwebview.callHandler('yhPos', v.currentTime, v.duration); } catch (e) {} }
-    else { try { window.top.postMessage({ yh: 'pos', t: v.currentTime, d: v.duration }, '*'); } catch (e) {} }
+    if (isTop) { try { window.flutter_inappwebview.callHandler('yhPos', v.currentTime, v.duration, v.paused, v.ended); } catch (e) {} }
+    else { try { window.top.postMessage({ yh: 'pos', t: v.currentTime, d: v.duration, p: v.paused, e: v.ended }, '*'); } catch (e) {} }
   }
-  setInterval(pos, 5000);
+  setInterval(pos, 1000);
+  document.addEventListener('play', pos, true);
+  document.addEventListener('seeked', pos, true);
   document.addEventListener('pause', pos, true);
   document.addEventListener('ended', pos, true);
   document.addEventListener('loadedmetadata', () => { if (pendingSeek > 0) pos(); }, true);
@@ -410,6 +480,17 @@ class _YomiWebPlayerState extends State<YomiWebPlayer> {
     if (typeof c === 'string' && c.indexOf('skip:') === 0) {
       const v = videos().find(v => v.duration > 0 && isFinite(v.duration));
       if (v) { try { v.currentTime = Math.max(0, Math.min(v.duration - 1, v.currentTime + parseFloat(c.slice(5)))); } catch (e) {} }
+      forward({ yh: 'cmd', c });
+      return;
+    }
+    if (typeof c === 'string' && c.indexOf('speed:') === 0) {
+      for (const v of videos()) { try { v.playbackRate = parseFloat(c.slice(6)) || 1; } catch (e) {} }
+      forward({ yh: 'cmd', c });
+      return;
+    }
+    if (c === 'pause') {
+      userPaused = true;
+      for (const v of videos()) { try { v.pause(); } catch (e) {} }
       forward({ yh: 'cmd', c });
       return;
     }
@@ -440,7 +521,7 @@ class _YomiWebPlayerState extends State<YomiWebPlayer> {
     if (!d || typeof d !== 'object') return;
     if (d.yh === 'cmd') command(d.c);
     else if (d.yh === 'size' && isTop) { try { window.flutter_inappwebview.callHandler('yhSize', d.w, d.h); } catch (x) {} }
-    else if (d.yh === 'pos' && isTop) { try { window.flutter_inappwebview.callHandler('yhPos', d.t, d.d); } catch (x) {} }
+    else if (d.yh === 'pos' && isTop) { try { window.flutter_inappwebview.callHandler('yhPos', d.t, d.d, !!d.p, !!d.e); } catch (x) {} }
   });
   document.addEventListener('pause', (e) => { if (e.isTrusted && e.target && e.target.tagName === 'VIDEO' && started && document.visibilityState === 'visible') userPaused = true; }, true);
   document.addEventListener('playing', (e) => { started = true; userPaused = false; report(); siteMuted(e.target); }, true);
@@ -479,9 +560,15 @@ class _YomiWebPlayerState extends State<YomiWebPlayer> {
       ..duration = (_lastD * 1000).round().toString()
       ..updatedAt = now;
     if (_lastT >= _lastD * 0.85) ep.isRead = true;
+    YomiResumeStore.remember(
+      ep.id,
+      Duration(milliseconds: (_lastT * 1000).round()),
+      Duration(milliseconds: (_lastD * 1000).round()),
+    );
     widget.episode
       ..lastPageRead = ep.lastPageRead
       ..duration = ep.duration
+      ..updatedAt = now
       ..isRead = ep.isRead;
     try {
       chapterRepository.saveSync(ep);
@@ -561,8 +648,21 @@ class _YomiWebPlayerState extends State<YomiWebPlayer> {
     return h > 0 ? '$h:${two(m)}:${two(sec)}' : '${two(m)}:${two(sec)}';
   }
 
-  void _onPos(num t, num d) {
+  bool _endSeen = false;
+
+  void _onPos(num t, num d, {bool paused = false, bool ended = false}) {
     if (d <= 0 || t <= 0 || !d.isFinite) return;
+    _bar.value = (t.toDouble(), d.toDouble(), paused);
+    if (ended && !_endSeen && d > 120 && (_resumed || _savedSec <= 0)) {
+      _endSeen = true;
+      _lastT = t.toDouble();
+      _lastD = d.toDouble();
+      _saveNow(force: true);
+      if (widget.hasNext && (widget.autoNext?.call() ?? false)) {
+        widget.onNeighbour?.call(1);
+      }
+      return;
+    }
     if (!_resumed && _savedSec > 0 && t < 5) return; // not resumed yet
     if (!_playLogged && _lastT > 0 && t > _lastT) {
       _playLogged = true;
@@ -611,6 +711,101 @@ class _YomiWebPlayerState extends State<YomiWebPlayer> {
       // Windows (WebView2): the browser's own floating PiP window
       _post('pip');
     }
+  }
+
+  /// Below the title and not at the bottom, where the site has its own bar.
+  Widget _controls(BuildContext context) {
+    Widget button(IconData icon, String tip, VoidCallback onTap) => IconButton(
+      tooltip: tip,
+      visualDensity: VisualDensity.compact,
+      icon: Icon(icon, color: Colors.white),
+      onPressed: () {
+        _autoHide();
+        onTap();
+      },
+    );
+    return ValueListenableBuilder(
+      valueListenable: _bar,
+      builder: (context, bar, _) {
+        final (t, d, paused) = bar;
+        final at = _drag ?? t;
+        return Row(
+          children: [
+            if (widget.hasPrevious)
+              button(
+                Icons.skip_previous,
+                context.l10n.previous(context.l10n.episode),
+                () => widget.onNeighbour?.call(-1),
+              ),
+            if (d > 0) button(Icons.replay_10, '-10 s', () => _post('skip:-10')),
+            IconButton(
+              focusNode: _playFocus,
+              autofocus: isTv,
+              tooltip: tr('Phát'),
+              icon: Icon(
+                d > 0 && !paused ? Icons.pause : Icons.play_arrow,
+                color: Colors.white,
+              ),
+              onPressed: () {
+                _autoHide();
+                _post(isTv || d > 0 ? 'toggle' : 'play');
+              },
+            ),
+            if (d > 0) button(Icons.forward_10, '+10 s', () => _post('skip:10')),
+            if (widget.hasNext)
+              button(
+                Icons.skip_next,
+                context.l10n.next_episode,
+                () => widget.onNeighbour?.call(1),
+              ),
+            if (d > 0) ...[
+              Text(
+                '${_fmt(at)} / ${_fmt(d)}',
+                style: const TextStyle(color: Colors.white, fontSize: 12),
+              ),
+              Expanded(
+                // The remote seeks with left and right while the bar is hidden.
+                child: ExcludeFocus(
+                  excluding: isTv,
+                  child: Slider(
+                    value: at.clamp(0, d),
+                    max: d,
+                    onChanged: (v) {
+                      _autoHide();
+                      setState(() => _drag = v);
+                    },
+                    onChangeEnd: (v) {
+                      _post('seek:${v.toStringAsFixed(1)}');
+                      _bar.value = (v, d, paused);
+                      setState(() => _drag = null);
+                    },
+                  ),
+                ),
+              ),
+              PopupMenuButton<double>(
+                tooltip: context.l10n.playback_speed,
+                initialValue: _speed,
+                onSelected: (v) {
+                  setState(() => _speed = v);
+                  _post('speed:$v');
+                },
+                itemBuilder: (_) => [
+                  for (final v in const [0.5, 0.75, 1.0, 1.25, 1.5, 1.75, 2.0])
+                    PopupMenuItem(value: v, child: Text('${v}x')),
+                ],
+                child: Padding(
+                  padding: const EdgeInsets.all(8),
+                  child: Text(
+                    '${_speed}x',
+                    style: const TextStyle(color: Colors.white),
+                  ),
+                ),
+              ),
+            ],
+          ],
+        );
+      },
+    );
   }
 
   bool _sameSite(String a, String b) {
@@ -670,7 +865,8 @@ class _YomiWebPlayerState extends State<YomiWebPlayer> {
               useShouldOverrideUrlLoading: true,
               // AdBlock lists (AdGuard, EasyList, ABPVN…) on sub-resources;
               // the built-in ad hosts are also blocked natively
-              useShouldInterceptRequest: block && Platform.isAndroid,
+              useShouldInterceptRequest:
+                  Platform.isAndroid && (block || widget.onStream != null),
               contentBlockers: block ? YomiAdBlock.contentBlockers() : [],
             ),
             initialUserScripts: UnmodifiableListView([
@@ -682,6 +878,12 @@ class _YomiWebPlayerState extends State<YomiWebPlayer> {
                 injectionTime: UserScriptInjectionTime.AT_DOCUMENT_START,
                 forMainFrameOnly: false,
               ),
+              if (widget.onStream != null && YomiWebStream.canLookInto(_url))
+                UserScript(
+                  source: YomiWebStream.script,
+                  injectionTime: UserScriptInjectionTime.AT_DOCUMENT_START,
+                  forMainFrameOnly: false,
+                ),
               UserScript(
                 source: _frameScript,
                 injectionTime: UserScriptInjectionTime.AT_DOCUMENT_END,
@@ -696,6 +898,7 @@ class _YomiWebPlayerState extends State<YomiWebPlayer> {
             ]),
             onWebViewCreated: (c) {
               _c = c;
+              _look(c);
               c.addJavaScriptHandler(
                 handlerName: 'yhPos',
                 callback: (a) {
@@ -703,6 +906,8 @@ class _YomiWebPlayerState extends State<YomiWebPlayer> {
                   _onPos(
                     (a.isNotEmpty ? a[0] : 0) as num,
                     (a.length > 1 ? a[1] : 0) as num,
+                    paused: a.length > 2 && a[2] == true,
+                    ended: a.length > 3 && a[3] == true,
                   );
                   return null;
                 },
@@ -723,7 +928,13 @@ class _YomiWebPlayerState extends State<YomiWebPlayer> {
                 },
               );
             },
-            shouldInterceptRequest: (c, r) async => YomiAdBlock.intercept(_url, r.url.toString()),
+            shouldInterceptRequest: (c, r) async {
+              final blocked = YomiAdBlock.intercept(_url, r.url.toString());
+              if (blocked == null) {
+                _finder?.onRequest(r.url.toString(), r.headers);
+              }
+              return blocked;
+            },
             onCreateWindow: (c, a) async => false, // no pop-ups
             shouldOverrideUrlLoading: (c, a) async {
               final u = a.request.url?.toString() ?? '';
@@ -787,7 +998,10 @@ class _YomiWebPlayerState extends State<YomiWebPlayer> {
                 child: Container(
                   color: Colors.black54,
                   padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 4),
-                  child: Row(
+                  child: Column(
+                    mainAxisSize: MainAxisSize.min,
+                    children: [
+                  Row(
                     children: [
                       IconButton(
                         icon: const Icon(Icons.arrow_back, color: Colors.white),
@@ -801,6 +1015,20 @@ class _YomiWebPlayerState extends State<YomiWebPlayer> {
                           style: const TextStyle(color: Colors.white),
                         ),
                       ),
+                      if (_stream != null)
+                        IconButton(
+                          tooltip: tr('Phát bằng trình phát của ứng dụng'),
+                          icon: const Icon(
+                            Icons.smart_display_outlined,
+                            color: Colors.white,
+                          ),
+                          onPressed: _toNative,
+                        ),
+                      if (YomiWebStream.canLookInto(_url))
+                        IconTheme(
+                          data: const IconThemeData(color: Colors.white),
+                          child: ChapterPageDownload(chapter: widget.episode),
+                        ),
                       if (YomiPip.showButton)
                         IconButton(
                           tooltip: tr('Hình trong hình'),
@@ -810,13 +1038,6 @@ class _YomiWebPlayerState extends State<YomiWebPlayer> {
                           ),
                           onPressed: _pip,
                         ),
-                      IconButton(
-                        focusNode: _playFocus,
-                        autofocus: isTv,
-                        tooltip: tr('Phát'),
-                        icon: const Icon(Icons.play_arrow, color: Colors.white),
-                        onPressed: () => _post(isTv ? 'toggle' : 'play'),
-                      ),
                       Flexible(
                         child: SingleChildScrollView(
                           scrollDirection: Axis.horizontal,
@@ -835,6 +1056,9 @@ class _YomiWebPlayerState extends State<YomiWebPlayer> {
                           ),
                         ),
                       ),
+                    ],
+                  ),
+                  _controls(context),
                     ],
                   ),
                 ),

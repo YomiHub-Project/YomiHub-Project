@@ -81,6 +81,8 @@ import 'package:mangayomi/yomihub/merge/chapter_origins.dart';
 import 'package:mangayomi/utils/platform_utils.dart';
 import 'package:mangayomi/yomihub/player/yomi_pip.dart';
 import 'package:mangayomi/yomihub/player/rejected_seek.dart';
+import 'package:mangayomi/yomihub/player/web_stream.dart';
+import 'package:mangayomi/modules/manga/download/download_page_widget.dart';
 import 'package:mangayomi/yomihub/player/sponsorblock.dart';
 import 'package:mangayomi/yomihub/i18n/yomi_tr.dart';
 import 'package:mangayomi/yomihub/player/yomi_mini_player.dart';
@@ -118,6 +120,62 @@ class _AnimePlayerViewState extends riv.ConsumerState<AnimePlayerView> {
   /// with Navigator, kept the player in its list and built it again later.
   List<vid.Video>? _webServers;
   Duration? _webStart;
+
+  /// 0.7.6: the film found inside the site's web player, and its page. It is
+  /// tried once: when it fails, the site's player keeps the episode.
+  vid.Video? _streamOfPage;
+  String? _streamPage;
+  bool _streamTried = false;
+
+  Widget _webPlayer(Chapter episode, List<vid.Video> servers, Duration? at) {
+    final c = ref.read(animeStreamControllerProvider(episode: episode).notifier);
+    var hasNext = false, hasPrevious = false;
+    try {
+      hasNext = c.hasNextEpisode;
+      hasPrevious = c.hasPreviousEpisode;
+    } catch (_) {}
+    return YomiWebPlayer(
+      episode: episode,
+      servers: servers,
+      startAt: at,
+      hasNext: hasNext,
+      hasPrevious: hasPrevious,
+      onNeighbour: (step) {
+        if (!mounted) return;
+        _episodeReplacementInProgress = true;
+        final next = step > 0 ? c.getNextEpisode() : c.getPrevEpisode();
+        pushReplacementMangaReaderView(context: context, chapter: next);
+      },
+      autoNext: () => ref.read(autoPlayNextEpisodeProvider),
+      onStream: _streamTried
+          ? null
+          : (video, page) {
+              if (!mounted) return;
+              botToast(tr('Phát bằng trình phát của ứng dụng'), second: 2);
+              setState(() {
+                _streamOfPage = video;
+                _streamPage = page;
+                _streamTried = true;
+                _webServers = null;
+                _webStart = null;
+              });
+            },
+    );
+  }
+
+  /// The stream of a page found a moment ago (going back to an episode).
+  void _useKnownStream(List<vid.Video> servers) {
+    if (_streamTried || !YomiWebPlayer.autoNative) return;
+    for (final s in servers) {
+      final page = YomiWebStream.pageOf(s);
+      final known = YomiWebStream.cached(page);
+      if (known == null) continue;
+      _streamOfPage = known;
+      _streamPage = page;
+      _streamTried = true;
+      return;
+    }
+  }
 
   @override
   void initState() {
@@ -202,11 +260,7 @@ class _AnimePlayerViewState extends riv.ConsumerState<AnimePlayerView> {
     }
     final handedOver = _webServers;
     if (handedOver != null) {
-      return YomiWebPlayer(
-        episode: episode,
-        servers: handedOver,
-        startAt: _webStart,
-      );
+      return _webPlayer(episode, handedOver, _webStart);
     }
     final defaultSubtitleLang = ref.watch(defaultSubtitleLangStateProvider);
     ref.listen(getVideoListProvider(episode: episode), (previous, next) {
@@ -266,7 +320,16 @@ class _AnimePlayerViewState extends riv.ConsumerState<AnimePlayerView> {
         final playable = videos.where((v) => !YomiWebPlayer.isWeb(v)).toList();
         YomiWebPlayer.pending = webServers;
         if (playable.isEmpty && webServers.isNotEmpty) {
-          return YomiWebPlayer(episode: episode, servers: webServers);
+          if (!_streamTried &&
+              webServers.every(
+                (s) => YomiWebStream.isWebOnly(YomiWebStream.pageOf(s)),
+              )) {
+            _streamTried = true;
+          }
+          _useKnownStream(webServers);
+          if (_streamOfPage == null) {
+            return _webPlayer(episode, webServers, null);
+          }
         }
 
         return AnimeStreamPage(
@@ -274,7 +337,7 @@ class _AnimePlayerViewState extends riv.ConsumerState<AnimePlayerView> {
             defaultSubtitleLang.toLanguageTag(),
           ),
           episode: episode,
-          videos: playable,
+          videos: [?_streamOfPage, ...playable],
           isLocal: isLocal,
           isTorrent: infoHashList.isNotEmpty,
           infoHashList: infoHashList,
@@ -286,7 +349,11 @@ class _AnimePlayerViewState extends riv.ConsumerState<AnimePlayerView> {
           },
           onWebPlayer: (servers, at) {
             if (!mounted) return;
+            final page = _streamPage;
+            if (page != null) YomiWebStream.markWebOnly(page);
             setState(() {
+              _streamOfPage = null;
+              _streamPage = null;
               _webServers = servers;
               _webStart = at;
             });
@@ -298,6 +365,7 @@ class _AnimePlayerViewState extends riv.ConsumerState<AnimePlayerView> {
         if (serversData.isRefreshing || serversData.isReloading) {
           return _buildLoading();
         }
+        final denied = error is LocalFilmDeniedException;
         return Scaffold(
           backgroundColor: Theme.of(context).scaffoldBackgroundColor,
           appBar: AppBar(
@@ -317,9 +385,21 @@ class _AnimePlayerViewState extends riv.ConsumerState<AnimePlayerView> {
           // not also ask for it; it stays reachable with the d-pad.
           body: ErrorState(
             autofocusRetry: false,
-            detail: error.toString(),
-            onRetry: () =>
-                ref.invalidate(getVideoListProvider(episode: episode)),
+            message: denied ? tr('Chưa có quyền truy cập tệp cục bộ') : null,
+            detail: denied
+                ? tr(
+                    'Cấp quyền truy cập bộ nhớ để YomiHub đọc truyện, phim và sách trong thư mục cục bộ.',
+                  )
+                : error.toString(),
+            retryLabel: denied ? tr('Cấp quyền truy cập tệp') : null,
+            retryIcon: denied ? Icons.lock_open_outlined : Icons.refresh,
+            onRetry: () async {
+              if (denied) {
+                await StorageProvider().requestPermission(force: true);
+                if (!mounted) return;
+              }
+              ref.invalidate(getVideoListProvider(episode: episode));
+            },
           ),
         );
       },
@@ -1736,7 +1816,8 @@ mp.register_script_message('call_button_${button.id}_long', button${button.id}lo
       _finishYhErrSwitch(msg);
     });
     // 0.7.2: nút Đổi máy chủ trên khung "Không phát được video"
-    YhPlayerOpenState.nextServer = widget.videos.length > 1
+    YhPlayerOpenState.nextServer =
+        widget.videos.length > 1 || YomiWebPlayer.pending.isNotEmpty
         ? () {
             _yhFailed.clear();
             _yhLocalRetryDone = false;
@@ -4032,6 +4113,12 @@ mp.register_script_message('call_button_${button.id}_long', button${button.id}lo
     return Row(
       mainAxisSize: MainAxisSize.min,
       children: [
+        // 0.7.6: what plays here can be kept.
+        if (!widget.isLocal && !widget.isTorrent)
+          IconTheme(
+            data: const IconThemeData(color: Colors.white),
+            child: ChapterPageDownload(chapter: widget.episode),
+          ),
         // Quality shortcut pill
         if (hasMultipleVideos)
           Padding(

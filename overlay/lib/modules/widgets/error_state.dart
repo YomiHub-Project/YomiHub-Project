@@ -18,6 +18,8 @@ class ErrorState extends StatelessWidget {
     this.message,
     this.detail,
     this.onRetry,
+    this.retryLabel,
+    this.retryIcon = Icons.refresh,
     this.compact = false,
     this.autofocusRetry,
   });
@@ -31,6 +33,10 @@ class ErrorState extends StatelessWidget {
 
   /// Omitted when the caller has nothing useful to re-run.
   final VoidCallback? onRetry;
+
+  /// For an action that is more than trying again, such as asking for a right.
+  final String? retryLabel;
+  final IconData retryIcon;
 
   /// Tightens the padding for use inside a list or a sheet rather than as a
   /// whole page.
@@ -93,8 +99,8 @@ class ErrorState extends StatelessWidget {
                 // on the screen takes focus straight away.
                 autofocus: autofocusRetry ?? isTv,
                 onPressed: onRetry,
-                icon: const Icon(Icons.refresh),
-                label: Text(l10n.retry),
+                icon: Icon(retryIcon),
+                label: Text(retryLabel ?? l10n.retry),
               ),
             ],
           ],

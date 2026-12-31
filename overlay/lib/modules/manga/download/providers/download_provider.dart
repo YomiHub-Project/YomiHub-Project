@@ -36,6 +36,8 @@ import 'package:mangayomi/utils/localized_message.dart';
 import 'package:mangayomi/utils/reg_exp_matcher.dart';
 import 'package:mangayomi/utils/utils.dart';
 import 'package:mangayomi/yomihub/i18n/yomi_tr.dart';
+import 'package:mangayomi/yomihub/player/web_stream.dart';
+import 'package:mangayomi/yomihub/video/hls_media.dart';
 import 'package:mangayomi/yomihub/notify/notification_center.dart' show YhNoticeKind;
 import 'package:path/path.dart' as p;
 import 'package:riverpod_annotation/riverpod_annotation.dart';
@@ -154,6 +156,36 @@ Future<void> downloadChapter(
     bool nonM3U8File = false;
     // One per server, in the order the source lists them.
     var m3u8Downloaders = <M3u8Downloader>[];
+    var startDeadline = DateTime.now().add(const Duration(seconds: 45));
+    // 0.7.6: servers that are only a web page. The film is looked for inside
+    // the page, when no other server of the episode can be downloaded.
+    var webServers = <Video>[];
+    Future<Video?> filmFromWeb() async {
+      Object? protected;
+      while (webServers.isNotEmpty) {
+        final server = webServers.removeAt(0);
+        if (isDownloadCancelled(chapter)) return null;
+        startDeadline = DateTime.now().add(const Duration(minutes: 5));
+        try {
+          final film = await YomiWebStream.resolve(server);
+          if (film != null) return film;
+        } on ProtectedFilmException catch (e) {
+          protected = e;
+        }
+      }
+      if (protected != null) throw protected;
+      return null;
+    }
+
+    M3u8Downloader listDownloader(Video video) => M3u8Downloader(
+      m3u8Url: video.url,
+      downloadDir: chapterDirectory.path,
+      headers: video.headers ?? {},
+      subtitles: video.subtitles,
+      subDownloadDir: subtitleDirectoryBase,
+      fileName: p.join(mangaMainDirectory.path, "$chapterName.mp4"),
+      chapter: chapter,
+    );
 
     Future<void> exportCoverFromDownloadedPages() async {
       if (itemType != ItemType.manga) return;
@@ -294,14 +326,32 @@ Future<void> downloadChapter(
               return url.isMediaVideo() || (Uri.tryParse(url)?.path ?? url).isMediaVideo();
             }
 
-            final m3u8Urls = value.$1
+            webServers = [
+              for (final v in value.$1)
+                if (v.url.startsWith(YomiWebStream.prefix) &&
+                    YomiWebStream.canLookInto(YomiWebStream.pageOf(v)))
+                  v,
+            ];
+            var servers = [
+              for (final v in value.$1)
+                if (!v.url.startsWith(YomiWebStream.prefix)) v,
+            ];
+            if (servers.isEmpty && value.$1.isNotEmpty) {
+              servers = [?await filmFromWeb()];
+              if (servers.isEmpty) {
+                startFailure = tr('Không tìm thấy phim trong trang web của máy chủ này');
+                return;
+              }
+            }
+
+            final m3u8Urls = servers
                 .where(
                   (element) =>
                       isM3u8Url(element.url) ||
                       isM3u8Url(element.originalUrl),
                 )
                 .toList();
-            final nonM3u8Urls = value.$1
+            final nonM3u8Urls = servers
                 .where((element) => isDirectVideoUrl(element.url) || isDirectVideoUrl(element.originalUrl))
                 .toList();
 
@@ -311,11 +361,11 @@ Future<void> downloadChapter(
             } else if (m3u8Urls.isNotEmpty) {
               nonM3U8File = false;
               hasM3U8File = true;
-            } else if (value.$1.isNotEmpty) {
-              final fallbackHasM3u8 = value.$1.any((e) => isM3u8Url(e.url) || isM3u8Url(e.originalUrl) || e.url.contains(".m3u") || e.originalUrl.contains(".m3u"));
+            } else if (servers.isNotEmpty) {
+              final fallbackHasM3u8 = servers.any((e) => isM3u8Url(e.url) || isM3u8Url(e.originalUrl) || e.url.contains(".m3u") || e.originalUrl.contains(".m3u"));
               if (fallbackHasM3u8 ||
                   (await Future.wait([
-                    for (final video in value.$1.take(4))
+                    for (final video in servers.take(4))
                       M3u8Downloader.answersWithPlaylist(
                         video.url,
                         video.headers,
@@ -330,26 +380,14 @@ Future<void> downloadChapter(
             }
 
             final List<Video> videosUrls = nonM3U8File
-                ? (nonM3u8Urls.isNotEmpty ? nonM3u8Urls : value.$1)
-                : (m3u8Urls.isNotEmpty ? m3u8Urls : value.$1);
+                ? (nonM3u8Urls.isNotEmpty ? nonM3u8Urls : servers)
+                : (m3u8Urls.isNotEmpty ? m3u8Urls : servers);
 
             if (videosUrls.isNotEmpty) {
               subtitles = videosUrls.first.subtitles;
               if (hasM3U8File) {
                 m3u8Downloaders = [
-                  for (final video in videosUrls)
-                    M3u8Downloader(
-                      m3u8Url: video.url,
-                      downloadDir: chapterDirectory.path,
-                      headers: video.headers ?? {},
-                      subtitles: video.subtitles,
-                      subDownloadDir: subtitleDirectoryBase,
-                      fileName: p.join(
-                        mangaMainDirectory.path,
-                        "$chapterName.mp4",
-                      ),
-                      chapter: chapter,
-                    ),
+                  for (final video in videosUrls) listDownloader(video),
                 ];
               } else {
                 pageUrls = [PageUrl(videosUrls.first.url)];
@@ -361,7 +399,9 @@ Future<void> downloadChapter(
             }
           })
           .catchError((Object e) {
-            startFailure = "Failed to load the video list: $e";
+            startFailure = e is ProtectedFilmException
+                ? '$e'
+                : "Failed to load the video list: $e";
           });
     } else if (itemType == ItemType.novel && chapter.url != null) {
       final manga = chapter.manga.value!;
@@ -391,7 +431,6 @@ Future<void> downloadChapter(
     // Wait for the source to resolve pages/video — but never forever. Bail on
     // a recorded failure or after a timeout so a bad/unmatched URL surfaces an
     // error instead of a silent, endless stall.
-    final startDeadline = DateTime.now().add(const Duration(seconds: 45));
     await Future.doWhile(() async {
       await Future.delayed(const Duration(seconds: 1));
       if (isOk == true || startFailure != null) {
@@ -560,7 +599,8 @@ Future<void> downloadChapter(
         await setProgress(DownloadProgress(1, 1, itemType, isCompleted: true));
       }
     } else if (hasM3U8File) {
-      for (final (i, downloader) in m3u8Downloaders.indexed) {
+      for (var i = 0; i < m3u8Downloaders.length; i++) {
+        final downloader = m3u8Downloaders[i];
         try {
           lastPersistedPercent = -1;
           await downloader.download((progress) {
@@ -571,10 +611,13 @@ Future<void> downloadChapter(
           }
           break;
         } catch (e) {
-          if (i == m3u8Downloaders.length - 1 ||
-              isStorageFull(e) ||
-              isDownloadCancelled(chapter)) {
-            rethrow;
+          if (isStorageFull(e) || isDownloadCancelled(chapter)) rethrow;
+          if (i == m3u8Downloaders.length - 1) {
+            final film = await filmFromWeb().catchError((_) => null);
+            if (film == null || !M3u8Downloader.isM3u8Source(film.url)) {
+              rethrow;
+            }
+            m3u8Downloaders.add(listDownloader(film));
           }
           AppLogger.log(
             '[Tải xuống] Máy chủ ${i + 1}/${m3u8Downloaders.length} không tải được tập "${chapter.name}", thử máy chủ kế tiếp: $e',
