@@ -576,7 +576,8 @@ class _YomiWebPlayerState extends State<YomiWebPlayer> {
       if (!pipClick) return;
       if (Date.now() - pipClick > 2500) { pipClick = 0; pipFilm = null; return; }
       e.stopImmediatePropagation();
-      e.preventDefault();
+      // A cancelled pointerdown would keep the mouse events back.
+      if (n.indexOf('pointer') !== 0) e.preventDefault();
       if (n === 'mouseup' && pipFilm) { var v = pipFilm; pipFilm = null; pip(v, false); }
       if (n === 'click') pipClick = 0;
     }, true);
