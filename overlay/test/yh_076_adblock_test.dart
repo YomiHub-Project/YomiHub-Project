@@ -2,6 +2,7 @@
 // and filter-list parse-time sanity check.
 import 'dart:math' show min;
 import 'dart:convert';
+import 'dart:io';
 
 import 'package:flutter_test/flutter_test.dart';
 import 'package:mangayomi/yomihub/browser/adblock.dart';
@@ -58,6 +59,8 @@ void main() {
       expect(s, contains("callHandler('yhAdRules'"));
       expect(s, contains(r"join('\n')"));
       expect(s, isNot(contains('=>')));
+      expect(s, contains(r'close ad|skip ad)\s*$/i'));
+      File('build/yh_adblock_page.js').writeAsStringSync(s);
     });
   });
 

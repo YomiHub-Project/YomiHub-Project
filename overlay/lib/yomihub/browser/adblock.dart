@@ -1005,11 +1005,21 @@ class YomiAdBlock {
       });
     } catch(err) {}
   }
+  // An advert laid over a paused film: its own close button puts it away.
+  var CLOSE = /^\\s*(đóng quảng cáo|tắt quảng cáo|bỏ qua quảng cáo|close ad|skip ad)\\s*\$/i;
+  function closeAds(){
+    try {
+      document.querySelectorAll(window === window.top ? 'button,[role="button"]' : 'button,[role="button"],a,span,div').forEach(function(e){
+        if (e.offsetWidth && e.textContent.length < 40 && CLOSE.test(e.textContent)) e.click();
+      });
+    } catch (err) {}
+  }
+  document.addEventListener('pause', function(){ setTimeout(closeAds, 60); setTimeout(closeAds, 400); setTimeout(closeAds, 1200); }, true);
   var open = window.open;
   window.open = function(u){ try { var s = String(u||''); for (var i=0;i<POP.length;i++){ if (s.indexOf(POP[i])>=0) return null; } } catch(e){} return open.apply(window, arguments); };
   clean();
   setTimeout(clean, 1200);
-  setInterval(clean, 3500);
+  setInterval(function(){ clean(); closeAds(); }, 3500);
 })();
 ${tampermonkeyScript(host)}
 ''';
