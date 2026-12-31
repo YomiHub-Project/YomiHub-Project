@@ -441,7 +441,7 @@ class _YomiWebPlayerState extends State<YomiWebPlayer> {
         // An embedded film gets nothing from the button pressed in the app.
         if (!isTop && !soundAsked) {
           soundAsked = true;
-          askClick(function () { if (!quiet.has(v)) return; quiet.delete(v); v.muted = false; if (v.paused) start(v, none, none); });
+          askClick(function () { if (!quiet.has(v)) return; quiet.delete(v); v.muted = false; if (v.paused) start(v, none, none); }, 'sound');
         }
       }, 150);
     }, 400);
@@ -562,7 +562,12 @@ class _YomiWebPlayerState extends State<YomiWebPlayer> {
   // button. Such a page asks for one; the app clicks once and no site script
   // gets to see it.
   var pipClick = 0, onClick = null;
-  function askClick(then) { onClick = then; pipClick = Date.now(); pipSay('click'); }
+  function askClick(then, why) { onClick = then; pipClick = Date.now(); pipSay('click', why); }
+  function inMiddle(w) {
+    var el = document.elementFromPoint(innerWidth / 2, innerHeight / 2);
+    try { while (w && w.parent !== window && w.parent !== w) w = w.parent; } catch (e) {}
+    return !!(el && w && el.contentWindow === w);
+  }
   function pipSay(s, m) {
     if (isTop) { try { window.flutter_inappwebview.callHandler('yhPip', s, m || '', innerWidth / 2, innerHeight / 2); } catch (e) {} }
     else { try { window.top.postMessage({ yh: 'pip', s: s, m: m || '' }, '*'); } catch (e) {} }
@@ -635,7 +640,12 @@ class _YomiWebPlayerState extends State<YomiWebPlayer> {
     if (!d || typeof d !== 'object') return;
     if (d.yh === 'cmd') command(d.c);
     else if (d.yh === 'size' && isTop) { try { window.flutter_inappwebview.callHandler('yhSize', d.w, d.h); } catch (x) {} }
-    else if (d.yh === 'pip' && isTop) pipSay(String(d.s), String(d.m || ''));
+    else if (d.yh === 'pip' && isTop) {
+      // The click goes to the middle of the window: only for the frame there,
+      // never on an advert or the site's own button.
+      if (d.s !== 'click' || inMiddle(e.source)) pipSay(String(d.s), String(d.m || ''));
+      else if (d.m !== 'sound') pipSay('no', 'covered');
+    }
     else if (d.yh === 'pos' && isTop) {
       // A minute or longer and running: the film, not an advert.
       if (d.d >= 60 && !d.p) filmIn(e.source);
