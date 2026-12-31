@@ -70,7 +70,13 @@ Chủ dự án yêu cầu tạo và duy trì tài liệu này ngày 25/10/2026. 
 - Bản Windows ARM64 thử nghiệm KHÔNG dựng được trên máy này: Flutter 3.47.6 (`build_windows.dart`, `defaultTargetPlatform`) chỉ dựng ARM64 khi máy dựng cũng là Windows ARM64. Máy ARM64 chạy gói x64 qua giả lập của Windows 11 (chưa thử). Muốn làm tiếp cần một máy ARM64 thật hoặc máy ảo ARM64 của GitHub Actions.
 
 
-  - *Kiểm thử:* 18 tệp `overlay/test/yh_076_*`. Kết quả từng nền tảng: CHƯA ĐIỀN (đang dựng).
+  - *Kiểm thử:* 18 tệp `overlay/test/yh_076_*`. Kết quả trên gói cuối (31/12/2026 21:00–21:50):
+  - Android 14 (máy ảo): nâng cấp giữ thư viện. Dark Summoner (AVSub) báo "vsmov.com không trả lời": máy ảo còn bản thử AVSub 0.7.9 cài trước lúc phát hành, trùng số phiên bản nên không được báo cập nhật; cài lại bản trên GitHub thì hết. Bài học: bản thử phải mang số phiên bản khác bản phát hành. Sau đó máy chủ video `storage.googleapiscdn.com` đòi máy ảo xác minh Cloudflare nên không lên hình; Windows và Note 9 cùng mạng thì phát được. Lời nhắc sau 15 giây và nút "Xem trang gốc" chạy đúng.
+  - Windows 11: Setup.exe dựng lại 20:53 xoá đúng `MExtensionServer-v1.0.8-r1.jar`; Nia Liston tập 11 (AVSub) phát sau khoảng 35 giây trong lúc `vsmov.com` bị chặn.
+  - Note 9: Conan (AVSub) phát tiếp tại 10:19, có hình và phụ đề.
+  - Android 6 (máy ảo): nâng cấp từ 0.7.5, đọc CBZ, phim trên máy, cập nhật tiện ích đạt. YouTube trả 403 sau 10 giây rồi chuyển sang trang web; WebView gốc Chromium 44 không hỗ trợ `DOCUMENT_START_SCRIPT`, cầu nối `callHandler` của flutter_inappwebview không có trên trang nên app không biết phim đang phát: phải bấm "Xem trang gốc" và bấm phát trong trang.
+  - Android TV 14 (máy ảo): nâng cấp giữ dữ liệu; phát, tạm dừng, xem tiếp đạt.
+  - Thời gian dựng: điện thoại 35 phút, Android TV 40, Android 6 40, Windows 7, đóng gói Windows 21 (chạy chung với máy ảo).
   - *Giới hạn đã biết:* tập chỉ có trên trang AnimeVietsub phát được trong trang nhưng không tải xuống được, vì trang khoá riêng từng đoạn phim và ứng dụng không phá khoá. Hai máy chủ dữ liệu `anime-api.clubc.org` và `vsmov.com` không ổn định trong ngày kiểm.
 
 - **28/12/2026 – 0.7.5 (0.7.5+10070) – Claude điều phối, Google Antigravity (/swarm r1–r10) và GitHub Copilot (r1–r5) soát chéo:**
