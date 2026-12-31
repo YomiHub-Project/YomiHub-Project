@@ -13,7 +13,7 @@ def brain(k): return glob.glob(f'A.I Brain - Second Brain/{k}_*')[0]
 def edit(p, f):
     s = open(p, encoding='utf-8', newline='').read(); nl = '\r\n' if '\r\n' in s else '\n'
     s = f(s.replace('\r\n', '\n')); assert '<<CHO_CLAUDE>>' not in s and '<<' not in s[-9000:]; open(p, 'w', encoding='utf-8', newline='').write(s.replace('\n', nl))
-row = f'| [0.7.6](https://github.com/YomiHub-Project/YomiHub-Project/releases/tag/v0.7.6) | {build_no} | {t:%d/%m/%Y} | {n} | <<CHO_CLAUDE>> |\n'
+row = f'| [0.7.6](https://github.com/YomiHub-Project/YomiHub-Project/releases/tag/v0.7.6) | {build_no} | {t:%d/%m/%Y} | {n} | Một trình phát chung cho máy chủ web và thường, giấu trang web khi mở phim; chặn quảng cáo AdBlock/uBlock; Hình trong hình; tải đúng mức nét, HLS fMP4 và DASH; sửa thanh điều khiển với S Pen/chuột |\n'
 def b16(s):
     s = re.sub(r'## Đang làm\n.*?\n\n', '## Đang làm\n- Chưa có. Việc để sang bản sau: xem Brain tệp 11.\n\n', s, count=1, flags=re.S)
     if '[0.7.6](' not in s:
@@ -26,19 +26,19 @@ B11 = f'''## Trạng thái bàn giao {t:%d/%m/%Y} – YomiHub 0.7.6 ĐÃ PHÁT H
 - Web: `scripts/release/make_web_076.py`, commit `{web}`. README, TODO, CONTRIBUTING theo mẫu Standard, sinh bằng `make_readme_standard.py`. Kết quả kiểm công khai: `tests/0.7.6/` (chỉ máy ảo).
 - 7 kho plugin đã đồng bộ mã nguồn 0.7.6. APKPure: {apkpure}.
 - Khi đẩy mã: `.gitignore` có `**/build/` nên cần `git add -f` cho `scripts/build/*076*.ps1`.
-- **Để sang bản sau:** <<CHO_CLAUDE>>
-- **Chưa thử:** <<CHO_CLAUDE>>
-- **Chủ dự án làm:** <<CHO_CLAUDE>>
+- **Để sang bản sau:** các điểm rà mã `A8-06a/b`, `A8-09`, `A8-11`, `B8-06`, `B8-07`, `B8-09b`, `C9-04`, `C9-06` (ca hiếm, mô tả trong TECHNICAL_UPDATE_NOTES); giao diện Mangayomi 0.9.96, Isar 4, tách hẳn 7 plugin; bản Microsoft Store (tạm dừng, chỉ làm khi được yêu cầu).
+- **Chưa thử:** cài trực tiếp `.appxbundle` (chủ dự án nói không cần), Windows 10, Windows ARM64, TV Android thật, bản 0.7.6 trên Samsung TV thật, quét QR, WARP/WireGuard/OpenVPN, tải ngoại tuyến trên Note 9.
+- **Chủ dự án làm:** cài chứng chỉ gốc nếu dùng `.appxbundle`; bật chế độ nhà phát triển trên Samsung TV để cài `.wgt`.
 - Dọn máy: {clean}
-- Dữ liệu trên máy trước 0.7.6: `D:\\yh\\sao_luu_may_truoc_076_<<CHO_CLAUDE>>` (không xoá, không đưa lên GitHub).
+- Dữ liệu trên máy trước 0.7.6: `D:\\yh\\sao_luu_may_truoc_076_20261231` (không xoá, không đưa lên GitHub).
 '''
 def b11(s):
     m = re.search(r'^## Trạng thái bàn giao \d{2}/\d{2}/\d{4} – YomiHub 0\.7\.6\b', s, re.M)
     return (s if not m else s[:m.start()]).rstrip() + '\n\n' + B11
 edit(brain(11), b11)
 d = open('audit/audit-0.7.6/antigravity/docs/BRAIN_12_076.md', encoding='utf-8').read().replace('\r\n', '\n')
-d = d[:d.index('- Kết thúc dựng (')] + f'''- <<CHO_CLAUDE>>. {K['build']}.
-- <<CHO_CLAUDE>>. {K['unit']}. Chi tiết: `tests/0.7.6/RESULTS_076.md`.
+d = d[:d.index('- Kết thúc dựng (')] + f'''- Kết thúc dựng 31/12/2026. {K['build']}
+- Kiểm thử: {K['unit']} Chi tiết: `tests/0.7.6/RESULTS_076.md`.
 - {when}: Release `v0.7.6` (id {rid}, {n} tệp), README, web `{web}`, 7 kho plugin. APKPure: {apkpure}. Dọn máy: {clean}
 '''
 def b12(s):

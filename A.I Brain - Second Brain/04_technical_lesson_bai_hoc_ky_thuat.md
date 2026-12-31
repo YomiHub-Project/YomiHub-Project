@@ -394,3 +394,12 @@ un_058_main.ps1) cần hỗ trợ tham số lọc bước (-RunSteps) kết hợ
 - **RAM dưới khoảng 1 GB làm hỏng phép đo:** tiện ích hết giờ 2 phút, máy chủ phân tích Dart tự tắt. Tắt daemon Gradle do mình để lại và chạy từng việc rồi mới kết luận.
 - **Lệnh cần một cú bấm thật (bật tiếng, Hình trong hình) phải xin lại khi bị từ chối**, vì lần đầu thường tới trước khi khung phim phủ kín màn hình. Xin một lần rồi thôi làm phim lúc có tiếng lúc không.
 - **Soi trang thật trong WebView2:** mở bản thử với biến môi trường `WEBVIEW2_ADDITIONAL_BROWSER_ARGUMENTS=--remote-debugging-port=9377`, rồi đọc `http://127.0.0.1:9377/json`. Thấy trạng thái `<video>` trong khung nhúng ngay, không phải dựng lại 8 phút cho mỗi phỏng đoán. Không để cổng này trong bản phát hành.
+
+### Kiểm thử và đóng gói cuối (0.7.6)
+- **Bút S Pen và chuột gửi sự kiện rê trước cú chạm.** Rê làm thanh điều khiển hiện, cú chạm ngay sau đó lại tắt nó. Cú chạm trong 0,7 giây sau khi thanh vừa hiện do rê thì giữ thanh lại (`hoverJustRevealed` ở `mobile.dart`). `adb shell input tap` và scrcpy cũng gửi sự kiện rê, nên tái hiện được mà không cần bút.
+- **Đo thời gian hiện thanh điều khiển bằng video:** quay `screenrecord`, đọc độ sáng một dải điểm ảnh ở thanh tiến trình theo từng khung. Nhìn ảnh chụp không thấy được lỗi 0,4 giây.
+- **Bộ cài chỉ dọn được tệp có trong `uninstall\files.txt`.** Bản trước 0.6.9 không có danh sách này nên MExtensionServer cũ (103 MB) nằm lại qua nhiều lần nâng cấp. Khi đổi tên tệp lớn trong gói phải có bước xoá tên cũ.
+- **Công cụ chạy lệnh của Claude thấy bản sao riêng của HKCU và `%LOCALAPPDATA%`.** Cài thử và đọc registry phải làm từ Terminal của người dùng, nếu không kết quả sai (mục gỡ cài đặt vẫn ghi bản cũ).
+- **Chạy app từ thư mục mới thì Windows hỏi tường lửa** (tiến trình `PickerHost`), hộp này chặn thao tác điều khiển máy. Luôn giải nén bản thử vào `D:\yh\qa074_r8win`.
+- **Thử gói AppX không cần chứng chỉ:** giải nén `.appx` rồi `Add-AppxPackage -Register AppxManifest.xml`. Cách này kiểm nội dung gói, không kiểm chữ ký.
+- **`tizen/tools/test/tv_e2e.mjs` chạy được bằng Chrome máy tính:** `--headless=new --remote-debugging-port=9347 --allow-file-access-from-files --autoplay-policy=no-user-gesture-required`, chờ 4 giây sau khi nối. Thiếu tuỳ chọn tự phát thì bước phát phim hỏng giả.
