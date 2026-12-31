@@ -2385,5 +2385,6 @@
   "Xem trang gốc": "Skatīt sākotnējo lapu",
   "Quay lại trình phát": "Atpakaļ uz atskaņotāju",
   "Nút tự tạo chạy trong mpv nên không dùng được với máy chủ web": "Pielāgotās pogas darbojas mpv, tāpēc tās nevar izmantot ar tīmekļa serveriem",
-  "Không chụp được hình của trang này": "Neizdevās uzņemt šīs lapas ekrānuzņēmumu"
+  "Không chụp được hình của trang này": "Neizdevās uzņemt šīs lapas ekrānuzņēmumu",
+  "Trang web tải lâu hoặc đang chờ bạn thao tác": "Vietne ilgi ielādējas vai gaida jūsu darbību"
 }

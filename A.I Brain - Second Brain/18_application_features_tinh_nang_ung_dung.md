@@ -57,6 +57,7 @@ Danh sách này lập ngày 28/12/2026 từ mã nguồn 0.7.5 (`overlay/lib`, `t
 - Trình phát dành cho TV điều khiển bằng D-pad, có công tắc.
 - Mã: `modules/anime`, `yomihub/player`, `yomihub/net`.
 - Máy chủ web và máy chủ thường dùng chung một màn hình phát (0.7.6): thanh tiến trình ở dưới, cùng nút và cài đặt; danh sách chất lượng gồm cả hai loại, đổi qua lại giữ vị trí. Nút Tải lại, Xem trang gốc (ẩn trên TV). Mã: `yomihub/player/web_engine.dart`, `web_player.dart`, `web_subtitles.dart`.
+- Khi mở máy chủ web, trang bị giấu: chỉ có vòng xoay của trình phát cho tới khi phim sẵn sàng. Trang cần người bấm (xác minh, đăng nhập) hoặc quá 15 giây thì hiện dòng nhắc và nút Xem trang gốc.
 - Giới hạn của máy chủ web: âm lượng tối đa 100 %; shader thay bằng bộ lọc làm nét; nút Lua, chương phim và đổi bộ giải mã không có; phụ đề mà trang tự vẽ bằng HTML không tách ra được.
 
 ## 5. Tiểu thuyết, Ebook và PDF (TV: ✗)

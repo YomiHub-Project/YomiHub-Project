@@ -4382,7 +4382,7 @@ mp.register_script_message('call_button_${button.id}_long', button${button.id}lo
   /// Leaving film mode unmounts MobileControllerWidget (and its unlock button).
   void _yhOnWebMode() {
     final web = _web;
-    if (web != null && !web.showsFilm && _isLocked.value) {
+    if (web != null && web.pageAsked.value && _isLocked.value) {
       _isLocked.value = false;
     }
   }
@@ -4927,9 +4927,9 @@ mp.register_script_message('call_button_${button.id}_long', button${button.id}lo
           // The page stays where it is in the tree: moved, it would reload.
           Positioned.fill(
             child: ListenableBuilder(
-              listenable: Listenable.merge([web.film, web.pageAsked]),
+              listenable: web.pageAsked,
               builder: (context, page) =>
-                  IgnorePointer(ignoring: web.showsFilm, child: page),
+                  IgnorePointer(ignoring: !web.pageAsked.value, child: page),
               child: YomiWebSurface(
                 key: _webKey,
                 engine: web,
@@ -4939,10 +4939,41 @@ mp.register_script_message('call_button_${button.id}_long', button${button.id}lo
               ),
             ),
           ),
+          // Opening the site and starting its film stay out of sight.
+          Positioned.fill(
+            child: IgnorePointer(
+              child: ListenableBuilder(
+                listenable: Listenable.merge([web.ready, web.pageAsked]),
+                builder: (context, _) => web.ready.value || web.pageAsked.value
+                    ? const SizedBox.shrink()
+                    : const ColoredBox(color: Colors.black),
+              ),
+            ),
+          ),
           ListenableBuilder(
-            listenable: Listenable.merge([web.film, web.pageAsked]),
-            builder: (context, _) => web.showsFilm
-                ? picture()
+            listenable: web.pageAsked,
+            builder: (context, _) => !web.pageAsked.value
+                ? Stack(
+                    fit: StackFit.expand,
+                    children: [
+                      picture(),
+                      if (!_inPip) YomiWebPageHint(engine: web),
+                      // These controls have no spinner of their own.
+                      if (isTv && ref.read(tvPlayerStyleProvider))
+                        IgnorePointer(
+                          child: ValueListenableBuilder<bool>(
+                            valueListenable: web.ready,
+                            builder: (context, ready, _) => ready
+                                ? const SizedBox.shrink()
+                                : const Center(
+                                    child: CircularProgressIndicator(
+                                      color: Color(0xFFFFFFFF),
+                                    ),
+                                  ),
+                          ),
+                        ),
+                    ],
+                  )
                 : _inPip
                 ? const SizedBox.shrink()
                 : YomiWebPageBar(

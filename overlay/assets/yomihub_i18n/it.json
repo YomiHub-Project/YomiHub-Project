@@ -2385,5 +2385,6 @@
   "Xem trang gốc": "Visualizza pagina originale",
   "Quay lại trình phát": "Torna al player",
   "Nút tự tạo chạy trong mpv nên không dùng được với máy chủ web": "I pulsanti personalizzati vengono eseguiti in mpv, quindi non possono essere usati con i server web",
-  "Không chụp được hình của trang này": "Impossibile acquisire uno screenshot di questa pagina"
+  "Không chụp được hình của trang này": "Impossibile acquisire uno screenshot di questa pagina",
+  "Trang web tải lâu hoặc đang chờ bạn thao tác": "Il sito è lento a caricarsi o attende una tua azione"
 }

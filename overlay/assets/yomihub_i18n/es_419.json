@@ -2385,5 +2385,6 @@
   "Xem trang gốc": "Ver página original",
   "Quay lại trình phát": "Volver al reproductor",
   "Nút tự tạo chạy trong mpv nên không dùng được với máy chủ web": "Los botones personalizados se ejecutan en mpv, por lo que no se pueden usar con servidores web",
-  "Không chụp được hình của trang này": "No se pudo tomar una captura de pantalla de esta página"
+  "Không chụp được hình của trang này": "No se pudo tomar una captura de pantalla de esta página",
+  "Trang web tải lâu hoặc đang chờ bạn thao tác": "El sitio web tarda en cargar o espera una acción tuya"
 }

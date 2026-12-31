@@ -2385,5 +2385,6 @@
   "Xem trang gốc": "Prikaži izvirno stran",
   "Quay lại trình phát": "Nazaj na predvajalnik",
   "Nút tự tạo chạy trong mpv nên không dùng được với máy chủ web": "Gumbi po meri delujejo v mpv, zato jih ni mogoče uporabljati s spletnimi strežniki",
-  "Không chụp được hình của trang này": "Posnetka zaslona te strani ni bilo mogoče narediti"
+  "Không chụp được hình của trang này": "Posnetka zaslona te strani ni bilo mogoče narediti",
+  "Trang web tải lâu hoặc đang chờ bạn thao tác": "Spletno mesto se nalaga dolgo ali čaka na vaše dejanje"
 }

@@ -2385,5 +2385,6 @@
   "Xem trang gốc": "Zobraziť pôvodnú stránku",
   "Quay lại trình phát": "Späť k prehrávaču",
   "Nút tự tạo chạy trong mpv nên không dùng được với máy chủ web": "Vlastné tlačidlá bežia v mpv, takže ich nie je možné použiť s webovými servermi",
-  "Không chụp được hình của trang này": "Nepodarilo sa vytvoriť snímku tejto stránky"
+  "Không chụp được hình của trang này": "Nepodarilo sa vytvoriť snímku tejto stránky",
+  "Trang web tải lâu hoặc đang chờ bạn thao tác": "Web sa načítava dlho alebo čaká na vašu akciu"
 }

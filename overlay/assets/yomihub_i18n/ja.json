@@ -2385,5 +2385,6 @@
   "Xem trang gốc": "元のページを表示",
   "Quay lại trình phát": "プレーヤーに戻る",
   "Nút tự tạo chạy trong mpv nên không dùng được với máy chủ web": "カスタムボタンは mpv 上で動作するため、Web サーバーでは使用できません",
-  "Không chụp được hình của trang này": "このページのスクリーンショットを撮れませんでした"
+  "Không chụp được hình của trang này": "このページのスクリーンショットを撮れませんでした",
+  "Trang web tải lâu hoặc đang chờ bạn thao tác": "サイトの読み込みに時間がかかっているか、操作を待っています"
 }

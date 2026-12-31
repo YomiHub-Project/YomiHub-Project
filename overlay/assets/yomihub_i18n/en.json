@@ -2385,5 +2385,6 @@
   "Xem trang gốc": "View original page",
   "Quay lại trình phát": "Back to player",
   "Nút tự tạo chạy trong mpv nên không dùng được với máy chủ web": "Custom buttons run in mpv, so they cannot be used with web servers",
-  "Không chụp được hình của trang này": "Could not capture a screenshot of this page"
+  "Không chụp được hình của trang này": "Could not capture a screenshot of this page",
+  "Trang web tải lâu hoặc đang chờ bạn thao tác": "The website is slow to load or is waiting for you to do something"
 }

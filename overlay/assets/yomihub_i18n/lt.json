@@ -2385,5 +2385,6 @@
   "Xem trang gốc": "Žiūrėti originalų puslapį",
   "Quay lại trình phát": "Grįžti į grotuvą",
   "Nút tự tạo chạy trong mpv nên không dùng được với máy chủ web": "Tinkinti mygtukai veikia per mpv, todėl jų negalima naudoti su žiniatinklio serveriais",
-  "Không chụp được hình của trang này": "Nepavyko padaryti šio puslapio ekrano kopijos"
+  "Không chụp được hình của trang này": "Nepavyko padaryti šio puslapio ekrano kopijos",
+  "Trang web tải lâu hoặc đang chờ bạn thao tác": "Svetainė ilgai įkeliama arba laukia jūsų veiksmo"
 }

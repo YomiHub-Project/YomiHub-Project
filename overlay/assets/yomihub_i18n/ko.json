@@ -2385,5 +2385,6 @@
   "Xem trang gốc": "원본 페이지 보기",
   "Quay lại trình phát": "플레이어로 돌아가기",
   "Nút tự tạo chạy trong mpv nên không dùng được với máy chủ web": "사용자 지정 버튼은 mpv에서 실행되므로 웹 서버에서는 사용할 수 없습니다",
-  "Không chụp được hình của trang này": "이 페이지의 스크린샷을 캡처할 수 없습니다"
+  "Không chụp được hình của trang này": "이 페이지의 스크린샷을 캡처할 수 없습니다",
+  "Trang web tải lâu hoặc đang chờ bạn thao tác": "사이트 로딩이 오래 걸리거나 사용자의 조작을 기다리고 있습니다"
 }

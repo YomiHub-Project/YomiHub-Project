@@ -40,8 +40,15 @@ class YomiWebEngine extends PlatformPlayer implements NativePlayer {
   /// Raised to load the page again.
   final reloads = ValueNotifier<int>(0);
 
-  /// The film runs. Before that the page is on top: a site may ask something.
+  /// The film runs.
   final film = ValueNotifier<bool>(false);
+
+  /// Its picture can be shown. Until then the viewer sees the player's own
+  /// spinner; opening the site stays in the background.
+  final ready = ValueNotifier<bool>(false);
+
+  /// The page takes long, failed, or waits for a person: offer to show it.
+  final needsPage = ValueNotifier<bool>(false);
 
   /// The viewer wants to see the page itself.
   final pageAsked = ValueNotifier<bool>(false);
@@ -67,7 +74,7 @@ class YomiWebEngine extends PlatformPlayer implements NativePlayer {
     const AudioTrack('web', 'Web', null),
   ];
 
-  final _since = Stopwatch(), _ended = Stopwatch();
+  final _since = Stopwatch(), _ended = Stopwatch(), _filmFor = Stopwatch();
   bool _closed = false;
   double _speed = 1;
   double? _volume;
@@ -82,7 +89,12 @@ class YomiWebEngine extends PlatformPlayer implements NativePlayer {
     if (_closed) return;
     final again = server.value?.url == video.url;
     film.value = false;
+    ready.value = false;
+    needsPage.value = false;
     pageAsked.value = false;
+    _filmFor
+      ..stop()
+      ..reset();
     found.value = null;
     _cues = const [];
     _pageTracks = const [];
@@ -125,6 +137,12 @@ class YomiWebEngine extends PlatformPlayer implements NativePlayer {
     required Duration waited,
   }) => !paused && (total >= 60 || waited > const Duration(seconds: 45));
 
+  /// The page needs a moment to give the film the whole view and to go to the
+  /// saved place. A film that keeps loading is shown after eight seconds.
+  static bool canShow({required Duration running, required bool moving}) =>
+      moving && running >= const Duration(milliseconds: 900) ||
+      running >= const Duration(seconds: 8);
+
   /// What the page reports, about four times a second.
   void report({
     required double at,
@@ -137,7 +155,11 @@ class YomiWebEngine extends PlatformPlayer implements NativePlayer {
     if (_closed || total <= 0) return;
     if (!film.value) {
       if (!isFilm(total: total, paused: paused, waited: _since.elapsed)) return;
+      // Opened for a check or a sign-in: that is done now.
+      pageAsked.value = false;
+      needsPage.value = false;
       film.value = true;
+      _filmFor.start();
       _sendAll();
     }
     final position = _span(at), duration = _span(total), buffer = _span(loaded);
@@ -159,20 +181,27 @@ class YomiWebEngine extends PlatformPlayer implements NativePlayer {
     }
     final done =
         endedNow && (total > 120 || _ended.elapsed > const Duration(seconds: 3));
+    if (!ready.value) {
+      ready.value = canShow(
+        running: _filmFor.elapsed,
+        moving: !waiting && !old && (paused || position != state.position),
+      );
+    }
+    final busy = waiting || !ready.value;
     final before = state;
     state = state.copyWith(
       position: old ? null : position,
       duration: duration,
       buffer: buffer,
       playing: !paused && !endedNow,
-      buffering: waiting,
+      buffering: busy,
       completed: done,
     );
     if (before.duration != duration) durationController.add(duration);
     if (!old && before.position != position) positionController.add(position);
     if (before.buffer != buffer) bufferController.add(buffer);
     if (before.playing != state.playing) playingController.add(state.playing);
-    if (before.buffering != waiting) bufferingController.add(waiting);
+    if (before.buffering != busy) bufferingController.add(busy);
     if (before.completed != done) completedController.add(done);
     if (_cues.isNotEmpty) {
       _show(cuesAt(_cues, state.position, delay: _delay, speed: _subSpeed));

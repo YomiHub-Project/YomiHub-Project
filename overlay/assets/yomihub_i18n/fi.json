@@ -2385,5 +2385,6 @@
   "Xem trang gốc": "Näytä alkuperäinen sivu",
   "Quay lại trình phát": "Takaisin soittimeen",
   "Nút tự tạo chạy trong mpv nên không dùng được với máy chủ web": "Mukautetut painikkeet toimivat mpv:ssä, joten niitä ei voi käyttää verkkopalvelimien kanssa",
-  "Không chụp được hình của trang này": "Tästä sivusta ei voitu ottaa kuvakaappausta"
+  "Không chụp được hình của trang này": "Tästä sivusta ei voitu ottaa kuvakaappausta",
+  "Trang web tải lâu hoặc đang chờ bạn thao tác": "Sivusto latautuu hitaasti tai odottaa toimintoasi"
 }

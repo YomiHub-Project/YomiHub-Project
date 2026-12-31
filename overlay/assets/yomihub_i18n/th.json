@@ -2385,5 +2385,6 @@
   "Xem trang gốc": "ดูหน้าต้นฉบับ",
   "Quay lại trình phát": "กลับไปที่เครื่องเล่น",
   "Nút tự tạo chạy trong mpv nên không dùng được với máy chủ web": "ปุ่มกำหนดเองทำงานใน mpv จึงไม่สามารถใช้กับเว็บเซิร์ฟเวอร์ได้",
-  "Không chụp được hình của trang này": "ไม่สามารถจับภาพหน้าจอของหน้านี้ได้"
+  "Không chụp được hình của trang này": "ไม่สามารถจับภาพหน้าจอของหน้านี้ได้",
+  "Trang web tải lâu hoặc đang chờ bạn thao tác": "เว็บไซต์โหลดนานหรือกำลังรอให้คุณดำเนินการ"
 }

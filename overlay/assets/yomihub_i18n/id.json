@@ -2385,5 +2385,6 @@
   "Xem trang gốc": "Lihat halaman asli",
   "Quay lại trình phát": "Kembali ke pemutar",
   "Nút tự tạo chạy trong mpv nên không dùng được với máy chủ web": "Tombol kustom berjalan di mpv, jadi tidak dapat digunakan dengan server web",
-  "Không chụp được hình của trang này": "Tidak dapat mengambil tangkapan layar halaman ini"
+  "Không chụp được hình của trang này": "Tidak dapat mengambil tangkapan layar halaman ini",
+  "Trang web tải lâu hoặc đang chờ bạn thao tác": "Situs web lama dimuat atau sedang menunggu tindakan Anda"
 }

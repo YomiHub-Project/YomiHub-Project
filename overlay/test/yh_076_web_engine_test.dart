@@ -72,6 +72,41 @@ void main() {
     ]);
   });
 
+  test('opening the site shows the spinner, not the page', () async {
+    expect(engine.ready.value, isFalse);
+    expect(player.state.buffering, isTrue);
+    film();
+    // The film has only just started: still the spinner.
+    expect(engine.ready.value, isFalse);
+    expect(player.state.buffering, isTrue);
+    await Future<void>.delayed(const Duration(milliseconds: 950));
+    film(at: 11);
+    expect(engine.ready.value, isTrue);
+    expect(player.state.buffering, isFalse);
+    engine.openServer(engine.server.value!);
+    expect(engine.ready.value, isFalse);
+    expect(player.state.buffering, isTrue);
+  });
+
+  test('a film that keeps loading is shown in the end', () {
+    bool can(int ms, bool moving) => YomiWebEngine.canShow(
+      running: Duration(milliseconds: ms),
+      moving: moving,
+    );
+    expect(can(500, true), isFalse);
+    expect(can(900, true), isTrue);
+    expect(can(5000, false), isFalse);
+    expect(can(8000, false), isTrue);
+  });
+
+  test('a page opened for a check gives way to the film', () {
+    engine.needsPage.value = true;
+    engine.askPage(true);
+    film();
+    expect(engine.showsFilm, isTrue);
+    expect(engine.needsPage.value, isFalse);
+  });
+
   test('the page can be looked at and left again', () {
     film();
     engine.askPage(true);

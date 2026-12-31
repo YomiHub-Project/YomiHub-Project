@@ -2385,5 +2385,6 @@
   "Xem trang gốc": "Kuva algne leht",
   "Quay lại trình phát": "Tagasi pleierisse",
   "Nút tự tạo chạy trong mpv nên không dùng được với máy chủ web": "Kohandatud nupud töötavad mpv-s, seega ei saa neid veebiserveritega kasutada",
-  "Không chụp được hình của trang này": "Selle lehe ekraanipilti ei õnnestunud teha"
+  "Không chụp được hình của trang này": "Selle lehe ekraanipilti ei õnnestunud teha",
+  "Trang web tải lâu hoặc đang chờ bạn thao tác": "Veebisait laadib kaua või ootab sinu toimingut"
 }

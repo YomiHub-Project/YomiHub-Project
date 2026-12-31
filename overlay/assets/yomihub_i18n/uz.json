@@ -2385,5 +2385,6 @@
   "Xem trang gốc": "Asl sahifani ko'rish",
   "Quay lại trình phát": "Pleyerga qaytish",
   "Nút tự tạo chạy trong mpv nên không dùng được với máy chủ web": "Maxsus tugmalar mpv da ishlaydi, shuning uchun ularni veb-serverlar bilan ishlatib bo'lmaydi",
-  "Không chụp được hình của trang này": "Ushbu sahifadan skrinshot olib bo'lmadi"
+  "Không chụp được hình của trang này": "Ushbu sahifadan skrinshot olib bo'lmadi",
+  "Trang web tải lâu hoặc đang chờ bạn thao tác": "Sayt uzoq yuklanmoqda yoki sizning amalingizni kutmoqda"
 }

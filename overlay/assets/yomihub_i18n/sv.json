@@ -2385,5 +2385,6 @@
   "Xem trang gốc": "Visa originalsidan",
   "Quay lại trình phát": "Tillbaka till spelaren",
   "Nút tự tạo chạy trong mpv nên không dùng được với máy chủ web": "Anpassade knappar körs i mpv och kan därför inte användas med webbservrar",
-  "Không chụp được hình của trang này": "Det gick inte att ta en skärmbild av den här sidan"
+  "Không chụp được hình của trang này": "Det gick inte att ta en skärmbild av den här sidan",
+  "Trang web tải lâu hoặc đang chờ bạn thao tác": "Webbplatsen laddar långsamt eller väntar på att du ska göra något"
 }

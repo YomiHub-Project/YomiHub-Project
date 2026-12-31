@@ -2385,5 +2385,6 @@
   "Xem trang gốc": "مشاهده صفحه اصلی",
   "Quay lại trình phát": "بازگشت به پخش‌کننده",
   "Nút tự tạo chạy trong mpv nên không dùng được với máy chủ web": "دکمه‌های سفارشی در mpv اجرا می‌شوند، بنابراین با سرورهای وب قابل استفاده نیستند",
-  "Không chụp được hình của trang này": "ثبت تصویر از این صفحه ممکن نشد"
+  "Không chụp được hình của trang này": "ثبت تصویر از این صفحه ممکن نشد",
+  "Trang web tải lâu hoặc đang chờ bạn thao tác": "بارگیری وب‌سایت طول کشیده یا منتظر اقدام شماست"
 }

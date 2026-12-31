@@ -2385,5 +2385,6 @@
   "Xem trang gốc": "Vis den oprindelige side",
   "Quay lại trình phát": "Tilbage til afspilleren",
   "Nút tự tạo chạy trong mpv nên không dùng được với máy chủ web": "Brugerdefinerede knapper kører i mpv og kan derfor ikke bruges med webservere",
-  "Không chụp được hình của trang này": "Kunne ikke tage et skærmbillede af denne side"
+  "Không chụp được hình của trang này": "Kunne ikke tage et skærmbillede af denne side",
+  "Trang web tải lâu hoặc đang chờ bạn thao tác": "Webstedet er længe om at indlæse eller venter på din handling"
 }

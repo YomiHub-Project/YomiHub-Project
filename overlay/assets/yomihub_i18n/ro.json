@@ -2385,5 +2385,6 @@
   "Xem trang gốc": "Vezi pagina originală",
   "Quay lại trình phát": "Înapoi la player",
   "Nút tự tạo chạy trong mpv nên không dùng được với máy chủ web": "Butoanele personalizate rulează în mpv, așa că nu pot fi folosite cu serverele web",
-  "Không chụp được hình của trang này": "Nu s-a putut realiza captura de ecran a acestei pagini"
+  "Không chụp được hình của trang này": "Nu s-a putut realiza captura de ecran a acestei pagini",
+  "Trang web tải lâu hoặc đang chờ bạn thao tác": "Site-ul se încarcă greu sau așteaptă o acțiune din partea ta"
 }

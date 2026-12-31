@@ -2385,5 +2385,6 @@
   "Xem trang gốc": "הצג עמוד מקורי",
   "Quay lại trình phát": "חזרה לנגן",
   "Nút tự tạo chạy trong mpv nên không dùng được với máy chủ web": "כפתורים מותאמים אישית פועלים בתוך mpv, ולכן אינם ניתנים לשימוש עם שרתי אינטרנט",
-  "Không chụp được hình của trang này": "לא ניתן היה לצלם את העמוד הזה"
+  "Không chụp được hình của trang này": "לא ניתן היה לצלם את העמוד הזה",
+  "Trang web tải lâu hoặc đang chờ bạn thao tác": "האתר נטען לאט או ממתין לפעולה שלך"
 }

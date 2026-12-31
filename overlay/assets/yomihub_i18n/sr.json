@@ -2385,5 +2385,6 @@
   "Xem trang gốc": "Прикажи оригиналну страницу",
   "Quay lại trình phát": "Назад на плејер",
   "Nút tự tạo chạy trong mpv nên không dùng được với máy chủ web": "Прилагођена дугмад раде у mpv-у, па се не могу користити са веб серверима",
-  "Không chụp được hình của trang này": "Није могуће направити снимак ове странице"
+  "Không chụp được hình của trang này": "Није могуће направити снимак ове странице",
+  "Trang web tải lâu hoặc đang chờ bạn thao tác": "Сајт се споро учитава или чека вашу радњу"
 }

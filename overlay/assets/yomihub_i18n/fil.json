@@ -2385,5 +2385,6 @@
   "Xem trang gốc": "Tingnan ang orihinal na pahina",
   "Quay lại trình phát": "Bumalik sa player",
   "Nút tự tạo chạy trong mpv nên không dùng được với máy chủ web": "Tumatakbo sa mpv ang mga custom na button kaya hindi ito magagamit sa mga web server",
-  "Không chụp được hình của trang này": "Hindi makuha ang screenshot ng pahinang ito"
+  "Không chụp được hình của trang này": "Hindi makuha ang screenshot ng pahinang ito",
+  "Trang web tải lâu hoặc đang chờ bạn thao tác": "Matagal mag-load ang website o naghihintay ito ng aksyon mo"
 }

@@ -2385,5 +2385,6 @@
   "Xem trang gốc": "Prikaži izvornu stranicu",
   "Quay lại trình phát": "Natrag na player",
   "Nút tự tạo chạy trong mpv nên không dùng được với máy chủ web": "Prilagođeni gumbi pokreću se u mpv-u pa se ne mogu koristiti s web poslužiteljima",
-  "Không chụp được hình của trang này": "Nije moguće snimiti zaslon ove stranice"
+  "Không chụp được hình của trang này": "Nije moguće snimiti zaslon ove stranice",
+  "Trang web tải lâu hoặc đang chờ bạn thao tác": "Web-mjesto se sporo učitava ili čeka vašu radnju"
 }

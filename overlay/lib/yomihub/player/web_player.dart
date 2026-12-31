@@ -104,6 +104,7 @@ class _YomiWebSurfaceState extends State<YomiWebSurface> {
   YomiWebStreamFinder? _finder;
   bool _pipSupported = false, _listsReady = false, _playLogged = false;
   Timer? _silent, _afterPip;
+  Timer? _slow;
   StreamSubscription<bool>? _running;
   var _pipW = 0, _pipH = 0;
 
@@ -144,6 +145,7 @@ class _YomiWebSurfaceState extends State<YomiWebSurface> {
   @override
   void dispose() {
     _silent?.cancel();
+    _slow?.cancel();
     _afterPip?.cancel();
     _finder?.close();
     _engine.server.removeListener(_onPage);
@@ -182,7 +184,18 @@ class _YomiWebSurfaceState extends State<YomiWebSurface> {
     );
   }
 
+  /// The viewer sees only the spinner: say so when the site needs a person.
+  void _offerPage(InAppWebViewController c) {
+    if (mounted && _c == c && !_engine.film.value) {
+      _engine.needsPage.value = true;
+    }
+  }
+
   void _watchSilent() {
+    _slow?.cancel();
+    _slow = Timer(const Duration(seconds: 15), () {
+      if (mounted && !_engine.film.value) _engine.needsPage.value = true;
+    });
     _silent?.cancel();
     _silent = Timer(const Duration(seconds: 20), () {
       if (!mounted || _engine.film.value) return;
@@ -518,6 +531,8 @@ class _YomiWebSurfaceState extends State<YomiWebSurface> {
                   );
                 }
                 _post('play');
+                final check = await c.evaluateJavascript(source: _checkScript);
+                if (check == true) _offerPage(c);
               } catch (error) {
                 AppLogger.log(
                   'Web player script failed: $error',
@@ -531,12 +546,19 @@ class _YomiWebSurfaceState extends State<YomiWebSurface> {
                   'Web player ${_cur.quality} ${r.url}: ${e.description}',
                   logLevel: LogLevel.error,
                 );
+                _offerPage(c);
               }
             },
           ),
       ),
     );
   }
+
+  /// A check only a person can pass (Cloudflare's page).
+  static const _checkScript =
+      "!!document.querySelector('#challenge-form,#challenge-running,"
+      "#challenge-stage,.cf-turnstile,iframe[src*=\"challenges.cloudflare\"]')"
+      " || /^just a moment/i.test(document.title)";
 
   /// Runs in every frame (the site page and the player iframes). It starts
   /// the video as soon as it can (clicking the usual "play" overlays of
@@ -1265,6 +1287,48 @@ class _YomiWebPageBarState extends State<YomiWebPageBar> {
               child: const SizedBox(height: 28, width: double.infinity),
             ),
     ),
+  );
+}
+
+/// Below the player's spinner while a site is being opened out of sight.
+class YomiWebPageHint extends StatelessWidget {
+  final YomiWebEngine engine;
+  const YomiWebPageHint({super.key, required this.engine});
+
+  @override
+  Widget build(BuildContext context) => ValueListenableBuilder<bool>(
+    valueListenable: engine.needsPage,
+    builder: (context, needed, _) => !needed
+        ? const SizedBox.shrink()
+        : Align(
+            alignment: const Alignment(0, 0.45),
+            child: Material(
+              type: MaterialType.transparency,
+              child: Column(
+                mainAxisSize: MainAxisSize.min,
+                children: [
+                  Padding(
+                    padding: const EdgeInsets.symmetric(horizontal: 24),
+                    child: Text(
+                      tr('Trang web tải lâu hoặc đang chờ bạn thao tác'),
+                      textAlign: TextAlign.center,
+                      style: const TextStyle(color: Colors.white70),
+                    ),
+                  ),
+                  // A remote cannot point at anything in a page.
+                  if (!isTv)
+                    TextButton.icon(
+                      onPressed: () => engine.askPage(true),
+                      icon: const Icon(Icons.public, color: Colors.white),
+                      label: Text(
+                        tr('Xem trang gốc'),
+                        style: const TextStyle(color: Colors.white),
+                      ),
+                    ),
+                ],
+              ),
+            ),
+          ),
   );
 }
 

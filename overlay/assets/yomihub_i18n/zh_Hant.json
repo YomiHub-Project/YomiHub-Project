@@ -2385,5 +2385,6 @@
   "Xem trang gốc": "檢視原網頁",
   "Quay lại trình phát": "返回播放器",
   "Nút tự tạo chạy trong mpv nên không dùng được với máy chủ web": "自訂按鈕在 mpv 中執行，因此無法用於網頁伺服器",
-  "Không chụp được hình của trang này": "無法擷取此頁面畫面"
+  "Không chụp được hình của trang này": "無法擷取此頁面畫面",
+  "Trang web tải lâu hoặc đang chờ bạn thao tác": "網頁載入較慢，或正在等待您操作"
 }

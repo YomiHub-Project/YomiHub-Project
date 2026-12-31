@@ -2385,5 +2385,6 @@
   "Xem trang gốc": "عرض الصفحة الأصلية",
   "Quay lại trình phát": "العودة إلى المشغّل",
   "Nút tự tạo chạy trong mpv nên không dùng được với máy chủ web": "الأزرار المخصصة تعمل داخل mpv، لذا لا يمكن استخدامها مع خوادم الويب",
-  "Không chụp được hình của trang này": "تعذّر التقاط صورة لهذه الصفحة"
+  "Không chụp được hình của trang này": "تعذّر التقاط صورة لهذه الصفحة",
+  "Trang web tải lâu hoặc đang chờ bạn thao tác": "تستغرق الصفحة وقتًا طويلاً في التحميل أو تنتظر إجراءً منك"
 }

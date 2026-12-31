@@ -2385,5 +2385,6 @@
   "Xem trang gốc": "ዋናውን ገጽ ይመልከቱ",
   "Quay lại trình phát": "ወደ ማጫወቻው ተመለስ",
   "Nút tự tạo chạy trong mpv nên không dùng được với máy chủ web": "ብጁ አዝራሮች በ mpv ውስጥ ስለሚሰሩ ከድር አገልጋዮች ጋር መጠቀም አይቻልም",
-  "Không chụp được hình của trang này": "የዚህን ገጽ ቅጽበታዊ ገጽ እይታ ማንሳት አልተቻለም"
+  "Không chụp được hình của trang này": "የዚህን ገጽ ቅጽበታዊ ገጽ እይታ ማንሳት አልተቻለም",
+  "Trang web tải lâu hoặc đang chờ bạn thao tác": "ድረ-ገጹ ለመጫን ጊዜ እየወሰደ ነው ወይም የእርስዎን እርምጃ እየጠበቀ ነው"
 }
