@@ -51,6 +51,15 @@ Chủ dự án yêu cầu tạo và duy trì tài liệu này ngày 25/10/2026. 
   - *Ổ đĩa trên Windows:* `download_index.dart` chịu được ổ rời chưa sẵn sàng (errno 21), tên thư mục kết thúc bằng dấu chấm và đường dẫn dài; `resume_store.dart` ghi lại khi `yomihub_resume.hive` đang bị khoá.
   - *Máy chủ tiện ích (MES):* JVM trên Windows dùng kho chứng chỉ của ứng dụng (lỗi PKIX); `scripts/build/strip_mes_jar.py` bỏ phần không dùng trong tệp jar.
   - *Giao diện:* 6 chuỗi mới trong 66 tệp ngôn ngữ; dải nhắc cấp quyền dùng được bằng điều khiển từ xa.
+**17:10–18:00 31/12/2026 – vòng rà cuối và thử trên Note 9 (Android 10)**
+
+- Áp bản vá rà mã C9 (Google Antigravity): `web_engine.dart` (mốc xem tiếp có cận trên 60 giây), `web_player.dart` (video ngắn dưới 60 giây có tiếng lại sau quảng cáo; gợi ý "Xem trang gốc" chỉ hiện khi đã có máy chủ), `m3u8_downloader.dart` (`discardPartial()` dọn cả mảnh tải kiểu cũ).
+- Windows, bản dựng 17:06: phim AVSub xem dở hiện hình ngay khi phim chạy, hết 8 giây chờ thừa.
+- Note 9: cài đè 0.7.5 → 0.7.6 (12071), thư viện giữ nguyên; Conan (AVSub) phát, tua, Hình trong hình chạy, không văng. Một ảnh chụp có vệt hình hỏng đúng lúc bộ quay màn hình tắt, tua lại và chụp 14 ảnh liên tiếp không lặp lại.
+- Note 9: Anime47 chưa đăng nhập dừng ở giới hạn 120 giây và ghi lý do vào nhật ký; phát sau khi đăng nhập: chưa thử.
+- Kinh nghiệm kiểm thử: trên Android 10, `adb shell input tap` có thể làm thanh điều khiển nháy rồi tắt; dùng `input touchscreen swipe x y x y 60` để giống chạm thật.
+
+
   - *Kiểm thử:* 10 tệp `overlay/test/yh_076_*`. Kết quả từng nền tảng: CHƯA ĐIỀN (đang dựng).
   - *Giới hạn đã biết:* tập chỉ có trên trang AnimeVietsub phát được trong trang nhưng không tải xuống được, vì trang khoá riêng từng đoạn phim và ứng dụng không phá khoá. Hai máy chủ dữ liệu `anime-api.clubc.org` và `vsmov.com` không ổn định trong ngày kiểm.
 
