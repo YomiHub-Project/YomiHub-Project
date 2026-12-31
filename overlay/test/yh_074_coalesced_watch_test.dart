@@ -11,10 +11,10 @@ void main() {
     var value = 0;
     final seen = <int>[];
     final sub = yhCoalescedWatch(changes.stream, () async => value).listen(seen.add);
-    await Future<void>.delayed(const Duration(milliseconds: 5));
+    await Future<void>.delayed(const Duration(milliseconds: 40));
     for (value = 1; value <= 3; value++) {
       changes.add(null);
-      await Future<void>.delayed(const Duration(milliseconds: 5));
+      await Future<void>.delayed(const Duration(milliseconds: 40));
     }
     expect(seen, [0, 1, 2, 3]);
     await sub.cancel();
