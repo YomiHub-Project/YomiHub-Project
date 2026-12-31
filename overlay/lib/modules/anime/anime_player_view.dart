@@ -1,3 +1,4 @@
+import 'package:mangayomi/yomihub/player/mpv_warm.dart';
 import 'package:mangayomi/yomihub/player/web_engine.dart';
 import 'package:mangayomi/yomihub/player/user_seek.dart';
 import 'package:mangayomi/yomihub/player/stall_watch.dart';
@@ -151,6 +152,7 @@ class _AnimePlayerViewState extends riv.ConsumerState<AnimePlayerView> {
   void initState() {
     super.initState();
     SystemChrome.setEnabledSystemUIMode(SystemUiMode.immersive);
+    unawaited(warmMpv());
     _loadEpisodeAsync();
   }
 
