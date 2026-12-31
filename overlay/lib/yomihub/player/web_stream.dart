@@ -503,13 +503,17 @@ class YomiWebStreamFinder {
     try {
       while (_queue.isNotEmpty && !_over) {
         final c = _queue.removeFirst();
-        final headers = headersFor(
-          c.page,
-          c.ua,
-          seen: _requestHeaders[c.url],
-          cookie: await _cookies(c.url),
-        );
+        final headers = headersFor(c.page, c.ua, seen: _requestHeaders[c.url]);
+        // One set of headers goes to every host of a stream: the cookies of
+        // the first one go along only where nothing works without them.
         var kind = await _probe(c.url, headers);
+        if (kind == WebStreamKind.no) {
+          final cookie = await _cookies(c.url);
+          if (cookie.isNotEmpty) {
+            headers['Cookie'] = cookie;
+            kind = await _probe(c.url, headers);
+          }
+        }
         if (kind == WebStreamKind.no && !headers.containsKey('Origin')) {
           final from = Uri.tryParse(c.page);
           if (from != null && from.scheme.startsWith('http')) {

@@ -289,7 +289,6 @@ class _AnimePlayerViewState extends riv.ConsumerState<AnimePlayerView> {
         // YomiHub: servers that only exist as a web player page.
         final webServers = videos.where(YomiWebPlayer.isWeb).toList();
         final playable = videos.where((v) => !YomiWebPlayer.isWeb(v)).toList();
-        YomiWebPlayer.pending = webServers;
         if (playable.isEmpty && webServers.isNotEmpty) {
           if (!_streamTried &&
               webServers.every(
@@ -748,6 +747,15 @@ class _AnimeStreamPageState extends riv.ConsumerState<AnimeStreamPage>
         reportedDuration != null && reportedDuration > Duration.zero
         ? reportedDuration
         : _player.state.duration;
+    if (widget.web &&
+        !_yhOnYoutube &&
+        YomiResumePolicy.endedEarly(
+          lastPlayed: _yhLastPlayed,
+          total: totalDuration,
+        )) {
+      _yhStreamCutOff(totalDuration);
+      return;
+    }
     if (!widget.isLocal &&
         !widget.web &&
         (_yhStreamRefused ||
@@ -824,12 +832,24 @@ class _AnimeStreamPageState extends riv.ConsumerState<AnimeStreamPage>
         ]),
       );
     } else if (YomiPrefs.autoServerSwitch &&
-        (widget.videos.length > 1 || YomiWebPlayer.pending.isNotEmpty)) {
+        (widget.videos.length > 1 || _yhPages.isNotEmpty)) {
       unawaited(_yhNextServer(tr('lỗi phát')));
     } else {
       YhPlayerOpenState.failed.value = true;
     }
   }
+
+  /// Its page tells the end by itself, and a cut there would only open it again.
+  bool get _yhOnYoutube {
+    final page = _video.value?.videoTrack?.id ?? '';
+    return youtubeWatchUrl(_yhEpisodePage, Duration.zero) != null ||
+        page.contains('youtube.com/') ||
+        page.contains('youtu.be/');
+  }
+
+  /// Servers that exist only as a page, while a stream is being played.
+  List<vid.Video> get _yhPages =>
+      widget.web ? const [] : widget.otherVideos;
 
   /// The episode's own page on the site.
   late final String _yhEpisodePage = () {
@@ -866,6 +886,13 @@ class _AnimeStreamPageState extends riv.ConsumerState<AnimeStreamPage>
       : _yhOpenWebPlayer(widget.otherVideos, chosen: video);
 
   /// The page gave away a stream that mpv can play.
+  /// A remote cannot reach the page: bring up the servers and "reload".
+  void _yhOnNeedsPage() {
+    if (isTv && mounted && (_web?.needsPage.value ?? false)) {
+      _revealControls.value++;
+    }
+  }
+
   void _yhOnFound() {
     final video = _web?.found.value;
     if (video == null || !mounted || _yhLeaving) return;
@@ -1731,6 +1758,7 @@ mp.register_script_message('call_button_${button.id}_long', button${button.id}lo
           ),
         ))
         ..found.addListener(_yhOnFound)
+        ..needsPage.addListener(_yhOnNeedsPage)
         ..inPip.addListener(_yhOnWebPip)
         ..pageAsked.addListener(_yhOnWebMode)
         ..shader.addListener(_yhOnShader);
@@ -1804,6 +1832,9 @@ mp.register_script_message('call_button_${button.id}_long', button${button.id}lo
       // than stranding them in portrait with the fullscreen button still active.
       if (forceLandscape || ref.read(fullscreenProvider)) {
         _setLandscapeMode(true);
+      } else {
+        // The player before this one leaves it to its successor.
+        _setLandscapeMode(false);
       }
     }
     _currentPositionSub = _player.stream.position.listen(
@@ -1914,12 +1945,12 @@ mp.register_script_message('call_button_${button.id}_long', button${button.id}lo
     };
     if (widget.isLocal ||
         widget.isTorrent ||
-        (widget.videos.length < 2 && YomiWebPlayer.pending.isEmpty)) {
+        (widget.videos.length < 2 && _yhPages.isEmpty)) {
       return;
     }
     // 0.7.2: nút Đổi máy chủ trên khung "Không phát được video"
     YhPlayerOpenState.nextServer =
-        widget.videos.length > 1 || YomiWebPlayer.pending.isNotEmpty
+        widget.videos.length > 1 || _yhPages.isNotEmpty
         ? () {
             _yhFailed.clear();
             _yhLocalRetryDone = false;
@@ -1985,7 +2016,7 @@ mp.register_script_message('call_button_${button.id}_long', button${button.id}lo
         }
       }
       if (next == null) {
-        final web = YomiWebPlayer.pending;
+        final web = _yhPages;
         if (web.isNotEmpty && mounted && !widget.web) {
           await _yhOpenWebPlayer(web);
           return;
@@ -3275,6 +3306,7 @@ mp.register_script_message('call_button_${button.id}_long', button${button.id}lo
     final web = _web;
     if (web != null) {
       web.found.removeListener(_yhOnFound);
+      web.needsPage.removeListener(_yhOnNeedsPage);
       web.inPip.removeListener(_yhOnWebPip);
       web.pageAsked.removeListener(_yhOnWebMode);
       web.shader.removeListener(_yhOnShader);
@@ -4070,8 +4102,18 @@ mp.register_script_message('call_button_${button.id}_long', button${button.id}lo
       onNext: hasNextEpisode
           ? () => pushToNewEpisode(context, _streamController.getNextEpisode())
           : null,
-      qualityListenable: _video,
+      qualityListenable: Listenable.merge([_video, ?_web?.found]),
       buildQualityOptions: _buildTvQualityOptions,
+      buildActions: () => [
+        if (!widget.isLocal)
+          (Icons.refresh, tr('Tải lại'), () => _yhRetry?.call()),
+        if (_web?.found.value != null)
+          (
+            Icons.play_circle_outline,
+            tr('Phát bằng trình phát của ứng dụng'),
+            () => unawaited(_yhUseFound()),
+          ),
+      ],
       speedListenable: _playbackSpeed,
       onSetSpeed: _setPlaybackSpeed,
     );

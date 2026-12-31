@@ -31,7 +31,6 @@ class YomiWebPlayer {
 
   /// Web-only servers of the episode being played, for the automatic
   /// server switch to fall back on.
-  static List<vid.Video> pending = [];
 }
 
 class YomiWebPip {
@@ -314,6 +313,9 @@ class _YomiWebSurfaceState extends State<YomiWebSurface> {
           for (final t in v.take(80))
             if (t is List && t.length > 2) ('${t[0]}', '${t[1]}', t[2] == 1),
         ]);
+      case 'advert' when !_engine.film.value:
+        _engine.needsPage.value = false;
+        _watchSilent();
       case 'stats':
         if (_engine.stats.value != null) {
           _engine.stats.value =
@@ -478,6 +480,7 @@ class _YomiWebSurfaceState extends State<YomiWebSurface> {
                     ended: _flag(a, 3),
                     waiting: _flag(a, 4),
                     loaded: _number(a, 5).toDouble(),
+                    sure: _flag(a, 6),
                   );
                   return null;
                 },
@@ -639,6 +642,7 @@ class _YomiWebSurfaceState extends State<YomiWebSurface> {
   function soundOn(v) {
     setTimeout(function () {
       if (!quiet.has(v)) return;
+      if (hushed) { quiet.delete(v); return; }
       // Paused while still silent: that was the viewer, not the browser.
       if (v.paused) { quiet.delete(v); return; }
       // YouTube's own player keeps its mute state and would restore it.
@@ -679,9 +683,10 @@ class _YomiWebSurfaceState extends State<YomiWebSurface> {
   // may mute a moment after "playing" or mute again (0.7.5), so this keeps
   // watching for 10 s, three times at most, and stops at the viewer's first tap.
   var soundFrom = 0, soundTries = 0;
+  var onYoutube = /(^|\.)youtube(-nocookie)?\.com$/.test(location.hostname);
   function siteMuted(v) {
     if (!v || v.tagName !== 'VIDEO' || !started) return;
-    if (!/(^|\.)youtube\.com$/.test(location.hostname)) return;
+    if (!onYoutube || hushed) return;
     if (!soundFrom) {
       soundFrom = Date.now();
       [1000, 3000, 6000].forEach(function (ms) { setTimeout(function () { siteMuted(v); }, ms); });
@@ -723,7 +728,7 @@ class _YomiWebSurfaceState extends State<YomiWebSurface> {
   // window on YouTube's mobile page: the parents are neutralised meanwhile.
   // What the player asked for. The page may put another video in place at any
   // time, so it is applied again and again; a frame opened later gets it too.
-  var want = { fill: false, fit: 'contain', rate: 0, vol: -1, mute: false, sharp: 0, stats: false, track: -2, delay: 0, pace: 1 };
+  var want = { fill: false, fit: 'contain', rate: 0, vol: -1, mute: false, sharp: 0, stats: false, track: -2, delay: 0, pace: 1, page: false };
   function fitOf(v) {
     var c = want.fit;
     if (c === 'scaleDown') return 'scale-down';
@@ -824,13 +829,26 @@ class _YomiWebSurfaceState extends State<YomiWebSurface> {
   }
   // YomiHub 0.1.9: report the position (resume where the user stopped)
   var pendingSeek = -1;
+  // An advert runs behind the app's spinner: not to be heard there, passed over
+  // as soon as the site allows it, and no reason to call the page slow.
+  var hushed = null, advertAt = 0;
+  function advert() {
+    if (want.page) { if (hushed) { hushed.muted = want.mute; hushed = null; } return; }
+    var a = first(sized) || first(timed);
+    if (a) { hushed = a; if (!a.muted) a.muted = true; }
+    var b = document.querySelector('.ytp-skip-ad-button,.ytp-ad-skip-button-modern,.ytp-ad-skip-button');
+    if (b) { try { b.click(); } catch (e) {} }
+    if (Date.now() - advertAt > 3000) { advertAt = Date.now(); say('advert', 1); }
+  }
   function pos() {
     // The page put another player there: show the page again.
     if (filmFrame && !document.documentElement.contains(filmFrame)) { filmFrame = null; fill(want.fill); }
     // An advert in the same <video> is not the episode (YouTube).
-    if (document.querySelector('.ad-showing')) return;
+    if (document.querySelector('.ad-showing')) { advert(); return; }
     var v = first(timed);
     if (!v) return;
+    // The film follows in the same <video>, still silent.
+    if (hushed) { hushed = null; quiet.delete(v); unmuted.delete(v); }
     // The page's own short clip next to the film.
     if (filmFrame && v.duration < 60) { if (!v.paused) v.pause(); return; }
     if (pendingSeek >= 0 && v.readyState >= 1) { try { v.currentTime = pendingSeek; } catch (e) {} pendingSeek = -1; }
@@ -838,9 +856,9 @@ class _YomiWebSurfaceState extends State<YomiWebSurface> {
     var wait = v.readyState < 3 && !v.paused && !v.ended, end = 0;
     try { for (var i = 0; i < v.buffered.length; i++) if (v.buffered.start(i) <= v.currentTime + 1) end = Math.max(end, v.buffered.end(i)); } catch (e) {}
     if (isTop) {
-      try { window.flutter_inappwebview.callHandler('yhPos', v.currentTime, v.duration, v.paused, v.ended, wait, end); } catch (e) {}
+      try { window.flutter_inappwebview.callHandler('yhPos', v.currentTime, v.duration, v.paused, v.ended, wait, end, onYoutube); } catch (e) {}
     }
-    else { try { window.top.postMessage({ yh: 'pos', t: v.currentTime, d: v.duration, p: v.paused, e: v.ended, w: wait, b: end }, '*'); } catch (e) {} }
+    else { try { window.top.postMessage({ yh: 'pos', t: v.currentTime, d: v.duration, p: v.paused, e: v.ended, w: wait, b: end, s: onYoutube }, '*'); } catch (e) {} }
     subtitles(v);
     if (want.stats) numbers(v, end);
   }
@@ -1001,6 +1019,7 @@ class _YomiWebSurfaceState extends State<YomiWebSurface> {
       return;
     }
     if (c === 'play') { userPaused = false; tryPlay(true); }
+    else if (c === 'page:1' || c === 'page:0') want.page = c === 'page:1';
     else if (c === 'fill' || c === 'unfill') { want.fill = c === 'fill'; pageAsked = !want.fill; fill(want.fill); }
     else if (c === 'pip') {
       var v = first(sized);
@@ -1025,10 +1044,10 @@ class _YomiWebSurfaceState extends State<YomiWebSurface> {
     }
     else if (d.yh === 'pos' && isTop) {
       // A minute or longer and running: the film, not an advert.
-      if (d.d >= 60 && !d.p) filmIn(e.source);
+      if (!d.p && (d.d >= 60 || d.s || (want.fill && !first(timed)))) filmIn(e.source);
       if (told.indexOf(e.source) < 0) { told.push(e.source); try { e.source.postMessage({ yh: 'want', w: want }, '*'); } catch (x) {} }
       if (filmFrame ? frameOf(e.source) !== filmFrame : (d.d < 60 && first(timed))) return;
-      try { window.flutter_inappwebview.callHandler('yhPos', d.t, d.d, !!d.p, !!d.e, !!d.w, d.b || 0); } catch (x) {}
+      try { window.flutter_inappwebview.callHandler('yhPos', d.t, d.d, !!d.p, !!d.e, !!d.w, d.b || 0, !!d.s); } catch (x) {}
     }
   });
   document.addEventListener('pause', function (e) { if (e.isTrusted && e.target && e.target.tagName === 'VIDEO' && started && document.visibilityState === 'visible') userPaused = true; }, true);

@@ -74,7 +74,11 @@ class YomiWebEngine extends PlatformPlayer implements NativePlayer {
     const AudioTrack('web', 'Web', null),
   ];
 
-  final _since = Stopwatch(), _ended = Stopwatch(), _filmFor = Stopwatch();
+  final _ended = Stopwatch(), _filmFor = Stopwatch();
+
+  /// How long the same short clip has been running.
+  final _clipFor = Stopwatch();
+  double _clipTotal = 0;
   bool _closed = false, _resumes = false;
 
   /// The page itself is loading; `state.buffering` also covers [ready].
@@ -104,9 +108,10 @@ class YomiWebEngine extends PlatformPlayer implements NativePlayer {
     found.value = null;
     _cues = const [];
     _pageTracks = const [];
-    _since
-      ..reset()
-      ..start();
+    _clipTotal = 0;
+    _clipFor
+      ..stop()
+      ..reset();
     _ended
       ..stop()
       ..reset();
@@ -157,17 +162,26 @@ class YomiWebEngine extends PlatformPlayer implements NativePlayer {
     bool ended = false,
     bool waiting = false,
     double loaded = 0,
+    bool sure = false,
   }) {
     if (_closed || total <= 0) return;
     this.waiting = waiting;
     if (!film.value) {
-      if (!isFilm(total: total, paused: paused, waited: _since.elapsed)) return;
-      // Opened for a check or a sign-in: that is done now.
-      pageAsked.value = false;
+      final short = _shortFilm(total, paused: paused, ended: ended);
+      if (!short &&
+          !(sure && !paused) &&
+          !isFilm(total: total, paused: paused, waited: _clipFor.elapsed)) {
+        return;
+      }
       needsPage.value = false;
       film.value = true;
       _filmFor.start();
       _sendAll();
+      if (short) {
+        // It has run out of sight: once more, now for the viewer.
+        unawaited(seek(Duration.zero));
+        unawaited(play());
+      }
     }
     final position = _span(at), duration = _span(total), buffer = _span(loaded);
     final sought = _soughtAt;
@@ -177,7 +191,7 @@ class YomiWebEngine extends PlatformPlayer implements NativePlayer {
         DateTime.now().difference(sought) < const Duration(milliseconds: 1500) &&
         (position - state.position).abs() > const Duration(seconds: 4);
     // An advert ends as well, but then the film takes its place at once: a
-    // clip of up to two minutes counts when nothing else follows.
+    // clip of up to five minutes counts when nothing else follows.
     final endedNow = ended && !old;
     if (!endedNow) {
       _ended
@@ -187,14 +201,18 @@ class YomiWebEngine extends PlatformPlayer implements NativePlayer {
       _ended.start();
     }
     final done =
-        endedNow && (total > 120 || _ended.elapsed > const Duration(seconds: 3));
-    if (!ready.value) {
-      ready.value = canShow(
-        running: _filmFor.elapsed,
-        moving: !waiting && !old && !_resumes && (paused || position != state.position),
-      );
-    }
-    final busy = waiting || !ready.value;
+        endedNow && (total > 300 || _ended.elapsed > const Duration(seconds: 3));
+    final shown =
+        ready.value ||
+        canShow(
+          running: _filmFor.elapsed,
+          moving:
+              !waiting &&
+              !old &&
+              !_resumes &&
+              (paused || position != state.position),
+        );
+    final busy = waiting || !shown;
     final before = state;
     state = state.copyWith(
       position: old ? null : position,
@@ -210,9 +228,42 @@ class YomiWebEngine extends PlatformPlayer implements NativePlayer {
     if (before.playing != state.playing) playingController.add(state.playing);
     if (before.buffering != busy) bufferingController.add(busy);
     if (before.completed != done) completedController.add(done);
+    if (!ready.value && shown) {
+      ready.value = true;
+      // Opened for a check or a sign-in: that is done now. Sooner, the page
+      // would go black under the viewer's hand.
+      if (pageAsked.value) askPage(false);
+    }
     if (_cues.isNotEmpty) {
       _show(cuesAt(_cues, state.position, delay: _delay, speed: _subSpeed));
     }
+  }
+
+  /// A clip of less than a minute that has ended with nothing after it was no
+  /// advert.
+  bool _shortFilm(double total, {required bool paused, required bool ended}) {
+    if (total != _clipTotal) {
+      _clipTotal = total;
+      _clipFor
+        ..stop()
+        ..reset();
+      _ended
+        ..stop()
+        ..reset();
+    }
+    if (paused || ended) {
+      _clipFor.stop();
+    } else {
+      _clipFor.start();
+    }
+    if (!ended) {
+      _ended
+        ..stop()
+        ..reset();
+      return false;
+    }
+    _ended.start();
+    return total >= 5 && _ended.elapsed > const Duration(seconds: 6);
   }
 
   void reportSize(int width, int height) {
@@ -246,6 +297,7 @@ class YomiWebEngine extends PlatformPlayer implements NativePlayer {
 
   void askPage(bool on) {
     pageAsked.value = on;
+    send?.call('page:${on ? 1 : 0}');
     send?.call(showsFilm ? 'fill' : 'unfill');
   }
 

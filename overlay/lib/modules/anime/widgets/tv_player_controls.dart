@@ -32,6 +32,7 @@ class TvPlayerControls extends StatefulWidget {
     required this.onNext,
     required this.qualityListenable,
     required this.buildQualityOptions,
+    required this.buildActions,
     required this.speedListenable,
     required this.onSetSpeed,
   });
@@ -49,6 +50,7 @@ class TvPlayerControls extends StatefulWidget {
   // dub/sub control here. Rebuilt when [qualityListenable] fires.
   final Listenable qualityListenable;
   final List<TvTrackOption> Function() buildQualityOptions;
+  final List<(IconData, String, VoidCallback)> Function() buildActions;
   // Playback speed: routed through the parent so its own speed notifier (used by
   // the hold-to-2x gesture) stays in sync rather than calling setRate directly.
   final ValueListenable<double> speedListenable;
@@ -345,6 +347,7 @@ class _TvPlayerControlsState extends State<TvPlayerControls> {
                             accent: accent,
                             qualityListenable: widget.qualityListenable,
                             buildQualityOptions: widget.buildQualityOptions,
+                            buildActions: widget.buildActions,
                             onSettings: widget.onSettings,
                             speedListenable: widget.speedListenable,
                             onSetSpeed: widget.onSetSpeed,
@@ -481,6 +484,7 @@ class _PillBar extends StatelessWidget {
     required this.accent,
     required this.qualityListenable,
     required this.buildQualityOptions,
+    required this.buildActions,
     required this.onSettings,
     required this.speedListenable,
     required this.onSetSpeed,
@@ -490,6 +494,7 @@ class _PillBar extends StatelessWidget {
   final Color accent;
   final Listenable qualityListenable;
   final List<TvTrackOption> Function() buildQualityOptions;
+  final List<(IconData, String, VoidCallback)> Function() buildActions;
   final VoidCallback onSettings;
   final ValueListenable<double> speedListenable;
   final ValueChanged<double> onSetSpeed;
@@ -551,6 +556,20 @@ class _PillBar extends StatelessWidget {
                         onTap: () => player.setSubtitleTrack(
                           s.id == current.subtitle.id ? SubtitleTrack.no() : s,
                         ),
+                      ),
+                  ]);
+                }
+
+                final actions = buildActions();
+                if (actions.isNotEmpty) {
+                  groups.add([
+                    for (final (icon, label, onTap) in actions)
+                      _TrackPill(
+                        accent: accent,
+                        icon: icon,
+                        label: label,
+                        selected: false,
+                        onTap: onTap,
                       ),
                   ]);
                 }

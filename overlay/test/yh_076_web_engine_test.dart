@@ -113,12 +113,44 @@ void main() {
     expect(can(8000, false), isTrue);
   });
 
-  test('a page opened for a check gives way to the film', () {
+  test('a page opened for a check gives way to the film', () async {
     engine.needsPage.value = true;
     engine.askPage(true);
-    film();
-    expect(engine.showsFilm, isTrue);
+    film(at: 1);
     expect(engine.needsPage.value, isFalse);
+    // Not black under the viewer's hand while the film gets going.
+    expect(engine.pageAsked.value, isTrue);
+    await Future<void>.delayed(const Duration(milliseconds: 950));
+    film(at: 2);
+    expect(engine.showsFilm, isTrue);
+    expect(engine.ready.value, isTrue);
+    expect(sent.last, 'fill');
+  });
+
+  test('a short clip of a known site is the film at once', () {
+    engine.report(at: 1, total: 30, paused: false);
+    expect(engine.film.value, isFalse);
+    engine.report(at: 1.2, total: 30, paused: false, sure: true);
+    expect(engine.film.value, isTrue);
+  });
+
+  test('a short clip with nothing after it is shown from its start', () async {
+    engine.report(at: 20, total: 20, paused: true, ended: true);
+    expect(engine.film.value, isFalse);
+    await Future<void>.delayed(const Duration(milliseconds: 6100));
+    engine.report(at: 20, total: 20, paused: true, ended: true);
+    expect(engine.film.value, isTrue);
+    expect(player.state.completed, isFalse);
+    expect(sent, containsAllInOrder(['seek:0.00', 'play']));
+  });
+
+  test('an advert that ends makes way for the next video', () async {
+    engine.report(at: 20, total: 20, paused: true, ended: true);
+    await Future<void>.delayed(const Duration(milliseconds: 3100));
+    engine.report(at: 0, total: 15, paused: false);
+    await Future<void>.delayed(const Duration(milliseconds: 3100));
+    engine.report(at: 15, total: 15, paused: true, ended: true);
+    expect(engine.film.value, isFalse);
   });
 
   test('the page can be looked at and left again', () {

@@ -80,6 +80,9 @@ class _Track {
 }
 
 /// A track as one header describes it.
+/// A place where the clock of a stream jumps, in seconds.
+typedef _Break = ({double place, double jump, bool restarted});
+
 class _Source {
   final _Track track;
   final int description;
@@ -123,11 +126,12 @@ Future<bool> joinFragmentedMp4(List<String> inputs, String output) async {
   RandomAccessFile? out;
   try {
     final tracks = <_Track>[];
+    final breaks = <_Break>[];
     for (final (i, name) in inputs.indexed) {
       final f = await File(name).open();
       files.add(f);
       try {
-        if (!await _read(f, i, tracks)) return false;
+        if (!await _read(f, i, tracks, breaks)) return false;
       } on ProtectedFilmException {
         rethrow;
       } catch (_) {
@@ -204,7 +208,12 @@ Future<(int, int)> _samplesAfter(RandomAccessFile f, int at, int length) async {
   return (at, at);
 }
 
-Future<bool> _read(RandomAccessFile f, int input, List<_Track> all) async {
+Future<bool> _read(
+  RandomAccessFile f,
+  int input,
+  List<_Track> all,
+  List<_Break> breaks,
+) async {
   final length = await f.length();
   final tracks = <_Track>[];
   final sources = <int, _Source>{};
@@ -243,6 +252,7 @@ Future<bool> _read(RandomAccessFile f, int input, List<_Track> all) async {
           await _samplesAfter(f, at + size, length),
           length,
           sources,
+          breaks,
         );
       }
     }
@@ -318,6 +328,7 @@ void _readFragment(
   (int, int) samples,
   int fileLength,
   Map<int, _Source> sources,
+  List<_Break> breaks,
 ) {
   final v = ByteData.sublistView(b);
   // Without an address of its own, a track goes on behind the one before it.
@@ -362,11 +373,24 @@ void _readFragment(
               ? v.getUint64(tfdt.body + 4)
               : v.getUint32(tfdt.body + 4),
         );
-        // The clock starts again after an advert or a new period. Back is told
-        // sooner than ahead, so that picture and sound decide alike.
-        final jump = time + t.shift - t.next;
-        if (t.sizes.isNotEmpty && (jump < -t.scale || jump > t.scale * 10)) {
-          t.shift = t.next - time;
+        // The clock starts again after an advert or a new period.
+        final jump = (time + t.shift - t.next) / t.scale;
+        if (t.sizes.isNotEmpty && jump.abs() > 0.5) {
+          // Sound and picture never jump by quite the same: the track that
+          // comes to a place first decides for the other.
+          final place = t.next / t.scale;
+          var known = breaks.where(
+            (d) => (d.place - place).abs() < 2 && (d.jump - jump).abs() < 1,
+          );
+          if (known.isEmpty) {
+            breaks.add((
+              place: place,
+              jump: jump,
+              restarted: jump < -1 || jump > 10,
+            ));
+            known = [breaks.last];
+          }
+          if (known.first.restarted) t.shift = t.next - time;
         }
         final want = time + t.shift;
         if (t.sizes.isEmpty || want >= t.next) t.next = want;
