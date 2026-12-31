@@ -48,7 +48,7 @@ Tên trên TV là **YumiHub**, không phải lỗi gõ. Ứng dụng không kèm
 
 ## 7. Tìm yêu cầu ở đâu
 1. Yêu cầu trực tiếp của chủ dự án trong phiên.
-2. Hai Google Sheet: "Feature Check" (tính năng cần có) và "YomiHub Update" (việc mỗi bản).
+2. Hai Google Sheet: "Feature Check" (tính năng cần có) và "YomiHub Update" (việc mỗi bản). Nội dung đã chép đủ kèm tình trạng ở tệp 19.
 3. GitHub Issues, thường kèm nhật ký ứng dụng.
 4. Mục bàn giao mới nhất trong 11 và mục 1 của `TECHNICAL_UPDATE_NOTES.md`.
 

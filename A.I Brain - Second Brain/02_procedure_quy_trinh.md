@@ -1,7 +1,7 @@
 # Quy trình làm việc một đợt cập nhật
 
-1. **Đọc**: toàn bộ Second Brain (00–13) → `AGENTS.md` → `TECHNICAL_UPDATE_NOTES.md` (mục 1 + nhật ký bản đang làm) → tiến độ `audit/audit-<ver>/coordination/PROGRESS_*.md` nếu đang dở.
-2. **Đầu vào**: chép Excel yêu cầu (`Project YomiHub.xlsx` – các sheet Feature Check, YomiHub Update, Website Update Apps, Extension Repo, Website Scan…; `Project GitHub.xlsx`) và log người dùng (`logs_N.txt`) vào `audit/audit-<ver>/input/`; xuất JSON **che tài khoản/mật khẩu** (sheet có tài khoản Anime47 – không chép ra ghi chú).
+1. **Đọc**: toàn bộ Second Brain (00–19) → `AGENTS.md` → `TECHNICAL_UPDATE_NOTES.md` (mục 1 + nhật ký bản đang làm) → tiến độ `audit/audit-<ver>/coordination/PROGRESS_*.md` nếu đang dở.
+2. **Đầu vào**: chép Excel yêu cầu (`Project YomiHub.xlsx` – các sheet Feature Check, YomiHub Update, Website Update Apps, Extension Repo, Website Scan…; `Project GitHub.xlsx`) và log người dùng (`logs_N.txt`) vào `audit/audit-<ver>/input/`; xuất JSON **che tài khoản/mật khẩu** (sheet có tài khoản Anime47 – không chép ra ghi chú). So sheet với tệp 19, dòng mới hoặc dòng đổi thì ghi vào 19.
 3. **Phân tích log**: nhóm lỗi theo loại (ERROR/WARNING lặp, treo UI, tiện ích, mạng/Tor, Cloudflare, cập nhật); xác định nguyên nhân trong mã trước khi sửa. Log mỗi dòng có nhãn phiên bản/thiết bị → biết đúng bản cài (vd. phát hiện máy Android 16 đang chạy APK android6).
 4. **Lập kế hoạch & phân việc**: danh sách việc (TaskCreate), chia phần rời cho tác nhân/Antigravity (xem 09); mỗi phần có tệp NOTES ghi từng bước.
 5. **Sửa mã trong `overlay/`** → đồng bộ sang bản dựng (`Sync-Overlay`) → `dart analyze` tệp đã sửa → test đơn vị mới `overlay/test/yh_<ver>_*_test.dart` qua job `pending_fast`.

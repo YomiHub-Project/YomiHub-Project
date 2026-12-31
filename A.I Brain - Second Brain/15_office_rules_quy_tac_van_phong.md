@@ -28,6 +28,8 @@ Không chép một nội dung ra nhiều tệp: ghi một nơi, nơi khác trỏ
 
 ## 4. Google Sheet và tệp Office
 - Sheet của chủ dự án là đầu vào: chỉ đọc, trừ khi được yêu cầu sửa.
+- Nội dung sheet "Project YomiHub" ở tệp 19. Không ghi liên kết của sheet vào kho công khai, vì ai có liên kết cũng mở được và trong đó có tài khoản.
+- Có trang chỉ có hình: đọc ô sẽ thấy trống, phải tải tệp `.xlsx` rồi lấy hình ra xem.
 - Đọc **mọi** tab và mọi dòng rồi mới tóm tắt; ghi lại số dòng để đối chiếu cuối bản.
 - Có sheet chứa tài khoản: không chép thông tin đăng nhập ra ghi chú, chat, log hay GitHub.
 - Mỗi dòng yêu cầu kết thúc bằng một trạng thái: Đã có, Một phần (thiếu gì), Giới hạn (vì sao). Trạng thái phải kèm tệp mã hoặc bằng chứng kiểm thử.

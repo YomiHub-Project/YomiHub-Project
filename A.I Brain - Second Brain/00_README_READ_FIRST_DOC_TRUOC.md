@@ -1,6 +1,6 @@
 # A.I Brain – Second Brain (YomiHub) — ĐỌC TRƯỚC
 
-**BẮT BUỘC:** mọi phiên/tác nhân (Claude, Antigravity/Gemini, Copilot, Codex, người) phải đọc **TOÀN BỘ** thư mục này (00 → 18) **trước khi làm bất kỳ việc gì** – sửa mã, dựng, kiểm thử, phát hành hay trả lời về dự án (yêu cầu chủ dự án 14/11, 18/11/2026). Sau đó đọc `AGENTS.md` và `TECHNICAL_UPDATE_NOTES.md` (ít nhất mục 1 "Trạng thái hiện tại" và nhật ký phiên bản đang làm).
+**BẮT BUỘC:** mọi phiên/tác nhân (Claude, Antigravity/Gemini, Copilot, Codex, người) phải đọc **TOÀN BỘ** thư mục này (00 → 19) **trước khi làm bất kỳ việc gì** – sửa mã, dựng, kiểm thử, phát hành hay trả lời về dự án (yêu cầu chủ dự án 14/11, 18/11/2026). Sau đó đọc `AGENTS.md` và `TECHNICAL_UPDATE_NOTES.md` (ít nhất mục 1 "Trạng thái hiện tại" và nhật ký phiên bản đang làm).
 
 ## Thứ tự đọc
 | Tệp | Nội dung | Khi nào cập nhật |
@@ -24,6 +24,7 @@
 | `16_list_of_application_versions_danh_sách_phiên_bản_ứng_dụng.md` | Mọi phiên bản: số build, ngày, liên kết Release | **Sau mỗi lần phát hành** |
 | `17_readme_writing_guide_cach_viet_readme.md` | Khung và cách kiểm README | Khi đổi khung README |
 | `18_application_features_tinh_nang_ung_dung.md` | Toàn bộ tính năng của ứng dụng: mở ở đâu, mã nằm đâu, TV có hay không | **Mỗi khi thêm, đổi, bỏ tính năng** |
+| `19_google_sheet_requirements_yeu_cau_tu_google_sheet.md` | Toàn bộ nội dung Google Sheet "Project YomiHub": 43 mục Feature Check, 40 dòng YomiHub Update, bản mẫu giao diện, danh sách địa chỉ, kèm tình trạng | Đầu mỗi bản, khi sheet đổi; khi một dòng đổi tình trạng |
 
 ## Ghi nhớ nhanh
 - Chỉ sửa mã trong `overlay/`; thư mục dựng ở `D:\yh\...` là bản sao.
