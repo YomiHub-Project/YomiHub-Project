@@ -9,6 +9,14 @@ Chủ dự án yêu cầu tạo và duy trì tài liệu này ngày 25/10/2026. 
 - **31/12/2026 – 0.7.6 (0.7.6+10071): sửa lỗi, trình phát video, tốc độ và dung lượng**
   - *Phạm vi đã chốt với chủ dự án:* Windows bản đầy đủ chỉ cho Windows 10/11 x64 (`.appxbundle`, `.exe`, portable) và một bản ARM64 thử nghiệm. Để sang bản sau: giao diện mới của Mangayomi 0.9.96, Isar 4, tách hẳn 7 tính năng thành plugin.
   - *Công cụ:* Claude Code (sửa mã, dựng, kiểm thử), Antigravity `/swarm` (bản vá và soát chéo, ba lượt), Flutter 3.47.6, Gradle 9.3.1, Android SDK/Emulator, Edge chạy ẩn để thử kịch bản trang. Hồ sơ: `audit/audit-0.7.6/`.
+  - *Một trình phát cho cả hai loại máy chủ (31/12/2026):*
+    - Trước đây máy chủ web có màn hình riêng (`YomiWebPlayer`): thanh tiến trình nằm trên, thiếu phần lớn cài đặt. Nay chỉ còn `AnimeStreamPage`. `overlay/lib/yomihub/player/web_engine.dart` (`YomiWebEngine`, `YomiWebVideoController`) đứng vào chỗ `NativePlayer` của media_kit, nên thanh tiến trình, nút, phím tắt, cài đặt, nhớ vị trí, bỏ qua mở đầu và tự sang tập là cùng một mã.
+    - Cách lấy video theo các tiện ích Picture-in-Picture (GoogleChromeLabs, PiPifier, Firefox): lấy chính thẻ `<video>` chứ không lấy địa chỉ phim; bỏ qua đoạn dưới 60 giây; tìm cả trong shadow DOM và khung nhúng. `YomiWebSurface` (`web_player.dart`) để trang nằm dưới các nút, thẻ video phủ kín khung.
+    - Nối cài đặt: tốc độ, âm lượng, tỉ lệ khung, tắt tiếng, phụ đề của trang và phụ đề ngoài (`web_subtitles.dart`, kèm độ trễ/tốc độ), thống kê, chụp hình, Hình trong hình. Shader của mpv không chạy trong trang: thay bằng bộ lọc làm nét. Nút Lua báo cho người xem là không dùng được. Âm lượng tối đa 100 %.
+    - Danh sách chất lượng gồm cả máy chủ web lẫn máy chủ thường; đổi qua lại giữ vị trí. Thêm nút Tải lại, Xem trang gốc.
+    - Hộp "Bạn có muốn xem tiếp" của AVSub: kịch bản bấm "Xem tiếp" một lần, rồi ứng dụng tua về mốc của mình.
+    - Lỗi sửa kèm: `YhPlayerOpenState` bị màn hình cũ xoá khi màn hình mới đã đặt nút Thử lại; phim trang tự tắt tiếng thì được bật tiếng một lần.
+    - Công cụ: Antigravity làm bộ đọc phụ đề, hộp xem tiếp, chuỗi dịch, so sánh project; Claude làm phần còn lại. Test: `yh_076_web_engine_test.dart`, `yh_076_web_subtitles_test.dart`, `yh_076_web_resume_dialog_test.dart`; trang mẫu chạy bằng Edge không giao diện.
   - *Trình phát web (`yhweb:`):*
     - *Phim trong trang phát bằng trình phát gốc:* `player/web_stream.dart` (mới) nghe địa chỉ phim mà trang tải, `YomiWebStreamFinder` thử địa chỉ, phim mở được chuyển sang `AnimeStreamPage`; không mở được thì giữ trang và phóng khung phim đầy cửa sổ. Không áp dụng cho YouTube; phim có DRM bị từ chối kèm lời giải thích.
     - *Quảng cáo:* danh sách AdBlock/uBlock/ABPVN chỉ được nạp khi mở trình duyệt của ứng dụng, nên trình phát web chạy với danh sách ngắn dựng sẵn. Nay `YomiAdBlock.ensureLoaded()` nạp trước khi mở trang; luật ẩn riêng của khung nhúng đi qua `yhAdRules`; Windows cũng chặn yêu cầu mạng.
