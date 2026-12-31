@@ -126,7 +126,10 @@ MyAnimeList, AniList, Kitsu, Simkl, Trakt.tv, Shikimori, Bangumi, MangaUpdates, 
 - Trình phát: chất lượng, máy chủ dự phòng, phụ đề .srt/.vtt và đồng bộ phụ đề, tỉ lệ khung hình, bỏ qua intro, tự sang tập, xem tiếp.
 - Dịch vụ nền `service/bridge.js` và bộ chạy tiện ích ES5 với 41 nguồn (10 nguồn 18+ ẩn mặc định). Rời trang thì huỷ yêu cầu đang chạy (0.7.5).
 - Nhập thư viện từ `.backup`, sao lưu nhanh, cầu nối LAN, kiểm tra bản mới, nhật ký.
-- Chưa có so với Android TV: WebView, `xpath`, tập chỉ có trình phát web, nguồn chỉ nhận HTTP/2, VPN. Chưa thử trên TV thật.
+- Phim có tiếng tách riêng và HLS fMP4 phát bằng MediaSource (`tizen/js/mse.js`): BiliBili, BLVietsub, đoạn đầu của YouTube. Chỉ H.264 + AAC.
+- Tập mà nguồn tiếng Việt không đưa được luồng: tự tìm đúng tập đó ở nơi khác, chỉ nhận bản tiếng Việt (tạm thời, `findSpare` trong `ext_ui.js`).
+- Máy chủ im lặng 20 giây thì đổi máy chủ hoặc báo lỗi.
+- Chưa có so với Android TV: WebView, `xpath`, tập chỉ có trình phát web, nguồn chỉ nhận HTTP/2, VPN. Mới thử trên một TV thật (UA55MU6500, Tizen 3.0).
 
 ## 15. Quy tắc giữ tệp này đúng
 1. Thêm, đổi hoặc bỏ một tính năng thì sửa dòng tương ứng **trong cùng đợt cập nhật**, trước khi phát hành.

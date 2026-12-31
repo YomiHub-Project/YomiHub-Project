@@ -77,7 +77,9 @@ foreach ($f in $files) {
     $len = $f.Length
     $mb = $len / 1MB
     $old = $existing | Where-Object { $_.name -eq $name }
-    if ($old -and $old.size -eq $len -and $old.state -eq 'uploaded') {
+    # so ca SHA-256: doi YumiHub -> YomiHub giu nguyen kich thuoc cua SHA256SUMS
+    $sha = 'sha256:' + (Get-FileHash $f.FullName -Algorithm SHA256).Hash.ToLower()
+    if ($old -and $old.size -eq $len -and $old.state -eq 'uploaded' -and $old.digest -eq $sha) {
         $doneBytes += $len
         Log ("[{0}/{1}] SKIP {2} ({3:N1} MB - already uploaded) - {4:P0}" -f $idx, $total, $name, $mb, ($doneBytes / $totalBytes))
         continue
@@ -121,10 +123,19 @@ $missing = @()
 foreach ($f in $files) {
     $match = $final | Where-Object { $_.name -eq $f.Name }
     if (-not $match) { $missing += "$($f.Name) (missing)" }
+    elseif ($match.digest -ne ('sha256:' + (Get-FileHash $f.FullName -Algorithm SHA256).Hash.ToLower())) { $missing += "$($f.Name) (SHA-256 khac)" }
     elseif ($match.size -ne $f.Length) { $missing += "$($f.Name) (size mismatch: local $($f.Length) vs remote $($match.size))" }
 }
 if ($missing.Count -gt 0) {
     throw ("Release verification failed: " + ($missing -join ', '))
+}
+# 31/12/2026: goi TV doi ten thanh YomiHub - chi go tep ten cu khi tep ten moi da kiem xong
+foreach ($a in $final | Where-Object { $_.name -match '^YumiHub-(Android-TV|SamsungTV)-0\.7\.6' }) {
+    $new = $a.name -replace '^YumiHub', 'YomiHub'
+    if ($final | Where-Object { $_.name -eq $new }) {
+        Invoke-RestMethod -Method Delete -Headers $h "$api/releases/assets/$($a.id)" | Out-Null
+        Log "Da go tep ten cu $($a.name)"
+    }
 }
 Log ("Release verification SUCCESS: All {0} assets verified with identical sizes on GitHub!" -f $files.Count)
 

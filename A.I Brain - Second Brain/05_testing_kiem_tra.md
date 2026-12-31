@@ -50,7 +50,7 @@
 - Windows: bản portable giải nén vào `audit/.../scratch/win_portable/`, chụp đúng cửa sổ chính YomiHub (EnumWindows, không dùng MainWindowHandle của cửa sổ phụ).
 
 ## Bổ sung 26/11/2026 (0.6.6)
-- AVD `YomiHub_TV_API34` là 32-bit (`x86,armeabi-v7a`) → cài `YumiHub-Android-TV-*-armeabi-v7a.apk`; x86_64 báo `INSTALL_FAILED_NO_MATCHING_ABIS`. AVD `OOS_Android6_API23` là x86_64.
+- AVD `YomiHub_TV_API34` là 32-bit (`x86,armeabi-v7a`) → cài `YomiHub-Android-TV-*-armeabi-v7a.apk`; x86_64 báo `INSTALL_FAILED_NO_MATCHING_ABIS`. AVD `OOS_Android6_API23` là x86_64.
 - `flutter test` chạy trên máy Windows: test kiểm chuỗi phụ thuộc `Platform.isWindows` (vd. gợi ý tiện ích không tương thích) phải chọn kỳ vọng theo nền tảng.
 - PowerShell trong job: `"... $k: ..."` là lỗi cú pháp (biến có phạm vi) → job thoát ngay EXIT 1 không log; dùng `${k}`.
 - Kiểm Windows portable: job phải tự huỷ nếu `YomiHub.exe` đang chạy (chủ dự án đang dùng) trước khi đổi tên `Documents\YomiHub`/`Mangayomi`.
@@ -74,3 +74,4 @@
 - `tests/<ver>/` công khai chỉ đưa ảnh AVD (không có thư viện cá nhân); Note 9/Windows ghi bảng kết quả, ảnh giữ nội bộ.
 
 - **Thử app Samsung TV không cần TV (25/12/2026):** dùng Chromium 47 thật (`chromium-browser-snapshots/Linux_x64/352221`) và Node 4.4.3, chạy `tizen/tools/test/tv_e2e.mjs` và `bridge.test.mjs`. Trình duyệt mới không lộ lỗi bố cục và cú pháp của TV 2017. `sources.mjs` đo nguồn với trang thật, thêm `--original <kho tiện ích>` để biết lỗi do bản ES5 hay do chính nguồn. AVPlay và chứng chỉ chỉ thử được trên TV.
+- **TV Samsung, thử không cần mạng thật (31/12/2026):** `node tizen/tools/test/mse_parse.mjs` (đọc MP4, HLS), `spare_match.mjs` (đúng tên, đúng tập, đúng tiếng Việt), `source_errors.test.mjs`, `detail_cancel.test.mjs`, `bridge.test.mjs`. Khung trang web dùng để thử trên TV phải nằm ngoài màn hình, vì chủ dự án đang nhìn TV.
