@@ -60,9 +60,14 @@ Chủ dự án yêu cầu tạo và duy trì tài liệu này ngày 25/10/2026. 
 - Lỗi tìm thấy trên Note 9 (có từ 0.7.5): dùng bút S Pen hoặc chuột, thanh điều khiển chỉ hiện 0,4 giây. Bút hoặc chuột rê tới làm thanh hiện, 0,3 giây sau chính cú chạm lại tắt nó. Sửa ở `overlay/lib/modules/anime/widgets/mobile.dart` (`hoverJustRevealed`, 700 ms), test mới `yh_076_hover_controls_test.dart` 3/3. Đo bằng video: chạm thường 3,0 giây; rê rồi chạm 0,3–0,4 giây trước khi sửa. Kết quả sau sửa trên máy thật: chờ bản dựng cuối.
 - Lệnh `adb shell input tap` và cửa sổ scrcpy cũng gửi sự kiện rê, nên gặp đúng lỗi này; ngón tay thì không.
 - Android TV 14 (máy ảo, bản 18:13): nâng cấp 0.7.5 → 0.7.6 giữ thư viện; Big Buck Bunny (YouTube) phát, tua, tạm dừng, xem tiếp 05:37, bảng cài đặt và tốc độ dùng được bằng phím điều khiển. Chọn 720p: link thẳng bị YouTube chặn, app tự về trang YouTube đúng 04:11.
+- Gói Windows cuối (31/12/2026, dựng 18:50–18:52, công cụ: Setup.exe, `Add-AppxPackage -Register`, điều khiển máy tính): portable, AppX và Setup.exe mang cùng một `YomiHub.exe` (SHA-256 5a8ce09b9411…) và đều có MExtensionServer 1.1.1, yomihub-bridge 0.2.1.
+- AppX: nội dung gói đăng ký và chạy được (dữ liệu nằm trong Documents, thư mục gói không bị ghi). Cài thẳng tệp `.appxbundle` khi chưa tin chứng chỉ thì Windows báo 0x800B0109, đúng như dự kiến; bước nhập chứng chỉ bằng `Install-YomiHub` CHƯA thử.
+- Setup.exe: nâng cấp 0.7.5 → 0.7.6 xong trong khoảng 10 giây, mục gỡ cài đặt ghi 0.7.6, app tự mở, Dark Summoner tập 2 (AVSub) phát sau khoảng 20 giây.
+- Lỗi tìm thấy: máy từng dùng bản ≤ 0.6.8 còn sót `MExtensionServer-v1.0.8-r1.jar` (103 MB) vì bản đó chưa có `uninstall\files.txt`. Sửa `scripts/packaging/installer/YomiHubSetup.cs`: sau khi giải nén, xoá `MExtensionServer-*.jar` không có trong gói. App không dùng nhầm tệp cũ.
+- Hộp thoại "Windows Security" khi chạy bản giải nén là hộp hỏi tường lửa cho đường dẫn mới, không phải lỗi. Đọc `HKCU` từ công cụ chạy lệnh của Claude cho giá trị cũ (bản sao riêng); phải đọc từ Terminal của người dùng.
 
 
-  - *Kiểm thử:* 10 tệp `overlay/test/yh_076_*`. Kết quả từng nền tảng: CHƯA ĐIỀN (đang dựng).
+  - *Kiểm thử:* 18 tệp `overlay/test/yh_076_*`. Kết quả từng nền tảng: CHƯA ĐIỀN (đang dựng).
   - *Giới hạn đã biết:* tập chỉ có trên trang AnimeVietsub phát được trong trang nhưng không tải xuống được, vì trang khoá riêng từng đoạn phim và ứng dụng không phá khoá. Hai máy chủ dữ liệu `anime-api.clubc.org` và `vsmov.com` không ổn định trong ngày kiểm.
 
 - **28/12/2026 – 0.7.5 (0.7.5+10070) – Claude điều phối, Google Antigravity (/swarm r1–r10) và GitHub Copilot (r1–r5) soát chéo:**
