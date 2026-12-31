@@ -381,3 +381,14 @@ un_058_main.ps1) cần hỗ trợ tham số lọc bước (-RunSteps) kết hợ
 - **`publish.ps1` của kho tiện ích chạy `git add -A`:** xem `git status` trước, ảnh chụp trên máy thật có thể đang nằm trong thư mục.
 - **Danh bạ phim chậm trong tiện ích:** đặt giới hạn riêng cho từng danh bạ và bỏ danh bạ không trả lời hai lần liền.
 - **Lệnh nền trong Git Bash phải có `< /dev/null`**, nếu không lệnh đọc bàn phím sẽ đứng mãi.
+
+### Trình phát chung cho máy chủ thường và máy chủ web (0.7.6)
+- **Đưa trang web vào trình phát sẵn có, không viết màn hình thứ hai.** `YomiWebEngine extends PlatformPlayer implements NativePlayer` được trao cho `Player(platformPlayer: …)`, nên thanh tiến trình, nút, phím tắt, cài đặt và nhớ vị trí dùng chung mã. Hàm nào nhận `synchronized` phải khai đủ, nếu không trình phân tích báo `invalid_implementation_override`.
+- **Lấy video như tiện ích Picture-in-Picture:** lấy chính thẻ `<video>`, xếp video dài từ 60 giây lên trước rồi mới tới diện tích, tìm cả trong shadow DOM mở và khung nhúng. Shadow DOM đóng thì không lấy được.
+- **Trang nằm dưới, nút của ứng dụng nằm trên.** `IgnorePointer` bật khi phim đang chiếm khung. Không đổi chỗ `InAppWebView` trong cây widget: đổi chỗ là trang tải lại.
+- **Cha của video được đặt `overflow: visible`, nên `html`, `body` phải có luật `overflow: hidden` riêng mạnh hơn**, nếu không thanh cuộn của trang lòi ra mép phải (thấy ở AVSub).
+- **Giá trị 0 là một vị trí thật.** `if (pendingSeek > 0)` làm mất lệnh tua về đầu; dùng -1 cho "không có lệnh".
+- **Chỗ gọi thẳng `mpv`/`ctx` phải rẽ nhánh khi `widget.web`.** Trạng thái riêng của trang (`pageAsked`, khoá màn hình, tự vào cửa sổ nhỏ) phải đặt lại khi đổi máy chủ hoặc rời chế độ phim.
+- **Thẻ video nhúng bị trang tắt tiếng:** Chromium chỉ cho bật tiếng sau một cú bấm thật trong đúng khung đó. Bảng thống kê có `(0)` ở cuối nghĩa là phim đang tắt tiếng.
+- **Khi điều khiển máy để thử, phải cấp quyền cho cả `msedgewebview2.exe`.** Thiếu quyền thì công cụ ẩn cửa sổ của WebView, hình thành đen dù phim vẫn chạy; bấm Tải lại là có hình.
+- **RAM dưới khoảng 1 GB làm hỏng phép đo:** tiện ích hết giờ 2 phút, máy chủ phân tích Dart tự tắt. Tắt daemon Gradle do mình để lại và chạy từng việc rồi mới kết luận.
