@@ -42,6 +42,29 @@ void main() {
     expect(jumped(0, total: 40), isFalse);
   });
 
+  test('0.7.6: the end a broken server reports is not a place anyone reached', () {
+    bool never(int at, int open, {int start = 0, int total = 1520, bool seek = false}) =>
+        YomiResumePolicy.neverReached(
+          position: Duration(seconds: at),
+          start: Duration(seconds: start),
+          total: Duration(seconds: total),
+          sinceOpen: Duration(seconds: open),
+          userSeeked: seek,
+        );
+    expect(never(1520, 11), isTrue);
+    expect(never(1490, 60), isTrue);
+    // watched, also at triple speed; moved there; came back to the last minutes
+    expect(never(1515, 1530), isFalse);
+    expect(never(1515, 510), isFalse);
+    expect(never(1520, 11, seek: true), isFalse);
+    expect(never(1470, 6, start: 1440), isFalse);
+    // the middle of the episode, and a clip
+    expect(never(700, 5), isFalse);
+    expect(never(50, 5, total: 55), isFalse);
+    // length not known yet
+    expect(never(0, 1, total: 0), isFalse);
+  });
+
   test('YouTube page at the place reached', () {
     const at = Duration(seconds: 50);
     const page = 'https://www.youtube.com/watch?v=aqz-KE-bpKQ&t=50s';

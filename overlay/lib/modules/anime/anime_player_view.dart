@@ -729,7 +729,8 @@ class _AnimeStreamPageState extends riv.ConsumerState<AnimeStreamPage>
               start: _initialResumeTarget,
               total: totalDuration,
               userSeeked: _yhUserSeekAt != null,
-            ))) {
+            ) ||
+            _yhNeverReached(totalDuration))) {
       _yhStreamCutOff(totalDuration);
       return;
     }
@@ -1486,7 +1487,9 @@ mp.register_script_message('call_button_${button.id}_long', button${button.id}lo
           logLevel: LogLevel.info,
         );
       }
-      if (position >= YomiResumePolicy.minResume) _yhLastPlayed = position;
+      if (position >= YomiResumePolicy.minResume && !_yhNeverReached(position)) {
+        _yhLastPlayed = position;
+      }
     }
     final currentSecs = position.inSeconds;
     _setCurrentAudSub(position, currentSecs);
@@ -1888,6 +1891,10 @@ mp.register_script_message('call_button_${button.id}_long', button${button.id}lo
       // carrying that to the next server restarted the episode from the
       // beginning and then overwrote the stored position.
       final pos = _yhCarryPosition();
+      AppLogger.log(
+        '[Trình phát] Đổi máy chủ sang "${next.quality}" ($reason): máy chủ trước ở ${YomiResumePolicy.clock(_player.state.position)}/${YomiResumePolicy.clock(_player.state.duration)}, phát tiếp từ ${pos == null ? 'vị trí đã lưu' : YomiResumePolicy.clock(pos)} – tập "${widget.episode.name}"',
+        logLevel: LogLevel.info,
+      );
       final prefs = VideoPrefs(
         videoTrack: VideoTrack(next.url, next.quality, next.quality),
         headers: next.headers,
@@ -1919,15 +1926,18 @@ mp.register_script_message('call_button_${button.id}_long', button${button.id}lo
   int _resumeToken = 0;
 
   /// Position to keep across a server / quality switch (null = use storage).
-  Duration? _yhCarryPosition() => YomiResumePolicy.carryOver(
-    pendingTarget: _initialResumeTarget,
-    targetCompleted: _hasResumeTargetCompleted,
-    unmetTarget: _yhUnmetTarget,
-    lastPlayed: _yhLastPlayed,
-    enginePosition: _player.state.position,
-    uiPosition: _currentPosition.value,
-    live: _yhLiveStream,
-  );
+  Duration? _yhCarryPosition() {
+    Duration real(Duration p) => _yhNeverReached(p) ? Duration.zero : p;
+    return YomiResumePolicy.carryOver(
+      pendingTarget: _initialResumeTarget,
+      targetCompleted: _hasResumeTargetCompleted,
+      unmetTarget: _yhUnmetTarget,
+      lastPlayed: _yhLastPlayed,
+      enginePosition: real(_player.state.position),
+      uiPosition: real(_currentPosition.value),
+      live: _yhLiveStream,
+    );
+  }
 
   bool _handleRejectedSeek(String message) {
     final reason = rejectedSeekReason(message);
@@ -2154,6 +2164,8 @@ mp.register_script_message('call_button_${button.id}_long', button${button.id}lo
     // open() can emit zero positions before its future completes.
     _initialResumeTarget = start;
     _hasResumeTargetCompleted = start <= Duration.zero;
+    _yhOpenedFrom = start;
+    _yhOpenedAt = DateTime.now();
     _yhUnmetTarget = Duration.zero;
     _yhEnded = false;
     _yhPlayedUrl = prefs.videoTrack?.id ?? '';
@@ -3212,9 +3224,27 @@ mp.register_script_message('call_button_${button.id}_long', button${button.id}lo
 
   /// At the very end only because the host refused the rest of the file.
   bool get _yhFalseEnd =>
-      _yhStreamRefused &&
-      _player.state.duration - _currentPosition.value <
-          const Duration(minutes: 1);
+      (_yhStreamRefused &&
+          _player.state.duration - _currentPosition.value <
+              const Duration(minutes: 1)) ||
+      _yhNeverReached(_currentPosition.value);
+
+  /// Where the file now open was asked to begin, and when it was opened.
+  Duration _yhOpenedFrom = Duration.zero;
+  DateTime? _yhOpenedAt;
+
+  bool _yhNeverReached(Duration position) {
+    final at = _yhOpenedAt;
+    if (at == null || widget.isLocal || _yhLiveStream) return false;
+    final seek = _yhUserSeekAt;
+    return YomiResumePolicy.neverReached(
+      position: position,
+      start: _yhOpenedFrom,
+      total: _player.state.duration,
+      sinceOpen: DateTime.now().difference(at),
+      userSeeked: seek != null && !seek.isBefore(at),
+    );
+  }
 
   Future<void> _persistOnDisposeAsync(
     Duration pos,
