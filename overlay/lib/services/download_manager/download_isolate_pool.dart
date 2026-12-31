@@ -164,9 +164,6 @@ class DownloadIsolatePool {
     required String taskId,
     required List<TsInfo> segments,
     required String tempDir,
-    required Uint8List? key,
-    required Uint8List? iv,
-    required int? mediaSequence,
     required int concurrentDownloads,
     required Map<String, String>? headers,
     required ItemType itemType,
@@ -183,9 +180,6 @@ class DownloadIsolatePool {
       params: M3u8DownloadParams(
         segments: segments,
         tempDir: tempDir,
-        key: key,
-        iv: iv,
-        mediaSequence: mediaSequence,
         concurrentDownloads: concurrentDownloads,
         headers: headers,
         itemType: itemType,
@@ -322,9 +316,6 @@ class FileDownloadParams {
 class M3u8DownloadParams {
   final List<TsInfo> segments;
   final String tempDir;
-  final Uint8List? key;
-  final Uint8List? iv;
-  final int? mediaSequence;
   final int concurrentDownloads;
   final Map<String, String>? headers;
   final ItemType itemType;
@@ -332,9 +323,6 @@ class M3u8DownloadParams {
   M3u8DownloadParams({
     required this.segments,
     required this.tempDir,
-    required this.key,
-    required this.iv,
-    required this.mediaSequence,
     required this.concurrentDownloads,
     required this.headers,
     required this.itemType,
@@ -804,7 +792,13 @@ Future<void> _downloadSegment(
       try {
         final request = Request('GET', Uri.parse(ts.url));
         request.headers.addAll(params.headers ?? {});
-        if (!request.headers.keys.any(
+        if (ts.rangeStart != null) {
+          request.headers.removeWhere(
+            (name, _) => name.toLowerCase() == HttpHeaders.rangeHeader,
+          );
+          request.headers[HttpHeaders.rangeHeader] =
+              'bytes=${ts.rangeStart}-${ts.rangeEnd ?? ''}';
+        } else if (!request.headers.keys.any(
           (name) => name.toLowerCase() == HttpHeaders.rangeHeader,
         )) {
           request.headers[HttpHeaders.rangeHeader] = 'bytes=0-';
@@ -833,16 +827,26 @@ Future<void> _downloadSegment(
                 length != response.contentLength)) {
           throw DownloadPoolException('Incomplete segment: ${ts.name}');
         }
-        if (params.key != null) {
-          final bytes = await partial.readAsBytes();
-          final index = int.parse(ts.name.substringAfter('TS_'));
-          final decrypted = _aesDecrypt(
-            (params.mediaSequence ?? 0) + index - 1,
-            bytes,
-            params.key!,
-            iv: params.iv,
+        // A host that ignores the range sends the whole file every time.
+        final start = ts.rangeStart, end = ts.rangeEnd;
+        if (start != null && end != null && length != end - start + 1) {
+          if (response.statusCode != 200 || length <= end) {
+            throw DownloadPoolException('Incomplete segment: ${ts.name}');
+          }
+          final whole = await partial.open();
+          final Uint8List piece;
+          try {
+            await whole.setPosition(start);
+            piece = await whole.read(end - start + 1);
+          } finally {
+            await whole.close();
+          }
+          await partial.writeAsBytes(piece);
+        }
+        if (ts.key != null) {
+          await partial.writeAsBytes(
+            _aesDecrypt(await partial.readAsBytes(), ts.key!, ts.iv!),
           );
-          await partial.writeAsBytes(decrypted);
         }
         await _stripImageHeader(partial);
         // Only complete, decrypted segments may be reused after a retry.
@@ -858,17 +862,8 @@ Future<void> _downloadSegment(
 }
 
 /// AES decryption
-Uint8List _aesDecrypt(
-  int sequence,
-  Uint8List encrypted,
-  Uint8List key, {
-  Uint8List? iv,
-}) {
+Uint8List _aesDecrypt(Uint8List encrypted, Uint8List key, Uint8List iv) {
   try {
-    if (iv == null) {
-      iv = Uint8List(16);
-      ByteData.view(iv.buffer).setUint64(8, sequence);
-    }
     final encrypter = encrypt.Encrypter(
       encrypt.AES(encrypt.Key(key), mode: encrypt.AESMode.cbc),
     );

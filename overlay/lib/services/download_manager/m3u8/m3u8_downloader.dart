@@ -20,8 +20,10 @@ import 'package:mangayomi/services/download_manager/m_downloader.dart';
 import 'package:mangayomi/utils/extensions/string_extensions.dart';
 import 'package:mangayomi/utils/log/logger.dart';
 import 'package:mangayomi/yomihub/player/player_net.dart';
+import 'package:mangayomi/yomihub/video/dash_media.dart';
+import 'package:mangayomi/yomihub/video/fmp4_join.dart';
+import 'package:mangayomi/yomihub/video/hls_media.dart';
 import 'package:path/path.dart' as path;
-import 'package:convert/convert.dart';
 
 class M3u8Downloader {
   final String m3u8Url;
@@ -92,6 +94,8 @@ class M3u8Downloader {
 
   /// True when [url] points to an `.m3u8`/`.m3u` playlist or an inline HLS `data:` URI.
   static bool isM3u8Source(String url) {
+    // 0.7.6: a DASH list is read the same way, part by part.
+    if (isDashSource(url)) return true;
     if (isDataUri(url)) {
       return decodeDataM3u8Uri(url) != null;
     }
@@ -100,6 +104,10 @@ class M3u8Downloader {
         parsedPath.endsWith('.m3u') ||
         url.toLowerCase().contains('.m3u8');
   }
+
+  static bool isDashSource(String url) =>
+      !isDataUri(url) &&
+      (Uri.tryParse(url)?.path ?? url).toLowerCase().endsWith('.mpd');
 
   /// True when the host answers [url] with a playlist, whatever its address
   /// looks like. NguonC's hosts serve playlists without ".m3u8": the list
@@ -191,27 +199,135 @@ class M3u8Downloader {
   }
 
   @visibleForTesting
-  Future<List<TsInfo>> segmentsForTest() async => (await _getTsList()).$1;
+  Future<List<TsInfo>> segmentsForTest() async {
+    final (video, audio) = await _getTsList();
+    return [...video, ...audio];
+  }
 
-  Future<(List<TsInfo>, Uint8List?, Uint8List?, int?)> _getTsList() async {
+  /// The parts of the picture, and those of the sound when the source keeps
+  /// it apart.
+  Future<(List<TsInfo>, List<TsInfo>)> _getTsList() async {
     try {
-      final (playlistUri, m3u8Body) = await _getMediaPlaylist();
-      final tsList = await _routeSegments(
-        _parseTsList(playlistUri, m3u8Body),
+      final List<HlsPart> video, audio;
+      final dash = await _getDashFilm();
+      if (dash != null) {
+        video = await _splitWholeFile(dash.video);
+        audio = await _splitWholeFile(dash.audio);
+      } else {
+        final (playlistUri, body, audioUrl) = await _getMediaPlaylist();
+        video = parseHlsParts(playlistUri.toString(), body);
+        if (audioUrl == null) {
+          audio = const [];
+        } else {
+          final list = await _withRetry(() => _getM3u8Body(audioUrl));
+          audio = parseHlsParts(
+            YomiPlayerNet.originOf(audioUrl).toString(),
+            list,
+          );
+        }
+      }
+      final keys = <String, Uint8List>{};
+      for (final url in {
+        for (final p in [...video, ...audio]) ?p.keyUrl,
+      }) {
+        keys[url] = await _getKey(url);
+      }
+      List<TsInfo> named(List<HlsPart> parts, String prefix) => [
+        for (final (i, p) in parts.indexed)
+          TsInfo(
+            '$prefix${i + 1}',
+            p.url,
+            rangeStart: p.rangeStart,
+            rangeEnd: p.rangeEnd,
+            key: p.keyUrl == null ? null : keys[p.keyUrl],
+            iv: p.iv,
+          ),
+      ];
+      final parts = await _routeSegments([
+        ...named(video, 'TS_'),
+        ...named(audio, 'AU_'),
+      ]);
+      _log(
+        'Total parts to download: ${video.length}'
+        '${audio.isEmpty ? '' : ' + ${audio.length} (sound)'}'
+        '${keys.isEmpty ? '' : ', ${keys.length} key(s)'}',
       );
-      final mediaSequence = _extractMediaSequence(m3u8Body);
-
-      _log("Total TS files to download: ${tsList.length}");
-
-      final (key, iv) = await _getM3u8KeyAndIv(m3u8Body, playlistUri);
-      if (key != null) _log("TS Key found");
-      if (iv != null) _log("TS IV found");
-      if (mediaSequence != null) _log("Media sequence: $mediaSequence");
-
-      return (tsList, key, iv, mediaSequence);
+      return (
+        parts.sublist(0, video.length),
+        parts.sublist(video.length),
+      );
+    } on ProtectedFilmException {
+      rethrow;
     } catch (e) {
       throw M3u8DownloaderException('Failed to get TS list', e);
     }
+  }
+
+  Future<DashFilm?> _getDashFilm() async {
+    if (isDataUri(m3u8Url)) return null;
+    if (!isDashSource(m3u8Url)) return null;
+    final response = await _withRetry(() => _get(m3u8Url));
+    final body = utf8.decode(response.bodyBytes, allowMalformed: true);
+    if (response.statusCode >= 300 || !body.contains('<MPD')) {
+      throw M3u8DownloaderException(
+        '${YomiPlayerNet.originOf(m3u8Url).host} did not return a DASH list '
+        '(HTTP ${response.statusCode})',
+      );
+    }
+    return parseDashFilm(YomiPlayerNet.originOf(m3u8Url).toString(), body);
+  }
+
+  static const _pieceBytes = 8 << 20;
+
+  /// A film in one file is fetched in pieces, so that it shows its progress
+  /// and goes on after a break.
+  Future<List<HlsPart>> _splitWholeFile(List<HlsPart> parts) async {
+    if (parts.length != 1 || parts.single.rangeStart != null) return parts;
+    final url = parts.single.url;
+    try {
+      final request = http.Request(
+        'GET',
+        Uri.parse(await YomiPlayerNet.resolveNetworkStreamUrl(url, headers)),
+      )
+        ..headers.addAll(headers ?? {})
+        ..headers['Range'] = 'bytes=0-0';
+      final response = await httpClient
+          .send(request)
+          .timeout(const Duration(seconds: 15));
+      await response.stream.listen((_) {}).cancel();
+      final total = int.tryParse(
+        (response.headers['content-range'] ?? '').split('/').last,
+      );
+      if (response.statusCode != 206 || total == null) return parts;
+      return [
+        for (var at = 0; at < total; at += _pieceBytes)
+          HlsPart(
+            url,
+            rangeStart: at,
+            rangeEnd: at + _pieceBytes < total ? at + _pieceBytes - 1 : total - 1,
+          ),
+      ];
+    } catch (_) {
+      return parts;
+    }
+  }
+
+  Future<Uint8List> _getKey(String url) async {
+    if (isDataUri(url)) {
+      final bytes = decodeDataUriBytes(url);
+      if (bytes != null) return bytes;
+      throw M3u8DownloaderException('Failed to decode the key');
+    }
+    return _withRetry(() async {
+      final response = await _get(url);
+      if (response.statusCode != 200 || response.bodyBytes.length != 16) {
+        throw M3u8DownloaderException(
+          'Failed to load the key from ${YomiPlayerNet.originOf(url).host} '
+          '(HTTP ${response.statusCode})',
+        );
+      }
+      return Uint8List.fromList(response.bodyBytes);
+    });
   }
 
   // Do not repeat the episode title: Windows directory enumeration can fail
@@ -235,11 +351,12 @@ class M3u8Downloader {
     final tempDir = _tempDir;
 
     try {
-      final (tsList, key, iv, mediaSequence) = await _getTsList();
+      final (video, audio) = await _getTsList();
 
-      if (tsList.isEmpty) {
+      if (video.isEmpty) {
         throw M3u8DownloaderException('Playlist contains no media segments');
       }
+      final tsList = [...video, ...audio];
       // Not earlier: a server without a playlist left an empty folder behind.
       await Directory(tempDir).create(recursive: true);
       // A joining that was cut off (app closed) cannot be continued.
@@ -250,11 +367,9 @@ class M3u8Downloader {
 
       await _downloadSegmentsWithProgress(
         tsListToDownload,
-        tsList.length,
+        video.length,
+        audio.length,
         tempDir,
-        key,
-        iv,
-        mediaSequence,
         onProgress,
       );
       for (var element in subtitles ?? <Track>[]) {
@@ -293,6 +408,7 @@ class M3u8Downloader {
       AppLogger.log(e.toString(), logLevel: LogLevel.error);
       // With no room left even the "failed" state cannot be saved.
       if (isStorageFull(e)) await discardPartial();
+      if (e is ProtectedFilmException) rethrow;
       throw M3u8DownloaderException('Download failed', e);
     } finally {
       close();
@@ -303,7 +419,13 @@ class M3u8Downloader {
     List<TsInfo> tsList,
     String tempDir,
   ) async {
+    // A film whose parts were joined already only waits for its last step.
+    final joined = {
+      for (final (file, prefix) in const [('video.bin', 'TS_'), ('audio.bin', 'AU_')])
+        if (File(path.join(tempDir, file)).existsSync()) prefix,
+    };
     return tsList.where((ts) {
+      if (joined.any(ts.name.startsWith)) return false;
       final file = File(path.join(tempDir, '${ts.name}.ts'));
       return !file.existsSync() || file.lengthSync() == 0;
     }).toList();
@@ -311,13 +433,12 @@ class M3u8Downloader {
 
   Future<void> _downloadSegmentsWithProgress(
     List<TsInfo> segments,
-    int totalSegments,
+    int videoCount,
+    int audioCount,
     String tempDir,
-    Uint8List? key,
-    Uint8List? iv,
-    int? mediaSequence,
     void Function(DownloadProgress) onProgress,
   ) async {
+    final totalSegments = videoCount + audioCount;
     final completer = Completer<void>();
     final taskId = 'm3u8_${chapter.id}';
 
@@ -328,9 +449,6 @@ class M3u8Downloader {
       taskId: taskId,
       segments: segments,
       tempDir: tempDir,
-      key: key,
-      iv: iv,
-      mediaSequence: mediaSequence,
       concurrentDownloads: concurrentDownloads,
       headers: headers,
       itemType: chapter.manga.value!.itemType,
@@ -347,7 +465,13 @@ class M3u8Downloader {
       onComplete: () async {
         try {
           // Merge the segments after downloading
-          await _mergeSegments(fileName, tempDir, totalSegments, onProgress);
+          await _mergeSegments(
+            fileName,
+            tempDir,
+            videoCount,
+            audioCount,
+            onProgress,
+          );
 
           // Clean up the temporary directory
           if (await Directory(tempDir).exists()) {
@@ -380,12 +504,15 @@ class M3u8Downloader {
   Future<void> _mergeSegments(
     String outputFile,
     String tempDir,
-    int totalSegments,
+    int videoCount,
+    int audioCount,
     void Function(DownloadProgress) onProgress,
   ) async {
     _log('Merging segments...');
     try {
-      await _mergeTsToMp4(outputFile, tempDir, totalSegments);
+      await Isolate.run(
+        () => joinFilmParts(outputFile, tempDir, videoCount, audioCount),
+      );
       onProgress.call(
         DownloadProgress(
           1,
@@ -397,18 +524,6 @@ class M3u8Downloader {
       _log('Merge completed successfully');
     } catch (e) {
       throw M3u8DownloaderException('Failed to merge segments', e);
-    }
-  }
-
-  Future<void> _mergeTsToMp4(
-    String fileName,
-    String directory,
-    int total,
-  ) async {
-    try {
-      await Isolate.run(() => mergeM3u8Segments(fileName, directory, total));
-    } catch (e) {
-      throw M3u8DownloaderException('Failed to merge TS files', e);
     }
   }
 
@@ -451,8 +566,7 @@ class M3u8Downloader {
       }
       out.add(
         routed[host]!
-            ? TsInfo(
-                ts.name,
+            ? ts.withUrl(
                 await YomiPlayerNet.resolveNetworkStreamUrl(ts.url, headers),
               )
             : ts,
@@ -492,7 +606,8 @@ class M3u8Downloader {
     return response.body;
   }
 
-  Future<(Uri, String)> _getMediaPlaylist() async {
+  Future<(Uri, String, String?)> _getMediaPlaylist() async {
+    String? audioUrl;
     var playlistUri = Uri.parse(m3u8Url);
     var body = await _withRetry(() => _getM3u8Body(playlistUri.toString()));
 
@@ -506,84 +621,12 @@ class M3u8Downloader {
           ? YomiPlayerNet.originOf(playlistUri.toString())
           : playlistUri;
       final variantUrl = selectM3u8VariantUrl(base.toString(), body);
-      if (variantUrl == null) return (base, body);
+      if (variantUrl == null) return (base, body, audioUrl);
+      audioUrl ??= selectHlsAudioUrl(base.toString(), body, variantUrl);
       playlistUri = Uri.parse(variantUrl);
       body = await _withRetry(() => _getM3u8Body(playlistUri.toString()));
     }
     throw M3u8DownloaderException('Too many nested m3u8 playlists');
-  }
-
-  List<TsInfo> _parseTsList(Uri playlistUri, String body) {
-    final lines = body.split('\n');
-    final tsList = <TsInfo>[];
-    var index = 0;
-
-    for (final rawLine in lines) {
-      final line = rawLine.trim();
-      if (line.isEmpty || line.startsWith('#')) continue;
-      index++;
-      final tsUrl = resolveM3u8Reference(playlistUri.toString(), line);
-      tsList.add(TsInfo('TS_$index', tsUrl));
-    }
-    return tsList;
-  }
-
-  Future<(Uint8List?, Uint8List?)> _getM3u8KeyAndIv(
-    String m3u8Body,
-    Uri playlistUri,
-  ) async {
-    try {
-      for (final line in m3u8Body.split('\n')) {
-        if (!line.contains('#EXT-X-KEY')) continue;
-
-        final (keyUrl, iv) = _extractKeyAttributes(line, playlistUri);
-        if (keyUrl == null) break;
-
-        if (isDataUri(keyUrl)) {
-          final keyBytes = decodeDataUriBytes(keyUrl);
-          if (keyBytes != null) return (keyBytes, iv);
-          break;
-        }
-        final response = await _withRetry(
-          () => _get(keyUrl),
-        );
-        if (response.statusCode == 200) {
-          return (Uint8List.fromList(response.bodyBytes), iv);
-        }
-      }
-      return (null, null);
-    } catch (e) {
-      throw M3u8DownloaderException('Failed to get m3u8 key and IV', e);
-    }
-  }
-
-  (String?, Uint8List?) _extractKeyAttributes(String content, Uri playlistUri) {
-    final keyPattern = RegExp(
-      r'#EXT-X-KEY:METHOD=AES-128(?:,URI="([^"]+)")?(?:,IV=0x([A-F0-9]+))?',
-      caseSensitive: false,
-    );
-    final match = keyPattern.firstMatch(content);
-    if (match == null) return (null, null);
-
-    String? uri = match.group(1);
-    if (uri != null) {
-      uri = resolveM3u8Reference(playlistUri.toString(), uri);
-    }
-
-    final ivStr = match.group(2);
-    final iv = ivStr != null
-        ? Uint8List.fromList(hex.decode(ivStr.replaceFirst('0x', '')))
-        : null;
-
-    return (uri, iv);
-  }
-
-  int? _extractMediaSequence(String content) {
-    for (final line in content.split('\n')) {
-      if (!line.startsWith('#EXT-X-MEDIA-SEQUENCE')) continue;
-      return int.tryParse(line.substringAfter(':').trim());
-    }
-    return null;
   }
 }
 
@@ -667,12 +710,13 @@ String m3u8TempDirectoryName(String url) =>
 Future<void> mergeM3u8Segments(
   String output,
   String directory,
-  int total,
-) async {
+  int total, {
+  String prefix = 'TS_',
+}) async {
   if (total <= 0) throw StateError('No segments to merge');
   final segments = [
     for (var index = 1; index <= total; index++)
-      File(path.join(directory, 'TS_$index.ts')),
+      File(path.join(directory, '$prefix$index.ts')),
   ];
   // Nothing is removed before every segment is known to be there.
   for (final (i, file) in segments.indexed) {
@@ -697,6 +741,72 @@ Future<void> mergeM3u8Segments(
       await out.close();
     }
     await partial.rename(output);
+  } catch (_) {
+    try {
+      if (await partial.exists()) await partial.delete();
+    } catch (_) {
+      // the first error is the one to report
+    }
+    rethrow;
+  }
+}
+
+/// Sound that could not be put into the film's own file lies next to it. The
+/// player opens it together with the film.
+String filmSoundPath(String film) => '${path.withoutExtension(film)}.yhaudio';
+
+/// Makes one film out of its downloaded parts.
+///
+/// MPEG-TS parts only need to be put one behind the other. Fragmented MP4 gets
+/// ordinary tables, so that every player can seek in it, and takes in the sound
+/// when the source keeps it apart.
+Future<void> joinFilmParts(
+  String output,
+  String directory,
+  int videoCount,
+  int audioCount,
+) async {
+  Future<bool> isMp4(String file) async {
+    final f = await File(file).open();
+    try {
+      return looksLikeMp4(await f.read(16));
+    } finally {
+      await f.close();
+    }
+  }
+
+  final first = File(path.join(directory, 'TS_1.ts'));
+  final fragmented = await first.exists() && await isMp4(first.path);
+  if (!fragmented && audioCount == 0) {
+    await mergeM3u8Segments(output, directory, videoCount);
+    return;
+  }
+  // Both are kept until the film is whole: a try that fails here goes on from
+  // them without downloading anything again.
+  final video = path.join(directory, 'video.bin');
+  final audio = path.join(directory, 'audio.bin');
+  if (!await File(video).exists()) {
+    await mergeM3u8Segments(video, directory, videoCount);
+  }
+  if (audioCount > 0 && !await File(audio).exists()) {
+    await mergeM3u8Segments(audio, directory, audioCount, prefix: 'AU_');
+  }
+  final partial = File('$output.part');
+  final sound = File(filmSoundPath(output));
+  try {
+    if (await sound.exists()) await sound.delete();
+    final withSound = audioCount > 0 && await isMp4(audio);
+    if (fragmented && (audioCount == 0 || withSound)) {
+      if (await joinFragmentedMp4([
+        video,
+        if (withSound) audio,
+      ], partial.path)) {
+        await partial.rename(output);
+        return;
+      }
+    }
+    if (audioCount > 0) await File(audio).rename(sound.path);
+    await File(video).rename(output);
   } catch (_) {
     try {
       if (await partial.exists()) await partial.delete();
