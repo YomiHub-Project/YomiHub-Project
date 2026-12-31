@@ -9,7 +9,7 @@ files = [f for f in os.listdir(out) if os.path.isfile(os.path.join(out, f))]
 sha = {f: hashlib.sha256(open(os.path.join(out, f), 'rb').read()).hexdigest() for f in files}
 size = {f: os.path.getsize(os.path.join(out, f)) for f in files}
 # Ngày phát hành: thay <<CHO_CLAUDE>> trước khi đăng chính thức.
-DAY_VI, DAY_EN = '<<CHO_CLAUDE>>', '<<CHO_CLAUDE>>'
+DAY_VI, DAY_EN = '31/12/2026', 'December 31, 2026'
 def human(n, vi):
     s = f'{n/1048576:.1f} MB' if n >= 1048576 else f'{n/1024:.1f} KB'
     return s.replace('.', ',') if vi else s
@@ -51,13 +51,32 @@ def block(title, date, h1, h2, a, b):
     </div>
   </div>
 '''
-# Chỉ ghi mục đã kiểm; điền <<CHO_CLAUDE>> theo changelog 0.7.6 trước khi đăng.
 VI = block('Có gì mới trong', DAY_VI, 'Cải tiến &amp; tính năng mới', 'Lỗi đã sửa', [
- '<<CHO_CLAUDE>>'], [
- '<<CHO_CLAUDE>>'])
+ 'Phim ở trang web phát ngay trong trình phát của ứng dụng, cùng nút và cài đặt với máy chủ thường.',
+ 'Trang web được giấu sau vòng xoay cho tới khi phim sẵn sàng.',
+ 'Chặn quảng cáo trong trang phim bằng đủ danh sách AdBlock, uBlock và ABPVN.',
+ 'Hình trong hình cho phim nhúng trên Windows.',
+ 'Tải được thêm phim HLS dạng fMP4 và phim DASH.',
+ 'Tiện ích 0.1.6.2: AVSub và Anime47 chạy lại.'], [
+ 'Tải xuống lấy đúng mức nét cao nhất.',
+ 'Thanh điều khiển hiện đủ 3 giây khi dùng bút S Pen hoặc chuột trên Android.',
+ 'Phim xem dở hiện hình ngay khi chạy, không phải chờ thêm.',
+ 'Khôi phục kiểu Thay thế giữ lịch sử của bộ ngoài Thư viện.',
+ 'Bato.to không còn bị cài lại liên tục.',
+ 'Bộ cài Windows xoá tệp cũ còn sót, bớt khoảng 100 MB.'])
 EN = block('What’s new in', DAY_EN, 'Improvements &amp; new features', 'Fixes', [
- '<<CHO_CLAUDE>>'], [
- '<<CHO_CLAUDE>>'])
+ 'Films from web pages now play in the app player, with the same buttons and settings as direct servers.',
+ 'The web page stays hidden behind the spinner until the film is ready.',
+ 'Ads on film pages are blocked with the full AdBlock, uBlock and ABPVN lists.',
+ 'Picture-in-Picture for embedded films on Windows.',
+ 'More films can be downloaded: HLS in fMP4 format and DASH.',
+ 'Extensions 0.1.6.2: AVSub and Anime47 work again.'], [
+ 'Downloads now pick the highest quality.',
+ 'Player controls stay up for 3 seconds with an S Pen or a mouse on Android.',
+ 'Films you resume show their picture as soon as they run.',
+ 'A Replace restore keeps the history of titles outside the Library.',
+ 'Bato.to is no longer reinstalled over and over.',
+ 'The Windows installer removes an old leftover file, freeing about 100 MB.'])
 
 def index(r, vi):
     s = rd(r)

@@ -66,6 +66,8 @@ Chủ dự án yêu cầu tạo và duy trì tài liệu này ngày 25/10/2026. 
 - Lỗi tìm thấy: máy từng dùng bản ≤ 0.6.8 còn sót `MExtensionServer-v1.0.8-r1.jar` (103 MB) vì bản đó chưa có `uninstall\files.txt`. Sửa `scripts/packaging/installer/YomiHubSetup.cs`: sau khi giải nén, xoá `MExtensionServer-*.jar` không có trong gói. App không dùng nhầm tệp cũ.
 - Hộp thoại "Windows Security" khi chạy bản giải nén là hộp hỏi tường lửa cho đường dẫn mới, không phải lỗi. Đọc `HKCU` từ công cụ chạy lệnh của Claude cho giá trị cũ (bản sao riêng); phải đọc từ Terminal của người dùng.
 - Bản điện thoại cuối (31/12/2026, dựng 18:53–19:28, 12071) cài đè lên Note 9: thư viện giữ nguyên, Conan (AVSub) phát tiếp đúng chỗ xem dở. Quay màn hình 25 giây, bốn lần chạm (hai lần có rê trước như bút S Pen, hai lần kiểu ngón tay): thanh điều khiển hiện 3,3 / 3,0 / 3,0 / 3,0 giây; trước khi sửa là 0,4 giây.
+- Samsung TV (dựng 20:02, `tizen_pack_076.ps1`): ES5 58 tệp 0 lỗi, có chữ ký tác giả và nhà phân phối, SHA-256 624d5e1a0afd…. `bridge.test.mjs` 20/20; `tv_e2e.mjs` đi hết các màn đạt (chạy bằng Chrome máy tính ẩn); `sources.mjs` 18/31 nguồn lấy được phim, các nguồn còn lại bị trang chặn, cần chữ ký/DRM hoặc không kết nối được. Chưa thử trên TV thật.
+- Bản Windows ARM64 thử nghiệm KHÔNG dựng được trên máy này: Flutter 3.47.6 (`build_windows.dart`, `defaultTargetPlatform`) chỉ dựng ARM64 khi máy dựng cũng là Windows ARM64. Máy ARM64 chạy gói x64 qua giả lập của Windows 11 (chưa thử). Muốn làm tiếp cần một máy ARM64 thật hoặc máy ảo ARM64 của GitHub Actions.
 
 
   - *Kiểm thử:* 18 tệp `overlay/test/yh_076_*`. Kết quả từng nền tảng: CHƯA ĐIỀN (đang dựng).
