@@ -93,10 +93,11 @@ class YomiWebEngine extends PlatformPlayer implements NativePlayer {
   @override
   bool get disposed => _closed;
 
-  /// [resumes]: the player is going to seek; the picture waits for that.
-  void openServer(vid.Video video, {bool resumes = false}) {
+  /// [resumeAt]: the player is going to seek there, or the site goes there by
+  /// itself; the picture waits for that.
+  void openServer(vid.Video video, {Duration resumeAt = Duration.zero}) {
     if (_closed) return;
-    _resumes = resumes;
+    _resumes = resumeAt > Duration.zero;
     waiting = false;
     final again = server.value?.url == video.url;
     film.value = false;
@@ -117,7 +118,7 @@ class YomiWebEngine extends PlatformPlayer implements NativePlayer {
       ..stop()
       ..reset();
     _soughtAt = null;
-    _resumeTo = null;
+    _resumeTo = _resumes ? resumeAt : null;
     state = state.copyWith(
       playing: false,
       completed: false,
@@ -189,7 +190,7 @@ class YomiWebEngine extends PlatformPlayer implements NativePlayer {
     final resumeTo = _resumeTo;
     if (_resumes &&
         resumeTo != null &&
-        (position - resumeTo).abs() <= const Duration(seconds: 10)) {
+        position >= resumeTo - const Duration(seconds: 5)) {
       _resumes = false;
       _resumeTo = null;
     }

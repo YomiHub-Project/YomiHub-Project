@@ -2339,7 +2339,7 @@ mp.register_script_message('call_button_${button.id}_long', button${button.id}lo
       final url = prefs.videoTrack?.id ?? '';
       web.openServer(
         widget.videos.firstWhereOrNull((v) => v.url == url) ?? _firstVid,
-        resumes: _initialResumeTarget > Duration.zero,
+        resumeAt: _initialResumeTarget,
       );
       _yhFollow(sessionId);
       return;

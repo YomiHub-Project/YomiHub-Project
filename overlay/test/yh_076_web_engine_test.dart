@@ -89,7 +89,7 @@ void main() {
   });
 
   test('a film with a saved place is shown there, not at its start', () async {
-    engine.openServer(engine.server.value!, resumes: true);
+    engine.openServer(engine.server.value!, resumeAt: const Duration(seconds: 750));
     film(at: 1);
     await Future<void>.delayed(const Duration(milliseconds: 950));
     film(at: 2);
@@ -103,13 +103,24 @@ void main() {
   });
 
   test('the saved place asked for by command is shown at once too', () async {
-    engine.openServer(engine.server.value!, resumes: true);
+    engine.openServer(engine.server.value!, resumeAt: const Duration(seconds: 750));
     film(at: 1);
     await Future<void>.delayed(const Duration(milliseconds: 950));
     await engine.command(['seek', '750.000', 'absolute']);
     film(at: 2.2);
     expect(engine.ready.value, isFalse);
     film(at: 748);
+    expect(engine.ready.value, isTrue);
+  });
+
+  test('a site that goes to the saved place by itself is shown at once', () async {
+    engine.openServer(
+      engine.server.value!,
+      resumeAt: const Duration(seconds: 750),
+    );
+    film(at: 751);
+    await Future<void>.delayed(const Duration(milliseconds: 950));
+    film(at: 752);
     expect(engine.ready.value, isTrue);
   });
 
