@@ -18,10 +18,10 @@ Get-ChildItem $work -Recurse -File | Measure-Object Length -Sum | ForEach-Object
 if ($LASTEXITCODE -ne 0) { Write-Host "LOI tizen package (exit $LASTEXITCODE)"; exit 1 }
 $w = Get-ChildItem $work -Filter *.wgt | Select-Object -First 1
 if ($w) {
-  $dst = Join-Path $out 'YumiHub-SamsungTV-0.7.6.wgt'
+  $dst = Join-Path $out 'YomiHub-SamsungTV-0.7.6.wgt'
   Copy-Item $w.FullName $dst -Force
   $h = (Get-FileHash $dst -Algorithm SHA256).Hash.ToLower()
-  "$h  YumiHub-SamsungTV-0.7.6.wgt" | Set-Content (Join-Path $out 'YumiHub-SamsungTV-0.7.6.wgt.sha256') -Encoding ASCII
+  "$h  YomiHub-SamsungTV-0.7.6.wgt" | Set-Content (Join-Path $out 'YomiHub-SamsungTV-0.7.6.wgt.sha256') -Encoding ASCII
   "WGT: $dst $((Get-Item $dst).Length) byte sha256=$h"
   Add-Type -AssemblyName System.IO.Compression.FileSystem
   $z = [IO.Compression.ZipFile]::OpenRead($dst); ($z.Entries | Where-Object { $_.FullName -match 'signature' }).FullName; $z.Dispose()

@@ -1,4 +1,4 @@
-/* Pure ES5 Main App Controller for YumiHub Samsung TV v0.7.6 */
+/* Pure ES5 Main App Controller for YomiHub Samsung TV v0.7.6 */
 (function (root) {
   'use strict';
 
@@ -117,8 +117,8 @@
             return;
           }
           img.setAttribute('data-fb-applied', '1');
-          var title = img.getAttribute('alt') || 'YumiHub';
-          img.src = root.YumiSampleData.makePosterSvg(title, 'YumiHub TV', '#172554', '#3B1D63', 'PHIM TV');
+          var title = img.getAttribute('alt') || 'YomiHub';
+          img.src = root.YumiSampleData.makePosterSvg(title, 'YomiHub TV', '#172554', '#3B1D63', 'PHIM TV');
         });
       })(imgs[i]);
     }
@@ -812,7 +812,7 @@
       } else {
         recentMovies.push({
           id: h.movieId,
-          name: h.movieName || 'Phim YumiHub',
+          name: h.movieName || 'Phim YomiHub',
           imageUrl: h.imageUrl || '',
           author: h.epName || '',
           itemType: 1
@@ -1481,7 +1481,7 @@
       html += '<div class="update-info">';
       html += '<div class="update-movie">' + escapeHtml(mv2.name) + '</div>';
       html += '<div class="update-ep">' + escapeHtml(ch2.name) + '</div>';
-      html += '<div class="update-date">' + escapeHtml(dtText) + ' · ' + escapeHtml(mv2.source || 'YumiHub') + '</div>';
+      html += '<div class="update-date">' + escapeHtml(dtText) + ' · ' + escapeHtml(mv2.source || 'YomiHub') + '</div>';
       html += '</div>';
       html += '<span class="update-pill' + (prog2 && prog2.timeSec > 0 && !prog2.completed ? ' is-accent' : '') + '">' + pill + '</span>';
       html += '</button>';
@@ -1818,7 +1818,7 @@
       var deviceStr = root.YumiLogger ? root.YumiLogger.detectDeviceLabel() : 'Samsung TV / Browser';
       var dnsInfo = DNS_PRESETS[settings.dnsPreset] || DNS_PRESETS.system;
       summaryEl.innerHTML =
-        '<div class="setting-summary-row"><span>App Version</span><strong>YumiHub Samsung TV v0.7.6</strong></div>' +
+        '<div class="setting-summary-row"><span>App Version</span><strong>YomiHub Samsung TV v0.7.6</strong></div>' +
         '<div class="setting-summary-row"><span>Device</span><strong>' + escapeHtml(deviceStr) + '</strong></div>' +
         '<div class="setting-summary-row"><span>' + escapeHtml(t('lbl_theme')) + '</span><strong>' + escapeHtml(t('theme_' + settings.theme)) + ' · ' + escapeHtml(t('density_' + settings.tvDensity)) + '</strong></div>' +
         '<div class="setting-summary-row"><span>' + escapeHtml(t('lbl_playback_speed')) + '</span><strong>' + settings.playbackRate + 'x · ' + String(settings.defaultQuality || 'auto').toUpperCase() + '</strong></div>' +
@@ -2130,7 +2130,7 @@
         '<div class="detail-meta">' +
         '<div>' +
         '<div class="detail-title">' + escapeHtml(movie.name) + '</div>' +
-        '<div class="detail-sub">' + escapeHtml(movie.author || 'YumiHub') + ' · ' + escapeHtml(statusLabel) + ' · ' + escapeHtml(movie.source || t('app_pill')) + '</div>' +
+        '<div class="detail-sub">' + escapeHtml(movie.author || 'YomiHub') + ' · ' + escapeHtml(statusLabel) + ' · ' + escapeHtml(movie.source || t('app_pill')) + '</div>' +
         '<div class="detail-genres">' + gHtml + '</div>' +
         '<div class="detail-desc">' + escapeHtml(state.detailError || movie.description || (isExt && root.YumiExtUi.isLoading(movie) ? t('ext_loading_detail') : '')) + '</div>' +
         '</div>' +
@@ -2946,7 +2946,7 @@
     reloadFromStorage();
     if (root.YumiLogger) {
       root.YumiLogger.logSessionHeader();
-      root.YumiLogger.info('YumiHub Samsung TV v0.7.6 started');
+      root.YumiLogger.info('YomiHub Samsung TV v0.7.6 started');
     }
     bindUiEvents();
     root.YumiExtUi.init({

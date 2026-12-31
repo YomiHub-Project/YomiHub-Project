@@ -24,13 +24,13 @@ $api = "https://api.github.com/repos/$repo"
 function Log($m) { $line = "[{0}] {1}" -f (Get-Date -Format HH:mm:ss), $m; Write-Output $line }
 
 # 0.7.6: goi Samsung TV da ky (chi cai duoc tren TV co DUID trong chung chi - ghi ro trong changelog)
-$wgtSrc = "$root\audit\audit-0.7.6\release\tizen\YumiHub-SamsungTV-0.7.6.wgt"
+$wgtSrc = "$root\audit\audit-0.7.6\release\tizen\YomiHub-SamsungTV-0.7.6.wgt"
 # 0.7.6: tizen_pack_076.ps1 ghi thang vao output\0.7.6 - chi chep khi co ban trong audit
-if (Test-Path $wgtSrc) { Copy-Item $wgtSrc "$out\YumiHub-SamsungTV-0.7.6.wgt" -Force }
-elseif (-not (Test-Path "$out\YumiHub-SamsungTV-0.7.6.wgt")) { throw "Thieu goi .wgt (output va $wgtSrc)" }
+if (Test-Path $wgtSrc) { Copy-Item $wgtSrc "$out\YomiHub-SamsungTV-0.7.6.wgt" -Force }
+elseif (-not (Test-Path "$out\YomiHub-SamsungTV-0.7.6.wgt")) { throw "Thieu goi .wgt (output va $wgtSrc)" }
 $sums = "$out\SHA256SUMS-0.7.6.txt"
 if (Test-Path $sums) {
-    foreach ($wName in @('YumiHub-SamsungTV-0.7.6.wgt', 'YumiHub-SamsungTV-0.7.6.wgt.sha256')) {
+    foreach ($wName in @('YomiHub-SamsungTV-0.7.6.wgt', 'YomiHub-SamsungTV-0.7.6.wgt.sha256')) {
         $wPath = Join-Path $out $wName
         if ((Test-Path $wPath) -and -not (Select-String -Path $sums -Pattern ("[ \*]" + [regex]::Escape($wName) + "$") -Quiet)) {
             $wHash = (Get-FileHash $wPath -Algorithm SHA256).Hash.ToLower()

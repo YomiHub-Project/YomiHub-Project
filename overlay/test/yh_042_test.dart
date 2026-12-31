@@ -18,8 +18,8 @@ void main() {
       expect(AppIdentity.userAgent, startsWith('YomiHub/0.'));
     });
 
-    test('AppIdentity returns YomiHub by default and YumiHub Android TV for TV', () {
-      expect(AppIdentity.name, anyOf('YomiHub', 'YumiHub Android TV'));
+    test('AppIdentity returns YomiHub by default and YomiHub Android TV for TV', () {
+      expect(AppIdentity.name, anyOf('YomiHub', 'YomiHub Android TV'));
     });
 
     test('ChapterOrigins.isMangaMerged returns false when prefs are empty or closed', () {

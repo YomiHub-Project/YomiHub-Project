@@ -1,4 +1,4 @@
-name: Package YumiHub Samsung TV (.wgt)
+name: Package YomiHub Samsung TV (.wgt)
 
 on:
   workflow_dispatch:
@@ -87,7 +87,7 @@ jobs:
           TIZEN_DIR="${{ steps.locate.outputs.tizen_dir }}"
           VERSION="${{ steps.meta.outputs.version }}"
           OUT_DIR="${GITHUB_WORKSPACE}/dist"
-          WGT_NAME="YumiHub-SamsungTV-${VERSION}-unsigned.wgt"
+          WGT_NAME="YomiHub-SamsungTV-${VERSION}-unsigned.wgt"
 
           mkdir -p "${OUT_DIR}"
           STAGE_DIR=$(mktemp -d)
@@ -116,7 +116,7 @@ jobs:
       - name: Upload unsigned .wgt artifact
         uses: actions/upload-artifact@v4
         with:
-          name: YumiHub-SamsungTV-${{ steps.meta.outputs.version }}-unsigned
+          name: YomiHub-SamsungTV-${{ steps.meta.outputs.version }}-unsigned
           path: |
             dist/${{ steps.pack.outputs.wgt_name }}
             dist/${{ steps.pack.outputs.wgt_name }}.sha256

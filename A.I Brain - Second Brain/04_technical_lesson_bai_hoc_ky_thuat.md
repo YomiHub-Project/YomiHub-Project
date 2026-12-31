@@ -414,7 +414,10 @@ un_058_main.ps1) cần hỗ trợ tham số lọc bước (-RunSteps) kết hợ
 ## Bổ sung 31/12/2026 (Samsung TV thật, sau khi phát hành 0.7.6)
 - **`sdb connect` báo "failed to connect" dù cổng 26101 mở:** TV chỉ nhận đúng IP máy tính đã khai trong Developer mode. So `developerIP` ở `http://<IP TV>:8001/api/v2/` với IP hiện tại của máy tính; khác nhau thì sửa trên TV rồi tắt hẳn, mở lại.
 - **AVPlay có thể không báo gì:** gặp HLS cắt khúc fMP4, `prepareAsync` trên Tizen 3.0 không gọi hàm thành công lẫn hàm lỗi, trạng thái đứng ở `IDLE`. Luôn đặt giờ chờ (`PREPARE_WAIT` trong `tizen/js/player.js`) và bỏ qua lời gọi của lần mở cũ.
-- **Tizen 3.0 không mở được fMP4** (HLS fMP4, MP4 kiểu DASH), kể cả bằng `<video>`. "Lấy được phim" trên máy tính (`sources.mjs`) không có nghĩa là TV phát được.
+- **fMP4 trên Tizen 3.0:** AVPlay và `<video src>` không mở được, nhưng **MediaSource (MSE) mở được**, thử trên UA55MU6500 ở 720p và 1080p. `tizen/js/mse.js` dùng MSE để ghép tệp hình với tệp tiếng (BiliBili, YouTube) và phát HLS cắt khúc fMP4 (BLVietsub). Chỉ H.264 + AAC; gặp `EXT-X-KEY` hoặc rãnh `encv` thì từ chối, không giải mã.
+- **YouTube trên TV:** đoạn đầu phát được, phần sau bị máy chủ trả HTTP 403 cho mọi chất lượng. Đây là giới hạn của YouTube, không phải lỗi trình phát.
+- **Tìm tập thay thế phải đúng ngôn ngữ (chủ dự án nhắc 31/12/2026):** nguồn tiếng Việt chỉ được thay bằng bản tiếng Việt, đúng tên phim và đúng số tập; không có thì báo lỗi, không mở bản nước khác. Cách này (`findSpare` trong `tizen/js/ext_ui.js`) chỉ là **tạm thời**. Nhãn `lang: 'vi'` của BiliBili, Dailymotion không nói lên ngôn ngữ của video.
+- **`vsmov.com` im lặng trên mạng nhà chủ dự án:** cùng IP, cổng 80 trả lời tên khác nhưng không trả lời tên này, nên nhiều khả năng mạng lọc theo tên. Các nguồn Việt có Shinja Zero và Dark Summoner tập 12 đều dẫn về kho này. Khung nhúng `streamc.xyz` của NguonC chặn cả khi mở trong `iframe` trên TV; không tìm cách vượt.
 - **`YumiExt.videos` trả `{servers, subtitles}`**, không phải mảng.
 - **Trước khi phát thử trên TV của chủ dự án:** lưu `localStorage`, thử xong trả lại lịch sử, tiến độ và nguồn đã dùng.
 - **Chạy `tv_e2e.mjs` trên Windows** cần thêm `--allow-file-access-from-files` cho Chrome, và đổi khoảng trắng trong đường dẫn thành `%20`.

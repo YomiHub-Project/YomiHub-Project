@@ -368,12 +368,137 @@
     return true;
   }
 
+  /* ---- an episode its own source cannot give: the same episode in another Vietnamese place ---- */
+
+  /* film sites in Vietnamese first; then the open video sites, where only uploads marked as Vietnamese count */
+  var SPARE_FILMS = ['HiHiPhim', 'AnimeHay', 'RoPhim', 'Anime47'];
+  var SPARE_OPEN = ['1644229026', '1014893026']; /* BiliBili, Dailymotion */
+  var SPARE_AFTER = 12000; /* a source that is still silent then no longer holds the viewer up */
+
+  function plainWords(s) {
+    var x = String(s || '').toLowerCase();
+    try { x = x.normalize('NFD'); } catch (e) {}
+    return x.replace(/[\u0300-\u036f]/g, '').replace(/\u0111/g, 'd').replace(/[^a-z0-9]+/g, ' ').replace(/^ | $/g, '');
+  }
+
+  function episodeNumber(name) {
+    var m = /(?:t[aậ]p|\bep(?:isode)?\.?|#)\s*0*(\d{1,4})(?![\d.])/i.exec(String(name || '')) || /(?:^|\s)0*(\d{1,4})(?:\s+(?:end|tamat|cu[oố]i)\b)?\s*$/i.exec(String(name || ''));
+    return m ? Number(m[1]) : 0;
+  }
+
+  /* titles an episode may be filed under, longest first */
+  function titlesOf(movie, ep) {
+    var out = [];
+    function add(s) {
+      var w = plainWords(s);
+      if (w.length >= 10 && w.split(' ').length >= 3 && out.indexOf(w) < 0) out.push(w);
+    }
+    var slug = /\/phim\/([a-z0-9-]+)/i.exec(String(ep.id || ''));
+    if (slug) add(slug[1]);
+    var original = /T[eê]n g[oố]c:\s*([^\n]+)/i.exec(String(movie.description || ''));
+    if (original) add(original[1]);
+    add(movie.name);
+    return out;
+  }
+
+  /* the same film and the same number, or nothing */
+  function sameEpisode(name, title, number) {
+    var words = plainWords(name);
+    if (/\b(pv|teaser|trailer|review|amv|preview|omake|reaction|tom tat)\b/.test(words)) return false;
+    return (' ' + words + ' ').indexOf(' ' + title + ' ') >= 0 && episodeNumber(name) === number;
+  }
+
+  /* the viewer chose a Vietnamese source: an upload in another language is no replacement */
+  function isVietnamese(name) {
+    var s = String(name || '');
+    if (/sub indo|indonesia|english|eng sub|legendado|sub espa|tamat/i.test(s)) return false;
+    return /viet\s*sub|vi[e\u1ec7]t sub|ph\u1ee5 \u0111\u1ec1|thuy\u1ebft minh|l\u1ed3ng ti\u1ebfng|t\u1eadp\s*\d/i.test(s.normalize ? s.normalize('NFC') : s);
+  }
+
+  /* "Name (Tập 8)" of a film site is the film "Name" */
+  function sameFilm(name, title) {
+    var words = plainWords(String(name || '').replace(/\([^)]*\)/g, ' '));
+    return words === title;
+  }
+
+  function findSpare(movie, ep, list, ownId, cb) {
+    var number = episodeNumber(ep.name);
+    var titles = titlesOf(movie, ep);
+    var jobs = [];
+    var over = false;
+    if (!number || !titles.length) { cb(new Error('no title')); return; }
+    list.forEach(function (s) {
+      if (s.lang !== 'vi' || String(s.id) === String(ownId) || SPARE_FILMS.indexOf(s.name) < 0) return;
+      titles.forEach(function (title) { jobs.push({ id: s.id, title: title, film: true }); });
+    });
+    SPARE_OPEN.forEach(function (id) {
+      titles.forEach(function (title) { jobs.push({ id: id, title: title }); });
+    });
+    function next() {
+      if (over) return;
+      var job = jobs.shift();
+      if (!job) { over = true; cb(new Error('not found')); return; }
+      root.YumiExt.findSource(job.id, function (err, src) {
+        if (err) { next(); return; }
+        root.YumiExt.call(src, 'search', [job.film ? job.title : job.title + ' ' + number, 1, []], function (e2, r) {
+          var hits = ((!e2 && r && r.list) || []).filter(function (x) {
+            return job.film ? sameFilm(x.name, job.title) : sameEpisode(x.name, job.title, number) && isVietnamese(x.name);
+          }).slice(0, 3);
+          function open() {
+            var hit = hits.shift();
+            if (!hit) { next(); return; }
+            root.YumiExt.call(src, 'getDetail', [hit.link || hit.url], function (e3, d) {
+              var eps = (d && (d.episodes || d.chapters)) || [];
+              var pick = !job.film && eps.length === 1 ? eps[0] : null;
+              if (!pick) pick = eps.filter(function (x) { return episodeNumber(x.name) === number; })[0];
+              if (e3 || !pick) { open(); return; }
+              root.YumiExt.videos(src, pick.url, function (e4, result) {
+                if (e4 || !result.servers.length) { open(); return; }
+                result.servers.forEach(function (s) { s.label = src.name + ' · ' + s.label; });
+                result.note = 'Nguồn này chưa đưa được luồng cho tập này, đang phát bản tiếng Việt trên ' + src.name;
+                if (root.YumiLogger) root.YumiLogger.info('Spare episode: "' + hit.name + '" (' + src.name + ')');
+                over = true;
+                cb(null, result);
+              });
+            });
+          }
+          open();
+        });
+      });
+    }
+    next();
+  }
+
   function resolveEpisode(movie, ep, cb) {
     var id = parseId(movie.id);
+    var over = false;
+    var own = null;   /* the source's own error */
+    var spare = 0;    /* 1 looking, 2 nothing found */
+    var timer = null;
+    function done(err, result) {
+      if (over) return;
+      over = true;
+      if (timer) clearTimeout(timer);
+      cb(err, result);
+    }
+    function look() {
+      if (over || spare) return;
+      spare = 1;
+      var none = function () { spare = 2; if (own) done(own); };
+      root.YumiExt.listSources(function (err, list) {
+        var self = (list || []).filter(function (s) { return String(s.id) === String(id.sourceId); })[0];
+        /* open video sites hold every language: nothing to compare with */
+        if (!self || self.lang !== 'vi' || SPARE_OPEN.indexOf(String(self.id)) >= 0) { none(); return; }
+        findSpare(movie, ep, list, self.id, function (e3, result) { if (e3) none(); else done(null, result); });
+      });
+    }
     root.YumiExt.findSource(id.sourceId, function (err, src) {
-      if (err) { cb(err); return; }
+      if (err) { done(err); return; }
+      timer = setTimeout(look, SPARE_AFTER);
       root.YumiExt.videos(src, ep.id, function (e2, result) {
-        cb(displayError(e2), result);
+        if (!e2) { done(null, result); return; }
+        own = displayError(e2);
+        if (spare === 2) done(own); else look();
       });
     });
   }
@@ -427,6 +552,11 @@
     cancelDetail: cancelDetail,
     isLoading: function (movie) { return !!loadedAt[movie.id] && !(movie.episodes && movie.episodes.length); },
     resolveEpisode: resolveEpisode,
+    _episodeNumber: episodeNumber,
+    _titlesOf: titlesOf,
+    _sameEpisode: sameEpisode,
+    _sameFilm: sameFilm,
+    _isVietnamese: isVietnamese,
     loadPoster: loadPoster,
     fillSearchImages: function (container, movies) {
       var imgs = container.querySelectorAll('img[data-ext-movie]');

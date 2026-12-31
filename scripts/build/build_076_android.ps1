@@ -218,7 +218,7 @@ function Verify-AllPackages([string]$outDir, [string]$ver, [string]$code) {
         Verify-ApkDetails "$outDir\YomiHub-$ver-$abi.apk" 'YomiHub' $abi $ver (Get-ExpectedVersionCode -abi $abi -baseCode ([int]$code))
     }
     foreach ($abi in @('arm64-v8a', 'armeabi-v7a', 'x86_64')) {
-        Verify-ApkDetails "$outDir\YumiHub-Android-TV-$ver-$abi.apk" 'YumiHub Android TV' $abi $ver (Get-ExpectedVersionCode -abi $abi -baseCode ([int]$code))
+        Verify-ApkDetails "$outDir\YomiHub-Android-TV-$ver-$abi.apk" 'YomiHub Android TV' $abi $ver (Get-ExpectedVersionCode -abi $abi -baseCode ([int]$code))
     }
     foreach ($abi in @('arm64-v8a', 'armeabi-v7a', 'x86_64')) {
         $a6 = "$outDir\YomiHub-$ver-android6-$abi.apk"
@@ -333,7 +333,7 @@ try {
     # BƯỚC 3: BUILD APK ANDROID TV (BẮT THIẾU ARTIFACT & XÁC MINH CHỮ KÝ)
     if ($step -in 'all', 'tv') {
         Push-Location $abld
-        Set-AppName 'YumiHub Android TV'
+        Set-AppName 'YomiHub Android TV'
         try {
             $tvStart = Get-Date
             Run 'flutter.bat' (@(
@@ -342,7 +342,7 @@ try {
                 '--build-name', $ver, '--build-number', $code,
                 '--split-debug-info', "$YH\symbols_tv_076",
                 '--dart-define=IS_TV_BUILD=true',
-                '--dart-define=APP_NAME=YumiHub Android TV'
+                '--dart-define=APP_NAME=YomiHub Android TV'
             ) + (Get-YhDefines)) 'b076_tv.txt'
 
             foreach ($abi in $targetAbis) {
@@ -351,12 +351,12 @@ try {
                     throw "LỖI ARTIFACT THIẾU: Quá trình build không tạo ra TV APK cho ABI '$abi' tại $f"
                 }
                 if ((Get-Item $f).LastWriteTime -lt $tvStart) { throw "LỖI APK CŨ: $f không được dựng lại trong lần chạy này (R19)" }
-                $destApk = "$out\YumiHub-Android-TV-$ver-$abi.apk"
+                $destApk = "$out\YomiHub-Android-TV-$ver-$abi.apk"
                 Copy-Item $f $destApk -Force
                 # Tính expectedCode theo đúng quy tắc ABI split của Flutter
                 $expectedAbiCode = Get-ExpectedVersionCode -abi $abi -baseCode ([int]$code)
                 # Xác minh nhãn, ABI, versionCode, versionName, kiểm tra nâng cấp từ 0.7.5, và chữ ký
-                Verify-ApkDetails $destApk 'YumiHub Android TV' $abi $ver $expectedAbiCode
+                Verify-ApkDetails $destApk 'YomiHub Android TV' $abi $ver $expectedAbiCode
             }
         } finally {
             Set-AppName 'YomiHub'

@@ -69,7 +69,7 @@
 
   function makeFallbackPoster(name) {
     return root.YumiSampleData.makePosterSvg(
-      name || 'Phim YumiHub',
+      name || 'Phim YomiHub',
       'Đã nhập từ .backup',
       '#172554',
       '#3B1D63',
@@ -126,7 +126,7 @@
     var rawChapters = Array.isArray(rawObj.chapters) ? rawObj.chapters : [];
     var rawHistory = Array.isArray(rawObj.history) ? rawObj.history : [];
     var extrasMeta = inspectExtras(rawObj);
-    var isTizenTvBackup = Boolean(rawObj.yomihub && String(rawObj.yomihub.exportedFrom || '').indexOf('YumiHub Samsung TV') === 0);
+    var isTizenTvBackup = Boolean(rawObj.yomihub && /^Y[ou]miHub Samsung TV/.test(String(rawObj.yomihub.exportedFrom || '')));
 
     var movies = [];
     var movieIdMap = {};
@@ -424,7 +424,7 @@
       chapters: outChapters,
       history: outHistory,
       yomihub: {
-        exportedFrom: 'YumiHub Samsung TV 0.7.6',
+        exportedFrom: 'YomiHub Samsung TV 0.7.6',
         exportedAt: Date.now(),
         filmOnly: true,
         repos: {

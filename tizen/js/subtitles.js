@@ -1,4 +1,4 @@
-/* Pure ES5 .SRT & .VTT Subtitle Parser + Sync Engine for YumiHub Samsung TV */
+/* Pure ES5 .SRT & .VTT Subtitle Parser + Sync Engine for YomiHub Samsung TV */
 (function (root) {
   'use strict';
 
@@ -193,7 +193,7 @@
         'WEBVTT',
         '',
         '00:00:00.200 --> 00:00:03.200',
-        '[YumiHub TV] Synchronized WebVTT / SRT subtitle track active',
+        '[YomiHub TV] Synchronized WebVTT / SRT subtitle track active',
         '',
         '00:00:03.300 --> 00:00:06.800',
         'Pure ES5 parser compatible with Samsung Tizen 3.0+ Smart TV',
@@ -204,7 +204,7 @@
       : [
         '1',
         '00:00:00,200 --> 00:00:03,200',
-        '[YumiHub TV] Phụ đề .SRT/.VTT đồng bộ theo thời gian phát',
+        '[YomiHub TV] Phụ đề .SRT/.VTT đồng bộ theo thời gian phát',
         '',
         '2',
         '00:00:03,300 --> 00:00:06,800',

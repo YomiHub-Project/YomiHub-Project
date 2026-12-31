@@ -22,7 +22,7 @@ class AppIdentity {
     defaultValue: 'YomiHub',
   );
   static String get name =>
-      (isTv || kIsTvBuild) ? 'YumiHub Android TV' : _envName;
+      (isTv || kIsTvBuild) ? 'YomiHub Android TV' : _envName;
 
   /// Folder under Documents (desktop) that holds databases, downloads, mpv…
   static const dirName = 'YomiHub';

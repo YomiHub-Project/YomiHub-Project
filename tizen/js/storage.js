@@ -1,4 +1,4 @@
-/* Pure ES5 localStorage Manager for YumiHub Samsung TV */
+/* Pure ES5 localStorage Manager for YomiHub Samsung TV */
 (function (root) {
   'use strict';
 
@@ -146,7 +146,7 @@
     var clean = {
       epKey: epKey,
       movieId: entry.movieId,
-      movieName: entry.movieName || 'Phim YumiHub',
+      movieName: entry.movieName || 'Phim YomiHub',
       imageUrl: entry.imageUrl || '',
       epId: entry.epId,
       epName: entry.epName || 'Tập 1',
@@ -436,7 +436,7 @@
     var seed = [
       {
         id: 'notif_welcome_076',
-        title: 'YumiHub TV 0.7.6',
+        title: 'YomiHub TV 0.7.6',
         body: 'Phiên bản v0.7.6: phát hành cùng YomiHub 0.7.6, đổi kích thước lưới ngay trong Thư viện/Duyệt và điều hướng bằng điều khiển TV mượt hơn.',
         targetTab: 'library',
         createdAt: Date.now(),

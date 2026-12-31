@@ -1,4 +1,4 @@
-/* Pure ES5 Application Logger for YumiHub Samsung TV (localStorage) */
+/* Pure ES5 Application Logger for YomiHub Samsung TV (localStorage) */
 (function (root) {
   'use strict';
 
@@ -117,7 +117,7 @@
   function exportLogText() {
     var list = readRawLogs();
     var lines = [
-      '# ' + LOG_PREFIX + ' — YumiHub Samsung TV v' + APP_VERSION + ' (' + detectDeviceLabel() + ')',
+      '# ' + LOG_PREFIX + ' — YomiHub Samsung TV v' + APP_VERSION + ' (' + detectDeviceLabel() + ')',
       '# Exported: ' + formatTimestamp(Date.now()) + ' | Entries: ' + list.length,
       ''
     ];

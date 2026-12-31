@@ -8,7 +8,7 @@ import 'package:mangayomi/utils/platform_utils.dart';
 
 class YomiPlayBooks {
   static const route = '/playBooks';
-  /// 0.5.9: never on the "YumiHub Android TV" build (or a TV device) – the
+  /// 0.5.9: never on the "YomiHub Android TV" build (or a TV device) – the
   /// TV APK has no Comic, Novel, Google Play Books or Booru.
   static bool get enabled =>
       !(kIsTvBuild || isTv) && YomiPrefs.get<bool>('playBooksEnabled', true);

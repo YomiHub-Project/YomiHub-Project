@@ -6,10 +6,10 @@ Những điều cần biết để hiểu dự án trước khi đụng vào mã
 | Tên gói | Nền tảng | Phạm vi |
 |---|---|---|
 | YomiHub | Android 7.0+, Android 6.0 (APK `android6` riêng), Windows 10/11 x64 | Đầy đủ: Truyện, Phim, Tiểu thuyết, Google Play Books, Booru, Tủ Sách |
-| YumiHub Android TV | Android TV 7.0+ | Chỉ phim/anime. Không có Comic, Novel, Google Play Books, Booru, Ebook & PDF, Tủ Sách |
-| YumiHub Samsung TV | Tizen 3.0+ (TV đời 2017+), web app `.wgt` viết ES5 | Chỉ phim/anime, mã riêng ở `tizen/`, không dùng mã Flutter |
+| YomiHub Android TV | Android TV 7.0+ | Chỉ phim/anime. Không có Comic, Novel, Google Play Books, Booru, Ebook & PDF, Tủ Sách |
+| YomiHub Samsung TV | Tizen 3.0+ (TV đời 2017+), web app `.wgt` viết ES5 | Chỉ phim/anime, mã riêng ở `tizen/`, không dùng mã Flutter |
 
-Tên trên TV là **YumiHub**, không phải lỗi gõ. Ứng dụng không kèm sẵn nội dung: người dùng tự thêm kho tiện ích.
+Tên trên TV là **YomiHub**, giống mọi bản khác (chủ dự án chốt 31/12/2026; bản 0.7.6 trở về trước ghi nhầm "YumiHub"). Mã nội bộ `yomihubTV1.YumiHubTV`, khóa `yumihub_tv_*` và biến `Yumi*` giữ nguyên, đổi là mất dữ liệu người dùng. Ứng dụng không kèm sẵn nội dung: người dùng tự thêm kho tiện ích.
 
 ## 2. Quyết định của chủ dự án còn hiệu lực
 - Windows chỉ dựng **10/11 x64** (chốt lại 23/12/2026). Windows 7/8, x86, ARM ghi là giới hạn trong README.

@@ -40,7 +40,20 @@ Hình: chủ dự án xem trực tiếp trên TV và xác nhận Shinja Zero t�
 ### Bản nguồn mới và tập chỉ có trên trang web (31/12/2026 23:00–23:30)
 - Gói TV 0.7.6 trên Release mang 41 nguồn **bản cũ** (AVSub 0.7.0, kho đã có 0.7.9). Dựng lại `tizen/ext` từ kho tiện ích 0.1.6.2 (gói thử `f855c4d4…`, chưa thay trên Release): AVSub hiện đủ 12 tập mỗi bộ thay vì 7–8; NguonC, HayChill phát được. Bài thử tự động đạt hết.
 - Phát được: Shinja Zero tập 1 và 8, Nia Liston tập 1 (1080p), NguonC, HayChill, VTV1, HiHiPhim, HHPanda.
-- Không phát được: tập 12 của Shinja Zero, Nia Liston, Dark Summoner. Nguồn trực tiếp cần `vsmov.com` hoặc NguonC, lúc thử không trả lời; máy chủ web của AnimeVietsub không chạy trên TV này (xem Brain 04).
+- Không phát được ở bản này (xem mục dưới cho bản sau): tập 12 của Shinja Zero, Nia Liston, Dark Summoner. Nguồn trực tiếp cần `vsmov.com` hoặc NguonC, lúc thử không trả lời; máy chủ web của AnimeVietsub không chạy trên TV này (xem Brain 04).
+
+### Trình phát MSE, tìm tập tiếng Việt, đổi tên YomiHub (31/12/2026 23:20–23:50, gói thử `tv_sua3`)
+| Thử trên TV thật, trong trình phát của ứng dụng | Kết quả |
+|---|---|
+| AVSub, Nia Liston tập 12 | Phát, 720p; tua 10 phút, tạm dừng, xem tiếp đạt |
+| AVSub, Shinja Zero tập 11 | Phát, 720p, bản tiếng Việt; tua, tạm dừng đạt |
+| AVSub, Shinja Zero tập 12 | **Không phát**, báo lỗi. Không mở bản tiếng nước khác |
+| AVSub, Dark Summoner tập 12 | **Không phát**, báo `vsmov.com` không trả lời. Bản tiếng Indonesia trên BiliBili bị loại đúng luật |
+| BLVietsub tập 1 (HLS fMP4) | Phát, 1080p; trước đây không phát được |
+| YouTube | Phát đoạn đầu; tua tới gần cuối bị máy chủ trả HTTP 403 |
+| HiHiPhim, VTV1, HHPanda | Phát (HHPanda có lần trả lời chậm, tự lấy bản trên RoPhim) |
+
+Luật ngôn ngữ còn được kiểm bằng `source_errors.test.mjs`. Tiếng chỉ đo qua trạng thái trình phát, chưa có người nghe xác nhận. Bản Android TV đổi tên trong mã, chưa dựng lại.
 
 ## Chưa thử
 Cài trực tiếp tệp `.appxbundle`; Windows 10; Windows ARM64; Android TV thật; tải và xem ngoại tuyến trên Note 9; quét QR; VPN WARP, WireGuard, OpenVPN.

@@ -54,8 +54,8 @@ Mọi lệnh chạy trong PowerShell, sau khi nạp môi trường: `. .\scripts
    ```powershell
    # APK thường (Android 7.0+), tách ABI
    flutter build apk --release --split-per-abi --target-platform android-arm,android-arm64,android-x64 --build-name 0.7.5 --build-number 10070
-   # APK "YumiHub Android TV" (bỏ Comic, Novel, Google Play Books, Booru)
-   flutter build apk ... --dart-define=IS_TV_BUILD=true "--dart-define=APP_NAME=YumiHub Android TV"
+   # APK "YomiHub Android TV" (bỏ Comic, Novel, Google Play Books, Booru)
+   flutter build apk ... --dart-define=IS_TV_BUILD=true "--dart-define=APP_NAME=YomiHub Android TV"
    # Windows x64
    flutter build windows --release --build-name 0.7.5 --build-number 10070
    ```

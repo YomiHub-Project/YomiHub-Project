@@ -8,7 +8,7 @@
 - Mốc thời gian 0.5.9: test 10' → APK 24' → TV 33' → wintest 9' → win 19' → pack 5' → a6build 37' → verify 2' (~2 giờ 20).
 
 ## Sản phẩm (`output/<ver>/`)
-- `YomiHub-<ver>-{arm64-v8a,armeabi-v7a,x86_64}.apk`, `YomiHub-<ver>-android6-*.apk`, `YumiHub-Android-TV-<ver>-*.apk`
+- `YomiHub-<ver>-{arm64-v8a,armeabi-v7a,x86_64}.apk`, `YomiHub-<ver>-android6-*.apk`, `YomiHub-Android-TV-<ver>-*.apk` (tới 0.7.6 tên tệp là `YumiHub-Android-TV-…`; bộ cập nhật chọn theo chữ `android-tv` nên nhận cả hai)
 - `YomiHub-<ver>-windows-x64-Setup.exe`, `.appxbundle` (phiên bản 4 phần `x.y.z.0`), `.zip` (portable), `-full.zip` (kèm Java cho máy chủ tiện ích)
 - `YomiHub-RootCA.cer`, `Install-YomiHub.bat/.ps1`, `SHA256SUMS-<ver>.txt`, `YomiHub-<ver>-changelog.md` (thân Release lấy từ đây; không còn `<<placeholder>>`)
 

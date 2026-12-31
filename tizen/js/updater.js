@@ -1,4 +1,4 @@
-/* Pure ES5 GitHub Releases Update Checker for YumiHub Samsung TV */
+/* Pure ES5 GitHub Releases Update Checker for YomiHub Samsung TV */
 (function (root) {
   'use strict';
 

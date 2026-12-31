@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 /**
- * Pure Node.js ES5 compatibility checker for YumiHub Samsung TV (Tizen 4.0 / Chromium 56).
+ * Pure Node.js ES5 compatibility checker for YomiHub Samsung TV (Tizen 4.0 / Chromium 56).
  * Zero external dependencies: strips comments, string literals, and regex literals,
  * validates syntax via vm.Script, and rejects ES6+ syntax constructs.
  *

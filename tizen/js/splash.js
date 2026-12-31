@@ -13,7 +13,7 @@
 
   function statusFor(p) {
     var tr = root.YumiI18n ? root.YumiI18n.t : null;
-    if (p < 0.28) return tr ? tr('splash_s1') : 'Đang khởi động YumiHub TV…';
+    if (p < 0.28) return tr ? tr('splash_s1') : 'Đang khởi động YomiHub TV…';
     if (p < 0.55) return tr ? tr('splash_s2') : 'Đang nạp thư viện Phim & Điện ảnh…';
     if (p < 0.82) return tr ? tr('splash_s3') : 'Đang chuẩn bị trình phát & điều khiển TV…';
     return tr ? tr('splash_s4') : 'Sẵn sàng';

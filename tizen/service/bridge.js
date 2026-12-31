@@ -1,4 +1,4 @@
-/* YumiHub TV network bridge.
+/* YomiHub TV network bridge.
  *
  * Runs as a Tizen web service (Node.js 4.4.3 on Tizen 3.0), next to the web app. The web runtime can not
  * set Referer / User-Agent / Cookie / Origin on requests and AVPlay can not add Referer to a stream, so the
@@ -919,7 +919,7 @@ function quit() {
 
 /* One broken film host must not take the bridge down with it. */
 process.on('uncaughtException', function (e) {
-  try { console.log('YumiHub bridge: ' + (e && e.stack || e)); } catch (e2) {}
+  try { console.log('YomiHub bridge: ' + (e && e.stack || e)); } catch (e2) {}
 });
 
 module.exports.onStart = function () { start(); };

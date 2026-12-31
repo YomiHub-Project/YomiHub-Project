@@ -502,10 +502,20 @@
         cb(new Error(webOnly ? 'Tập này chỉ xem được trên trang web của nguồn, TV chưa phát được' : 'Nguồn không trả về máy chủ nào cho tập này'));
         return;
       }
-      /* films whose sound is a separate file go last: the TV player opens one address only */
-      var silent = function (x) { return x.audios && x.audios.length ? 1 : 0; };
+      /* films whose sound is a separate file: joined by js/mse.js, or last and silent where that is missing */
+      var canJoin = !!(root.YumiMse && root.YumiMse.supported());
+      var soundOf = function (x) {
+        var a = (x.audios || []).filter(function (o) { return o && /^https?:/i.test(o.file || o.url || ''); });
+        var mp4 = a.filter(function (o) { return !/webm|opus/i.test((o.file || o.url) + ' ' + (o.label || '')); });
+        return (mp4[0] || a[0] || null);
+      };
+      var silent = function (x) { return x.audios && x.audios.length && !(canJoin && soundOf(x)) ? 1 : 0; };
+      /* the 2017 TVs join H.264 only */
+      var foreign = function (x) { return x.audios && x.audios.length && /hevc|h\.?265|av0?1\b|vp0?9/i.test(x.quality || '') ? 1 : 0; };
+      var joined = canJoin && usable.some(function (x) { return !!soundOf(x); });
+      var height = function (x) { var m = joined && /(\d{3,4})\s*p/i.exec(x.quality || ''); return m ? Math.min(1080, Number(m[1])) : 0; };
       var sorted = usable.map(function (x, n) { return { v: x, n: n }; });
-      sorted.sort(function (a, b) { return silent(a.v) - silent(b.v) || a.n - b.n; });
+      sorted.sort(function (a, b) { return silent(a.v) - silent(b.v) || foreign(a.v) - foreign(b.v) || height(b.v) - height(a.v) || a.n - b.n; });
       sorted = sorted.slice(0, 24);
       var left = sorted.length;
       var servers = [];
@@ -515,8 +525,13 @@
           var label = String(x.quality || ('Máy chủ ' + (n + 1)));
           if (silent(x)) label += ' (không có tiếng)';
           servers[n] = e2 ? null : { id: 'sv' + n, label: label, url: url };
-          left--;
-          if (left === 0) subs();
+          var end = function () { left--; if (left === 0) subs(); };
+          var snd = !e2 && canJoin ? soundOf(x) : null;
+          if (!snd) { end(); return; }
+          proxied(snd.file || snd.url, snd.headers || x.headers, false, function (e4, soundUrl) {
+            if (!e4) root.YumiMse.register(url, soundUrl);
+            end();
+          });
         });
       });
       function subs() {

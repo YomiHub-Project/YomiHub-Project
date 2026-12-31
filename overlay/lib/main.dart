@@ -719,7 +719,7 @@ class _MyAppState extends ConsumerState<MyApp>
           };
           // YomiHub 0.2.0: no Play Books shortcut while it is switched off
           if ((route == YomiPlayBooks.route && !YomiPlayBooks.enabled) ||
-              // 0.7.3: Android TV / YumiHub TV hides Comic, Novel, Play Books, Booru, Bookshelf
+              // 0.7.3: Android TV / YomiHub TV hides Comic, Novel, Play Books, Booru, Bookshelf
               ((isTv || kIsTvBuild) && tvBlockedRoutes.contains(route))) {
             lastUri = null;
             return;

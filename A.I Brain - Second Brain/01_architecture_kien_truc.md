@@ -1,7 +1,7 @@
 # Kiến trúc dự án YomiHub
 
 ## Tổng quan
-- **YomiHub** (Android: "YomiHub"; Android TV: "YumiHub Android TV"; Windows: "YomiHub") là ứng dụng Flutter đọc truyện tranh, xem phim/anime, đọc tiểu thuyết, Google Play Sách nhúng và Booru, xây dựng trên nhân **Mangayomi** (kodjodevf/mangayomi).
+- **YomiHub** (Android: "YomiHub"; Android TV: "YomiHub Android TV"; Windows: "YomiHub") là ứng dụng Flutter đọc truyện tranh, xem phim/anime, đọc tiểu thuyết, Google Play Sách nhúng và Booru, xây dựng trên nhân **Mangayomi** (kodjodevf/mangayomi).
 - Package Android `com.yomihub.app` (activity gốc vẫn là `com.kodjodevf.mangayomi.MainActivity`). Phiên bản: `pubspec.yaml` `x.y.z+N` (0.7.5+10070); APK tách ABI có versionCode = N + 1000 (armv7) / 2000 (arm64) / 4000 (x86_64), ví dụ arm64 bản 0.7.5 là 12070.
 - Nền tảng: Android 7.0+ (APK thường), Android 6.0 (APK `android6` riêng, dựng ở `build23`, minSdk 23), Android TV (cờ `IS_TV_BUILD=true`, bỏ Comic/Novel/Google Play Books/Booru), Windows 10/11 x64. Windows 7/8/x86 không khả thi với Flutter/Isar hiện tại.
 
@@ -30,6 +30,6 @@
 - **QuickJS** (`lib/eval/javascript/qjs_promise_safe.dart`): chờ Promise bằng `Timer.periodic` (độ sâu ngăn xếp O(1)) thay vòng poll đệ quy của `flutter_qjs` – nối trong `eval/javascript/service.dart`, `eval/lnreader/service.dart`. Lý do: Windows stack 1 MB tràn khi tiện ích JS chạy lâu (RoPhim qua Tor).
 - **Mạng trình phát** (`lib/yomihub/player/player_net.dart`, `http2_proxy.dart`): cầu HTTP/2 cục bộ `/yh_h2` tự dùng cho host chỉ nhận h2 (403 với HTTP/1.1, vd. `streamc.xyz`); bỏ kiểm chứng chỉ chỉ với host trong danh sách cho phép.
 - **Ghi vị trí xem** (`repositories/chapter_repository.dart`, `anime_player_controller_provider.dart`): mỗi 3 s qua hàng đợi `writeTxnQ` + `put` bất đồng bộ (không `putSync` trên isolate UI).
-- **TV:** `kIsTvBuild` (bản YumiHub Android TV, dart-define `IS_TV_BUILD`) chặn cứng Comic/Novel/Play Books/Booru; `isTv` (APK điện thoại chạy trên TV) bật bố cục chỉ phim nhưng `animeOnlyTvModeProvider` có công tắc "Anime-only TV layout" làm lối thoát cố ý khi nhận nhầm TV (`main_view/providers/tv_mode_provider.dart`). Router chặn route không phải phim theo `(kIsTvBuild || isTv)`.
+- **TV:** `kIsTvBuild` (bản YomiHub Android TV, dart-define `IS_TV_BUILD`) chặn cứng Comic/Novel/Play Books/Booru; `isTv` (APK điện thoại chạy trên TV) bật bố cục chỉ phim nhưng `animeOnlyTvModeProvider` có công tắc "Anime-only TV layout" làm lối thoát cố ý khi nhận nhầm TV (`main_view/providers/tv_mode_provider.dart`). Router chặn route không phải phim theo `(kIsTvBuild || isTv)`.
 - **Nhật ký:** kho tiện ích chết ghi 1 dòng/ngày (`yomihub/repos/dead_repos.dart`), cảnh báo thiếu bộ nhớ theo mức `onTrimMemory` (`yomihub/perf/perf_watchdog.dart`), lỗi nguồn 1 dòng không stack native.
 - **Nhật ký cài tiện ích (0.7.5):** mọi đường cài hoặc cập nhật tiện ích do người dùng bấm (kho, Kotatsu, IReader, vBook mã hoá) khi thất bại đều gọi `YomiExtInstallLog.failed` / `failedNamed` (`yomihub/extensions/ext_install_log.dart`), ghi một dòng `[Cài tiện ích] …` gồm tên, ngôn ngữ, bộ chạy, phiên bản, kho và lý do. `fetchItemSourcesList` kiểm tiện ích đã có trong máy thật chưa rồi mới coi là xong.

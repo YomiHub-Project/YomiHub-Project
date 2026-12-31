@@ -11,6 +11,7 @@ let currentError = null;
 let currentResult = null;
 window.YumiExt = {
   findSource: (_id, cb) => cb(null, { id: 1 }),
+  listSources: cb => cb(null, [{ id: 1, name: 'Test', lang: 'vi' }]),
   call: (_src, _method, _args, cb) => cb(currentError),
   videos: (_src, _episode, cb) => cb(currentError, currentResult)
 };
@@ -41,3 +42,22 @@ const unknown = new Error('HTTP 403: another explanation');
 assert.equal(await detail(unknown), unknown);
 const value = { servers: [{ id: 'one' }] };
 assert.deepEqual(await episode(null, value), { err: null, value });
+
+/* a Vietnamese source is only replaced by a Vietnamese upload of the same episode */
+const uploads = ['EP 12 - Dark Summoner to Dekiteiru Sub Indo TAMAT', 'Dark Summoner to Dekiteiru 12', 'Dark Summoner to Dekiteiru - Tập 11'];
+const film = { id: 'yhx:1:/film', name: 'Dark Summoner To Dekiteiru' };
+const spare = lang => new Promise(resolve => {
+  const list = [{ id: 1, name: 'Test', lang }, { id: 1644229026, name: 'Bilibili', lang: 'vi' }];
+  window.YumiExt = {
+    listSources: cb => cb(null, list),
+    findSource: (id, cb) => { const s = list.find(x => String(x.id) === String(id)); cb(s ? null : new Error('none'), s); },
+    call: (_src, method, args, cb) => cb(null, method === 'search' ? { list: uploads.map(name => ({ name, link: name })) } : { episodes: [{ name: 'Xem video', url: args[0] }] }),
+    videos: (src, url, cb) => src.id === 1 ? cb(new Error('no stream')) : cb(null, { servers: [{ id: 'sv0', label: url, url }], subtitles: [] })
+  };
+  ui.resolveEpisode(film, { id: '/e12', name: 'Tập 12' }, (err, value) => resolve({ err, value }));
+});
+assert.equal((await spare('vi')).err.message, 'no stream');
+uploads.push('Dark Summoner to Dekiteiru - Tập 12 Vietsub');
+assert.equal((await spare('vi')).value.servers[0].url, 'Dark Summoner to Dekiteiru - Tập 12 Vietsub');
+assert.equal((await spare('en')).err.message, 'no stream');
+console.log('source error cases completed');

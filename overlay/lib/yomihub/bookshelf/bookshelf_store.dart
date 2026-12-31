@@ -20,7 +20,7 @@ import 'package:path_provider/path_provider.dart';
 /// `YomiBackupExtras.boxes`, so app backup/restore/cloud sync carry it.
 /// Works 100 % offline (bookshop basements, FN-01); online catalogues are
 /// only used for ISBN look-ups and cached in the scan history.
-/// Not available in the Android TV build ("YumiHub Android TV").
+/// Not available in the Android TV build ("YomiHub Android TV").
 class BookshelfStore extends ChangeNotifier {
   BookshelfStore._();
   static final BookshelfStore instance = BookshelfStore._();

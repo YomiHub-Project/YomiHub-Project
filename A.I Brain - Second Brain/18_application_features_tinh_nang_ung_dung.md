@@ -4,7 +4,7 @@ Danh sách này lập ngày 28/12/2026 từ mã nguồn 0.7.5 (`overlay/lib`, `t
 
 **Cách dùng:** trước khi kết luận "chưa có tính năng X", tìm ở đây rồi mở đúng thư mục mã. Có tên trong danh sách nghĩa là mã đã có; nó **không** có nghĩa là đã kiểm trên mọi máy. Kết quả kiểm thử từng bản nằm ở `audit/audit-<bản>/` và `TECHNICAL_UPDATE_NOTES.md`.
 
-**Cột TV:** ✓ = có trên YumiHub Android TV, ✗ = bị ẩn trên TV. Samsung TV là mã riêng, xem mục 14.
+**Cột TV:** ✓ = có trên YomiHub Android TV, ✗ = bị ẩn trên TV. Samsung TV là mã riêng, xem mục 14.
 
 ## 1. Thư viện và điều hướng
 | Tính năng | Mở ở đâu | Mã | TV |
@@ -120,7 +120,7 @@ MyAnimeList, AniList, Kitsu, Simkl, Trakt.tv, Shikimori, Bangumi, MangaUpdates, 
 | Chẩn đoán Windows: thành phần thiếu, chế độ GPU khi cửa sổ trắng | `yomihub/win` |
 | Dự án GitHub đã sử dụng (Thêm › Giới thiệu) | `yomihub/about` |
 
-## 14. YumiHub Samsung TV (Tizen, mã riêng `tizen/`, bản xem trước)
+## 14. YomiHub Samsung TV (Tizen, mã riêng `tizen/`, bản xem trước)
 - Thanh bên: Thư viện, Thông báo, Cập nhật, Duyệt, Thêm; có Tìm kiếm toàn cục và Lịch sử xem.
 - Mẫu mới/cũ, kích thước lưới, 3 chủ đề, cỡ chữ TV, bộ lọc ô chọn, giao diện đa ngôn ngữ.
 - Trình phát: chất lượng, máy chủ dự phòng, phụ đề .srt/.vtt và đồng bộ phụ đề, tỉ lệ khung hình, bỏ qua intro, tự sang tập, xem tiếp.

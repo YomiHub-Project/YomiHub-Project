@@ -520,10 +520,17 @@
     for (i = 0; i < list.length; i++) { if (list[i].id === id) { url = list[i].url; break; } }
     if (!url) return false;
     if (state.currentUrl && state.currentUrl === url) return false;
-    if (isAvplayEngine()) {
+    if (root.YumiMse && root.YumiMse.needs(url)) return playMse(url, curSec || 0);
+    if (hasAvplay()) {
+      if (!isAvplayEngine()) {
+        clearVideo();
+        setEngine('Samsung AVPlay');
+        showOverlay('player-overlay is-avplay');
+      }
       return tryAvplayOpen(url, curSec || 0);
     }
     if (!state.videoEl || state.engine !== 'HTML5 Video') return false;
+    if (root.YumiMse) root.YumiMse.detach();
     if (state.videoEl.src && state.videoEl.src.indexOf(url) >= 0) return false;
     state.currentUrl = url;
     state.videoEl.src = url;
@@ -535,6 +542,47 @@
     };
     state.videoEl.addEventListener('loadedmetadata', onMeta);
     return true;
+  }
+
+  function setEngine(name) {
+    state.engine = name;
+    var badge = getEl('player-engine-badge');
+    if (badge) badge.textContent = name;
+  }
+
+  function clearVideo() {
+    if (root.YumiMse) root.YumiMse.detach();
+    if (!state.videoEl) return;
+    try { state.videoEl.pause(); state.videoEl.removeAttribute('src'); state.videoEl.load(); } catch (e) {}
+  }
+
+  /* films AVPlay cannot open: picture and sound in two files, or fMP4 pieces (js/mse.js) */
+  function playMse(url, sec) {
+    var v = state.videoEl;
+    if (!v) return false;
+    tryAvplayClose();
+    setEngine('HTML5 Video');
+    state.currentUrl = url;
+    state.wantSec = sec;
+    showOverlay('player-overlay');
+    var onMeta = function () {
+      v.removeEventListener('loadedmetadata', onMeta);
+      if (state.currentUrl !== url) return;
+      if (sec > 0) { try { v.currentTime = sec; } catch (e) {} }
+      try { v.playbackRate = root.YumiStorage.getSettings().playbackRate || 1.0; } catch (e1) {}
+      startVideo(v);
+    };
+    v.addEventListener('loadedmetadata', onMeta);
+    root.YumiMse.attach(v, url, handlePlaybackError);
+    startVideo(v);
+    applyVideoFit();
+    return true;
+  }
+
+  function startVideo(v) {
+    var p = null;
+    try { p = v.play(); } catch (e) {}
+    if (p && typeof p.catch === 'function') p.catch(function () {});
   }
 
   function currentStreams() {
@@ -649,6 +697,8 @@
   function persistPosition(force, completed) {
     if (!state.epKey || !state.movie) return;
     if (!isAvplayEngine() && !state.videoEl) return;
+    /* nothing opened yet: 0:00 must not replace the saved place */
+    if (!isAvplayEngine() && root.YumiMse && root.YumiMse.needs(state.currentUrl) && !state.videoEl.readyState) return;
     var now = Date.now();
     if (!force && (now - state.lastSaveTick) < 1000) return;
     state.lastSaveTick = now;
@@ -680,7 +730,7 @@
 
   function handlePlaybackError() {
     if (!state.isOpen || state.pending) return;
-    var curSec = getCurrentTimeSec();
+    var curSec = getCurrentTimeSec() || state.wantSec || 0;
     if (state.autoServerSwitch) {
       state.failedServerIds[state.currentServer || 'auto'] = true;
       var srvs = currentStreams().servers;
@@ -802,6 +852,16 @@
         try { av.stop(); } catch (eStop) {}
         handlePlaybackError();
       }, PREPARE_WAIT);
+      /* Tizen 3.0 never answers for a list of fMP4 pieces: look at the list instead of waiting for the end of the timer */
+      if (root.YumiMse && root.YumiMse.supported()) {
+        setTimeout(function () {
+          if (run !== avplayRun || !prepareTimer || !state.isOpen) return;
+          root.YumiMse.check(url, function (ok) {
+            if (!ok || run !== avplayRun || !prepareTimer || !state.isOpen) return;
+            playMse(url, state.avplayTimeSec || 0);
+          });
+        }, 3000);
+      }
       av.prepareAsync(function () {
         if (run !== avplayRun) return;
         clearPrepareTimer();
@@ -917,9 +977,7 @@
     state.epKey = '';
     state.subTrack = null;
     tryAvplayClose();
-    if (state.videoEl) {
-      try { state.videoEl.pause(); state.videoEl.removeAttribute('src'); state.videoEl.load(); } catch (e) {}
-    }
+    clearVideo();
     showOverlay('player-overlay');
     var mTitle = getEl('player-movie-title');
     var eTitle = getEl('player-ep-title');
@@ -964,6 +1022,7 @@
       var list = extra[1].slice(0);
       list[extra[2]] = copy;
       open(extra[0], list, extra[2], extra[3], extra[4]);
+      if (found.note) notify(found.note);
     });
   }
 
@@ -1021,9 +1080,12 @@
 
     var streamUrl = resolveInitialStreamUrl(ep, state.currentServer);
     state.currentUrl = streamUrl;
+    state.wantSec = resumeSec;
+    if (root.YumiMse) root.YumiMse.detach();
+    var usedMse = !!(root.YumiMse && root.YumiMse.needs(streamUrl) && state.videoEl);
     /* the <object> of AVPlay must be on screen before the film is opened */
-    if (hasAvplay()) showOverlay('player-overlay is-avplay');
-    var usedAvplay = tryAvplayOpen(streamUrl, resumeSec);
+    if (hasAvplay() && !usedMse) showOverlay('player-overlay is-avplay');
+    var usedAvplay = !usedMse && tryAvplayOpen(streamUrl, resumeSec);
     state.engine = usedAvplay ? 'Samsung AVPlay' : 'HTML5 Video';
 
     showOverlay(usedAvplay ? 'player-overlay is-avplay' : 'player-overlay');
@@ -1044,7 +1106,9 @@
 
     if (engBadge) engBadge.textContent = state.engine;
 
-    if (!usedAvplay && state.videoEl) {
+    if (usedMse) {
+      playMse(streamUrl, resumeSec);
+    } else if (!usedAvplay && state.videoEl) {
       state.videoEl.src = streamUrl;
       state.videoEl.load();
       try {
@@ -1269,13 +1333,7 @@
     var drawer = getEl('player-drawer');
     if (drawer) drawer.className = 'player-drawer is-hidden';
     tryAvplayClose();
-    if (state.videoEl) {
-      try {
-        state.videoEl.pause();
-        state.videoEl.removeAttribute('src');
-        state.videoEl.load();
-      } catch (e) {}
-    }
+    clearVideo();
     var subBox = getEl('player-subtitle-box');
     if (subBox) {
       subBox.textContent = '';

@@ -1,4 +1,4 @@
-/* Pure ES5 Archive & Compression Utilities for YumiHub Samsung TV (Tizen 4.0 / Chromium 56) */
+/* Pure ES5 Archive & Compression Utilities for YomiHub Samsung TV (Tizen 4.0 / Chromium 56) */
 /* Supports raw UTF-8 JSON, Gzip (.gz), and ZIP (.backup with Store or RFC 1951 Deflate) */
 (function (root) {
   'use strict';

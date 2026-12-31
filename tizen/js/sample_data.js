@@ -1,4 +1,4 @@
-/* Pure ES5 Sample Film & Movie Dataset for YumiHub Samsung TV */
+/* Pure ES5 Sample Film & Movie Dataset for YomiHub Samsung TV */
 (function (root) {
   'use strict';
 
@@ -47,7 +47,7 @@
           status: 0,
           itemType: 1,
           favorite: true,
-          source: 'YumiHub Demo',
+          source: 'YomiHub Demo',
           lang: 'vi',
           genre: ['Khoa học viễn tưởng', 'Phiêu lưu'],
           categories: [101],
@@ -64,7 +64,7 @@
           status: 1,
           itemType: 1,
           favorite: true,
-          source: 'YumiHub Demo',
+          source: 'YomiHub Demo',
           lang: 'vi',
           genre: ['Hoạt hình', 'Gia đình'],
           categories: [102],
@@ -81,7 +81,7 @@
           status: 0,
           itemType: 1,
           favorite: true,
-          source: 'YumiHub Demo',
+          source: 'YomiHub Demo',
           lang: 'vi',
           genre: ['Hành động', 'Khoa học viễn tưởng'],
           categories: [101],
@@ -98,7 +98,7 @@
           status: 1,
           itemType: 1,
           favorite: true,
-          source: 'YumiHub Demo',
+          source: 'YomiHub Demo',
           lang: 'vi',
           genre: ['Tài liệu', 'Thiên nhiên'],
           categories: [103],
@@ -115,7 +115,7 @@
           status: 1,
           itemType: 1,
           favorite: true,
-          source: 'YumiHub Demo',
+          source: 'YomiHub Demo',
           lang: 'vi',
           genre: ['Hoạt hình', 'Đời thường'],
           categories: [102],
@@ -132,7 +132,7 @@
           status: 0,
           itemType: 1,
           favorite: true,
-          source: 'YumiHub Demo',
+          source: 'YomiHub Demo',
           lang: 'vi',
           genre: ['Chính kịch', 'Phiêu lưu'],
           categories: [101, 103],

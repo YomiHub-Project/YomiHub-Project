@@ -1,9 +1,9 @@
-# YumiHub Samsung TV — Tizen 3.0+ Web App (`.wgt`)
+# YomiHub Samsung TV — Tizen 3.0+ Web App (`.wgt`)
 
-Khung ứng dụng **YumiHub Samsung TV (v0.7.5)** xây dựng theo chuẩn **Tizen Web Application (`.wgt`)** tương thích TV Samsung thông minh chạy **Tizen OS 3.0 trở lên (đời 2017 như UA55MU6500, WebEngine Chromium 47/56)**.
+Khung ứng dụng **YomiHub Samsung TV (v0.7.5)** xây dựng theo chuẩn **Tizen Web Application (`.wgt`)** tương thích TV Samsung thông minh chạy **Tizen OS 3.0 trở lên (đời 2017 như UA55MU6500, WebEngine Chromium 47/56)**.
 
 ## 1. Phạm vi & Ràng buộc kỹ thuật
-- **Chỉ Phim & Điện ảnh:** Hiển thị duy nhất thư viện Phim & Điện ảnh (`ItemType.anime` / `itemType === 1`), tối ưu cho Samsung Smart TV (hỗ trợ cả bố cục Hàng kệ TV giống *YumiHub Android TV* lẫn Lưới đồng nhất).
+- **Chỉ Phim & Điện ảnh:** Hiển thị duy nhất thư viện Phim & Điện ảnh (`ItemType.anime` / `itemType === 1`), tối ưu cho Samsung Smart TV (hỗ trợ cả bố cục Hàng kệ TV giống *YomiHub Android TV* lẫn Lưới đồng nhất).
 - **Thuần ES5 + Flexbox chuẩn (Tizen 3.0 / Chromium 47+):**
   - Toàn bộ mã JavaScript trong `js/` chỉ dùng `var`, `function()`, constructor prototype; **không** dùng `let`/`const`, arrow `=>`, `async/await`, template literal, optional chaining `?.`, nullish `??`, spread `...` hay `class`.
   - CSS chỉ dùng Flexbox chuẩn (`display: flex`), không dùng CSS Grid hay `flex-gap`.
@@ -94,7 +94,7 @@ node tizen/tools/check_es5.mjs --self-test
 Tệp mẫu `ci/tizen-wgt.yml` (sẵn sàng để sao chép vào `.github/workflows/tizen-wgt.yml`) chạy trên `ubuntu-latest`:
 1. Chạy `check_es5.mjs` trên `js/`.
 2. Đọc `version` từ `config.xml` (hoặc `inputs.version` khi `workflow_dispatch`), kiểm tra `config.xml`, `index.html` và tệp icon tồn tại.
-3. Nén `index.html`, `config.xml`, `js/`, `css/`, `assets/` (và `img/` nếu có) với `config.xml` ở thư mục gốc của archive thành `YumiHub-SamsungTV-<version>-unsigned.wgt` kèm `YumiHub-SamsungTV-<version>-unsigned.wgt.sha256` và upload artifact.
+3. Nén `index.html`, `config.xml`, `js/`, `css/`, `assets/` (và `img/` nếu có) với `config.xml` ở thư mục gốc của archive thành `YomiHub-SamsungTV-<version>-unsigned.wgt` kèm `YomiHub-SamsungTV-<version>-unsigned.wgt.sha256` và upload artifact.
 4. Bước ký bằng Tizen CLI **được tắt sẵn** (`if: ${{ false && vars.ENABLE_TIZEN_SIGNING == 'true' }}`). Chỉ bật khi chủ dự án cấu hình đủ secrets (`TIZEN_AUTHOR_P12`, `TIZEN_AUTHOR_PASSWORD`, `TIZEN_DIST_P12`, `TIZEN_DIST_PASSWORD`), biến `ENABLE_TIZEN_SIGNING=true` và cài Tizen Studio CLI trong runner — không tạo chứng chỉ hay lưu mật khẩu trong kho mã nguồn.
 
 ## 4. Đóng gói `.wgt` bằng Tizen Studio CLI
@@ -108,7 +108,7 @@ tizen build-web -- "tizen"
 tizen package -t wgt -s <TEN_CERTIFICATE_PROFILE> -- "tizen\.buildResult"
 ```
 
-Tệp kết quả sẽ có dạng `YumiHubSamsungTV.wgt`.
+Tệp kết quả sẽ có dạng `YomiHubSamsungTV.wgt`.
 
 ## 5. Cài lên Samsung Smart TV qua Developer Mode (`sdb`)
 1. Trên Samsung TV: mở **Apps** → bấm trên remote dãy số `1 2 3 4 5` → bật **Developer mode = ON**, nhập **IP máy tính Windows** rồi khởi động lại TV.
@@ -116,6 +116,6 @@ Tệp kết quả sẽ có dạng `YumiHubSamsungTV.wgt`.
    ```powershell
    sdb connect <IP_CUA_TV>:26101
    sdb devices
-   tizen install -n "YumiHubSamsungTV.wgt" -t <DEVICE_ID_TU_SDB_DEVICES>
+   tizen install -n "YomiHubSamsungTV.wgt" -t <DEVICE_ID_TU_SDB_DEVICES>
    ```
-3. Sau khi cài xong, mở **YumiHub Samsung TV** trong mục **Apps** trên TV.
+3. Sau khi cài xong, mở **YomiHub Samsung TV** trong mục **Apps** trên TV.
