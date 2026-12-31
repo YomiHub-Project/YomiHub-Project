@@ -9,6 +9,8 @@ import 'package:mangayomi/models/manga.dart';
 import 'package:mangayomi/models/page.dart';
 import 'package:mangayomi/services/http/m_client.dart';
 import 'package:mangayomi/services/http/rhttp/src/model/settings.dart';
+import 'package:mangayomi/services/download_manager/m3u8/m3u8_downloader.dart'
+    show M3u8Downloader;
 import 'package:mangayomi/services/download_manager/m3u8/models/download.dart';
 import 'package:mangayomi/services/download_manager/m3u8/models/ts_info.dart';
 import 'package:mangayomi/src/rust/frb_generated.dart';
@@ -227,6 +229,10 @@ class DownloadIsolatePool {
 
       _runningTasks[task.taskId] = worker;
       worker.executeTask(task).then((_) async {
+        // Left in, the map never became empty: idle workers stayed in memory.
+        if (_runningTasks[task.taskId] == worker) {
+          _runningTasks.remove(task.taskId);
+        }
         if (worker.terminated) {
           final pool = _workers;
           try {
@@ -247,7 +253,6 @@ class DownloadIsolatePool {
               '[Tải xuống] Không mở lại được luồng tải: $e',
               logLevel: LogLevel.warning,
             );
-            _runningTasks.remove(task.taskId);
             _workerLost = true;
             if (_runningTasks.isEmpty) _restart();
             return;
@@ -257,7 +262,7 @@ class DownloadIsolatePool {
           _restart();
           return;
         }
-        _availableWorkers.add(workerIndex); // Worker is free again // Worker is free again
+        _availableWorkers.add(workerIndex); // Worker is free again
         if (kDebugMode) {
           print(
             '[DownloadPool] Worker $workerIndex finished task ${task.taskId}, available workers: ${_availableWorkers.length}',
@@ -834,17 +839,32 @@ Future<void> _downloadSegment(
   Client client,
 ) async {
   final file = File(path.join(params.tempDir, '${ts.name}.ts'));
+  Uint8List decrypt(Uint8List bytes) {
+    final iv = ts.iv;
+    if (iv == null) {
+      throw DownloadPoolException('Missing IV for segment: ${ts.name}');
+    }
+    return _aesDecrypt(bytes, ts.key!, iv);
+  }
+
   final partial = File('${file.path}.part');
   try {
     await _withRetry(() async {
       try {
-        if (ts.url.startsWith('data:')) {
-          final bytes = Uri.parse(ts.url).data!.contentAsBytes();
+        if (M3u8Downloader.isDataUri(ts.url)) {
+          final bytes = M3u8Downloader.decodeDataUriBytes(ts.url);
+          final last = ts.rangeEnd ?? (bytes?.length ?? 0) - 1;
+          if (bytes == null ||
+              bytes.isEmpty ||
+              (ts.rangeStart ?? 0) > last ||
+              last >= bytes.length) {
+            throw DownloadPoolException('Damaged segment: ${ts.name}');
+          }
           final at = ts.rangeStart;
           var piece = at == null
               ? bytes
-              : Uint8List.sublistView(bytes, at, ts.rangeEnd! + 1);
-          if (ts.key != null) piece = _aesDecrypt(piece, ts.key!, ts.iv!);
+              : Uint8List.sublistView(bytes, at, last + 1);
+          if (ts.key != null) piece = decrypt(piece);
           await partial.writeAsBytes(piece);
           await partial.rename(file.path);
           return;
@@ -904,7 +924,7 @@ Future<void> _downloadSegment(
         }
         if (ts.key != null) {
           await partial.writeAsBytes(
-            _aesDecrypt(await partial.readAsBytes(), ts.key!, ts.iv!),
+            decrypt(await partial.readAsBytes()),
           );
         }
         await _stripImageHeader(partial);

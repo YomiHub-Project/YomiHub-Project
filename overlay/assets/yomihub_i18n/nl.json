@@ -2375,5 +2375,11 @@
   "Mihon (0.7.6)": "Mihon (0.7.6)",
   "Phạm vi: Chỉ tham khảo kiến trúc WebView phát video/TV toàn màn hình. Kho không khai báo giấy phép SPDX nên không sao chép mã nguồn.": "Bereik: Alleen referentie voor de WebView-architectuur voor video/TV op volledig scherm. De repository vermeldt geen SPDX-licentie, dus er wordt geen broncode gekopieerd.",
   "Phạm vi: Chỉ tham khảo cơ chế dự phòng toàn màn hình CSS (kho đã ngừng phát triển tính năng, chỉ nhận bản vá bảo mật).": "Bereik: Alleen referentie voor het CSS-terugvalmechanisme voor volledig scherm (functieontwikkeling is gestopt, ontvangt alleen beveiligingspatches).",
-  "Phạm vi: Bản tiếp nối đang hoạt động của Kotatsu (kho gốc KotatsuApp/Kotatsu đã lưu trữ từ 11/2025).": "Bereik: Actieve voortzetting van Kotatsu (originele repository KotatsuApp/Kotatsu gearchiveerd sinds 11/2025)."
+  "Phạm vi: Bản tiếp nối đang hoạt động của Kotatsu (kho gốc KotatsuApp/Kotatsu đã lưu trữ từ 11/2025).": "Bereik: Actieve voortzetting van Kotatsu (originele repository KotatsuApp/Kotatsu gearchiveerd sinds 11/2025).",
+  "Phạm vi: Kho gốc kodjodevf/m_extension_server trả HTTP 404; cập nhật sang bản tiếp nối 1Selxo/M-Extension-Server.": "Bereik: Originele repo kodjodevf/m_extension_server geeft HTTP 404; bijgewerkt naar vervolg 1Selxo/M-Extension-Server.",
+  "Phạm vi: Các kho con của KotatsuApp đã lưu trữ (ARCHIVED); bản tiếp nối đang hoạt động là Kotatsu-Redo/Kotatsu-Redo (nhóm 0.7.6).": "Bereik: KotatsuApp-subrepo’s zijn gearchiveerd (ARCHIVED); het actieve vervolg is Kotatsu-Redo/Kotatsu-Redo (groep 0.7.6).",
+  "Phạm vi: Kho gốc kodjodevf/M-Extension-Server trả HTTP 404; cập nhật sang bản tiếp nối 1Selxo/M-Extension-Server.": "Bereik: Originele repo kodjodevf/M-Extension-Server geeft HTTP 404; bijgewerkt naar vervolg 1Selxo/M-Extension-Server.",
+  "Phạm vi: Kho gốc tachiyomiorg/tachiyomi trả HTTP 404 (đã ngừng 01/2024); hệ sinh thái đã chuyển sang mihonapp/mihon (nhóm 0.7.6).": "Bereik: Originele repo tachiyomiorg/tachiyomi geeft HTTP 404 (gestopt 01/2024); ecosysteem verhuisde naar mihonapp/mihon (groep 0.7.6).",
+  "Phạm vi: Kho đã lưu trữ (ARCHIVED). Mới liệt kê mã nguồn tham khảo trong Dự án GitHub, chưa port thành mô-đun chạy trực tiếp.": "Bereik: Gearchiveerde repository (ARCHIVED). Alleen als referentie vermeld onder GitHub-projecten; nog niet geporteerd als uitvoerbare module.",
+  "Phạm vi: Kho đã lưu trữ (ARCHIVED); bản chính đang hoạt động là gorhill/uBlock.": "Bereik: Gearchiveerde repository (ARCHIVED); de actieve hoofdrepository is gorhill/uBlock."
 }

@@ -2375,5 +2375,11 @@
   "Mihon (0.7.6)": "Mihon (0.7.6)",
   "Phạm vi: Chỉ tham khảo kiến trúc WebView phát video/TV toàn màn hình. Kho không khai báo giấy phép SPDX nên không sao chép mã nguồn.": "Skop: Hanya rujukan seni bina WebView main video/TV skrin penuh. Repositori tidak mengisytiharkan lesen SPDX jadi kod sumber tidak disalin.",
   "Phạm vi: Chỉ tham khảo cơ chế dự phòng toàn màn hình CSS (kho đã ngừng phát triển tính năng, chỉ nhận bản vá bảo mật).": "Skop: Hanya rujukan mekanisme sandaran skrin penuh CSS (pembangunan ciri telah dihentikan, hanya menerima tampalan keselamatan).",
-  "Phạm vi: Bản tiếp nối đang hoạt động của Kotatsu (kho gốc KotatsuApp/Kotatsu đã lưu trữ từ 11/2025).": "Skop: Kesinambungan aktif bagi Kotatsu (repositori asal KotatsuApp/Kotatsu telah diarkibkan sejak 11/2025)."
+  "Phạm vi: Bản tiếp nối đang hoạt động của Kotatsu (kho gốc KotatsuApp/Kotatsu đã lưu trữ từ 11/2025).": "Skop: Kesinambungan aktif bagi Kotatsu (repositori asal KotatsuApp/Kotatsu telah diarkibkan sejak 11/2025).",
+  "Phạm vi: Kho gốc kodjodevf/m_extension_server trả HTTP 404; cập nhật sang bản tiếp nối 1Selxo/M-Extension-Server.": "Skop: Repositori asal kodjodevf/m_extension_server memulangkan HTTP 404; dikemas kini ke sambungan 1Selxo/M-Extension-Server.",
+  "Phạm vi: Các kho con của KotatsuApp đã lưu trữ (ARCHIVED); bản tiếp nối đang hoạt động là Kotatsu-Redo/Kotatsu-Redo (nhóm 0.7.6).": "Skop: Sub-repositori KotatsuApp telah diarkibkan (ARCHIVED); sambungan aktif ialah Kotatsu-Redo/Kotatsu-Redo (kumpulan 0.7.6).",
+  "Phạm vi: Kho gốc kodjodevf/M-Extension-Server trả HTTP 404; cập nhật sang bản tiếp nối 1Selxo/M-Extension-Server.": "Skop: Repositori asal kodjodevf/M-Extension-Server memulangkan HTTP 404; dikemas kini ke sambungan 1Selxo/M-Extension-Server.",
+  "Phạm vi: Kho gốc tachiyomiorg/tachiyomi trả HTTP 404 (đã ngừng 01/2024); hệ sinh thái đã chuyển sang mihonapp/mihon (nhóm 0.7.6).": "Skop: Repositori asal tachiyomiorg/tachiyomi memulangkan HTTP 404 (dihentikan 01/2024); ekosistem beralih ke mihonapp/mihon (kumpulan 0.7.6).",
+  "Phạm vi: Kho đã lưu trữ (ARCHIVED). Mới liệt kê mã nguồn tham khảo trong Dự án GitHub, chưa port thành mô-đun chạy trực tiếp.": "Skop: Repositori diarkibkan (ARCHIVED). Hanya disenaraikan sebagai rujukan dalam Projek GitHub; belum diport sebagai modul boleh jalan.",
+  "Phạm vi: Kho đã lưu trữ (ARCHIVED); bản chính đang hoạt động là gorhill/uBlock.": "Skop: Repositori diarkibkan (ARCHIVED); repositori utama yang aktif ialah gorhill/uBlock."
 }

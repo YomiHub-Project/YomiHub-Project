@@ -50,7 +50,9 @@ import 'package:mangayomi/utils/item_type_localization.dart';
 import 'package:marquee/marquee.dart';
 import 'package:super_sliver_list/super_sliver_list.dart';
 import 'package:mangayomi/modules/widgets/tv_menu.dart';
+import 'package:mangayomi/modules/widgets/tv_pill.dart';
 import 'package:mangayomi/utils/platform_utils.dart';
+import 'package:mangayomi/yomihub/prefs/yomi_prefs.dart';
 
 class MangaHomeScreen extends ConsumerStatefulWidget {
   final Source source;
@@ -84,6 +86,7 @@ class _MangaHomeScreenState extends ConsumerState<MangaHomeScreen>
   bool _isLoading = false;
   bool _localPermGranted = true;
   bool _localPermPermanentlyDenied = false;
+  bool _localBannerDismissed = false;
   bool _localRefreshing = false;
   bool _localSelfScanning = false;
   bool _localWaitingPermission = false;
@@ -316,6 +319,9 @@ class _MangaHomeScreenState extends ConsumerState<MangaHomeScreen>
     }
     _scrollController.addListener(_onScroll);
     if (isLocal) {
+      _localBannerDismissed =
+          YomiPrefs.isOpen &&
+          YomiPrefs.get<bool>(kLocalPermissionBannerDismissedKey, false);
       WidgetsBinding.instance.addObserver(this);
       _localScanListener = () {
         if (!mounted || _localSelfScanning) return;
@@ -416,9 +422,17 @@ class _MangaHomeScreenState extends ConsumerState<MangaHomeScreen>
     final granted = await storage.hasPermission();
     final permanentlyDenied =
         granted ? false : await storage.isPermissionPermanentlyDenied();
+    final dismissed =
+        YomiPrefs.isOpen &&
+        YomiPrefs.get<bool>(kLocalPermissionBannerDismissedKey, false);
     if (!mounted) return;
     _localPermGranted = granted;
     _localPermPermanentlyDenied = permanentlyDenied;
+    _localBannerDismissed = dismissed && !granted;
+    if (dismissed && granted) {
+      // Taken away again some day, the reminder is new.
+      await YomiPrefs.set(kLocalPermissionBannerDismissedKey, false);
+    }
   }
 
   Future<void> _refreshLocalSource({
@@ -482,6 +496,13 @@ class _MangaHomeScreenState extends ConsumerState<MangaHomeScreen>
     await StorageProvider().openPermissionSettings();
   }
 
+  Future<void> _dismissLocalPermissionBanner() async {
+    setState(() => _localBannerDismissed = true);
+    if (YomiPrefs.isOpen) {
+      await YomiPrefs.set(kLocalPermissionBannerDismissedKey, true);
+    }
+  }
+
   LocalSourceAccessState _currentLocalAccessState() => LocalSourceAccessState(
     isAndroid: Platform.isAndroid,
     storagePermissionGranted: _localPermGranted,
@@ -517,9 +538,35 @@ class _MangaHomeScreenState extends ConsumerState<MangaHomeScreen>
                 color: Theme.of(context).colorScheme.onErrorContainer,
               ),
             );
-            final action = TextButton(
-              onPressed: _requestLocalPermission,
-              child: Text(tr('Cấp quyền truy cập tệp')),
+            final tvMode = isTv || kIsTvBuild;
+            final actions = Wrap(
+              spacing: 8,
+              runSpacing: 6,
+              alignment: WrapAlignment.end,
+              crossAxisAlignment: WrapCrossAlignment.center,
+              children: tvMode
+                  ? [
+                      TvPill(
+                        label: tr('Cấp quyền truy cập tệp'),
+                        icon: Icons.lock_open_outlined,
+                        onTap: _requestLocalPermission,
+                      ),
+                      TvPill(
+                        label: tr('Bỏ qua'),
+                        icon: Icons.close,
+                        onTap: _dismissLocalPermissionBanner,
+                      ),
+                    ]
+                  : [
+                      TextButton(
+                        onPressed: _dismissLocalPermissionBanner,
+                        child: Text(tr('Bỏ qua')),
+                      ),
+                      TextButton(
+                        onPressed: _requestLocalPermission,
+                        child: Text(tr('Cấp quyền truy cập tệp')),
+                      ),
+                    ],
             );
             if (stackVertically) {
               return Column(
@@ -534,9 +581,10 @@ class _MangaHomeScreenState extends ConsumerState<MangaHomeScreen>
                       Expanded(child: text),
                     ],
                   ),
+                  const SizedBox(height: 6),
                   Align(
                     alignment: AlignmentDirectional.centerEnd,
-                    child: action,
+                    child: actions,
                   ),
                 ],
               );
@@ -547,7 +595,7 @@ class _MangaHomeScreenState extends ConsumerState<MangaHomeScreen>
                 const SizedBox(width: 8),
                 Expanded(child: text),
                 const SizedBox(width: 8),
-                action,
+                actions,
               ],
             );
           },
@@ -1456,7 +1504,17 @@ class _MangaHomeScreenState extends ConsumerState<MangaHomeScreen>
                   padding: const EdgeInsets.only(top: 10),
                   child: Column(
                     children: [
-                      if (localAccess != null && localAccess.needsPermission)
+                      if (localAccess != null &&
+                          shouldShowLocalPermissionBanner(
+                            access: localAccess,
+                            dismissed:
+                                _localBannerDismissed ||
+                                (YomiPrefs.isOpen &&
+                                    YomiPrefs.get<bool>(
+                                      kLocalPermissionBannerDismissedKey,
+                                      false,
+                                    )),
+                          ))
                         _buildLocalPermissionBanner(localAccess),
                       if (_hiddenByFilter > 0)
                         Padding(

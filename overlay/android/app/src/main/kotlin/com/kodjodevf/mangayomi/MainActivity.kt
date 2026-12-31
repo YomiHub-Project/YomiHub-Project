@@ -122,7 +122,7 @@ class MainActivity: FlutterFragmentActivity() {
         val r = w.toDouble() / h
         if (r > 2.39) { w = 239; h = 100 } else if (r < 1 / 2.39) { w = 100; h = 239 }
         val b = PictureInPictureParams.Builder().setAspectRatio(Rational(w, h))
-        if (Build.VERSION.SDK_INT >= 31) {
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.S) {
             b.setAutoEnterEnabled(webPipAuto)
             b.setSeamlessResizeEnabled(true)
         }
@@ -132,12 +132,13 @@ class MainActivity: FlutterFragmentActivity() {
     private fun enterWebPip(): Boolean {
         if (Build.VERSION.SDK_INT < Build.VERSION_CODES.O) return false
         if (!packageManager.hasSystemFeature(PackageManager.FEATURE_PICTURE_IN_PICTURE)) return false
-        return try { enterPictureInPictureMode(pipParams()!!) } catch (e: Exception) { false }
+        val params = pipParams() ?: return false
+        return try { enterPictureInPictureMode(params) } catch (e: Exception) { false }
     }
 
     override fun onUserLeaveHint() {
         super.onUserLeaveHint()
-        if (webPipAuto && Build.VERSION.SDK_INT in Build.VERSION_CODES.O until 31) enterWebPip()
+        if (webPipAuto && Build.VERSION.SDK_INT in Build.VERSION_CODES.O until Build.VERSION_CODES.S) enterWebPip()
     }
 
     // YomiHub 0.2.3 & 0.7.2 (L3): only treat RUNNING_LOW, RUNNING_CRITICAL,
@@ -204,7 +205,7 @@ class MainActivity: FlutterFragmentActivity() {
                         webPipW = call.argument<Int>("w") ?: 16
                         webPipH = call.argument<Int>("h") ?: 9
                         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) {
-                            try { setPictureInPictureParams(pipParams()!!) } catch (_: Exception) {}
+                            try { pipParams()?.let { setPictureInPictureParams(it) } } catch (_: Exception) {}
                         }
                         result.success(true)
                     }

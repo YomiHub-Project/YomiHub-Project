@@ -2375,5 +2375,11 @@
   "Mihon (0.7.6)": "Mihon (0.7.6)",
   "Phạm vi: Chỉ tham khảo kiến trúc WebView phát video/TV toàn màn hình. Kho không khai báo giấy phép SPDX nên không sao chép mã nguồn.": "Portée : Référence uniquement pour l'architecture WebView vidéo/TV plein écran. Le dépôt ne déclare aucune licence SPDX, aucun code source n'est donc copié.",
   "Phạm vi: Chỉ tham khảo cơ chế dự phòng toàn màn hình CSS (kho đã ngừng phát triển tính năng, chỉ nhận bản vá bảo mật).": "Portée : Référence uniquement pour le mécanisme de secours plein écran CSS (le développement de fonctionnalités est arrêté, seuls les correctifs de sécurité sont publiés).",
-  "Phạm vi: Bản tiếp nối đang hoạt động của Kotatsu (kho gốc KotatsuApp/Kotatsu đã lưu trữ từ 11/2025).": "Portée : Continuation active de Kotatsu (le dépôt d'origine KotatsuApp/Kotatsu est archivé depuis 11/2025)."
+  "Phạm vi: Bản tiếp nối đang hoạt động của Kotatsu (kho gốc KotatsuApp/Kotatsu đã lưu trữ từ 11/2025).": "Portée : Continuation active de Kotatsu (le dépôt d'origine KotatsuApp/Kotatsu est archivé depuis 11/2025).",
+  "Phạm vi: Kho gốc kodjodevf/m_extension_server trả HTTP 404; cập nhật sang bản tiếp nối 1Selxo/M-Extension-Server.": "Portée : Le dépôt original kodjodevf/m_extension_server renvoie HTTP 404 ; mis à jour vers le relais 1Selxo/M-Extension-Server.",
+  "Phạm vi: Các kho con của KotatsuApp đã lưu trữ (ARCHIVED); bản tiếp nối đang hoạt động là Kotatsu-Redo/Kotatsu-Redo (nhóm 0.7.6).": "Portée : Les sous-dépôts KotatsuApp sont archivés (ARCHIVED) ; la suite active est Kotatsu-Redo/Kotatsu-Redo (groupe 0.7.6).",
+  "Phạm vi: Kho gốc kodjodevf/M-Extension-Server trả HTTP 404; cập nhật sang bản tiếp nối 1Selxo/M-Extension-Server.": "Portée : Le dépôt original kodjodevf/M-Extension-Server renvoie HTTP 404 ; mis à jour vers le relais 1Selxo/M-Extension-Server.",
+  "Phạm vi: Kho gốc tachiyomiorg/tachiyomi trả HTTP 404 (đã ngừng 01/2024); hệ sinh thái đã chuyển sang mihonapp/mihon (nhóm 0.7.6).": "Portée : Le dépôt original tachiyomiorg/tachiyomi renvoie HTTP 404 (arrêté 01/2024) ; l’écosystème a migré vers mihonapp/mihon (groupe 0.7.6).",
+  "Phạm vi: Kho đã lưu trữ (ARCHIVED). Mới liệt kê mã nguồn tham khảo trong Dự án GitHub, chưa port thành mô-đun chạy trực tiếp.": "Portée : Dépôt archivé (ARCHIVED). Listé uniquement à titre de référence dans Projets GitHub ; pas encore porté comme module exécutable.",
+  "Phạm vi: Kho đã lưu trữ (ARCHIVED); bản chính đang hoạt động là gorhill/uBlock.": "Portée : Dépôt archivé (ARCHIVED) ; le dépôt principal actif est gorhill/uBlock."
 }

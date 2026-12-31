@@ -369,12 +369,15 @@ class YomiMes {
       final store = File(
         p.join(dataDir.path, 'cacerts-yh1-${await own.length()}'),
       );
+      // This Java already knows them.
+      if (await File('${store.path}.none').exists()) return const [];
       if (!await store.exists()) {
         final part = await own.copy('${store.path}.part');
         for (final name in const ['root-ye', 'root-yr']) {
           final pem = File('${store.path}.$name.pem');
           await pem.writeAsString(YomiExtraRoots.pems[name]!);
-          final r = await Process.run(WinProc.shortPath(keytool.path), [
+          final before = await part.length();
+          final said = await WinProc.run(WinProc.shortPath(keytool.path), [
             '-importcert',
             '-noprompt',
             '-alias',
@@ -385,10 +388,13 @@ class YomiMes {
             WinProc.shortPath(part.path),
             '-storepass',
             'changeit',
-          ]).timeout(const Duration(seconds: 20));
+          ]);
           await pem.delete();
-          if (r.exitCode != 0) {
+          if (await part.length() == before) {
             await part.delete();
+            if (said.contains('already exists')) {
+              await File('${store.path}.none').writeAsString('');
+            }
             return const [];
           }
         }

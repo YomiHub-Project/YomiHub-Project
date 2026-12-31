@@ -1,6 +1,7 @@
 import 'dart:async';
 import 'dart:collection';
 import 'dart:convert';
+import 'dart:io' show InternetAddress;
 
 import 'package:flutter/foundation.dart';
 import 'package:flutter_inappwebview/flutter_inappwebview.dart';
@@ -342,9 +343,14 @@ class YomiWebStreamFinder {
     );
   }
 
+  /// How long a film without a key may still turn up.
+  static Duration keyPatience = const Duration(seconds: 6);
+  Timer? _keyTimer;
+
   void close() {
     _over = true;
     _clipTimer?.cancel();
+    _keyTimer?.cancel();
     _queue.clear();
   }
 
@@ -372,8 +378,12 @@ class YomiWebStreamFinder {
     final ua = '${message['ua'] ?? ''}';
     switch (message['kind']) {
       case 'drm':
-        close();
-        onProtected?.call();
+        // An advert may ask for a key while the film itself is free.
+        _keyTimer ??= Timer(keyPatience, () {
+          if (_over) return;
+          close();
+          onProtected?.call();
+        });
       case 'sub':
         if (url.startsWith('http') && !url.contains('thumb')) {
           final label = '${message['label'] ?? ''}'.trim();
@@ -411,11 +421,21 @@ class YomiWebStreamFinder {
   /// A page may not send the app to the device itself or to the home network,
   /// unless it lives there too.
   static bool isInside(String url) {
-    final host = (Uri.tryParse(url)?.host ?? '').toLowerCase();
+    var host = (Uri.tryParse(url)?.host ?? '').toLowerCase();
+    // ::ffff:127.0.0.1 and its hexadecimal spelling.
+    final raw = InternetAddress.tryParse(host)?.rawAddress;
+    if (raw != null &&
+        raw.length == 16 &&
+        raw.take(10).every((b) => b == 0) &&
+        (raw[10] == 0xff || raw[10] == 0)) {
+      if (raw[10] == 0) return true; // :: and ::1
+      host = raw.skip(12).join('.');
+    }
     return host == 'localhost' ||
+        // One number instead of four: no real host is written like this.
+        RegExp(r'^(\d+|0x[0-9a-f]+)$').hasMatch(host) ||
         host.endsWith('.localhost') ||
         host.endsWith('.local') ||
-        host == '::1' ||
         host.startsWith('fe80:') ||
         RegExp(r'^f[cd][0-9a-f]{2}:').hasMatch(host) ||
         RegExp(
@@ -536,6 +556,10 @@ Future<WebStreamKind> probeWebStream(
     int limit = 4 << 20,
     bool range = false,
   }) async {
+    // What a list names may not lead into the home network either.
+    if (YomiWebStreamFinder.isInside(u) && !YomiWebStreamFinder.isInside(url)) {
+      throw const FormatException('Địa chỉ nội bộ');
+    }
     final request =
         http.Request(
             'GET',
@@ -595,7 +619,11 @@ Future<WebStreamKind> probeWebStream(
       text = utf8.decode(whole.body, allowMalformed: true);
       if (dash) {
         final film = parseDashFilm(url, text);
-        final first = await get(film.video.first.url, range: true, limit: 4096);
+        final part = film.video.firstWhere(
+          (p) => !p.isMap,
+          orElse: () => film.video.first,
+        );
+        final first = await get(part.url, range: true, limit: 4096);
         return media(first) ? WebStreamKind.film : WebStreamKind.no;
       }
     }

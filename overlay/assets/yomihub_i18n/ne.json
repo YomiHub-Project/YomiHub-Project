@@ -2375,5 +2375,11 @@
   "Mihon (0.7.6)": "Mihon (0.7.6)",
   "Phạm vi: Chỉ tham khảo kiến trúc WebView phát video/TV toàn màn hình. Kho không khai báo giấy phép SPDX nên không sao chép mã nguồn.": "दायरा: केवल पूर्ण-स्क्रिन भिडियो/TV WebView संरचनाको सन्दर्भको लागि। रिपोजिटरीले SPDX इजाजतपत्र घोषणा नगरेकाले स्रोत कोड प्रतिलिपि गरिएको छैन।",
   "Phạm vi: Chỉ tham khảo cơ chế dự phòng toàn màn hình CSS (kho đã ngừng phát triển tính năng, chỉ nhận bản vá bảo mật).": "दायरा: केवल CSS पूर्ण-स्क्रिन वैकल्पिक संयन्त्रको सन्दर्भको लागि (सुविधा विकास बन्द भएको छ, केवल सुरक्षा प्याच मात्र प्राप्त गर्दछ)।",
-  "Phạm vi: Bản tiếp nối đang hoạt động của Kotatsu (kho gốc KotatsuApp/Kotatsu đã lưu trữ từ 11/2025).": "दायरा: Kotatsu को सक्रिय निरन्तरता (मूल रिपोजिटरी KotatsuApp/Kotatsu 11/2025 देखि अभिलेखित छ)।"
+  "Phạm vi: Bản tiếp nối đang hoạt động của Kotatsu (kho gốc KotatsuApp/Kotatsu đã lưu trữ từ 11/2025).": "दायरा: Kotatsu को सक्रिय निरन्तरता (मूल रिपोजिटरी KotatsuApp/Kotatsu 11/2025 देखि अभिलेखित छ)।",
+  "Phạm vi: Kho gốc kodjodevf/m_extension_server trả HTTP 404; cập nhật sang bản tiếp nối 1Selxo/M-Extension-Server.": "Scope: Original repo kodjodevf/m_extension_server returned HTTP 404; updated to continuation 1Selxo/M-Extension-Server.",
+  "Phạm vi: Các kho con của KotatsuApp đã lưu trữ (ARCHIVED); bản tiếp nối đang hoạt động là Kotatsu-Redo/Kotatsu-Redo (nhóm 0.7.6).": "Scope: KotatsuApp sub-repositories are archived (ARCHIVED); the active continuation is Kotatsu-Redo/Kotatsu-Redo (0.7.6 group).",
+  "Phạm vi: Kho gốc kodjodevf/M-Extension-Server trả HTTP 404; cập nhật sang bản tiếp nối 1Selxo/M-Extension-Server.": "Scope: Original repo kodjodevf/M-Extension-Server returned HTTP 404; updated to continuation 1Selxo/M-Extension-Server.",
+  "Phạm vi: Kho gốc tachiyomiorg/tachiyomi trả HTTP 404 (đã ngừng 01/2024); hệ sinh thái đã chuyển sang mihonapp/mihon (nhóm 0.7.6).": "Scope: Original repo tachiyomiorg/tachiyomi returned HTTP 404 (discontinued 01/2024); ecosystem moved to mihonapp/mihon (0.7.6 group).",
+  "Phạm vi: Kho đã lưu trữ (ARCHIVED). Mới liệt kê mã nguồn tham khảo trong Dự án GitHub, chưa port thành mô-đun chạy trực tiếp.": "Scope: Archived repository (ARCHIVED). Listed for reference under GitHub Projects only; not yet ported as a runnable module.",
+  "Phạm vi: Kho đã lưu trữ (ARCHIVED); bản chính đang hoạt động là gorhill/uBlock.": "Scope: Archived repository (ARCHIVED); the active main repository is gorhill/uBlock."
 }

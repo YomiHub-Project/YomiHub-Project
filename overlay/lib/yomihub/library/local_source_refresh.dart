@@ -58,6 +58,18 @@ class LocalSourceAccessState {
   }
 }
 
+/// YomiPrefs key storing whether the user dismissed the local-storage
+/// permission reminder banner (e.g., on Android TV where the system
+/// "All files access" page cannot be left or should not keep nagging).
+const String kLocalPermissionBannerDismissedKey =
+    'localPermissionBannerDismissed';
+
+/// Whether the local-storage permission reminder banner should be displayed.
+bool shouldShowLocalPermissionBanner({
+  required LocalSourceAccessState access,
+  required bool dismissed,
+}) => access.needsPermission && !dismissed;
+
 /// Returns true on Android when storage/all-files permission is not granted.
 bool isStoragePermissionStateDenied({
   required bool isAndroid,

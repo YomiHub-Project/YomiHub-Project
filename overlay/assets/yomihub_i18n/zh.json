@@ -2375,5 +2375,11 @@
   "Mihon (0.7.6)": "Mihon (0.7.6)",
   "Phạm vi: Chỉ tham khảo kiến trúc WebView phát video/TV toàn màn hình. Kho không khai báo giấy phép SPDX nên không sao chép mã nguồn.": "范围：仅参考全屏视频/TV 的 WebView 架构。该仓库未声明 SPDX 许可证，因此不复制源代码。",
   "Phạm vi: Chỉ tham khảo cơ chế dự phòng toàn màn hình CSS (kho đã ngừng phát triển tính năng, chỉ nhận bản vá bảo mật).": "范围：仅参考 CSS 全屏回退机制（该仓库已停止开发新功能，仅接收安全补丁）。",
-  "Phạm vi: Bản tiếp nối đang hoạt động của Kotatsu (kho gốc KotatsuApp/Kotatsu đã lưu trữ từ 11/2025).": "范围：Kotatsu 的活跃延续版本（原仓库 KotatsuApp/Kotatsu 已于 11/2025 归档）。"
+  "Phạm vi: Bản tiếp nối đang hoạt động của Kotatsu (kho gốc KotatsuApp/Kotatsu đã lưu trữ từ 11/2025).": "范围：Kotatsu 的活跃延续版本（原仓库 KotatsuApp/Kotatsu 已于 11/2025 归档）。",
+  "Phạm vi: Kho gốc kodjodevf/m_extension_server trả HTTP 404; cập nhật sang bản tiếp nối 1Selxo/M-Extension-Server.": "范围：原仓库 kodjodevf/m_extension_server 返回 HTTP 404；已更新为后续仓库 1Selxo/M-Extension-Server。",
+  "Phạm vi: Các kho con của KotatsuApp đã lưu trữ (ARCHIVED); bản tiếp nối đang hoạt động là Kotatsu-Redo/Kotatsu-Redo (nhóm 0.7.6).": "范围：KotatsuApp 子仓库已归档（ARCHIVED）；活跃的后续版本为 Kotatsu-Redo/Kotatsu-Redo（0.7.6 分组）。",
+  "Phạm vi: Kho gốc kodjodevf/M-Extension-Server trả HTTP 404; cập nhật sang bản tiếp nối 1Selxo/M-Extension-Server.": "范围：原仓库 kodjodevf/M-Extension-Server 返回 HTTP 404；已更新为后续仓库 1Selxo/M-Extension-Server。",
+  "Phạm vi: Kho gốc tachiyomiorg/tachiyomi trả HTTP 404 (đã ngừng 01/2024); hệ sinh thái đã chuyển sang mihonapp/mihon (nhóm 0.7.6).": "范围：原仓库 tachiyomiorg/tachiyomi 返回 HTTP 404（已于 01/2024 停止维护）；生态已转向 mihonapp/mihon（0.7.6 分组）。",
+  "Phạm vi: Kho đã lưu trữ (ARCHIVED). Mới liệt kê mã nguồn tham khảo trong Dự án GitHub, chưa port thành mô-đun chạy trực tiếp.": "范围：已归档仓库（ARCHIVED）。仅在 GitHub 项目中列为参考，尚未移植为可直接运行的模块。",
+  "Phạm vi: Kho đã lưu trữ (ARCHIVED); bản chính đang hoạt động là gorhill/uBlock.": "范围：已归档仓库（ARCHIVED）；目前活跃的主仓库为 gorhill/uBlock。"
 }

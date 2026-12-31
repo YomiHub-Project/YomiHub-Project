@@ -27,6 +27,7 @@ import 'package:mangayomi/services/chapter_cache.dart';
 import 'package:mangayomi/services/get_chapter_pages.dart';
 import 'package:mangayomi/services/http/m_client.dart';
 import 'package:mangayomi/services/download_manager/m3u8/m3u8_downloader.dart';
+import 'package:mangayomi/yomihub/library/local_folders.dart';
 import 'package:mangayomi/services/download_manager/m3u8/models/download.dart';
 import 'package:mangayomi/utils/chapter_recognition.dart';
 import 'package:mangayomi/utils/downloaded_page_file.dart';
@@ -323,6 +324,8 @@ Future<void> downloadChapter(
       ref
           .read(getVideoListProvider(episode: chapter).future)
           .then((value) async {
+            // Came after the time was up, or after a cancel.
+            if (startFailure != null || isDownloadCancelled(chapter)) return;
             bool isM3u8Url(String url) => M3u8Downloader.isM3u8Source(url);
 
             bool isDirectVideoUrl(String url) {
@@ -340,9 +343,11 @@ Future<void> downloadChapter(
                 if (!v.url.startsWith(YomiWebStream.prefix)) v,
             ];
             if (servers.isEmpty && value.$1.isNotEmpty) {
+              final onlyYouTube = webServers.isEmpty;
               servers = [?await filmFromWeb()];
               if (servers.isEmpty) {
-                startFailure = tr('Không tìm thấy phim trong trang web của máy chủ này');
+                final none = tr('Không tìm thấy phim trong trang web của máy chủ này');
+                startFailure = onlyYouTube ? 'YouTube: $none' : none;
                 return;
               }
             }
@@ -460,6 +465,25 @@ Future<void> downloadChapter(
       return;
     }
 
+    // Said before anything is written, not after an hour.
+    if (itemType == ItemType.anime) {
+      final (free, _) =
+          await YomiLocalFolders.diskSpace(chapterDirectory.path) ??
+          (1 << 40, 0);
+      if (free < 200 << 20) {
+        throw FileSystemException(
+          '',
+          chapterDirectory.path,
+          OSError('No space left on device', Platform.isWindows ? 112 : 28),
+        );
+      }
+    }
+
+    // A list need not be called .m3u8.
+    Future<bool> isList(Video film) async =>
+        M3u8Downloader.isM3u8Source(film.url) ||
+        await M3u8Downloader.answersWithPlaylist(film.url, film.headers);
+
     // A film found inside a server's web page, after the other servers failed.
     Future<void> downloadFoundFilm(Video film) async {
       void progress(DownloadProgress p) {
@@ -467,7 +491,7 @@ Future<void> downloadChapter(
       }
 
       lastPersistedPercent = -1;
-      if (M3u8Downloader.isM3u8Source(film.url)) {
+      if (await isList(film)) {
         await listDownloader(film).download(progress);
         return;
       }
@@ -643,6 +667,7 @@ Future<void> downloadChapter(
         await setProgress(DownloadProgress(1, 1, itemType, isCompleted: true));
       }
     } else if (hasM3U8File) {
+      ProtectedFilmException? protected;
       for (var i = 0; i < m3u8Downloaders.length; i++) {
         final downloader = m3u8Downloaders[i];
         try {
@@ -656,10 +681,13 @@ Future<void> downloadChapter(
           break;
         } catch (e) {
           if (isStorageFull(e) || isDownloadCancelled(chapter)) rethrow;
+          if (e is ProtectedFilmException) protected = e;
           if (i == m3u8Downloaders.length - 1) {
             final film = await filmFromWeb();
+            // A lock says more than the network error of another server.
+            if (film == null && protected != null) throw protected;
             if (film == null) rethrow;
-            if (!M3u8Downloader.isM3u8Source(film.url)) {
+            if (!await isList(film)) {
               await downloadFoundFilm(film);
               for (final failed in m3u8Downloaders) {
                 await failed.discardPartial();

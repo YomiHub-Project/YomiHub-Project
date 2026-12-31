@@ -2375,5 +2375,11 @@
   "Mihon (0.7.6)": "Mihon (0.7.6)",
   "Phạm vi: Chỉ tham khảo kiến trúc WebView phát video/TV toàn màn hình. Kho không khai báo giấy phép SPDX nên không sao chép mã nguồn.": "পরিসর: শুধুমাত্র পূর্ণ-স্ক্রিন ভিডিও/TV WebView আর্কিটেকচারের রেফারেন্স হিসেবে। রিপোজিটরিতে SPDX লাইসেন্স ঘোষণা নেই, তাই সোর্স কোড কপি করা হয়নি।",
   "Phạm vi: Chỉ tham khảo cơ chế dự phòng toàn màn hình CSS (kho đã ngừng phát triển tính năng, chỉ nhận bản vá bảo mật).": "পরিসর: শুধুমাত্র CSS পূর্ণ-স্ক্রিন ফলব্যাক মেকানিজমের রেফারেন্স হিসেবে (রিপোজিটরিতে নতুন ফিচার ডেভেলপমেন্ট বন্ধ, কেবল নিরাপত্তা প্যাচ পায়)।",
-  "Phạm vi: Bản tiếp nối đang hoạt động của Kotatsu (kho gốc KotatsuApp/Kotatsu đã lưu trữ từ 11/2025).": "পরিসর: Kotatsu-এর সক্রিয় উত্তরসূরি সংস্করণ (মূল রিপোজিটরি KotatsuApp/Kotatsu 11/2025 থেকে আর্কাইভ করা হয়েছে)।"
+  "Phạm vi: Bản tiếp nối đang hoạt động của Kotatsu (kho gốc KotatsuApp/Kotatsu đã lưu trữ từ 11/2025).": "পরিসর: Kotatsu-এর সক্রিয় উত্তরসূরি সংস্করণ (মূল রিপোজিটরি KotatsuApp/Kotatsu 11/2025 থেকে আর্কাইভ করা হয়েছে)।",
+  "Phạm vi: Kho gốc kodjodevf/m_extension_server trả HTTP 404; cập nhật sang bản tiếp nối 1Selxo/M-Extension-Server.": "পরিধি: মূল রেপো kodjodevf/m_extension_server HTTP 404 ফেরত দেয়; ধারাবাহিক 1Selxo/M-Extension-Server-এ আপডেট করা হয়েছে।",
+  "Phạm vi: Các kho con của KotatsuApp đã lưu trữ (ARCHIVED); bản tiếp nối đang hoạt động là Kotatsu-Redo/Kotatsu-Redo (nhóm 0.7.6).": "পরিধি: KotatsuApp-এর সাব-রেপোগুলি আর্কাইভ করা হয়েছে (ARCHIVED); সক্রিয় ধারাবাহিক হলো Kotatsu-Redo/Kotatsu-Redo (0.7.6 গ্রুপ)।",
+  "Phạm vi: Kho gốc kodjodevf/M-Extension-Server trả HTTP 404; cập nhật sang bản tiếp nối 1Selxo/M-Extension-Server.": "পরিধি: মূল রেপো kodjodevf/M-Extension-Server HTTP 404 ফেরত দেয়; ধারাবাহিক 1Selxo/M-Extension-Server-এ আপডেট করা হয়েছে।",
+  "Phạm vi: Kho gốc tachiyomiorg/tachiyomi trả HTTP 404 (đã ngừng 01/2024); hệ sinh thái đã chuyển sang mihonapp/mihon (nhóm 0.7.6).": "পরিধি: মূল রেপো tachiyomiorg/tachiyomi HTTP 404 (01/2024 বন্ধ) ফেরত দেয়; ইকোসিস্টেম mihonapp/mihon (0.7.6 গ্রুপ)-এ স্থানান্তরিত হয়েছে।",
+  "Phạm vi: Kho đã lưu trữ (ARCHIVED). Mới liệt kê mã nguồn tham khảo trong Dự án GitHub, chưa port thành mô-đun chạy trực tiếp.": "পরিধি: আর্কাইভ করা রেপোজিটরি (ARCHIVED)। শুধুমাত্র GitHub প্রকল্পে রেফারেন্স হিসেবে তালিকাভুক্ত; এখনও চলমান মডিউল হিসেবে পোর্ট করা হয়নি।",
+  "Phạm vi: Kho đã lưu trữ (ARCHIVED); bản chính đang hoạt động là gorhill/uBlock.": "পরিধি: আর্কাইভ করা রেপোজিটরি (ARCHIVED); সক্রিয় মূল রেপোজিটরি হলো gorhill/uBlock।"
 }

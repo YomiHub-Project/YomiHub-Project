@@ -42,6 +42,11 @@ void main() {
       'http://[fe80::1]/a.mp4',
       'http://[fd00::1]/a.mp4',
       'http://tv.local/a.mp4',
+      'http://[::]:8080/a.m3u8',
+      'http://[::ffff:127.0.0.1]/a.m3u8',
+      'http://[::ffff:c0a8:101]/a.m3u8',
+      'http://2130706433/a.m3u8',
+      'http://0x7f000001/a.m3u8',
     ]) {
       expect(YomiWebStreamFinder.isInside(u), isTrue, reason: u);
     }
@@ -51,6 +56,7 @@ void main() {
       'http://172.32.0.1/a.mp4',
       'http://11.0.0.1/a.mp4',
       'https://fd-cdn.test/a.mp4',
+      'https://[2606:4700::1111]/a.mp4',
     ]) {
       expect(YomiWebStreamFinder.isInside(u), isFalse, reason: u);
     }
@@ -76,6 +82,12 @@ void main() {
     NextEpisodeServers.ask(null, a, load, now: t);
     final late = t.add(const Duration(minutes: 5));
     expect(await NextEpisodeServers.take(null, a, now: late), isNull);
+
+    // Too old to be used: asked again.
+    NextEpisodeServers.ask(null, a, load, now: t);
+    await pumpEventQueue();
+    NextEpisodeServers.ask(null, a, load, now: late);
+    expect(await NextEpisodeServers.take(null, a, now: late), hasLength(1));
 
     NextEpisodeServers.ask(null, a, () async => throw 'down', now: t);
     expect(await NextEpisodeServers.take(null, a, now: t), isNull);

@@ -182,6 +182,28 @@ Future<bool> joinFragmentedMp4(List<String> inputs, String output) async {
   }
 }
 
+/// Where the samples of the fragment before [at] lie: inside the next `mdat`.
+Future<(int, int)> _samplesAfter(RandomAccessFile f, int at, int length) async {
+  while (at + 8 <= length) {
+    await f.setPosition(at);
+    final head = await f.read(16);
+    if (head.length < 8) break;
+    final v = ByteData.sublistView(head);
+    final type = _type(head, 4);
+    var size = v.getUint32(0);
+    var skip = 8;
+    if (size == 1 && head.length == 16) {
+      size = v.getUint64(8);
+      skip = 16;
+    }
+    if (size == 0) size = length - at;
+    if (size < skip || type == 'moof') break;
+    if (type == 'mdat') return (at + skip, at + size);
+    at += size;
+  }
+  return (at, at);
+}
+
 Future<bool> _read(RandomAccessFile f, int input, List<_Track> all) async {
   final length = await f.length();
   final tracks = <_Track>[];
@@ -214,7 +236,14 @@ Future<bool> _read(RandomAccessFile f, int input, List<_Track> all) async {
       } else {
         if (tracks.isEmpty) return false;
         fragments = true;
-        _readFragment(box, root, at, length, sources);
+        _readFragment(
+          box,
+          root,
+          at,
+          await _samplesAfter(f, at + size, length),
+          length,
+          sources,
+        );
       }
     }
     at += size;
@@ -286,6 +315,7 @@ void _readFragment(
   Uint8List b,
   _Box moof,
   int moofAt,
+  (int, int) samples,
   int fileLength,
   Map<int, _Source> sources,
 ) {
@@ -308,7 +338,7 @@ void _readFragment(
     }
     // Without a distance either, the samples begin the box behind this one.
     final plain = flags & 0x1 != 0
-        ? (follow == moofAt ? moofAt + moof.end + 8 : follow)
+        ? (follow == moofAt ? samples.$1 : follow)
         : base;
     if (flags & 0x2 != 0) p += 4;
     var duration = from0?.defDuration ?? 0;
@@ -350,7 +380,12 @@ void _readFragment(
       final count = v.getUint32(trun.body + 4);
       var q = trun.body + 8;
       if (rf & 0x1 != 0) {
+        final before = data;
         data = base + v.getInt32(q);
+        // Counted from an address that only its own file knew.
+        if (flags & 0x1 != 0 && (data < samples.$1 || data >= samples.$2)) {
+          data = before;
+        }
         q += 4;
       }
       int? first;
@@ -445,12 +480,13 @@ Uint8List _trak(_Track t, int id, int media, int delay, int shown) {
   var mediaStart = t.isVideo ? math.max(0, t.cts.first) : 0;
   final edts = _find(b, t.trak, 'edts');
   final elst = edts == null ? null : _find(b, edts, 'elst');
-  if (elst != null) {
+  if (elst != null && elst.end - elst.body >= 8) {
     final v = ByteData.sublistView(b);
     final n = v.getUint32(elst.body + 4);
     final wide = b[elst.body] == 1;
     for (var i = 0; i < n; i++) {
       final at = elst.body + 8 + i * (wide ? 20 : 12);
+      if (at + (wide ? 20 : 12) > elst.end) break;
       final time = wide ? v.getInt64(at + 8) : v.getInt32(at + 4);
       if (time >= 0) {
         mediaStart = time;

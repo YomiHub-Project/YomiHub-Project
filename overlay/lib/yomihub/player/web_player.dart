@@ -215,6 +215,12 @@ class _YomiWebPlayerState extends State<YomiWebPlayer> {
   }
 
   vid.Video get _cur => widget.servers[_i];
+
+  @override
+  void didUpdateWidget(covariant YomiWebPlayer old) {
+    super.didUpdateWidget(old);
+    if (_i >= widget.servers.length) _i = 0;
+  }
   String get _url => webPlayerPage(_cur.url.substring(YomiWebPlayer.prefix.length));
   bool get _block => YomiAdBlock.activeFor(_url);
 
@@ -824,7 +830,12 @@ class _YomiWebPlayerState extends State<YomiWebPlayer> {
     String root(String u) {
       final h = Uri.tryParse(u)?.host ?? '';
       final p = h.split('.');
-      return p.length >= 2 ? p.sublist(p.length - 2).join('.') : h;
+      const shared = {'com', 'net', 'org', 'edu', 'gov', 'co', 'ac', 'info'};
+      final n =
+          p.length >= 3 && p.last.length == 2 && shared.contains(p[p.length - 2])
+          ? 3
+          : 2;
+      return p.length >= n ? p.sublist(p.length - n).join('.') : h;
     }
 
     return root(a) == root(b);

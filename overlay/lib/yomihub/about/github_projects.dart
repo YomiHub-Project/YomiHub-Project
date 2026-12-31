@@ -25,15 +25,20 @@ const yomiGithubProjects = <YomiGhGroup>[
     YomiGhProject('YomiHub – mã nguồn và bản phát hành', [
       'https://github.com/kiritokmn1403/YomiHub-Project',
     ]),
-    YomiGhProject('Mangayomi (nhân ứng dụng)', [
-      'https://github.com/kodjodevf/mangayomi',
-    ]),
-    YomiGhProject('Mangayomi Extensions', [
-      'https://github.com/kodjodevf/mangayomi-extensions',
-    ]),
-    YomiGhProject('M-Extension-Server (plugin m_extension_server)', [
-      'https://github.com/kodjodevf/m_extension_server',
-    ]),
+    YomiGhProject(
+      'Mangayomi (nhân ứng dụng)',
+      ['https://mangayomi.org/'],
+    ),
+    YomiGhProject(
+      'Mangayomi Extensions',
+      ['https://mangayomi.org/'],
+    ),
+    YomiGhProject(
+      'M-Extension-Server (plugin m_extension_server)',
+      ['https://github.com/1Selxo/M-Extension-Server'],
+      scopeNote:
+          'Phạm vi: Kho gốc kodjodevf/m_extension_server trả HTTP 404; cập nhật sang bản tiếp nối 1Selxo/M-Extension-Server.',
+    ),
     YomiGhProject('Kotatsu-Redo parsers', [
       'https://github.com/Kotatsu-Redo/kotatsu-parsers-redo',
     ]),
@@ -82,24 +87,32 @@ const yomiGithubProjects = <YomiGhGroup>[
       'https://github.com/aniyomiorg/aniyomi',
       'https://aniyomi.org/',
     ]),
-    YomiGhProject('Kotatsu', [
-      'https://github.com/KotatsuApp',
-      'https://github.com/KotatsuApp/plugin-sdk',
-      'https://github.com/KotatsuApp/kotatsu-syncserver',
-      'https://github.com/KotatsuApp/kotatsu-parsers',
-      'https://github.com/KotatsuApp/subsampling-scale-image-view',
-    ]),
+    YomiGhProject(
+      'Kotatsu',
+      [
+        'https://github.com/KotatsuApp',
+        'https://github.com/KotatsuApp/plugin-sdk',
+        'https://github.com/KotatsuApp/kotatsu-syncserver',
+        'https://github.com/KotatsuApp/kotatsu-parsers',
+        'https://github.com/KotatsuApp/subsampling-scale-image-view',
+      ],
+      scopeNote:
+          'Phạm vi: Các kho con của KotatsuApp đã lưu trữ (ARCHIVED); bản tiếp nối đang hoạt động là Kotatsu-Redo/Kotatsu-Redo (nhóm 0.7.6).',
+    ),
     YomiGhProject('Kotatsu Multi Parsers', [
       'https://github.com/Shebyyy/kotatsu-multi-parsers',
     ]),
     YomiGhProject('Miyomi', ['https://github.com/dazedcat19/FMD2']),
-    YomiGhProject('Mangayomi', [
-      'https://github.com/kodjodevf/mangayomi',
-      'https://mangayomi.org/',
-    ]),
-    YomiGhProject('Mangayomi Extension Server', [
-      'https://github.com/kodjodevf/M-Extension-Server',
-    ]),
+    YomiGhProject(
+      'Mangayomi',
+      ['https://mangayomi.org/'],
+    ),
+    YomiGhProject(
+      'Mangayomi Extension Server',
+      ['https://github.com/1Selxo/M-Extension-Server'],
+      scopeNote:
+          'Phạm vi: Kho gốc kodjodevf/M-Extension-Server trả HTTP 404; cập nhật sang bản tiếp nối 1Selxo/M-Extension-Server.',
+    ),
     YomiGhProject('Mangayomi ApkBridge', [
       'https://github.com/Schnitzel5/ApkBridge',
     ]),
@@ -145,7 +158,12 @@ const yomiGithubProjects = <YomiGhGroup>[
       'https://github.com/TheLox95/Google-Play-Books-Desktop',
     ]),
     YomiGhProject('IReader', ['https://github.com/IReaderorg/Ireader']),
-    YomiGhProject('Tachiyomi', ['https://github.com/tachiyomiorg']),
+    YomiGhProject(
+      'Tachiyomi',
+      ['https://github.com/tachiyomiorg'],
+      scopeNote:
+          'Phạm vi: Kho gốc tachiyomiorg/tachiyomi trả HTTP 404 (đã ngừng 01/2024); hệ sinh thái đã chuyển sang mihonapp/mihon (nhóm 0.7.6).',
+    ),
     YomiGhProject('LeechText (0.4.9)', [
       'https://github.com/haipham22/LeechText/releases',
       'https://github.com/haipham22/LeechText',
@@ -163,7 +181,10 @@ const yomiGithubProjects = <YomiGhGroup>[
     ),
     YomiGhProject(
       'Yomihon (0.5.3)',
-      ['https://miyomi.app/software/yomihon'],
+      [
+        'https://miyomi.app/software/yomihon',
+        'https://github.com/yomihon/yomihon',
+      ],
       scopeNote:
           'Phạm vi: Đã tích hợp một phần preset giãn dòng và ước tính thời gian đọc theo WPM trong trình đọc tiểu thuyết (Cài đặt › Trình đọc tiểu thuyết, mặc định tắt). Chưa hỗ trợ đọc dọc Tate-gaki.',
     ),
@@ -199,13 +220,13 @@ const yomiGithubProjects = <YomiGhGroup>[
       'Houdoku (0.6.8)',
       ['https://github.com/xgi/houdoku'],
       scopeNote:
-          'Phạm vi: Mới liệt kê mã nguồn tham khảo trong Dự án GitHub, chưa port thành mô-đun chạy trực tiếp.',
+          'Phạm vi: Kho đã lưu trữ (ARCHIVED). Mới liệt kê mã nguồn tham khảo trong Dự án GitHub, chưa port thành mô-đun chạy trực tiếp.',
     ),
     YomiGhProject(
       'Tiyo (0.6.8)',
       ['https://github.com/xgi/tiyo'],
       scopeNote:
-          'Phạm vi: Mới liệt kê mã nguồn tham khảo trong Dự án GitHub, chưa port thành mô-đun chạy trực tiếp.',
+          'Phạm vi: Kho đã lưu trữ (ARCHIVED). Mới liệt kê mã nguồn tham khảo trong Dự án GitHub, chưa port thành mô-đun chạy trực tiếp.',
     ),
     YomiGhProject(
       'Akat (0.6.8)',
@@ -217,7 +238,12 @@ const yomiGithubProjects = <YomiGhGroup>[
   YomiGhGroup('Trình chặn quảng cáo (AdBlock)', [
     YomiGhProject('AdBlock', ['https://github.com/adblockplus']),
     YomiGhProject('uBlock Origin', ['https://github.com/gorhill/uBlock']),
-    YomiGhProject('uBlock', ['https://github.com/uBlock-LLC/uBlock']),
+    YomiGhProject(
+      'uBlock',
+      ['https://github.com/uBlock-LLC/uBlock'],
+      scopeNote:
+          'Phạm vi: Kho đã lưu trữ (ARCHIVED); bản chính đang hoạt động là gorhill/uBlock.',
+    ),
     YomiGhProject('Tampermonkey Adblock Script', [
       'https://gist.github.com/DerFichtl/af462414df838ff397603f8bf9db24e3',
     ]),

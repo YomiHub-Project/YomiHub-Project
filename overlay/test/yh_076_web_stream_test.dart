@@ -120,19 +120,31 @@ void main() {
     expect(got.single.url, data);
   });
 
-  test('DRM is refused and ends the search', () async {
+  test('DRM ends the search, unless a film without a key turns up', () async {
+    final patience = YomiWebStreamFinder.keyPatience;
+    YomiWebStreamFinder.keyPatience = const Duration(milliseconds: 30);
+    addTearDown(() => YomiWebStreamFinder.keyPatience = patience);
     var protected = 0;
     final got = <Video>[];
-    final f = finder(
+    YomiWebStreamFinder start() => finder(
       got.add,
       kinds: {'https://cdn.test/film.m3u8': WebStreamKind.film},
       protected: () => protected++,
     );
-    f.onMessage({'kind': 'drm'});
-    f.onMessage(url('https://cdn.test/film.m3u8'));
+    final locked = start()..onMessage({'kind': 'drm'});
+    await settle(80);
+    locked.onMessage(url('https://cdn.test/film.m3u8'));
     await settle();
     expect(protected, 1);
     expect(got, isEmpty);
+
+    // Only the advert before it asked for a key.
+    start()
+      ..onMessage({'kind': 'drm'})
+      ..onMessage(url('https://cdn.test/film.m3u8'));
+    await settle(80);
+    expect(protected, 1);
+    expect(got, hasLength(1));
   });
 
   test('YouTube keeps its own player; a page that failed is not tried again', () {

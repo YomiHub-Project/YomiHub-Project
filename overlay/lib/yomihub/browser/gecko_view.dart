@@ -39,6 +39,7 @@ class GeckoBrowserView extends StatefulWidget {
   final String url;
   final bool desktop;
   final bool adblock;
+  final bool allowAutoplay;
   final void Function(GeckoController c)? onCreated;
   final void Function(String url)? onUrl;
   final void Function(String title)? onTitle;
@@ -53,6 +54,7 @@ class GeckoBrowserView extends StatefulWidget {
     required this.url,
     this.desktop = false,
     this.adblock = true,
+    this.allowAutoplay = false,
     this.onCreated,
     this.onUrl,
     this.onTitle,
@@ -108,6 +110,7 @@ class _GeckoBrowserViewState extends State<GeckoBrowserView> {
       'url': widget.url,
       'desktop': widget.desktop,
       'adblock': widget.adblock,
+      'allowAutoplay': widget.allowAutoplay,
     };
     // GeckoView draws into a SurfaceView: use hybrid composition.
     return PlatformViewLink(

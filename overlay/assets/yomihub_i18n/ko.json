@@ -2375,5 +2375,11 @@
   "Mihon (0.7.6)": "Mihon (0.7.6)",
   "Phạm vi: Chỉ tham khảo kiến trúc WebView phát video/TV toàn màn hình. Kho không khai báo giấy phép SPDX nên không sao chép mã nguồn.": "범위: 전체 화면 동영상/TV WebView 아키텍처 참고용입니다. 저장소에 SPDX 라이선스가 선언되지 않아 소스 코드는 복사하지 않습니다.",
   "Phạm vi: Chỉ tham khảo cơ chế dự phòng toàn màn hình CSS (kho đã ngừng phát triển tính năng, chỉ nhận bản vá bảo mật).": "범위: CSS 전체 화면 대체 메커니즘 참고용입니다(기능 개발은 중단되었으며 보안 패치만 제공됩니다).",
-  "Phạm vi: Bản tiếp nối đang hoạt động của Kotatsu (kho gốc KotatsuApp/Kotatsu đã lưu trữ từ 11/2025).": "범위: Kotatsu의 활성 후속 프로젝트입니다(원본 저장소 KotatsuApp/Kotatsu는 11/2025부터 보관됨)."
+  "Phạm vi: Bản tiếp nối đang hoạt động của Kotatsu (kho gốc KotatsuApp/Kotatsu đã lưu trữ từ 11/2025).": "범위: Kotatsu의 활성 후속 프로젝트입니다(원본 저장소 KotatsuApp/Kotatsu는 11/2025부터 보관됨).",
+  "Phạm vi: Kho gốc kodjodevf/m_extension_server trả HTTP 404; cập nhật sang bản tiếp nối 1Selxo/M-Extension-Server.": "범위: 원본 저장소 kodjodevf/m_extension_server가 HTTP 404를 반환하여 후속 저장소 1Selxo/M-Extension-Server로 업데이트했습니다.",
+  "Phạm vi: Các kho con của KotatsuApp đã lưu trữ (ARCHIVED); bản tiếp nối đang hoạt động là Kotatsu-Redo/Kotatsu-Redo (nhóm 0.7.6).": "범위: KotatsuApp 하위 저장소는 보관됨(ARCHIVED) 상태이며, 활성 후속 저장소는 Kotatsu-Redo/Kotatsu-Redo(0.7.6 그룹)입니다.",
+  "Phạm vi: Kho gốc kodjodevf/M-Extension-Server trả HTTP 404; cập nhật sang bản tiếp nối 1Selxo/M-Extension-Server.": "범위: 원본 저장소 kodjodevf/M-Extension-Server가 HTTP 404를 반환하여 후속 저장소 1Selxo/M-Extension-Server로 업데이트했습니다.",
+  "Phạm vi: Kho gốc tachiyomiorg/tachiyomi trả HTTP 404 (đã ngừng 01/2024); hệ sinh thái đã chuyển sang mihonapp/mihon (nhóm 0.7.6).": "범위: 원본 저장소 tachiyomiorg/tachiyomi가 HTTP 404(01/2024 중단)를 반환하며, 생태계는 mihonapp/mihon(0.7.6 그룹)으로 이전했습니다.",
+  "Phạm vi: Kho đã lưu trữ (ARCHIVED). Mới liệt kê mã nguồn tham khảo trong Dự án GitHub, chưa port thành mô-đun chạy trực tiếp.": "범위: 보관된 저장소(ARCHIVED)입니다. GitHub 프로젝트의 참고용으로만 나열되었으며 아직 실행 가능한 모듈로 이식되지 않았습니다.",
+  "Phạm vi: Kho đã lưu trữ (ARCHIVED); bản chính đang hoạt động là gorhill/uBlock.": "범위: 보관된 저장소(ARCHIVED)이며, 활성 메인 저장소는 gorhill/uBlock입니다."
 }

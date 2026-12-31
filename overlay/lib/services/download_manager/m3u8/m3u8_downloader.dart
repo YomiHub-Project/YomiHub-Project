@@ -567,6 +567,7 @@ class M3u8Downloader {
     final probes = <String, String>{};
     for (final ts in segments) {
       if (probes.length == 6) break;
+      if (isDataUri(ts.url)) continue;
       probes.putIfAbsent(YomiPlayerNet.originOf(ts.url).host, () => ts.url);
     }
     await Future.wait([
@@ -574,6 +575,10 @@ class M3u8Downloader {
         YomiPlayerNet.checkNeedsHttp2On403(url, headers: headers),
     ]);
     for (final ts in segments) {
+      if (isDataUri(ts.url)) {
+        out.add(ts);
+        continue;
+      }
       final host = YomiPlayerNet.originOf(ts.url).host;
       if (!routed.containsKey(host)) {
         routed[host] =

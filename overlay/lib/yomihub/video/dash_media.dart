@@ -127,6 +127,7 @@ List<HlsPart> _parts(
     if (media == null) throw const FormatException('Danh sách DASH thiếu "media"');
     final init = attr('initialization');
     final scale = int.tryParse(attr('timescale') ?? '') ?? 1;
+    if (scale <= 0) throw const FormatException('Danh sách DASH sai thang giờ');
     var number = int.tryParse(attr('startNumber') ?? '') ?? 1;
     final out = <HlsPart>[
       if (init != null) HlsPart(base.resolve(fill(init)).toString(), isMap: true),
@@ -180,11 +181,14 @@ List<HlsPart> _parts(
   }
 
   HlsPart ranged(String? url, String? range, {bool isMap = false}) {
-    final ends = range?.split('-');
+    final ends = range?.split('-').map((e) => int.tryParse(e.trim())).toList();
+    if (ends != null && (ends.length != 2 || ends.contains(null))) {
+      throw const FormatException('Danh sách DASH sai khoảng byte');
+    }
     return HlsPart(
       url == null ? base.toString() : base.resolve(url).toString(),
-      rangeStart: ends == null ? null : int.parse(ends[0]),
-      rangeEnd: ends == null ? null : int.parse(ends[1]),
+      rangeStart: ends?[0],
+      rangeEnd: ends?[1],
       isMap: isMap,
     );
   }

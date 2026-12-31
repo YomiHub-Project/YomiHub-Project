@@ -2,7 +2,9 @@ package com.kodjodevf.mangayomi
 
 import android.app.Activity
 import android.content.Context
+import android.net.Uri
 import android.os.Build
+import java.util.Locale
 import android.view.View
 import android.widget.TextView
 import io.flutter.embedding.engine.FlutterEngine
@@ -35,6 +37,25 @@ object YomiGecko {
     private var ublockTried = false
 
     val supported: Boolean get() = Build.VERSION.SDK_INT >= MIN_SDK
+
+    /**
+     * Returns true for YouTube hosts where in-app playback should be allowed
+     * to autoplay without forcing an extra tap in GeckoView.
+     */
+    internal fun isYoutubeAutoplayUri(uri: String?): Boolean {
+        if (uri.isNullOrBlank()) return false
+        val host = try {
+            Uri.parse(uri).host?.lowercase(Locale.ROOT)
+        } catch (_: Throwable) {
+            null
+        } ?: return false
+        return host == "youtube.com" ||
+            host.endsWith(".youtube.com") ||
+            host == "youtube-nocookie.com" ||
+            host.endsWith(".youtube-nocookie.com") ||
+            host == "youtu.be" ||
+            host == "www.youtu.be"
+    }
 
     fun runtime(ctx: Context): GeckoRuntime {
         runtime?.let { return it }
@@ -171,6 +192,24 @@ object YomiGecko {
             session.contentDelegate = object : GeckoSession.ContentDelegate {
                 override fun onTitleChange(session: GeckoSession, title: String?) {
                     channel.invokeMethod("title", title ?: "")
+                }
+            }
+            val allowAutoplay = params["allowAutoplay"] == true
+            session.permissionDelegate = object : GeckoSession.PermissionDelegate {
+                override fun onContentPermissionRequest(
+                    session: GeckoSession,
+                    perm: GeckoSession.PermissionDelegate.ContentPermission,
+                ): GeckoResult<Int>? {
+                    if (perm.permission == GeckoSession.PermissionDelegate.PERMISSION_AUTOPLAY_AUDIBLE ||
+                        perm.permission == GeckoSession.PermissionDelegate.PERMISSION_AUTOPLAY_INAUDIBLE
+                    ) {
+                        if (allowAutoplay || isYoutubeAutoplayUri(perm.uri)) {
+                            return GeckoResult.fromValue(
+                                GeckoSession.PermissionDelegate.ContentPermission.VALUE_ALLOW,
+                            )
+                        }
+                    }
+                    return null
                 }
             }
             val rt = runtime(activity)

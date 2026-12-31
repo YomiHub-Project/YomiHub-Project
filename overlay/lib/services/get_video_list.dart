@@ -56,7 +56,7 @@ class NextEpisodeServers {
   static ({String key, DateTime at, Future<List<Video>> servers})? _ready;
 
   static String _key(Source? source, Chapter episode) =>
-      '${source?.id}|${episode.url}';
+      '${source?.id ?? '${source?.name}/${source?.lang}'}|${episode.url}';
 
   static void ask(
     Source? source,
@@ -65,11 +65,17 @@ class NextEpisodeServers {
     DateTime? now,
   }) {
     final key = _key(source, episode);
-    if (_ready?.key == key) return;
+    final at = now ?? DateTime.now();
+    final ready = _ready;
+    if (ready != null &&
+        ready.key == key &&
+        at.difference(ready.at) <= _freshFor) {
+      return;
+    }
     final servers = load();
     // A failure is told when the episode is opened and asks again.
     servers.ignore();
-    _ready = (key: key, at: now ?? DateTime.now(), servers: servers);
+    _ready = (key: key, at: at, servers: servers);
   }
 
   /// Given out once, so that "Retry" asks the source again.

@@ -820,7 +820,7 @@ class CustomExtendedNetworkImageProvider
       final okHost = effectiveImageHost(resolved);
       if (okHost.isNotEmpty) {
         _imageHostBreaker.success(okHost);
-        CfBackoff.clearBoth(okHost);
+        CfBackoff.instance.clear(okHost);
       }
       return bytes;
     } on OperationCanceledError catch (_) {

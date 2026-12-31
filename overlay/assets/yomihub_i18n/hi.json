@@ -2375,5 +2375,11 @@
   "Mihon (0.7.6)": "Mihon (0.7.6)",
   "Phạm vi: Chỉ tham khảo kiến trúc WebView phát video/TV toàn màn hình. Kho không khai báo giấy phép SPDX nên không sao chép mã nguồn.": "दायरा: केवल फ़ुलस्क्रीन वीडियो/TV WebView आर्किटेक्चर के संदर्भ के लिए। रिपॉज़िटरी SPDX लाइसेंस घोषित नहीं करती, इसलिए सोर्स कोड कॉपी नहीं किया गया है।",
   "Phạm vi: Chỉ tham khảo cơ chế dự phòng toàn màn hình CSS (kho đã ngừng phát triển tính năng, chỉ nhận bản vá bảo mật).": "दायरा: केवल CSS फ़ुलस्क्रीन फ़ॉलबैक तंत्र के संदर्भ के लिए (नई सुविधाओं का विकास बंद है, केवल सुरक्षा पैच मिलते हैं)।",
-  "Phạm vi: Bản tiếp nối đang hoạt động của Kotatsu (kho gốc KotatsuApp/Kotatsu đã lưu trữ từ 11/2025).": "दायरा: Kotatsu का सक्रिय उत्तराधिकारी (मूल रिपॉज़िटरी KotatsuApp/Kotatsu 11/2025 से संग्रहित है)।"
+  "Phạm vi: Bản tiếp nối đang hoạt động của Kotatsu (kho gốc KotatsuApp/Kotatsu đã lưu trữ từ 11/2025).": "दायरा: Kotatsu का सक्रिय उत्तराधिकारी (मूल रिपॉज़िटरी KotatsuApp/Kotatsu 11/2025 से संग्रहित है)।",
+  "Phạm vi: Kho gốc kodjodevf/m_extension_server trả HTTP 404; cập nhật sang bản tiếp nối 1Selxo/M-Extension-Server.": "दायरा: मूल रिपॉज़िटरी kodjodevf/m_extension_server HTTP 404 लौटाती है; निरंतरता 1Selxo/M-Extension-Server पर अपडेट किया गया।",
+  "Phạm vi: Các kho con của KotatsuApp đã lưu trữ (ARCHIVED); bản tiếp nối đang hoạt động là Kotatsu-Redo/Kotatsu-Redo (nhóm 0.7.6).": "दायरा: KotatsuApp की उप-रिपॉज़िटरी संग्रहीत (ARCHIVED) हैं; सक्रिय निरंतरता Kotatsu-Redo/Kotatsu-Redo (0.7.6 समूह) है।",
+  "Phạm vi: Kho gốc kodjodevf/M-Extension-Server trả HTTP 404; cập nhật sang bản tiếp nối 1Selxo/M-Extension-Server.": "दायरा: मूल रिपॉज़िटरी kodjodevf/M-Extension-Server HTTP 404 लौटाती है; निरंतरता 1Selxo/M-Extension-Server पर अपडेट किया गया।",
+  "Phạm vi: Kho gốc tachiyomiorg/tachiyomi trả HTTP 404 (đã ngừng 01/2024); hệ sinh thái đã chuyển sang mihonapp/mihon (nhóm 0.7.6).": "दायरा: मूल रिपॉज़िटरी tachiyomiorg/tachiyomi HTTP 404 (01/2024 को बंद) लौटाती है; इकोसिस्टम mihonapp/mihon (0.7.6 समूह) पर चला गया है।",
+  "Phạm vi: Kho đã lưu trữ (ARCHIVED). Mới liệt kê mã nguồn tham khảo trong Dự án GitHub, chưa port thành mô-đun chạy trực tiếp.": "दायरा: संग्रहीत रिपॉज़िटरी (ARCHIVED)। केवल GitHub प्रोजेक्ट्स में संदर्भ के लिए सूचीबद्ध; अभी चलने योग्य मॉड्यूल के रूप में पोर्ट नहीं किया गया।",
+  "Phạm vi: Kho đã lưu trữ (ARCHIVED); bản chính đang hoạt động là gorhill/uBlock.": "दायरा: संग्रहीत रिपॉज़िटरी (ARCHIVED); सक्रिय मुख्य रिपॉज़िटरी gorhill/uBlock है।"
 }

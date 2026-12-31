@@ -506,8 +506,11 @@ class MihonExtensionService implements ExtensionService {
       lang: source.lang,
     );
     if (!_isCf(res)) {
-      if (cfHostKey.isNotEmpty) CfBackoff.clearBoth(cfHostKey);
-      if (cfSourceKey.isNotEmpty) CfBackoff.clearBoth(cfSourceKey);
+      // Another error says nothing about the check.
+      if (res.statusCode == 200 && !res.body.contains('"error"')) {
+        if (cfHostKey.isNotEmpty) CfBackoff.clearBoth(cfHostKey);
+        if (cfSourceKey.isNotEmpty) CfBackoff.clearBoth(cfSourceKey);
+      }
       return res;
     }
     if (url.isEmpty || cfPort == 0) return res;
@@ -606,7 +609,15 @@ class MihonExtensionService implements ExtensionService {
           headers: res.headers,
         );
       }
-    } catch (_) {}
+    } catch (e) {
+      // The check gave no answer in time: rest a minute, do not wait again.
+      if (e is TimeoutException && cfHostKey.isNotEmpty) {
+        CfBackoff.foreground.recordBlock(
+          cfHostKey,
+          label: '"${source.name}" ($host)',
+        );
+      }
+    }
     return res;
   }
 
