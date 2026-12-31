@@ -403,3 +403,10 @@ un_058_main.ps1) cần hỗ trợ tham số lọc bước (-RunSteps) kết hợ
 - **Chạy app từ thư mục mới thì Windows hỏi tường lửa** (tiến trình `PickerHost`), hộp này chặn thao tác điều khiển máy. Luôn giải nén bản thử vào `D:\yh\qa074_r8win`.
 - **Thử gói AppX không cần chứng chỉ:** giải nén `.appx` rồi `Add-AppxPackage -Register AppxManifest.xml`. Cách này kiểm nội dung gói, không kiểm chữ ký.
 - **`tizen/tools/test/tv_e2e.mjs` chạy được bằng Chrome máy tính:** `--headless=new --remote-debugging-port=9347 --allow-file-access-from-files --autoplay-policy=no-user-gesture-required`, chờ 4 giây sau khi nối. Thiếu tuỳ chọn tự phát thì bước phát phim hỏng giả.
+
+## Bổ sung 31/12/2026 (0.7.6 – phát hành)
+- Bản thử cục bộ của tiện ích phải mang số phiên bản khác bản phát hành; trùng số thì ứng dụng không cập nhật và ta thử nhầm mã cũ.
+- WebView Chromium 44 (Android 6 gốc) không có `DOCUMENT_START_SCRIPT` nên thiếu cầu `callHandler`: nút của ứng dụng không điều khiển được phim trong trang.
+- Máy ảo có thể bị máy chủ video đòi xác minh Cloudflare trong khi máy thật phát được: đối chiếu trên máy thật trước khi kết luận lỗi, không vượt xác minh.
+- Thêm tệp Dart mới trong `overlay/lib/yomihub/player/` thì thêm luôn vào danh sách của `plugin_sync_<ver>.ps1`; script chỉ báo tệp thiếu nguồn, không báo tệp chưa được liệt kê (0.7.6 từng sót 11 tệp).
+- `tests/**/*.mp4` bị `.gitignore` bỏ qua: cần `git add -f`.

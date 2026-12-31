@@ -142,6 +142,7 @@ Danh sách kiểm:
 - 23:21: symbols ≤0.7.2, qa* (trừ 2), `a6_restore` đã lưu lên Release `archive-20261215` (pre-release, 27/27 khớp SHA-256) rồi xoá. Còn lại trên máy (không được đưa lên GitHub công khai): `D:\yh\qa059win` (nhúng client secret Google), `D:\yh\qa056` (system image Android, giấy phép SDK) – chủ dự án tự quyết; giữ `symbols_073`/`0731` (+ TV).
 - Đầu vào Android 6 `audit/audit-0.5.8/android6/` đã khôi phục đủ (xem `AAR_YH23_README.md`) – không xoá.
 - Việc cho 0.7.4: chạy thử VPN WireGuard/Tor trên Android 6 thật với AAR dựng lại; `BoxFit.contain` cho logo ở Thêm/Giới thiệu/màn tải (Copilot C5 Thấp); tiêu điểm D-pad tới nút Cài đặt/Short trên TV (Copilot C3 chưa xác minh); việc tồn 0.7.3 (pending_074 C4, treo 14,6 s, LocalLibraryScanner).
+- 16/12/2026 06:04 (chủ dự án: "kiểm tra xem còn tác vụ chạy ngầm nào thì đóng hết đi"): đã TẮT Task Scheduler `YomiHub runners` (Disabled) và dừng 2 runner `scripts/runner/run_jobs.ps1`, `run_jobs_fast.ps1` (ghi `jobs/runners_stopped.txt`). Tự lưu 0731 đã dừng 22:47, không còn lời nhắc/AVD/adb/Gradle/Flutter. **Phiên sau phải bật lại runner trước khi chạy job:** chủ dự án bật lại tác vụ (Task Scheduler › `YomiHub runners` › Enable, hoặc `Enable-ScheduledTask -TaskName 'YomiHub runners'` trong PowerShell) rồi chạy `scripts/runner/3_run_jobs.bat` + `3b_run_fast_jobs.bat` (hoặc `ensure_runners.ps1`). Claude không tự bật được vì job runner chính là đường chạy lệnh Windows.
 
 ## Trạng thái bàn giao 24/12/2026 – YomiHub 0.7.4 ĐÃ PHÁT HÀNH
 - Release `v0.7.4` (id 496342899, 20 tệp, SHA-256 khớp). Kiểm lại bất cứ lúc nào: `python -X utf8 scripts/release/verify_release_074.py`.
@@ -164,3 +165,14 @@ Danh sách kiểm:
 - Dọn máy: đã xoá gói 0.7.4 và bản chép 0.7.5 trùng (khớp SHA-256 với GitHub, 3,4 GB). Giữ `output/0.7.5`, `output/0.7.4_thu`, `D:\yh\qa074_*`, `D:\yh\qa075win` và ảnh thử có dữ liệu riêng trong `audit/audit-0.7.5/evidence`.
 - Dữ liệu trên máy trước 0.7.5: `D:\yh\sao_luu_may_truoc_075_20261228` (không xoá, không đưa lên GitHub).
 - 28/12 đêm: đã thay gói Samsung TV trên Release v0.7.5 (SHA-256 `eb8ea733…`, cùng số phiên bản) sau khi Kiệt xác nhận trên TV thật UA55MU6500. Bản đầu lưu ở `output/0.7.5_samsungtv_goc`. Các gói khác không đổi.
+
+## Trạng thái bàn giao 31/12/2026 – YomiHub 0.7.6 ĐÃ PHÁT HÀNH
+- Release `v0.7.6` (0.7.6+10071, id 505464220, 20 tệp, đăng 21:31 31/12/2026, commit `d7d5972f`). Kiểm lại: `python -X utf8 scripts/release/verify_release_076.py`.
+- Web: `scripts/release/make_web_076.py`, commit `9255a39`. README, TODO, CONTRIBUTING theo mẫu Standard, sinh bằng `make_readme_standard.py`. Kết quả kiểm công khai: `tests/0.7.6/` (chỉ máy ảo).
+- 7 kho plugin đã đồng bộ mã nguồn 0.7.6. APKPure: 0.7.5 vẫn đang được duyệt tới 21:34 31/12/2026 nên chưa tải 0.7.6 lên được; tệp arm64 và `audit/audit-0.7.6/release/APKPURE_076.txt` đã sẵn sàng.
+- Khi đẩy mã: `.gitignore` có `**/build/` nên cần `git add -f` cho `scripts/build/*076*.ps1`.
+- **Để sang bản sau:** các điểm rà mã `A8-06a/b`, `A8-09`, `A8-11`, `B8-06`, `B8-07`, `B8-09b`, `C9-04`, `C9-06` (ca hiếm, mô tả trong TECHNICAL_UPDATE_NOTES); giao diện Mangayomi 0.9.96, Isar 4, tách hẳn 7 plugin; bản Microsoft Store (tạm dừng, chỉ làm khi được yêu cầu).
+- **Chưa thử:** cài trực tiếp `.appxbundle` (chủ dự án nói không cần), Windows 10, Windows ARM64, TV Android thật, bản 0.7.6 trên Samsung TV thật, quét QR, WARP/WireGuard/OpenVPN, tải ngoại tuyến trên Note 9.
+- **Chủ dự án làm:** cài chứng chỉ gốc nếu dùng `.appxbundle`; bật chế độ nhà phát triển trên Samsung TV để cài `.wgt`.
+- Dọn máy: đã xoá bộ cài 0.7.4, 0.7.5 và bản chép 0.7.6 trùng (khớp SHA-256 với GitHub). Giữ `output/0.7.6`, `output/0.7.4_thu`, `output/0.7.5_samsungtv_goc`, `D:\yh\qa074_*`, `D:\yh\qa075win`. Hồ sơ thử `YomiHub-QA074` còn một kho cục bộ 127.0.0.1:8976 đã tắt, gỡ khi dùng lại.
+- Bản sao thư viện Windows (chụp 31/12/2026, ngay sau khi lên 0.7.6): `D:\yh\sao_luu_may_truoc_076_20261231` (không xoá, không đưa lên GitHub).
