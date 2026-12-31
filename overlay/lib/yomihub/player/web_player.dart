@@ -239,6 +239,9 @@ class _YomiWebSurfaceState extends State<YomiWebSurface> {
     }
   }
 
+  /// Was it running when the small window opened? A paused one stays paused.
+  bool _playedInPip = false;
+
   void _onPip() {
     _afterPip?.cancel();
     if (!mounted) return;
@@ -246,14 +249,18 @@ class _YomiWebSurfaceState extends State<YomiWebSurface> {
     _engine.inPip.value = p;
     if (p) {
       _post('fill');
-      if (_engine.state.playing) _post('play');
+      _playedInPip = _engine.state.playing;
+      if (_playedInPip) _post('play');
       return;
     }
     _post(_engine.showsFilm ? 'fill' : 'unfill');
     // YouTube's page pauses itself while the window is this small. Back at
     // full size it goes on, but not when the window was closed instead: that
     // would leave the sound on in the background.
-    if (!(Uri.tryParse(_url)?.host ?? '').endsWith('youtube.com')) return;
+    if (!_playedInPip ||
+        !(Uri.tryParse(_url)?.host ?? '').endsWith('youtube.com')) {
+      return;
+    }
     // Android tells "resumed" up to a few seconds after the window has grown.
     var steady = 0;
     _afterPip = Timer.periodic(const Duration(milliseconds: 300), (timer) {
@@ -612,7 +619,8 @@ class _YomiWebSurfaceState extends State<YomiWebSurface> {
   // The first request can come before the film fills the view: the click would
   // land beside it, so the page drops it. Asked again until there is sound.
   function askSound(v, rounds, clicks) {
-    if (soundAsking) return;
+    // An empty second <video> must not use up the film's turn.
+    if (soundAsking || first(sized) !== v) return;
     if (!rounds || !clicks || !quiet.has(v) || !v.muted) return;
     if (want.fill && !want.mute && !v.paused && !pipClick) {
       clicks--;

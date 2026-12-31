@@ -86,4 +86,11 @@ void main() {
       expect(view, contains('if (!mounted) return;\n          setFullScreen(value: globalFullscreen);'));
     });
   });
+
+  test('an embedded film keeps asking for its sound until it has it', () {
+    final page = File('lib/yomihub/player/web_player.dart').readAsStringSync();
+    expect(page.contains('soundAsked'), isFalse);
+    expect(page, contains('askSound(v, rounds - 1, clicks);'));
+    expect(page, contains('first(sized) !== v'));
+  });
 }

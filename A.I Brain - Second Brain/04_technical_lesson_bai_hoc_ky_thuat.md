@@ -392,3 +392,5 @@ un_058_main.ps1) cần hỗ trợ tham số lọc bước (-RunSteps) kết hợ
 - **Thẻ video nhúng bị trang tắt tiếng:** Chromium chỉ cho bật tiếng sau một cú bấm thật trong đúng khung đó. Bảng thống kê có `(0)` ở cuối nghĩa là phim đang tắt tiếng.
 - **Khi điều khiển máy để thử, phải cấp quyền cho cả `msedgewebview2.exe`.** Thiếu quyền thì công cụ ẩn cửa sổ của WebView, hình thành đen dù phim vẫn chạy; bấm Tải lại là có hình.
 - **RAM dưới khoảng 1 GB làm hỏng phép đo:** tiện ích hết giờ 2 phút, máy chủ phân tích Dart tự tắt. Tắt daemon Gradle do mình để lại và chạy từng việc rồi mới kết luận.
+- **Lệnh cần một cú bấm thật (bật tiếng, Hình trong hình) phải xin lại khi bị từ chối**, vì lần đầu thường tới trước khi khung phim phủ kín màn hình. Xin một lần rồi thôi làm phim lúc có tiếng lúc không.
+- **Soi trang thật trong WebView2:** mở bản thử với biến môi trường `WEBVIEW2_ADDITIONAL_BROWSER_ARGUMENTS=--remote-debugging-port=9377`, rồi đọc `http://127.0.0.1:9377/json`. Thấy trạng thái `<video>` trong khung nhúng ngay, không phải dựng lại 8 phút cho mỗi phỏng đoán. Không để cổng này trong bản phát hành.
