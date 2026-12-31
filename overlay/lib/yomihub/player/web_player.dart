@@ -103,6 +103,7 @@ class _YomiWebSurfaceState extends State<YomiWebSurface> {
   YomiWebStreamFinder? _finder;
   bool _pipSupported = false, _listsReady = false, _playLogged = false;
   Timer? _silent, _afterPip;
+  int _adverts = 0;
   Timer? _slow;
   StreamSubscription<bool>? _running;
   var _pipW = 0, _pipH = 0;
@@ -196,11 +197,16 @@ class _YomiWebSurfaceState extends State<YomiWebSurface> {
     }
   }
 
-  void _watchSilent() {
+  void _watchSlow() {
     _slow?.cancel();
     _slow = Timer(const Duration(seconds: 15), () {
       if (mounted && !_engine.film.value) _engine.needsPage.value = true;
     });
+  }
+
+  void _watchSilent() {
+    _adverts = 0;
+    _watchSlow();
     _silent?.cancel();
     _silent = Timer(const Duration(seconds: 20), () {
       if (!mounted || _engine.film.value) return;
@@ -314,8 +320,11 @@ class _YomiWebSurfaceState extends State<YomiWebSurface> {
             if (t is List && t.length > 2) ('${t[0]}', '${t[1]}', t[2] == 1),
         ]);
       case 'advert' when !_engine.film.value:
-        _engine.needsPage.value = false;
-        _watchSilent();
+        // Told every 3 seconds: a stuck advert must not hide the page for good.
+        if (_adverts++ < 20) {
+          _engine.needsPage.value = false;
+          _watchSlow();
+        }
       case 'stats':
         if (_engine.stats.value != null) {
           _engine.stats.value =
@@ -686,7 +695,7 @@ class _YomiWebSurfaceState extends State<YomiWebSurface> {
   var onYoutube = /(^|\.)youtube(-nocookie)?\.com$/.test(location.hostname);
   function siteMuted(v) {
     if (!v || v.tagName !== 'VIDEO' || !started) return;
-    if (!onYoutube || hushed) return;
+    if (!onYoutube || hushed || document.querySelector('.ad-showing')) return;
     if (!soundFrom) {
       soundFrom = Date.now();
       [1000, 3000, 6000].forEach(function (ms) { setTimeout(function () { siteMuted(v); }, ms); });
@@ -837,7 +846,7 @@ class _YomiWebSurfaceState extends State<YomiWebSurface> {
     var a = first(sized) || first(timed);
     if (a) { hushed = a; if (!a.muted) a.muted = true; }
     var b = document.querySelector('.ytp-skip-ad-button,.ytp-ad-skip-button-modern,.ytp-ad-skip-button');
-    if (b) { try { b.click(); } catch (e) {} }
+    if (b && b.offsetParent !== null && !b.disabled) { try { b.click(); } catch (e) {} }
     if (Date.now() - advertAt > 3000) { advertAt = Date.now(); say('advert', 1); }
   }
   function pos() {
@@ -848,7 +857,17 @@ class _YomiWebSurfaceState extends State<YomiWebSurface> {
     var v = first(timed);
     if (!v) return;
     // The film follows in the same <video>, still silent.
-    if (hushed) { hushed = null; quiet.delete(v); unmuted.delete(v); }
+    if (hushed) {
+      var prev = hushed;
+      hushed = null;
+      quiet.delete(v);
+      unmuted.delete(v);
+      if (prev !== v) prev.muted = want.mute;
+      else if (!want.mute && v.muted) {
+        if (v.paused) v.muted = false;
+        else { quiet.add(v); soundOn(v); }
+      }
+    }
     // The page's own short clip next to the film.
     if (filmFrame && v.duration < 60) { if (!v.paused) v.pause(); return; }
     if (pendingSeek >= 0 && v.readyState >= 1) { try { v.currentTime = pendingSeek; } catch (e) {} pendingSeek = -1; }

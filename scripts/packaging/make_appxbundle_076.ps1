@@ -12,7 +12,7 @@ $rel = "$YH\buildwin\mangayomi\build\windows\x64\runner\Release"
 $out = "$KIT\output"
 
 if (-not (Test-Path "$rel\YomiHub.exe")) {
-    throw "Windows release build not found at $rel\YomiHub.exe. Run build_win.ps1 first."
+    throw "Windows release build not found at $rel\YomiHub.exe. Run build_076.ps1 -step win first."
 }
 
 Say "APPXBUILD START: Packaging YomiHub $ver into .appxbundle"
@@ -23,6 +23,7 @@ New-Item -ItemType Directory -Force -Path $layout | Out-Null
 
 # 1) Copy application files
 & robocopy $rel $layout /MIR /NFL /NDL /NJH /NJS /NP /XD .git | Out-Null
+if ($LASTEXITCODE -ge 8) { throw "robocopy failed (exit $LASTEXITCODE)" }
 Say "Copied release files to layout"
 
 # 2) Generate required AppX visual assets
@@ -116,35 +117,38 @@ $cerPath = "$out\YomiHub-RootCA.cer"
 Export-Certificate -Cert $cert -FilePath $cerPath -Force | Out-Null
 Say "Exported public certificate to $cerPath"
 
-# 5) Build single .appx package
-$appxPath = "$YH\buildwin\yomihub_x64.appx"
-if (Test-Path $appxPath) { Remove-Item $appxPath -Force }
-Say "Running makeappx pack -> $appxPath"
-& $makeappx pack /d $layout /p $appxPath /nv /o
-if ($LASTEXITCODE -ne 0) { throw "makeappx pack failed (exit $LASTEXITCODE)" }
+try {
+    # 5) Build single .appx package
+    $appxPath = "$YH\buildwin\yomihub_x64.appx"
+    if (Test-Path $appxPath) { Remove-Item $appxPath -Force }
+    Say "Running makeappx pack -> $appxPath"
+    & $makeappx pack /d $layout /p $appxPath /nv /o
+    if ($LASTEXITCODE -ne 0) { throw "makeappx pack failed (exit $LASTEXITCODE)" }
 
-# 6) Sign the .appx
-Say "Signing $appxPath"
-& $signtool sign /fd SHA256 /a /f $pfxPath /p $pfxPass $appxPath
-if ($LASTEXITCODE -ne 0) { throw "signtool sign failed on .appx (exit $LASTEXITCODE)" }
+    # 6) Sign the .appx
+    Say "Signing $appxPath"
+    & $signtool sign /fd SHA256 /a /f $pfxPath /p $pfxPass $appxPath
+    if ($LASTEXITCODE -ne 0) { throw "signtool sign failed on .appx (exit $LASTEXITCODE)" }
 
-# 7) Build .appxbundle
-$bundleStaging = "$YH\buildwin\bundle_staging"
-if (Test-Path $bundleStaging) { Remove-Item $bundleStaging -Recurse -Force }
-New-Item -ItemType Directory -Force -Path $bundleStaging | Out-Null
-Copy-Item $appxPath "$bundleStaging\YomiHub_x64.appx"
+    # 7) Build .appxbundle
+    $bundleStaging = "$YH\buildwin\bundle_staging"
+    if (Test-Path $bundleStaging) { Remove-Item $bundleStaging -Recurse -Force }
+    New-Item -ItemType Directory -Force -Path $bundleStaging | Out-Null
+    Copy-Item $appxPath "$bundleStaging\YomiHub_x64.appx"
 
-$bundlePath = "$out\YomiHub-$ver-windows-x64.appxbundle"
-if (Test-Path $bundlePath) { Remove-Item $bundlePath -Force }
-Say "Running makeappx bundle -> $bundlePath"
-& $makeappx bundle /d $bundleStaging /p $bundlePath /o /bv $verQuad
-if ($LASTEXITCODE -ne 0) { throw "makeappx bundle failed (exit $LASTEXITCODE)" }
+    $bundlePath = "$out\YomiHub-$ver-windows-x64.appxbundle"
+    if (Test-Path $bundlePath) { Remove-Item $bundlePath -Force }
+    Say "Running makeappx bundle -> $bundlePath"
+    & $makeappx bundle /d $bundleStaging /p $bundlePath /o /bv $verQuad
+    if ($LASTEXITCODE -ne 0) { throw "makeappx bundle failed (exit $LASTEXITCODE)" }
 
-# 8) Sign the .appxbundle
-Say "Signing $bundlePath"
-& $signtool sign /fd SHA256 /a /f $pfxPath /p $pfxPass $bundlePath
-if ($LASTEXITCODE -ne 0) { throw "signtool sign failed on .appxbundle (exit $LASTEXITCODE)" }
-Remove-Item -LiteralPath $pfxPath -Force -ErrorAction SilentlyContinue
+    # 8) Sign the .appxbundle
+    Say "Signing $bundlePath"
+    & $signtool sign /fd SHA256 /a /f $pfxPath /p $pfxPass $bundlePath
+    if ($LASTEXITCODE -ne 0) { throw "signtool sign failed on .appxbundle (exit $LASTEXITCODE)" }
+} finally {
+    Remove-Item -LiteralPath $pfxPath -Force -ErrorAction SilentlyContinue
+}
 
 # 9) Helper install scripts
 $installBat = "$out\Install-YomiHub.bat"

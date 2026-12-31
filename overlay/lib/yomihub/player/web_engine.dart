@@ -88,6 +88,7 @@ class YomiWebEngine extends PlatformPlayer implements NativePlayer {
   bool _muted = false;
   BoxFit _fit = BoxFit.contain;
   DateTime? _soughtAt;
+  Duration? _resumeTo;
 
   @override
   bool get disposed => _closed;
@@ -116,6 +117,7 @@ class YomiWebEngine extends PlatformPlayer implements NativePlayer {
       ..stop()
       ..reset();
     _soughtAt = null;
+    _resumeTo = null;
     state = state.copyWith(
       playing: false,
       completed: false,
@@ -184,6 +186,13 @@ class YomiWebEngine extends PlatformPlayer implements NativePlayer {
       }
     }
     final position = _span(at), duration = _span(total), buffer = _span(loaded);
+    final resumeTo = _resumeTo;
+    if (_resumes &&
+        resumeTo != null &&
+        (position - resumeTo).abs() <= const Duration(seconds: 10)) {
+      _resumes = false;
+      _resumeTo = null;
+    }
     final sought = _soughtAt;
     // The page still tells the old place for a moment after a seek.
     final old =
@@ -251,7 +260,7 @@ class YomiWebEngine extends PlatformPlayer implements NativePlayer {
         ..stop()
         ..reset();
     }
-    if (paused || ended) {
+    if (paused || ended || waiting) {
       _clipFor.stop();
     } else {
       _clipFor.start();
@@ -278,6 +287,7 @@ class YomiWebEngine extends PlatformPlayer implements NativePlayer {
       Duration(milliseconds: (seconds * 1000).round());
 
   void _sendAll() {
+    if (pageAsked.value) send?.call('page:1');
     send?.call(showsFilm ? 'fill' : 'unfill');
     send?.call('fit:${_fit.name}');
     if (_speed != 1) send?.call('speed:$_speed');
@@ -449,6 +459,7 @@ class YomiWebEngine extends PlatformPlayer implements NativePlayer {
     }
     _soughtAt = DateTime.now();
     _resumes = false;
+    _resumeTo = null;
     _ended
       ..stop()
       ..reset();
@@ -580,7 +591,9 @@ class YomiWebEngine extends PlatformPlayer implements NativePlayer {
         // The resume waits until the page really stands there.
         final by = _span(double.tryParse(arg) ?? 0);
         final absolute = command.length > 2 && command[2].contains('absolute');
-        _sendSeek(absolute ? by : state.position + by);
+        final to = absolute ? by : state.position + by;
+        if (_resumes && absolute) _resumeTo = to;
+        _sendSeek(to);
       case 'script-message':
         if (arg.startsWith('call_button')) {
           onUnsupported?.call();

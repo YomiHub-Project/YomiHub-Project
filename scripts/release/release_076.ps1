@@ -29,9 +29,14 @@ $wgtSrc = "$root\audit\audit-0.7.6\release\tizen\YumiHub-SamsungTV-0.7.6.wgt"
 if (Test-Path $wgtSrc) { Copy-Item $wgtSrc "$out\YumiHub-SamsungTV-0.7.6.wgt" -Force }
 elseif (-not (Test-Path "$out\YumiHub-SamsungTV-0.7.6.wgt")) { throw "Thieu goi .wgt (output va $wgtSrc)" }
 $sums = "$out\SHA256SUMS-0.7.6.txt"
-if ((Test-Path $sums) -and -not (Select-String -Path $sums -Pattern 'YumiHub-SamsungTV-0.7.6.wgt' -Quiet)) {
-    $wgtHash = (Get-FileHash "$out\YumiHub-SamsungTV-0.7.6.wgt" -Algorithm SHA256).Hash.ToLower()
-    Add-Content $sums "$wgtHash  YumiHub-SamsungTV-0.7.6.wgt" -Encoding ASCII
+if (Test-Path $sums) {
+    foreach ($wName in @('YumiHub-SamsungTV-0.7.6.wgt', 'YumiHub-SamsungTV-0.7.6.wgt.sha256')) {
+        $wPath = Join-Path $out $wName
+        if ((Test-Path $wPath) -and -not (Select-String -Path $sums -Pattern ("[ \*]" + [regex]::Escape($wName) + "$") -Quiet)) {
+            $wHash = (Get-FileHash $wPath -Algorithm SHA256).Hash.ToLower()
+            [IO.File]::AppendAllText($sums, "$wHash  $wName`n", [Text.Encoding]::ASCII)
+        }
+    }
 }
 $files = @(Get-ChildItem $out -File | Sort-Object Name)
 $extra = @("$root\TECHNICAL_UPDATE_NOTES.md")

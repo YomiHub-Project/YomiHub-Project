@@ -1,4 +1,4 @@
-﻿# post_release_076.ps1 - YomiHub 0.7.6: kiem Release doc lap, chep README, binh luan + dong Issue #2
+﻿# post_release_076.ps1 - YomiHub 0.7.6: kiem Release doc lap, chep README, doc trang thai Issue #2
 param([string]$repo = 'YomiHub-Project/YomiHub-Project')
 $ErrorActionPreference = 'Stop'
 $root = Split-Path -Parent (Split-Path -Parent $PSScriptRoot)

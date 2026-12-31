@@ -141,6 +141,12 @@ class _TvPlayerControlsState extends State<TvPlayerControls> {
       _startHideTimer();
       return;
     }
+    // Only the spinner is left on screen: the reload button must stay in reach.
+    final web = widget.player.platform;
+    if (web is YomiWebEngine && web.needsPage.value) {
+      _startHideTimer();
+      return;
+    }
     _hideNow();
   }
 
@@ -226,70 +232,87 @@ class _TvPlayerControlsState extends State<TvPlayerControls> {
                         ),
                       ),
                     ),
-                    // Top-left: back / restart / autoplay (gear lives by the pills).
+                    // Top bar: back / restart / autoplay on the left, title +
+                    // episode ellipsized on the right so long names cannot
+                    // overlap the controls or leave the overscan margin.
                     Positioned(
                       top: safeV,
                       left: safeH,
-                      child: Row(
-                        children: [
-                          _TvFocusable(
-                            accent: accent,
-                            onPressed: widget.onBack,
-                            child: const Icon(
-                              Icons.arrow_back,
-                              color: Colors.white,
-                            ),
-                          ),
-                          const SizedBox(width: 8),
-                          _TvFocusable(
-                            accent: accent,
-                            onPressed: widget.onRestart,
-                            child: const Icon(
-                              Icons.replay_outlined,
-                              color: Colors.white,
-                            ),
-                          ),
-                          const SizedBox(width: 8),
-                          // Autoplay-next — YouTube-style labelled switch.
-                          Consumer(
-                            builder: (context, ref, _) {
-                              final on = ref.watch(autoPlayNextEpisodeProvider);
-                              return _AutoplayToggle(
-                                accent: accent,
-                                on: on,
-                                onToggle: () => ref
-                                    .read(autoPlayNextEpisodeProvider.notifier)
-                                    .toggle(),
-                              );
-                            },
-                          ),
-                        ],
-                      ),
-                    ),
-                    // Top-right: title + episode.
-                    Positioned(
-                      top: safeV,
                       right: safeH,
-                      child: Column(
-                        crossAxisAlignment: CrossAxisAlignment.end,
+                      child: Row(
+                        crossAxisAlignment: CrossAxisAlignment.start,
                         children: [
-                          if (widget.title.isNotEmpty)
-                            Text(
-                              widget.title,
-                              style: const TextStyle(
-                                color: Colors.white,
-                                fontSize: 20,
-                                fontWeight: FontWeight.bold,
+                          Row(
+                            mainAxisSize: MainAxisSize.min,
+                            children: [
+                              _TvFocusable(
+                                accent: accent,
+                                onPressed: widget.onBack,
+                                child: const Icon(
+                                  Icons.arrow_back,
+                                  color: Colors.white,
+                                ),
                               ),
-                            ),
-                          if (widget.episodeLabel.isNotEmpty)
-                            Text(
-                              widget.episodeLabel,
-                              style: const TextStyle(
-                                color: Colors.white70,
-                                fontSize: 14,
+                              const SizedBox(width: 8),
+                              _TvFocusable(
+                                accent: accent,
+                                onPressed: widget.onRestart,
+                                child: const Icon(
+                                  Icons.replay_outlined,
+                                  color: Colors.white,
+                                ),
                               ),
+                              const SizedBox(width: 8),
+                              // Autoplay-next — YouTube-style labelled switch.
+                              Consumer(
+                                builder: (context, ref, _) {
+                                  final on = ref.watch(
+                                    autoPlayNextEpisodeProvider,
+                                  );
+                                  return _AutoplayToggle(
+                                    accent: accent,
+                                    on: on,
+                                    onToggle: () => ref
+                                        .read(
+                                          autoPlayNextEpisodeProvider.notifier,
+                                        )
+                                        .toggle(),
+                                  );
+                                },
+                              ),
+                            ],
+                          ),
+                          const SizedBox(width: 16),
+                          Expanded(
+                            child: Column(
+                              crossAxisAlignment: CrossAxisAlignment.end,
+                              children: [
+                                if (widget.title.isNotEmpty)
+                                  Text(
+                                    widget.title,
+                                    maxLines: 1,
+                                    overflow: TextOverflow.ellipsis,
+                                    textAlign: TextAlign.end,
+                                    style: const TextStyle(
+                                      color: Colors.white,
+                                      fontSize: 20,
+                                      fontWeight: FontWeight.bold,
+                                    ),
+                                  ),
+                                if (widget.episodeLabel.isNotEmpty)
+                                  Text(
+                                    widget.episodeLabel,
+                                    maxLines: 1,
+                                    overflow: TextOverflow.ellipsis,
+                                    textAlign: TextAlign.end,
+                                    style: const TextStyle(
+                                      color: Colors.white70,
+                                      fontSize: 14,
+                                    ),
+                                  ),
+                              ],
                             ),
+                          ),
                         ],
                       ),
                     ),
@@ -716,6 +739,10 @@ class _SpeedMenuState extends State<_SpeedMenu> {
     if (next != _index) {
       setState(() => _index = next);
       _nodes[next].requestFocus();
+      final ctx = _nodes[next].context;
+      if (ctx != null && ctx.mounted) {
+        Scrollable.ensureVisible(ctx, alignment: 0.5);
+      }
     }
   }
 
@@ -727,6 +754,7 @@ class _SpeedMenuState extends State<_SpeedMenu> {
   @override
   Widget build(BuildContext context) {
     return AlertDialog(
+      scrollable: true,
       title: Text(tr('Tốc độ phát')),
       contentPadding: const EdgeInsets.symmetric(vertical: 8),
       content: SizedBox(
@@ -1167,7 +1195,7 @@ class _TvSeekBarState extends State<_TvSeekBar> {
                         // the focus affordance instead of an outline.
                         if (_focused)
                           Positioned(
-                            left: (frac * (w - knob)).clamp(0.0, w - knob),
+                            left: (frac * (w - knob)).clamp(0.0, w > knob ? w - knob : 0.0),
                             top: (16 - knob) / 2,
                             child: Container(
                               width: knob,

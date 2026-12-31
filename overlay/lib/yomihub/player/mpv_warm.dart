@@ -38,15 +38,19 @@ int readThrough(List<String> paths) {
   for (final p in paths) {
     final f = File(p);
     if (!f.existsSync()) continue;
-    final r = f.openSync();
     try {
-      while (true) {
-        final n = r.readSync(1 << 20).length;
-        if (n == 0) break;
-        total += n;
+      final r = f.openSync();
+      try {
+        while (true) {
+          final n = r.readSync(1 << 20).length;
+          if (n == 0) break;
+          total += n;
+        }
+      } finally {
+        r.closeSync();
       }
-    } finally {
-      r.closeSync();
+    } catch (_) {
+      // one locked file must not keep the others cold
     }
   }
   return total;

@@ -1,12 +1,13 @@
 ﻿# make_installer_exe.ps1: Compile the Windows GUI installer for the overlay version.
 . "$PSScriptRoot\..\lib\common.ps1"
 
-# 0.7.6: ban sao cua make_installer_exe_068.ps1 + trinh go cai dat + dang ky Programs & Features (pubspec 0.7.6+10071)
+# 0.7.6: trinh cai dat Windows + trinh go cai dat + dang ky Programs & Features (pubspec 0.7.6+10071)
 $pubVer = ([regex]::Match((Get-Content "$KIT\overlay\pubspec.yaml" -Raw), '(?m)^version:\s*(\d+\.\d+\.\d+)')).Groups[1].Value
 if ($pubVer -ne '0.7.6') { throw "overlay/pubspec.yaml la '$pubVer', ky vong 0.7.6" }
 $ver = '0.7.6'
 # 0.7.6: so build lay tu pubspec (truoc day ghi cung +58 do sao tu ban 065)
 $pubBuild = ([regex]::Match((Get-Content "$KIT\overlay\pubspec.yaml" -Raw), '(?m)^version:\s*\d+\.\d+\.\d+\+(\d+)')).Groups[1].Value
+if ($pubBuild -ne '10071') { throw "overlay/pubspec.yaml build number la '$pubBuild', ky vong 10071" }
 $csc = "C:\Windows\Microsoft.NET\Framework64\v4.0.30319\csc.exe"
 $out = "$KIT\output"
 $rel = "$YH\buildwin\mangayomi\build\windows\x64\runner\Release"

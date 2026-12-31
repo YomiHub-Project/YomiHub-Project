@@ -115,10 +115,10 @@ void main() {
     await settle();
     expect(asked.map((a) => a.$2['Origin']), [
       null,
-      null,
+      'https://embed.test',
       'https://embed.test',
     ]);
-    expect(asked.map((a) => a.$2['Cookie']), [null, 'a=1', 'a=1']);
+    expect(asked.map((a) => a.$2['Cookie']), [null, null, 'a=1']);
   });
 
   test('a list the page put together goes on as a data address', () async {

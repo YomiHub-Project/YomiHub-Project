@@ -226,12 +226,22 @@ class YomiWebStream {
     try {
       var o = obj[name];
       if (typeof o !== 'function') return;
-      obj[name] = new Proxy(o, { apply: function(f, self, args){
-        if (before) { try { before(self, args); } catch (e) {} }
-        var r = Reflect.apply(f, self, args);
-        if (after) { try { after(self, args, r); } catch (e) {} }
+      // Chromium 49 and later: a Proxy still looks like the original.
+      if (window.Proxy && window.Reflect) {
+        obj[name] = new Proxy(o, { apply: function(f, self, args){
+          if (before) { try { before(self, args); } catch (e) {} }
+          var r = Reflect.apply(f, self, args);
+          if (after) { try { after(self, args, r); } catch (e) {} }
+          return r;
+        } });
+        return;
+      }
+      obj[name] = function(){
+        if (before) { try { before(this, arguments); } catch (e) {} }
+        var r = o.apply(this, arguments);
+        if (after) { try { after(this, arguments, r); } catch (e) {} }
         return r;
-      } });
+      };
     } catch (e) {}
   }
   var decode = window.TextDecoder ? TextDecoder.prototype.decode : null;
@@ -253,10 +263,17 @@ class YomiWebStream {
   }
   if (decode) wrap(TextDecoder.prototype, 'decode', null, function(s, a, r){ if (r && r.length > 40 && r.charCodeAt(0) === 35) list(r, ''); });
   wrap(window, 'atob', null, function(s, a, r){ if (r && r.length > 40 && r.charCodeAt(0) === 35) list(r, ''); });
+  function readBlob(b, fn){
+    if (b.text) { b.text().then(fn, function(){}); return; }
+    if (typeof FileReader !== 'function') return;
+    var fr = new FileReader();
+    fr.onload = function(){ if (typeof fr.result === 'string') fn(fr.result); };
+    fr.readAsText(b);
+  }
   wrap(URL, 'createObjectURL', function(s, a){
     var b = a[0];
     if (b instanceof Blob && b.size > 40 && b.size < MAX) {
-      b.slice(0, 40).text().then(function(h){ if (/^\s*#EXTM3U/.test(h)) b.text().then(function(t){ list(t, ''); }); });
+      readBlob(b.slice(0, 40), function(h){ if (/^\s*#EXTM3U/.test(h)) readBlob(b, function(t){ list(t, ''); }); });
     }
   });
   // DRM in use, not only asked about.
@@ -507,17 +524,17 @@ class YomiWebStreamFinder {
         // One set of headers goes to every host of a stream: the cookies of
         // the first one go along only where nothing works without them.
         var kind = await _probe(c.url, headers);
-        if (kind == WebStreamKind.no) {
-          final cookie = await _cookies(c.url);
-          if (cookie.isNotEmpty) {
-            headers['Cookie'] = cookie;
-            kind = await _probe(c.url, headers);
-          }
-        }
         if (kind == WebStreamKind.no && !headers.containsKey('Origin')) {
           final from = Uri.tryParse(c.page);
           if (from != null && from.scheme.startsWith('http')) {
             headers['Origin'] = from.origin;
+            kind = await _probe(c.url, headers);
+          }
+        }
+        if (kind == WebStreamKind.no) {
+          final cookie = await _cookies(c.url);
+          if (cookie.isNotEmpty) {
+            headers['Cookie'] = cookie;
             kind = await _probe(c.url, headers);
           }
         }

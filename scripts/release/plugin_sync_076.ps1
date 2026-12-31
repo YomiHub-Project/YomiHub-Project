@@ -19,7 +19,7 @@
       trong repo đích, và KHÔNG tự động commit hay đẩy lên GitHub.
 
 .PARAMETER Version
-    Phiên bản phát hành (mặc định: '0.6.9').
+    Phiên bản phát hành (mặc định: '0.7.6').
 
 .PARAMETER MinAppVersion
     Phiên bản ứng dụng tối thiểu trong manifest_patch_076.json (mặc định bằng -Version).
@@ -46,10 +46,10 @@
     in tóm tắt và KHÔNG ghi bất kỳ tệp nào ra đĩa.
 
 .EXAMPLE
-    powershell -NoProfile -ExecutionPolicy Bypass -File .\audit\audit-0.6.9\antigravity\plugin_sync_069.ps1 -DryRun
+    powershell -NoProfile -ExecutionPolicy Bypass -File .\scripts\release\plugin_sync_076.ps1 -DryRun
 
 .EXAMPLE
-    powershell -NoProfile -ExecutionPolicy Bypass -File .\audit\audit-0.6.9\antigravity\plugin_sync_069.ps1 -Version '0.6.9' -CleanSource
+    powershell -NoProfile -ExecutionPolicy Bypass -File .\scripts\release\plugin_sync_076.ps1 -Version '0.7.6' -CleanSource
 #>
 
 [CmdletBinding(SupportsShouldProcess = $true)]
@@ -157,7 +157,7 @@ function ConvertTo-OverlaySourceRelative {
 }
 
 # ==============================================================================
-# BẢNG ÁNH XẠ ĐẦY ĐỦ 7 REPO PLUGIN CHO YOMIHUB 0.6.9 (TƯỜNG MINH TỪNG TỆP)
+# BẢNG ÁNH XẠ ĐẦY ĐỦ 7 REPO PLUGIN CHO YOMIHUB 0.7.6 (TƯỜNG MINH TỪNG TỆP)
 # Đã đối chiếu trực tiếp với overlay/ (08/12/2026) và loại trừ tệp rác tạm.
 # ==============================================================================
 $PluginSpecs = @(

@@ -336,12 +336,18 @@ void _readFragment(
   for (final traf in _boxes(b, moof.body, moof.end)) {
     if (traf.type != 'traf') continue;
     final tfhd = _find(b, traf, 'tfhd')!;
+    if (tfhd.end - tfhd.body < 8) {
+      throw const FormatException('Đoạn phim hỏng');
+    }
     final flags = v.getUint32(tfhd.body) & 0xFFFFFF;
     final from0 = sources[v.getUint32(tfhd.body + 4)];
     final t = from0?.track;
     var p = tfhd.body + 8;
     var base = flags & 0x20000 != 0 ? moofAt : follow;
     if (flags & 0x1 != 0) {
+      if (p + 8 > tfhd.end) {
+        throw const FormatException('Đoạn phim hỏng');
+      }
       // Counted from the start of the file it came from. The parts of a
       // stream were files of their own, so only the distance is of use.
       base = moofAt;
@@ -351,23 +357,43 @@ void _readFragment(
     final plain = flags & 0x1 != 0
         ? (follow == moofAt ? samples.$1 : follow)
         : base;
-    if (flags & 0x2 != 0) p += 4;
+    if (flags & 0x2 != 0) {
+      if (p + 4 > tfhd.end) {
+        throw const FormatException('Đoạn phim hỏng');
+      }
+      p += 4;
+    }
     var duration = from0?.defDuration ?? 0;
     var size = from0?.defSize ?? 0;
     var sampleFlags = from0?.defFlags ?? 0;
     if (flags & 0x8 != 0) {
+      if (p + 4 > tfhd.end) {
+        throw const FormatException('Đoạn phim hỏng');
+      }
       duration = v.getUint32(p);
       p += 4;
     }
     if (flags & 0x10 != 0) {
+      if (p + 4 > tfhd.end) {
+        throw const FormatException('Đoạn phim hỏng');
+      }
       size = v.getUint32(p);
       p += 4;
     }
-    if (flags & 0x20 != 0) sampleFlags = v.getUint32(p);
+    if (flags & 0x20 != 0) {
+      if (p + 4 > tfhd.end) {
+        throw const FormatException('Đoạn phim hỏng');
+      }
+      sampleFlags = v.getUint32(p);
+    }
 
     if (t != null && from0 != null) {
       final tfdt = _find(b, traf, 'tfdt');
       if (tfdt != null) {
+        if (tfdt.end - tfdt.body < 8 ||
+            (b[tfdt.body] == 1 && tfdt.end - tfdt.body < 12)) {
+          throw const FormatException('Đoạn phim hỏng');
+        }
         final time = from0.time(
           b[tfdt.body] == 1
               ? v.getUint64(tfdt.body + 4)
@@ -399,11 +425,17 @@ void _readFragment(
     var data = plain;
     for (final trun in _boxes(b, traf.body, traf.end)) {
       if (trun.type != 'trun') continue;
+      if (trun.end - trun.body < 8) {
+        throw const FormatException('Đoạn phim hỏng');
+      }
       final rf = v.getUint32(trun.body) & 0xFFFFFF;
       final signed = b[trun.body] == 1;
       final count = v.getUint32(trun.body + 4);
       var q = trun.body + 8;
       if (rf & 0x1 != 0) {
+        if (q + 4 > trun.end) {
+          throw const FormatException('Đoạn phim hỏng');
+        }
         final before = data;
         data = base + v.getInt32(q);
         // Counted from an address that only its own file knew.
@@ -414,10 +446,18 @@ void _readFragment(
       }
       int? first;
       if (rf & 0x4 != 0) {
+        if (q + 4 > trun.end) {
+          throw const FormatException('Đoạn phim hỏng');
+        }
         first = v.getUint32(q);
         q += 4;
       }
-      if (count > trun.end - trun.body && (rf & 0xF00) != 0) {
+      final perSample =
+          (rf & 0x100 != 0 ? 4 : 0) +
+          (rf & 0x200 != 0 ? 4 : 0) +
+          (rf & 0x400 != 0 ? 4 : 0) +
+          (rf & 0x800 != 0 ? 4 : 0);
+      if (perSample > 0 && count > (trun.end - q) ~/ perSample) {
         throw const FormatException('Đoạn phim hỏng');
       }
       final from = data;

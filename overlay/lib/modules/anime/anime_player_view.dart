@@ -844,9 +844,17 @@ class _AnimeStreamPageState extends riv.ConsumerState<AnimeStreamPage>
   /// Its page tells the end by itself, and a cut there would only open it again.
   bool get _yhOnYoutube {
     final page = _video.value?.videoTrack?.id ?? '';
-    return youtubeWatchUrl(_yhEpisodePage, Duration.zero) != null ||
-        page.contains('youtube.com/') ||
-        page.contains('youtu.be/');
+    final raw = page.startsWith(YomiWebPlayer.prefix)
+        ? page.substring(YomiWebPlayer.prefix.length)
+        : page;
+    if (youtubeWatchUrl(raw, Duration.zero) != null) return true;
+    final host = Uri.tryParse(raw)?.host.toLowerCase() ?? '';
+    return host == 'youtube.com' ||
+        host.endsWith('.youtube.com') ||
+        host == 'youtube-nocookie.com' ||
+        host.endsWith('.youtube-nocookie.com') ||
+        host == 'youtu.be' ||
+        host == 'www.youtu.be';
   }
 
   /// Servers that exist only as a page, while a stream is being played.
@@ -865,6 +873,10 @@ class _AnimeStreamPageState extends riv.ConsumerState<AnimeStreamPage>
   /// The web player is taking over: whatever the engine still reports, or a
   /// server switch still in flight, must not open anything here any more.
   bool _yhLeaving = false;
+
+  /// True only once [go] actually ran, so an aborted handover still unlocks
+  /// orientation and closes keepAliveLink when this screen disposes.
+  bool _yhHandedOver = false;
 
   Future<void> _yhOpenWebPlayer(
     List<vid.Video> servers, {
@@ -939,6 +951,7 @@ class _AnimeStreamPageState extends riv.ConsumerState<AnimeStreamPage>
     if (route != null && route.isActive && !route.isCurrent) {
       Navigator.of(context).popUntil((r) => r == route || r.isFirst);
     }
+    _yhHandedOver = true;
     go(at);
   }
 
@@ -3370,8 +3383,8 @@ mp.register_script_message('call_button_${button.id}_long', button${button.id}lo
     _skipPhase.dispose();
     _subDelayController.dispose();
     _subSpeedController.dispose();
-    // The web player taking over has already asked for landscape.
-    if (!isDesktop && !_yhLeaving) _setLandscapeMode(false);
+    // The successor player taking over handles orientation from here.
+    if (!isDesktop && !_yhHandedOver) _setLandscapeMode(false);
     discordRpc?.showIdleText();
     discordRpc?.showOriginalTimestamp();
     // keepAliveLink is closed inside _persistOnDisposeAsync after flush().
@@ -3460,7 +3473,7 @@ mp.register_script_message('call_button_${button.id}_long', button${button.id}lo
       );
     } finally {
       // The other kind of player goes on with the same controller.
-      if (!_yhLeaving) _streamController.keepAliveLink?.close();
+      if (!_yhHandedOver) _streamController.keepAliveLink?.close();
     }
   }
 
@@ -4126,12 +4139,12 @@ mp.register_script_message('call_button_${button.id}_long', button${button.id}lo
   // _videoQualityWidget's selection logic for the TV pill bar.
   List<TvTrackOption> _buildTvQualityOptions() {
     if (widget.isLocal || widget.videos.isEmpty) return const <TvTrackOption>[];
-    final currentTitle = _video.value?.videoTrack?.title;
+    final currentId = _video.value?.videoTrack?.id;
     return [
       for (final video in [...widget.videos, ...widget.otherVideos])
         TvTrackOption(
           label: _shortQuality(video.quality),
-          selected: currentTitle == video.quality,
+          selected: currentId == video.url,
           onSelect: () {
             if (_video.value?.videoTrack?.id == video.url) return;
             if (_yhOtherVideo(video.url) != null) {

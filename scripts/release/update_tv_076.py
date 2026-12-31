@@ -14,8 +14,7 @@ SRC = os.path.join(R, 'output', '0.7.6_samsungtv_sua1', N)
 assert os.path.isfile(SRC), f'Khong thay ban va: {SRC}'
 sha = lambda p: hashlib.sha256(open(p, 'rb').read()).hexdigest()
 old = {f: sha(os.path.join(O, f)) for f in (N, N + '.sha256', C, S)}
-shutil.copyfile(SRC, os.path.join(O, N))
-open(os.path.join(O, N + '.sha256'), 'wb').write(f'{sha(os.path.join(O, N))}  {N}\r\n'.encode())
+updated_changelogs = {}
 for p in (os.path.join(O, C), os.path.join(R, 'audit', 'audit-0.7.6', 'release', C)):
     s = open(p, encoding='utf-8', newline='').read(); nl = '\r\n' if '\r\n' in s else '\n'
     for a, b in EDITS:
@@ -23,6 +22,10 @@ for p in (os.path.join(O, C), os.path.join(R, 'audit', 'audit-0.7.6', 'release',
         if b in s: continue
         assert s.count(a) == 1, (p, s.count(a), a)
         s = s.replace(a, b)
+    updated_changelogs[p] = s
+shutil.copyfile(SRC, os.path.join(O, N))
+open(os.path.join(O, N + '.sha256'), 'wb').write(f'{sha(os.path.join(O, N))}  {N}\r\n'.encode())
+for p, s in updated_changelogs.items():
     open(p, 'w', encoding='utf-8', newline='').write(s)
 def swap(p, names):
     s = open(p, encoding='utf-8', newline='').read(); n = 0

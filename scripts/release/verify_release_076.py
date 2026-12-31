@@ -15,7 +15,7 @@ for f, p in (('SHA256SUMS-0.7.6.txt', out), ('TECHNICAL_UPDATE_NOTES.md', root))
 bad = 0
 for f in sorted(set(want) | set(A)):
     a = A.get(f); p = os.path.join(root if f == 'TECHNICAL_UPDATE_NOTES.md' else out, f)
-    ok = bool(a) and f in want and a['state'] == 'uploaded' and (f == 'TECHNICAL_UPDATE_NOTES.md' or (a['digest'] == 'sha256:' + want[f] and a['size'] == os.path.getsize(p)))  # ghi chú kỹ thuật còn sửa sau phát hành: chỉ kiểm có mặt
+    ok = bool(a) and f in want and a['state'] == 'uploaded' and (f == 'TECHNICAL_UPDATE_NOTES.md' or (os.path.isfile(p) and a['digest'] == 'sha256:' + want[f] and a['size'] == os.path.getsize(p)))  # ghi chú kỹ thuật còn sửa sau phát hành: chỉ kiểm có mặt
     bad += not ok; print('KHOP' if ok else 'LECH', f, a and a['size'])
 print(f"id {rel['id']} tag {rel['tag_name']} target {rel['target_commitish']} draft {rel['draft']} pre {rel['prerelease']} tep {len(A)} lech {bad}")
 sys.exit(bool(bad))

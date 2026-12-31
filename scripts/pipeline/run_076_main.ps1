@@ -42,6 +42,7 @@ if ($RunSteps -and $RunSteps.Count -gt 0) {
     $parsedSteps += ($rs -split ',') | ForEach-Object { $_.Trim() } | Where-Object { $_ }
   }
   $steps = @($steps | Where-Object { $parsedSteps -contains $_[0] })
+  if ($steps.Count -eq 0) { S ("LOI: Khong co buoc hop le trong RunSteps: " + ($parsedSteps -join ', ')); Stop-Transcript | Out-Null; exit 2 }
   S ("Loc buoc theo RunSteps: " + (($steps | ForEach-Object { $_[0] }) -join ', '))
 }
 S "=== BAT DAU dung bo goi chinh 0.7.6 ==="
