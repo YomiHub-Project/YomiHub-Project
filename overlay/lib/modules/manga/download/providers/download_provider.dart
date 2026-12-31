@@ -157,7 +157,11 @@ Future<void> downloadChapter(
     bool nonM3U8File = false;
     // One per server, in the order the source lists them.
     var m3u8Downloaders = <M3u8Downloader>[];
-    var startDeadline = DateTime.now().add(const Duration(seconds: 45));
+    // A film extension may ask several directories first; the player waits two
+    // minutes for it, a download gets the same.
+    var startDeadline = DateTime.now().add(
+      Duration(seconds: chapter.manga.value?.itemType == ItemType.anime ? 125 : 45),
+    );
     // 0.7.6: servers that are only a web page. The film is looked for inside
     // the page, when no other server of the episode can be downloaded.
     var webServers = <Video>[];
