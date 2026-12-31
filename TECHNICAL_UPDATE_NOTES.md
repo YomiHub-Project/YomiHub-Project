@@ -6,6 +6,26 @@ Chủ dự án yêu cầu tạo và duy trì tài liệu này ngày 25/10/2026. 
 
 ## 1. Trạng thái hiện tại
 
+- **31/12/2026 – 0.7.6 (0.7.6+10071): sửa lỗi, trình phát video, tốc độ và dung lượng**
+  - *Phạm vi đã chốt với chủ dự án:* Windows bản đầy đủ chỉ cho Windows 10/11 x64 (`.appxbundle`, `.exe`, portable) và một bản ARM64 thử nghiệm. Để sang bản sau: giao diện mới của Mangayomi 0.9.96, Isar 4, tách hẳn 7 tính năng thành plugin.
+  - *Công cụ:* Claude Code (sửa mã, dựng, kiểm thử), Antigravity `/swarm` (bản vá và soát chéo, ba lượt), Flutter 3.47.6, Gradle 9.3.1, Android SDK/Emulator, Edge chạy ẩn để thử kịch bản trang. Hồ sơ: `audit/audit-0.7.6/`.
+  - *Trình phát web (`yhweb:`):*
+    - *Phim trong trang phát bằng trình phát gốc:* `player/web_stream.dart` (mới) nghe địa chỉ phim mà trang tải, `YomiWebStreamFinder` thử địa chỉ, phim mở được chuyển sang `AnimeStreamPage`; không mở được thì giữ trang và phóng khung phim đầy cửa sổ. Không áp dụng cho YouTube; phim có DRM bị từ chối kèm lời giải thích.
+    - *Quảng cáo:* danh sách AdBlock/uBlock/ABPVN chỉ được nạp khi mở trình duyệt của ứng dụng, nên trình phát web chạy với danh sách ngắn dựng sẵn. Nay `YomiAdBlock.ensureLoaded()` nạp trước khi mở trang; luật ẩn riêng của khung nhúng đi qua `yhAdRules`; Windows cũng chặn yêu cầu mạng.
+    - *Hình trong hình của phim nhúng (Windows):* trình duyệt đòi một cú nhấp trong đúng khung chứa phim. Ứng dụng gửi cú nhấp qua `Input.dispatchMouseEvent`; trang không nhận được cú nhấp đó. Cùng cách này bật lại tiếng cho phim nhúng bị tắt tiếng lúc mở.
+    - *Android 6:* kịch bản trang viết lại bằng ES5 vì WebView gốc là Chromium 44.
+    - *Windows:* `scripts/build/patch_webview_windows.py` vá plugin WebView2 (sập khi hàm trả về rỗng, và kịch bản không tới được khung khác tên miền).
+  - *Tải phim:* `yomihub/video/{hls_media,dash_media,fmp4_join}.dart` (mới) đọc HLS có `EXT-X-MAP`, byte-range, tiếng tách riêng, DASH, và ghép fMP4 bằng Dart vì libmpv của Android dựng với `--disable-muxers`. `download_isolate_pool.dart` xoá tác vụ khỏi bản đồ khi xong (trước đây giữ 75–120 MB RAM). Kiểm chỗ trống 200 MB trước khi tải.
+  - *Nối mạng phim:* `net/doh_fallback.dart` hỏi cả A và AAAA, đua tới hết bắt tay TLS; `net/chunk_proxy.dart` huỷ yêu cầu quá giờ, giới hạn playlist 4 MB, không thử lại 401/403/404/410/451.
+  - *Vị trí xem dở:* `resume_policy.dart` thêm `neverReached`: máy chủ báo hết phim khi người xem chưa từng tới gần cuối thì không tính là hết tập và không mang vị trí đó sang máy chủ kế tiếp.
+  - *Tiện ích và nguồn:* `eval/javascript/preferences.dart` trả giá trị mặc định khi cài đặt trống (Bato.to cài lại lặp vô hạn); `ext_update_failure_cache.dart` (mới) nhớ bản cập nhật hỏng; vBook mã hoá hạ từ lỗi xuống cảnh báo; `fetch_item_sources.dart` tải 4 kho song song; `cf_backoff.dart` (mới) cho nguồn bị Cloudflare chặn nghỉ 1, 2, 5, 10, 30 phút. Ứng dụng không tự vượt Cloudflare hay CAPTCHA.
+  - *Sao lưu:* khôi phục "Thay thế" giữ Lịch sử của bộ ngoài Thư viện (`providers/restore.dart`); màn Sao lưu và đồng bộ dựng bằng `ListView.builder` và kiểm thư mục bất đồng bộ (`backup/backup_dir_probe.dart`, mới).
+  - *Ổ đĩa trên Windows:* `download_index.dart` chịu được ổ rời chưa sẵn sàng (errno 21), tên thư mục kết thúc bằng dấu chấm và đường dẫn dài; `resume_store.dart` ghi lại khi `yomihub_resume.hive` đang bị khoá.
+  - *Máy chủ tiện ích (MES):* JVM trên Windows dùng kho chứng chỉ của ứng dụng (lỗi PKIX); `scripts/build/strip_mes_jar.py` bỏ phần không dùng trong tệp jar.
+  - *Giao diện:* 6 chuỗi mới trong 66 tệp ngôn ngữ; dải nhắc cấp quyền dùng được bằng điều khiển từ xa.
+  - *Kiểm thử:* 10 tệp `overlay/test/yh_076_*`. Kết quả từng nền tảng: CHƯA ĐIỀN (đang dựng).
+  - *Giới hạn đã biết:* tập chỉ có trên trang AnimeVietsub phát được trong trang nhưng không tải xuống được, vì trang khoá riêng từng đoạn phim và ứng dụng không phá khoá. Hai máy chủ dữ liệu `anime-api.clubc.org` và `vsmov.com` không ổn định trong ngày kiểm.
+
 - **28/12/2026 – 0.7.5 (0.7.5+10070) – Claude điều phối, Google Antigravity (/swarm r1–r10) và GitHub Copilot (r1–r5) soát chéo:**
   - *Mục tiêu & phạm vi:* `audit/audit-0.7.5/input/REQUEST_075.md` (`overlay/pubspec.yaml:5` = `0.7.5+10070`). Bao gồm: Issue #8 (TheSubtitleDB API v1), PR 10 (Samsung TV chạy tiện ích phim trên TV, 41 nguồn từ kho 0.1.4, đã nâng chuỗi phiên bản `tizen/` lên `0.7.5`), Mẫu Thư Viện / Mẫu Extension kèm nút chỉnh kích thước lưới (`R14`), 6 công tắc sao lưu YomiHub (`R26`), giảm giải mã logo `/more`, khoá chạy độc quyền cập nhật tiện ích, sửa `Content-Range` ở proxy HTTP/2, và 4 nhóm sửa r1 của Antigravity đã gộp vào cây mã (A: máy chủ ảnh hỏng, B: Android TV, C: 40 khoá i18n cho 66 ngôn ngữ, E: Nguồn cục bộ). Chưa làm trong 0.7.5: Isar 4 (`isar_community: ^3.3.2`), tách hẳn 7 plugin, thay nguyên giao diện Mangayomi 0.9.96.
   - *Mốc git (`git --no-pager log --oneline v0.7.4..HEAD`):* PR 10 (`6757308c`, `cc9e0198`, `e1373708`, `dfe42c0c`, `cadc9528`), dọn ảnh/ID riêng tư (`e068d6dd`, `82077c5d`, `18a2e933`, merge PR #6/#7/#9), cùng các commit tự lưu `wip(0.7.5)` tới `8b106713`.

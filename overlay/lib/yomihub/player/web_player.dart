@@ -419,7 +419,7 @@ class _YomiWebPlayerState extends State<YomiWebPlayer> {
   function none() {}
   // Sound needs a user gesture on some sites: start without it, then try to
   // turn it on. The browser pauses the video when it refuses that.
-  var quiet = new WeakSet();
+  var quiet = new WeakSet(), soundAsked = false;
   function playQuietly(v) {
     v.muted = true;
     quiet.add(v);
@@ -438,6 +438,11 @@ class _YomiWebPlayerState extends State<YomiWebPlayer> {
         userPaused = false;
         v.muted = true;
         start(v, none, none);
+        // An embedded film gets nothing from the button pressed in the app.
+        if (!isTop && !soundAsked) {
+          soundAsked = true;
+          askClick(function () { if (!quiet.has(v)) return; quiet.delete(v); v.muted = false; if (v.paused) start(v, none, none); });
+        }
       }, 150);
     }, 400);
   }
@@ -552,10 +557,12 @@ class _YomiWebPlayerState extends State<YomiWebPlayer> {
   document.addEventListener('pause', pos, true);
   document.addEventListener('ended', pos, true);
   document.addEventListener('loadedmetadata', function () { if (pendingSeek > 0) pos(); }, true);
-  // Picture-in-Picture needs a real click inside the page that holds the video,
-  // and a film embedded from another site never sees the app's button. Such a
-  // page asks for one; the app clicks once and no site script gets to see it.
-  var pipClick = 0, pipFilm = null;
+  // Picture-in-Picture and sound need a real click inside the page that holds
+  // the video, and a film embedded from another site never sees the app's
+  // button. Such a page asks for one; the app clicks once and no site script
+  // gets to see it.
+  var pipClick = 0, onClick = null;
+  function askClick(then) { onClick = then; pipClick = Date.now(); pipSay('click'); }
   function pipSay(s, m) {
     if (isTop) { try { window.flutter_inappwebview.callHandler('yhPip', s, m || '', innerWidth / 2, innerHeight / 2); } catch (e) {} }
     else { try { window.top.postMessage({ yh: 'pip', s: s, m: m || '' }, '*'); } catch (e) {} }
@@ -566,7 +573,7 @@ class _YomiWebPlayerState extends State<YomiWebPlayer> {
       v.removeAttribute('disablepictureinpicture');
       v.disablePictureInPicture = false;
       v.requestPictureInPicture().then(function () { pipSay('on'); }, function (e) {
-        if (again && e && e.name === 'NotAllowedError') { pipFilm = v; pipClick = Date.now(); pipSay('click'); }
+        if (again && e && e.name === 'NotAllowedError') askClick(function () { pip(v, false); });
         else pipSay('no', String((e && e.message) || e));
       });
     } catch (e) { pipSay('no', String((e && e.message) || e)); }
@@ -574,11 +581,11 @@ class _YomiWebPlayerState extends State<YomiWebPlayer> {
   ['pointerdown', 'mousedown', 'pointerup', 'mouseup', 'click'].forEach(function (n) {
     window.addEventListener(n, function (e) {
       if (!pipClick) return;
-      if (Date.now() - pipClick > 2500) { pipClick = 0; pipFilm = null; return; }
+      if (Date.now() - pipClick > 2500) { pipClick = 0; onClick = null; return; }
       e.stopImmediatePropagation();
       // A cancelled pointerdown would keep the mouse events back.
       if (n.indexOf('pointer') !== 0) e.preventDefault();
-      if (n === 'mouseup' && pipFilm) { var v = pipFilm; pipFilm = null; pip(v, false); }
+      if (n === 'mouseup' && onClick) { var f = onClick; onClick = null; f(); }
       if (n === 'click') pipClick = 0;
     }, true);
   });

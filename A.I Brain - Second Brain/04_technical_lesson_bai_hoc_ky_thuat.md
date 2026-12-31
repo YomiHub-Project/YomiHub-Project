@@ -366,3 +366,18 @@ un_058_main.ps1) cần hỗ trợ tham số lọc bước (-RunSteps) kết hợ
 - **28/12/2026, kiểm TV Samsung trước khi phát hành phải có đủ 3 việc trên TV thật:** nạp hết nguồn trong `ext/index.json`, phát một kênh trực tiếp, và hỏi người ngồi trước TV có thấy hình không. Để người xem trả lời nhanh, phát lần lượt các cách kèm số to trên màn hình.
 - **28/12/2026, tin nhắn đến trễ hơn việc đang làm:** đọc lại cả luồng và so giờ gửi với giờ cài bản mới trước khi kết luận bản sửa hỏng.
 - **28/12/2026, thay tệp trên Release đã phát hành:** `update_tv_075.py` sửa changelog, SHA256SUMS, README, website cùng lúc; `upload_tv_075.py` tải lên tên tạm, so digest rồi mới đổi tên; cuối cùng chạy `verify_release_075.py`.
+
+## Bổ sung 31/12/2026 (0.7.6)
+- **Danh sách chặn quảng cáo chỉ có tác dụng ở nơi đã nạp nó:** trình phát web không hề gọi `YomiAdBlock.load()`. Tính năng dùng chung phải tự nạp dữ liệu của mình (`ensureLoaded`), không trông vào màn hình khác.
+- **Plugin WebView2 trên Windows bỏ qua một số tuỳ chọn mà không báo:** `contentBlockers` không có trong mã C++. Tìm tên tuỳ chọn trong mã của plugin trước khi tin là nó chạy.
+- **Hình trong hình và bật tiếng cần cú nhấp thật trong đúng khung chứa video.** Khung khác tên miền không thấy nút của ứng dụng. `preventDefault()` ở `pointerdown` làm mất luôn `mousedown`/`mouseup`.
+- **Thử kịch bản trang bằng Edge ẩn trước khi dựng:** hai tên `127.0.0.1` và `localhost` đủ để tạo khung khác tên miền. Mất vài giây thay cho 10 phút dựng.
+- **Kịch bản chèn vào trang phải là ES5:** WebView gốc của Android 6 là Chromium 44, một dấu `=>` làm hỏng cả kịch bản.
+- **Trang có thể phát hiện công cụ gỡ lỗi** rồi không phát phim. Khi đó chỉ kiểm bằng ứng dụng thật.
+- **"Hết phim" do máy chủ báo chưa chắc là hết phim:** so với vị trí xa nhất người xem đã tới trước khi chuyển tập hoặc mang vị trí sang máy chủ khác.
+- **Nhóm luồng nền phải xoá tác vụ khi xong, không chỉ khi lỗi**, nếu không bộ nhớ không bao giờ được trả.
+- **`run-tests.mjs` của kho tiện ích là bộ kiểm qua mạng thật và ghi đè `test-results.json`;** kiểm đơn vị là `node --test test/*.test.mjs`.
+- **Lệnh dựng kho tiện ích phải chạy tới dòng `built 197/197`:** bị cắt giữa chừng thì bài kiểm dùng gói cũ mà vẫn báo đạt.
+- **`publish.ps1` của kho tiện ích chạy `git add -A`:** xem `git status` trước, ảnh chụp trên máy thật có thể đang nằm trong thư mục.
+- **Danh bạ phim chậm trong tiện ích:** đặt giới hạn riêng cho từng danh bạ và bỏ danh bạ không trả lời hai lần liền.
+- **Lệnh nền trong Git Bash phải có `< /dev/null`**, nếu không lệnh đọc bàn phím sẽ đứng mãi.
