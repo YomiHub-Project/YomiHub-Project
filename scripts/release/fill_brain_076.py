@@ -30,7 +30,7 @@ B11 = f'''## Trạng thái bàn giao {t:%d/%m/%Y} – YomiHub 0.7.6 ĐÃ PHÁT H
 - **Chưa thử:** cài trực tiếp `.appxbundle` (chủ dự án nói không cần), Windows 10, Windows ARM64, TV Android thật, bản 0.7.6 trên Samsung TV thật, quét QR, WARP/WireGuard/OpenVPN, tải ngoại tuyến trên Note 9.
 - **Chủ dự án làm:** cài chứng chỉ gốc nếu dùng `.appxbundle`; bật chế độ nhà phát triển trên Samsung TV để cài `.wgt`.
 - Dọn máy: {clean}
-- Dữ liệu trên máy trước 0.7.6: `D:\\yh\\sao_luu_may_truoc_076_20261231` (không xoá, không đưa lên GitHub).
+- Bản sao thư viện Windows (chụp 31/12/2026, ngay sau khi lên 0.7.6): `D:\\yh\\sao_luu_may_truoc_076_20261231` (không xoá, không đưa lên GitHub).
 '''
 def b11(s):
     m = re.search(r'^## Trạng thái bàn giao \d{2}/\d{2}/\d{4} – YomiHub 0\.7\.6\b', s, re.M)
