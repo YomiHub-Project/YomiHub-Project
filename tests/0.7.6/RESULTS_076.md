@@ -37,5 +37,10 @@ Hai lỗi tìm thấy, đã sửa trong mã **sau** khi phát hành (gói thử 
 
 Hình và tiếng chưa có người xem xác nhận: TV Tizen 3.0 không chụp màn hình được, trình phát báo đang chạy không đủ để kết luận có hình.
 
+### Bản nguồn mới và tập chỉ có trên trang web (31/12/2026 23:00–23:30)
+- Gói TV 0.7.6 trên Release mang 41 nguồn **bản cũ** (AVSub 0.7.0, kho đã có 0.7.9). Dựng lại `tizen/ext` từ kho tiện ích 0.1.6.2 (gói thử `f855c4d4…`, chưa thay trên Release): AVSub hiện đủ 12 tập mỗi bộ thay vì 7–8; NguonC, HayChill phát được. Bài thử tự động đạt hết.
+- Phát được: Shinja Zero tập 1 và 8, Nia Liston tập 1 (1080p), NguonC, HayChill, VTV1, HiHiPhim, HHPanda.
+- Không phát được: tập 12 của Shinja Zero, Nia Liston, Dark Summoner. Nguồn trực tiếp cần `vsmov.com` hoặc NguonC, lúc thử không trả lời; máy chủ web của AnimeVietsub không chạy trên TV này (xem Brain 04).
+
 ## Chưa thử
 Cài trực tiếp tệp `.appxbundle`; Windows 10; Windows ARM64; Android TV thật; tải và xem ngoại tuyến trên Note 9; quét QR; VPN WARP, WireGuard, OpenVPN.

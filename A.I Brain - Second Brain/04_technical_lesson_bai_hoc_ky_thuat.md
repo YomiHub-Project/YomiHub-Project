@@ -418,3 +418,6 @@ un_058_main.ps1) cần hỗ trợ tham số lọc bước (-RunSteps) kết hợ
 - **`YumiExt.videos` trả `{servers, subtitles}`**, không phải mảng.
 - **Trước khi phát thử trên TV của chủ dự án:** lưu `localStorage`, thử xong trả lại lịch sử, tiến độ và nguồn đã dùng.
 - **Chạy `tv_e2e.mjs` trên Windows** cần thêm `--allow-file-access-from-files` cho Chrome, và đổi khoảng trắng trong đường dẫn thành `%20`.
+- **Trước khi đóng gói TV Samsung phải dựng lại `tizen/ext`** từ kho tiện ích mới nhất (`tizen/tools/ext/build.mjs --repo … --ref …`). Bản 0.7.6 quên bước này nên mang nguồn cũ nhiều phiên bản. So `version` trong `tizen/ext/index.json` với `anime_index.json` của kho.
+- **Trang web trong ứng dụng Tizen:** widget đọc và chèn kịch bản được vào `iframe` khác gốc, nên về nguyên tắc ghép được như bản điện thoại. Riêng AnimeVietsub không chạy trên Tizen 3.0: trình phát của trang dùng cú pháp mới (`jwplayer is not defined`), không có WebAssembly, và khung phim có lớp chống can thiệp (nhận dạng thiết bị, chặn công cụ gỡ lỗi, khoá từng đoạn). Không viết lại hay vượt lớp đó. TV đời mới hơn chưa thử.
+- **Thử trang web trên TV của chủ dự án phải để khung ngoài màn hình**, vì trang hiện quảng cáo cờ bạc và người xem tưởng là lỗi của ứng dụng.
