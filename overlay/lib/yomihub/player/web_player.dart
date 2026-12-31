@@ -6,6 +6,7 @@ import 'dart:io';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_inappwebview/flutter_inappwebview.dart';
+import 'package:mangayomi/eval/model/m_bridge.dart' show botToast;
 import 'package:mangayomi/main.dart' show webViewEnvironment;
 import 'package:mangayomi/models/chapter.dart';
 import 'package:mangayomi/models/video.dart' as vid;
@@ -529,6 +530,35 @@ class _YomiWebPlayerState extends State<YomiWebPlayer> {
   document.addEventListener('pause', pos, true);
   document.addEventListener('ended', pos, true);
   document.addEventListener('loadedmetadata', function () { if (pendingSeek > 0) pos(); }, true);
+  // Picture-in-Picture needs a real click inside the page that holds the video,
+  // and a film embedded from another site never sees the app's button. Such a
+  // page asks for one; the app clicks once and no site script gets to see it.
+  var pipClick = 0, pipFilm = null;
+  function pipSay(s, m) {
+    if (isTop) { try { window.flutter_inappwebview.callHandler('yhPip', s, m || '', innerWidth / 2, innerHeight / 2); } catch (e) {} }
+    else { try { window.top.postMessage({ yh: 'pip', s: s, m: m || '' }, '*'); } catch (e) {} }
+  }
+  function pip(v, again) {
+    try {
+      if (document.pictureInPictureElement) { document.exitPictureInPicture().then(none, none); return; }
+      v.removeAttribute('disablepictureinpicture');
+      v.disablePictureInPicture = false;
+      v.requestPictureInPicture().then(function () { pipSay('on'); }, function (e) {
+        if (again && e && e.name === 'NotAllowedError') { pipFilm = v; pipClick = Date.now(); pipSay('click'); }
+        else pipSay('no', String((e && e.message) || e));
+      });
+    } catch (e) { pipSay('no', String((e && e.message) || e)); }
+  }
+  ['pointerdown', 'mousedown', 'pointerup', 'mouseup', 'click'].forEach(function (n) {
+    window.addEventListener(n, function (e) {
+      if (!pipClick) return;
+      if (Date.now() - pipClick > 2500) { pipClick = 0; pipFilm = null; return; }
+      e.stopImmediatePropagation();
+      e.preventDefault();
+      if (n === 'mouseup' && pipFilm) { var v = pipFilm; pipFilm = null; pip(v, false); }
+      if (n === 'click') pipClick = 0;
+    }, true);
+  });
   function command(c) {
     if (typeof c === 'string' && c.indexOf('skip:') === 0) {
       var v = first(timed);
@@ -564,7 +594,8 @@ class _YomiWebPlayerState extends State<YomiWebPlayer> {
     else if (c === 'fill' || c === 'unfill') fill(c === 'fill');
     else if (c === 'pip') {
       var v = first(sized);
-      if (v && document.pictureInPictureEnabled) { v.requestPictureInPicture().then(none, none); }
+      if (v && v.requestPictureInPicture) pip(v, true);
+      else pipClick = Date.now();
     }
     forward({ yh: 'cmd', c: c });
   }
@@ -574,6 +605,7 @@ class _YomiWebPlayerState extends State<YomiWebPlayer> {
     if (!d || typeof d !== 'object') return;
     if (d.yh === 'cmd') command(d.c);
     else if (d.yh === 'size' && isTop) { try { window.flutter_inappwebview.callHandler('yhSize', d.w, d.h); } catch (x) {} }
+    else if (d.yh === 'pip' && isTop) pipSay(String(d.s), String(d.m || ''));
     else if (d.yh === 'pos' && isTop) {
       // A minute or longer and running: the film, not an advert.
       if (d.d >= 60 && !d.p) filmIn(e.source);
@@ -761,13 +793,35 @@ class _YomiWebPlayerState extends State<YomiWebPlayer> {
     final js = "window.__yhCommand && window.__yhCommand('$cmd');";
     // WebView2 ignores mediaPlaybackRequiresUserGesture. The viewer did press
     // play, in the app: pass that on, or the video starts without sound.
-    final Future<dynamic> sent = Platform.isWindows && cmd == 'play'
+    final Future<dynamic> sent = Platform.isWindows && (cmd == 'play' || cmd == 'pip')
         ? c.callDevToolsProtocolMethod(
             methodName: 'Runtime.evaluate',
             parameters: {'expression': js, 'userGesture': true},
           )
         : c.evaluateJavascript(source: js);
     sent.catchError((_) => null);
+  }
+
+  /// The page's answer to 'pip' (Windows).
+  Future<void> _onPagePip(InAppWebViewController c, List<dynamic> a) async {
+    final state = a.isEmpty ? '' : '${a.first}';
+    if (state == 'click') {
+      for (final type in const ['mousePressed', 'mouseReleased']) {
+        await c.callDevToolsProtocolMethod(
+          methodName: 'Input.dispatchMouseEvent',
+          parameters: {
+            'type': type,
+            'x': _number(a, 2),
+            'y': _number(a, 3),
+            'button': 'left',
+            'clickCount': 1,
+          },
+        );
+      }
+    } else if (state == 'no' && mounted) {
+      AppLogger.log('[Trình phát web] Hình trong hình: ${a[1]}', logLevel: LogLevel.warning);
+      botToast(tr('Không bật được Hình trong hình: {p0}', {'p0': '${a[1]}'}), second: 3);
+    }
   }
 
   Future<void> _pip() async {
@@ -996,6 +1050,15 @@ class _YomiWebPlayerState extends State<YomiWebPlayer> {
                     paused: a.length > 2 && a[2] == true,
                     ended: a.length > 3 && a[3] == true,
                   );
+                  return null;
+                },
+              );
+              c.addJavaScriptHandler(
+                handlerName: 'yhPip',
+                callback: (a) {
+                  if (Platform.isWindows && mounted && _c == c) {
+                    _onPagePip(c, a).catchError((_) {});
+                  }
                   return null;
                 },
               );
