@@ -56,8 +56,10 @@ Chủ dự án yêu cầu tạo và duy trì tài liệu này ngày 25/10/2026. 
 - Áp bản vá rà mã C9 (Google Antigravity): `web_engine.dart` (mốc xem tiếp có cận trên 60 giây), `web_player.dart` (video ngắn dưới 60 giây có tiếng lại sau quảng cáo; gợi ý "Xem trang gốc" chỉ hiện khi đã có máy chủ), `m3u8_downloader.dart` (`discardPartial()` dọn cả mảnh tải kiểu cũ).
 - Windows, bản dựng 17:06: phim AVSub xem dở hiện hình ngay khi phim chạy, hết 8 giây chờ thừa.
 - Note 9: cài đè 0.7.5 → 0.7.6 (12071), thư viện giữ nguyên; Conan (AVSub) phát, tua, Hình trong hình chạy, không văng. Một ảnh chụp có vệt hình hỏng đúng lúc bộ quay màn hình tắt, tua lại và chụp 14 ảnh liên tiếp không lặp lại.
-- Note 9: Anime47 chưa đăng nhập dừng ở giới hạn 120 giây và ghi lý do vào nhật ký; phát sau khi đăng nhập: chưa thử.
-- Kinh nghiệm kiểm thử: trên Android 10, `adb shell input tap` có thể làm thanh điều khiển nháy rồi tắt; dùng `input touchscreen swipe x y x y 60` để giống chạm thật.
+- Note 9: Anime47 chưa đăng nhập dừng ở giới hạn 120 giây và ghi lý do vào nhật ký; sau khi chủ dự án tự đăng nhập trong WebView của app, Black Clover 2nd Season tập 1 lên hình trong khoảng 16 giây.
+- Lỗi tìm thấy trên Note 9 (có từ 0.7.5): dùng bút S Pen hoặc chuột, thanh điều khiển chỉ hiện 0,4 giây. Bút hoặc chuột rê tới làm thanh hiện, 0,3 giây sau chính cú chạm lại tắt nó. Sửa ở `overlay/lib/modules/anime/widgets/mobile.dart` (`hoverJustRevealed`, 700 ms), test mới `yh_076_hover_controls_test.dart` 3/3. Đo bằng video: chạm thường 3,0 giây; rê rồi chạm 0,3–0,4 giây trước khi sửa. Kết quả sau sửa trên máy thật: chờ bản dựng cuối.
+- Lệnh `adb shell input tap` và cửa sổ scrcpy cũng gửi sự kiện rê, nên gặp đúng lỗi này; ngón tay thì không.
+- Android TV 14 (máy ảo, bản 18:13): nâng cấp 0.7.5 → 0.7.6 giữ thư viện; Big Buck Bunny (YouTube) phát, tua, tạm dừng, xem tiếp 05:37, bảng cài đặt và tốc độ dùng được bằng phím điều khiển. Chọn 720p: link thẳng bị YouTube chặn, app tự về trang YouTube đúng 04:11.
 
 
   - *Kiểm thử:* 10 tệp `overlay/test/yh_076_*`. Kết quả từng nền tảng: CHƯA ĐIỀN (đang dựng).
