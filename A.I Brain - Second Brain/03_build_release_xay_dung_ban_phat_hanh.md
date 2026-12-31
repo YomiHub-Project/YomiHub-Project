@@ -74,6 +74,7 @@
     9. Chuyển `output/0.6.9` và `audit-0.6.9` vào `_to_delete/0.6.9_sau_phat_hanh_070/`.
   - Bản WordPress chưa cập nhật: theo bài học 28 của Yomi-Website, `wp_export.py` hiện xuất menu trỏ `github.io/.../yomi-vpn`, nên không xuất hay ghi lên WordPress khi chưa xử lý.
 - **APKPure (11/12/2026):**
+  - **31/12/2026: chủ dự án BỎ đăng APKPure từ bản 0.7.6. Không tự đăng khi chưa được yêu cầu;** các ghi chú dưới đây chỉ để tham khảo.
   - Chỉ nhận APK có versionCode tăng dần cho `com.yomihub.app`. Các bản tách ABI có mã base+1000/2000/4000, và android6, TV trùng mã với bản điện thoại → mỗi phiên bản chỉ đăng được arm64 (và x86_64 nếu chấp nhận mã cao).
   - 0.7.0 đã đăng x86_64 4064, nên từ 0.7.1 phải đổi cách đánh mã.
   - Trình duyệt nối Claude in Chrome phải được chủ dự án đăng nhập Developer Console trước (không đăng nhập thì `/console` đẩy về trang chủ).

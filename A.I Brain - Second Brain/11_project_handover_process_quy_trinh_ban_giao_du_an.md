@@ -169,7 +169,7 @@ Danh sách kiểm:
 ## Trạng thái bàn giao 31/12/2026 – YomiHub 0.7.6 ĐÃ PHÁT HÀNH
 - Release `v0.7.6` (0.7.6+10071, id 505464220, 20 tệp, đăng 21:31 31/12/2026, commit `d7d5972f`). Kiểm lại: `python -X utf8 scripts/release/verify_release_076.py`.
 - Web: `scripts/release/make_web_076.py`, commit `9255a39`. README, TODO, CONTRIBUTING theo mẫu Standard, sinh bằng `make_readme_standard.py`. Kết quả kiểm công khai: `tests/0.7.6/` (chỉ máy ảo).
-- 7 kho plugin đã đồng bộ mã nguồn 0.7.6. APKPure: 0.7.5 vẫn đang được duyệt tới 21:34 31/12/2026 nên chưa tải 0.7.6 lên được; tệp arm64 và `audit/audit-0.7.6/release/APKPURE_076.txt` đã sẵn sàng.
+- 7 kho plugin đã đồng bộ mã nguồn 0.7.6. APKPure: không đăng 0.7.6 (chủ dự án quyết định bỏ ngày 31/12/2026). Các phiên sau không tự đăng lên APKPure khi chưa được yêu cầu.
 - Khi đẩy mã: `.gitignore` có `**/build/` nên cần `git add -f` cho `scripts/build/*076*.ps1`.
 - **Để sang bản sau:** các điểm rà mã `A8-06a/b`, `A8-09`, `A8-11`, `B8-06`, `B8-07`, `B8-09b`, `C9-04`, `C9-06` (ca hiếm, mô tả trong TECHNICAL_UPDATE_NOTES); giao diện Mangayomi 0.9.96, Isar 4, tách hẳn 7 plugin; bản Microsoft Store (tạm dừng, chỉ làm khi được yêu cầu).
 - **Chưa thử:** cài trực tiếp `.appxbundle` (chủ dự án nói không cần), Windows 10, Windows ARM64, TV Android thật, bản 0.7.6 trên Samsung TV thật, quét QR, WARP/WireGuard/OpenVPN, tải ngoại tuyến trên Note 9.
