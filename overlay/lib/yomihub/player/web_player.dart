@@ -8,65 +8,21 @@ import 'package:flutter/services.dart';
 import 'package:flutter_inappwebview/flutter_inappwebview.dart';
 import 'package:mangayomi/eval/model/m_bridge.dart' show botToast;
 import 'package:mangayomi/main.dart' show webViewEnvironment;
-import 'package:mangayomi/models/chapter.dart';
 import 'package:mangayomi/models/video.dart' as vid;
-import 'package:mangayomi/repositories/chapter_repository.dart';
-import 'package:mangayomi/models/history.dart';
-import 'package:mangayomi/repositories/history_repository.dart';
-import 'package:mangayomi/repositories/manga_repository.dart';
 import 'package:mangayomi/utils/log/logger.dart';
 import 'package:mangayomi/yomihub/browser/adblock.dart';
-import 'package:mangayomi/modules/widgets/tv_pill.dart';
 import 'package:mangayomi/utils/platform_utils.dart';
 import 'package:mangayomi/yomihub/player/yomi_pip.dart';
 import 'package:mangayomi/yomihub/player/youtube_link.dart';
-import 'package:mangayomi/yomihub/player/resume_store.dart';
 import 'package:mangayomi/yomihub/player/web_stream.dart';
-import 'package:mangayomi/modules/manga/download/download_page_widget.dart';
-import 'package:mangayomi/providers/l10n_providers.dart';
+import 'package:mangayomi/yomihub/player/web_engine.dart';
 import 'package:mangayomi/yomihub/prefs/yomi_prefs.dart';
 
-/// YomiHub 0.1.4: plays a server through the site's own web player.
-///
-/// Some servers only exist as an embedded player page (encrypted MSE
-/// players such as AnimeVietsub "DU", Abyss/Hydrax…), so their stream can't
-/// be handed to mpv. Extensions return those as videos whose url starts with
-/// `yhweb:`; YomiHub opens them here, full screen, with pop-ups and ad
-/// redirects blocked.
-///
-/// 0.1.8: plays by itself as soon as the episode is chosen (also inside the
-/// player iframe), Picture-in-Picture (system PiP on Android 8.0+, the
-/// browser's own PiP window on Windows) and the full AdBlock (network lists,
-/// element hiding, pop-up / redirect blocking) like the in-app browser.
-class YomiWebPlayer extends StatefulWidget {
+/// Servers that only exist as an embedded player page (encrypted MSE players
+/// such as AnimeVietsub "DU", Abyss/Hydrax…). Extensions return those as videos
+/// whose url starts with `yhweb:`.
+class YomiWebPlayer {
   static const prefix = 'yhweb:';
-  final Chapter episode;
-  final List<vid.Video> servers;
-
-  /// Where the native player stopped; null = the stored place.
-  final Duration? startAt;
-
-  /// 0.7.6: takes the film found inside the page into the app's own player.
-  /// Null when that was tried already.
-  final void Function(vid.Video video, String page)? onStream;
-
-  /// Opens the next (1) or the previous (-1) episode.
-  final void Function(int step)? onNeighbour;
-  final bool hasNext, hasPrevious;
-
-  /// The episode is over; true when the next one should start by itself.
-  final bool Function()? autoNext;
-  const YomiWebPlayer({
-    super.key,
-    required this.episode,
-    required this.servers,
-    this.startAt,
-    this.onStream,
-    this.onNeighbour,
-    this.hasNext = false,
-    this.hasPrevious = false,
-    this.autoNext,
-  });
 
   /// Whether films found in web pages go to the app's player by themselves.
   static bool get autoNative => YomiPrefs.get<bool>('webToNative', true);
@@ -76,9 +32,6 @@ class YomiWebPlayer extends StatefulWidget {
   /// Web-only servers of the episode being played, for the automatic
   /// server switch to fall back on.
   static List<vid.Video> pending = [];
-
-  @override
-  State<YomiWebPlayer> createState() => _YomiWebPlayerState();
 }
 
 class YomiWebPip {
@@ -123,28 +76,121 @@ class YomiWebPip {
   }
 }
 
-class _YomiWebPlayerState extends State<YomiWebPlayer> {
-  int _i = 0;
-  bool _ui = true;
-  bool _pipSupported = false;
-  InAppWebViewController? _c;
-  Timer? _hide;
-  final _watch = Stopwatch()..start();
-  final _playFocus = FocusNode(debugLabel: 'webPlayerPlay');
+/// 0.7.6: the site's page under the controls of the app's own player.
+///
+/// The film is taken as the Picture-in-Picture extensions take it (the page's
+/// largest `<video>`) and fills the view; [YomiWebEngine] passes the commands
+/// of the player on to it. Pop-ups and ad redirects are blocked.
+class YomiWebSurface extends StatefulWidget {
+  final YomiWebEngine engine;
+  final String title;
 
-  /// The bar is opened with a tap strip, which a remote cannot reach.
-  /// Position, length and whether it is paused, for the bar.
-  final _bar = ValueNotifier<(double, double, bool)>((0, 0, false));
-  double? _drag;
-  double _speed = 1;
+  /// Whether to look for a film the app's own engine can play.
+  final bool lookInside;
+  const YomiWebSurface({
+    super.key,
+    required this.engine,
+    required this.title,
+    this.lookInside = false,
+  });
+
+  @override
+  State<YomiWebSurface> createState() => _YomiWebSurfaceState();
+}
+
+class _YomiWebSurfaceState extends State<YomiWebSurface> {
+  YomiWebEngine get _engine => widget.engine;
+  InAppWebViewController? _c;
   YomiWebStreamFinder? _finder;
-  vid.Video? _stream;
+  bool _pipSupported = false, _listsReady = false, _playLogged = false;
+  Timer? _silent, _afterPip;
+
+  vid.Video get _cur => _engine.server.value!;
+  String get _url => webPlayerPage(
+    _cur.url.substring(YomiWebPlayer.prefix.length),
+  );
+  bool get _block => YomiAdBlock.activeFor(_url);
+
+  @override
+  void initState() {
+    super.initState();
+    _engine
+      ..send = _post
+      ..capture = (() async => _c?.takeScreenshot())
+      ..pictureInPicture = _pip;
+    _engine.server.addListener(_onPage);
+    _engine.reloads.addListener(_onPage);
+    _engine.film.addListener(_onFilm);
+    _watchSilent();
+    // The page is opened once the ad lists are there (a moment, the first time).
+    YomiAdBlock.ensureLoaded()
+        .timeout(const Duration(seconds: 4), onTimeout: () {})
+        .whenComplete(() {
+          if (mounted) setState(() => _listsReady = true);
+        });
+    YomiWebPip.inPip.addListener(_onPip);
+    YomiPip.open().then((_) async {
+      _pipSupported = await YomiWebPip.supported();
+      // Left already: Home must not open the small window any more.
+      if (!mounted) return;
+      await YomiWebPip.setup(auto: YomiPip.autoEnter && _pipSupported);
+    });
+  }
+
+  @override
+  void dispose() {
+    _silent?.cancel();
+    _afterPip?.cancel();
+    _finder?.close();
+    _engine.server.removeListener(_onPage);
+    _engine.reloads.removeListener(_onPage);
+    _engine.film.removeListener(_onFilm);
+    if (_engine.send == _post) {
+      _engine
+        ..send = null
+        ..capture = null
+        ..pictureInPicture = null;
+    }
+    YomiWebPip.inPip.removeListener(_onPip);
+    // leaving the web player: the app must not go into PiP on Home any more
+    YomiWebPip.setup(auto: false);
+    super.dispose();
+  }
+
+  /// Another server, or the same page once more.
+  void _onPage() {
+    if (!mounted) return;
+    _finder?.close();
+    _playLogged = false;
+    setState(() => _c = null);
+    _watchSilent();
+  }
+
+  void _onFilm() {
+    if (!_engine.film.value || _playLogged) return;
+    _playLogged = true;
+    AppLogger.log(
+      '[Trình phát web] Đang phát ${_cur.quality} – ${widget.title}',
+      logLevel: LogLevel.info,
+    );
+  }
+
+  void _watchSilent() {
+    _silent?.cancel();
+    _silent = Timer(const Duration(seconds: 20), () {
+      if (!mounted || _engine.film.value) return;
+      AppLogger.log(
+        '[Trình phát web] Sau 20 giây vẫn chưa phát – ${_cur.quality} – '
+        '${Uri.tryParse(_url)?.host ?? ''}',
+        logLevel: LogLevel.warning,
+      );
+    });
+  }
 
   void _look(InAppWebViewController c) {
     _finder?.close();
-    _stream = null;
     final page = _url;
-    if (widget.onStream == null ||
+    if (!widget.lookInside ||
         YomiWebStream.isWebOnly(page) ||
         !YomiWebStream.canLookInto(page)) {
       return;
@@ -158,8 +204,7 @@ class _YomiWebPlayerState extends State<YomiWebPlayer> {
           '[Trình phát web] Tìm thấy luồng phim trong trang ${Uri.tryParse(page)?.host ?? ''} – ${_cur.quality}',
           logLevel: LogLevel.info,
         );
-        setState(() => _stream = v);
-        if (YomiWebPlayer.autoNative && !YomiWebPip.inPip.value) _toNative();
+        _engine.found.value = v;
       },
       onProtected: () => AppLogger.log(
         '[Trình phát web] Trang ${Uri.tryParse(page)?.host ?? ''} dùng khoá bản quyền (DRM) – chỉ phát được trong trang',
@@ -168,164 +213,17 @@ class _YomiWebPlayerState extends State<YomiWebPlayer> {
     )..attach(c);
   }
 
-  void _toNative() {
-    final v = _stream;
-    if (v == null) return;
-    _post('pause');
-    _saveNow(force: true);
-    widget.onStream?.call(v, _url);
-  }
-
-  bool _onRemoteKey(KeyEvent e) {
-    if (e is KeyUpEvent || !mounted) return false;
-    if (!(ModalRoute.of(context)?.isCurrent ?? true)) return false;
-    final k = e.logicalKey;
-    if (k == LogicalKeyboardKey.mediaPlayPause) {
-      if (e is KeyDownEvent) _post('toggle');
-      return true;
-    }
-    final side = k == LogicalKeyboardKey.arrowLeft
-        ? -10
-        : k == LogicalKeyboardKey.arrowRight
-        ? 10
-        : 0;
-    final select = tvIsSelectKey(k);
-    if (side == 0 &&
-        !select &&
-        k != LogicalKeyboardKey.arrowUp &&
-        k != LogicalKeyboardKey.arrowDown) {
-      return false;
-    }
-    if (_ui) {
-      _autoHide();
-      return false;
-    }
-    if (side != 0) {
-      _post('skip:$side');
-      return true;
-    }
-    if (e is! KeyDownEvent) return true;
-    if (select) _post('toggle');
-    setState(() => _ui = true);
-    _autoHide();
-    WidgetsBinding.instance.addPostFrameCallback((_) {
-      if (mounted && _ui) _playFocus.requestFocus();
-    });
-    return true;
-  }
-
-  vid.Video get _cur => widget.servers[_i];
-
-  @override
-  void didUpdateWidget(covariant YomiWebPlayer old) {
-    super.didUpdateWidget(old);
-    if (_i >= widget.servers.length) _i = 0;
-  }
-  String get _url => webPlayerPage(_cur.url.substring(YomiWebPlayer.prefix.length));
-  bool get _block => YomiAdBlock.activeFor(_url);
-
-  @override
-  void initState() {
-    super.initState();
-    SystemChrome.setPreferredOrientations([
-      DeviceOrientation.landscapeLeft,
-      DeviceOrientation.landscapeRight,
-    ]);
-    SystemChrome.setEnabledSystemUIMode(SystemUiMode.immersiveSticky);
-    _autoHide();
-    _watchSilent();
-    // The page is opened once the ad lists are there (a moment, the first time).
-    YomiAdBlock.ensureLoaded()
-        .timeout(const Duration(seconds: 4), onTimeout: () {})
-        .whenComplete(() {
-          if (mounted) setState(() => _listsReady = true);
-        });
-    if (isTv) HardwareKeyboard.instance.addHandler(_onRemoteKey);
-    YomiWebPip.inPip.addListener(_onPip);
-    YomiPip.open().then((_) async {
-      _pipSupported = await YomiWebPip.supported();
-      // Left already: Home must not open the small window any more.
-      if (!mounted) return;
-      await YomiWebPip.setup(auto: YomiPip.autoEnter && _pipSupported);
-      if (mounted) setState(() {});
-    });
-  }
-
-  bool _listsReady = false;
-
-  void _autoHide() {
-    _hide?.cancel();
-    _hide = Timer(const Duration(seconds: 4), () {
-      if (!mounted) return;
-      // 0.7.5: a page that shows nothing yet left a black screen without a
-      // way back. The bar stays until the video runs.
-      if (_ui && yhKeepWebBar(playing: _lastT > 0, waited: _wait.elapsed)) {
-        _autoHide();
-        return;
-      }
-      setState(() => _ui = false);
-    });
-  }
-
-  /// Time since this server was opened.
-  final _wait = Stopwatch()..start();
-  Timer? _silent;
-
-  void _watchSilent() {
-    _silent?.cancel();
-    _silent = Timer(const Duration(seconds: 20), () {
-      if (!mounted || _lastT > 0) return;
-      AppLogger.log(
-        '[Trình phát web] Sau 20 giây vẫn chưa phát – ${_cur.quality} – '
-        '${Uri.tryParse(_url)?.host ?? ''}',
-        logLevel: LogLevel.warning,
-      );
-    });
-  }
-
-  void _openServer(int k) {
-    // The same page is not built again, so its controller would be lost.
-    if (k == _i) return;
-    // The new server goes on where this one was.
-    _saveNow(force: true);
-    if (_lastT >= 10) _savedSec = _lastT;
-    setState(() {
-      _i = k;
-      _c = null;
-      _lastT = 0;
-      _lastD = 0;
-      _lastSaveMs = 0;
-      _resumed = false;
-      _playLogged = false;
-      _stream = null;
-      _endSeen = false;
-    });
-    _finder?.close();
-    _bar.value = (0, 0, false);
-    _wait.reset();
-    _autoHide();
-    _watchSilent();
-  }
-
-  void _onHover() {
-    if (YomiWebPip.inPip.value) return;
-    if (!_ui) setState(() => _ui = true);
-    _autoHide();
-  }
-
-  Timer? _afterPip;
-
   void _onPip() {
     _afterPip?.cancel();
     if (!mounted) return;
     final p = YomiWebPip.inPip.value;
-    setState(() => _ui = !p);
-    _post(p ? 'fill' : 'unfill');
+    _engine.inPip.value = p;
     if (p) {
+      _post('fill');
       _post('play');
       return;
     }
-    _autoHide();
+    _post(_engine.showsFilm ? 'fill' : 'unfill');
     // YouTube's page pauses itself while the window is this small. Back at
     // full size it goes on, but not when the window was closed instead: that
     // would leave the sound on in the background.
@@ -341,28 +239,268 @@ class _YomiWebPlayerState extends State<YomiWebPlayer> {
     });
   }
 
+  /// What the page says is only a claim.
+  static num _number(List<dynamic> a, int i) {
+    final v = i < a.length ? a[i] : null;
+    return v is num && v.isFinite ? v : 0;
+  }
+
+  static bool _flag(List<dynamic> a, int i) => i < a.length && a[i] == true;
+
+  void _onInfo(List<dynamic> a) {
+    if (a.length < 2) return;
+    final v = a[1];
+    switch (a.first) {
+      case 'lines' when v is List:
+        _engine.reportLines([for (final l in v.take(12)) '$l']);
+      case 'tracks' when v is List:
+        _engine.reportTracks([
+          for (final t in v.take(80))
+            if (t is List && t.length > 2) ('${t[0]}', '${t[1]}', t[2] == 1),
+        ]);
+      case 'stats':
+        if (_engine.stats.value != null) {
+          _engine.stats.value =
+              '${Uri.tryParse(_url)?.host ?? ''} – ${_cur.quality}\n$v';
+        }
+    }
+  }
+
+  void _post(String cmd) {
+    final c = _c;
+    if (c == null) return;
+    final js = "window.__yhCommand && window.__yhCommand('$cmd');";
+    // WebView2 ignores mediaPlaybackRequiresUserGesture. The viewer did press
+    // play, in the app: pass that on, or the video starts without sound.
+    final Future<dynamic> sent = Platform.isWindows && (cmd == 'play' || cmd == 'pip')
+        ? c.callDevToolsProtocolMethod(
+            methodName: 'Runtime.evaluate',
+            parameters: {'expression': js, 'userGesture': true},
+          )
+        : c.evaluateJavascript(source: js);
+    sent.catchError((_) => null);
+  }
+
+  /// The page's answer to 'pip' (Windows).
+  Future<void> _onPagePip(InAppWebViewController c, List<dynamic> a) async {
+    final state = a.isEmpty ? '' : '${a.first}';
+    if (state == 'click') {
+      for (final type in const ['mousePressed', 'mouseReleased']) {
+        await c.callDevToolsProtocolMethod(
+          methodName: 'Input.dispatchMouseEvent',
+          parameters: {
+            'type': type,
+            'x': _number(a, 2),
+            'y': _number(a, 3),
+            'button': 'left',
+            'clickCount': 1,
+          },
+        );
+      }
+    } else if (state == 'no' && mounted) {
+      AppLogger.log('[Trình phát web] Hình trong hình: ${a[1]}', logLevel: LogLevel.warning);
+      botToast(tr('Không bật được Hình trong hình: {p0}', {'p0': '${a[1]}'}), second: 3);
+    }
+  }
+
+  Future<void> _pip() async {
+    if (Platform.isAndroid) {
+      if (!_pipSupported) {
+        ScaffoldMessenger.of(context).showSnackBar(
+          SnackBar(
+            content: Text(
+              tr('Máy này chưa có Hình trong hình của hệ thống (cần Android 8.0+). Hãy dùng máy chủ phát bằng trình phát YomiHub để có cửa sổ nổi.'),
+            ),
+          ),
+        );
+        return;
+      }
+      _post('fill');
+      final ok = await YomiWebPip.enter();
+      if (!ok && !_engine.showsFilm) _post('unfill');
+    } else {
+      // Windows (WebView2): the browser's own floating PiP window
+      _post('pip');
+    }
+  }
+
+  bool _sameSite(String a, String b) {
+    String root(String u) {
+      final h = Uri.tryParse(u)?.host ?? '';
+      final p = h.split('.');
+      const shared = {'com', 'net', 'org', 'edu', 'gov', 'co', 'ac', 'info'};
+      final n =
+          p.length >= 3 && p.last.length == 2 && shared.contains(p[p.length - 2])
+          ? 3
+          : 2;
+      return p.length >= n ? p.sublist(p.length - n).join('.') : h;
+    }
+
+    return root(a) == root(b);
+  }
+
   @override
-  void dispose() {
-    _silent?.cancel();
-    _hide?.cancel();
-    _afterPip?.cancel();
-    HardwareKeyboard.instance.removeHandler(_onRemoteKey);
-    _playFocus.dispose();
-    _finder?.close();
-    YomiWebPip.inPip.removeListener(_onPip);
-    // leaving the web player: the app must not go into PiP on Home any more
-    YomiWebPip.setup(auto: false);
-    SystemChrome.setPreferredOrientations(DeviceOrientation.values);
-    SystemChrome.setEnabledSystemUIMode(SystemUiMode.edgeToEdge);
-    // 0.4.3: the last known position is written when leaving (it was only
-    // saved every few seconds, so the end of the session was lost), the
-    // episode is marked as watched only when really watched (≥ 85 %, it used
-    // to be after 3 minutes of any playback) and History is updated like the
-    // native player does (History tab / Comic-Anime-Novel history in sync).
-    _saveNow(force: true);
-    _touchHistory(_watch.elapsed.inSeconds);
-    _bar.dispose();
-    super.dispose();
+  Widget build(BuildContext context) {
+    if (!_listsReady) return const ColoredBox(color: Colors.black);
+    final block = _block;
+    return ColoredBox(
+      color: Colors.black,
+      // With a remote the keys stay with the bar; the page would keep them.
+      child: ExcludeFocus(
+        excluding: isTv,
+        child: InAppWebView(
+            key: ValueKey((_cur.url, _engine.reloads.value)),
+            // 0.6.5 (log 14, Windows 23/11 09:05 "Cannot create the
+            // InAppWebView instance!"): WebView2 refuses a second
+            // environment with other options in the same process – use the
+            // app's shared one like every other WebView screen.
+            webViewEnvironment: Platform.isWindows ? webViewEnvironment : null,
+            initialUrlRequest: URLRequest(
+              url: WebUri(_url),
+              headers: _cur.headers,
+            ),
+            initialSettings: InAppWebViewSettings(
+              mediaPlaybackRequiresUserGesture: false,
+              allowsInlineMediaPlayback: true,
+              allowsPictureInPictureMediaPlayback: true,
+              javaScriptCanOpenWindowsAutomatically: false,
+              supportMultipleWindows: true,
+              useWideViewPort: true,
+              transparentBackground: true,
+              useShouldOverrideUrlLoading: true,
+              // AdBlock lists (AdGuard, EasyList, ABPVN…) on sub-resources;
+              // the built-in ad hosts are also blocked natively
+              useShouldInterceptRequest:
+                  Platform.isAndroid
+                  ? block || widget.lookInside
+                  : Platform.isWindows && block,
+              contentBlockers: block ? YomiAdBlock.contentBlockers() : [],
+            ),
+            initialUserScripts: UnmodifiableListView([
+              // YomiHub 0.2.0: AVSub's player showed "Developer Tools đang
+              // mở" in the WebView (outer/inner size heuristics, debugger
+              // traps): make the page see a normal browser window.
+              UserScript(
+                source: _antiDevtoolsScript,
+                injectionTime: UserScriptInjectionTime.AT_DOCUMENT_START,
+                forMainFrameOnly: false,
+              ),
+              if (widget.lookInside && YomiWebStream.canLookInto(_url))
+                UserScript(
+                  source: YomiWebStream.script,
+                  injectionTime: UserScriptInjectionTime.AT_DOCUMENT_START,
+                  forMainFrameOnly: false,
+                ),
+              UserScript(
+                source: _frameScript,
+                injectionTime: UserScriptInjectionTime.AT_DOCUMENT_END,
+                forMainFrameOnly: false,
+              ),
+              if (block)
+                UserScript(
+                  source: YomiAdBlock.pageScript(YomiAdBlock.hostOf(_url)),
+                  injectionTime: UserScriptInjectionTime.AT_DOCUMENT_END,
+                  forMainFrameOnly: false,
+                ),
+            ]),
+            onWebViewCreated: (c) {
+              _c = c;
+              _look(c);
+              YomiAdBlock.attach(c);
+              c.addJavaScriptHandler(
+                handlerName: 'yhPos',
+                callback: (a) {
+                  if (!mounted || _c != c) return null;
+                  _engine.report(
+                    at: _number(a, 0).toDouble(),
+                    total: _number(a, 1).toDouble(),
+                    paused: _flag(a, 2),
+                    ended: _flag(a, 3),
+                    waiting: _flag(a, 4),
+                    loaded: _number(a, 5).toDouble(),
+                  );
+                  return null;
+                },
+              );
+              c.addJavaScriptHandler(
+                handlerName: 'yhInfo',
+                callback: (a) {
+                  if (mounted && _c == c) _onInfo(a);
+                  return null;
+                },
+              );
+              c.addJavaScriptHandler(
+                handlerName: 'yhPip',
+                callback: (a) {
+                  if (Platform.isWindows && mounted && _c == c) {
+                    _onPagePip(c, a).catchError((_) {});
+                  }
+                  return null;
+                },
+              );
+              c.addJavaScriptHandler(
+                handlerName: 'yhSize',
+                callback: (a) {
+                  if (!mounted || _c != c) return null;
+                  final w = _number(a, 0), h = _number(a, 1);
+                  if (w <= 0 || h <= 0) return null;
+                  _engine.reportSize(w.round(), h.round());
+                  YomiWebPip.setup(
+                    auto: YomiPip.autoEnter && _pipSupported,
+                    w: w.round(),
+                    h: h.round(),
+                  );
+                  return null;
+                },
+              );
+            },
+            shouldInterceptRequest: (c, r) async {
+              final blocked = YomiAdBlock.intercept(_url, r.url.toString());
+              if (blocked == null && Platform.isAndroid) {
+                _finder?.onRequest(r.url.toString(), r.headers);
+              }
+              return blocked;
+            },
+            onCreateWindow: (c, a) async => false, // no pop-ups
+            shouldOverrideUrlLoading: (c, a) async {
+              final u = a.request.url?.toString() ?? '';
+              if (!a.isForMainFrame) {
+                return block && YomiAdBlock.isAd(u)
+                    ? NavigationActionPolicy.CANCEL
+                    : NavigationActionPolicy.ALLOW;
+              }
+              if ((block && YomiAdBlock.isAd(u)) || !_sameSite(u, _url)) {
+                return NavigationActionPolicy.CANCEL;
+              }
+              return NavigationActionPolicy.ALLOW;
+            },
+            onLoadStop: (c, u) async {
+              try {
+                await c.evaluateJavascript(source: _frameScript);
+                if (block) {
+                  await c.evaluateJavascript(
+                    source: YomiAdBlock.pageScript(YomiAdBlock.hostOf(_url)),
+                  );
+                }
+                _post('play');
+              } catch (error) {
+                AppLogger.log(
+                  'Web player script failed: $error',
+                  logLevel: LogLevel.warning,
+                );
+              }
+            },
+            onReceivedError: (c, r, e) {
+              if (r.isForMainFrame ?? false) {
+                AppLogger.log(
+                  'Web player ${_cur.quality} ${r.url}: ${e.description}',
+                  logLevel: LogLevel.error,
+                );
+              }
+            },
+          ),
+      ),
+    );
   }
 
   /// Runs in every frame (the site page and the player iframes). It starts
@@ -492,6 +630,39 @@ class _YomiWebPlayerState extends State<YomiWebPlayer> {
   // A parent with a transform, a filter or paint containment holds a fixed
   // child inside its own box, so the video covered only a part of the PiP
   // window on YouTube's mobile page: the parents are neutralised meanwhile.
+  // What the player asked for. The page may put another video in place at any
+  // time, so it is applied again and again; a frame opened later gets it too.
+  var want = { fill: false, fit: 'contain', rate: 0, vol: -1, mute: false, sharp: 0, stats: false, track: -2 };
+  function fitOf(v) {
+    var c = want.fit;
+    if (c === 'scaleDown') return 'scale-down';
+    if (c !== 'fitWidth' && c !== 'fitHeight') return c;
+    var wide = v && v.videoWidth / v.videoHeight >= innerWidth / innerHeight;
+    return (c === 'fitWidth') === !!wide ? 'contain' : 'cover';
+  }
+  // Sharpens the picture: the browser's stand-in for mpv's shaders.
+  function sharpen() {
+    var old = document.getElementById('yh-sharp-box');
+    if (old && old.getAttribute('data-k') === String(want.sharp)) return;
+    if (old) old.parentNode.removeChild(old);
+    if (!want.sharp) return;
+    var k = want.sharp, ns = 'http://www.w3.org/2000/svg';
+    var svg = document.createElementNS(ns, 'svg'), fl = document.createElementNS(ns, 'filter'), m = document.createElementNS(ns, 'feConvolveMatrix');
+    svg.id = 'yh-sharp-box';
+    svg.setAttribute('data-k', String(k));
+    svg.setAttribute('width', '0'); svg.setAttribute('height', '0');
+    svg.setAttribute('style', 'position:absolute');
+    fl.id = 'yh-sharp';
+    fl.setAttribute('color-interpolation-filters', 'sRGB');
+    m.setAttribute('order', '3');
+    m.setAttribute('preserveAlpha', 'true');
+    m.setAttribute('kernelMatrix', [0, -k, 0, -k, 1 + 4 * k, -k, 0, -k, 0].join(' '));
+    fl.appendChild(m); svg.appendChild(fl); document.documentElement.appendChild(svg);
+  }
+  function look(v) {
+    sharpen();
+    return 'video[data-yh-fill="video"]{object-fit:' + fitOf(v) + '!important;filter:' + (want.sharp ? 'url("#yh-sharp")' : 'none') + '!important}';
+  }
   var FILL_VIDEO = 'html,body{overflow:hidden!important;background:#000!important}'
     + 'body *{visibility:hidden!important}'
     + '[data-yh-fill="up"]{transform:none!important;translate:none!important;scale:none!important;rotate:none!important;'
@@ -504,19 +675,22 @@ class _YomiWebPlayerState extends State<YomiWebPlayer> {
     + 'max-width:none!important;max-height:none!important;margin:0!important;transform:none!important;'
     + 'transition:none!important;opacity:1!important;z-index:2147483647!important;background:#000!important;object-fit:contain!important}';
   var FILL_FRAME = 'iframe{position:fixed!important;inset:0!important;width:100vw!important;height:100vh!important;z-index:2147483647!important;border:0!important}';
-  var fillStyle = null, fillMarked = [], filmFrame = null;
+  var fillStyle = null, fillMarked = [], filmFrame = null, filled = null, filmAt = 0, pageAsked = false;
   function fill(on) {
     fillMarked.forEach(function (e) { e.removeAttribute('data-yh-fill'); });
     fillMarked = [];
-    // 0.7.6: a film embedded from another page keeps the whole view to itself.
-    if (!on && !filmFrame) { if (fillStyle) fillStyle.textContent = ''; return; }
-    var v = (on && (first(sized) || videos()[0])) || filmFrame;
+    filled = null;
+    // 0.7.6: a film embedded from another page keeps the whole view to itself,
+    // unless the viewer asked for the page.
+    if (!on && (!filmFrame || pageAsked)) { if (fillStyle) fillStyle.textContent = ''; return; }
+    var v = (on && (filmFrame || first(sized) || videos()[0])) || filmFrame;
+    if (on) filled = v;
     if (!fillStyle) { fillStyle = document.createElement('style'); (document.head || document.documentElement).appendChild(fillStyle); }
     for (var e = v; e; e = e.parentElement) {
       e.setAttribute('data-yh-fill', e === v ? 'video' : 'up');
       fillMarked.push(e);
     }
-    fillStyle.textContent = v ? FILL_VIDEO : FILL_FRAME;
+    fillStyle.textContent = v ? FILL_VIDEO + (v.tagName === 'VIDEO' ? look(v) : '') : FILL_FRAME;
   }
   // The frame a message came from; it may sit deeper than one level.
   function frameOf(w) {
@@ -531,9 +705,13 @@ class _YomiWebPlayerState extends State<YomiWebPlayer> {
   function filmIn(w) {
     if (first(sized)) return;
     var f = frameOf(w);
-    if (!f || f === filmFrame) return;
+    if (!f) return;
+    if (f === filmFrame) { filmAt = Date.now(); return; }
+    // Two long videos: the one that is running keeps its place.
+    if (filmFrame && Date.now() - filmAt < 5000) return;
     filmFrame = f;
-    fill(false);
+    filmAt = Date.now();
+    fill(want.fill);
   }
   function forward(msg) {
     list('iframe').forEach(function (f) { try { f.contentWindow.postMessage(msg, '*'); } catch (e) {} });
@@ -542,16 +720,67 @@ class _YomiWebPlayerState extends State<YomiWebPlayer> {
   var pendingSeek = 0;
   function pos() {
     // The page put another player there: show the page again.
-    if (filmFrame && !document.documentElement.contains(filmFrame)) { filmFrame = null; fill(false); }
+    if (filmFrame && !document.documentElement.contains(filmFrame)) { filmFrame = null; fill(want.fill); }
     // An advert in the same <video> is not the episode (YouTube).
     if (document.querySelector('.ad-showing')) return;
     var v = first(timed);
     if (!v) return;
     if (pendingSeek > 0 && v.readyState >= 1) { try { v.currentTime = pendingSeek; } catch (e) {} pendingSeek = 0; }
-    if (isTop) { try { window.flutter_inappwebview.callHandler('yhPos', v.currentTime, v.duration, v.paused, v.ended); } catch (e) {} }
-    else { try { window.top.postMessage({ yh: 'pos', t: v.currentTime, d: v.duration, p: v.paused, e: v.ended }, '*'); } catch (e) {} }
+    settle(v);
+    var wait = v.readyState < 3 && !v.paused && !v.ended, end = 0;
+    try { for (var i = 0; i < v.buffered.length; i++) if (v.buffered.start(i) <= v.currentTime + 1) end = Math.max(end, v.buffered.end(i)); } catch (e) {}
+    if (isTop) {
+      // The page's own short clip next to the film.
+      if (!(filmFrame && v.duration < 60)) { try { window.flutter_inappwebview.callHandler('yhPos', v.currentTime, v.duration, v.paused, v.ended, wait, end); } catch (e) {} }
+    }
+    else { try { window.top.postMessage({ yh: 'pos', t: v.currentTime, d: v.duration, p: v.paused, e: v.ended, w: wait, b: end }, '*'); } catch (e) {} }
+    subtitles(v);
+    if (want.stats) numbers(v, end);
   }
-  setInterval(pos, 1000);
+  function settle(v) {
+    try {
+      if (want.rate && v.playbackRate !== want.rate) v.playbackRate = want.rate;
+      if (want.vol >= 0 && Math.abs(v.volume - want.vol) > 0.01) v.volume = want.vol;
+      if (want.mute && !v.muted) v.muted = true;
+    } catch (e) {}
+    if (want.fill && !filmFrame && filled !== v) fill(true);
+  }
+  function say(k, x) {
+    if (isTop) { try { window.flutter_inappwebview.callHandler('yhInfo', k, x); } catch (e) {} }
+    else { try { window.top.postMessage({ yh: 'info', k: k, x: x }, '*'); } catch (e) {} }
+  }
+  // The film covers what the site draws, so the app draws its subtitles.
+  var trackKey = '[]', lastLines = '';
+  function subtitles(v) {
+    var l = Array.prototype.slice.call(v.textTracks || []).filter(function (t) { return t.kind === 'subtitles' || t.kind === 'captions'; });
+    var key = JSON.stringify(l.map(function (t) { return [t.label, t.language]; }));
+    if (key !== trackKey) {
+      trackKey = key;
+      say('tracks', l.map(function (t) { return [t.label || t.language || '', t.language || '', t.mode !== 'disabled' ? 1 : 0]; }));
+    }
+    if (want.track < -1) return;
+    var out = [];
+    l.forEach(function (t, i) {
+      var mode = i === want.track ? 'hidden' : 'disabled';
+      if (t.mode !== mode) { try { t.mode = mode; } catch (e) {} }
+      if (i !== want.track || !t.activeCues) return;
+      for (var n = 0; n < t.activeCues.length; n++) {
+        String(t.activeCues[n].text || '').replace(/<[^>]*>/g, '').replace(/&nbsp;/g, ' ').replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/&amp;/g, '&')
+          .split('\n').forEach(function (s) { if (s.trim()) out.push(s.trim()); });
+      }
+    });
+    var now = out.join('\n');
+    if (now !== lastLines) { lastLines = now; say('lines', out); }
+  }
+  var numbersAt = 0;
+  function numbers(v, end) {
+    if (Date.now() - numbersAt < 1000) return;
+    numbersAt = Date.now();
+    var q = v.getVideoPlaybackQuality ? v.getVideoPlaybackQuality() : { totalVideoFrames: v.webkitDecodedFrameCount || 0, droppedVideoFrames: v.webkitDroppedFrameCount || 0 };
+    say('stats', v.videoWidth + ' × ' + v.videoHeight + '\n' + q.totalVideoFrames + ' / −' + q.droppedVideoFrames + '\n+' + Math.max(0, end - v.currentTime).toFixed(1) + ' s\n' + v.playbackRate + 'x · ' + Math.round(v.volume * 100) + '%' + (v.muted ? ' (0)' : ''));
+  }
+  window.addEventListener('resize', function () { if (want.fill && want.fit.indexOf('fit') === 0) fill(true); });
+  setInterval(pos, 250);
   document.addEventListener('play', pos, true);
   document.addEventListener('seeked', pos, true);
   document.addEventListener('pause', pos, true);
@@ -602,8 +831,25 @@ class _YomiWebPlayerState extends State<YomiWebPlayer> {
       return;
     }
     if (typeof c === 'string' && c.indexOf('speed:') === 0) {
-      videos().forEach(function (v) { try { v.playbackRate = parseFloat(c.slice(6)) || 1; } catch (e) {} });
+      want.rate = parseFloat(c.slice(6)) || 1;
+      videos().forEach(function (v) { try { v.playbackRate = want.rate; } catch (e) {} });
       forward({ yh: 'cmd', c: c });
+      return;
+    }
+    var cut = typeof c === 'string' ? c.indexOf(':') : -1, name = cut > 0 ? c.slice(0, cut) : '', arg = cut > 0 ? c.slice(cut + 1) : '';
+    if (name === 'fit' || name === 'volume' || name === 'mute' || name === 'sharp' || name === 'stats' || name === 'track') {
+      if (name === 'fit') want.fit = arg;
+      else if (name === 'volume') want.vol = Math.max(0, Math.min(1, parseFloat(arg)));
+      else if (name === 'mute') {
+        want.mute = arg === '1';
+        if (!want.mute) videos().forEach(function (v) { v.muted = false; });
+      }
+      else if (name === 'sharp') want.sharp = parseFloat(arg) || 0;
+      else if (name === 'stats') want.stats = arg === '1';
+      else want.track = parseInt(arg, 10);
+      if ((name === 'fit' || name === 'sharp') && want.fill) fill(true);
+      forward({ yh: 'cmd', c: c });
+      pos();
       return;
     }
     if (c === 'pause') {
@@ -626,7 +872,7 @@ class _YomiWebPlayerState extends State<YomiWebPlayer> {
       return;
     }
     if (c === 'play') { userPaused = false; tryPlay(true); }
-    else if (c === 'fill' || c === 'unfill') fill(c === 'fill');
+    else if (c === 'fill' || c === 'unfill') { want.fill = c === 'fill'; pageAsked = !want.fill; fill(want.fill); }
     else if (c === 'pip') {
       var v = first(sized);
       if (v && v.requestPictureInPicture) pip(v, true);
@@ -635,10 +881,13 @@ class _YomiWebPlayerState extends State<YomiWebPlayer> {
     forward({ yh: 'cmd', c: c });
   }
   window.__yhCommand = command;
+  var told = [];
   window.addEventListener('message', function (e) {
     var d = e.data;
     if (!d || typeof d !== 'object') return;
     if (d.yh === 'cmd') command(d.c);
+    else if (d.yh === 'want' && d.w) { want = d.w; if (want.fill) fill(true); }
+    else if (d.yh === 'info' && isTop) { if (!filmFrame || frameOf(e.source) === filmFrame) say(d.k, d.x); }
     else if (d.yh === 'size' && isTop) { try { window.flutter_inappwebview.callHandler('yhSize', d.w, d.h); } catch (x) {} }
     else if (d.yh === 'pip' && isTop) {
       // The click goes to the middle of the window: only for the frame there,
@@ -649,7 +898,9 @@ class _YomiWebPlayerState extends State<YomiWebPlayer> {
     else if (d.yh === 'pos' && isTop) {
       // A minute or longer and running: the film, not an advert.
       if (d.d >= 60 && !d.p) filmIn(e.source);
-      try { window.flutter_inappwebview.callHandler('yhPos', d.t, d.d, !!d.p, !!d.e); } catch (x) {}
+      if (told.indexOf(e.source) < 0) { told.push(e.source); try { e.source.postMessage({ yh: 'want', w: want }, '*'); } catch (x) {} }
+      if (filmFrame ? frameOf(e.source) !== filmFrame : (d.d < 60 && first(timed))) return;
+      try { window.flutter_inappwebview.callHandler('yhPos', d.t, d.d, !!d.p, !!d.e, !!d.w, d.b || 0); } catch (x) {}
     }
   });
   document.addEventListener('pause', function (e) { if (e.isTrusted && e.target && e.target.tagName === 'VIDEO' && started && document.visibilityState === 'visible') userPaused = true; }, true);
@@ -659,6 +910,186 @@ class _YomiWebPlayerState extends State<YomiWebPlayer> {
   document.addEventListener('canplay', function () { tryPlay(false); }, true);
   var iv = setInterval(function () { if (Date.now() - t0 > 30000) { clearInterval(iv); return; } if (!started) tryPlay(false); }, 700);
   tryPlay(false);
+  // 0.7.6: dismiss site resume dialogs (such as AVSub) by clicking continue
+  // once when both continue and start-over controls appear in the same box.
+  function watchResumeDialog() {
+    var RESUME_WORDS = ['xem tiếp', 'continue', 'resume'];
+    var RESET_WORDS = ['từ đầu', 'xem từ đầu', 'start over', 'from the beginning'];
+    var BLOCK_ASCII = /\b(?:ad|ads|login|log\s+in|sign\s+in|register|sign\s+up|verify|verification|captcha|cloudflare|human|robot|turnstile|recaptcha|hcaptcha|sponsor|sponsored|download|install)\b/i;
+    var BLOCK_VI = ['đăng nhập', 'đăng ký', 'xác minh', 'quảng cáo', 'tải ngay', 'tải xuống', 'cài đặt'];
+    var UNSAFE_SEL = 'input[type="password"],iframe[src*="challenges."],iframe[src*="captcha"],.cf-turnstile,.g-recaptcha,.h-captcha';
+    var BTN_SEL = 'button,[role="button"],a,input[type="button"],input[type="submit"],[onclick],[class*="btn"],[class*="button"]';
+    var CUTOFF_MS = 60000;
+    var seen = [];
+    var startAt = Date.now();
+    function norm(s) {
+      return String(s || '').replace(/\s+/g, ' ').replace(/^\s+|\s+$/g, '').toLowerCase();
+    }
+    function inList(text, arr) {
+      if (!text) return false;
+      for (var i = 0; i < arr.length; i++) {
+        if (text === arr[i]) return true;
+      }
+      return false;
+    }
+    function labelOf(el) {
+      var tag = (el.tagName || '').toUpperCase();
+      if (tag === 'INPUT') return norm(el.value);
+      return norm(el.textContent || el.innerText);
+    }
+    function isBlockedText(raw) {
+      var text = norm(raw);
+      if (!text) return false;
+      if (BLOCK_ASCII.test(text)) return true;
+      for (var i = 0; i < BLOCK_VI.length; i++) {
+        if (text.indexOf(BLOCK_VI[i]) !== -1) return true;
+      }
+      return false;
+    }
+    function attrText(el) {
+      var cls = typeof el.className === 'string' ? el.className : '';
+      var parts = [
+        el.id || '',
+        cls,
+        el.getAttribute ? (el.getAttribute('aria-label') || '') : '',
+        el.getAttribute ? (el.getAttribute('title') || '') : ''
+      ];
+      return parts.join(' ').replace(/[_-]+/g, ' ');
+    }
+    function isBlockedEl(el) {
+      return isBlockedText(attrText(el));
+    }
+    function isBlockedBox(box) {
+      if (isBlockedEl(box)) return true;
+      if (isBlockedText(box.textContent || box.innerText)) return true;
+      try {
+        if (box.querySelector && box.querySelector(UNSAFE_SEL)) return true;
+      } catch (e) {}
+      return false;
+    }
+    function isUnsafeAnchor(a) {
+      var target = a.getAttribute ? norm(a.getAttribute('target')) : '';
+      if (target === '_blank') return true;
+      if (!a.hasAttribute || !a.hasAttribute('href')) return false;
+      var raw = String(a.getAttribute('href') || '').replace(/^\s+|\s+$/g, '');
+      if (!raw) return false;
+      var low = raw.toLowerCase();
+      if (low.charAt(0) === '#') return false;
+      if (low.indexOf('javascript:') === 0) return false;
+      return true;
+    }
+    function hasUnsafeLink(el, stopAt) {
+      for (var cur = el; cur && cur !== document.body && cur !== document.documentElement; cur = cur.parentElement) {
+        if ((cur.tagName || '').toUpperCase() === 'A' && isUnsafeAnchor(cur)) return true;
+        if (cur === stopAt) break;
+      }
+      return false;
+    }
+    function isVisible(el) {
+      if (!el || el.nodeType !== 1) return false;
+      var r = el.getBoundingClientRect ? el.getBoundingClientRect() : null;
+      var w = r ? r.width : (el.offsetWidth || 0);
+      var h = r ? r.height : (el.offsetHeight || 0);
+      if (!(w > 0 && h > 0)) return false;
+      for (var cur = el; cur && cur.nodeType === 1; cur = cur.parentElement) {
+        var st = null;
+        try { st = window.getComputedStyle ? window.getComputedStyle(cur, null) : null; } catch (e) {}
+        if (st) {
+          if (st.display === 'none' || st.visibility === 'hidden' || st.visibility === 'collapse') return false;
+          if (st.opacity === '0' || parseFloat(st.opacity) === 0) return false;
+        }
+      }
+      return true;
+    }
+    function isDialogRole(el) {
+      if (!el || !el.getAttribute) return false;
+      var role = norm(el.getAttribute('role'));
+      return role === 'dialog' || role === 'alertdialog' || norm(el.getAttribute('aria-modal')) === 'true';
+    }
+    function pickBox(cont, reset) {
+      var minLen = labelOf(cont).length + labelOf(reset).length + 20;
+      var box = null;
+      var cur = cont.parentElement;
+      for (var depth = 0; cur && cur !== document.body && cur !== document.documentElement && depth < 12; depth++, cur = cur.parentElement) {
+        if (cur.contains && cur.contains(reset)) { box = cur; break; }
+      }
+      if (!box) return null;
+      while (box.parentElement && box.parentElement !== document.body && box.parentElement !== document.documentElement) {
+        if (isDialogRole(box)) break;
+        if (norm(box.textContent || box.innerText).length > minLen) break;
+        var up = box.parentElement;
+        var upLen = norm(up.textContent || up.innerText).length;
+        if (!isDialogRole(up) && upLen > 1500) break;
+        var hasChrome = false;
+        try { hasChrome = !!(up.querySelector && up.querySelector('header,nav')); } catch (e) {}
+        if (hasChrome) break;
+        box = up;
+      }
+      return box;
+    }
+    function isNativeBtn(el) {
+      var tag = (el.tagName || '').toUpperCase();
+      return tag === 'BUTTON' || tag === 'A' || tag === 'INPUT';
+    }
+    function keepControl(el, arr, words) {
+      var lbl = labelOf(el);
+      if (!inList(lbl, words)) return;
+      if (!isNativeBtn(el)) {
+        for (var p = el.parentElement; p && p !== document.body && p !== document.documentElement; p = p.parentElement) {
+          if (isNativeBtn(p) && labelOf(p) === lbl) return;
+        }
+      }
+      for (var i = arr.length - 1; i >= 0; i--) {
+        if (arr[i].contains && arr[i].contains(el)) arr.splice(i, 1);
+        else if (el.contains && el.contains(arr[i])) return;
+      }
+      arr.push(el);
+    }
+    function dismissOnce() {
+      var nodes = [];
+      try { nodes = Array.prototype.slice.call(document.querySelectorAll(BTN_SEL)); } catch (e) { return false; }
+      var contList = [];
+      var resetList = [];
+      for (var i = 0; i < nodes.length; i++) {
+        var el = nodes[i];
+        if (!el || el.nodeType !== 1) continue;
+        keepControl(el, contList, RESUME_WORDS);
+        keepControl(el, resetList, RESET_WORDS);
+      }
+      if (!contList.length || !resetList.length) return false;
+      for (var c = 0; c < contList.length; c++) {
+        var cont = contList[c];
+        if (cont.disabled) continue;
+        if (cont.getAttribute && norm(cont.getAttribute('aria-disabled')) === 'true') continue;
+        if (cont.getAttribute && cont.getAttribute('data-yh-resume-clicked') === '1') continue;
+        if (!isVisible(cont)) continue;
+        for (var r = 0; r < resetList.length; r++) {
+          var reset = resetList[r];
+          if (reset === cont) continue;
+          if ((cont.contains && cont.contains(reset)) || (reset.contains && reset.contains(cont))) continue;
+          if (!isVisible(reset)) continue;
+          var box = pickBox(cont, reset);
+          if (!box || box === document.body || box === document.documentElement) continue;
+          if (seen.indexOf(box) !== -1) continue;
+          if (box.getAttribute && box.getAttribute('data-yh-resume-clicked') === '1') continue;
+          if (!isVisible(box)) continue;
+          if (isBlockedBox(box) || isBlockedEl(cont) || hasUnsafeLink(cont, box)) continue;
+          seen.push(box);
+          try { if (box.setAttribute) box.setAttribute('data-yh-resume-clicked', '1'); } catch (e) {}
+          try { if (cont.setAttribute) cont.setAttribute('data-yh-resume-clicked', '1'); } catch (e) {}
+          try { cont.click(); } catch (e) {}
+          return true;
+        }
+      }
+      return false;
+    }
+    try { dismissOnce(); } catch (e) {}
+    var timer = setInterval(function () {
+      if (Date.now() - startAt >= CUTOFF_MS) { clearInterval(timer); return; }
+      try { dismissOnce(); } catch (e) {}
+    }, 800);
+  }
+  watchResumeDialog();
   // 0.7.6: an embedded player sometimes hangs the first time it is opened and
   // works the second time. It is loaded again once, never while the viewer is
   // busy with it or a check of the site is on screen.
@@ -677,588 +1108,76 @@ class _YomiWebPlayerState extends State<YomiWebPlayer> {
   }, 20000);
 })();
 """;
+}
 
-  // ───── YomiHub 0.1.9: resume position (every Film & Movie extension) ─────
-  bool _resumed = false;
-  int _lastSaveMs = 0;
+/// The player's own buttons over a page that is being looked at: before the
+/// film runs, or when the viewer asked for the page. They step aside after a
+/// while, since the site may have something of its own up there.
+class YomiWebPageBar extends StatefulWidget {
+  final Widget child;
+  const YomiWebPageBar({super.key, required this.child});
 
-  /// 0.4.3: the episode as stored now. The [Chapter] handed to the player
-  /// can be a stale copy from the episode list, so a position saved by the
-  /// previous session was not seen and playback restarted from 0.
-  Chapter get _fresh =>
-      (widget.episode.id != null
-          ? chapterRepository.findByIdSync(widget.episode.id!)
-          : null) ??
-      widget.episode;
+  @override
+  State<YomiWebPageBar> createState() => _YomiWebPageBarState();
+}
 
-  double _lastT = 0, _lastD = 0;
-  bool _playLogged = false;
+class _YomiWebPageBarState extends State<YomiWebPageBar> {
+  final _open = Stopwatch()..start();
+  bool _shown = true;
+  Timer? _hide;
 
-  void _saveNow({bool force = false}) {
-    if (_lastD <= 0 || _lastT <= 0) return;
-    if (!_resumed && _savedSec > 0 && _lastT < 5) return;
-    final now = DateTime.now().millisecondsSinceEpoch;
-    if (!force && now - _lastSaveMs < 4000) return;
-    _lastSaveMs = now;
-    final ep = _fresh
-      ..lastPageRead = (_lastT * 1000).round().toString()
-      ..duration = (_lastD * 1000).round().toString()
-      ..updatedAt = now;
-    if (_lastT >= _lastD * 0.85) ep.isRead = true;
-    YomiResumeStore.remember(
-      ep.id,
-      Duration(milliseconds: (_lastT * 1000).round()),
-      Duration(milliseconds: (_lastD * 1000).round()),
-    );
-    widget.episode
-      ..lastPageRead = ep.lastPageRead
-      ..duration = ep.duration
-      ..updatedAt = now
-      ..isRead = ep.isRead;
-    try {
-      chapterRepository.saveSync(ep);
-    } catch (e) {
-      AppLogger.logOnce(
-        'webpos:${ep.id}',
-        '[Trình phát web] Không lưu được vị trí đã xem của tập "${ep.name}": $e',
-        logLevel: LogLevel.error,
-      );
-    }
-  }
-
-  void _touchHistory(int elapsedSeconds) {
-    try {
-      final ep = _fresh;
-      final manga = ep.manga.value;
-      if (manga == null || manga.id == null) return;
-      manga.lastRead = DateTime.now().millisecondsSinceEpoch;
-      mangaRepository.save(manga);
-      final old = historyRepository.findFirstByMangaId(manga.id);
-      final h = (old ??
-              History(
-                mangaId: manga.id,
-                date: '',
-                itemType: manga.itemType,
-                chapterId: ep.id,
-              ))
-        ..chapterId = ep.id
-        ..chapter.value = ep
-        ..date = DateTime.now().millisecondsSinceEpoch.toString();
-      if (elapsedSeconds > 0) {
-        h.readingTimeSeconds = (h.readingTimeSeconds ?? 0) + elapsedSeconds;
-      }
-      historyRepository.save(h);
-    } catch (e) {
-      AppLogger.logOnce(
-        'webhist:${widget.episode.id}',
-        '[Trình phát web] Không cập nhật được Lịch sử: $e',
-        logLevel: LogLevel.warning,
-      );
-    }
-  }
-
-  /// Saved position of this episode in seconds (0 = from the start).
-  late double _savedSec = () {
-    final e = _fresh;
-    // The save made just before the hand-over may still be in the queue.
-    final ms =
-        widget.startAt?.inMilliseconds ??
-        int.tryParse(e.lastPageRead ?? '') ??
-        0;
-    final total = int.tryParse(e.duration ?? '') ?? 0;
-    if (ms < 10000) return 0.0;
-    if (total > 0 && ms > total * 0.95) return 0.0; // finished: start over
-    return ms / 1000;
-  }();
-
-  void _resumeOnce() {
-    if (_resumed) return;
-    _resumed = true;
-    final s = _savedSec;
-    if (s > 0) {
-      _post('seek:${s.toStringAsFixed(1)}');
-      ScaffoldMessenger.maybeOf(context)?.showSnackBar(
-        SnackBar(
-          duration: const Duration(seconds: 3),
-          content: Text(tr('Xem tiếp từ {p0}', {'p0': _fmt(s)})),
-        ),
-      );
-    }
-  }
-
-  static String _fmt(double s) {
-    final d = Duration(seconds: s.round());
-    final h = d.inHours, m = d.inMinutes % 60, sec = d.inSeconds % 60;
-    String two(int v) => v.toString().padLeft(2, '0');
-    return h > 0 ? '$h:${two(m)}:${two(sec)}' : '${two(m)}:${two(sec)}';
-  }
-
-  bool _endSeen = false;
-
-  /// What the page says is only a claim.
-  static num _number(List<dynamic> a, int i) {
-    final v = i < a.length ? a[i] : null;
-    return v is num && v.isFinite ? v : 0;
-  }
-
-  void _onPos(num t, num d, {bool paused = false, bool ended = false}) {
-    if (d <= 0 || t <= 0 || !d.isFinite || !t.isFinite) return;
-    _bar.value = (t.toDouble(), d.toDouble(), paused);
-    if (ended && !_endSeen && d > 120 && (_resumed || _savedSec <= 0)) {
-      _endSeen = true;
-      _lastT = t.toDouble();
-      _lastD = d.toDouble();
-      _saveNow(force: true);
-      if (widget.hasNext && (widget.autoNext?.call() ?? false)) {
-        widget.onNeighbour?.call(1);
-      }
-      return;
-    }
-    if (!_resumed && _savedSec > 0 && t < 5) return; // not resumed yet
-    if (!_playLogged && _lastT > 0 && t > _lastT) {
-      _playLogged = true;
-      AppLogger.log(
-        '[Trình phát web] Đang phát ở ${_fmt(t.toDouble())} – ${_cur.quality}',
-        logLevel: LogLevel.info,
-      );
-    }
-    _lastT = t.toDouble();
-    _lastD = d.toDouble();
-    _saveNow();
-  }
-
-  void _post(String cmd) {
-    final c = _c;
-    if (c == null) return;
-    final js = "window.__yhCommand && window.__yhCommand('$cmd');";
-    // WebView2 ignores mediaPlaybackRequiresUserGesture. The viewer did press
-    // play, in the app: pass that on, or the video starts without sound.
-    final Future<dynamic> sent = Platform.isWindows && (cmd == 'play' || cmd == 'pip')
-        ? c.callDevToolsProtocolMethod(
-            methodName: 'Runtime.evaluate',
-            parameters: {'expression': js, 'userGesture': true},
-          )
-        : c.evaluateJavascript(source: js);
-    sent.catchError((_) => null);
-  }
-
-  /// The page's answer to 'pip' (Windows).
-  Future<void> _onPagePip(InAppWebViewController c, List<dynamic> a) async {
-    final state = a.isEmpty ? '' : '${a.first}';
-    if (state == 'click') {
-      for (final type in const ['mousePressed', 'mouseReleased']) {
-        await c.callDevToolsProtocolMethod(
-          methodName: 'Input.dispatchMouseEvent',
-          parameters: {
-            'type': type,
-            'x': _number(a, 2),
-            'y': _number(a, 3),
-            'button': 'left',
-            'clickCount': 1,
-          },
-        );
-      }
-    } else if (state == 'no' && mounted) {
-      AppLogger.log('[Trình phát web] Hình trong hình: ${a[1]}', logLevel: LogLevel.warning);
-      botToast(tr('Không bật được Hình trong hình: {p0}', {'p0': '${a[1]}'}), second: 3);
-    }
-  }
-
-  Future<void> _pip() async {
-    if (Platform.isAndroid) {
-      if (!_pipSupported) {
-        ScaffoldMessenger.of(context).showSnackBar(
-          SnackBar(
-            content: Text(
-              tr('Máy này chưa có Hình trong hình của hệ thống (cần Android 8.0+). Hãy dùng máy chủ phát bằng trình phát YomiHub để có cửa sổ nổi.'),
-            ),
-          ),
-        );
-        return;
-      }
-      _post('fill');
-      setState(() => _ui = false);
-      final ok = await YomiWebPip.enter();
-      if (!ok) _post('unfill');
-    } else {
-      // Windows (WebView2): the browser's own floating PiP window
-      _post('pip');
-    }
-  }
-
-  /// Below the title and not at the bottom, where the site has its own bar.
-  Widget _controls(BuildContext context) {
-    Widget button(IconData icon, String tip, VoidCallback onTap) => IconButton(
-      tooltip: tip,
-      visualDensity: VisualDensity.compact,
-      icon: Icon(icon, color: Colors.white),
-      onPressed: () {
-        _autoHide();
-        onTap();
-      },
-    );
-    return ValueListenableBuilder(
-      valueListenable: _bar,
-      builder: (context, bar, _) {
-        final (t, d, paused) = bar;
-        final at = _drag ?? t;
-        return Row(
-          children: [
-            if (widget.hasPrevious)
-              button(
-                Icons.skip_previous,
-                context.l10n.previous(context.l10n.episode),
-                () => widget.onNeighbour?.call(-1),
-              ),
-            if (d > 0) button(Icons.replay_10, '-10 s', () => _post('skip:-10')),
-            IconButton(
-              focusNode: _playFocus,
-              autofocus: isTv,
-              tooltip: tr('Phát'),
-              icon: Icon(
-                d > 0 && !paused ? Icons.pause : Icons.play_arrow,
-                color: Colors.white,
-              ),
-              onPressed: () {
-                _autoHide();
-                _post(isTv || d > 0 ? 'toggle' : 'play');
-              },
-            ),
-            if (d > 0) button(Icons.forward_10, '+10 s', () => _post('skip:10')),
-            if (widget.hasNext)
-              button(
-                Icons.skip_next,
-                context.l10n.next_episode,
-                () => widget.onNeighbour?.call(1),
-              ),
-            if (d > 0) ...[
-              Text(
-                '${_fmt(at)} / ${_fmt(d)}',
-                style: const TextStyle(color: Colors.white, fontSize: 12),
-              ),
-              Expanded(
-                // The remote seeks with left and right while the bar is hidden.
-                child: ExcludeFocus(
-                  excluding: isTv,
-                  child: Slider(
-                    value: at.clamp(0, d),
-                    max: d,
-                    onChanged: (v) {
-                      _autoHide();
-                      setState(() => _drag = v);
-                    },
-                    onChangeEnd: (v) {
-                      _post('seek:${v.toStringAsFixed(1)}');
-                      _bar.value = (v, d, paused);
-                      setState(() => _drag = null);
-                    },
-                  ),
-                ),
-              ),
-              PopupMenuButton<double>(
-                tooltip: context.l10n.playback_speed,
-                initialValue: _speed,
-                onSelected: (v) {
-                  setState(() => _speed = v);
-                  _post('speed:$v');
-                },
-                itemBuilder: (_) => [
-                  for (final v in const [0.5, 0.75, 1.0, 1.25, 1.5, 1.75, 2.0])
-                    PopupMenuItem(value: v, child: Text('${v}x')),
-                ],
-                child: Padding(
-                  padding: const EdgeInsets.all(8),
-                  child: Text(
-                    '${_speed}x',
-                    style: const TextStyle(color: Colors.white),
-                  ),
-                ),
-              ),
-            ],
-          ],
-        );
-      },
-    );
-  }
-
-  bool _sameSite(String a, String b) {
-    String root(String u) {
-      final h = Uri.tryParse(u)?.host ?? '';
-      final p = h.split('.');
-      const shared = {'com', 'net', 'org', 'edu', 'gov', 'co', 'ac', 'info'};
-      final n =
-          p.length >= 3 && p.last.length == 2 && shared.contains(p[p.length - 2])
-          ? 3
-          : 2;
-      return p.length >= n ? p.sublist(p.length - n).join('.') : h;
-    }
-
-    return root(a) == root(b);
+  @override
+  void initState() {
+    super.initState();
+    _later();
   }
 
   @override
-  Widget build(BuildContext context) {
-    // YomiHub 0.1.9: the system Back key puts the video in PiP (Android)
-    final backPip = Platform.isAndroid && YomiPip.backToPip && _pipSupported && !YomiWebPip.inPip.value;
-    return PopScope(
-      canPop: !backPip,
-      onPopInvokedWithResult: (didPop, _) {
-        if (!didPop && backPip) _pip();
-      },
-      child: _page(context),
-    );
+  void dispose() {
+    _hide?.cancel();
+    super.dispose();
   }
 
-  Widget _page(BuildContext context) {
-    final block = _block;
-    return Scaffold(
-      backgroundColor: Colors.black,
-      body: MouseRegion(
-        // A mouse has no reason to click the invisible strip at the top.
-        onHover: isTv ? null : (_) => _onHover(),
-        child: Stack(
-        children: [
-          // With a remote the keys stay with the bar; the page would keep them.
-          ExcludeFocus(
-            excluding: isTv,
-            child: !_listsReady ? const SizedBox.expand() : InAppWebView(
-            key: ValueKey(_i),
-            // 0.6.5 (log 14, Windows 23/11 09:05 "Cannot create the
-            // InAppWebView instance!"): WebView2 refuses a second
-            // environment with other options in the same process – use the
-            // app's shared one like every other WebView screen.
-            webViewEnvironment: Platform.isWindows ? webViewEnvironment : null,
-            initialUrlRequest: URLRequest(
-              url: WebUri(_url),
-              headers: _cur.headers,
-            ),
-            initialSettings: InAppWebViewSettings(
-              mediaPlaybackRequiresUserGesture: false,
-              allowsInlineMediaPlayback: true,
-              allowsPictureInPictureMediaPlayback: true,
-              javaScriptCanOpenWindowsAutomatically: false,
-              supportMultipleWindows: true,
-              useWideViewPort: true,
-              transparentBackground: true,
-              useShouldOverrideUrlLoading: true,
-              // AdBlock lists (AdGuard, EasyList, ABPVN…) on sub-resources;
-              // the built-in ad hosts are also blocked natively
-              useShouldInterceptRequest:
-                  Platform.isAndroid
-                  ? block || widget.onStream != null
-                  : Platform.isWindows && block,
-              contentBlockers: block ? YomiAdBlock.contentBlockers() : [],
-            ),
-            initialUserScripts: UnmodifiableListView([
-              // YomiHub 0.2.0: AVSub's player showed "Developer Tools đang
-              // mở" in the WebView (outer/inner size heuristics, debugger
-              // traps): make the page see a normal browser window.
-              UserScript(
-                source: _antiDevtoolsScript,
-                injectionTime: UserScriptInjectionTime.AT_DOCUMENT_START,
-                forMainFrameOnly: false,
-              ),
-              if (widget.onStream != null && YomiWebStream.canLookInto(_url))
-                UserScript(
-                  source: YomiWebStream.script,
-                  injectionTime: UserScriptInjectionTime.AT_DOCUMENT_START,
-                  forMainFrameOnly: false,
-                ),
-              UserScript(
-                source: _frameScript,
-                injectionTime: UserScriptInjectionTime.AT_DOCUMENT_END,
-                forMainFrameOnly: false,
-              ),
-              if (block)
-                UserScript(
-                  source: YomiAdBlock.pageScript(YomiAdBlock.hostOf(_url)),
-                  injectionTime: UserScriptInjectionTime.AT_DOCUMENT_END,
-                  forMainFrameOnly: false,
-                ),
-            ]),
-            onWebViewCreated: (c) {
-              _c = c;
-              _look(c);
-              YomiAdBlock.attach(c);
-              c.addJavaScriptHandler(
-                handlerName: 'yhPos',
-                callback: (a) {
-                  if (!mounted || _c != c) return null;
-                  _onPos(
-                    _number(a, 0),
-                    _number(a, 1),
-                    paused: a.length > 2 && a[2] == true,
-                    ended: a.length > 3 && a[3] == true,
-                  );
-                  return null;
-                },
-              );
-              c.addJavaScriptHandler(
-                handlerName: 'yhPip',
-                callback: (a) {
-                  if (Platform.isWindows && mounted && _c == c) {
-                    _onPagePip(c, a).catchError((_) {});
-                  }
-                  return null;
-                },
-              );
-              c.addJavaScriptHandler(
-                handlerName: 'yhSize',
-                callback: (a) {
-                  if (!mounted || _c != c) return null;
-                  _resumeOnce();
-                  final w = _number(a, 0), h = _number(a, 1);
-                  if (w <= 0 || h <= 0) return null;
-                  YomiWebPip.setup(
-                    auto: YomiPip.autoEnter && _pipSupported,
-                    w: w.round(),
-                    h: h.round(),
-                  );
-                  return null;
-                },
-              );
-            },
-            shouldInterceptRequest: (c, r) async {
-              final blocked = YomiAdBlock.intercept(_url, r.url.toString());
-              if (blocked == null && Platform.isAndroid) {
-                _finder?.onRequest(r.url.toString(), r.headers);
-              }
-              return blocked;
-            },
-            onCreateWindow: (c, a) async => false, // no pop-ups
-            shouldOverrideUrlLoading: (c, a) async {
-              final u = a.request.url?.toString() ?? '';
-              if (!a.isForMainFrame) {
-                return block && YomiAdBlock.isAd(u)
-                    ? NavigationActionPolicy.CANCEL
-                    : NavigationActionPolicy.ALLOW;
-              }
-              if ((block && YomiAdBlock.isAd(u)) || !_sameSite(u, _url)) {
-                return NavigationActionPolicy.CANCEL;
-              }
-              return NavigationActionPolicy.ALLOW;
-            },
-            onLoadStop: (c, u) async {
-              try {
-                await c.evaluateJavascript(source: _frameScript);
-                if (block) {
-                  await c.evaluateJavascript(
-                    source: YomiAdBlock.pageScript(YomiAdBlock.hostOf(_url)),
-                  );
-                }
-                _post('play');
-              } catch (error) {
-                AppLogger.log(
-                  'Web player script failed: $error',
-                  logLevel: LogLevel.warning,
-                );
-              }
-            },
-            onReceivedError: (c, r, e) {
-              if (r.isForMainFrame ?? false) {
-                AppLogger.log(
-                  'Web player ${widget.servers[_i].quality} ${r.url}: ${e.description}',
-                  logLevel: LogLevel.error,
-                );
-              }
-            },
-          ),
-          ),
-          // tap strip at the top toggles the overlay
-          Positioned(
-            top: 0,
-            left: 0,
-            right: 0,
-            height: 36,
-            child: GestureDetector(
-              behavior: HitTestBehavior.translucent,
-              onTap: () {
-                setState(() => _ui = !_ui);
-                if (_ui) _autoHide();
-              },
-            ),
-          ),
-          if (_ui)
-            Positioned(
-              top: 0,
-              left: 0,
-              right: 0,
+  void _later() {
+    _hide?.cancel();
+    _hide = Timer(const Duration(seconds: 4), () {
+      if (!mounted) return;
+      // 0.7.5: a page that shows nothing left a black screen without a way back.
+      if (yhKeepWebBar(playing: false, waited: _open.elapsed)) return _later();
+      setState(() => _shown = false);
+    });
+  }
+
+  void _show() {
+    if (!_shown) setState(() => _shown = true);
+    _later();
+  }
+
+  @override
+  Widget build(BuildContext context) => Positioned(
+    top: 0,
+    left: 0,
+    right: 0,
+    child: MouseRegion(
+      onHover: (_) => _show(),
+      child: _shown || isTv
+          ? DecoratedBox(
+              decoration: const BoxDecoration(color: Colors.black54),
               child: SafeArea(
                 bottom: false,
-                child: Container(
-                  color: Colors.black54,
-                  padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 4),
-                  child: Column(
-                    mainAxisSize: MainAxisSize.min,
-                    children: [
-                  Row(
-                    children: [
-                      IconButton(
-                        icon: const Icon(Icons.arrow_back, color: Colors.white),
-                        onPressed: () => Navigator.pop(context),
-                      ),
-                      Expanded(
-                        child: Text(
-                          widget.episode.name ?? '',
-                          maxLines: 1,
-                          overflow: TextOverflow.ellipsis,
-                          style: const TextStyle(color: Colors.white),
-                        ),
-                      ),
-                      if (_stream != null)
-                        IconButton(
-                          tooltip: tr('Phát bằng trình phát của ứng dụng'),
-                          icon: const Icon(
-                            Icons.smart_display_outlined,
-                            color: Colors.white,
-                          ),
-                          onPressed: _toNative,
-                        ),
-                      if (YomiWebStream.canLookInto(_url))
-                        IconTheme(
-                          data: const IconThemeData(color: Colors.white),
-                          child: ChapterPageDownload(chapter: widget.episode),
-                        ),
-                      if (YomiPip.showButton)
-                        IconButton(
-                          tooltip: tr('Hình trong hình'),
-                          icon: const Icon(
-                            Icons.picture_in_picture_alt_outlined,
-                            color: Colors.white,
-                          ),
-                          onPressed: _pip,
-                        ),
-                      Flexible(
-                        child: SingleChildScrollView(
-                          scrollDirection: Axis.horizontal,
-                          child: Row(
-                            children: [
-                              for (var k = 0; k < widget.servers.length; k++)
-                                Padding(
-                                  padding: const EdgeInsets.only(left: 6),
-                                  child: ChoiceChip(
-                                    label: Text(widget.servers[k].quality),
-                                    selected: k == _i,
-                                    onSelected: (_) => _openServer(k),
-                                  ),
-                                ),
-                            ],
-                          ),
-                        ),
-                      ),
-                    ],
-                  ),
-                  _controls(context),
-                    ],
-                  ),
+                child: Material(
+                  type: MaterialType.transparency,
+                  child: widget.child,
                 ),
               ),
+            )
+          : GestureDetector(
+              behavior: HitTestBehavior.opaque,
+              onTap: _show,
+              child: const SizedBox(height: 28, width: double.infinity),
             ),
-        ],
-        ),
-      ),
-    );
-  }
+    ),
+  );
 }
 
 /// 0.7.5: whether the web player's bar must stay on screen. It leaves once the

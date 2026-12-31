@@ -1,3 +1,4 @@
+import 'package:mangayomi/yomihub/player/web_engine.dart';
 import 'package:mangayomi/yomihub/player/user_seek.dart';
 import 'package:mangayomi/yomihub/player/player_open_state.dart';
 // ignore_for_file: depend_on_referenced_packages
@@ -395,7 +396,8 @@ class _MobileControllerWidgetState
     return Stack(
       children: [
         Consumer(
-          builder: (context, ref, _) => ref.read(useLibassStateProvider)
+          builder: (context, ref, _) => ref.read(useLibassStateProvider) &&
+                    widget.videoController.player.platform is! YomiWebEngine
               ? const SizedBox.shrink()
               : Positioned(
                   child: CustomSubtitleView(

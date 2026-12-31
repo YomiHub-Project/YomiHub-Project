@@ -1,0 +1,524 @@
+import 'dart:async';
+import 'dart:convert';
+import 'dart:io';
+import 'dart:typed_data';
+
+import 'package:flutter/foundation.dart';
+import 'package:flutter/painting.dart';
+import 'package:mangayomi/models/video.dart' as vid;
+import 'package:mangayomi/modules/anime/widgets/player_settings_sections.dart'
+    show ShadersSectionWidget;
+import 'package:mangayomi/services/http/m_client.dart';
+import 'package:mangayomi/utils/log/logger.dart';
+import 'package:mangayomi/yomihub/player/web_subtitles.dart';
+import 'package:media_kit/media_kit.dart';
+import 'package:media_kit_video/media_kit_video.dart';
+
+/// 0.7.6: the film of a web page as an engine of the app's own player.
+///
+/// It takes the film the way the Picture-in-Picture extensions do: not its
+/// address, which many sites hide, but the `<video>` element itself. That
+/// element fills the page, the page lies under the app's controls, and every
+/// command of the player goes to the element. One player screen, one set of
+/// buttons and settings for both kinds of servers.
+///
+/// The player screen speaks to `NativePlayer` in many places; what has no
+/// meaning in a page is ignored here.
+class YomiWebEngine extends PlatformPlayer implements NativePlayer {
+  YomiWebEngine({required super.configuration}) {
+    completer.complete();
+    videoControllerCompleter.complete();
+  }
+
+  /// Set by the page while it is on screen.
+  void Function(String command)? send;
+  Future<Uint8List?> Function()? capture;
+  Future<void> Function()? pictureInPicture;
+
+  /// The server to show; the page follows it.
+  final server = ValueNotifier<vid.Video?>(null);
+
+  /// Raised to load the page again.
+  final reloads = ValueNotifier<int>(0);
+
+  /// The film runs. Before that the page is on top: a site may ask something.
+  final film = ValueNotifier<bool>(false);
+
+  /// The viewer wants to see the page itself.
+  final pageAsked = ValueNotifier<bool>(false);
+
+  final inPip = ValueNotifier<bool>(false);
+  final shader = ValueNotifier<String>('');
+
+  /// Lines of the statistics box, null while it is off.
+  final stats = ValueNotifier<String?>(null);
+
+  /// A film the app's own engine can play was found in the page.
+  final found = ValueNotifier<vid.Video?>(null);
+
+  /// A button made with Lua runs inside mpv only.
+  VoidCallback? onUnsupported;
+
+  bool get showsFilm => film.value && !pageAsked.value;
+
+  /// A page has one sound; it can be turned off.
+  static final _sound = [
+    AudioTrack.auto(),
+    AudioTrack.no(),
+    const AudioTrack('web', 'Web', null),
+  ];
+
+  final _since = Stopwatch();
+  bool _closed = false;
+  double _speed = 1;
+  double? _volume;
+  bool _muted = false;
+  BoxFit _fit = BoxFit.contain;
+  DateTime? _soughtAt;
+
+  @override
+  bool get disposed => _closed;
+
+  void openServer(vid.Video video) {
+    if (_closed) return;
+    final again = server.value?.url == video.url;
+    film.value = false;
+    found.value = null;
+    _cues = const [];
+    _pageTracks = const [];
+    _since
+      ..reset()
+      ..start();
+    state = state.copyWith(
+      playing: false,
+      completed: false,
+      position: Duration.zero,
+      duration: Duration.zero,
+      buffering: true,
+      subtitle: const [],
+      tracks: Tracks(audio: _sound),
+      track: Track(audio: _sound.last),
+    );
+    playingController.add(false);
+    completedController.add(false);
+    durationController.add(Duration.zero);
+    bufferingController.add(true);
+    subtitleController.add(const []);
+    tracksController.add(state.tracks);
+    trackController.add(state.track);
+    if (again) {
+      reloads.value++;
+    } else {
+      server.value = video;
+    }
+  }
+
+  /// An advert in a page is short; the film is a minute or longer. A shorter
+  /// clip is taken once it has been the only thing there for a while.
+  static bool isFilm({
+    required double total,
+    required bool paused,
+    required Duration waited,
+  }) => !paused && (total >= 60 || waited > const Duration(seconds: 15));
+
+  /// What the page reports, about four times a second.
+  void report({
+    required double at,
+    required double total,
+    required bool paused,
+    bool ended = false,
+    bool waiting = false,
+    double loaded = 0,
+  }) {
+    if (_closed || total <= 0) return;
+    if (!film.value) {
+      if (!isFilm(total: total, paused: paused, waited: _since.elapsed)) return;
+      film.value = true;
+      _sendAll();
+    }
+    final position = _span(at), duration = _span(total), buffer = _span(loaded);
+    final sought = _soughtAt;
+    // The page still tells the old place for a moment after a seek.
+    final old =
+        sought != null &&
+        DateTime.now().difference(sought) < const Duration(milliseconds: 1500) &&
+        (position - state.position).abs() > const Duration(seconds: 4);
+    final done = ended && total > 120;
+    final before = state;
+    state = state.copyWith(
+      position: old ? null : position,
+      duration: duration,
+      buffer: buffer,
+      playing: !paused && !ended,
+      buffering: waiting,
+      completed: done,
+    );
+    if (before.duration != duration) durationController.add(duration);
+    if (!old && before.position != position) positionController.add(position);
+    if (before.buffer != buffer) bufferController.add(buffer);
+    if (before.playing != state.playing) playingController.add(state.playing);
+    if (before.buffering != waiting) bufferingController.add(waiting);
+    if (before.completed != done) completedController.add(done);
+    if (_cues.isNotEmpty) {
+      _show(cuesAt(_cues, state.position, delay: _delay, speed: _subSpeed));
+    }
+  }
+
+  void reportSize(int width, int height) {
+    if (_closed || width <= 0 || height <= 0) return;
+    if (state.width == width && state.height == height) return;
+    state = state.copyWith(width: width, height: height);
+    widthController.add(width);
+    heightController.add(height);
+  }
+
+  static Duration _span(double seconds) =>
+      Duration(milliseconds: (seconds * 1000).round());
+
+  void _sendAll() {
+    send?.call(showsFilm ? 'fill' : 'unfill');
+    send?.call('fit:${_fit.name}');
+    if (_speed != 1) send?.call('speed:$_speed');
+    final volume = _volume;
+    if (volume != null) send?.call('volume:${volume / 100}');
+    if (_muted) send?.call('mute:1');
+    _sendShader();
+    if (stats.value != null) send?.call('stats:1');
+  }
+
+  void askPage(bool on) {
+    pageAsked.value = on;
+    send?.call(showsFilm ? 'fill' : 'unfill');
+  }
+
+  void setFit(BoxFit fit) {
+    if (_fit == fit) return;
+    _fit = fit;
+    send?.call('fit:${fit.name}');
+  }
+
+  // ───── subtitles ─────
+
+  List<SubtitleTrack> _pageTracks = const [];
+  List<YhCue> _cues = const [];
+  Duration _delay = Duration.zero;
+  double _subSpeed = 1;
+  int _asked = 0;
+
+  /// Tracks of the page's video: label, language, and whether the site uses it.
+  void reportTracks(List<(String, String, bool)> tracks) {
+    if (_closed) return;
+    _pageTracks = [
+      for (final (i, t) in tracks.indexed)
+        SubtitleTrack(
+          'web$i',
+          t.$1.isEmpty ? null : t.$1,
+          t.$2.isEmpty ? null : t.$2,
+        ),
+    ];
+    state = state.copyWith(
+      tracks: Tracks(
+        audio: _sound,
+        subtitle: [SubtitleTrack.auto(), SubtitleTrack.no(), ..._pageTracks],
+      ),
+    );
+    tracksController.add(state.tracks);
+    final chosen = state.track.subtitle.id;
+    final kept = _pageTracks.indexWhere((t) => t.id == chosen);
+    final used = tracks.indexWhere((t) => t.$3);
+    final pick = kept >= 0 ? kept : used;
+    if (pick >= 0 && (chosen == 'auto' || kept >= 0)) {
+      unawaited(setSubtitleTrack(_pageTracks[pick]));
+    }
+  }
+
+  /// The lines the page's chosen track shows now; the app draws them.
+  void reportLines(List<String> lines) {
+    if (!_closed && _cues.isEmpty) _show(lines);
+  }
+
+  void _show(List<String> lines) {
+    if (listEquals(lines, state.subtitle)) return;
+    state = state.copyWith(subtitle: lines);
+    subtitleController.add(lines);
+  }
+
+  @override
+  Future<void> setSubtitleTrack(
+    SubtitleTrack track, {
+    bool synchronized = true,
+  }) async {
+    if (_closed) return;
+    final turn = ++_asked;
+    _cues = const [];
+    _show(const []);
+    state = state.copyWith(track: state.track.copyWith(subtitle: track));
+    trackController.add(state.track);
+    if (track.id == 'auto') return;
+    if (!track.uri && !track.data) {
+      send?.call(
+        'track:${track.id.startsWith('web') ? track.id.substring(3) : -1}',
+      );
+      return;
+    }
+    send?.call('track:-1');
+    try {
+      final text = track.data ? track.id : await _read(track.id);
+      final cues = await compute(parseSubtitles, text);
+      if (turn == _asked && !_closed) _cues = cues;
+      if (cues.isEmpty) throw const FormatException('không có dòng nào');
+    } catch (e) {
+      AppLogger.log(
+        '[Trình phát web] Không đọc được phụ đề ngoài "${track.title ?? ''}": $e',
+        logLevel: LogLevel.warning,
+      );
+    }
+  }
+
+  Future<String> _read(String where) async {
+    final List<int> bytes;
+    if (where.startsWith('http')) {
+      final answer = await MClient.init(
+        showCloudFlareError: false,
+      ).get(Uri.parse(where), headers: server.value?.headers);
+      if (answer.statusCode != 200) {
+        throw HttpException('HTTP ${answer.statusCode}');
+      }
+      bytes = answer.bodyBytes;
+    } else {
+      bytes = await File(
+        where.startsWith('file:') ? Uri.parse(where).toFilePath() : where,
+      ).readAsBytes();
+    }
+    return utf8.decode(bytes, allowMalformed: true);
+  }
+
+  // ───── commands of the player ─────
+
+  @override
+  Future<void> open(
+    Playable playable, {
+    bool play = true,
+    bool synchronized = true,
+  }) async {}
+
+  @override
+  Future<void> stop({
+    bool open = false,
+    bool notify = true,
+    bool synchronized = true,
+  }) => pause();
+
+  @override
+  Future<void> play({bool synchronized = true}) async => _run(true);
+
+  @override
+  Future<void> pause({bool synchronized = true}) async => _run(false);
+
+  @override
+  Future<void> playOrPause({
+    bool notify = true,
+    bool synchronized = true,
+  }) async => _run(!state.playing);
+
+  void _run(bool on) {
+    if (_closed) return;
+    send?.call(on ? 'play' : 'pause');
+    // The page confirms it a moment later.
+    if (!film.value || state.playing == on) return;
+    state = state.copyWith(playing: on);
+    playingController.add(on);
+  }
+
+  @override
+  Future<void> seek(Duration duration, {bool synchronized = true}) async {
+    if (_closed || !film.value) return;
+    var to = duration.isNegative ? Duration.zero : duration;
+    if (state.duration > Duration.zero && to > state.duration) {
+      to = state.duration;
+    }
+    _soughtAt = DateTime.now();
+    state = state.copyWith(position: to, completed: false);
+    positionController.add(to);
+    completedController.add(false);
+    _sendSeek(to);
+  }
+
+  void _sendSeek(Duration to) =>
+      send?.call('seek:${(to.inMilliseconds / 1000).toStringAsFixed(2)}');
+
+  @override
+  Future<void> setRate(double rate, {bool synchronized = true}) async {
+    if (_closed || rate <= 0) return;
+    _speed = rate;
+    send?.call('speed:$rate');
+    state = state.copyWith(rate: rate);
+    rateController.add(rate);
+  }
+
+  /// A page has no way above 100 % that keeps the sound of every site.
+  @override
+  Future<void> setVolume(double volume, {bool synchronized = true}) async {
+    if (_closed) return;
+    final to = volume.clamp(0.0, 100.0);
+    _volume = to;
+    send?.call('volume:${to / 100}');
+    state = state.copyWith(volume: to);
+    volumeController.add(to);
+  }
+
+  @override
+  Future<void> setAudioTrack(
+    AudioTrack track, {
+    bool synchronized = true,
+  }) async {
+    if (_closed) return;
+    state = state.copyWith(track: state.track.copyWith(audio: track));
+    trackController.add(state.track);
+    final off = track.id == 'no';
+    // Sound turned on without a click makes the browser pause the film, so
+    // only what was turned off here is turned on again.
+    if (off == _muted) return;
+    _muted = off;
+    send?.call('mute:${off ? 1 : 0}');
+  }
+
+  @override
+  Future<void> setVideoTrack(
+    VideoTrack track, {
+    bool synchronized = true,
+  }) async {}
+
+  @override
+  Future<Uint8List?> screenshot({
+    String? format = 'image/jpeg',
+    bool synchronized = true,
+    bool includeLibassSubtitles = false,
+  }) async => capture?.call();
+
+  @override
+  Future<int> get handle async => 0;
+
+  @override
+  Future<void> setProperty(
+    String property,
+    String value, {
+    bool waitForInitialization = true,
+  }) async {
+    switch (property) {
+      case 'pause':
+        _run(value != 'yes');
+      case 'speed':
+        await setRate(double.tryParse(value) ?? 1);
+      case 'volume':
+        await setVolume(double.tryParse(value) ?? 100);
+      case 'sub-delay':
+        _delay = _span(double.tryParse(value) ?? 0);
+      case 'sub-speed':
+        _subSpeed = (double.tryParse(value) ?? 1).clamp(0.1, 10);
+    }
+  }
+
+  @override
+  Future<String> getProperty(
+    String property, {
+    bool waitForInitialization = true,
+  }) async => '';
+
+  @override
+  Future<void> command(
+    List<String> command, {
+    bool waitForInitialization = true,
+  }) async {
+    if (_closed || command.length < 2) return;
+    final arg = command[1];
+    switch (command.first) {
+      case 'set':
+        if (command.length > 2) await setProperty(arg, command[2]);
+      case 'seek':
+        // The resume waits until the page really stands there.
+        final by = _span(double.tryParse(arg) ?? 0);
+        final absolute = command.length > 2 && command[2].contains('absolute');
+        _sendSeek(absolute ? by : state.position + by);
+      case 'script-message':
+        if (arg.startsWith('call_button')) {
+          onUnsupported?.call();
+          return;
+        }
+        shader.value = arg == 'clear_anime' ? '' : _shaderName(arg);
+        _shaderArg = arg == 'clear_anime' ? '' : arg;
+        _sendShader();
+      case 'script-binding':
+        final on = !arg.endsWith('toggle') || stats.value == null;
+        stats.value = on ? '…' : null;
+        send?.call('stats:${on ? 1 : 0}');
+    }
+  }
+
+  String _shaderArg = '';
+
+  static String _shaderName(String arg) => ShadersSectionWidget.shaderModes
+      .where((m) => m.$2 == arg)
+      .map((m) => m.$1)
+      .firstOrNull ??
+      '';
+
+  /// mpv's shaders cannot run in a page. A sharpening filter of the browser
+  /// stands in for them, stronger for the ones that do more.
+  void _sendShader() {
+    final amount = _shaderArg.isEmpty
+        ? 0
+        : _shaderArg.contains('_hq') || !_shaderArg.startsWith('set_anime')
+        ? 0.3
+        : 0.16;
+    send?.call('sharp:$amount');
+  }
+
+  @override
+  Future<void> dispose({bool synchronized = true}) async {
+    if (_closed) return;
+    send?.call('pause');
+    _closed = true;
+    send = null;
+    capture = null;
+    pictureInPicture = null;
+    await super.dispose();
+  }
+
+  // Whatever only mpv has.
+  @override
+  dynamic noSuchMethod(Invocation invocation) {
+    if (invocation.isGetter || invocation.isSetter) return null;
+    return Future<void>.value();
+  }
+}
+
+/// Takes the place of the native picture: the page draws the film itself.
+class YomiWebVideoController implements VideoController {
+  YomiWebVideoController(this.player);
+
+  @override
+  final Player player;
+
+  @override
+  final platform = Completer<PlatformVideoController>();
+
+  @override
+  final notifier = ValueNotifier<PlatformVideoController?>(null);
+
+  @override
+  final id = ValueNotifier<int?>(null);
+
+  @override
+  final rect = ValueNotifier<Rect?>(null);
+
+  @override
+  late final PictureInPictureController pictureInPicture =
+      PictureInPictureController.platform();
+
+  @override
+  Future<void> setSize({int? width, int? height}) async {}
+
+  @override
+  Future<void> get waitUntilFirstFrameRendered async {}
+}

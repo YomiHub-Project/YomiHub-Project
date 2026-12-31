@@ -1,3 +1,4 @@
+import 'package:mangayomi/yomihub/player/web_engine.dart';
 import 'package:mangayomi/yomihub/player/user_seek.dart';
 import 'package:mangayomi/yomihub/player/player_open_state.dart';
 import 'dart:async';
@@ -423,7 +424,8 @@ class _DesktopControllerWidgetState
       child: Stack(
         children: [
           Consumer(
-            builder: (context, ref, _) => ref.read(useLibassStateProvider)
+            builder: (context, ref, _) => ref.read(useLibassStateProvider) &&
+                    widget.videoController.player.platform is! YomiWebEngine
                 ? const SizedBox.shrink()
                 : Positioned(
                     child: CustomSubtitleView(
