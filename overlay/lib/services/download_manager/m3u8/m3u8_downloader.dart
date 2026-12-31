@@ -333,10 +333,27 @@ class M3u8Downloader {
 
   // Do not repeat the episode title: Windows directory enumeration can fail
   // on the resulting long path even when segment writes succeeded.
+  //
+  // 0.7.6: "2:" because up to 0.7.5 the last quality of a list was taken, not
+  // the best one. Pieces of the two must not end up in one film.
   String get _tempDir => path.join(
     path.dirname(fileName),
-    m3u8TempDirectoryName('${chapter.id}:$m3u8Url'),
+    m3u8TempDirectoryName('2:${chapter.id}:$m3u8Url'),
   );
+
+  Future<void> _dropOldPieces() async {
+    try {
+      final dir = Directory(
+        path.join(
+          path.dirname(fileName),
+          m3u8TempDirectoryName('${chapter.id}:$m3u8Url'),
+        ),
+      );
+      if (await dir.exists()) await dir.delete(recursive: true);
+    } catch (e) {
+      _log('Warning: Failed to clean up temporary directory: $e');
+    }
+  }
 
   /// Drops the segments kept for a later try, once another server has the film.
   Future<void> discardPartial() async {
@@ -358,6 +375,7 @@ class M3u8Downloader {
         throw M3u8DownloaderException('Playlist contains no media segments');
       }
       final tsList = [...video, ...audio];
+      await _dropOldPieces();
       // Not earlier: a server without a playlist left an empty folder behind.
       await Directory(tempDir).create(recursive: true);
       // A joining that was cut off (app closed) cannot be continued.
