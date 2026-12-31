@@ -55,7 +55,7 @@ class DataAndStorage extends ConsumerWidget {
     final backupEncryptionEnabled = ref.watch(backupEncryptionEnabledProvider);
     final missingLocation = !backupSync &&
         downloadLocationState.$2.isNotEmpty &&
-        !Directory(downloadLocationState.$2).existsSync();
+        !yhSafeDirExists(downloadLocationState.$2);
     final movedLocation = missingLocation ? yhMovedDrive(downloadLocationState.$2) : null;
     return Scaffold(
       appBar: AppBar(
@@ -105,6 +105,8 @@ class DataAndStorage extends ConsumerWidget {
                             ? tr('Không lập chỉ mục được (xem Nhật ký ứng dụng)')
                             : r.files == 0 && missingLocation
                             ? '${downloadLocationState.$2}\n${tr('Thư mục này không còn tồn tại (thẻ nhớ đã tháo hoặc đổi?) – chọn lại vị trí tải xuống.')}'
+                            : r.preserved && YomiDownloadIndex.lastFiles > 0
+                            ? tr('Không đọc được thư mục tải xuống – giữ nguyên {n} mục đã lưu', {'n': YomiDownloadIndex.lastFiles})
                             : r.files == 0
                             ? tr('Chưa thấy mục tải xuống nào trong {p0}', {'p0': r.folder})
                             : tr('Xong: {n} mục trên máy, thêm {a}, gỡ {r} ({s} giây)', {
@@ -536,7 +538,7 @@ class DataAndStorage extends ConsumerWidget {
                     final foreign = isForeignPlatformPath(custom, windows: Platform.isWindows);
                     final missing = custom.isNotEmpty &&
                         !foreign &&
-                        !Directory(custom).existsSync();
+                        !yhSafeDirExists(custom);
                     final shown = custom.isEmpty || foreign ? autoBackupLocation.$1 : custom;
                     // (dùng lại chuỗi đã dịch đủ 66 ngôn ngữ; đường dẫn lạ ghi trong ngoặc)
                     return Text(

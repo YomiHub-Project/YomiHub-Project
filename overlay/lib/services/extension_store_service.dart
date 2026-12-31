@@ -55,9 +55,9 @@ class ExtensionStoreService {
   static final Map<String, StoreFailure> lastFailure = {};
 
   /// Per-attempt timeouts of an index download (first try / the single retry).
-  /// Mutable only so tests do not wait 25+60 s.
-  static Duration indexTimeout = const Duration(seconds: 25);
-  static Duration indexRetryTimeout = const Duration(seconds: 60);
+  /// Mutable only so tests do not wait 10+15 s.
+  static Duration indexTimeout = const Duration(seconds: 10);
+  static Duration indexRetryTimeout = const Duration(seconds: 15);
 
   /// 0.5.7 (S1): true when [bytes] is an HTML page (Cloudflare "Just a moment",
   /// ISP block page, login/redirect page) instead of an index.

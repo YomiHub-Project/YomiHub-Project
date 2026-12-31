@@ -1,9 +1,60 @@
 import 'dart:async';
+import 'dart:io';
 
 import 'package:hive/hive.dart';
 import 'package:mangayomi/utils/log/logger.dart';
 import 'package:mangayomi/yomihub/player/resume_policy.dart';
 import 'package:mangayomi/yomihub/prefs/yomi_hive.dart';
+
+/// Whether [error] is a transient file-access lock (e.g. Windows errno 5
+/// "Access is denied" while OneDrive or antivirus scans the Hive file, or
+/// sharing/lock violation errno 32/33). POSIX errno 13 (permission denied)
+/// fails fast.
+bool yhIsTransientAccessError(Object error) {
+  if (error is PathAccessException) {
+    final code = error.osError?.errorCode;
+    return code == null ||
+        code == OSError.noErrorCode ||
+        code == 5 ||
+        code == 32 ||
+        code == 33;
+  }
+  if (error is FileSystemException) {
+    final code = error.osError?.errorCode;
+    if (code == 5 || code == 32 || code == 33) return true;
+    final msg = (error.osError?.message ?? error.message).toLowerCase();
+    return msg.contains('access is denied') ||
+        msg.contains('sharing violation') ||
+        msg.contains('used by another process');
+  }
+  return false;
+}
+
+/// Runs [action] with short exponential backoff when it throws a transient
+/// [PathAccessException] / [FileSystemException] (default: 4 attempts with
+/// delays 50 ms, 100 ms, 200 ms).
+Future<T> yhRetryOnAccessDenied<T>(
+  Future<T> Function() action, {
+  int maxAttempts = 4,
+  Duration initialDelay = const Duration(milliseconds: 50),
+  Future<void> Function(Duration)? wait,
+}) async {
+  final sleep = wait ?? (Duration d) => Future<void>.delayed(d);
+  var attempt = 0;
+  var delay = initialDelay;
+  while (true) {
+    attempt++;
+    try {
+      return await action();
+    } catch (e) {
+      if (attempt >= maxAttempts || !yhIsTransientAccessError(e)) {
+        rethrow;
+      }
+      await sleep(delay);
+      delay = Duration(milliseconds: delay.inMilliseconds * 2);
+    }
+  }
+}
 
 /// YomiHub 0.5.7 (U7 / FC39): the last watched position of every episode,
 /// kept in memory and in a small Hive box next to the Isar row.
@@ -20,6 +71,8 @@ class YomiResumeStore {
   static const maxEntries = 300;
 
   static final Map<int, ResumeMark> _mem = {};
+  static final Map<String, List<int>?> _pendingWrites = {};
+  static bool _flushing = false;
   static Box? _box;
   static Future<void>? _opening;
 
@@ -63,7 +116,11 @@ class YomiResumeStore {
         _mem.remove(int.tryParse('${e.$1}'));
       }
     }
-    if (stale.isNotEmpty) unawaited(box.deleteAll(stale).catchError((_) {}));
+    if (stale.isNotEmpty) {
+      unawaited(
+        yhRetryOnAccessDenied(() => box.deleteAll(stale)).catchError((_) {}),
+      );
+    }
   }
 
   static ResumeMark? peek(int? episodeId) =>
@@ -88,37 +145,60 @@ class YomiResumeStore {
       unawaited(ensureOpen());
       return;
     }
-    try {
-      unawaited(
-        box.put('$episodeId', mark.toList()).catchError((Object e) {
-          AppLogger.logOnce(
-            'resume-store-put',
-            '[Trình phát] Trình phát video không lưu đúng vị trí đã xem (bộ nhớ phụ): $e',
-            logLevel: LogLevel.warning,
-          );
-        }),
-      );
-    } catch (e) {
-      AppLogger.logOnce(
-        'resume-store-put',
-        '[Trình phát] Trình phát video không lưu đúng vị trí đã xem (bộ nhớ phụ): $e',
-        logLevel: LogLevel.warning,
-      );
-    }
+    _enqueueWrite('$episodeId', mark.toList());
   }
 
   static void forget(int? episodeId) {
     if (episodeId == null) return;
     _mem.remove(episodeId);
+    if (_box == null) return;
+    _enqueueWrite('$episodeId', null);
+  }
+
+  static void _enqueueWrite(String key, List<int>? value) {
+    _pendingWrites[key] = value;
+    if (_flushing) return;
+    _flushing = true;
+    unawaited(_drainWrites());
+  }
+
+  static Future<void> _drainWrites() async {
     try {
-      final f = _box?.delete('$episodeId');
-      if (f != null) unawaited(f.catchError((_) {}));
-    } catch (_) {}
+      while (_pendingWrites.isNotEmpty) {
+        final box = _box;
+        if (box == null) {
+          _pendingWrites.clear();
+          return;
+        }
+        final entry = _pendingWrites.entries.first;
+        _pendingWrites.remove(entry.key);
+        final value = entry.value;
+        try {
+          if (value == null) {
+            await yhRetryOnAccessDenied(() => box.delete(entry.key));
+          } else {
+            await yhRetryOnAccessDenied(() => box.put(entry.key, value));
+          }
+        } catch (e) {
+          if (value != null) {
+            AppLogger.logOnce(
+              'resume-store-put',
+              '[Trình phát] Trình phát video không lưu đúng vị trí đã xem (bộ nhớ phụ): $e',
+              logLevel: LogLevel.warning,
+            );
+          }
+        }
+      }
+    } finally {
+      _flushing = false;
+    }
   }
 
   /// Test hook.
   static void resetForTest() {
     _mem.clear();
+    _pendingWrites.clear();
+    _flushing = false;
     _box = null;
     _opening = null;
   }

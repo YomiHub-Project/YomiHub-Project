@@ -1,5 +1,6 @@
 import 'dart:async';
 import 'package:mangayomi/yomihub/extensions/ext_errors.dart';
+import 'package:mangayomi/yomihub/extensions/ext_update_failure_cache.dart';
 import 'package:mangayomi/yomihub/ireader/ireader_bridge.dart';
 import 'package:mangayomi/yomihub/vbook/vbook_bridge.dart';
 import 'package:mangayomi/yomihub/net/gh_mirror.dart';
@@ -123,13 +124,21 @@ Future<void> fetchSourcesList({
     // Fallback parsing for non-Mihon direct JSON lists (LNReader or custom format)
     try {
       var effectiveUrl = url;
-      var req = await GhMirror.get(http, Uri.parse(url));
+      var req = await GhMirror.get(
+        http,
+        Uri.parse(url),
+        timeout: ExtensionStoreService.indexTimeout,
+      );
       // 0.6.4 (Windows log 0.6.3: Schnitzel5/sugoi-modules 404): some repos
       // only publish index.json (or only index.min.json) – try the sibling
       // name before giving up.
       final sibling = yomiSiblingIndexUrl(url);
       if (req.statusCode == 404 && sibling != null) {
-        final alt = await GhMirror.get(http, Uri.parse(sibling));
+        final alt = await GhMirror.get(
+          http,
+          Uri.parse(sibling),
+          timeout: ExtensionStoreService.indexTimeout,
+        );
         if (alt.statusCode == 200 && alt.bodyBytes.isNotEmpty) {
           req = alt;
           effectiveUrl = sibling;
@@ -478,13 +487,25 @@ Future<void> fetchSourcesList({
         }
         if (autoUpdateExtensions &&
             (source.sourceCodeUrl ?? '').isNotEmpty &&
-            !IReaderBridge.isIReaderSource(source)) {
+            !IReaderBridge.isIReaderSource(source) &&
+            !YomiExtFailureCache.shouldSkip(source, repo: repoKey)) {
           try {
             await _updateSource(source, androidProxyServer, repo, itemType);
+            unawaited(YomiExtFailureCache.clear(source, repo: repoKey));
           } catch (e, st) {
             // YomiHub 0.2.1: a failed automatic update is an error in the
             // app log (it used to be a one-line "skipped" warning at most)
             _logUpdateFailure(source, repo, e, st, from: existingSource.version);
+            final isEncrypted = e is VBookEncryptedException ||
+                (e is YomiLoggedError && e.inner is VBookEncryptedException);
+            if (!isEncrypted) {
+              final isNet = e is TimeoutException || YomiExtErrors.isNetworkError(e);
+              await YomiExtFailureCache.recordFailure(
+                source,
+                repo: repoKey,
+                isNetwork: isNet,
+              );
+            }
             if (existingSource.versionLast != source.version) {
               await sourceRepository.save(
                 existingSource..versionLast = source.version,
@@ -492,9 +513,11 @@ Future<void> fetchSourcesList({
             }
           }
         } else {
-          await sourceRepository.save(
-            existingSource..versionLast = source.version,
-          );
+          if (existingSource.versionLast != source.version) {
+            await sourceRepository.save(
+              existingSource..versionLast = source.version,
+            );
+          }
         }
       } catch (e) {
         // one broken entry must not hide the rest of the repo
@@ -614,10 +637,21 @@ Future<void> _updateSource(
       service.dispose();
     }
   } else {
-    headers = await getIsolateService.get<Map<String, String>>(
-      source: source,
-      serviceType: 'getHeaders',
-    );
+    // 0.7.6 (Bato.to 0.0.12 getHeaders TypeError): mirror fetchHeadersDalvik so
+    // a broken getHeaders() never blocks installing or updating the extension.
+    try {
+      headers = await getIsolateService.get<Map<String, String>>(
+        source: source,
+        serviceType: 'getHeaders',
+      );
+    } catch (e) {
+      headers = {};
+      AppLogger.logOnce(
+        'ext-headers:${source.id ?? source.name}:${source.version ?? ''}',
+        '[Cập nhật tiện ích] "${source.name}" (${source.version ?? '?'}): getHeaders lỗi (${YomiExtErrors.short(e)}) – tiếp tục cài với header mặc định.',
+        logLevel: LogLevel.warning,
+      );
+    }
   }
 
   final existing =

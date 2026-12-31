@@ -330,6 +330,16 @@ Future<void> restoreBackup(
           .toList();
 
       final currentSettings = settingsRepository.currentOrNull;
+      List<History> preExistingHistory = const <History>[];
+      final preExistingOutsideManga = <int, Manga>{};
+      if (!merge && manga != null) {
+        preExistingHistory = await historyRepository.getAllAsync();
+        for (final m in await mangaRepository.getAllAsync()) {
+          if (!(m.favorite ?? false) && m.id != null) {
+            preExistingOutsideManga[m.id!] = m;
+          }
+        }
+      }
       Map<int, int>? restoredChapterIds;
       Map<int, int>? restoredMangaIds;
       Map<int, int>? restoredSourceIds;
@@ -383,6 +393,7 @@ Future<void> restoreBackup(
               () => mangaRepository.putAllSync(batch),
             ),
           );
+          Map<int, Chapter> chapterMap = const <int, Chapter>{};
           if (chapters != null) {
             await chapterRepository.writeTransaction(
               () => chapterRepository.clearSync(),
@@ -409,7 +420,7 @@ Future<void> restoreBackup(
             );
 
             final allChapters = await chapterRepository.getAllAsync();
-            final chapterMap = {
+            chapterMap = {
               for (var c in allChapters) c.id!: c,
             };
 
@@ -439,40 +450,6 @@ Future<void> restoreBackup(
               }
             }
 
-            await historyRepository.writeTransaction(
-              () => historyRepository.clearSync(),
-            );
-            if (history != null) {
-              final historyToPut = <History>[];
-              // 0.7.1 (rà mã r2 R-TB4): giữ mục Lịch Sử có chương đã mất khi
-              // bộ vẫn còn – màn Lịch Sử mới hiển thị được (yhBuildHistoryRows).
-              final restoredMangaIds = <int>{
-                for (final m in manga ?? const <Manga>[])
-                  if (m.id != null) m.id!,
-              };
-              for (var element in history) {
-                final chapter = chapterMap[element.chapterId];
-                if (chapter != null) {
-                  element.chapter.value = chapter;
-                  historyToPut.add(element);
-                } else if (element.mangaId != null &&
-                    restoredMangaIds.contains(element.mangaId)) {
-                  element.chapter.value = null;
-                  historyToPut.add(element);
-                }
-              }
-              await runRestoreInBatches<History>(
-                historyToPut,
-                batchSize: 350,
-                onBatch: (batch) => historyRepository.writeTransaction(() {
-                  historyRepository.putAllSync(batch);
-                  for (var element in batch) {
-                    element.chapter.saveSync();
-                  }
-                }),
-              );
-            }
-
             await updateRepository.writeTransaction(
               () => updateRepository.clearSync(),
             );
@@ -500,6 +477,49 @@ Future<void> restoreBackup(
                 }),
               );
             }
+          }
+
+          if (history != null) {
+            final restoredMangaIds = <int>{
+              for (final m in manga)
+                if (m.id != null) m.id!,
+            };
+            final historyToPut = yhSelectHistoryForReplaceRestore(
+              backupHistory: history,
+              preExistingHistory: preExistingHistory,
+              chapterMap: chapterMap,
+              restoredMangaIds: restoredMangaIds,
+            );
+            // Keep non-library Manga stubs referenced by preserved pre-existing
+            // outside-library History rows so the History tab can display them
+            // without adding them to the Library (favorite stays false).
+            final outsideMangaToKeep = <Manga>[
+              for (final id in {
+                for (final h in historyToPut)
+                  if (h.mangaId != null && !restoredMangaIds.contains(h.mangaId))
+                    h.mangaId!,
+              })
+                if (preExistingOutsideManga.containsKey(id))
+                  preExistingOutsideManga[id]!,
+            ];
+            if (outsideMangaToKeep.isNotEmpty) {
+              await mangaRepository.writeTransaction(
+                () => mangaRepository.putAllSync(outsideMangaToKeep),
+              );
+            }
+            await historyRepository.writeTransaction(
+              () => historyRepository.clearSync(),
+            );
+            await runRestoreInBatches<History>(
+              historyToPut,
+              batchSize: 350,
+              onBatch: (batch) => historyRepository.writeTransaction(() {
+                historyRepository.putAllSync(batch);
+                for (var element in batch) {
+                  element.chapter.saveSync();
+                }
+              }),
+            );
           }
 
         }
@@ -1385,6 +1405,63 @@ Future<void> restoreTachiBkBackup(
   unawaited(repoImport.whenComplete(keepAlive.close));
 }
 
+
+/// YomiHub 0.7.6: selects [History] rows to keep during a Replace ("Thay thế")
+/// restore. Preserves valid entries for series outside the Library (not in
+/// [restoredMangaIds]) from both the backup and pre-existing DB state, without
+/// duplicating entries or linking a reused chapter ID from another series.
+List<History> yhSelectHistoryForReplaceRestore({
+  required List<History>? backupHistory,
+  Iterable<History> preExistingHistory = const <History>[],
+  required Map<int, Chapter> chapterMap,
+  required Set<int> restoredMangaIds,
+}) {
+  final out = <History>[];
+  final seenIds = <int>{};
+  final seenPairs = <String>{};
+  final backupMangaIds = <int>{};
+
+  void addRow(History element, Chapter? validChapter) {
+    final id = element.id;
+    if (id != null && id > 0 && !seenIds.add(id)) return;
+    final mangaId = validChapter?.mangaId ?? element.mangaId;
+    final chapterId = element.chapterId;
+    if (mangaId != null && chapterId != null) {
+      if (!seenPairs.add('$mangaId|$chapterId')) return;
+    }
+    element.chapter.value = validChapter;
+    out.add(element);
+  }
+
+  for (final element in backupHistory ?? const <History>[]) {
+    final candidate = element.chapterId == null ? null : chapterMap[element.chapterId];
+    final validChapter = candidate != null &&
+            (element.mangaId == null || candidate.mangaId == element.mangaId)
+        ? candidate
+        : null;
+    final inLibrary = element.mangaId != null && restoredMangaIds.contains(element.mangaId);
+    final hasValidOutsideRef = (element.mangaId != null || element.chapterId != null) &&
+        yhHistoryMillis(element.date) != null;
+    if (validChapter != null || inLibrary || hasValidOutsideRef) {
+      final mangaId = validChapter?.mangaId ?? element.mangaId;
+      if (mangaId != null) backupMangaIds.add(mangaId);
+      addRow(element, validChapter);
+    }
+  }
+
+  for (final element in preExistingHistory) {
+    final mangaId = element.mangaId;
+    if (mangaId == null || restoredMangaIds.contains(mangaId)) continue;
+    if (backupMangaIds.contains(mangaId)) continue;
+    if (yhHistoryMillis(element.date) == null) continue;
+    final candidate = element.chapterId == null ? null : chapterMap[element.chapterId];
+    final validChapter =
+        candidate != null && candidate.mangaId == mangaId ? candidate : null;
+    addRow(element, validChapter);
+  }
+
+  return out;
+}
 
 /// YomiHub 0.7.1: runs a large restore list in bounded batches, yielding to the
 /// event loop between batches so Flutter can process frames and input instead

@@ -17,6 +17,7 @@ import 'package:mangayomi/modules/widgets/extension_server_warning_banner.dart';
 import 'package:mangayomi/eval/model/m_bridge.dart' show botToast;
 import 'package:mangayomi/utils/platform_utils.dart';
 import 'package:mangayomi/yomihub/extensions/extension_update_all.dart';
+import 'package:mangayomi/yomihub/vbook/vbook_bridge.dart';
 
 class ExtensionScreen extends ConsumerStatefulWidget {
   final ItemType itemType;
@@ -232,7 +233,10 @@ class _ExtensionScreenState extends ConsumerState<ExtensionScreen> {
                     onPressed: isUpdating
                         ? null
                         : () async {
-                            final targets = List<Source>.of(updateEntries);
+                            final targets = updateEntries
+                                .where((s) => !VBookBridge.isKnownEncrypted(s))
+                                .toList();
+                            if (targets.isEmpty) return;
                             final updateOne = _prepareUpdater(targets);
                             // Chạy tiếp ở nền kể cả khi người dùng rời màn này.
                             final result =

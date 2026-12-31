@@ -44,14 +44,17 @@ class _ExtensionListTileWidgetState
   bool get _sourceNotEmpty =>
       widget.source.sourceCode != null && widget.source.sourceCode!.isNotEmpty;
 
-  /// 0.5.0: author-encrypted vBook plugin (not installable here).
+  /// 0.5.0/0.7.6: author-encrypted vBook plugin (not installable/updatable here).
   bool get _vbookLocked =>
-      !_sourceNotEmpty && VBookBridge.isKnownEncrypted(widget.source);
+      (!_sourceNotEmpty || _updateAvailable) &&
+      VBookBridge.isKnownEncrypted(widget.source);
 
   Future<void> _handleSourceFetch() async {
     if (_vbookLocked) {
       final locked = VBookEncryptedException(widget.source.name ?? '');
-      YomiExtInstallLog.failed(widget.source, locked, engine: 'vbook');
+      if (VBookBridge.noteEncryptedLogOnce(widget.source)) {
+        YomiExtInstallLog.failed(widget.source, locked, engine: 'vbook');
+      }
       botToast(locked.toString(), second: 4);
       return;
     }
@@ -109,7 +112,7 @@ class _ExtensionListTileWidgetState
   /// install or update.
   void _onActionTap(BuildContext context) {
     if (_isLoading) return;
-    if (!_updateAvailable && _sourceNotEmpty) {
+    if (!_vbookLocked && !_updateAvailable && _sourceNotEmpty) {
       context.push('/extension_detail', extra: widget.source);
     } else {
       _handleSourceFetch();

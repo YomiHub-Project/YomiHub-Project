@@ -1918,6 +1918,51 @@ const yomiGithubProjects = <YomiGhGroup>[
       'https://github.com/Alishahryar1/free-claude-code',
     ]),
   ]),
+  // 0.7.6: bổ sung các repo Webview Video Player và dự án nguồn mở còn sống đã kiểm tra HTTP 200
+  YomiGhGroup('Webview Video Player & dự án bổ sung 0.7.6', [
+    YomiGhProject('Rubikal – awesome-video-webview (0.7.6)', [
+      'https://github.com/Rubikal/awesome-video-webview',
+    ]),
+    YomiGhProject('webviewtube (0.7.6)', [
+      'https://github.com/yh-luo/webviewtube',
+    ]),
+    YomiGhProject('VideoEnabledWebView (0.7.6)', [
+      'https://github.com/cprcrack/VideoEnabledWebView',
+    ]),
+    YomiGhProject(
+      'WebViewTvLive (0.7.6)',
+      ['https://github.com/hxh19950701/WebViewTvLive'],
+      scopeNote:
+          'Phạm vi: Chỉ tham khảo kiến trúc WebView phát video/TV toàn màn hình. Kho không khai báo giấy phép SPDX nên không sao chép mã nguồn.',
+    ),
+    YomiGhProject(
+      'Plyr (0.7.6)',
+      ['https://github.com/sampotts/plyr'],
+      scopeNote:
+          'Phạm vi: Chỉ tham khảo cơ chế dự phòng toàn màn hình CSS (kho đã ngừng phát triển tính năng, chỉ nhận bản vá bảo mật).',
+    ),
+    YomiGhProject('DPlayer (0.7.6)', [
+      'https://github.com/DIYgod/DPlayer',
+    ]),
+    YomiGhProject('Griffith (0.7.6)', [
+      'https://github.com/zhihu/griffith',
+    ]),
+    YomiGhProject('XGPlayer (0.7.6)', [
+      'https://github.com/bytedance/xgplayer',
+    ]),
+    YomiGhProject(
+      'Kotatsu-Redo (0.7.6)',
+      ['https://github.com/Kotatsu-Redo/Kotatsu-Redo'],
+      scopeNote:
+          'Phạm vi: Bản tiếp nối đang hoạt động của Kotatsu (kho gốc KotatsuApp/Kotatsu đã lưu trữ từ 11/2025).',
+    ),
+    YomiGhProject('VLC for Android (0.7.6)', [
+      'https://github.com/videolan/vlc-android',
+    ]),
+    YomiGhProject('Mihon (0.7.6)', [
+      'https://github.com/mihonapp/mihon',
+    ]),
+  ]),
 ];
 
 class GithubProjectsScreen extends StatefulWidget {

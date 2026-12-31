@@ -27,7 +27,18 @@ class DownloadIndexResult {
 
   /// The folder that was scanned.
   final String folder;
-  DownloadIndexResult(this.files, this.added, this.removed, this.took, this.folder);
+
+  /// True when the scan kept the previously cached file count because the
+  /// download root was unavailable/unreadable (or records remain on disk).
+  final bool preserved;
+  DownloadIndexResult(
+    this.files,
+    this.added,
+    this.removed,
+    this.took,
+    this.folder, {
+    this.preserved = false,
+  });
 }
 
 /// YomiHub 0.1.8: download index (Data & storage › "Lập chỉ mục tải xuống",
@@ -43,13 +54,116 @@ class DownloadIndexResult {
 ///  * records whose files were deleted outside the app are cleared, so
 ///    "Downloaded" filters and badges stay right.
 /// Runs after start-up (at most every 6 h) and from the settings button.
+/// Whether a Windows [path] needs the `\\?\` extended-length prefix:
+/// - any segment ends with `.` or space (excluding `.` and `..`), or
+/// - path length exceeds 248 characters (Win32 MAX_PATH directory limit).
+bool yhNeedsWinExtendedPath(String path, {bool? windows}) {
+  if (!(windows ?? Platform.isWindows)) return false;
+  if (path.isEmpty || path.startsWith(r'\\?\') || path.startsWith(r'\\.\')) {
+    return false;
+  }
+  final normalized = path.replaceAll('/', r'\');
+  if (normalized.length > 248) return true;
+  for (final seg in normalized.split(r'\')) {
+    if (seg.isEmpty || seg == '.' || seg == '..') continue;
+    if (RegExp(r'^[A-Za-z]:$').hasMatch(seg)) continue;
+    if (seg.endsWith('.') || seg.endsWith(' ')) return true;
+  }
+  return false;
+}
+
+/// Normalizes a Windows path with `\\?\` (or `\\?\UNC\` for UNC paths) when
+/// [yhNeedsWinExtendedPath] is true or [force] is set. Relative, empty,
+/// non-Windows, and already-prefixed paths are returned unchanged.
+String yhWinExtendedPath(String path, {bool force = false, bool? windows}) {
+  final isWin = windows ?? Platform.isWindows;
+  if (!isWin) return path;
+  if (path.isEmpty || path.startsWith(r'\\?\') || path.startsWith(r'\\.\')) {
+    return path;
+  }
+  if (!force && !yhNeedsWinExtendedPath(path, windows: true)) return path;
+  final backslashed = path.replaceAll('/', r'\');
+  if (backslashed.startsWith(r'\\')) {
+    final rest = backslashed.substring(2).replaceAll(RegExp(r'\\{2,}'), r'\');
+    if (rest.isEmpty) return path;
+    return r'\\?\UNC\' + rest;
+  }
+  if (RegExp(r'^[A-Za-z]:\\').hasMatch(backslashed) ||
+      RegExp(r'^[A-Za-z]:$').hasMatch(backslashed)) {
+    final drive = backslashed.substring(0, 2);
+    final tail = backslashed.length > 2
+        ? backslashed.substring(2).replaceAll(RegExp(r'\\{2,}'), r'\')
+        : r'\';
+    return r'\\?\' + drive + tail;
+  }
+  return path;
+}
+
+/// Synchronous directory existence check that never throws
+/// [FileSystemException] (e.g. Windows errno 21 "The device is not ready").
+/// Uses `\\?\` extended path on Windows when needed.
+bool yhSafeDirExists(
+  String path, {
+  bool Function(String)? exists,
+  bool? windows,
+}) {
+  final isWin = windows ?? Platform.isWindows;
+  final check = exists ?? (String d) => Directory(d).existsSync();
+  final candidate = isWin ? yhWinExtendedPath(path, windows: true) : path;
+  try {
+    return check(candidate);
+  } on FileSystemException {
+    if (candidate != path) {
+      try {
+        return check(path);
+      } on FileSystemException {
+        return false;
+      }
+    }
+    return false;
+  }
+}
+
+/// Whether a scan seeing [scannedFiles] should keep [previousFiles] instead of
+/// overwriting it with 0 (unmounted/removed drive, unreadable folder, or
+/// existing download records).
+bool yhShouldPreserveDownloadCount({
+  required int scannedFiles,
+  required int previousFiles,
+  required bool hasDownloadRecords,
+  required bool hasUnreadable,
+  required bool anyRootAccessible,
+}) {
+  if (scannedFiles > 0) return false;
+  if (!anyRootAccessible || hasUnreadable) return true;
+  return hasDownloadRecords && previousFiles > 0;
+}
+
+/// Returns the download count to keep after a scan pass.
+int yhResolvePersistedDownloadCount({
+  required int scannedFiles,
+  required int previousFiles,
+  required bool hasDownloadRecords,
+  required bool hasUnreadable,
+  required bool anyRootAccessible,
+}) =>
+    yhShouldPreserveDownloadCount(
+      scannedFiles: scannedFiles,
+      previousFiles: previousFiles,
+      hasDownloadRecords: hasDownloadRecords,
+      hasUnreadable: hasUnreadable,
+      anyRootAccessible: anyRootAccessible,
+    )
+        ? previousFiles
+        : scannedFiles;
+
 /// The chosen folder on another drive: a USB disk or a new partition table
 /// changes "E:" to "D:" and every download was gone (0.7.5). Null when the
 /// folder is still there or on no other drive.
 String? yhMovedDrive(String path, {bool Function(String)? exists, bool? windows}) {
   if (!(windows ?? Platform.isWindows)) return null;
   if (!RegExp(r'^[A-Za-z]:[\\/].').hasMatch(path)) return null;
-  final there = exists ?? (d) => Directory(d).existsSync();
+  bool there(String d) => yhSafeDirExists(d, exists: exists, windows: windows);
   if (there(path)) return null;
   for (var c = 0x43; c <= 0x5A; c++) {
     final other = String.fromCharCode(c) + path.substring(1);
@@ -131,17 +245,28 @@ class YomiDownloadIndex {
     List<String> unreadable, {
     bool? windows,
   }) async {
+    final isWin = windows ?? Platform.isWindows;
     Future<List<FileSystemEntity>> list(Directory d) async {
+      final targetPath = isWin ? yhWinExtendedPath(d.path, windows: true) : d.path;
       try {
-        return await d.list(followLinks: false).toList();
+        return await Directory(targetPath).list(followLinks: false).toList();
       } on FileSystemException catch (e) {
+        if (isWin && !d.path.startsWith(r'\\?\')) {
+          final extPath = yhWinExtendedPath(d.path, force: true, windows: true);
+          if (extPath != targetPath) {
+            try {
+              return await Directory(extPath).list(followLinks: false).toList();
+            } on FileSystemException catch (_) {}
+          }
+        }
         unreadable.add('${d.path}: ${e.osError?.message ?? e.message}');
         return const [];
       }
     }
 
     final index = <String, Map<String, String>>{};
-    if (!await downloads.exists()) return index;
+    final exists = await _dirExistsSafe(downloads, unreadable, windows: isWin);
+    if (!exists) return index;
     Future<void> source(String type, Directory src) async {
       for (final title in (await list(src)).whereType<Directory>()) {
         final names = index.putIfAbsent(
@@ -195,7 +320,12 @@ class YomiDownloadIndex {
       }
       final unreadable = <String>[];
       final index = <String, Map<String, String>>{};
+      var anyRootAccessible = false;
       for (final dir in await StorageProvider().getDownloadRoots()) {
+        final beforeErrors = unreadable.length;
+        final exists = await _dirExistsSafe(dir, unreadable);
+        if (exists) anyRootAccessible = true;
+        if (!exists || unreadable.length > beforeErrors) continue;
         for (final MapEntry(:key, :value) in (await scan(dir, unreadable)).entries) {
           (index[key] ??= {}).addAll(value);
         }
@@ -278,9 +408,19 @@ class YomiDownloadIndex {
       // permission not granted yet, SD card / OneDrive folder not mounted,
       // download location changed) must not wipe every "downloaded" mark.
       // Records are only cleared when the folder really holds downloads.
-      if (files == 0 && recorded.any((d) => d.isDownload == true)) {
+      final hasDownloadRecords = recorded.any((d) => d.isDownload == true);
+      final previousFiles = lastFiles;
+      final preserveCount = yhShouldPreserveDownloadCount(
+        scannedFiles: files,
+        previousFiles: previousFiles,
+        hasDownloadRecords: hasDownloadRecords,
+        hasUnreadable: unreadable.isNotEmpty,
+        anyRootAccessible: anyRootAccessible,
+      );
+      if (preserveCount) {
         AppLogger.log(
-          'Download index: ${root.path} is empty or unreadable – kept the records',
+          'Download index: ${root.path} is empty or unreadable – kept the records'
+          '${previousFiles > 0 ? ' and previous count ($previousFiles)' : ''}',
           logLevel: LogLevel.warning,
         );
       }
@@ -305,27 +445,76 @@ class YomiDownloadIndex {
       }
       added = toAdd.length;
       removed = toRemove.length;
+      final persistedFiles = yhResolvePersistedDownloadCount(
+        scannedFiles: files,
+        previousFiles: previousFiles,
+        hasDownloadRecords: hasDownloadRecords,
+        hasUnreadable: unreadable.isNotEmpty,
+        anyRootAccessible: anyRootAccessible,
+      );
       await YomiPrefs.set('downloadIndexAt', DateTime.now().millisecondsSinceEpoch);
-      await YomiPrefs.set('downloadIndexFiles', files);
+      if (!preserveCount) {
+        await YomiPrefs.set('downloadIndexFiles', persistedFiles);
+      }
       AppLogger.log(
-        'Download index: $files on disk, +$added, -$removed, ${sw.elapsedMilliseconds} ms',
+        'Download index: $files on disk${preserveCount && previousFiles > 0 ? ' (kept $previousFiles)' : ''}, +$added, -$removed, ${sw.elapsedMilliseconds} ms',
         logLevel: LogLevel.info,
       );
-      return DownloadIndexResult(files, added, removed, sw.elapsed, root.path);
+      return DownloadIndexResult(
+        files,
+        added,
+        removed,
+        sw.elapsed,
+        root.path,
+        preserved: preserveCount,
+      );
     } catch (e, st) {
       AppLogger.log('Download index failed: $e\n$st', logLevel: LogLevel.error);
       return null;
     }
   }
 
+  static Future<bool> _dirExistsSafe(
+    Directory dir,
+    List<String> unreadable, {
+    bool? windows,
+  }) async {
+    final isWin = windows ?? Platform.isWindows;
+    final targetPath = isWin ? yhWinExtendedPath(dir.path, windows: true) : dir.path;
+    try {
+      return await Directory(targetPath).exists();
+    } on FileSystemException catch (e) {
+      if (isWin && !dir.path.startsWith(r'\\?\')) {
+        final extPath = yhWinExtendedPath(dir.path, force: true, windows: true);
+        if (extPath != targetPath) {
+          try {
+            return await Directory(extPath).exists();
+          } on FileSystemException catch (e2) {
+            unreadable.add('${dir.path}: ${e2.osError?.message ?? e2.message}');
+            return false;
+          }
+        }
+      }
+      unreadable.add('${dir.path}: ${e.osError?.message ?? e.message}');
+      return false;
+    }
+  }
+
   /// Whether [path] is a file with content, or (with [folders]) a folder that
   /// holds at least one page. "Thumbs.db" or an empty file is not a download.
-  static Future<bool> _holdsDownload(String path, {required bool folders}) async {
+  static Future<bool> _holdsDownload(
+    String path, {
+    required bool folders,
+    bool? windows,
+  }) async {
+    final target = (windows ?? Platform.isWindows)
+        ? yhWinExtendedPath(path, windows: true)
+        : path;
     Future<bool> filled(File f) async => await f.length() > 0;
     try {
-      if (!await FileSystemEntity.isDirectory(path)) return await filled(File(path));
+      if (!await FileSystemEntity.isDirectory(target)) return await filled(File(target));
       if (!folders) return false;
-      await for (final e in Directory(path).list(followLinks: false)) {
+      await for (final e in Directory(target).list(followLinks: false)) {
         if (e is! File) continue;
         final ext = p.extension(e.path).toLowerCase();
         if ((isRecognizedImageFile(e.path) || _media.contains(ext)) && await filled(e)) return true;

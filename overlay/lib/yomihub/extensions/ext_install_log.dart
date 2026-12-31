@@ -4,6 +4,8 @@ import 'package:mangayomi/services/fetch_sources_list.dart'
 import 'package:mangayomi/utils/log/logger.dart';
 import 'package:mangayomi/yomihub/extensions/ext_errors.dart';
 import 'package:mangayomi/yomihub/extensions/repo_log_format.dart';
+import 'package:mangayomi/yomihub/vbook/vbook_bridge.dart'
+    show VBookEncryptedException;
 
 /// 0.7.5 (chủ dự án, 28/12/2026): tiện ích không cài được thì luôn có một dòng
 /// trong Nhật ký ứng dụng, dù cài bằng đường nào (kho, Kotatsu, IReader, vBook)
@@ -98,8 +100,10 @@ class YomiExtInstallLog {
         update: update,
         error: e,
       ),
-      // Lỗi mạng của trang không phải lỗi app (cùng quy ước với các dòng khác).
-      logLevel: YomiExtErrors.isNetworkError(e) ? LogLevel.warning : LogLevel.error,
+      // Lỗi mạng của trang hoặc tiện ích vBook bị mã hóa không phải lỗi app.
+      logLevel: (e is VBookEncryptedException || YomiExtErrors.isNetworkError(e))
+          ? LogLevel.warning
+          : LogLevel.error,
     );
   }
 }

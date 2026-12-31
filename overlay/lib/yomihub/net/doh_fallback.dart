@@ -9,8 +9,10 @@
 // trước, hỏng thì phân giải qua DoH (DoHResolver – IP bootstrap, không vòng
 // DNS) rồi nối thẳng bằng IP, TLS vẫn dùng đúng tên miền (SNI + chứng chỉ).
 import 'dart:async';
+import 'dart:convert';
 import 'dart:io';
 
+import 'package:mangayomi/services/http/doh/doh_providers.dart';
 import 'package:mangayomi/services/http/doh/doh_resolver.dart';
 import 'package:mangayomi/utils/log/logger.dart';
 import 'package:mangayomi/yomihub/vpn/vpn_state.dart';
@@ -27,9 +29,99 @@ class YomiDohFallback {
   static Future<List<InternetAddress>> Function(String host) systemLookup =
       (h) => InternetAddress.lookup(h).timeout(const Duration(seconds: 6));
 
-  /// Thay cho kiểm thử: (host) → IP qua DoH.
+  /// Thay cho kiểm thử: (host) → IP qua DoH (mặc định hỏi cả A và AAAA).
   static Future<List<String>> Function(String host) dohLookup =
-      (h) => DoHResolver.resolve(h);
+      _defaultDohLookup;
+
+  /// Thay cho kiểm thử: truy vấn một loại bản ghi DNS qua DoH (`'A'`/`'AAAA'`).
+  static Future<List<String>> Function(String host, String recordType)
+  dohRecordLookup = _queryDoHRecord;
+
+  /// Thay cho kiểm thử: nâng socket TCP thành socket TLS.
+  static Future<Socket> Function(Socket socket, String host) secureSocket =
+      (s, host) => SecureSocket.secure(s, host: host);
+
+  static final HttpClient _dohClient = HttpClient()
+    ..connectionTimeout = const Duration(seconds: 5)
+    ..idleTimeout = const Duration(seconds: 30);
+
+  static void _destroyQuietly(Socket? s) {
+    if (s == null) return;
+    try {
+      s.destroy();
+    } catch (_) {}
+  }
+
+  static Future<List<String>> _defaultDohLookup(String h) async {
+    final results = await Future.wait<List<String>>([
+      DoHResolver.resolve(h).catchError((_) => const <String>[]),
+      dohRecordLookup(h, 'AAAA').catchError((_) => const <String>[]),
+    ]);
+    return [...results[0], ...results[1]];
+  }
+
+  static Future<List<String>> _queryDoHRecord(
+    String host,
+    String recordType,
+  ) async {
+    final wantV6 = recordType == 'AAAA';
+    for (final provider in const [
+      DoHProviders.cloudflare,
+      DoHProviders.google,
+    ]) {
+      HttpClientRequest? req;
+      final timer = Timer(const Duration(seconds: 5), () {
+        try {
+          req?.abort();
+        } catch (_) {}
+      });
+      try {
+        final base = Uri.parse(provider.url);
+        final uri = base.replace(
+          queryParameters: {'name': host, 'type': recordType},
+        );
+        final r = await _dohClient
+            .getUrl(uri)
+            .timeout(const Duration(seconds: 5));
+        req = r;
+        r.headers.set('Accept', 'application/dns-json');
+        r.headers.set('User-Agent', 'YomiHub/1.0');
+        final res = await r.close().timeout(const Duration(seconds: 5));
+        if (res.statusCode != 200) {
+          await res.drain<void>().timeout(const Duration(seconds: 5));
+          continue;
+        }
+        final body = await utf8
+            .decodeStream(res)
+            .timeout(const Duration(seconds: 5));
+        final json = jsonDecode(body);
+        if (json is! Map) return const [];
+        final answers = json['Answer'];
+        if (answers is! List) return const [];
+        final out = <String>[];
+        for (final answer in answers) {
+          if (answer is! Map) continue;
+          final data = answer['data'];
+          if (data is! String) continue;
+          final parsed = InternetAddress.tryParse(data);
+          if (parsed == null) continue;
+          if (wantV6
+              ? parsed.type == InternetAddressType.IPv6
+              : parsed.type == InternetAddressType.IPv4) {
+            out.add(data);
+          }
+        }
+        return out;
+      } catch (_) {
+        try {
+          req?.abort();
+        } catch (_) {}
+      } finally {
+        timer.cancel();
+      }
+    }
+    return const [];
+  }
 
   /// Đã biết [host] bị chặn DNS (đã có IP DoH).
   static bool isBlocked(String host) => _blocked.containsKey(host.toLowerCase());
@@ -67,11 +159,19 @@ class YomiDohFallback {
     } catch (_) {
       ips = const [];
     }
-    final v4 = [
-      for (final ip in ips)
-        if (InternetAddress.tryParse(ip)?.type == InternetAddressType.IPv4) ip,
-    ];
-    final use = v4.isNotEmpty ? v4 : ips;
+    final v4 = <String>[];
+    final v6 = <String>[];
+    final seen = <String>{};
+    for (final ip in ips) {
+      if (!seen.add(ip)) continue;
+      final type = InternetAddress.tryParse(ip)?.type;
+      if (type == InternetAddressType.IPv4) {
+        v4.add(ip);
+      } else if (type == InternetAddressType.IPv6) {
+        v6.add(ip);
+      }
+    }
+    final use = [...v4, ...v6];
     if (use.isEmpty) return null;
     _blocked[h] = use;
     AppLogger.logOnce(
@@ -112,20 +212,13 @@ class YomiDohFallback {
     final host = uri.host.toLowerCase();
     final ips = _blocked[host];
     final port = uri.hasPort ? uri.port : (uri.scheme == 'https' ? 443 : 80);
-    if (uri.scheme == 'https') {
-      // Không proxy + https: HttpClient cần socket đã TLS.
-      final task = await _open(uri.host, host, ips, port);
-      final secured = task.socket.then<Socket>((s) async {
-        try {
-          return await SecureSocket.secure(s, host: uri.host);
-        } catch (_) {
-          _good.remove(host);
-          rethrow;
-        }
-      });
-      return ConnectionTask.fromSocket(secured, task.cancel);
-    }
-    return _open(uri.host, host, ips, port);
+    return _open(
+      uri.host,
+      host,
+      ips,
+      port,
+      tls: uri.scheme == 'https',
+    );
   }
 
   /// The address that answered last, by host.
@@ -136,14 +229,49 @@ class YomiDohFallback {
 
   /// 0.7.5: a film host had 13 addresses and some were dead. One address was
   /// tried for 20 seconds, so the film never opened. Now the next address
-  /// starts after [_stagger] and the first one that answers is kept.
+  /// starts after [_stagger] and the first one that answers (and finishes TLS
+  /// for HTTPS) is kept.
   static Future<ConnectionTask<Socket>> _open(
     String name,
     String host,
     List<String>? ips,
-    int port,
-  ) {
-    if (ips == null || ips.isEmpty) return Socket.startConnect(name, port);
+    int port, {
+    bool tls = false,
+  }) async {
+    if (ips == null || ips.isEmpty) {
+      final task = await Socket.startConnect(name, port);
+      if (!tls) return task;
+      Socket? rawSocket;
+      var cancelled = false;
+      final secured = task.socket.then<Socket>((s) async {
+        if (cancelled) {
+          _destroyQuietly(s);
+          throw const SocketException('Connection cancelled');
+        }
+        rawSocket = s;
+        try {
+          final sec = await secureSocket(s, name);
+          rawSocket = null;
+          if (cancelled) {
+            _destroyQuietly(sec);
+            if (!identical(sec, s)) _destroyQuietly(s);
+            throw const SocketException('Connection cancelled');
+          }
+          return sec;
+        } catch (_) {
+          rawSocket = null;
+          _destroyQuietly(s);
+          rethrow;
+        }
+      });
+      return ConnectionTask.fromSocket(secured, () {
+        cancelled = true;
+        task.cancel();
+        final raw = rawSocket;
+        rawSocket = null;
+        _destroyQuietly(raw);
+      });
+    }
     final start = _rr++ % ips.length;
     final good = _good[host];
     final order = <String>{
@@ -152,46 +280,79 @@ class YomiDohFallback {
     }.toList();
     final won = Completer<Socket>();
     final open = <ConnectionTask<Socket>>[];
+    final handshaking = <Socket>{};
     Timer? timer;
     var next = 0;
     var failed = 0;
+    var cancelled = false;
 
     void stop() {
       timer?.cancel();
-      for (final t in open) {
+      for (final t in open.toList()) {
         t.cancel();
       }
+      open.clear();
+      for (final s in handshaking.toList()) {
+        _destroyQuietly(s);
+      }
+      handshaking.clear();
     }
 
     late void Function() tryNext;
 
     Future<void> one(String ip) async {
       ConnectionTask<Socket>? task;
+      Socket? raw;
       try {
         task = await Socket.startConnect(ip, port);
-        if (won.isCompleted) {
-          task.socket.then((s) => s.destroy(), onError: (_) {});
+        if (won.isCompleted || cancelled) {
+          task.socket.then(_destroyQuietly, onError: (_) {});
           task.cancel();
           return;
         }
         open.add(task);
-        final s = await task.socket;
+        raw = await task.socket;
         open.remove(task);
-        if (won.isCompleted) {
-          s.destroy();
+        if (won.isCompleted || cancelled) {
+          _destroyQuietly(raw);
           return;
         }
-        _good[host] = ip;
-        won.complete(s);
+        Socket ready = raw;
+        if (tls) {
+          handshaking.add(raw);
+          try {
+            ready = await secureSocket(raw, name);
+          } finally {
+            handshaking.remove(raw);
+          }
+          if (won.isCompleted || cancelled) {
+            _destroyQuietly(ready);
+            if (!identical(ready, raw)) _destroyQuietly(raw);
+            return;
+          }
+        }
+        if (identical(_blocked[host], ips)) {
+          _good[host] = ip;
+        }
+        won.complete(ready);
         stop();
       } catch (e, st) {
-        open.remove(task);
-        if (won.isCompleted) return;
+        if (task != null) open.remove(task);
+        if (raw != null) {
+          handshaking.remove(raw);
+          _destroyQuietly(raw);
+        }
+        if (won.isCompleted || cancelled) return;
         if (++failed == order.length) {
           timer?.cancel();
           // The addresses may be old: ask again at the next request.
-          _good.remove(host);
-          _blocked.remove(host);
+          if (identical(_blocked[host], ips)) {
+            _blocked.remove(host);
+            final curGood = _good[host];
+            if (curGood != null && ips.contains(curGood)) {
+              _good.remove(host);
+            }
+          }
           won.completeError(e, st);
         } else {
           tryNext();
@@ -201,20 +362,19 @@ class YomiDohFallback {
 
     tryNext = () {
       timer?.cancel();
-      if (won.isCompleted || next >= order.length) return;
+      if (won.isCompleted || cancelled || next >= order.length) return;
       final ip = order[next++];
       if (next < order.length) timer = Timer(_stagger, tryNext);
       unawaited(one(ip));
     };
     tryNext();
-    return Future.value(
-      ConnectionTask.fromSocket(won.future, () {
-        if (!won.isCompleted) {
-          won.completeError(const SocketException('Connection cancelled'));
-        }
-        stop();
-      }),
-    );
+    return ConnectionTask.fromSocket(won.future, () {
+      cancelled = true;
+      if (!won.isCompleted) {
+        won.completeError(const SocketException('Connection cancelled'));
+      }
+      stop();
+    });
   }
 
   /// Chỉ cho kiểm thử.
@@ -225,10 +385,15 @@ class YomiDohFallback {
     _inflight.clear();
     systemLookup = (h) =>
         InternetAddress.lookup(h).timeout(const Duration(seconds: 6));
-    dohLookup = (h) => DoHResolver.resolve(h);
+    dohLookup = _defaultDohLookup;
+    dohRecordLookup = _queryDoHRecord;
+    secureSocket = (s, host) => SecureSocket.secure(s, host: host);
   }
 
   /// Chỉ cho kiểm thử.
   static void markBlockedForTest(String host, List<String> ips) =>
       _blocked[host.toLowerCase()] = ips;
+
+  /// Chỉ cho kiểm thử.
+  static String? goodForTest(String host) => _good[host.toLowerCase()];
 }

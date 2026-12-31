@@ -126,6 +126,8 @@ class YomiAdBlock {
     'AdGuard Annoyances': 'https://filters.adtidy.org/extension/ublock/filters/14.txt',
   };
   static Set<String> listHosts = {};
+  static Set<String> listAllow = {};
+  static Map<String, List<YomiAllowRule>> listAllowRules = {};
 
   /// 0.1.8: element hiding from the lists (AdGuard / EasyList / ABPVN
   /// `##selector` rules): generic ones and per-site ones.
@@ -135,6 +137,68 @@ class YomiAdBlock {
 
   static final _netRule = RegExp(r'^\|\|([a-z0-9.-]+\.[a-z]{2,})\^(?:\$(.*))?$');
   static final _hostsLine = RegExp(r'^(?:0\.0\.0\.0|127\.0\.0\.1)\s+([a-z0-9.-]+\.[a-z]{2,})\s*$');
+
+  static const Map<String, String> _typeAliases = {
+    'script': 'script',
+    'xmlhttprequest': 'xmlhttprequest',
+    'xhr': 'xmlhttprequest',
+    'media': 'media',
+    'subdocument': 'subdocument',
+    'frame': 'subdocument',
+    'document': 'document',
+    'doc': 'document',
+    'image': 'image',
+    'img': 'image',
+    'stylesheet': 'stylesheet',
+    'css': 'stylesheet',
+    'font': 'font',
+    'object': 'object',
+    'websocket': 'websocket',
+    'ws': 'websocket',
+    'other': 'other',
+    'popup': 'popup',
+    'ping': 'ping',
+    'beacon': 'beacon',
+  };
+
+  static const Set<String> _unsupportedAllowOpts = {
+    'badfilter',
+    'elemhide',
+    'generichide',
+    'specifichide',
+    'ehide',
+    'ghide',
+    'shide',
+    'inline-script',
+    'inline-font',
+    'csp',
+    'redirect',
+    'redirect-rule',
+    'removeparam',
+    'header',
+    'replace',
+    'urltransform',
+    'important',
+    'match-case',
+    'all',
+  };
+
+  static const Set<String> _twoPartTlds = {
+    'com.vn', 'net.vn', 'org.vn', 'edu.vn', 'gov.vn', 'info.vn', 'ac.vn',
+    'co.uk', 'org.uk', 'gov.uk', 'ac.uk', 'co.jp', 'ne.jp', 'or.jp',
+    'co.kr', 'com.au', 'net.au', 'org.au', 'com.br', 'com.tw', 'com.sg',
+    'com.hk', 'co.id', 'co.th', 'com.my', 'com.ph', 'co.in', 'com.cn',
+  };
+
+  static const Set<String> _videoExts = {
+    '.m3u8', '.m3u', '.mpd', '.mp4', '.m4s', '.m4v',
+    '.ts', '.webm', '.mkv', '.mov', '.flv', '.avi',
+  };
+
+  static final _adMediaPath = RegExp(
+    r'(?:^|/)(?:ads?|adserver|advert|advertising|adsystem|pagead|gampad|vast|vpaid|pre-?roll|mid-?roll|post-?roll|quangcao|qc|promo|track(?:ing|er)?|telemetry|pixel)(?:[/_\-.?]|$)',
+    caseSensitive: false,
+  );
 
   /// Downloads the subscribed lists. Returns the number of blocked domains.
   /// 0.1.7: lists download in parallel and are parsed off the UI isolate
@@ -149,18 +213,25 @@ class YomiAdBlock {
             .then((r) => r.statusCode == 200 ? utf8.decode(r.bodyBytes, allowMalformed: true) : '')
             .catchError((_) => ''),
     ]);
-    final parsed = await Isolate.run(() => _parseAll(bodies));
+    final parsed = await Isolate.run(() => parseLists(bodies));
     final out = parsed.$1;
     if (out.isEmpty) return listHosts.length;
     listHosts = out;
     listGeneric = parsed.$2;
     listSite = parsed.$3;
+    listAllow = parsed.$4;
+    listAllowRules = parsed.$5;
     listUpdated = DateTime.now().millisecondsSinceEpoch;
     try {
       final b = await _open();
       await b.put('adblock_list_hosts', out.toList());
       await b.put('adblock_list_generic', listGeneric);
       await b.put('adblock_list_site', jsonEncode(listSite));
+      await b.put('adblock_list_allow', listAllow.toList());
+      await b.put('adblock_list_allow_rules', jsonEncode({
+        for (final e in listAllowRules.entries)
+          e.key: [for (final r in e.value) r.toJson()],
+      }));
       await b.put('adblock_list_updated', listUpdated);
     } catch (_) {}
     return out.length;
@@ -168,11 +239,20 @@ class YomiAdBlock {
 
   static final _simpleSel = RegExp(r'^[#.]?[a-z0-9_\-]+(?:\[[a-z\-]+(?:[*^$]?="[^"]*")?\])?(?:[#.][a-z0-9_\-]+)*$', caseSensitive: false);
 
-  /// Parses filter lists: blocked hosts, generic and per-site element hiding.
-  static (Set<String>, List<String>, Map<String, List<String>>) _parseAll(List<String> bodies) {
+  /// Parses filter lists: blocked hosts, generic and per-site element hiding,
+  /// and `@@||host^` exception rules (plain and option/domain-scoped).
+  static (
+    Set<String>,
+    List<String>,
+    Map<String, List<String>>,
+    Set<String>,
+    Map<String, List<YomiAllowRule>>,
+  ) parseLists(List<String> bodies) {
     final out = <String>{};
     final generic = <String>{};
     final site = <String, Set<String>>{};
+    final allow = <String>{};
+    final allowRules = <String, List<YomiAllowRule>>{};
     for (final body in bodies) {
       for (var raw in const LineSplitter().convert(body)) {
         raw = raw.trim();
@@ -199,7 +279,11 @@ class YomiAdBlock {
           continue;
         }
         final line = raw.toLowerCase();
-        if (line.startsWith('#') || line.startsWith('@@')) continue;
+        if (line.startsWith('#')) continue;
+        if (line.startsWith('@@')) {
+          if (line.startsWith('@@||')) _addAllowRule(line, allow, allowRules);
+          continue;
+        }
         final m = _netRule.firstMatch(line);
         if (m != null) {
           final opts = m.group(2) ?? '';
@@ -221,6 +305,149 @@ class YomiAdBlock {
       out,
       g.take(4000).toList(),
       {for (final e in site.entries) e.key: e.value.take(200).toList()},
+      allow,
+      allowRules,
+    );
+  }
+
+  static void _addAllowRule(
+    String line,
+    Set<String> allow,
+    Map<String, List<YomiAllowRule>> allowRules,
+  ) {
+    final parsed = _parseAllowLine(line);
+    if (parsed == null) return;
+    final host = parsed.$1;
+    final rule = parsed.$2;
+    if (rule == null) {
+      allow.add(host);
+    } else {
+      allowRules.putIfAbsent(host, () => <YomiAllowRule>[]).add(rule);
+    }
+  }
+
+  static (String, YomiAllowRule?)? _parseAllowLine(String line) {
+    final caret = line.indexOf('^', 4);
+    if (caret < 0) return null;
+    if (caret + 1 < line.length && line.codeUnitAt(caret + 1) != 0x24) {
+      return null; // path/wildcard after ^ (e.g. @@||host^*/ad.js)
+    }
+    final host = line.substring(4, caret);
+    if (!_isValidRuleHost(host)) return null;
+    if (caret + 1 == line.length) return (host, null);
+    final opts = line.substring(caret + 2);
+    if (opts.isEmpty) return (host, null);
+    final rule = _parseAllowOptions(opts);
+    if (rule == null) return null;
+    if (rule.posDomains.isEmpty &&
+        rule.negDomains.isEmpty &&
+        rule.allowTypes.isEmpty &&
+        rule.denyTypes.isEmpty &&
+        rule.thirdParty == 0) {
+      return (host, null);
+    }
+    return (host, rule);
+  }
+
+  static bool _isValidRuleHost(String host) {
+    final len = host.length;
+    if (len < 4) return false; // shortest: a.bc
+    final first = host.codeUnitAt(0);
+    final last = host.codeUnitAt(len - 1);
+    if (first == 0x2E || first == 0x2D || last == 0x2E || last == 0x2D) {
+      return false;
+    }
+    var lastDot = -1;
+    var prevDot = false;
+    for (var i = 0; i < len; i++) {
+      final c = host.codeUnitAt(i);
+      if (c == 0x2E) {
+        if (prevDot) return false;
+        prevDot = true;
+        lastDot = i;
+      } else if ((c >= 0x61 && c <= 0x7A) ||
+          (c >= 0x30 && c <= 0x39) ||
+          c == 0x2D) {
+        prevDot = false;
+      } else {
+        return false;
+      }
+    }
+    if (lastDot <= 0 || len - lastDot - 1 < 2) return false;
+    for (var i = lastDot + 1; i < len; i++) {
+      final c = host.codeUnitAt(i);
+      if (c < 0x61 || c > 0x7A) return false;
+    }
+    return true;
+  }
+
+  static YomiAllowRule? _parseAllowOptions(String opts) {
+    Set<String>? posDomains;
+    Set<String>? negDomains;
+    Set<String>? allowTypes;
+    Set<String>? denyTypes;
+    var thirdParty = 0;
+    for (final part in opts.split(',')) {
+      final tok = part.trim();
+      if (tok.isEmpty) continue;
+      if (tok.startsWith('domain=') || tok.startsWith('from=')) {
+        final eq = tok.indexOf('=');
+        final list = tok.substring(eq + 1);
+        var sawPositive = false;
+        var addedPositive = false;
+        for (final rawDom in list.split('|')) {
+          var d = rawDom.trim();
+          if (d.isEmpty) continue;
+          final neg = d.startsWith('~');
+          if (neg) d = d.substring(1).trim();
+          if (d.startsWith('www.')) d = d.substring(4);
+          if (d.isEmpty) continue;
+          if (d.contains('*') || d.contains('/')) {
+            if (neg) return null; // never drop a negated domain
+            sawPositive = true;
+            continue;
+          }
+          if (neg) {
+            (negDomains ??= <String>{}).add(d);
+          } else {
+            sawPositive = true;
+            addedPositive = true;
+            (posDomains ??= <String>{}).add(d);
+          }
+        }
+        if (sawPositive && !addedPositive) return null;
+        continue;
+      }
+      if (tok.contains('=')) return null;
+      if (_unsupportedAllowOpts.contains(tok)) return null;
+      final neg = tok.startsWith('~');
+      final name = neg ? tok.substring(1) : tok;
+      if (name == 'third-party' || name == '3p') {
+        final wanted = neg ? -1 : 1;
+        if (thirdParty != 0 && thirdParty != wanted) return null;
+        thirdParty = wanted;
+        continue;
+      }
+      if (name == 'first-party' || name == '1p') {
+        final wanted = neg ? 1 : -1;
+        if (thirdParty != 0 && thirdParty != wanted) return null;
+        thirdParty = wanted;
+        continue;
+      }
+      final mapped = _typeAliases[name];
+      if (mapped == null) return null;
+      if (neg) {
+        (denyTypes ??= <String>{}).add(mapped);
+      } else {
+        (allowTypes ??= <String>{}).add(mapped);
+      }
+    }
+    return YomiAllowRule(
+      posDomains: posDomains ?? const {},
+      negDomains: negDomains ?? const {},
+      allowTypes: allowTypes ?? const {},
+      denyTypes: denyTypes ?? const {},
+      thirdParty: thirdParty,
     );
   }
 
@@ -255,6 +482,21 @@ class YomiAdBlock {
           for (final e in (jsonDecode(ls) as Map).entries)
             '${e.key}': (e.value as List).cast<String>(),
         };
+      }
+      listAllow = Set<String>.from(
+        (b.get('adblock_list_allow', defaultValue: <String>[]) as List).cast<String>(),
+      );
+      final lar = b.get('adblock_list_allow_rules') as String?;
+      if (lar != null && lar.isNotEmpty) {
+        listAllowRules = {
+          for (final e in (jsonDecode(lar) as Map).entries)
+            '${e.key}': [
+              for (final item in (e.value as List))
+                YomiAllowRule.fromJson(Map<String, dynamic>.from(item as Map)),
+            ],
+        };
+      } else {
+        listAllowRules = {};
       }
       // lists saved by 0.1.7 have no element-hiding part yet: refresh once
       if (listHosts.isNotEmpty && listGeneric.isEmpty) listUpdated = 0;
@@ -402,21 +644,181 @@ class YomiAdBlock {
       .map((r) => r.substring(2).replaceAll(RegExp(r'[\^/*].*$'), ''))
       .where((h) => h.isNotEmpty);
 
+  static String _stripWww(String h) => h.startsWith('www.') ? h.substring(4) : h;
+
+  static bool _hostMatches(String host, String domain) =>
+      host == domain || host.endsWith('.$domain');
+
+  static String _baseDomain(String host) {
+    final last = host.lastIndexOf('.');
+    if (last <= 0) return host;
+    final prev = host.lastIndexOf('.', last - 1);
+    if (prev < 0) return host;
+    final tail2 = host.substring(prev + 1);
+    if (_twoPartTlds.contains(tail2)) {
+      final prev3 = host.lastIndexOf('.', prev - 1);
+      return prev3 < 0 ? host : host.substring(prev3 + 1);
+    }
+    return tail2;
+  }
+
+  static bool _sameSite(String a, String b) =>
+      a == b || _baseDomain(a) == _baseDomain(b);
+
+  static String? _normalizeType(String? resourceType, bool isMedia) {
+    if (resourceType != null && resourceType.isNotEmpty) {
+      final t = resourceType.trim().toLowerCase();
+      if (t == 'main_frame') return 'document';
+      if (t == 'sub_frame') return 'subdocument';
+      if (t == 'video' || t == 'audio') return 'media';
+      return _typeAliases[t] ?? t;
+    }
+    return isMedia ? 'media' : null;
+  }
+
+  static bool _matchesAllowRule(
+    YomiAllowRule rule,
+    String rawReqHost,
+    String pageHost,
+    String? effectiveType,
+  ) {
+    if (rule.posDomains.isNotEmpty || rule.negDomains.isNotEmpty) {
+      if (pageHost.isEmpty) return false;
+      for (final d in rule.negDomains) {
+        if (_hostMatches(pageHost, d)) return false;
+      }
+      if (rule.posDomains.isNotEmpty) {
+        var ok = false;
+        for (final d in rule.posDomains) {
+          if (_hostMatches(pageHost, d)) {
+            ok = true;
+            break;
+          }
+        }
+        if (!ok) return false;
+      }
+    }
+    if (rule.thirdParty != 0) {
+      if (pageHost.isEmpty) return false;
+      final same = _sameSite(rawReqHost, pageHost);
+      if (rule.thirdParty == 1 && same) return false;
+      if (rule.thirdParty == -1 && !same) return false;
+    }
+    if (effectiveType != null) {
+      if (rule.denyTypes.contains(effectiveType)) return false;
+      if (rule.allowTypes.isNotEmpty && !rule.allowTypes.contains(effectiveType)) {
+        return false;
+      }
+    } else if (rule.allowTypes.isNotEmpty) {
+      // Without a known resource type, never let $document- or $popup-only
+      // rules unblock arbitrary sub-resource requests.
+      var hasSubResource = false;
+      for (final t in rule.allowTypes) {
+        if (t != 'document' && t != 'popup') {
+          hasSubResource = true;
+          break;
+        }
+      }
+      if (!hasSubResource) return false;
+    }
+    return true;
+  }
+
+  static bool _isAllowed(String rawHost, String pageHost, String? effectiveType) {
+    if (listAllow.isNotEmpty || listAllowRules.isNotEmpty) {
+      var h = rawHost;
+      while (true) {
+        if (listAllow.contains(h)) return true;
+        final rules = listAllowRules[h];
+        if (rules != null) {
+          for (final r in rules) {
+            if (_matchesAllowRule(r, rawHost, pageHost, effectiveType)) {
+              return true;
+            }
+          }
+        }
+        final i = h.indexOf('.');
+        if (i < 0 || h.indexOf('.', i + 1) < 0) break;
+        h = h.substring(i + 1);
+      }
+    }
+    if (userRules.isNotEmpty) {
+      for (final raw in userRules) {
+        final line = raw.trim().toLowerCase();
+        if (!line.startsWith('@@||')) continue;
+        final parsed = _parseAllowLine(line);
+        if (parsed == null) continue;
+        if (!_hostMatches(rawHost, parsed.$1)) continue;
+        final rule = parsed.$2;
+        if (rule == null ||
+            _matchesAllowRule(rule, rawHost, pageHost, effectiveType)) {
+          return true;
+        }
+      }
+    }
+    return false;
+  }
+
+  /// True when [url] looks like a player video stream/segment (and not an
+  /// obvious ad or tracking endpoint).
+  static bool isVideoStreamUrl(String url) {
+    final uri = Uri.tryParse(url);
+    if (uri == null || (uri.scheme != 'http' && uri.scheme != 'https')) {
+      return false;
+    }
+    final path = uri.path;
+    if (path.isEmpty || _adMediaPath.hasMatch(path)) return false;
+    final dot = path.lastIndexOf('.');
+    return dot >= 0 && _videoExts.contains(path.substring(dot).toLowerCase());
+  }
+
+  static bool _isProtectedMedia(Uri? uri, bool isMedia, String? effectiveType) {
+    if (uri == null || (uri.scheme != 'http' && uri.scheme != 'https')) {
+      return false;
+    }
+    final path = uri.path;
+    if (path.isNotEmpty && _adMediaPath.hasMatch(path)) return false;
+    if (isMedia || effectiveType == 'media') return true;
+    final dot = path.lastIndexOf('.');
+    return dot >= 0 && _videoExts.contains(path.substring(dot).toLowerCase());
+  }
+
   /// Should a request / navigation to [url] be dropped?
-  static bool isAd(String url) {
+  static bool isAd(
+    String url, {
+    String? pageUrl,
+    String? resourceType,
+    bool isMedia = false,
+  }) {
+    final uri = Uri.tryParse(url);
+    final rawHost = uri?.host.toLowerCase() ?? '';
+    final h = _stripWww(rawHost);
+    final pageHost = pageUrl != null && pageUrl.isNotEmpty ? hostOf(pageUrl) : '';
+    final effectiveType = _normalizeType(resourceType, isMedia);
+    if (rawHost.isNotEmpty && _isAllowed(rawHost, pageHost, effectiveType)) {
+      return false;
+    }
     if (hostRegex.hasMatch(url)) return true;
-    final h = hostOf(url);
-    if (_inLists(h)) return true;
+    final protectedMedia = _isProtectedMedia(uri, isMedia, effectiveType);
+    if (!protectedMedia && _inLists(h)) return true;
     for (final u in _userHosts) {
-      if (h == u || h.endsWith('.$u')) return true;
+      if (_hostMatches(h, u)) return true;
     }
     return false;
   }
 
   /// 0.1.8: blocks sub-resources (scripts, images, XHR, iframes…) of the
   /// subscribed lists (AdGuard, EasyList, ABPVN…), not only navigations.
-  static WebResourceResponse? intercept(String pageUrl, String url) {
-    if (!activeFor(pageUrl) || !isAd(url)) return null;
+  static WebResourceResponse? intercept(
+    String pageUrl,
+    String url, {
+    String? resourceType,
+    bool isMedia = false,
+  }) {
+    if (!activeFor(pageUrl) ||
+        !isAd(url, pageUrl: pageUrl, resourceType: resourceType, isMedia: isMedia)) {
+      return null;
+    }
     blockedCount++;
     return WebResourceResponse(
       data: Uint8List(0),
@@ -523,4 +925,39 @@ class YomiAdBlock {
 ${tampermonkeyScript(host)}
 ''';
   }
+}
+
+/// Conditional `@@||host^$...` exception rule parsed from filter lists or user rules.
+class YomiAllowRule {
+  final Set<String> posDomains;
+  final Set<String> negDomains;
+  final Set<String> allowTypes;
+  final Set<String> denyTypes;
+
+  /// 0 = any, 1 = third-party only, -1 = first-party (`~third-party`) only.
+  final int thirdParty;
+
+  const YomiAllowRule({
+    this.posDomains = const {},
+    this.negDomains = const {},
+    this.allowTypes = const {},
+    this.denyTypes = const {},
+    this.thirdParty = 0,
+  });
+
+  Map<String, dynamic> toJson() => {
+    if (posDomains.isNotEmpty) 'p': posDomains.toList(),
+    if (negDomains.isNotEmpty) 'n': negDomains.toList(),
+    if (allowTypes.isNotEmpty) 'a': allowTypes.toList(),
+    if (denyTypes.isNotEmpty) 'd': denyTypes.toList(),
+    if (thirdParty != 0) 't': thirdParty,
+  };
+
+  factory YomiAllowRule.fromJson(Map<String, dynamic> j) => YomiAllowRule(
+    posDomains: Set<String>.from((j['p'] as List? ?? const []).cast<String>()),
+    negDomains: Set<String>.from((j['n'] as List? ?? const []).cast<String>()),
+    allowTypes: Set<String>.from((j['a'] as List? ?? const []).cast<String>()),
+    denyTypes: Set<String>.from((j['d'] as List? ?? const []).cast<String>()),
+    thirdParty: (j['t'] as num?)?.toInt() ?? 0,
+  );
 }

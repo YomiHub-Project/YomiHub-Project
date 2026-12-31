@@ -50,6 +50,7 @@ class VBookBridge {
   // button is locked and the log gets one warning instead of an error.
   static const _encKey = 'vbookEncrypted';
   static final Set<String> _encMem = <String>{};
+  static final Set<String> _encLoggedThisSession = <String>{};
   static Set<String> _enc() => {
         ..._encMem,
         if (YomiPrefs.isOpen)
@@ -63,29 +64,70 @@ class VBookBridge {
   static String _repoOf(Source s, String? repo) =>
       (repo ?? s.repo?.jsonUrl ?? s.repo?.name ?? '').trim();
 
-  static void resetEncryptedCacheForTest() => _encMem.clear();
+  static bool _isNewerVersion(String a, String b) {
+    List<int> parse(String raw) => raw
+        .trim()
+        .replaceFirst(RegExp(r'^[vV]'), '')
+        .split(RegExp(r'[-+]'))
+        .first
+        .split('.')
+        .map((p) => int.tryParse(p) ?? 0)
+        .toList();
+    final p1 = parse(a);
+    final p2 = parse(b);
+    final len = p1.length > p2.length ? p1.length : p2.length;
+    for (var i = 0; i < len; i++) {
+      final v1 = i < p1.length ? p1[i] : 0;
+      final v2 = i < p2.length ? p2[i] : 0;
+      if (v1 != v2) return v1 > v2;
+    }
+    return false;
+  }
+
+  /// Version being installed or updated for [s] (prefers a newer `versionLast`
+  /// so an older installed copy never blocks a future unencrypted release).
+  static String? targetVersionOf(Source s) {
+    final installed = (s.version ?? '').trim();
+    final latest = (s.versionLast ?? '').trim();
+    if (latest.isNotEmpty && (installed.isEmpty || _isNewerVersion(latest, installed))) {
+      return latest;
+    }
+    if (installed.isNotEmpty) return installed;
+    return latest.isNotEmpty ? latest : null;
+  }
+
+  static void resetEncryptedCacheForTest() {
+    _encMem.clear();
+    _encLoggedThisSession.clear();
+  }
+
+  /// Returns true the first time an encrypted plugin is logged for this
+  /// `(repo, name, version)` in the current session.
+  static bool noteEncryptedLogOnce(Source s, {String? repo}) {
+    final key = _encRepoKey(_repoOf(s, repo), s.name, targetVersionOf(s));
+    return _encLoggedThisSession.add(key);
+  }
 
   /// True when this repo entry was already found to be encrypted (matched by
-  /// sourceCodeUrl+version or by normalized (repo, name, version)).
+  /// sourceCodeUrl+targetVersion or by normalized (repo, name, targetVersion)).
   static bool isKnownEncrypted(Source s, {String? repo}) {
     if (!isVBookSource(s)) return false;
     final e = _enc();
     if (e.isEmpty) return false;
     final repoVal = _repoOf(s, repo);
-    for (final ver in <String?>{s.versionLast, s.version}) {
-      if ((s.sourceCodeUrl ?? '').isNotEmpty &&
-          e.contains(_encId(s.sourceCodeUrl, ver))) {
-        return true;
-      }
-      final nameNorm = _normPart(s.name);
-      final verNorm = _normPart(ver);
-      if (nameNorm.isNotEmpty) {
-        if (e.contains(_encRepoKey(repoVal, s.name, ver))) return true;
-        if (repoVal.isEmpty) {
-          final suffix = '|n=$nameNorm|v=$verNorm';
-          if (e.any((entry) => entry.startsWith('r=') && entry.endsWith(suffix))) {
-            return true;
-          }
+    final ver = targetVersionOf(s);
+    if ((s.sourceCodeUrl ?? '').isNotEmpty &&
+        e.contains(_encId(s.sourceCodeUrl, ver))) {
+      return true;
+    }
+    final nameNorm = _normPart(s.name);
+    final verNorm = _normPart(ver);
+    if (nameNorm.isNotEmpty) {
+      if (e.contains(_encRepoKey(repoVal, s.name, ver))) return true;
+      if (repoVal.isEmpty) {
+        final suffix = '|n=$nameNorm|v=$verNorm';
+        if (e.any((entry) => entry.startsWith('r=') && entry.endsWith(suffix))) {
+          return true;
         }
       }
     }
@@ -94,7 +136,7 @@ class VBookBridge {
 
   static Future<void> markEncrypted(Source s, {String? repo}) async {
     final repoVal = _repoOf(s, repo);
-    final ver = s.version ?? s.versionLast;
+    final ver = targetVersionOf(s);
     final keys = <String>[
       if ((s.sourceCodeUrl ?? '').isNotEmpty) _encId(s.sourceCodeUrl, ver),
       if ((s.name ?? '').trim().isNotEmpty) _encRepoKey(repoVal, s.name, ver),

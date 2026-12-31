@@ -21,9 +21,17 @@ import 'package:mangayomi/yomihub/vpn/vpn_state.dart';
 /// continuous response, the same trick NewPipe and yt-dlp use.
 class YomiChunkProxy {
   static const _chunk = 2 * 1024 * 1024;
+  static Duration requestTimeout = const Duration(seconds: 20);
   static final HttpClient _client = HttpClient()
     ..connectionTimeout = const Duration(seconds: 20)
     ..idleTimeout = const Duration(seconds: 30);
+
+  static void _abortQuietly(HttpClientRequest? req) {
+    if (req == null) return;
+    try {
+      req.abort();
+    } catch (_) {}
+  }
 
   /// How often a CDN refused part of a file after it had started. The player
   /// compares it with the value at open: mpv only sees the file end early.
@@ -103,16 +111,22 @@ class YomiChunkProxy {
   static Future<int?> _totalSize(Uri u, String ua) async {
     final clen = int.tryParse(u.queryParameters['clen'] ?? '');
     if (clen != null && clen > 0) return clen;
+    HttpClientRequest? req;
+    final timer = Timer(requestTimeout, () => _abortQuietly(req));
     try {
-      final req = await _client.getUrl(u);
-      if (ua.isNotEmpty) req.headers.set(HttpHeaders.userAgentHeader, ua);
-      req.headers.set(HttpHeaders.rangeHeader, 'bytes=0-0');
-      final res = await req.close();
-      await res.drain<void>();
+      final r = await _client.getUrl(u).timeout(requestTimeout);
+      req = r;
+      if (ua.isNotEmpty) r.headers.set(HttpHeaders.userAgentHeader, ua);
+      r.headers.set(HttpHeaders.rangeHeader, 'bytes=0-0');
+      final res = await r.close().timeout(requestTimeout);
+      await res.drain<void>().timeout(requestTimeout);
       final cr = res.headers.value(HttpHeaders.contentRangeHeader) ?? '';
       return int.tryParse(cr.split('/').last);
     } catch (_) {
+      _abortQuietly(req);
       return null;
+    } finally {
+      timer.cancel();
     }
   }
 
@@ -165,14 +179,19 @@ class YomiChunkProxy {
         var ok = false;
         int? refused;
         for (var attempt = 0; attempt < 3 && !ok; attempt++) {
+          HttpClientRequest? req;
+          final headerTimer = Timer(requestTimeout, () => _abortQuietly(req));
           try {
-            final req = await _client.getUrl(target);
-            if (ua.isNotEmpty) req.headers.set(HttpHeaders.userAgentHeader, ua);
-            req.headers.set(HttpHeaders.rangeHeader, 'bytes=$pos-$to');
-            final res = await req.close();
+            final r = await _client.getUrl(target).timeout(requestTimeout);
+            req = r;
+            if (ua.isNotEmpty) r.headers.set(HttpHeaders.userAgentHeader, ua);
+            r.headers.set(HttpHeaders.rangeHeader, 'bytes=$pos-$to');
+            final res = await r.close().timeout(requestTimeout);
+            headerTimer.cancel();
             if (res.statusCode != 206 && res.statusCode != 200) {
               refused = res.statusCode;
-              await res.drain<void>();
+              await res.drain<void>().timeout(requestTimeout);
+              if (YomiHlsAdFilter.isNoRetryStatus(refused)) break;
               continue;
             }
             // Counted as it goes: a retry continues after the bytes already
@@ -184,10 +203,19 @@ class YomiChunkProxy {
               }),
             );
             ok = pos > to;
+          } on TimeoutException {
+            _abortQuietly(req);
+          } on RedirectException {
+            _abortQuietly(req);
+            break;
           } on HttpException {
+            _abortQuietly(req);
             // client went away or upstream hiccup
           } on SocketException {
+            _abortQuietly(req);
             return;
+          } finally {
+            headerTimer.cancel();
           }
         }
         if (!ok) {
@@ -284,35 +312,116 @@ class YomiHlsAdFilter {
     }
   }
 
+  /// Maximum HLS playlist size accepted by the bridge (4 MiB).
+  static const int maxPlaylistBytes = 4 * 1024 * 1024;
+
+  /// Chỉ cho kiểm thử: ghi đè thời gian chờ tải playlist.
+  static Duration? playlistTimeoutForTest;
+
+  /// HTTP statuses representing permanent/policy refusals that must not be
+  /// retried by the proxy.
+  static bool isNoRetryStatus(int? status) =>
+      status == 401 ||
+      status == 403 ||
+      status == 404 ||
+      status == 410 ||
+      status == 451;
+
+  static void _abortQuietly(HttpClientRequest? req) {
+    if (req == null) return;
+    try {
+      req.abort();
+    } catch (_) {}
+  }
+
   static Future<HttpClient> _clientFor(Uri u) async =>
       (await YomiDohFallback.ipsIfBlocked(u.host)) != null
       ? YomiDohFallback.client
       : _client;
 
-  static Future<({String? body, int? status})> _fetchWithStatus(
+  static Future<({String? body, int? status, bool tooLarge})> _fetchWithStatus(
     Uri u,
-    Map<String, String> h,
-  ) async {
-    final req = await (await _clientFor(u)).getUrl(u);
-    h.forEach((k, v) {
-      if (k.toLowerCase() != 'host') req.headers.set(k, v);
-    });
-    final res = await req.close();
-    if (res.statusCode >= 400) {
-      await res.drain<void>();
-      return (body: null, status: res.statusCode);
+    Map<String, String> h, {
+    Duration timeout = const Duration(seconds: 25),
+  }) async {
+    final watch = Stopwatch()..start();
+    Duration remaining() {
+      final left = timeout - watch.elapsed;
+      return left > Duration.zero ? left : Duration.zero;
     }
-    final body = utf8.decode(
-      await res.fold<List<int>>([], (a, b) => a..addAll(b)),
-      allowMalformed: true,
-    );
-    return (body: body, status: res.statusCode);
+
+    HttpClientRequest? req;
+    var timedOut = false;
+    final timer = Timer(timeout, () {
+      timedOut = true;
+      _abortQuietly(req);
+    });
+    try {
+      final client = await _clientFor(u).timeout(remaining());
+      if (timedOut) {
+        throw TimeoutException('Playlist request timed out', timeout);
+      }
+      final r = await client.getUrl(u).timeout(remaining());
+      req = r;
+      if (timedOut) {
+        _abortQuietly(r);
+        throw TimeoutException('Playlist request timed out', timeout);
+      }
+      h.forEach((k, v) {
+        if (k.toLowerCase() != 'host') r.headers.set(k, v);
+      });
+      final res = await r.close().timeout(remaining());
+      if (res.statusCode >= 400) {
+        if (res.contentLength > maxPlaylistBytes) {
+          _abortQuietly(r);
+        } else {
+          await res.drain<void>().timeout(remaining());
+        }
+        return (body: null, status: res.statusCode, tooLarge: false);
+      }
+      if (res.contentLength > maxPlaylistBytes) {
+        _abortQuietly(r);
+        return (
+          body: null,
+          status: HttpStatus.requestEntityTooLarge,
+          tooLarge: true,
+        );
+      }
+      final bytes = <int>[];
+      await for (final chunk in res.timeout(remaining())) {
+        bytes.addAll(chunk);
+        if (bytes.length > maxPlaylistBytes) {
+          _abortQuietly(r);
+          return (
+            body: null,
+            status: HttpStatus.requestEntityTooLarge,
+            tooLarge: true,
+          );
+        }
+      }
+      return (
+        body: utf8.decode(bytes, allowMalformed: true),
+        status: res.statusCode,
+        tooLarge: false,
+      );
+    } on TimeoutException {
+      _abortQuietly(req);
+      rethrow;
+    } catch (_) {
+      _abortQuietly(req);
+      if (timedOut) {
+        throw TimeoutException('Playlist request timed out', timeout);
+      }
+      rethrow;
+    } finally {
+      timer.cancel();
+    }
   }
 
   /// 0.7.4: a host whose name the ISP blocks is only reachable from here, so a
   /// refused or broken first answer is asked for again before giving up (a
   /// film through Tor needed 40 s because the player was sent to the host).
-  static Future<({String? body, int? status})> _fetchPlaylist(
+  static Future<({String? body, int? status, bool tooLarge})> _fetchPlaylist(
     Uri u,
     Map<String, String> h, {
     required bool retry,
@@ -321,13 +430,16 @@ class YomiHlsAdFilter {
     for (var attempt = 1; ; attempt++) {
       final last =
           !retry || attempt == 3 || spent.elapsed > const Duration(seconds: 12);
+      final timeout =
+          playlistTimeoutForTest ??
+          Duration(seconds: max(5, 25 - spent.elapsed.inSeconds));
       try {
-        final r = await _fetchWithStatus(
-          u,
-          h,
-        ).timeout(Duration(seconds: max(5, 25 - spent.elapsed.inSeconds)));
-        if (last || r.body != null) return r;
+        final r = await _fetchWithStatus(u, h, timeout: timeout);
+        if (last || r.body != null || r.tooLarge || isNoRetryStatus(r.status)) {
+          return r;
+        }
       } catch (e) {
+        if (e is RedirectException || e is TimeoutException) rethrow;
         // 0.7.5: the server had closed the kept connection. A new one works at
         // once; without it the film took 17 s to start (Windows, 28/12).
         final dropped =
@@ -516,6 +628,8 @@ class YomiHlsAdFilter {
   /// `/yh_seg?u=…&h=…`: tải một đoạn/khoá qua IP DoH, chuyển tiếp Range.
   static Future<void> handleSegment(HttpRequest request) async {
     final response = request.response;
+    HttpClientRequest? req;
+    Timer? headerTimer;
     try {
       final target = Uri.tryParse(request.uri.queryParameters['u'] ?? '');
       if (target == null ||
@@ -526,13 +640,21 @@ class YomiHlsAdFilter {
         return;
       }
       final h = _headers(request.uri.queryParameters['h']);
-      final req = await (await _clientFor(target)).getUrl(target);
+      headerTimer = Timer(
+        const Duration(seconds: 30),
+        () => _abortQuietly(req),
+      );
+      final r = await (await _clientFor(target))
+          .getUrl(target)
+          .timeout(const Duration(seconds: 30));
+      req = r;
       h.forEach((k, v) {
-        if (k.toLowerCase() != 'host') req.headers.set(k, v);
+        if (k.toLowerCase() != 'host') r.headers.set(k, v);
       });
       final range = request.headers.value(HttpHeaders.rangeHeader);
-      if (range != null) req.headers.set(HttpHeaders.rangeHeader, range);
-      final res = await req.close().timeout(const Duration(seconds: 30));
+      if (range != null) r.headers.set(HttpHeaders.rangeHeader, range);
+      final res = await r.close().timeout(const Duration(seconds: 30));
+      headerTimer.cancel();
       response.statusCode = res.statusCode;
       for (final name in const [
         HttpHeaders.contentTypeHeader,
@@ -546,6 +668,7 @@ class YomiHlsAdFilter {
       await response.addStream(res);
       await response.close();
     } catch (e) {
+      _abortQuietly(req);
       AppLogger.logOnce(
         'hls-seg:${request.uri.queryParameters['u']?.split('/').take(3).join('/')}',
         '[Trình phát] Proxy DNS không tải được đoạn video (${e.runtimeType})',
@@ -555,6 +678,8 @@ class YomiHlsAdFilter {
         response.statusCode = HttpStatus.badGateway;
         await response.close();
       } catch (_) {}
+    } finally {
+      headerTimer?.cancel();
     }
   }
 
@@ -606,6 +731,16 @@ class YomiHlsAdFilter {
         if (needsH2) {
           return await YomiHttp2Proxy.handle(request);
         }
+      }
+      if (fetched.tooLarge) {
+        AppLogger.logOnce(
+          'hls-too-large:${target.host}',
+          '[Trình phát] Máy chủ ${target.host} trả playlist quá lớn (> ${maxPlaylistBytes ~/ (1024 * 1024)} MB) – từ chối đọc',
+          logLevel: LogLevel.warning,
+        );
+        response.statusCode = HttpStatus.requestEntityTooLarge;
+        await response.close();
+        return;
       }
       final body = fetched.body;
       if (body == null || !body.trimLeft().startsWith('#EXTM3U')) {

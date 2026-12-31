@@ -234,10 +234,19 @@ class _BrowseScreenState extends ConsumerState<BrowseScreen>
                         final repos = ref.read(extensionsRepoStateProvider(tabType));
                         final proxy = ref.read(androidProxyServerStateProvider);
                         final autoUpdate = ref.read(autoUpdateExtensionsStateProvider);
-                        final result = await refreshExtensionReposDetailed(repos, (repo) => fetchSourcesList(
-                          repo: repo, refresh: true, id: null, itemType: tabType,
-                          androidProxyServer: proxy, autoUpdateExtensions: autoUpdate,
-                        ));
+                        final result = await refreshExtensionReposDetailed(
+                          repos,
+                          (repo) => fetchSourcesList(
+                            repo: repo,
+                            refresh: true,
+                            id: null,
+                            itemType: tabType,
+                            androidProxyServer: proxy,
+                            autoUpdateExtensions: autoUpdate,
+                          ),
+                          perRepoTimeout:
+                              autoUpdate ? null : const Duration(seconds: 25),
+                        );
                         if (!mounted) return;
                         if (result.failures.isEmpty) {
                           yhToastText(
