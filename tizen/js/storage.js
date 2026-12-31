@@ -436,9 +436,9 @@
     if (Array.isArray(list)) return list;
     var seed = [
       {
-        id: 'notif_welcome_075',
-        title: 'YumiHub TV 0.7.5',
-        body: 'Phiên bản v0.7.5: phát hành cùng YomiHub 0.7.5, đổi kích thước lưới ngay trong Thư viện/Duyệt và điều hướng bằng điều khiển TV mượt hơn.',
+        id: 'notif_welcome_076',
+        title: 'YumiHub TV 0.7.6',
+        body: 'Phiên bản v0.7.6: phát hành cùng YomiHub 0.7.6, đổi kích thước lưới ngay trong Thư viện/Duyệt và điều hướng bằng điều khiển TV mượt hơn.',
         targetTab: 'library',
         createdAt: Date.now(),
         read: false

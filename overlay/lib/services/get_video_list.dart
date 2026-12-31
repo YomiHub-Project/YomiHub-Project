@@ -49,6 +49,74 @@ Future<void> checkLocalFilmReadable(
   }
 }
 
+/// The servers of the next episode, asked for while this one is ending: the
+/// source alone often took 2–5 s before the next film could even be opened.
+class NextEpisodeServers {
+  static const _freshFor = Duration(minutes: 4);
+  static ({String key, DateTime at, Future<List<Video>> servers})? _ready;
+
+  static String _key(Source? source, Chapter episode) =>
+      '${source?.id}|${episode.url}';
+
+  static void ask(
+    Source? source,
+    Chapter episode,
+    Future<List<Video>> Function() load, {
+    DateTime? now,
+  }) {
+    final key = _key(source, episode);
+    if (_ready?.key == key) return;
+    final servers = load();
+    // A failure is told when the episode is opened and asks again.
+    servers.ignore();
+    _ready = (key: key, at: now ?? DateTime.now(), servers: servers);
+  }
+
+  /// Given out once, so that "Retry" asks the source again.
+  static Future<List<Video>?> take(
+    Source? source,
+    Chapter episode, {
+    DateTime? now,
+  }) async {
+    final ready = _ready;
+    if (ready == null || ready.key != _key(source, episode)) return null;
+    _ready = null;
+    // Addresses with a signature do not live long.
+    if ((now ?? DateTime.now()).difference(ready.at) > _freshFor) return null;
+    try {
+      final servers = await ready.servers;
+      return servers.isEmpty ? null : servers;
+    } catch (_) {
+      return null;
+    }
+  }
+}
+
+/// Only for an episode that has to be streamed from a source.
+Future<void> askNextEpisodeServers(Chapter episode, String proxyServer) async {
+  final manga = episode.manga.value;
+  final url = episode.url;
+  if (manga == null || url == null || url.isEmpty) return;
+  if ((manga.isLocalArchive ?? false) || manga.source == 'torrent') return;
+  if (downloadRepository.getByChapterId(episode.id)?.isDownload == true) return;
+  final source = ChapterOrigins.sourceFor(episode);
+  if (source == null ||
+      source.isTorrent ||
+      (source.name ?? '').contains('(Torrent')) {
+    return;
+  }
+  NextEpisodeServers.ask(
+    source,
+    episode,
+    () => getIsolateService.get<List<Video>>(
+      url: url,
+      source: source,
+      serviceType: 'getVideoList',
+      proxyServer: proxyServer,
+    ),
+  );
+}
+
 @riverpod
 Future<(List<Video>, bool, List<String>, Directory?)> getVideoList(
   Ref ref, {
@@ -209,12 +277,14 @@ Future<(List<Video>, bool, List<String>, Directory?)> getVideoList(
     }
 
     final asked = Stopwatch()..start();
-    List<Video> list = await getIsolateService.get<List<Video>>(
-      url: episode.url!,
-      source: source,
-      serviceType: 'getVideoList',
-      proxyServer: proxyServer,
-    );
+    final List<Video> list =
+        await NextEpisodeServers.take(source, episode) ??
+        await getIsolateService.get<List<Video>>(
+          url: episode.url!,
+          source: source,
+          serviceType: 'getVideoList',
+          proxyServer: proxyServer,
+        );
     if (list.isEmpty) {
       AppLogger.log(
         '[Trình phát] Nguồn "${source?.name}" không trả về máy chủ nào sau ${asked.elapsed.inSeconds} giây – tập "${episode.name}"',

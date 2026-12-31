@@ -2,9 +2,13 @@ import 'dart:io';
 import 'dart:typed_data';
 
 import 'package:flutter_test/flutter_test.dart';
+import 'package:mangayomi/models/chapter.dart';
+import 'package:mangayomi/models/video.dart';
+import 'package:mangayomi/services/get_video_list.dart';
 import 'package:mangayomi/services/download_manager/m3u8/m3u8_downloader.dart';
 import 'package:mangayomi/yomihub/player/mpv_conf_fix.dart';
 import 'package:mangayomi/yomihub/player/web_stream.dart';
+import 'package:mangayomi/yomihub/video/fmp4_join.dart';
 
 void main() {
   test('a decoder that gives way to another is no error', () {
@@ -52,22 +56,47 @@ void main() {
     }
   });
 
-  test('a damaged fragmented film is refused, not half written', () async {
+  test('servers asked for ahead are given out once and only while fresh', () async {
+    final a = Chapter(mangaId: 1, name: 'a', url: '/a');
+    final b = Chapter(mangaId: 1, name: 'b', url: '/b');
+    var asked = 0;
+    Future<List<Video>> load() async {
+      asked++;
+      return [Video('https://a.test/1.mp4', 'q', 'https://a.test/1.mp4')];
+    }
+
+    final t = DateTime(2026);
+    NextEpisodeServers.ask(null, a, load, now: t);
+    NextEpisodeServers.ask(null, a, load, now: t);
+    expect(asked, 1);
+    expect(await NextEpisodeServers.take(null, b, now: t), isNull);
+    expect(await NextEpisodeServers.take(null, a, now: t), hasLength(1));
+    expect(await NextEpisodeServers.take(null, a, now: t), isNull);
+
+    NextEpisodeServers.ask(null, a, load, now: t);
+    final late = t.add(const Duration(minutes: 5));
+    expect(await NextEpisodeServers.take(null, a, now: late), isNull);
+
+    NextEpisodeServers.ask(null, a, () async => throw 'down', now: t);
+    expect(await NextEpisodeServers.take(null, a, now: t), isNull);
+  });
+
+  test('a damaged fragmented film is not joined, its data is kept', () async {
     final dir = await Directory.systemTemp.createTemp('yh_join');
     addTearDown(() => dir.delete(recursive: true));
-    await File('${dir.path}/TS_1.ts').writeAsBytes(
-      Uint8List.fromList([
-        0, 0, 0, 16, ...'ftypiso5'.codeUnits, 0, 0, 0, 0,
-        0, 0, 0xff, 0xff, ...'moov'.codeUnits, 1, 2, 3,
-      ]),
+    final part = File('${dir.path}/TS_1.ts');
+    final bytes = Uint8List.fromList([
+      0, 0, 0, 16, ...'ftypiso5'.codeUnits, 0, 0, 0, 0,
+      0, 0, 0xff, 0xff, ...'moov'.codeUnits, 1, 2, 3,
+    ]);
+    await part.writeAsBytes(bytes);
+    expect(
+      await joinFragmentedMp4([part.path], '${dir.path}/x.mp4'),
+      isFalse,
     );
     final out = '${dir.path}/film.mp4';
-    Object? error;
-    try {
-      await joinFilmParts(out, dir.path, 1, 0);
-    } catch (e) {
-      error = e;
-    }
-    expect(error != null || !File(out).existsSync(), isTrue);
+    await joinFilmParts(out, dir.path, 1, 0);
+    expect(await File(out).readAsBytes(), bytes);
+    expect(File('$out.part').existsSync(), isFalse);
   });
 }

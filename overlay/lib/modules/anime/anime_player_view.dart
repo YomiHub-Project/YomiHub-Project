@@ -73,6 +73,7 @@ import 'package:mangayomi/providers/l10n_providers.dart';
 import 'package:mangayomi/providers/storage_provider.dart';
 import 'package:mangayomi/services/aniskip.dart';
 import 'package:mangayomi/services/get_video_list.dart';
+import 'package:mangayomi/modules/more/settings/browse/providers/browse_state_provider.dart';
 import 'package:mangayomi/services/torrent_server.dart';
 import 'package:mangayomi/utils/extensions/build_context_extensions.dart';
 import 'package:mangayomi/utils/language.dart';
@@ -1356,8 +1357,30 @@ mp.register_script_message('call_button_${button.id}_long', button${button.id}lo
   final _yhStall = YhStallWatch();
   Timer? _yhStallPoll;
 
+  bool _nextAsked = false;
+
+  /// 0.7.6: asks for the next episode's servers during the last 90 seconds.
+  void _askNextEpisode() {
+    if (_nextAsked || widget.isTorrent || !_player.state.playing) return;
+    final total = _player.state.duration;
+    final left = total - _player.state.position;
+    if (total < const Duration(minutes: 4) ||
+        left > const Duration(seconds: 90)) {
+      return;
+    }
+    _nextAsked = true;
+    if (!hasNextEpisode) return;
+    unawaited(
+      askNextEpisodeServers(
+        _streamController.getNextEpisode(),
+        ref.read(androidProxyServerStateProvider),
+      ).catchError((_) {}),
+    );
+  }
+
   void _yhCheckStall() {
     if (_yhLeaving) return;
+    _askNextEpisode();
     final st = _player.state;
     final stood = _yhStall.update(
       position: st.position,

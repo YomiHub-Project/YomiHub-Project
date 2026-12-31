@@ -1,5 +1,6 @@
 // YomiHub 0.7.6 – Nhóm E: AdBlock `@@` exception rules, player video safety,
 // and filter-list parse-time sanity check.
+import 'dart:math' show min;
 import 'dart:convert';
 
 import 'package:flutter_test/flutter_test.dart';
@@ -594,21 +595,26 @@ void main() {
       baselineParse();
       YomiAdBlock.parseLists([body]);
 
-      final swBase = Stopwatch()..start();
-      final baseCount = baselineParse();
-      swBase.stop();
-
-      final swNew = Stopwatch()..start();
-      final parsed = YomiAdBlock.parseLists([body]);
-      swNew.stop();
+      // The best of five: other programs on the computer disturb a single run.
+      var base = 1 << 40, fresh = 1 << 40;
+      var baseCount = 0;
+      var parsed = YomiAdBlock.parseLists([body]);
+      for (var i = 0; i < 5; i++) {
+        final sw = Stopwatch()..start();
+        baseCount = baselineParse();
+        base = min(base, sw.elapsedMicroseconds);
+        sw.reset();
+        parsed = YomiAdBlock.parseLists([body]);
+        fresh = min(fresh, sw.elapsedMicroseconds);
+      }
 
       expect(baseCount, 49500);
       expect(parsed.$1.length, 45000);
       expect(parsed.$5.length, 500);
       expect(
-        swNew.elapsedMicroseconds,
-        lessThan((swBase.elapsedMicroseconds * 1.2).ceil() + 5000),
-        reason: 'new=${swNew.elapsedMilliseconds}ms vs baseline=${swBase.elapsedMilliseconds}ms',
+        fresh,
+        lessThan((base * 1.2).ceil() + 5000),
+        reason: 'new=${fresh}us vs baseline=${base}us',
       );
     });
   });
