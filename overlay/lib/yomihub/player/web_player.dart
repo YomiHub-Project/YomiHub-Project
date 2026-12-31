@@ -209,7 +209,9 @@ class _YomiWebSurfaceState extends State<YomiWebSurface> {
     _watchSlow();
     _silent?.cancel();
     _silent = Timer(const Duration(seconds: 20), () {
-      if (!mounted || _engine.film.value) return;
+      if (!mounted || _engine.film.value || _engine.server.value == null) {
+        return;
+      }
       AppLogger.log(
         '[Trình phát web] Sau 20 giây vẫn chưa phát – ${_cur.quality} – '
         '${Uri.tryParse(_url)?.host ?? ''}',
@@ -412,7 +414,10 @@ class _YomiWebSurfaceState extends State<YomiWebSurface> {
 
   @override
   Widget build(BuildContext context) {
-    if (!_listsReady) return const ColoredBox(color: Colors.black);
+    // The ad lists may be there before the player has told its server.
+    if (!_listsReady || _engine.server.value == null) {
+      return const ColoredBox(color: Colors.black);
+    }
     final block = _block;
     return ColoredBox(
       color: Colors.black,
