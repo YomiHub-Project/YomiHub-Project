@@ -580,6 +580,22 @@ class _YomiWebPlayerState extends State<YomiWebPlayer> {
   document.addEventListener('canplay', function () { tryPlay(false); }, true);
   var iv = setInterval(function () { if (Date.now() - t0 > 30000) { clearInterval(iv); return; } if (!started) tryPlay(false); }, 700);
   tryPlay(false);
+  // 0.7.6: an embedded player sometimes hangs the first time it is opened and
+  // works the second time. It is loaded again once, never while the viewer is
+  // busy with it or a check of the site is on screen.
+  if (!isTop) setTimeout(function () {
+    try {
+      if (started || userPaused || videos().some(timed)) return;
+      if (navigator.userActivation && navigator.userActivation.hasBeenActive) return;
+      if (/just a moment|attention required/i.test(document.title)) return;
+      if (document.querySelector('iframe[src*="challenges."],iframe[src*="captcha"],.cf-turnstile,.g-recaptcha,.h-captcha')) return;
+      if (!window.jwplayer && !videos().length && !document.querySelector('script[src*="player"]')) return;
+      var key = 'yh_again_' + location.pathname;
+      if (sessionStorage.getItem(key)) return;
+      sessionStorage.setItem(key, '1');
+      location.reload();
+    } catch (e) {}
+  }, 20000);
 })();
 """;
 
