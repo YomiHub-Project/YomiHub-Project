@@ -19,6 +19,7 @@ void main() {
     Map<String, WebStreamKind> kinds = const {},
     void Function()? protected,
     List<(String, Map<String, String>)>? asked,
+    bool needsCookie = false,
   }) => YomiWebStreamFinder(
     quality: 'DU',
     onFound: found,
@@ -27,6 +28,7 @@ void main() {
     cookies: (_) async => 'a=1',
     probe: (u, h) async {
       asked?.add((u, Map.of(h)));
+      if (needsCookie && h['Cookie'] == null) return WebStreamKind.no;
       return kinds[u] ?? WebStreamKind.no;
     },
   );
@@ -47,9 +49,19 @@ void main() {
     expect(got.single.headers, {
       'Referer': 'https://embed.test/',
       'User-Agent': 'UA',
-      'Cookie': 'a=1',
     });
     expect(got.single.subtitles!.single.label, 'Vi');
+  });
+
+  test('cookies go along only where the site asks for them', () async {
+    final got = <Video>[];
+    finder(
+      got.add,
+      kinds: {'https://cdn.test/film.m3u8': WebStreamKind.film},
+      needsCookie: true,
+    ).onMessage(url('https://cdn.test/film.m3u8'));
+    await settle();
+    expect(got.single.headers!['Cookie'], 'a=1');
   });
 
   test('an advert does not win over the film that follows', () async {
@@ -101,7 +113,12 @@ void main() {
     final asked = <(String, Map<String, String>)>[];
     finder((_) {}, asked: asked).onMessage(url('https://cdn.test/film.m3u8'));
     await settle();
-    expect(asked.map((a) => a.$2['Origin']), [null, 'https://embed.test']);
+    expect(asked.map((a) => a.$2['Origin']), [
+      null,
+      null,
+      'https://embed.test',
+    ]);
+    expect(asked.map((a) => a.$2['Cookie']), [null, 'a=1', 'a=1']);
   });
 
   test('a list the page put together goes on as a data address', () async {
