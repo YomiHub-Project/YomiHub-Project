@@ -87,7 +87,7 @@
 - Trang chủ Yomi-Website: thêm khối "Có gì mới trong <ver>" lên trên, đổi `id="moi"` của bản trước thành `id="moi-<ver cũ>"`, sửa `shelf-note` (link release + danh sách bản trước) và `meta description`.
 - **28/12/2026 (0.7.5) Rust báo `ld.exe:D:/A.I: file format not recognized`:** gcc nằm trong `D:\A.I Project\yh` (có dấu cách) không liên kết được build script. Phải có `YH_MINGW=D:\yhmingw64` (bản sao gcc ở đường dẫn không dấu cách, đừng xoá); từ 0.7.5 `scripts/pipeline/run_075_main.ps1` tự đặt. Gradle vẫn chạy tiếp sau lỗi này, nên sau khi bắt đầu bước `apk` khoảng 7 phút phải tìm `Cargokit BuildTool failed` trong `logs/b<ver>_apk.txt`, đừng đợi hết 25 phút.
 
-## Đưa lên Microsoft Store (tìm hiểu 31/12/2026, CHƯA làm)
+## Đưa lên Microsoft Store (tìm hiểu 31/12/2026; chủ dự án quyết định TẠM DỪNG cùng ngày, không tự làm lại khi chưa được yêu cầu)
 Nguồn: learn.microsoft.com/windows/apps/publish (Store Policies 7.20, hiệu lực 22/10/2026; App package requirements for MSIX app; Store readiness checklist).
 1. Tài khoản cá nhân miễn phí, chỉ đăng ký từ `https://storedeveloper.microsoft.com` (đi từ Partner Center có thể gặp luồng cũ có phí). Chủ dự án tự làm: tài khoản Microsoft, chụp giấy tờ và ảnh mặt.
 2. Giữ tên "YomiHub" trong Partner Center, lấy Identity/Name, Identity/Publisher, PublisherDisplayName ở trang Product identity, đưa vào manifest.
