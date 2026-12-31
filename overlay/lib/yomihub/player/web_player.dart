@@ -383,7 +383,29 @@ class _YomiWebPlayerState extends State<YomiWebPlayer> {
   // Android 6 may still have Chromium 44: no arrows, let, for-of or find here,
   // and play() gives nothing back there.
   function list(sel) { return Array.prototype.slice.call(document.querySelectorAll(sel)); }
-  function videos() { return list('video'); }
+  // As the Picture-in-Picture extension does it: the film is the largest video
+  // of the page. A player built as a web component keeps it in a shadow root.
+  var deep = [], deepAt = 0;
+  function inside(root, out) {
+    var all = root.querySelectorAll('*');
+    for (var i = 0; i < all.length; i++) {
+      if (!all[i].shadowRoot) continue;
+      var v = all[i].shadowRoot.querySelectorAll('video');
+      for (var j = 0; j < v.length; j++) out.push(v[j]);
+      inside(all[i].shadowRoot, out);
+    }
+    return out;
+  }
+  function area(v) { var r = v.getBoundingClientRect(); return r.width * r.height; }
+  function videos() {
+    var found = list('video');
+    if (!found.length) {
+      if (Date.now() - deepAt > 3000) { deepAt = Date.now(); deep = inside(document, []); }
+      found = deep;
+    }
+    if (found.length < 2) return found.slice();
+    return found.map(function (v) { return [area(v), v]; }).sort(function (a, b) { return b[0] - a[0]; }).map(function (x) { return x[1]; });
+  }
   function first(ok) { return videos().filter(ok)[0]; }
   function sized(v) { return v.videoWidth > 0; }
   function timed(v) { return v.duration > 0 && isFinite(v.duration); }

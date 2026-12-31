@@ -262,11 +262,21 @@ class YomiWebStream {
   // DRM in use, not only asked about.
   if (window.HTMLMediaElement) wrap(HTMLMediaElement.prototype, 'setMediaKeys', function(s, a){ if (a[0]) tell({ kind: 'drm' }); });
   document.addEventListener('encrypted', function(){ tell({ kind: 'drm' }); }, true);
+  function hidden(root, out){
+    [].forEach.call(root.querySelectorAll('*'), function(e){
+      if (!e.shadowRoot) return;
+      [].push.apply(out, [].slice.call(e.shadowRoot.querySelectorAll('video')));
+      hidden(e.shadowRoot, out);
+    });
+  }
   var n = 0;
   var t = setInterval(function(){
     if (++n > 90) clearInterval(t);
     try {
-      document.querySelectorAll('video').forEach(function(v){
+      var films = [].slice.call(document.querySelectorAll('video'));
+      // players built as web components keep the video in a shadow root
+      if (!films.length && n % 3 === 0) hidden(document, films);
+      films.forEach(function(v){
         [v.currentSrc, v.src].concat([].slice.call(v.querySelectorAll('source')).map(function(s){ return s.src; })).forEach(function(u){
           if (u && /^https?:/.test(u)) tell({ kind: 'url', url: u, video: true });
         });

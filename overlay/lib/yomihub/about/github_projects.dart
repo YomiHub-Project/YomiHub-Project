@@ -361,6 +361,22 @@ const yomiGithubProjects = <YomiGhGroup>[
     YomiGhProject('iLovePDF', ['https://github.com/ilovepdf']),
   ]),
   YomiGhGroup('Hình trong hình (PiP)', [
+    YomiGhProject(
+      'Picture-in-Picture Extension (Google Chrome Labs)',
+      ['https://github.com/GoogleChromeLabs/picture-in-picture-chrome-extension'],
+      scopeNote:
+          'Phạm vi: Trình phát web chọn khung phim theo cách của tiện ích này (video lớn nhất trong trang), viết lại bằng mã của YomiHub.',
+    ),
+    YomiGhProject(
+      'PiPifier',
+      ['https://github.com/arnoappenzeller/PiPifier'],
+      scopeNote: 'Phạm vi: Tham khảo cách bật Hình trong hình cho video HTML5.',
+    ),
+    YomiGhProject(
+      'PiPer',
+      ['https://github.com/amarcu5/PiPer'],
+      scopeNote: 'Phạm vi: Tham khảo cách bật Hình trong hình cho video HTML5.',
+    ),
     YomiGhProject('Picture-in-Picture', [
       'https://gist.github.com/silasmariusz/74cdbd298672c1f6d96f4551c0bd8209',
     ]),
