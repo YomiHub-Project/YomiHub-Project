@@ -3711,6 +3711,7 @@ mp.register_script_message('call_button_${button.id}_long', button${button.id}lo
         entries: entries,
         initialIndex: initialIndex,
       );
+      if (!mounted || _yhLeaving) return;
       setState(() {});
       if (playing) _player.play();
       return;
@@ -3721,6 +3722,7 @@ mp.register_script_message('call_button_${button.id}_long', button${button.id}lo
       entries: entries,
       initialIndex: initialIndex,
     );
+    if (!mounted || _yhLeaving) return;
     setState(() {});
     if (playing) _player.play();
   }

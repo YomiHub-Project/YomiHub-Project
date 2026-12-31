@@ -585,7 +585,7 @@ class _YomiWebSurfaceState extends State<YomiWebSurface> {
   function none() {}
   // Sound needs a user gesture on some sites: start without it, then try to
   // turn it on. The browser pauses the video when it refuses that.
-  var quiet = new WeakSet(), soundAsked = false;
+  var quiet = new WeakSet(), soundAsking = false;
   function playQuietly(v) {
     v.muted = true;
     quiet.add(v);
@@ -605,12 +605,26 @@ class _YomiWebSurfaceState extends State<YomiWebSurface> {
         v.muted = true;
         start(v, none, none);
         // An embedded film gets nothing from the button pressed in the app.
-        if (!isTop && !soundAsked) {
-          soundAsked = true;
-          askClick(function () { if (!quiet.has(v)) return; quiet.delete(v); v.muted = false; if (v.paused) start(v, none, none); }, 'sound');
-        }
+        if (!isTop) askSound(v, 20, 5);
       }, 150);
     }, 400);
+  }
+  // The first request can come before the film fills the view: the click would
+  // land beside it, so the page drops it. Asked again until there is sound.
+  function askSound(v, rounds, clicks) {
+    if (soundAsking) return;
+    if (!rounds || !clicks || !quiet.has(v) || !v.muted) return;
+    if (want.fill && !want.mute && !v.paused && !pipClick) {
+      clicks--;
+      askClick(function () { if (!quiet.has(v)) return; quiet.delete(v); v.muted = false; if (v.paused) start(v, none, none); }, 'sound');
+    }
+    soundAsking = true;
+    setTimeout(function () {
+      soundAsking = false;
+      // A click that never came must not swallow the viewer's own.
+      if (pipClick && Date.now() - pipClick > 2500) { pipClick = 0; onClick = null; }
+      askSound(v, rounds - 1, clicks);
+    }, 3000);
   }
   // YouTube's mobile page starts its video muted by itself. The viewer already
   // pressed play in the app: turn the sound on, then leave it to them. The page
@@ -636,7 +650,7 @@ class _YomiWebSurfaceState extends State<YomiWebSurface> {
       any = true;
       v.playsInline = true;
       v.setAttribute('playsinline', '');
-      if (!v.paused && !v.ended) { started = true; if (force && quiet.has(v)) { quiet.delete(v); v.muted = false; } return; }
+      if (!v.paused && !v.ended) { started = true; if (force && quiet.has(v)) { if (isTop) { quiet.delete(v); v.muted = false; } else askSound(v, 5, 3); } return; }
       var n = (tried.get(v) || 0);
       if (!force && n > 30) return;
       tried.set(v, n + 1);
@@ -786,7 +800,8 @@ class _YomiWebSurfaceState extends State<YomiWebSurface> {
   // starts muted gets its sound here, once.
   var unmuted = new WeakSet();
   function unmute(v) {
-    if (!v.muted || quiet.has(v)) return;
+    if (!v.muted) return;
+    if (quiet.has(v)) { if (!isTop) askSound(v, 5, 3); return; }
     if (v.paused) { v.muted = false; return; }
     quiet.add(v);
     soundOn(v);

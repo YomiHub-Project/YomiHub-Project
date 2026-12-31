@@ -89,6 +89,10 @@ class YomiWebEngine extends PlatformPlayer implements NativePlayer {
     _since
       ..reset()
       ..start();
+    _ended
+      ..stop()
+      ..reset();
+    _soughtAt = null;
     state = state.copyWith(
       playing: false,
       completed: false,
@@ -145,7 +149,8 @@ class YomiWebEngine extends PlatformPlayer implements NativePlayer {
         (position - state.position).abs() > const Duration(seconds: 4);
     // An advert ends as well, but then the film takes its place at once: a
     // clip of up to two minutes counts when nothing else follows.
-    if (!ended) {
+    final endedNow = ended && !old;
+    if (!endedNow) {
       _ended
         ..stop()
         ..reset();
@@ -153,13 +158,13 @@ class YomiWebEngine extends PlatformPlayer implements NativePlayer {
       _ended.start();
     }
     final done =
-        ended && (total > 120 || _ended.elapsed > const Duration(seconds: 3));
+        endedNow && (total > 120 || _ended.elapsed > const Duration(seconds: 3));
     final before = state;
     state = state.copyWith(
       position: old ? null : position,
       duration: duration,
       buffer: buffer,
-      playing: !paused && !ended,
+      playing: !paused && !endedNow,
       buffering: waiting,
       completed: done,
     );
@@ -355,6 +360,9 @@ class YomiWebEngine extends PlatformPlayer implements NativePlayer {
       to = state.duration;
     }
     _soughtAt = DateTime.now();
+    _ended
+      ..stop()
+      ..reset();
     state = state.copyWith(position: to, completed: false);
     positionController.add(to);
     completedController.add(false);
@@ -501,10 +509,16 @@ class YomiWebEngine extends PlatformPlayer implements NativePlayer {
         _shaderArg = arg;
         _sendShader();
       case 'script-binding':
-        // The page has one set of numbers: the same choice again hides it.
-        final on = stats.value == null || _statsArg != arg;
-        _statsArg = arg;
-        stats.value = on ? '…' : null;
+        // The page has one set of numbers: Toggle always flips it, and the
+        // same page choice again hides it; switching pages keeps current text.
+        final toggle = arg.endsWith('toggle');
+        final on = stats.value == null || (!toggle && _statsArg != arg);
+        _statsArg = on ? arg : '';
+        if (on) {
+          stats.value ??= '…';
+        } else {
+          stats.value = null;
+        }
         send?.call('stats:${on ? 1 : 0}');
     }
   }
