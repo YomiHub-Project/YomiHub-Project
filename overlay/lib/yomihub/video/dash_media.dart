@@ -80,7 +80,7 @@ DashFilm parseDashFilm(String url, String body) {
       audio.addAll(_parts(periodBase, bestAudio.$2, bestAudio.$3, length));
     }
   }
-  if (video.isEmpty) throw const FormatException('Danh sách DASH không có hình');
+  if (!video.any((p) => !p.isMap)) throw const FormatException('Danh sách DASH không có hình');
   return DashFilm(video, audio);
 }
 
@@ -108,8 +108,11 @@ List<HlsPart> _parts(
   if (own != null || shared != null) {
     String fill(String template, {int number = 0, int time = 0}) => template
         .replaceAllMapped(
-          RegExp(r'\$(RepresentationID|Bandwidth|Number|Time)(?:%0(\d+)d)?\$'),
+          RegExp(
+            r'\$(?:(RepresentationID|Bandwidth|Number|Time)(?:%0?(\d*)d)?)?\$',
+          ),
           (m) {
+            if (m.group(1) == null) return r'$'; // "$$"
             final value = switch (m.group(1)) {
               'RepresentationID' => id,
               'Bandwidth' => bandwidth,
@@ -118,8 +121,7 @@ List<HlsPart> _parts(
             };
             return value.padLeft(int.tryParse(m.group(2) ?? '') ?? 0, '0');
           },
-        )
-        .replaceAll(r'$$', r'$');
+        );
 
     final media = attr('media');
     if (media == null) throw const FormatException('Danh sách DASH thiếu "media"');
@@ -137,7 +139,7 @@ List<HlsPart> _parts(
       final entries = _children(timeline, 'S').toList();
       for (final (i, s) in entries.indexed) {
         time = int.tryParse(s.getAttribute('t') ?? '') ?? time;
-        final d = int.parse(s.getAttribute('d')!);
+        final d = int.tryParse(s.getAttribute('d') ?? '') ?? 0;
         if (d <= 0) throw const FormatException('Danh sách DASH sai độ dài');
         var repeat = int.tryParse(s.getAttribute('r') ?? '') ?? 0;
         if (repeat < 0) {
@@ -165,10 +167,11 @@ List<HlsPart> _parts(
         throw const FormatException('Danh sách DASH thiếu độ dài');
       }
       final count = (length * scale / d).ceil();
+      final offset = int.tryParse(attr('presentationTimeOffset') ?? '') ?? 0;
       for (var k = 0; k < count; k++, number++) {
         out.add(
           HlsPart(
-            base.resolve(fill(media, number: number, time: k * d)).toString(),
+            base.resolve(fill(media, number: number, time: offset + k * d)).toString(),
           ),
         );
       }

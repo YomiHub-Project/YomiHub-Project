@@ -10,6 +10,7 @@ import 'package:flutter/services.dart';
 import 'package:hive/hive.dart';
 import 'package:http/http.dart' as http;
 import 'package:mangayomi/yomihub/cloudscraper/cloudscraper.dart';
+import 'package:mangayomi/yomihub/net/extra_roots.dart';
 import 'package:mangayomi/yomihub/prefs/yomi_prefs.dart';
 import 'package:mangayomi/yomihub/win/win_process.dart';
 import 'package:mangayomi/utils/log/logger.dart';
@@ -324,6 +325,7 @@ class YomiMes {
       '-XX:+UnlockDiagnosticVMOptions',
       '-XX:-BytecodeVerificationRemote',
       ..._jvmProxyArgs(_winJvmProxy),
+      ...await _winTrustArgs(dataDir),
       '-jar',
       WinProc.shortPath(winJar),
       '$port',
@@ -353,6 +355,53 @@ class YomiMes {
     lastError = tr('M-Extension-Server không phản hồi{p0}', {'p0': log.isEmpty ? '' : ':\n$log'});
     await stop();
     return null;
+  }
+
+  /// 0.7.6 (log Windows, "PKIX path building failed"): [YomiExtraRoots] only
+  /// reaches Dart. The new Let's Encrypt roots go into a copy of the JRE's own
+  /// store, made once for each JRE; nothing is trusted less strictly.
+  static Future<List<String>> _winTrustArgs(Directory dataDir) async {
+    try {
+      final jre = p.dirname(p.dirname(winJava));
+      final own = File(p.join(jre, 'lib', 'security', 'cacerts'));
+      final keytool = File(p.join(jre, 'bin', 'keytool.exe'));
+      if (!await own.exists() || !await keytool.exists()) return const [];
+      final store = File(
+        p.join(dataDir.path, 'cacerts-yh1-${await own.length()}'),
+      );
+      if (!await store.exists()) {
+        final part = await own.copy('${store.path}.part');
+        for (final name in const ['root-ye', 'root-yr']) {
+          final pem = File('${store.path}.$name.pem');
+          await pem.writeAsString(YomiExtraRoots.pems[name]!);
+          final r = await Process.run(WinProc.shortPath(keytool.path), [
+            '-importcert',
+            '-noprompt',
+            '-alias',
+            'yh-$name',
+            '-file',
+            WinProc.shortPath(pem.path),
+            '-keystore',
+            WinProc.shortPath(part.path),
+            '-storepass',
+            'changeit',
+          ]).timeout(const Duration(seconds: 20));
+          await pem.delete();
+          if (r.exitCode != 0) {
+            await part.delete();
+            return const [];
+          }
+        }
+        await part.rename(store.path);
+      }
+      return ['-Djavax.net.ssl.trustStore=${WinProc.shortPath(store.path)}'];
+    } catch (e) {
+      AppLogger.log(
+        '[M-Extension-Server] Không thêm được chứng chỉ gốc mới cho Java: $e',
+        logLevel: LogLevel.warning,
+      );
+      return const [];
+    }
   }
 
   static List<String> _jvmProxyArgs(String url) {

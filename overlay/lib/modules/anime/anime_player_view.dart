@@ -1802,6 +1802,7 @@ mp.register_script_message('call_button_${button.id}_long', button${button.id}lo
       if (!mounted) return;
       final msg = e.trim();
       if (isShaderFileError(msg)) return; // 0.7.4: _reportPlaybackError
+      if (isDecoderFallbackNotice(msg)) return; // 0.7.6: likewise
       if (msg.isEmpty || isAudioDecoderInitializationError(msg)) return;
       final lower = msg.toLowerCase();
       if (lower.contains('subtitle') || lower.contains('font')) return;
@@ -2900,6 +2901,14 @@ mp.register_script_message('call_button_${button.id}_long', button${button.id}lo
     if (message.isEmpty) return;
     // 0.7.4: a missing shader file was reported as a video that failed to load.
     if (isShaderFileError(message)) return _shaderFailed(message);
+    if (isDecoderFallbackNotice(message)) {
+      AppLogger.logOnce(
+        'player-hwdec-${widget.episode.id}',
+        '[Trình phát] Bộ giải mã phần cứng "$hwdecMode" không mở được, mpv tự chuyển sang giải mã phần mềm – tập "${widget.episode.name}"',
+        logLevel: LogLevel.info,
+      );
+      return;
+    }
     if (!isAudioDecoderInitializationError(message)) {
       // 0.5.7 (FC32): with a single server, a local file or a torrent – or
       // with automatic server switching off – nobody logged a video that

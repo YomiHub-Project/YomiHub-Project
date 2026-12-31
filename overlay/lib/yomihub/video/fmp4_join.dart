@@ -9,6 +9,7 @@ import 'dart:io';
 import 'dart:math' as math;
 import 'dart:typed_data';
 
+import 'package:flutter/foundation.dart' show listEquals;
 import 'package:mangayomi/yomihub/video/hls_media.dart'
     show ProtectedFilmException;
 
@@ -35,7 +36,7 @@ List<_Box> _boxes(Uint8List b, int from, int to) {
     } else if (size == 0) {
       size = to - at;
     }
-    if (size < head || at + size > to) break;
+    if (size < head || size > to - at) break;
     out.add(_Box(_type(b, at + 4), at, at + head, at + size));
     at += size;
   }
@@ -49,13 +50,14 @@ _Box? _find(Uint8List b, _Box parent, String type) => _boxes(
 ).where((x) => x.type == type).firstOrNull;
 
 class _Chunk {
+  final int description;
   final int input;
   final int from;
   final int size;
   final int samples;
   final double at;
   int to = 0;
-  _Chunk(this.input, this.from, this.size, this.samples, this.at);
+  _Chunk(this.description, this.input, this.from, this.size, this.samples, this.at);
 }
 
 class _Track {
@@ -65,16 +67,27 @@ class _Track {
   final _Box trak;
   final int scale;
   final bool isVideo;
-  int defDuration = 0, defSize = 0, defFlags = 0;
-
   final chunks = <_Chunk>[];
   final sizes = <int>[];
   final dts = <int>[];
   final cts = <int>[];
   final sync = <int>[];
+  /// Sample descriptions; a second header (advert, new period) adds its own.
+  final descriptions = <Uint8List>[];
   int next = 0; // where the following sample belongs
   int shift = 0;
   _Track(this.input, this.id, this.moov, this.trak, this.scale, this.isVideo);
+}
+
+/// A track as one header describes it.
+class _Source {
+  final _Track track;
+  final int description;
+  final int scale;
+  int defDuration = 0, defSize = 0, defFlags = 0;
+  _Source(this.track, this.description, this.scale);
+
+  int time(int t) => scale == track.scale ? t : t * track.scale ~/ scale;
 }
 
 Uint8List _box(String type, List<List<int>> parts) {
@@ -113,7 +126,13 @@ Future<bool> joinFragmentedMp4(List<String> inputs, String output) async {
     for (final (i, name) in inputs.indexed) {
       final f = await File(name).open();
       files.add(f);
-      if (!await _read(f, i, tracks)) return false;
+      try {
+        if (!await _read(f, i, tracks)) return false;
+      } on ProtectedFilmException {
+        rethrow;
+      } catch (_) {
+        return false; // damaged: the caller keeps the parts as they are
+      }
     }
     final used = tracks.where((t) => t.sizes.isNotEmpty).toList();
     if (used.isEmpty) return false;
@@ -165,7 +184,8 @@ Future<bool> joinFragmentedMp4(List<String> inputs, String output) async {
 
 Future<bool> _read(RandomAccessFile f, int input, List<_Track> all) async {
   final length = await f.length();
-  final tracks = <int, _Track>{};
+  final tracks = <_Track>[];
+  final sources = <int, _Source>{};
   var fragments = false;
   var at = 0;
   while (at + 8 <= length) {
@@ -174,12 +194,13 @@ Future<bool> _read(RandomAccessFile f, int input, List<_Track> all) async {
     if (head.length < 8) break;
     final v = ByteData.sublistView(head);
     var size = v.getUint32(0);
-    if (size == 1 && head.length == 16) size = v.getUint64(8);
+    final long = size == 1 && head.length == 16;
+    if (long) size = v.getUint64(8);
     if (size == 0) size = length - at;
-    if (size < 8) return false;
+    if (size < (long ? 16 : 8)) return false;
     final type = _type(head, 4);
     if (at == 0 && !looksLikeMp4(head)) return false;
-    if (at + size > length) {
+    if (size > length - at) {
       // The last part was cut off; what came before is still good.
       if (tracks.isEmpty) return false;
       break;
@@ -187,24 +208,32 @@ Future<bool> _read(RandomAccessFile f, int input, List<_Track> all) async {
     if (type == 'moov' || type == 'moof') {
       await f.setPosition(at);
       final box = await f.read(size);
-      final root = _Box(type, 0, 8, size);
+      final root = _Box(type, 0, long ? 16 : 8, size);
       if (type == 'moov') {
-        _readHeader(box, root, input, tracks);
+        _readHeader(box, root, input, tracks, sources);
       } else {
         if (tracks.isEmpty) return false;
         fragments = true;
-        _readFragment(box, root, at, tracks);
+        _readFragment(box, root, at, length, sources);
       }
     }
     at += size;
   }
-  all.addAll(tracks.values);
+  all.addAll(tracks);
   return fragments;
 }
 
-void _readHeader(Uint8List b, _Box moov, int input, Map<int, _Track> tracks) {
+void _readHeader(
+  Uint8List b,
+  _Box moov,
+  int input,
+  List<_Track> tracks,
+  Map<int, _Source> sources,
+) {
   final v = ByteData.sublistView(b);
-  if (tracks.isEmpty) {
+  sources.clear();
+  final taken = <_Track>{};
+  {
     for (final trak in _boxes(b, moov.body, moov.end)) {
       if (trak.type != 'trak') continue;
       final tkhd = _find(b, trak, 'tkhd')!;
@@ -216,27 +245,50 @@ void _readHeader(Uint8List b, _Box moov, int input, Map<int, _Track> tracks) {
       if (kind != 'vide' && kind != 'soun') continue;
       final stbl = _find(b, _find(b, mdia, 'minf')!, 'stbl')!;
       final stsd = _find(b, stbl, 'stsd')!;
-      for (final entry in _boxes(b, stsd.body + 8, stsd.end)) {
+      final entries = _boxes(b, stsd.body + 8, stsd.end);
+      for (final entry in entries) {
         if (entry.type == 'encv' || entry.type == 'enca') {
           throw const ProtectedFilmException();
         }
       }
-      if (scale == 0) continue;
-      tracks[id] = _Track(input, id, b, trak, scale, kind == 'vide');
+      if (scale == 0 || entries.isEmpty) continue;
+      final isVideo = kind == 'vide';
+      var track = tracks
+          .where((t) => t.isVideo == isVideo && !taken.contains(t))
+          .firstOrNull;
+      if (track == null) {
+        // Only the first header decides which tracks there are.
+        if (tracks.any((t) => t.sizes.isNotEmpty)) continue;
+        tracks.add(track = _Track(input, id, b, trak, scale, isVideo));
+      }
+      taken.add(track);
+      final entry = Uint8List.sublistView(b, entries.first.start, entries.first.end);
+      var at = track.descriptions.indexWhere((d) => listEquals(d, entry));
+      if (at < 0) {
+        track.descriptions.add(entry);
+        at = track.descriptions.length - 1;
+      }
+      sources[id] = _Source(track, at + 1, scale);
     }
   }
   final mvex = _find(b, moov, 'mvex');
   if (mvex == null) return;
   for (final trex in _boxes(b, mvex.body, mvex.end)) {
     if (trex.type != 'trex') continue;
-    final t = tracks[v.getUint32(trex.body + 4)];
+    final t = sources[v.getUint32(trex.body + 4)];
     t?.defDuration = v.getUint32(trex.body + 12);
     t?.defSize = v.getUint32(trex.body + 16);
     t?.defFlags = v.getUint32(trex.body + 20);
   }
 }
 
-void _readFragment(Uint8List b, _Box moof, int moofAt, Map<int, _Track> tracks) {
+void _readFragment(
+  Uint8List b,
+  _Box moof,
+  int moofAt,
+  int fileLength,
+  Map<int, _Source> sources,
+) {
   final v = ByteData.sublistView(b);
   // Without an address of its own, a track goes on behind the one before it.
   var follow = moofAt;
@@ -244,7 +296,8 @@ void _readFragment(Uint8List b, _Box moof, int moofAt, Map<int, _Track> tracks) 
     if (traf.type != 'traf') continue;
     final tfhd = _find(b, traf, 'tfhd')!;
     final flags = v.getUint32(tfhd.body) & 0xFFFFFF;
-    final t = tracks[v.getUint32(tfhd.body + 4)];
+    final from0 = sources[v.getUint32(tfhd.body + 4)];
+    final t = from0?.track;
     var p = tfhd.body + 8;
     var base = flags & 0x20000 != 0 ? moofAt : follow;
     if (flags & 0x1 != 0) {
@@ -253,10 +306,14 @@ void _readFragment(Uint8List b, _Box moof, int moofAt, Map<int, _Track> tracks) 
       base = moofAt;
       p += 8;
     }
+    // Without a distance either, the samples begin the box behind this one.
+    final plain = flags & 0x1 != 0
+        ? (follow == moofAt ? moofAt + moof.end + 8 : follow)
+        : base;
     if (flags & 0x2 != 0) p += 4;
-    var duration = t?.defDuration ?? 0;
-    var size = t?.defSize ?? 0;
-    var sampleFlags = t?.defFlags ?? 0;
+    var duration = from0?.defDuration ?? 0;
+    var size = from0?.defSize ?? 0;
+    var sampleFlags = from0?.defFlags ?? 0;
     if (flags & 0x8 != 0) {
       duration = v.getUint32(p);
       p += 4;
@@ -267,22 +324,25 @@ void _readFragment(Uint8List b, _Box moof, int moofAt, Map<int, _Track> tracks) 
     }
     if (flags & 0x20 != 0) sampleFlags = v.getUint32(p);
 
-    if (t != null) {
+    if (t != null && from0 != null) {
       final tfdt = _find(b, traf, 'tfdt');
       if (tfdt != null) {
-        final time = b[tfdt.body] == 1
-            ? v.getUint64(tfdt.body + 4)
-            : v.getUint32(tfdt.body + 4);
-        // The clock starts again after an advert or a new period.
-        if (t.sizes.isNotEmpty &&
-            (time + t.shift - t.next).abs() > t.scale * 10) {
+        final time = from0.time(
+          b[tfdt.body] == 1
+              ? v.getUint64(tfdt.body + 4)
+              : v.getUint32(tfdt.body + 4),
+        );
+        // The clock starts again after an advert or a new period. Back is told
+        // sooner than ahead, so that picture and sound decide alike.
+        final jump = time + t.shift - t.next;
+        if (t.sizes.isNotEmpty && (jump < -t.scale || jump > t.scale * 10)) {
           t.shift = t.next - time;
         }
         final want = time + t.shift;
         if (t.sizes.isEmpty || want >= t.next) t.next = want;
       }
     }
-    var data = base;
+    var data = plain;
     for (final trun in _boxes(b, traf.body, traf.end)) {
       if (trun.type != 'trun') continue;
       final rf = v.getUint32(trun.body) & 0xFFFFFF;
@@ -297,6 +357,9 @@ void _readFragment(Uint8List b, _Box moof, int moofAt, Map<int, _Track> tracks) 
       if (rf & 0x4 != 0) {
         first = v.getUint32(q);
         q += 4;
+      }
+      if (count > trun.end - trun.body && (rf & 0xF00) != 0) {
+        throw const FormatException('Đoạn phim hỏng');
       }
       final from = data;
       final began = t?.next ?? 0;
@@ -323,13 +386,16 @@ void _readFragment(Uint8List b, _Box moof, int moofAt, Map<int, _Track> tracks) 
         if (t == null) continue;
         t.sizes.add(s);
         t.dts.add(t.next);
-        t.cts.add(c);
+        t.cts.add(from0!.time(c));
         if (fl & 0x10000 == 0) t.sync.add(t.sizes.length);
-        t.next += d;
+        t.next += from0.time(d);
+      }
+      if (from < 0 || data > fileLength) {
+        throw const FormatException('Đoạn phim hỏng');
       }
       if (t != null && count > 0) {
         t.chunks.add(
-          _Chunk(t.input, from, data - from, count, began / t.scale),
+          _Chunk(from0!.description, t.input, from, data - from, count, began / t.scale),
         );
       }
     }
@@ -414,7 +480,6 @@ Uint8List _trak(_Track t, int id, int media, int delay, int shown) {
     _u32([1 << 24, 0, 0, 0, 0, t.scale, media >> 32, media, language << 16]),
   ]);
   final minf = _find(b, mdia, 'minf')!;
-  final stbl = _find(b, minf, 'stbl')!;
   return _box('trak', [
     tkhd,
     edits,
@@ -424,7 +489,13 @@ Uint8List _trak(_Track t, int id, int media, int delay, int shown) {
       _box('minf', [
         for (final x in _boxes(b, minf.body, minf.end))
           if (x.type != 'stbl') copy(x),
-        _box('stbl', [copy(_find(b, stbl, 'stsd')!), ..._tables(t)]),
+        _box('stbl', [
+          _box('stsd', [
+            _u32([0, t.descriptions.length]),
+            ...t.descriptions,
+          ]),
+          ..._tables(t),
+        ]),
       ]),
     ]),
   ]);
@@ -449,8 +520,10 @@ List<Uint8List> _tables(_Track t) {
   final ctts = runs((i) => t.cts[i]);
   final stsc = <int>[];
   for (final (i, c) in t.chunks.indexed) {
-    if (stsc.isEmpty || stsc[stsc.length - 2] != c.samples) {
-      stsc.addAll([i + 1, c.samples, 1]);
+    if (stsc.isEmpty ||
+        stsc[stsc.length - 2] != c.samples ||
+        stsc.last != c.description) {
+      stsc.addAll([i + 1, c.samples, c.description]);
     }
   }
   final negative = t.cts.any((c) => c < 0);

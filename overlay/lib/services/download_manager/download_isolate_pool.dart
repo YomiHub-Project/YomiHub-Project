@@ -226,14 +226,37 @@ class DownloadIsolatePool {
 
       _runningTasks[task.taskId] = worker;
       worker.executeTask(task).then((_) async {
-        _runningTasks.remove(task.taskId);
         if (worker.terminated) {
-          _workers[workerIndex] = await _PoolWorker.create(
-            workerIndex,
-            entryPoint: _testWorkerEntryPoint,
-          );
+          final pool = _workers;
+          try {
+            final fresh = await _PoolWorker.create(
+              workerIndex,
+              entryPoint: _testWorkerEntryPoint,
+            );
+            // The pool was closed in the meantime.
+            if (workerIndex >= pool.length || pool[workerIndex] != worker) {
+              fresh.dispose();
+              return;
+            }
+            pool[workerIndex] = fresh;
+          } catch (e) {
+            // 0.7.6: the place was lost for good; three times and no download
+            // started any more. The next one tries again.
+            AppLogger.log(
+              '[Tải xuống] Không mở lại được luồng tải: $e',
+              logLevel: LogLevel.warning,
+            );
+            _runningTasks.remove(task.taskId);
+            _workerLost = true;
+            if (_runningTasks.isEmpty) _restart();
+            return;
+          }
         }
-        _availableWorkers.add(workerIndex); // Worker is free again
+        if (_workerLost && _runningTasks.isEmpty) {
+          _restart();
+          return;
+        }
+        _availableWorkers.add(workerIndex); // Worker is free again // Worker is free again
         if (kDebugMode) {
           print(
             '[DownloadPool] Worker $workerIndex finished task ${task.taskId}, available workers: ${_availableWorkers.length}',
@@ -242,6 +265,26 @@ class DownloadIsolatePool {
         _processQueue(); // Process the next task
       });
     }
+  }
+
+  bool _workerLost = false;
+
+  /// Starts the workers anew and goes on with what is waiting.
+  void _restart() {
+    _workerLost = false;
+    for (final worker in _workers) {
+      worker.dispose();
+    }
+    _workers.clear();
+    _availableWorkers.clear();
+    _initialized = false;
+    _initializing = null;
+    if (_taskQueue.isEmpty) return;
+    initialize().then((_) => _processQueue(), onError: (Object e) {
+      while (_taskQueue.isNotEmpty) {
+        _taskQueue.removeFirst().sendPort.send(Exception('$e'));
+      }
+    });
   }
 
   /// Number of pending tasks
@@ -614,6 +657,7 @@ Future<void> _downloadFile(
         }
         int total = response.contentLength ?? 0;
         int received = 0;
+        final head = <int>[];
         // Throttle progress. Emitting on every chunk floods the main isolate
         // with synchronous DB writes (setProgress) and freezes the whole UI
         // while a download runs — worst with large single files (anime .mp4).
@@ -636,7 +680,8 @@ Future<void> _downloadFile(
               TimeoutException('Download stalled (no data for 30s)'),
             ),
           )) {
-            if (received == 0 && isNotAFilm(value)) {
+            if (head.length < 64) head.addAll(value.take(64));
+            if (received < 64 && isNotAFilm(head)) {
               throw DownloadPoolException(
                 '${Uri.parse(fileUrl).host} did not return a video file',
               );
@@ -663,8 +708,11 @@ Future<void> _downloadFile(
             }
           }
         } finally {
-          await sink.flush();
-          await sink.close();
+          try {
+            await sink.flush();
+          } finally {
+            await sink.close();
+          }
         }
         if (received == 0 || received < total) {
           throw DownloadPoolException(
@@ -789,6 +837,17 @@ Future<void> _downloadSegment(
   try {
     await _withRetry(() async {
       try {
+        if (ts.url.startsWith('data:')) {
+          final bytes = Uri.parse(ts.url).data!.contentAsBytes();
+          final at = ts.rangeStart;
+          var piece = at == null
+              ? bytes
+              : Uint8List.sublistView(bytes, at, ts.rangeEnd! + 1);
+          if (ts.key != null) piece = _aesDecrypt(piece, ts.key!, ts.iv!);
+          await partial.writeAsBytes(piece);
+          await partial.rename(file.path);
+          return;
+        }
         final request = Request('GET', Uri.parse(ts.url));
         request.headers.addAll(params.headers ?? {});
         if (ts.rangeStart != null) {
@@ -848,6 +907,17 @@ Future<void> _downloadSegment(
           );
         }
         await _stripImageHeader(partial);
+        // A login or block page answered with 200 instead of the part.
+        final opened = await partial.open();
+        final List<int> start64;
+        try {
+          start64 = await opened.read(64);
+        } finally {
+          await opened.close();
+        }
+        if (isNotAFilm(start64)) {
+          throw DownloadPoolException('Not a film segment: ${ts.name}');
+        }
         // Only complete, decrypted segments may be reused after a retry.
         await partial.rename(file.path);
       } catch (_) {
@@ -888,6 +958,8 @@ Future<T> _withRetry<T>(Future<T> Function() operation, int maxRetries) async {
           e,
         );
       }
+      // 0.7.6: three tries within a few milliseconds were one try.
+      await Future<void>.delayed(Duration(milliseconds: 400 * attempts));
     }
   }
 }

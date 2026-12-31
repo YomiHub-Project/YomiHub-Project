@@ -62,6 +62,13 @@ Uint8List? _hexBytes(String? text) {
   return out;
 }
 
+/// The IV of a part whose key names none.
+Uint8List sequenceIv(int sequence) {
+  final iv = Uint8List(16);
+  ByteData.view(iv.buffer).setUint64(8, sequence);
+  return iv;
+}
+
 /// The parts of a media playlist in the order they are joined.
 List<HlsPart> parseHlsParts(String playlistUrl, String body) {
   final out = <HlsPart>[];
@@ -76,7 +83,12 @@ List<HlsPart> parseHlsParts(String playlistUrl, String body) {
 
   (int, int?) parseRange(String text) {
     final at = text.trim().split('@');
-    return (int.parse(at[0]), at.length > 1 ? int.parse(at[1]) : null);
+    final length = int.tryParse(at[0].trim()) ?? 0;
+    final from = at.length > 1 ? int.tryParse(at[1].trim()) : null;
+    if (length <= 0 || (from ?? 0) < 0) {
+      throw const FormatException('Danh sách phát sai khoảng byte');
+    }
+    return (length, from);
   }
 
   for (final raw in body.split('\n')) {
@@ -93,9 +105,10 @@ List<HlsPart> parseHlsParts(String playlistUrl, String body) {
       } else if (method == 'AES-128' &&
           (a['KEYFORMAT'] ?? 'identity') == 'identity') {
         final uri = a['URI'];
-        keyUrl = uri == null || uri.isEmpty
-            ? null
-            : uri.startsWith('data:')
+        if (uri == null || uri.isEmpty) {
+          throw const FormatException('Danh sách phát thiếu địa chỉ khoá');
+        }
+        keyUrl = uri.startsWith('data:')
             ? uri
             : resolveM3u8Reference(playlistUrl, uri);
         keyIv = _hexBytes(a['IV']);
@@ -125,7 +138,18 @@ List<HlsPart> parseHlsParts(String playlistUrl, String body) {
           (writtenMap == null ||
               writtenMap.url != m.url ||
               writtenMap.rangeStart != m.rangeStart)) {
-        out.add(m);
+        out.add(
+          m.keyUrl != null && m.iv == null
+              ? HlsPart(
+                  m.url,
+                  rangeStart: m.rangeStart,
+                  rangeEnd: m.rangeEnd,
+                  keyUrl: m.keyUrl,
+                  iv: sequenceIv(sequence),
+                  isMap: true,
+                )
+              : m,
+        );
         writtenMap = m;
       }
       int? start, end;
@@ -138,10 +162,7 @@ List<HlsPart> parseHlsParts(String playlistUrl, String body) {
         range = null;
       }
       Uint8List? iv = keyIv;
-      if (keyUrl != null && iv == null) {
-        iv = Uint8List(16);
-        ByteData.view(iv.buffer).setUint64(8, sequence);
-      }
+      if (keyUrl != null && iv == null) iv = sequenceIv(sequence);
       out.add(
         HlsPart(
           url,

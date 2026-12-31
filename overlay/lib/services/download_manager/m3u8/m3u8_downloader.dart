@@ -106,7 +106,7 @@ class M3u8Downloader {
 
   static bool isDashSource(String url) =>
       !isDataUri(url) &&
-      (Uri.tryParse(url)?.path ?? url).toLowerCase().endsWith('.mpd');
+      YomiPlayerNet.originOf(url).path.toLowerCase().endsWith('.mpd');
 
   /// True when the host answers [url] with a playlist, whatever its address
   /// looks like. NguonC's hosts serve playlists without ".m3u8": the list
@@ -297,7 +297,9 @@ class M3u8Downloader {
       final total = int.tryParse(
         (response.headers['content-range'] ?? '').split('/').last,
       );
-      if (response.statusCode != 206 || total == null) return parts;
+      if (response.statusCode != 206 || total == null || total <= 0) {
+        return parts;
+      }
       return [
         for (var at = 0; at < total; at += _pieceBytes)
           HlsPart(
@@ -314,7 +316,7 @@ class M3u8Downloader {
   Future<Uint8List> _getKey(String url) async {
     if (isDataUri(url)) {
       final bytes = decodeDataUriBytes(url);
-      if (bytes != null) return bytes;
+      if (bytes != null && bytes.length == 16) return bytes;
       throw M3u8DownloaderException('Failed to decode the key');
     }
     return _withRetry(() async {
@@ -371,10 +373,29 @@ class M3u8Downloader {
         tempDir,
         onProgress,
       );
-      for (var element in subtitles ?? <Track>[]) {
+      await _downloadSubtitles();
+    } catch (e) {
+      AppLogger.log("Download failed", logLevel: LogLevel.error);
+      AppLogger.log(e.toString(), logLevel: LogLevel.error);
+      // With no room left even the "failed" state cannot be saved.
+      if (isStorageFull(e)) await discardPartial();
+      if (e is ProtectedFilmException) rethrow;
+      throw M3u8DownloaderException('Download failed', e);
+    } finally {
+      close();
+    }
+  }
+
+  /// The film is there already: subtitles that fail do not take it away.
+  Future<void> _downloadSubtitles() async {
+    final names = <String>{};
+    for (final element in subtitles ?? <Track>[]) {
+      try {
         final subtitlesBase = subDownloadDir ?? downloadDir;
+        // The label comes from the source or from a web page.
+        final label = subtitleFileName(element.label, names);
         final subtitleFile = File(
-          path.join('${subtitlesBase}_subtitles', '${element.label}.srt'),
+          path.join('${subtitlesBase}_subtitles', '$label.srt'),
         );
         if (subtitleFile.existsSync()) {
           _log('Subtitle file already exists: ${element.label}');
@@ -385,32 +406,26 @@ class M3u8Downloader {
           _log('Warning: No subtitle file: ${element.label}');
           continue;
         }
-        subtitleFile.createSync(recursive: true);
         if (element.file!.startsWith("http")) {
           final response = await _withRetry(
             () =>
                 httpClient.get(Uri.parse(element.file ?? ''), headers: headers),
           );
-          if (response.statusCode != 200) {
+          if (response.statusCode != 200 || response.bodyBytes.isEmpty) {
             _log('Warning: Failed to download subtitle file: ${element.label}');
             continue;
           }
           _log('Subtitle file downloaded: ${element.label}');
+          await subtitleFile.create(recursive: true);
           await subtitleFile.writeAsBytes(response.bodyBytes);
         } else {
           _log('Subtitle file written: ${element.label}');
+          await subtitleFile.create(recursive: true);
           await subtitleFile.writeAsString(element.file!);
         }
+      } catch (e) {
+        _log('Warning: Failed to save a subtitle file: $e');
       }
-    } catch (e) {
-      AppLogger.log("Download failed", logLevel: LogLevel.error);
-      AppLogger.log(e.toString(), logLevel: LogLevel.error);
-      // With no room left even the "failed" state cannot be saved.
-      if (isStorageFull(e)) await discardPartial();
-      if (e is ProtectedFilmException) rethrow;
-      throw M3u8DownloaderException('Download failed', e);
-    } finally {
-      close();
     }
   }
 
@@ -521,6 +536,8 @@ class M3u8Downloader {
         ),
       );
       _log('Merge completed successfully');
+    } on ProtectedFilmException {
+      rethrow;
     } catch (e) {
       throw M3u8DownloaderException('Failed to merge segments', e);
     }
@@ -637,9 +654,10 @@ String resolveM3u8Reference(String playlistUrl, String reference) {
   final value = reference.trim();
   if (value.isEmpty) return base.toString();
 
-  final parsed = Uri.parse(value);
+  // Some lists hold addresses with a bare space, bracket or "%".
+  final parsed = Uri.tryParse(value) ?? Uri.parse(Uri.encodeFull(value));
   if (parsed.hasScheme) return parsed.toString();
-  if (parsed.host.isNotEmpty) return base.resolve(value).toString();
+  if (parsed.host.isNotEmpty) return base.resolveUri(parsed).toString();
 
   if (base.pathSegments.isNotEmpty &&
       base.pathSegments.first == 'video' &&
@@ -750,6 +768,22 @@ Future<void> mergeM3u8Segments(
   }
 }
 
+/// A name for the subtitle file that every system accepts and that no other
+/// track in [used] has.
+String subtitleFileName(String? label, Set<String> used) {
+  var name = (label ?? '')
+      .replaceAll(RegExp(r'[\\/:*?"<>|\x00-\x1F]'), ' ')
+      .replaceAll(RegExp(r'\s+'), ' ')
+      .replaceAll(RegExp(r'^[. ]+|[. ]+$'), '');
+  if (name.length > 80) name = name.substring(0, 80).trim();
+  if (name.isEmpty) name = 'Sub';
+  var out = name;
+  for (var i = 2; !used.add(out.toLowerCase()); i++) {
+    out = '$name $i';
+  }
+  return out;
+}
+
 /// Sound that could not be put into the film's own file lies next to it. The
 /// player opens it together with the film.
 String filmSoundPath(String film) => '${path.withoutExtension(film)}.yhaudio';
@@ -774,16 +808,19 @@ Future<void> joinFilmParts(
     }
   }
 
-  final first = File(path.join(directory, 'TS_1.ts'));
-  final fragmented = await first.exists() && await isMp4(first.path);
-  if (!fragmented && audioCount == 0) {
-    await mergeM3u8Segments(output, directory, videoCount);
-    return;
-  }
   // Both are kept until the film is whole: a try that fails here goes on from
   // them without downloading anything again.
   final video = path.join(directory, 'video.bin');
   final audio = path.join(directory, 'audio.bin');
+  final first = path.join(directory, 'TS_1.ts');
+  final joined = await File(video).exists();
+  final fragmented =
+      (joined || await File(first).exists()) &&
+      await isMp4(joined ? video : first);
+  if (!fragmented && audioCount == 0 && !joined) {
+    await mergeM3u8Segments(output, directory, videoCount);
+    return;
+  }
   if (!await File(video).exists()) {
     await mergeM3u8Segments(video, directory, videoCount);
   }
@@ -804,8 +841,8 @@ Future<void> joinFilmParts(
         return;
       }
     }
-    if (audioCount > 0) await File(audio).rename(sound.path);
     await File(video).rename(output);
+    if (audioCount > 0) await File(audio).rename(sound.path);
   } catch (_) {
     try {
       if (await partial.exists()) await partial.delete();

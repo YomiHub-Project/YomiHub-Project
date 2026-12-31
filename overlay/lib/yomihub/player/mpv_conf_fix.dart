@@ -64,6 +64,13 @@ String? repairedShaderScript(String script) {
   return withNativeShaderLists(cleared ?? script) ?? cleared;
 }
 
+/// 0.7.6 (log Xiaomi, 6 times): mpv says this when the hardware decoder will
+/// not open and then goes on with the software one by itself: the film plays.
+/// It was logged as a film that failed and could change the server for nothing.
+/// When no decoder is left mpv says "Failed to initialize a decoder" instead.
+bool isDecoderFallbackNotice(String message) =>
+    message.trim().toLowerCase().startsWith('could not open codec');
+
 /// True for an mpv error about a shader file, not about the video.
 bool isShaderFileError(String message) =>
     message.toLowerCase().contains('.glsl');
