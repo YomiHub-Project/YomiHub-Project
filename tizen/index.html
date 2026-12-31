@@ -709,6 +709,8 @@
     <object id="av-player" class="av-player" type="application/avplayer" tabindex="-1"></object>
     <video id="tv-video" class="tv-video" preload="metadata" playsinline></video>
 
+    <div id="player-web" class="player-web is-hidden"></div>
+    <div id="player-web-cursor" class="player-web-cursor is-hidden"></div>
     <div id="player-subtitle-box" class="player-subtitle-box sub-medium is-hidden"></div>
     <div id="player-seek-hud" class="player-seek-hud is-hidden"></div>
 
@@ -756,6 +758,7 @@
           <button type="button" id="btn-player-next" class="btn-osd focusable" data-focusable="true" data-zone="player" data-i18n="player_next">Tập tiếp &#9197;</button>
           <button type="button" id="btn-player-speed" class="btn-osd focusable" data-focusable="true" data-zone="player">Tốc độ: 1.0x</button>
           <button type="button" id="btn-player-fit" class="btn-osd focusable" data-focusable="true" data-zone="player">Tỉ lệ: Vừa khung</button>
+          <button type="button" id="btn-player-web-cursor" class="btn-osd focusable is-hidden" data-focusable="true" data-zone="player" data-i18n="web_cursor">Con trỏ trang web</button>
           <button type="button" id="btn-player-quality" class="btn-osd focusable" data-focusable="true" data-zone="player">Chất lượng: AUTO</button>
           <button type="button" id="btn-player-sub-toggle" class="btn-osd focusable" data-focusable="true" data-zone="player" data-i18n="player_sub_on">Phụ đề: BẬT</button>
           <button type="button" id="btn-player-sub-panel" class="btn-osd focusable" data-focusable="true" data-zone="player" data-i18n="player_sub_panel">Đồng bộ / Tìm phụ đề</button>
@@ -781,6 +784,7 @@
   <script src="js/subtitles.js"></script>
   <script src="js/updater.js"></script>
   <script src="js/mse.js"></script>
+  <script src="js/webplayer.js"></script>
   <script src="js/player.js"></script>
   <script src="js/remote.js"></script>
   <script src="js/extensions.js"></script>

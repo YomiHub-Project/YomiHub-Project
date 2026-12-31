@@ -490,16 +490,20 @@
     call(src, 'getVideoList', [episodeUrl], function (err, list) {
       if (err) { cb(err); return; }
       var usable = [];
-      var webOnly = 0;
+      var web = [];
       var i;
       for (i = 0; i < (list || []).length; i++) {
         var v = list[i] || {};
         var u = String(v.url || v.originalUrl || '');
-        if (/^yhweb:/i.test(u)) { webOnly++; continue; }
+        if (/^yhweb:https?:/i.test(u)) {
+          if (web.length < 4) web.push({ id: 'web' + web.length, label: String(v.quality || 'Trang web'), url: u, web: true });
+          continue;
+        }
         if (/^https?:/i.test(u)) usable.push(v);
       }
       if (!usable.length) {
-        cb(new Error(webOnly ? 'Tập này chỉ xem được trên trang web của nguồn, TV chưa phát được' : 'Nguồn không trả về máy chủ nào cho tập này'));
+        if (web.length) cb(null, { servers: web, subtitles: [], webOnly: true });
+        else cb(new Error('Nguồn không trả về máy chủ nào cho tập này'));
         return;
       }
       /* films whose sound is a separate file: joined by js/mse.js, or last and silent where that is missing */
@@ -535,7 +539,7 @@
         });
       });
       function subs() {
-        servers = servers.filter(function (s) { return !!s; });
+        servers = servers.filter(function (s) { return !!s; }).concat(web);
         if (!servers.length) { cb(new Error('Cầu mạng của TV không mở được máy chủ nào')); return; }
         var raw = [];
         sorted.forEach(function (it) {
@@ -563,7 +567,17 @@
     });
   }
 
+  /* status and headers of a page, to know whether it may be shown inside the player */
+  function pageInfo(url, cb) {
+    bridgePost('/fetch', { method: 'GET', url: url, timeout: 12000, headers: { 'User-Agent': root.navigator.userAgent, Accept: 'text/html' } }, 15000, function (err, r) {
+      if (err || !r || r.error) cb(err || new Error((r && r.error) || 'HTTP'));
+      else cb(null, { statusCode: r.statusCode, headers: r.headers || {} });
+    });
+  }
+
   root.YumiExt = {
+    pageInfo: pageInfo,
+    proxied: proxied,
     ensureBridge: ensureBridge,
     listSources: listSources,
     findSource: findSource,

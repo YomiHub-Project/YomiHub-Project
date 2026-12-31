@@ -254,6 +254,10 @@
     // D-pad khi OSD trinh phat dang an (giong Android TV TvPlayerControls):
     // <- / -> tua theo buoc cai dat (mac dinh 10s); OK hien OSD + phat/tam dung; ^ / v danh thuc OSD
     if (playerOsdWasIdle && !typing) {
+      if (typeof root.YumiPlayer.handleWebKey === 'function' && root.YumiPlayer.handleWebKey(code)) {
+        ev.preventDefault();
+        return;
+      }
       var stepSec = (root.YumiPlayer && typeof root.YumiPlayer.getSeekStepSec === 'function')
         ? root.YumiPlayer.getSeekStepSec()
         : 10;

@@ -2838,6 +2838,8 @@
     var pSkipIntro = el('btn-player-skip-intro');
     var pNext = el('btn-player-next');
     var pSpeed = el('btn-player-speed');
+    var pWeb = el('btn-player-web-cursor');
+    if (pWeb) pWeb.addEventListener('click', function () { root.YumiPlayer.toggleWebCursor(); });
     var pFit = el('btn-player-fit');
     var pQuality = el('btn-player-quality');
     var pSubToggle = el('btn-player-sub-toggle');
