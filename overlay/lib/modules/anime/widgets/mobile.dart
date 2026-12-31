@@ -23,6 +23,12 @@ import 'package:flutter/material.dart';
 import 'package:media_kit_video/media_kit_video.dart';
 import 'package:media_kit_video/media_kit_video_controls/src/controls/extensions/duration.dart';
 
+/// The tap is confirmed 300 ms after the pen or the mouse arrives (a double tap
+/// may follow), so a tap within 700 ms of the hover belongs to it.
+bool hoverJustRevealed(DateTime? revealedAt, DateTime now) =>
+    revealedAt != null &&
+    now.difference(revealedAt).abs() < const Duration(milliseconds: 700);
+
 class MobileControllerWidget extends ConsumerStatefulWidget {
   final Function(bool?) doubleSpeed;
   final AnimeStreamController streamController;
@@ -67,6 +73,10 @@ class _MobileControllerWidgetState
   Duration controlsTransitionDuration = const Duration(milliseconds: 300);
   Color backdropColor = const Color(0x66000000);
   Timer? _timer;
+
+  /// When a mouse or an S Pen brought the controls up by hovering. The tap that
+  /// follows must not hide them again (0.7.6: they flashed for 0.4 s).
+  DateTime? _revealedAt;
   late final skipDuration = NuvioMediaHub.resolveDoubleTapSeconds(
     ref.watch(defaultDoubleTapToSkipLengthStateProvider),
   );
@@ -167,6 +177,7 @@ class _MobileControllerWidgetState
   void _onRevealRequest() {
     if (!mounted) return;
     if (!visible) {
+      _revealedAt = DateTime.now();
       setState(() {
         mount = true;
         visible = true;
@@ -249,6 +260,9 @@ class _MobileControllerWidgetState
           SystemChrome.setEnabledSystemUIMode(SystemUiMode.immersive);
         }
       });
+    } else if (hoverJustRevealed(_revealedAt, DateTime.now())) {
+      _revealedAt = null;
+      _restartHideTimer();
     } else {
       setState(() {
         visible = false;
