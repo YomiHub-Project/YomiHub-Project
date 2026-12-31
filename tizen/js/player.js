@@ -744,8 +744,20 @@
     page.className = className.indexOf('is-avplay') !== -1 ? (rest + ' is-tv-video').replace(/^\s+/, '') : rest;
   }
 
+  /* AVPlay may neither prepare nor report an error when a server accepts the call and then stays silent. */
+  var PREPARE_WAIT = 20000;
+  var prepareTimer = null;
+  var avplayRun = 0;
+
+  function clearPrepareTimer() {
+    if (prepareTimer) clearTimeout(prepareTimer);
+    prepareTimer = null;
+  }
+
   function tryAvplayOpen(url, resumeSec) {
     if (!hasAvplay()) return false;
+    var run = ++avplayRun;
+    clearPrepareTimer();
     try {
       var av = root.webapis.avplay;
       try { av.close(); } catch (e0) {}
@@ -773,6 +785,8 @@
               handlePlaybackEnded();
             },
             onerror: function () {
+              if (run !== avplayRun) return;
+              clearPrepareTimer();
               handlePlaybackError();
             },
             onbufferingcomplete: function () {
@@ -781,7 +795,16 @@
           });
         } catch (eLst) {}
       }
+      prepareTimer = setTimeout(function () {
+        prepareTimer = null;
+        if (run !== avplayRun || !state.isOpen) return;
+        if (root.YumiLogger) root.YumiLogger.warn('Server did not answer within ' + (PREPARE_WAIT / 1000) + ' s (server=' + state.currentServer + ')');
+        try { av.stop(); } catch (eStop) {}
+        handlePlaybackError();
+      }, PREPARE_WAIT);
       av.prepareAsync(function () {
+        if (run !== avplayRun) return;
+        clearPrepareTimer();
         try {
           applyVideoFit();
           if (typeof av.getDuration === 'function') {
@@ -801,16 +824,21 @@
           updateHud();
         } catch (e2) {}
       }, function () {
+        if (run !== avplayRun) return;
+        clearPrepareTimer();
         handlePlaybackError();
       });
       return true;
     } catch (e) {
+      clearPrepareTimer();
       return false;
     }
   }
 
   function tryAvplayClose() {
     if (!hasAvplay()) return;
+    avplayRun++;
+    clearPrepareTimer();
     try {
       root.webapis.avplay.stop();
       root.webapis.avplay.close();

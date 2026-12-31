@@ -433,7 +433,6 @@
 
   function getNotifications() {
     var list = safeGet(KEYS.notifications, null);
-    if (Array.isArray(list)) return list;
     var seed = [
       {
         id: 'notif_welcome_076',
@@ -444,6 +443,18 @@
         read: false
       }
     ];
+    if (Array.isArray(list)) {
+      /* after an update the notice of the old version gives way to the one of this version */
+      var i;
+      for (i = 0; i < list.length; i++) {
+        if (list[i] && /^notif_welcome_/.test(list[i].id) && list[i].id !== seed[0].id) {
+          list[i] = seed[0];
+          safeSet(KEYS.notifications, list);
+          break;
+        }
+      }
+      return list;
+    }
     safeSet(KEYS.notifications, seed);
     return seed;
   }

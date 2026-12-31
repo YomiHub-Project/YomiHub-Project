@@ -25,5 +25,17 @@ Chưa đạt: YouTube bị máy chủ ngắt (HTTP 403) sau 10 giây rồi chuy�
 ## Windows 11 x64, gói cuối
 Đạt: Setup.exe cài đè giữ dữ liệu và xoá tệp máy chủ tiện ích cũ còn sót; bản portable; nội dung gói AppX; phim AVSub trong trình phát của ứng dụng.
 
+## Samsung TV thật (UA55MU6500, Tizen 3.0), 31/12/2026 22:33–22:58
+Gói trên Release (`624d5e1a…`): cài đè 0.7.5 → 0.7.6 giữ nguyên thư viện, lịch sử, vị trí xem, cài đặt; nạp 41/41 nguồn; mở đủ 9 màn chính, không lỗi JavaScript, không nút nào vượt mép ngang.
+
+31 nguồn không phải 18+, chạy ngay trên TV: 22 nguồn lấy được máy chủ, 20 nguồn phát được (trình phát chạy và thời gian tăng): AVSub, VTVgo (VTV1 trực tiếp), Bilibili, Dailymotion, AnimeHay, HiHiPhim, HotPhim, HHPanda, NextPhim, Phimmoi, RoPhim, Anime47, GuPhim, LuPhim, XemPhimGi, PhimMoiHD, PhimTV, Hồng Quả, Twitch, TikTok. Riêng tập Bilibili được thử chỉ dài 5 giây.
+- AVSub 1080p: tua, tạm dừng, phát tiếp, mở bảng máy chủ, xem tiếp đúng chỗ (609 giây).
+- Không phát được trên TV này: BLVietsub (HLS cắt khúc fMP4) và YouTube (MP4 kiểu DASH, không có tiếng). Máy chủ trả dữ liệu, nhưng cả AVPlay và `<video>` đều không mở.
+- Không lấy được phim: MGTV, FreeReels, iQIYI (cần ứng dụng chính thức), HHTQHAY.VIP (Cloudflare), Douyin (cần máy chủ riêng), HayChill và NguonC (trang phim không trả lời), MotPhim (quá 75 giây), Xôi Lạc TV (không có máy chủ).
+
+Hai lỗi tìm thấy, đã sửa trong mã **sau** khi phát hành (gói thử `999ad08c…`, chưa thay gói trên Release): máy chủ im lặng thì trình phát chờ mãi, nay quá 20 giây thì chuyển máy chủ hoặc báo lỗi; TV nâng cấp vẫn hiện thông báo "YumiHub TV 0.7.5". Bản sửa đã cài lên TV: AVSub, VTV1, HiHiPhim vẫn phát; BLVietsub báo lỗi sau 20 giây. `tv_e2e.mjs` đạt hết, cầu mạng 20/20.
+
+Hình và tiếng chưa có người xem xác nhận: TV Tizen 3.0 không chụp màn hình được, trình phát báo đang chạy không đủ để kết luận có hình.
+
 ## Chưa thử
-Cài trực tiếp tệp `.appxbundle`; Windows 10; Windows ARM64; TV Samsung và Android TV thật; tải và xem ngoại tuyến trên Note 9; quét QR; VPN WARP, WireGuard, OpenVPN.
+Cài trực tiếp tệp `.appxbundle`; Windows 10; Windows ARM64; Android TV thật; tải và xem ngoại tuyến trên Note 9; quét QR; VPN WARP, WireGuard, OpenVPN.
