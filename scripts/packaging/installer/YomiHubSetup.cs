@@ -255,6 +255,18 @@ namespace YomiHubInstaller
             totalBytes += new FileInfo(uninstExe).Length;
             string oldCmd = Path.Combine(targetDir, "Uninstall.cmd"); // bản ≤ 0.6.8 chỉ xoá lối tắt
             if (File.Exists(oldCmd)) { try { File.Delete(oldCmd); } catch (Exception) { } }
+            // 0.7.6: bản <= 0.6.8 không có danh sách tệp nên MExtensionServer cũ (hơn 100 MB) nằm lại mãi.
+            // Chỉ xoá jar của M-Extension-Server mà gói này không mang theo.
+            string mesDir = Path.Combine(targetDir, "yomihub_bin", "mes");
+            if (Directory.Exists(mesDir))
+            {
+                foreach (string jar in Directory.GetFiles(mesDir, "MExtensionServer-*.jar", SearchOption.TopDirectoryOnly))
+                {
+                    string rel = jar.Substring(targetDir.TrimEnd('\\').Length + 1);
+                    if (files.Exists(x => string.Equals(x, rel, StringComparison.OrdinalIgnoreCase))) continue;
+                    try { File.SetAttributes(jar, FileAttributes.Normal); File.Delete(jar); } catch (Exception) { }
+                }
+            }
             string manDir = Path.Combine(targetDir, "uninstall");
             Directory.CreateDirectory(manDir);
             var sb = new StringBuilder();
