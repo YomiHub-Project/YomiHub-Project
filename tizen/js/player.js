@@ -567,15 +567,13 @@
 
   function stopWeb() {
     if (root.YumiWeb) root.YumiWeb.close();
-    var btn = getEl('btn-player-web-cursor');
-    if (btn) btn.className = btn.className.replace(/ ?is-hidden/g, '') + ' is-hidden';
     if (state.engine === WEB) setEngine('HTML5 Video');
+    showWebButtons();
   }
 
   /* the last server of an episode: the page of the source, inside the player */
   function playWeb(url, sec) {
     if (!root.YumiWeb || !root.YumiExt) return false;
-    var btn = getEl('btn-player-web-cursor');
     var mine = function () { return state.isOpen && state.currentUrl === url && isWebEngine(); };
     tryAvplayClose();
     clearVideo();
@@ -583,7 +581,7 @@
     state.currentUrl = url;
     state.wantSec = sec;
     showOverlay('player-overlay');
-    if (btn) btn.className = btn.className.replace(/ ?is-hidden/g, '');
+    showWebButtons();
     root.YumiWeb.open({
       url: url.replace(/^yhweb:/i, ''),
       sec: sec,
@@ -617,6 +615,37 @@
     });
     hideOsd();
     return true;
+  }
+
+  /* pages that refuse to be framed: the browser of the TV shows them as a page of their own; Return comes back here */
+  function webPageUrl() {
+    var list = currentStreams().servers;
+    var i;
+    for (i = 0; i < list.length; i++) if (isWebUrl(list[i].url)) return list[i].url.replace(/^yhweb:/i, '');
+    return '';
+  }
+
+  function showWebButtons() {
+    var a = getEl('btn-player-web-cursor');
+    var b = getEl('btn-player-web-browser');
+    if (a) a.className = 'btn-osd focusable' + (isWebEngine() ? '' : ' is-hidden');
+    if (b) b.className = 'btn-osd focusable' + (webPageUrl() ? '' : ' is-hidden');
+  }
+
+  function openInBrowser() {
+    var url = webPageUrl();
+    var fail = function (e) {
+      if (root.YumiLogger) root.YumiLogger.warn('TV browser: ' + (e && e.message || e));
+      notify(t('web_no_browser'));
+    };
+    if (!url) return;
+    persistPosition(true, false);
+    if (!isPausedState()) togglePlay();
+    try {
+      root.tizen.application.launchAppControl(
+        new root.tizen.ApplicationControl('http://tizen.org/appcontrol/operation/view', url, null, null, null),
+        'org.tizen.browser', function () {}, fail, null);
+    } catch (e) { fail(e); }
   }
 
   function handleWebKey(code) { return isWebEngine() && root.YumiWeb.key(code); }
@@ -1225,6 +1254,7 @@
     startSubtitleTimer();
     updateHud();
     showOsd();
+    showWebButtons();
     if (usedWeb && !playWeb(streamUrl, resumeSec)) handlePlaybackError();
   }
 
@@ -1456,6 +1486,7 @@
     handleBackAction: handleBackAction,
     handleWebKey: handleWebKey,
     toggleWebCursor: toggleWebCursor,
+    openInBrowser: openInBrowser,
     selectQuality: selectQuality,
     selectServer: selectServer,
     selectVideoFit: selectVideoFit,
