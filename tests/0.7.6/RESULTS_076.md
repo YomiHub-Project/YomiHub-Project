@@ -35,7 +35,7 @@ Gói trên Release (`624d5e1a…`): cài đè 0.7.5 → 0.7.6 giữ nguyên thư
 
 Hai lỗi tìm thấy, đã sửa trong mã **sau** khi phát hành (gói thử `999ad08c…`, chưa thay gói trên Release): máy chủ im lặng thì trình phát chờ mãi, nay quá 20 giây thì chuyển máy chủ hoặc báo lỗi; TV nâng cấp vẫn hiện thông báo "YumiHub TV 0.7.5". Bản sửa đã cài lên TV: AVSub, VTV1, HiHiPhim vẫn phát; BLVietsub báo lỗi sau 20 giây. `tv_e2e.mjs` đạt hết, cầu mạng 20/20.
 
-Hình và tiếng chưa có người xem xác nhận: TV Tizen 3.0 không chụp màn hình được, trình phát báo đang chạy không đủ để kết luận có hình.
+Hình: chủ dự án xem trực tiếp trên TV và xác nhận Shinja Zero tập 8 (AVSub) kín màn hình, đủ hình. Tiếng: chưa có xác nhận riêng.
 
 ### Bản nguồn mới và tập chỉ có trên trang web (31/12/2026 23:00–23:30)
 - Gói TV 0.7.6 trên Release mang 41 nguồn **bản cũ** (AVSub 0.7.0, kho đã có 0.7.9). Dựng lại `tizen/ext` từ kho tiện ích 0.1.6.2 (gói thử `f855c4d4…`, chưa thay trên Release): AVSub hiện đủ 12 tập mỗi bộ thay vì 7–8; NguonC, HayChill phát được. Bài thử tự động đạt hết.
