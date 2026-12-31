@@ -91,9 +91,9 @@ void main() {
           '! ABPVN real rules',
           '||imasdk.googleapis.com^',
           '||pagead2.googlesyndication.com^',
-          '@@||imasdk.googleapis.com^$script,xmlhttprequest,domain=vieon.vn|fptplay.vn|24h.com.vn|game24h.vn|sctvonline.vn|danet.vn|vtvgo.vn|toku.strp2p.com',
-          '@@||pagead2.googlesyndication.com^$script,xmlhttprequest,image,domain=www.gvnvh18z.com|streamc.xyz|truyenqq.com.vn|film4k.net',
-          '@@||ads.gatacivi.com^$stylesheet,script,~third-party',
+          r'@@||imasdk.googleapis.com^$script,xmlhttprequest,domain=vieon.vn|fptplay.vn|24h.com.vn|game24h.vn|sctvonline.vn|danet.vn|vtvgo.vn|toku.strp2p.com',
+          r'@@||pagead2.googlesyndication.com^$script,xmlhttprequest,image,domain=www.gvnvh18z.com|streamc.xyz|truyenqq.com.vn|film4k.net',
+          r'@@||ads.gatacivi.com^$stylesheet,script,~third-party',
           '||ads.gatacivi.com^',
         ].join('\n'),
       ]);
@@ -192,29 +192,29 @@ void main() {
       _applyParsed([
         [
           '||cdn-neg.example.com^',
-          '@@||cdn-neg.example.com^$domain=~excluded.com',
+          r'@@||cdn-neg.example.com^$domain=~excluded.com',
           '||cdn-mix.example.com^',
-          '@@||cdn-mix.example.com^$domain=site.com|~sub.site.com',
+          r'@@||cdn-mix.example.com^$domain=site.com|~sub.site.com',
           '||ad.yieldlab.net^',
           '@@||ad.yieldlab.net^$script,domain=spiegel.de,badfilter',
           '||eh.example.com^',
-          '@@||eh.example.com^$elemhide',
-          '@@||eh.example.com^$generichide',
-          '@@||eh.example.com^$specifichide',
+          r'@@||eh.example.com^$elemhide',
+          r'@@||eh.example.com^$generichide',
+          r'@@||eh.example.com^$specifichide',
           '||optout.networkadvertising.org^',
-          '@@||optout.networkadvertising.org^$document',
+          r'@@||optout.networkadvertising.org^$document',
           '||fp.antiadblockcore.com^',
-          '@@||fp.antiadblockcore.com^$~doc,~popup,domain=intercelestial.com|pahe.plus',
+          r'@@||fp.antiadblockcore.com^$~doc,~popup,domain=intercelestial.com|pahe.plus',
           '||wild.example.com^',
-          '@@||wild.example.com^$script,domain=bg-gledai.*|gledaitv.*|bg-gledai.video',
+          r'@@||wild.example.com^$script,domain=bg-gledai.*|gledaitv.*|bg-gledai.video',
           '||wildonly.example.com^',
-          '@@||wildonly.example.com^$script,domain=bg-gledai.*|gledaitv.*',
+          r'@@||wildonly.example.com^$script,domain=bg-gledai.*|gledaitv.*',
           '||static.vrv.co^',
-          '@@||static.vrv.co^$media,domain=crunchyroll.com',
+          r'@@||static.vrv.co^$media,domain=crunchyroll.com',
           '||ads.rogersmedia.com^',
-          '@@||ads.rogersmedia.com^$subdocument,domain=cbc.ca',
+          r'@@||ads.rogersmedia.com^$subdocument,domain=cbc.ca',
           '||api.perfops.net^',
-          '@@||api.perfops.net^$script,xmlhttprequest,domain=cdnperf.com|dnsperf.com',
+          r'@@||api.perfops.net^$script,xmlhttprequest,domain=cdnperf.com|dnsperf.com',
         ].join('\n'),
       ]);
 
@@ -400,7 +400,7 @@ void main() {
       _applyParsed([
         [
           '||imasdk.googleapis.com^',
-          '@@||imasdk.googleapis.com^$script,xmlhttprequest,domain=vieon.vn|fptplay.vn',
+          r'@@||imasdk.googleapis.com^$script,xmlhttprequest,domain=vieon.vn|fptplay.vn',
         ].join('\n'),
       ]);
 
@@ -432,7 +432,7 @@ void main() {
       _applyParsed(['||tracker.example.com^']);
       YomiAdBlock.userRules = [
         '||blocked.example.com^',
-        '@@||blocked.example.com^$domain=trusted.example',
+        r'@@||blocked.example.com^$domain=trusted.example',
         '@@||tracker.example.com^',
       ];
 

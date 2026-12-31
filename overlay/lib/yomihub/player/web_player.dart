@@ -22,6 +22,7 @@ import 'package:mangayomi/yomihub/player/youtube_link.dart';
 import 'package:mangayomi/yomihub/player/resume_store.dart';
 import 'package:mangayomi/yomihub/player/web_stream.dart';
 import 'package:mangayomi/modules/manga/download/download_page_widget.dart';
+import 'package:mangayomi/providers/l10n_providers.dart';
 import 'package:mangayomi/utils/extensions/build_context_extensions.dart';
 import 'package:mangayomi/yomihub/prefs/yomi_prefs.dart';
 

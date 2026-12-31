@@ -33,7 +33,8 @@ void main() {
       YomiDohFallback.dohLookup =
           (h) async => ['2606:4700::1', '85.149.233.58', '85.149.232.106'];
       final ips = await YomiDohFallback.ipsIfBlocked('A.KVP726.com');
-      expect(ips, ['85.149.233.58', '85.149.232.106']);
+      // 0.7.6: IPv6 is kept, after the IPv4 addresses.
+      expect(ips, ['85.149.233.58', '85.149.232.106', '2606:4700::1']);
       expect(YomiDohFallback.isBlocked('a.kvp726.com'), isTrue);
       await YomiDohFallback.ipsIfBlocked('a.kvp726.com');
       expect(sys, 1);

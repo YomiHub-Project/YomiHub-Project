@@ -56,10 +56,17 @@ void main() {
   });
 
   test('refused every time: an error, not a trip to the blocked name', () async {
-    answers = [(403, '')];
+    answers = [(503, '')];
     final res = await open('film.blocked');
     expect(res.statusCode, 502);
     expect(asked, 3);
+  });
+
+  test('0.7.6: a refusal that will not change is asked for once', () async {
+    answers = [(403, '')];
+    final res = await open('film.blocked');
+    expect(res.statusCode, 502);
+    expect(asked, 1);
   });
 
   test('a plain file on a blocked name goes on through the bridge', () async {

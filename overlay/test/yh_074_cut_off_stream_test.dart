@@ -30,12 +30,16 @@ void main() {
     const page = 'https://www.youtube.com/watch?v=aqz-KE-bpKQ&t=50s';
     for (final u in [
       'https://www.youtube.com/watch?v=aqz-KE-bpKQ',
-      'https://www.youtube.com/watch?list=x&v=aqz-KE-bpKQ',
       'https://www.youtube.com/shorts/aqz-KE-bpKQ',
       'https://youtu.be/aqz-KE-bpKQ',
     ]) {
       expect(youtubeWatchUrl(u, at), page);
     }
+    // 0.7.6: the playlist is kept.
+    final inList = Uri.parse(
+      youtubeWatchUrl('https://www.youtube.com/watch?list=x&v=aqz-KE-bpKQ', at)!,
+    ).queryParameters;
+    expect(inList, {'v': 'aqz-KE-bpKQ', 'list': 'x', 't': '50s'});
     expect(youtubeWatchUrl('https://example.com/watch?v=aqz-KE-bpKQ', at), isNull);
     expect(youtubeWatchUrl(null, at), isNull);
   });
