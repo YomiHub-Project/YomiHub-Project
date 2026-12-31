@@ -200,7 +200,9 @@ class _YomiWebSurfaceState extends State<YomiWebSurface> {
   void _watchSlow() {
     _slow?.cancel();
     _slow = Timer(const Duration(seconds: 15), () {
-      if (mounted && !_engine.film.value) _engine.needsPage.value = true;
+      if (mounted && !_engine.film.value && _engine.server.value != null) {
+        _engine.needsPage.value = true;
+      }
     });
   }
 
@@ -868,9 +870,11 @@ class _YomiWebSurfaceState extends State<YomiWebSurface> {
       quiet.delete(v);
       unmuted.delete(v);
       if (prev !== v) prev.muted = want.mute;
-      else if (!want.mute && v.muted) {
-        if (v.paused) v.muted = false;
-        else { quiet.add(v); soundOn(v); }
+      if (!want.mute && v.muted) {
+        if (v.paused) {
+          try { var mp = document.getElementById('movie_player'); if (mp && mp.unMute) mp.unMute(); } catch (e) {}
+          v.muted = false;
+        } else { quiet.add(v); soundOn(v); }
       }
     }
     // The page's own short clip next to the film.

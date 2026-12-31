@@ -190,7 +190,8 @@ class YomiWebEngine extends PlatformPlayer implements NativePlayer {
     final resumeTo = _resumeTo;
     if (_resumes &&
         resumeTo != null &&
-        position >= resumeTo - const Duration(seconds: 5)) {
+        position >= resumeTo - const Duration(seconds: 5) &&
+        position <= resumeTo + const Duration(seconds: 60)) {
       _resumes = false;
       _resumeTo = null;
     }

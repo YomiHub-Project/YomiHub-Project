@@ -357,6 +357,7 @@ class M3u8Downloader {
 
   /// Drops the segments kept for a later try, once another server has the film.
   Future<void> discardPartial() async {
+    await _dropOldPieces();
     try {
       final dir = Directory(_tempDir);
       if (await dir.exists()) await dir.delete(recursive: true);
