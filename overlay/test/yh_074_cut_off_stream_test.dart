@@ -25,6 +25,23 @@ void main() {
     expect(early(Duration.zero, ten), isFalse);
   });
 
+  test('0.7.6: an episode that ran to its end without playing is not watched', () {
+    bool jumped(int run, {int start = 0, int total = 1520, bool seek = false}) =>
+        YomiResumePolicy.jumpedToEnd(
+          longestRun: Duration(seconds: run),
+          start: Duration(seconds: start),
+          total: Duration(seconds: total),
+          userSeeked: seek,
+        );
+    expect(jumped(0), isTrue);
+    expect(jumped(2), isTrue);
+    expect(jumped(20), isFalse);
+    // the viewer moved to the end; or came back to its last minute; a short clip
+    expect(jumped(0, seek: true), isFalse);
+    expect(jumped(0, start: 1490), isFalse);
+    expect(jumped(0, total: 40), isFalse);
+  });
+
   test('YouTube page at the place reached', () {
     const at = Duration(seconds: 50);
     const page = 'https://www.youtube.com/watch?v=aqz-KE-bpKQ&t=50s';

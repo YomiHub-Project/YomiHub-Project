@@ -723,6 +723,12 @@ class _AnimeStreamPageState extends riv.ConsumerState<AnimeStreamPage>
             YomiResumePolicy.endedEarly(
               lastPlayed: _yhLastPlayed,
               total: totalDuration,
+            ) ||
+            YomiResumePolicy.jumpedToEnd(
+              longestRun: _yhLongestRun,
+              start: _initialResumeTarget,
+              total: totalDuration,
+              userSeeked: _yhUserSeekAt != null,
             ))) {
       _yhStreamCutOff(totalDuration);
       return;
@@ -1453,6 +1459,8 @@ mp.register_script_message('call_button_${button.id}_long', button${button.id}lo
       }
       final from = _yhLastPos, since = _yhPosRunSince;
       if (since != null) {
+        final run = now.difference(since);
+        if (run > _yhLongestRun) _yhLongestRun = run;
         YhPlayerOpenState.clearWhilePlaying(
           from: from,
           to: position,
@@ -2495,6 +2503,9 @@ mp.register_script_message('call_button_${button.id}_long', button${button.id}lo
       _yhUnmetTarget = Duration.zero;
     }
   }
+
+  /// 0.7.6: the longest time the picture moved on without a break.
+  Duration _yhLongestRun = Duration.zero;
 
   /// Last position that was not a reset to 0.
   Duration _yhLastPlayed = Duration.zero;
