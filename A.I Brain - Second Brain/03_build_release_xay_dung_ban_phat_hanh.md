@@ -86,3 +86,13 @@
 - Sau đó: `post_release_<ver>.ps1` (API, latest, HEAD SHA256SUMS, README ← README_<ver>, push) → job kiểm `digest` API (không token) với SHA cục bộ + `download.html` trên Pages (200, đếm `v<ver>`) → Yomi-Website (pull, chép 4 trang `download.html`, `en/download.html`, `index.html`, `en/index.html`, commit, push).
 - Trang chủ Yomi-Website: thêm khối "Có gì mới trong <ver>" lên trên, đổi `id="moi"` của bản trước thành `id="moi-<ver cũ>"`, sửa `shelf-note` (link release + danh sách bản trước) và `meta description`.
 - **28/12/2026 (0.7.5) Rust báo `ld.exe:D:/A.I: file format not recognized`:** gcc nằm trong `D:\A.I Project\yh` (có dấu cách) không liên kết được build script. Phải có `YH_MINGW=D:\yhmingw64` (bản sao gcc ở đường dẫn không dấu cách, đừng xoá); từ 0.7.5 `scripts/pipeline/run_075_main.ps1` tự đặt. Gradle vẫn chạy tiếp sau lỗi này, nên sau khi bắt đầu bước `apk` khoảng 7 phút phải tìm `Cargokit BuildTool failed` trong `logs/b<ver>_apk.txt`, đừng đợi hết 25 phút.
+
+## Đưa lên Microsoft Store (tìm hiểu 31/12/2026, CHƯA làm)
+Nguồn: learn.microsoft.com/windows/apps/publish (Store Policies 7.20, hiệu lực 22/10/2026; App package requirements for MSIX app; Store readiness checklist).
+1. Tài khoản cá nhân miễn phí, chỉ đăng ký từ `https://storedeveloper.microsoft.com` (đi từ Partner Center có thể gặp luồng cũ có phí). Chủ dự án tự làm: tài khoản Microsoft, chụp giấy tờ và ảnh mặt.
+2. Giữ tên "YomiHub" trong Partner Center, lấy Identity/Name, Identity/Publisher, PublisherDisplayName ở trang Product identity, đưa vào manifest.
+3. Gói: dùng `.appxbundle`/`.msixbundle`, Store tự ký lại, không cần mua chứng thư. Đi đường `.exe` thì phải tự ký Setup và mọi tệp PE bằng chứng thư thuộc Microsoft Trusted Root, liên kết HTTPS theo phiên bản, cài im lặng.
+4. **Số phiên bản của gói Store không được bắt đầu bằng 0** và phần thứ tư phải là 0: `0.7.6.0` hiện nay sẽ bị từ chối. Cần đánh số riêng cho gói Store.
+5. `runFullTrust` là quyền hạn chế: phải giải trình khi nộp. Bắt buộc có liên kết chính sách quyền riêng tư (ứng dụng Win32 đóng gói luôn cần).
+6. Trước khi nộp: Windows App Certification Kit, thử trên máy sạch, ảnh chụp PNG, mô tả, bảng câu hỏi độ tuổi, ghi chú cho người kiểm duyệt.
+7. Rủi ro chính là chính sách: 11.2 (nội dung phải có quyền), 11.7 (cấm nội dung khiêu dâm), 10.2.2 (không tải mã từ xa để thêm chức năng ngoài mô tả hay trái chính sách). Bản đầy đủ có nguồn 18+ và nguồn phim/truyện không rõ quyền thì khó đạt. Muốn nộp phải làm bản riêng, và khai thật với người kiểm duyệt.
