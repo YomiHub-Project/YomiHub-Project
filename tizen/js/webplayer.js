@@ -13,12 +13,18 @@
   function t(key) { return root.YumiI18n ? root.YumiI18n.t(key) : key; }
   function el(id) { return document.getElementById(id); }
 
+  /* the bridge met a browser check: the engine of the TV may still be let in, so the page is tried as it is */
+  function checked(info) {
+    var h = (info && info.headers) || {};
+    return !!(h['cf-mitigated'] || (info && info.statusCode === 403 && /cloudflare/i.test(String(h.server || ''))));
+  }
+
   /* null when the page may be framed, else the reason shown to the viewer */
   function refusal(info) {
     var h = (info && info.headers) || {};
     var csp = String(h['content-security-policy'] || '');
     var anc = /frame-ancestors\s+([^;]*)/i.exec(csp);
-    if (h['cf-mitigated'] || (info && info.statusCode === 403 && /cloudflare/i.test(String(h.server || '')))) return t('web_check');
+    if (checked(info)) return null;
     if (info && info.statusCode >= 400) return t('web_http') + ' ' + info.statusCode;
     if (anc) return /(^|\s)\*(\s|$)/.test(anc[1]) ? null : t('web_no_frame');
     if (/deny|sameorigin/i.test(String(h['x-frame-options'] || ''))) return t('web_no_frame');
@@ -119,7 +125,7 @@
     offerStream(run);
     if (!run.helped && !run.found && Date.now() - run.at > HELP_AFTER) {
       run.helped = true;
-      run.opts.onHelp(t(run.access ? 'web_help' : 'web_no_control'));
+      run.opts.onHelp(t(run.checked ? 'web_check' : run.access ? 'web_help' : 'web_no_control'));
     }
   }
 
@@ -133,6 +139,7 @@
       if (cur !== run) return;
       var why = err ? err.message : refusal(info);
       if (why) { close(); opts.onFail(why); return; }
+      run.checked = checked(info);
       var f = document.createElement('iframe');
       f.setAttribute('sandbox', 'allow-scripts allow-same-origin allow-forms');
       f.setAttribute('allow', 'autoplay; encrypted-media');
