@@ -2381,5 +2381,9 @@
   "Phạm vi: Kho gốc kodjodevf/M-Extension-Server trả HTTP 404; cập nhật sang bản tiếp nối 1Selxo/M-Extension-Server.": "পরিধি: মূল রেপো kodjodevf/M-Extension-Server HTTP 404 ফেরত দেয়; ধারাবাহিক 1Selxo/M-Extension-Server-এ আপডেট করা হয়েছে।",
   "Phạm vi: Kho gốc tachiyomiorg/tachiyomi trả HTTP 404 (đã ngừng 01/2024); hệ sinh thái đã chuyển sang mihonapp/mihon (nhóm 0.7.6).": "পরিধি: মূল রেপো tachiyomiorg/tachiyomi HTTP 404 (01/2024 বন্ধ) ফেরত দেয়; ইকোসিস্টেম mihonapp/mihon (0.7.6 গ্রুপ)-এ স্থানান্তরিত হয়েছে।",
   "Phạm vi: Kho đã lưu trữ (ARCHIVED). Mới liệt kê mã nguồn tham khảo trong Dự án GitHub, chưa port thành mô-đun chạy trực tiếp.": "পরিধি: আর্কাইভ করা রেপোজিটরি (ARCHIVED)। শুধুমাত্র GitHub প্রকল্পে রেফারেন্স হিসেবে তালিকাভুক্ত; এখনও চলমান মডিউল হিসেবে পোর্ট করা হয়নি।",
-  "Phạm vi: Kho đã lưu trữ (ARCHIVED); bản chính đang hoạt động là gorhill/uBlock.": "পরিধি: আর্কাইভ করা রেপোজিটরি (ARCHIVED); সক্রিয় মূল রেপোজিটরি হলো gorhill/uBlock।"
+  "Phạm vi: Kho đã lưu trữ (ARCHIVED); bản chính đang hoạt động là gorhill/uBlock.": "পরিধি: আর্কাইভ করা রেপোজিটরি (ARCHIVED); সক্রিয় মূল রেপোজিটরি হলো gorhill/uBlock।",
+  "Xem trang gốc": "মূল পৃষ্ঠা দেখুন",
+  "Quay lại trình phát": "প্লেয়ারে ফিরে যান",
+  "Nút tự tạo chạy trong mpv nên không dùng được với máy chủ web": "কাস্টম বোতামগুলো mpv-তে চলে, তাই এগুলো ওয়েব সার্ভারের সাথে ব্যবহার করা যায় না",
+  "Không chụp được hình của trang này": "এই পৃষ্ঠার স্ক্রিনশট নেওয়া যায়নি"
 }

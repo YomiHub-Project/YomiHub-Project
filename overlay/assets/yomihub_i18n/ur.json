@@ -2381,5 +2381,9 @@
   "Phạm vi: Kho gốc kodjodevf/M-Extension-Server trả HTTP 404; cập nhật sang bản tiếp nối 1Selxo/M-Extension-Server.": "Scope: Original repo kodjodevf/M-Extension-Server returned HTTP 404; updated to continuation 1Selxo/M-Extension-Server.",
   "Phạm vi: Kho gốc tachiyomiorg/tachiyomi trả HTTP 404 (đã ngừng 01/2024); hệ sinh thái đã chuyển sang mihonapp/mihon (nhóm 0.7.6).": "Scope: Original repo tachiyomiorg/tachiyomi returned HTTP 404 (discontinued 01/2024); ecosystem moved to mihonapp/mihon (0.7.6 group).",
   "Phạm vi: Kho đã lưu trữ (ARCHIVED). Mới liệt kê mã nguồn tham khảo trong Dự án GitHub, chưa port thành mô-đun chạy trực tiếp.": "Scope: Archived repository (ARCHIVED). Listed for reference under GitHub Projects only; not yet ported as a runnable module.",
-  "Phạm vi: Kho đã lưu trữ (ARCHIVED); bản chính đang hoạt động là gorhill/uBlock.": "Scope: Archived repository (ARCHIVED); the active main repository is gorhill/uBlock."
+  "Phạm vi: Kho đã lưu trữ (ARCHIVED); bản chính đang hoạt động là gorhill/uBlock.": "Scope: Archived repository (ARCHIVED); the active main repository is gorhill/uBlock.",
+  "Xem trang gốc": "اصل صفحہ دیکھیں",
+  "Quay lại trình phát": "پلیئر پر واپس جائیں",
+  "Nút tự tạo chạy trong mpv nên không dùng được với máy chủ web": "حسبِ ضرورت بٹن mpv میں چلتے ہیں، اس لیے انہیں ویب سرورز کے ساتھ استعمال نہیں کیا جا سکتا",
+  "Không chụp được hình của trang này": "اس صفحے کا اسکرین شاٹ نہیں لیا جا سکا"
 }

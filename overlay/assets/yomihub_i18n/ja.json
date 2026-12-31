@@ -2381,5 +2381,9 @@
   "Phạm vi: Kho gốc kodjodevf/M-Extension-Server trả HTTP 404; cập nhật sang bản tiếp nối 1Selxo/M-Extension-Server.": "範囲: 元のリポジトリ kodjodevf/M-Extension-Server は HTTP 404 を返します。後継の 1Selxo/M-Extension-Server に更新しました。",
   "Phạm vi: Kho gốc tachiyomiorg/tachiyomi trả HTTP 404 (đã ngừng 01/2024); hệ sinh thái đã chuyển sang mihonapp/mihon (nhóm 0.7.6).": "範囲: 元のリポジトリ tachiyomiorg/tachiyomi は HTTP 404（01/2024 終了）を返します。エコシステムは mihonapp/mihon（0.7.6 グループ）へ移行しました。",
   "Phạm vi: Kho đã lưu trữ (ARCHIVED). Mới liệt kê mã nguồn tham khảo trong Dự án GitHub, chưa port thành mô-đun chạy trực tiếp.": "範囲: アーカイブ済みリポジトリ（ARCHIVED）。GitHub プロジェクトの参考一覧のみに掲載し、実行可能モジュールとしては未移植です。",
-  "Phạm vi: Kho đã lưu trữ (ARCHIVED); bản chính đang hoạt động là gorhill/uBlock.": "範囲: アーカイブ済みリポジトリ（ARCHIVED）。アクティブなメインリポジトリは gorhill/uBlock です。"
+  "Phạm vi: Kho đã lưu trữ (ARCHIVED); bản chính đang hoạt động là gorhill/uBlock.": "範囲: アーカイブ済みリポジトリ（ARCHIVED）。アクティブなメインリポジトリは gorhill/uBlock です。",
+  "Xem trang gốc": "元のページを表示",
+  "Quay lại trình phát": "プレーヤーに戻る",
+  "Nút tự tạo chạy trong mpv nên không dùng được với máy chủ web": "カスタムボタンは mpv 上で動作するため、Web サーバーでは使用できません",
+  "Không chụp được hình của trang này": "このページのスクリーンショットを撮れませんでした"
 }

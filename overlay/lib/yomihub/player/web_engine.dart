@@ -1,7 +1,6 @@
 import 'dart:async';
 import 'dart:convert';
 import 'dart:io';
-import 'dart:typed_data';
 
 import 'package:flutter/foundation.dart';
 import 'package:flutter/painting.dart';
@@ -386,6 +385,34 @@ class YomiWebEngine extends PlatformPlayer implements NativePlayer {
   @override
   Future<void> setVideoTrack(
     VideoTrack track, {
+    bool synchronized = true,
+  }) async {}
+
+  // A page holds one film: there is no list to move in.
+  @override
+  Future<void> add(Media media, {bool synchronized = true}) async {}
+  @override
+  Future<void> remove(int index, {bool synchronized = true}) async {}
+  @override
+  Future<void> next({bool synchronized = true}) async {}
+  @override
+  Future<void> previous({bool synchronized = true}) async {}
+  @override
+  Future<void> jump(int index, {bool synchronized = true}) async {}
+  @override
+  Future<void> move(int from, int to, {bool synchronized = true}) async {}
+  @override
+  Future<void> setPlaylistMode(
+    PlaylistMode playlistMode, {
+    bool synchronized = true,
+  }) async {}
+  @override
+  Future<void> setShuffle(bool shuffle, {bool synchronized = true}) async {}
+  @override
+  Future<void> setPitch(double pitch, {bool synchronized = true}) async {}
+  @override
+  Future<void> setAudioDevice(
+    AudioDevice audioDevice, {
     bool synchronized = true,
   }) async {}
 

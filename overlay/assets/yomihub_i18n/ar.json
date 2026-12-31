@@ -2381,5 +2381,9 @@
   "Phạm vi: Kho gốc kodjodevf/M-Extension-Server trả HTTP 404; cập nhật sang bản tiếp nối 1Selxo/M-Extension-Server.": "النطاق: المستودع الأصلي kodjodevf/M-Extension-Server يُعيد HTTP 404؛ تم التحديث إلى المستودع البديل 1Selxo/M-Extension-Server.",
   "Phạm vi: Kho gốc tachiyomiorg/tachiyomi trả HTTP 404 (đã ngừng 01/2024); hệ sinh thái đã chuyển sang mihonapp/mihon (nhóm 0.7.6).": "النطاق: المستودع الأصلي tachiyomiorg/tachiyomi يُعيد HTTP 404 (توقف 01/2024)؛ انتقل النظام إلى mihonapp/mihon (مجموعة 0.7.6).",
   "Phạm vi: Kho đã lưu trữ (ARCHIVED). Mới liệt kê mã nguồn tham khảo trong Dự án GitHub, chưa port thành mô-đun chạy trực tiếp.": "النطاق: مستودع مؤرشف (ARCHIVED). مُدرج للمرجع فقط في مشاريع GitHub؛ لم يُنقل بعد كوحدة قابلة للتشغيل.",
-  "Phạm vi: Kho đã lưu trữ (ARCHIVED); bản chính đang hoạt động là gorhill/uBlock.": "النطاق: مستودع مؤرشف (ARCHIVED)؛ المستودع الرئيسي النشط هو gorhill/uBlock."
+  "Phạm vi: Kho đã lưu trữ (ARCHIVED); bản chính đang hoạt động là gorhill/uBlock.": "النطاق: مستودع مؤرشف (ARCHIVED)؛ المستودع الرئيسي النشط هو gorhill/uBlock.",
+  "Xem trang gốc": "عرض الصفحة الأصلية",
+  "Quay lại trình phát": "العودة إلى المشغّل",
+  "Nút tự tạo chạy trong mpv nên không dùng được với máy chủ web": "الأزرار المخصصة تعمل داخل mpv، لذا لا يمكن استخدامها مع خوادم الويب",
+  "Không chụp được hình của trang này": "تعذّر التقاط صورة لهذه الصفحة"
 }

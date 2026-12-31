@@ -2381,5 +2381,9 @@
   "Phạm vi: Kho gốc kodjodevf/M-Extension-Server trả HTTP 404; cập nhật sang bản tiếp nối 1Selxo/M-Extension-Server.": "Kapsam: Özgün depo kodjodevf/M-Extension-Server HTTP 404 döndürüyor; devam deposu 1Selxo/M-Extension-Server olarak güncellendi.",
   "Phạm vi: Kho gốc tachiyomiorg/tachiyomi trả HTTP 404 (đã ngừng 01/2024); hệ sinh thái đã chuyển sang mihonapp/mihon (nhóm 0.7.6).": "Kapsam: Özgün depo tachiyomiorg/tachiyomi HTTP 404 (01/2024 sonlandırıldı) döndürüyor; ekosistem mihonapp/mihon deposuna taşındı (0.7.6 grubu).",
   "Phạm vi: Kho đã lưu trữ (ARCHIVED). Mới liệt kê mã nguồn tham khảo trong Dự án GitHub, chưa port thành mô-đun chạy trực tiếp.": "Kapsam: Arşivlenmiş depo (ARCHIVED). Yalnızca GitHub Projeleri altında referans olarak listelenmiştir; henüz çalıştırılabilir modül olarak aktarılmadı.",
-  "Phạm vi: Kho đã lưu trữ (ARCHIVED); bản chính đang hoạt động là gorhill/uBlock.": "Kapsam: Arşivlenmiş depo (ARCHIVED); etkin ana depo gorhill/uBlock."
+  "Phạm vi: Kho đã lưu trữ (ARCHIVED); bản chính đang hoạt động là gorhill/uBlock.": "Kapsam: Arşivlenmiş depo (ARCHIVED); etkin ana depo gorhill/uBlock.",
+  "Xem trang gốc": "Orijinal sayfayı görüntüle",
+  "Quay lại trình phát": "Oynatıcıya dön",
+  "Nút tự tạo chạy trong mpv nên không dùng được với máy chủ web": "Özel düğmeler mpv içinde çalıştığından web sunucularıyla kullanılamaz",
+  "Không chụp được hình của trang này": "Bu sayfanın ekran görüntüsü alınamadı"
 }
