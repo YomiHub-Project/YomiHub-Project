@@ -272,7 +272,7 @@ class _YomiWebSurfaceState extends State<YomiWebSurface> {
     final js = "window.__yhCommand && window.__yhCommand('$cmd');";
     // WebView2 ignores mediaPlaybackRequiresUserGesture. The viewer did press
     // play, in the app: pass that on, or the video starts without sound.
-    final Future<dynamic> sent = Platform.isWindows && (cmd == 'play' || cmd == 'pip')
+    final Future<dynamic> sent = Platform.isWindows && (cmd == 'play' || cmd == 'pip' || cmd == 'mute:0')
         ? c.callDevToolsProtocolMethod(
             methodName: 'Runtime.evaluate',
             parameters: {'expression': js, 'userGesture': true},
@@ -535,14 +535,14 @@ class _YomiWebSurfaceState extends State<YomiWebSurface> {
     return out;
   }
   function area(v) { var r = v.getBoundingClientRect(); return r.width * r.height; }
+  // A trailer or an advert may be the larger picture: what runs for a minute or
+  // more comes first (Firefox's Picture-in-Picture leaves short clips out too).
+  function long(v) { return v.duration >= 60 && v.videoWidth > 0 ? 1 : 0; }
   function videos() {
-    var found = list('video');
-    if (!found.length) {
-      if (Date.now() - deepAt > 3000) { deepAt = Date.now(); deep = inside(document, []); }
-      found = deep;
-    }
-    if (found.length < 2) return found.slice();
-    return found.map(function (v) { return [area(v), v]; }).sort(function (a, b) { return b[0] - a[0]; }).map(function (x) { return x[1]; });
+    if (Date.now() - deepAt > 3000) { deepAt = Date.now(); deep = inside(document, []); }
+    var found = list('video').concat(deep);
+    if (found.length < 2) return found;
+    return found.map(function (v) { return [long(v), area(v), v]; }).sort(function (a, b) { return b[0] - a[0] || b[1] - a[1]; }).map(function (x) { return x[2]; });
   }
   function first(ok) { return videos().filter(ok)[0]; }
   function sized(v) { return v.videoWidth > 0; }
@@ -601,7 +601,8 @@ class _YomiWebSurfaceState extends State<YomiWebSurface> {
     if (v.muted && !v.paused && !quiet.has(v)) { soundTries++; quiet.add(v); soundOn(v); }
   }
   function tryPlay(force) {
-    if (userPaused && !force) return;
+    // The film is in a frame of its own: the page's clips stay quiet.
+    if (filmFrame || (userPaused && !force)) return;
     var any = false;
     videos().forEach(function (v) {
       any = true;
@@ -675,10 +676,12 @@ class _YomiWebSurfaceState extends State<YomiWebSurface> {
     + 'max-width:none!important;max-height:none!important;margin:0!important;transform:none!important;'
     + 'transition:none!important;opacity:1!important;z-index:2147483647!important;background:#000!important;object-fit:contain!important}';
   var FILL_FRAME = 'iframe{position:fixed!important;inset:0!important;width:100vw!important;height:100vh!important;z-index:2147483647!important;border:0!important}';
-  var fillStyle = null, fillMarked = [], filmFrame = null, filled = null, filmAt = 0, pageAsked = false;
+  var fillStyle = null, innerStyles = [], fillMarked = [], filmFrame = null, filled = null, filmAt = 0, pageAsked = false;
   function fill(on) {
     fillMarked.forEach(function (e) { e.removeAttribute('data-yh-fill'); });
+    innerStyles.forEach(function (s) { if (s.parentNode) s.parentNode.removeChild(s); });
     fillMarked = [];
+    innerStyles = [];
     filled = null;
     // 0.7.6: a film embedded from another page keeps the whole view to itself,
     // unless the viewer asked for the page.
@@ -686,11 +689,21 @@ class _YomiWebSurfaceState extends State<YomiWebSurface> {
     var v = (on && (filmFrame || first(sized) || videos()[0])) || filmFrame;
     if (on) filled = v;
     if (!fillStyle) { fillStyle = document.createElement('style'); (document.head || document.documentElement).appendChild(fillStyle); }
-    for (var e = v; e; e = e.parentElement) {
+    var css = v ? FILL_VIDEO + (v.tagName === 'VIDEO' ? look(v) : '') : FILL_FRAME;
+    for (var e = v; e;) {
       e.setAttribute('data-yh-fill', e === v ? 'video' : 'up');
       fillMarked.push(e);
+      var box = e.parentNode;
+      if (box && box.host) {
+        // A web component: the page's style does not reach inside.
+        var s = document.createElement('style');
+        s.textContent = css;
+        box.appendChild(s);
+        innerStyles.push(s);
+        e = box.host;
+      } else e = e.parentElement;
     }
-    fillStyle.textContent = v ? FILL_VIDEO + (v.tagName === 'VIDEO' ? look(v) : '') : FILL_FRAME;
+    fillStyle.textContent = css;
   }
   // The frame a message came from; it may sit deeper than one level.
   function frameOf(w) {
@@ -703,7 +716,7 @@ class _YomiWebSurfaceState extends State<YomiWebSurface> {
     return null;
   }
   function filmIn(w) {
-    if (first(sized)) return;
+    if (first(long)) return;
     var f = frameOf(w);
     if (!f) return;
     if (f === filmFrame) { filmAt = Date.now(); return; }
@@ -711,6 +724,7 @@ class _YomiWebSurfaceState extends State<YomiWebSurface> {
     if (filmFrame && Date.now() - filmAt < 5000) return;
     filmFrame = f;
     filmAt = Date.now();
+    videos().forEach(function (v) { v.pause(); });
     fill(want.fill);
   }
   function forward(msg) {
@@ -726,18 +740,29 @@ class _YomiWebSurfaceState extends State<YomiWebSurface> {
     var v = first(timed);
     if (!v) return;
     if (pendingSeek > 0 && v.readyState >= 1) { try { v.currentTime = pendingSeek; } catch (e) {} pendingSeek = 0; }
+    // The page's own short clip next to the film.
+    if (filmFrame && v.duration < 60) { if (!v.paused) v.pause(); return; }
     settle(v);
     var wait = v.readyState < 3 && !v.paused && !v.ended, end = 0;
     try { for (var i = 0; i < v.buffered.length; i++) if (v.buffered.start(i) <= v.currentTime + 1) end = Math.max(end, v.buffered.end(i)); } catch (e) {}
     if (isTop) {
-      // The page's own short clip next to the film.
-      if (!(filmFrame && v.duration < 60)) { try { window.flutter_inappwebview.callHandler('yhPos', v.currentTime, v.duration, v.paused, v.ended, wait, end); } catch (e) {} }
+      try { window.flutter_inappwebview.callHandler('yhPos', v.currentTime, v.duration, v.paused, v.ended, wait, end); } catch (e) {}
     }
     else { try { window.top.postMessage({ yh: 'pos', t: v.currentTime, d: v.duration, p: v.paused, e: v.ended, w: wait, b: end }, '*'); } catch (e) {} }
     subtitles(v);
     if (want.stats) numbers(v, end);
   }
+  // The site's own sound button lies under the film, so a film the site
+  // starts muted gets its sound here, once.
+  var unmuted = new WeakSet();
+  function unmute(v) {
+    if (!v.muted || quiet.has(v)) return;
+    if (v.paused) { v.muted = false; return; }
+    quiet.add(v);
+    soundOn(v);
+  }
   function settle(v) {
+    if (want.fill && !want.mute && !v.paused && long(v) && !unmuted.has(v)) { unmuted.add(v); unmute(v); }
     try {
       if (want.rate && v.playbackRate !== want.rate) v.playbackRate = want.rate;
       if (want.vol >= 0 && Math.abs(v.volume - want.vol) > 0.01) v.volume = want.vol;
@@ -842,7 +867,7 @@ class _YomiWebSurfaceState extends State<YomiWebSurface> {
       else if (name === 'volume') want.vol = Math.max(0, Math.min(1, parseFloat(arg)));
       else if (name === 'mute') {
         want.mute = arg === '1';
-        if (!want.mute) videos().forEach(function (v) { v.muted = false; });
+        if (!want.mute) videos().slice(0, 1).forEach(unmute);
       }
       else if (name === 'sharp') want.sharp = parseFloat(arg) || 0;
       else if (name === 'stats') want.stats = arg === '1';

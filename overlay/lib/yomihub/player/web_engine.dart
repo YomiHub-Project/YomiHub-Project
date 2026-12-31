@@ -375,9 +375,6 @@ class YomiWebEngine extends PlatformPlayer implements NativePlayer {
     state = state.copyWith(track: state.track.copyWith(audio: track));
     trackController.add(state.track);
     final off = track.id == 'no';
-    // Sound turned on without a click makes the browser pause the film, so
-    // only what was turned off here is turned on again.
-    if (off == _muted) return;
     _muted = off;
     send?.call('mute:${off ? 1 : 0}');
   }
