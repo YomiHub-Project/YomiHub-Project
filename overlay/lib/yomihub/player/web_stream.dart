@@ -267,7 +267,7 @@ class YomiWebStream {
     if (++n > 90) clearInterval(t);
     try {
       document.querySelectorAll('video').forEach(function(v){
-        [v.currentSrc, v.src].concat(Array.from(v.querySelectorAll('source')).map(function(s){ return s.src; })).forEach(function(u){
+        [v.currentSrc, v.src].concat([].slice.call(v.querySelectorAll('source')).map(function(s){ return s.src; })).forEach(function(u){
           if (u && /^https?:/.test(u)) tell({ kind: 'url', url: u, video: true });
         });
         v.querySelectorAll('track').forEach(function(k){

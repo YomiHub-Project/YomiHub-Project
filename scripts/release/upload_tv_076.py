@@ -10,7 +10,7 @@ API = 'https://api.github.com/repos/YomiHub-Project/YomiHub-Project'
 def call(m, u, data=None, ct='application/json'):
     rq = urllib.request.Request(u, data=data, method=m, headers={'Authorization': 'token ' + tok, 'User-Agent': 'YomiHub-release', 'Accept': 'application/vnd.github+json', 'Content-Type': ct})
     b = urllib.request.urlopen(rq, timeout=50).read(); return json.loads(b) if b else None
-rel = call('GET', API + '/releases/tags/v0.7.6'); assert rel['id'] == 500944414
+rel = call('GET', API + '/releases/tags/v0.7.6'); assert rel['tag_name'] == 'v0.7.6' and not rel['draft']
 up = rel['upload_url'].split('{')[0]
 for f in ('YumiHub-SamsungTV-0.7.6.wgt', 'YumiHub-SamsungTV-0.7.6.wgt.sha256', 'YomiHub-0.7.6-changelog.md', 'SHA256SUMS-0.7.6.txt'):
     data = open(os.path.join(O, f), 'rb').read(); want = 'sha256:' + hashlib.sha256(data).hexdigest()

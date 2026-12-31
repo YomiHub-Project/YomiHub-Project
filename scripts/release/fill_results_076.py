@@ -27,7 +27,7 @@ for f in (os.path.join(rel, 'YomiHub-0.7.6-changelog.md'),
             for k, heads in KEYS:
                 if l.startswith(heads) and kq[lang].get(k):
                     l = l.replace(O, kq[lang][k]); break
-        if '<<CHỜ' in l and not l.startswith('| '):
+        if ('<<CHỜ' in l or '<<CHO_CLAUDE' in l) and not l.startswith('| '):
             con += 1; print('CON TRONG', os.path.basename(f), i + 1, l[:90])
         L[i] = l
     if '--thu' not in sys.argv:

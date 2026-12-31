@@ -9,7 +9,7 @@ def human(n):
 lines = open(p, encoding='utf-8').read().split('\n'); miss = []
 for i, l in enumerate(lines):
     if not l.startswith('| ') or '/releases/download/v0.7.6/' not in l: continue
-    m = re.search(r'\[([^\]]+)\]\(https://github\.com/[^)]*/releases/download/v0\.7\.5/([^)]+)\)', l)
+    m = re.search(r'\[([^\]]+)\]\(https://github\.com/[^)]*/releases/download/v0\.7\.6/([^)]+)\)', l)
     if not m: miss.append(l[:80]); continue
     f = os.path.join(out, m.group(2))
     if not os.path.isfile(f):
@@ -21,4 +21,4 @@ for i, l in enumerate(lines):
     cells[2] = f'`{human(os.path.getsize(f))}`'; cells[3] = f'`{h}`'
     lines[i] = ' | '.join(cells)
 open(p, 'w', encoding='utf-8').write('\n'.join(lines))
-print('thieu:', miss); print('con trong:', sum(x.count('__SIZE__') + x.count('__SHA__') + x.count('<<CHỜ') for x in lines))
+print('thieu:', miss); print('con trong:', sum(x.count('__SIZE__') + x.count('__SHA__') + x.count('<<CHỜ') + x.count('<<CHO_CLAUDE') for x in lines))
