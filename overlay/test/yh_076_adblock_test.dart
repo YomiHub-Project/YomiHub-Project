@@ -36,7 +36,7 @@ void main() {
       expect(YomiAdBlock.siteName('www.site.zone'), 'site');
       expect(YomiAdBlock.siteName('a.site.co.uk'), 'site');
       _applyParsed([
-        ['filmsite.*##.banner', 'filmsite.zone##.catfish', 'bad*.zone##.x'],
+        'filmsite.*##.banner\nfilmsite.zone##.catfish\nbad*.zone##.x',
       ]);
       expect(YomiAdBlock.selectorsFor('filmsite.zone'), ['.catfish', '.banner']);
       expect(YomiAdBlock.selectorsFor('filmsite.cam'), ['.banner']);
@@ -44,12 +44,12 @@ void main() {
     });
 
     test('picture rules for some sites become selectors', () {
-      final r = YomiAdBlock.pictureRule(r'||cdn.example.com/*banner\$image,domain=site.a.vn|~not.vn')!;
+      final r = YomiAdBlock.pictureRule(r'||cdn.example.com/*banner$image,domain=site.a.vn|~not.vn')!;
       expect(r.$2, ['site.a.vn']);
       expect(r.$1, 'img[src*="cdn.example.com/"][src*="banner"],iframe[src*="cdn.example.com/"][src*="banner"]');
-      expect(YomiAdBlock.pictureRule(r'||cdn.example.com^\$script,domain=site.vn'), isNull);
-      expect(YomiAdBlock.pictureRule(r'||cdn.example.com^\$image'), isNull);
-      expect(YomiAdBlock.pictureRule(r'||cdn.example.com^\$image,domain=~site.vn'), isNull);
+      expect(YomiAdBlock.pictureRule(r'||cdn.example.com^$script,domain=site.vn'), isNull);
+      expect(YomiAdBlock.pictureRule(r'||cdn.example.com^$image'), isNull);
+      expect(YomiAdBlock.pictureRule(r'||cdn.example.com^$image,domain=~site.vn'), isNull);
       expect(YomiAdBlock.pictureRule('||cdn.example.com^'), isNull);
     });
 
