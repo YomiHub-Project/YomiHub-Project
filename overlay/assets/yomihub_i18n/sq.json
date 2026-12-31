@@ -2386,5 +2386,7 @@
   "Quay lại trình phát": "Kthehu te luajtësi",
   "Nút tự tạo chạy trong mpv nên không dùng được với máy chủ web": "Butonat e personalizuar funksionojnë në mpv, ndaj nuk mund të përdoren me serverët ueb",
   "Không chụp được hình của trang này": "Nuk u arrit të bëhet pamje e kësaj faqeje",
-  "Trang web tải lâu hoặc đang chờ bạn thao tác": "Faqja po ngarkohet ngadalë ose po pret një veprim nga ju"
+  "Trang web tải lâu hoặc đang chờ bạn thao tác": "Faqja po ngarkohet ngadalë ose po pret një veprim nga ju",
+  "Phạm vi: Trình phát web chọn khung phim theo cách của tiện ích này (video lớn nhất trong trang), viết lại bằng mã của YomiHub.": "Fusha: Luajtësi i uebit zgjedh kornizën e videos sipas mënyrës së kësaj shtese (videoja më e madhe në faqe), rishkruar në kodin e YomiHub.",
+  "Phạm vi: Tham khảo cách bật Hình trong hình cho video HTML5.": "Fusha: Referencë se si të aktivizohet foto-në-foto për video HTML5."
 }

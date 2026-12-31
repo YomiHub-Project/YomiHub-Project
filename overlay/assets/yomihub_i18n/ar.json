@@ -2386,5 +2386,7 @@
   "Quay lại trình phát": "العودة إلى المشغّل",
   "Nút tự tạo chạy trong mpv nên không dùng được với máy chủ web": "الأزرار المخصصة تعمل داخل mpv، لذا لا يمكن استخدامها مع خوادم الويب",
   "Không chụp được hình của trang này": "تعذّر التقاط صورة لهذه الصفحة",
-  "Trang web tải lâu hoặc đang chờ bạn thao tác": "تستغرق الصفحة وقتًا طويلاً في التحميل أو تنتظر إجراءً منك"
+  "Trang web tải lâu hoặc đang chờ bạn thao tác": "تستغرق الصفحة وقتًا طويلاً في التحميل أو تنتظر إجراءً منك",
+  "Phạm vi: Trình phát web chọn khung phim theo cách của tiện ích này (video lớn nhất trong trang), viết lại bằng mã của YomiHub.": "النطاق: يختار مشغل الويب إطار الفيديو بالطريقة التي تستخدمها هذه الإضافة (أكبر فيديو في الصفحة)، وقد أُعيدت كتابته بشيفرة YomiHub.",
+  "Phạm vi: Tham khảo cách bật Hình trong hình cho video HTML5.": "النطاق: مرجع لطريقة تفعيل صورة داخل صورة لفيديو HTML5."
 }

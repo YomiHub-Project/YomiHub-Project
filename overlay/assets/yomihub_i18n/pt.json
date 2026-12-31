@@ -2386,5 +2386,7 @@
   "Quay lại trình phát": "Voltar ao reprodutor",
   "Nút tự tạo chạy trong mpv nên không dùng được với máy chủ web": "Os botões personalizados correm no mpv, pelo que não podem ser usados com servidores web",
   "Không chụp được hình của trang này": "Não foi possível capturar o ecrã desta página",
-  "Trang web tải lâu hoặc đang chờ bạn thao tác": "O site está a demorar a carregar ou aguarda uma ação sua"
+  "Trang web tải lâu hoặc đang chờ bạn thao tác": "O site está a demorar a carregar ou aguarda uma ação sua",
+  "Phạm vi: Trình phát web chọn khung phim theo cách của tiện ích này (video lớn nhất trong trang), viết lại bằng mã của YomiHub.": "Escopo: O leitor web seleciona o quadro de vídeo da forma que esta extensão faz (o maior vídeo da página), reescrito no código do YomiHub.",
+  "Phạm vi: Tham khảo cách bật Hình trong hình cho video HTML5.": "Escopo: Referência sobre como ativar o picture-in-picture para vídeo HTML5."
 }

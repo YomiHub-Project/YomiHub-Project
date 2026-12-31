@@ -2386,5 +2386,7 @@
   "Quay lại trình phát": "Grįžti į grotuvą",
   "Nút tự tạo chạy trong mpv nên không dùng được với máy chủ web": "Tinkinti mygtukai veikia per mpv, todėl jų negalima naudoti su žiniatinklio serveriais",
   "Không chụp được hình của trang này": "Nepavyko padaryti šio puslapio ekrano kopijos",
-  "Trang web tải lâu hoặc đang chờ bạn thao tác": "Svetainė ilgai įkeliama arba laukia jūsų veiksmo"
+  "Trang web tải lâu hoặc đang chờ bạn thao tác": "Svetainė ilgai įkeliama arba laukia jūsų veiksmo",
+  "Phạm vi: Trình phát web chọn khung phim theo cách của tiện ích này (video lớn nhất trong trang), viết lại bằng mã của YomiHub.": "Apimtis: Žiniatinklio grotuvas pasirenka vaizdo rėmelį taip pat, kaip šis plėtinys (didžiausią vaizdo įrašą puslapyje); perrašyta YomiHub kode.",
+  "Phạm vi: Tham khảo cách bật Hình trong hình cho video HTML5.": "Apimtis: Nuoroda, kaip įjungti „Vaizdas vaizde“ funkciją HTML5 vaizdo įrašams."
 }

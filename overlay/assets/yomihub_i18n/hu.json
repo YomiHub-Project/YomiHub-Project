@@ -2386,5 +2386,7 @@
   "Quay lại trình phát": "Vissza a lejátszóhoz",
   "Nút tự tạo chạy trong mpv nên không dùng được với máy chủ web": "Az egyéni gombok az mpv-ben futnak, ezért nem használhatók webkiszolgálókkal",
   "Không chụp được hình của trang này": "Nem sikerült képernyőképet készíteni erről az oldalról",
-  "Trang web tải lâu hoặc đang chờ bạn thao tác": "A webhely lassan tölt be, vagy az Ön műveletére vár"
+  "Trang web tải lâu hoặc đang chờ bạn thao tác": "A webhely lassan tölt be, vagy az Ön műveletére vár",
+  "Phạm vi: Trình phát web chọn khung phim theo cách của tiện ích này (video lớn nhất trong trang), viết lại bằng mã của YomiHub.": "Hatókör: A weblejátszó ennek a bővítménynek a módján választja ki a videokeretet (az oldal legnagyobb videóját), YomiHub-kódban újraírva.",
+  "Phạm vi: Tham khảo cách bật Hình trong hình cho video HTML5.": "Hatókör: Hivatkozás arra, hogyan lehet bekapcsolni a Kép a képben módot HTML5-videóhoz."
 }

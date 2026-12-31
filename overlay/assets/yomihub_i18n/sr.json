@@ -2386,5 +2386,7 @@
   "Quay lại trình phát": "Назад на плејер",
   "Nút tự tạo chạy trong mpv nên không dùng được với máy chủ web": "Прилагођена дугмад раде у mpv-у, па се не могу користити са веб серверима",
   "Không chụp được hình của trang này": "Није могуће направити снимак ове странице",
-  "Trang web tải lâu hoặc đang chờ bạn thao tác": "Сајт се споро учитава или чека вашу радњу"
+  "Trang web tải lâu hoặc đang chờ bạn thao tác": "Сајт се споро учитава или чека вашу радњу",
+  "Phạm vi: Trình phát web chọn khung phim theo cách của tiện ích này (video lớn nhất trong trang), viết lại bằng mã của YomiHub.": "Опсег: Веб плејер бира видео оквир на начин овог проширења (највећи видео на страници), поново написано у коду YomiHub.",
+  "Phạm vi: Tham khảo cách bật Hình trong hình cho video HTML5.": "Опсег: Референца како да се омогући режим «Слика у слици» за HTML5 видео."
 }

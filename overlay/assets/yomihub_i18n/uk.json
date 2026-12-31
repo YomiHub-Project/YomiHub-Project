@@ -2386,5 +2386,7 @@
   "Quay lại trình phát": "Повернутися до плеєра",
   "Nút tự tạo chạy trong mpv nên không dùng được với máy chủ web": "Власні кнопки працюють у mpv, тому їх не можна використовувати з веб-серверами",
   "Không chụp được hình của trang này": "Не вдалося зробити знімок цієї сторінки",
-  "Trang web tải lâu hoặc đang chờ bạn thao tác": "Сайт довго завантажується або чекає на вашу дію"
+  "Trang web tải lâu hoặc đang chờ bạn thao tác": "Сайт довго завантажується або чекає на вашу дію",
+  "Phạm vi: Trình phát web chọn khung phim theo cách của tiện ích này (video lớn nhất trong trang), viết lại bằng mã của YomiHub.": "Область: Вебплеєр вибирає відеокадр так само, як це розширення (найбільше відео на сторінці); переписано в коді YomiHub.",
+  "Phạm vi: Tham khảo cách bật Hình trong hình cho video HTML5.": "Область: Довідка про те, як увімкнути режим «Картинка в картинці» для відео HTML5."
 }

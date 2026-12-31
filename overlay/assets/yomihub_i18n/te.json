@@ -2386,5 +2386,7 @@
   "Quay lại trình phát": "ప్లేయర్‌కు తిరిగి వెళ్ళండి",
   "Nút tự tạo chạy trong mpv nên không dùng được với máy chủ web": "కస్టమ్ బటన్లు mpv లో నడుస్తాయి, కాబట్టి వాటిని వెబ్ సర్వర్లతో ఉపయోగించలేము",
   "Không chụp được hình của trang này": "ఈ పేజీ యొక్క స్క్రీన్‌షాట్ తీయలేకపోయాము",
-  "Trang web tải lâu hoặc đang chờ bạn thao tác": "వెబ్‌సైట్ లోడ్ కావడానికి సమయం పడుతోంది లేదా మీ చర్య కోసం వేచి ఉంది"
+  "Trang web tải lâu hoặc đang chờ bạn thao tác": "వెబ్‌సైట్ లోడ్ కావడానికి సమయం పడుతోంది లేదా మీ చర్య కోసం వేచి ఉంది",
+  "Phạm vi: Trình phát web chọn khung phim theo cách của tiện ích này (video lớn nhất trong trang), viết lại bằng mã của YomiHub.": "పరిధి: వెబ్ ప్లేయర్ ఈ ఎక్స్‌టెన్షన్ పద్ధతిలో (పేజీలోని అతిపెద్ద వీడియో) వీడియో ఫ్రేమ్‌ను ఎంచుకుంటుంది, ఇది YomiHub కోడ్‌లో తిరిగి వ్రాయబడింది.",
+  "Phạm vi: Tham khảo cách bật Hình trong hình cho video HTML5.": "పరిధి: HTML5 వీడియో కోసం పిక్చర్-ఇన్-పిక్చర్‌ను ఎలా ఎనేబుల్ చేయాలో తెలిపే సూచన."
 }

@@ -2386,5 +2386,7 @@
   "Quay lại trình phát": "Nazaj na predvajalnik",
   "Nút tự tạo chạy trong mpv nên không dùng được với máy chủ web": "Gumbi po meri delujejo v mpv, zato jih ni mogoče uporabljati s spletnimi strežniki",
   "Không chụp được hình của trang này": "Posnetka zaslona te strani ni bilo mogoče narediti",
-  "Trang web tải lâu hoặc đang chờ bạn thao tác": "Spletno mesto se nalaga dolgo ali čaka na vaše dejanje"
+  "Trang web tải lâu hoặc đang chờ bạn thao tác": "Spletno mesto se nalaga dolgo ali čaka na vaše dejanje",
+  "Phạm vi: Trình phát web chọn khung phim theo cách của tiện ích này (video lớn nhất trong trang), viết lại bằng mã của YomiHub.": "Obseg: Spletni predvajalnik izbere video okvir na način te razširitve (največji video na strani), na novo napisano v kodi YomiHub.",
+  "Phạm vi: Tham khảo cách bật Hình trong hình cho video HTML5.": "Obseg: Referenca, kako vklopiti način «Slika v sliki» za video HTML5."
 }

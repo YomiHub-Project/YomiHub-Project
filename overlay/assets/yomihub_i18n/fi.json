@@ -2386,5 +2386,7 @@
   "Quay lại trình phát": "Takaisin soittimeen",
   "Nút tự tạo chạy trong mpv nên không dùng được với máy chủ web": "Mukautetut painikkeet toimivat mpv:ssä, joten niitä ei voi käyttää verkkopalvelimien kanssa",
   "Không chụp được hình của trang này": "Tästä sivusta ei voitu ottaa kuvakaappausta",
-  "Trang web tải lâu hoặc đang chờ bạn thao tác": "Sivusto latautuu hitaasti tai odottaa toimintoasi"
+  "Trang web tải lâu hoặc đang chờ bạn thao tác": "Sivusto latautuu hitaasti tai odottaa toimintoasi",
+  "Phạm vi: Trình phát web chọn khung phim theo cách của tiện ích này (video lớn nhất trong trang), viết lại bằng mã của YomiHub.": "Laajuus: Verkkosoitin valitsee videokehyksen tämän laajennuksen tapaan (sivun suurin video), uudelleenkirjoitettuna YomiHubin koodilla.",
+  "Phạm vi: Tham khảo cách bật Hình trong hình cho video HTML5.": "Laajuus: Viite siitä, miten Kuva kuvassa otetaan käyttöön HTML5-videolle."
 }

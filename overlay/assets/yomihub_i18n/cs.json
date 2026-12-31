@@ -2386,5 +2386,7 @@
   "Quay lại trình phát": "Zpět k přehrávači",
   "Nút tự tạo chạy trong mpv nên không dùng được với máy chủ web": "Vlastní tlačítka běží v mpv, takže je nelze použít s webovými servery",
   "Không chụp được hình của trang này": "Nepodařilo se pořídit snímek této stránky",
-  "Trang web tải lâu hoặc đang chờ bạn thao tác": "Web se načítá dlouho nebo čeká na vaši akci"
+  "Trang web tải lâu hoặc đang chờ bạn thao tác": "Web se načítá dlouho nebo čeká na vaši akci",
+  "Phạm vi: Trình phát web chọn khung phim theo cách của tiện ích này (video lớn nhất trong trang), viết lại bằng mã của YomiHub.": "Rozsah: Webový přehrávač vybírá rámec videa způsobem tohoto rozšíření (největší video na stránce), přepsáno v kódu YomiHub.",
+  "Phạm vi: Tham khảo cách bật Hình trong hình cho video HTML5.": "Rozsah: Odkaz na způsob zapnutí funkce Obraz v obraze pro video HTML5."
 }

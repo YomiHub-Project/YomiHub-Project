@@ -88,6 +88,20 @@ void main() {
     expect(player.state.buffering, isTrue);
   });
 
+  test('a film with a saved place is shown there, not at its start', () async {
+    engine.openServer(engine.server.value!, resumes: true);
+    film(at: 1);
+    await Future<void>.delayed(const Duration(milliseconds: 950));
+    film(at: 2);
+    expect(engine.ready.value, isFalse);
+    expect(engine.waiting, isFalse);
+    await player.seek(const Duration(seconds: 750));
+    film(at: 2.2);
+    expect(engine.ready.value, isFalse);
+    film(at: 750.5);
+    expect(engine.ready.value, isTrue);
+  });
+
   test('a film that keeps loading is shown in the end', () {
     bool can(int ms, bool moving) => YomiWebEngine.canShow(
       running: Duration(milliseconds: ms),

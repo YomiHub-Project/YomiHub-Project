@@ -2386,5 +2386,7 @@
   "Quay lại trình phát": "ກັບຄືນໄປຕົວຫຼິ້ນ",
   "Nút tự tạo chạy trong mpv nên không dùng được với máy chủ web": "ປຸ່ມກຳນົດເອງເຮັດວຽກໃນ mpv ຈຶ່ງບໍ່ສາມາດໃຊ້ກັບເຊີບເວີເວັບໄດ້",
   "Không chụp được hình của trang này": "ບໍ່ສາມາດຖ່າຍພາບໜ້າຈໍຂອງໜ້ານີ້ໄດ້",
-  "Trang web tải lâu hoặc đang chờ bạn thao tác": "ເວັບໄຊໂຫຼດຊ້າ ຫຼື ກຳລັງລໍຖ້າການດຳເນີນການຂອງທ່ານ"
+  "Trang web tải lâu hoặc đang chờ bạn thao tác": "ເວັບໄຊໂຫຼດຊ້າ ຫຼື ກຳລັງລໍຖ້າການດຳເນີນການຂອງທ່ານ",
+  "Phạm vi: Trình phát web chọn khung phim theo cách của tiện ích này (video lớn nhất trong trang), viết lại bằng mã của YomiHub.": "ຂອບເຂດ: ຕົວຫຼິ້ນເວັບເລືອກກອບວິດີໂອຕາມວິທີຂອງສ່ວນຂະຫຍາຍນີ້ (ວິດີໂອທີ່ໃຫຍ່ທີ່ສຸດໃນໜ້າ), ຂຽນຂຶ້ນໃໝ່ດ້ວຍໂຄດຂອງ YomiHub.",
+  "Phạm vi: Tham khảo cách bật Hình trong hình cho video HTML5.": "ຂອບເຂດ: ອ້າງອີງວິທີເປີດໃຊ້ງານ ຮູບພາບໃນຮູບພາບ ສຳລັບວິດີໂອ HTML5."
 }

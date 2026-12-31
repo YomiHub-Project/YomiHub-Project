@@ -2386,5 +2386,7 @@
   "Quay lại trình phát": "Обратно към плейъра",
   "Nút tự tạo chạy trong mpv nên không dùng được với máy chủ web": "Потребителските бутони работят в mpv и не могат да се използват с уеб сървъри",
   "Không chụp được hình của trang này": "Не може да се направи снимка на тази страница",
-  "Trang web tải lâu hoặc đang chờ bạn thao tác": "Сайтът се зарежда бавно или чака действие от вас"
+  "Trang web tải lâu hoặc đang chờ bạn thao tác": "Сайтът се зарежда бавно или чака действие от вас",
+  "Phạm vi: Trình phát web chọn khung phim theo cách của tiện ích này (video lớn nhất trong trang), viết lại bằng mã của YomiHub.": "Обхват: Уеб плейърът избира видеорамката по начина на това разширение (най-голямото видео на страницата), пренаписано в кода на YomiHub.",
+  "Phạm vi: Tham khảo cách bật Hình trong hình cho video HTML5.": "Обхват: Справка как да се включи режимът «Картина в картина» за HTML5 видео."
 }

@@ -2386,5 +2386,7 @@
   "Quay lại trình phát": "ត្រឡប់ទៅកម្មវិធីចាក់",
   "Nút tự tạo chạy trong mpv nên không dùng được với máy chủ web": "ប៊ូតុងផ្ទាល់ខ្លួនដំណើរការក្នុង mpv ដូច្នេះមិនអាចប្រើជាមួយម៉ាស៊ីនមេវេបបានទេ",
   "Không chụp được hình của trang này": "មិនអាចថតអេក្រង់ទំព័រនេះបានទេ",
-  "Trang web tải lâu hoặc đang chờ bạn thao tác": "គេហទំព័រកំពុងផ្ទុកយូរ ឬកំពុងរង់ចាំសកម្មភាពរបស់អ្នក"
+  "Trang web tải lâu hoặc đang chờ bạn thao tác": "គេហទំព័រកំពុងផ្ទុកយូរ ឬកំពុងរង់ចាំសកម្មភាពរបស់អ្នក",
+  "Phạm vi: Trình phát web chọn khung phim theo cách của tiện ích này (video lớn nhất trong trang), viết lại bằng mã của YomiHub.": "វិសាលភាព៖ កម្មវិធីចាក់លើគេហទំព័រជ្រើសរើសស៊ុមវីដេអូតាមរបៀបរបស់ផ្នែកបន្ថែមនេះ (វីដេអូធំបំផុតនៅលើទំព័រ) ដែលសរសេរឡើងវិញដោយកូដរបស់ YomiHub។",
+  "Phạm vi: Tham khảo cách bật Hình trong hình cho video HTML5.": "វិសាលភាព៖ ឯកសារយោងអំពីរបៀបបើក រូបភាពក្នុងរូបភាព សម្រាប់វីដេអូ HTML5។"
 }

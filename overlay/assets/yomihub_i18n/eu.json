@@ -2386,5 +2386,7 @@
   "Quay lại trình phát": "Itzuli erreproduzitzailera",
   "Nút tự tạo chạy trong mpv nên không dùng được với máy chủ web": "Botoi pertsonalizatuak mpv-n exekutatzen dira, beraz ezin dira web zerbitzariekin erabili",
   "Không chụp được hình của trang này": "Ezin izan da orri honen pantaila-argazkirik egin",
-  "Trang web tải lâu hoặc đang chờ bạn thao tác": "Webgunea kargatzen ari da oraindik edo zure ekintza baten zain dago"
+  "Trang web tải lâu hoặc đang chờ bạn thao tác": "Webgunea kargatzen ari da oraindik edo zure ekintza baten zain dago",
+  "Phạm vi: Trình phát web chọn khung phim theo cách của tiện ích này (video lớn nhất trong trang), viết lại bằng mã của YomiHub.": "Eremua: Web erreproduzitzaileak hedapen honen moduan hautatzen du bideo-markoa (orriko bideorik handiena), YomiHub-en kodean berridatzita.",
+  "Phạm vi: Tham khảo cách bật Hình trong hình cho video HTML5.": "Eremua: HTML5 bideorako Irudian-irudian nola gaitu azaltzen duen erreferentzia."
 }

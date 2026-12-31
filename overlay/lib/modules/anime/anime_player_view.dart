@@ -188,6 +188,8 @@ class _AnimePlayerViewState extends riv.ConsumerState<AnimePlayerView> {
       backgroundColor: Colors.black,
       extendBodyBehindAppBar: true,
       appBar: AppBar(
+        backgroundColor: Colors.transparent,
+        elevation: 0,
         title: const Text(''),
         leading: IconButton(
           color: Colors.white,
@@ -201,7 +203,10 @@ class _AnimePlayerViewState extends riv.ConsumerState<AnimePlayerView> {
           },
         ),
       ),
-      body: const ProgressCenter(),
+      // The same spinner as the player's, so opening looks like one step.
+      body: const Center(
+        child: CircularProgressIndicator(color: Color(0xFFFFFFFF)),
+      ),
     );
   }
 
@@ -1727,7 +1732,6 @@ mp.register_script_message('call_button_${button.id}_long', button${button.id}lo
         ))
         ..found.addListener(_yhOnFound)
         ..inPip.addListener(_yhOnWebPip)
-        ..film.addListener(_yhOnFilm)
         ..pageAsked.addListener(_yhOnWebMode)
         ..shader.addListener(_yhOnShader);
       _fit.addListener(() => web.setFit(_fit.value));
@@ -2289,6 +2293,7 @@ mp.register_script_message('call_button_${button.id}_long', button${button.id}lo
       final url = prefs.videoTrack?.id ?? '';
       web.openServer(
         widget.videos.firstWhereOrNull((v) => v.url == url) ?? _firstVid,
+        resumes: _initialResumeTarget > Duration.zero,
       );
       _yhFollow(sessionId);
       return;
@@ -2497,7 +2502,7 @@ mp.register_script_message('call_button_${button.id}_long', button${button.id}lo
         position: st.position,
         duration: st.duration,
         playing: st.playing,
-        buffering: st.buffering,
+        buffering: _web?.waiting ?? st.buffering,
         rate: st.rate,
         stable: stable,
         reached: reached,
@@ -2518,7 +2523,7 @@ mp.register_script_message('call_button_${button.id}_long', button${button.id}lo
           afterSeek: tries > 0,
         )) {
           reached = true;
-          if (st.playing && !st.buffering) {
+          if (st.playing && !(_web?.waiting ?? st.buffering)) {
             okSince ??= now;
           } else {
             okSince = null;
@@ -3271,7 +3276,6 @@ mp.register_script_message('call_button_${button.id}_long', button${button.id}lo
     if (web != null) {
       web.found.removeListener(_yhOnFound);
       web.inPip.removeListener(_yhOnWebPip);
-      web.film.removeListener(_yhOnFilm);
       web.pageAsked.removeListener(_yhOnWebMode);
       web.shader.removeListener(_yhOnShader);
     }
@@ -4371,19 +4375,15 @@ mp.register_script_message('call_button_${button.id}_long', button${button.id}lo
     if (!on) unawaited(_setCurrentPositionAsync(true).catchError((_) {}));
   }
 
-  /// The page had the keyboard until its film ran.
-  void _yhOnFilm() {
-    if (_web?.film.value ?? false) {
-      FocusManager.instance.primaryFocus?.unfocus();
-    }
-    _yhOnWebMode();
-  }
-
   /// Leaving film mode unmounts MobileControllerWidget (and its unlock button).
+  /// Returning from the page must also drop keyboard focus from the WebView.
   void _yhOnWebMode() {
     final web = _web;
-    if (web != null && web.pageAsked.value && _isLocked.value) {
-      _isLocked.value = false;
+    if (web == null) return;
+    if (web.pageAsked.value) {
+      if (_isLocked.value) _isLocked.value = false;
+    } else if (!isTv) {
+      FocusManager.instance.primaryFocus?.unfocus();
     }
   }
 
@@ -4928,8 +4928,13 @@ mp.register_script_message('call_button_${button.id}_long', button${button.id}lo
           Positioned.fill(
             child: ListenableBuilder(
               listenable: web.pageAsked,
-              builder: (context, page) =>
-                  IgnorePointer(ignoring: !web.pageAsked.value, child: page),
+              builder: (context, page) => IgnorePointer(
+                ignoring: !web.pageAsked.value,
+                child: ExcludeFocus(
+                  excluding: !web.pageAsked.value,
+                  child: page!,
+                ),
+              ),
               child: YomiWebSurface(
                 key: _webKey,
                 engine: web,

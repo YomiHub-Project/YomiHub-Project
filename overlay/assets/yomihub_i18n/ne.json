@@ -2386,5 +2386,7 @@
   "Quay lại trình phát": "प्लेयरमा फर्कनुहोस्",
   "Nút tự tạo chạy trong mpv nên không dùng được với máy chủ web": "अनुकूलित बटनहरू mpv मा चल्छन्, त्यसैले वेब सर्भरहरूसँग प्रयोग गर्न सकिँदैन",
   "Không chụp được hình của trang này": "यस पृष्ठको स्क्रिनसट लिन सकिएन",
-  "Trang web tải lâu hoặc đang chờ bạn thao tác": "वेबसाइट लोड हुन समय लागिरहेको छ वा तपाईंको कार्यको प्रतीक्षा गर्दैछ"
+  "Trang web tải lâu hoặc đang chờ bạn thao tác": "वेबसाइट लोड हुन समय लागिरहेको छ वा तपाईंको कार्यको प्रतीक्षा गर्दैछ",
+  "Phạm vi: Trình phát web chọn khung phim theo cách của tiện ích này (video lớn nhất trong trang), viết lại bằng mã của YomiHub.": "दायरा: वेब प्लेयरले यस एक्सटेन्सनको तरिकाले (पृष्ठमा रहेको सबैभन्दा ठूलो भिडियो) भिडियो फ्रेम छनोट गर्छ, जुन YomiHub को कोडमा पुनः लेखिएको छ।",
+  "Phạm vi: Tham khảo cách bật Hình trong hình cho video HTML5.": "दायरा: HTML5 भिडियोका लागि पिक्चर-इन-पिक्चर कसरी सक्षम गर्ने भन्ने सन्दर्भ।"
 }

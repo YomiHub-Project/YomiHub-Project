@@ -2386,5 +2386,7 @@
   "Quay lại trình phát": "Retour au lecteur",
   "Nút tự tạo chạy trong mpv nên không dùng được với máy chủ web": "Les boutons personnalisés fonctionnent dans mpv et ne peuvent donc pas être utilisés avec les serveurs web",
   "Không chụp được hình của trang này": "Impossible de capturer une image de cette page",
-  "Trang web tải lâu hoặc đang chờ bạn thao tác": "Le site met du temps à se charger ou attend une action de votre part"
+  "Trang web tải lâu hoặc đang chờ bạn thao tác": "Le site met du temps à se charger ou attend une action de votre part",
+  "Phạm vi: Trình phát web chọn khung phim theo cách của tiện ích này (video lớn nhất trong trang), viết lại bằng mã của YomiHub.": "Portée : Le lecteur web sélectionne le cadre vidéo comme cette extension (la plus grande vidéo de la page), réécrit dans le code de YomiHub.",
+  "Phạm vi: Tham khảo cách bật Hình trong hình cho video HTML5.": "Portée : Référence sur la façon d'activer Image dans l'image pour la vidéo HTML5."
 }

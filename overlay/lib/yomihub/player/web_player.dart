@@ -124,6 +124,7 @@ class _YomiWebSurfaceState extends State<YomiWebSurface> {
     _engine.server.addListener(_onPage);
     _engine.reloads.addListener(_onPage);
     _engine.film.addListener(_onFilm);
+    _engine.ready.addListener(_setupPip);
     _engine.pageAsked.addListener(_setupPip);
     _running = _engine.stream.playing.listen((_) => _setupPip());
     _watchSilent();
@@ -151,6 +152,7 @@ class _YomiWebSurfaceState extends State<YomiWebSurface> {
     _engine.server.removeListener(_onPage);
     _engine.reloads.removeListener(_onPage);
     _engine.film.removeListener(_onFilm);
+    _engine.ready.removeListener(_setupPip);
     _engine.pageAsked.removeListener(_setupPip);
     _running?.cancel();
     if (_engine.send == _post) {
@@ -168,6 +170,10 @@ class _YomiWebSurfaceState extends State<YomiWebSurface> {
   /// Another server, or the same page once more.
   void _onPage() {
     if (!mounted) return;
+    _afterPip?.cancel();
+    _playedInPip = false;
+    _pipW = 0;
+    _pipH = 0;
     _finder?.close();
     _playLogged = false;
     setState(() => _c = null);
@@ -238,7 +244,11 @@ class _YomiWebSurfaceState extends State<YomiWebSurface> {
   void _setupPip() {
     if (!mounted || !_pipSupported) return;
     YomiWebPip.setup(
-      auto: YomiPip.autoEnter && _engine.showsFilm && _engine.state.playing,
+      auto:
+          YomiPip.autoEnter &&
+          _engine.showsFilm &&
+          _engine.ready.value &&
+          _engine.state.playing,
       w: _pipW > 0 ? _pipW : 16,
       h: _pipH > 0 ? _pipH : 9,
     );
@@ -540,6 +550,12 @@ class _YomiWebSurfaceState extends State<YomiWebSurface> {
                 );
               }
             },
+            // A page that refuses the app often shows a check instead.
+            onReceivedHttpError: (c, r, e) {
+              if ((r.isForMainFrame ?? false) && (e.statusCode ?? 0) >= 400) {
+                _offerPage(c);
+              }
+            },
             onReceivedError: (c, r, e) {
               if (r.isForMainFrame ?? false) {
                 AppLogger.log(
@@ -641,6 +657,8 @@ class _YomiWebSurfaceState extends State<YomiWebSurface> {
   // The first request can come before the film fills the view: the click would
   // land beside it, so the page drops it. Asked again until there is sound.
   function askSound(v, rounds, clicks) {
+    // Android needs no click for sound, and none would come.
+    if (!/^Win/.test(navigator.platform)) { quiet.delete(v); v.muted = want.mute; return; }
     // An empty second <video> must not use up the film's turn.
     if (soundAsking || first(sized) !== v) return;
     if (!rounds || !clicks || !quiet.has(v) || !v.muted) return;
@@ -745,11 +763,11 @@ class _YomiWebSurfaceState extends State<YomiWebSurface> {
     + 'animation:none!important;transition:none!important}'
     + 'html[data-yh-fill],body[data-yh-fill]{overflow:hidden!important}'
     + '::-webkit-scrollbar{display:none!important}'
-    + 'video[data-yh-fill="video"],iframe[data-yh-fill="video"]{visibility:visible!important;position:fixed!important;inset:0!important;'
+    + 'video[data-yh-fill="video"],iframe[data-yh-fill="video"]{visibility:visible!important;position:fixed!important;top:0!important;right:0!important;bottom:0!important;left:0!important;inset:0!important;'
     + 'width:100vw!important;height:100vh!important;min-width:0!important;min-height:0!important;'
     + 'max-width:none!important;max-height:none!important;margin:0!important;transform:none!important;'
     + 'transition:none!important;opacity:1!important;z-index:2147483647!important;background:#000!important;object-fit:contain!important}';
-  var FILL_FRAME = 'iframe{position:fixed!important;inset:0!important;width:100vw!important;height:100vh!important;z-index:2147483647!important;border:0!important}';
+  var FILL_FRAME = 'iframe{position:fixed!important;top:0!important;right:0!important;bottom:0!important;left:0!important;inset:0!important;width:100vw!important;height:100vh!important;z-index:2147483647!important;border:0!important}';
   var fillStyle = null, innerStyles = [], fillMarked = [], filmFrame = null, filled = null, filmAt = 0, pageAsked = false;
   function fill(on) {
     fillMarked.forEach(function (e) { e.removeAttribute('data-yh-fill'); });

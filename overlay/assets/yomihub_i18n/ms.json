@@ -2386,5 +2386,7 @@
   "Quay lại trình phát": "Kembali ke pemain",
   "Nút tự tạo chạy trong mpv nên không dùng được với máy chủ web": "Butang tersuai dijalankan dalam mpv, jadi ia tidak boleh digunakan dengan pelayan web",
   "Không chụp được hình của trang này": "Tidak dapat mengambil tangkapan skrin halaman ini",
-  "Trang web tải lâu hoặc đang chờ bạn thao tác": "Laman web lambat dimuatkan atau sedang menunggu tindakan anda"
+  "Trang web tải lâu hoặc đang chờ bạn thao tác": "Laman web lambat dimuatkan atau sedang menunggu tindakan anda",
+  "Phạm vi: Trình phát web chọn khung phim theo cách của tiện ích này (video lớn nhất trong trang), viết lại bằng mã của YomiHub.": "Skop: Pemain web memilih bingkai video mengikut cara sambungan ini (video terbesar pada halaman), ditulis semula dalam kod YomiHub.",
+  "Phạm vi: Tham khảo cách bật Hình trong hình cho video HTML5.": "Skop: Rujukan cara mengaktifkan Gambar-dalam-gambar untuk video HTML5."
 }

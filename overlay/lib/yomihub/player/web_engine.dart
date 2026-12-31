@@ -75,7 +75,10 @@ class YomiWebEngine extends PlatformPlayer implements NativePlayer {
   ];
 
   final _since = Stopwatch(), _ended = Stopwatch(), _filmFor = Stopwatch();
-  bool _closed = false;
+  bool _closed = false, _resumes = false;
+
+  /// The page itself is loading; `state.buffering` also covers [ready].
+  bool waiting = false;
   double _speed = 1;
   double? _volume;
   bool _muted = false;
@@ -85,8 +88,11 @@ class YomiWebEngine extends PlatformPlayer implements NativePlayer {
   @override
   bool get disposed => _closed;
 
-  void openServer(vid.Video video) {
+  /// [resumes]: the player is going to seek; the picture waits for that.
+  void openServer(vid.Video video, {bool resumes = false}) {
     if (_closed) return;
+    _resumes = resumes;
+    waiting = false;
     final again = server.value?.url == video.url;
     film.value = false;
     ready.value = false;
@@ -153,6 +159,7 @@ class YomiWebEngine extends PlatformPlayer implements NativePlayer {
     double loaded = 0,
   }) {
     if (_closed || total <= 0) return;
+    this.waiting = waiting;
     if (!film.value) {
       if (!isFilm(total: total, paused: paused, waited: _since.elapsed)) return;
       // Opened for a check or a sign-in: that is done now.
@@ -184,7 +191,7 @@ class YomiWebEngine extends PlatformPlayer implements NativePlayer {
     if (!ready.value) {
       ready.value = canShow(
         running: _filmFor.elapsed,
-        moving: !waiting && !old && (paused || position != state.position),
+        moving: !waiting && !old && !_resumes && (paused || position != state.position),
       );
     }
     final busy = waiting || !ready.value;
@@ -389,6 +396,7 @@ class YomiWebEngine extends PlatformPlayer implements NativePlayer {
       to = state.duration;
     }
     _soughtAt = DateTime.now();
+    _resumes = false;
     _ended
       ..stop()
       ..reset();

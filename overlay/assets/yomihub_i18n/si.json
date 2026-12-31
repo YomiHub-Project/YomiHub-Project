@@ -2386,5 +2386,7 @@
   "Quay lại trình phát": "වාදකය වෙත ආපසු යන්න",
   "Nút tự tạo chạy trong mpv nên không dùng được với máy chủ web": "අභිරුචි බොත්තම් mpv තුළ ක්‍රියාත්මක වන බැවින් ඒවා වෙබ් සේවාදායකයන් සමඟ භාවිතා කළ නොහැක",
   "Không chụp được hình của trang này": "මෙම පිටුවේ තිර රුවක් ගැනීමට නොහැකි විය",
-  "Trang web tải lâu hoặc đang chờ bạn thao tác": "වෙබ් අඩවිය පූරණය වීමට කල් ගනී හෝ ඔබේ ක්‍රියාවක් බලාපොරොත්තු වේ"
+  "Trang web tải lâu hoặc đang chờ bạn thao tác": "වෙබ් අඩවිය පූරණය වීමට කල් ගනී හෝ ඔබේ ක්‍රියාවක් බලාපොරොත්තු වේ",
+  "Phạm vi: Trình phát web chọn khung phim theo cách của tiện ích này (video lớn nhất trong trang), viết lại bằng mã của YomiHub.": "විෂය පථය: වෙබ් වාදකය මෙම දිගුවේ ක්‍රමයට (පිටුවේ ඇති විශාලතම වීඩියෝව) වීඩියෝ රාමුව තෝරා ගනී, YomiHub කේතයෙන් නැවත ලියා ඇත.",
+  "Phạm vi: Tham khảo cách bật Hình trong hình cho video HTML5.": "විෂය පථය: HTML5 වීඩියෝ සඳහා පින්තූරය-තුළ-පින්තූරය සබල කරන ආකාරය පිළිබඳ යොමුව."
 }
