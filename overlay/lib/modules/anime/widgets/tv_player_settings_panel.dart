@@ -1,3 +1,4 @@
+import 'package:mangayomi/yomihub/player/web_engine.dart';
 import 'package:mangayomi/yomihub/player/mpv_async.dart';
 import 'package:mangayomi/yomihub/i18n/yomi_tr.dart';
 import 'package:flutter/foundation.dart';
@@ -193,7 +194,8 @@ class _TvPlayerSettingsPanelState extends ConsumerState<TvPlayerSettingsPanel> {
       ('subtitles', Icons.subtitles_outlined, _titleFor('subtitles')),
       ('audio', Icons.audiotrack_outlined, _titleFor('audio')),
       ('shaders', Icons.auto_awesome_outlined, _titleFor('shaders')),
-      ('decoder', Icons.memory_outlined, _titleFor('decoder')),
+      if (_native is! YomiWebEngine)
+        ('decoder', Icons.memory_outlined, _titleFor('decoder')),
       ('stats', Icons.insights_outlined, _titleFor('stats')),
     ];
     return ListView(

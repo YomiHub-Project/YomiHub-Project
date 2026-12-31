@@ -1,3 +1,4 @@
+import 'package:mangayomi/yomihub/player/web_engine.dart';
 import 'package:mangayomi/yomihub/player/user_seek.dart';
 import 'package:mangayomi/yomihub/i18n/yomi_tr.dart';
 import 'dart:async';
@@ -538,7 +539,8 @@ class _PillBar extends StatelessWidget {
                 // Subtitle group — real tracks only, toggleable (re-clicking the
                 // selected one turns subtitles off). No separate "off" pill, and
                 // hidden entirely for sub-quality streams.
-                if (!subQualitySelected && subs.isNotEmpty) {
+                if (subs.isNotEmpty &&
+                    (!subQualitySelected || player.platform is YomiWebEngine)) {
                   groups.add([
                     for (final s in subs)
                       _TrackPill(

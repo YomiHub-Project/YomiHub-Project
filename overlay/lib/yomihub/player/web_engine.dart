@@ -67,7 +67,7 @@ class YomiWebEngine extends PlatformPlayer implements NativePlayer {
     const AudioTrack('web', 'Web', null),
   ];
 
-  final _since = Stopwatch();
+  final _since = Stopwatch(), _ended = Stopwatch();
   bool _closed = false;
   double _speed = 1;
   double? _volume;
@@ -82,6 +82,7 @@ class YomiWebEngine extends PlatformPlayer implements NativePlayer {
     if (_closed) return;
     final again = server.value?.url == video.url;
     film.value = false;
+    pageAsked.value = false;
     found.value = null;
     _cues = const [];
     _pageTracks = const [];
@@ -113,12 +114,12 @@ class YomiWebEngine extends PlatformPlayer implements NativePlayer {
   }
 
   /// An advert in a page is short; the film is a minute or longer. A shorter
-  /// clip is taken once it has been the only thing there for a while.
+  /// clip is taken once it has outlasted any advert.
   static bool isFilm({
     required double total,
     required bool paused,
     required Duration waited,
-  }) => !paused && (total >= 60 || waited > const Duration(seconds: 15));
+  }) => !paused && (total >= 60 || waited > const Duration(seconds: 45));
 
   /// What the page reports, about four times a second.
   void report({
@@ -142,7 +143,17 @@ class YomiWebEngine extends PlatformPlayer implements NativePlayer {
         sought != null &&
         DateTime.now().difference(sought) < const Duration(milliseconds: 1500) &&
         (position - state.position).abs() > const Duration(seconds: 4);
-    final done = ended && total > 120;
+    // An advert ends as well, but then the film takes its place at once: a
+    // clip of up to two minutes counts when nothing else follows.
+    if (!ended) {
+      _ended
+        ..stop()
+        ..reset();
+    } else {
+      _ended.start();
+    }
+    final done =
+        ended && (total > 120 || _ended.elapsed > const Duration(seconds: 3));
     final before = state;
     state = state.copyWith(
       position: old ? null : position,
@@ -183,6 +194,13 @@ class YomiWebEngine extends PlatformPlayer implements NativePlayer {
     if (_muted) send?.call('mute:1');
     _sendShader();
     if (stats.value != null) send?.call('stats:1');
+    if (_delay != Duration.zero || _subSpeed != 1) _sendSubTiming();
+  }
+
+  /// For the page's own subtitles; the external ones are timed here.
+  void _sendSubTiming() {
+    send?.call('delay:${_delay.inMilliseconds / 1000}');
+    send?.call('pace:$_subSpeed');
   }
 
   void askPage(bool on) {
@@ -438,8 +456,10 @@ class YomiWebEngine extends PlatformPlayer implements NativePlayer {
         await setVolume(double.tryParse(value) ?? 100);
       case 'sub-delay':
         _delay = _span(double.tryParse(value) ?? 0);
+        _sendSubTiming();
       case 'sub-speed':
         _subSpeed = (double.tryParse(value) ?? 1).clamp(0.1, 10);
+        _sendSubTiming();
     }
   }
 
@@ -469,17 +489,27 @@ class YomiWebEngine extends PlatformPlayer implements NativePlayer {
           onUnsupported?.call();
           return;
         }
-        shader.value = arg == 'clear_anime' ? '' : _shaderName(arg);
-        _shaderArg = arg == 'clear_anime' ? '' : arg;
+        if (arg == 'clear_anime') {
+          shader.value = '';
+          _shaderArg = '';
+          _sendShader();
+          return;
+        }
+        final name = _shaderName(arg);
+        if (name.isEmpty) return;
+        shader.value = name;
+        _shaderArg = arg;
         _sendShader();
       case 'script-binding':
-        final on = !arg.endsWith('toggle') || stats.value == null;
+        // The page has one set of numbers: the same choice again hides it.
+        final on = stats.value == null || _statsArg != arg;
+        _statsArg = arg;
         stats.value = on ? '…' : null;
         send?.call('stats:${on ? 1 : 0}');
     }
   }
 
-  String _shaderArg = '';
+  String _shaderArg = '', _statsArg = '';
 
   static String _shaderName(String arg) => ShadersSectionWidget.shaderModes
       .where((m) => m.$2 == arg)

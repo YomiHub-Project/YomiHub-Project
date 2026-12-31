@@ -528,7 +528,7 @@ class _AnimeStreamPageState extends riv.ConsumerState<AnimeStreamPage>
   }
 
   void _applySubtitleSettingsToMpv(PlayerSubtitleSettings settings) {
-    if (!useLibass) return;
+    if (!useLibass || widget.web) return;
     try {
       final nativePlayer = _player.platform as NativePlayer;
       nativePlayer.setAsync("sub-font-size", "${settings.fontSize ?? 45}");
@@ -1282,7 +1282,7 @@ class _AnimeStreamPageState extends riv.ConsumerState<AnimeStreamPage>
   Future<void> _initCustomButton() async {
     if (!useMpvConfig) return;
     final customButtons = await customButtonRepository.getAllSortedByPosAsync();
-    if (customButtons.isEmpty) return;
+    if (!mounted || customButtons.isEmpty) return;
     if (widget.web) {
       // Listed, but they are Lua scripts of mpv: a press says so.
       _customButtons.value = customButtons;
@@ -1292,7 +1292,7 @@ class _AnimeStreamPageState extends riv.ConsumerState<AnimeStreamPage>
         customButtons.firstWhereOrNull((e) => e.isFavourite ?? false) ??
         customButtons.first;
     final dir = await StorageProvider().getMpvDirectory();
-    if (dir == null) return;
+    if (!mounted || dir == null) return;
     String scriptsDir = path.join(dir.path, 'scripts');
     await Directory(scriptsDir).create(recursive: true);
     final mpvFile = File('$scriptsDir/init_custom_buttons.lua');
@@ -1317,10 +1317,12 @@ mp.register_script_message('call_button_${button.id}_long', button${button.id}lo
       );
     }
     await mpvFile.writeAsString(content.toString());
+    if (!mounted) return;
     await (_player.platform as NativePlayer).command([
       "load-script",
       mpvFile.path,
     ]);
+    if (!mounted) return;
     _customButton.value = ActiveCustomButton(
       currentTitle: primaryButton.title!,
       visible: true,
@@ -1725,7 +1727,9 @@ mp.register_script_message('call_button_${button.id}_long', button${button.id}lo
         ))
         ..found.addListener(_yhOnFound)
         ..inPip.addListener(_yhOnWebPip)
-        ..film.addListener(_yhOnFilm);
+        ..film.addListener(_yhOnFilm)
+        ..pageAsked.addListener(_yhOnWebMode)
+        ..shader.addListener(_yhOnShader);
       _fit.addListener(() => web.setFit(_fit.value));
     }
     _controller = web != null ? YomiWebVideoController(_player) : VideoController(
@@ -1776,6 +1780,7 @@ mp.register_script_message('call_button_${button.id}_long', button${button.id}lo
         final globalFullscreen = ref.read(fullScreenPlayerStateProvider);
         // Delay fullscreen until after the first frame so the window is ready.
         WidgetsBinding.instance.addPostFrameCallback((_) {
+          if (!mounted) return;
           setFullScreen(value: globalFullscreen);
           ref.read(fullscreenProvider.notifier).state = globalFullscreen;
           widget.desktopFullScreenPlayer.call(globalFullscreen);
@@ -1854,7 +1859,7 @@ mp.register_script_message('call_button_${button.id}_long', button${button.id}lo
     _currentPosition.addListener(_updateRpcTimestamp);
     _subDelayController.addListener(_onSubDelayChanged);
     _subSpeedController.addListener(_onSubSpeedChanged);
-    if (useLibass) {
+    if (useLibass && !widget.web) {
       _subSettingsSub = ref.listenManual(subtitleSettingsStateProvider, (
         previous,
         next,
@@ -3172,7 +3177,7 @@ mp.register_script_message('call_button_${button.id}_long', button${button.id}lo
   }
 
   Future<void> _loadAndroidFont() async {
-    if (Platform.isAndroid && useLibass) {
+    if (Platform.isAndroid && useLibass && !widget.web) {
       try {
         final subDir = await getApplicationDocumentsDirectory();
         final fontPath = path.join(subDir.path, 'subfont.ttf');
@@ -3209,7 +3214,11 @@ mp.register_script_message('call_button_${button.id}_long', button${button.id}lo
 
   Future<void> _initAniSkip() async {
     // Waits for the media to buffer, which the reader can outlast.
-    await _player.stream.buffer.first;
+    try {
+      await _player.stream.buffer.first;
+    } on StateError {
+      return;
+    }
     if (!mounted) return;
     _streamController.getAniSkipResults((result) {
       final openingRes = result
@@ -3258,6 +3267,14 @@ mp.register_script_message('call_button_${button.id}_long', button${button.id}lo
     _subDelayController.removeListener(_onSubDelayChanged);
     _subSpeedController.removeListener(_onSubSpeedChanged);
     _subSettingsSub?.close();
+    final web = _web;
+    if (web != null) {
+      web.found.removeListener(_yhOnFound);
+      web.inPip.removeListener(_yhOnWebPip);
+      web.film.removeListener(_yhOnFilm);
+      web.pageAsked.removeListener(_yhOnWebMode);
+      web.shader.removeListener(_yhOnShader);
+    }
     WidgetsBinding.instance.removeObserver(this);
     final exitPos = _currentPosition.value;
     final exitTotal = _currentTotalDuration.value;
@@ -3685,6 +3702,7 @@ mp.register_script_message('call_button_${button.id}_long', button${button.id}lo
     await _syncActiveSubtitleTrackFromMpv();
     if (!context.mounted) return;
     final entries = _buildSettingsEntries(context);
+    final playing = _player.state.playing;
     _player.pause();
     if (isDesktop) {
       await showDesktopPlayerSettingsMenu(
@@ -3694,7 +3712,7 @@ mp.register_script_message('call_button_${button.id}_long', button${button.id}lo
         initialIndex: initialIndex,
       );
       setState(() {});
-      _player.play();
+      if (playing) _player.play();
       return;
     }
     await showUnifiedPlayerSettings(
@@ -3704,7 +3722,7 @@ mp.register_script_message('call_button_${button.id}_long', button${button.id}lo
       initialIndex: initialIndex,
     );
     setState(() {});
-    _player.play();
+    if (playing) _player.play();
   }
 
   bool _computeHasSubtitleTrack() {
@@ -4355,6 +4373,22 @@ mp.register_script_message('call_button_${button.id}_long', button${button.id}lo
   void _yhOnFilm() {
     if (_web?.film.value ?? false) {
       FocusManager.instance.primaryFocus?.unfocus();
+    }
+    _yhOnWebMode();
+  }
+
+  /// Leaving film mode unmounts MobileControllerWidget (and its unlock button).
+  void _yhOnWebMode() {
+    final web = _web;
+    if (web != null && !web.showsFilm && _isLocked.value) {
+      _isLocked.value = false;
+    }
+  }
+
+  void _yhOnShader() {
+    final web = _web;
+    if (web != null && _selectedShader.value != web.shader.value) {
+      _selectedShader.value = web.shader.value;
     }
   }
 
@@ -5206,7 +5240,8 @@ mp.register_script_message('call_button_${button.id}_long', button${button.id}lo
                           ),
                         ],
                       ),
-                      SwitchListTile(
+                      // The app draws these over the page: never in its picture.
+                      if (!widget.web) SwitchListTile(
                         onChanged: (value) {
                           setState(() {
                             _includeSubtitles = value;

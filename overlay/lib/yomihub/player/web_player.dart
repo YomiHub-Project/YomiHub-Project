@@ -104,6 +104,8 @@ class _YomiWebSurfaceState extends State<YomiWebSurface> {
   YomiWebStreamFinder? _finder;
   bool _pipSupported = false, _listsReady = false, _playLogged = false;
   Timer? _silent, _afterPip;
+  StreamSubscription<bool>? _running;
+  var _pipW = 0, _pipH = 0;
 
   vid.Video get _cur => _engine.server.value!;
   String get _url => webPlayerPage(
@@ -116,11 +118,13 @@ class _YomiWebSurfaceState extends State<YomiWebSurface> {
     super.initState();
     _engine
       ..send = _post
-      ..capture = (() async => _c?.takeScreenshot())
+      ..capture = _capture
       ..pictureInPicture = _pip;
     _engine.server.addListener(_onPage);
     _engine.reloads.addListener(_onPage);
     _engine.film.addListener(_onFilm);
+    _engine.pageAsked.addListener(_setupPip);
+    _running = _engine.stream.playing.listen((_) => _setupPip());
     _watchSilent();
     // The page is opened once the ad lists are there (a moment, the first time).
     YomiAdBlock.ensureLoaded()
@@ -133,7 +137,7 @@ class _YomiWebSurfaceState extends State<YomiWebSurface> {
       _pipSupported = await YomiWebPip.supported();
       // Left already: Home must not open the small window any more.
       if (!mounted) return;
-      await YomiWebPip.setup(auto: YomiPip.autoEnter && _pipSupported);
+      _setupPip();
     });
   }
 
@@ -145,6 +149,8 @@ class _YomiWebSurfaceState extends State<YomiWebSurface> {
     _engine.server.removeListener(_onPage);
     _engine.reloads.removeListener(_onPage);
     _engine.film.removeListener(_onFilm);
+    _engine.pageAsked.removeListener(_setupPip);
+    _running?.cancel();
     if (_engine.send == _post) {
       _engine
         ..send = null
@@ -167,6 +173,7 @@ class _YomiWebSurfaceState extends State<YomiWebSurface> {
   }
 
   void _onFilm() {
+    _setupPip();
     if (!_engine.film.value || _playLogged) return;
     _playLogged = true;
     AppLogger.log(
@@ -213,6 +220,25 @@ class _YomiWebSurfaceState extends State<YomiWebSurface> {
     )..attach(c);
   }
 
+  /// Home opens the small window only while the film runs: not for a paused
+  /// one, nor for the page itself (a check, a sign-in).
+  void _setupPip() {
+    if (!mounted || !_pipSupported) return;
+    YomiWebPip.setup(
+      auto: YomiPip.autoEnter && _engine.showsFilm && _engine.state.playing,
+      w: _pipW > 0 ? _pipW : 16,
+      h: _pipH > 0 ? _pipH : 9,
+    );
+  }
+
+  Future<Uint8List?> _capture() async {
+    try {
+      return await _c?.takeScreenshot();
+    } catch (_) {
+      return null;
+    }
+  }
+
   void _onPip() {
     _afterPip?.cancel();
     if (!mounted) return;
@@ -220,7 +246,7 @@ class _YomiWebSurfaceState extends State<YomiWebSurface> {
     _engine.inPip.value = p;
     if (p) {
       _post('fill');
-      _post('play');
+      if (_engine.state.playing) _post('play');
       return;
     }
     _post(_engine.showsFilm ? 'fill' : 'unfill');
@@ -286,6 +312,7 @@ class _YomiWebSurfaceState extends State<YomiWebSurface> {
     final state = a.isEmpty ? '' : '${a.first}';
     if (state == 'click') {
       for (final type in const ['mousePressed', 'mouseReleased']) {
+        if (!mounted || _c != c) return;
         await c.callDevToolsProtocolMethod(
           methodName: 'Input.dispatchMouseEvent',
           parameters: {
@@ -297,9 +324,12 @@ class _YomiWebSurfaceState extends State<YomiWebSurface> {
           },
         );
       }
+    } else if (state == 'on' || state == 'off') {
+      if (mounted && Platform.isWindows) _engine.inPip.value = state == 'on';
     } else if (state == 'no' && mounted) {
-      AppLogger.log('[Trình phát web] Hình trong hình: ${a[1]}', logLevel: LogLevel.warning);
-      botToast(tr('Không bật được Hình trong hình: {p0}', {'p0': '${a[1]}'}), second: 3);
+      final msg = a.length > 1 ? '${a[1]}' : '';
+      AppLogger.log('[Trình phát web] Hình trong hình: $msg', logLevel: LogLevel.warning);
+      botToast(tr('Không bật được Hình trong hình: {p0}', {'p0': msg}), second: 3);
     }
   }
 
@@ -445,11 +475,9 @@ class _YomiWebSurfaceState extends State<YomiWebSurface> {
                   final w = _number(a, 0), h = _number(a, 1);
                   if (w <= 0 || h <= 0) return null;
                   _engine.reportSize(w.round(), h.round());
-                  YomiWebPip.setup(
-                    auto: YomiPip.autoEnter && _pipSupported,
-                    w: w.round(),
-                    h: h.round(),
-                  );
+                  _pipW = w.round();
+                  _pipH = h.round();
+                  _setupPip();
                   return null;
                 },
               );
@@ -633,7 +661,7 @@ class _YomiWebSurfaceState extends State<YomiWebSurface> {
   // window on YouTube's mobile page: the parents are neutralised meanwhile.
   // What the player asked for. The page may put another video in place at any
   // time, so it is applied again and again; a frame opened later gets it too.
-  var want = { fill: false, fit: 'contain', rate: 0, vol: -1, mute: false, sharp: 0, stats: false, track: -2 };
+  var want = { fill: false, fit: 'contain', rate: 0, vol: -1, mute: false, sharp: 0, stats: false, track: -2, delay: 0, pace: 1 };
   function fitOf(v) {
     var c = want.fit;
     if (c === 'scaleDown') return 'scale-down';
@@ -671,6 +699,8 @@ class _YomiWebSurfaceState extends State<YomiWebSurface> {
     + 'container-type:normal!important;content-visibility:visible!important;will-change:auto!important;'
     + 'clip-path:none!important;mask:none!important;opacity:1!important;overflow:visible!important;'
     + 'animation:none!important;transition:none!important}'
+    + 'html[data-yh-fill],body[data-yh-fill]{overflow:hidden!important}'
+    + '::-webkit-scrollbar{display:none!important}'
     + 'video[data-yh-fill="video"],iframe[data-yh-fill="video"]{visibility:visible!important;position:fixed!important;inset:0!important;'
     + 'width:100vw!important;height:100vh!important;min-width:0!important;min-height:0!important;'
     + 'max-width:none!important;max-height:none!important;margin:0!important;transform:none!important;'
@@ -731,7 +761,7 @@ class _YomiWebSurfaceState extends State<YomiWebSurface> {
     list('iframe').forEach(function (f) { try { f.contentWindow.postMessage(msg, '*'); } catch (e) {} });
   }
   // YomiHub 0.1.9: report the position (resume where the user stopped)
-  var pendingSeek = 0;
+  var pendingSeek = -1;
   function pos() {
     // The page put another player there: show the page again.
     if (filmFrame && !document.documentElement.contains(filmFrame)) { filmFrame = null; fill(want.fill); }
@@ -739,9 +769,9 @@ class _YomiWebSurfaceState extends State<YomiWebSurface> {
     if (document.querySelector('.ad-showing')) return;
     var v = first(timed);
     if (!v) return;
-    if (pendingSeek > 0 && v.readyState >= 1) { try { v.currentTime = pendingSeek; } catch (e) {} pendingSeek = 0; }
     // The page's own short clip next to the film.
     if (filmFrame && v.duration < 60) { if (!v.paused) v.pause(); return; }
+    if (pendingSeek >= 0 && v.readyState >= 1) { try { v.currentTime = pendingSeek; } catch (e) {} pendingSeek = -1; }
     settle(v);
     var wait = v.readyState < 3 && !v.paused && !v.ended, end = 0;
     try { for (var i = 0; i < v.buffered.length; i++) if (v.buffered.start(i) <= v.currentTime + 1) end = Math.max(end, v.buffered.end(i)); } catch (e) {}
@@ -788,9 +818,14 @@ class _YomiWebSurfaceState extends State<YomiWebSurface> {
     l.forEach(function (t, i) {
       var mode = i === want.track ? 'hidden' : 'disabled';
       if (t.mode !== mode) { try { t.mode = mode; } catch (e) {} }
-      if (i !== want.track || !t.activeCues) return;
-      for (var n = 0; n < t.activeCues.length; n++) {
-        String(t.activeCues[n].text || '').replace(/<[^>]*>/g, '').replace(/&nbsp;/g, ' ').replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/&amp;/g, '&')
+      if (i !== want.track) return;
+      var shown = t.activeCues || [];
+      if (want.delay || want.pace !== 1) {
+        var at = (v.currentTime - want.delay) / want.pace;
+        shown = Array.prototype.filter.call(t.cues || [], function (c) { return c.startTime <= at && at < c.endTime; });
+      }
+      for (var n = 0; n < shown.length; n++) {
+        String(shown[n].text || '').replace(/<[^>]*>/g, '').replace(/&nbsp;/g, ' ').replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/&amp;/g, '&')
           .split('\n').forEach(function (s) { if (s.trim()) out.push(s.trim()); });
       }
     });
@@ -810,7 +845,7 @@ class _YomiWebSurfaceState extends State<YomiWebSurface> {
   document.addEventListener('seeked', pos, true);
   document.addEventListener('pause', pos, true);
   document.addEventListener('ended', pos, true);
-  document.addEventListener('loadedmetadata', function () { if (pendingSeek > 0) pos(); }, true);
+  document.addEventListener('loadedmetadata', function () { if (pendingSeek >= 0) pos(); }, true);
   // Picture-in-Picture and sound need a real click inside the page that holds
   // the video, and a film embedded from another site never sees the app's
   // button. Such a page asks for one; the app clicks once and no site script
@@ -837,6 +872,7 @@ class _YomiWebSurfaceState extends State<YomiWebSurface> {
       });
     } catch (e) { pipSay('no', String((e && e.message) || e)); }
   }
+  document.addEventListener('leavepictureinpicture', function () { pipSay('off'); }, true);
   ['pointerdown', 'mousedown', 'pointerup', 'mouseup', 'click'].forEach(function (n) {
     window.addEventListener(n, function (e) {
       if (!pipClick) return;
@@ -862,7 +898,7 @@ class _YomiWebSurfaceState extends State<YomiWebSurface> {
       return;
     }
     var cut = typeof c === 'string' ? c.indexOf(':') : -1, name = cut > 0 ? c.slice(0, cut) : '', arg = cut > 0 ? c.slice(cut + 1) : '';
-    if (name === 'fit' || name === 'volume' || name === 'mute' || name === 'sharp' || name === 'stats' || name === 'track') {
+    if (name === 'fit' || name === 'volume' || name === 'mute' || name === 'sharp' || name === 'stats' || name === 'track' || name === 'delay' || name === 'pace') {
       if (name === 'fit') want.fit = arg;
       else if (name === 'volume') want.vol = Math.max(0, Math.min(1, parseFloat(arg)));
       else if (name === 'mute') {
@@ -871,6 +907,8 @@ class _YomiWebSurfaceState extends State<YomiWebSurface> {
       }
       else if (name === 'sharp') want.sharp = parseFloat(arg) || 0;
       else if (name === 'stats') want.stats = arg === '1';
+      else if (name === 'delay') want.delay = parseFloat(arg) || 0;
+      else if (name === 'pace') want.pace = parseFloat(arg) || 1;
       else want.track = parseInt(arg, 10);
       if ((name === 'fit' || name === 'sharp') && want.fill) fill(true);
       forward({ yh: 'cmd', c: c });
@@ -891,8 +929,11 @@ class _YomiWebSurfaceState extends State<YomiWebSurface> {
       return;
     }
     if (typeof c === 'string' && c.indexOf('seek:') === 0) {
-      pendingSeek = parseFloat(c.slice(5)) || 0;
-      pos();
+      var seekAt = parseFloat(c.slice(5));
+      if (isFinite(seekAt) && seekAt >= 0) {
+        pendingSeek = seekAt;
+        pos();
+      }
       forward({ yh: 'cmd', c: c });
       return;
     }
@@ -901,7 +942,6 @@ class _YomiWebSurfaceState extends State<YomiWebSurface> {
     else if (c === 'pip') {
       var v = first(sized);
       if (v && v.requestPictureInPicture) pip(v, true);
-      else pipClick = Date.now();
     }
     forward({ yh: 'cmd', c: c });
   }
