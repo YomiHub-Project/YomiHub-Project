@@ -597,14 +597,13 @@ class YomiWebStreamFinder {
         // One set of headers goes to every host of a stream: the cookies of
         // the first one go along only where nothing works without them.
         var kind = await _probe(c.url, headers);
+        var addedOrigin = false;
         if (kind == WebStreamKind.no && !headers.containsKey('Origin')) {
           final from = Uri.tryParse(c.page);
           if (from != null && from.scheme.startsWith('http')) {
             headers['Origin'] = from.origin;
             kind = await _probe(c.url, headers);
-            // Some hosts refuse whatever names an origin: not kept for the
-            // try with cookies.
-            if (kind == WebStreamKind.no) headers.remove('Origin');
+            addedOrigin = true;
           }
         }
         if (kind == WebStreamKind.no) {
@@ -613,6 +612,11 @@ class YomiWebStreamFinder {
           if (cookie.isNotEmpty) {
             headers['Cookie'] = cookie;
             kind = await _probe(c.url, headers);
+            // Some hosts refuse whatever names an origin.
+            if (kind == WebStreamKind.no && addedOrigin) {
+              headers.remove('Origin');
+              kind = await _probe(c.url, headers);
+            }
           }
         }
         if (_over) continue;

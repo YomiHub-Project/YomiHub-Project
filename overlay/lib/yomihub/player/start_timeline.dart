@@ -27,6 +27,12 @@ class YhStartTimeline {
     final run = _runs[key];
     if (run == null || run.secs.containsKey(step)) return;
     final now = clock();
+    // The list was fetched for a download, and the episode opened much later.
+    if (step == YhStartStep.pick &&
+        now.difference(run.last) > const Duration(minutes: 1)) {
+      _runs.remove(key);
+      return;
+    }
     run.secs[step] = now.difference(run.last);
     run.last = now;
   }
