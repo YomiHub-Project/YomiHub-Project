@@ -453,3 +453,5 @@ un_058_main.ps1) cần hỗ trợ tham số lọc bước (-RunSteps) kết hợ
   - Máy chủ phim hay chuyển hướng sang máy khác và kiểm Referer ở máy thứ hai. reqwest tự đổi Referer khi chuyển hướng, trình duyệt thì không; phải `referer(false)`.
   - `flutter test` không có rhttp nên đi đường mạng khác với ứng dụng thật: bài thử đạt chưa chứng minh ứng dụng đạt.
 - **Nút tải trong trình phát phải tải đúng thứ đang xem (bắt buộc, chủ dự án 01/01/2027 20:35):** kể cả máy chủ chỉ có trang web và nguồn AVSub. Dùng `yomihub/player/watched_server.dart`. Kiểm bằng cách so độ dài, tiếng, phụ đề rồi ngắt mạng xem lại.
+- **Tải xong chưa chắc là tải đúng (02/01/2027):** ứng dụng báo "đã tải xong" nhưng tệp là quảng cáo 10 giây trong trang. Khi dò phim trong trang web phải hỏi độ dài thật (`mvhd` của MP4, tổng `#EXTINF` của HLS); dưới 60 giây không phải phim. Khi kiểm thử luôn xem dung lượng và độ dài tệp, không chỉ nhìn dấu đã tải.
+- **Một thông báo lỗi có nhiều cửa ra (02/01/2027):** mất mạng có thể lộ ra ở màn "không có máy chủ" hoặc trong khung của trình phát, tuỳ danh sách máy chủ còn nhớ hay không. Thử cả khi vừa xem tập đó lẫn khi mở lần đầu.

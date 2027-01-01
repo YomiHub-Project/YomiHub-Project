@@ -131,3 +131,14 @@ Chưa thử 0.7.12 trên Note 9 và Windows.
 - Mizu Zokusei (a5685), Shinja Zero (a6137), Nia Liston (a6122), Dark Summoner (a6142), Seitokai (a6109): nguồn trả đúng trang phim, 4–6 giây mỗi bộ.
 - Mizu Zokusei tập 1, máy chủ AnimeVietsub #Hà Nội (Vietsub): chạy và tua tới 700/1434 giây, 1920x1080. Danh sách máy chủ mất hơn 22 giây mới có.
 - Máy chủ web có đúng địa chỉ tập 1, nhưng trang này không phát được trên Tizen 3.0 (đã biết). Không thêm mục nào vào lịch sử.
+
+### Máy ảo Android 14, bản thử 8, 02/01/2027 02:35–02:55
+| Việc | Kết quả |
+|---|---|
+| Cài đè lên hồ sơ cũ | Đạt: thư viện, lịch sử còn nguyên |
+| Cập nhật AVSub 0.7.9 và HihiSex 0.7.11 lên 0.7.12 từ kho chính | Đạt |
+| PR 16: phim lưu bằng AVSub 0.7.9 (link cũ), bấm WebView | Đạt: tự tìm lại, ra `…/mizu-zokusei-no-mahoutsukai-a5685/` sau khoảng 40 giây |
+| PR 17: mở tập chưa tải khi bật chế độ máy bay | KHÔNG đạt: hiện "Không phát được video". Đã sửa mã, chờ bản thử 9 |
+| Huỷ tải giữa chừng (34%, 1,1 GB) | Đạt: trả lại hết dung lượng, không còn tệp tạm |
+| HihiSex, tải từ máy chủ WebView | KHÔNG đạt ở 1 trong 2 video: lưu nhầm quảng cáo 10 giây. Đã sửa mã, chờ bản thử 9. Video kia tải đều tới 34% rồi dừng vì máy ảo thiếu chỗ |
+| CBHentai 0.7.12, CBHentai (Kotatsu) 0.1.9 | Chưa kiểm được: hentaicube.xyz chặn bằng Cloudflare (403). 210CB dùng cùng trang |

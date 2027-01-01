@@ -13,6 +13,10 @@ Chủ dự án yêu cầu tạo và duy trì tài liệu này ngày 25/10/2026. 
     - Issue 11 (HihiSex): `7efd0df5`, `c2621c53`.
     - vBook `210CB` lỗi "not a function": `__vbTranspile` (`assets/yomihub_extensions/vbook.js`) chỉ chờ `Http.get(...).html()` viết liền. Nay theo dõi cả yêu cầu cất trong biến (`httpVars`), phân giải tên theo đúng hàm khai báo (`declares`, `scopeOf`) để tham số trùng tên không bị đổi nhầm; `Thread.sleep` được chờ. `runtimeRev = 5`.
     - CBHentai "Unexpected JSON token at offset 0": nhiều khả năng do dấu BOM đầu tệp; `bomInterceptor` trong hai bản `YomiNet.kt` bỏ dấu này và bỏ `Content-Length` cũ. Chưa chứng minh được trên nguồn thật.
+  - *Thử trên máy ảo với bản thử 8 (02/01/2027 02:35–02:55), hai lỗi tìm thấy và đã sửa trong mã:*
+    - Tải từ máy chủ WebView lưu nhầm quảng cáo thành phim và báo "đã tải xong" (HihiSex: tệp 178 KB, 300x250, 10 giây, không tiếng). `probeWebStream` nay đọc độ dài trong tệp MP4 (`mp4Seconds`) và danh sách HLS; dưới 60 giây là `WebStreamKind.advert`, không bao giờ lấy. Khi chỉ thấy quảng cáo thì chuyển sang ghi phim từ trang.
+    - PR 17 mới sửa màn danh sách máy chủ trống. Khi máy chủ của tập còn nhớ trong máy, trình phát mở rồi báo "Không phát được video". Khung lỗi `YhPlayerOpenFailedView` nay cũng báo mất mạng, chỉ với phim phát từ mạng.
+    - Nút tải chưa bấm bị trình đọc màn hình đọc là "100%"; nay đọc "Tải xuống".
     - `getDetails` chờ tối đa 90 giây thay cho 180 (`eval/mihon/service.dart`).
     - Ảnh lỗi ghi kèm mã HTTP (`image_load_timeout.dart`); kho đã chết (`m2k3a`) không còn bị cảnh báo lặp mỗi lần kiểm tra thủ công.
   - *Tồn đọng 0.7.6:* 8 bản vá trình phát web, ghép fMP4, tải m3u8 (A8-06ab, A8-09, A8-11, B8-06, B8-07, B8-09b, C9-04, C9-06); 252 bản dịch còn tạm tiếng Anh được thay.
@@ -55,7 +59,7 @@ Chủ dự án yêu cầu tạo và duy trì tài liệu này ngày 25/10/2026. 
   - *PR 13:* `/yh_seg` trong `chunk_proxy.dart` nhận danh sách HLS theo nội dung, cho địa chỉ không có `.m3u8` (pl.vlogphim.net).
   - *PR 14:* giữ đúng tiếng và phụ đề khi chọn luồng (`film_language.dart`). 117 bài về phim, phụ đề, âm thanh, tải đạt lúc 20:52.
   - *PR 16:* phim đã lưu với địa chỉ WebView cũ tự dò lại trang đúng (`manga_web_url.dart`). *PR 17:* mở tập chưa tải khi không có mạng thì báo rõ lý do.
-  - *Phụ đề HLS tải kèm phim (`hls_subtitles.dart`, `m3u8_downloader.dart`):* giải mã AES-128; tải đúng khoảng byte (`EXT-X-BYTERANGE`), kể cả khi máy chủ bỏ qua `Range`; chỉ lấy nhóm phụ đề của chất lượng đang dùng; danh sách gốc lồng nhau vẫn lấy được phụ đề; đồng hồ MPEGTS 33-bit quay về 0 không làm lệch giờ. Kiểm thử: `yh_077_hls_subtitle_parts_test.dart` (chưa chạy xong lúc ghi).
+  - *Phụ đề HLS tải kèm phim (`hls_subtitles.dart`, `m3u8_downloader.dart`):* giải mã AES-128; tải đúng khoảng byte (`EXT-X-BYTERANGE`), kể cả khi máy chủ bỏ qua `Range`; chỉ lấy nhóm phụ đề của chất lượng đang dùng; danh sách gốc lồng nhau vẫn lấy được phụ đề; đồng hồ MPEGTS 33-bit quay về 0 không làm lệch giờ. Kiểm thử: `yh_077_hls_subtitle_parts_test.dart` (đạt, 02/01/2027).
   - *Khác:* "Xem thêm" của Lịch sử xem mở đúng thẻ; màn chi tiết không in "Error: search: …".
   - *Kiểm thử tới 15:13:* 76, 140 và 82 kiểm thử theo nhóm đạt. Chưa chạy trọn bộ, chưa thử trên thiết bị.
 - **01/01/2027 – Samsung TV: trình phát web và nguồn 0.1.7 (gộp vào 0.7.7 lúc 15:25 01/01/2027 theo đồng ý của chủ dự án; chưa phát hành)**
