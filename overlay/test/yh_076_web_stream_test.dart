@@ -247,6 +247,9 @@ void main() {
     const webp = [0x52, 0x49, 0x46, 0x46, 9, 9, 9, 9, 0x57, 0x45, 0x42, 0x50];
     expect(isOnlyPicture([...jpeg, ...List.filled(900, 1)]), isTrue);
     expect(isOnlyPicture([...webp, ...List.filled(900, 1)]), isTrue);
+    const bmp = [0x42, 0x4D, 9, 9, 9, 9, 0, 0, 0, 0, 54, 0, 0, 0, 40];
+    expect(isOnlyPicture([...bmp, ...List.filled(900, 1)]), isTrue);
+    expect(isOnlyPicture([...bmp, ...List.filled(30, 1), ...ts]), isFalse);
     expect(isOnlyPicture([...jpeg, ...List.filled(30, 1), ...ts]), isFalse);
     expect(isOnlyPicture(ts), isFalse);
     expect(isOnlyPicture(const []), isFalse);

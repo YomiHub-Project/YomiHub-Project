@@ -713,6 +713,8 @@ bool isOnlyPicture(List<int> head) {
       at(0, const [0x89, 0x50, 0x4E, 0x47]) || // PNG
       at(0, const [0xFF, 0xD8, 0xFF]) || // JPEG
       at(0, const [0x47, 0x49, 0x46, 0x38]) || // GIF8
+      // BMP: two letters are little, so its empty reserved field as well
+      (at(0, const [0x42, 0x4D]) && at(6, const [0, 0, 0, 0])) ||
       (at(0, const [0x52, 0x49, 0x46, 0x46]) && // RIFF....WEBP
           at(8, const [0x57, 0x45, 0x42, 0x50]));
   if (!picture) return false;
