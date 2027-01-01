@@ -219,7 +219,38 @@ void main() {
       expect(await ask('/block.m3u8'), WebStreamKind.no);
       expect(await ask('/none.m3u8'), WebStreamKind.no);
     });
+
+    test('parts that are pictures stay with the page (HihiSex)', () async {
+      const png = [0x89, 0x50, 0x4E, 0x47, 0x0D, 0x0A, 0x1A, 0x0A];
+      final ts = [
+        for (var i = 0; i < 8; i++) ...[0x47, ...List.filled(187, 0)],
+      ];
+      bodies
+        ..clear()
+        ..['/film.m3u8'] = utf8.encode(list(30))
+        ..['/s0.ts'] = [...png, ...List.filled(9000, 0)];
+      Future<WebStreamKind> ask() => probeWebStream('$base/film.m3u8', const {});
+      expect(await ask(), WebStreamKind.no);
+      // a picture in front of the film, short and longer than the first bytes
+      bodies['/s0.ts'] = [...png, ...List.filled(62, 0), ...ts];
+      expect(await ask(), WebStreamKind.film);
+      bodies['/s0.ts'] = [...png, ...List.filled(9000, 0), ...ts];
+      expect(await ask(), WebStreamKind.film);
+    });
   }, skip: Platform.environment['YH_NO_RUST'] == '1');
+
+  test('a real picture is told apart from a disguised part', () {
+    final ts = [
+      for (var i = 0; i < 4; i++) ...[0x47, ...List.filled(187, 0)],
+    ];
+    const jpeg = [0xFF, 0xD8, 0xFF, 0xE0];
+    const webp = [0x52, 0x49, 0x46, 0x46, 9, 9, 9, 9, 0x57, 0x45, 0x42, 0x50];
+    expect(isOnlyPicture([...jpeg, ...List.filled(900, 1)]), isTrue);
+    expect(isOnlyPicture([...webp, ...List.filled(900, 1)]), isTrue);
+    expect(isOnlyPicture([...jpeg, ...List.filled(30, 1), ...ts]), isFalse);
+    expect(isOnlyPicture(ts), isFalse);
+    expect(isOnlyPicture(const []), isFalse);
+  });
 
   test('a film the system refuses to open is told apart', () async {
     Future<void> refuse(int code) => checkLocalFilmReadable(

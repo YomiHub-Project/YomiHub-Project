@@ -673,9 +673,14 @@ Future<WebStreamKind> probeWebStream(
     if (parts.isEmpty) return WebStreamKind.no;
     // The header is often open to everyone when the parts are not.
     final film = parts.firstWhere((p) => !p.isMap, orElse: () => parts.first);
-    if (film.url.startsWith('http') &&
-        !media(await get(film.url, range: true, limit: 4096))) {
-      return WebStreamKind.no;
+    if (film.url.startsWith('http')) {
+      final part = await get(film.url, range: true, limit: 4096);
+      if (!media(part)) return WebStreamKind.no;
+      // A picture in front of the film may be longer than the first bytes.
+      if (isOnlyPicture(part.body) &&
+          isOnlyPicture((await get(film.url, limit: 64 << 10)).body)) {
+        return WebStreamKind.no;
+      }
     }
     final key = film.keyUrl;
     if (key != null && key.startsWith('http')) {
@@ -690,6 +695,33 @@ Future<WebStreamKind> probeWebStream(
   } catch (_) {
     return WebStreamKind.no;
   }
+}
+
+/// A part that is a real picture (HihiSex: the page reads the film out of it by
+/// itself). The app's player would show that picture for a second and call it
+/// the film. Hosts that only put a picture in front of MPEG-TS are fine.
+bool isOnlyPicture(List<int> head) {
+  bool at(int from, List<int> magic) {
+    if (head.length < from + magic.length) return false;
+    for (var i = 0; i < magic.length; i++) {
+      if (head[from + i] != magic[i]) return false;
+    }
+    return true;
+  }
+
+  final picture =
+      at(0, const [0x89, 0x50, 0x4E, 0x47]) || // PNG
+      at(0, const [0xFF, 0xD8, 0xFF]) || // JPEG
+      at(0, const [0x47, 0x49, 0x46, 0x38]) || // GIF8
+      (at(0, const [0x52, 0x49, 0x46, 0x46]) && // RIFF....WEBP
+          at(8, const [0x57, 0x45, 0x42, 0x50]));
+  if (!picture) return false;
+  for (var i = 4; i + 376 < head.length; i++) {
+    if (head[i] == 0x47 && head[i + 188] == 0x47 && head[i + 376] == 0x47) {
+      return false;
+    }
+  }
+  return true;
 }
 
 /// How long the parts of a list play together.
