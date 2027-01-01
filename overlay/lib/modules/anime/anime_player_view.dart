@@ -1984,6 +1984,7 @@ mp.register_script_message('call_button_${button.id}_long', button${button.id}lo
   void _yhInitAutoSwitch() {
     // 0.7.4: set before the early return below. With a single server, a local
     // file or a torrent the button stayed disabled.
+    YhPlayerOpenState.fromNetwork = !widget.isLocal;
     YhPlayerOpenState.retry = _yhRetry = () {
       final p = _video.value;
       if (p != null && mounted) {
