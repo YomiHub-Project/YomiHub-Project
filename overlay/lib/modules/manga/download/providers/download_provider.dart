@@ -186,6 +186,7 @@ Future<void> downloadChapter(
             server,
             cancelled: () => isDownloadCancelled(chapter),
           );
+          if (isDownloadCancelled(chapter)) return null;
           onlyInPage.add(server);
           if (film != null) return film;
         } on ProtectedFilmException catch (e) {
@@ -609,6 +610,23 @@ Future<void> downloadChapter(
       await setProgress(DownloadProgress(1, 1, itemType, isCompleted: true));
     }
 
+    // A single film is written to one file, kept for the next try unless the
+    // download was called off. The worker may hold it a moment longer.
+    Future<void> dropPartOfCancelled() async {
+      if (itemType != ItemType.anime || !isDownloadCancelled(chapter)) return;
+      final part = File(
+        p.join(mangaMainDirectory.path, "$chapterName.mp4.part"),
+      );
+      for (var i = 0; i < 10; i++) {
+        try {
+          if (await part.exists()) await part.delete();
+          return;
+        } catch (_) {
+          await Future<void>.delayed(const Duration(milliseconds: 500));
+        }
+      }
+    }
+
     // A film found inside a server's web page, after the other servers failed.
     Future<void> downloadFoundFilm(Video film) async {
       void progress(DownloadProgress p) {
@@ -624,6 +642,7 @@ Future<void> downloadChapter(
         await listDownloader(film).download(progress);
         return;
       }
+      try {
       await MDownloader(
         chapter: chapter,
         pageUrls: [
@@ -636,6 +655,10 @@ Future<void> downloadChapter(
         subtitles: film.subtitles,
         subDownloadDir: subtitleDirectoryBase,
       ).download(progress);
+      } catch (_) {
+        await dropPartOfCancelled();
+        rethrow;
+      }
     }
 
     if (captured != null) {
@@ -764,6 +787,7 @@ Future<void> downloadChapter(
             setProgress(progress);
           });
         } catch (e) {
+          await dropPartOfCancelled();
           if (itemType != ItemType.anime ||
               (webServers.isEmpty && onlyInPage.isEmpty && spare.isEmpty) ||
               isStorageFull(e) ||
@@ -822,7 +846,14 @@ Future<void> downloadChapter(
           }
           break;
         } catch (e) {
-          if (isStorageFull(e) || isDownloadCancelled(chapter)) rethrow;
+          if (isDownloadCancelled(chapter)) {
+            // Nobody will carry on with these pieces.
+            for (final d in m3u8Downloaders) {
+              await d.discardPartial();
+            }
+            rethrow;
+          }
+          if (isStorageFull(e)) rethrow;
           if (e is ProtectedFilmException) protected = e;
           if (i == m3u8Downloaders.length - 1) {
             final film = await filmFromWeb();

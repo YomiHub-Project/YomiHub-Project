@@ -161,7 +161,13 @@ class YomiWebCapture {
         await web.dispose().timeout(const Duration(seconds: 5));
       } catch (_) {}
       web = null;
+      if (cancelled()) throw const CaptureException('Đã huỷ');
       await store.join(session, output);
+      // Cancelled while the parts were being joined.
+      if (cancelled()) {
+        await File(output).delete();
+        throw const CaptureException('Đã huỷ');
+      }
       AppLogger.log(
         '[Tải xuống] Đã ghi phim từ trang ${Uri.tryParse(page)?.host ?? ''}',
       );
