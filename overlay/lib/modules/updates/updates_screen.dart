@@ -293,7 +293,7 @@ class _UpdateTabState extends ConsumerState<UpdateTab>
                       fold: !isTv,
                       mangaIdOf: (u) => chapterByUpdateId[u.id]?.mangaId,
                       dayOf: (u) => dateFormat(
-                        u.date!,
+                        u.date,
                         context: context,
                         ref: ref,
                         forHistoryValue: true,

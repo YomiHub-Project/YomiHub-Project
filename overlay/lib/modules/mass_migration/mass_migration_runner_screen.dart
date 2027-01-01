@@ -63,6 +63,7 @@ class _MassMigrationRunnerScreenState
   Widget _buildMatchingPhase(BuildContext context) {
     final l10n = context.l10n;
     final total = widget.sourceGroup.items.length;
+    if (total == 0) return const SizedBox.shrink();
     final currentItem = widget.sourceGroup.items[_currentIndex];
     return Padding(
       padding: const EdgeInsets.all(16),
@@ -264,37 +265,35 @@ class _MassMigrationRunnerScreenState
             Card(
               child: Padding(
                 padding: const EdgeInsets.all(16),
-                child: Row(
+                // Names below the covers: beside them a phone has no room.
+                child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
-                    MassMigrationCover(
-                      libraryItem: currentItem.sourceItem,
-                      source: widget.sourceGroup.source,
+                    Row(
+                      children: [
+                        MassMigrationCover(
+                          libraryItem: currentItem.sourceItem,
+                          source: widget.sourceGroup.source,
+                        ),
+                        const SizedBox(width: 12),
+                        const Icon(Icons.arrow_forward_rounded),
+                        const SizedBox(width: 12),
+                        MassMigrationCover(
+                          remoteItem: currentItem.selectedCandidate,
+                          source: widget.destinationSource,
+                        ),
+                      ],
                     ),
-                    const SizedBox(width: 12),
-                    const Icon(Icons.arrow_forward_rounded),
-                    const SizedBox(width: 12),
-                    MassMigrationCover(
-                      remoteItem: currentItem.selectedCandidate,
-                      source: widget.destinationSource,
+                    const SizedBox(height: 12),
+                    Text(
+                      currentItem.sourceItem.name ??
+                          l10n.mass_migration_unknown_title,
+                      style: Theme.of(context).textTheme.titleMedium,
                     ),
-                    const SizedBox(width: 12),
-                    Expanded(
-                      child: Column(
-                        crossAxisAlignment: CrossAxisAlignment.start,
-                        children: [
-                          Text(
-                            currentItem.sourceItem.name ??
-                                l10n.mass_migration_unknown_title,
-                            style: Theme.of(context).textTheme.titleMedium,
-                          ),
-                          const SizedBox(height: 6),
-                          Text(
-                            currentItem.selectedCandidate?.name ??
-                                l10n.mass_migration_unknown_match,
-                          ),
-                        ],
-                      ),
+                    const SizedBox(height: 6),
+                    Text(
+                      currentItem.selectedCandidate?.name ??
+                          l10n.mass_migration_unknown_match,
                     ),
                   ],
                 ),

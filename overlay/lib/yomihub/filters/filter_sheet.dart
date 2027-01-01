@@ -13,7 +13,6 @@ import 'package:mangayomi/eval/model/filter.dart';
 import 'package:mangayomi/eval/model/m_manga.dart';
 import 'package:mangayomi/models/manga.dart';
 import 'package:mangayomi/models/source.dart';
-import 'package:mangayomi/modules/manga/home/widget/filter_widget.dart';
 import 'package:mangayomi/yomihub/filters/filter_profiles.dart';
 
 /// YomiHub filter helpers that work for every extension (JavaScript, Dart,
@@ -209,6 +208,7 @@ class YomiFilterSheet extends StatefulWidget {
   final Future<void> Function()? onLoadFilter;
   final String filterLabel;
   final String resetLabel;
+  final YomiFallbackFilterBuilder? fallbackBuilder;
 
   /// YomiHub 0.2.2: the sheet opens at once; while the extension's real
   /// filters are still being fetched a progress bar + note is shown.
@@ -218,6 +218,7 @@ class YomiFilterSheet extends StatefulWidget {
     this.loading = false,
     this.loadError,
     this.onLoadFilter,
+    this.fallbackBuilder,
     super.key,
     required this.source,
     required this.filters,
@@ -557,13 +558,15 @@ class _YomiFilterSheetState extends State<YomiFilterSheet> {
                   widget.filters,
                   () => widget.onChanged(widget.filters),
                   key: ValueKey('profile-${widget.filters.length}'),
+                  fallbackBuilder: widget.fallbackBuilder,
                 )
               else
-                FilterWidget(
-                  key: ValueKey('$_query-${visible.length}'),
-                  filterList: visible,
-                  onChanged: (_) => widget.onChanged(widget.filters),
-                ),
+                widget.fallbackBuilder?.call(
+                      visible,
+                      () => widget.onChanged(widget.filters),
+                      key: ValueKey('$_query-${visible.length}'),
+                    ) ??
+                    const SizedBox.shrink(),
             ],
           ),
         ),

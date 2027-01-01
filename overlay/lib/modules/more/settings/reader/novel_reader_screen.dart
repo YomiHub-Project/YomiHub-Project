@@ -1,3 +1,5 @@
+import 'dart:io';
+
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:mangayomi/modules/novel/tts/novel_tts_service.dart';
@@ -6,6 +8,7 @@ import 'package:mangayomi/modules/novel/widgets/novel_reader_settings_sheet.dart
 import 'package:mangayomi/providers/l10n_providers.dart';
 import 'package:mangayomi/utils/platform_utils.dart';
 import 'package:mangayomi/yomihub/integrations/integration_settings.dart';
+import 'package:mangayomi/yomihub/ui/keyboard_shortcuts_dialog.dart';
 
 class NovelReaderScreen extends ConsumerWidget {
   const NovelReaderScreen({super.key});
@@ -37,8 +40,15 @@ class NovelReaderScreen extends ConsumerWidget {
             ),
             SingleChildScrollView(
               padding: tvPageInsets,
-              child: const Column(
-                children: [GeneralSettingsTab(), YomihonSettingsSection()],
+              child: Column(
+                children: [
+                  const GeneralSettingsTab(),
+                  const YomihonSettingsSection(),
+                  if (Platform.isWindows)
+                    const KeyboardShortcutsTile(
+                      initialScope: KeyboardShortcutScope.novelReader,
+                    ),
+                ],
               ),
             ),
             if (ttsSupported)

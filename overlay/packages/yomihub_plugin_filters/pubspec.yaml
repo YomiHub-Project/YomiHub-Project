@@ -1,0 +1,7 @@
+name: yomihub_plugin_filters
+description: YomiHub plugin - pure-Dart filter core (filter models, Filter V2 classifier, latest emulation, multi-select expansion and generic page merging).
+version: 0.1.0
+publish_to: none
+
+environment:
+  sdk: ^3.13.4

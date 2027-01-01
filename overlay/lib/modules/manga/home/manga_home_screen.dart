@@ -21,6 +21,7 @@ import 'package:mangayomi/services/crash_route_observer.dart';
 import 'package:mangayomi/yomihub/library/local_source_refresh.dart';
 import 'package:mangayomi/modules/manga/home/providers/state_provider.dart';
 import 'package:mangayomi/yomihub/browse/source_overview.dart';
+import 'package:mangayomi/modules/manga/home/widget/filter_widget.dart';
 import 'package:mangayomi/yomihub/filters/filter_sheet.dart';
 import 'package:mangayomi/yomihub/filters/latest_emulation.dart';
 import 'package:mangayomi/yomihub/player/yomi_shorts.dart';
@@ -227,6 +228,11 @@ class _MangaHomeScreenState extends ConsumerState<MangaHomeScreen>
                 child: YomiFilterSheet(
                   source: source,
                   filters: filters,
+                  fallbackBuilder: (list, onChanged, {key}) => FilterWidget(
+                    key: key,
+                    filterList: list,
+                    onChanged: (_) => onChanged(),
+                  ),
                   loading: sheetLoading,
                   loadError: sheetError,
                   resetLabel: l10n.reset,

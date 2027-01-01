@@ -1,19 +1,30 @@
 import 'package:mangayomi/utils/log/logger.dart';
 
 class ChapterRecognition {
+  // YomiHub 0.7.7: "\b" only knows a-z, so it saw a word start inside
+  // Vietnamese words ("Đặc biệt 2" gave season 2 and no number). Words now start
+  // where no letter or digit of any language stands before them.
+  static const _start = r"(?<![\p{L}\p{M}\p{N}_])";
+  // "T2" is a season in Spanish only when an episode follows ("T2 E5"); in
+  // Vietnamese "T7" is short for "Tập 7".
+  static const _tSeason = r"t(?=\s*[0-9]+[\s.:]*(?:e|ep|eps|epi|episod\p{L}*|cap|cap[ií]tulo)[\s.:]*[0-9])";
   static final _unwanted = RegExp(
-    r"\b(?:v|ver|vol|version|volume|season|staffel|saison|temporada|s|t)[^a-z]?[0-9]+",
+    "$_start(?:v|ver|vol|version|volume|season|staffel|saison|temporada|s|$_tSeason)"
+    r"[^\p{L}]?[0-9]+",
+    unicode: true,
   );
   static final _unwantedWhiteSpace = RegExp(r"\s(?=extra|special|omake)");
   static final _seasonKeyword = RegExp(
-    r"\b(?:staffel|season|saison|temporada|s|t)\s*([0-9]+)",
+    "$_start(?:staffel|season|saison|temporada|s|$_tSeason)" r"\s*([0-9]+)",
+    unicode: true,
   );
   static final _episodeKeyword = RegExp(
     r"\b(?:folge|episode|episodio|ep\.?)\s*([0-9]+(?:\.[0-9]+)?)",
   );
-  // lookbehind for "ch." then zero or more spaces.
+  // lookbehind for "ch." (or the whole word) then zero or more spaces, so
+  // "Tập 2 Chương 10" is chapter 10.
   static final _chNotation = RegExp(
-    r"(?<=ch\.) *([0-9]+)(\.[0-9]+)?(\.?[a-z]+)?",
+    r"(?<=ch\.|chap|chapter|chương|chuong) *([0-9]+)(\.[0-9]+)?(\.?[a-z]+)?",
   );
   static final _bareNumber = RegExp(r"([0-9]+)(\.[0-9]+)?(\.?[a-z]+)?");
 

@@ -52,6 +52,31 @@ void main() {
     });
   });
 
+  group('Vietnamese chapter names', () {
+    final rec = ChapterRecognition();
+    const names = {
+      'Tập đặc biệt 2': (0, 2.0),
+      'Hồi kết 1': (0, 1.0),
+      'Bí mật 2': (0, 2.0),
+      'Chốt 10': (0, 10.0),
+      'T7': (0, 7.0),
+      'T.7': (0, 7.0),
+      'tổ2': (0, 2.0),
+      'Tập 7': (0, 7.0),
+      'Chương 10 (T7)': (0, 10.0),
+      'Tập 2 Chương 10.5': (0, 10.5),
+      'Thứ 7 - Chương 10': (0, 10.0),
+      'S2 Ep 3': (2, 3.0),
+      'T2 E5': (2, 5.0),
+      'Season 2 Chapter 5': (2, 5.0),
+      'Vol.3 Ch.12': (0, 12.0),
+      'v2 15': (0, 15.0),
+    };
+    for (final e in names.entries) {
+      test(e.key, () => expect(rec.rawSeasonAndNumber('Demo', e.key), e.value));
+    }
+  });
+
   group('ChapterRecognition 0.9.96 Spanish/Portuguese tokens', () {
     final rec = ChapterRecognition();
 

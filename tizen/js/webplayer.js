@@ -83,6 +83,8 @@
       if (run.sec > 0 && v.duration > 1) {
         try { v.currentTime = Math.min(run.sec, v.duration - 1); } catch (e) {}
         run.sec = 0;
+      } else if (v.duration === Infinity) {
+        run.sec = 0;  /* a live film has no place to go back to */
       }
     }
     v.addEventListener('loadedmetadata', begin);

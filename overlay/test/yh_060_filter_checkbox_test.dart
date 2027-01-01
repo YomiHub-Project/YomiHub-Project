@@ -100,7 +100,20 @@ void main() {
         TriStateFilter('TriStateFilter', 'Kinh dị', 'horror', null),
       ], null);
       for (final p in [YomiFilterProfile.kotatsu, YomiFilterProfile.aniyomi]) {
-        await t.pumpWidget(_host(filterBodyFor(p, [s, g], () {})));
+        await t.pumpWidget(
+          _host(
+            filterBodyFor(
+              p,
+              [s, g],
+              () {},
+              fallbackBuilder: (list, onChanged, {key}) => FilterWidget(
+                key: key,
+                filterList: list,
+                onChanged: (_) => onChanged(),
+              ),
+            ),
+          ),
+        );
         await t.pumpAndSettle();
         if (p == YomiFilterProfile.aniyomi) {
           await t.tap(find.text('Thể loại'));

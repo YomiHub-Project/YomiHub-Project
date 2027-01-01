@@ -529,7 +529,7 @@
     if (state.currentUrl && state.currentUrl === url) return false;
     if (isWebUrl(url)) return playWeb(url, curSec || 0);
     if (isWebEngine()) stopWeb();
-    if (root.YumiMse && root.YumiMse.needs(url)) return playMse(url, curSec || 0);
+    if (root.YumiMse && root.YumiMse.needs(url)) { state.metaSec = curSec || 0; return playMse(url, curSec || 0); }
     if (hasAvplay()) {
       if (!isAvplayEngine()) {
         clearVideo();
@@ -542,14 +542,9 @@
     if (root.YumiMse) root.YumiMse.detach();
     if (state.videoEl.src && state.videoEl.src.indexOf(url) >= 0) return false;
     state.currentUrl = url;
+    state.metaSec = curSec || 0;  /* read once by loadedmetadata, so a second quick switch replaces the first */
     state.videoEl.src = url;
     state.videoEl.load();
-    var onMeta = function () {
-      state.videoEl.removeEventListener('loadedmetadata', onMeta);
-      try { state.videoEl.currentTime = curSec; } catch (e) {}
-      try { state.videoEl.play(); } catch (e2) {}
-    };
-    state.videoEl.addEventListener('loadedmetadata', onMeta);
     return true;
   }
 
@@ -922,6 +917,7 @@
         try {
           av.setListener({
             oncurrentplaytime: function (curMs) {
+              if (run !== avplayRun) return;
               state.avplayTimeSec = Math.max(0, (Number(curMs) || 0) / 1000);
               try {
                 if (typeof av.getDuration === 'function') {
@@ -933,6 +929,7 @@
               persistPosition(false, false);
             },
             onstreamcompleted: function () {
+              if (run !== avplayRun) return;
               handlePlaybackEnded();
             },
             onerror: function () {
@@ -941,6 +938,7 @@
               handlePlaybackError();
             },
             onbufferingcomplete: function () {
+              if (run !== avplayRun) return;
               updateHud();
             }
           });
@@ -1016,6 +1014,16 @@
       try {
         v.playbackRate = settings.playbackRate || 1.0;
       } catch (eRate) {}
+
+      /* another server or quality of the same episode: stay where the film was */
+      var asked = state.metaSec;
+      state.metaSec = null;
+      if (typeof asked === 'number') {
+        if (asked > 0) { try { v.currentTime = asked; } catch (eAsk) {} }
+        startVideo(v);
+        updateHud();
+        return;
+      }
 
       var saved = root.YumiStorage.getEpisodeProgress(state.epKey);
       if (settings.autoResume && saved && saved.timeSec > 0 && !saved.completed) {
@@ -1161,6 +1169,8 @@
     state.autoServerSwitch = settings.autoServerSwitch !== false;
     state.failedServerIds = {};
     state.webStreamTried = false;
+    state.metaSec = null;
+    if (state.autoNextTimer) { clearTimeout(state.autoNextTimer); state.autoNextTimer = null; }
     stopWeb();
     state.subOffsetSec = settings.subOffsetSec || 0;
     state.autoPlayNext = settings.autoPlayNext !== false;
@@ -1175,7 +1185,9 @@
     if (root.YumiSubtitles) {
       if (ep.subtitleUrl) {
         state.subTrack = isExt ? null : root.YumiSubtitles.getSampleTrack(settings.lang);
+        var subKey = state.epKey;
         root.YumiSubtitles.loadFromUrl(ep.subtitleUrl, function (track) {
+          if (state.epKey !== subKey) return;  /* late answer for the episode before */
           state.subTrack = track;
           renderSubtitleAt(getCurrentTimeSec());
         });
@@ -1187,12 +1199,13 @@
     var streamUrl = resolveInitialStreamUrl(ep, state.currentServer);
     state.currentUrl = streamUrl;
     state.wantSec = resumeSec;
-    if (root.YumiMse) root.YumiMse.detach();
+    clearVideo();  /* the episode before must not go on playing under AVPlay or a web page */
     var usedWeb = isWebUrl(streamUrl);
     var usedMse = !usedWeb && !!(root.YumiMse && root.YumiMse.needs(streamUrl) && state.videoEl);
     /* the <object> of AVPlay must be on screen before the film is opened */
     if (hasAvplay() && !usedMse && !usedWeb) showOverlay('player-overlay is-avplay');
     var usedAvplay = !usedMse && !usedWeb && tryAvplayOpen(streamUrl, resumeSec);
+    if (!usedAvplay && !usedMse && !usedWeb) tryAvplayClose();
     state.engine = usedAvplay ? 'Samsung AVPlay' : 'HTML5 Video';
 
     showOverlay(usedAvplay ? 'player-overlay is-avplay' : 'player-overlay');
@@ -1409,7 +1422,8 @@
   function setTimeAndSave(sec) {
     if (!state.isOpen) return;
     var dur = getDurationSec();
-    var next = Math.max(0, Math.min(dur, Number(sec) || 0));
+    var next = Math.max(0, Number(sec) || 0);
+    if (dur > 0) next = Math.min(dur, next);  /* length not known yet: keep the place asked for */
     if (isAvplayEngine()) {
       try {
         root.webapis.avplay.seekTo(Math.round(next * 1000));

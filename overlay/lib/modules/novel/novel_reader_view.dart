@@ -204,7 +204,8 @@ class _NovelWebViewState extends ConsumerState<NovelWebView>
     setState(() => _yhVertical = !_yhVertical);
     WidgetsBinding.instance.addPostFrameCallback((_) {
       if (!mounted || m <= 0 || !_scrollController.hasClients) return;
-      final part = (o / m).clamp(0.0, 1.0);
+      // (1, 1) means everything fitted on one screen: that is the start here.
+      final part = m <= 1 ? 0.0 : (o / m).clamp(0.0, 1.0);
       final pos = _scrollController.position;
       if (!_yhVertical && _yhAppended.isNotEmpty) {
         // Back to the joined chapters: go to the one that was being read.

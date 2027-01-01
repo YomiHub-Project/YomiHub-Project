@@ -1,3 +1,5 @@
+import 'dart:io';
+
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:mangayomi/modules/widgets/yh_radio_group.dart';
@@ -11,6 +13,7 @@ import 'package:mangayomi/l10n/generated/app_localizations.dart';
 import 'package:mangayomi/utils/platform_utils.dart';
 import 'package:mangayomi/yomihub/prefs/yomi_prefs.dart';
 import 'package:mangayomi/yomihub/i18n/yomi_tr.dart';
+import 'package:mangayomi/yomihub/ui/keyboard_shortcuts_dialog.dart';
 
 class PlayerScreen extends ConsumerStatefulWidget {
   const PlayerScreen({super.key});
@@ -568,6 +571,10 @@ class _PlayerScreenState extends ConsumerState<PlayerScreen> {
                 ref.read(forceLandscapePlayerStateProvider.notifier).set(value);
               },
             ),
+            if (Platform.isWindows)
+              const KeyboardShortcutsTile(
+                initialScope: KeyboardShortcutScope.player,
+              ),
           ],
         ),
       ),
