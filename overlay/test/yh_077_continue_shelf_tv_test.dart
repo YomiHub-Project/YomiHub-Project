@@ -367,8 +367,9 @@ void main() {
       expect(bottomFocus.hasFocus, isTrue);
       expect(tileFocus.hasFocus, isFalse);
 
-      // Refocus shelf tile, then Up arrow leaves shelf to top button.
-      tileFocus.requestFocus();
+      // Up returns to the tile it came from (Flutter keeps the path), and a
+      // second Up leaves the shelf to the top button.
+      await tester.sendKeyEvent(LogicalKeyboardKey.arrowUp);
       await tester.pump();
       expect(tileFocus.hasFocus, isTrue);
 
