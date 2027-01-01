@@ -142,3 +142,19 @@ Chưa thử 0.7.12 trên Note 9 và Windows.
 | Huỷ tải giữa chừng (34%, 1,1 GB) | Đạt: trả lại hết dung lượng, không còn tệp tạm |
 | HihiSex, tải từ máy chủ WebView | KHÔNG đạt ở 1 trong 2 video: lưu nhầm quảng cáo 10 giây. Đã sửa mã, chờ bản thử 9. Video kia tải đều tới 34% rồi dừng vì máy ảo thiếu chỗ |
 | CBHentai 0.7.12, CBHentai (Kotatsu) 0.1.9 | Chưa kiểm được: hentaicube.xyz chặn bằng Cloudflare (403). 210CB dùng cùng trang |
+
+**Bản thử 9 (APK 03:23, 02/01/2027), chạy trên máy ảo Android 14, không phải Note 9:**
+
+| Bài thử | Kết quả |
+|---|---|
+| HihiSex: tải từ máy chủ WebView, ngắt mạng, mở và tua | ĐẠT. 947.168.252 byte, 1080p, 1.978,06 giây = phim trên trang (1.978); giải mã hết tệp không hỏng. Chế độ máy bay, không có đường ra mạng: tua 16:48, 31:08, 01:35, đồng hồ chạy tiếp. Chỉ kiểm số liệu, không xem hình |
+| HihiSex: phim hỏng sẵn trên trang | ĐẠT. 1 phim trang tự ghi "đang lỗi", 2 phim mất đoạn; ứng dụng không lưu tệp hỏng, với phim mất đoạn thì báo thiếu từ giây nào |
+| Mở tập chưa tải khi không có mạng | ĐẠT: "Không có mạng, và tập này chưa được tải về máy" |
+
+**Bản thử 9 trên Note 9 (Android 10), AVSub cập nhật 0.7.11 → 0.7.12 từ kho chính:**
+
+| Bài thử | Kết quả |
+|---|---|
+| Cài đè, thư viện còn nguyên | ĐẠT |
+| Nút WebView của "Shinja Zero" đã có trong lịch sử từ trước | ĐẠT, mở đúng trang phim trên AnimeVietsub sau khoảng 30 giây |
+| Mở tập chưa tải (Shinja Zero tập 10) khi bật chế độ máy bay | ĐẠT, báo sau vài giây; đã tắt chế độ máy bay |
