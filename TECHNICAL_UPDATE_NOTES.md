@@ -25,6 +25,11 @@ Chủ dự án yêu cầu tạo và duy trì tài liệu này ngày 25/10/2026. 
   - *Sheet dòng 6 (Yomihon), chữ dọc kiểu Nhật:* `yomihub/reader/vertical_text_view.dart`, công tắc trong cài đặt trình đọc tiểu thuyết, dùng ở chế độ cuộn. Cột phải sang trái, dấu câu dạng dọc, furigana, chữ La-tinh nằm ngang, không để dấu đóng ở đầu cột.
   - *Script:* `sync_077.ps1` chuyển tệp đã bỏ khỏi overlay ra khỏi bản dựng, thêm `-Only windows` để chạy test trong lúc APK đang dựng; sửa mẫu `0\.7\.6` còn sót trong các script 077.
   - *Kiểm thử tới 15:13:* 76, 140 và 82 kiểm thử theo nhóm đạt. Chưa chạy trọn bộ, chưa thử trên thiết bị.
+- **01/01/2027 – Samsung TV: trình phát web và nguồn 0.1.7 (gộp vào 0.7.7 lúc 15:25 01/01/2027 theo đồng ý của chủ dự án; chưa phát hành)**
+  - `tizen/js/webplayer.js` (mới), `player.js`, `extensions.js`, `ext_ui.js`, `remote.js`, `app.js`, `i18n.js`, `index.html`, `css/style.css`: địa chỉ `yhweb:` thành máy chủ cuối; luồng hỏng thì sang trang web, trang web hỏng thì về luồng của TV. Trang cấm nhúng (`X-Frame-Options`) mở bằng trình duyệt của TV, không gỡ header, không giả Referer hay Origin.
+  - `tizen/ext`: 41 nguồn dựng từ kho 0.1.7.
+  - Kiểm thử: ES5 16 tệp, `bridge.test` 20/20, `detail_cancel`, `source_errors`, `web_player`, `tv_e2e` đạt trên Chrome và Node 24 của máy tính. **Chưa chạy trên Chromium 47, Node 4.4.3 và TV thật.**
+  - TV giả lập Tizen 10 từ chối gói (`118, -12`, lỗi chứng chỉ): chứng chỉ Samsung cần có thêm DUID của máy giả lập.
 
 - **31/12/2026 – 0.7.6 (0.7.6+10071): sửa lỗi, trình phát video, tốc độ và dung lượng**
   - *Phạm vi đã chốt với chủ dự án:* Windows bản đầy đủ chỉ cho Windows 10/11 x64 (`.appxbundle`, `.exe`, portable) và một bản ARM64 thử nghiệm. Để sang bản sau: giao diện mới của Mangayomi 0.9.96, Isar 4, tách hẳn 7 tính năng thành plugin.
