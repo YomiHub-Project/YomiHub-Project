@@ -149,7 +149,16 @@ class YomiWebStream {
       } finally {
         watch.cancel();
       }
-      if (video != null) remember(page, video);
+      if (video != null) {
+        remember(page, video);
+      } else if (!(cancelled?.call() ?? false)) {
+        final hosts = finder.refused.where((h) => h.isNotEmpty).take(5);
+        AppLogger.log(
+          '[Trình phát web] Trang ${Uri.tryParse(page)?.host ?? ''}: '
+          '${hosts.isEmpty ? 'không thấy địa chỉ phim nào' : 'có địa chỉ phim nhưng không mở được, máy chủ: ${hosts.join(', ')}'}',
+          logLevel: LogLevel.warning,
+        );
+      }
       return video;
     } on ProtectedFilmException {
       rethrow;
@@ -345,6 +354,9 @@ class YomiWebStreamFinder {
   final _requestHeaders = <String, Map<String, String>>{};
   final _subtitles = <String, vid.Track>{};
   bool _busy = false, _over = false;
+
+  /// Hosts whose films the page played and the app could not open.
+  final refused = <String>{};
   Timer? _clipTimer;
   vid.Video? _clip;
 
@@ -586,7 +598,11 @@ class YomiWebStreamFinder {
             kind = await _probe(c.url, headers);
           }
         }
-        if (_over || kind == WebStreamKind.no) continue;
+        if (_over) continue;
+        if (kind == WebStreamKind.no) {
+          refused.add(Uri.tryParse(c.url)?.host ?? '');
+          continue;
+        }
         final video = vid.Video(c.url, quality, c.url, headers: headers);
         if (kind == WebStreamKind.film) {
           _finish(video);
