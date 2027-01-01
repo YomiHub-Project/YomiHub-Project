@@ -94,6 +94,9 @@ Tiện ích AVSub trong Yomi-Extension Repo. Mỗi bộ: mở chi tiết, phát 
 | Tập | Máy chủ, tiếng, phụ đề | Tệp | Ngắt mạng: mở, tua đầu, giữa, cuối |
 |---|---|---|---|
 | Dark Summoner tập 7 | AnimeVietsub (web); tiếng Nhật; phụ đề Việt trong hình | 257.242.612 byte, 1080p, 722,73 giây = 12:02, tiếng trung bình -22,5 dB | Đạt (0:35, 6:07, 11:38) |
+| Nia Liston tập 12 | AnimeVietsub (web); thẻ tiếng không ghi (und); phụ đề Việt | 219.564.577 byte, 720p, 1.442,46 giây = 24:02, tiếng trung bình -28,0 dB | Đạt (1:05, 12:07, 23:09) |
+| Shinja Zero tập 12 | AnimeVietsub (web); tiếng Nhật; phụ đề Việt | 269.622.536 byte, 1080p, 1.420,05 giây = 23:40, tiếng trung bình -23,2 dB | Đạt (1:04, 11:56, 22:47) |
+| Seitokai tập 12 | AnimeVietsub (web); tiếng Nhật; phụ đề Việt | 433.129.694 byte (bằng đúng bản tải trên Windows), 1080p, 1.419,97 giây = 23:39, tiếng trung bình -25,1 dB | Đạt (1:04, 11:56, 22:48) |
 
 - Khi ngắt mạng, thẻ Lịch sử Xem mở tập kế chưa tải (tập vừa tải đã chạy hết) và báo "danh sách phim công khai không trả lời"; cần báo rõ là không có mạng.
 
@@ -108,3 +111,5 @@ Tiện ích AVSub trong Yomi-Extension Repo. Mỗi bộ: mở chi tiết, phát 
 | HHPanda | Trang từ chối nhúng (X-Frame-Options: SAMEORIGIN) |
 | RoPhim | Trang từ chối nhúng (CSP frame-ancestors) |
 | Anime47 | Phim đầu danh sách đòi đăng nhập; Naruto Movie 1 phát qua KKPhim |
+| HotPhim, PhimMoiHD, XemPhimGi, HiHiPhim, PhimTV (trang web) | Không phát: trình phát của trang (ArtPlayer, JW Player, `streamLib.js`) báo SyntaxError vì dùng cú pháp mới. Tắt webclean thử lại PhimTV: y hệt, nên không phải do phần bỏ quảng cáo |
+| PhimTV, khung cao 0 | Do lớp `.ratio` của Bootstrap 5, không phải `aspect-ratio` |
