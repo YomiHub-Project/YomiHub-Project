@@ -9,6 +9,7 @@ void main() {
     final dir = await Directory.systemTemp.createTemp('yh-mp4-sub-');
     addTearDown(() => dir.delete(recursive: true));
     const text = 'WEBVTT\n\n00:01.000 --> 00:02.000\nXin chào\n';
+    File('${dir.path}/Tiếng Việt.srt').createSync(); // left by 0.7.6
     await MDownloader.saveSubtitles([
       Track(file: text, label: 'Tiếng Việt'),
       Track(file: '', label: 'Trống'),

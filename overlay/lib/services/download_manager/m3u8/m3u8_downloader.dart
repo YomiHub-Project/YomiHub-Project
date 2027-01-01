@@ -433,7 +433,7 @@ class M3u8Downloader {
         final subtitleFile = File(
           path.join('${subtitlesBase}_subtitles', '$label.srt'),
         );
-        if (subtitleFile.existsSync()) {
+        if (subtitleFile.existsSync() && subtitleFile.lengthSync() > 0) {
           _log('Subtitle file already exists: ${element.label}');
           continue;
         }

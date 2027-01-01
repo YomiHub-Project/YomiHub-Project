@@ -115,7 +115,11 @@ class MDownloader {
       final name = subtitleFileName(track.label, names);
       final text = track.file ?? '';
       final file = File(path.join(directory, '$name.srt'));
-      if (text.trim().isEmpty || file.existsSync()) continue;
+      // An empty file is what a failed download of older versions left behind.
+      if (text.trim().isEmpty ||
+          (file.existsSync() && file.lengthSync() > 0)) {
+        continue;
+      }
       try {
         final List<int> bytes;
         if (text.startsWith('http')) {

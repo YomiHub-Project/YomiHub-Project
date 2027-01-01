@@ -158,3 +158,6 @@ Chưa thử 0.7.12 trên Note 9 và Windows.
 | Cài đè, thư viện còn nguyên | ĐẠT |
 | Nút WebView của "Shinja Zero" đã có trong lịch sử từ trước | ĐẠT, mở đúng trang phim trên AnimeVietsub sau khoảng 30 giây |
 | Mở tập chưa tải (Shinja Zero tập 10) khi bật chế độ máy bay | ĐẠT, báo sau vài giây; đã tắt chế độ máy bay |
+| Ghi phim từ trang web, chuyển ứng dụng ra nền khi đang ghi (Shinja Zero tập 11) | ĐẠT: 242.256.510 byte, bằng tệp đã kiểm trên Windows (1.420,14 giây); xong lúc 04:22 khi ứng dụng ở nền |
+| Bấm tải rồi ra nền ngay | KHÔNG đạt ở bản thử 9 (báo "Không tìm thấy phim" sau 75 giây); đã sửa, chờ bản thử 10 |
+| Tải từ máy chủ BiliBili có phụ đề đưa thẳng nội dung | KHÔNG đạt ở bản thử 9 (mất phim, chuyển sang máy chủ khác); đã sửa, chờ bản thử 10 |
