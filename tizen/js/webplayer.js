@@ -187,6 +187,24 @@
     if (run.opts.onStream) run.opts.onStream(src, run.url);
   }
 
+  /* pages give the player its height with "aspect-ratio", which came with Chromium 88. On an older TV the box is
+   * 0 high: nothing to see, and the player in it may not start */
+  function giveHeight(doc) {
+    var win = doc.defaultView;
+    var tags = ['iframe', 'video'];
+    var i, j, k, list, n, w;
+    if (!win || (win.CSS && win.CSS.supports && win.CSS.supports('aspect-ratio', '1'))) return;
+    for (i = 0; i < tags.length; i++) {
+      list = doc.getElementsByTagName(tags[i]);
+      for (j = 0; j < list.length; j++) {
+        n = list[j];
+        w = n.getBoundingClientRect().width;
+        if (w < 300) continue;
+        for (k = 0; k < 4 && n && n !== doc.body && n.getBoundingClientRect().height < 8; k++, n = n.parentElement) n.style.setProperty('height', Math.round(w * 9 / 16) + 'px', 'important');
+      }
+    }
+  }
+
   function start(run, doc) {
     var v = run.found && run.found.video;
     if (run.filled || Date.now() - run.at > LOADING || (v && !v.paused && !v.ended && isLong(v))) return;
@@ -239,6 +257,7 @@
     if (run.found && !(run.found.video.ownerDocument && run.found.video.ownerDocument.defaultView && run.found.video.ownerDocument.documentElement.contains(run.found.video))) { unfill(run); run.found = null; run.filled = false; run.ad = false; }
     /* an advert sent the frame to its own page */
     if (run.access && root.YumiClean && root.YumiClean.isAd(doc.URL) && (run.back = (run.back || 0) + 1) < 3) { run.frame.src = run.url; return; }
+    if (run.access && !run.filled) eachDoc(doc, 0, function (d) { if (d.__yhClean) giveHeight(d); });
     if (run.access && (!run.found || !isLong(run.found.video))) {
       found = findVideo(doc, 0);
       if (found && (!run.found || (found.lasts && found.video !== run.found.video))) {
