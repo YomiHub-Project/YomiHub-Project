@@ -3,6 +3,7 @@ import 'package:mangayomi/models/manga.dart';
 import 'package:mangayomi/modules/manga/detail/providers/update_manga_detail_providers.dart';
 import 'package:mangayomi/repositories/manga_repository.dart';
 import 'package:mangayomi/utils/extensions/string_extensions.dart';
+import 'package:mangayomi/utils/utils.dart';
 
 final _schemeUrl = RegExp(r'^[a-zA-Z][a-zA-Z0-9+.-]*://');
 final _httpScheme = RegExp(r'^https?://', caseSensitive: false);
@@ -71,23 +72,60 @@ String? linkInPage(String pageUrl, String href) {
       : link;
 }
 
+final _searchPage = RegExp(r'/tim-kiem/|[/?&]search\b', caseSensitive: false);
+
+/// Whether [link] should be asked from the extension again before its page is
+/// opened.
+///
+/// The extensions of the YomiHub repo that read a film from a public list
+/// keep that address for themselves and add the page of the site in front of
+/// it: `page#yh=own address` (their `__paged`). A title saved before the
+/// extension could do that, or while the site did not answer, still has the
+/// bare address or only a search page.
+bool needsPageLookup(String? sourceCode, String link) =>
+    (sourceCode ?? '').contains('__paged(') &&
+    (!link.contains('#yh=') || _searchPage.hasMatch(link.split('#').first));
+
 /// Address the WebView button opens for [manga].
 ///
 /// A search result may carry an address only the extension understands; the
 /// real page is saved with the details. Pressing the button before they had
 /// loaded opened the site's 404 page (AVSub, Note 9, 01/01/2027), so this waits
-/// for the load already running and then reads the saved address again.
+/// for the load already running and then reads the saved address again. A title
+/// that already has its episodes is not loaded by that, so one from an older
+/// version of the extension kept its wrong address for ever (AVSub, "Mizu
+/// Zokusei no Mahoutsukai", 02/01/2027): it is refreshed here.
 Future<String> mangaWebUrl(WidgetRef ref, Manga manga, String baseUrl) async {
   var link = manga.link!;
-  try {
-    await ref
-        .read(
-          updateMangaDetailProvider(mangaId: manga.id, isInit: true).future,
-        )
-        .timeout(const Duration(seconds: 30));
-    link = (await mangaRepository.findByIdAsync(manga.id!))?.link ?? link;
-  } catch (_) {
-    // Details unavailable: the address known so far is still the best guess.
+  Future<void> load({required bool isInit}) async {
+    try {
+      await ref
+          .read(
+            updateMangaDetailProvider(
+              mangaId: manga.id,
+              isInit: isInit,
+              // The same arguments as the detail page, to wait for its load.
+              showToast: isInit,
+            ).future,
+          )
+          .timeout(const Duration(seconds: 30));
+      link = (await mangaRepository.findByIdAsync(manga.id!))?.link ?? link;
+    } catch (_) {
+      // Details unavailable: the address known so far is still the best guess.
+    }
+  }
+
+  await manga.chapters.load();
+  final hadEpisodes = manga.chapters.isNotEmpty;
+  await load(isInit: true);
+  if (hadEpisodes) {
+    final source = getSource(
+      manga.lang!,
+      manga.source!,
+      manga.sourceId,
+      installedOnly: true,
+    );
+    if (needsPageLookup(source?.sourceCode, link)) await load(isInit: false);
   }
   return sitePageUrl(baseUrl, link);
 }
