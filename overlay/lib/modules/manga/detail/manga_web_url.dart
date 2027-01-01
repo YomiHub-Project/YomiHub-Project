@@ -1,9 +1,13 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:mangayomi/models/chapter.dart';
 import 'package:mangayomi/models/manga.dart';
+import 'package:mangayomi/models/source.dart';
 import 'package:mangayomi/modules/manga/detail/providers/update_manga_detail_providers.dart';
 import 'package:mangayomi/repositories/manga_repository.dart';
+import 'package:mangayomi/services/get_detail.dart';
 import 'package:mangayomi/utils/extensions/string_extensions.dart';
 import 'package:mangayomi/utils/utils.dart';
+import 'package:mangayomi/yomihub/merge/chapter_origins.dart';
 
 final _schemeUrl = RegExp(r'^[a-zA-Z][a-zA-Z0-9+.-]*://');
 final _httpScheme = RegExp(r'^https?://', caseSensitive: false);
@@ -85,6 +89,64 @@ final _searchPage = RegExp(r'/tim-kiem/|[/?&]search\b', caseSensitive: false);
 bool needsPageLookup(String? sourceCode, String link) =>
     (sourceCode ?? '').contains('__paged(') &&
     (!link.contains('#yh=') || _searchPage.hasMatch(link.split('#').first));
+
+/// The title's address at the source picked under "Nguồn đọc" of a merged
+/// title. Null when that is the title's own source, or is not known.
+String? linkOfPickedSource(
+  Manga manga,
+  Iterable<Chapter> chapters,
+  String? picked,
+) {
+  if (picked == null ||
+      picked == '${manga.sourceId}|${manga.source}|${manga.lang}') {
+    return null;
+  }
+  for (final c in chapters) {
+    if (ChapterOrigins.sourceKey(c, manga) != picked) continue;
+    final link = ChapterOrigins.of(c)?['link'];
+    if (link is String && link.trim().isNotEmpty) return link;
+  }
+  return null;
+}
+
+/// Source and address for the WebView button of [manga]: those of the source
+/// being read from when the title is merged. Null when nothing can be opened.
+Future<(Source, String)?> mangaWebPage(WidgetRef ref, Manga manga) async {
+  final picked = ChapterOrigins.preferredSource(manga.id);
+  if (picked != null) {
+    await manga.chapters.load();
+    var link = linkOfPickedSource(manga, manga.chapters, picked);
+    final source = link == null
+        ? null
+        : ChapterOrigins.sourceFor(
+            manga.chapters.firstWhere(
+              (c) => ChapterOrigins.sourceKey(c, manga) == picked,
+            ),
+          );
+    if (source != null && (source.baseUrl ?? '').isNotEmpty) {
+      if (needsPageLookup(source.sourceCode, link!)) {
+        try {
+          final detail = await ref
+              .read(getDetailProvider(url: link, source: source).future)
+              .timeout(const Duration(seconds: 30));
+          link = detail.link.trimmedOrDefault(link)!;
+        } catch (_) {
+          // The address known so far is still the best guess.
+        }
+      }
+      return (source, sitePageUrl(source.baseUrl!, link));
+    }
+  }
+  final source = getSource(
+    manga.lang!,
+    manga.source!,
+    manga.sourceId,
+    installedOnly: true,
+  );
+  final baseUrl = source?.baseUrl ?? '';
+  if (source == null || baseUrl.isEmpty || manga.link == null) return null;
+  return (source, await mangaWebUrl(ref, manga, baseUrl));
+}
 
 /// Address the WebView button opens for [manga].
 ///

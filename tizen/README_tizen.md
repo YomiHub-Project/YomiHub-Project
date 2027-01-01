@@ -121,3 +121,8 @@ Tệp kết quả sẽ có dạng `YomiHubSamsungTV.wgt`.
    tizen install -n "YomiHubSamsungTV.wgt" -t <DEVICE_ID_TU_SDB_DEVICES>
    ```
 3. Sau khi cài xong, mở **YomiHub Samsung TV** trong mục **Apps** trên TV.
+
+### Trang web của nguồn trên TV (0.7.7)
+- `js/webstream.js` tìm địa chỉ phim trong trang, `js/webmodern.js` đổi cú pháp trang cho TV cũ, `js/webclean.js` dọn quảng cáo, `js/webplayer.js` điều phối.
+- Dựng lại bộ đổi cú pháp: `cd tizen/tools/ext && npm ci && node build_lower.mjs`. `ext/lower.js` chứa TypeScript (Apache-2.0).
+- Thử: `node tizen/tools/test/web_player.mjs`, chọn bài bằng `ONLY="list|syntax"`.

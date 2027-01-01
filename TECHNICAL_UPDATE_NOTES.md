@@ -17,6 +17,10 @@ Chủ dự án yêu cầu tạo và duy trì tài liệu này ngày 25/10/2026. 
     - Tải từ máy chủ WebView lưu nhầm quảng cáo thành phim và báo "đã tải xong" (HihiSex: tệp 178 KB, 300x250, 10 giây, không tiếng). `probeWebStream` nay đọc độ dài trong tệp MP4 (`mp4Seconds`) và danh sách HLS; dưới 60 giây là `WebStreamKind.advert`, không bao giờ lấy. Khi chỉ thấy quảng cáo thì chuyển sang ghi phim từ trang.
     - PR 17 mới sửa màn danh sách máy chủ trống. Khi máy chủ của tập còn nhớ trong máy, trình phát mở rồi báo "Không phát được video". Khung lỗi `YhPlayerOpenFailedView` nay cũng báo mất mạng, chỉ với phim phát từ mạng.
     - Nút tải chưa bấm bị trình đọc màn hình đọc là "100%"; nay đọc "Tải xuống".
+  - *Samsung TV, lấy phim ra khỏi trang web (chủ dự án yêu cầu 01/01/2027 22:47), chưa thử trên TV thật:*
+    - `tizen/js/webstream.js`: nghe các yêu cầu trong trang và danh sách phát trang tự ghép, kiểm độ dài (dưới 60 giây bị loại) và đoạn đầu, rồi phát bằng trình phát của TV. Cầu mạng nhận thêm `{list, base}` ở `/open` và cắt quảng cáo ghép như với máy chủ thường. Phim có DRM ở lại trang.
+    - `tizen/js/webmodern.js`: TV đời cũ (Chromium 47) không đọc được cú pháp mới của trang. Đọc lại trang, đổi cú pháp bằng TypeScript (`tizen/ext/lower.js`, dựng bằng `tizen/tools/ext/build_lower.mjs`), thêm phần trình duyệt thiếu (`page_polyfills.js`) rồi để chính trang ghi lại tài liệu. Chỉ đổi cú pháp; không đụng trang xác minh hay lớp bảo vệ. Kết quả dịch được giữ trong IndexedDB.
+    - Thử trên máy tính: `web_player.mjs` 20/20, `bridge.test.mjs` 21/21. Gói tăng khoảng 1,1 MB.
     - `getDetails` chờ tối đa 90 giây thay cho 180 (`eval/mihon/service.dart`).
     - Ảnh lỗi ghi kèm mã HTTP (`image_load_timeout.dart`); kho đã chết (`m2k3a`) không còn bị cảnh báo lặp mỗi lần kiểm tra thủ công.
   - *Tồn đọng 0.7.6:* 8 bản vá trình phát web, ghép fMP4, tải m3u8 (A8-06ab, A8-09, A8-11, B8-06, B8-07, B8-09b, C9-04, C9-06); 252 bản dịch còn tạm tiếng Anh được thay.

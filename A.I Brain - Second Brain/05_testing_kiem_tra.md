@@ -81,6 +81,6 @@
 - Với phim đã tải: ngắt mạng, mở lại, nghe ở giữa phim và xem phụ đề có hiện, có khớp lời không.
 - Thử ít nhất một tập có cả Vietsub và thuyết minh hoặc lồng tiếng, và một danh sách HLS có nhiều tiếng.
 - **Nguồn 18+ (chủ dự án 01/01/2027):** bản Samsung TV không kiểm các nguồn 18+ (chỉ bỏ khỏi bài thử, không gỡ nguồn). Nền tảng khác chỉ kiểm bằng số liệu tệp, không mở, chụp hay trích khung hình.
-- **Âm lượng khi thử trên điện thoại (chủ dự án, 01/01/2027):** trên Note 9, nấc media 1/15 là tắt âm, nấc 2/15 là âm lượng thấp nhất còn nghe được. Khi thử thì đặt nấc 2, không mở to. Lệnh: `adb shell media volume --stream 3 --set 2`, đọc lại bằng `dumpsys audio`.
 - **Thử trên Samsung TV xong phải xoá lịch sử do bài thử tạo ra, giữ nguyên dữ liệu của chủ dự án (02/01/2027).** Sao lưu dữ liệu app của TV về máy trước khi thử và trước khi xoá (không đưa lên GitHub), đối chiếu theo thời gian và tên phim; mục không chắc thì để lại và báo. Xoá xong mở lại app, kiểm lịch sử và thư viện cũ còn đủ.
 - **Samsung TV, phát thử bằng thẻ `<video>` riêng:** khung hình phải nằm trong màn hình. Đặt ngoài màn hình thì TV báo đã tải đủ nhưng đồng hồ phim đứng yên, dễ kết luận sai là phim hỏng (02/01/2027).
+- **Âm lượng khi thử trên Note 9 (chủ dự án xác nhận 01/01/2027 23:23):** thang âm lượng media là 0–15; nấc 1 thực tế là tắt âm, nấc 2 là mức nhỏ nhất còn nghe được. Khi thử luôn đặt nấc 2: `adb shell media volume --stream 3 --set 2`, kiểm lại bằng `--get`. Chỉ đổi âm lượng media, không đổi chuông và báo thức.

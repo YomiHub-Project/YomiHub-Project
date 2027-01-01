@@ -8,6 +8,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:mangayomi/models/chapter.dart';
 import 'package:mangayomi/models/manga.dart';
+import 'package:mangayomi/models/source.dart';
 import 'package:mangayomi/modules/manga/detail/manga_web_url.dart';
 import 'package:mangayomi/modules/manga/detail/widgets/tracking_menu.dart';
 import 'package:mangayomi/modules/library/widgets/library_entry_utils.dart';
@@ -291,25 +292,18 @@ class _TvAnimeDetailViewState extends ConsumerState<TvAnimeDetailView> {
 
   Future<void> _openInBrowser() async {
     if (_openingWeb) return;
-    final source = getSource(
-      manga.lang!,
-      manga.source!,
-      manga.sourceId,
-      installedOnly: true,
-    );
-    final baseUrl = source?.baseUrl;
-    if (source == null || baseUrl == null || manga.link == null) return;
     _openingWeb = true;
     // The button itself shows nothing while the details are still loading.
     final closeWait = BotToast.showLoading();
-    final String url;
+    final (Source, String)? page;
     try {
-      url = await mangaWebUrl(ref, manga, baseUrl);
+      page = await mangaWebPage(ref, manga);
     } finally {
       closeWait();
       _openingWeb = false;
     }
-    if (!mounted) return;
+    if (!mounted || page == null) return;
+    final (source, url) = page;
     context.push(
       '/mangawebview',
       extra: {

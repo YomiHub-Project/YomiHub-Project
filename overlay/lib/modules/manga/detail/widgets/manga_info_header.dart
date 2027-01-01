@@ -6,6 +6,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:mangayomi/eval/model/m_bridge.dart';
 import 'package:mangayomi/models/manga.dart';
+import 'package:mangayomi/models/source.dart';
 import 'package:mangayomi/models/track.dart';
 import 'package:mangayomi/models/track_preference.dart';
 import 'package:mangayomi/modules/library/library_screen.dart';
@@ -557,22 +558,15 @@ class _MangaInfoHeaderState extends ConsumerState<MangaInfoHeader> {
   Future<void> _openWebView() async {
     if (_openingWeb) return;
     final manga = widget.manga;
-    final source = getSource(
-      manga.lang!,
-      manga.source!,
-      manga.sourceId,
-      installedOnly: true,
-    );
-    final baseUrl = source?.baseUrl ?? '';
-    if (source == null || baseUrl.isEmpty || manga.link == null) return;
     setState(() => _openingWeb = true);
-    final String url;
+    final (Source, String)? page;
     try {
-      url = await mangaWebUrl(ref, manga, baseUrl);
+      page = await mangaWebPage(ref, manga);
     } finally {
       if (mounted) setState(() => _openingWeb = false);
     }
-    if (!mounted) return;
+    if (!mounted || page == null) return;
+    final (source, url) = page;
     context.push(
       "/mangawebview",
       extra: {

@@ -224,11 +224,15 @@
     if (win.__yhNew) return !win.__yhDone;
     if (run.checked && d.readyState === 'loading') return true;
     if (root.YumiClean.isCheck(d) || !/^https?:/i.test(key)) return false;
-    return M.renew(d, function (ok) {
+    if (!M.renew(d, done)) return false;
+    run.renewing = (run.renewing || 0) + 1;
+    return true;
+    function done(ok) {
       win.__yhDone = true;
+      run.renewing--;
       if (!ok) run.plain[key] = true;
       if (cur === run) run.at = Math.max(run.at, Date.now() - POLL);  /* the page starts now */
-    });
+    }
   }
 
   /* the film as an address of its own: the page and its adverts are left behind */
@@ -295,7 +299,8 @@
       eachDoc(doc, 0, function (d) { if (d.__yhClean) { root.YumiClean.closeBoxes(d); if (!run.filled || !(run.found.video.currentTime > 30)) root.YumiClean.resume(d); } });
     }
     offerStream(run);
-    if (!run.helped && !run.found && Date.now() - run.at > HELP_AFTER) {
+    /* lowering the scripts of a page takes half a minute on a slow TV */
+    if (!run.helped && !run.found && !(run.renewing > 0 && Date.now() - run.at < 120000) && Date.now() - run.at > HELP_AFTER) {
       run.helped = true;
       run.opts.onHelp(t(help(run.access ? doc : null, run.checked)));
     }

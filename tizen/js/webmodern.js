@@ -151,10 +151,10 @@
     try { win.stop(); } catch (e) {}
     read(win, doc.URL, function (html, x) {
       var next, list, left, i;
-      function giveUp() { win.__yhPlain = true; try { win.location.reload(); } catch (e) {} cb(false); }
-      if (html === null || !/<(script|iframe|video|body)/i.test(html)) { giveUp(); return; }
+      function giveUp(why) { if (root.YumiLogger) root.YumiLogger.warn('Web page left as it is: ' + why); win.__yhPlain = true; try { win.location.reload(); } catch (e) {} cb(false); }
+      if (html === null || !/<(script|iframe|video|body)/i.test(html)) { giveUp(html === null ? 'not read, HTTP ' + (x && x.status) : 'no page'); return; }
       next = new root.DOMParser().parseFromString(html, 'text/html');
-      if (root.YumiClean && root.YumiClean.isCheck(next)) { giveUp(); return; }
+      if (root.YumiClean && root.YumiClean.isCheck(next)) { giveUp('browser check'); return; }
       list = [].filter.call(next.querySelectorAll('script'), isScript);
       left = list.length + 1;
       function ready() {
@@ -168,14 +168,13 @@
         ownPolyfills(function (code) {
           first.text = inline(code);
           head.insertBefore(first, head.firstChild);
-          try {
-            doc.open();
-            doc.__yhClean = false;
-            guard(win);
-            doc.write('<!DOCTYPE html>' + next.documentElement.outerHTML);
-            doc.close();
-          } catch (e) { giveUp(); return; }
-          cb(true);
+          /* only the page itself may open its document again */
+          win.__yhWrite = {
+            html: '<!DOCTYPE html>' + next.documentElement.outerHTML,
+            opened: function () { doc.__yhClean = false; guard(win); },
+            end: function (e) { delete win.__yhWrite; if (e) giveUp(e.message); else cb(true); }
+          };
+          win.setTimeout(new win.Function('var w=window.__yhWrite;try{document.open();w.opened();document.write(w.html);document.close();w.end()}catch(e){w.end(e)}'), 0);
         });
       }
       function one(n) {
