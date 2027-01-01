@@ -115,16 +115,17 @@ Future<(Source, String)?> mangaWebPage(WidgetRef ref, Manga manga) async {
   final picked = ChapterOrigins.preferredSource(manga.id);
   if (picked != null) {
     await manga.chapters.load();
-    var link = linkOfPickedSource(manga, manga.chapters, picked);
-    final source = link == null
+    final saved = linkOfPickedSource(manga, manga.chapters, picked);
+    final source = saved == null
         ? null
         : ChapterOrigins.sourceFor(
             manga.chapters.firstWhere(
               (c) => ChapterOrigins.sourceKey(c, manga) == picked,
             ),
           );
-    if (source != null && (source.baseUrl ?? '').isNotEmpty) {
-      if (needsPageLookup(source.sourceCode, link!)) {
+    if (saved != null && source != null && (source.baseUrl ?? '').isNotEmpty) {
+      var link = saved;
+      if (needsPageLookup(source.sourceCode, link)) {
         try {
           final detail = await ref
               .read(getDetailProvider(url: link, source: source).future)
