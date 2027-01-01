@@ -17,6 +17,14 @@ class UpdateErrorsScreen extends ConsumerWidget {
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final errors = ref.watch(updateErrorsProvider);
+    final mangaById = errors.isEmpty
+        ? const <int, Manga>{}
+        : <int, Manga>{
+            for (final m in mangaRepository.getAllByIds(
+              errors.map((e) => e.mangaId).toSet().toList(),
+            ))
+              if (m != null && m.id != null) m.id!: m,
+          };
     return Scaffold(
       appBar: AppBar(
         title: Text('${context.l10n.error} – ${context.l10n.update_library}'),
@@ -35,7 +43,7 @@ class UpdateErrorsScreen extends ConsumerWidget {
               itemCount: errors.length,
               itemBuilder: (context, index) {
                 final err = errors[index];
-                final manga = mangaRepository.findById(err.mangaId);
+                final manga = mangaById[err.mangaId];
                 return ListTile(
                   leading: _cover(manga),
                   title: Text(

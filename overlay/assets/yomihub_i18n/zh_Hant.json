@@ -2392,5 +2392,13 @@
   "Chữ dọc kiểu Nhật (chế độ cuộn)": "日式直排文字（滾動模式）",
   "Phím tắt": "鍵盤快速鍵",
   "Âm lượng": "音量",
-  "Tắt tiếng": "靜音"
+  "Tắt tiếng": "靜音",
+  "Chương trước": "上一章",
+  "Tập trước": "上一集",
+  "Lùi 5 giây": "快退 5 秒",
+  "Tới 5 giây": "快轉 5 秒",
+  "Thoát toàn màn hình": "退出全螢幕",
+  "Tăng âm lượng": "提高音量",
+  "Giảm âm lượng": "降低音量",
+  "Tắt shader Anime4K": "關閉 Anime4K 著色器"
 }

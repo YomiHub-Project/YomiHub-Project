@@ -2392,5 +2392,13 @@
   "Chữ dọc kiểu Nhật (chế độ cuộn)": "日本式の縦書き（スクロールモード）",
   "Phím tắt": "キーボードショートカット",
   "Âm lượng": "音量",
-  "Tắt tiếng": "ミュート"
+  "Tắt tiếng": "ミュート",
+  "Chương trước": "前の章",
+  "Tập trước": "前の話",
+  "Lùi 5 giây": "5 秒戻る",
+  "Tới 5 giây": "5 秒進む",
+  "Thoát toàn màn hình": "全画面を終了",
+  "Tăng âm lượng": "音量を上げる",
+  "Giảm âm lượng": "音量を下げる",
+  "Tắt shader Anime4K": "Anime4K シェーダーをオフ"
 }

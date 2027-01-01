@@ -2392,5 +2392,13 @@
   "Chữ dọc kiểu Nhật (chế độ cuộn)": "Tekst pionowy w stylu japońskim (tryb przewijania)",
   "Phím tắt": "Skróty klawiszowe",
   "Âm lượng": "Głośność",
-  "Tắt tiếng": "Wycisz"
+  "Tắt tiếng": "Wycisz",
+  "Chương trước": "Poprzedni rozdział",
+  "Tập trước": "Poprzedni odcinek",
+  "Lùi 5 giây": "Wstecz o 5 sekund",
+  "Tới 5 giây": "Do przodu o 5 sekund",
+  "Thoát toàn màn hình": "Zamknij pełny ekran",
+  "Tăng âm lượng": "Zwiększ głośność",
+  "Giảm âm lượng": "Zmniejsz głośność",
+  "Tắt shader Anime4K": "Wyłącz shader Anime4K"
 }

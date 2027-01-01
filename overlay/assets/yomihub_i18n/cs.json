@@ -2392,5 +2392,13 @@
   "Chữ dọc kiểu Nhật (chế độ cuộn)": "Svislý text v japonském stylu (režim posouvání)",
   "Phím tắt": "Klávesové zkratky",
   "Âm lượng": "Hlasitost",
-  "Tắt tiếng": "Ztlumit"
+  "Tắt tiếng": "Ztlumit",
+  "Chương trước": "Předchozí kapitola",
+  "Tập trước": "Předchozí epizoda",
+  "Lùi 5 giây": "Zpět o 5 sekund",
+  "Tới 5 giây": "Vpřed o 5 sekund",
+  "Thoát toàn màn hình": "Ukončit celou obrazovku",
+  "Tăng âm lượng": "Zvýšit hlasitost",
+  "Giảm âm lượng": "Snížit hlasitost",
+  "Tắt shader Anime4K": "Vypnout shader Anime4K"
 }

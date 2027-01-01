@@ -2392,5 +2392,13 @@
   "Chữ dọc kiểu Nhật (chế độ cuộn)": "Japanese-style vertical text (scroll mode)",
   "Phím tắt": "Keyboard shortcuts",
   "Âm lượng": "Volume",
-  "Tắt tiếng": "Mute"
+  "Tắt tiếng": "Mute",
+  "Chương trước": "Previous chapter",
+  "Tập trước": "Previous episode",
+  "Lùi 5 giây": "Rewind 5 seconds",
+  "Tới 5 giây": "Forward 5 seconds",
+  "Thoát toàn màn hình": "Exit fullscreen",
+  "Tăng âm lượng": "Increase volume",
+  "Giảm âm lượng": "Decrease volume",
+  "Tắt shader Anime4K": "Turn off Anime4K shader"
 }

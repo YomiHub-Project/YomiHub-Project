@@ -97,7 +97,10 @@
     if (isAvplayEngine()) {
       return Number(state.avplayTimeSec) || 0;
     }
-    return state.videoEl ? (Number(state.videoEl.currentTime) || 0) : 0;
+    if (!state.videoEl) return 0;
+    /* still loading another server: the place it will start from, not 0 */
+    if (!state.videoEl.readyState && typeof state.metaSec === 'number') return state.metaSec;
+    return Number(state.videoEl.currentTime) || 0;
   }
 
   function getDurationSec() {
@@ -536,7 +539,9 @@
         setEngine('Samsung AVPlay');
         showOverlay('player-overlay is-avplay');
       }
+      var before = state.currentUrl;
       if (tryAvplayOpen(url, curSec || 0)) return true;
+      state.currentUrl = before;
       setEngine('HTML5 Video');
       showOverlay('player-overlay');
     }
@@ -1049,7 +1054,11 @@
       showOsd();
     });
 
-    v.addEventListener('error', function () { if (!isWebEngine()) handlePlaybackError(); });
+    /* a late error of the old film must not condemn the server AVPlay has just opened */
+    v.addEventListener('error', function () {
+      if (!state.isOpen || isWebEngine() || isAvplayEngine()) return;
+      handlePlaybackError();
+    });
 
     v.addEventListener('ended', handlePlaybackEnded);
   }

@@ -390,9 +390,6 @@ class _LibraryScreenState extends ConsumerState<LibraryScreen>
                 );
               }
 
-              final withoutCategory = man
-                  .where((m) => m.categories == null || m.categories!.isEmpty)
-                  .toList();
               // Get the number of items for the app bar
               final numberOfItemsList = ref.watch(
                 filteredLibraryMangaProvider(
@@ -415,7 +412,6 @@ class _LibraryScreenState extends ConsumerState<LibraryScreen>
               if (data.isNotEmpty && showCategoryTabs) {
                 return _buildWithCategories(
                   data: data,
-                  withoutCategory: withoutCategory,
                   man: man,
                   settings: settings,
                   showNumbersOfItems: showNumbersOfItems,
@@ -536,7 +532,6 @@ class _LibraryScreenState extends ConsumerState<LibraryScreen>
 
   Widget _buildWithCategories({
     required List data,
-    required List<Manga> withoutCategory,
     required List<Manga> man,
     required Settings settings,
     required bool showNumbersOfItems,

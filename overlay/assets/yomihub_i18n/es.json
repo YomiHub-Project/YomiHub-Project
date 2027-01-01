@@ -2392,5 +2392,13 @@
   "Chữ dọc kiểu Nhật (chế độ cuộn)": "Texto vertical al estilo japonés (modo de desplazamiento)",
   "Phím tắt": "Atajos de teclado",
   "Âm lượng": "Volumen",
-  "Tắt tiếng": "Silenciar"
+  "Tắt tiếng": "Silenciar",
+  "Chương trước": "Capítulo anterior",
+  "Tập trước": "Episodio anterior",
+  "Lùi 5 giây": "Retroceder 5 segundos",
+  "Tới 5 giây": "Adelantar 5 segundos",
+  "Thoát toàn màn hình": "Salir de pantalla completa",
+  "Tăng âm lượng": "Subir volumen",
+  "Giảm âm lượng": "Bajar volumen",
+  "Tắt shader Anime4K": "Desactivar shader Anime4K"
 }

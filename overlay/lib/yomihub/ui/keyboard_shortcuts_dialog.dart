@@ -118,7 +118,7 @@ class KeyboardShortcutsDialog extends StatelessWidget {
       ),
       KeyboardShortcutEntry(
         keys: const ['P', 'Page Up', 'Shift (L)'],
-        action: '${tr('Trước')} · ${l10n.chapters}',
+        action: tr('Chương trước'),
       ),
     ];
   }
@@ -172,7 +172,7 @@ class KeyboardShortcutsDialog extends StatelessWidget {
       ),
       KeyboardShortcutEntry(
         keys: const ['P', 'Media Prev'],
-        action: '${tr('Trước')} · ${l10n.episodes}',
+        action: tr('Tập trước'),
       ),
       KeyboardShortcutEntry(
         keys: const ['M'],
@@ -188,11 +188,11 @@ class KeyboardShortcutsDialog extends StatelessWidget {
       ),
       const KeyboardShortcutEntry(
         keys: ['←'],
-        action: '-5s',
+        action: tr('Lùi 5 giây'),
       ),
       const KeyboardShortcutEntry(
         keys: ['→'],
-        action: '+5s',
+        action: tr('Tới 5 giây'),
       ),
       KeyboardShortcutEntry(
         keys: const ['Enter', 'S'],
@@ -200,11 +200,11 @@ class KeyboardShortcutsDialog extends StatelessWidget {
       ),
       KeyboardShortcutEntry(
         keys: const ['↑'],
-        action: '${tr('Âm lượng')} +5%',
+        action: tr('Tăng âm lượng'),
       ),
       KeyboardShortcutEntry(
         keys: const ['↓'],
-        action: '${tr('Âm lượng')} -5%',
+        action: tr('Giảm âm lượng'),
       ),
       KeyboardShortcutEntry(
         keys: const ['F'],
@@ -212,11 +212,11 @@ class KeyboardShortcutsDialog extends StatelessWidget {
       ),
       KeyboardShortcutEntry(
         keys: const ['Esc'],
-        action: '${l10n.fullscreen} (${tr('Tắt')})',
+        action: tr('Thoát toàn màn hình'),
       ),
       KeyboardShortcutEntry(
         keys: const ['Ctrl+0'],
-        action: 'Anime4K: ${tr('Tắt')}',
+        action: tr('Tắt shader Anime4K'),
       ),
       KeyboardShortcutEntry(
         keys: const ['Ctrl+1..6'],

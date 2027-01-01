@@ -12,6 +12,45 @@ import 'package:mangayomi/yomihub/library/library_badge_stats.dart';
 import 'package:mangayomi/yomihub/library/library_chapter_stats.dart';
 part 'library_filter_provider.g.dart';
 
+final _categorySliceCache = Expando<Map<(bool, int?), List<Manga>>>();
+
+/// Returns a stable [List<Manga>] slice for a category within [allMangas].
+///
+/// [filteredLibraryMangaProvider] uses Dart's identity-based List equality
+/// in its family key, so calling `.where(...).toList()` on every build
+/// defeated caching on every multi-select tap and badge rebuild.
+List<Manga> libraryCategorySlice(
+  List<Manga> allMangas, {
+  int? categoryId,
+  bool withoutCategories = false,
+}) {
+  if (!withoutCategories && categoryId == null) return allMangas;
+  final perList = _categorySliceCache[allMangas] ??= {};
+  final key = (withoutCategories, categoryId);
+  return perList.putIfAbsent(key, () {
+    if (withoutCategories) {
+      return allMangas
+          .where((m) => m.categories == null || (m.categories?.isEmpty ?? true))
+          .toList();
+    }
+    return allMangas
+        .where((m) => m.categories?.contains(categoryId) ?? false)
+        .toList();
+  });
+}
+
+/// Precomputes the set of manga IDs that have a non-empty scanlator filter
+/// so sorting/filtering large libraries stays O(N + M) instead of O(N * M).
+Set<int> scanlatorFilteredMangaIds(Settings settings) {
+  final list = settings.filterScanlatorList;
+  if (list == null || list.isEmpty) return const <int>{};
+  return <int>{
+    for (final e in list)
+      if (e.mangaId != null && (e.scanlators?.isNotEmpty ?? false))
+        e.mangaId!,
+  };
+}
+
 /// Sorts unread counts while keeping fully-read entries at the end.
 ///
 /// Reversing the active unread values must not promote the inactive zero
@@ -123,10 +162,14 @@ List<Manga> filteredLibraryManga(
   final st = stats;
   bool fast(Manga m) => st != null && m.id != null && st.covers(m.id!);
 
+  final searchKeywords = searchQuery.isNotEmpty
+      ? _parseSearchKeywords(searchQuery)
+      : const <String>[];
+
   // Skip all filters, just do search
   if (searchQuery.isNotEmpty && ignoreFiltersOnSearch) {
     mangas = data
-        .where((element) => _matchesSearchQuery(element, searchQuery))
+        .where((element) => _matchesSearchKeywords(element, searchKeywords))
         .toList();
   } else {
     mangas = data.where((element) {
@@ -207,7 +250,7 @@ List<Manga> filteredLibraryManga(
 
       // Search filter
       if (searchQuery.isNotEmpty) {
-        if (!_matchesSearchQuery(element, searchQuery)) return false;
+        if (!_matchesSearchKeywords(element, searchKeywords)) return false;
       }
 
       return true;
@@ -217,14 +260,13 @@ List<Manga> filteredLibraryManga(
   // Sort
   if (mangas.isNotEmpty) {
     if (sortType == 3) {
+      final scanlatorFiltered = scanlatorFilteredMangaIds(settings);
       final unreadCounts = <int, int>{};
       for (final manga in mangas) {
         if (manga.id != null) {
           // Scanlator-aware unread count (respects the per-manga filter);
           // 0.5.9: titles without a scanlator filter use the fast stats.
-          final hasScanFilter = settings.filterScanlatorList
-                  ?.any((e) => e.mangaId == manga.id && (e.scanlators?.isNotEmpty ?? false)) ??
-              false;
+          final hasScanFilter = scanlatorFiltered.contains(manga.id);
           unreadCounts[manga.id!] = (!hasScanFilter && fast(manga))
               ? st!.unreadOf(manga.id!)
               : (statsLoading ? 0 : manga.unreadChaptersCount(settings));
@@ -281,13 +323,14 @@ List<Manga> filteredLibraryManga(
   return mangas;
 }
 
-bool _matchesSearchQuery(Manga manga, String query) {
-  final keywords = query
-      .toLowerCase()
-      .split(',')
-      .map((k) => k.trim())
-      .where((k) => k.isNotEmpty);
+List<String> _parseSearchKeywords(String query) => query
+    .toLowerCase()
+    .split(',')
+    .map((k) => k.trim())
+    .where((k) => k.isNotEmpty)
+    .toList();
 
+bool _matchesSearchKeywords(Manga manga, List<String> keywords) {
   return keywords.any(
     (keyword) =>
         (manga.name?.toLowerCase().contains(keyword) ?? false) ||

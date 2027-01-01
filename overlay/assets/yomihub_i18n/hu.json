@@ -2392,5 +2392,13 @@
   "Chữ dọc kiểu Nhật (chế độ cuộn)": "Japán stílusú függőleges szöveg (görgetési mód)",
   "Phím tắt": "Billentyűparancsok",
   "Âm lượng": "Hangerő",
-  "Tắt tiếng": "Némítás"
+  "Tắt tiếng": "Némítás",
+  "Chương trước": "Előző fejezet",
+  "Tập trước": "Előző epizód",
+  "Lùi 5 giây": "5 másodperc vissza",
+  "Tới 5 giây": "5 másodperc előre",
+  "Thoát toàn màn hình": "Kilépés a teljes képernyőből",
+  "Tăng âm lượng": "Hangerő növelése",
+  "Giảm âm lượng": "Hangerő csökkentése",
+  "Tắt shader Anime4K": "Anime4K shader kikapcsolása"
 }

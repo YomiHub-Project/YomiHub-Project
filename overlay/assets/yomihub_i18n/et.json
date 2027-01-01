@@ -2392,5 +2392,13 @@
   "Chữ dọc kiểu Nhật (chế độ cuộn)": "Jaapani stiilis vertikaalne tekst (kerimisrežiim)",
   "Phím tắt": "Kiirklahvid",
   "Âm lượng": "Helitugevus",
-  "Tắt tiếng": "Vaigista"
+  "Tắt tiếng": "Vaigista",
+  "Chương trước": "Eelmine peatükk",
+  "Tập trước": "Eelmine jagu",
+  "Lùi 5 giây": "5 sekundit tagasi",
+  "Tới 5 giây": "5 sekundit edasi",
+  "Thoát toàn màn hình": "Välju täisekraanilt",
+  "Tăng âm lượng": "Suurenda helitugevust",
+  "Giảm âm lượng": "Vähenda helitugevust",
+  "Tắt shader Anime4K": "Lülita Anime4K varjutaja välja"
 }

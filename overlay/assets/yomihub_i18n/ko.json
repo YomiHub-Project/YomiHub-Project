@@ -2392,5 +2392,13 @@
   "Chữ dọc kiểu Nhật (chế độ cuộn)": "일본식 세로쓰기 (스크롤 모드)",
   "Phím tắt": "키보드 단축키",
   "Âm lượng": "음량",
-  "Tắt tiếng": "음소거"
+  "Tắt tiếng": "음소거",
+  "Chương trước": "이전 챕터",
+  "Tập trước": "이전 화",
+  "Lùi 5 giây": "5초 뒤로",
+  "Tới 5 giây": "5초 앞으로",
+  "Thoát toàn màn hình": "전체 화면 종료",
+  "Tăng âm lượng": "음량 높이기",
+  "Giảm âm lượng": "음량 낮추기",
+  "Tắt shader Anime4K": "Anime4K 셰이더 끄기"
 }

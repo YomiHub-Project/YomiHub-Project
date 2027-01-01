@@ -2392,5 +2392,13 @@
   "Chữ dọc kiểu Nhật (chế độ cuộn)": "Patayong teksto sa istilong Hapon (scroll mode)",
   "Phím tắt": "Mga keyboard shortcut",
   "Âm lượng": "Lakas ng tunog",
-  "Tắt tiếng": "I-mute"
+  "Tắt tiếng": "I-mute",
+  "Chương trước": "Nakaraang kabanata",
+  "Tập trước": "Nakaraang episode",
+  "Lùi 5 giây": "I-rewind nang 5 segundo",
+  "Tới 5 giây": "Pasulong nang 5 segundo",
+  "Thoát toàn màn hình": "Lumabas sa fullscreen",
+  "Tăng âm lượng": "Taasan ang lakas ng tunog",
+  "Giảm âm lượng": "Babaan ang lakas ng tunog",
+  "Tắt shader Anime4K": "I-off ang Anime4K shader"
 }

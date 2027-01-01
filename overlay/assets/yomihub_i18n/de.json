@@ -2392,5 +2392,13 @@
   "Chữ dọc kiểu Nhật (chế độ cuộn)": "Vertikaler Text im japanischen Stil (Scroll-Modus)",
   "Phím tắt": "Tastenkürzel",
   "Âm lượng": "Lautstärke",
-  "Tắt tiếng": "Stummschalten"
+  "Tắt tiếng": "Stummschalten",
+  "Chương trước": "Vorheriges Kapitel",
+  "Tập trước": "Vorherige Folge",
+  "Lùi 5 giây": "5 Sekunden zurück",
+  "Tới 5 giây": "5 Sekunden vor",
+  "Thoát toàn màn hình": "Vollbild beenden",
+  "Tăng âm lượng": "Lautstärke erhöhen",
+  "Giảm âm lượng": "Lautstärke verringern",
+  "Tắt shader Anime4K": "Anime4K-Shader ausschalten"
 }

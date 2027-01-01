@@ -120,10 +120,10 @@ void main() {
     expect(find.text('Tới 10 giây'), findsOneWidget);
     expect(find.text('Tập tiếp theo'), findsOneWidget);
     expect(find.text('Bỏ qua mở đầu'), findsOneWidget);
-    expect(find.text('-5s'), findsOneWidget);
-    expect(find.text('+5s'), findsOneWidget);
-    expect(find.text('Âm lượng +5%'), findsOneWidget);
-    expect(find.text('Âm lượng -5%'), findsOneWidget);
+    expect(find.text('Lùi 5 giây'), findsOneWidget);
+    expect(find.text('Tới 5 giây'), findsOneWidget);
+    expect(find.text('Tăng âm lượng'), findsOneWidget);
+    expect(find.text('Giảm âm lượng'), findsOneWidget);
     expect(find.text('Ctrl+0'), findsOneWidget);
     expect(find.text('Ctrl+1..6'), findsOneWidget);
     expect(tester.takeException(), isNull);

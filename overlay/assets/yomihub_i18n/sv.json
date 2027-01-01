@@ -2392,5 +2392,13 @@
   "Chữ dọc kiểu Nhật (chế độ cuộn)": "Vertikal text i japansk stil (rullningsläge)",
   "Phím tắt": "Kortkommandon",
   "Âm lượng": "Volym",
-  "Tắt tiếng": "Stäng av ljudet"
+  "Tắt tiếng": "Stäng av ljudet",
+  "Chương trước": "Föregående kapitel",
+  "Tập trước": "Föregående avsnitt",
+  "Lùi 5 giây": "5 sekunder bakåt",
+  "Tới 5 giây": "5 sekunder framåt",
+  "Thoát toàn màn hình": "Avsluta helskärm",
+  "Tăng âm lượng": "Höj volymen",
+  "Giảm âm lượng": "Sänk volymen",
+  "Tắt shader Anime4K": "Stäng av Anime4K-shader"
 }

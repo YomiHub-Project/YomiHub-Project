@@ -737,7 +737,10 @@ class _MangaDetailViewState extends ConsumerState<MangaDetailView>
                         int index = chapters.indexOf(chap.first);
                         final List<Chapter> updatedChapters = [];
                         final now = DateTime.now().millisecondsSinceEpoch;
-                        chapters[index + 1].updateTrackChapterRead(ref);
+                        if (index < 0) return;
+                        if (index + 1 < chapters.length) {
+                          chapters[index + 1].updateTrackChapterRead(ref);
+                        }
                         for (var i = index + 1; i < chapters.length; i++) {
                           final chapter = chapters[i];
                           if (!chapter.isRead!) {

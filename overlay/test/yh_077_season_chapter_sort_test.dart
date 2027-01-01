@@ -80,6 +80,13 @@ void main() {
       'Tập 5: Huy chương 1': (0, 5.0),
       'v1ch.5b': (0, 5.2),
       'Chapter 12.5': (0, 12.5),
+      'Chapter 10: The Red Cap 2': (0, 10.0),
+      'Tập 5: Watch. 1': (0, 5.0),
+      'Vol.2Ch.3': (0, 3.0),
+      'Tập 1 - T2 E3': (2, 3.0),
+      'Part 1 - Ep: 5': (0, 5.0),
+      'T2 Ép. 3': (2, 3.0),
+      'Cap. 7': (0, 7.0),
     };
     for (final e in names.entries) {
       test(e.key, () => expect(rec.rawSeasonAndNumber('Demo', e.key), e.value));

@@ -17,6 +17,7 @@ import 'package:mangayomi/services/library_updater.dart';
 import 'package:mangayomi/utils/date.dart';
 import 'package:mangayomi/utils/platform_utils.dart';
 import 'package:mangayomi/yomihub/perf/updates_preload.dart';
+import 'package:mangayomi/yomihub/ui/keyed_stream_builder.dart';
 import 'package:mangayomi/modules/widgets/error_text.dart';
 import 'package:mangayomi/modules/widgets/progress_center.dart';
 import 'package:mangayomi/utils/extensions/build_context_extensions.dart';
@@ -184,6 +185,56 @@ class _UpdateTabState extends ConsumerState<UpdateTab>
   /// Folded series rows the reader opened (0.7.7).
   final _openSeries = <String>{};
 
+  // Memoize grouped rows across rebuilds (e.g. toggling a folded row)
+  // so CustomSliverGroupedListView's listEquals check can skip re-sorting.
+  List<Update>? _groupedSource;
+  int _groupedWindow = -1;
+  int _groupedGen = -1;
+  int _groupedMangasLen = -1;
+  int _groupedChaptersLen = -1;
+  int _groupedResolvedLen = -1;
+  bool _groupedFold = false;
+  List<SeriesDayUpdates> _grouped = const [];
+
+  List<SeriesDayUpdates> _groupedUpdates(
+    List<Update> entries,
+    UpdateTabCache cache,
+    List<Update> resolved,
+    Map<int, Chapter> chapterByUpdateId,
+  ) {
+    final fold = !isTv;
+    if (identical(_groupedSource, entries) &&
+        _groupedWindow == cache.window &&
+        _groupedGen == cache.gen &&
+        _groupedMangasLen == cache.mangas.length &&
+        _groupedChaptersLen == chapterByUpdateId.length &&
+        _groupedResolvedLen == resolved.length &&
+        _groupedFold == fold) {
+      return _grouped;
+    }
+    _groupedSource = entries;
+    _groupedWindow = cache.window;
+    _groupedGen = cache.gen;
+    _groupedMangasLen = cache.mangas.length;
+    _groupedChaptersLen = chapterByUpdateId.length;
+    _groupedResolvedLen = resolved.length;
+    _groupedFold = fold;
+    _grouped = groupUpdatesBySeries(
+      resolved,
+      fold: fold,
+      mangaIdOf: (u) => chapterByUpdateId[u.id]?.mangaId,
+      dayOf: (u) => _updateDayKey(u.date),
+    );
+    return _grouped;
+  }
+
+  static String _updateDayKey(String? raw) {
+    final dt = DateTime.fromMillisecondsSinceEpoch(
+      int.tryParse(raw ?? '') ?? 0,
+    );
+    return DateTime(dt.year, dt.month, dt.day).toString();
+  }
+
   /// Resolves the next rows off the UI thread, then shows them.
   Future<void> _loadMore(List<Update> entries) async {
     if (_loadingMore) return;
@@ -288,17 +339,11 @@ class _UpdateTabState extends ConsumerState<UpdateTab>
                       ),
                     ),
                   CustomSliverGroupedListView<SeriesDayUpdates, String>(
-                    elements: groupUpdatesBySeries(
+                    elements: _groupedUpdates(
+                      entries,
+                      cache,
                       resolved,
-                      fold: !isTv,
-                      mangaIdOf: (u) => chapterByUpdateId[u.id]?.mangaId,
-                      dayOf: (u) => dateFormat(
-                        u.date,
-                        context: context,
-                        ref: ref,
-                        forHistoryValue: true,
-                        useRelativeTimesTamps: false,
-                      ),
+                      chapterByUpdateId,
                     ),
                     groupBy: (element) => element.day,
                     groupSeparatorBuilder: (String groupByValue) => Padding(
@@ -382,8 +427,9 @@ class _UpdateTabState extends ConsumerState<UpdateTab>
 }
 
 Widget _updateNumbers(WidgetRef ref, ItemType itemType) {
-  return StreamBuilder(
-    stream: updateRepository.watchCountByItemType(itemType),
+  return KeyedStreamBuilder<int>(
+    streamKey: itemType,
+    create: () => updateRepository.watchCountByItemType(itemType),
     builder: (context, snapshot) {
       final count = snapshot.data ?? 0;
       if (count == 0) return const SizedBox.shrink();

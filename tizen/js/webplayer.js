@@ -77,10 +77,12 @@
     var v = found.video;
     var last = -1;
     cur.found = found;
-    function mine() { return cur === run && run.found && run.found.video === v; }
+    /* by object: the page may take the same <video> out and put it back, which adopts it again */
+    function mine() { return cur === run && run.found === found; }
     function begin() {
       if (!mine()) return;
       if (run.sec > 0 && v.duration > 1) {
+        if (v.readyState < 1) return;  /* too early to move; loadedmetadata comes next */
         try { v.currentTime = Math.min(run.sec, v.duration - 1); } catch (e) {}
         run.sec = 0;
       } else if (v.duration === Infinity || (v.duration > 0 && v.duration <= 1)) {

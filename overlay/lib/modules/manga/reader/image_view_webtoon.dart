@@ -424,17 +424,6 @@ class _ImageViewWebtoonState extends ConsumerState<ImageViewWebtoon>
     super.dispose();
   }
 
-  int _calculateItemCount(bool singleFirst) {
-    if (widget.isDoublePageMode && !widget.isHorizontalContinuous) {
-      if (widget.pages.isEmpty) return 0;
-      return ReaderPageIndexMath.buildSpreads(
-        widget.pages,
-        singleFirst: singleFirst,
-      ).length;
-    }
-    return widget.pages.length;
-  }
-
   @override
   Widget build(BuildContext context) {
     final singleFirst = ref.watch(doublePageSingleFirstPageStateProvider);
@@ -442,7 +431,13 @@ class _ImageViewWebtoonState extends ConsumerState<ImageViewWebtoon>
     final dualPageRotateToFitInvert = ref.watch(
       dualPageRotateToFitInvertStateProvider,
     );
-    final itemCount = _calculateItemCount(singleFirst);
+    final spreads = (widget.isDoublePageMode && !widget.isHorizontalContinuous)
+        ? ReaderPageIndexMath.buildSpreads(
+            widget.pages,
+            singleFirst: singleFirst,
+          )
+        : null;
+    final itemCount = spreads?.length ?? widget.pages.length;
 
     return RawGestureDetector(
       behavior: HitTestBehavior.translucent,
@@ -489,7 +484,7 @@ class _ImageViewWebtoonState extends ConsumerState<ImageViewWebtoon>
             context,
             index,
             itemCount,
-            singleFirst,
+            spreads,
             dualPageRotateToFit,
             dualPageRotateToFitInvert,
           ),
@@ -547,13 +542,13 @@ class _ImageViewWebtoonState extends ConsumerState<ImageViewWebtoon>
     BuildContext context,
     int index,
     int itemCount,
-    bool singleFirst,
+    List<DoublePageSpread>? spreads,
     bool dualPageRotateToFit,
     bool dualPageRotateToFitInvert,
   ) {
     Widget item;
-    if (widget.isDoublePageMode && !widget.isHorizontalContinuous) {
-      item = _buildDoublePageItem(context, index, singleFirst);
+    if (spreads != null) {
+      item = _buildDoublePageItem(context, index, spreads);
     } else {
       final currentPage = widget.pages[index];
       final uniqueKey = ValueKey(
@@ -635,13 +630,9 @@ class _ImageViewWebtoonState extends ConsumerState<ImageViewWebtoon>
   Widget _buildDoublePageItem(
     BuildContext context,
     int index,
-    bool singleFirst,
+    List<DoublePageSpread> spreads,
   ) {
     final pageLength = widget.pages.length;
-    final spreads = ReaderPageIndexMath.buildSpreads(
-      widget.pages,
-      singleFirst: singleFirst,
-    );
 
     if (index >= spreads.length) {
       return const SizedBox.shrink();

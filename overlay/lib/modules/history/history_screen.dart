@@ -10,6 +10,7 @@ import 'package:mangayomi/modules/widgets/custom_sliver_grouped_list_view.dart';
 import 'package:mangayomi/repositories/chapter_repository.dart';
 import 'package:mangayomi/repositories/history_repository.dart';
 import 'package:mangayomi/repositories/manga_repository.dart';
+import 'package:mangayomi/models/chapter.dart';
 import 'package:mangayomi/models/history.dart';
 import 'package:mangayomi/models/manga.dart';
 import 'package:mangayomi/modules/history/providers/isar_providers.dart';
@@ -142,6 +143,79 @@ class _HistoryTabState extends ConsumerState<HistoryTab>
   @override
   bool get wantKeepAlive => true;
 
+  // Cache batch DB lookups by stream list identity and derived rows by
+  // (list identity, itemType, query) so search keystrokes, tab switches,
+  // and grid-size drags don't re-run sync Isar reads or re-sort.
+  List<History>? _cachedAllEntries;
+  Map<int, Chapter> _cachedChapterById = const {};
+  Map<int, Manga> _cachedMangaById = const {};
+  ItemType? _cachedItemType;
+  String? _cachedQuery;
+  List<YhHistoryRow> _cachedRows = const [];
+  Map<int, YhHistoryRow> _cachedRowByHistoryId = const {};
+  List<History> _cachedEntries = const [];
+  List<YhHistoryRow>? _cachedGridForRows;
+  List<Manga> _cachedRecentMangas = const [];
+  Map<int, YhHistoryRow> _cachedHistoryByManga = const {};
+
+  void _resolveHistory(List<History> allEntries) {
+    if (!identical(_cachedAllEntries, allEntries)) {
+      final chapterIds = allEntries
+          .map((e) => e.chapterId)
+          .whereType<int>()
+          .toSet()
+          .toList();
+      final chapterById = {
+        for (final c in chapterRepository.getAllByIds(chapterIds))
+          if (c != null && c.id != null) c.id!: c,
+      };
+      final mangaIds = <int>{
+        for (final c in chapterById.values)
+          if (c.mangaId != null) c.mangaId!,
+        for (final e in allEntries)
+          if (e.mangaId != null) e.mangaId!,
+      }.toList();
+      final mangaById = {
+        for (final m in mangaRepository.getAllByIds(mangaIds))
+          if (m != null && m.id != null) m.id!: m,
+      };
+      _cachedAllEntries = allEntries;
+      _cachedChapterById = chapterById;
+      _cachedMangaById = mangaById;
+      _cachedItemType = null;
+      _cachedQuery = null;
+    }
+    if (_cachedItemType != widget.itemType || _cachedQuery != widget.query) {
+      final rows = yhBuildHistoryRows(
+        entries: allEntries,
+        mangaById: _cachedMangaById,
+        chapterById: _cachedChapterById,
+        itemType: widget.itemType,
+        search: widget.query,
+      );
+      _cachedRows = rows;
+      _cachedRowByHistoryId = {
+        for (final r in rows)
+          if (r.history.id != null) r.history.id!: r,
+      };
+      _cachedEntries = rows.map((r) => r.history).toList();
+      _cachedGridForRows = null;
+      _cachedItemType = widget.itemType;
+      _cachedQuery = widget.query;
+    }
+  }
+
+  void _ensureGridData() {
+    if (identical(_cachedGridForRows, _cachedRows)) return;
+    final latest = yhLatestPerManga(_cachedRows);
+    _cachedRecentMangas = [for (final r in latest) r.manga];
+    _cachedHistoryByManga = {
+      for (final r in latest)
+        if (r.manga.id != null) r.manga.id!: r,
+    };
+    _cachedGridForRows = _cachedRows;
+  }
+
   // Accent overlay when a history row / cover button holds d-pad focus on
   // Android TV so it is clearly visible on a remote; `null` (default) off-TV.
   WidgetStateProperty<Color?>? _tvFocusOverlay(BuildContext context) => isTv
@@ -167,45 +241,14 @@ class _HistoryTabState extends ConsumerState<HistoryTab>
         // YomiHub 0.7.1: chương lấy theo lô; bộ lấy theo chương HOẶC theo
         // history.mangaId (chương đã bị xoá vẫn hiện mục). Lọc tab, tìm kiếm,
         // chuẩn hoá ngày và sắp xếp mới → cũ ở yhBuildHistoryRows.
-        final chapterIds = allEntries
-            .map((e) => e.chapterId)
-            .whereType<int>()
-            .toSet()
-            .toList();
-        final chapterById = {
-          for (final c in chapterRepository.getAllByIds(chapterIds))
-            if (c != null && c.id != null) c.id!: c,
-        };
-        final mangaIds = <int>{
-          for (final c in chapterById.values)
-            if (c.mangaId != null) c.mangaId!,
-          for (final e in allEntries)
-            if (e.mangaId != null) e.mangaId!,
-        }.toList();
-        final mangaById = {
-          for (final m in mangaRepository.getAllByIds(mangaIds))
-            if (m != null && m.id != null) m.id!: m,
-        };
-        final rows = yhBuildHistoryRows(
-          entries: allEntries,
-          mangaById: mangaById,
-          chapterById: chapterById,
-          itemType: widget.itemType,
-          search: widget.query,
-        );
-        final rowByHistoryId = {
-          for (final r in rows)
-            if (r.history.id != null) r.history.id!: r,
-        };
-        final entries = rows.map((r) => r.history).toList();
+        _resolveHistory(allEntries);
+        final rowByHistoryId = _cachedRowByHistoryId;
+        final entries = _cachedEntries;
         if (entries.isNotEmpty) {
           if (widget.isGridView) {
-            final latest = yhLatestPerManga(rows);
-            final recentMangas = [for (final r in latest) r.manga];
-            final historyByManga = {
-              for (final r in latest)
-                if (r.manga.id != null) r.manga.id!: r,
-            };
+            _ensureGridData();
+            final recentMangas = _cachedRecentMangas;
+            final historyByManga = _cachedHistoryByManga;
             final gridSize = ref.watch(
               libraryGridSizeStateProvider(itemType: widget.itemType),
             );
