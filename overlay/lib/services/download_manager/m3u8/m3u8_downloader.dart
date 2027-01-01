@@ -22,6 +22,7 @@ import 'package:mangayomi/yomihub/player/player_net.dart';
 import 'package:mangayomi/yomihub/video/dash_media.dart';
 import 'package:mangayomi/yomihub/video/fmp4_join.dart';
 import 'package:mangayomi/yomihub/video/hls_media.dart';
+import 'package:mangayomi/yomihub/video/hls_subtitles.dart';
 import 'package:path/path.dart' as path;
 
 class M3u8Downloader {
@@ -33,6 +34,12 @@ class M3u8Downloader {
   final Chapter chapter;
   final List<Track>? subtitles;
   final String? subDownloadDir;
+
+  /// The languages wanted for the sound, best first ("vi,en").
+  final String preferredAudio;
+
+  /// Subtitles that the film's own list names.
+  final _ownSubtitles = <({String label, String url})>[];
 
   static var httpClient = MClient.httpClient(
     settings: const ClientSettings(
@@ -160,6 +167,7 @@ class M3u8Downloader {
     this.concurrentDownloads = 4,
     required this.subtitles,
     this.subDownloadDir,
+    this.preferredAudio = '',
   });
 
   void _log(String message) {
@@ -273,7 +281,11 @@ class M3u8Downloader {
         '(HTTP ${response.statusCode})',
       );
     }
-    return parseDashFilm(YomiPlayerNet.originOf(m3u8Url).toString(), body);
+    return parseDashFilm(
+      YomiPlayerNet.originOf(m3u8Url).toString(),
+      body,
+      preferred: preferredAudio,
+    );
   }
 
   static const _pieceBytes = 8 << 20;
@@ -447,6 +459,33 @@ class M3u8Downloader {
         }
       } catch (e) {
         _log('Warning: Failed to save a subtitle file: $e');
+      }
+    }
+    for (final sub in _ownSubtitles) {
+      try {
+        final label = subtitleFileName(sub.label, names);
+        final file = File(
+          path.join('${subDownloadDir ?? downloadDir}_subtitles', '$label.srt'),
+        );
+        if (file.existsSync()) continue;
+        final list = await _withRetry(() => _getM3u8Body(sub.url));
+        final parts = <String>[];
+        for (final part in parseHlsParts(
+          YomiPlayerNet.originOf(sub.url).toString(),
+          list,
+        )) {
+          final response = await _withRetry(() => _get(part.url));
+          if (response.statusCode != 200 || part.keyUrl != null) {
+            throw M3u8DownloaderException('HTTP ${response.statusCode}');
+          }
+          parts.add(utf8.decode(response.bodyBytes, allowMalformed: true));
+        }
+        final text = joinWebVtt(parts);
+        if (!text.contains('-->')) continue;
+        await file.create(recursive: true);
+        await file.writeAsString(text);
+      } catch (e) {
+        _log('Warning: Failed to save the subtitle "${sub.label}": $e');
       }
     }
   }
@@ -665,7 +704,17 @@ class M3u8Downloader {
           : playlistUri;
       final variantUrl = selectM3u8VariantUrl(base.toString(), body);
       if (variantUrl == null) return (base, body, audioUrl);
-      audioUrl ??= selectHlsAudioUrl(base.toString(), body, variantUrl);
+      audioUrl ??= selectHlsAudioUrl(
+        base.toString(),
+        body,
+        variantUrl,
+        preferred: preferredAudio,
+      );
+      if (depth == 0) {
+        _ownSubtitles
+          ..clear()
+          ..addAll(hlsSubtitles(base.toString(), body));
+      }
       playlistUri = Uri.parse(variantUrl);
       body = await _withRetry(() => _getM3u8Body(playlistUri.toString()));
     }

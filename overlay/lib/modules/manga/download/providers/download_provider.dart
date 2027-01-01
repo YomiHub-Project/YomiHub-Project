@@ -37,6 +37,8 @@ import 'package:mangayomi/utils/localized_message.dart';
 import 'package:mangayomi/utils/reg_exp_matcher.dart';
 import 'package:mangayomi/utils/utils.dart';
 import 'package:mangayomi/yomihub/i18n/yomi_tr.dart';
+import 'package:mangayomi/modules/more/settings/player/providers/player_audio_state_provider.dart';
+import 'package:mangayomi/yomihub/player/film_language.dart';
 import 'package:mangayomi/yomihub/player/web_capture.dart';
 import 'package:mangayomi/yomihub/player/web_stream.dart';
 import 'package:mangayomi/yomihub/video/hls_media.dart';
@@ -194,6 +196,7 @@ Future<void> downloadChapter(
       return null;
     }
 
+    final preferredAudio = ref.read(audioPreferredLangStateProvider);
     M3u8Downloader listDownloader(Video video) => M3u8Downloader(
       m3u8Url: video.url,
       downloadDir: chapterDirectory.path,
@@ -202,6 +205,7 @@ Future<void> downloadChapter(
       subDownloadDir: subtitleDirectoryBase,
       fileName: p.join(mangaMainDirectory.path, "$chapterName.mp4"),
       chapter: chapter,
+      preferredAudio: preferredAudio,
     );
 
     Future<void> exportCoverFromDownloadedPages() async {
@@ -345,17 +349,31 @@ Future<void> downloadChapter(
               return url.isMediaVideo() || (Uri.tryParse(url)?.path ?? url).isMediaVideo();
             }
 
+            // 0.7.7: nobody is asked during a download, so a server with
+            // another voice or other subtitles never stands in for the one
+            // that the player would open.
+            final offered = value.$1;
+            final wanted =
+                filmVoice(chapter.name) ??
+                filmVoice(offered.firstOrNull?.quality);
+            final fitting = serversOfVoice(offered, wanted, (v) => v.quality);
+            final all = fitting.isEmpty ? offered : fitting;
+            if (all.length < offered.length) {
+              AppLogger.log(
+                '[Tải xuống] Tập "${chapter.name}": bỏ qua máy chủ khác ngôn ngữ: ${offered.where((v) => !all.contains(v)).map((v) => v.quality).join(', ')}',
+              );
+            }
             webServers = [
-              for (final v in value.$1)
+              for (final v in all)
                 if (v.url.startsWith(YomiWebStream.prefix) &&
                     YomiWebStream.canLookInto(YomiWebStream.pageOf(v)))
                   v,
             ];
             var servers = [
-              for (final v in value.$1)
+              for (final v in all)
                 if (!v.url.startsWith(YomiWebStream.prefix)) v,
             ];
-            if (servers.isEmpty && value.$1.isNotEmpty) {
+            if (servers.isEmpty && all.isNotEmpty) {
               final onlyYouTube = webServers.isEmpty;
               servers = [?await filmFromWeb()];
               if (servers.isEmpty) {

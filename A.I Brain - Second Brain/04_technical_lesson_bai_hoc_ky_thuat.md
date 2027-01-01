@@ -439,3 +439,8 @@ un_058_main.ps1) cần hỗ trợ tham số lọc bước (-RunSteps) kết hợ
   - Không tải: phim DRM, phim trực tiếp, YouTube. Chưa ghép được WebM. MediaSource chạy trong Worker thì không bắt được.
   - Khảo sát 4 dự án và giấy phép: `audit/audit-0.7.7/web_download/SURVEY.md`.
 - **Bản dựng "đứng" chưa chắc là treo:** log Gradle im hơn 10 phút nhưng `jstack <pid java>` cho thấy một luồng đang đọc tệp để tính mã băm, `PhysicalDisk(D:)` bận 100% mà chỉ đọc 4–19 MB/s. Xem hai thứ đó trước khi dừng bản dựng; Antigravity, PC Manager, Windows Search cũng dùng ổ D.
+- **Luồng phát phải đúng ngôn ngữ và phụ đề (chủ dự án yêu cầu 01/01/2027 20:32):** tìm thấy một luồng chạy được chưa phải là xong. Mọi chỗ tự chọn luồng (phát, đổi máy chủ, tải, dò trong trang web, ghi từ trang) phải giữ đúng loại: Vietsub, thuyết minh, lồng tiếng, Engsub, raw.
+  - Nhận ngôn ngữ bằng `yomihub/player/film_language.dart` (`languageInLabel`, `filmVoice`, `serversOfVoice`), không so chuỗi trực tiếp: "Tiếng Việt", "Vietsub", "vi-VN", "vie" là một. Trước 0.7.7 "Tiếng Việt" không khớp với lựa chọn "Vietnamese" nên trình phát lấy phụ đề đầu danh sách.
+  - Loại cần giữ lấy từ tên tập, không có thì từ máy chủ mà trình phát mở đầu tiên. Khi phát, hết máy chủ cùng loại mới sang loại khác và báo tên máy chủ. Khi tải thì bỏ qua loại khác, vì không có ai ở đó để chọn lại.
+  - Tên không nói rõ ("HX 1080p", "Vietsub + Thuyết minh") là chưa biết: không đoán, xếp sau máy chủ nói rõ.
+  - HLS và DASH có nhiều tiếng: theo "Ngôn ngữ âm thanh ưu tiên", không có thì tiếng gốc của phim. Phụ đề khai trong danh sách HLS phải được tải cùng phim (`yomihub/video/hls_subtitles.dart`).

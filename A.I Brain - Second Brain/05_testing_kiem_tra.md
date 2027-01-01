@@ -76,3 +76,7 @@
 - **Thử app Samsung TV không cần TV (25/12/2026):** dùng Chromium 47 thật (`chromium-browser-snapshots/Linux_x64/352221`) và Node 4.4.3, chạy `tizen/tools/test/tv_e2e.mjs` và `bridge.test.mjs`. Trình duyệt mới không lộ lỗi bố cục và cú pháp của TV 2017. `sources.mjs` đo nguồn với trang thật, thêm `--original <kho tiện ích>` để biết lỗi do bản ES5 hay do chính nguồn. AVPlay và chứng chỉ chỉ thử được trên TV.
 - **TV Samsung, thử không cần mạng thật (31/12/2026):** `node tizen/tools/test/mse_parse.mjs` (đọc MP4, HLS), `spare_match.mjs` (đúng tên, đúng tập, đúng tiếng Việt), `source_errors.test.mjs`, `detail_cancel.test.mjs`, `bridge.test.mjs`. Khung trang web dùng để thử trên TV phải nằm ngoài màn hình, vì chủ dự án đang nhìn TV.
 - **01/01/2027:** chủ dự án cho đăng lại APK Android TV 0.7.6 (chỉ đổi tên hiển thị) mà không thử máy ảo, **duy nhất lần này**. Các lần sau vẫn phải thử nâng cấp trên máy ảo TV trước khi đăng.
+## Bổ sung 01/01/2027 (0.7.7) – ngôn ngữ và phụ đề của phim
+- Mỗi lần thử phát, đổi máy chủ hoặc tải phim phải ghi: tên máy chủ, tiếng nghe được, ngôn ngữ phụ đề. Chạy được nhưng sai tiếng hoặc sai phụ đề là KHÔNG ĐẠT.
+- Với phim đã tải: ngắt mạng, mở lại, nghe ở giữa phim và xem phụ đề có hiện, có khớp lời không.
+- Thử ít nhất một tập có cả Vietsub và thuyết minh hoặc lồng tiếng, và một danh sách HLS có nhiều tiếng.

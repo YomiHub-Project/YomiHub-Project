@@ -1,4 +1,5 @@
 import 'package:mangayomi/utils/language.dart';
+import 'package:mangayomi/yomihub/player/film_language.dart';
 import 'package:media_kit/media_kit.dart';
 
 const _iso6393LanguageNames = {
@@ -107,6 +108,9 @@ bool audioTrackLanguagesMatch(String? first, String? second) {
 }
 
 String _languageFamily(String? value) {
+  // Codes and names in any spelling first: "vi", "Tiếng Việt", "Vietsub".
+  final known = languageInLabel(value);
+  if (known != null) return known.toLowerCase();
   final name = _languageName(value).toLowerCase().trim();
   if (name.isEmpty) return '';
   return name.split(RegExp(r'\s*[(;\-]'))[0].trim();

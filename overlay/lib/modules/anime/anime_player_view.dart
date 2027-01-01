@@ -11,6 +11,7 @@ import 'package:mangayomi/yomihub/player/shader_keep_dialog.dart';
 import 'package:mangayomi/yomihub/player/player_open_state.dart';
 import 'dart:async';
 import 'package:mangayomi/yomihub/net/http2_proxy.dart';
+import 'package:mangayomi/yomihub/player/film_language.dart';
 import 'package:mangayomi/yomihub/player/player_net.dart';
 import 'dart:convert';
 import 'dart:ffi';
@@ -2025,12 +2026,17 @@ mp.register_script_message('call_button_${button.id}_long', button${button.id}lo
       final cur = _video.value?.videoTrack?.id;
       if (cur != null) _yhFailed.add(cur);
       vid.Video? next;
-      for (final v in widget.videos) {
-        if (!_yhFailed.contains(v.url)) {
-          next = v;
-          break;
-        }
-      }
+      final left = [
+        for (final v in widget.videos)
+          if (!_yhFailed.contains(v.url)) v,
+      ];
+      // 0.7.7: stay with the same voice and subtitles while there is a server.
+      final wanted =
+          filmVoice(_video.value?.videoTrack?.title) ??
+          filmVoice(widget.episode.name);
+      next =
+          serversOfVoice(left, wanted, (v) => v.quality).firstOrNull ??
+          left.firstOrNull;
       if (next == null) {
         final web = _yhPages;
         if (web.isNotEmpty && mounted && !widget.web) {
