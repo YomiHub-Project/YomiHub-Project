@@ -1,3 +1,4 @@
+import 'package:mangayomi/yomihub/player/yomi_shorts.dart' show shortHasNoStream;
 // YomiHub 0.7.7 – errors found in the log of 01/01/2027.
 import 'dart:io';
 
@@ -55,5 +56,12 @@ void main() {
       final s = File(f).readAsStringSync();
       expect(s, contains('it.interceptors().add(0, bomInterceptor)'), reason: f);
     }
+  });
+
+  test('a short without a film is told apart from a failure', () {
+    expect(shortHasNoStream('Exception: Không tìm thấy luồng video trực tiếp'), isTrue);
+    expect(shortHasNoStream('No video found'), isTrue);
+    expect(shortHasNoStream('HTTP 403'), isFalse);
+    expect(shortHasNoStream('TimeoutException after 0:00:30'), isFalse);
   });
 }

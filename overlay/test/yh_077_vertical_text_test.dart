@@ -69,4 +69,17 @@ void main() {
     expect(find.text('end'), findsOneWidget);
     expect(t.takeException(), isNull);
   });
+
+  test('a word with a reading is not split over two columns', () {
+    expect(
+      _columns(_layout('<p>一二三四<ruby>漢字<rt>かんじ</rt></ruby>だ</p>')),
+      ['一二三四', '漢字だ'],
+    );
+  });
+
+  test('cutting a long word keeps combining marks with their letter', () {
+    final cols = _columns(_layout('<p>${'e\u0301' * 17}</p>'));
+    expect(cols.join(), 'e\u0301' * 17);
+    expect(cols.every((c) => c.startsWith('e')), isTrue);
+  });
 }

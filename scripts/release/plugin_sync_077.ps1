@@ -531,11 +531,18 @@ $PluginSpecs = @(
             'overlay/lib/yomihub/vpn/dns_section.dart'
             'overlay/lib/yomihub/vpn/ext_vpn.dart'
             'overlay/lib/yomihub/vpn/tor_fallback.dart'
+            'overlay/lib/yomihub/vpn/vpn_host_wiring.dart'
             'overlay/lib/yomihub/vpn/vpn_screen.dart'
             'overlay/lib/yomihub/vpn/vpn_service.dart'
             'overlay/lib/yomihub/vpn/vpn_state.dart'
             'overlay/lib/yomihub/vpn/vpn_tunnels.dart'
             'overlay/lib/yomihub/vpn/win/win_vpn.dart'
+            'overlay/packages/yomihub_plugin_vpn/lib/src/auto_tor.dart'
+            'overlay/packages/yomihub_plugin_vpn/lib/src/tor_fallback.dart'
+            'overlay/packages/yomihub_plugin_vpn/lib/src/vpn_core_host.dart'
+            'overlay/packages/yomihub_plugin_vpn/lib/src/vpn_state.dart'
+            'overlay/packages/yomihub_plugin_vpn/lib/src/vpn_tunnel_core.dart'
+            'overlay/packages/yomihub_plugin_vpn/lib/yomihub_plugin_vpn.dart'
         )
     }
 )
