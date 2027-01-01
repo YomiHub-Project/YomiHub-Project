@@ -1577,6 +1577,10 @@ const yomiGithubProjects = <YomiGhGroup>[
       'https://github.com/tiktok/tiktok-opensdk-android',
     ]),
     YomiGhProject('Get Video URL & Download Video Project', [
+      'https://github.com/xifangczy/cat-catch',
+      'https://github.com/puemos/hls-downloader',
+      'https://github.com/helloyanis/media-downloader-unleashed',
+      'https://github.com/alexch33/super-video-downloader',
       'https://github.com/pratikkarbhal/m3u8_StreamSniper',
       'https://github.com/cysong/media-extractor',
       'https://github.com/khaouitiabdelhakim/Get-YouTube-Stream-Urls-JS',
