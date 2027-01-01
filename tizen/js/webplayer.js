@@ -189,12 +189,12 @@
 
   function start(run, doc) {
     var v = run.found && run.found.video;
-    if (run.filled || run.checked || Date.now() - run.at > LOADING || (v && !v.paused && !v.ended && isLong(v))) return;
+    if (run.filled || Date.now() - run.at > LOADING || (v && !v.paused && !v.ended && isLong(v))) return;
     if (v && v.paused && !v.ended && v.readyState > 1) {
       try { var p = v.play(); if (p && p['catch']) p['catch'](function () {}); } catch (e) {}
       return;
     }
-    eachDoc(doc, 0, function (d) { if (!root.YumiClean.isCheck(d)) root.YumiClean.pressPlay(d); });
+    eachDoc(doc, 0, function (d) { if (d.__yhClean && !root.YumiClean.isCheck(d)) root.YumiClean.pressPlay(d); });
   }
 
   /* often while the page loads, then now and then for what it adds later */
@@ -219,6 +219,16 @@
     run.watcher = setTimeout(function () { watch(run); }, run.ad || Date.now() - run.at < LOADING ? WATCH : WATCH_LATER);
   }
 
+  /* Tizen 3.0 and older have no let or class outside strict mode, which the players of many pages are written in */
+  function oldEngine() { try { new Function('let a = 1; class B {}'); return false; } catch (e) { return true; } }
+
+  /* why no film yet, from the page itself: a check met by the bridge may have let the TV in */
+  function help(doc, checked) {
+    if (!doc) return checked ? 'web_check' : 'web_no_control';
+    if (root.YumiClean && root.YumiClean.isCheck(doc)) return 'web_check';
+    return oldEngine() ? 'web_old' : 'web_help';
+  }
+
   function poll(run) {
     var doc, found;
     if (cur !== run) return;
@@ -239,12 +249,12 @@
     if (run.access && root.YumiClean) {
       if (run.filled && !run.pointer && !run.found.video.hasAttribute('data-yh-fill')) fill(run);
       start(run, doc);
-      if (!run.checked) eachDoc(doc, 0, function (d) { if (d.__yhClean) { root.YumiClean.closeBoxes(d); if (!run.filled || !(run.found.video.currentTime > 30)) root.YumiClean.resume(d); } });
+      eachDoc(doc, 0, function (d) { if (d.__yhClean) { root.YumiClean.closeBoxes(d); if (!run.filled || !(run.found.video.currentTime > 30)) root.YumiClean.resume(d); } });
     }
     offerStream(run);
     if (!run.helped && !run.found && Date.now() - run.at > HELP_AFTER) {
       run.helped = true;
-      run.opts.onHelp(t(run.checked ? 'web_check' : run.access ? 'web_help' : 'web_no_control'));
+      run.opts.onHelp(t(help(run.access ? doc : null, run.checked)));
     }
   }
 
@@ -342,6 +352,7 @@
     wanted: function () { return cur ? cur.sec : 0; },
     /* what runs now may be a clip before the film: its place is not that of the episode */
     clip: function () { return !!(cur && cur.found && (cur.ad || !isLong(cur.found.video))); },
-    _refusal: refusal
+    _refusal: refusal,
+    _help: help
   };
 })(window);
