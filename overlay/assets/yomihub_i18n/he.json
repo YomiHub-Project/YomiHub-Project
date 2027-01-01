@@ -2407,5 +2407,6 @@
   "Phím này đang dùng cho {p0}": "מקש זה כבר משמש עבור {p0}",
   "Phim trên trang này bị thiếu đoạn từ {p0}, không tải đủ được": "בסרט שבדף הזה חסרים קטעים החל מ-{p0}, אי אפשר להוריד אותו במלואו",
   "Phim trực tiếp, không tải được": "שידור חי, לא ניתן להוריד",
-  "Trang web này dùng kiểu phim ứng dụng chưa ghép được": "האתר הזה משתמש בפורמט וידאו שהאפליקציה עדיין לא יכולה לאחד"
+  "Trang web này dùng kiểu phim ứng dụng chưa ghép được": "האתר הזה משתמש בפורמט וידאו שהאפליקציה עדיין לא יכולה לאחד",
+  "Không có mạng, và tập này chưa được tải về máy": "אין חיבור לאינטרנט, והפרק הזה לא הורד"
 }

@@ -2407,5 +2407,6 @@
   "Phím này đang dùng cho {p0}": "Ky tast përdoret tashmë për {p0}",
   "Phim trên trang này bị thiếu đoạn từ {p0}, không tải đủ được": "Filmit në këtë faqe i mungojnë pjesë nga {p0}, nuk mund të shkarkohet i plotë",
   "Phim trực tiếp, không tải được": "Video e drejtpërdrejtë, nuk mund të shkarkohet",
-  "Trang web này dùng kiểu phim ứng dụng chưa ghép được": "Kjo faqe përdor një format videoje që aplikacioni ende nuk mund ta bashkojë"
+  "Trang web này dùng kiểu phim ứng dụng chưa ghép được": "Kjo faqe përdor një format videoje që aplikacioni ende nuk mund ta bashkojë",
+  "Không có mạng, và tập này chưa được tải về máy": "Nuk ka lidhje interneti dhe ky episod nuk është shkarkuar"
 }

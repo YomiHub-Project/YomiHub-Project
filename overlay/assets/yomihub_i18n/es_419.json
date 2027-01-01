@@ -2407,5 +2407,6 @@
   "Phím này đang dùng cho {p0}": "Esta tecla ya se usa para {p0}",
   "Phim trên trang này bị thiếu đoạn từ {p0}, không tải đủ được": "A la película de esta página le faltan partes desde {p0}; no se puede descargar completa",
   "Phim trực tiếp, không tải được": "Video en vivo, no se puede descargar",
-  "Trang web này dùng kiểu phim ứng dụng chưa ghép được": "Este sitio web usa un formato de video que la aplicación todavía no puede unir"
+  "Trang web này dùng kiểu phim ứng dụng chưa ghép được": "Este sitio web usa un formato de video que la aplicación todavía no puede unir",
+  "Không có mạng, và tập này chưa được tải về máy": "No hay conexión a Internet y este episodio no está descargado"
 }

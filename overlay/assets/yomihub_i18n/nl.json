@@ -2407,5 +2407,6 @@
   "Phím này đang dùng cho {p0}": "Deze toets wordt al gebruikt voor {p0}",
   "Phim trên trang này bị thiếu đoạn từ {p0}, không tải đủ được": "Van de film op deze pagina ontbreken delen vanaf {p0}, volledig downloaden kan niet",
   "Phim trực tiếp, không tải được": "Livevideo, kan niet worden gedownload",
-  "Trang web này dùng kiểu phim ứng dụng chưa ghép được": "Deze website gebruikt een videoformaat dat de app nog niet kan samenvoegen"
+  "Trang web này dùng kiểu phim ứng dụng chưa ghép được": "Deze website gebruikt een videoformaat dat de app nog niet kan samenvoegen",
+  "Không có mạng, và tập này chưa được tải về máy": "Geen internetverbinding, en deze aflevering is niet gedownload"
 }

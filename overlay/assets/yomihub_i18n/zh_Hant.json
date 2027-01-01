@@ -2407,5 +2407,6 @@
   "Phím này đang dùng cho {p0}": "此按鍵已被「{p0}」使用",
   "Phim trên trang này bị thiếu đoạn từ {p0}, không tải đủ được": "此頁面的影片從 {p0} 起缺少片段，無法完整下載",
   "Phim trực tiếp, không tải được": "直播影片，無法下載",
-  "Trang web này dùng kiểu phim ứng dụng chưa ghép được": "此網站使用的影片格式，應用程式暫時無法合併"
+  "Trang web này dùng kiểu phim ứng dụng chưa ghép được": "此網站使用的影片格式，應用程式暫時無法合併",
+  "Không có mạng, và tập này chưa được tải về máy": "沒有網路連線，且本集尚未下載"
 }

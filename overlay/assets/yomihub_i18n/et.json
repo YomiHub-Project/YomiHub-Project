@@ -2407,5 +2407,6 @@
   "Phím này đang dùng cho {p0}": "See klahv on juba kasutusel: {p0}",
   "Phim trên trang này bị thiếu đoạn từ {p0}, không tải đủ được": "Selle lehe filmist puuduvad osad alates {p0}, tervikuna alla laadida ei saa",
   "Phim trực tiếp, không tải được": "Otseülekanne, ei saa alla laadida",
-  "Trang web này dùng kiểu phim ứng dụng chưa ghép được": "See veebisait kasutab videovormingut, mida rakendus veel ühendada ei oska"
+  "Trang web này dùng kiểu phim ứng dụng chưa ghép được": "See veebisait kasutab videovormingut, mida rakendus veel ühendada ei oska",
+  "Không có mạng, và tập này chưa được tải về máy": "Internetiühendus puudub ja see osa pole alla laaditud"
 }

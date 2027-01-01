@@ -2407,5 +2407,6 @@
   "Phím này đang dùng cho {p0}": "Šis taustiņš jau tiek izmantots: {p0}",
   "Phim trên trang này bị thiếu đoạn từ {p0}, không tải đủ được": "Šīs lapas filmai trūkst daļu no {p0}, to nevar lejupielādēt pilnībā",
   "Phim trực tiếp, không tải được": "Tiešraide, nevar lejupielādēt",
-  "Trang web này dùng kiểu phim ứng dụng chưa ghép được": "Šī vietne izmanto video formātu, ko lietotne vēl nevar apvienot"
+  "Trang web này dùng kiểu phim ứng dụng chưa ghép được": "Šī vietne izmanto video formātu, ko lietotne vēl nevar apvienot",
+  "Không có mạng, và tập này chưa được tải về máy": "Nav interneta savienojuma, un šī sērija nav lejupielādēta"
 }
