@@ -184,6 +184,14 @@ void main() {
     });
   });
 
+  test('thời gian ứng dụng ở nền không tính vào hạn chờ', () {
+    final began = DateTime(2027, 1, 2, 4);
+    DateTime at(int s) => began.add(Duration(seconds: s));
+    expect(YomiWebCapture.quietFor(at(80), began, null).inSeconds, 80);
+    expect(YomiWebCapture.quietFor(at(600), began, at(595)).inSeconds, 5);
+    expect(YomiWebCapture.quietFor(at(90), at(60), at(10)).inSeconds, 30);
+  });
+
   test('địa chỉ trang giữ nguyên khi chuyển sang ghi từ trang', () {
     final v = YomiWebCapture.videoFor(
       vid.Video('yhweb:https://a.example/x?y=1', 'HD', 'yhweb:https://a.example/x?y=1'),

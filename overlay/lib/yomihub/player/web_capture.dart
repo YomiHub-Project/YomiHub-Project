@@ -5,6 +5,7 @@ import 'dart:io';
 import 'dart:isolate';
 
 import 'package:flutter/foundation.dart';
+import 'package:flutter/widgets.dart' show AppLifecycleState, WidgetsBinding;
 import 'package:flutter_inappwebview/flutter_inappwebview.dart';
 import 'package:mangayomi/main.dart' show webViewEnvironment;
 import 'package:mangayomi/models/video.dart' as vid;
@@ -51,6 +52,22 @@ class YomiWebCapture {
     String two(int n) => '$n'.padLeft(2, '0');
     return '${s >= 3600 ? '${s ~/ 3600}:' : ''}${two(s ~/ 60 % 60)}:${two(s % 60)}';
   }
+
+  /// How long nothing has come in. Android and iOS put off opening a film
+  /// while the app is not on screen (Note 9, 02/01/2027: a download started
+  /// just before leaving the app failed), so time spent away does not count.
+  @visibleForTesting
+  static Duration quietFor(DateTime now, DateTime since, DateTime? lastAway) =>
+      now.difference(
+        lastAway != null && lastAway.isAfter(since) ? lastAway : since,
+      );
+
+  static bool get _away =>
+      (Platform.isAndroid || Platform.isIOS) &&
+      const {
+        AppLifecycleState.hidden,
+        AppLifecycleState.paused,
+      }.contains(WidgetsBinding.instance.lifecycleState);
 
   static Future<void> _turn = Future.value();
 
@@ -147,13 +164,15 @@ class YomiWebCapture {
       );
       await web.run().timeout(const Duration(seconds: 40));
       final began = DateTime.now();
+      DateTime? lastAway;
       watch = Timer.periodic(const Duration(seconds: 1), (_) {
         if (cancelled()) fail(const CaptureException('Đã huỷ'));
         final grown = store.lastGrowth;
         final now = DateTime.now();
+        if (_away) lastAway = now;
+        final quiet = quietFor(now, grown ?? began, lastAway);
         final broken = store.brokenAt;
-        if (broken != null &&
-            now.difference(grown ?? began) > const Duration(seconds: 40)) {
+        if (broken != null && quiet > const Duration(seconds: 40)) {
           fail(
             CaptureException(
               tr('Phim trên trang này bị thiếu đoạn từ {p0}, không tải đủ được', {
@@ -163,9 +182,7 @@ class YomiWebCapture {
           );
           return;
         }
-        if (grown == null
-            ? now.difference(began) > startPatience
-            : now.difference(grown) > stallPatience) {
+        if (quiet > (grown == null ? startPatience : stallPatience)) {
           fail(
             CaptureException(
               tr('Không tìm thấy phim trong trang web của máy chủ này'),

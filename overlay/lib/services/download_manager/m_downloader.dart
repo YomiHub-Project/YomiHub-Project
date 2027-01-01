@@ -1,3 +1,4 @@
+import 'dart:convert';
 import 'dart:developer';
 import 'dart:io';
 import 'dart:async';
@@ -9,7 +10,10 @@ import 'package:mangayomi/models/video.dart';
 import 'package:mangayomi/services/http/m_client.dart';
 import 'package:mangayomi/services/http/rhttp/src/model/settings.dart';
 import 'package:mangayomi/services/download_manager/download_isolate_pool.dart';
+import 'package:mangayomi/services/download_manager/m3u8/m3u8_downloader.dart'
+    show subtitleFileName;
 import 'package:mangayomi/services/download_manager/m3u8/models/download.dart';
+import 'package:mangayomi/utils/log/logger.dart';
 import 'package:path/path.dart' as path;
 
 /// Map to allow cancellation of downloads
@@ -82,32 +86,62 @@ class MDownloader {
     try {
       await _downloadFilesWithProgress(pageUrls, onProgress);
 
-      // Download subtitles (on the main isolate, no need for pool)
-      for (var element in subtitles ?? <Track>[]) {
-        final subtitleFile = File(
-          path.join('${subDownloadDir}_subtitles', '${element.label}.srt'),
+      if (subDownloadDir != null) {
+        await saveSubtitles(
+          subtitles ?? const <Track>[],
+          '${subDownloadDir}_subtitles',
+          headers: pageUrls.firstOrNull?.headers,
         );
-        if (subtitleFile.existsSync()) {
-          _log('Subtitle file already exists: ${element.label}');
-          continue;
-        }
-        _log('Downloading subtitle file: ${element.label}');
-        subtitleFile.createSync(recursive: true);
-        final response = await _withRetryStatic(
-          () => httpClient.get(Uri.parse(element.file ?? '')),
-          3,
-        );
-        if (response.statusCode != 200) {
-          _log('Warning: Failed to download subtitle file: ${element.label}');
-          continue;
-        }
-        _log('Subtitle file downloaded: ${element.label}');
-        await subtitleFile.writeAsBytes(response.bodyBytes);
       }
     } catch (e) {
       throw MDownloaderException('Download failed', e);
     } finally {
       close();
+    }
+  }
+
+  /// Writes the subtitles of a film that is there already: one that fails does
+  /// not take the film away. 0.7.7: AVSub hands over the text of BiliBili's
+  /// subtitles itself; it was fetched as an address, and the whole download
+  /// was thrown away (Note 9, 02/01/2027).
+  @visibleForTesting
+  static Future<void> saveSubtitles(
+    List<Track> tracks,
+    String directory, {
+    Map<String, String>? headers,
+  }) async {
+    final names = <String>{};
+    for (final track in tracks) {
+      final name = subtitleFileName(track.label, names);
+      final text = track.file ?? '';
+      final file = File(path.join(directory, '$name.srt'));
+      if (text.trim().isEmpty || file.existsSync()) continue;
+      try {
+        final List<int> bytes;
+        if (text.startsWith('http')) {
+          final response = await _withRetryStatic(
+            () => httpClient.get(Uri.parse(text), headers: headers),
+            3,
+          );
+          if (response.statusCode != 200 || response.bodyBytes.isEmpty) {
+            AppLogger.log(
+              '[Tải xuống] Không tải được phụ đề "${track.label}" (${response.statusCode})',
+              logLevel: LogLevel.warning,
+            );
+            continue;
+          }
+          bytes = response.bodyBytes;
+        } else {
+          bytes = utf8.encode(text);
+        }
+        await file.create(recursive: true);
+        await file.writeAsBytes(bytes);
+      } catch (e) {
+        AppLogger.log(
+          '[Tải xuống] Không lưu được phụ đề "${track.label}": $e',
+          logLevel: LogLevel.warning,
+        );
+      }
     }
   }
 
