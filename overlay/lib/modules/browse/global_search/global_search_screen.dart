@@ -26,6 +26,7 @@ import 'package:mangayomi/utils/language.dart';
 import 'package:mangayomi/modules/library/widgets/search_text_form_field.dart';
 import 'package:mangayomi/modules/more/settings/browse/providers/browse_state_provider.dart';
 import 'package:mangayomi/modules/widgets/bottom_text_widget.dart';
+import 'package:mangayomi/modules/widgets/in_library_badge.dart';
 import 'package:mangayomi/modules/widgets/manga_image_card_widget.dart';
 import 'package:super_sliver_list/super_sliver_list.dart';
 import 'package:mangayomi/modules/widgets/tv_pill.dart';
@@ -681,19 +682,17 @@ class _MangaGlobalImageCardState extends ConsumerState<MangaGlobalImageCard>
                       width: _cardWidth,
                       height: _cardHeight,
                       color: hasData && matched.favorite!
-                          ? Colors.black.withValues(alpha: 0.7)
+                          ? inLibraryVeil
                           : null,
                     ),
                     if (hasData && matched.favorite!)
-                      Positioned(
-                        top: 0,
-                        left: 0,
-                        child: Padding(
-                          padding: const EdgeInsets.all(4),
-                          child: Icon(
-                            Icons.collections_bookmark,
-                            color: context.primaryColor,
-                          ),
+                      const Positioned(
+                        top: 4,
+                        left: 4,
+                        right: 4,
+                        child: Align(
+                          alignment: Alignment.topLeft,
+                          child: InLibraryBadge(),
                         ),
                       ),
                   ],

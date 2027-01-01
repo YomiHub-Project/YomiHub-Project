@@ -1,0 +1,34 @@
+import 'package:mangayomi/eval/model/filter.dart';
+
+/// Picks [genre] in [filters], in a group of checkboxes or tri-states or among
+/// the options of a select filter, ignoring case and outer whitespace.
+/// Returns whether a matching filter entry was found and updated.
+bool selectGenreFilter(List<dynamic> filters, String genre) {
+  final name = genre.trim().toLowerCase();
+  if (name.isEmpty) return false;
+  bool isGenre(String filterName) => filterName.trim().toLowerCase() == name;
+
+  for (final filter in filters) {
+    if (filter is GroupFilter) {
+      for (final entry in filter.state) {
+        if (entry is CheckBoxFilter && isGenre(entry.name)) {
+          entry.state = true;
+          return true;
+        }
+        if (entry is TriStateFilter && isGenre(entry.name)) {
+          entry.state = 1;
+          return true;
+        }
+      }
+    } else if (filter is SelectFilter) {
+      final index = filter.values.indexWhere(
+        (option) => option is SelectFilterOption && isGenre(option.name),
+      );
+      if (index != -1) {
+        filter.state = index;
+        return true;
+      }
+    }
+  }
+  return false;
+}

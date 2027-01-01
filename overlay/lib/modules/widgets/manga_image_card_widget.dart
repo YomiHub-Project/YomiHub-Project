@@ -17,6 +17,7 @@ import 'package:mangayomi/utils/constant.dart';
 import 'package:mangayomi/utils/headers.dart';
 import 'package:mangayomi/modules/widgets/bottom_text_widget.dart';
 import 'package:mangayomi/modules/widgets/cover_view_widget.dart';
+import 'package:mangayomi/modules/widgets/in_library_badge.dart';
 
 class MangaImageCardWidget extends ConsumerWidget {
   final Source source;
@@ -75,30 +76,16 @@ class MangaImageCardWidget extends ConsumerWidget {
       onSecondaryTap: () => _toMangaRdD(ref, context, true),
       children: [
         Container(
-          color: hasData && libraryManga!.favorite!
-              ? Colors.black.withValues(alpha: 0.28)
-              : null,
+          color: hasData && libraryManga!.favorite! ? inLibraryVeil : null,
         ),
         if (hasData && libraryManga!.favorite!)
-          Positioned(
-            top: 0,
-            left: 0,
-            child: Padding(
-              padding: const EdgeInsets.all(4),
-              child: Container(
-                decoration: BoxDecoration(
-                  color: context.primaryColor,
-                  borderRadius: BorderRadius.circular(5),
-                ),
-                child: Padding(
-                  padding: const EdgeInsets.all(4),
-                  child: Icon(
-                    Icons.collections_bookmark_outlined,
-                    size: 16,
-                    color: context.dynamicWhiteBlackColor,
-                  ),
-                ),
-              ),
+          const Positioned(
+            top: 4,
+            left: 4,
+            right: 4,
+            child: Align(
+              alignment: Alignment.topLeft,
+              child: InLibraryBadge(),
             ),
           ),
         if (!isComfortableGrid)
@@ -217,7 +204,7 @@ class MangaImageCardListTileWidget extends ConsumerWidget {
                       height: 55,
                       width: 40,
                       color: hasData && libraryManga!.favorite!
-                          ? Colors.black.withValues(alpha: 0.28)
+                          ? inLibraryVeil
                           : null,
                     ),
                   ],

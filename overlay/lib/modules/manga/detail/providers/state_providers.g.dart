@@ -41,7 +41,7 @@ final class ChaptersListStateProvider
   }
 }
 
-String _$chaptersListStateHash() => r'97d80d2c95bea4bbcce4cbcaccec28dc0bd6ec92';
+String _$chaptersListStateHash() => r'0363ec74fceca7bbb4a57463a972897b3c55cba3';
 
 abstract class _$ChaptersListState extends $Notifier<List<Chapter>> {
   List<Chapter> build();
@@ -215,7 +215,7 @@ final class SortChapterStateProvider
   }
 }
 
-String _$sortChapterStateHash() => r'34d1527e0a27945ba95b28713dca697097864712';
+String _$sortChapterStateHash() => r'704bab7875abab97c62aa68cce8061991c414831';
 
 final class SortChapterStateFamily extends $Family
     with
@@ -315,7 +315,7 @@ final class ChapterFilterDownloadedStateProvider
 }
 
 String _$chapterFilterDownloadedStateHash() =>
-    r'43e6381f896ed2af70da6eea1d8b9081af12073b';
+    r'19c04ac0c8e2efaf02f74e6aef89eb050b8640f6';
 
 final class ChapterFilterDownloadedStateFamily extends $Family
     with
@@ -408,7 +408,7 @@ final class ChapterFilterUnreadStateProvider
 }
 
 String _$chapterFilterUnreadStateHash() =>
-    r'757be3a687541fd7a07aec0cae37d2d94cabe7c7';
+    r'ee04c7998c819406fc525cb53fab128fe8a0daec';
 
 final class ChapterFilterUnreadStateFamily extends $Family
     with $ClassFamilyOverride<ChapterFilterUnreadState, int, int, int, int> {
@@ -501,7 +501,7 @@ final class ChapterFilterBookmarkedStateProvider
 }
 
 String _$chapterFilterBookmarkedStateHash() =>
-    r'727ae579b1cb33520515312833a328f48bb5695a';
+    r'd0d9837224f9f1cf91f76a96ad79875bdcbe6afa';
 
 final class ChapterFilterBookmarkedStateFamily extends $Family
     with
@@ -693,7 +693,7 @@ final class ChapterSetIsBookmarkStateProvider
 }
 
 String _$chapterSetIsBookmarkStateHash() =>
-    r'316618dea926b49a2136bc99f3903dd31f25e713';
+    r'671acc4cf0ec7ecfde7bfb7a4fb26db82657a252';
 
 final class ChapterSetIsBookmarkStateFamily extends $Family
     with
@@ -926,23 +926,30 @@ abstract class _$ChapterSetDownloadState extends $Notifier<void> {
 }
 
 @ProviderFor(ChaptersListttState)
-final chaptersListttStateProvider = ChaptersListttStateProvider._();
+final chaptersListttStateProvider = ChaptersListttStateFamily._();
 
 final class ChaptersListttStateProvider
     extends $NotifierProvider<ChaptersListttState, List<Chapter>> {
-  ChaptersListttStateProvider._()
-    : super(
-        from: null,
-        argument: null,
-        retry: null,
-        name: r'chaptersListttStateProvider',
-        isAutoDispose: true,
-        dependencies: null,
-        $allTransitiveDependencies: null,
-      );
+  ChaptersListttStateProvider._({
+    required ChaptersListttStateFamily super.from,
+    required int super.argument,
+  }) : super(
+         retry: null,
+         name: r'chaptersListttStateProvider',
+         isAutoDispose: true,
+         dependencies: null,
+         $allTransitiveDependencies: null,
+       );
 
   @override
   String debugGetCreateSourceHash() => _$chaptersListttStateHash();
+
+  @override
+  String toString() {
+    return r'chaptersListttStateProvider'
+        ''
+        '($argument)';
+  }
 
   @$internal
   @override
@@ -955,13 +962,51 @@ final class ChaptersListttStateProvider
       providerOverride: $SyncValueProvider<List<Chapter>>(value),
     );
   }
+
+  @override
+  bool operator ==(Object other) {
+    return other is ChaptersListttStateProvider && other.argument == argument;
+  }
+
+  @override
+  int get hashCode {
+    return argument.hashCode;
+  }
 }
 
 String _$chaptersListttStateHash() =>
-    r'55c0093bb370d4d103129eeca67e652a0241f2c0';
+    r'e5a340ff605d58221e09f83dcac18bdc1b511da7';
+
+final class ChaptersListttStateFamily extends $Family
+    with
+        $ClassFamilyOverride<
+          ChaptersListttState,
+          List<Chapter>,
+          List<Chapter>,
+          List<Chapter>,
+          int
+        > {
+  ChaptersListttStateFamily._()
+    : super(
+        retry: null,
+        name: r'chaptersListttStateProvider',
+        dependencies: null,
+        $allTransitiveDependencies: null,
+        isAutoDispose: true,
+      );
+
+  ChaptersListttStateProvider call({required int mangaId}) =>
+      ChaptersListttStateProvider._(argument: mangaId, from: this);
+
+  @override
+  String toString() => r'chaptersListttStateProvider';
+}
 
 abstract class _$ChaptersListttState extends $Notifier<List<Chapter>> {
-  List<Chapter> build();
+  late final _$args = ref.$arg as int;
+  int get mangaId => _$args;
+
+  List<Chapter> build({required int mangaId});
   @$mustCallSuper
   @override
   void runBuild() {
@@ -974,7 +1019,7 @@ abstract class _$ChaptersListttState extends $Notifier<List<Chapter>> {
               Object?,
               Object?
             >;
-    element.handleCreate(ref, build);
+    element.handleCreate(ref, () => build(mangaId: _$args));
   }
 }
 
@@ -1033,7 +1078,7 @@ final class ScanlatorsFilterStateProvider
 }
 
 String _$scanlatorsFilterStateHash() =>
-    r'ec533b9b81b8d0f6d6229bd9c342c430975df885';
+    r'92ace5b45a1badf36356e7ef9f36bf1001db32a1';
 
 final class ScanlatorsFilterStateFamily extends $Family
     with

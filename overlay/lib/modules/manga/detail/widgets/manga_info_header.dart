@@ -63,6 +63,51 @@ class MangaInfoHeader extends ConsumerStatefulWidget {
 class _MangaInfoHeaderState extends ConsumerState<MangaInfoHeader> {
   bool _expanded = false;
 
+  /// Translucent glass styling for genre chips without `BackdropFilter`.
+  ///
+  /// The chips sit on an opaque `scaffoldBackgroundColor` block, and in
+  /// two-column mode (`width >= 600`) all chips stay permanently mounted next
+  /// to the scrolling chapter list. Per `liquid_glass.dart`, small controls
+  /// use translucent colours without blur so scrolling never invalidates the
+  /// shared root `BackdropGroup` every frame.
+  Widget _buildGlassGenreChip(
+    BuildContext context,
+    LiquidGlassConfig cfg,
+    String label, {
+    required VoidCallback? onPressed,
+  }) {
+    final dark = Theme.of(context).brightness == Brightness.dark;
+    final k = 0.5 + cfg.frost;
+    final rim = Colors.white.withValues(alpha: dark ? 0.18 : 0.6);
+    final r = BorderRadius.circular(6);
+    return DecoratedBox(
+      decoration: BoxDecoration(
+        borderRadius: r,
+        border: Border.all(color: rim),
+        gradient: LinearGradient(
+          begin: Alignment.topLeft,
+          end: Alignment.bottomRight,
+          colors: [
+            Colors.white.withValues(alpha: (dark ? 0.10 : 0.55) * k),
+            Colors.white.withValues(alpha: (dark ? 0.03 : 0.22) * k),
+          ],
+        ),
+      ),
+      child: ElevatedButton(
+        style: ElevatedButton.styleFrom(
+          elevation: 0,
+          backgroundColor: Colors.transparent,
+          shape: RoundedRectangleBorder(borderRadius: r),
+        ),
+        onPressed: onPressed,
+        child: Text(
+          label,
+          style: TextStyle(fontSize: 11, color: context.textColor),
+        ),
+      ),
+    );
+  }
+
   Widget _buildMergedChip(BuildContext context) {
     return Padding(
       padding: const EdgeInsets.only(left: 2, right: 4, bottom: 5),
@@ -123,7 +168,7 @@ class _MangaInfoHeaderState extends ConsumerState<MangaInfoHeader> {
             Stack(
               children: [
                 SizedBox(
-                  width: context.width(1),
+                  width: double.infinity,
                   child: Row(
                     children: [
                       _coverCard(),
@@ -253,32 +298,11 @@ class _MangaInfoHeaderState extends ConsumerState<MangaInfoHeader> {
                                         }
                                       },
                                       child: liquidGlassCfg.enabled
-                                          ? LiquidGlassSurface(
-                                              cfg: liquidGlassCfg,
-                                              radius: 6,
-                                              borderRadius:
-                                                  BorderRadius.circular(6),
-                                              child: ElevatedButton(
-                                                style: ElevatedButton.styleFrom(
-                                                  elevation: 0,
-                                                  backgroundColor:
-                                                      Colors.transparent,
-                                                  shape: RoundedRectangleBorder(
-                                                    borderRadius:
-                                                        BorderRadius.circular(
-                                                          6,
-                                                        ),
-                                                  ),
-                                                ),
-                                                onPressed: null,
-                                                child: Text(
-                                                  widget.manga.genre![i],
-                                                  style: TextStyle(
-                                                    fontSize: 11,
-                                                    color: context.textColor,
-                                                  ),
-                                                ),
-                                              ),
+                                          ? _buildGlassGenreChip(
+                                              context,
+                                              liquidGlassCfg,
+                                              widget.manga.genre![i],
+                                              onPressed: null,
                                             )
                                           : ElevatedButton(
                                               style: ElevatedButton.styleFrom(
@@ -330,32 +354,11 @@ class _MangaInfoHeaderState extends ConsumerState<MangaInfoHeader> {
                                     child: SizedBox(
                                       height: 30,
                                       child: liquidGlassCfg.enabled
-                                          ? LiquidGlassSurface(
-                                              cfg: liquidGlassCfg,
-                                              radius: 6,
-                                              borderRadius:
-                                                  BorderRadius.circular(6),
-                                              child: ElevatedButton(
-                                                style: ElevatedButton.styleFrom(
-                                                  elevation: 0,
-                                                  backgroundColor:
-                                                      Colors.transparent,
-                                                  shape: RoundedRectangleBorder(
-                                                    borderRadius:
-                                                        BorderRadius.circular(
-                                                          6,
-                                                        ),
-                                                  ),
-                                                ),
-                                                onPressed: () {},
-                                                child: Text(
-                                                  widget.manga.genre![i],
-                                                  style: TextStyle(
-                                                    fontSize: 11,
-                                                    color: context.textColor,
-                                                  ),
-                                                ),
-                                              ),
+                                          ? _buildGlassGenreChip(
+                                              context,
+                                              liquidGlassCfg,
+                                              widget.manga.genre![i],
+                                              onPressed: () {},
                                             )
                                           : ElevatedButton(
                                               style: ElevatedButton.styleFrom(

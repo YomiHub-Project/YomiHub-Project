@@ -2,6 +2,7 @@
 
 import 'package:mangayomi/yomihub/library/library_template.dart';
 import 'package:mangayomi/modules/library/widgets/active_filter_chips.dart';
+import 'package:mangayomi/modules/library/widgets/continue_shelf.dart';
 import 'package:mangayomi/modules/library/widgets/library_settings_sheet.dart';
 import 'dart:async';
 
@@ -459,6 +460,8 @@ class _LibraryScreenState extends ConsumerState<LibraryScreen>
                             itemType: widget.itemType,
                             settings: settings,
                           ),
+                          if (!_isSearch)
+                            ContinueShelf(itemType: widget.itemType),
                           Expanded(child: bodyForCategory()),
                         ],
                       )

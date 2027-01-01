@@ -260,7 +260,7 @@ class RouterNotifier extends ChangeNotifier {
     // the genre chip's "search in source" opened the source without the genre.
     _genericRoute<(Source?, String)>(
       name: "mangaHomeGenre",
-      builder: (id) => MangaHomeScreen(source: id.$1!, query: id.$2, isSearch: true),
+      builder: (id) => MangaHomeScreen(source: id.$1!, genre: id.$2),
     ),
     _genericRoute<int>(
       path: "/manga-reader/detail",

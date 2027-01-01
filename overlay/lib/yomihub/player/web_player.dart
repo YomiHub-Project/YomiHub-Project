@@ -80,6 +80,22 @@ class YomiWebPip {
 /// The film is taken as the Picture-in-Picture extensions take it (the page's
 /// largest `<video>`) and fills the view; [YomiWebEngine] passes the commands
 /// of the player on to it. Pop-ups and ad redirects are blocked.
+/// Cache key for AdBlock artifacts inside `YomiWebSurface`.
+/// Reuses `contentBlockers()` and `pageScript()` across widget rebuilds until
+/// the server URL, reload counter, or AdBlock state changes.
+String yhWebPlayerAdblockCacheKey({
+  required String url,
+  required int reload,
+  required bool block,
+  required int listUpdated,
+  required bool enabled,
+  required bool tampermonkey,
+  required int userRuleCount,
+  required int userScriptCount,
+  required int genericCount,
+}) =>
+    '$url|$reload|${block ? 1 : 0}|$listUpdated|${enabled ? 1 : 0}|${tampermonkey ? 1 : 0}|$userRuleCount|$userScriptCount|$genericCount';
+
 class YomiWebSurface extends StatefulWidget {
   final YomiWebEngine engine;
   final String title;
@@ -113,6 +129,33 @@ class _YomiWebSurfaceState extends State<YomiWebSurface> {
     _cur.url.substring(YomiWebPlayer.prefix.length),
   );
   bool get _block => YomiAdBlock.activeFor(_url);
+
+  String? _cachedAdblockKey;
+  String _cachedAdblockScript = '';
+  List<ContentBlocker> _cachedContentBlockers = const [];
+
+  void _syncAdblockCache(String url, int reload, bool block) {
+    final key = yhWebPlayerAdblockCacheKey(
+      url: url,
+      reload: reload,
+      block: block,
+      listUpdated: YomiAdBlock.listUpdated,
+      enabled: YomiAdBlock.enabled,
+      tampermonkey: YomiAdBlock.tampermonkey,
+      userRuleCount: YomiAdBlock.userRules.length,
+      userScriptCount: YomiAdBlock.userScripts.length,
+      genericCount: YomiAdBlock.listGeneric.length,
+    );
+    if (key == _cachedAdblockKey) return;
+    _cachedAdblockKey = key;
+    if (!block) {
+      _cachedAdblockScript = '';
+      _cachedContentBlockers = const [];
+      return;
+    }
+    _cachedContentBlockers = YomiAdBlock.contentBlockers();
+    _cachedAdblockScript = YomiAdBlock.pageScript(YomiAdBlock.hostOf(url));
+  }
 
   @override
   void initState() {
@@ -421,14 +464,19 @@ class _YomiWebSurfaceState extends State<YomiWebSurface> {
     if (!_listsReady || _engine.server.value == null) {
       return const ColoredBox(color: Colors.black);
     }
-    final block = _block;
+    final url = _url;
+    final reload = _engine.reloads.value;
+    final block = YomiAdBlock.activeFor(url);
+    _syncAdblockCache(url, reload, block);
+    final contentBlockers = _cachedContentBlockers;
+    final adblockScript = _cachedAdblockScript;
     return ColoredBox(
       color: Colors.black,
       // With a remote the keys stay with the bar; the page would keep them.
       child: ExcludeFocus(
         excluding: isTv,
         child: InAppWebView(
-            key: ValueKey((_cur.url, _engine.reloads.value)),
+            key: ValueKey((_cur.url, reload)),
             // 0.6.5 (log 14, Windows 23/11 09:05 "Cannot create the
             // InAppWebView instance!"): WebView2 refuses a second
             // environment with other options in the same process – use the
@@ -453,7 +501,7 @@ class _YomiWebSurfaceState extends State<YomiWebSurface> {
                   Platform.isAndroid
                   ? block || widget.lookInside
                   : Platform.isWindows && block,
-              contentBlockers: block ? YomiAdBlock.contentBlockers() : [],
+              contentBlockers: block ? contentBlockers : const [],
             ),
             initialUserScripts: UnmodifiableListView([
               // YomiHub 0.2.0: AVSub's player showed "Developer Tools đang
@@ -477,7 +525,7 @@ class _YomiWebSurfaceState extends State<YomiWebSurface> {
               ),
               if (block)
                 UserScript(
-                  source: YomiAdBlock.pageScript(YomiAdBlock.hostOf(_url)),
+                  source: adblockScript,
                   injectionTime: UserScriptInjectionTime.AT_DOCUMENT_END,
                   forMainFrameOnly: false,
                 ),
@@ -556,9 +604,8 @@ class _YomiWebSurfaceState extends State<YomiWebSurface> {
               try {
                 await c.evaluateJavascript(source: _frameScript);
                 if (block) {
-                  await c.evaluateJavascript(
-                    source: YomiAdBlock.pageScript(YomiAdBlock.hostOf(_url)),
-                  );
+                  _syncAdblockCache(_url, _engine.reloads.value, true);
+                  await c.evaluateJavascript(source: _cachedAdblockScript);
                 }
                 _post('play');
                 final check = await c.evaluateJavascript(source: _checkScript);

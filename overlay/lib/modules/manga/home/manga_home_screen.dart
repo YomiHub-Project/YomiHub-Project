@@ -19,6 +19,7 @@ import 'package:mangayomi/modules/library/providers/library_state_provider.dart'
 import 'package:mangayomi/providers/storage_provider.dart';
 import 'package:mangayomi/services/crash_route_observer.dart';
 import 'package:mangayomi/yomihub/library/local_source_refresh.dart';
+import 'package:mangayomi/modules/manga/home/genre_filter.dart';
 import 'package:mangayomi/modules/manga/home/providers/state_provider.dart';
 import 'package:mangayomi/yomihub/browse/source_overview.dart';
 import 'package:mangayomi/modules/manga/home/widget/filter_widget.dart';
@@ -61,11 +62,15 @@ class MangaHomeScreen extends ConsumerStatefulWidget {
   final bool isLatest;
   final String query;
 
+  /// Optional genre chip to activate in source filters (falls back to search).
+  final String? genre;
+
   /// 0.7.2: mở bảng Bộ lọc ngay khi vào (nút "Bộ lọc" của trang Mẫu Extension).
   final bool openFilter;
   const MangaHomeScreen({
     required this.source,
     this.query = "",
+    this.genre,
     this.isSearch = false,
     this.isLatest = false,
     this.openFilter = false,
@@ -293,11 +298,29 @@ class _MangaHomeScreenState extends ConsumerState<MangaHomeScreen>
     }
   }
 
+  void _openOnGenre() {
+    final genre = widget.genre;
+    if (genre == null || genre.trim().isEmpty) return;
+    _selectedIndex = 2;
+    if (selectGenreFilter(filters, genre)) {
+      _isFiltering = true;
+    } else {
+      _isSearch = true;
+      _query = genre;
+      _textEditingController.text = genre;
+    }
+  }
+
   @override
   void initState() {
     super.initState();
+    _openOnGenre();
     // YomiHub: apply this source's default saved filter (Komikku/Nekoyomi).
-    if (!isLocal && !widget.isLatest && !widget.isSearch && widget.query.isEmpty) {
+    if (!isLocal &&
+        widget.genre == null &&
+        !widget.isLatest &&
+        !widget.isSearch &&
+        widget.query.isEmpty) {
       final dp = YomiFilterStore.defaultPreset(source.id ?? 0);
       final loaded = dp == null ? null : YomiFilterStore.loadPreset(source.id ?? 0, dp);
       if (loaded != null) {

@@ -437,13 +437,14 @@ class _MangaDetailViewState extends ConsumerState<MangaDetailView>
                     ),
                   ),
                 Expanded(
-                  child: Scrollbar(
-                    interactive: true,
-                    thickness: 12,
-                    radius: const Radius.circular(10),
-                    controller: _scrollController,
-                    child: CustomScrollView(
+                  child: RepaintBoundary(
+                    child: Scrollbar(
+                      interactive: true,
+                      thickness: 12,
+                      radius: const Radius.circular(10),
                       controller: _scrollController,
+                      child: CustomScrollView(
+                        controller: _scrollController,
                       slivers: [
                         SliverPadding(
                           padding: const EdgeInsets.only(top: 0, bottom: 96),
@@ -629,6 +630,7 @@ class _MangaDetailViewState extends ConsumerState<MangaDetailView>
                         ),
                       ],
                     ),
+                  ),
                   ),
                 ),
               ],
