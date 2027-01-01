@@ -53,3 +53,6 @@ for m in re.finditer(r'<node [^>]*>',s):
 P
 }
 nhan(){ R=$(nhans "$1" | head -1); [ -z "$R" ] && { echo "KHONG THAY: $1"; return 1; }; echo "cham: $R"; tap $(echo $R | cut -d' ' -f1,2); }
+
+# tim <chu cu: so ky tu> <tu khoa>: doi tu khoa trong o tim cua nguon (ban phim Telex: tranh tu co s/f/r/x/j/w sau nguyen am)
+tim(){ tap 800 181; sleep 1; $A shell "input keyevent 123; for i in \$(seq 1 30); do input keyevent 67; done; input text $1; sleep 0.4; input keyevent 66"; sleep ${2:-8}; nhans "" | sed -n '1p;7,16p' | cut -c1-110; }
