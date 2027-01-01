@@ -405,6 +405,9 @@ class M3u8Downloader {
     }
   }
 
+  /// For a film that was saved in another way (web_capture.dart).
+  Future<void> saveSubtitles() => _downloadSubtitles();
+
   /// The film is there already: subtitles that fail do not take it away.
   Future<void> _downloadSubtitles() async {
     final names = <String>{};

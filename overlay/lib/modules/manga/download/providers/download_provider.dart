@@ -37,6 +37,7 @@ import 'package:mangayomi/utils/localized_message.dart';
 import 'package:mangayomi/utils/reg_exp_matcher.dart';
 import 'package:mangayomi/utils/utils.dart';
 import 'package:mangayomi/yomihub/i18n/yomi_tr.dart';
+import 'package:mangayomi/yomihub/player/web_capture.dart';
 import 'package:mangayomi/yomihub/player/web_stream.dart';
 import 'package:mangayomi/yomihub/video/hls_media.dart';
 import 'package:mangayomi/yomihub/notify/notification_center.dart' show YhNoticeKind;
@@ -165,6 +166,10 @@ Future<void> downloadChapter(
     // 0.7.6: servers that are only a web page. The film is looked for inside
     // the page, when no other server of the episode can be downloaded.
     var webServers = <Video>[];
+    // 0.7.7: pages whose film has no address that works outside of them. When
+    // nothing else is left, what the page plays is written down.
+    final onlyInPage = <Video>[];
+    Video? captured;
     Future<Video?> filmFromWeb() async {
       Object? protected;
       while (webServers.isNotEmpty) {
@@ -176,10 +181,14 @@ Future<void> downloadChapter(
             server,
             cancelled: () => isDownloadCancelled(chapter),
           );
+          onlyInPage.add(server);
           if (film != null) return film;
         } on ProtectedFilmException catch (e) {
           protected = e;
         }
+      }
+      if (onlyInPage.isNotEmpty) {
+        return YomiWebCapture.videoFor(onlyInPage.removeAt(0));
       }
       if (protected != null) throw protected;
       return null;
@@ -354,6 +363,12 @@ Future<void> downloadChapter(
                 startFailure = onlyYouTube ? 'YouTube: $none' : none;
                 return;
               }
+              if (YomiWebCapture.isCapture(servers.first.url)) {
+                captured = servers.first;
+                subtitles = captured!.subtitles;
+                isOk = true;
+                return;
+              }
             }
 
             final m3u8Urls = servers
@@ -485,8 +500,56 @@ Future<void> downloadChapter(
 
     // A list need not be called .m3u8.
     Future<bool> isList(Video film) async =>
-        M3u8Downloader.isM3u8Source(film.url) ||
-        await M3u8Downloader.answersWithPlaylist(film.url, film.headers);
+        !YomiWebCapture.isCapture(film.url) &&
+        (M3u8Downloader.isM3u8Source(film.url) ||
+            await M3u8Downloader.answersWithPlaylist(film.url, film.headers));
+
+    Future<void> capture(Video first) async {
+      final output = p.join(mangaMainDirectory.path, "$chapterName.mp4");
+      for (Video? film = first; film != null;) {
+        try {
+          lastPersistedPercent = -1;
+          final found = await YomiWebCapture.save(
+            film,
+            output: output,
+            tempDir: p.join(
+              mangaMainDirectory.path,
+              m3u8TempDirectoryName('cap:${chapter.id}'),
+            ),
+            cancelled: () => isDownloadCancelled(chapter),
+            // The last step, joining, still has to come.
+            onProgress: (done) =>
+                setProgress(DownloadProgress((done * 98).toInt(), 100, itemType)),
+          );
+          if (found.isNotEmpty) {
+            final page = Uri.tryParse(
+              film.url.substring(YomiWebCapture.prefix.length),
+            );
+            await listDownloader(
+              Video(
+                film.url,
+                film.quality,
+                film.url,
+                headers: {
+                  ...?film.headers,
+                  if (page != null) 'Referer': '${page.origin}/',
+                },
+                subtitles: found,
+              ),
+            ).saveSubtitles();
+          }
+          break;
+        } catch (e) {
+          if (onlyInPage.isEmpty ||
+              isStorageFull(e) ||
+              isDownloadCancelled(chapter)) {
+            rethrow;
+          }
+          film = YomiWebCapture.videoFor(onlyInPage.removeAt(0));
+        }
+      }
+      await setProgress(DownloadProgress(1, 1, itemType, isCompleted: true));
+    }
 
     // A film found inside a server's web page, after the other servers failed.
     Future<void> downloadFoundFilm(Video film) async {
@@ -495,6 +558,10 @@ Future<void> downloadChapter(
       }
 
       lastPersistedPercent = -1;
+      if (YomiWebCapture.isCapture(film.url)) {
+        await capture(film);
+        return;
+      }
       if (await isList(film)) {
         await listDownloader(film).download(progress);
         return;
@@ -513,7 +580,9 @@ Future<void> downloadChapter(
       ).download(progress);
     }
 
-    if (pageUrls.isNotEmpty) {
+    if (captured != null) {
+      await capture(captured!);
+    } else if (pageUrls.isNotEmpty) {
       // A stalled or failed attempt can leave a partial single-file download
       // (anime .mp4, novel .html) on disk. The existence check below would then
       // treat it as already downloaded and mark it complete — a truncated but
@@ -627,7 +696,7 @@ Future<void> downloadChapter(
           });
         } catch (e) {
           if (itemType != ItemType.anime ||
-              webServers.isEmpty ||
+              (webServers.isEmpty && onlyInPage.isEmpty) ||
               isStorageFull(e) ||
               isDownloadCancelled(chapter)) {
             rethrow;
