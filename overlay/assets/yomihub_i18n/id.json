@@ -2404,5 +2404,7 @@
   "Hiện kệ Tiếp tục": "Tampilkan rak Lanjutkan",
   "Hiện bộ lọc đang bật": "Tampilkan filter aktif",
   "Nhấn phím mới…": "Tekan tombol baru…",
-  "Phím này đang dùng cho {p0}": "Tombol ini sudah digunakan untuk {p0}"
+  "Phím này đang dùng cho {p0}": "Tombol ini sudah digunakan untuk {p0}",
+  "Phim trực tiếp, không tải được": "Video langsung, tidak dapat diunduh",
+  "Trang web này dùng kiểu phim ứng dụng chưa ghép được": "Situs web ini memakai format video yang belum bisa digabungkan oleh aplikasi"
 }

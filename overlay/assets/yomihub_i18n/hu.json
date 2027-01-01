@@ -2404,5 +2404,7 @@
   "Hiện kệ Tiếp tục": "Folytatás polc megjelenítése",
   "Hiện bộ lọc đang bật": "Aktív szűrők megjelenítése",
   "Nhấn phím mới…": "Nyomjon meg egy új billentyűt…",
-  "Phím này đang dùng cho {p0}": "Ez a billentyű már ehhez van rendelve: {p0}"
+  "Phím này đang dùng cho {p0}": "Ez a billentyű már ehhez van rendelve: {p0}",
+  "Phim trực tiếp, không tải được": "Élő közvetítés, nem tölthető le",
+  "Trang web này dùng kiểu phim ứng dụng chưa ghép được": "Ez a webhely olyan videóformátumot használ, amelyet az alkalmazás még nem tud összefűzni"
 }

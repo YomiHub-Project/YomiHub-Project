@@ -2404,5 +2404,7 @@
   "Hiện kệ Tiếp tục": "Show Continue shelf",
   "Hiện bộ lọc đang bật": "Show active filters",
   "Nhấn phím mới…": "Press a new key…",
-  "Phím này đang dùng cho {p0}": "This key is already used for {p0}"
+  "Phím này đang dùng cho {p0}": "This key is already used for {p0}",
+  "Phim trực tiếp, không tải được": "Live video, can't be downloaded",
+  "Trang web này dùng kiểu phim ứng dụng chưa ghép được": "This website uses a video format the app can't join yet"
 }

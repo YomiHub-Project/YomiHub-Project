@@ -2404,5 +2404,7 @@
   "Hiện kệ Tiếp tục": "Rādīt plauktu “Turpināt”",
   "Hiện bộ lọc đang bật": "Rādīt aktīvos filtrus",
   "Nhấn phím mới…": "Nospiediet jaunu taustiņu…",
-  "Phím này đang dùng cho {p0}": "Šis taustiņš jau tiek izmantots: {p0}"
+  "Phím này đang dùng cho {p0}": "Šis taustiņš jau tiek izmantots: {p0}",
+  "Phim trực tiếp, không tải được": "Tiešraide, nevar lejupielādēt",
+  "Trang web này dùng kiểu phim ứng dụng chưa ghép được": "Šī vietne izmanto video formātu, ko lietotne vēl nevar apvienot"
 }

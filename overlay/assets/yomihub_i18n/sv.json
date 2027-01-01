@@ -2404,5 +2404,7 @@
   "Hiện kệ Tiếp tục": "Visa hyllan Fortsätt",
   "Hiện bộ lọc đang bật": "Visa aktiva filter",
   "Nhấn phím mới…": "Tryck på en ny tangent…",
-  "Phím này đang dùng cho {p0}": "Den här tangenten används redan för {p0}"
+  "Phím này đang dùng cho {p0}": "Den här tangenten används redan för {p0}",
+  "Phim trực tiếp, không tải được": "Livesändning, kan inte laddas ned",
+  "Trang web này dùng kiểu phim ứng dụng chưa ghép được": "Den här webbplatsen använder ett videoformat som appen ännu inte kan sätta ihop"
 }

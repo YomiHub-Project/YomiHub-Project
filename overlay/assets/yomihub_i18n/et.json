@@ -2404,5 +2404,7 @@
   "Hiện kệ Tiếp tục": "Kuva riiul „Jätka“",
   "Hiện bộ lọc đang bật": "Kuva aktiivsed filtrid",
   "Nhấn phím mới…": "Vajuta uut klahvi…",
-  "Phím này đang dùng cho {p0}": "See klahv on juba kasutusel: {p0}"
+  "Phím này đang dùng cho {p0}": "See klahv on juba kasutusel: {p0}",
+  "Phim trực tiếp, không tải được": "Otseülekanne, ei saa alla laadida",
+  "Trang web này dùng kiểu phim ứng dụng chưa ghép được": "See veebisait kasutab videovormingut, mida rakendus veel ühendada ei oska"
 }

@@ -2404,5 +2404,7 @@
   "Hiện kệ Tiếp tục": "显示“继续”书架",
   "Hiện bộ lọc đang bật": "显示当前筛选条件",
   "Nhấn phím mới…": "请按新按键…",
-  "Phím này đang dùng cho {p0}": "此按键已被「{p0}」使用"
+  "Phím này đang dùng cho {p0}": "此按键已被「{p0}」使用",
+  "Phim trực tiếp, không tải được": "直播视频，无法下载",
+  "Trang web này dùng kiểu phim ứng dụng chưa ghép được": "此网站使用的视频格式，应用暂时无法合并"
 }

@@ -2404,5 +2404,7 @@
   "Hiện kệ Tiếp tục": "계속 보기 선반 표시",
   "Hiện bộ lọc đang bật": "활성 필터 표시",
   "Nhấn phím mới…": "새 키를 누르세요…",
-  "Phím này đang dùng cho {p0}": "이 키는 이미 {p0}에 사용 중입니다"
+  "Phím này đang dùng cho {p0}": "이 키는 이미 {p0}에 사용 중입니다",
+  "Phim trực tiếp, không tải được": "라이브 영상이라 다운로드할 수 없습니다",
+  "Trang web này dùng kiểu phim ứng dụng chưa ghép được": "이 웹사이트의 동영상 형식은 아직 앱에서 합칠 수 없습니다"
 }

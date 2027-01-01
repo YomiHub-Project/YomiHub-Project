@@ -2404,5 +2404,7 @@
   "Hiện kệ Tiếp tục": "Shfaq raftin Vazhdo",
   "Hiện bộ lọc đang bật": "Shfaq filtrat aktivë",
   "Nhấn phím mới…": "Shtypni një tast të ri…",
-  "Phím này đang dùng cho {p0}": "Ky tast përdoret tashmë për {p0}"
+  "Phím này đang dùng cho {p0}": "Ky tast përdoret tashmë për {p0}",
+  "Phim trực tiếp, không tải được": "Video e drejtpërdrejtë, nuk mund të shkarkohet",
+  "Trang web này dùng kiểu phim ứng dụng chưa ghép được": "Kjo faqe përdor një format videoje që aplikacioni ende nuk mund ta bashkojë"
 }

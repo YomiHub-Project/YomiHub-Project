@@ -2404,5 +2404,7 @@
   "Hiện kệ Tiếp tục": "«ቀጥል» መደርደሪያን አሳይ",
   "Hiện bộ lọc đang bật": "ንቁ ማጣሪያዎችን አሳይ",
   "Nhấn phím mới…": "አዲስ ቁልፍ ይጫኑ…",
-  "Phím này đang dùng cho {p0}": "ይህ ቁልፍ ለ{p0} ጥቅም ላይ ውሏል"
+  "Phím này đang dùng cho {p0}": "ይህ ቁልፍ ለ{p0} ጥቅም ላይ ውሏል",
+  "Phim trực tiếp, không tải được": "የቀጥታ ቪዲዮ ነው፣ ማውረድ አይቻልም",
+  "Trang web này dùng kiểu phim ứng dụng chưa ghép được": "ይህ ድረ-ገጽ መተግበሪያው ገና ማጣመር የማይችለውን የቪዲዮ ቅርጸት ይጠቀማል"
 }

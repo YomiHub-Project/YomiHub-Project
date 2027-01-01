@@ -2404,5 +2404,7 @@
   "Hiện kệ Tiếp tục": "「続き」棚を表示",
   "Hiện bộ lọc đang bật": "有効なフィルターを表示",
   "Nhấn phím mới…": "新しいキーを押してください…",
-  "Phím này đang dùng cho {p0}": "このキーは既に「{p0}」に使用されています"
+  "Phím này đang dùng cho {p0}": "このキーは既に「{p0}」に使用されています",
+  "Phim trực tiếp, không tải được": "ライブ配信のためダウンロードできません",
+  "Trang web này dùng kiểu phim ứng dụng chưa ghép được": "このサイトの動画形式は、まだアプリで結合できません"
 }

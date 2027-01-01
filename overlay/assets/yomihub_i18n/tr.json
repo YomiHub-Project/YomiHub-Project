@@ -2404,5 +2404,7 @@
   "Hiện kệ Tiếp tục": "Devam et rafını göster",
   "Hiện bộ lọc đang bật": "Etkin filtreleri göster",
   "Nhấn phím mới…": "Yeni bir tuşa basın…",
-  "Phím này đang dùng cho {p0}": "Bu tuş zaten {p0} için kullanılıyor"
+  "Phím này đang dùng cho {p0}": "Bu tuş zaten {p0} için kullanılıyor",
+  "Phim trực tiếp, không tải được": "Canlı yayın, indirilemez",
+  "Trang web này dùng kiểu phim ứng dụng chưa ghép được": "Bu web sitesi, uygulamanın henüz birleştiremediği bir video biçimi kullanıyor"
 }

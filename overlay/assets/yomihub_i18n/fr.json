@@ -2404,5 +2404,7 @@
   "Hiện kệ Tiếp tục": "Afficher l'étagère Continuer",
   "Hiện bộ lọc đang bật": "Afficher les filtres actifs",
   "Nhấn phím mới…": "Appuyez sur une nouvelle touche…",
-  "Phím này đang dùng cho {p0}": "Cette touche est déjà utilisée pour {p0}"
+  "Phím này đang dùng cho {p0}": "Cette touche est déjà utilisée pour {p0}",
+  "Phim trực tiếp, không tải được": "Vidéo en direct, téléchargement impossible",
+  "Trang web này dùng kiểu phim ứng dụng chưa ghép được": "Ce site utilise un format vidéo que l'application ne sait pas encore assembler"
 }

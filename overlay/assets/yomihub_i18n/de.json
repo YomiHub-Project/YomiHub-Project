@@ -2404,5 +2404,7 @@
   "Hiện kệ Tiếp tục": "Regal „Weiterlesen“ anzeigen",
   "Hiện bộ lọc đang bật": "Aktive Filter anzeigen",
   "Nhấn phím mới…": "Neue Taste drücken…",
-  "Phím này đang dùng cho {p0}": "Diese Taste wird bereits für {p0} verwendet"
+  "Phím này đang dùng cho {p0}": "Diese Taste wird bereits für {p0} verwendet",
+  "Phim trực tiếp, không tải được": "Livestream, kann nicht heruntergeladen werden",
+  "Trang web này dùng kiểu phim ứng dụng chưa ghép được": "Diese Website verwendet ein Videoformat, das die App noch nicht zusammenfügen kann"
 }

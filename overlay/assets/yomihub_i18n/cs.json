@@ -2404,5 +2404,7 @@
   "Hiện kệ Tiếp tục": "Zobrazit polici Pokračovat",
   "Hiện bộ lọc đang bật": "Zobrazit aktivní filtry",
   "Nhấn phím mới…": "Stiskněte novou klávesu…",
-  "Phím này đang dùng cho {p0}": "Tato klávesa se již používá pro {p0}"
+  "Phím này đang dùng cho {p0}": "Tato klávesa se již používá pro {p0}",
+  "Phim trực tiếp, không tải được": "Živé vysílání, nelze stáhnout",
+  "Trang web này dùng kiểu phim ứng dụng chưa ghép được": "Tento web používá formát videa, který aplikace zatím neumí spojit"
 }

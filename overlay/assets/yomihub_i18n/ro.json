@@ -2404,5 +2404,7 @@
   "Hiện kệ Tiếp tục": "Afișează raftul Continuă",
   "Hiện bộ lọc đang bật": "Afișează filtrele active",
   "Nhấn phím mới…": "Apasă o tastă nouă…",
-  "Phím này đang dùng cho {p0}": "Această tastă este deja folosită pentru {p0}"
+  "Phím này đang dùng cho {p0}": "Această tastă este deja folosită pentru {p0}",
+  "Phim trực tiếp, không tải được": "Transmisiune în direct, nu poate fi descărcată",
+  "Trang web này dùng kiểu phim ứng dụng chưa ghép được": "Acest site folosește un format video pe care aplicația nu îl poate uni încă"
 }
