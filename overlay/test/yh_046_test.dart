@@ -2,7 +2,7 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:http/http.dart' as http;
 import 'package:mangayomi/services/crash_report.dart';
 import 'package:mangayomi/yomihub/app_identity.dart';
-import 'package:mangayomi/yomihub/booru/booru_api.dart';
+import 'package:yomihub_plugin_booru/yomihub_plugin_booru.dart';
 import 'package:mangayomi/yomihub/kotatsu/kotatsu_bridge.dart';
 import 'package:mangayomi/yomihub/vpn/vpn_state.dart';
 

@@ -3,17 +3,15 @@ import 'dart:io';
 import 'package:flutter/foundation.dart';
 import 'package:hive/hive.dart';
 import 'package:http/http.dart' as http;
-import 'package:mangayomi/providers/storage_provider.dart';
-import 'package:mangayomi/utils/log/logger.dart';
-import 'package:mangayomi/yomihub/booru/booru_models.dart';
-import 'package:mangayomi/yomihub/i18n/yomi_tr.dart';
-import 'package:mangayomi/yomihub/prefs/yomi_hive.dart';
 import 'package:path/path.dart' as p;
+
+import 'booru_host.dart';
+import 'booru_models.dart';
 
 /// YomiHub 0.4.4 – Booru App settings, favourites and search history.
 ///
 /// Kept in the Hive box `yomihub_booru`, which is listed in
-/// [YomiBackupExtras.boxes]: backup / restore / cloud sync of the app carry
+/// `YomiBackupExtras.boxes`: backup / restore / cloud sync of the app carry
 /// the Booru App data too (the sheet asks for shared backup settings).
 /// API keys are "sensitive" and only exported when the user ticks
 /// "include sensitive settings".
@@ -32,10 +30,15 @@ class BooruStore extends ChangeNotifier {
   Future<void> init() async {
     if (_box != null) return;
     try {
-      _box = Hive.isBoxOpen(boxName) ? Hive.box(boxName) : await YomiHive.open(boxName);
+      _box = Hive.isBoxOpen(boxName)
+          ? Hive.box(boxName)
+          : await BooruHostRegistry.current.openHiveBox(boxName);
       notifyListeners();
     } catch (e) {
-      AppLogger.log('[Booru App] Không mở được dữ liệu Booru: $e', logLevel: LogLevel.error);
+      BooruHostRegistry.current.log(
+        '[Booru App] Không mở được dữ liệu Booru: $e',
+        level: BooruLogLevel.error,
+      );
     }
   }
 
@@ -55,7 +58,10 @@ class BooruStore extends ChangeNotifier {
         await _box?.put(k, v);
       }
     } catch (e) {
-      AppLogger.log('[Booru App] Không lưu được cài đặt "$k": $e', logLevel: LogLevel.error);
+      BooruHostRegistry.current.log(
+        '[Booru App] Không lưu được cài đặt "$k": $e',
+        level: BooruLogLevel.error,
+      );
     }
     notifyListeners();
   }
@@ -155,7 +161,7 @@ class BooruStore extends ChangeNotifier {
 
   // ── downloads ──
   Future<Directory?> downloadDir(BooruSite s) async {
-    final base = await StorageProvider().getDirectory();
+    final base = await BooruHostRegistry.current.getDownloadRoot();
     if (base == null) return null;
     final d = Directory(p.join(base.path, 'Booru', s.name.replaceAll(RegExp(r'[\\/:*?"<>|]'), '_')));
     if (!await d.exists()) await d.create(recursive: true);
@@ -181,7 +187,10 @@ class BooruStore extends ChangeNotifier {
       await _put('downloads', _get<int>('downloads', 0) + 1);
       return f.path;
     } catch (e) {
-      AppLogger.log('[Booru App] [Tải xuống] Không tải được bài #${post.id} (${s.name}): $e', logLevel: LogLevel.error);
+      BooruHostRegistry.current.log(
+        '[Booru App] [Tải xuống] Không tải được bài #${post.id} (${s.name}): $e',
+        level: BooruLogLevel.error,
+      );
       return null;
     }
   }

@@ -134,9 +134,11 @@ void main() {
       expect(pb, contains("ValueKey('playBooksSwitch')"));
       expect(pb, contains('onChanged: (v) => YomiPlayBooks.setEnabled(ref, v)'));
       expect(pb, contains("YomiPrefs.set('playBooksEnabled', on)"));
-      final bo = _read('lib/yomihub/booru/booru_settings_screen.dart');
+      final bo = _read('packages/yomihub_plugin_booru/lib/src/booru_settings_screen.dart');
       expect(bo, contains("ValueKey('booruSwitch')"));
-      expect(bo, contains('onChanged: (v) => setBooruEnabled(ref, v)'));
+      expect(bo, contains('onChanged: setEnabled'));
+      final wiring = _read('lib/yomihub/booru/booru_host_wiring.dart');
+      expect(wiring, contains('setBooruEnabled(ref, v)'));
       final ft = _read('lib/yomihub/features/feature_toggle_screen.dart');
       expect(ft, contains('PlayBooksSettingTile()'));
       expect(ft, contains('BooruSettingTile()'));
@@ -145,7 +147,7 @@ void main() {
 
   group('U3 / Feature Check 38', () {
     test('Booru backup text names "Sao Lưu & Đồng Bộ"', () {
-      final bo = _read('lib/yomihub/booru/booru_settings_screen.dart');
+      final bo = _read('packages/yomihub_plugin_booru/lib/src/booru_settings_screen.dart');
       expect(bo, contains('(Cài đặt › Sao Lưu & Đồng Bộ).'));
       expect(bo, isNot(contains('Cài đặt › Dữ liệu và bộ nhớ, đồng bộ đám mây')));
     });

@@ -1,21 +1,13 @@
-import 'package:mangayomi/yomihub/ui/yh_tabs.dart';
 import 'dart:async';
 
 import 'package:flutter/material.dart';
-import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:go_router/go_router.dart';
 import 'package:http/http.dart' as http;
-import 'package:mangayomi/modules/more/settings/browse/providers/browse_state_provider.dart';
-import 'package:mangayomi/services/http/m_client.dart';
-import 'package:mangayomi/utils/cached_network.dart';
-import 'package:mangayomi/utils/log/logger.dart';
-import 'package:mangayomi/yomihub/booru/booru_api.dart';
-import 'package:mangayomi/yomihub/booru/booru_models.dart';
-import 'package:mangayomi/yomihub/booru/booru_store.dart';
-import 'package:mangayomi/yomihub/booru/booru_viewer.dart';
-import 'package:mangayomi/yomihub/cloudflare/cf_challenge.dart';
-import 'package:mangayomi/yomihub/extensions/ext_errors.dart';
-import 'package:mangayomi/yomihub/i18n/yomi_tr.dart';
+
+import 'booru_api.dart';
+import 'booru_host.dart';
+import 'booru_models.dart';
+import 'booru_store.dart';
+import 'booru_viewer.dart';
 
 /// YomiHub 0.4.4 – Booru App main screen (tab right of "Play Books").
 ///
@@ -25,11 +17,11 @@ import 'package:mangayomi/yomihub/i18n/yomi_tr.dart';
 /// tag blacklist, rating filter tied to the app's NSFW setting (Rule-34 App,
 /// Booru-Studio), viewer with zoom / video / download / share (Boorusama,
 /// Hybooru).
-class BooruScreen extends ConsumerStatefulWidget {
+class BooruScreen extends StatefulWidget {
   const BooruScreen({super.key});
 
   @override
-  ConsumerState<BooruScreen> createState() => _BooruScreenState();
+  State<BooruScreen> createState() => _BooruScreenState();
 }
 
 /// Display name of a Booru site with built-in Vietnamese label translated.
@@ -37,14 +29,12 @@ String booruSiteName(BooruSite s) =>
     s.id == 'konachan_net' ? tr('Konachan (an toàn)') : s.name;
 
 /// Shared HTTP client: follows "VPN & DNS" (Tor/WARP/proxy, DoH).
-http.Client booruClient({String? siteId, String? baseUrl}) => MClient.init(reqcopyWith: {
-      'useDartHttpClient': true,
-      if (siteId != null) 'booruSiteId': siteId,
-      if (baseUrl != null) 'baseUrl': baseUrl,
-    });
+http.Client booruClient({String? siteId, String? baseUrl}) =>
+    BooruHostRegistry.current.createHttpClient(siteId: siteId, baseUrl: baseUrl);
 
 void booruLog(String where, Object e, {BooruSite? site}) {
-  final net = YomiExtErrors.isNetworkError(e) || e is TimeoutException;
+  final host = BooruHostRegistry.current;
+  final net = host.isNetworkError(e) || e is TimeoutException;
   var hint = '';
   if (e is BooruException) {
     hint = switch (e.kind) {
@@ -54,7 +44,7 @@ void booruLog(String where, Object e, {BooruSite? site}) {
       _ => '',
     };
   } else {
-    final h = YomiExtErrors.hint(e);
+    final h = host.errorHint(e);
     if (h != null) hint = ' – $h';
   }
   // 0.4.5 (logs 2.txt 30/10 06:09: Rule34 "missing authentication" logged as
@@ -67,13 +57,15 @@ void booruLog(String where, Object e, {BooruSite? site}) {
     final k = '${site?.id}|${e.kind.name}';
     if (!_booruLogged.add(k)) return;
   }
-  AppLogger.log('[Booru App] $where${site == null ? '' : ' (${site.name}, ${site.host})'}: ${YomiExtErrors.short(e)}$hint',
-      logLevel: net || expected ? LogLevel.warning : LogLevel.error);
+  host.log(
+    '[Booru App] $where${site == null ? '' : ' (${site.name}, ${site.host})'}: ${host.shortError(e)}$hint',
+    level: net || expected ? BooruLogLevel.warning : BooruLogLevel.error,
+  );
 }
 
 final Set<String> _booruLogged = <String>{};
 
-class _BooruScreenState extends ConsumerState<BooruScreen> with SingleTickerProviderStateMixin {
+class _BooruScreenState extends State<BooruScreen> with SingleTickerProviderStateMixin {
   final store = BooruStore.instance;
   late final TabController _tabs = TabController(length: 3, vsync: this);
   final _search = TextEditingController();
@@ -106,7 +98,9 @@ class _BooruScreenState extends ConsumerState<BooruScreen> with SingleTickerProv
       if (_scroll.position.pixels > _scroll.position.maxScrollExtent - 800) _load();
     });
     _focus.addListener(() => setState(() {}));
-    store.init().then((_) => _reload());
+    store.init().then((_) {
+      if (mounted) _reload();
+    });
   }
 
   void _onStore() {
@@ -124,7 +118,7 @@ class _BooruScreenState extends ConsumerState<BooruScreen> with SingleTickerProv
     super.dispose();
   }
 
-  bool get _nsfw => ref.read(showNSFWStateProvider);
+  bool get _nsfw => BooruHostRegistry.current.readShowNsfw(context);
   BooruSite get _site => store.site(_nsfw);
 
   Future<void> _reload() async {
@@ -193,7 +187,7 @@ class _BooruScreenState extends ConsumerState<BooruScreen> with SingleTickerProv
     if (e is TimeoutException) {
       return tr('{p0} không phản hồi kịp (có thể đang chờ xác minh Cloudflare). Thử lại hoặc bấm "Vượt Cloudflare bằng WebView".', {'p0': booruSiteName(_site)});
     }
-    return tr('Không tải được: {p0}', {'p0': YomiExtErrors.short(e)});
+    return tr('Không tải được: {p0}', {'p0': BooruHostRegistry.current.shortError(e)});
   }
 
   void _submit(String q) {
@@ -250,60 +244,63 @@ class _BooruScreenState extends ConsumerState<BooruScreen> with SingleTickerProv
 
   @override
   Widget build(BuildContext context) {
-    final showNsfw = ref.watch(showNSFWStateProvider);
-    final sites = store.visibleSites(showNsfw);
-    final site = store.site(showNsfw);
-    return Scaffold(
-      appBar: AppBar(
-        title: PopupMenuButton<String>(
-          tooltip: tr('Chọn trang Booru'),
-          onSelected: (id) async {
-            await store.setActiveSite(id);
-            _reload();
-          },
-          itemBuilder: (_) => [
-            for (final s in sites)
-              CheckedPopupMenuItem(value: s.id, checked: s.id == site.id, child: Text(booruSiteName(s))),
-          ],
-          child: Row(mainAxisSize: MainAxisSize.min, children: [
-            const Text('Booru'),
-            const SizedBox(width: 8),
-            Flexible(
-              child: Text('· ${booruSiteName(site)}',
-                  overflow: TextOverflow.ellipsis,
-                  style: Theme.of(context).textTheme.titleSmall?.copyWith(color: Theme.of(context).colorScheme.primary)),
+    final host = BooruHostRegistry.current;
+    return host.buildWithShowNsfw(context, (context, showNsfw) {
+      final sites = store.visibleSites(showNsfw);
+      final site = store.site(showNsfw);
+      return Scaffold(
+        appBar: AppBar(
+          title: PopupMenuButton<String>(
+            tooltip: tr('Chọn trang Booru'),
+            onSelected: (id) async {
+              await store.setActiveSite(id);
+              _reload();
+            },
+            itemBuilder: (_) => [
+              for (final s in sites)
+                CheckedPopupMenuItem(value: s.id, checked: s.id == site.id, child: Text(booruSiteName(s))),
+            ],
+            child: Row(mainAxisSize: MainAxisSize.min, children: [
+              const Text('Booru'),
+              const SizedBox(width: 8),
+              Flexible(
+                child: Text('· ${booruSiteName(site)}',
+                    overflow: TextOverflow.ellipsis,
+                    style: Theme.of(context).textTheme.titleSmall?.copyWith(color: Theme.of(context).colorScheme.primary)),
+              ),
+              const Icon(Icons.arrow_drop_down),
+            ]),
+          ),
+          actions: [
+            IconButton(
+              tooltip: tr('Tải lại'),
+              icon: const Icon(Icons.refresh),
+              onPressed: _reload,
             ),
-            const Icon(Icons.arrow_drop_down),
-          ]),
+            IconButton(
+              tooltip: tr('Cài đặt Booru App'),
+              icon: const Icon(Icons.settings_outlined),
+              onPressed: () => host.openSettings(context),
+            ),
+          ],
+          bottom: TabBar(
+            controller: _tabs,
+            isScrollable: host.shouldScrollTabs(context, 3),
+            tabAlignment: host.shouldScrollTabs(context, 3) ? TabAlignment.center : null,
+            tabs: [
+              Tab(text: tr('Duyệt')),
+              Tab(text: tr('Yêu thích')),
+              Tab(text: tr('Lịch sử tìm')),
+            ],
+          ),
         ),
-        actions: [
-          IconButton(
-            tooltip: tr('Tải lại'),
-            icon: const Icon(Icons.refresh),
-            onPressed: _reload,
-          ),
-          IconButton(
-            tooltip: tr('Cài đặt Booru App'),
-            icon: const Icon(Icons.settings_outlined),
-            onPressed: () => context.push('/booruSettings'),
-          ),
-        ],
-        bottom: TabBar(
-          controller: _tabs,
-          isScrollable: yhTabsScroll(context, 3),
-          tabAlignment: yhTabsScroll(context, 3) ? TabAlignment.center : null,
-          tabs: [
-          Tab(text: tr('Duyệt')),
-          Tab(text: tr('Yêu thích')),
-          Tab(text: tr('Lịch sử tìm')),
+        body: TabBarView(controller: _tabs, children: [
+          _browse(site),
+          _favourites(showNsfw),
+          _historyTab(),
         ]),
-      ),
-      body: TabBarView(controller: _tabs, children: [
-        _browse(site),
-        _favourites(showNsfw),
-        _historyTab(),
-      ]),
-    );
+      );
+    });
   }
 
   Widget _browse(BooruSite site) {
@@ -428,8 +425,8 @@ class _BooruScreenState extends ConsumerState<BooruScreen> with SingleTickerProv
   Future<void> _solveCf() async {
     final s = _site;
     // same challenge page the extensions use; cf_clearance + UA are then
-    // applied to every request to this host by MClient
-    final ok = await YomiCf.solve('${s.baseUrl}/', () async => false);
+    // applied to every request to this host by the host HTTP client
+    final ok = await BooruHostRegistry.current.solveCloudflare('${s.baseUrl}/');
     if (!ok) booruLog('Không vượt được Cloudflare', 'Cloudflare challenge not solved', site: s);
     await _reload();
   }
@@ -457,7 +454,7 @@ class _BooruScreenState extends ConsumerState<BooruScreen> with SingleTickerProv
               const SizedBox(height: 8),
               OutlinedButton.icon(
                 onPressed: () async {
-                  await context.push('/booruSettings');
+                  await BooruHostRegistry.current.openSettings(context);
                   if (mounted) _reload();
                 },
                 icon: const Icon(Icons.key_outlined),
@@ -484,7 +481,7 @@ class BooruTile extends StatelessWidget {
       child: InkWell(
         onTap: onTap,
         child: Stack(fit: StackFit.expand, children: [
-          cachedNetworkImage(
+          BooruHostRegistry.current.buildCachedNetworkImage(
             imageUrl: post.previewUrl,
             headers: {
               'User-Agent': 'YomiHub/0.4.4 (Booru App)',

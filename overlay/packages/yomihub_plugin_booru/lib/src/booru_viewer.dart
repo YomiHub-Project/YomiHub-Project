@@ -1,21 +1,14 @@
-import 'package:mangayomi/yomihub/player/player_net.dart';
-import 'package:mangayomi/modules/anime/utils/playback_media.dart';
-import 'dart:io';
-import 'dart:async';
 import 'package:extended_image/extended_image.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
-import 'package:media_kit/media_kit.dart';
-import 'package:media_kit_video/media_kit_video.dart';
-import 'package:mangayomi/modules/widgets/custom_extended_image_provider.dart';
-import 'package:mangayomi/yomihub/booru/booru_api.dart';
-import 'package:mangayomi/yomihub/booru/booru_models.dart';
-import 'package:mangayomi/yomihub/booru/booru_screen.dart';
-import 'package:mangayomi/yomihub/booru/booru_store.dart';
-import 'package:mangayomi/yomihub/i18n/yomi_tr.dart';
 import 'package:share_plus/share_plus.dart';
 import 'package:url_launcher/url_launcher.dart';
-import 'package:mangayomi/yomihub/notify/notification_center.dart';
+
+import 'booru_api.dart';
+import 'booru_host.dart';
+import 'booru_models.dart';
+import 'booru_screen.dart';
+import 'booru_store.dart';
 
 /// YomiHub 0.4.4 – Booru App viewer: swipe between posts, pinch / double-tap
 /// zoom, video & GIF playback, favourite, download, share, tags.
@@ -75,7 +68,9 @@ class _BooruViewerState extends State<BooruViewer> {
 
   Future<void> _download() async {
     final path = await store.download(_post, booruClient());
-    yhToastText(text: path == null ? tr('Tải xuống thất bại – xem Nhật ký ứng dụng') : tr('Đã lưu: {p0}', {'p0': path}));
+    BooruHostRegistry.current.toast(
+      path == null ? tr('Tải xuống thất bại – xem Nhật ký ứng dụng') : tr('Đã lưu: {p0}', {'p0': path}),
+    );
   }
 
   void _share() {
@@ -144,7 +139,7 @@ class _BooruViewerState extends State<BooruViewer> {
             onPressed: () {
               Clipboard.setData(ClipboardData(text: _post.fileUrl));
               Navigator.of(ctx).pop();
-              yhToastText(text: tr('Đã chép'));
+              BooruHostRegistry.current.toast(tr('Đã chép'));
             },
           ),
         ]),
@@ -163,6 +158,7 @@ class _BooruViewerState extends State<BooruViewer> {
   @override
   Widget build(BuildContext context) {
     final fav = store.isFavourite(_post);
+    final host = BooruHostRegistry.current;
     return Scaffold(
       backgroundColor: Colors.black,
       extendBodyBehindAppBar: true,
@@ -199,18 +195,22 @@ class _BooruViewerState extends State<BooruViewer> {
         itemBuilder: (_, i) {
           final p = widget.posts[i];
           if (p.isVideo) {
-            return _BooruVideo(
+            return host.buildVideoPlayer(
               key: ValueKey('v${p.siteId}${p.id}'),
               url: p.fileUrl,
               headers: _headers(p),
               active: i == _index,
               autoplay: store.autoplayVideo,
+              onError: (e) => booruLog('Không phát được video', e),
             );
           }
           return GestureDetector(
             onTap: () => setState(() => _chrome = !_chrome),
             child: ExtendedImage(
-              image: CustomExtendedNetworkImageProvider(p.isGif ? p.fileUrl : _url(p), headers: _headers(p)),
+              image: host.buildNetworkImageProvider(
+                p.isGif ? p.fileUrl : _url(p),
+                headers: _headers(p),
+              ),
               fit: BoxFit.contain,
               mode: ExtendedImageMode.gesture,
               initGestureConfigHandler: (_) => GestureConfig(
@@ -246,85 +246,5 @@ class _BooruViewerState extends State<BooruViewer> {
         },
       ),
     );
-  }
-}
-
-class _BooruVideo extends StatefulWidget {
-  const _BooruVideo({super.key, required this.url, required this.headers, required this.active, required this.autoplay});
-  final String url;
-  final Map<String, String> headers;
-  final bool active;
-  final bool autoplay;
-
-  @override
-  State<_BooruVideo> createState() => _BooruVideoState();
-}
-
-class _BooruVideoState extends State<_BooruVideo> {
-  Player? _player;
-  VideoController? _ctrl;
-  String? _tempMediaFile;
-
-  @override
-  void initState() {
-    super.initState();
-    if (widget.active) unawaited(_start());
-  }
-
-  Future<void> _start() async {
-    if (_player != null) return;
-    final p = Player();
-    _player = p;
-    _ctrl = VideoController(p);
-    p.setPlaylistMode(PlaylistMode.single);
-    p.stream.error.listen((e) => booruLog('Không phát được video', e));
-    setState(() {});
-    final resolved = await YomiPlayerNet.resolvePlayableSource(
-      widget.url,
-      isLocal: false,
-    );
-    if (!mounted) {
-      _deleteTempFile(resolved.tempFilePath);
-      return;
-    }
-    _tempMediaFile = resolved.tempFilePath;
-    await p.open(
-      playbackMedia(
-        resolved.resource,
-        isLocal: resolved.isLocal,
-        httpHeaders: widget.headers,
-      ),
-      play: widget.autoplay,
-    );
-  }
-
-  void _deleteTempFile(String? path) {
-    if (path == null) return;
-    try {
-      final f = File(path);
-      if (f.existsSync()) f.deleteSync();
-    } catch (_) {}
-  }
-
-  @override
-  void didUpdateWidget(covariant _BooruVideo old) {
-    super.didUpdateWidget(old);
-    if (widget.active && _player == null) unawaited(_start());
-    if (!widget.active) _player?.pause();
-  }
-
-  @override
-  void dispose() {
-    _player?.dispose();
-    _deleteTempFile(_tempMediaFile);
-    _tempMediaFile = null;
-    super.dispose();
-  }
-
-  @override
-  Widget build(BuildContext context) {
-    final c = _ctrl;
-    if (c == null) return const Center(child: CircularProgressIndicator());
-    return Video(controller: c, controls: MaterialVideoControls);
   }
 }

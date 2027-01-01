@@ -33,13 +33,18 @@ void main() {
       'assets/yomihub_extensions/vbook.js',
       '["function a(u){var req=Http.get(u).headers({});var d=req.html();return d.select(1)}",'
           '"function b(r){return r.json()}",'
-          '"function c(){java.lang.Thread.sleep(5)}"]',
+          '"function c(){java.lang.Thread.sleep(5)}",'
+          '"function a(u){var r=Http.get(u);function b(r){return r.json()}return r.html()}",'
+          '"function a(u){var q=1,x=y=(Http.get(u));return x.html()}"]',
     ]);
     expect(r.exitCode, 0, reason: '${r.stderr}');
     final out = '${r.stdout}'.trim().split(RegExp(r'\r?\n'));
     expect(out[0], 'async function a(u){var req=Http.get(u).headers({});var d=(await req.html());return d.select(1)}');
     expect(out[1], 'function b(r){return r.json()}', reason: 'a plain parameter is left alone');
     expect(out[2], 'async function c(){(await java.lang.Thread.sleep(5))}');
+    expect(out[3], contains('function b(r){return r.json()}'), reason: 'a parameter hides the outer request');
+    expect(out[3], contains('return (await r.html())'));
+    expect(out[4], contains('return (await x.html())'));
   });
 
   test('both bridges drop a byte-order mark before the extension reads JSON (CBHentai)', () {

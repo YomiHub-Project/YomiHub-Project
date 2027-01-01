@@ -117,6 +117,8 @@ dependencies:
   # 0.7.7: the first feature whose code no longer lives inside the app.
   yomihub_plugin_paper_bookcase:
     path: packages/yomihub_plugin_paper_bookcase
+  yomihub_plugin_booru:
+    path: packages/yomihub_plugin_booru
   flutter_tts: ^4.2.5
   code_assets: ^2.0.0
   hooks: ^2.2.0

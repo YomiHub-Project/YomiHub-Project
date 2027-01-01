@@ -16,8 +16,7 @@ import 'package:mangayomi/models/settings.dart';
 import 'package:mangayomi/modules/library/providers/file_scanner.dart';
 import 'package:mangayomi/modules/library/widgets/library_entry_utils.dart';
 import 'package:mangayomi/yomihub/backup/yomi_backup_extras.dart';
-import 'package:mangayomi/yomihub/booru/booru_models.dart';
-import 'package:mangayomi/yomihub/booru/booru_store.dart';
+import 'package:yomihub_plugin_booru/yomihub_plugin_booru.dart';
 import 'package:mangayomi/yomihub/library/local_folders.dart';
 import 'package:mangayomi/yomihub/prefs/yomi_prefs.dart';
 import 'package:mangayomi/yomihub/splash/yomi_splash.dart';
@@ -417,7 +416,7 @@ void main() {
       final missing = <String>[];
 
       for (final f in [
-        for (final d in ['lib', 'packages/yomihub_plugin_paper_bookcase/lib'])
+        for (final d in ['lib', 'packages/yomihub_plugin_paper_bookcase/lib', 'packages/yomihub_plugin_booru/lib'])
           ...Directory(d).listSync(recursive: true),
       ].whereType<File>()
           .where((f) => f.path.endsWith('.dart'))) {

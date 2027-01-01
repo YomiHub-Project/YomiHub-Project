@@ -1,14 +1,14 @@
 import 'dart:convert';
 
 import 'package:http/http.dart' as http;
-import 'package:mangayomi/yomihub/booru/booru_models.dart';
-import 'package:mangayomi/yomihub/i18n/yomi_tr.dart';
+
+import 'booru_host.dart';
+import 'booru_models.dart';
 
 /// YomiHub 0.4.4 – Booru App: one client for the four booru API families.
 ///
-/// Pure Dart (no Flutter) so the parsers are unit-tested
-/// (`test/yh_044_test.dart`). The app passes [MClient.init] as [client], so
-/// requests follow "VPN & DNS" (Tor/WARP/proxy, DNS-over-HTTPS).
+/// The host app passes a VPN/DNS-aware client via [BooruHost.createHttpClient]
+/// so requests follow "VPN & DNS" (Tor/WARP/proxy, DNS-over-HTTPS).
 class BooruApi {
   BooruApi(this.client, {this.userAgent = 'YomiHub/0.4.6 (Booru App)', this.clientFactory, this.siteClientFactory});
 

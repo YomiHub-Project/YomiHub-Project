@@ -1,59 +1,51 @@
 import 'package:flutter/material.dart';
-import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:go_router/go_router.dart';
-import 'package:mangayomi/modules/more/settings/browse/providers/browse_state_provider.dart';
-import 'package:mangayomi/modules/more/settings/reader/providers/reader_state_provider.dart';
-import 'package:mangayomi/yomihub/booru/booru_models.dart';
-import 'package:mangayomi/yomihub/booru/booru_store.dart';
-import 'package:mangayomi/yomihub/i18n/yomi_tr.dart';
 import 'package:url_launcher/url_launcher.dart';
 
-/// 0.5.7: turns Booru App on/off (shows / hides its navigation item). Used by
-/// the switch in "Bật/Tắt tính năng & Nguồn mở rộng" and by the Booru settings.
-void setBooruEnabled(WidgetRef ref, bool on) {
-  final hidden = [...ref.read(hideItemsStateProvider)]..remove(BooruStore.route);
-  if (!on) hidden.add(BooruStore.route);
-  ref.read(hideItemsStateProvider.notifier).set(hidden);
-}
+import 'booru_host.dart';
+import 'booru_models.dart';
+import 'booru_store.dart';
 
 /// YomiHub 0.4.4 – entry in Settings (next to Google Play Books).
-class BooruSettingTile extends ConsumerWidget {
+class BooruSettingTile extends StatelessWidget {
   const BooruSettingTile({super.key});
 
   @override
-  Widget build(BuildContext context, WidgetRef ref) {
-    final on = !ref.watch(hideItemsStateProvider).contains(BooruStore.route);
-    return ListTile(
-      leading: const Icon(Icons.photo_library_outlined, color: Colors.deepPurple),
-      title: const Text('Booru App'),
-      subtitle: Text(on
-          ? tr('Đang bật – duyệt ảnh từ Danbooru, Safebooru, Gelbooru, Yande.re, Konachan, e621…')
-          : tr('Đang tắt – ẩn nút Booru khỏi thanh điều hướng')),
-      // 0.5.7: the switch itself (before: only an arrow to another screen)
-      trailing: Row(
-        mainAxisSize: MainAxisSize.min,
-        children: [
-          Switch(
-            key: const ValueKey('booruSwitch'),
-            value: on,
-            onChanged: (v) => setBooruEnabled(ref, v),
-          ),
-          const Icon(Icons.arrow_forward_ios_rounded, size: 14),
-        ],
+  Widget build(BuildContext context) {
+    final host = BooruHostRegistry.current;
+    return host.buildWithEnabled(
+      context,
+      (ctx, on, setEnabled) => ListTile(
+        leading: const Icon(Icons.photo_library_outlined, color: Colors.deepPurple),
+        title: const Text('Booru App'),
+        subtitle: Text(on
+            ? tr('Đang bật – duyệt ảnh từ Danbooru, Safebooru, Gelbooru, Yande.re, Konachan, e621…')
+            : tr('Đang tắt – ẩn nút Booru khỏi thanh điều hướng')),
+        // 0.5.7: the switch itself (before: only an arrow to another screen)
+        trailing: Row(
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            Switch(
+              key: const ValueKey('booruSwitch'),
+              value: on,
+              onChanged: setEnabled,
+            ),
+            const Icon(Icons.arrow_forward_ios_rounded, size: 14),
+          ],
+        ),
+        onTap: () => host.openSettings(ctx),
       ),
-      onTap: () => context.push('/booruSettings'),
     );
   }
 }
 
-class BooruSettingsScreen extends ConsumerStatefulWidget {
+class BooruSettingsScreen extends StatefulWidget {
   const BooruSettingsScreen({super.key});
 
   @override
-  ConsumerState<BooruSettingsScreen> createState() => _BooruSettingsScreenState();
+  State<BooruSettingsScreen> createState() => _BooruSettingsScreenState();
 }
 
-class _BooruSettingsScreenState extends ConsumerState<BooruSettingsScreen> {
+class _BooruSettingsScreenState extends State<BooruSettingsScreen> {
   final store = BooruStore.instance;
 
   /// Booru projects of the "Project GitHub" sheet (section XXI).
@@ -88,8 +80,6 @@ class _BooruSettingsScreenState extends ConsumerState<BooruSettingsScreen> {
     store.removeListener(_onStore);
     super.dispose();
   }
-
-  void _setEnabled(bool on) => setBooruEnabled(ref, on);
 
   Future<void> _editBlacklist() async {
     final c = TextEditingController(text: store.blacklist.join(' '));
@@ -193,8 +183,22 @@ class _BooruSettingsScreenState extends ConsumerState<BooruSettingsScreen> {
 
   @override
   Widget build(BuildContext context) {
-    final on = !ref.watch(hideItemsStateProvider).contains(BooruStore.route);
-    final nsfw = ref.watch(showNSFWStateProvider);
+    final host = BooruHostRegistry.current;
+    return host.buildWithEnabled(
+      context,
+      (ctx, on, setEnabled) => host.buildWithShowNsfw(
+        ctx,
+        (context, nsfw) => _buildScaffold(context, on, setEnabled, nsfw),
+      ),
+    );
+  }
+
+  Widget _buildScaffold(
+    BuildContext context,
+    bool on,
+    ValueChanged<bool> setEnabled,
+    bool nsfw,
+  ) {
     final keySites = store.allSites.where((s) => s.needsKey || s.custom || s.type == BooruType.danbooru || s.type == BooruType.e621).toList();
     return Scaffold(
       appBar: AppBar(title: const Text('Booru App')),
@@ -204,7 +208,7 @@ class _BooruSettingsScreenState extends ConsumerState<BooruSettingsScreen> {
           title: Text(tr('Bật Booru App')),
           subtitle: Text(tr('Hiện nút Booru bên phải Play Books trên thanh điều hướng')),
           value: on,
-          onChanged: _setEnabled,
+          onChanged: setEnabled,
         ),
         ListTile(
           leading: Icon(nsfw ? Icons.no_adult_content : Icons.child_care_outlined),

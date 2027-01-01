@@ -3,8 +3,7 @@
 import 'dart:io';
 
 import 'package:flutter_test/flutter_test.dart';
-import 'package:mangayomi/yomihub/booru/booru_api.dart';
-import 'package:mangayomi/yomihub/booru/booru_models.dart';
+import 'package:yomihub_plugin_booru/yomihub_plugin_booru.dart';
 import 'package:mangayomi/yomihub/cloud/cloud_backup_service.dart';
 
 String _read(String p) => File(p).readAsStringSync();
@@ -41,7 +40,7 @@ void main() {
   group('Booru', () {
     final site = BooruSite.builtIn.first;
     test('JSON hỏng thành BooruException(format), không văng FormatException', () {
-      final s = _read('lib/yomihub/booru/booru_api.dart');
+      final s = _read('packages/yomihub_plugin_booru/lib/src/booru_api.dart');
       expect(s, contains('on FormatException catch'));
       expect(s, contains('BooruError.format'));
     });
@@ -50,7 +49,7 @@ void main() {
       expect(BooruApi.parsePosts(site, {'posts': <dynamic>[]}), isEmpty);
     });
     test('viewer ghi log khi mở/chia sẻ lỗi', () {
-      final s = _read('lib/yomihub/booru/booru_viewer.dart');
+      final s = _read('packages/yomihub_plugin_booru/lib/src/booru_viewer.dart');
       expect(s, contains('Không mở được bài'));
       expect(s, contains('Không chia sẻ được bài'));
     });
