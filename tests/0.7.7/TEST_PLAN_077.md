@@ -62,7 +62,7 @@ Chủ dự án yêu cầu (01/01/2027 15:35): dùng lại các bài thử của 
 | G5 | BLVietsub (HLS fMP4), YouTube, VTV1, HiHiPhim, HHPanda | Đạt; YouTube 403 khi tua tới cuối | |
 | G6 | Tập không có bản tiếng Việt thì báo lỗi, không mở tiếng khác | Đạt | |
 | G7 | Trang web của nguồn (`yhweb:`): chỉ còn phim đầy màn, không còn quảng cáo; mở con trỏ thì thấy lại trang; quảng cáo đầu phim không làm mất chỗ xem hay nhảy tập | Trang giả lập: đạt trên Chromium mới và Chromium 47. Chưa thử trên TV thật | |
-| G8 | Quảng cáo ghép trong danh sách HLS bị cắt, tua qua chỗ cắt không lỗi | Test cầu mạng đạt. Chưa thử trên TV thật | |
+| G8 | Quảng cáo ghép trong danh sách HLS bị cắt, tua qua chỗ cắt không lỗi | **ĐẠT trên TV thật 02/01/2027** (phim "Fail Safe", KKPhim): danh sách gốc 6763,86 giây, qua cầu nối còn 6704,12 giây; cắt 5 đoạn ở 176 giây và 1 đoạn 34,7 giây ở 900 giây; phát và tua qua hai chỗ nối 176 và 875 giây không lỗi | |
 
 ## H. Bài thêm cho phần mới của 0.7.7
 | # | Bài | 0.7.7 |
@@ -112,4 +112,8 @@ Tiện ích AVSub trong Yomi-Extension Repo. Mỗi bộ: mở chi tiết, phát 
 | RoPhim | Trang từ chối nhúng (CSP frame-ancestors) |
 | Anime47 | Phim đầu danh sách đòi đăng nhập; Naruto Movie 1 phát qua KKPhim |
 | HotPhim, PhimMoiHD, XemPhimGi, HiHiPhim, PhimTV (trang web) | Không phát: trình phát của trang (ArtPlayer, JW Player, `streamLib.js`) báo SyntaxError vì dùng cú pháp mới. Tắt webclean thử lại PhimTV: y hệt, nên không phải do phần bỏ quảng cáo |
-| PhimTV, khung cao 0 | Do lớp `.ratio` của Bootstrap 5, không phải `aspect-ratio` |
+| PhimTV, khung cao 0 | Trang đặt chiều cao khung bằng lớp `.ratio` của Bootstrap 5 dựa trên biến CSS; trình duyệt của TV (Chromium 47) không có biến CSS |
+
+### Samsung TV, 02/01/2027, sau PR 16
+- PhimTV: khung phim từ cao 0 thành 1050x591 ở cả hai tầng, nhưng phim vẫn không phát vì tệp `streamLib.js` của trang dùng `import`. Đây là giới hạn của Tizen 3.0, dừng ở đây.
+- Thử xong đã xoá 7 mục lịch sử, 4 vị trí xem và 64 dòng nhật ký do bài thử tạo ra; 9 mục lịch sử cũ, thư viện và cài đặt giữ nguyên.
