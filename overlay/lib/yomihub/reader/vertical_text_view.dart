@@ -162,6 +162,7 @@ class _VerticalTextViewState extends State<VerticalTextView> {
     final c = widget.controller;
     if (e is! PointerScrollEvent || e.scrollDelta.dy == 0 || !c.hasClients) return;
     GestureBinding.instance.pointerSignalResolver.register(e, (_) {
+      if (!c.hasClients) return;
       final pos = c.position;
       c.jumpTo(
         (pos.pixels + e.scrollDelta.dy).clamp(0.0, pos.maxScrollExtent),
@@ -443,21 +444,25 @@ List<VtItem> layoutVertical(
       var length = g.rotated ? measure(g.text, g.bold) : cell;
       if (g.rotated && length > height) {
         // A word longer than the column (a link): cut it.
-        var rest = g.text;
+        var rest = g.text.characters;
         while (rest.isNotEmpty) {
           var n = rest.length;
-          while (n > 1 && measure(rest.substring(0, n), g.bold) > height) {
+          while (n > 1 && measure(rest.take(n).string, g.bold) > height) {
             n = (n * 0.8).floor();
           }
           newColumn();
-          final part = rest.substring(0, n);
+          final part = rest.take(n).string;
           length = measure(part, g.bold);
           place(VtGlyph(part, rotated: true, bold: g.bold), length);
-          rest = rest.substring(n);
+          rest = rest.skip(n);
         }
         continue;
       }
-      if (y + length > height + 0.01) {
+      // A word with a reading beside it stays in one column.
+      final need = g.ruby == null
+          ? length
+          : math.max(length, math.min(g.rubySpan * cell, height));
+      if (y + need > height + 0.01) {
         // Closing marks hang below the column rather than start the next one.
         final hangs =
             _noColumnStart.contains(g.text) &&

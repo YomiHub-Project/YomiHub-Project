@@ -12,6 +12,7 @@ import 'dart:convert';
 import 'dart:io';
 
 import 'package:mangayomi/yomihub/kotatsu/kotatsu_bridge.dart';
+import 'package:mangayomi/yomihub/vpn/vpn_host_wiring.dart';
 import 'package:mangayomi/yomihub/vpn/vpn_service.dart';
 import 'package:mangayomi/yomihub/extensions/builtin_extensions.dart';
 import 'package:mangayomi/yomihub/repos/repo_importer.dart';
@@ -238,6 +239,7 @@ void main(List<String> args) async {
       configureYomiBookshelfHost();
       configureYomiBooruHost();
       configureYomiPlayBooksHost();
+      configureYomiVpnCoreHost();
       try {
         isar = await storage.initDB(null, inspector: kDebugMode);
       } catch (e, st) {

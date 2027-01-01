@@ -2388,5 +2388,6 @@
   "Không chụp được hình của trang này": "Det gick inte att ta en skärmbild av den här sidan",
   "Trang web tải lâu hoặc đang chờ bạn thao tác": "Webbplatsen laddar långsamt eller väntar på att du ska göra något",
   "Phạm vi: Trình phát web chọn khung phim theo cách của tiện ích này (video lớn nhất trong trang), viết lại bằng mã của YomiHub.": "Omfattning: Webbspelaren väljer videoramen på samma sätt som det här tillägget (den största videon på sidan), omskriven i YomiHubs kod.",
-  "Phạm vi: Tham khảo cách bật Hình trong hình cho video HTML5.": "Omfattning: Referens till hur man aktiverar Bild-i-bild för HTML5-video."
+  "Phạm vi: Tham khảo cách bật Hình trong hình cho video HTML5.": "Omfattning: Referens till hur man aktiverar Bild-i-bild för HTML5-video.",
+  "Chữ dọc kiểu Nhật (chế độ cuộn)": "Vertikal text i japansk stil (rullningsläge)"
 }

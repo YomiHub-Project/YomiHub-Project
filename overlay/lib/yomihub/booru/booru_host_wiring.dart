@@ -199,6 +199,7 @@ class _AppBooruVideoState extends State<_AppBooruVideo> {
   Player? _player;
   VideoController? _ctrl;
   String? _tempMediaFile;
+  StreamSubscription<String>? _errorSub;
 
   @override
   void initState() {
@@ -212,8 +213,18 @@ class _AppBooruVideoState extends State<_AppBooruVideo> {
     _player = p;
     _ctrl = VideoController(p);
     p.setPlaylistMode(PlaylistMode.single);
-    p.stream.error.listen((e) => widget.onError?.call(e));
+    _errorSub = p.stream.error.listen((e) {
+      if (mounted) widget.onError?.call(e);
+    });
     setState(() {});
+    try {
+      await _open(p);
+    } catch (e) {
+      if (mounted) widget.onError?.call(e);
+    }
+  }
+
+  Future<void> _open(Player p) async {
     final resolved = await YomiPlayerNet.resolvePlayableSource(
       widget.url,
       isLocal: false,
@@ -229,7 +240,8 @@ class _AppBooruVideoState extends State<_AppBooruVideo> {
         isLocal: resolved.isLocal,
         httpHeaders: widget.headers,
       ),
-      play: widget.autoplay,
+      // swiped away while the address was being resolved: stay silent
+      play: widget.autoplay && widget.active,
     );
   }
 
@@ -250,6 +262,7 @@ class _AppBooruVideoState extends State<_AppBooruVideo> {
 
   @override
   void dispose() {
+    unawaited(_errorSub?.cancel());
     _player?.dispose();
     _deleteTempFile(_tempMediaFile);
     _tempMediaFile = null;

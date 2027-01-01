@@ -204,10 +204,21 @@ class _NovelWebViewState extends ConsumerState<NovelWebView>
     setState(() => _yhVertical = !_yhVertical);
     WidgetsBinding.instance.addPostFrameCallback((_) {
       if (!mounted || m <= 0 || !_scrollController.hasClients) return;
-      if (_yhAppended.isNotEmpty) return;
-      _scrollController.jumpTo(
-        (o / m).clamp(0.0, 1.0) * _scrollController.position.maxScrollExtent,
-      );
+      final part = (o / m).clamp(0.0, 1.0);
+      final pos = _scrollController.position;
+      if (!_yhVertical && _yhAppended.isNotEmpty) {
+        // Back to the joined chapters: go to the one that was being read.
+        final ro = _yhSectionKeys[_yhCurrentSection].currentContext
+            ?.findRenderObject();
+        if (ro is! RenderBox || !ro.attached || !ro.hasSize) return;
+        final h = max(0.0, ro.size.height - pos.viewportDimension);
+        final top = pos.pixels + ro.localToGlobal(Offset.zero).dy;
+        _scrollController.jumpTo(
+          (top + part * h).clamp(0.0, pos.maxScrollExtent),
+        );
+        return;
+      }
+      _scrollController.jumpTo(part * pos.maxScrollExtent);
     });
   }
 
@@ -330,6 +341,11 @@ class _NovelWebViewState extends ConsumerState<NovelWebView>
 
   /// Progress inside the current section, for saving the reading position.
   (double, double) _yhSectionOffset() {
+    if (_yhVertical && _readerMode.isContinuous && _scrollController.hasClients) {
+      // Vertical writing shows one chapter only.
+      final pos = _scrollController.position;
+      return (pos.pixels, pos.maxScrollExtent);
+    }
     if (_yhAppended.isEmpty || !_scrollController.hasClients) {
       return (offset, maxOffset);
     }
@@ -1255,7 +1271,9 @@ class _NovelWebViewState extends ConsumerState<NovelWebView>
                                         return GestureDetector(
                                           behavior: HitTestBehavior.translucent,
                                           onTap: _isViewFunction,
-                                          child: VerticalTextView(
+                                          child: ColoredBox(
+                                            color: parsedBackgroundColor,
+                                            child: VerticalTextView(
                                             // the chapter being read when it
                                             // was switched on
                                             html: _yhCurrentSection == 0
@@ -1270,6 +1288,7 @@ class _NovelWebViewState extends ConsumerState<NovelWebView>
                                             padding: padding.toDouble(),
                                             imageBuilder: _buildCustomWidgets,
                                             footer: _yhFooter(parsedTextColor),
+                                            ),
                                           ),
                                         );
                                       }
@@ -1574,7 +1593,7 @@ class _NovelWebViewState extends ConsumerState<NovelWebView>
 
       final newOffset = currentOffset + value;
       _scrollController.animateTo(
-        min(newOffset, maxScroll),
+        newOffset.clamp(0.0, maxScroll),
         duration: const Duration(milliseconds: 100),
         curve: Curves.linear,
       );
@@ -1583,6 +1602,8 @@ class _NovelWebViewState extends ConsumerState<NovelWebView>
 
   Widget _gestureRightLeft(bool usePageTapZones) {
     final enableTapPaging = usePageTapZones || !_readerMode.isContinuous;
+    // Vertical writing runs from right to left.
+    final step = _readerMode.isContinuous && _yhVertical ? -100.0 : 100.0;
     return Row(
       children: [
         /// left region
@@ -1591,7 +1612,7 @@ class _NovelWebViewState extends ConsumerState<NovelWebView>
           child: GestureDetector(
             behavior: HitTestBehavior.translucent,
             onTap: () {
-              enableTapPaging ? _onBtnTapped(-100) : _isViewFunction();
+              enableTapPaging ? _onBtnTapped(-step) : _isViewFunction();
             },
           ),
         ),
@@ -1613,7 +1634,7 @@ class _NovelWebViewState extends ConsumerState<NovelWebView>
           child: GestureDetector(
             behavior: HitTestBehavior.translucent,
             onTap: () {
-              enableTapPaging ? _onBtnTapped(100) : _isViewFunction();
+              enableTapPaging ? _onBtnTapped(step) : _isViewFunction();
             },
           ),
         ),
@@ -2360,7 +2381,7 @@ class _NovelWebViewState extends ConsumerState<NovelWebView>
   }
 
   void _isViewFunction() {
-    final fullScreenReader = ref.watch(fullScreenReaderStateProvider);
+    final fullScreenReader = ref.read(fullScreenReaderStateProvider);
     if (mounted) {
       setState(() {
         _isView = !_isView;

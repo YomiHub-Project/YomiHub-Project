@@ -2388,5 +2388,6 @@
   "Không chụp được hình của trang này": "Nepodařilo se pořídit snímek této stránky",
   "Trang web tải lâu hoặc đang chờ bạn thao tác": "Web se načítá dlouho nebo čeká na vaši akci",
   "Phạm vi: Trình phát web chọn khung phim theo cách của tiện ích này (video lớn nhất trong trang), viết lại bằng mã của YomiHub.": "Rozsah: Webový přehrávač vybírá rámec videa způsobem tohoto rozšíření (největší video na stránce), přepsáno v kódu YomiHub.",
-  "Phạm vi: Tham khảo cách bật Hình trong hình cho video HTML5.": "Rozsah: Odkaz na způsob zapnutí funkce Obraz v obraze pro video HTML5."
+  "Phạm vi: Tham khảo cách bật Hình trong hình cho video HTML5.": "Rozsah: Odkaz na způsob zapnutí funkce Obraz v obraze pro video HTML5.",
+  "Chữ dọc kiểu Nhật (chế độ cuộn)": "Svislý text v japonském stylu (režim posouvání)"
 }

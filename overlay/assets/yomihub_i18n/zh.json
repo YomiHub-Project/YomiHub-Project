@@ -2388,5 +2388,6 @@
   "Không chụp được hình của trang này": "无法截取此页面画面",
   "Trang web tải lâu hoặc đang chờ bạn thao tác": "网页加载较慢，或正在等待您操作",
   "Phạm vi: Trình phát web chọn khung phim theo cách của tiện ích này (video lớn nhất trong trang), viết lại bằng mã của YomiHub.": "范围：网页播放器采用此扩展的方式选择视频画面（页面中最大的视频），已使用 YomiHub 代码重写。",
-  "Phạm vi: Tham khảo cách bật Hình trong hình cho video HTML5.": "范围：参考如何为 HTML5 视频启用画中画。"
+  "Phạm vi: Tham khảo cách bật Hình trong hình cho video HTML5.": "范围：参考如何为 HTML5 视频启用画中画。",
+  "Chữ dọc kiểu Nhật (chế độ cuộn)": "日式竖排文字（滚动模式）"
 }

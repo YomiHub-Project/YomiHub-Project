@@ -1,7 +1,8 @@
 ﻿# sync_077.ps1 - Dong bo overlay 0.7.7 (0.7.7+10072) sang D:\yh\build\mangayomi va D:\yh\buildwin\mangayomi.
 # Danh sach tep: audit\audit-0.7.7\release\changed_files_077.txt (tao lai bang -Regen: git diff v0.7.6 (tag phat hanh truoc) + tep chua theo doi trong overlay; autosave commit 5 phut/lan nen so voi HEAD se bo sot tep).
 # Sao luu truoc khi ghi de: audit\audit-0.7.7\backup\{baseline,runs}. Tep da bo khoi overlay (dung ten trong git) duoc CHUYEN sang backup\runs\<luot>\_da_bo, khong xoa han.
-param([switch]$Regen)
+# -Only windows: chi chep sang ban Windows, de chay test trong luc APK dang dung.
+param([switch]$Regen, [ValidateSet('','android','windows')][string]$Only = '')
 [Console]::OutputEncoding = [System.Text.Encoding]::UTF8
 [Console]::InputEncoding = [System.Text.Encoding]::UTF8
 $OutputEncoding = [System.Text.Encoding]::UTF8
@@ -33,6 +34,7 @@ $targets = @(
     [PSCustomObject]@{ Name = "android"; Path = "D:\yh\build\mangayomi" },
     [PSCustomObject]@{ Name = "windows"; Path = "D:\yh\buildwin\mangayomi" }
 )
+if ($Only) { $targets = @($targets | Where-Object { $_.Name -eq $Only }) }
 
 $ps = Get-Content (Join-Path $root "overlay\pubspec.yaml") -Raw
 # 0.7.7 hotfix Windows (26/11): +60 cho bản dựng lại Windows (APK Android vẫn +59)

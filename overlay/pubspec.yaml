@@ -121,6 +121,8 @@ dependencies:
     path: packages/yomihub_plugin_booru
   yomihub_plugin_play_books:
     path: packages/yomihub_plugin_play_books
+  yomihub_plugin_vpn:
+    path: packages/yomihub_plugin_vpn
   flutter_tts: ^4.2.5
   code_assets: ^2.0.0
   hooks: ^2.2.0

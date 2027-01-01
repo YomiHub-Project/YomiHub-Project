@@ -2388,5 +2388,6 @@
   "Không chụp được hình của trang này": "このページのスクリーンショットを撮れませんでした",
   "Trang web tải lâu hoặc đang chờ bạn thao tác": "サイトの読み込みに時間がかかっているか、操作を待っています",
   "Phạm vi: Trình phát web chọn khung phim theo cách của tiện ích này (video lớn nhất trong trang), viết lại bằng mã của YomiHub.": "範囲: Webプレーヤーはこの拡張機能と同じ方法（ページ内で最大の動画）で動画フレームを選択し、YomiHubのコードで書き直しています。",
-  "Phạm vi: Tham khảo cách bật Hình trong hình cho video HTML5.": "範囲: HTML5動画でピクチャーインピクチャーを有効にする方法の参考。"
+  "Phạm vi: Tham khảo cách bật Hình trong hình cho video HTML5.": "範囲: HTML5動画でピクチャーインピクチャーを有効にする方法の参考。",
+  "Chữ dọc kiểu Nhật (chế độ cuộn)": "日本式の縦書き（スクロールモード）"
 }

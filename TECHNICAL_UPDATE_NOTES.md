@@ -6,6 +6,26 @@ Chủ dự án yêu cầu tạo và duy trì tài liệu này ngày 25/10/2026. 
 
 ## 1. Trạng thái hiện tại
 
+- **01/01/2027 – 0.7.7 (0.7.7+10072): ĐANG LÀM, chưa phát hành**
+  - *Phạm vi đã chốt với chủ dự án (14:36):* ba mục lớn (giao diện Mangayomi 0.9.96, Isar 4, tách 7 tính năng thành plugin) **làm dần từ bản này**, không để sang bản sau. Windows 10/11 x64. Tên bản TV: "YomiHub Android TV". Nhánh `wip/0.7.7`.
+  - *Công cụ:* Claude Code (điều phối, sửa mã, dựng, kiểm thử), Google Antigravity `/swarm` (bản vá, dịch, soát chéo); GitHub Copilot hết lượt tháng nên không tham gia. Flutter 3.47.6, Gradle 9.3.1. Hồ sơ: `audit/audit-0.7.7/`.
+  - *Sửa theo nhật ký người dùng và Issues:*
+    - Issue 11 (HihiSex): `7efd0df5`, `c2621c53`.
+    - vBook `210CB` lỗi "not a function": `__vbTranspile` (`assets/yomihub_extensions/vbook.js`) chỉ chờ `Http.get(...).html()` viết liền. Nay theo dõi cả yêu cầu cất trong biến (`httpVars`), phân giải tên theo đúng hàm khai báo (`declares`, `scopeOf`) để tham số trùng tên không bị đổi nhầm; `Thread.sleep` được chờ. `runtimeRev = 5`.
+    - CBHentai "Unexpected JSON token at offset 0": nhiều khả năng do dấu BOM đầu tệp; `bomInterceptor` trong hai bản `YomiNet.kt` bỏ dấu này và bỏ `Content-Length` cũ. Chưa chứng minh được trên nguồn thật.
+    - `getDetails` chờ tối đa 90 giây thay cho 180 (`eval/mihon/service.dart`).
+    - Ảnh lỗi ghi kèm mã HTTP (`image_load_timeout.dart`); kho đã chết (`m2k3a`) không còn bị cảnh báo lặp mỗi lần kiểm tra thủ công.
+  - *Tồn đọng 0.7.6:* 8 bản vá trình phát web, ghép fMP4, tải m3u8 (A8-06ab, A8-09, A8-11, B8-06, B8-07, B8-09b, C9-04, C9-06); 252 bản dịch còn tạm tiếng Anh được thay.
+  - *Mục lớn 1, tách plugin:* mỗi gói không import `package:mangayomi/`; ứng dụng đưa phần của mình vào qua lớp Host, gọi `configureYomi…Host()` trong `main.dart` sau khi mở Hive. Giữ nguyên hộp Hive, khoá và route.
+    - `overlay/packages/yomihub_plugin_paper_bookcase` (Tủ Sách), `yomihub_plugin_booru`, `yomihub_plugin_play_books`.
+    - Bộ lọc chưa tách được: vòng phụ thuộc với `filter_widget.dart` và lớp Isar (`audit/audit-0.7.7/antigravity/F_FILTERS_077.md`).
+    - Lỗi bắt được khi ghép: `bool get isTv => kIsTvBuild || isTv;` trong lớp nối gọi lại chính nó, sẽ làm văng mọi máy không phải TV. Thành viên lớp trùng tên biến toàn cục thì phải import `as platform`.
+  - *Mục lớn 2, cơ sở dữ liệu:* Isar 4 chính thức chỉ có bản dev và đã ngừng; nâng bản cộng đồng `isar_community` 3.3.2 → 3.4.1. `scripts/build/a6/patch_isar_a6.py` vá `libisar.so` cho Android 6, không thêm ký hiệu hệ thống mới.
+  - *Mục lớn 3, giao diện Mangayomi 0.9.96 (phần đầu):* xoá tệp tải sau khi đọc dời tới lúc đóng trình đọc; nút đọc tiếp ẩn khi đã đọc hết và mở chương chưa đọc đầu tiên; màn di cư tải 3 nguồn một lúc, hộp thoại mở ngay; phông tiểu thuyết "Mặc định" theo phông ứng dụng; nhấn giữ "Trong thư viện" để chọn danh mục; vuốt chương đổi ngay; tạm dừng/tiếp tục hàng đợi tải; thẻ các bộ lọc đang bật trong Thư Viện (`active_filter_chips.dart`); thêm/ẩn danh mục thì vẫn ở đúng danh mục đang xem.
+  - *Sheet dòng 6 (Yomihon), chữ dọc kiểu Nhật:* `yomihub/reader/vertical_text_view.dart`, công tắc trong cài đặt trình đọc tiểu thuyết, dùng ở chế độ cuộn. Cột phải sang trái, dấu câu dạng dọc, furigana, chữ La-tinh nằm ngang, không để dấu đóng ở đầu cột.
+  - *Script:* `sync_077.ps1` chuyển tệp đã bỏ khỏi overlay ra khỏi bản dựng, thêm `-Only windows` để chạy test trong lúc APK đang dựng; sửa mẫu `0\.7\.6` còn sót trong các script 077.
+  - *Kiểm thử tới 15:13:* 76, 140 và 82 kiểm thử theo nhóm đạt. Chưa chạy trọn bộ, chưa thử trên thiết bị.
+
 - **31/12/2026 – 0.7.6 (0.7.6+10071): sửa lỗi, trình phát video, tốc độ và dung lượng**
   - *Phạm vi đã chốt với chủ dự án:* Windows bản đầy đủ chỉ cho Windows 10/11 x64 (`.appxbundle`, `.exe`, portable) và một bản ARM64 thử nghiệm. Để sang bản sau: giao diện mới của Mangayomi 0.9.96, Isar 4, tách hẳn 7 tính năng thành plugin.
   - **01/01/2027 – đăng lại gói TV 0.7.6:** chủ dự án yêu cầu tên hiển thị là YomiHub và cập nhật Release. Samsung TV: `YomiHub-SamsungTV-0.7.6.wgt` (`b0df9477…`), 41 nguồn từ kho 0.1.6.2, thêm `tizen/js/mse.js`, đã cài và thử trên TV thật. Android TV: ba APK dựng lại, so với thẻ `v0.7.6` chỉ khác chuỗi tên; kiểm nhãn, phiên bản, chữ ký; **không thử máy ảo theo lời chủ dự án, chỉ lần này**. Tệp `YumiHub-*` đã gỡ khỏi Release, bản cũ còn ở `output/0.7.6_ten_cu/` trên máy. Phiên bản giữ 0.7.6 nên TV đã cài không tự báo có bản mới.
