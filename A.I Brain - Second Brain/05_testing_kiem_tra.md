@@ -81,3 +81,4 @@
 - Với phim đã tải: ngắt mạng, mở lại, nghe ở giữa phim và xem phụ đề có hiện, có khớp lời không.
 - Thử ít nhất một tập có cả Vietsub và thuyết minh hoặc lồng tiếng, và một danh sách HLS có nhiều tiếng.
 - **Nguồn 18+ (chủ dự án 01/01/2027):** bản Samsung TV không kiểm các nguồn 18+ (chỉ bỏ khỏi bài thử, không gỡ nguồn). Nền tảng khác chỉ kiểm bằng số liệu tệp, không mở, chụp hay trích khung hình.
+- **Âm lượng khi thử trên điện thoại (chủ dự án, 01/01/2027):** trên Note 9, nấc media 1/15 là tắt âm, nấc 2/15 là âm lượng thấp nhất còn nghe được. Khi thử thì đặt nấc 2, không mở to. Lệnh: `adb shell media volume --stream 3 --set 2`, đọc lại bằng `dumpsys audio`.
