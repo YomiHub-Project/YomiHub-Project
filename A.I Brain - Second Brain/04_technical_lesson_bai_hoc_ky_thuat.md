@@ -424,3 +424,12 @@ un_058_main.ps1) cần hỗ trợ tham số lọc bước (-RunSteps) kết hợ
 - **Trước khi đóng gói TV Samsung phải dựng lại `tizen/ext`** từ kho tiện ích mới nhất (`tizen/tools/ext/build.mjs --repo … --ref …`). Bản 0.7.6 quên bước này nên mang nguồn cũ nhiều phiên bản. So `version` trong `tizen/ext/index.json` với `anime_index.json` của kho.
 - **Trang web trong ứng dụng Tizen:** widget đọc và chèn kịch bản được vào `iframe` khác gốc, nên về nguyên tắc ghép được như bản điện thoại. Riêng AnimeVietsub không chạy trên Tizen 3.0: trình phát của trang dùng cú pháp mới (`jwplayer is not defined`), không có WebAssembly, và khung phim có lớp chống can thiệp (nhận dạng thiết bị, chặn công cụ gỡ lỗi, khoá từng đoạn). Không viết lại hay vượt lớp đó. TV đời mới hơn chưa thử.
 - **Thử trang web trên TV của chủ dự án phải để khung ngoài màn hình**, vì trang hiện quảng cáo cờ bạc và người xem tưởng là lỗi của ứng dụng.
+
+## Bổ sung 01/01/2027 (0.7.7)
+- **Tự lưu vẫn "sống" nhưng không lưu được gì (18:47–18:57):** phiên Claude mở autosave đóng lại thì `conhost.exe` (console ẩn) của tiến trình đó mất theo. Từ lúc ấy mọi lệnh `& git …` thoát ngay với mã -1073741502 (0xC0000142), không in gì.
+  - Dấu hiệu trong `logs/autosave_<ver>.txt`: `khong o nhanh … - bo qua commit` dù nhánh đúng, và `extrepo: HEAD , patch 0 ky tu` (HEAD rỗng). Watchdog vẫn ghi OK.
+  - Đã chứng minh bằng tiến trình thử: tắt `conhost` của nó thì `& git` hỏng y hệt, còn `Diagnostics.Process` với `CreateNoWindow = $true` vẫn chạy.
+  - Đã sửa trong `autosave_progress_077.ps1`: mọi lệnh git đi qua hàm `G` (console ẩn riêng, giới hạn 60–180 giây, đọc mã thoát); lỗi thì ghi `STALL GIT` và `jobs/ALERT_STALL_077.txt`. Chép sang bản sau thì giữ hàm này.
+- **Kiểm tự lưu bằng giờ commit cuối trên GitHub**, không chỉ xem tiến trình còn sống: `git fetch`, rồi `git log origin/wip/<ver> -1 --format=%ci`. Cách đây quá 10 phút mà vẫn có tệp đang đổi là hỏng.
+- `NavigatorState.maybePop()` trả `true` cả khi trang chặn việc quay lại: bài thử phải xem trang còn đó không, đừng xét giá trị trả về.
+- Đổi giao diện có chủ ý thì tìm bài thử cũ đang tìm biểu tượng hay chữ cũ. Nhãn "Trong thư viện" (`InLibraryBadge`) làm hỏng `yh_073_category_checkmark_test.dart`; chỉ thấy khi chạy cả bài của các bản trước.

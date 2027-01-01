@@ -74,3 +74,8 @@ Ghi lại các công cụ Claude/tác nhân đã dùng để làm YomiHub, cách
 - **(15/12) Lưu câu trả lời dài của Copilot/tác nhân không chép tay:** bấm nút "Copy response" dưới câu trả lời → job `Get-Clipboard -Raw` ghi UTF-8 không BOM vào `audit/.../copilot/COPILOT_rN_chat_raw.md` → Python tách khối md/diff.
 - **(15/12) Xoá tệp trên máy dự án:** `device_request_delete_permission` cho 2 gốc (`D:\A.I Project\A.I Project - YomiHub Project`, `D:\A.I Project\yh`) – một lần cho cả phiên; `rm -rf` từng thư mục trong `device_bash` (`timeout 160`). Quét dung lượng cả `audit/` bằng `find`/`du` trong device_bash quá 180 s → dùng job PowerShell `Get-ChildItem -Recurse` (nhanh hơn nhiều).
 - **(15/12) Tizen:** `scripts/build/tizen_pack_<ver>.ps1` (Tizen Studio CLI `D:\tizen-studio\tools\ide\bin\tizen.bat package -t wgt -s yomihub`, Node `check_es5.mjs`).
+
+## Bổ sung 01/01/2027 (0.7.7)
+- `scripts/autosave/mo_autosave_077.ps1`: mở đúng một bản tự lưu, tách khỏi phiên Claude (WMI `Win32_Process.Create`, cửa sổ ẩn); đã có bản đang chạy thì chỉ báo PID. Dừng: tạo `jobs/STOP_AUTOSAVE_077`, chờ tối đa 5 phút.
+- **Việc nền dài (dựng, tự lưu) mở bằng WMI.** Việc chạy nền của phiên Claude bị dừng khi phiên khởi động lại: lượt kiểm thử 18:52 mất theo cách này.
+- `yh_075_doh_race_test.dart` giới hạn 3 giây, hay hỏng khi máy bận: chạy riêng sau bộ chính. Bộ `yh_070`…`yh_077` với `-j 3` mất khoảng 4 phút; phân tích mã khoảng 2 phút rưỡi.

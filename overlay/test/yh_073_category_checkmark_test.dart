@@ -6,6 +6,7 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:mangayomi/eval/model/m_manga.dart';
 import 'package:mangayomi/models/manga.dart';
 import 'package:mangayomi/models/source.dart';
+import 'package:mangayomi/modules/widgets/in_library_badge.dart';
 import 'package:mangayomi/modules/widgets/manga_image_card_widget.dart';
 import 'package:mangayomi/utils/headers.dart';
 import 'package:mangayomi/yomihub/browse/source_overview.dart';
@@ -73,7 +74,7 @@ void main() {
       expect(hit.categories, [3]);
     });
 
-    testWidgets('MangaImageCardWidget shows bookmark badge when libraryManga from index is favorited', (tester) async {
+    testWidgets('MangaImageCardWidget shows the in-library badge when libraryManga from index is favorited', (tester) async {
       final source = Source(id: 1, name: 'Test', lang: 'vi');
       final item = MManga()..name = 'One Piece'..link = '/one-piece';
       final lib = _makeManga(
@@ -109,7 +110,8 @@ void main() {
         ),
       );
       await tester.pump();
-      expect(find.byIcon(Icons.collections_bookmark_outlined), findsOneWidget);
+      // 0.7.7: the grid card shows the "In library" label instead of the icon.
+      expect(find.byType(InLibraryBadge), findsOneWidget);
     });
   });
 }
