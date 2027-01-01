@@ -86,3 +86,25 @@ Tiện ích AVSub trong Yomi-Extension Repo. Mỗi bộ: mở chi tiết, phát 
 | I6 | Tải xuống từng bộ ở I1–I5, tắt mạng rồi xem lại (gồm phim chỉ phát trong WebView) | BẮT BUỘC để phát hành (chủ dự án 01/01/2027 20:35). Đạt khi: tải đúng máy chủ WebView đang xem, lệch độ dài không quá 2 giây, đúng tiếng và phụ đề, ngắt mạng rồi tua đầu, giữa, cuối đều chạy. Cần cả I1–I4 và ít nhất 1 video HihiSex | – | | Dark Summoner tập 7 (bản 21:04): ĐẠT. Máy chủ trang web abyssplayer, 1080p, 257.242.612 byte, 722,73 giây = phim gốc, tiếng Nhật (theo thẻ trong tệp), phụ đề Việt trong hình, tua 0:21, 6:05, 11:33 chạy, lúc phát không có kết nối ra ngoài (chưa ngắt mạng thật). Shinja Zero tập 11 (bản 21:31): TỆP TẢI ĐẠT. Máy chủ "AnimeVietsub (web)" đang xem, 720p, 242.256.510 byte, 1.420,14 giây = 23:40 của phim gốc, có tiếng ở đầu, giữa, cuối (đo âm lượng, chưa nghe, tệp không ghi ngôn ngữ), phụ đề Việt trong hình; phát lại trong ứng dụng, tua đầu, giữa, cuối chạy; chưa ngắt mạng thật. Nia Liston tập 11 (bản 21:31): ĐẠT như Shinja Zero, 720p, 258.466.417 byte, 1.442,48 giây = 24:02, phụ đề Việt trong hình; lúc mở ứng dụng tự chọn BiliBili, đổi tay sang "AnimeVietsub (web)" rồi tải; chưa ngắt mạng thật. Seitokai tập 12 (bản 21:31): tệp tải đủ, 1080p, 433.129.694 byte, 1.419,97 giây, tiếng Nhật theo thẻ; phát lại trong ứng dụng, tua giữa, cuối, đầu chạy, phụ đề Việt trong hình; chưa ngắt mạng thật. HihiSex: 1 video 1.383.368.108 byte, 1080p, 3.581,89 giây = 59:42 (trình phát ghi 59:41), có luồng hình và tiếng; chỉ kiểm bằng số liệu, không mở hay trích khung hình, phần hình để chủ dự án tự xem; 2 video khác tải hỏng vì máy chủ ảnh fqcdn.top/TikTok nén lại làm mất nhiều đoạn (mẫu 36 video: 31 mất đoạn, 5 nguyên ở các đoạn đã thử) | | |
 
 **Phạm vi thử Samsung TV (chủ dự án 01/01/2027):** không thử các nguồn 18+ trên bản Samsung TV, chỉ thử nguồn thường như 4 bộ AVSub. Không gỡ nguồn nào khỏi bản TV. Trên các nền tảng khác, phim 18+ chỉ kiểm bằng số liệu tệp (độ dài, kích thước hình, có hình và tiếng, giải mã không lỗi), không mở hay trích khung hình.
+
+## Kết quả 01/01/2027, 22:40–23:40
+
+**Note 9, bản thử 7, I6 (tải từ máy chủ trang web, bật chế độ máy bay, mạng báo "Network is unreachable"):**
+
+| Tập | Máy chủ, tiếng, phụ đề | Tệp | Ngắt mạng: mở, tua đầu, giữa, cuối |
+|---|---|---|---|
+| Dark Summoner tập 7 | AnimeVietsub (web); tiếng Nhật; phụ đề Việt trong hình | 257.242.612 byte, 1080p, 722,73 giây = 12:02, tiếng trung bình -22,5 dB | Đạt (0:35, 6:07, 11:38) |
+
+- Khi ngắt mạng, thẻ Lịch sử Xem mở tập kế chưa tải (tập vừa tải đã chạy hết) và báo "danh sách phim công khai không trả lời"; cần báo rõ là không có mạng.
+
+**Samsung TV UA55MU6500 (Tizen 3.0), bản 0.7.7 cài đè, thư viện và lịch sử còn nguyên; điều khiển bằng phím giả lập qua CDP, chưa nhìn hình hay nghe tiếng:**
+
+| Bài | Kết quả |
+|---|---|
+| Shinja Zero tập 1, 2 (AnimeVietsub Vietsub, AVPlay) | Phát, tạm dừng, tua, đổi tập đạt; tập 2 chờ hơn 20 giây |
+| Đổi máy chủ web rồi về máy chủ chính | Giữ vị trí 03:30, phim cũ dừng hẳn |
+| Nia Liston tập 11 (BiliBili Vietsub, HTML5) | Phát, tua tới 711 và 1321/1442 giây, thoát sạch: đạt |
+| Dark Summoner tập 7, Seitokai tập 12 (chỉ có máy chủ web) | Không phát được: trình duyệt Tizen 3.0 báo SyntaxError ở `pl.watchbk2.js` (khai báo `let`/`class`) và `jwplayer.js` 8.38.2 của trang |
+| HHPanda | Trang từ chối nhúng (X-Frame-Options: SAMEORIGIN) |
+| RoPhim | Trang từ chối nhúng (CSP frame-ancestors) |
+| Anime47 | Phim đầu danh sách đòi đăng nhập; Naruto Movie 1 phát qua KKPhim |
