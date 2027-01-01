@@ -46,6 +46,11 @@ class _HistoryScreenState extends BaseLibraryTabScreenState<HistoryScreen> {
     _syncActiveItemType();
   }
 
+  // "See more" of the watch history in the library asks for the film tab;
+  // the first tab used to open every time.
+  @override
+  ItemType? get initialItemType => ref.read(activeHistoryItemTypeStateProvider);
+
   @override
   void didChangeDependencies() {
     super.didChangeDependencies();

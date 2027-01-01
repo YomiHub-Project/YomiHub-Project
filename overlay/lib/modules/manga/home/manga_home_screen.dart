@@ -55,6 +55,7 @@ import 'package:mangayomi/modules/widgets/tv_menu.dart';
 import 'package:mangayomi/modules/widgets/tv_pill.dart';
 import 'package:mangayomi/utils/platform_utils.dart';
 import 'package:mangayomi/yomihub/prefs/yomi_prefs.dart';
+import 'package:mangayomi/yomihub/ui/readable_error.dart';
 
 class MangaHomeScreen extends ConsumerStatefulWidget {
   final Source source;
@@ -1680,7 +1681,7 @@ class _MangaHomeScreenState extends ConsumerState<MangaHomeScreen>
                   Padding(
                     padding: const EdgeInsets.all(8.0),
                     child: Text(
-                      error.toString(),
+                      readableError(error),
                       textAlign: TextAlign.center,
                       maxLines: 4,
                       overflow: TextOverflow.ellipsis,
