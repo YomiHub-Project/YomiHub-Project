@@ -162,14 +162,33 @@ class YomiWebCapture {
           ),
         onCreateWindow: (c, action) async => false,
       );
+      // A page opened while the app is away never starts its film.
+      while (_away) {
+        if (cancelled()) throw const CaptureException('Đã huỷ');
+        await Future<void>.delayed(const Duration(seconds: 1));
+      }
       await web.run().timeout(const Duration(seconds: 40));
       final began = DateTime.now();
       DateTime? lastAway;
+      var left = false;
       watch = Timer.periodic(const Duration(seconds: 1), (_) {
         if (cancelled()) fail(const CaptureException('Đã huỷ'));
         final grown = store.lastGrowth;
         final now = DateTime.now();
-        if (_away) lastAway = now;
+        if (_away) {
+          lastAway = now;
+          left = true;
+        } else if (left) {
+          left = false;
+          // Left before the film had begun: the page has to start anew, it
+          // does not make up for that by itself (Note 9, 02/01/2027).
+          if (grown == null) {
+            unawaited(
+              web?.webViewController?.reload().catchError((_) {}) ??
+                  Future<void>.value(),
+            );
+          }
+        }
         final quiet = quietFor(now, grown ?? began, lastAway);
         final broken = store.brokenAt;
         if (broken != null && quiet > const Duration(seconds: 40)) {
