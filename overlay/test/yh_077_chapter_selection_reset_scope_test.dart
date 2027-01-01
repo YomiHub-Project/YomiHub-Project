@@ -123,10 +123,11 @@ void main() {
     container.read(isLongPressedStateProvider.notifier).update(true);
     container.read(chaptersListStateProvider.notifier).update(sample);
 
-    final didPop = await navKey.currentState!.maybePop();
+    await navKey.currentState!.maybePop();
     await tester.pumpAndSettle();
 
-    expect(didPop, isFalse);
+    // maybePop answers true for a page that blocks it: look at the page.
+    expect(find.text('blocked'), findsOneWidget);
     expect(container.read(isLongPressedStateProvider), isTrue);
     expect(container.read(chaptersListStateProvider), hasLength(1));
   });

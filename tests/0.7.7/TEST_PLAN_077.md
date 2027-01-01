@@ -13,11 +13,11 @@ Chủ dự án yêu cầu (01/01/2027 15:35): dùng lại các bài thử của 
 ## B. Galaxy Note 9 (Android 10, thư viện thật, chỉ cài đè)
 | # | Bài | 0.7.6 | 0.7.7 |
 |---|---|---|---|
-| B1 | Cài đè giữ thư viện | Đạt | |
-| B2 | Phim AVSub phát tiếp đúng chỗ, tua, hình trong hình | Đạt | |
+| B1 | Cài đè giữ thư viện | Đạt | Đạt (bản thử 3): 4.377 mục truyện, bộ lọc và vị trí đọc còn nguyên |
+| B2 | Phim AVSub phát tiếp đúng chỗ, tua, hình trong hình | Đạt | Đạt (bản thử 3): phát tiếp từ Lịch sử, tua 14:59 → 17:56, cửa sổ nhỏ trên màn hình chính |
 | B3 | Anime47 sau khi đăng nhập | Đạt | |
 | B4 | Thanh điều khiển hiện 3 giây với bút, chuột | Đạt | |
-| B5 | Đọc truyện tiếp, Thống kê, Lập chỉ mục tải xuống, chi tiết, lối tắt (0.7.5) | Đạt | |
+| B5 | Đọc truyện tiếp, Thống kê, Lập chỉ mục tải xuống, chi tiết, lối tắt (0.7.5) | Đạt | Bản thử 3: Thống kê, chi tiết, đọc tiếp đạt; còn lập chỉ mục tải xuống, lối tắt |
 | B6 | Tải và xem ngoại tuyến | Chưa thử | |
 
 ## C. Android 14 (máy ảo x86_64)
@@ -65,8 +65,19 @@ Chủ dự án yêu cầu (01/01/2027 15:35): dùng lại các bài thử của 
 ## H. Bài thêm cho phần mới của 0.7.7
 | # | Bài | 0.7.7 |
 |---|---|---|
-| H1 | Booru, Tủ Sách, Play Books, VPN sau khi tách gói: mở được, cài đặt cũ còn nguyên | |
+| H1 | Booru, Tủ Sách, Play Books, VPN sau khi tách gói: mở được, cài đặt cũ còn nguyên | Đạt (Note 9, bản thử 3): mở được cả bốn; Tủ Sách trống từ trước khi nâng cấp |
 | H2 | Chữ dọc kiểu Nhật: bật/tắt giữa chương giữ chỗ đọc | |
 | H3 | Tạm dừng và tiếp tục hàng đợi tải; thẻ bộ lọc trong Thư viện; thẻ di cư | |
 | H4 | HihiSex (Issue 11); nguồn vBook `210CB`; CBHentai | |
+| H6 | Màn Cập nhật gộp tập mới theo bộ trong ngày, mở và đóng nhóm | Đạt (Note 9, bản thử 3) |
 | H5 | Video ngắn bỏ qua bài không có phim | |
+
+## I. Trình phát của AVSub và HihiSex (chủ dự án thêm ngày 01/01/2027)
+Tiện ích AVSub trong Yomi-Extension Repo. Mỗi bộ: mở chi tiết, phát tập đầu và một tập giữa, tua, đổi máy chủ; rồi bấm WebView ở màn chi tiết và trong trình phát, trang mở ra phải đúng bộ và đúng tập.
+| # | Bộ | Phát | WebView đúng trang |
+|---|---|---|---|
+| I1 | Shinja Zero no Megami-sama to Hajimeru Isekai Kouryaku | 0.7.6 và 0.7.7 (bản thử 3) + AVSub 0.7.11: tập 12 đạt (Note 9) | Đạt trên cả hai bản: màn chi tiết ra đúng phim, trong trình phát ra đúng tập 12 |
+| I2 | Kyouran Reijou Nia Liston: Byoujaku Reijou ni Tensei shita Kamigoroshi no Bujin no Karei Naru Musouroku | 0.7.6: tập 8 đạt; 0.7.7 (bản thử 3): tập 12 đạt (Note 9) | Đạt trên cả hai bản: đúng phim, đúng tập |
+| I3 | Dark Summoner to Dekiteiru | 0.7.6 và 0.7.7 (bản thử 3) + AVSub 0.7.11: tập 7 đạt (Note 9); tập 8 trang chưa có (đã xem trang bằng Chrome 01/01/2027), báo đúng lý do, không còn dòng kỹ thuật | Đạt trên cả hai bản: đúng phim, đúng tập 7 |
+| I4 | Seitokai ni mo Ana wa Aru! | 0.7.6 và 0.7.7 (bản thử 3) + AVSub 0.7.11: tập 12 đạt (Note 9), lần đầu chờ hơn 20 giây | 0.7.7: đúng phim, đúng tập 12. 0.7.6: LỖI ở ứng dụng: bấm WebView khi trang phim chưa tải xong (0 tập) mở trang 404; sửa trong 0.7.7 |
+| I5 | Vài video của nguồn HihiSex (ảnh làm mờ phần phim, chỉ đưa lên kho riêng tư) | Đạt với 2 video trên máy ảo Android 14, bản thử 4, HihiSex 0.7.11: phát bằng trình phát của trang, thời gian chạy đều | Đạt: trang chi tiết mở đúng trang từng video; quả địa cầu trong trình phát hiện đúng trang |

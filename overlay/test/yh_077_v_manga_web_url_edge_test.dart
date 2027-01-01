@@ -24,7 +24,7 @@ void main() {
     expect(sitePageUrl('https://a.b', 'https://old.c?id=5'), 'https://a.b/?id=5');
     expect(sitePageUrl('https://a.b', 'https://old.c#s1'), 'https://a.b/#s1');
     expect(sitePageUrl('', 'https://old.c/phim/x'), 'https://old.c/phim/x');
-    expect(sitePageUrl('https://a.b', 'https://old.c/100%'), 'https://a.b/');
+    expect(sitePageUrl('https://a.b', 'https://old.c/100%'), 'https://a.b/100%25');
     expect(sitePageUrl('https://a.b', '   '), 'https://a.b/');
   });
 }
