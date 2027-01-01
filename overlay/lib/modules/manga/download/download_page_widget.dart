@@ -14,6 +14,8 @@ import 'package:mangayomi/utils/extensions/chapter_extensions.dart';
 import 'package:mangayomi/utils/extensions/string_extensions.dart';
 import 'package:mangayomi/utils/global_style.dart';
 import 'package:mangayomi/utils/share.dart';
+import 'package:mangayomi/eval/model/m_bridge.dart' show botToast;
+import 'package:mangayomi/yomihub/i18n/yomi_tr.dart';
 import 'package:share_plus/share_plus.dart';
 import 'package:path/path.dart' as p;
 
@@ -21,6 +23,16 @@ class ChapterPageDownload extends ConsumerWidget {
   final Chapter chapter;
 
   const ChapterPageDownload({super.key, required this.chapter});
+
+  /// For a remote, which cannot open the menus of this button.
+  static void start(WidgetRef ref, Chapter chapter) {
+    if (downloadRepository.getByChapterId(chapter.id)?.isDownload ?? false) {
+      botToast(tr('Đã tải xuống'), second: 3);
+      return;
+    }
+    ChapterPageDownload(chapter: chapter)._startDownload(ref);
+    botToast(tr('Đã thêm vào hàng tải xuống'), second: 3);
+  }
 
   void _startDownload(WidgetRef ref, {bool? useWifi}) async {
     if (isDownloadScheduled(chapter.id)) return;

@@ -39,6 +39,7 @@ import 'package:mangayomi/utils/utils.dart';
 import 'package:mangayomi/yomihub/i18n/yomi_tr.dart';
 import 'package:mangayomi/modules/more/settings/player/providers/player_audio_state_provider.dart';
 import 'package:mangayomi/yomihub/player/film_language.dart';
+import 'package:mangayomi/yomihub/player/watched_server.dart';
 import 'package:mangayomi/yomihub/player/web_capture.dart';
 import 'package:mangayomi/yomihub/player/web_stream.dart';
 import 'package:mangayomi/yomihub/video/hls_media.dart';
@@ -172,6 +173,8 @@ Future<void> downloadChapter(
     // nothing else is left, what the page plays is written down.
     final onlyInPage = <Video>[];
     Video? captured;
+    // Other servers, for when the one that was watched cannot be kept.
+    final spare = <Video>[];
     Future<Video?> filmFromWeb() async {
       Object? protected;
       while (webServers.isNotEmpty) {
@@ -192,6 +195,7 @@ Future<void> downloadChapter(
       if (onlyInPage.isNotEmpty) {
         return YomiWebCapture.videoFor(onlyInPage.removeAt(0));
       }
+      if (spare.isNotEmpty) return spare.removeAt(0);
       if (protected != null) throw protected;
       return null;
     }
@@ -373,6 +377,39 @@ Future<void> downloadChapter(
               for (final v in all)
                 if (!v.url.startsWith(YomiWebStream.prefix)) v,
             ];
+            // 0.7.7: what was watched is what is kept, the site's own player
+            // included. The others stand in when that does not work.
+            final watched = YhWatchedServer.among(chapter.id, all);
+            if (watched != null && webServers.contains(watched)) {
+              spare.addAll(servers);
+              servers = [];
+              webServers
+                ..remove(watched)
+                ..insert(0, watched);
+              final rest = webServers.sublist(1);
+              webServers.removeRange(1, webServers.length);
+              final film = await filmFromWeb();
+              webServers.addAll(rest);
+              if (film != null) {
+                spare.remove(film);
+                servers = [film];
+              }
+            } else if (watched != null) {
+              servers
+                ..remove(watched)
+                ..insert(0, watched);
+              // Lists and single files are fetched in different ways.
+              if (isM3u8Url(watched.url) || isM3u8Url(watched.originalUrl)) {
+                spare.addAll(servers.where((v) => !isM3u8Url(v.url) && !isM3u8Url(v.originalUrl)));
+                servers.removeWhere(spare.contains);
+              }
+            }
+            if (servers.length == 1 && YomiWebCapture.isCapture(servers.first.url)) {
+              captured = servers.first;
+              subtitles = captured!.subtitles;
+              isOk = true;
+              return;
+            }
             if (servers.isEmpty && all.isNotEmpty) {
               final onlyYouTube = webServers.isEmpty;
               servers = [?await filmFromWeb()];
@@ -429,6 +466,9 @@ Future<void> downloadChapter(
                 : (m3u8Urls.isNotEmpty ? m3u8Urls : servers);
 
             if (videosUrls.isNotEmpty) {
+              AppLogger.log(
+                '[Tải xuống] Tập "${chapter.name}": tải từ máy chủ "${videosUrls.first.quality}" (${Uri.tryParse(videosUrls.first.url)?.host ?? ''})',
+              );
               subtitles = videosUrls.first.subtitles;
               if (hasM3U8File) {
                 m3u8Downloaders = [
@@ -599,7 +639,18 @@ Future<void> downloadChapter(
     }
 
     if (captured != null) {
-      await capture(captured!);
+      try {
+        await capture(captured!);
+      } catch (e) {
+        if (spare.isEmpty || isStorageFull(e) || isDownloadCancelled(chapter)) {
+          rethrow;
+        }
+        AppLogger.log(
+          '[Tải xuống] Không ghi được phim của tập "${chapter.name}" từ trang web, dùng máy chủ khác: $e',
+          logLevel: LogLevel.warning,
+        );
+        await downloadFoundFilm(spare.removeAt(0));
+      }
     } else if (pageUrls.isNotEmpty) {
       // A stalled or failed attempt can leave a partial single-file download
       // (anime .mp4, novel .html) on disk. The existence check below would then
@@ -714,7 +765,7 @@ Future<void> downloadChapter(
           });
         } catch (e) {
           if (itemType != ItemType.anime ||
-              (webServers.isEmpty && onlyInPage.isEmpty) ||
+              (webServers.isEmpty && onlyInPage.isEmpty && spare.isEmpty) ||
               isStorageFull(e) ||
               isDownloadCancelled(chapter)) {
             rethrow;

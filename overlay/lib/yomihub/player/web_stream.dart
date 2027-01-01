@@ -61,6 +61,14 @@ class YomiWebStream {
     return null;
   }
 
+  /// The page that [url] was found on.
+  static String? pageOfFilm(String url) {
+    for (final e in _found.entries) {
+      if (e.value.$1.url == url) return e.key;
+    }
+    return null;
+  }
+
   /// The app's player could not play what was found on [page]: the site's own
   /// player keeps this page until the app is started again.
   static void markWebOnly(String page) {

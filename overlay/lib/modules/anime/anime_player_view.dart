@@ -86,6 +86,7 @@ import 'package:mangayomi/yomihub/merge/chapter_origins.dart';
 import 'package:mangayomi/utils/platform_utils.dart';
 import 'package:mangayomi/yomihub/player/yomi_pip.dart';
 import 'package:mangayomi/yomihub/player/rejected_seek.dart';
+import 'package:mangayomi/yomihub/player/watched_server.dart';
 import 'package:mangayomi/yomihub/player/web_stream.dart';
 import 'package:mangayomi/modules/manga/download/download_page_widget.dart';
 import 'package:mangayomi/yomihub/player/sponsorblock.dart';
@@ -907,6 +908,18 @@ class _AnimeStreamPageState extends riv.ConsumerState<AnimeStreamPage>
     if (isTv && mounted && (_web?.needsPage.value ?? false)) {
       _revealControls.value++;
     }
+  }
+
+  /// A download from here takes the server that is being watched.
+  void _yhNoteServer() {
+    if (widget.isLocal) return;
+    final page = _web?.server.value;
+    final track = _video.value?.videoTrack;
+    YhWatchedServer.note(
+      widget.episode.id,
+      page?.url ?? track?.id,
+      page?.quality ?? track?.title,
+    );
   }
 
   void _yhOnFound() {
@@ -1775,12 +1788,15 @@ mp.register_script_message('call_button_${button.id}_long', button${button.id}lo
           ),
         ))
         ..found.addListener(_yhOnFound)
+        ..server.addListener(_yhNoteServer)
         ..needsPage.addListener(_yhOnNeedsPage)
         ..inPip.addListener(_yhOnWebPip)
         ..pageAsked.addListener(_yhOnWebMode)
         ..shader.addListener(_yhOnShader);
       _fit.addListener(() => web.setFit(_fit.value));
     }
+    _video.addListener(_yhNoteServer);
+    _yhNoteServer();
     _controller = web != null ? YomiWebVideoController(_player) : VideoController(
       _player,
       configuration: VideoControllerConfiguration(
@@ -3351,6 +3367,7 @@ mp.register_script_message('call_button_${button.id}_long', button${button.id}lo
     final web = _web;
     if (web != null) {
       web.found.removeListener(_yhOnFound);
+      web.server.removeListener(_yhNoteServer);
       web.needsPage.removeListener(_yhOnNeedsPage);
       web.inPip.removeListener(_yhOnWebPip);
       web.pageAsked.removeListener(_yhOnWebMode);
@@ -4152,6 +4169,13 @@ mp.register_script_message('call_button_${button.id}_long', button${button.id}lo
       buildActions: () => [
         if (!widget.isLocal)
           (Icons.refresh, tr('Tải lại'), () => _yhRetry?.call()),
+        // A remote has no way to the button of the other layouts.
+        if (!widget.isLocal && !widget.isTorrent)
+          (
+            Icons.download_outlined,
+            tr('Tải xuống'),
+            () => ChapterPageDownload.start(ref, widget.episode),
+          ),
         if (_web?.found.value != null)
           (
             Icons.play_circle_outline,

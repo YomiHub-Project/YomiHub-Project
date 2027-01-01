@@ -444,3 +444,9 @@ un_058_main.ps1) cần hỗ trợ tham số lọc bước (-RunSteps) kết hợ
   - Loại cần giữ lấy từ tên tập, không có thì từ máy chủ mà trình phát mở đầu tiên. Khi phát, hết máy chủ cùng loại mới sang loại khác và báo tên máy chủ. Khi tải thì bỏ qua loại khác, vì không có ai ở đó để chọn lại.
   - Tên không nói rõ ("HX 1080p", "Vietsub + Thuyết minh") là chưa biết: không đoán, xếp sau máy chủ nói rõ.
   - HLS và DASH có nhiều tiếng: theo "Ngôn ngữ âm thanh ưu tiên", không có thì tiếng gốc của phim. Phụ đề khai trong danh sách HLS phải được tải cùng phim (`yomihub/video/hls_subtitles.dart`).
+- **Trang phát được mà ứng dụng báo không thấy phim: dò từng chặng, không đoán (01/01/2027):**
+  - Mở bản Windows với `WEBVIEW2_ADDITIONAL_BROWSER_ARGUMENTS=--remote-debugging-port=9333 --remote-debugging-address=127.0.0.1`, nối vào `/json/version` và đọc thẻ `video` trong từng khung. Gửi tin thử trỏ về một máy chủ nhỏ trên 127.0.0.1 để biết khung nào gọi được ứng dụng. Chỉ dùng trên máy thử, tắt khi xong.
+  - Không bật `Runtime.enable` và không `fetch` lại địa chỉ phim trong trang: phản hồi lỗi nằm lại trong bộ nhớ đệm, làm hỏng lần thử sau.
+  - Máy chủ phim hay chuyển hướng sang máy khác và kiểm Referer ở máy thứ hai. reqwest tự đổi Referer khi chuyển hướng, trình duyệt thì không; phải `referer(false)`.
+  - `flutter test` không có rhttp nên đi đường mạng khác với ứng dụng thật: bài thử đạt chưa chứng minh ứng dụng đạt.
+- **Nút tải trong trình phát phải tải đúng thứ đang xem (bắt buộc, chủ dự án 01/01/2027 20:35):** kể cả máy chủ chỉ có trang web và nguồn AVSub. Dùng `yomihub/player/watched_server.dart`. Kiểm bằng cách so độ dài, tiếng, phụ đề rồi ngắt mạng xem lại.
