@@ -2247,6 +2247,13 @@ packages:
       relative: true
     source: path
     version: "0.1.0"
+  yomihub_plugin_filters:
+    dependency: "direct main"
+    description:
+      path: "packages/yomihub_plugin_filters"
+      relative: true
+    source: path
+    version: "0.1.0"
   yomihub_plugin_paper_bookcase:
     dependency: "direct main"
     description:

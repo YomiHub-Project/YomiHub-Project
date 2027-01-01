@@ -127,6 +127,8 @@ dependencies:
     path: packages/yomihub_plugin_player
   yomihub_plugin_filters:
     path: packages/yomihub_plugin_filters
+  yomihub_plugin_apk:
+    path: packages/yomihub_plugin_apk
   flutter_tts: ^4.2.5
   code_assets: ^2.0.0
   hooks: ^2.2.0

@@ -71,6 +71,15 @@ void main() {
       'Season 2 Chapter 5': (2, 5.0),
       'Vol.3 Ch.12': (0, 12.0),
       'v2 15': (0, 15.0),
+      'T.2 E3': (2, 3.0),
+      'T2/E3': (2, 3.0),
+      'T2 Épisode 1': (2, 1.0),
+      'Parte 1 - T2 Cap 3': (2, 3.0),
+      'Tập 2 - Chương: 10': (0, 10.0),
+      'Tập 2 - Chương-10': (0, 10.0),
+      'Tập 5: Huy chương 1': (0, 5.0),
+      'v1ch.5b': (0, 5.2),
+      'Chapter 12.5': (0, 12.5),
     };
     for (final e in names.entries) {
       test(e.key, () => expect(rec.rawSeasonAndNumber('Demo', e.key), e.value));

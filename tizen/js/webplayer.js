@@ -83,11 +83,12 @@
       if (run.sec > 0 && v.duration > 1) {
         try { v.currentTime = Math.min(run.sec, v.duration - 1); } catch (e) {}
         run.sec = 0;
-      } else if (v.duration === Infinity) {
-        run.sec = 0;  /* a live film has no place to go back to */
+      } else if (v.duration === Infinity || (v.duration > 0 && v.duration <= 1)) {
+        run.sec = 0;  /* live, or too short: no place to go back to. NaN waits for durationchange */
       }
     }
     v.addEventListener('loadedmetadata', begin);
+    v.addEventListener('durationchange', begin);
     if (v.readyState >= 1) begin();
     v.addEventListener('timeupdate', function () {
       if (!mine() || run.sec > 0) return;

@@ -345,9 +345,9 @@ class _ShortcutListView extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
-    return ListView(
+    return SingleChildScrollView(
       padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 10),
-      children: [
+      child: Column(children: [
         for (final entry in entries) _ShortcutRow(entry: entry),
         if (extraHeader != null && extraEntries.isNotEmpty) ...[
           const Divider(height: 24),
@@ -397,7 +397,7 @@ class _ShortcutListView extends StatelessWidget {
             ),
           ),
         ],
-      ],
+      ]),
     );
   }
 }

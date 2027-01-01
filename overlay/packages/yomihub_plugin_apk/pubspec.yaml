@@ -1,0 +1,7 @@
+name: yomihub_plugin_apk
+description: YomiHub plugin - pure-Dart Android APK binary parsers (AXML binary AndroidManifest decoder and Dalvik DEX reader).
+version: 0.1.0
+publish_to: none
+
+environment:
+  sdk: ^3.13.4

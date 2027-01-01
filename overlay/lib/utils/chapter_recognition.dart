@@ -7,7 +7,8 @@ class ChapterRecognition {
   static const _start = r"(?<![\p{L}\p{M}\p{N}_])";
   // "T2" is a season in Spanish only when an episode follows ("T2 E5"); in
   // Vietnamese "T7" is short for "Tập 7".
-  static const _tSeason = r"t(?=\s*[0-9]+[\s.:]*(?:e|ep|eps|epi|episod\p{L}*|cap|cap[ií]tulo)[\s.:]*[0-9])";
+  static const _tSeason =
+      r"t(?=[.:]?\s*[0-9]+[\s.:/]*(?:e|ep|eps|epi|[eé]pis[oó]d\p{L}*|cap|cap[ií]tulo)[\s.:]*[0-9])";
   static final _unwanted = RegExp(
     "$_start(?:v|ver|vol|version|volume|season|staffel|saison|temporada|s|$_tSeason)"
     r"[^\p{L}]?[0-9]+",
@@ -15,16 +16,21 @@ class ChapterRecognition {
   );
   static final _unwantedWhiteSpace = RegExp(r"\s(?=extra|special|omake)");
   static final _seasonKeyword = RegExp(
-    "$_start(?:staffel|season|saison|temporada|s|$_tSeason)" r"\s*([0-9]+)",
+    "$_start(?:(?:staffel|season|saison|temporada|s)|$_tSeason[.:]?)"
+    r"\s*([0-9]+)",
     unicode: true,
   );
   static final _episodeKeyword = RegExp(
-    r"\b(?:folge|episode|episodio|ep\.?)\s*([0-9]+(?:\.[0-9]+)?)",
+    "$_start(?:folge|[eé]pis[oó]d(?:e|io)|cap[ií]tulo|cap\\.?|ep\\.?)"
+    r"\s*([0-9]+(?:\.[0-9]+)?)",
+    unicode: true,
   );
-  // lookbehind for "ch." (or the whole word) then zero or more spaces, so
-  // "Tập 2 Chương 10" is chapter 10.
+  // "ch." or the whole word, so "Tập 2 - Chương: 10" is chapter 10. "Huy
+  // chương" (medal) is not a chapter.
   static final _chNotation = RegExp(
-    r"(?<=ch\.|chap|chapter|chương|chuong) *([0-9]+)(\.[0-9]+)?(\.?[a-z]+)?",
+    "(?:ch\\.|$_start(?<!huy )(?:chapter|chap|chương|chuong))"
+    r"[\s.:]*([0-9]+)(\.[0-9]+)?(\.?[a-z]+)?",
+    unicode: true,
   );
   static final _bareNumber = RegExp(r"([0-9]+)(\.[0-9]+)?(\.?[a-z]+)?");
 
