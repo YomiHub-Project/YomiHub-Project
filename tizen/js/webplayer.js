@@ -215,6 +215,29 @@
     eachDoc(doc, 0, function (d) { if (d.__yhClean && !root.YumiClean.isCheck(d)) root.YumiClean.pressPlay(d); });
   }
 
+  /* an engine too old for the scripts of the page: true while the page is being read and written anew */
+  function modern(run, d) {
+    var M = root.YumiModern;
+    var win = d.defaultView;
+    var key = String(d.URL).split('#')[0];
+    if (!M || !win || !M.needed() || run.plain[key]) return false;
+    if (win.__yhNew) return !win.__yhDone;
+    if (run.checked && d.readyState === 'loading') return true;
+    if (root.YumiClean.isCheck(d) || !/^https?:/i.test(key)) return false;
+    return M.renew(d, function (ok) {
+      win.__yhDone = true;
+      if (!ok) run.plain[key] = true;
+      if (cur === run) run.at = Math.max(run.at, Date.now() - POLL);  /* the page starts now */
+    });
+  }
+
+  /* the film as an address of its own: the page and its adverts are left behind */
+  function found(run, local, c) {
+    if (cur !== run || run.offered || !run.opts.onStream) return;
+    run.offered = true;
+    run.opts.onStream(c.url || 'list', run.url, local);
+  }
+
   /* often while the page loads, then now and then for what it adds later */
   function watch(run) {
     var clean = root.YumiClean;
@@ -222,7 +245,8 @@
     if (cur !== run || !clean) return;
     try {
       eachDoc(docOf(run.frame), 0, function (d) {
-        if (d.__yhClean || d.URL === 'about:blank') return;
+        if (d.defaultView && run.finder && !clean.isCheck(d)) root.YumiStream.hook(d.defaultView, run.finder.tell);
+        if (d.__yhClean || d.URL === 'about:blank' || modern(run, d)) return;
         /* the bridge met a browser check here: wait until the page can be told from it */
         if ((run.checked && d.readyState === 'loading') || clean.isCheck(d)) return;
         clean.install(d);
@@ -277,12 +301,13 @@
     }
   }
 
-  /* opts: url, sec, info(url, cb), onFail(text), onHelp(text), onTick(), onEnded(), onPlaying(), onStream(url, page) */
+  /* opts: url, sec, info(url, cb), onFail(text), onHelp(text), onTick(), onEnded(), onPlaying(), onStream(url, page, local), net (YumiExt.streamNet) */
   function open(opts) {
     var box = el('player-web');
     close();
     if (!box) { opts.onFail(t('web_no_frame')); return; }
-    var run = cur = { opts: opts, url: opts.url, sec: opts.sec || 0, saved: opts.sec || 0, placedOn: 0, marked: [], sheets: [], at: Date.now(), x: Math.round(root.innerWidth / 2), y: Math.round(root.innerHeight / 2) };
+    var run = cur = { opts: opts, url: opts.url, sec: opts.sec || 0, saved: opts.sec || 0, placedOn: 0, marked: [], sheets: [], at: Date.now(), x: Math.round(root.innerWidth / 2), y: Math.round(root.innerHeight / 2), plain: {} };
+    if (root.YumiStream && opts.net) run.finder = root.YumiStream.Finder(opts.net, function (local, c) { found(run, local, c); });
     opts.info(opts.url, function (err, info) {
       if (cur !== run) return;
       var why = err ? err.message : refusal(info);
@@ -311,6 +336,7 @@
     cur = null;
     if (run && run.timer) clearInterval(run.timer);
     if (run && run.watcher) clearTimeout(run.watcher);
+    if (run && run.finder) run.finder.stop();
     if (run && run.frame) {
       run.frame.src = 'about:blank';
       if (run.frame.parentNode) run.frame.parentNode.removeChild(run.frame);

@@ -589,6 +589,7 @@
       url: url.replace(/^yhweb:/i, ''),
       sec: sec,
       info: root.YumiExt.pageInfo,
+      net: root.YumiExt.streamNet,
       onFail: function (why) {
         if (!mine()) return;
         if (root.YumiLogger) root.YumiLogger.warn('Web page not opened: ' + why);
@@ -599,10 +600,12 @@
       onPlaying: function () { if (mine()) { updateHud(); showOsd(); } },
       onTick: function () { if (mine()) { updateHud(); persistPosition(false, false); } },
       onEnded: function () { if (mine()) handlePlaybackEnded(); },
-      onStream: function (stream, page) {
+      onStream: function (stream, page, ready) {
         if (!mine() || state.webStreamTried) return;
         state.webStreamTried = true;
-        root.YumiExt.proxied(stream, { Referer: page }, true, function (err, local) {
+        if (ready) { take(null, ready); return; }
+        root.YumiExt.proxied(stream, { Referer: page }, true, take);
+        function take(err, local) {
           var ep = state.episodes[state.epIndex];
           if (err || !mine() || !ep || !ep.servers) return;
           var add = { id: 'web-direct', label: WEB + ' → TV', url: local };
@@ -613,7 +616,7 @@
           state.currentServer = add.id;
           updateSubtitleControlLabels();
           notify(t('web_to_tv'));
-        });
+        }
       }
     });
     hideOsd();

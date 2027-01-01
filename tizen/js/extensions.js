@@ -575,8 +575,49 @@
     });
   }
 
+  /* text of an address through the bridge, for js/webmodern.js and js/webstream.js */
+  function readText(url, headers, cb) {
+    bridgePost('/fetch', { method: 'GET', url: url, timeout: 12000, headers: headers }, 15000, function (err, r) {
+      if (err || !r || r.error || r.statusCode >= 400) cb(err || new Error((r && r.error) || 'HTTP ' + (r && r.statusCode)));
+      else cb(null, String(r.body || ''), r);
+    });
+  }
+
+  /* what js/webstream.js needs to try a film the way the player would open it */
+  var streamNet = {
+    read: readText,
+    open: function (what, cb) {
+      bridgePost('/open', what.list ? { list: what.list, base: what.base, headers: what.headers } : { url: what.url, headers: what.headers, probe: true }, 15000, function (err, r) {
+        if (err) cb(err); else cb(null, bridge.base + r.path);
+      });
+    },
+    /* the first part has to be film: a page or a picture in its place cannot be played */
+    media: function (url, headers, cb) {
+      proxied(url, headers, false, function (err, local) {
+        var x, done = false;
+        function end(ok) { if (done) return; done = true; try { x.abort(); } catch (e) {} cb(ok); }
+        if (err) { cb(false); return; }
+        x = new root.XMLHttpRequest();
+        x.open('GET', local, true);
+        x.responseType = 'arraybuffer';
+        x.timeout = 15000;
+        x.setRequestHeader('Range', 'bytes=0-2047');
+        x.onload = function () {
+          var b = new Uint8Array(x.response || new ArrayBuffer(0));
+          var type = String(x.getResponseHeader('content-type') || '');
+          var picture = (b[0] === 0x89 && b[1] === 0x50) || (b[0] === 0xff && b[1] === 0xd8 && b[2] === 0xff) || (b[0] === 0x47 && b[1] === 0x49 && b[2] === 0x46);
+          end(x.status < 400 && b.length > 16 && b[0] !== 0x3c && !picture && !/html|json/.test(type));
+        };
+        x.onerror = x.ontimeout = function () { end(false); };
+        x.send();
+      });
+    }
+  };
+
   root.YumiExt = {
     pageInfo: pageInfo,
+    read: function (url, page, cb) { readText(url, { Referer: page, 'User-Agent': root.navigator.userAgent }, cb); },
+    streamNet: streamNet,
     proxied: proxied,
     ensureBridge: ensureBridge,
     listSources: listSources,

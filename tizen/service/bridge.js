@@ -11,6 +11,7 @@
  *                                                         -> {statusCode, url, headers, body}
  *   POST /open?k=            {url, headers, probe}        -> {path} of the proxied stream
  *                            {urls, headers}              -> {paths}, for a page of posters
+ *                            {list, base, headers}        -> {path} of a playlist a page put together itself
  *   GET  /s/<token>/<session>/<base64url of the URL>/_.<ext>   the stream itself (HLS playlists rewritten)
  *
  * It listens on 127.0.0.1 only, needs the token everywhere and never connects to loopback or LAN addresses.
@@ -635,6 +636,12 @@ function serveStream(req, res, parts) {
   var session = state.sessions[parts[3]];
   if (!session) { sendError(res, 404, 'Phiên phát đã hết'); return; }
   session.used = Date.now();
+  if (session.list && parts[4] === 'list') {
+    var made = toBuffer(rewritePlaylist(session.list, session.base, parts[3]), 'utf8');
+    res.writeHead(200, { 'Content-Type': MIME.m3u8, 'Content-Length': made.length, 'Access-Control-Allow-Origin': '*', 'Cache-Control': 'no-cache' });
+    res.end(req.method === 'HEAD' ? undefined : made);
+    return;
+  }
   var target = b64urlDecode(parts[4]);
   var name = parts.slice(5).join('/');
   if (name && name.indexOf('_.') !== 0) {
@@ -877,6 +884,14 @@ function handle(req, res) {
 function openStream(v, res) {
   var list = Array.isArray(v.urls) ? v.urls : [v.url];
   var i;
+  if (typeof v.list === 'string') {
+    if (!/^\s*#EXTM3U/.test(v.list) || (v.base && !/^https?:\/\//i.test(v.base))) { sendError(res, 400, 'Địa chỉ không hợp lệ'); return; }
+    dropOldSessions();
+    var own = (++state.sessionSeq).toString(36) + crypto.randomBytes(4).toString('hex');
+    state.sessions[own] = { headers: v.headers || {}, used: Date.now(), list: v.list, base: String(v.base || '') };
+    sendJson(res, 200, { path: '/s/' + state.token + '/' + own + '/list/_.m3u8', ext: 'm3u8' });
+    return;
+  }
   for (i = 0; i < list.length; i++) {
     list[i] = String(list[i] || '').trim();
     if (!/^https?:\/\//i.test(list[i])) { sendError(res, 400, 'Địa chỉ không hợp lệ'); return; }
