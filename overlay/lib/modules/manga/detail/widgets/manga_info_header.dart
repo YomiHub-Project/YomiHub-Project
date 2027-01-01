@@ -586,20 +586,30 @@ class _MangaInfoHeaderState extends ConsumerState<MangaInfoHeader> {
   bool _openingWeb = false;
 
   Future<void> _openWebView() async {
+    if (_openingWeb) return;
     final manga = widget.manga;
-    final source = getSource(manga.lang!, manga.source!, manga.sourceId);
-    final baseUrl = source?.baseUrl;
-    if (source == null || baseUrl == null || manga.link == null) return;
+    final source = getSource(
+      manga.lang!,
+      manga.source!,
+      manga.sourceId,
+      installedOnly: true,
+    );
+    final baseUrl = source?.baseUrl ?? '';
+    if (source == null || baseUrl.isEmpty || manga.link == null) return;
     setState(() => _openingWeb = true);
-    final url = await mangaWebUrl(ref, manga, baseUrl);
+    final String url;
+    try {
+      url = await mangaWebUrl(ref, manga, baseUrl);
+    } finally {
+      if (mounted) setState(() => _openingWeb = false);
+    }
     if (!mounted) return;
-    setState(() => _openingWeb = false);
     context.push(
       "/mangawebview",
       extra: {
         'url': url,
         'sourceId': source.id.toString(),
-        'title': manga.name!,
+        'title': manga.name ?? '',
       },
     );
   }

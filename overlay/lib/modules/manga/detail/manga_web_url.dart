@@ -6,10 +6,31 @@ import 'package:mangayomi/utils/extensions/string_extensions.dart';
 
 /// Joins a site address and a path with exactly one "/" between them.
 String joinSiteUrl(String baseUrl, String path) {
-  final base = baseUrl.endsWith('/')
-      ? baseUrl.substring(0, baseUrl.length - 1)
-      : baseUrl;
+  final base = baseUrl.trim().replaceFirst(RegExp(r'/+$'), '');
   return path.startsWith('/') ? '$base$path' : '$base/$path';
+}
+
+/// Page of [link] on the site [baseUrl]. A link that is only a site address,
+/// without a page, gives the home page.
+String sitePageUrl(String baseUrl, String link) {
+  final path = link.trim().getUrlWithoutDomain;
+  if (path.isEmpty || path.startsWith(RegExp('https?://', caseSensitive: false))) {
+    return joinSiteUrl(baseUrl, '/');
+  }
+  return joinSiteUrl(baseUrl, path);
+}
+
+/// Address of a link found inside a page: full links stay as they are, the
+/// others are read from the page [pageUrl]. Null when there is nothing to open.
+String? linkInPage(String pageUrl, String href) {
+  final link = href.trim();
+  if (link.isEmpty || link.startsWith('#')) return null;
+  final uri = Uri.tryParse(link);
+  if (uri == null || uri.hasScheme) return link;
+  final page = Uri.tryParse(pageUrl);
+  return page != null && page.hasScheme
+      ? page.resolveUri(uri).toString()
+      : link;
 }
 
 /// Address the WebView button opens for [manga].
@@ -30,5 +51,5 @@ Future<String> mangaWebUrl(WidgetRef ref, Manga manga, String baseUrl) async {
   } catch (_) {
     // Details unavailable: the address known so far is still the best guess.
   }
-  return joinSiteUrl(baseUrl, link.getUrlWithoutDomain);
+  return sitePageUrl(baseUrl, link);
 }

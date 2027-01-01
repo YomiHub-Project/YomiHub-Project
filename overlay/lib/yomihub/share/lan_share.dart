@@ -54,6 +54,23 @@ class YomiLanShare {
     currentMedia = (title, link, type);
   }
 
+  /// Sanitizes an uploaded filename so path traversal segments (`.`, `..`,
+  /// `/`, `\`) and illegal/control characters cannot escape [receiveDir].
+  @visibleForTesting
+  static String sanitizeUploadName(String? raw, {int? nowMs}) {
+    final fallback = 'tep_${nowMs ?? DateTime.now().millisecondsSinceEpoch}';
+    if (raw == null) return fallback;
+    final base = raw.split(RegExp(r'[/\\]')).last;
+    final cleaned = base
+        .replaceAll(RegExp(r'[\x00-\x1f\x7f\\/:*?"<>|]'), '_')
+        .trim()
+        .replaceAll(RegExp(r'[. ]+$'), '');
+    if (cleaned.isEmpty || RegExp(r'^\.+$').hasMatch(cleaned)) {
+      return fallback;
+    }
+    return cleaned;
+  }
+
   bool get isRunning => _server != null;
   int get port => _server?.port ?? httpPort;
 
@@ -284,8 +301,7 @@ class YomiLanShare {
         res.contentLength = await f.length();
         await res.addStream(f.openRead());
       } else if (action == 'upload' && (r.method == 'PUT' || r.method == 'POST')) {
-        var name = p.basename(r.uri.queryParameters['name'] ?? 'tep_${DateTime.now().millisecondsSinceEpoch}');
-        name = name.replaceAll(RegExp(r'[\\/:*?"<>|]'), '_');
+        final name = sanitizeUploadName(r.uri.queryParameters['name']);
         final dir = await receiveDir();
         var out = File(p.join(dir.path, name));
         var n = 1;

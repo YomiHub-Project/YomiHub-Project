@@ -184,7 +184,11 @@ class _MangaDetailsViewState extends ConsumerState<MangaDetailsView> {
       // system navigation bar.
       bottomNavigationBar: Consumer(
         builder: (context, ref, child) {
-          final chaptersList = ref.watch(chaptersListttStateProvider);
+          final mangaId = widget.manga.id;
+          if (mangaId == null) return const _NoAction();
+          final chaptersList = ref.watch(
+            chaptersListttStateProvider(mangaId: mangaId),
+          );
           final isExtended = ref.watch(isExtendedStateProvider);
           return ref.watch(isLongPressedStateProvider)
               ? const _NoAction()

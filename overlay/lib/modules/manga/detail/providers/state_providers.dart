@@ -351,7 +351,7 @@ class ChapterSetDownloadState extends _$ChapterSetDownloadState {
 @riverpod
 class ChaptersListttState extends _$ChaptersListttState {
   @override
-  List<Chapter> build() {
+  List<Chapter> build({required int mangaId}) {
     return [];
   }
 

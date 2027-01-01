@@ -1020,6 +1020,8 @@
       var asked = state.metaSec;
       state.metaSec = null;
       if (typeof asked === 'number') {
+        /* another server may hold a shorter cut: never land on its end */
+        if (isFinite(v.duration) && v.duration > 1) asked = Math.min(asked, v.duration - 0.5);
         if (asked > 0) { try { v.currentTime = asked; } catch (eAsk) {} }
         startVideo(v);
         updateHud();

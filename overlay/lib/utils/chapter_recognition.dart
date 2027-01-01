@@ -21,7 +21,7 @@ class ChapterRecognition {
     unicode: true,
   );
   static final _episodeKeyword = RegExp(
-    "$_start(?:folge|[eé]pis[oó]d(?:e|io)|cap[ií]tulo|cap\\.|[eé]p"
+    "$_start(?:folge|[eé]pis[oó]d(?:e|io)|cap[ií]tulo|cap\\.|[eé]p[is]?"
     // "e" and a bare "cap" only right after a season ("T2 E5", "T2 Cap 3"):
     // "The Red Cap 2" is not chapter 2.
     r"|[ts][.:]?\s*[0-9]+[\s.:/]*(?:e|cap))"
@@ -32,8 +32,15 @@ class ChapterRecognition {
   // chương" (medal) is not a chapter.
   static final _chNotation = RegExp(
     r"(?:(?<![\p{L}\p{M}])ch\.|"
-    "$_start(?<!huy )(?:chapter|chap|chương|chuong))"
+    "$_start(?<!huy )(?:chapter|chapitre|chap|chương|chuong))"
     r"[\s.:]*([0-9]+)(\.[0-9]+)?(\.?[a-z]+)?",
+    unicode: true,
+  );
+  // "Tomo 3 Cap 12": tried after "chapter", so "Chapter 10: The Red Cap 2"
+  // stays 10; "Tập 10: Cap 2" stays 10 too.
+  static final _bareCap = RegExp(
+    "$_start(?<!$_start(?:tập|tap)\\s*[0-9]+[^0-9]*)cap"
+    r"\s*([0-9]+)(\.[0-9]+)?(\.?[a-z]+)?",
     unicode: true,
   );
   static final _bareNumber = RegExp(r"([0-9]+)(\.[0-9]+)?(\.?[a-z]+)?");
@@ -135,6 +142,9 @@ class ChapterRecognition {
   double? _extractNumber(String name) {
     final chMatch = _chNotation.firstMatch(name);
     if (chMatch != null) return _fromMatch(chMatch);
+
+    final capMatch = _bareCap.firstMatch(name);
+    if (capMatch != null) return _fromMatch(capMatch);
 
     final numMatch = _bareNumber.firstMatch(name);
     if (numMatch != null) return _fromMatch(numMatch);

@@ -15,6 +15,7 @@ import 'package:mangayomi/modules/library/providers/library_filter_provider.dart
 import 'package:mangayomi/modules/library/providers/local_archive.dart';
 import 'package:mangayomi/modules/manga/detail/chapter_bulk_actions.dart';
 import 'package:mangayomi/modules/manga/detail/detail_overflow_actions.dart';
+import 'package:mangayomi/modules/manga/detail/merged_sources_stamp.dart';
 import 'package:mangayomi/modules/manga/detail/providers/isar_providers.dart';
 import 'package:mangayomi/modules/manga/detail/providers/state_providers.dart';
 import 'package:mangayomi/modules/manga/detail/tv/tv_anime_detail_view.dart';
@@ -87,7 +88,7 @@ class _MangaDetailViewState extends ConsumerState<MangaDetailView>
   void didUpdateWidget(covariant MangaDetailView oldWidget) {
     super.didUpdateWidget(oldWidget);
     if (oldWidget.manga?.id != widget.manga?.id) {
-      _sourcesCacheStamp = -1;
+      _sourcesCacheStamp = null;
       _shownUnrecognizedNotice = false;
     }
   }
@@ -119,11 +120,11 @@ class _MangaDetailViewState extends ConsumerState<MangaDetailView>
   bool _shownUnrecognizedNotice = false;
   String? _selectedMergedSource;
 
-  /// The published list is shared by all detail screens, so compare with what is
-  /// there now: another title may have replaced it while this screen was covered.
+  /// The published list is scoped by [mangaId], so compare with what is there
+  /// now to avoid scheduling redundant `set()` calls on pure UI rebuilds.
   /// By identity, because selection works on the very objects shown in the rows.
-  bool _publishedChaptersChanged(List<Chapter> chapters) {
-    final now = ref.read(chaptersListttStateProvider);
+  bool _publishedChaptersChanged(int mangaId, List<Chapter> chapters) {
+    final now = ref.read(chaptersListttStateProvider(mangaId: mangaId));
     if (now.length != chapters.length) return true;
     for (var i = 0; i < now.length; i++) {
       if (!identical(now[i], chapters[i])) return true;
@@ -134,18 +135,14 @@ class _MangaDetailViewState extends ConsumerState<MangaDetailView>
   /// 0.4.3 (sheet "Merge"): source picker under "Đề xuất / Liên quan".
   /// Built from one pass over the chapters, cached until the list changes.
   Map<String, String> _sourcesCache = const {};
-  int _sourcesCacheStamp = -1;
+  int? _sourcesCacheStamp;
 
   Map<String, String> _mergedSources([List<Chapter>? sourceChapters]) {
     final manga = widget.manga!;
     final list = sourceChapters ?? manga.chapters.toList();
-    final firstId = list.isEmpty ? null : list.first.id;
-    final lastId = list.isEmpty ? null : list.last.id;
-    final stamp = Object.hash(
-      manga.id,
-      list.length,
-      firstId,
-      lastId,
+    final stamp = mergedSourcesCacheStamp(
+      manga,
+      list,
       YomiPrefs.changes.value,
     );
     if (stamp == _sourcesCacheStamp) return _sourcesCache;
@@ -340,8 +337,11 @@ class _MangaDetailViewState extends ConsumerState<MangaDetailView>
                   )
                   .toList();
             }
-            if (_publishedChaptersChanged(chapters)) {
-              ref.read(chaptersListttStateProvider.notifier).set(chapters);
+            final mangaId = widget.manga!.id!;
+            if (_publishedChaptersChanged(mangaId, chapters)) {
+              ref
+                  .read(chaptersListttStateProvider(mangaId: mangaId).notifier)
+                  .set(chapters);
             }
             if (shouldCheckUnrecognized) {
               _notifyUnrecognizedChapterNumbers(result.unrecognizedChapterCount);
@@ -420,15 +420,19 @@ class _MangaDetailViewState extends ConsumerState<MangaDetailView>
                   SizedBox(
                     width: context.width(0.5),
                     height: context.height(1),
-                    child: SingleChildScrollView(
-                      child: MangaInfoHeader(
-                        manga: widget.manga!,
-                        isLocalArchive: isLocalArchive,
-                        titleDescription: widget.titleDescription!,
-                        action: widget.action!,
-                        chapterLength: chapters.length,
-                        missingChapterCount: missingChapterCount,
-                        sourceSelector: _mergedSourceSelector(mergedSources),
+                    // Keeps the cover side from being painted again with every
+                    // frame of the chapter list next to it.
+                    child: RepaintBoundary(
+                      child: SingleChildScrollView(
+                        child: MangaInfoHeader(
+                          manga: widget.manga!,
+                          isLocalArchive: isLocalArchive,
+                          titleDescription: widget.titleDescription!,
+                          action: widget.action!,
+                          chapterLength: chapters.length,
+                          missingChapterCount: missingChapterCount,
+                          sourceSelector: _mergedSourceSelector(mergedSources),
+                        ),
                       ),
                     ),
                   ),

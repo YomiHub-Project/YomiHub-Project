@@ -87,6 +87,14 @@ void main() {
       'Part 1 - Ep: 5': (0, 5.0),
       'T2 Ép. 3': (2, 3.0),
       'Cap. 7': (0, 7.0),
+      'Tomo 3 Cap 12': (0, 12.0),
+      'Parte 2 - Cap 12': (0, 12.0),
+      '2024 - Cap 5': (0, 5.0),
+      'Vol. 1 - Cap 10': (0, 10.0),
+      'Temporada 2 - Parte 1 - Cap 3': (2, 3.0),
+      'Tập 10: Cap 2': (0, 10.0),
+      'Part 2 - Eps 12': (0, 12.0),
+      'Tome 2 Chapitre 5': (0, 5.0),
     };
     for (final e in names.entries) {
       test(e.key, () => expect(rec.rawSeasonAndNumber('Demo', e.key), e.value));

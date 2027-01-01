@@ -1,6 +1,7 @@
 import 'package:mangayomi/yomihub/ui/yh_on_accent.dart';
 import 'dart:ui' as ui;
 
+import 'package:bot_toast/bot_toast.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
@@ -299,15 +300,22 @@ class _TvAnimeDetailViewState extends ConsumerState<TvAnimeDetailView> {
     final baseUrl = source?.baseUrl;
     if (source == null || baseUrl == null || manga.link == null) return;
     _openingWeb = true;
-    final url = await mangaWebUrl(ref, manga, baseUrl);
-    _openingWeb = false;
+    // The button itself shows nothing while the details are still loading.
+    final closeWait = BotToast.showLoading();
+    final String url;
+    try {
+      url = await mangaWebUrl(ref, manga, baseUrl);
+    } finally {
+      closeWait();
+      _openingWeb = false;
+    }
     if (!mounted) return;
     context.push(
       '/mangawebview',
       extra: {
         'url': url,
         'sourceId': source.id.toString(),
-        'title': manga.name!,
+        'title': manga.name ?? '',
       },
     );
   }

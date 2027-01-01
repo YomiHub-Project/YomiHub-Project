@@ -22,4 +22,11 @@ void main() {
     expect(readableError('at native'), 'at native');
     expect(readableError(null), '');
   });
+
+  test('async and constructor frames go too', () {
+    expect(
+      readableError('Error: Hỏng rồi\n    at async run (<eval>:12:1)\n    at new Promise (<anonymous>)'),
+      'Hỏng rồi',
+    );
+  });
 }

@@ -83,7 +83,10 @@
       if (!mine()) return;
       if (run.sec > 0 && v.duration > 1) {
         if (v.readyState < 1) return;  /* too early to move; loadedmetadata comes next */
-        try { v.currentTime = Math.min(run.sec, v.duration - 1); } catch (e) {}
+        try { v.currentTime = Math.min(run.sec, v.duration - 1); } catch (e) {
+          run.tries = (run.tries || 0) + 1;
+          if (run.tries < 4) return;  /* not ready to move yet: the next tick tries again */
+        }
         run.sec = 0;
       } else if (v.duration === Infinity || (v.duration > 0 && v.duration <= 1)) {
         run.sec = 0;  /* live, or too short: no place to go back to. NaN waits for durationchange */
@@ -93,7 +96,9 @@
     v.addEventListener('durationchange', begin);
     if (v.readyState >= 1) begin();
     v.addEventListener('timeupdate', function () {
-      if (!mine() || run.sec > 0) return;
+      if (!mine()) return;
+      if (run.sec > 0) begin();
+      if (run.sec > 0) return;
       if (!run.filled && v.currentTime > 0 && !v.paused) {
         run.filled = true;
         fill(found.chain);

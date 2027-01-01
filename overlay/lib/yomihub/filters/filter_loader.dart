@@ -1,5 +1,7 @@
 import 'dart:async';
 
+import 'package:flutter/foundation.dart' show visibleForTesting;
+
 import 'package:mangayomi/eval/lib.dart';
 import 'package:mangayomi/models/source.dart';
 import 'package:mangayomi/services/get_filter_list.dart';
@@ -22,13 +24,37 @@ class YomiFilterLoader {
   static Future<({List<dynamic>? filters, String? error})> loadAll(
     Source source,
     List<dynamic> current,
-  ) async {
+  ) => loadAllWith(
+    source,
+    current,
+    supportsRefresh: YomiFilterRefresh.supports,
+    loadRefresh: (s) => YomiFilterRefresh.load(s, force: true),
+    loadDirect: (s) async {
+      invalidateExtensionService(s.id);
+      await Future<void>.delayed(Duration.zero);
+      return await Future(() => getFilterList(source: s));
+    },
+    lastErrorOf: (id) => YomiFilterRefresh.lastError[id],
+    needsLoadFn: YomiFilterRefresh.needsLoad,
+  );
+
+  @visibleForTesting
+  static Future<({List<dynamic>? filters, String? error})> loadAllWith(
+    Source source,
+    List<dynamic> current, {
+    required bool Function(Source source) supportsRefresh,
+    required Future<List<dynamic>?> Function(Source source) loadRefresh,
+    required Future<List<dynamic>> Function(Source source) loadDirect,
+    required String? Function(int? id) lastErrorOf,
+    required bool Function(List<dynamic> filters) needsLoadFn,
+    Duration refreshTimeout = const Duration(seconds: 90),
+    Duration directTimeout = const Duration(seconds: 30),
+  }) async {
     Object? err;
     List<dynamic>? out;
     try {
-      if (YomiFilterRefresh.supports(source)) {
-        out = await YomiFilterRefresh.load(source, force: true)
-            .timeout(const Duration(seconds: 90), onTimeout: () => null);
+      if (supportsRefresh(source)) {
+        out = await loadRefresh(source).timeout(refreshTimeout);
         if (out != null && out.isEmpty) {
           // 0.2.3: the extension has no filters. 0.5.7: INFO line, not a failure.
           AppLogger.logOnce(
@@ -43,28 +69,32 @@ class YomiFilterLoader {
           // 0.6.1: tiện ích tải Thể loại từ chính trang nguồn (KeiSource
           // fetchFilterData) – trang bị nhà mạng chặn (DamCoNuong 19/11:
           // DNS NXDOMAIN + TLS bị cắt) thì không nạp được → nói rõ cách xử lý.
-          err = YomiFilterRefresh.lastError[source.id] ??
+          err = lastErrorOf(source.id) ??
               tr('tiện ích không trả về danh sách bộ lọc (sau 3 lần thử) – danh sách thể loại được tải từ trang nguồn, nếu trang không vào được (bị chặn/lỗi mạng) hãy bật VPN/Tor cho tiện ích này rồi bấm "Đặt lại"');
         }
       } else {
         // JS / Dart / Aidoku / LNReader: build the list again from a fresh
         // service (a cached one may hold a list made before the site answered)
-        invalidateExtensionService(source.id);
-        await Future<void>.delayed(Duration.zero);
-        out = await Future(() => getFilterList(source: source))
-            .timeout(const Duration(seconds: 30));
-        if (out.isEmpty) out = null; // the extension has no filters
+        out = await loadDirect(source).timeout(directTimeout);
+        if (out.isEmpty) {
+          AppLogger.logOnce(
+            'filter_none:${source.id}',
+            '[Bộ lọc] "${source.name}" (${source.lang}, ${source.sourceCodeLanguage.name}) không có bộ lọc',
+            logLevel: LogLevel.info,
+          );
+          return (filters: null, error: null);
+        }
       }
     } on TimeoutException {
       err = tr('hết thời gian chờ');
     } catch (e) {
       err = e;
     }
-    if (out != null && YomiFilterRefresh.needsLoad(out)) {
+    if (out != null && needsLoadFn(out)) {
       // 0.6.2: còn bộ lọc khác dùng được → hiện chúng + cảnh báo thể loại
-      final usable = out.where((f) => !YomiFilterRefresh.needsLoad([f])).isNotEmpty;
+      final usable = out.where((f) => !needsLoadFn([f])).isNotEmpty;
       if (usable) {
-        final why = YomiFilterRefresh.lastError[source.id] ?? tr('thể loại chưa tải');
+        final why = lastErrorOf(source.id) ?? tr('thể loại chưa tải');
         AppLogger.logOnce(
           'filter_partial:${source.id}',
           '[Bộ lọc] "${source.name}" (${source.lang}, ${source.sourceCodeLanguage.name}): '
@@ -81,7 +111,7 @@ class YomiFilterLoader {
       err ??= tr('bộ lọc vẫn chỉ là dòng "Tap Reset to load filters"');
       out = null;
     }
-    if (out == null && current.isNotEmpty && !YomiFilterRefresh.needsLoad(current)) {
+    if (out == null && current.isNotEmpty && !needsLoadFn(current)) {
       AppLogger.logOnce(
         'filter_fallback:${source.id}',
         '[Bộ lọc] "${source.name}" sử dụng bộ lọc đã lưu (tải mới không thành công: $err)',

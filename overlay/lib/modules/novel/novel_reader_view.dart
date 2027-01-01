@@ -1,3 +1,4 @@
+import 'package:mangayomi/modules/manga/detail/manga_web_url.dart';
 import 'package:mangayomi/modules/more/settings/appearance/providers/app_font_family.dart';
 import 'package:mangayomi/modules/more/settings/browse/providers/browse_state_provider.dart';
 import 'package:mangayomi/yomihub/i18n/yomi_tr.dart';
@@ -1723,9 +1724,10 @@ class _NovelWebViewState extends ConsumerState<NovelWebView>
                 manga.sourceId,
                 installedOnly: true,
               )!;
-              final url = chapter.url!.startsWith('/')
-                  ? '${source.baseUrl}/${chapter.url!}'
-                  : chapter.url!;
+              final url =
+                  linkInPage('${source.baseUrl ?? ''}/', chapter.url ?? '') ??
+                  source.baseUrl ??
+                  '';
               if (Platform.isLinux) {
                 final uri = Uri.parse(url);
                 await launchUrl(
@@ -2557,9 +2559,18 @@ class _NovelWebViewState extends ConsumerState<NovelWebView>
         ),
       ],
       onLinkTap: (url, attributes, element) {
-        if (url != null) {
-          context.push("/mangawebview", extra: {'url': url, 'title': url});
-        }
+        if (url == null) return;
+        final manga = widget.chapter.manga.value;
+        final baseUrl = manga?.source == null || manga?.lang == null
+            ? null
+            : getSource(manga!.lang!, manga.source!, manga.sourceId)?.baseUrl;
+        final page = linkInPage(
+          '${baseUrl ?? ''}/',
+          widget.chapter.url ?? '',
+        );
+        final link = linkInPage(page ?? '${baseUrl ?? ''}/', url);
+        if (link == null) return;
+        context.push("/mangawebview", extra: {'url': link, 'title': link});
       },
     );
   }

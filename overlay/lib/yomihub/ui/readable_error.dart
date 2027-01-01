@@ -14,7 +14,7 @@ String readableError(Object? error) {
 }
 
 // "at run (<eval>:12:13809)", "at <anonymous> (<input>:3)", "at native"
-final _frame = RegExp(r'^\s*at\s+(?:\S+\s+)?\(?(?:<[^>]+>|native)[^)]*\)?\s*$');
+final _frame = RegExp(r'^\s*at\s+(?:(?:async|new)\s+)?(?:\S+\s+)?\(?(?:<[^>]+>|native)[^)]*\)?\s*$');
 
 // "Exception: ", "Error: ", then the script's entry point: "chap: ", "toc: "…
 final _prefix = RegExp(

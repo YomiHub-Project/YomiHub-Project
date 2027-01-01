@@ -12,10 +12,10 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:mangayomi/eval/model/m_bridge.dart';
 import 'package:mangayomi/models/manga.dart';
+import 'package:mangayomi/modules/manga/detail/manga_web_url.dart';
 import 'package:mangayomi/modules/manga/detail/providers/export_metadata.dart';
 import 'package:mangayomi/modules/widgets/category_selection_dialog.dart';
 import 'package:mangayomi/providers/l10n_providers.dart';
-import 'package:mangayomi/utils/extensions/string_extensions.dart';
 import 'package:mangayomi/utils/headers.dart';
 import 'package:mangayomi/utils/share.dart';
 import 'package:mangayomi/utils/utils.dart';
@@ -50,14 +50,10 @@ Future<void> handleDetailOverflowAction({
         installedOnly: true,
       );
       if (source == null) return;
-      final url = "${source.baseUrl}${manga.link!.getUrlWithoutDomain}";
       final box = context.findRenderObject() as RenderBox?;
-      shareOrCopy(
-        ShareParams(
-          text: url,
-          sharePositionOrigin: box!.localToGlobal(Offset.zero) & box.size,
-        ),
-      );
+      final origin = box!.localToGlobal(Offset.zero) & box.size;
+      final url = await mangaWebUrl(ref, manga, source.baseUrl ?? '');
+      shareOrCopy(ShareParams(text: url, sharePositionOrigin: origin));
       break;
     case 3:
       context.push("/migrate", extra: manga);

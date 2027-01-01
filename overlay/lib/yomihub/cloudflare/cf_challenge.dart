@@ -59,6 +59,14 @@ class YomiCf {
   static String _key(String host) =>
       host.startsWith('www.') ? host.substring(4) : host;
 
+  /// Normalized host key for [url], or `null` if [url] is malformed or has no host.
+  @visibleForTesting
+  static String? hostKeyForUrl(String url) {
+    final parsed = Uri.tryParse(url.trim());
+    if (parsed == null || parsed.host.trim().isEmpty) return null;
+    return _key(parsed.host.trim().toLowerCase());
+  }
+
   /// User-Agent that solved the challenge for [host] (or a parent domain).
   static String? uaFor(String host) {
     var h = _key(host);
@@ -251,7 +259,15 @@ class YomiCf {
     bool manual = false,
     bool background = false,
   }) {
-    final host = _key(Uri.parse(url).host);
+    final host = hostKeyForUrl(url);
+    if (host == null) {
+      AppLogger.logOnce(
+        'cf-bad-url',
+        '[Cloudflare] URL không hợp lệ, bỏ qua xác minh',
+        logLevel: LogLevel.warning,
+      );
+      return Future.value(false);
+    }
     final running = _inflight[host];
     if (running != null) return running;
     if (manual) {
