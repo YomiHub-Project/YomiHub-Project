@@ -32,3 +32,13 @@ log(){ A shell "cat /sdcard/YomiHub/YomiHub-log.txt 2>/dev/null || cat /sdcard/A
 # ve_tab: quay lai toi khi thay thanh tab duoi; tab <1..7>
 ve_tab(){ for k in 1 2 3 4 5; do nhans "Tab 7 trong" | grep -q . && return 0; back || return 1; sleep 1.5; done; return 1; }
 tab(){ ve_tab && tap $((77+(${1}-1)*154)) 1752; sleep 2; }
+# mo <ten PRIVATE> <ten ra> [y1 y2]: lam mo manh vung hinh y1..y2 (ty le 0-1) roi luu anh nho de xem
+lammo(){ python - "$EVA" "$@" <<'P'
+import sys
+from PIL import Image,ImageFilter
+ev,a,b,*r=sys.argv[1:]; i=Image.open(f'{ev}/{a}.png').convert('RGB'); w,h=i.size; z=[float(x) for x in r] or [0,1]
+for k in range(0,len(z),2):
+    q=(0,int(h*z[k]),w,int(h*z[k+1])); p=i.crop(q); s=p.resize((max(1,p.width//60),max(1,p.height//60))).resize(p.size).filter(ImageFilter.GaussianBlur(30)); i.paste(s,q)
+i.save(f'{ev}/{b}.png'); i.thumbnail((700,900)); i.save(f'{ev}/nho.png')
+P
+}
