@@ -227,24 +227,43 @@ function __vbTranspile(src) {
   // 0.7.7 (log 01/01/2027, 210CB "not a function" in fetchHtml): a request kept
   // in a variable – `var req = Http.get(u).headers(h); var doc = req.html();`.
   // `req.html()` is a network call as much as the one-line chain is, and
-  // without the await `doc` was a Promise. Name → functions that declare it.
-  const httpVars = new Map();
+  // without the await `doc` was a Promise.
+  // Names are resolved to the function that declares them, so a parameter or
+  // local of the same name elsewhere is left alone.
+  const declares = fns.map((f) => {
+    const names = new Set();
+    for (let k = f.head; k < f.bodyOpen; k++) {
+      if (isId(k) && k !== f.head && (isP(k - 1, "(") || isP(k - 1, ","))) names.add(T[k].v);
+    }
+    if (f.arrow && isId(f.head) && isP(f.head + 1, "=>")) names.add(T[f.head].v);
+    return names;
+  });
+  for (let k = 0; k < N; k++) {
+    if (!(isId(k, "var") || isId(k, "let") || isId(k, "const")) || isP(k - 1, ".") || owner[k] < 0) continue;
+    for (let j = k + 1; isId(j); ) { // `var a = 1, b = 2`
+      declares[owner[k]].add(T[j].v);
+      const e = exprEnd(j);
+      if (!isP(e, ",")) break;
+      j = e + 1;
+    }
+  }
+  function scopeOf(k) { // function declaring the name at token k, -1 = the script
+    let fi = owner[k], guard = 0;
+    while (fi >= 0 && !declares[fi].has(T[k].v) && guard++ < 200) fi = owner[fns[fi].head];
+    return fi;
+  }
+  const httpVars = new Set();
   for (let k = 2; k < N; k++) {
-    if (!isId(k, "Http") || !isP(k - 1, "=") || !isId(k - 2) || isP(k - 3, ".")) continue;
-    const nm = T[k - 2].v;
-    if (!httpVars.has(nm)) httpVars.set(nm, new Set());
-    httpVars.get(nm).add(owner[k]);
+    if (!isId(k, "Http")) continue;
+    let e = k - 1;
+    while (isP(e, "(")) e--; // `r = (Http.get(u))`
+    while (isP(e, "=") && isId(e - 1) && !isP(e - 2, ".")) { // `a = b = Http.get(u)`
+      httpVars.add(scopeOf(e - 1) + ":" + T[e - 1].v);
+      e -= 2;
+    }
   }
   function isHttpVar(k) {
-    if (!isId(k)) return false;
-    const where = httpVars.get(T[k].v);
-    if (!where) return false;
-    // the same function, or one around it
-    for (const fi of where) {
-      if (fi < 0 || fi === owner[k]) return true;
-      if (k >= fns[fi].bodyOpen && k <= fns[fi].bodyClose) return true;
-    }
-    return false;
+    return isId(k) && httpVars.size > 0 && httpVars.has(scopeOf(k) + ":" + T[k].v);
   }
 
   // ---- call sites: {fi (owner), start (token), end (token of closing paren), kind, nameDep, cbFn, propTok}
@@ -272,7 +291,7 @@ function __vbTranspile(src) {
         continue;
       }
       // java.lang.Thread.sleep(ms) / Thread.sleep(ms)
-      if (pt.v === "sleep" && (isId(start, "java") || isId(start, "Thread"))) {
+      if (pt.v === "sleep" && isId(prev - 2, "Thread")) {
         calls.push({ fi: owner[k], start, end: close, kind: "prim" });
         continue;
       }

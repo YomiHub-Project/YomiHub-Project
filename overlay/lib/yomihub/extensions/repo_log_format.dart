@@ -139,6 +139,22 @@ final RegExp _networkPattern = RegExp(
     );
   }
 
+  if (msg.contains('Repository removed (remembered)')) {
+    return (
+      kind: RepoFailureKind.http,
+      httpStatus: null,
+      shortReason: 'đã ngừng (bỏ qua)',
+    );
+  }
+
+  if (msg.contains('Invalid repository index (remembered)')) {
+    return (
+      kind: RepoFailureKind.format,
+      httpStatus: null,
+      shortReason: 'định dạng sai (bỏ qua)',
+    );
+  }
+
   final httpMatch = _httpStatusPattern.firstMatch(msg) ??
       (error is HttpException ? _bareHttpCodePattern.firstMatch(msg) : null);
   if (httpMatch != null) {

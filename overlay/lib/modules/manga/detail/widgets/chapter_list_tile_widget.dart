@@ -1,3 +1,5 @@
+import 'dart:async';
+
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
@@ -62,6 +64,7 @@ class ChapterListTileWidget extends ConsumerWidget {
       dismissDirection = DismissDirection.horizontal;
     }
 
+    StateSetter? redraw;
     return Dismissible(
       key: ValueKey('chapter_swipe_${chapter.id}'),
       direction: dismissDirection,
@@ -69,7 +72,10 @@ class ChapterListTileWidget extends ConsumerWidget {
         final action = direction == DismissDirection.startToEnd
             ? swipeStartAction
             : swipeEndAction;
-        await _performSwipeAction(action, context, ref);
+        // Read and bookmark change the chapter before it is saved: the row
+        // shows it now and snaps back without waiting for the save.
+        unawaited(_performSwipeAction(action, context, ref));
+        redraw?.call(() {});
         return false; // Don't dismiss, snap back
       },
       background: _buildSwipeBackground(
@@ -82,7 +88,10 @@ class ChapterListTileWidget extends ConsumerWidget {
         context,
         Alignment.centerRight,
       ),
-      child: Material(
+      child: StatefulBuilder(
+        builder: (context, setRow) {
+          redraw = setRow;
+          return Material(
         color: chapterList.contains(chapter)
             ? context.primaryColor.withValues(alpha: 0.4)
             : (chapter.isFiller ?? false)
@@ -273,6 +282,8 @@ class ChapterListTileWidget extends ConsumerWidget {
             ),
           ),
         ),
+      );
+        },
       ),
     );
   }

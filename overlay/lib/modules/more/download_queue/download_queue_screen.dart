@@ -9,6 +9,7 @@ import 'package:mangayomi/repositories/chapter_repository.dart';
 import 'package:mangayomi/repositories/download_repository.dart';
 import 'package:mangayomi/models/download.dart';
 import 'package:mangayomi/modules/manga/detail/widgets/custom_floating_action_btn.dart';
+import 'package:mangayomi/modules/manga/download/providers/download_gate.dart';
 import 'package:mangayomi/modules/manga/download/providers/download_provider.dart';
 import 'package:mangayomi/providers/l10n_providers.dart';
 import 'package:mangayomi/services/download_manager/download_queue_order.dart';
@@ -84,7 +85,7 @@ class _DownloadQueueScreenState extends ConsumerState<DownloadQueueScreen> {
         final entries = DownloadQueueOrder.sorted(valid);
         return Scaffold(
           appBar: AppBar(
-            actions: const [_SaviorAction()],
+            actions: const [_PauseAction(), _SaviorAction()],
             title: Row(
               children: [
                 Text(l10n.download_queue),
@@ -298,6 +299,23 @@ class _DownloadQueueScreenState extends ConsumerState<DownloadQueueScreen> {
   }
 }
 
+
+/// Pauses the queue after the download in progress, or resumes it.
+class _PauseAction extends StatelessWidget {
+  const _PauseAction();
+
+  @override
+  Widget build(BuildContext context) => ValueListenableBuilder<bool>(
+    valueListenable: downloadsPaused,
+    builder: (context, paused, _) => IconButton(
+      tooltip: paused ? tr('Tiếp tục') : tr('Tạm dừng'),
+      icon: Icon(
+        paused ? Icons.play_circle_outline : Icons.pause_circle_outline,
+      ),
+      onPressed: () => DownloadGate.instance.setPaused(!paused),
+    ),
+  );
+}
 
 /// YomiHub 0.1.5: Savior (web video/audio downloads) next to the queue.
 class _SaviorAction extends StatelessWidget {

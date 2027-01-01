@@ -7,11 +7,18 @@ import 'package:mangayomi/utils/log/logger.dart';
 import 'dart:async';
 import 'dart:math';
 
+import 'package:flutter/foundation.dart';
+
 import 'package:mangayomi/models/chapter.dart';
 import 'package:mangayomi/repositories/download_repository.dart';
 import 'package:mangayomi/services/download_manager/download_queue_order.dart';
 
 final _scheduledDownloadIds = <int>{};
+
+/// Whether the download queue is paused (0.7.7, after Mangayomi 0.9.96). The
+/// download already running finishes; the others wait in the gate, in queue
+/// order, until it is resumed. Not kept over a restart.
+final downloadsPaused = ValueNotifier<bool>(false);
 
 bool isDownloadScheduled(int? id) => _scheduledDownloadIds.contains(id);
 
@@ -123,8 +130,9 @@ class DownloadGate {
   /// waiting. Ids not in the saved order keep their current relative order,
   /// after the ranked ones, so a plain queue behaves exactly as before.
   void _reorderWaiters() {
+    if (_waiters.length < 2) return;
     final order = DownloadQueueOrder.order;
-    if (order.isEmpty || _waiters.length < 2) return;
+    if (order.isEmpty) return;
     final rank = <int, int>{};
     for (var j = 0; j < order.length; j++) {
       rank[order[j]] = j;
@@ -142,7 +150,14 @@ class DownloadGate {
       ..addAll(decorated.map((e) => e.w));
   }
 
+  /// Holds or frees the queue.
+  void setPaused(bool paused) {
+    downloadsPaused.value = paused;
+    if (!paused) _dispatch();
+  }
+
   void _dispatch() {
+    if (downloadsPaused.value) return;
     // Only worth reordering when a slot is actually free to grant; skipping it
     // when full keeps a big "download all" burst from doing O(n^2) sorting.
     if (_active < _maxConcurrent) _reorderWaiters();

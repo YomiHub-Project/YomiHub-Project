@@ -114,7 +114,7 @@ class _MigrationScreenScreenState extends ConsumerState<MigrationScreen> {
                 final source = sourceList[index];
                 return MigrationSourceSearchScreen(
                   // Siblings can't share a key.
-                  key: ValueKey('$query#${source.id}'),
+                  key: ValueKey('$query#${source.id ?? 'i$index'}'),
                   query: query,
                   manga: widget.manga,
                   source: source,

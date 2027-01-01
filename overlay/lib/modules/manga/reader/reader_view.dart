@@ -224,7 +224,8 @@ class _MangaChapterPageGalleryState
       _readerController.setPageIndex(index, true, _chapterUrlModel.pageUrls);
     }
     // After the save above, which may be what marks this chapter read.
-    unawaited(PendingDownloadDeletions.flush());
+    // Saves queued while scrolling are microtasks: let them run first.
+    unawaited(Future.microtask(PendingDownloadDeletions.flush));
     for (final controller in _pageControllers.values) {
       controller.dispose();
     }

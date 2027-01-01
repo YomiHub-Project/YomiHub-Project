@@ -275,9 +275,11 @@ class _MangaDetailViewState extends ConsumerState<MangaDetailView>
         // builds, when a provider can't change: wait until that build is over,
         // by when this page's own ref may be gone.
         final container = ProviderScope.containerOf(context, listen: false);
-        Future(() {
-          container.read(isLongPressedStateProvider.notifier).update(false);
-          container.read(chaptersListStateProvider.notifier).clear();
+        Future.microtask(() {
+          try {
+            container.read(isLongPressedStateProvider.notifier).update(false);
+            container.read(chaptersListStateProvider.notifier).clear();
+          } catch (_) {} // the app closed meanwhile
         });
       },
       child: NotificationListener<UserScrollNotification>(

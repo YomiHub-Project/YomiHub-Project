@@ -29,6 +29,14 @@ class ContinueReaderButton extends ConsumerWidget {
         final st = sa.asData?.value;
         final id = entry.id;
         if (id == null || st == null || !st.covers(id)) return false;
+        // With a scanlator filter the count loads chapters on the UI thread:
+        // not worth it for a button.
+        final filtered =
+            settings.filterScanlatorList?.any(
+              (e) => e.mangaId == id && (e.scanlators?.isNotEmpty ?? false),
+            ) ??
+            false;
+        if (filtered) return false;
         return libraryUnreadCount(entry, settings, st) == 0;
       }),
     );

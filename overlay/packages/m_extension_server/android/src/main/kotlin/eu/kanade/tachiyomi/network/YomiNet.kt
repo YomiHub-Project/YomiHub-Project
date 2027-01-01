@@ -165,7 +165,7 @@ object YomiNet {
         body.source().skip(UTF8_BOM.size.toLong())
         val length = body.contentLength()
         val rest = body.source().asResponseBody(type, if (length >= UTF8_BOM.size) length - UTF8_BOM.size else -1L)
-        res.newBuilder().body(rest).build()
+        res.newBuilder().removeHeader("Content-Length").body(rest).build()
     }
 
     private val UTF8_BOM = "efbbbf".decodeHex()

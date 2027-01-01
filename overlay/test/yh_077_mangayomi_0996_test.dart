@@ -3,6 +3,7 @@ import 'dart:io';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:mangayomi/models/chapter.dart';
 import 'package:mangayomi/models/manga.dart';
+import 'package:mangayomi/modules/manga/download/providers/download_gate.dart';
 import 'package:mangayomi/services/download_manager/delete_after_reading.dart';
 import 'package:mangayomi/services/fetch_gate.dart';
 import 'package:yomihub_plugin_paper_bookcase/yomihub_plugin_paper_bookcase.dart';
@@ -10,6 +11,7 @@ import 'package:yomihub_plugin_paper_bookcase/yomihub_plugin_paper_bookcase.dart
 Chapter _chapter(int id) =>
     Chapter(id: id, mangaId: 1, name: 'Chapter $id')..manga.value = Manga(
       source: 's',
+      sourceId: 1,
       author: '',
       artist: '',
       genre: const [],
@@ -51,6 +53,21 @@ void main() {
         }(),
     ]);
     expect(most, 3);
+  });
+
+  test('a paused queue starts nothing until it is resumed', () async {
+    final gate = DownloadGate.instance;
+    gate.setPaused(true);
+    var started = false;
+    final wait = gate
+        .acquire(id: 7, sourceKey: 'a', maxConcurrent: 2, delaySeconds: 0)
+        .then((_) => started = true);
+    await Future<void>.delayed(const Duration(milliseconds: 20));
+    expect(started, isFalse);
+    gate.setPaused(false);
+    await wait;
+    expect(started, isTrue);
+    gate.release('a');
   });
 
   test('the bookshelf plugin never imports the app', () {

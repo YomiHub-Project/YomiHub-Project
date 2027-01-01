@@ -230,7 +230,9 @@ String describeImageLoadError(
     case ImageLoadFailure.tls:
       return t('Lỗi chứng chỉ bảo mật khi kết nối {host}', args);
     case ImageLoadFailure.http:
-      return t('Máy chủ {host} từ chối hoặc trả lỗi', args);
+      // 0.7.7: the code tells a dead server (522) from a refusal (403).
+      final code = RegExp(r'HTTP (\d{3})').firstMatch('$e')?.group(1);
+      return "${t('Máy chủ {host} từ chối hoặc trả lỗi', args)} (HTTP $code)";
     case ImageLoadFailure.other:
       return t('Lỗi mạng khi tải ảnh từ {host}', args);
   }

@@ -251,6 +251,21 @@ class YomiDeadRepos {
     return _loggedKeys.add(url.trim());
   }
 
+  /// Returns true at most once per session and per 24h cycle when at least
+  /// one URL in [urls] has not already been logged by [YomiDeadRepos] in this
+  /// session (used by manual repo refresh to avoid repeating dead-repo warnings).
+  static bool shouldLogDeadCheckSummary(
+    Iterable<String> urls, {
+    DateTime? now,
+  }) {
+    final hasNew = urls.any(
+      (u) => u.trim().isNotEmpty && !_loggedThisSession.contains(u.trim()),
+    );
+    if (!hasNew) return false;
+    if (!_loggedThisSession.add('__manual_dead_check__')) return false;
+    return consumeDailyDeadLog(now: now);
+  }
+
   static bool _canSuggestRemovalToday(DateTime now) {
     DateTime? last = _lastHintMem;
     if (YomiPrefs.isOpen) {
