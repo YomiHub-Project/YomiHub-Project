@@ -74,10 +74,11 @@ Chủ dự án yêu cầu (01/01/2027 15:35): dùng lại các bài thử của 
 
 ## I. Trình phát của AVSub và HihiSex (chủ dự án thêm ngày 01/01/2027)
 Tiện ích AVSub trong Yomi-Extension Repo. Mỗi bộ: mở chi tiết, phát tập đầu và một tập giữa, tua, đổi máy chủ; rồi bấm WebView ở màn chi tiết và trong trình phát, trang mở ra phải đúng bộ và đúng tập.
-| # | Bộ | Phát | WebView đúng trang |
-|---|---|---|---|
-| I1 | Shinja Zero no Megami-sama to Hajimeru Isekai Kouryaku | 0.7.6 và 0.7.7 (bản thử 3) + AVSub 0.7.11: tập 12 đạt (Note 9) | Đạt trên cả hai bản: màn chi tiết ra đúng phim, trong trình phát ra đúng tập 12 |
-| I2 | Kyouran Reijou Nia Liston: Byoujaku Reijou ni Tensei shita Kamigoroshi no Bujin no Karei Naru Musouroku | 0.7.6: tập 8 đạt; 0.7.7 (bản thử 3): tập 12 đạt (Note 9) | Đạt trên cả hai bản: đúng phim, đúng tập |
-| I3 | Dark Summoner to Dekiteiru | 0.7.6 và 0.7.7 (bản thử 3) + AVSub 0.7.11: tập 7 đạt (Note 9); tập 8 trang chưa có (đã xem trang bằng Chrome 01/01/2027), báo đúng lý do, không còn dòng kỹ thuật | Đạt trên cả hai bản: đúng phim, đúng tập 7 |
-| I4 | Seitokai ni mo Ana wa Aru! | 0.7.6 và 0.7.7 (bản thử 3) + AVSub 0.7.11: tập 12 đạt (Note 9), lần đầu chờ hơn 20 giây | 0.7.7: đúng phim, đúng tập 12. 0.7.6: LỖI ở ứng dụng: bấm WebView khi trang phim chưa tải xong (0 tập) mở trang 404; sửa trong 0.7.7 |
-| I5 | Vài video của nguồn HihiSex (ảnh làm mờ phần phim, chỉ đưa lên kho riêng tư) | Đạt với 2 video trên máy ảo Android 14, bản thử 4, HihiSex 0.7.11: phát bằng trình phát của trang, thời gian chạy đều | Đạt: trang chi tiết mở đúng trang từng video; quả địa cầu trong trình phát hiện đúng trang |
+| # | Bộ | Phát | WebView đúng trang | Bản thử mới (Note 9) | Bản thử mới (Windows) | Gói cuối (Note 9) | Gói cuối (Windows) |
+|---|---|---|---|---|---|---|---|
+| I1 | Shinja Zero no Megami-sama to Hajimeru Isekai Kouryaku | 0.7.6 và 0.7.7 (bản thử 3) + AVSub 0.7.11: tập 12 đạt (Note 9) | Đạt trên cả hai bản: màn chi tiết ra đúng phim, trong trình phát ra đúng tập 12 | | | | |
+| I2 | Kyouran Reijou Nia Liston: Byoujaku Reijou ni Tensei shita Kamigoroshi no Bujin no Karei Naru Musouroku | 0.7.6: tập 8 đạt; 0.7.7 (bản thử 3): tập 12 đạt (Note 9) | Đạt trên cả hai bản: đúng phim, đúng tập | | | | |
+| I3 | Dark Summoner to Dekiteiru | 0.7.6 và 0.7.7 (bản thử 3) + AVSub 0.7.11: tập 7 đạt (Note 9); tập 8 trang chưa có (đã xem trang bằng Chrome 01/01/2027), báo đúng lý do, không còn dòng kỹ thuật | Đạt trên cả hai bản: đúng phim, đúng tập 7 | | | | |
+| I4 | Seitokai ni mo Ana wa Aru! | 0.7.6 và 0.7.7 (bản thử 3) + AVSub 0.7.11: tập 12 đạt (Note 9), lần đầu chờ hơn 20 giây | 0.7.7: đúng phim, đúng tập 12. 0.7.6: LỖI ở ứng dụng: bấm WebView khi trang phim chưa tải xong (0 tập) mở trang 404; sửa trong 0.7.7 | | | | |
+| I5 | Vài video của nguồn HihiSex (ảnh làm mờ phần phim, chỉ đưa lên kho riêng tư) | Đạt với 2 video trên máy ảo Android 14, bản thử 4, HihiSex 0.7.11: phát bằng trình phát của trang, thời gian chạy đều | Đạt: trang chi tiết mở đúng trang từng video; quả địa cầu trong trình phát hiện đúng trang | | | | |
+| I6 | Tải xuống từng bộ ở I1–I5, tắt mạng rồi xem lại (gồm phim chỉ phát trong WebView) | Chờ phần tải video WebView | – | | | | |
