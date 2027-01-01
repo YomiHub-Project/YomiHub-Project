@@ -437,12 +437,14 @@ class MihonExtensionService implements ExtensionService {
   /// local resolve_cf endpoint) and the call is retried once with the new
   /// cf_clearance cookie and its User-Agent.
   /// 0.6.4: per-method bridge time limit (public for tests). Browsing, search
-  /// and page lists are interactive – 90 s; the rest (details, chapter lists,
-  /// videos with slow resolvers) keep the bridge's 3 minutes.
+  /// and page lists are interactive – 90 s; the rest (chapter lists, videos
+  /// with slow resolvers) keep the bridge's 3 minutes.
+  /// 0.7.7 (log 01/01/2027 13:19, 13:21): details are one page and someone is
+  /// looking at the empty screen, so they give up after 90 s as well.
   static Duration dalvikTimeoutFor(String body) {
     final m = RegExp(r'"method"\s*:\s*"([A-Za-z]+)"').firstMatch(body)?.group(1) ?? '';
     // "getPopular$name" → getPopularManga / getPopularAnime, etc.
-    const quick = ['getPageList', 'getPopular', 'getLatest', 'getSearch', 'getFilterList'];
+    const quick = ['getPageList', 'getPopular', 'getLatest', 'getSearch', 'getFilterList', 'getDetails'];
     return quick.any(m.startsWith) ? const Duration(seconds: 90) : const Duration(minutes: 3);
   }
 

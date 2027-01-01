@@ -224,6 +224,29 @@ function __vbTranspile(src) {
     }
   }
 
+  // 0.7.7 (log 01/01/2027, 210CB "not a function" in fetchHtml): a request kept
+  // in a variable – `var req = Http.get(u).headers(h); var doc = req.html();`.
+  // `req.html()` is a network call as much as the one-line chain is, and
+  // without the await `doc` was a Promise. Name → functions that declare it.
+  const httpVars = new Map();
+  for (let k = 2; k < N; k++) {
+    if (!isId(k, "Http") || !isP(k - 1, "=") || !isId(k - 2) || isP(k - 3, ".")) continue;
+    const nm = T[k - 2].v;
+    if (!httpVars.has(nm)) httpVars.set(nm, new Set());
+    httpVars.get(nm).add(owner[k]);
+  }
+  function isHttpVar(k) {
+    if (!isId(k)) return false;
+    const where = httpVars.get(T[k].v);
+    if (!where) return false;
+    // the same function, or one around it
+    for (const fi of where) {
+      if (fi < 0 || fi === owner[k]) return true;
+      if (k >= fns[fi].bodyOpen && k <= fns[fi].bodyClose) return true;
+    }
+    return false;
+  }
+
   // ---- call sites: {fi (owner), start (token), end (token of closing paren), kind, nameDep, cbFn, propTok}
   const calls = [];
   for (let k = 0; k < N; k++) {
@@ -244,7 +267,12 @@ function __vbTranspile(src) {
       }
       const start = chainStart(prev);
       // Http.get(…)…string()
-      if (__VB_HTTP_TERMINAL.has(pt.v) && isId(start, "Http")) {
+      if (__VB_HTTP_TERMINAL.has(pt.v) && (isId(start, "Http") || isHttpVar(start))) {
+        calls.push({ fi: owner[k], start, end: close, kind: "prim" });
+        continue;
+      }
+      // java.lang.Thread.sleep(ms) / Thread.sleep(ms)
+      if (pt.v === "sleep" && (isId(start, "java") || isId(start, "Thread"))) {
         calls.push({ fi: owner[k], start, end: close, kind: "prim" });
         continue;
       }
@@ -405,6 +433,9 @@ function __vbConfig(k, def) {
 }
 
 function sleep(ms) { return new Promise((r) => setTimeout(r, Math.max(0, Math.min(parseInt(ms) || 0, 15000)))); }
+// Rhino scripts reach Java directly for this one (210CB waits for Cloudflare).
+const Thread = { sleep(ms) { return sleep(ms); } };
+const java = { lang: { Thread } };
 
 const Script = {
   execute(code, fnName, input) {

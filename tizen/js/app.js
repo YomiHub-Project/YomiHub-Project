@@ -1761,7 +1761,7 @@
     var settings = root.YumiStorage.getSettings();
     var countEl = el('page-count');
     var langLabel = root.YumiI18n ? root.YumiI18n.getLangLabel(settings.lang) : settings.lang;
-    if (countEl) countEl.textContent = 'v0.7.6 · ' + langLabel;
+    if (countEl) countEl.textContent = 'v0.7.7 · ' + langLabel;
 
     function syncActiveButtons(groupId, attr, curVal) {
       var wrap = el(groupId);
@@ -1899,7 +1899,7 @@
   function renderSystem() {
     var countEl = el('page-count');
     var entries = root.YumiLogger ? root.YumiLogger.getAll('ALL') : [];
-    if (countEl) countEl.textContent = 'v0.7.6 · ' + entries.length + ' logs';
+    if (countEl) countEl.textContent = 'v0.7.7 · ' + entries.length + ' logs';
     var devBadge = el('sys-device-badge');
     if (devBadge && root.YumiLogger) {
       devBadge.textContent = 'YomiHub-log • YH 0.7.6 • ' + root.YumiLogger.detectDeviceLabel();

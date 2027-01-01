@@ -39,7 +39,9 @@ class VBookBridge {
   ///    the real cause (URL + exception / HTTP status).
   /// 4: 0.5.2 – a list/search script returning nothing is an empty page,
   ///    not an error.
-  static const runtimeRev = 4;
+  /// 5: 0.7.7 – a request kept in a variable (`req.html()`) is awaited, and
+  ///    `java.lang.Thread.sleep` exists (210CB).
+  static const runtimeRev = 5;
 
   static bool isVBookSource(Source s) => (s.additionalParams ?? '').startsWith(marker);
 
