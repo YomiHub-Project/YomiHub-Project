@@ -80,3 +80,4 @@
 - Mỗi lần thử phát, đổi máy chủ hoặc tải phim phải ghi: tên máy chủ, tiếng nghe được, ngôn ngữ phụ đề. Chạy được nhưng sai tiếng hoặc sai phụ đề là KHÔNG ĐẠT.
 - Với phim đã tải: ngắt mạng, mở lại, nghe ở giữa phim và xem phụ đề có hiện, có khớp lời không.
 - Thử ít nhất một tập có cả Vietsub và thuyết minh hoặc lồng tiếng, và một danh sách HLS có nhiều tiếng.
+- **Nguồn 18+ (chủ dự án 01/01/2027):** bản Samsung TV không kiểm các nguồn 18+ (chỉ bỏ khỏi bài thử, không gỡ nguồn). Nền tảng khác chỉ kiểm bằng số liệu tệp, không mở, chụp hay trích khung hình.
