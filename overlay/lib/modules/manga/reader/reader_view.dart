@@ -1,6 +1,7 @@
 import 'dart:async';
 import 'dart:io';
 
+import 'package:mangayomi/services/download_manager/delete_after_reading.dart';
 import 'package:flutter/scheduler.dart';
 import 'package:mangayomi/repositories/settings_repository.dart';
 import 'package:photo_view/photo_view.dart';
@@ -222,6 +223,8 @@ class _MangaChapterPageGalleryState
     if (index != null) {
       _readerController.setPageIndex(index, true, _chapterUrlModel.pageUrls);
     }
+    // After the save above, which may be what marks this chapter read.
+    unawaited(PendingDownloadDeletions.flush());
     for (final controller in _pageControllers.values) {
       controller.dispose();
     }

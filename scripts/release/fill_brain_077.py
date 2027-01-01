@@ -33,7 +33,7 @@ B11 = f'''## Trạng thái bàn giao {t:%d/%m/%Y} – YomiHub 0.7.7 ĐÃ PHÁT H
 - Bản sao thư viện Windows (chụp 31/12/2026, ngay sau khi lên 0.7.7): `D:\\yh\\sao_luu_may_truoc_077_20261231` (không xoá, không đưa lên GitHub).
 '''
 def b11(s):
-    m = re.search(r'^## Trạng thái bàn giao \d{2}/\d{2}/\d{4} – YomiHub 0\.7\.6\b', s, re.M)
+    m = re.search(r'^## Trạng thái bàn giao \d{2}/\d{2}/\d{4} – YomiHub 0\.7\.7\b', s, re.M)
     return (s if not m else s[:m.start()]).rstrip() + '\n\n' + B11
 edit(brain(11), b11)
 d = open('audit/audit-0.7.7/antigravity/docs/BRAIN_12_077.md', encoding='utf-8').read().replace('\r\n', '\n')
@@ -42,7 +42,7 @@ d = d[:d.index('- Kết thúc dựng (')] + f'''- Kết thúc dựng 31/12/2026.
 - {when}: Release `v0.7.7` (id {rid}, {n} tệp), README, web `{web}`, 7 kho plugin. APKPure: {apkpure}. Dọn máy: {clean}
 '''
 def b12(s):
-    m = re.search(r'^## \d{2}/\d{2}/\d{4} - YomiHub 0\.7\.6\b', s, re.M)
+    m = re.search(r'^## \d{2}/\d{2}/\d{4} - YomiHub 0\.7\.7\b', s, re.M)
     return (s if not m else s[:m.start()]).rstrip() + '\n\n' + d
 edit(brain(12), b12)
 print(rid, n, when)

@@ -25,7 +25,7 @@ def download(r, vi):
     s = one(s, 'v0.7.7 (28/12/2026)' if vi else 'v0.7.7 (December 28, 2026)', f'v0.7.7 ({DAY_VI})' if vi else f'v0.7.7 ({DAY_EN})')
     items = s.split('<li class="dl-item">'); n = 0
     for i in range(1, len(items)):
-        m = re.search(r'/releases/download/v0\.7\.6/([^"]+)"', items[i])
+        m = re.search(r'/releases/download/v0\.7\.7/([^"]+)"', items[i])
         if not m: print('khong phai tep tai:', re.search(r'href="([^"]+)', items[i]).group(1)); continue
         assert m.group(1) in sha, m.group(1)
         f = m.group(1); n += 1

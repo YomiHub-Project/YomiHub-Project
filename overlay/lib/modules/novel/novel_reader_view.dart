@@ -1,3 +1,4 @@
+import 'package:mangayomi/modules/more/settings/appearance/providers/app_font_family.dart';
 import 'package:mangayomi/modules/more/settings/browse/providers/browse_state_provider.dart';
 import 'package:mangayomi/yomihub/i18n/yomi_tr.dart';
 import 'dart:async';
@@ -864,9 +865,14 @@ class _NovelWebViewState extends ConsumerState<NovelWebView>
                               final customTextColor = ref.watch(
                                 novelReaderTextColorStateProvider,
                               );
-                              final fontFamily = resolveNovelFontFamily(
-                                ref.watch(novelFontFamilyStateProvider),
-                              );
+                              // "Default" is the font picked in Appearance.
+                              final fontFamily =
+                                  resolveNovelFontFamily(
+                                    ref.watch(novelFontFamilyStateProvider),
+                                  ) ??
+                                  ref.watch(
+                                    appFontFamilyProvider.select((t) => t.$2),
+                                  );
 
                               if (!_scrollRestoreScheduled &&
                                   _readerMode.isContinuous) {

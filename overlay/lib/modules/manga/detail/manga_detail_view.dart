@@ -270,9 +270,15 @@ class _MangaDetailViewState extends ConsumerState<MangaDetailView>
     return PopScope(
       onPopInvokedWithResult: (didPop, result) {
         if (!didPop) return;
-        // Reset chapter selection so the top/bottom bars don't bleed into the library screen
-        ref.read(isLongPressedStateProvider.notifier).update(false);
-        ref.read(chaptersListStateProvider.notifier).clear();
+        // Reset chapter selection so the top/bottom bars don't bleed into the
+        // library screen. A page the router removes pops while the navigator
+        // builds, when a provider can't change: wait until that build is over,
+        // by when this page's own ref may be gone.
+        final container = ProviderScope.containerOf(context, listen: false);
+        Future(() {
+          container.read(isLongPressedStateProvider.notifier).update(false);
+          container.read(chaptersListStateProvider.notifier).clear();
+        });
       },
       child: NotificationListener<UserScrollNotification>(
         onNotification: (notification) {

@@ -293,6 +293,14 @@ class _MangaDetailsViewState extends ConsumerState<MangaDetailsView> {
                     model.dateAdded = 0;
                     await mangaRepository.save(model);
                   },
+                  // A tap takes it out, a long press keeps it and changes its
+                  // categories.
+                  onLongPress: () => showCategorySelectionDialog(
+                    context: context,
+                    ref: ref,
+                    itemType: widget.manga.itemType,
+                    singleManga: widget.manga,
+                  ),
                   child: Column(
                     children: [
                       const Icon(Icons.favorite, size: 20),

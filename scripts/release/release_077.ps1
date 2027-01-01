@@ -130,7 +130,7 @@ if ($missing.Count -gt 0) {
     throw ("Release verification failed: " + ($missing -join ', '))
 }
 # 31/12/2026: goi TV doi ten thanh YomiHub - chi go tep ten cu khi tep ten moi da kiem xong
-foreach ($a in $final | Where-Object { $_.name -match '^YumiHub-(Android-TV|SamsungTV)-0\.7\.6' }) {
+foreach ($a in $final | Where-Object { $_.name -match '^YumiHub-(Android-TV|SamsungTV)-0\.7\.7' }) {
     $new = $a.name -replace '^YumiHub', 'YomiHub'
     if ($final | Where-Object { $_.name -eq $new }) {
         Invoke-RestMethod -Method Delete -Headers $h "$api/releases/assets/$($a.id)" | Out-Null

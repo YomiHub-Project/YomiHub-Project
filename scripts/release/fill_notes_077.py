@@ -5,7 +5,7 @@ root = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__)
 A = 'audit/audit-0.7.7/'
 K = json.load(open(A + 'release/ket_qua_077.json', encoding='utf-8'))['vi']
 s = open(A + 'antigravity/docs/TECHNICAL_NOTES_077.md', encoding='utf-8').read().replace('\r\n', '\n')
-m077 = re.search(r'^- \*\*\d{2}/\d{2}/\d{4} – 0\.7\.6\b', s, re.M)
+m077 = re.search(r'^- \*\*\d{2}/\d{2}/\d{4} – 0\.7\.7\b', s, re.M)
 assert m077, 'Khong thay tieu de 0.7.7 trong TECHNICAL_NOTES_077.md'
 s = s[m077.start():].rstrip()
 H = '`<<CHỜ CLAUDE ĐIỀN>>`'
@@ -37,6 +37,6 @@ assert '<<' not in s, re.findall('.{40}<<.{20}', s)
 p = 'TECHNICAL_UPDATE_NOTES.md'; t = open(p, encoding='utf-8', newline='').read(); nl = '\r\n' if '\r\n' in t else '\n'
 t = t.replace('\r\n', '\n'); m = '## 1. Trạng thái hiện tại\n\n'; assert t.count(m) == 1
 a, b = t.split(m)
-if re.match(r'- \*\*\d{2}/\d{2}/\d{4} – 0\.7\.6\b', b): b = b[b.index('\n- **28/12/2026 – 0.7.6') + 1:]
+if re.match(r'- \*\*\d{2}/\d{2}/\d{4} – 0\.7\.7\b', b): b = b[b.index('\n- **28/12/2026 – 0.7.6') + 1:]
 open(p, 'w', encoding='utf-8', newline='').write((a + m + s + '\n\n' + b).replace('\n', nl))
 print('dong them:', s.count('\n') + 1)
