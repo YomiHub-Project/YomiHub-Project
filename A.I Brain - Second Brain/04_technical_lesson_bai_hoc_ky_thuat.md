@@ -446,6 +446,7 @@ un_058_main.ps1) cần hỗ trợ tham số lọc bước (-RunSteps) kết hợ
   - Loại cần giữ lấy từ tên tập, không có thì từ máy chủ mà trình phát mở đầu tiên. Khi phát, hết máy chủ cùng loại mới sang loại khác và báo tên máy chủ. Khi tải thì bỏ qua loại khác, vì không có ai ở đó để chọn lại.
   - Tên không nói rõ ("HX 1080p", "Vietsub + Thuyết minh") là chưa biết: không đoán, xếp sau máy chủ nói rõ.
   - HLS và DASH có nhiều tiếng: theo "Ngôn ngữ âm thanh ưu tiên", không có thì tiếng gốc của phim. Phụ đề khai trong danh sách HLS phải được tải cùng phim (`yomihub/video/hls_subtitles.dart`).
+  - Mỗi chất lượng hình trong danh sách HLS có thể có nhóm phụ đề riêng (`SUBTITLES="…"`): chỉ lấy nhóm của chất lượng đang dùng, nếu không sẽ tải trùng cùng một ngôn ngữ. Đoạn phụ đề có thể mã hoá AES-128 hoặc cắt bằng `EXT-X-BYTERANGE`; đồng hồ MPEGTS chỉ có 33 bit nên có thể quay về 0 giữa phim. Bài kiểm thử: `yh_077_hls_subtitle_parts_test.dart`.
 - **Trang phát được mà ứng dụng báo không thấy phim: dò từng chặng, không đoán (01/01/2027):**
   - Mở bản Windows với `WEBVIEW2_ADDITIONAL_BROWSER_ARGUMENTS=--remote-debugging-port=9333 --remote-debugging-address=127.0.0.1`, nối vào `/json/version` và đọc thẻ `video` trong từng khung. Gửi tin thử trỏ về một máy chủ nhỏ trên 127.0.0.1 để biết khung nào gọi được ứng dụng. Chỉ dùng trên máy thử, tắt khi xong.
   - Không bật `Runtime.enable` và không `fetch` lại địa chỉ phim trong trang: phản hồi lỗi nằm lại trong bộ nhớ đệm, làm hỏng lần thử sau.
