@@ -32,6 +32,10 @@ Không chép một nội dung ra nhiều tệp: ghi một nơi, nơi khác trỏ
 - Có trang chỉ có hình: đọc ô sẽ thấy trống, phải tải tệp `.xlsx` rồi lấy hình ra xem.
 - Đọc **mọi** tab và mọi dòng rồi mới tóm tắt; ghi lại số dòng để đối chiếu cuối bản.
 - Có sheet chứa tài khoản: không chép thông tin đăng nhập ra ghi chú, chat, log hay GitHub.
+- **Tệp Ngữ cảnh của dự án phải có bản sao trên GitHub** (chủ dự án yêu cầu 01/01/2027). Nơi để: kho riêng tư `YomiHub-Project/YomiHub-Private-Test-Evidence`, thư mục `project-context/`, vì trong đó có nhật ký điện thoại thật, liên kết sheet và tệp của dự án khác. Không đưa vào kho công khai.
+  - Khi nào làm: đầu mỗi bản mới, và khi chủ dự án thêm hoặc đổi tệp Ngữ cảnh.
+  - Cách làm: liệt kê thư mục Drive (có nhiều trang, phải đi hết), tải tệp, xuất sheet ra `.xlsx`, quét rồi bỏ tên và mật khẩu tài khoản, so số tệp, sau đó mới đẩy. Script nằm ở `project-context/cong-cu/`.
+  - Tài khoản thử không chỉ có trong sheet: lần đầu còn thấy trong 2 tệp Word và 1 nhật ký. Phải quét mọi tệp.
 - Mỗi dòng yêu cầu kết thúc bằng một trạng thái: Đã có, Một phần (thiếu gì), Giới hạn (vì sao). Trạng thái phải kèm tệp mã hoặc bằng chứng kiểm thử.
 
 ## 5. Tệp trên máy

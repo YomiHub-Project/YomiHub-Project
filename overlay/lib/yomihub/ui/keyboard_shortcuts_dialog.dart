@@ -186,12 +186,12 @@ class KeyboardShortcutsDialog extends StatelessWidget {
         keys: const ['L'],
         action: tr('Tới 10 giây'),
       ),
-      const KeyboardShortcutEntry(
-        keys: ['←'],
+      KeyboardShortcutEntry(
+        keys: const ['←'],
         action: tr('Lùi 5 giây'),
       ),
-      const KeyboardShortcutEntry(
-        keys: ['→'],
+      KeyboardShortcutEntry(
+        keys: const ['→'],
         action: tr('Tới 5 giây'),
       ),
       KeyboardShortcutEntry(

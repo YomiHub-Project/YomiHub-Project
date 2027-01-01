@@ -56,3 +56,8 @@ nhan(){ R=$(nhans "$1" | head -1); [ -z "$R" ] && { echo "KHONG THAY: $1"; retur
 
 # tim <chu cu: so ky tu> <tu khoa>: doi tu khoa trong o tim cua nguon (ban phim Telex: tranh tu co s/f/r/x/j/w sau nguyen am)
 tim(){ tap 800 181; sleep 1; $A shell "input keyevent 123; for i in \$(seq 1 30); do input keyevent 67; done; input text $1; sleep 0.4; input keyevent 66"; sleep ${2:-8}; nhans "" | sed -n '1p;7,16p' | cut -c1-110; }
+
+# xemtap <x> <y> <ten>: bam vao tap, cho phim chay, chup 2 anh cach 6 giay, mo trang web trong trinh phat (nut qua dia cau) roi cuon toi danh sach tap
+xemtap(){ tap $1 $2; sleep 20; shot "$3_1"; sleep 5; shot "$3_2"; fg; }
+trangweb(){ # $1 x cua nut qua dia cau (hang nut o day, y=1250) $2 ten
+  fg; $A shell "input tap 2400 700; sleep 0.6; input tap $1 1250"; sleep 7; $A shell "input swipe 1480 1200 1480 300 250; sleep 0.8; input swipe 1480 1200 1480 300 250; sleep 0.8; input swipe 1480 1200 1480 300 250"; sleep 1.5; shot "$2_3"; }
