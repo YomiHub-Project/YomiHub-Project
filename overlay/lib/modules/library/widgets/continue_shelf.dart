@@ -205,7 +205,9 @@ class ContinueShelf extends ConsumerWidget {
                 child: InkWell(
                   borderRadius: BorderRadius.circular(8),
                   onTap: () {
-                    if (!e.chapter.manga.isLoaded) e.chapter.manga.loadSync();
+                    try {
+                      if (!e.chapter.manga.isLoaded) e.chapter.manga.loadSync();
+                    } catch (_) {} // removed meanwhile: the entry's own title
                     e.chapter.manga.value ??= e.manga;
                     e.chapter.pushToReaderView(context);
                   },

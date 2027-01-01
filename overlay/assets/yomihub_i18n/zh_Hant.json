@@ -2401,5 +2401,8 @@
   "Tăng âm lượng": "提高音量",
   "Giảm âm lượng": "降低音量",
   "Tắt shader Anime4K": "關閉 Anime4K 著色器",
-  "Hiện kệ Tiếp tục": "顯示「繼續」書架"
+  "Hiện kệ Tiếp tục": "顯示「繼續」書架",
+  "Hiện bộ lọc đang bật": "顯示目前篩選條件",
+  "Nhấn phím mới…": "請按新按鍵…",
+  "Phím này đang dùng cho {p0}": "此按鍵已被「{p0}」使用"
 }

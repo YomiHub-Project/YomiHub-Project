@@ -93,8 +93,11 @@ String yhWebPlayerAdblockCacheKey({
   required int userRuleCount,
   required int userScriptCount,
   required int genericCount,
+  int listHostCount = 0,
+  int listSiteCount = 0,
+  int rulesHash = 0,
 }) =>
-    '$url|$reload|${block ? 1 : 0}|$listUpdated|${enabled ? 1 : 0}|${tampermonkey ? 1 : 0}|$userRuleCount|$userScriptCount|$genericCount';
+    '$url|$reload|${block ? 1 : 0}|$listUpdated|${enabled ? 1 : 0}|${tampermonkey ? 1 : 0}|$userRuleCount|$userScriptCount|$genericCount|$listHostCount|$listSiteCount|$rulesHash';
 
 class YomiWebSurface extends StatefulWidget {
   final YomiWebEngine engine;
@@ -145,6 +148,18 @@ class _YomiWebSurfaceState extends State<YomiWebSurface> {
       userRuleCount: YomiAdBlock.userRules.length,
       userScriptCount: YomiAdBlock.userScripts.length,
       genericCount: YomiAdBlock.listGeneric.length,
+      listHostCount: YomiAdBlock.listHosts.length,
+      listSiteCount: YomiAdBlock.listSite.length,
+      rulesHash: Object.hash(
+        Object.hashAll(YomiAdBlock.userRules),
+        Object.hashAllUnordered(YomiAdBlock.allowed),
+        YomiAdBlock.tmSites.length,
+        Object.hashAllUnordered(YomiAdBlock.tmSites.keys),
+        Object.hashAll([
+          for (final s in YomiAdBlock.userScripts)
+            Object.hash(s['enabled'], s['name'], s['code']),
+        ]),
+      ),
     );
     if (key == _cachedAdblockKey) return;
     _cachedAdblockKey = key;
@@ -603,8 +618,9 @@ class _YomiWebSurfaceState extends State<YomiWebSurface> {
             onLoadStop: (c, u) async {
               try {
                 await c.evaluateJavascript(source: _frameScript);
-                if (block) {
-                  _syncAdblockCache(_url, _engine.reloads.value, true);
+                final urlNow = _url;
+                if (YomiAdBlock.activeFor(urlNow)) {
+                  _syncAdblockCache(urlNow, _engine.reloads.value, true);
                   await c.evaluateJavascript(source: _cachedAdblockScript);
                 }
                 _post('play');

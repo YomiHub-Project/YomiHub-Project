@@ -2401,5 +2401,8 @@
   "Tăng âm lượng": "Sesi artır",
   "Giảm âm lượng": "Sesi azalt",
   "Tắt shader Anime4K": "Anime4K gölgelendiriciyi kapat",
-  "Hiện kệ Tiếp tục": "Devam et rafını göster"
+  "Hiện kệ Tiếp tục": "Devam et rafını göster",
+  "Hiện bộ lọc đang bật": "Etkin filtreleri göster",
+  "Nhấn phím mới…": "Yeni bir tuşa basın…",
+  "Phím này đang dùng cho {p0}": "Bu tuş zaten {p0} için kullanılıyor"
 }

@@ -2401,5 +2401,8 @@
   "Tăng âm lượng": "ድምፅ ጨምር",
   "Giảm âm lượng": "ድምፅ ቀንስ",
   "Tắt shader Anime4K": "Anime4K ሼደርን አጥፋ",
-  "Hiện kệ Tiếp tục": "«ቀጥል» መደርደሪያን አሳይ"
+  "Hiện kệ Tiếp tục": "«ቀጥል» መደርደሪያን አሳይ",
+  "Hiện bộ lọc đang bật": "ንቁ ማጣሪያዎችን አሳይ",
+  "Nhấn phím mới…": "አዲስ ቁልፍ ይጫኑ…",
+  "Phím này đang dùng cho {p0}": "ይህ ቁልፍ ለ{p0} ጥቅም ላይ ውሏል"
 }

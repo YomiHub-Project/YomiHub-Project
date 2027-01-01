@@ -2401,5 +2401,8 @@
   "Tăng âm lượng": "Mărește volumul",
   "Giảm âm lượng": "Micșorează volumul",
   "Tắt shader Anime4K": "Dezactivează shaderul Anime4K",
-  "Hiện kệ Tiếp tục": "Afișează raftul Continuă"
+  "Hiện kệ Tiếp tục": "Afișează raftul Continuă",
+  "Hiện bộ lọc đang bật": "Afișează filtrele active",
+  "Nhấn phím mới…": "Apasă o tastă nouă…",
+  "Phím này đang dùng cho {p0}": "Această tastă este deja folosită pentru {p0}"
 }

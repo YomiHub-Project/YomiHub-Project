@@ -282,6 +282,7 @@ class _LibraryScreenState extends ConsumerState<LibraryScreen>
     final showNumbersOfItems = watchWithSettings(
       libraryShowNumbersOfItemsStateProvider.call,
     );
+    final showActiveFilterChips = ref.watch(activeFilterChipsProvider);
     final localSource = watchWithSettings(libraryLocalSourceStateProvider.call);
     final downloadedChapter = watchWithSettings(
       libraryDownloadedChaptersStateProvider.call,
@@ -416,6 +417,7 @@ class _LibraryScreenState extends ConsumerState<LibraryScreen>
                   man: man,
                   settings: settings,
                   showNumbersOfItems: showNumbersOfItems,
+                  showActiveFilterChips: showActiveFilterChips,
                   isNotFiltering: isNotFiltering,
                   numberOfItems: numberOfItemsList.length,
                   bodyForCategory: bodyForCategory,
@@ -456,10 +458,11 @@ class _LibraryScreenState extends ConsumerState<LibraryScreen>
                     ? Column(
                         crossAxisAlignment: CrossAxisAlignment.start,
                         children: [
-                          ActiveFilterChips(
-                            itemType: widget.itemType,
-                            settings: settings,
-                          ),
+                          if (showActiveFilterChips)
+                            ActiveFilterChips(
+                              itemType: widget.itemType,
+                              settings: settings,
+                            ),
                           if (!_isSearch)
                             ContinueShelf(itemType: widget.itemType),
                           Expanded(child: bodyForCategory()),
@@ -478,10 +481,11 @@ class _LibraryScreenState extends ConsumerState<LibraryScreen>
                                   onToggle: _toggleExpanded,
                                   chips: YhRowHeader(title: tr('Tất cả')),
                                 ),
-                                ActiveFilterChips(
-                                  itemType: widget.itemType,
-                                  settings: settings,
-                                ),
+                                if (showActiveFilterChips)
+                                  ActiveFilterChips(
+                                    itemType: widget.itemType,
+                                    settings: settings,
+                                  ),
                               ],
                             );
                             if (_categoryExpanded) {
@@ -538,6 +542,7 @@ class _LibraryScreenState extends ConsumerState<LibraryScreen>
     required List<Manga> man,
     required Settings settings,
     required bool showNumbersOfItems,
+    required bool showActiveFilterChips,
     required bool isNotFiltering,
     required int numberOfItems,
     required Widget Function({
@@ -636,6 +641,7 @@ class _LibraryScreenState extends ConsumerState<LibraryScreen>
           settings: settings,
           isNotFiltering: isNotFiltering,
           showNumbersOfItems: showNumbersOfItems,
+          showActiveFilterChips: showActiveFilterChips,
           bodyForCategory: bodyForCategory,
           badgeForCategory: badgeForCategory,
         ),
@@ -648,6 +654,7 @@ class _LibraryScreenState extends ConsumerState<LibraryScreen>
     required Settings settings,
     required bool isNotFiltering,
     required bool showNumbersOfItems,
+    required bool showActiveFilterChips,
     required Widget Function({
       int? categoryId,
       bool withoutCategories,
@@ -674,7 +681,8 @@ class _LibraryScreenState extends ConsumerState<LibraryScreen>
                 chips: tabs,
               )
             : tabs,
-        ActiveFilterChips(itemType: widget.itemType, settings: settings),
+        if (showActiveFilterChips)
+          ActiveFilterChips(itemType: widget.itemType, settings: settings),
       ],
     );
 

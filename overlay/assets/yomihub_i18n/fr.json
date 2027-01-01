@@ -2401,5 +2401,8 @@
   "Tăng âm lượng": "Augmenter le volume",
   "Giảm âm lượng": "Baisser le volume",
   "Tắt shader Anime4K": "Désactiver le shader Anime4K",
-  "Hiện kệ Tiếp tục": "Afficher l'étagère Continuer"
+  "Hiện kệ Tiếp tục": "Afficher l'étagère Continuer",
+  "Hiện bộ lọc đang bật": "Afficher les filtres actifs",
+  "Nhấn phím mới…": "Appuyez sur une nouvelle touche…",
+  "Phím này đang dùng cho {p0}": "Cette touche est déjà utilisée pour {p0}"
 }

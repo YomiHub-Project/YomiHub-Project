@@ -2401,5 +2401,8 @@
   "Tăng âm lượng": "音量を上げる",
   "Giảm âm lượng": "音量を下げる",
   "Tắt shader Anime4K": "Anime4K シェーダーをオフ",
-  "Hiện kệ Tiếp tục": "「続き」棚を表示"
+  "Hiện kệ Tiếp tục": "「続き」棚を表示",
+  "Hiện bộ lọc đang bật": "有効なフィルターを表示",
+  "Nhấn phím mới…": "新しいキーを押してください…",
+  "Phím này đang dùng cho {p0}": "このキーは既に「{p0}」に使用されています"
 }

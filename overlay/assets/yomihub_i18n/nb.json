@@ -2401,5 +2401,8 @@
   "Tăng âm lượng": "Øk volumet",
   "Giảm âm lượng": "Senk volumet",
   "Tắt shader Anime4K": "Slå av Anime4K-shader",
-  "Hiện kệ Tiếp tục": "Vis Fortsett-hyllen"
+  "Hiện kệ Tiếp tục": "Vis Fortsett-hyllen",
+  "Hiện bộ lọc đang bật": "Vis aktive filtre",
+  "Nhấn phím mới…": "Trykk på en ny tast…",
+  "Phím này đang dùng cho {p0}": "Denne tasten brukes allerede for {p0}"
 }

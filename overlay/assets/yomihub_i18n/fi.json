@@ -2401,5 +2401,8 @@
   "Tăng âm lượng": "Lisää äänenvoimakkuutta",
   "Giảm âm lượng": "Vähennä äänenvoimakkuutta",
   "Tắt shader Anime4K": "Poista Anime4K-varjostin käytöstä",
-  "Hiện kệ Tiếp tục": "Näytä Jatka-hylly"
+  "Hiện kệ Tiếp tục": "Näytä Jatka-hylly",
+  "Hiện bộ lọc đang bật": "Näytä aktiiviset suodattimet",
+  "Nhấn phím mới…": "Paina uutta näppäintä…",
+  "Phím này đang dùng cho {p0}": "Tämä näppäin on jo käytössä toiminnolle {p0}"
 }

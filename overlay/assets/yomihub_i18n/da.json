@@ -2401,5 +2401,8 @@
   "Tăng âm lượng": "Skru op for lydstyrken",
   "Giảm âm lượng": "Skru ned for lydstyrken",
   "Tắt shader Anime4K": "Slå Anime4K-shader fra",
-  "Hiện kệ Tiếp tục": "Vis hylden Fortsæt"
+  "Hiện kệ Tiếp tục": "Vis hylden Fortsæt",
+  "Hiện bộ lọc đang bật": "Vis aktive filtre",
+  "Nhấn phím mới…": "Tryk på en ny tast…",
+  "Phím này đang dùng cho {p0}": "Denne tast bruges allerede til {p0}"
 }

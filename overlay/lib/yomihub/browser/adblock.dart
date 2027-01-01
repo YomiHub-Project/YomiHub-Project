@@ -275,30 +275,38 @@ class YomiAdBlock {
     final decodedAllow = Set<String>.from(rawAllow);
     final decodedSite = <String, List<String>>{};
     if (rawSiteJson != null && rawSiteJson.isNotEmpty) {
-      for (final e in (jsonDecode(rawSiteJson) as Map).entries) {
-        decodedSite['${e.key}'] = (e.value as List).cast<String>();
-      }
+      try {
+        for (final e in (jsonDecode(rawSiteJson) as Map).entries) {
+          decodedSite['${e.key}'] = (e.value as List).cast<String>();
+        }
+      } catch (_) {}
     }
     final decodedAllowRules = <String, List<YomiAllowRule>>{};
     if (rawAllowRulesJson != null && rawAllowRulesJson.isNotEmpty) {
-      for (final e in (jsonDecode(rawAllowRulesJson) as Map).entries) {
-        decodedAllowRules['${e.key}'] = [
-          for (final item in (e.value as List))
-            YomiAllowRule.fromJson(Map<String, dynamic>.from(item as Map)),
-        ];
-      }
+      try {
+        for (final e in (jsonDecode(rawAllowRulesJson) as Map).entries) {
+          decodedAllowRules['${e.key}'] = [
+            for (final item in (e.value as List))
+              YomiAllowRule.fromJson(Map<String, dynamic>.from(item as Map)),
+          ];
+        }
+      } catch (_) {}
     }
     Map<String, dynamic>? decodedTmSites;
     if (rawTmSitesJson != null && rawTmSitesJson.isNotEmpty) {
-      decodedTmSites = Map<String, dynamic>.from(
-        jsonDecode(rawTmSitesJson) as Map,
-      );
+      try {
+        decodedTmSites = Map<String, dynamic>.from(
+          jsonDecode(rawTmSitesJson) as Map,
+        );
+      } catch (_) {}
     }
     List<Map<String, dynamic>>? decodedUserScripts;
     if (rawUserScriptsJson != null && rawUserScriptsJson.isNotEmpty) {
-      decodedUserScripts = (jsonDecode(rawUserScriptsJson) as List)
-          .map((e) => Map<String, dynamic>.from(e as Map))
-          .toList();
+      try {
+        decodedUserScripts = (jsonDecode(rawUserScriptsJson) as List)
+            .map((e) => Map<String, dynamic>.from(e as Map))
+            .toList();
+      } catch (_) {}
     }
     return (
       listHosts: decodedHosts,
@@ -601,8 +609,8 @@ class YomiAdBlock {
         (b.get('adblock_list_hosts', defaultValue: <String>[]) as List)
             .cast<String>(),
       );
-      listUpdated = (b.get('adblock_list_updated', defaultValue: 0) as int);
-      listGeneric = (b.get('adblock_list_generic', defaultValue: <String>[]) as List).cast<String>();
+      final rawUpdated = (b.get('adblock_list_updated', defaultValue: 0) as int);
+      final rawGeneric = (b.get('adblock_list_generic', defaultValue: <String>[]) as List).cast<String>();
       final ls = b.get('adblock_list_site') as String?;
       final rawAllow = List<String>.from(
         (b.get('adblock_list_allow', defaultValue: <String>[]) as List)
@@ -615,26 +623,49 @@ class YomiAdBlock {
           (lar?.length ?? 0) +
           (tm?.length ?? 0) +
           (us?.length ?? 0);
-      final decoded = (payloadLen >= 4096 || rawHosts.length >= 1000)
-          ? await Isolate.run(
-              () => decodePersistedPayload(
-                rawHosts: rawHosts,
-                rawAllow: rawAllow,
-                rawSiteJson: ls,
-                rawAllowRulesJson: lar,
-                rawTmSitesJson: tm,
-                rawUserScriptsJson: us,
-              ),
-            )
-          : decodePersistedPayload(
+      ({
+        Set<String> listHosts,
+        Set<String> listAllow,
+        Map<String, List<String>> listSite,
+        Map<String, List<YomiAllowRule>> listAllowRules,
+        Map<String, dynamic>? tmSites,
+        List<Map<String, dynamic>>? userScripts,
+      }) decoded;
+      if (payloadLen >= 4096 || rawHosts.length >= 1000) {
+        try {
+          decoded = await Isolate.run(
+            () => decodePersistedPayload(
               rawHosts: rawHosts,
               rawAllow: rawAllow,
               rawSiteJson: ls,
               rawAllowRulesJson: lar,
               rawTmSitesJson: tm,
               rawUserScriptsJson: us,
-            );
+            ),
+          );
+        } catch (_) {
+          decoded = decodePersistedPayload(
+            rawHosts: rawHosts,
+            rawAllow: rawAllow,
+            rawSiteJson: ls,
+            rawAllowRulesJson: lar,
+            rawTmSitesJson: tm,
+            rawUserScriptsJson: us,
+          );
+        }
+      } else {
+        decoded = decodePersistedPayload(
+          rawHosts: rawHosts,
+          rawAllow: rawAllow,
+          rawSiteJson: ls,
+          rawAllowRulesJson: lar,
+          rawTmSitesJson: tm,
+          rawUserScriptsJson: us,
+        );
+      }
       listHosts = decoded.listHosts;
+      listGeneric = rawGeneric;
+      listUpdated = rawUpdated;
       if (ls != null && ls.isNotEmpty) {
         listSite = decoded.listSite;
       }

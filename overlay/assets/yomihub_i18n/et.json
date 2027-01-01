@@ -2401,5 +2401,8 @@
   "Tăng âm lượng": "Suurenda helitugevust",
   "Giảm âm lượng": "Vähenda helitugevust",
   "Tắt shader Anime4K": "Lülita Anime4K varjutaja välja",
-  "Hiện kệ Tiếp tục": "Kuva riiul „Jätka“"
+  "Hiện kệ Tiếp tục": "Kuva riiul „Jätka“",
+  "Hiện bộ lọc đang bật": "Kuva aktiivsed filtrid",
+  "Nhấn phím mới…": "Vajuta uut klahvi…",
+  "Phím này đang dùng cho {p0}": "See klahv on juba kasutusel: {p0}"
 }

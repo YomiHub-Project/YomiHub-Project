@@ -2401,5 +2401,8 @@
   "Tăng âm lượng": "Ovozni oshirish",
   "Giảm âm lượng": "Ovozni pasaytirish",
   "Tắt shader Anime4K": "Anime4K sheyderini oʻchirish",
-  "Hiện kệ Tiếp tục": "«Davom etish» javonini ko‘rsatish"
+  "Hiện kệ Tiếp tục": "«Davom etish» javonini ko‘rsatish",
+  "Hiện bộ lọc đang bật": "Faol filtrlarni koʻrsatish",
+  "Nhấn phím mới…": "Yangi tugmani bosing…",
+  "Phím này đang dùng cho {p0}": "Bu tugma allaqachon {p0} uchun ishlatilmoqda"
 }

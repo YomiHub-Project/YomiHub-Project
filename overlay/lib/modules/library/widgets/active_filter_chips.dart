@@ -4,10 +4,36 @@ import 'package:mangayomi/models/manga.dart';
 import 'package:mangayomi/models/settings.dart';
 import 'package:mangayomi/modules/library/providers/library_state_provider.dart';
 import 'package:mangayomi/providers/l10n_providers.dart';
+import 'package:mangayomi/yomihub/prefs/yomi_prefs.dart';
+
+/// Hive preference key for showing active filter chips in the library.
+/// Stored in [YomiPrefs] to avoid Isar schema changes.
+const String kShowActiveFilterChipsPrefKey = 'showActiveFilterChips';
+
+/// Whether libraries display active filters as chips. Defaults to `true`.
+class ActiveFilterChipsState extends Notifier<bool> {
+  @override
+  bool build() => YomiPrefs.isOpen
+      ? YomiPrefs.get<bool>(kShowActiveFilterChipsPrefKey, true)
+      : true;
+
+  void set(bool value) {
+    state = value;
+    if (YomiPrefs.isOpen) {
+      YomiPrefs.set(kShowActiveFilterChipsPrefKey, value);
+    }
+  }
+}
+
+final activeFilterChipsProvider =
+    NotifierProvider<ActiveFilterChipsState, bool>(
+  ActiveFilterChipsState.new,
+);
 
 /// The library's active filters, one chip each (0.7.7, after Mangayomi
 /// 0.9.96): a check when it includes, a no-entry sign when it excludes, and a
-/// cross that turns it off. Nothing is shown while no filter is on.
+/// cross that turns it off. Nothing is shown while no filter is on, or when
+/// the display toggle is turned off.
 class ActiveFilterChips extends ConsumerWidget {
   const ActiveFilterChips({
     super.key,
@@ -20,6 +46,7 @@ class ActiveFilterChips extends ConsumerWidget {
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
+    if (!ref.watch(activeFilterChipsProvider)) return const SizedBox.shrink();
     final l10n = l10nLocalizations(context)!;
     // The provider instances the library screen watches (an empty list), so
     // clearing one here refreshes the grid at once.

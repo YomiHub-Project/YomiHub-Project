@@ -2401,5 +2401,8 @@
   "Tăng âm lượng": "Naikkan volume",
   "Giảm âm lượng": "Turunkan volume",
   "Tắt shader Anime4K": "Matikan shader Anime4K",
-  "Hiện kệ Tiếp tục": "Tampilkan rak Lanjutkan"
+  "Hiện kệ Tiếp tục": "Tampilkan rak Lanjutkan",
+  "Hiện bộ lọc đang bật": "Tampilkan filter aktif",
+  "Nhấn phím mới…": "Tekan tombol baru…",
+  "Phím này đang dùng cho {p0}": "Tombol ini sudah digunakan untuk {p0}"
 }

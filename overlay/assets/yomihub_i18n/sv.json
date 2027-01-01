@@ -2401,5 +2401,8 @@
   "Tăng âm lượng": "Höj volymen",
   "Giảm âm lượng": "Sänk volymen",
   "Tắt shader Anime4K": "Stäng av Anime4K-shader",
-  "Hiện kệ Tiếp tục": "Visa hyllan Fortsätt"
+  "Hiện kệ Tiếp tục": "Visa hyllan Fortsätt",
+  "Hiện bộ lọc đang bật": "Visa aktiva filter",
+  "Nhấn phím mới…": "Tryck på en ny tangent…",
+  "Phím này đang dùng cho {p0}": "Den här tangenten används redan för {p0}"
 }

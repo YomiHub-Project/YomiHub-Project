@@ -2401,5 +2401,8 @@
   "Tăng âm lượng": "Taasan ang lakas ng tunog",
   "Giảm âm lượng": "Babaan ang lakas ng tunog",
   "Tắt shader Anime4K": "I-off ang Anime4K shader",
-  "Hiện kệ Tiếp tục": "Ipakita ang istanteng Magpatuloy"
+  "Hiện kệ Tiếp tục": "Ipakita ang istanteng Magpatuloy",
+  "Hiện bộ lọc đang bật": "Ipakita ang mga aktibong filter",
+  "Nhấn phím mới…": "Pumindot ng bagong key…",
+  "Phím này đang dùng cho {p0}": "Ginagamit na ang key na ito para sa {p0}"
 }

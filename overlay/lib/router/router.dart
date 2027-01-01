@@ -71,6 +71,7 @@ import 'package:mangayomi/modules/main_view/main_screen.dart';
 import 'package:mangayomi/modules/history/history_screen.dart';
 import 'package:mangayomi/modules/library/library_screen.dart';
 import 'package:mangayomi/modules/manga/detail/manga_detail_main.dart';
+import 'package:mangayomi/modules/manga/home/genre_filter.dart';
 import 'package:mangayomi/modules/manga/home/manga_home_screen.dart';
 import 'package:mangayomi/modules/manga/reader/reader_view.dart';
 import 'package:mangayomi/modules/more/about/about_screen.dart';
@@ -260,7 +261,9 @@ class RouterNotifier extends ChangeNotifier {
     // the genre chip's "search in source" opened the source without the genre.
     _genericRoute<(Source?, String)>(
       name: "mangaHomeGenre",
-      builder: (id) => MangaHomeScreen(source: id.$1!, genre: id.$2),
+      builder: (id) => shouldOpenGenreAsSearch(id.$2)
+          ? MangaHomeScreen(source: id.$1!, isSearch: true)
+          : MangaHomeScreen(source: id.$1!, genre: id.$2),
     ),
     _genericRoute<int>(
       path: "/manga-reader/detail",

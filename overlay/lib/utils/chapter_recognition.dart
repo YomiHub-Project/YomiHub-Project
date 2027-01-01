@@ -25,7 +25,9 @@ class ChapterRecognition {
     // "e" and a bare "cap" only right after a season ("T2 E5", "T2 Cap 3"):
     // "The Red Cap 2" is not chapter 2.
     r"|[ts][.:]?\s*[0-9]+[\s.:/]*(?:e|cap))"
-    r"[\s.:]*([0-9]+(?:\.[0-9]+)?)",
+    // One letter on its own ("E05a") or a known word; "Ep 12v2" and
+    // "S01E05END" stay 12 and 5.
+    r"[\s.:]*([0-9]+)(\.[0-9]+)?(\.?(?:extra|omake|special|[a-z](?![a-z0-9])))?",
     unicode: true,
   );
   // "ch." or the whole word, so "Tập 2 - Chương: 10" is chapter 10. "Huy
@@ -40,7 +42,7 @@ class ChapterRecognition {
   // stays 10; "Tập 10: Cap 2" stays 10 too.
   static final _bareCap = RegExp(
     "$_start(?<!$_start(?:tập|tap)\\s*[0-9]+[^0-9]*)cap"
-    r"\s*([0-9]+)(\.[0-9]+)?(\.?[a-z]+)?",
+    r"[\s.:]*([0-9]+)(\.[0-9]+)?(\.?[a-z]+)?",
     unicode: true,
   );
   static final _bareNumber = RegExp(r"([0-9]+)(\.[0-9]+)?(\.?[a-z]+)?");
@@ -115,7 +117,7 @@ class ChapterRecognition {
 
     final epMatch = _episodeKeyword.firstMatch(name);
     if (epMatch != null) {
-      return (season, double.parse(epMatch.group(1)!));
+      return (season, _fromMatch(epMatch));
     }
 
     final stripped = name.replaceAll(_unwanted, '');

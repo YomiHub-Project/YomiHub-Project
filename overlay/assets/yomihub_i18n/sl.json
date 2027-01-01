@@ -2401,5 +2401,8 @@
   "Tăng âm lượng": "Povečaj glasnost",
   "Giảm âm lượng": "Zmanjšaj glasnost",
   "Tắt shader Anime4K": "Izklopi senčilnik Anime4K",
-  "Hiện kệ Tiếp tục": "Prikaži polico Nadaljuj"
+  "Hiện kệ Tiếp tục": "Prikaži polico Nadaljuj",
+  "Hiện bộ lọc đang bật": "Prikaži aktivne filtre",
+  "Nhấn phím mới…": "Pritisnite novo tipko…",
+  "Phím này đang dùng cho {p0}": "Ta tipka se že uporablja za {p0}"
 }

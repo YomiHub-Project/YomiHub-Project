@@ -4,20 +4,58 @@ import 'package:mangayomi/modules/manga/detail/providers/update_manga_detail_pro
 import 'package:mangayomi/repositories/manga_repository.dart';
 import 'package:mangayomi/utils/extensions/string_extensions.dart';
 
+final _schemeUrl = RegExp(r'^[a-zA-Z][a-zA-Z0-9+.-]*://');
+final _httpScheme = RegExp(r'^https?://', caseSensitive: false);
+final _protoRelative = RegExp(r'^//[^/]');
+
 /// Joins a site address and a path with exactly one "/" between them.
+/// Absolute URLs and protocol-relative (`//host/...`) paths are preserved
+/// instead of being prefixed with [baseUrl].
 String joinSiteUrl(String baseUrl, String path) {
   final base = baseUrl.trim().replaceFirst(RegExp(r'/+$'), '');
-  return path.startsWith('/') ? '$base$path' : '$base/$path';
+  final clean = path.trim();
+  if (clean.isEmpty) return base.isEmpty ? '/' : '$base/';
+  if (_schemeUrl.hasMatch(clean)) return clean;
+  if (_protoRelative.hasMatch(clean)) {
+    final scheme = Uri.tryParse(base)?.scheme;
+    return scheme != null && scheme.isNotEmpty ? '$scheme:$clean' : clean;
+  }
+  if (base.isEmpty) return clean.startsWith('/') ? clean : '/$clean';
+  return clean.startsWith('/') ? '$base$clean' : '$base/$clean';
 }
 
 /// Page of [link] on the site [baseUrl]. A link that is only a site address,
 /// without a page, gives the home page.
 String sitePageUrl(String baseUrl, String link) {
-  final path = link.trim().getUrlWithoutDomain;
-  if (path.isEmpty || path.startsWith(RegExp('https?://', caseSensitive: false))) {
-    return joinSiteUrl(baseUrl, '/');
+  final base = baseUrl.trim().replaceFirst(RegExp(r'/+$'), '');
+  final raw = link.trim();
+  if (raw.isEmpty) return joinSiteUrl(base, '/');
+  if (_protoRelative.hasMatch(raw)) {
+    final uri = Uri.tryParse(raw);
+    if (uri == null ||
+        (uri.path.isEmpty && uri.query.isEmpty && uri.fragment.isEmpty)) {
+      return joinSiteUrl(base, '/');
+    }
+    var rel = uri.path;
+    if (uri.query.isNotEmpty) rel += '?${uri.query}';
+    if (uri.fragment.isNotEmpty) rel += '#${uri.fragment}';
+    return joinSiteUrl(base, rel);
   }
-  return joinSiteUrl(baseUrl, path);
+  if (base.isEmpty && _httpScheme.hasMatch(raw)) return raw;
+  final rawUri = Uri.tryParse(raw.replaceAll(' ', '%20'));
+  if (rawUri != null &&
+      rawUri.hasScheme &&
+      rawUri.scheme != 'http' &&
+      rawUri.scheme != 'https') {
+    return joinSiteUrl(base, '/');
+  }
+  final path = raw.getUrlWithoutDomain;
+  if (path.isEmpty ||
+      _protoRelative.hasMatch(path) ||
+      _httpScheme.hasMatch(path)) {
+    return joinSiteUrl(base, '/');
+  }
+  return joinSiteUrl(base, path);
 }
 
 /// Address of a link found inside a page: full links stay as they are, the

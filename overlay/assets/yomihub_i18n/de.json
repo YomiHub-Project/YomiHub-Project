@@ -2401,5 +2401,8 @@
   "Tăng âm lượng": "Lautstärke erhöhen",
   "Giảm âm lượng": "Lautstärke verringern",
   "Tắt shader Anime4K": "Anime4K-Shader ausschalten",
-  "Hiện kệ Tiếp tục": "Regal „Weiterlesen“ anzeigen"
+  "Hiện kệ Tiếp tục": "Regal „Weiterlesen“ anzeigen",
+  "Hiện bộ lọc đang bật": "Aktive Filter anzeigen",
+  "Nhấn phím mới…": "Neue Taste drücken…",
+  "Phím này đang dùng cho {p0}": "Diese Taste wird bereits für {p0} verwendet"
 }

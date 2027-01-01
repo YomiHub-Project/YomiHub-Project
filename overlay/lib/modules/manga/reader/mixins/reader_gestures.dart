@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
+import 'package:mangayomi/modules/reader_common/key_bindings.dart';
 import 'package:mangayomi/yomihub/integrations/yomikiru_reader_enhancer.dart';
 
 /// Handler for keyboard shortcuts in the reader.
@@ -15,6 +16,7 @@ class ReaderKeyboardHandler {
   final bool extraKeys;
   final VoidCallback? onFirstPage;
   final VoidCallback? onLastPage;
+  final ReaderKeyBindings bindings;
 
   const ReaderKeyboardHandler({
     this.onEscape,
@@ -26,75 +28,58 @@ class ReaderKeyboardHandler {
     this.extraKeys = false,
     this.onFirstPage,
     this.onLastPage,
+    this.bindings = defaultReaderKeyBindings,
   });
 
   /// Handles a key event and returns true if it was handled.
   bool handleKeyEvent(KeyEvent event, {bool isReverseHorizontal = false}) {
     if (event is! KeyDownEvent) return false;
-    switch (event.logicalKey) {
-      case LogicalKeyboardKey.f11:
-        onFullScreen?.call();
-        return true;
-
-      case LogicalKeyboardKey.escape:
-      case LogicalKeyboardKey.backspace:
-        onEscape?.call();
-        return true;
-
-      case LogicalKeyboardKey.arrowUp:
-        onPreviousPage?.call();
-        return true;
-
-      case LogicalKeyboardKey.arrowDown:
-        onNextPage?.call();
-        return true;
-
-      case LogicalKeyboardKey.arrowLeft:
-        if (isReverseHorizontal) {
-          onNextPage?.call();
-        } else {
-          onPreviousPage?.call();
-        }
-        return true;
-
-      case LogicalKeyboardKey.arrowRight:
-        if (isReverseHorizontal) {
-          onPreviousPage?.call();
-        } else {
-          onNextPage?.call();
-        }
-        return true;
-
-      case LogicalKeyboardKey.keyN:
-      case LogicalKeyboardKey.pageDown:
-      case LogicalKeyboardKey.shiftRight:
-        onNextChapter?.call();
-        return true;
-
-      case LogicalKeyboardKey.keyP:
-      case LogicalKeyboardKey.pageUp:
-      case LogicalKeyboardKey.shiftLeft:
-        onPreviousChapter?.call();
-        return true;
-
-      default:
-        if (!extraKeys) return false;
-        final act = YomikiruReaderEnhancer.extraKeyAction(event.logicalKey);
-        if (act == null) return false;
-        final isAD = event.logicalKey == LogicalKeyboardKey.keyA ||
-            event.logicalKey == LogicalKeyboardKey.keyD;
-        var forward = act == 'next';
-        if (isAD && isReverseHorizontal) forward = !forward;
-        switch (act) {
-          case 'first':
-            onFirstPage?.call();
-          case 'last':
-            onLastPage?.call();
-          default:
-            (forward ? onNextPage : onPreviousPage)?.call();
-        }
-        return true;
+    var key = event.logicalKey;
+    if (isReverseHorizontal) {
+      key = switch (key) {
+        LogicalKeyboardKey.arrowLeft => LogicalKeyboardKey.arrowRight,
+        LogicalKeyboardKey.arrowRight => LogicalKeyboardKey.arrowLeft,
+        _ => key,
+      };
     }
+    // Match exact modifier combo first, then bare key so single keys
+    // (including Shift (R)/Shift (L) for chapter changes) still work.
+    final shortcut =
+        readerShortcutFor(bindings, KeyCombo.pressed(key)) ??
+        readerShortcutFor(bindings, KeyCombo(key));
+    if (shortcut != null) {
+      switch (shortcut) {
+        case ReaderShortcut.fullScreen:
+          onFullScreen?.call();
+        case ReaderShortcut.leave:
+          onEscape?.call();
+        case ReaderShortcut.previousPage:
+          onPreviousPage?.call();
+        case ReaderShortcut.nextPage:
+          onNextPage?.call();
+        case ReaderShortcut.nextChapter:
+          onNextChapter?.call();
+        case ReaderShortcut.previousChapter:
+          onPreviousChapter?.call();
+      }
+      return true;
+    }
+    if (!extraKeys) return false;
+    final act = YomikiruReaderEnhancer.extraKeyAction(event.logicalKey);
+    if (act == null) return false;
+    final isAD = event.logicalKey == LogicalKeyboardKey.keyA ||
+        event.logicalKey == LogicalKeyboardKey.keyD;
+    var forward = act == 'next';
+    if (isAD && isReverseHorizontal) forward = !forward;
+    switch (act) {
+      case 'first':
+        onFirstPage?.call();
+      case 'last':
+        onLastPage?.call();
+      default:
+        (forward ? onNextPage : onPreviousPage)?.call();
+    }
+    return true;
   }
 
   /// Creates a KeyboardListener widget with this handler.

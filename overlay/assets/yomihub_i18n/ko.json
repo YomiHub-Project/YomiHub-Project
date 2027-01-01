@@ -2401,5 +2401,8 @@
   "Tăng âm lượng": "음량 높이기",
   "Giảm âm lượng": "음량 낮추기",
   "Tắt shader Anime4K": "Anime4K 셰이더 끄기",
-  "Hiện kệ Tiếp tục": "계속 보기 선반 표시"
+  "Hiện kệ Tiếp tục": "계속 보기 선반 표시",
+  "Hiện bộ lọc đang bật": "활성 필터 표시",
+  "Nhấn phím mới…": "새 키를 누르세요…",
+  "Phím này đang dùng cho {p0}": "이 키는 이미 {p0}에 사용 중입니다"
 }

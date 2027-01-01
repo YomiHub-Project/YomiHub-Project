@@ -2401,5 +2401,8 @@
   "Tăng âm lượng": "Hangerő növelése",
   "Giảm âm lượng": "Hangerő csökkentése",
   "Tắt shader Anime4K": "Anime4K shader kikapcsolása",
-  "Hiện kệ Tiếp tục": "Folytatás polc megjelenítése"
+  "Hiện kệ Tiếp tục": "Folytatás polc megjelenítése",
+  "Hiện bộ lọc đang bật": "Aktív szűrők megjelenítése",
+  "Nhấn phím mới…": "Nyomjon meg egy új billentyűt…",
+  "Phím này đang dùng cho {p0}": "Ez a billentyű már ehhez van rendelve: {p0}"
 }

@@ -25,6 +25,7 @@ import 'package:mangayomi/models/manga.dart';
 import 'package:mangayomi/models/settings.dart';
 import 'package:mangayomi/modules/anime/widgets/desktop.dart';
 import 'package:mangayomi/modules/manga/reader/mixins/reader_gestures.dart';
+import 'package:mangayomi/modules/reader_common/key_bindings.dart';
 import 'package:mangayomi/modules/manga/reader/services/page_navigation_service.dart';
 import 'package:mangayomi/modules/manga/reader/mixins/reader_memory_management.dart';
 import 'package:mangayomi/modules/manga/reader/widgets/reader_app_bar.dart';
@@ -623,6 +624,7 @@ class _MangaChapterPageGalleryState
     });
 
     return ReaderKeyboardHandler(
+      bindings: ReaderKeyBindingsStore.load(),
       // YomiHub 0.5.7 (Yomikiru): A/D/Space/Home/End, công tắc mặc định tắt
       extraKeys: YomikiruReaderEnhancer.extraKeysEnabled,
       onFirstPage: () => _yhJumpEdgePage(last: false),

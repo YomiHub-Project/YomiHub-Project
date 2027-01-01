@@ -2401,5 +2401,8 @@
   "Tăng âm lượng": "Palielināt skaļumu",
   "Giảm âm lượng": "Samazināt skaļumu",
   "Tắt shader Anime4K": "Izslēgt Anime4K ēnotāju",
-  "Hiện kệ Tiếp tục": "Rādīt plauktu “Turpināt”"
+  "Hiện kệ Tiếp tục": "Rādīt plauktu “Turpināt”",
+  "Hiện bộ lọc đang bật": "Rādīt aktīvos filtrus",
+  "Nhấn phím mới…": "Nospiediet jaunu taustiņu…",
+  "Phím này đang dùng cho {p0}": "Šis taustiņš jau tiek izmantots: {p0}"
 }

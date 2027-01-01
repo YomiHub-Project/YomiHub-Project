@@ -2401,5 +2401,8 @@
   "Tăng âm lượng": "Increase volume",
   "Giảm âm lượng": "Decrease volume",
   "Tắt shader Anime4K": "Turn off Anime4K shader",
-  "Hiện kệ Tiếp tục": "Show Continue shelf"
+  "Hiện kệ Tiếp tục": "Show Continue shelf",
+  "Hiện bộ lọc đang bật": "Show active filters",
+  "Nhấn phím mới…": "Press a new key…",
+  "Phím này đang dùng cho {p0}": "This key is already used for {p0}"
 }

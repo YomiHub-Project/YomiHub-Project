@@ -21,6 +21,12 @@ import 'package:mangayomi/utils/share.dart';
 import 'package:mangayomi/utils/utils.dart';
 import 'package:share_plus/share_plus.dart';
 
+/// Returns true when [manga] has enough info to build and share a web URL.
+bool canShareMangaWebUrl(Manga manga, String? baseUrl) =>
+    manga.id != null &&
+    (manga.link?.trim().isNotEmpty ?? false) &&
+    (baseUrl?.trim().isNotEmpty ?? false);
+
 Future<void> handleDetailOverflowAction({
   required int value,
   required BuildContext context,
@@ -49,10 +55,13 @@ Future<void> handleDetailOverflowAction({
         manga.sourceId,
         installedOnly: true,
       );
-      if (source == null) return;
+      if (source == null || !canShareMangaWebUrl(manga, source.baseUrl)) return;
       final box = context.findRenderObject() as RenderBox?;
-      final origin = box!.localToGlobal(Offset.zero) & box.size;
-      final url = await mangaWebUrl(ref, manga, source.baseUrl ?? '');
+      final origin = box != null
+          ? box.localToGlobal(Offset.zero) & box.size
+          : null;
+      final url = await mangaWebUrl(ref, manga, source.baseUrl!);
+      if (!context.mounted) return;
       shareOrCopy(ShareParams(text: url, sharePositionOrigin: origin));
       break;
     case 3:

@@ -2401,5 +2401,8 @@
   "Tăng âm lượng": "Apuja el volum",
   "Giảm âm lượng": "Abaixa el volum",
   "Tắt shader Anime4K": "Desactiva el shader Anime4K",
-  "Hiện kệ Tiếp tục": "Mostra el prestatge Continua"
+  "Hiện kệ Tiếp tục": "Mostra el prestatge Continua",
+  "Hiện bộ lọc đang bật": "Mostra els filtres actius",
+  "Nhấn phím mới…": "Prem una tecla nova…",
+  "Phím này đang dùng cho {p0}": "Aquesta tecla ja s'utilitza per a {p0}"
 }

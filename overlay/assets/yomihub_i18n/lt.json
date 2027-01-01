@@ -2401,5 +2401,8 @@
   "Tăng âm lượng": "Padidinti garsumą",
   "Giảm âm lượng": "Sumažinti garsumą",
   "Tắt shader Anime4K": "Išjungti Anime4K šešėliuoklį",
-  "Hiện kệ Tiếp tục": "Rodyti lentyną „Tęsti“"
+  "Hiện kệ Tiếp tục": "Rodyti lentyną „Tęsti“",
+  "Hiện bộ lọc đang bật": "Rodyti aktyvius filtrus",
+  "Nhấn phím mới…": "Paspauskite naują klavišą…",
+  "Phím này đang dùng cho {p0}": "Šis klavišas jau naudojamas veiksmui „{p0}“"
 }

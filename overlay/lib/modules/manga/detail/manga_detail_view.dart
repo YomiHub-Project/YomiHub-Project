@@ -25,6 +25,7 @@ import 'package:mangayomi/modules/manga/detail/widgets/detail_banner.dart';
 import 'package:mangayomi/modules/manga/detail/widgets/manga_info_header.dart';
 import 'package:mangayomi/modules/manga/detail/widgets/split_chapters_dialog.dart';
 import 'package:mangayomi/modules/manga/detail/widgets/chapter_list_tile_widget.dart';
+import 'package:mangayomi/modules/manga/detail/widgets/chapter_selection_reset_scope.dart';
 import 'package:mangayomi/modules/manga/detail/widgets/chapter_sort_list_tile_widget.dart';
 import 'package:mangayomi/modules/manga/download/providers/download_provider.dart';
 import 'package:mangayomi/repositories/chapter_repository.dart';
@@ -293,21 +294,7 @@ class _MangaDetailViewState extends ConsumerState<MangaDetailView>
     final chapters = ref.watch(
       getChaptersStreamProvider(mangaId: widget.manga!.id!),
     );
-    return PopScope(
-      onPopInvokedWithResult: (didPop, result) {
-        if (!didPop) return;
-        // Reset chapter selection so the top/bottom bars don't bleed into the
-        // library screen. A page the router removes pops while the navigator
-        // builds, when a provider can't change: wait until that build is over,
-        // by when this page's own ref may be gone.
-        final container = ProviderScope.containerOf(context, listen: false);
-        Future.microtask(() {
-          try {
-            container.read(isLongPressedStateProvider.notifier).update(false);
-            container.read(chaptersListStateProvider.notifier).clear();
-          } catch (_) {} // the app closed meanwhile
-        });
-      },
+    return ChapterSelectionResetScope(
       child: NotificationListener<UserScrollNotification>(
         onNotification: (notification) {
           if (notification.direction == ScrollDirection.forward) {

@@ -299,8 +299,8 @@ class _MangaHomeScreenState extends ConsumerState<MangaHomeScreen>
   }
 
   void _openOnGenre() {
-    final genre = widget.genre;
-    if (genre == null || genre.trim().isEmpty) return;
+    final genre = widget.genre?.trim() ?? '';
+    if (genre.isEmpty) return;
     _selectedIndex = 2;
     if (selectGenreFilter(filters, genre)) {
       _isFiltering = true;
@@ -343,6 +343,31 @@ class _MangaHomeScreenState extends ConsumerState<MangaHomeScreen>
         final fresh = await YomiFilterRefresh.load(source);
         if (fresh != null && mounted && !_isFiltering) {
           setState(() => filters = fresh);
+          // Opened on a genre before the real filters were known: it fell back
+          // to a text search. Use the genre filter now, unless another search
+          // was typed meanwhile.
+          final genre = widget.genre?.trim() ?? '';
+          if (genre.isNotEmpty &&
+              _isSearch &&
+              _query == genre &&
+              selectGenreFilter(filters, genre)) {
+            setState(() {
+              _isSearch = false;
+              _isFiltering = true;
+              _query = '';
+              _textEditingController.clear();
+              _mangaList.clear();
+              _page = 1;
+              _getManga = ref.refresh(
+                searchProvider(
+                  source: source,
+                  query: '',
+                  page: 1,
+                  filterList: filters,
+                ),
+              );
+            });
+          }
         }
       });
     }

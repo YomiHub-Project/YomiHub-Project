@@ -32,3 +32,8 @@ bool selectGenreFilter(List<dynamic> filters, String genre) {
   }
   return false;
 }
+
+/// Returns true when a `/mangaHomeGenre` navigation carries no genre and
+/// should open search mode (e.g. from the source overview search button).
+bool shouldOpenGenreAsSearch(String? genre) =>
+    genre == null || genre.trim().isEmpty;

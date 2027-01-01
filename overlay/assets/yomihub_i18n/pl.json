@@ -2401,5 +2401,8 @@
   "Tăng âm lượng": "Zwiększ głośność",
   "Giảm âm lượng": "Zmniejsz głośność",
   "Tắt shader Anime4K": "Wyłącz shader Anime4K",
-  "Hiện kệ Tiếp tục": "Pokaż półkę Kontynuuj"
+  "Hiện kệ Tiếp tục": "Pokaż półkę Kontynuuj",
+  "Hiện bộ lọc đang bật": "Pokaż aktywne filtry",
+  "Nhấn phím mới…": "Naciśnij nowy klawisz…",
+  "Phím này đang dùng cho {p0}": "Ten klawisz jest już używany dla: {p0}"
 }

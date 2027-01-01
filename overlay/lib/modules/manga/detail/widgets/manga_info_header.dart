@@ -108,6 +108,100 @@ class _MangaInfoHeaderState extends ConsumerState<MangaInfoHeader> {
     );
   }
 
+  /// One genre chip with its "search in library / in source" menu. Shared by the
+  /// collapsed row and the expanded list: the collapsed chips used to do nothing.
+  Widget _genreChip(
+    BuildContext context,
+    LiquidGlassConfig liquidGlassCfg,
+    String genre,
+  ) {
+    final l10n = context.l10n;
+    return SizedBox(
+      height: 30,
+      child: PopupMenuButton(
+        popUpAnimationStyle: popupAnimationStyle,
+        itemBuilder: (context) {
+          return [
+            // 48 rather than 40: these are the
+            // only two menu rows in the app that
+            // set their own height, and 40 is
+            // under the minimum target on both
+            // Material and Apple.
+            PopupMenuItem<int>(
+              height: 48,
+              value: 0,
+              child: Text(context.l10n.genre_search_library),
+            ),
+            PopupMenuItem<int>(
+              height: 48,
+              value: 1,
+              child: Text(context.l10n.genre_search_source),
+            ),
+          ];
+        },
+        onSelected: (value) async {
+          final source = getSource(
+            widget.manga.lang!,
+            widget.manga.source!,
+            widget.manga.sourceId,
+          );
+          if (source == null) {
+            botToast(l10n.source_not_added);
+            return;
+          }
+          if (value == 0) {
+            switch (widget.manga.itemType) {
+              case ItemType.manga:
+                context.pushReplacement('/MangaLibrary', extra: genre);
+                break;
+              case ItemType.anime:
+                context.pushReplacement('/AnimeLibrary', extra: genre);
+                break;
+              case ItemType.novel:
+                context.pushReplacement('/NovelLibrary', extra: genre);
+                break;
+            }
+          } else {
+            // 0.6.0: search the genre in the
+            // source (was: its home page) and
+            // keep this page under it.
+            context.push('/mangaHomeGenre', extra: (source, genre));
+          }
+        },
+        child: liquidGlassCfg.enabled
+            ? _buildGlassGenreChip(
+                context,
+                liquidGlassCfg,
+                genre,
+                onPressed: null,
+              )
+            : ElevatedButton(
+                style: ElevatedButton.styleFrom(
+                  elevation: 0,
+                  backgroundColor: Colors.grey.withValues(alpha: 0.2),
+                  shape: RoundedRectangleBorder(
+                    borderRadius: BorderRadius.circular(5),
+                  ),
+                ),
+                onPressed: null,
+                child: Text(
+                  genre,
+                  style: TextStyle(
+                    // 11 is the chip step. 11.5 is not
+                    // on the scale and renders
+                    // inconsistently across platforms.
+                    fontSize: 11,
+                    // The theme already answers this;
+                    // picking black or white by hand
+                    // ignores the palette.
+                    color: context.textColor,
+                  ),
+                ),
+              ),
+      ),
+    );
+  }
+
   Widget _buildMergedChip(BuildContext context) {
     return Padding(
       padding: const EdgeInsets.only(left: 2, right: 4, bottom: 5),
@@ -228,108 +322,10 @@ class _MangaInfoHeaderState extends ConsumerState<MangaInfoHeader> {
                                     right: 2,
                                     bottom: 5,
                                   ),
-                                  child: SizedBox(
-                                    height: 30,
-                                    child: PopupMenuButton(
-                                      popUpAnimationStyle: popupAnimationStyle,
-                                      itemBuilder: (context) {
-                                        return [
-                                          // 48 rather than 40: these are the
-                                          // only two menu rows in the app that
-                                          // set their own height, and 40 is
-                                          // under the minimum target on both
-                                          // Material and Apple.
-                                          PopupMenuItem<int>(
-                                            height: 48,
-                                            value: 0,
-                                            child: Text(
-                                              context.l10n.genre_search_library,
-                                            ),
-                                          ),
-                                          PopupMenuItem<int>(
-                                            height: 48,
-                                            value: 1,
-                                            child: Text(
-                                              context.l10n.genre_search_source,
-                                            ),
-                                          ),
-                                        ];
-                                      },
-                                      onSelected: (value) async {
-                                        final source = getSource(
-                                          widget.manga.lang!,
-                                          widget.manga.source!,
-                                          widget.manga.sourceId,
-                                        );
-                                        if (source == null) {
-                                          botToast(l10n.source_not_added);
-                                          return;
-                                        }
-                                        if (value == 0) {
-                                          final genre = widget.manga.genre![i];
-                                          switch (widget.manga.itemType) {
-                                            case ItemType.manga:
-                                              context.pushReplacement(
-                                                '/MangaLibrary',
-                                                extra: genre,
-                                              );
-                                              break;
-                                            case ItemType.anime:
-                                              context.pushReplacement(
-                                                '/AnimeLibrary',
-                                                extra: genre,
-                                              );
-                                              break;
-                                            case ItemType.novel:
-                                              context.pushReplacement(
-                                                '/NovelLibrary',
-                                                extra: genre,
-                                              );
-                                              break;
-                                          }
-                                        } else {
-                                          // 0.6.0: search the genre in the
-                                          // source (was: its home page) and
-                                          // keep this page under it.
-                                          context.push(
-                                            '/mangaHomeGenre',
-                                            extra: (source, widget.manga.genre![i]),
-                                          );
-                                        }
-                                      },
-                                      child: liquidGlassCfg.enabled
-                                          ? _buildGlassGenreChip(
-                                              context,
-                                              liquidGlassCfg,
-                                              widget.manga.genre![i],
-                                              onPressed: null,
-                                            )
-                                          : ElevatedButton(
-                                              style: ElevatedButton.styleFrom(
-                                                elevation: 0,
-                                                backgroundColor: Colors.grey
-                                                    .withValues(alpha: 0.2),
-                                                shape: RoundedRectangleBorder(
-                                                  borderRadius:
-                                                      BorderRadius.circular(5),
-                                                ),
-                                              ),
-                                              onPressed: null,
-                                              child: Text(
-                                                widget.manga.genre![i],
-                                                style: TextStyle(
-                                                  // 11 is the chip step. 11.5 is not
-                                                  // on the scale and renders
-                                                  // inconsistently across platforms.
-                                                  fontSize: 11,
-                                                  // The theme already answers this;
-                                                  // picking black or white by hand
-                                                  // ignores the palette.
-                                                  color: context.textColor,
-                                                ),
-                                              ),
-                                            ),
-                                    ),
+                                  child: _genreChip(
+                                    context,
+                                    liquidGlassCfg,
+                                    widget.manga.genre![i],
                                   ),
                                 ),
                             ],
@@ -351,40 +347,10 @@ class _MangaInfoHeaderState extends ConsumerState<MangaInfoHeader> {
                                       right: 2,
                                       bottom: 5,
                                     ),
-                                    child: SizedBox(
-                                      height: 30,
-                                      child: liquidGlassCfg.enabled
-                                          ? _buildGlassGenreChip(
-                                              context,
-                                              liquidGlassCfg,
-                                              widget.manga.genre![i],
-                                              onPressed: () {},
-                                            )
-                                          : ElevatedButton(
-                                              style: ElevatedButton.styleFrom(
-                                                elevation: 0,
-                                                backgroundColor: Colors.grey
-                                                    .withValues(alpha: 0.2),
-                                                shape: RoundedRectangleBorder(
-                                                  borderRadius:
-                                                      BorderRadius.circular(5),
-                                                ),
-                                              ),
-                                              onPressed: () {},
-                                              child: Text(
-                                                widget.manga.genre![i],
-                                                style: TextStyle(
-                                                  // 11 is the chip step. 11.5 is not
-                                                  // on the scale and renders
-                                                  // inconsistently across platforms.
-                                                  fontSize: 11,
-                                                  // The theme already answers this;
-                                                  // picking black or white by hand
-                                                  // ignores the palette.
-                                                  color: context.textColor,
-                                                ),
-                                              ),
-                                            ),
+                                    child: _genreChip(
+                                      context,
+                                      liquidGlassCfg,
+                                      widget.manga.genre![i],
                                     ),
                                   ),
                               ],

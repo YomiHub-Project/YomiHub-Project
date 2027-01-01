@@ -2401,5 +2401,8 @@
   "Tăng âm lượng": "Volume verhogen",
   "Giảm âm lượng": "Volume verlagen",
   "Tắt shader Anime4K": "Anime4K-shader uitschakelen",
-  "Hiện kệ Tiếp tục": "Plank Doorgaan weergeven"
+  "Hiện kệ Tiếp tục": "Plank Doorgaan weergeven",
+  "Hiện bộ lọc đang bật": "Actieve filters weergeven",
+  "Nhấn phím mới…": "Druk op een nieuwe toets…",
+  "Phím này đang dùng cho {p0}": "Deze toets wordt al gebruikt voor {p0}"
 }

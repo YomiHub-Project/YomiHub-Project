@@ -2401,5 +2401,8 @@
   "Tăng âm lượng": "Zvýšiť hlasitosť",
   "Giảm âm lượng": "Znížiť hlasitosť",
   "Tắt shader Anime4K": "Vypnúť shader Anime4K",
-  "Hiện kệ Tiếp tục": "Zobraziť policu Pokračovať"
+  "Hiện kệ Tiếp tục": "Zobraziť policu Pokračovať",
+  "Hiện bộ lọc đang bật": "Zobraziť aktívne filtre",
+  "Nhấn phím mới…": "Stlačte nový kláves…",
+  "Phím này đang dùng cho {p0}": "Tento kláves sa už používa pre {p0}"
 }
