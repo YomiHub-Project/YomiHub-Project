@@ -434,3 +434,8 @@ un_058_main.ps1) cần hỗ trợ tham số lọc bước (-RunSteps) kết hợ
 - `NavigatorState.maybePop()` trả `true` cả khi trang chặn việc quay lại: bài thử phải xem trang còn đó không, đừng xét giá trị trả về.
 - Đổi giao diện có chủ ý thì tìm bài thử cũ đang tìm biểu tượng hay chữ cũ. Nhãn "Trong thư viện" (`InLibraryBadge`) làm hỏng `yh_073_category_checkmark_test.dart`; chỉ thấy khi chạy cả bài của các bản trước.
 - **Lối tắt và liên kết `yomihub://` mở khi ứng dụng đang chạy thì rơi về Thư viện (có từ 0.4.4):** Flutter chỉ đọc `flutter_deeplinking_enabled` trong `<activity>`; đặt ở `<application>` thì bị bỏ qua, GoRouter nhận địa chỉ lạ và `onException` đưa về trang đầu, đè lên trang do `app_links` mở. Thử lối tắt phải thử cả hai: ứng dụng đang đóng và đang chạy.
+- **Ghi phim từ trang web (0.7.7, `yomihub/player/web_capture.dart`, `yomihub/video/capture_arrange.dart`):** khi phim không có địa chỉ tải được, mở trang ẩn, chép dữ liệu trang đưa vào `SourceBuffer.appendBuffer`, xếp lại theo `tfdt` rồi ghép thành `.mp4`. Thứ tự thử khi tải: máy chủ thường → địa chỉ dò trong trang → ghi từ trang.
+  - Chép dữ liệu ngay lúc `appendBuffer`: trang có thể dùng lại bộ đệm. Đừng bỏ phần trước đoạn khởi tạo (`ftyp`) cuối cùng như cat-catch, sẽ mất đầu phim.
+  - Không tải: phim DRM, phim trực tiếp, YouTube. Chưa ghép được WebM. MediaSource chạy trong Worker thì không bắt được.
+  - Khảo sát 4 dự án và giấy phép: `audit/audit-0.7.7/web_download/SURVEY.md`.
+- **Bản dựng "đứng" chưa chắc là treo:** log Gradle im hơn 10 phút nhưng `jstack <pid java>` cho thấy một luồng đang đọc tệp để tính mã băm, `PhysicalDisk(D:)` bận 100% mà chỉ đọc 4–19 MB/s. Xem hai thứ đó trước khi dừng bản dựng; Antigravity, PC Manager, Windows Search cũng dùng ổ D.

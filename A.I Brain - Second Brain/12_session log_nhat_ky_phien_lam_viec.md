@@ -227,3 +227,5 @@ Mỗi phiên thêm một mục MỚI Ở CUỐI: ngày · phiên bản · tác n
 - Mã vòng 12: phân tích 0 lỗi (275 nhắc nhở); 722 bài đạt, 2 bỏ qua, 1 hỏng (`yh_073_category_checkmark_test.dart`, tìm biểu tượng cũ). Sửa bài thử theo nhãn mới, chạy lại đạt. `yh_075_doh_race_test.dart` chạy riêng đạt 6/6.
 - Tự lưu hỏng từ 18:47: tìm nguyên nhân, sửa, chủ dự án đồng ý "Dừng và mở lại", bản mới chạy từ 19:02 (chi tiết ở 04).
 - 19:04 dựng APK thử 5 với mã vòng 12.
+- 19:16–19:28 vòng 13: Antigravity xong P, V (3 bản vá đã áp); Copilot không làm được T, L. L do Claude tự kiểm bằng script (16 khoá mới, 66 ngôn ngữ, không lỗi); T chuyển cho Antigravity ở vòng 14.
+- 19:31 gộp `claude/project-thread-x3dwgv` (ghi phim từ trang web, PR 12) vào `wip/0.7.7`; thêm 2 chuỗi cho 66 ngôn ngữ.
