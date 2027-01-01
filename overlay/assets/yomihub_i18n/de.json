@@ -2389,5 +2389,8 @@
   "Trang web tải lâu hoặc đang chờ bạn thao tác": "Die Website lädt lange oder wartet auf eine Aktion von dir",
   "Phạm vi: Trình phát web chọn khung phim theo cách của tiện ích này (video lớn nhất trong trang), viết lại bằng mã của YomiHub.": "Umfang: Der Web-Player wählt den Videoframe wie diese Erweiterung aus (das größte Video auf der Seite), neu geschrieben im Code von YomiHub.",
   "Phạm vi: Tham khảo cách bật Hình trong hình cho video HTML5.": "Umfang: Referenz, wie man Bild-im-Bild für HTML5-Videos aktiviert.",
-  "Chữ dọc kiểu Nhật (chế độ cuộn)": "Vertikaler Text im japanischen Stil (Scroll-Modus)"
+  "Chữ dọc kiểu Nhật (chế độ cuộn)": "Vertikaler Text im japanischen Stil (Scroll-Modus)",
+  "Phím tắt": "Tastenkürzel",
+  "Âm lượng": "Lautstärke",
+  "Tắt tiếng": "Stummschalten"
 }

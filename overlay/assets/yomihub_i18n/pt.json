@@ -2389,5 +2389,8 @@
   "Trang web tải lâu hoặc đang chờ bạn thao tác": "O site está a demorar a carregar ou aguarda uma ação sua",
   "Phạm vi: Trình phát web chọn khung phim theo cách của tiện ích này (video lớn nhất trong trang), viết lại bằng mã của YomiHub.": "Escopo: O leitor web seleciona o quadro de vídeo da forma que esta extensão faz (o maior vídeo da página), reescrito no código do YomiHub.",
   "Phạm vi: Tham khảo cách bật Hình trong hình cho video HTML5.": "Escopo: Referência sobre como ativar o picture-in-picture para vídeo HTML5.",
-  "Chữ dọc kiểu Nhật (chế độ cuộn)": "Texto vertical ao estilo japonês (modo de rolagem)"
+  "Chữ dọc kiểu Nhật (chế độ cuộn)": "Texto vertical ao estilo japonês (modo de rolagem)",
+  "Phím tắt": "Atalhos de teclado",
+  "Âm lượng": "Volume",
+  "Tắt tiếng": "Silenciar"
 }

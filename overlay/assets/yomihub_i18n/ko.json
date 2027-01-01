@@ -2389,5 +2389,8 @@
   "Trang web tải lâu hoặc đang chờ bạn thao tác": "사이트 로딩이 오래 걸리거나 사용자의 조작을 기다리고 있습니다",
   "Phạm vi: Trình phát web chọn khung phim theo cách của tiện ích này (video lớn nhất trong trang), viết lại bằng mã của YomiHub.": "범위: 웹 플레이어가 이 확장 프로그램과 같은 방식(페이지에서 가장 큰 동영상)으로 동영상 프레임을 선택하며, YomiHub 코드로 다시 작성되었습니다.",
   "Phạm vi: Tham khảo cách bật Hình trong hình cho video HTML5.": "범위: HTML5 동영상에서 화면 속 화면을 켜는 방법 참고.",
-  "Chữ dọc kiểu Nhật (chế độ cuộn)": "일본식 세로쓰기 (스크롤 모드)"
+  "Chữ dọc kiểu Nhật (chế độ cuộn)": "일본식 세로쓰기 (스크롤 모드)",
+  "Phím tắt": "키보드 단축키",
+  "Âm lượng": "음량",
+  "Tắt tiếng": "음소거"
 }

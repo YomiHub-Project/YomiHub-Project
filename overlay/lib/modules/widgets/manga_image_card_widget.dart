@@ -76,7 +76,7 @@ class MangaImageCardWidget extends ConsumerWidget {
       children: [
         Container(
           color: hasData && libraryManga!.favorite!
-              ? Colors.black.withValues(alpha: 0.5)
+              ? Colors.black.withValues(alpha: 0.28)
               : null,
         ),
         if (hasData && libraryManga!.favorite!)
@@ -217,7 +217,7 @@ class MangaImageCardListTileWidget extends ConsumerWidget {
                       height: 55,
                       width: 40,
                       color: hasData && libraryManga!.favorite!
-                          ? Colors.black.withValues(alpha: 0.5)
+                          ? Colors.black.withValues(alpha: 0.28)
                           : null,
                     ),
                   ],

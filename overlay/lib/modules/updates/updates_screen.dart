@@ -7,6 +7,7 @@ import 'package:mangayomi/repositories/update_repository.dart';
 import 'package:mangayomi/models/chapter.dart';
 import 'package:mangayomi/models/update.dart';
 import 'package:mangayomi/models/manga.dart';
+import 'package:mangayomi/modules/updates/widgets/series_updates.dart';
 import 'package:mangayomi/modules/updates/widgets/update_chapter_list_tile_widget.dart';
 import 'package:mangayomi/modules/updates/update_errors_screen.dart';
 import 'package:mangayomi/services/update_errors_provider.dart';
@@ -14,6 +15,7 @@ import 'package:mangayomi/modules/history/providers/isar_providers.dart';
 import 'package:mangayomi/providers/l10n_providers.dart';
 import 'package:mangayomi/services/library_updater.dart';
 import 'package:mangayomi/utils/date.dart';
+import 'package:mangayomi/utils/platform_utils.dart';
 import 'package:mangayomi/yomihub/perf/updates_preload.dart';
 import 'package:mangayomi/modules/widgets/error_text.dart';
 import 'package:mangayomi/modules/widgets/progress_center.dart';
@@ -179,6 +181,9 @@ class _UpdateTabState extends ConsumerState<UpdateTab>
 
   bool _loadingMore = false;
 
+  /// Folded series rows the reader opened (0.7.7).
+  final _openSeries = <String>{};
+
   /// Resolves the next rows off the UI thread, then shows them.
   Future<void> _loadMore(List<Update> entries) async {
     if (_loadingMore) return;
@@ -282,15 +287,20 @@ class _UpdateTabState extends ConsumerState<UpdateTab>
                         ]),
                       ),
                     ),
-                  CustomSliverGroupedListView<Update, String>(
-                    elements: resolved,
-                    groupBy: (element) => dateFormat(
-                      element.date!,
-                      context: context,
-                      ref: ref,
-                      forHistoryValue: true,
-                      useRelativeTimesTamps: false,
+                  CustomSliverGroupedListView<SeriesDayUpdates, String>(
+                    elements: groupUpdatesBySeries(
+                      resolved,
+                      fold: !isTv,
+                      mangaIdOf: (u) => chapterByUpdateId[u.id]?.mangaId,
+                      dayOf: (u) => dateFormat(
+                        u.date!,
+                        context: context,
+                        ref: ref,
+                        forHistoryValue: true,
+                        useRelativeTimesTamps: false,
+                      ),
                     ),
+                    groupBy: (element) => element.day,
                     groupSeparatorBuilder: (String groupByValue) => Padding(
                       padding: const EdgeInsets.only(bottom: 8, left: 12),
                       child: Row(
@@ -307,8 +317,25 @@ class _UpdateTabState extends ConsumerState<UpdateTab>
                       ),
                     ),
                     itemBuilder: (context, element) {
-                      final chapter = chapterByUpdateId[element.id]!;
-                      final manga = mangaById[chapter.mangaId]!;
+                      final manga = mangaById[element.mangaId]!;
+                      if (element.updates.length > 1) {
+                        return SeriesUpdatesTile(
+                          key: ValueKey(element.key),
+                          manga: manga,
+                          chapters: [
+                            for (final u in element.updates)
+                              chapterByUpdateId[u.id]!,
+                          ],
+                          open: _openSeries.contains(element.key),
+                          onToggle: () => setState(() {
+                            if (!_openSeries.remove(element.key)) {
+                              _openSeries.add(element.key);
+                            }
+                          }),
+                        );
+                      }
+                      final chapter =
+                          chapterByUpdateId[element.updates.first.id]!;
                       return UpdateChapterListTileWidget(
                         chapter: chapter,
                         manga: manga,
@@ -316,7 +343,7 @@ class _UpdateTabState extends ConsumerState<UpdateTab>
                       );
                     },
                     itemComparator: (item1, item2) =>
-                        item1.date!.compareTo(item2.date!),
+                        item1.latest.compareTo(item2.latest),
                     order: GroupedListOrder.DESC,
                   ),
                   if (hasMore)
