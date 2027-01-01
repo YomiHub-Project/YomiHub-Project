@@ -14,7 +14,8 @@ if ($Regen) {
     $git = if (Get-Command git -ErrorAction SilentlyContinue) { 'git' } else { 'D:\yh\tools\git\cmd\git.exe' }
     # 0.7.7: git ghi cảnh báo CRLF ra stderr; với ErrorActionPreference=Stop (common.ps1) PowerShell coi là lỗi.
     $eap = $ErrorActionPreference; $ErrorActionPreference = 'Continue'
-    $l = @(& $git -C $root -c core.safecrlf=false diff --name-only --diff-filter=d v0.7.6 -- overlay 2>$null) + @(& $git -C $root ls-files -o --exclude-standard -- overlay 2>$null)
+    # Tep moi truoc, git diff sau: autosave commit dung giua hai lenh thi tep van nam trong diff (01/01/2027 mat 2 tep).
+    $l = @(& $git -C $root ls-files -o --exclude-standard -- overlay 2>$null) + @(& $git -C $root -c core.safecrlf=false diff --name-only --diff-filter=d v0.7.6 -- overlay 2>$null)
     $ErrorActionPreference = $eap
     $l = @($l | Where-Object { $_ -match '\S' } | Sort-Object -Unique)
     if ($l.Count -eq 0) { Write-Error "LỖI: git không báo tệp overlay nào thay đổi"; exit 1 }
