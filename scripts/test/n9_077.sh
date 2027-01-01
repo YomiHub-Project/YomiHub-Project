@@ -3,7 +3,7 @@ export MSYS_NO_PATHCONV=1; A="$LOCALAPPDATA/Android/Sdk/platform-tools/adb.exe -
 fg(){ $A shell "dumpsys window | grep mCurrentFocus" | grep -q "com.yomihub.app/" || { echo "APP KHONG O TRUOC - DUNG"; exit 1; }; }
 tap(){ fg; $A shell "input tap $1 $2"; }
 back(){ fg; $A shell "input keyevent 4"; }
-shot(){ $A exec-out screencap -p > "$EV/PRIVATE_$1.png"; }
+shot(){ local i f="$EV/PRIVATE_$1.png"; for i in 1 2 3; do timeout -k 1 8 $A shell "screencap -p /data/local/tmp/yh.png" && MSYS_NO_PATHCONV=1 timeout -k 1 8 $A pull /data/local/tmp/yh.png "$(cygpath -w "$f")" >/dev/null 2>&1 && return; echo "chup lai ($i)"; done; } # exec-out tung ket giua chung (01/01/2027)
 join(){ python - "$EV" "$@" <<'PY'
 import sys
 from PIL import Image,ImageStat
@@ -32,7 +32,7 @@ tolib(){ for i in 1 2 3; do back; sleep 0.8; done; tap 185 2660; sleep 1.5; tap 
 # trong trinh phat: mo bang Cai dat > Shader, cuon xuong cuoi (nut dieu khien an/hien thay phien nen phai thu lai)
 openshader(){ fg; $A shell "sleep 7; input tap 720 700; sleep 0.7; input tap 1205 2766; sleep 1.3; input tap 400 2532; sleep 1.3; input swipe 720 2700 720 1700 250; sleep 1"; }
 # chup lien tuc: loat <so anh> [so cot]; ghep nho vao PRIVATE_nho_op.png, in gio cua tung anh va do sang vung hinh
-loat(){ rm -f "$TEMP"/b077/s*.png; for i in $(seq -w 1 $1); do $A exec-out screencap -p > "$TEMP/b077/s$i.png"; echo -n "$i=$($A shell date +%M:%S | tr -d '\r') "; sleep ${3:-0.7}; done; echo; python - "$TEMP/b077" "$(cygpath -w "$EV")" ${2:-9} <<'P'
+loat(){ rm -f "$TEMP"/b077/s*.png; for i in $(seq -w 1 $1); do timeout -k 1 15 $A exec-out screencap -p > "$TEMP/b077/s$i.png"; echo -n "$i=$($A shell date +%M:%S | tr -d '\r') "; sleep ${3:-0.7}; done; echo; python - "$TEMP/b077" "$(cygpath -w "$EV")" ${2:-9} <<'P'
 import sys,glob
 from PIL import Image,ImageStat
 fs=sorted(glob.glob(sys.argv[1]+'/s*.png')); n=int(sys.argv[3]); w=1485//n; h=int(w*2.05); c=Image.new('RGB',(n*w,((len(fs)+n-1)//n)*(h+7)))
