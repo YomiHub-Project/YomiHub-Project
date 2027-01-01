@@ -7,8 +7,14 @@ import 'package:mangayomi/yomihub/player/web_stream.dart';
 void main() {
   Video v(String url, String name) => Video(url, name, url);
   final direct = v('https://a.test/f.mp4?t=1', 'BiliBili 360p (tải về)');
-  final page = v('${YomiWebStream.prefix}https://b.test/tap-07.html', 'AVSub #1');
-  final page2 = v('${YomiWebStream.prefix}https://b.test/tap-07.html?sv=2', 'AVSub #2');
+  final page = v(
+    '${YomiWebStream.prefix}https://b.test/tap-07.html',
+    'AVSub #1',
+  );
+  final page2 = v(
+    '${YomiWebStream.prefix}https://b.test/tap-07.html?sv=2',
+    'AVSub #2',
+  );
   final all = [direct, page, page2];
 
   setUp(YomiWebStream.resetForTest);
