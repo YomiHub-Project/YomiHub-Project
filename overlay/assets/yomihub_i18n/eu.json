@@ -2405,6 +2405,7 @@
   "Hiện bộ lọc đang bật": "Erakutsi iragazki aktiboak",
   "Nhấn phím mới…": "Sakatu tekla berri bat…",
   "Phím này đang dùng cho {p0}": "Tekla hau dagoeneko erabiltzen da: {p0}",
+  "Phim trên trang này bị thiếu đoạn từ {p0}, không tải đủ được": "Orri honetako filmari zatiak falta zaizkio {p0}-tik aurrera; ezin da osorik deskargatu",
   "Phim trực tiếp, không tải được": "Zuzeneko bideoa, ezin da deskargatu",
   "Trang web này dùng kiểu phim ứng dụng chưa ghép được": "Webgune honek aplikazioak oraindik elkartu ezin duen bideo-formatu bat erabiltzen du"
 }

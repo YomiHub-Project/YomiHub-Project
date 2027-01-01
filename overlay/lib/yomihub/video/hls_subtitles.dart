@@ -53,15 +53,17 @@ String joinWebVtt(Iterable<String> parts) {
   final out = StringBuffer('WEBVTT\n\n');
   final seen = <String>{};
   int? first;
+  var shift = 0;
   for (final part in parts) {
     final text = part.replaceAll('\r\n', '\n').replaceAll('\r', '\n');
     final map = _map.firstMatch(text)?[1];
-    var shift = 0;
+    // A part that does not say where it starts goes on like the one before.
     if (map != null) {
       final ticks = RegExp(r'MPEGTS:(\d+)').firstMatch(map);
       final local = RegExp(r'LOCAL:(\S+)').firstMatch(map);
       final at = local == null ? null : _time.firstMatch(local[1]!);
-      final from = int.parse(ticks?[1] ?? '0') ~/ 90 - (at == null ? 0 : _ms(at));
+      final from =
+          int.parse(ticks?[1] ?? '0') ~/ 90 - (at == null ? 0 : _ms(at));
       shift = from - (first ??= from);
     }
     for (final block in text.split(RegExp(r'\n{2,}'))) {

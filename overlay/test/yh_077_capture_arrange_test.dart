@@ -154,6 +154,18 @@ void main() {
       await store.drop();
     });
 
+    test('nhớ chỗ phim thiếu đoạn, quên khi phim chạy tiếp', () async {
+      final store = CaptureStore('${dir.path}/t');
+      await store.open();
+      await store.onMessage({'kind': 'broken', 's': 'ab_0', 'at': 51.9});
+      expect(store.brokenAt, 51.9);
+      expect(YomiWebCapture.clock(51.9), '00:52');
+      expect(YomiWebCapture.clock(3725), '1:02:05');
+      await store.onMessage({'kind': 'state', 's': 'ab_0', 'at': 60, 'of': 100});
+      expect(store.brokenAt, isNull);
+      await store.drop();
+    });
+
     test('tiến độ chỉ tăng, xong thì báo một lần', () async {
       final seen = <double>[];
       String? session;

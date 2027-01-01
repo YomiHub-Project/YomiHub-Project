@@ -2405,6 +2405,7 @@
   "Hiện bộ lọc đang bật": "Show active filters",
   "Nhấn phím mới…": "Press a new key…",
   "Phím này đang dùng cho {p0}": "This key is already used for {p0}",
+  "Phim trên trang này bị thiếu đoạn từ {p0}, không tải đủ được": "The film on this page is missing parts from {p0}, so it can't be downloaded in full",
   "Phim trực tiếp, không tải được": "Live video, can't be downloaded",
   "Trang web này dùng kiểu phim ứng dụng chưa ghép được": "This website uses a video format the app can't join yet"
 }

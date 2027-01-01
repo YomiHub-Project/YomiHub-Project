@@ -2405,6 +2405,7 @@
   "Hiện bộ lọc đang bật": "Näytä aktiiviset suodattimet",
   "Nhấn phím mới…": "Paina uutta näppäintä…",
   "Phím này đang dùng cho {p0}": "Tämä näppäin on jo käytössä toiminnolle {p0}",
+  "Phim trên trang này bị thiếu đoạn từ {p0}, không tải đủ được": "Tämän sivun elokuvasta puuttuu osia kohdasta {p0} alkaen, sitä ei voi ladata kokonaan",
   "Phim trực tiếp, không tải được": "Suora lähetys, ei voi ladata",
   "Trang web này dùng kiểu phim ứng dụng chưa ghép được": "Tämä sivusto käyttää videomuotoa, jota sovellus ei vielä osaa yhdistää"
 }

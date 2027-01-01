@@ -2405,6 +2405,7 @@
   "Hiện bộ lọc đang bật": "Faol filtrlarni koʻrsatish",
   "Nhấn phím mới…": "Yangi tugmani bosing…",
   "Phím này đang dùng cho {p0}": "Bu tugma allaqachon {p0} uchun ishlatilmoqda",
+  "Phim trên trang này bị thiếu đoạn từ {p0}, không tải đủ được": "Bu sahifadagi filmning {p0} dan boshlab qismlari yetishmaydi, uni to‘liq yuklab bo‘lmaydi",
   "Phim trực tiếp, không tải được": "Jonli efir, yuklab olib boʻlmaydi",
   "Trang web này dùng kiểu phim ứng dụng chưa ghép được": "Bu sayt ilova hali birlashtira olmaydigan video formatidan foydalanadi"
 }

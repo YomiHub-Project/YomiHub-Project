@@ -2405,6 +2405,7 @@
   "Hiện bộ lọc đang bật": "Rodyti aktyvius filtrus",
   "Nhấn phím mới…": "Paspauskite naują klavišą…",
   "Phím này đang dùng cho {p0}": "Šis klavišas jau naudojamas veiksmui „{p0}“",
+  "Phim trên trang này bị thiếu đoạn từ {p0}, không tải đủ được": "Šio puslapio filme trūksta dalių nuo {p0}, viso atsisiųsti negalima",
   "Phim trực tiếp, không tải được": "Tiesioginė transliacija, atsisiųsti negalima",
   "Trang web này dùng kiểu phim ứng dụng chưa ghép được": "Ši svetainė naudoja vaizdo įrašo formatą, kurio programa dar negali sujungti"
 }

@@ -2405,6 +2405,7 @@
   "Hiện bộ lọc đang bật": "Ipakita ang mga aktibong filter",
   "Nhấn phím mới…": "Pumindot ng bagong key…",
   "Phím này đang dùng cho {p0}": "Ginagamit na ang key na ito para sa {p0}",
+  "Phim trên trang này bị thiếu đoạn từ {p0}, không tải đủ được": "May kulang na bahagi ang pelikula sa pahinang ito mula {p0}, hindi ito mada-download nang buo",
   "Phim trực tiếp, không tải được": "Live na video, hindi mada-download",
   "Trang web này dùng kiểu phim ứng dụng chưa ghép được": "Gumagamit ang website na ito ng format ng video na hindi pa kayang pagsamahin ng app"
 }

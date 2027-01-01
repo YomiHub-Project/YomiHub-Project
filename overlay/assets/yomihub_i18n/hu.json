@@ -2405,6 +2405,7 @@
   "Hiện bộ lọc đang bật": "Aktív szűrők megjelenítése",
   "Nhấn phím mới…": "Nyomjon meg egy új billentyűt…",
   "Phím này đang dùng cho {p0}": "Ez a billentyű már ehhez van rendelve: {p0}",
+  "Phim trên trang này bị thiếu đoạn từ {p0}, không tải đủ được": "Az oldalon lévő filmből részek hiányoznak {p0}-tól, nem tölthető le teljesen",
   "Phim trực tiếp, không tải được": "Élő közvetítés, nem tölthető le",
   "Trang web này dùng kiểu phim ứng dụng chưa ghép được": "Ez a webhely olyan videóformátumot használ, amelyet az alkalmazás még nem tud összefűzni"
 }

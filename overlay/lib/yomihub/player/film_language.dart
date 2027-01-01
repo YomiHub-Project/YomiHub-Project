@@ -85,21 +85,33 @@ String? languageInLabel(String? label) {
   if (text.isEmpty) return null;
   String? found;
   var at = text.length + 1;
-  for (final e in _names.entries) {
-    for (final word in e.value) {
-      final i = _find(text, word);
-      if (i >= 0 && i < at) {
-        at = i;
-        found = e.key;
+  // "Engsub" and "Tiếng Anh" can only be a language; "Thái" and "Viết" are
+  // also words in titles.
+  for (final clear in const [true, false]) {
+    for (final e in _names.entries) {
+      for (final word in e.value) {
+        if (clear && !word.startsWith('tieng ') && !word.endsWith('sub')) {
+          continue;
+        }
+        final i = _find(text, word);
+        if (i >= 0 && i < at) {
+          at = i;
+          found = e.key;
+        }
       }
     }
+    if (found != null) return found;
   }
-  if (found != null) return found;
   // A bare code is only trusted alone or in brackets: "it", "id", "may".
-  final code =
-      RegExp(r'^([a-z]{2,3})([-_][a-z0-9]+)*$').firstMatch(text) ??
-      RegExp(r'[(\[]([a-z]{2,3})([-_][a-z0-9]+)*[)\]]').firstMatch(text);
-  return code == null ? null : _codes[code.group(1)];
+  final codes = [
+    ...RegExp(r'^([a-z]{2,3})([-_][a-z0-9]+)*$').allMatches(text),
+    ...RegExp(r'[(\[]([a-z]{2,3})([-_][a-z0-9]+)*[)\]]').allMatches(text),
+  ];
+  for (final code in codes) {
+    final language = _codes[code.group(1)];
+    if (language != null) return language;
+  }
+  return null;
 }
 
 /// The first of [tracks] in the best language of [preferred] ("vi,en").
@@ -128,9 +140,9 @@ FilmVoice? filmVoice(String? label) {
   bool has(String pattern) =>
       RegExp('(^|[^a-z])($pattern)(?![a-z])').hasMatch(text);
   final kinds = [
-    if (has('long tieng|dub|dubbed')) VoiceKind.dubbed,
-    if (has('thuyet minh')) VoiceKind.narrated,
-    if (has('(viet|eng|soft|hard|multi)? ?subs?|subbed|phu de'))
+    if (has('long tieng|lt|dub|dubbed')) VoiceKind.dubbed,
+    if (has('thuyet minh|tm')) VoiceKind.narrated,
+    if (has('(viet|v|eng|soft|hard|multi)? ?subs?|subbed|phu de'))
       VoiceKind.subtitled,
     if (has('raw')) VoiceKind.raw,
   ];

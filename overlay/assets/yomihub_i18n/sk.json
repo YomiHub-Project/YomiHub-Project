@@ -2405,6 +2405,7 @@
   "Hiện bộ lọc đang bật": "Zobraziť aktívne filtre",
   "Nhấn phím mới…": "Stlačte nový kláves…",
   "Phím này đang dùng cho {p0}": "Tento kláves sa už používa pre {p0}",
+  "Phim trên trang này bị thiếu đoạn từ {p0}, không tải đủ được": "Filmu na tejto stránke chýbajú časti od {p0}, nedá sa stiahnuť celý",
   "Phim trực tiếp, không tải được": "Živé vysielanie, nedá sa stiahnuť",
   "Trang web này dùng kiểu phim ứng dụng chưa ghép được": "Táto stránka používa formát videa, ktorý aplikácia zatiaľ nevie spojiť"
 }

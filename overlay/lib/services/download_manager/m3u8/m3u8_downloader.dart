@@ -930,6 +930,9 @@ Future<void> joinFilmParts(
   // them without downloading anything again.
   final video = path.join(directory, 'video.bin');
   final audio = path.join(directory, 'audio.bin');
+  // Left by an earlier film of the same name.
+  final sound = File(filmSoundPath(output));
+  if (await sound.exists()) await sound.delete();
   final first = path.join(directory, 'TS_1.ts');
   final joined = await File(video).exists();
   final fragmented =
@@ -946,9 +949,7 @@ Future<void> joinFilmParts(
     await mergeM3u8Segments(audio, directory, audioCount, prefix: 'AU_');
   }
   final partial = File('$output.part');
-  final sound = File(filmSoundPath(output));
   try {
-    if (await sound.exists()) await sound.delete();
     final withSound = audioCount > 0 && await isMp4(audio);
     if (fragmented && (audioCount == 0 || withSound)) {
       if (await joinFragmentedMp4([

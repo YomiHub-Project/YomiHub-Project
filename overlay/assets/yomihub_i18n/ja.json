@@ -2405,6 +2405,7 @@
   "Hiện bộ lọc đang bật": "有効なフィルターを表示",
   "Nhấn phím mới…": "新しいキーを押してください…",
   "Phím này đang dùng cho {p0}": "このキーは既に「{p0}」に使用されています",
+  "Phim trên trang này bị thiếu đoạn từ {p0}, không tải đủ được": "このページの動画は{p0}から欠けている部分があり、全体をダウンロードできません",
   "Phim trực tiếp, không tải được": "ライブ配信のためダウンロードできません",
   "Trang web này dùng kiểu phim ứng dụng chưa ghép được": "このサイトの動画形式は、まだアプリで結合できません"
 }

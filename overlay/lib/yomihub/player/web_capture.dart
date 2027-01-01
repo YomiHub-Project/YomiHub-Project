@@ -46,6 +46,12 @@ class YomiWebCapture {
     );
   }
 
+  static String clock(double seconds) {
+    final s = seconds.round();
+    String two(int n) => '$n'.padLeft(2, '0');
+    return '${s >= 3600 ? '${s ~/ 3600}:' : ''}${two(s ~/ 60 % 60)}:${two(s % 60)}';
+  }
+
   static Future<void> _turn = Future.value();
 
   /// Plays the page of [video] unseen and writes its film to [output].
@@ -145,6 +151,18 @@ class YomiWebCapture {
         if (cancelled()) fail(const CaptureException('Đã huỷ'));
         final grown = store.lastGrowth;
         final now = DateTime.now();
+        final broken = store.brokenAt;
+        if (broken != null &&
+            now.difference(grown ?? began) > const Duration(seconds: 40)) {
+          fail(
+            CaptureException(
+              tr('Phim trên trang này bị thiếu đoạn từ {p0}, không tải đủ được', {
+                'p0': clock(broken),
+              }),
+            ),
+          );
+          return;
+        }
         if (grown == null
             ? now.difference(began) > startPatience
             : now.difference(grown) > stallPatience) {
@@ -321,6 +339,9 @@ class YomiWebCapture {
     if (f.done) return;
     var used = f.tracks.filter(function(t){ return t.got > 0 && /^(video|audio)\//.test(t.mime); });
     var v = videoOf(f), d = f.ms.duration;
+    // The site's player took itself down, or cannot get over a missing part.
+    if (v) { f.seen = f.seen || d >= 60; f.lost = 0; }
+    else if (f.seen && ++f.lost === 20) push({ kind: 'broken', s: f.id, at: Math.max(0, f.gap) });
     if (!used.length || !v || !(d >= 60)) return;
     if (d === Infinity) { push({ kind: 'live', s: f.id }); f.done = true; return; }
     var gap = d, next = null;
@@ -339,6 +360,7 @@ class YomiWebCapture {
       v.currentTime = Math.max(0, gap + (f.stuck % 40 ? 0.05 : -2));
       return;
     }
+    if (f.stuck === 50 && next && next[1] - gap >= 3) push({ kind: 'broken', s: f.id, at: gap });
     if (v.seeking) return;
     var to = Math.max(0, gap - 0.7);
     if (v.currentTime > gap + 1) v.currentTime = Math.max(0, gap - 0.1);
@@ -382,6 +404,10 @@ class CaptureStore {
 
   /// When the film last got longer.
   DateTime? lastGrowth;
+
+  /// Where the page itself has nothing to play, in seconds. Forgotten as soon
+  /// as the film goes on.
+  double? brokenAt;
   Future<void> _writing = Future.value();
 
   Future<void> open() async {
@@ -442,8 +468,11 @@ class CaptureStore {
           if (at > (_at[session] ?? 0)) {
             _at[session] = at;
             lastGrowth = DateTime.now();
+            brokenAt = null;
             if (of > 0) onProgress?.call((at / of).clamp(0, 1));
           }
+        case 'broken':
+          brokenAt = (message['at'] as num).toDouble();
         case 'done':
           _used[session] = [
             for (final n in message['tracks'] as List) (n as num).toInt(),

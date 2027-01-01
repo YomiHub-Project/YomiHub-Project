@@ -382,11 +382,20 @@ Future<void> downloadChapter(
             // another voice or other subtitles never stands in for the one
             // that the player would open.
             final offered = value.$1;
+            // What was watched is what is kept, and says which voice is meant.
+            final watched = YhWatchedServer.among(chapter.id, offered);
             final wanted =
+                filmVoice(watched?.quality) ??
                 filmVoice(chapter.name) ??
                 filmVoice(offered.firstOrNull?.quality);
             final fitting = serversOfVoice(offered, wanted, (v) => v.quality);
             final all = fitting.isEmpty ? offered : fitting;
+            if (fitting.isEmpty && offered.isNotEmpty) {
+              AppLogger.log(
+                '[Tải xuống] Tập "${chapter.name}": không có máy chủ nào đúng loại tiếng của tập, lấy máy chủ đang có',
+                logLevel: LogLevel.warning,
+              );
+            }
             if (all.length < offered.length) {
               AppLogger.log(
                 '[Tải xuống] Tập "${chapter.name}": bỏ qua máy chủ khác ngôn ngữ: ${offered.where((v) => !all.contains(v)).map((v) => v.quality).join(', ')}',
@@ -402,9 +411,8 @@ Future<void> downloadChapter(
               for (final v in all)
                 if (!v.url.startsWith(YomiWebStream.prefix)) v,
             ];
-            // 0.7.7: what was watched is what is kept, the site's own player
-            // included. The others stand in when that does not work.
-            final watched = YhWatchedServer.among(chapter.id, all);
+            // The site's own player included. The others stand in when that
+            // does not work.
             if (watched != null && webServers.contains(watched)) {
               spare.addAll(servers);
               servers = [];
@@ -517,6 +525,10 @@ Future<void> downloadChapter(
               } else {
                 pageUrls = [PageUrl(videosUrls.first.url)];
                 sound = soundOf(videosUrls.first);
+                spare.insertAll(0, [
+                  for (final v in servers)
+                    if (v != videosUrls.first && !spare.contains(v)) v,
+                ]);
               }
               videoHeader.addAll(videosUrls.first.headers ?? {});
               isOk = true;
@@ -606,8 +618,20 @@ Future<void> downloadChapter(
         (M3u8Downloader.isM3u8Source(film.url) ||
             await M3u8Downloader.answersWithPlaylist(film.url, film.headers));
 
+    // Files that go with the film. What an earlier try or another server left
+    // must never end up beside, or inside, a new film.
+    final filmFile = p.join(mangaMainDirectory.path, "$chapterName.mp4");
+    final soundFile = filmSoundPath(filmFile);
+    Future<void> dropSound() async {
+      for (final name in [soundFile, '$soundFile.part']) {
+        final f = File(name);
+        if (await f.exists()) await f.delete();
+      }
+    }
+
     Future<void> capture(Video first) async {
-      final output = p.join(mangaMainDirectory.path, "$chapterName.mp4");
+      await dropSound();
+      final output = filmFile;
       for (Video? film = first; film != null;) {
         try {
           lastPersistedPercent = -1;
@@ -658,12 +682,14 @@ Future<void> downloadChapter(
     // download was called off. The worker may hold it a moment longer.
     Future<void> dropPartOfCancelled() async {
       if (itemType != ItemType.anime || !isDownloadCancelled(chapter)) return;
-      final part = File(
-        p.join(mangaMainDirectory.path, "$chapterName.mp4.part"),
-      );
       for (var i = 0; i < 10; i++) {
         try {
-          if (await part.exists()) await part.delete();
+          // The picture comes first: alone it would pass for a whole film.
+          for (final name in ['$filmFile.part', filmFile]) {
+            final f = File(name);
+            if (await f.exists()) await f.delete();
+          }
+          await dropSound();
           return;
         } catch (_) {
           await Future<void>.delayed(const Duration(milliseconds: 500));
@@ -674,23 +700,15 @@ Future<void> downloadChapter(
     PageUrl? soundPage(Track? track, Map<String, String>? headers) {
       final url = track?.file?.trim() ?? '';
       return url.startsWith('http')
-          ? PageUrl(
-              url,
-              headers: headers,
-              fileName: filmSoundPath(
-                p.join(mangaMainDirectory.path, "$chapterName.mp4"),
-              ),
-            )
+          ? PageUrl(url, headers: headers, fileName: soundFile)
           : null;
     }
 
     // One file with both, for other players too. Left side by side when the
     // two cannot be joined: the app's player opens them together.
     Future<void> joinSound() async {
-      final film = p.join(mangaMainDirectory.path, "$chapterName.mp4");
-      final apart = filmSoundPath(film);
+      final film = filmFile, apart = soundFile, part = '$filmFile.part';
       if (!await File(apart).exists() || !await File(film).exists()) return;
-      final part = '$film.part';
       try {
         if (await Isolate.run(() => joinFragmentedMp4([film, apart], part))) {
           await File(part).rename(film);
@@ -705,6 +723,12 @@ Future<void> downloadChapter(
           if (await File(part).exists()) await File(part).delete();
         } catch (_) {}
       }
+    }
+
+    // "Downloaded" is only said when the sound is in its place too.
+    void whileFilmComes(DownloadProgress p) {
+      if (itemType == ItemType.anime && p.isCompleted) return;
+      setProgress(p);
     }
 
     // A film found inside a server's web page, after the other servers failed.
@@ -722,6 +746,7 @@ Future<void> downloadChapter(
         await listDownloader(film).download(progress);
         return;
       }
+      await dropSound();
       try {
         await MDownloader(
           chapter: chapter,
@@ -735,26 +760,41 @@ Future<void> downloadChapter(
           ],
           subtitles: film.subtitles,
           subDownloadDir: subtitleDirectoryBase,
-        ).download(progress);
+        ).download(whileFilmComes);
         await joinSound();
+        await setProgress(DownloadProgress(1, 1, itemType, isCompleted: true));
       } catch (_) {
         await dropPartOfCancelled();
         rethrow;
       }
     }
 
+    // Goes through the servers that are left. The first error is the one that
+    // is reported: it is about the server that was asked for.
+    Future<void> downloadFromTheRest(Object error, StackTrace trace) async {
+      while (true) {
+        if (isStorageFull(error) || isDownloadCancelled(chapter)) break;
+        final film = await filmFromWeb();
+        if (film == null) break;
+        AppLogger.log(
+          '[Tải xuống] Không tải được tập "${chapter.name}", thử máy chủ "${film.quality}": $error',
+          logLevel: LogLevel.warning,
+        );
+        try {
+          await downloadFoundFilm(film);
+          return;
+        } catch (e) {
+          if (isStorageFull(e) || isDownloadCancelled(chapter)) rethrow;
+        }
+      }
+      Error.throwWithStackTrace(error, trace);
+    }
+
     if (captured != null) {
       try {
         await capture(captured!);
-      } catch (e) {
-        if (spare.isEmpty || isStorageFull(e) || isDownloadCancelled(chapter)) {
-          rethrow;
-        }
-        AppLogger.log(
-          '[Tải xuống] Không ghi được phim của tập "${chapter.name}" từ trang web, dùng máy chủ khác: $e',
-          logLevel: LogLevel.warning,
-        );
-        await downloadFoundFilm(spare.removeAt(0));
+      } catch (e, s) {
+        await downloadFromTheRest(e, s);
       }
     } else if (pageUrls.isNotEmpty) {
       // A stalled or failed attempt can leave a partial single-file download
@@ -771,9 +811,14 @@ Future<void> downloadChapter(
           if (leftover.existsSync()) {
             try {
               leftover.deleteSync();
-            } catch (_) {}
+            } catch (_) {
+              // Held open, by the player for one: it must not pass for the
+              // film that is being asked for.
+              if (itemType == ItemType.anime) rethrow;
+            }
           }
         }
+        if (itemType == ItemType.anime) await dropSound();
       }
       bool cbzFileExist =
           (await File(p.join(mangaMainDirectory.path, "${chapter.name}.cbz"))
@@ -869,25 +914,17 @@ Future<void> downloadChapter(
             pageUrls: pages,
             subtitles: subtitles,
             subDownloadDir: subtitleDirectoryBase,
-          ).download((progress) {
-            setProgress(progress);
-          });
-          if (sound != null) await joinSound();
-        } catch (e) {
-          await dropPartOfCancelled();
-          if (itemType != ItemType.anime ||
-              (webServers.isEmpty && onlyInPage.isEmpty && spare.isEmpty) ||
-              isStorageFull(e) ||
-              isDownloadCancelled(chapter)) {
-            rethrow;
+          ).download(whileFilmComes);
+          if (itemType == ItemType.anime) {
+            if (sound != null) await joinSound();
+            await setProgress(
+              DownloadProgress(1, 1, itemType, isCompleted: true),
+            );
           }
-          AppLogger.log(
-            '[Tải xuống] Không tải được tệp phim của tập "${chapter.name}", tìm phim trong trang web của máy chủ: $e',
-            logLevel: LogLevel.warning,
-          );
-          final film = await filmFromWeb();
-          if (film == null) rethrow;
-          await downloadFoundFilm(film);
+        } catch (e, s) {
+          await dropPartOfCancelled();
+          if (itemType != ItemType.anime) rethrow;
+          await downloadFromTheRest(e, s);
         }
         await exportCoverFromDownloadedPages();
       }

@@ -2405,6 +2405,7 @@
   "Hiện bộ lọc đang bật": "Prikaži aktivne filtre",
   "Nhấn phím mới…": "Pritisnite novu tipku…",
   "Phím này đang dùng cho {p0}": "Ova tipka već se koristi za {p0}",
+  "Phim trên trang này bị thiếu đoạn từ {p0}, không tải đủ được": "Filmu na ovoj stranici nedostaju dijelovi od {p0}, ne može se preuzeti cijeli",
   "Phim trực tiếp, không tải được": "Prijenos uživo, ne može se preuzeti",
   "Trang web này dùng kiểu phim ứng dụng chưa ghép được": "Ova web stranica koristi format videozapisa koji aplikacija još ne može spojiti"
 }

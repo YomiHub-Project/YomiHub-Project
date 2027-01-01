@@ -2405,6 +2405,7 @@
   "Hiện bộ lọc đang bật": "Mostrar filtros activos",
   "Nhấn phím mới…": "Pulsa una tecla nueva…",
   "Phím này đang dùng cho {p0}": "Esta tecla ya está en uso para {p0}",
+  "Phim trên trang này bị thiếu đoạn từ {p0}, không tải đủ được": "A la película de esta página le faltan partes desde {p0}; no se puede descargar completa",
   "Phim trực tiếp, không tải được": "Vídeo en directo, no se puede descargar",
   "Trang web này dùng kiểu phim ứng dụng chưa ghép được": "Este sitio web usa un formato de vídeo que la aplicación todavía no puede unir"
 }

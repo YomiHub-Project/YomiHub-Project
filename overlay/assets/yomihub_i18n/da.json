@@ -2405,6 +2405,7 @@
   "Hiện bộ lọc đang bật": "Vis aktive filtre",
   "Nhấn phím mới…": "Tryk på en ny tast…",
   "Phím này đang dùng cho {p0}": "Denne tast bruges allerede til {p0}",
+  "Phim trên trang này bị thiếu đoạn từ {p0}, không tải đủ được": "Filmen på denne side mangler dele fra {p0} og kan ikke downloades helt",
   "Phim trực tiếp, không tải được": "Livevideo, kan ikke downloades",
   "Trang web này dùng kiểu phim ứng dụng chưa ghép được": "Dette websted bruger et videoformat, som appen endnu ikke kan samle"
 }

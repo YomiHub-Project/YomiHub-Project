@@ -2405,6 +2405,7 @@
   "Hiện bộ lọc đang bật": "Papar penapis aktif",
   "Nhấn phím mới…": "Tekan kekunci baharu…",
   "Phím này đang dùng cho {p0}": "Kekunci ini sudah digunakan untuk {p0}",
+  "Phim trên trang này bị thiếu đoạn từ {p0}, không tải đủ được": "Filem di halaman ini kehilangan bahagian mulai {p0}, tidak dapat dimuat turun sepenuhnya",
   "Phim trực tiếp, không tải được": "Video langsung, tidak boleh dimuat turun",
   "Trang web này dùng kiểu phim ứng dụng chưa ghép được": "Laman web ini menggunakan format video yang belum dapat digabungkan oleh aplikasi"
 }

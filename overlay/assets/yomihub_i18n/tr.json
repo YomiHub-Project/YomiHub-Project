@@ -2405,6 +2405,7 @@
   "Hiện bộ lọc đang bật": "Etkin filtreleri göster",
   "Nhấn phím mới…": "Yeni bir tuşa basın…",
   "Phím này đang dùng cho {p0}": "Bu tuş zaten {p0} için kullanılıyor",
+  "Phim trên trang này bị thiếu đoạn từ {p0}, không tải đủ được": "Bu sayfadaki filmin {p0} itibarıyla eksik bölümleri var, tamamı indirilemez",
   "Phim trực tiếp, không tải được": "Canlı yayın, indirilemez",
   "Trang web này dùng kiểu phim ứng dụng chưa ghép được": "Bu web sitesi, uygulamanın henüz birleştiremediği bir video biçimi kullanıyor"
 }
