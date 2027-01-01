@@ -15,8 +15,8 @@ Chủ dự án yêu cầu (01/01/2027 15:35): dùng lại các bài thử của 
 |---|---|---|---|
 | B1 | Cài đè giữ thư viện | Đạt | Đạt (bản thử 3): 4.377 mục truyện, bộ lọc và vị trí đọc còn nguyên |
 | B2 | Phim AVSub phát tiếp đúng chỗ, tua, hình trong hình | Đạt | Đạt (bản thử 3): phát tiếp từ Lịch sử, tua 14:59 → 17:56, cửa sổ nhỏ trên màn hình chính |
-| B3 | Anime47 sau khi đăng nhập | Đạt | |
-| B4 | Thanh điều khiển hiện 3 giây với bút, chuột | Đạt | |
+| B3 | Anime47 sau khi đăng nhập | Đạt | Đạt (bản thử 4): tập 191 có hình sau khoảng 40 giây, hình chạy liên tục |
+| B4 | Thanh điều khiển hiện 3 giây với bút, chuột | Đạt | Đạt (bản thử 4): hiện khoảng 2,5–3 giây, đo bằng `n9_do_thanh_dk.py` (cú chạm adb có kèm sự kiện rê như bút) |
 | B5 | Đọc truyện tiếp, Thống kê, Lập chỉ mục tải xuống, chi tiết, lối tắt (0.7.5) | Đạt | Bản thử 3: Thống kê, chi tiết, đọc tiếp đạt; còn lập chỉ mục tải xuống, lối tắt |
 | B6 | Tải và xem ngoại tuyến | Chưa thử | |
 
