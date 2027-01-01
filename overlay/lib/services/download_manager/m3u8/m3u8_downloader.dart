@@ -259,10 +259,7 @@ class M3u8Downloader {
         '${audio.isEmpty ? '' : ' + ${audio.length} (sound)'}'
         '${keys.isEmpty ? '' : ', ${keys.length} key(s)'}',
       );
-      return (
-        parts.sublist(0, video.length),
-        parts.sublist(video.length),
-      );
+      return (parts.sublist(0, video.length), parts.sublist(video.length));
     } on ProtectedFilmException {
       rethrow;
     } catch (e) {
@@ -296,12 +293,15 @@ class M3u8Downloader {
     if (parts.length != 1 || parts.single.rangeStart != null) return parts;
     final url = parts.single.url;
     try {
-      final request = http.Request(
-        'GET',
-        Uri.parse(await YomiPlayerNet.resolveNetworkStreamUrl(url, headers)),
-      )
-        ..headers.addAll(headers ?? {})
-        ..headers['Range'] = 'bytes=0-0';
+      final request =
+          http.Request(
+              'GET',
+              Uri.parse(
+                await YomiPlayerNet.resolveNetworkStreamUrl(url, headers),
+              ),
+            )
+            ..headers.addAll(headers ?? {})
+            ..headers['Range'] = 'bytes=0-0';
       final response = await httpClient
           .send(request)
           .timeout(const Duration(seconds: 15));
@@ -317,7 +317,9 @@ class M3u8Downloader {
           HlsPart(
             url,
             rangeStart: at,
-            rangeEnd: at + _pieceBytes < total ? at + _pieceBytes - 1 : total - 1,
+            rangeEnd: at + _pieceBytes < total
+                ? at + _pieceBytes - 1
+                : total - 1,
           ),
       ];
     } catch (_) {
@@ -477,7 +479,11 @@ class M3u8Downloader {
           var bytes = await _withRetry(() => _subtitlePart(part));
           final keyUrl = part.keyUrl, iv = part.iv;
           if (keyUrl != null && iv != null) {
-            bytes = aesDecrypt(bytes, keys[keyUrl] ??= await _getKey(keyUrl), iv);
+            bytes = aesDecrypt(
+              bytes,
+              keys[keyUrl] ??= await _getKey(keyUrl),
+              iv,
+            );
           }
           parts.add(utf8.decode(bytes, allowMalformed: true));
         }
@@ -497,7 +503,10 @@ class M3u8Downloader {
   ) async {
     // A film whose parts were joined already only waits for its last step.
     final joined = {
-      for (final (file, prefix) in const [('video.bin', 'TS_'), ('audio.bin', 'AU_')])
+      for (final (file, prefix) in const [
+        ('video.bin', 'TS_'),
+        ('audio.bin', 'AU_'),
+      ])
         if (File(path.join(tempDir, file)).existsSync()) prefix,
     };
     return tsList.where((ts) {
@@ -790,10 +799,7 @@ String resolveM3u8Reference(String playlistUrl, String reference) {
 /// A media playlist returns null so callers can parse its segment entries.
 String? selectM3u8VariantUrl(String playlistUrl, String body) {
   final lines = body.split('\n');
-  final attrRe = RegExp(
-    r'([A-Z0-9-]+)=("[^"]*"|[^",]*)',
-    caseSensitive: false,
-  );
+  final attrRe = RegExp(r'([A-Z0-9-]+)=("[^"]*"|[^",]*)', caseSensitive: false);
   const audioOnlyPrefixes = <String>[
     'mp4a',
     'ac-3',
