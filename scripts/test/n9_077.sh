@@ -64,3 +64,20 @@ trangweb(){ # $1 x cua nut qua dia cau (hang nut o day, y=1250) $2 ten
 
 # thoat: roi trinh phat bang nut mui ten tren man hinh (phim Back he thong co the vao hinh trong hinh); thu toi da 3 lan vi cham dau co the an nut
 thoat(){ for i in 1 2 3; do fg; $A shell "input tap 2400 700; sleep 0.5; input tap 84 88"; sleep 2.5; nhans "" > "$TEMP/b077/o.txt"; grep -q "182 - Quay lại" "$TEMP/b077/o.txt" && { echo "da thoat ($i)"; return 0; }; done; echo "CHUA THOAT"; return 1; }
+
+# --- Man hinh DUNG (1440x2960), them 01/01/2027 ---
+# ghepdoc a b …  : ghep anh dung canh nhau -> PRIVATE_nho_op.png
+ghepdoc() { python - "$@" <<'P'
+import sys
+from PIL import Image
+e='audit/audit-0.7.7/evidence/note9/PRIVATE_'; a=sys.argv[1:]
+c=Image.new('RGB',(430*len(a),880))
+for k,n in enumerate(a):
+    i=Image.open(e+n+'.png').convert('RGB'); i.thumbnail((428,880)); c.paste(i,(k*430,0))
+c.save(e+'nho_op.png')
+P
+}
+# webdoc : trong trinh phat (man dung) keo hang nut ve dau roi bam nut dia cau
+webdoc() { fg && $A shell "input tap 1000 2300; sleep 0.6; input swipe 700 2770 1350 2770 150; input swipe 700 2770 1350 2770 150; sleep 0.4; input tap 853 2770"; }
+# timdoc "<chu>" : dang o trang nguon AVSub, xoa o tim va tim chu moi
+timdoc() { fg && tap 552 181 && sleep 1 && $A shell "input keyevent 123; for i in \$(seq 1 20); do input keyevent 67; done; input text '$1'; sleep 0.4; input keyevent 66"; }
