@@ -23,4 +23,13 @@ void main() {
     expect(linkInPage('https://a.b/', '#note-1'), isNull);
     expect(linkInPage('/', '/chuong/2'), '/chuong/2');
   });
+
+  test('a title saved with an address of the extension alone is looked up again', () {
+    const code = 'link: this.__paged(d.url || url, d.web)';
+    expect(needsPageLookup(code, '/movie/ma-phap-su'), isTrue);
+    expect(needsPageLookup(code, '/tim-kiem/The+Water+Magician/#yh=x'), isTrue);
+    expect(needsPageLookup(code, '/phim/mizu-zokusei-a1/#yh=x'), isFalse);
+    expect(needsPageLookup('link: a.getHref', '/phim/x/'), isFalse);
+    expect(needsPageLookup(null, '/phim/x/'), isFalse);
+  });
 }
