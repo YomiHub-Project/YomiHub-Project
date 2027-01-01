@@ -296,17 +296,25 @@ class _DownloadProgressIcon extends StatelessWidget {
       children: [
         Align(
           alignment: Alignment.center,
-          child: Icon(size: 18, Icons.arrow_downward_sharp, color: color),
+          child: Icon(
+            size: 18,
+            Icons.arrow_downward_sharp,
+            color: color,
+            semanticLabel: context.l10n.download,
+          ),
         ),
         Align(
           alignment: Alignment.center,
           child: SizedBox(
             height: 20,
             width: 20,
-            child: CircularProgressIndicator(
-              value: isLoading ? null : 1,
-              color: color,
-              strokeWidth: 2,
+            // A full ring is only the button's frame: read aloud it said 100%.
+            child: ExcludeSemantics(
+              child: CircularProgressIndicator(
+                value: isLoading ? null : 1,
+                color: color,
+                strokeWidth: 2,
+              ),
             ),
           ),
         ),

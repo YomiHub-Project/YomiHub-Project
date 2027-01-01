@@ -116,7 +116,8 @@ class YomiWebStream {
         if (!done.isCompleted) done.complete(v);
       },
       onProtected: () {
-        if (!done.isCompleted) done.completeError(const ProtectedFilmException());
+        if (!done.isCompleted)
+          done.completeError(const ProtectedFilmException());
       },
     );
     try {
@@ -338,7 +339,14 @@ class YomiWebStream {
 }
 
 /// What one candidate turned out to be.
-enum WebStreamKind { film, clip, no }
+///
+/// 0.7.7: an [advert] is never taken. HihiSex: the page shows a banner video
+/// of 10 seconds long before the film, and that banner was saved as the film.
+enum WebStreamKind { film, clip, advert, no }
+
+/// Nothing shorter is taken for a film; the capture of a page has the same
+/// limit.
+const shortestFilm = 60.0;
 
 /// Gathers what one page asks for and tries it, one after the other.
 class YomiWebStreamFinder {
@@ -619,7 +627,7 @@ class YomiWebStreamFinder {
             }
           }
         }
-        if (_over) continue;
+        if (_over || kind == WebStreamKind.advert) continue;
         if (kind == WebStreamKind.no) {
           refused.add(Uri.tryParse(c.url)?.host ?? '');
           continue;
@@ -671,6 +679,7 @@ Future<WebStreamKind> probeWebStream(
     String u, {
     int limit = 4 << 20,
     bool range = false,
+    int from = 0,
   }) async {
     // What a list names may not lead into the home network either.
     if (YomiWebStreamFinder.isInside(u) && !YomiWebStreamFinder.isInside(url)) {
@@ -682,7 +691,9 @@ Future<WebStreamKind> probeWebStream(
             Uri.parse(await YomiPlayerNet.resolveNetworkStreamUrl(u, headers)),
           )
           ..headers.addAll(headers)
-          ..headers.addAll({if (range) 'Range': 'bytes=0-4095'});
+          ..headers.addAll({
+            if (range) 'Range': 'bytes=$from-${from + limit - 1}',
+          });
     final response = await M3u8Downloader.httpClient
         .send(request)
         .timeout(timeout);
@@ -726,8 +737,22 @@ Future<WebStreamKind> probeWebStream(
         final webm = r.body[0] == 0x1A && r.body[1] == 0x45;
         if (!webm && !looksLikeMp4(r.body)) return WebStreamKind.no;
         // Without a stated length it is not a small file on a file host.
-        return (r.total ?? 1 << 30) > 20 << 20
-            ? WebStreamKind.film
+        final size = r.total ?? 1 << 30;
+        if (size > 20 << 20) return WebStreamKind.film;
+        var seconds = mp4Seconds(r.body);
+        if (seconds == null && !webm && size > 4096) {
+          // The index may stand behind the film.
+          const tail = 512 << 10;
+          final end = await get(
+            url,
+            range: true,
+            from: size > tail ? size - tail : 0,
+            limit: tail,
+          );
+          if (media(end)) seconds = mp4Seconds(end.body);
+        }
+        return seconds != null && seconds < shortestFilm
+            ? WebStreamKind.advert
             : WebStreamKind.clip;
       }
       final whole = await get(url);
@@ -772,9 +797,12 @@ Future<WebStreamKind> probeWebStream(
       final k = await get(key, limit: 64);
       if (k.status != 200 || k.body.length != 16) return WebStreamKind.no;
     }
-    return hlsSeconds(text) >= 120 || !text.contains('#EXT-X-ENDLIST')
-        ? WebStreamKind.film
-        : WebStreamKind.clip;
+    if (!text.contains('#EXT-X-ENDLIST')) return WebStreamKind.film;
+    return switch (hlsSeconds(text)) {
+      >= 120 => WebStreamKind.film,
+      >= shortestFilm => WebStreamKind.clip,
+      _ => WebStreamKind.advert,
+    };
   } on ProtectedFilmException {
     rethrow;
   } catch (_) {
@@ -811,7 +839,35 @@ bool isOnlyPicture(List<int> head) {
   return true;
 }
 
+/// How long an MP4 plays, from the `mvhd` box somewhere in [bytes]. Null when
+/// it is not there or says nothing, as in a fragmented file.
+double? mp4Seconds(List<int> bytes) {
+  int number(int at, int length) {
+    var n = 0;
+    for (var i = 0; i < length; i++) {
+      n = n * 256 + bytes[at + i];
+    }
+    return n;
+  }
+
+  for (var i = 4; i + 36 <= bytes.length; i++) {
+    if (bytes[i] != 0x6D || // mvhd
+        bytes[i + 1] != 0x76 ||
+        bytes[i + 2] != 0x68 ||
+        bytes[i + 3] != 0x64) {
+      continue;
+    }
+    final long = bytes[i + 4] == 1;
+    final scale = number(i + (long ? 24 : 16), 4);
+    final length = number(i + (long ? 28 : 20), long ? 8 : 4);
+    final unknown = length <= 0 || (!long && length == 0xFFFFFFFF);
+    return scale == 0 || unknown ? null : length / scale;
+  }
+  return null;
+}
+
 /// How long the parts of a list play together.
-double hlsSeconds(String body) => RegExp(r'#EXTINF:\s*([\d.]+)')
-    .allMatches(body)
-    .fold(0, (sum, m) => sum + (double.tryParse(m.group(1)!) ?? 0));
+double hlsSeconds(String body) =>
+    RegExp(r'#EXTINF:\s*([\d.]+)')
+        .allMatches(body)
+        .fold(0, (sum, m) => sum + (double.tryParse(m.group(1)!) ?? 0));
