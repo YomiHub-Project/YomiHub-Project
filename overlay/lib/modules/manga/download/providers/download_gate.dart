@@ -12,6 +12,7 @@ import 'package:flutter/foundation.dart';
 import 'package:mangayomi/models/chapter.dart';
 import 'package:mangayomi/repositories/download_repository.dart';
 import 'package:mangayomi/services/download_manager/download_queue_order.dart';
+import 'package:mangayomi/yomihub/ui/readable_error.dart';
 
 final _scheduledDownloadIds = <int>{};
 
@@ -185,7 +186,7 @@ class DownloadGate {
 /// 0.7.4: the innermost cause of a nested exception, for a notice: the whole
 /// chain filled 17 lines and is in the app log anyway.
 String shortDownloadError(Object error) {
-  var why = '$error'.split(RegExp(r'\b\w*Exception: ')).last.trim();
+  var why = (error is TimeoutException ? readableError(error) : '$error').split(RegExp(r'\b\w*Exception: ')).last.trim();
   while (why.endsWith(')') &&
       ')'.allMatches(why).length > '('.allMatches(why).length) {
     why = why.substring(0, why.length - 1).trimRight();

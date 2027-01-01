@@ -1,3 +1,5 @@
+import 'dart:async';
+
 import 'package:flutter_test/flutter_test.dart';
 import 'package:mangayomi/yomihub/ui/readable_error.dart';
 
@@ -27,6 +29,18 @@ void main() {
     expect(
       readableError('Error: Hỏng rồi\n    at async run (<eval>:12:1)\n    at new Promise (<anonymous>)'),
       'Hỏng rồi',
+    );
+  });
+
+  test('a timeout is told in words', () {
+    final plain = readableError(
+      TimeoutException('Future not completed', const Duration(minutes: 2)),
+    );
+    expect(plain, contains('120'));
+    expect(plain, isNot(contains('Future')));
+    expect(
+      readableError(TimeoutException('Trang bận', const Duration(seconds: 90))),
+      'Trang bận',
     );
   });
 }
