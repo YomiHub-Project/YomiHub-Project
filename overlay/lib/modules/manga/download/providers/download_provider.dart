@@ -40,6 +40,7 @@ import 'package:mangayomi/utils/reg_exp_matcher.dart';
 import 'package:mangayomi/utils/utils.dart';
 import 'package:mangayomi/yomihub/i18n/yomi_tr.dart';
 import 'package:mangayomi/modules/more/settings/player/providers/player_audio_state_provider.dart';
+import 'package:mangayomi/yomihub/player/away_watch.dart';
 import 'package:mangayomi/yomihub/player/film_language.dart';
 import 'package:mangayomi/yomihub/player/watched_server.dart';
 import 'package:mangayomi/yomihub/player/web_capture.dart';
@@ -66,6 +67,37 @@ Future<void> downloadChapter(
 }) async {
   if (!scheduleDownload(chapter.id!)) return;
   final keepAlive = ref.keepAlive();
+  final isFilm = chapter.manga.value?.itemType == ItemType.anime;
+  final away = AwayWatch(enabled: isFilm ? null : false);
+  try {
+    if (await _downloadOnce(ref, chapter, useWifi, callback, away)) return;
+    // Still shown as being downloaded until the user is back.
+    AppLogger.log(
+      '[Tải xuống] Tập "${chapter.name}": ứng dụng rời màn hình khi đang tìm phim, làm lại khi quay về',
+      logLevel: LogLevel.warning,
+    );
+    if (await away.untilBack(() => isDownloadCancelled(chapter))) {
+      await _downloadOnce(ref, chapter, useWifi, callback, away);
+    } else {
+      callback?.call();
+    }
+  } finally {
+    away.dispose();
+    unscheduleDownload(chapter.id);
+    keepAlive.close();
+  }
+}
+
+/// One try. False when it failed while the app was away and is to be done
+/// over; every other end, good or bad, has been dealt with.
+Future<bool> _downloadOnce(
+  Ref ref,
+  Chapter chapter,
+  bool? useWifi,
+  VoidCallback? callback,
+  AwayWatch away,
+) async {
+  final keepAlive = ref.keepAlive();
 
   // Every download path funnels through here, so acquiring the shared gate is
   // what makes the concurrency limit, per-source serialization (#645) and the
@@ -78,7 +110,7 @@ Future<void> downloadChapter(
         : 1;
     final delaySeconds = ref.read(downloadDelaySecondsStateProvider);
     await downloadRepository.enqueue(chapter);
-    if (downloadRepository.getById(chapter.id!)?.isDownload == true) return;
+    if (downloadRepository.getById(chapter.id!)?.isDownload == true) return true;
     await DownloadGate.instance.acquire(
       id: chapter.id!,
       sourceKey: sourceKey,
@@ -90,7 +122,7 @@ Future<void> downloadChapter(
     // so don't resurrect it.
     if (isDownloadCancelled(chapter)) {
       keepAlive.close();
-      return;
+      return true;
     }
     bool onlyOnWifi = useWifi ?? ref.read(onlyOnWifiStateProvider);
     final connectivity = await Connectivity().checkConnectivity();
@@ -104,7 +136,7 @@ Future<void> downloadChapter(
       );
       botToast(localizedMessage((l10n) => l10n.downloads_are_limited_to_wifi));
       keepAlive.close();
-      return;
+      return true;
     }
     final http = MClient.init(
       reqcopyWith: {'useDartHttpClient': true, 'followRedirects': false},
@@ -582,6 +614,7 @@ Future<void> downloadChapter(
     });
 
     if (!isOk) {
+      if (!isDownloadCancelled(chapter) && away.askAgain()) return false;
       botToast(startFailure ?? "Couldn't start the download");
       await markDownloadFailed(
         chapter,
@@ -589,13 +622,13 @@ Future<void> downloadChapter(
       );
       if (callback != null) callback();
       keepAlive.close();
-      return;
+      return true;
     }
 
     // Cancelled during the (up to 45s) prep wait? Bail before writing files.
     if (isDownloadCancelled(chapter)) {
       keepAlive.close();
-      return;
+      return true;
     }
 
     // Said before anything is written, not after an hour.
@@ -635,6 +668,12 @@ Future<void> downloadChapter(
       for (Video? film = first; film != null;) {
         try {
           lastPersistedPercent = -1;
+          // A page does not start its film now: no use in waiting for it.
+          if (away.isAway && away.canAskAgain) {
+            throw CaptureException(
+              tr('Không tìm thấy phim trong trang web của máy chủ này'),
+            );
+          }
           final found = await YomiWebCapture.save(
             film,
             output: output,
@@ -1011,6 +1050,10 @@ Future<void> downloadChapter(
     // exactly how "downloads just don't start" stays invisible.
     if (isDownloadCancelled(chapter)) {
       await markDownloadFailed(chapter);
+    } else if (!isStorageFull(e) &&
+        e is! ProtectedFilmException &&
+        away.askAgain()) {
+      return false;
     } else {
       botToast(
         tr('Không tải được: {p0}', {
@@ -1029,9 +1072,9 @@ Future<void> downloadChapter(
     keepAlive.close();
   } finally {
     if (acquired) DownloadGate.instance.release(sourceKey);
-    unscheduleDownload(chapter.id);
     keepAlive.close();
   }
+  return true;
 }
 
 @riverpod
