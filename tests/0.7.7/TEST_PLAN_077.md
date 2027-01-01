@@ -161,3 +161,12 @@ Chưa thử 0.7.12 trên Note 9 và Windows.
 | Ghi phim từ trang web, chuyển ứng dụng ra nền khi đang ghi (Shinja Zero tập 11) | ĐẠT: 242.256.510 byte, bằng tệp đã kiểm trên Windows (1.420,14 giây); xong lúc 04:22 khi ứng dụng ở nền |
 | Bấm tải rồi ra nền ngay | KHÔNG đạt ở bản thử 9 (báo "Không tìm thấy phim" sau 75 giây); đã sửa, chờ bản thử 10 |
 | Tải từ máy chủ BiliBili có phụ đề đưa thẳng nội dung | KHÔNG đạt ở bản thử 9 (mất phim, chuyển sang máy chủ khác); đã sửa, chờ bản thử 10 |
+
+**Bản thử 10 (APK 04:37, 02/01/2027):**
+
+| Bài thử | Máy | Kết quả |
+|---|---|---|
+| Phim hợp nhất 2 nguồn (Mizu Zokusei, AVSub + NguonC), nút WebView khi "Nguồn đọc" là NguonC | Máy ảo Android 14 | ĐẠT: `phim.nguonc.com/phim/mizu-zokusei-no-mahoutsukai` |
+| Như trên, "Nguồn đọc" là AVSub | Máy ảo Android 14 | ĐẠT: `animevietsub.zone/phim/mizu-zokusei-no-mahoutsukai-a5685/` |
+| AVSub, máy chủ BiliBili, phụ đề đưa thẳng nội dung (Shinja Zero tập 10) | Note 9 | ĐẠT: phim 1.419,96 giây, 360p, phụ đề tiếng Việt 332 câu |
+| Bấm tải rồi ra nền ngay | Note 9 | KHÔNG đạt: quay lại ứng dụng thì trang không tự phát, 75 giây sau báo lỗi. Sửa lần 2: chờ ứng dụng hiện rồi mới mở trang, và tải lại trang khi quay lại; chờ bản thử 11 |
