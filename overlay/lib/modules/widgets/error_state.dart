@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:mangayomi/yomihub/ui/readable_error.dart';
 import 'package:mangayomi/providers/l10n_providers.dart';
 import 'package:mangayomi/utils/extensions/build_context_extensions.dart';
 import 'package:mangayomi/utils/platform_utils.dart';
@@ -52,7 +53,7 @@ class ErrorState extends StatelessWidget {
   Widget build(BuildContext context) {
     final l10n = context.l10n;
     final theme = Theme.of(context);
-    final detailText = detail?.trim();
+    final detailText = detail == null ? null : readableError(detail);
 
     return Center(
       child: SingleChildScrollView(
