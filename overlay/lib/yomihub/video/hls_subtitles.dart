@@ -6,8 +6,27 @@ import 'package:mangayomi/yomihub/player/film_language.dart';
 import 'package:mangayomi/yomihub/video/hls_media.dart' show hlsAttributes;
 
 /// Name and address of each subtitle list. "Forced" ones only translate signs.
-List<({String label, String url})> hlsSubtitles(String masterUrl, String body) {
+/// [variantUrl]: the picture quality in use; only its group is taken, each
+/// quality may list the same languages again.
+List<({String label, String url})> hlsSubtitles(
+  String masterUrl,
+  String body, {
+  String? variantUrl,
+}) {
   final out = <({String label, String url})>[];
+  String? group;
+  Map<String, String>? pending;
+  for (final raw in body.split('\n')) {
+    final line = raw.trim();
+    if (line.startsWith('#EXT-X-STREAM-INF:')) {
+      pending = hlsAttributes(line);
+    } else if (pending != null && line.isNotEmpty && !line.startsWith('#')) {
+      if (resolveM3u8Reference(masterUrl, line) == variantUrl) {
+        group ??= pending['SUBTITLES'];
+      }
+      pending = null;
+    }
+  }
   final seen = <String>{};
   for (final raw in body.split('\n')) {
     final line = raw.trim();
@@ -17,6 +36,7 @@ List<({String label, String url})> hlsSubtitles(String masterUrl, String body) {
     if (a['TYPE'] != 'SUBTITLES' || uri.isEmpty || a['FORCED'] == 'YES') {
       continue;
     }
+    if (group != null && a['GROUP-ID'] != group) continue;
     final url = resolveM3u8Reference(masterUrl, uri);
     if (!seen.add(url)) continue;
     final name = (a['NAME'] ?? '').trim(), code = (a['LANGUAGE'] ?? '').trim();
@@ -32,6 +52,7 @@ List<({String label, String url})> hlsSubtitles(String masterUrl, String body) {
   return out;
 }
 
+const _wrap = 1 << 33;
 final _map = RegExp(r'X-TIMESTAMP-MAP=(.*)');
 final _time = RegExp(r'(?:(\d+):)?(\d{2}):(\d{2})[.,](\d{3})');
 
@@ -63,8 +84,11 @@ String joinWebVtt(Iterable<String> parts) {
       final local = RegExp(r'LOCAL:(\S+)').firstMatch(map);
       final at = local == null ? null : _time.firstMatch(local[1]!);
       final from =
-          int.parse(ticks?[1] ?? '0') ~/ 90 - (at == null ? 0 : _ms(at));
-      shift = from - (first ??= from);
+          int.parse(ticks?[1] ?? '0') - (at == null ? 0 : _ms(at)) * 90;
+      // The counter has 33 bits: after about 26.5 hours it starts again at 0.
+      var ahead = (from - (first ??= from)) % _wrap;
+      if (ahead > _wrap ~/ 2) ahead -= _wrap;
+      shift = ahead ~/ 90;
     }
     for (final block in text.split(RegExp(r'\n{2,}'))) {
       final lines = block.trim().split('\n');

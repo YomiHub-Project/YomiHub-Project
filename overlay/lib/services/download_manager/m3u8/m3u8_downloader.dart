@@ -469,16 +469,17 @@ class M3u8Downloader {
         );
         if (file.existsSync()) continue;
         final list = await _withRetry(() => _getM3u8Body(sub.url));
-        final parts = <String>[];
+        final parts = <String>[], keys = <String, Uint8List>{};
         for (final part in parseHlsParts(
           YomiPlayerNet.originOf(sub.url).toString(),
           list,
         )) {
-          final response = await _withRetry(() => _get(part.url));
-          if (response.statusCode != 200 || part.keyUrl != null) {
-            throw M3u8DownloaderException('HTTP ${response.statusCode}');
+          var bytes = await _withRetry(() => _subtitlePart(part));
+          final keyUrl = part.keyUrl, iv = part.iv;
+          if (keyUrl != null && iv != null) {
+            bytes = aesDecrypt(bytes, keys[keyUrl] ??= await _getKey(keyUrl), iv);
           }
-          parts.add(utf8.decode(response.bodyBytes, allowMalformed: true));
+          parts.add(utf8.decode(bytes, allowMalformed: true));
         }
         final text = joinWebVtt(parts);
         if (!text.contains('-->')) continue;
@@ -607,10 +608,17 @@ class M3u8Downloader {
   /// 0.7.4: fetches [url] by the route the player would take. A film that
   /// played could not be downloaded, because only the player knew about hosts
   /// that answer HTTP/2 alone or whose name the ISP blocks.
-  Future<http.Response> _get(String url) async {
+  Future<http.Response> _get(String url, {String? range}) async {
+    final sent = range == null
+        ? headers
+        : {
+            for (final h in (headers ?? <String, String>{}).entries)
+              if (h.key.toLowerCase() != 'range') h.key: h.value,
+            'Range': range,
+          };
     Future<http.Response> send() async => httpClient.get(
       Uri.parse(await YomiPlayerNet.resolveNetworkStreamUrl(url, headers)),
-      headers: headers,
+      headers: sent,
     );
     final response = await send();
     if (response.statusCode == 403 &&
@@ -618,6 +626,33 @@ class M3u8Downloader {
       return send();
     }
     return response;
+  }
+
+  /// The bytes of one part of a subtitle list, still encrypted if it is.
+  Future<Uint8List> _subtitlePart(HlsPart part) async {
+    final start = part.rangeStart, end = part.rangeEnd;
+    final Uint8List bytes;
+    var whole = true;
+    if (isDataUri(part.url)) {
+      bytes = decodeDataUriBytes(part.url) ?? Uint8List(0);
+    } else {
+      final response = await _get(
+        part.url,
+        range: start == null ? null : 'bytes=$start-${end ?? ''}',
+      );
+      whole = response.statusCode == 200;
+      if (!whole && (start == null || response.statusCode != 206)) {
+        throw M3u8DownloaderException('HTTP ${response.statusCode}');
+      }
+      bytes = response.bodyBytes;
+    }
+    // A host that ignores the range sends the whole file.
+    if (start == null || !whole) return bytes;
+    final to = end == null ? bytes.length : end + 1;
+    if (start >= to || to > bytes.length) {
+      throw M3u8DownloaderException('Incomplete subtitle part');
+    }
+    return Uint8List.sublistView(bytes, start, to);
   }
 
   /// Segments often live on another host than the playlist: one probe per host
@@ -710,10 +745,11 @@ class M3u8Downloader {
         variantUrl,
         preferred: preferredAudio,
       );
-      if (depth == 0) {
-        _ownSubtitles
-          ..clear()
-          ..addAll(hlsSubtitles(base.toString(), body));
+      if (depth == 0) _ownSubtitles.clear();
+      if (_ownSubtitles.isEmpty) {
+        _ownSubtitles.addAll(
+          hlsSubtitles(base.toString(), body, variantUrl: variantUrl),
+        );
       }
       playlistUri = Uri.parse(variantUrl);
       body = await _withRetry(() => _getM3u8Body(playlistUri.toString()));

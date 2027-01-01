@@ -117,3 +117,11 @@ Tiện ích AVSub trong Yomi-Extension Repo. Mỗi bộ: mở chi tiết, phát 
 ### Samsung TV, 02/01/2027, sau PR 16
 - PhimTV: khung phim từ cao 0 thành 1050x591 ở cả hai tầng, nhưng phim vẫn không phát vì tệp `streamLib.js` của trang dùng `import`. Đây là giới hạn của Tizen 3.0, dừng ở đây.
 - Thử xong đã xoá 7 mục lịch sử, 4 vị trí xem và 64 dòng nhật ký do bài thử tạo ra; 9 mục lịch sử cũ, thư viện và cài đặt giữ nguyên.
+
+### Tiện ích AVSub 0.7.12 (kho 0.1.7.2), máy ảo Android 14, bản thử 7, 02/01/2027
+| Phim | Kết quả |
+|---|---|
+| Mizu Zokusei no Mahoutsukai | AVSub 0.7.9 và 0.7.11: WebView mở nhầm AnimeHay hoặc trang tìm kiếm. 0.7.12: đúng `…-a5685/`; tập 1 `tap-01-107209.html` và tập 12 `tap-12-108879.html` phát đúng bằng máy chủ web |
+| Shinja Zero, Nia Liston, Dark Summoner, Seitokai | WebView mở đúng trang phim (a6137, a6122, a6142, a6109) |
+
+Chưa thử 0.7.12 trên Note 9 và Windows.
