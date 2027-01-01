@@ -10,6 +10,7 @@ import 'package:mangayomi/models/track.dart';
 import 'package:mangayomi/models/track_preference.dart';
 import 'package:mangayomi/modules/library/library_screen.dart';
 import 'package:mangayomi/modules/library/providers/local_archive.dart';
+import 'package:mangayomi/modules/manga/detail/manga_web_url.dart';
 import 'package:mangayomi/modules/manga/detail/widgets/manga_cover_viewer.dart';
 import 'package:mangayomi/modules/manga/detail/widgets/readmore.dart';
 import 'package:mangayomi/modules/manga/detail/widgets/split_chapters_dialog.dart';
@@ -582,6 +583,27 @@ class _MangaInfoHeaderState extends ConsumerState<MangaInfoHeader> {
     );
   }
 
+  bool _openingWeb = false;
+
+  Future<void> _openWebView() async {
+    final manga = widget.manga;
+    final source = getSource(manga.lang!, manga.source!, manga.sourceId);
+    final baseUrl = source?.baseUrl;
+    if (source == null || baseUrl == null || manga.link == null) return;
+    setState(() => _openingWeb = true);
+    final url = await mangaWebUrl(ref, manga, baseUrl);
+    if (!mounted) return;
+    setState(() => _openingWeb = false);
+    context.push(
+      "/mangawebview",
+      extra: {
+        'url': url,
+        'sourceId': source.id.toString(),
+        'title': manga.name!,
+      },
+    );
+  }
+
   Widget _actionFavouriteAndWebview() {
     return Container(
       color: Theme.of(context).scaffoldBackgroundColor,
@@ -599,42 +621,20 @@ class _MangaInfoHeaderState extends ConsumerState<MangaInfoHeader> {
                     backgroundColor: Theme.of(context).scaffoldBackgroundColor,
                     elevation: 0,
                   ),
-                  onPressed: () async {
-                    final manga = widget.manga;
-
-                    final source = getSource(
-                      widget.manga.lang!,
-                      widget.manga.source!,
-                      widget.manga.sourceId,
-                    );
-                    if (source == null) return;
-                    String url = "";
-                    final baseUrl = source.baseUrl;
-                    final link = widget.manga.link!.getUrlWithoutDomain;
-                    if (baseUrl == null) return;
-                    if (baseUrl.endsWith("/") && link.startsWith("/")) {
-                      url = baseUrl + link.substring(1);
-                    } else if (!baseUrl.endsWith("/") &&
-                        !link.startsWith("/")) {
-                      url = "$baseUrl/$link";
-                    } else {
-                      url = "$baseUrl$link";
-                    }
-
-                    Map<String, dynamic> data = {
-                      'url': url,
-                      'sourceId': source.id.toString(),
-                      'title': manga.name!,
-                    };
-                    context.push("/mangawebview", extra: data);
-                  },
+                  onPressed: _openingWeb ? null : _openWebView,
                   child: Column(
                     children: [
-                      Icon(
-                        Icons.public,
-                        size: 20,
-                        color: context.secondaryColor,
-                      ),
+                      if (_openingWeb)
+                        const SizedBox.square(
+                          dimension: 20,
+                          child: CircularProgressIndicator(strokeWidth: 2),
+                        )
+                      else
+                        Icon(
+                          Icons.public,
+                          size: 20,
+                          color: context.secondaryColor,
+                        ),
                       const SizedBox(height: 4),
                       Text(
                         context.l10n.webview,

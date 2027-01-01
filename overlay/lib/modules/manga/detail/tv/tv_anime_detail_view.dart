@@ -7,6 +7,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:mangayomi/models/chapter.dart';
 import 'package:mangayomi/models/manga.dart';
+import 'package:mangayomi/modules/manga/detail/manga_web_url.dart';
 import 'package:mangayomi/modules/manga/detail/widgets/tracking_menu.dart';
 import 'package:mangayomi/modules/library/widgets/library_entry_utils.dart';
 import 'package:mangayomi/modules/manga/detail/providers/isar_providers.dart';
@@ -285,18 +286,26 @@ class _TvAnimeDetailViewState extends ConsumerState<TvAnimeDetailView> {
     openTrackingMenu(context: context, manga: manga, entries: entries);
   }
 
-  void _openInBrowser() {
+  bool _openingWeb = false;
+
+  Future<void> _openInBrowser() async {
+    if (_openingWeb) return;
     final source = getSource(
       manga.lang!,
       manga.source!,
       manga.sourceId,
       installedOnly: true,
     );
-    if (source == null || manga.link == null) return;
+    final baseUrl = source?.baseUrl;
+    if (source == null || baseUrl == null || manga.link == null) return;
+    _openingWeb = true;
+    final url = await mangaWebUrl(ref, manga, baseUrl);
+    _openingWeb = false;
+    if (!mounted) return;
     context.push(
       '/mangawebview',
       extra: {
-        'url': '${source.baseUrl}${manga.link!.getUrlWithoutDomain}',
+        'url': url,
         'sourceId': source.id.toString(),
         'title': manga.name!,
       },
