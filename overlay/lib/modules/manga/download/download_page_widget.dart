@@ -2,6 +2,7 @@ import 'dart:io';
 
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:mangayomi/yomihub/ui/keyed_stream_builder.dart';
 import 'package:mangayomi/models/chapter.dart';
 import 'package:mangayomi/models/download.dart';
 import 'package:mangayomi/providers/l10n_providers.dart';
@@ -98,15 +99,19 @@ class ChapterPageDownload extends ConsumerWidget {
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final l10n = l10nLocalizations(context)!;
-    final initialDownload = downloadRepository.getByChapterId(chapter.id);
     return SizedBox(
       height: 41,
       width: 35,
       child: Padding(
         padding: const EdgeInsets.symmetric(vertical: 3),
-        child: StreamBuilder<List<Download>>(
-          initialData: initialDownload != null ? [initialDownload] : const [],
-          stream: downloadRepository.watchByChapterId(chapter.id),
+        // One query and one watcher per chapter, not per rebuild of the row.
+        child: KeyedStreamBuilder<List<Download>>(
+          streamKey: chapter.id,
+          initialData: () {
+            final download = downloadRepository.getByChapterId(chapter.id);
+            return download != null ? [download] : const [];
+          },
+          create: () => downloadRepository.watchByChapterId(chapter.id),
           builder: (context, snapshot) {
             if (snapshot.hasData && snapshot.data!.isNotEmpty) {
               final entries = snapshot.data!;

@@ -3,6 +3,8 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:mangayomi/eval/model/m_manga.dart';
 import 'package:mangayomi/modules/manga/detail/widgets/custom_floating_action_btn.dart';
+import 'package:mangayomi/models/history.dart';
+import 'package:mangayomi/yomihub/ui/keyed_stream_builder.dart';
 import 'package:mangayomi/models/manga.dart';
 import 'package:mangayomi/modules/mass_migration/services/mass_migration_service.dart';
 import 'package:mangayomi/modules/widgets/category_selection_dialog.dart';
@@ -187,12 +189,10 @@ class _MangaDetailsViewState extends ConsumerState<MangaDetailsView> {
           return ref.watch(isLongPressedStateProvider)
               ? const _NoAction()
               : chaptersList.isNotEmpty &&
-                    chaptersList
-                        .where((element) => !element.isRead!)
-                        .toList()
-                        .isNotEmpty
-              ? StreamBuilder(
-                  stream: historyRepository.watchByItemType(
+                    chaptersList.any((element) => !element.isRead!)
+              ? KeyedStreamBuilder<List<History>>(
+                  streamKey: widget.manga.itemType,
+                  create: () => historyRepository.watchByItemType(
                     widget.manga.itemType,
                   ),
                   builder: (context, snapshot) {
@@ -203,14 +203,15 @@ class _MangaDetailsViewState extends ConsumerState<MangaDetailsView> {
                       final incognitoMode = ref.watch(
                         incognitoModeStateProvider,
                       );
-                      final entries = snapshot.data!
-                          .where(
-                            (element) => element.mangaId == widget.manga.id,
-                          )
-                          .toList();
+                      History? lastEntry;
+                      for (final element in snapshot.data!) {
+                        if (element.mangaId == widget.manga.id) {
+                          lastEntry = element;
+                        }
+                      }
 
-                      if (entries.isNotEmpty && !incognitoMode) {
-                        final chap = entries.last.chapter.value!;
+                      if (lastEntry != null && !incognitoMode) {
+                        final chap = lastEntry.chapter.value!;
                         return YhBottomAction(child: CustomFloatingActionBtn(
                           isExtended: !isExtended,
                           label: l10n.resume,

@@ -49,6 +49,36 @@ class ChaptersListState extends _$ChaptersListState {
     state = newList;
   }
 
+  /// Batch select all [chapters] in O(N) with a single state notification.
+  void selectAllChapters(List<Chapter> chapters) {
+    final newList = state.reversed.toList();
+    final seen = newList.toSet();
+    for (final chapter in chapters) {
+      if (seen.add(chapter)) {
+        newList.add(chapter);
+      }
+    }
+    state = newList;
+  }
+
+  /// Batch invert selection for [chapters] in O(N) with a single notification.
+  void invertSelection(List<Chapter> chapters) {
+    final toggled = <Chapter>{};
+    final selected = state.toSet();
+    for (final chapter in chapters) {
+      if (toggled.add(chapter)) {
+        if (!selected.remove(chapter)) {
+          selected.add(chapter);
+        }
+      }
+    }
+    final newList = selected.toList();
+    if (newList.isEmpty) {
+      ref.read(isLongPressedStateProvider.notifier).update(false);
+    }
+    state = newList;
+  }
+
   /// Select all chapters between the last selected and [clicked] in [allChapters].
   void selectRange(Chapter clicked, List<Chapter> allChapters) {
     if (state.isEmpty) {
@@ -65,8 +95,9 @@ class ChaptersListState extends _$ChaptersListState {
     final start = lastIdx < clickedIdx ? lastIdx : clickedIdx;
     final end = lastIdx < clickedIdx ? clickedIdx : lastIdx;
     var newList = List<Chapter>.from(state);
+    final seen = newList.toSet();
     for (int i = start; i <= end; i++) {
-      if (!newList.contains(allChapters[i])) {
+      if (seen.add(allChapters[i])) {
         newList.add(allChapters[i]);
       }
     }
@@ -327,6 +358,7 @@ class ChaptersListttState extends _$ChaptersListttState {
   void set(List<Chapter> chapters) async {
     // Yield to the event loop to avoid setState during build
     await Future(() {});
+    if (!ref.mounted) return;
     state = chapters;
   }
 }
@@ -336,22 +368,23 @@ class ScanlatorsFilterState extends _$ScanlatorsFilterState {
   @override
   (List<String>, List<String>, List<String>) build(Manga manga) {
     final available = _getScanlators();
+    final availableSet = available.toSet();
     final persisted = (_getFilterScanlator() ?? const <String>[])
-        .where(available.contains)
+        .where(availableSet.contains)
         .toList();
     return (available, persisted, persisted);
   }
 
   List<String> _getScanlators() {
-    final scanlators = <String>[];
-    for (final a in manga.chapters.toList()) {
+    final scanlators = <String>{};
+    for (final a in manga.chapters) {
       final s = a.scanlator;
-      if (s != null && s.isNotEmpty && !scanlators.contains(s)) {
+      if (s != null && s.isNotEmpty) {
         scanlators.add(s);
       }
     }
 
-    return scanlators;
+    return scanlators.toList();
   }
 
   Future<void> set(List<String> filterScanlators) async {
@@ -371,8 +404,9 @@ class ScanlatorsFilterState extends _$ScanlatorsFilterState {
     );
     if (!ref.mounted) return;
     final available = _getScanlators();
+    final availableSet = available.toSet();
     final persisted = (_getFilterScanlator() ?? copied)
-        .where(available.contains)
+        .where(availableSet.contains)
         .toList();
     state = (available, persisted, copied);
   }
@@ -388,19 +422,15 @@ class ScanlatorsFilterState extends _$ScanlatorsFilterState {
   }
 
   void setFilteredList(String scanlator) {
-    final available = _getScanlators();
     final scanlatorFilteredList = List<String>.from(state.$3);
     if (scanlatorFilteredList.contains(scanlator)) {
       scanlatorFilteredList.remove(scanlator);
     } else {
       scanlatorFilteredList.add(scanlator);
     }
-    state = (
-      available,
-      (_getFilterScanlator() ?? const <String>[])
-          .where(available.contains)
-          .toList(),
-      scanlatorFilteredList,
-    );
+    // Draft dialog toggles do not alter available scanlators or persisted
+    // filter; reusing state.$1 and state.$2 avoids re-scanning manga.chapters
+    // and prevents MangaDetailView (which watches state.$2) from re-sorting.
+    state = (state.$1, state.$2, scanlatorFilteredList);
   }
 }

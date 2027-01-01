@@ -17,6 +17,7 @@ import 'package:mangayomi/utils/log/logger.dart';
 import 'package:mangayomi/utils/extensions/build_context_extensions.dart';
 import 'package:mangayomi/utils/extensions/chapter_extensions.dart';
 import 'package:mangayomi/utils/extensions/string_extensions.dart';
+import 'package:mangayomi/modules/library/providers/library_filter_provider.dart';
 import 'package:mangayomi/modules/manga/detail/providers/state_providers.dart';
 import 'package:mangayomi/modules/manga/download/download_page_widget.dart';
 import 'package:mangayomi/modules/manga/download/providers/download_gate.dart';
@@ -35,12 +36,14 @@ class ChapterListTileWidget extends ConsumerWidget {
   final List<Chapter> chapterList;
   final List<Chapter> allChapters;
   final bool sourceExist;
+  final bool? isSelected;
   const ChapterListTileWidget({
     required this.chapterList,
     required this.chapter,
     required this.manga,
     required this.allChapters,
     required this.sourceExist,
+    this.isSelected,
     super.key,
   });
 
@@ -65,6 +68,18 @@ class ChapterListTileWidget extends ConsumerWidget {
       dismissDirection = DismissDirection.horizontal;
     }
 
+    final isSwipeDownload = !isLongPressed &&
+        (swipeStartAction == ChapterSwipeAction.download ||
+            swipeEndAction == ChapterSwipeAction.download);
+    final isDownloadedForSwipe = isSwipeDownload
+        ? ref.watch(
+            downloadedChapterIdsProvider.select(
+              (a) => a.asData?.value.contains(chapter.id) ?? false,
+            ),
+          )
+        : false;
+    final selected = isSelected ?? chapterList.contains(chapter);
+
     StateSetter? redraw;
     return Dismissible(
       key: ValueKey('chapter_swipe_${chapter.id}'),
@@ -86,21 +101,29 @@ class ChapterListTileWidget extends ConsumerWidget {
         redraw?.call(() {});
         return false; // Don't dismiss, snap back
       },
-      background: _buildSwipeBackground(
-        swipeStartAction,
-        context,
-        Alignment.centerLeft,
-      ),
-      secondaryBackground: _buildSwipeBackground(
-        swipeEndAction,
-        context,
-        Alignment.centerRight,
-      ),
+      background: dismissDirection == DismissDirection.none ||
+              swipeStartAction == ChapterSwipeAction.disabled
+          ? const SizedBox.shrink()
+          : _buildSwipeBackground(
+              swipeStartAction,
+              context,
+              Alignment.centerLeft,
+              isDownloadedForSwipe,
+            ),
+      secondaryBackground: dismissDirection == DismissDirection.none ||
+              swipeEndAction == ChapterSwipeAction.disabled
+          ? const SizedBox.shrink()
+          : _buildSwipeBackground(
+              swipeEndAction,
+              context,
+              Alignment.centerRight,
+              isDownloadedForSwipe,
+            ),
       child: StatefulBuilder(
         builder: (context, setRow) {
           redraw = setRow;
           return Material(
-        color: chapterList.contains(chapter)
+        color: selected
             ? context.primaryColor.withValues(alpha: 0.4)
             : (chapter.isFiller ?? false)
             ? context.primaryColor.withValues(alpha: 0.15)
@@ -323,41 +346,9 @@ class ChapterListTileWidget extends ConsumerWidget {
               ? Colors.black.withValues(alpha: 0.4)
               : Colors.white.withValues(alpha: 0.3)
         : null;
-    return LayoutBuilder(
-      builder: (context, constraints) {
-        final double availableWidth = constraints.maxWidth;
-        if (availableWidth <= 0) return const SizedBox.shrink();
-        final textPainter = TextPainter(
-          text: TextSpan(
-            text: text,
-            style: TextStyle(fontSize: 13, color: titleColor),
-          ),
-          maxLines: 1,
-          textDirection: TextDirection.ltr,
-        )..layout(maxWidth: availableWidth);
-
-        final isOverflowing = textPainter.didExceedMaxLines;
-
-        if (isOverflowing && availableWidth > 50) {
-          return SizedBox(
-            height: 20,
-            child: Marquee(
-              text: text,
-              style: TextStyle(fontSize: 13, color: titleColor),
-              blankSpace: 40.0,
-              velocity: 30.0,
-              pauseAfterRound: const Duration(seconds: 1),
-              startPadding: 10.0,
-            ),
-          );
-        } else {
-          return Text(
-            text,
-            style: TextStyle(fontSize: 13, color: titleColor),
-            overflow: TextOverflow.ellipsis,
-          );
-        }
-      },
+    return _OverflowMarqueeText(
+      text: text,
+      style: TextStyle(fontSize: 13, color: titleColor),
     );
   }
 
@@ -433,6 +424,7 @@ class ChapterListTileWidget extends ConsumerWidget {
     ChapterSwipeAction action,
     BuildContext context,
     Alignment alignment,
+    bool isDownloaded,
   ) {
     if (action == ChapterSwipeAction.disabled) {
       return const SizedBox.shrink();
@@ -451,8 +443,6 @@ class ChapterListTileWidget extends ConsumerWidget {
         icon = chapter.isRead! ? Icons.remove_done_sharp : Icons.done_all;
         break;
       case ChapterSwipeAction.download:
-        final download = downloadRepository.getByChapterId(chapter.id);
-        final isDownloaded = download != null && download.isDownload == true;
         color = isDownloaded ? Colors.red : context.primaryColor;
         icon = isDownloaded ? Icons.delete_outline : Icons.download;
         break;
@@ -497,6 +487,76 @@ class ChapterListTileWidget extends ConsumerWidget {
               ),
             ],
           ),
+        );
+      },
+    );
+  }
+}
+
+class _OverflowMarqueeText extends StatefulWidget {
+  final String text;
+  final TextStyle style;
+
+  const _OverflowMarqueeText({
+    required this.text,
+    required this.style,
+  });
+
+  @override
+  State<_OverflowMarqueeText> createState() => _OverflowMarqueeTextState();
+}
+
+class _OverflowMarqueeTextState extends State<_OverflowMarqueeText> {
+  String? _measuredText;
+  int? _measuredWidthKey;
+  double? _measuredFontSize;
+  bool _isOverflowing = false;
+
+  bool _checkOverflow(double availableWidth) {
+    final widthKey = (availableWidth * 2).round();
+    final fontSize = widget.style.fontSize;
+    if (_measuredText == widget.text &&
+        _measuredWidthKey == widthKey &&
+        _measuredFontSize == fontSize) {
+      return _isOverflowing;
+    }
+    final textPainter = TextPainter(
+      text: TextSpan(text: widget.text, style: widget.style),
+      maxLines: 1,
+      textDirection: TextDirection.ltr,
+    )..layout(maxWidth: availableWidth);
+    final overflowing = textPainter.didExceedMaxLines;
+    textPainter.dispose();
+    _measuredText = widget.text;
+    _measuredWidthKey = widthKey;
+    _measuredFontSize = fontSize;
+    _isOverflowing = overflowing;
+    return overflowing;
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    return LayoutBuilder(
+      builder: (context, constraints) {
+        final double availableWidth = constraints.maxWidth;
+        if (availableWidth <= 0) return const SizedBox.shrink();
+        if (_checkOverflow(availableWidth) && availableWidth > 50) {
+          return SizedBox(
+            height: 20,
+            child: Marquee(
+              text: widget.text,
+              style: widget.style,
+              blankSpace: 40.0,
+              velocity: 30.0,
+              pauseAfterRound: const Duration(seconds: 1),
+              startPadding: 10.0,
+            ),
+          );
+        }
+        return Text(
+          widget.text,
+          style: widget.style,
+          overflow: TextOverflow.ellipsis,
         );
       },
     );

@@ -13,15 +13,58 @@ import 'package:mangayomi/yomihub/merge/chapter_origins.dart';
 /// null value means the name had no detectable number at all (e.g.
 /// "Special") — distinct from a genuine chapter 0, so callers know not to
 /// treat every such chapter as a duplicate of every other one.
-Map<int?, double?> _chapterSortKeys(
+const int _maxRawSortKeyCacheSize = 10000;
+final _rawSortKeyCache = <(String, String), (int, double?)>{};
+final _volumePattern = RegExp(
+  r'\b(?:vol|volume|quyển|quyen|tome|band)\.?\s*([0-9]+)',
+  caseSensitive: false,
+);
+
+/// Single-pass snapshot of filtered/sorted chapters and derived counts so
+/// detail screens avoid repeating Isar link copies, sorts, and regex passes.
+class SortedFilteredChaptersResult {
+  final List<Chapter> chapters;
+  final int missingChapterCount;
+  final int unrecognizedChapterCount;
+
+  const SortedFilteredChaptersResult({
+    required this.chapters,
+    required this.missingChapterCount,
+    required this.unrecognizedChapterCount,
+  });
+}
+
+(int, double?) _rawSeasonAndNumberCached(
+  ChapterRecognition recognition,
+  String mangaTitle,
+  String chapterName,
+) {
+  final key = (mangaTitle, chapterName);
+  final cached = _rawSortKeyCache[key];
+  if (cached != null) return cached;
+  final result = recognition.rawSeasonAndNumber(mangaTitle, chapterName);
+  if (_rawSortKeyCache.length >= _maxRawSortKeyCacheSize) {
+    _rawSortKeyCache.clear();
+  }
+  _rawSortKeyCache[key] = result;
+  return result;
+}
+
+Map<int?, (int, double?)> _rawChapterPairs(
   String mangaTitle,
   List<Chapter> chapterList,
 ) {
   final recognition = ChapterRecognition();
-  final raw = <int?, (int, double?)>{
+  return <int?, (int, double?)>{
     for (final c in chapterList)
-      c.id: recognition.rawSeasonAndNumber(mangaTitle, c.name ?? ''),
+      c.id: _rawSeasonAndNumberCached(recognition, mangaTitle, c.name ?? ''),
   };
+}
+
+Map<int?, double?> _chapterSortKeysFromRaw(
+  List<Chapter> chapterList,
+  Map<int?, (int, double?)> raw,
+) {
   final episodeToSeasons = <double, Set<int>>{};
   for (final pair in raw.values) {
     if (pair.$2 == null) continue;
@@ -46,11 +89,10 @@ Map<int?, double?> _chapterSortKeys(
   // "next chapter" jumps or stops. When every numbered chapter names its
   // volume and numbers repeat across volumes, sort by (volume, chapter).
   if (!resets) {
-    final volRe = RegExp(r'\b(?:vol|volume|quyển|quyen|tome|band)\.?\s*([0-9]+)', caseSensitive: false);
     final vols = <int?, int>{};
     var allHaveVol = true;
     for (final c in chapterList) {
-      final m = volRe.firstMatch((c.name ?? '').toLowerCase());
+      final m = _volumePattern.firstMatch((c.name ?? '').toLowerCase());
       if (m == null) {
         if (raw[c.id]?.$2 == null) continue;
         allHaveVol = false;
@@ -94,6 +136,30 @@ Map<int?, double?> _chapterSortKeys(
   };
 }
 
+Map<int?, double?> _chapterSortKeys(
+  String mangaTitle,
+  List<Chapter> chapterList,
+) => _chapterSortKeysFromRaw(chapterList, _rawChapterPairs(mangaTitle, chapterList));
+
+int _missingChapterCountFromRaw(
+  List<Chapter> list,
+  Map<int?, (int, double?)> raw,
+) {
+  final numbers = <int>{};
+  for (final c in list) {
+    final ep = raw[c.id]?.$2;
+    if (ep != null) numbers.add(ep.floor());
+  }
+  if (numbers.length < 2) return 0;
+  var lowest = numbers.first;
+  var highest = numbers.first;
+  for (final n in numbers) {
+    if (n < lowest) lowest = n;
+    if (n > highest) highest = n;
+  }
+  return (highest - lowest + 1) - numbers.length;
+}
+
 /// Exposed for unit testing only (avoids needing IsarLinks for [Manga.chapters]).
 Map<int?, double?> debugChapterSortKeys(
   String mangaTitle,
@@ -114,18 +180,20 @@ extension MangaExtensions on Manga {
     if (filter == null || filter.isEmpty) {
       return chapters.where((c) => !(c.isRead ?? false)).length;
     }
+    final filterSet = filter.toSet();
     return chapters
-        .where((c) => !(c.isRead ?? false) && !filter.contains(c.scanlator))
+        .where((c) => !(c.isRead ?? false) && !filterSet.contains(c.scanlator))
         .length;
   }
 
   /// Filtered chapters respecting the user's active filters (unread,
   /// bookmarked, downloaded, scanlator). Sorted by chapter number ascending.
   /// Base list — no user-chosen sort, no deduplication.
-  List<Chapter> getFilteredChapters([Settings? settingsOverride]) {
-    final settings =
-        settingsOverride ?? settingsRepository.currentOrNull ?? Settings();
-
+  (List<Chapter>, Map<int?, double?>, Map<int?, (int, double?)>, int)
+  _filteredChaptersWithKeys(
+    Settings settings, {
+    List<Chapter>? chaptersOverride,
+  }) {
     final filterUnread =
         (settings.chapterFilterUnreadList ?? const <ChapterFilterUnread>[])
             .where((e) => e.mangaId == id)
@@ -150,11 +218,19 @@ extension MangaExtensions on Manga {
         0;
 
     final scanlators = settings.filterScanlatorList ?? const <FilterScanlator>[];
-    final filter = scanlators.where((e) => e.mangaId == id);
-    final filterScanlator = filter.firstOrNull?.scanlators ?? [];
+    final filterScanlatorList =
+        scanlators.where((e) => e.mangaId == id).firstOrNull?.scanlators ??
+        const <String>[];
+    final filterScanlatorSet = filterScanlatorList.isEmpty
+        ? const <String>{}
+        : filterScanlatorList.toSet();
 
-    final data = chapters.toList();
-    final sortKeys = _chapterSortKeys(name ?? '', data);
+    final data = chaptersOverride != null
+        ? List<Chapter>.from(chaptersOverride)
+        : chapters.toList();
+    final totalCount = data.length;
+    final raw = _rawChapterPairs(name ?? '', data);
+    final sortKeys = _chapterSortKeysFromRaw(data, raw);
     // List.sort isn't stable, so chapters tying at the same key (notably
     // every unrecognized-number chapter, which falls back to 0) would
     // otherwise shuffle unpredictably between rebuilds. Break ties by
@@ -166,54 +242,42 @@ extension MangaExtensions on Manga {
       return (originalIndex[a.id] ?? 0).compareTo(originalIndex[b.id] ?? 0);
     });
 
-    final chapterIds = data.map((c) => c.id).whereType<int>().toList();
-    final downloadedIds = (filterDownloaded == 0 || chapterIds.isEmpty)
-        ? const <int>{}
-        : downloadRepository.getDownloadedIdsAmong(chapterIds).toSet();
+    Set<int> downloadedIds = const <int>{};
+    if (filterDownloaded != 0 && data.isNotEmpty) {
+      final chapterIds = data.map((c) => c.id).whereType<int>().toList();
+      if (chapterIds.isNotEmpty) {
+        downloadedIds =
+            downloadRepository.getDownloadedIdsAmong(chapterIds).toSet();
+      }
+    }
 
-    return data
-        .where(
-          (e) => filterUnread == 1
-              ? e.isRead == false
-              : filterUnread == 2
-              ? e.isRead == true
-              : true,
-        )
-        .where(
-          (e) => filterBookmarked == 1
-              ? e.isBookmarked == true
-              : filterBookmarked == 2
-              ? e.isBookmarked == false
-              : true,
-        )
-        .where((e) {
-          if (filterDownloaded == 0) return true;
-          final dl = downloadedIds.contains(e.id);
-          return filterDownloaded == 1 ? dl : !dl;
-        })
-        .where((e) => !filterScanlator.contains(e.scanlator))
-        .toList();
+    final filtered = <Chapter>[];
+    for (final e in data) {
+      if (filterUnread == 1 && e.isRead != false) continue;
+      if (filterUnread == 2 && e.isRead != true) continue;
+      if (filterBookmarked == 1 && e.isBookmarked != true) continue;
+      if (filterBookmarked == 2 && e.isBookmarked != false) continue;
+      if (filterDownloaded != 0) {
+        final dl = downloadedIds.contains(e.id);
+        if (filterDownloaded == 1 ? !dl : dl) continue;
+      }
+      if (filterScanlatorSet.isNotEmpty &&
+          filterScanlatorSet.contains(e.scanlator)) {
+        continue;
+      }
+      filtered.add(e);
+    }
+    return (filtered, sortKeys, raw, totalCount);
   }
 
-  /// Filtered chapters for display in the chapter list UI: same filters as
-  /// [getFilteredChapters] with the user's chosen sort order and direction applied.
-  List<Chapter> getSortedFilteredChapters() {
-    final settings = settingsRepository.currentOrNull ?? Settings();
-
-    final sortChapterEntry =
-        (settings.sortChapterList ?? const <SortChapter>[])
-            .where((e) => e.mangaId == id)
-            .firstOrNull ??
-        SortChapter(mangaId: id, index: 1, reverse: false);
-    final sortIndex = sortChapterEntry.index ?? 1;
-    final reverse = sortChapterEntry.reverse ?? false;
-
-    // Build on getFilteredChapters so filter logic lives in one place.
-    List<Chapter> list = getFilteredChapters(settings);
-
+  List<Chapter> _applySort(
+    List<Chapter> list,
+    Map<int?, double?> sortKeys,
+    int sortIndex,
+    bool reverse,
+  ) {
     switch (sortIndex) {
       case 0: // by scanlator, then chapter number
-        final sortKeys = _chapterSortKeys(name ?? '', chapters.toList());
         // Same stability concern as getFilteredChapters: break remaining
         // ties by list's current (already deterministic) order.
         final originalIndex = {
@@ -230,11 +294,13 @@ extension MangaExtensions on Manga {
         });
         break;
       case 2: // by upload date
+        final parsedDates = <int?, int>{
+          for (final c in list)
+            if (c.dateUpload != null) c.id: int.tryParse(c.dateUpload!) ?? 0,
+        };
         list.sort((a, b) {
           if (a.dateUpload == null || b.dateUpload == null) return 0;
-          return (int.tryParse(a.dateUpload!) ?? 0).compareTo(
-            int.tryParse(b.dateUpload!) ?? 0,
-          );
+          return (parsedDates[a.id] ?? 0).compareTo(parsedDates[b.id] ?? 0);
         });
         break;
       case 3: // by name
@@ -245,11 +311,70 @@ extension MangaExtensions on Manga {
         break;
       case 1:
       default:
-        // getFilteredChapters already sorted by chapter number; nothing to do.
+        // _filteredChaptersWithKeys already sorted by chapter number.
         break;
     }
 
     return reverse ? list : list.reversed.toList();
+  }
+
+  List<Chapter> getFilteredChapters([Settings? settingsOverride]) {
+    final settings =
+        settingsOverride ?? settingsRepository.currentOrNull ?? Settings();
+    return _filteredChaptersWithKeys(settings).$1;
+  }
+
+  /// Filtered chapters for display in the chapter list UI: same filters as
+  /// [getFilteredChapters] with the user's chosen sort order and direction applied.
+  List<Chapter> getSortedFilteredChapters() {
+    final settings = settingsRepository.currentOrNull ?? Settings();
+    final sortChapterEntry =
+        (settings.sortChapterList ?? const <SortChapter>[])
+            .where((e) => e.mangaId == id)
+            .firstOrNull ??
+        SortChapter(mangaId: id, index: 1, reverse: false);
+    final sortIndex = sortChapterEntry.index ?? 1;
+    final reverse = sortChapterEntry.reverse ?? false;
+
+    final (list, sortKeys, _, _) = _filteredChaptersWithKeys(settings);
+    return _applySort(list, sortKeys, sortIndex, reverse);
+  }
+
+  /// Single-pass version of [getSortedFilteredChapters], [missingChapterCount]
+  /// and [unrecognizedChapterNumberCount] for the detail screen.
+  SortedFilteredChaptersResult getSortedFilteredChaptersWithMetrics({
+    List<Chapter>? chaptersOverride,
+    bool computeUnrecognized = false,
+  }) {
+    final settings = settingsRepository.currentOrNull ?? Settings();
+    final sortChapterEntry =
+        (settings.sortChapterList ?? const <SortChapter>[])
+            .where((e) => e.mangaId == id)
+            .firstOrNull ??
+        SortChapter(mangaId: id, index: 1, reverse: false);
+    final sortIndex = sortChapterEntry.index ?? 1;
+    final reverse = sortChapterEntry.reverse ?? false;
+
+    final (list, sortKeys, raw, totalCount) = _filteredChaptersWithKeys(
+      settings,
+      chaptersOverride: chaptersOverride,
+    );
+    final missingCount = _missingChapterCountFromRaw(list, raw);
+    var unrecognizedCount = 0;
+    if (computeUnrecognized) {
+      final filteredKeys = list.length == totalCount
+          ? sortKeys
+          : _chapterSortKeysFromRaw(list, raw);
+      for (final c in list) {
+        if (filteredKeys[c.id] == null) unrecognizedCount++;
+      }
+    }
+    final sorted = _applySort(list, sortKeys, sortIndex, reverse);
+    return SortedFilteredChaptersResult(
+      chapters: sorted,
+      missingChapterCount: missingCount,
+      unrecognizedChapterCount: unrecognizedCount,
+    );
   }
 
   /// Filtered chapters ready for sequential reading: same filters as
@@ -260,8 +385,13 @@ extension MangaExtensions on Manga {
   /// reliable way to tell them apart, so treating them all as duplicates
   /// would silently drop real chapters instead of just scanlator copies.
   List<Chapter> getChapterListForReading() {
-    final list = getFilteredChapters();
-    final sortKeys = _chapterSortKeys(name ?? '', list);
+    final settings = settingsRepository.currentOrNull ?? Settings();
+    final (list, allSortKeys, raw, totalCount) = _filteredChaptersWithKeys(
+      settings,
+    );
+    final sortKeys = list.length == totalCount
+        ? allSortKeys
+        : _chapterSortKeysFromRaw(list, raw);
     // 0.5.7 (Feature Check 37): a merged title with a remembered read source
     // opens that source's copy of each chapter; other sources fill the gaps.
     final preferred = ChapterOrigins.preferredSource(id);
@@ -284,8 +414,13 @@ extension MangaExtensions on Manga {
   /// chapter/episode number at all — surfaced to the user since it means
   /// automatic sort/dedup can't place them reliably.
   int unrecognizedChapterNumberCount() {
-    final list = getFilteredChapters();
-    final sortKeys = _chapterSortKeys(name ?? '', list);
+    final settings = settingsRepository.currentOrNull ?? Settings();
+    final (list, allSortKeys, raw, totalCount) = _filteredChaptersWithKeys(
+      settings,
+    );
+    final sortKeys = list.length == totalCount
+        ? allSortKeys
+        : _chapterSortKeysFromRaw(list, raw);
     return list.where((c) => sortKeys[c.id] == null).length;
   }
 
@@ -296,17 +431,8 @@ extension MangaExtensions on Manga {
   /// their raw episode number first, since gaps only make sense within one
   /// season's own numbering, not across a season * 100000 jump.
   int missingChapterCount() {
-    final list = getFilteredChapters();
-    final mangaTitle = name ?? '';
-    final recognition = ChapterRecognition();
-    final numbers = <int>{};
-    for (final c in list) {
-      final (_, ep) = recognition.rawSeasonAndNumber(mangaTitle, c.name ?? '');
-      if (ep != null) numbers.add(ep.floor());
-    }
-    if (numbers.length < 2) return 0;
-    final lowest = numbers.reduce((a, b) => a < b ? a : b);
-    final highest = numbers.reduce((a, b) => a > b ? a : b);
-    return (highest - lowest + 1) - numbers.length;
+    final settings = settingsRepository.currentOrNull ?? Settings();
+    final (list, _, raw, _) = _filteredChaptersWithKeys(settings);
+    return _missingChapterCountFromRaw(list, raw);
   }
 }

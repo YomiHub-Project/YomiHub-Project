@@ -1,3 +1,4 @@
+import 'package:mangayomi/yomihub/ui/keyed_stream_builder.dart';
 import 'package:mangayomi/yomihub/i18n/yomi_tr.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
@@ -40,6 +41,7 @@ class MangaInfoHeader extends ConsumerStatefulWidget {
   final Widget titleDescription;
   final Widget action;
   final int chapterLength;
+  final int? missingChapterCount;
   final Widget? sourceSelector;
 
   const MangaInfoHeader({
@@ -49,6 +51,7 @@ class MangaInfoHeader extends ConsumerStatefulWidget {
     required this.titleDescription,
     required this.action,
     required this.chapterLength,
+    this.missingChapterCount,
     this.sourceSelector,
   });
 
@@ -421,8 +424,9 @@ class _MangaInfoHeaderState extends ConsumerState<MangaInfoHeader> {
                                     ),
                                     Builder(
                                       builder: (context) {
-                                        final missing = widget.manga
-                                            .missingChapterCount();
+                                        final missing =
+                                            widget.missingChapterCount ??
+                                            widget.manga.missingChapterCount();
                                         if (missing <= 0) {
                                           return const SizedBox.shrink();
                                         }
@@ -681,15 +685,17 @@ class _MangaInfoHeaderState extends ConsumerState<MangaInfoHeader> {
 
   /// Tracker button
   Widget _action() {
-    return StreamBuilder(
-      stream: trackRepository.watchAllWithSyncId(),
+    return KeyedStreamBuilder<List<TrackPreference>>(
+      streamKey: null,
+      create: trackRepository.watchAllWithSyncId,
       builder: (context, snapshot) {
         List<TrackPreference>? entries = snapshot.hasData ? snapshot.data! : [];
         // YomiHub: keep the Tracking button visible; with no tracker logged
         // in it opens the tracker settings instead of hiding the feature.
         return Expanded(
-          child: StreamBuilder(
-            stream: trackRepository.watchByMangaId(widget.manga.id!),
+          child: KeyedStreamBuilder<List<Track>>(
+            streamKey: widget.manga.id,
+            create: () => trackRepository.watchByMangaId(widget.manga.id!),
             builder: (context, snapshot) {
               final l10n = l10nLocalizations(context)!;
               List<Track>? trackRes = snapshot.hasData ? snapshot.data : [];
@@ -897,8 +903,9 @@ class _DetailActions extends ConsumerWidget {
 
     // Sequels needs a MyAnimeList or AniList track to look anything up, so it
     // only appears once there is one.
-    return StreamBuilder(
-      stream: trackRepository.watchByMangaId(manga.id!),
+    return KeyedStreamBuilder<List<Track>>(
+      streamKey: manga.id,
+      create: () => trackRepository.watchByMangaId(manga.id!),
       builder: (context, snapshot) {
         final tracks = snapshot.data ?? const <Track>[];
         final syncId = tracks.firstOrNull?.syncId;
