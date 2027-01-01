@@ -181,6 +181,21 @@ ReaderShortcut? findReaderShortcutConflict(
   KeyCombo combo,
 ) => readerShortcutFor(bindings, combo, exclude: action);
 
+/// Bindings after resetting [action] to its defaults without stealing keys now
+/// held by other actions (they would be dead duplicates). Returns null when
+/// every default key of [action] is taken by another action.
+ReaderKeyBindings? resetReaderShortcutBinding(
+  ReaderKeyBindings bindings,
+  ReaderShortcut action,
+) {
+  final keys = [
+    for (final k in defaultReaderKeyBindings[action]!)
+      if (findReaderShortcutConflict(bindings, action, k) == null) k,
+  ];
+  if (keys.isEmpty) return null;
+  return {...bindings, action: keys};
+}
+
 /// Resolves persisted `action=combo,combo` entries on top of
 /// [defaultReaderKeyBindings], safely skipping malformed entries.
 ReaderKeyBindings resolveReaderKeyBindings(List<String>? saved) {

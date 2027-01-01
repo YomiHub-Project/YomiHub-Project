@@ -45,6 +45,7 @@ import 'package:mangayomi/modules/anime/utils/mpv_track_snapshot.dart';
 import 'package:mangayomi/modules/anime/utils/video_prefs.dart';
 import 'package:mangayomi/yomihub/prefs/yomi_prefs.dart';
 import 'package:mangayomi/yomihub/player/web_player.dart';
+import 'package:mangayomi/yomihub/player/start_timeline.dart';
 import 'package:mangayomi/yomihub/player/resume_policy.dart';
 import 'package:mangayomi/yomihub/player/resume_store.dart';
 import 'package:mangayomi/yomihub/integrations/nuvio_media_hub.dart';
@@ -2306,6 +2307,7 @@ mp.register_script_message('call_button_${button.id}_long', button${button.id}lo
     if (_yhLeaving) return;
     YhPlayerOpenState.failed.value = false; // 0.7.2
     final sessionId = ++_mediaSessionId;
+    YhStartTimeline.mark('${widget.episode.id}', YhStartStep.pick);
     // 0.5.7 (U7): the position handed over by the floating mini player comes
     // first – initState always passes the stored position explicitly, so the
     // hand-over was never read and "mở lớn" restarted at the older mark.
@@ -2400,8 +2402,30 @@ mp.register_script_message('call_button_${button.id}_long', button${button.id}lo
     _yhFollow(sessionId);
   }
 
+  /// 0.7.7: one log line when an episode needed more than 10 s to show a picture.
+  void _yhWatchFirstFrame() {
+    final key = '${widget.episode.id}';
+    YhStartTimeline.mark(key, YhStartStep.open);
+    if (!YhStartTimeline.active(key)) return;
+    void done() {
+      final url = _video.value?.videoTrack?.id ?? '';
+      YhStartTimeline.finish(
+        key,
+        server: widget.videos.firstWhereOrNull((v) => v.url == url)?.quality,
+      );
+    }
+
+    if (_player.state.playing) return done();
+    unawaited(
+      _player.stream.playing
+          .firstWhere((p) => p)
+          .timeout(const Duration(minutes: 3))
+          .then((_) => done(), onError: (Object _) {}),
+    );
+  }
   /// Resume, watchdogs and saving, once a server is open.
   void _yhFollow(int sessionId) {
+    _yhWatchFirstFrame();
     unawaited(_yhCoordinateResume(sessionId, trigger: 'openMedia'));
     unawaited(_syncActiveAudioTrackFromMpv());
     unawaited(_syncActiveSubtitleTrackFromMpv());

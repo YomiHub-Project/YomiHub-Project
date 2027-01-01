@@ -209,10 +209,24 @@ class _KeyboardShortcutsDialogState extends State<KeyboardShortcutsDialog> {
   }
 
   void _resetOne(ReaderShortcut shortcut) {
-    final next = {
-      ..._bindings,
-      shortcut: List.of(defaultReaderKeyBindings[shortcut]!),
-    };
+    final next = resetReaderShortcutBinding(_bindings, shortcut);
+    if (next == null) {
+      final conflict = findReaderShortcutConflict(
+        _bindings,
+        shortcut,
+        defaultReaderKeyBindings[shortcut]!.first,
+      );
+      if (conflict == null) return;
+      final l10n = _l10nOf(context);
+      final mat = MaterialLocalizations.of(context);
+      setState(() {
+        _conflictError = tr(
+          'Phím này đang dùng cho {p0}',
+          {'p0': _actionLabel(conflict, l10n, mat)},
+        );
+      });
+      return;
+    }
     _applyBindings(next);
   }
 

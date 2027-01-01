@@ -433,3 +433,4 @@ un_058_main.ps1) cần hỗ trợ tham số lọc bước (-RunSteps) kết hợ
 - **Kiểm tự lưu bằng giờ commit cuối trên GitHub**, không chỉ xem tiến trình còn sống: `git fetch`, rồi `git log origin/wip/<ver> -1 --format=%ci`. Cách đây quá 10 phút mà vẫn có tệp đang đổi là hỏng.
 - `NavigatorState.maybePop()` trả `true` cả khi trang chặn việc quay lại: bài thử phải xem trang còn đó không, đừng xét giá trị trả về.
 - Đổi giao diện có chủ ý thì tìm bài thử cũ đang tìm biểu tượng hay chữ cũ. Nhãn "Trong thư viện" (`InLibraryBadge`) làm hỏng `yh_073_category_checkmark_test.dart`; chỉ thấy khi chạy cả bài của các bản trước.
+- **Lối tắt và liên kết `yomihub://` mở khi ứng dụng đang chạy thì rơi về Thư viện (có từ 0.4.4):** Flutter chỉ đọc `flutter_deeplinking_enabled` trong `<activity>`; đặt ở `<application>` thì bị bỏ qua, GoRouter nhận địa chỉ lạ và `onException` đưa về trang đầu, đè lên trang do `app_links` mở. Thử lối tắt phải thử cả hai: ứng dụng đang đóng và đang chạy.

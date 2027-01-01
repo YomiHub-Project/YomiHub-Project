@@ -347,9 +347,12 @@ class _MangaHomeScreenState extends ConsumerState<MangaHomeScreen>
           // to a text search. Use the genre filter now, unless another search
           // was typed meanwhile.
           final genre = widget.genre?.trim() ?? '';
-          if (genre.isNotEmpty &&
-              _isSearch &&
-              _query == genre &&
+          if (shouldApplyGenreAfterFilterLoad(
+                genre: genre,
+                isSearch: _isSearch,
+                query: _query,
+                typedText: _textEditingController.text,
+              ) &&
               selectGenreFilter(filters, genre)) {
             setState(() {
               _isSearch = false;

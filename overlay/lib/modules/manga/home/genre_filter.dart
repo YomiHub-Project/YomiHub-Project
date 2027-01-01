@@ -37,3 +37,20 @@ bool selectGenreFilter(List<dynamic> filters, String genre) {
 /// should open search mode (e.g. from the source overview search button).
 bool shouldOpenGenreAsSearch(String? genre) =>
     genre == null || genre.trim().isEmpty;
+
+/// True when the text search a genre fell back to is still untouched once the
+/// real filters finish loading: submitted query and the text in the box both
+/// still equal the genre. Typing something else (even without submitting it)
+/// must not be overwritten by the late genre filter.
+bool shouldApplyGenreAfterFilterLoad({
+  required String? genre,
+  required bool isSearch,
+  required String query,
+  required String typedText,
+}) {
+  final g = genre?.trim() ?? '';
+  return g.isNotEmpty &&
+      isSearch &&
+      query == g &&
+      typedText.trim() == g;
+}
