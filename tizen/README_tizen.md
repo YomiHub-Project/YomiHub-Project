@@ -32,6 +32,7 @@ Khung ứng dụng **YomiHub Samsung TV (v0.7.5)** xây dựng theo chuẩn **Ti
 - `js/extensions.js` mở dịch vụ và quản lý worker; `js/ext_ui.js` là màn Duyệt.
 - Thử: `node tizen/tools/test/bridge.test.mjs` (dịch vụ), `tv_e2e.mjs` (cả luồng trên Chromium 47), `sources.mjs` (41 nguồn với trang thật, cần mạng Việt Nam). Đặt `NODE_TV` trỏ tới Node 4.4.3 để thử đúng bản của TV.
 - Tập chỉ xem được trên trang web của nguồn (`yhweb:`) mở bằng `js/webplayer.js`: trang nằm trong khung của ứng dụng, là máy chủ cuối, tự đổi qua lại với trình phát của TV khi một bên hỏng. Trang không cho nhúng thì mở bằng trình duyệt của TV. Chưa thử trên TV thật.
+- Quảng cáo (0.7.7, `js/webclean.js`): widget không lọc được mạng của trang trong khung, nên gỡ kịch bản và khung quảng cáo ngay trong trang, ẩn hộp quảng cáo, tắt tiếng và bỏ qua clip mà trình phát của trang đánh dấu là quảng cáo; phim dài từ 1 phút được chọn trước clip ngắn. Danh sách máy chủ quảng cáo phải giống `YomiAdBlock.hosts` (`tools/test/webclean.test.mjs` so hai bên). Cầu mạng cắt quảng cáo ghép trong danh sách HLS như `YomiHlsAdFilter`.
 - Giới hạn: `xpath` và video có tệp tiếng riêng chưa có trên TV. TV trước đời 2022 chỉ chạy nguồn có bản dựng cho TV.
 
 ## 2. Cấu trúc thư mục
