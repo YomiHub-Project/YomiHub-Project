@@ -2407,5 +2407,6 @@
   "Phím này đang dùng cho {p0}": "Diese Taste wird bereits für {p0} verwendet",
   "Phim trên trang này bị thiếu đoạn từ {p0}, không tải đủ được": "Dem Film auf dieser Seite fehlen Teile ab {p0}, er kann nicht vollständig heruntergeladen werden",
   "Phim trực tiếp, không tải được": "Livestream, kann nicht heruntergeladen werden",
-  "Trang web này dùng kiểu phim ứng dụng chưa ghép được": "Diese Website verwendet ein Videoformat, das die App noch nicht zusammenfügen kann"
+  "Trang web này dùng kiểu phim ứng dụng chưa ghép được": "Diese Website verwendet ein Videoformat, das die App noch nicht zusammenfügen kann",
+  "Không có mạng, và tập này chưa được tải về máy": "Keine Internetverbindung, und diese Folge wurde nicht heruntergeladen"
 }

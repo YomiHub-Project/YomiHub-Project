@@ -2407,5 +2407,6 @@
   "Phím này đang dùng cho {p0}": "이 키는 이미 {p0}에 사용 중입니다",
   "Phim trên trang này bị thiếu đoạn từ {p0}, không tải đủ được": "이 페이지의 영상은 {p0}부터 빠진 부분이 있어 전체를 다운로드할 수 없습니다",
   "Phim trực tiếp, không tải được": "라이브 영상이라 다운로드할 수 없습니다",
-  "Trang web này dùng kiểu phim ứng dụng chưa ghép được": "이 웹사이트의 동영상 형식은 아직 앱에서 합칠 수 없습니다"
+  "Trang web này dùng kiểu phim ứng dụng chưa ghép được": "이 웹사이트의 동영상 형식은 아직 앱에서 합칠 수 없습니다",
+  "Không có mạng, và tập này chưa được tải về máy": "인터넷에 연결되어 있지 않고, 이 에피소드는 다운로드되지 않았습니다"
 }

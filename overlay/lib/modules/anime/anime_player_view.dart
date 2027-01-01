@@ -90,6 +90,8 @@ import 'package:mangayomi/yomihub/player/watched_server.dart';
 import 'package:mangayomi/yomihub/player/web_stream.dart';
 import 'package:mangayomi/modules/manga/download/download_page_widget.dart';
 import 'package:mangayomi/yomihub/player/sponsorblock.dart';
+import 'package:mangayomi/modules/widgets/custom_extended_image_provider.dart'
+    show isDeviceOnline;
 import 'package:mangayomi/yomihub/i18n/yomi_tr.dart';
 import 'package:mangayomi/yomihub/player/yomi_mini_player.dart';
 import 'package:mangayomi/utils/share.dart';
@@ -280,7 +282,9 @@ class _AnimePlayerViewState extends riv.ConsumerState<AnimePlayerView> {
                 ? const ProgressCenter()
                 : ErrorState(
                     autofocusRetry: false,
-                    message: context.l10n.video_list_empty,
+                    message: isDeviceOnline
+                        ? context.l10n.video_list_empty
+                        : tr('Không có mạng, và tập này chưa được tải về máy'),
                     detail: [
                       ?ChapterOrigins.sourceFor(episode)?.name,
                       episode.name ?? '',
@@ -368,6 +372,8 @@ class _AnimePlayerViewState extends riv.ConsumerState<AnimePlayerView> {
           return _buildLoading();
         }
         final denied = error is LocalFilmDeniedException;
+        // The source would only say that its site does not answer.
+        final offline = !denied && !isDeviceOnline;
         return Scaffold(
           backgroundColor: Theme.of(context).scaffoldBackgroundColor,
           appBar: AppBar(
@@ -387,11 +393,20 @@ class _AnimePlayerViewState extends riv.ConsumerState<AnimePlayerView> {
           // not also ask for it; it stays reachable with the d-pad.
           body: ErrorState(
             autofocusRetry: false,
-            message: denied ? tr('Chưa có quyền truy cập tệp cục bộ') : null,
+            message: denied
+                ? tr('Chưa có quyền truy cập tệp cục bộ')
+                : offline
+                ? tr('Không có mạng, và tập này chưa được tải về máy')
+                : null,
             detail: denied
                 ? tr(
                     'Cấp quyền truy cập bộ nhớ để YomiHub đọc truyện, phim và sách trong thư mục cục bộ.',
                   )
+                : offline
+                ? [
+                    ?ChapterOrigins.sourceFor(episode)?.name,
+                    episode.name ?? '',
+                  ].join(' – ')
                 : error.toString(),
             retryLabel: denied ? tr('Cấp quyền truy cập tệp') : null,
             retryIcon: denied ? Icons.lock_open_outlined : Icons.refresh,

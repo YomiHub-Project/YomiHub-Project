@@ -137,6 +137,9 @@ typedef ExtensionImageFetcher = Future<Uint8List?> Function(
 
 const String _kImageHostBreakerPrefsKey = 'imageHostBreaker075';
 bool _isNetworkOnline = true;
+
+/// Whether the device has a network, as the system last said.
+bool get isDeviceOnline => _isNetworkOnline;
 bool _breakerHydrated = false;
 Timer? _breakerPersistTimer;
 Map<String, dynamic>? _pendingBreakerSnapshot;

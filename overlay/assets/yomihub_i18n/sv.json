@@ -2407,5 +2407,6 @@
   "Phím này đang dùng cho {p0}": "Den här tangenten används redan för {p0}",
   "Phim trên trang này bị thiếu đoạn từ {p0}, không tải đủ được": "Filmen på den här sidan saknar delar från {p0} och kan inte laddas ner i sin helhet",
   "Phim trực tiếp, không tải được": "Livesändning, kan inte laddas ned",
-  "Trang web này dùng kiểu phim ứng dụng chưa ghép được": "Den här webbplatsen använder ett videoformat som appen ännu inte kan sätta ihop"
+  "Trang web này dùng kiểu phim ứng dụng chưa ghép được": "Den här webbplatsen använder ett videoformat som appen ännu inte kan sätta ihop",
+  "Không có mạng, và tập này chưa được tải về máy": "Ingen internetanslutning, och det här avsnittet är inte nedladdat"
 }
