@@ -90,7 +90,12 @@ class _Source {
   int defDuration = 0, defSize = 0, defFlags = 0;
   _Source(this.track, this.description, this.scale);
 
-  int time(int t) => scale == track.scale ? t : t * track.scale ~/ scale;
+  int time(int t) {
+    if (scale == track.scale) return t;
+    final n = t * track.scale;
+    final half = scale ~/ 2;
+    return n >= 0 ? (n + half) ~/ scale : (n - half) ~/ scale;
+  }
 }
 
 Uint8List _box(String type, List<List<int>> parts) {
@@ -405,14 +410,18 @@ void _readFragment(
           // Sound and picture never jump by quite the same: the track that
           // comes to a place first decides for the other.
           final place = t.next / t.scale;
+          final ownRestart = jump < -1 || jump > 10;
           var known = breaks.where(
-            (d) => (d.place - place).abs() < 2 && (d.jump - jump).abs() < 1,
+            (d) =>
+                (d.place - place).abs() < 2 &&
+                (d.jump - jump).abs() < 1 &&
+                (d.restarted || !ownRestart),
           );
           if (known.isEmpty) {
             breaks.add((
               place: place,
               jump: jump,
-              restarted: jump < -1 || jump > 10,
+              restarted: ownRestart,
             ));
             known = [breaks.last];
           }
@@ -423,6 +432,8 @@ void _readFragment(
       }
     }
     var data = plain;
+    final trafStart = t?.next ?? 0;
+    var trafRaw = 0;
     for (final trun in _boxes(b, traf.body, traf.end)) {
       if (trun.type != 'trun') continue;
       if (trun.end - trun.body < 8) {
@@ -487,7 +498,8 @@ void _readFragment(
         t.dts.add(t.next);
         t.cts.add(from0!.time(c));
         if (fl & 0x10000 == 0) t.sync.add(t.sizes.length);
-        t.next += from0.time(d);
+        trafRaw += d;
+        t.next = trafStart + from0.time(trafRaw);
       }
       if (from < 0 || data > fileLength) {
         throw const FormatException('Đoạn phim hỏng');

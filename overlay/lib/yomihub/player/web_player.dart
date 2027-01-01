@@ -182,6 +182,7 @@ class _YomiWebSurfaceState extends State<YomiWebSurface> {
 
   void _onFilm() {
     _setupPip();
+    if (_engine.film.value && !_engine.ready.value) _watchSlow();
     if (!_engine.film.value || _playLogged) return;
     _playLogged = true;
     AppLogger.log(
@@ -200,7 +201,7 @@ class _YomiWebSurfaceState extends State<YomiWebSurface> {
   void _watchSlow() {
     _slow?.cancel();
     _slow = Timer(const Duration(seconds: 15), () {
-      if (mounted && !_engine.film.value && _engine.server.value != null) {
+      if (mounted && !_engine.ready.value && _engine.server.value != null) {
         _engine.needsPage.value = true;
       }
     });
@@ -1361,9 +1362,9 @@ class YomiWebPageHint extends StatelessWidget {
   const YomiWebPageHint({super.key, required this.engine});
 
   @override
-  Widget build(BuildContext context) => ValueListenableBuilder<bool>(
-    valueListenable: engine.needsPage,
-    builder: (context, needed, _) => !needed
+  Widget build(BuildContext context) => ListenableBuilder(
+    listenable: Listenable.merge([engine.needsPage, engine.ready]),
+    builder: (context, _) => !engine.needsPage.value || engine.ready.value
         ? const SizedBox.shrink()
         : Align(
             alignment: const Alignment(0, 0.45),

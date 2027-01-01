@@ -416,9 +416,10 @@ void main() {
       final re = RegExp(r"""\btr\(\s*'((?:[^'\\\n]|\\.)*)'""");
       final missing = <String>[];
 
-      for (final f in Directory('lib')
-          .listSync(recursive: true)
-          .whereType<File>()
+      for (final f in [
+        for (final d in ['lib', 'packages/yomihub_plugin_paper_bookcase/lib'])
+          ...Directory(d).listSync(recursive: true),
+      ].whereType<File>()
           .where((f) => f.path.endsWith('.dart'))) {
         for (final m in re.allMatches(f.readAsStringSync())) {
           var v = m.group(1)!;

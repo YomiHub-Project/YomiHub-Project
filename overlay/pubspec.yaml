@@ -36,8 +36,8 @@ dependencies:
       path: flutter_inappwebview
       ref: master
   draggable_menu: ^4.4.1
-  isar_community: ^3.3.2
-  isar_community_flutter_libs: ^3.3.2
+  isar_community: ^3.4.1
+  isar_community_flutter_libs: ^3.4.1
   share_plus: ^13.0.0
   xpath_selector_html_parser: ^3.0.1
   archive: ^4.3.0
@@ -114,6 +114,9 @@ dependencies:
     # extension network stack can be fixed (DNS-over-HTTPS fallback, forced
     # URL change, no BODY logging, protobuf for Mihon extensions)
     path: packages/m_extension_server
+  # 0.7.7: the first feature whose code no longer lives inside the app.
+  yomihub_plugin_paper_bookcase:
+    path: packages/yomihub_plugin_paper_bookcase
   flutter_tts: ^4.2.5
   code_assets: ^2.0.0
   hooks: ^2.2.0

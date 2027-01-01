@@ -15,9 +15,10 @@ import 'dart:io';
 import 'package:flutter/foundation.dart';
 import 'package:http/http.dart' as http;
 import 'package:image/image.dart' as img;
-import 'package:mangayomi/utils/log/logger.dart';
-import 'package:mangayomi/yomihub/bookshelf/bookshelf_models.dart';
-import 'package:mangayomi/yomihub/bookshelf/bookshelf_store.dart';
+
+import 'bookshelf_host.dart';
+import 'bookshelf_models.dart';
+import 'bookshelf_store.dart';
 
 class BsCoverCandidate {
   final BsSeries series;
@@ -263,8 +264,8 @@ class BookshelfCoverMatch {
         candidates: candidates,
       );
     } catch (e) {
-      AppLogger.log('[Tủ Sách] Lỗi tải ảnh bìa từ URL $url: $e',
-          logLevel: LogLevel.warning);
+      BookshelfHostRegistry.current.log('[Tủ Sách] Lỗi tải ảnh bìa từ URL $url: $e',
+          level: BookshelfLogLevel.warning);
       return BsCoverMatchResult(
         sourceLabel: url,
         url: url,

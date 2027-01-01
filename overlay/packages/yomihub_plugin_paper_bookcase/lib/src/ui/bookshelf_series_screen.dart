@@ -2,12 +2,13 @@ import 'dart:math' as math;
 import 'dart:ui';
 
 import 'package:flutter/material.dart';
-import 'package:mangayomi/yomihub/bookshelf/bookshelf_logic.dart';
-import 'package:mangayomi/yomihub/bookshelf/bookshelf_models.dart';
-import 'package:mangayomi/yomihub/bookshelf/bookshelf_store.dart';
-import 'package:mangayomi/yomihub/bookshelf/ui/bookshelf_dialogs.dart';
-import 'package:mangayomi/yomihub/bookshelf/ui/bookshelf_scan_screen.dart';
-import 'package:mangayomi/yomihub/i18n/yomi_tr.dart';
+
+import '../bookshelf_host.dart';
+import '../bookshelf_logic.dart';
+import '../bookshelf_models.dart';
+import '../bookshelf_store.dart';
+import 'bookshelf_dialogs.dart';
+import 'bookshelf_scan_screen.dart';
 
 /// Detail screen for a single series (FN-06, FN-10, FN-12, FN-13, FN-14,
 /// FN-15, FN-23, FN-26, FN-27, FN-28).
@@ -167,7 +168,7 @@ class _BookshelfSeriesScreenState extends State<BookshelfSeriesScreen> {
   @override
   Widget build(BuildContext context) {
     return ListenableBuilder(
-      listenable: Listenable.merge([_store, YomiTr.version]),
+      listenable: Listenable.merge([_store, BookshelfHostRegistry.current.localeVersion]),
       builder: (context, _) {
         final s = _store.seriesById(widget.seriesId);
         if (s == null) {

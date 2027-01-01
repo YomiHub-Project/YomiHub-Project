@@ -1,23 +1,20 @@
-import 'package:mangayomi/yomihub/ui/yh_bottom_action.dart';
 import 'dart:convert';
 import 'dart:io';
 
 import 'package:file_picker/file_picker.dart';
 import 'package:flutter/material.dart';
-import 'package:mangayomi/utils/share.dart';
-import 'package:mangayomi/yomihub/bookshelf/bookshelf_logic.dart';
-import 'package:mangayomi/yomihub/bookshelf/bookshelf_models.dart';
-import 'package:mangayomi/yomihub/bookshelf/bookshelf_store.dart';
-import 'package:mangayomi/yomihub/bookshelf/bookshelf_feed.dart';
-import 'package:mangayomi/yomihub/bookshelf/ui/bookshelf_dialogs.dart';
-import 'package:mangayomi/yomihub/bookshelf/ui/bookshelf_feed_ui.dart';
-import 'package:mangayomi/yomihub/bookshelf/ui/bookshelf_scan_screen.dart';
-import 'package:mangayomi/yomihub/bookshelf/ui/bookshelf_series_screen.dart';
-import 'package:mangayomi/yomihub/i18n/yomi_tr.dart';
-import 'package:mangayomi/yomihub/ui/mangayomi_v2/mv2_nav_shell.dart';
 import 'package:path/path.dart' as p;
 import 'package:path_provider/path_provider.dart';
-import 'package:share_plus/share_plus.dart';
+
+import '../bookshelf_feed.dart';
+import '../bookshelf_host.dart';
+import '../bookshelf_logic.dart';
+import '../bookshelf_models.dart';
+import '../bookshelf_store.dart';
+import 'bookshelf_dialogs.dart';
+import 'bookshelf_feed_ui.dart';
+import 'bookshelf_scan_screen.dart';
+import 'bookshelf_series_screen.dart';
 
 enum _BsTab { home, shelf, latest, limited, shopping, stats }
 
@@ -155,11 +152,10 @@ class _BookshelfHomeScreenState extends State<BookshelfHomeScreen> {
         final outPath = p.join(dir.path, fileName);
         await File(outPath).writeAsBytes(bytes);
         if (!mounted) return;
-        await shareOrCopy(
-          ShareParams(
-            files: [XFile(outPath, mimeType: 'text/csv')],
-            text: fileName,
-          ),
+        await BookshelfHostRegistry.current.shareFile(
+          outPath,
+          mimeType: 'text/csv',
+          text: fileName,
           fallbackName: fileName,
         );
       }
@@ -195,11 +191,11 @@ class _BookshelfHomeScreenState extends State<BookshelfHomeScreen> {
 
   @override
   Widget build(BuildContext context) {
-    final floatingNav = Mv2FloatingNavScope.enabledOf(context);
+    final floatingNav = BookshelfHostRegistry.current.isFloatingNavEnabled(context);
     const bottomInset = 16.0;
 
     return ListenableBuilder(
-      listenable: Listenable.merge([_store, YomiTr.version]),
+      listenable: Listenable.merge([_store, BookshelfHostRegistry.current.localeVersion]),
       builder: (context, _) {
         return Scaffold(
           appBar: AppBar(
@@ -298,7 +294,7 @@ class _BookshelfHomeScreenState extends State<BookshelfHomeScreen> {
           // 0.7.5: it used to lie on "Thêm bộ mới" and "Nhập CSV"
           bottomNavigationBar: Padding(
             padding: EdgeInsets.only(bottom: floatingNav ? 72 : 0),
-            child: YhBottomAction(
+            child: BookshelfHostRegistry.current.buildBottomAction(
               child: FloatingActionButton.extended(
                 onPressed: _openScanner,
                 icon: const Icon(Icons.qr_code_scanner),

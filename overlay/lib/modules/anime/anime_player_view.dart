@@ -5023,9 +5023,13 @@ mp.register_script_message('call_button_${button.id}_long', button${button.id}lo
                       // These controls have no spinner of their own.
                       if (isTv && ref.read(tvPlayerStyleProvider))
                         IgnorePointer(
-                          child: ValueListenableBuilder<bool>(
-                            valueListenable: web.ready,
-                            builder: (context, ready, _) => ready
+                          child: ListenableBuilder(
+                            listenable: Listenable.merge([
+                              web.ready,
+                              YhPlayerOpenState.failed,
+                            ]),
+                            builder: (context, _) =>
+                                web.ready.value || YhPlayerOpenState.failed.value
                                 ? const SizedBox.shrink()
                                 : const Center(
                                     child: CircularProgressIndicator(

@@ -10,7 +10,7 @@ import 'package:mangayomi/repositories/settings_repository.dart';
 import 'package:mangayomi/repositories/source_repository.dart';
 import 'package:mangayomi/repositories/source_preference_repository.dart';
 import 'package:mangayomi/yomihub/booru/booru_store.dart';
-import 'package:mangayomi/yomihub/bookshelf/bookshelf_store.dart';
+import 'package:yomihub_plugin_paper_bookcase/yomihub_plugin_paper_bookcase.dart';
 import 'package:mangayomi/yomihub/browser/browser_screen.dart' show BrowserHistory;
 import 'package:mangayomi/yomihub/library/category_display_store.dart';
 

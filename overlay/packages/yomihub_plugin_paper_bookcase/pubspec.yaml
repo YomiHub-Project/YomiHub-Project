@@ -1,0 +1,23 @@
+name: yomihub_plugin_paper_bookcase
+description: YomiHub plugin - Tu Sach Ca Nhan (offline personal bookshelf and ISBN scanner).
+version: 0.1.0
+publish_to: none
+
+environment:
+  sdk: ^3.13.4
+
+dependencies:
+  flutter:
+    sdk: flutter
+  extended_image: ^10.1.0
+  file_picker: ^12.0.0
+  hive: ^2.2.3
+  html: ^0.15.7
+  http: ^1.6.0
+  image: ^4.10.1
+  intl: ^0.20.2
+  mobile_scanner: ^7.0.1
+  path: ^1.9.0
+  path_provider: ^2.1.5
+  url_launcher: ^6.3.1
+  xml: ^7.0.1

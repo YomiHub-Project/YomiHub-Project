@@ -21,11 +21,12 @@ import 'dart:convert';
 import 'package:flutter/foundation.dart';
 import 'package:html/parser.dart' as html_parser;
 import 'package:http/http.dart' as http;
-import 'package:mangayomi/utils/log/logger.dart';
-import 'package:mangayomi/yomihub/bookshelf/bookshelf_logic.dart';
-import 'package:mangayomi/yomihub/bookshelf/bookshelf_models.dart';
-import 'package:mangayomi/yomihub/bookshelf/bookshelf_store.dart';
 import 'package:xml/xml.dart';
+
+import 'bookshelf_host.dart';
+import 'bookshelf_logic.dart';
+import 'bookshelf_models.dart';
+import 'bookshelf_store.dart';
 
 class BsFeedSource {
   final String id;
@@ -190,7 +191,7 @@ class BookshelfFeed extends ChangeNotifier {
       }
       if (failed.isNotEmpty) {
         lastError = failed.join(' · ');
-        AppLogger.log('[Tủ Sách] Không đọc được tin phát hành của NXB: $lastError', logLevel: LogLevel.warning);
+        BookshelfHostRegistry.current.log('[Tủ Sách] Không đọc được tin phát hành của NXB: $lastError', level: BookshelfLogLevel.warning);
       }
     } finally {
       if (client == null) c.close();

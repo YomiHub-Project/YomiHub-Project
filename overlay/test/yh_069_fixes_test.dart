@@ -47,7 +47,7 @@ void main() {
       expect(grid.contains('entry.unreadChaptersCount(widget.settings)'), isFalse);
     });
     test('chip Tác giả đứng trước các chip lọc', () {
-      final s = read('lib/yomihub/bookshelf/ui/bookshelf_home_screen.dart');
+      final s = read('packages/yomihub_plugin_paper_bookcase/lib/src/ui/bookshelf_home_screen.dart');
       expect(s.indexOf("? tr('Tác giả')") < s.indexOf('for (final f in _ShelfFilter.values)'), isTrue);
     });
     test('Windows không còn chữ "bảng chia sẻ của Android" vô điều kiện', () {

@@ -1,4 +1,4 @@
-/* Pure ES5 Main App Controller for YomiHub Samsung TV v0.7.6 */
+/* Pure ES5 Main App Controller for YomiHub Samsung TV v0.7.7 */
 (function (root) {
   'use strict';
 
@@ -1818,7 +1818,7 @@
       var deviceStr = root.YumiLogger ? root.YumiLogger.detectDeviceLabel() : 'Samsung TV / Browser';
       var dnsInfo = DNS_PRESETS[settings.dnsPreset] || DNS_PRESETS.system;
       summaryEl.innerHTML =
-        '<div class="setting-summary-row"><span>App Version</span><strong>YomiHub Samsung TV v0.7.6</strong></div>' +
+        '<div class="setting-summary-row"><span>App Version</span><strong>YomiHub Samsung TV v0.7.7</strong></div>' +
         '<div class="setting-summary-row"><span>Device</span><strong>' + escapeHtml(deviceStr) + '</strong></div>' +
         '<div class="setting-summary-row"><span>' + escapeHtml(t('lbl_theme')) + '</span><strong>' + escapeHtml(t('theme_' + settings.theme)) + ' · ' + escapeHtml(t('density_' + settings.tvDensity)) + '</strong></div>' +
         '<div class="setting-summary-row"><span>' + escapeHtml(t('lbl_playback_speed')) + '</span><strong>' + settings.playbackRate + 'x · ' + String(settings.defaultQuality || 'auto').toUpperCase() + '</strong></div>' +
@@ -1902,7 +1902,7 @@
     if (countEl) countEl.textContent = 'v0.7.7 · ' + entries.length + ' logs';
     var devBadge = el('sys-device-badge');
     if (devBadge && root.YumiLogger) {
-      devBadge.textContent = 'YomiHub-log • YH 0.7.6 • ' + root.YumiLogger.detectDeviceLabel();
+      devBadge.textContent = 'YomiHub-log • YH 0.7.7 • ' + root.YumiLogger.detectDeviceLabel();
     }
     renderUpdateBox();
     renderLogs();
@@ -1954,7 +1954,7 @@
     var countEl = el('page-count');
     var fmt = (state.library && state.library.stats && state.library.stats.formatLabel)
       ? state.library.stats.formatLabel
-      : 'v0.7.6';
+      : 'v0.7.7';
     if (countEl) countEl.textContent = fmt;
     var qbMetaEl = el('quickbackup-meta-line');
     if (qbMetaEl) {
@@ -2712,7 +2712,7 @@
         if (root.YumiLogger) {
           root.YumiLogger.info('Manual diagnostic check OK');
           renderSystem();
-          showToast('Đã ghi 1 dòng YomiHub-log v0.7.6');
+          showToast('Đã ghi 1 dòng YomiHub-log v0.7.7');
         }
       });
     }
@@ -2946,7 +2946,7 @@
     reloadFromStorage();
     if (root.YumiLogger) {
       root.YumiLogger.logSessionHeader();
-      root.YumiLogger.info('YomiHub Samsung TV v0.7.6 started');
+      root.YumiLogger.info('YomiHub Samsung TV v0.7.7 started');
     }
     bindUiEvents();
     root.YumiExtUi.init({

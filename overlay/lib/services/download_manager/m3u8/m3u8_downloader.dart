@@ -702,27 +702,69 @@ String resolveM3u8Reference(String playlistUrl, String reference) {
 /// A media playlist returns null so callers can parse its segment entries.
 String? selectM3u8VariantUrl(String playlistUrl, String body) {
   final lines = body.split('\n');
+  final attrRe = RegExp(
+    r'([A-Z0-9-]+)=("[^"]*"|[^",]*)',
+    caseSensitive: false,
+  );
+  const audioOnlyPrefixes = <String>[
+    'mp4a',
+    'ac-3',
+    'ec-3',
+    'ac-4',
+    'opus',
+    'vorbis',
+    'flac',
+    'alac',
+    'mp3',
+    'dtsc',
+    'dtse',
+    'dtsh',
+    'dtsl',
+    'dts+',
+  ];
+  bool isVideoVariant(Map<String, String> attrs) {
+    final res = attrs['RESOLUTION'];
+    if (res != null && res.isNotEmpty) return true;
+    final codecs = attrs['CODECS'];
+    if (codecs == null || codecs.trim().isEmpty) return true;
+    for (final raw in codecs.split(',')) {
+      final c = raw.trim().toLowerCase();
+      if (c.isEmpty) continue;
+      if (!audioOnlyPrefixes.any(c.startsWith)) return true;
+    }
+    return false;
+  }
+
   String? bestUrl;
   var bestBandwidth = -1;
+  var bestHasVideo = false;
   int? pendingBandwidth;
+  var pendingHasVideo = true;
 
   for (final rawLine in lines) {
     final line = rawLine.trim();
     if (line.isEmpty) continue;
     if (line.toUpperCase().startsWith('#EXT-X-STREAM-INF:')) {
-      final bandwidth = RegExp(
-        r'[:,]\s*BANDWIDTH=(\d+)',
-        caseSensitive: false,
-      ).firstMatch(line)?.group(1);
-      pendingBandwidth = int.tryParse(bandwidth ?? '') ?? 0;
+      final colon = line.indexOf(':');
+      final attrs = <String, String>{
+        for (final m in attrRe.allMatches(line.substring(colon + 1)))
+          m.group(1)!.toUpperCase(): m.group(2)!.replaceAll('"', ''),
+      };
+      pendingBandwidth = int.tryParse(attrs['BANDWIDTH'] ?? '') ?? 0;
+      pendingHasVideo = isVideoVariant(attrs);
       continue;
     }
     if (pendingBandwidth == null || line.startsWith('#')) continue;
 
     final resolved = resolveM3u8Reference(playlistUrl, line);
-    if (bestUrl == null || pendingBandwidth >= bestBandwidth) {
+    final betterClass = pendingHasVideo && !bestHasVideo;
+    final sameClass = pendingHasVideo == bestHasVideo;
+    if (bestUrl == null ||
+        betterClass ||
+        (sameClass && pendingBandwidth >= bestBandwidth)) {
       bestUrl = resolved;
       bestBandwidth = pendingBandwidth;
+      bestHasVideo = pendingHasVideo;
     }
     pendingBandwidth = null;
   }

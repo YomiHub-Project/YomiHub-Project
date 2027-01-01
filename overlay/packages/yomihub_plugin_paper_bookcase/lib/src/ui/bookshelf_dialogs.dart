@@ -5,14 +5,14 @@ import 'package:file_picker/file_picker.dart';
 import 'package:flutter/material.dart';
 import 'package:image/image.dart' as img;
 import 'package:intl/intl.dart';
-import 'package:mangayomi/utils/cached_network.dart';
-import 'package:mangayomi/yomihub/bookshelf/bookshelf_logic.dart';
-import 'package:mangayomi/yomihub/bookshelf/bookshelf_models.dart';
-import 'package:mangayomi/yomihub/bookshelf/bookshelf_publishers.dart';
-import 'package:mangayomi/yomihub/bookshelf/bookshelf_store.dart';
-import 'package:mangayomi/yomihub/i18n/yomi_tr.dart';
 import 'package:path/path.dart' as p;
 import 'package:path_provider/path_provider.dart';
+
+import '../bookshelf_host.dart';
+import '../bookshelf_logic.dart';
+import '../bookshelf_models.dart';
+import '../bookshelf_publishers.dart';
+import '../bookshelf_store.dart';
 
 const List<String> kBsCommonPublishers = [
   'NXB Kim Đồng',
@@ -269,7 +269,7 @@ class BsCoverImage extends StatelessWidget {
     if (trimmed.isEmpty) {
       content = placeholder();
     } else if (isUrl) {
-      content = cachedNetworkImage(
+      content = BookshelfHostRegistry.current.buildCachedNetworkImage(
         imageUrl: trimmed,
         width: width,
         height: height,

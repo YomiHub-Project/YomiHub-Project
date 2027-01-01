@@ -1,3 +1,4 @@
+import 'package:mangayomi/yomihub/player/player_open_state.dart';
 import 'package:mangayomi/yomihub/player/web_engine.dart';
 import 'package:mangayomi/yomihub/player/user_seek.dart';
 import 'package:mangayomi/yomihub/i18n/yomi_tr.dart';
@@ -79,15 +80,17 @@ class _TvPlayerControlsState extends State<TvPlayerControls> {
     // Re-arm the hide timer on every key event (see _onAnyKey): a control's own
     // handler consumes its key, so an ancestor Focus would never see it — a
     // hardware-keyboard handler is the only spot that catches *all* presses.
+    YhPlayerOpenState.failed.addListener(_onFailed);
     HardwareKeyboard.instance.addHandler(_onAnyKey);
     _startHideTimer();
     WidgetsBinding.instance.addPostFrameCallback((_) {
-      if (mounted) _playFocus.requestFocus();
+      if (mounted && !YhPlayerOpenState.failed.value) _playFocus.requestFocus();
     });
   }
 
   @override
   void dispose() {
+    YhPlayerOpenState.failed.removeListener(_onFailed);
     HardwareKeyboard.instance.removeHandler(_onAnyKey);
     widget.revealControls.removeListener(_reveal);
     _hideTimer?.cancel();
@@ -112,6 +115,10 @@ class _TvPlayerControlsState extends State<TvPlayerControls> {
   // focus out of the dialog and back to the play button behind it.
   bool get _isTopRoute => ModalRoute.of(context)?.isCurrent ?? true;
 
+  void _onFailed() {
+    if (mounted && YhPlayerOpenState.failed.value) _reveal();
+  }
+
   void _reveal() {
     if (!mounted) return;
     final wasHidden = !_visible;
@@ -120,7 +127,10 @@ class _TvPlayerControlsState extends State<TvPlayerControls> {
     // only grab focus on the hidden→visible edge — otherwise a stream of mouse
     // hover events would re-request focus every frame.
     _startHideTimer();
-    if (wasHidden && !_scope.hasFocus && _isTopRoute) {
+    if (wasHidden &&
+        !_scope.hasFocus &&
+        _isTopRoute &&
+        !YhPlayerOpenState.failed.value) {
       WidgetsBinding.instance.addPostFrameCallback((_) {
         if (!mounted) return;
         (_playFocus.canRequestFocus ? _playFocus : _scope).requestFocus();
@@ -143,7 +153,8 @@ class _TvPlayerControlsState extends State<TvPlayerControls> {
     }
     // Only the spinner is left on screen: the reload button must stay in reach.
     final web = widget.player.platform;
-    if (web is YomiWebEngine && web.needsPage.value) {
+    if (YhPlayerOpenState.failed.value ||
+        (web is YomiWebEngine && web.needsPage.value)) {
       _startHideTimer();
       return;
     }
@@ -315,6 +326,12 @@ class _TvPlayerControlsState extends State<TvPlayerControls> {
                           ),
                         ],
                       ),
+                    ),
+                    ValueListenableBuilder<bool>(
+                      valueListenable: YhPlayerOpenState.failed,
+                      builder: (context, failed, _) => failed
+                          ? const Center(child: YhPlayerOpenFailedView())
+                          : const SizedBox.shrink(),
                     ),
                     // Bottom: controls + seek + tracks.
                     Positioned(

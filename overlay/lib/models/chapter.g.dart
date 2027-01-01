@@ -152,7 +152,7 @@ const ChapterSchema = CollectionSchema(
   getId: _chapterGetId,
   getLinks: _chapterGetLinks,
   attach: _chapterAttach,
-  version: '3.3.2',
+  version: '3.4.1',
 );
 
 int _chapterEstimateSize(

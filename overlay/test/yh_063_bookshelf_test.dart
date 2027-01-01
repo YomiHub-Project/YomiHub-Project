@@ -6,9 +6,7 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:hive/hive.dart';
 import 'package:http/http.dart' as http;
 import 'package:http/testing.dart';
-import 'package:mangayomi/yomihub/bookshelf/bookshelf_logic.dart';
-import 'package:mangayomi/yomihub/bookshelf/bookshelf_models.dart';
-import 'package:mangayomi/yomihub/bookshelf/bookshelf_store.dart';
+import 'package:yomihub_plugin_paper_bookcase/yomihub_plugin_paper_bookcase.dart';
 
 void main() {
   group('logic', () {

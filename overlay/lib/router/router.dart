@@ -59,7 +59,7 @@ import 'package:mangayomi/yomihub/ui/app_log_screen.dart';
 import 'package:mangayomi/yomihub/qr/qr_screen.dart';
 import 'package:mangayomi/yomihub/playbooks/play_books_screen.dart';
 import 'package:mangayomi/yomihub/booru/booru_screen.dart';
-import 'package:mangayomi/yomihub/bookshelf/ui/bookshelf_home_screen.dart';
+import 'package:yomihub_plugin_paper_bookcase/yomihub_plugin_paper_bookcase.dart';
 import 'package:mangayomi/yomihub/booru/booru_settings_screen.dart';
 import 'package:mangayomi/yomihub/playbooks/playbooks_settings_screen.dart';
 import 'package:mangayomi/yomihub/microg/microg_screen.dart';

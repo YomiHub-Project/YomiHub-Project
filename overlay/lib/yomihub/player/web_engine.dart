@@ -79,7 +79,7 @@ class YomiWebEngine extends PlatformPlayer implements NativePlayer {
   /// How long the same short clip has been running.
   final _clipFor = Stopwatch();
   double _clipTotal = 0;
-  bool _closed = false, _resumes = false;
+  bool _closed = false, _resumes = false, _shortClip = false;
 
   /// The page itself is loading; `state.buffering` also covers [ready].
   bool waiting = false;
@@ -119,6 +119,7 @@ class YomiWebEngine extends PlatformPlayer implements NativePlayer {
       ..reset();
     _soughtAt = null;
     _resumeTo = _resumes ? resumeAt : null;
+    _shortClip = false;
     state = state.copyWith(
       playing: false,
       completed: false,
@@ -169,6 +170,7 @@ class YomiWebEngine extends PlatformPlayer implements NativePlayer {
   }) {
     if (_closed || total <= 0) return;
     this.waiting = waiting;
+    if (total >= 60) _shortClip = false;
     if (!film.value) {
       final short = _shortFilm(total, paused: paused, ended: ended);
       if (!short &&
@@ -176,14 +178,16 @@ class YomiWebEngine extends PlatformPlayer implements NativePlayer {
           !isFilm(total: total, paused: paused, waited: _clipFor.elapsed)) {
         return;
       }
+      final fallbackShort = !sure && total < 60;
+      if (fallbackShort) _shortClip = true;
       needsPage.value = false;
       film.value = true;
       _filmFor.start();
       _sendAll();
-      if (short) {
-        // It has run out of sight: once more, now for the viewer.
+      if (short || (fallbackShort && !_resumes)) {
+        // It has run out of sight (or nearly ended while waiting): start over.
         unawaited(seek(Duration.zero));
-        unawaited(play());
+        if (short) unawaited(play());
       }
     }
     final position = _span(at), duration = _span(total), buffer = _span(loaded);
@@ -211,8 +215,12 @@ class YomiWebEngine extends PlatformPlayer implements NativePlayer {
     } else {
       _ended.start();
     }
+    // A fallback short clip (< 60s) may still be a pre-roll advert: do not
+    // mark the whole episode complete or advance automatically from it.
     final done =
-        endedNow && (total > 300 || _ended.elapsed > const Duration(seconds: 3));
+        endedNow &&
+        !(_shortClip && total < 60) &&
+        (total > 300 || _ended.elapsed > const Duration(seconds: 3));
     final shown =
         ready.value ||
         canShow(
@@ -591,11 +599,15 @@ class YomiWebEngine extends PlatformPlayer implements NativePlayer {
         if (command.length > 2) await setProperty(arg, command[2]);
       case 'seek':
         // The resume waits until the page really stands there.
-        final by = _span(double.tryParse(arg) ?? 0);
+        final parsed = double.tryParse(arg);
+        if (parsed == null || !parsed.isFinite) return;
         final absolute = command.length > 2 && command[2].contains('absolute');
+        if (absolute && parsed < 0) return;
+        final by = _span(parsed);
         final to = absolute ? by : state.position + by;
-        if (_resumes && absolute) _resumeTo = to;
-        _sendSeek(to);
+        final clamped = to.isNegative ? Duration.zero : to;
+        if (_resumes && absolute) _resumeTo = clamped;
+        _sendSeek(clamped);
       case 'script-message':
         if (arg.startsWith('call_button')) {
           onUnsupported?.call();

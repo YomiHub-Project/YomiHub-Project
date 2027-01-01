@@ -502,6 +502,53 @@ class YomiWebStreamFinder {
     };
   }
 
+  static String _cookieUrl(String url, String page) {
+    if (!url.startsWith('data:')) return url;
+    final text = M3u8Downloader.decodeDataM3u8Uri(url);
+    if (text == null) return '';
+    try {
+      final variant = selectM3u8VariantUrl(url, text);
+      if (variant != null && variant.startsWith('http')) {
+        final variantHosts = {
+          for (final m in RegExp(
+            r'https?://[^/\s"?#,]+',
+            caseSensitive: false,
+          ).allMatches(text))
+            (Uri.tryParse(m.group(0)!)?.host ?? '').toLowerCase(),
+        }..remove('');
+        if (variantHosts.length != 1) return '';
+        if (isInside(variant) && !isInside(page)) return '';
+        return variant;
+      }
+      final parts = parseHlsParts(url, text);
+      final urls = <String>[
+        for (final p in parts) ...[
+          if (p.url.startsWith('http')) p.url,
+          if (p.keyUrl != null && p.keyUrl!.startsWith('http')) p.keyUrl!,
+        ],
+      ];
+      if (urls.isEmpty) return '';
+      final hosts = {
+        for (final u in urls) (Uri.tryParse(u)?.host ?? '').toLowerCase(),
+      }..remove('');
+      // Only borrow cookies when every remote address in the manifest shares
+      // one host, so cookies never leak across unrelated CDNs or from page.
+      if (hosts.length != 1) return '';
+      final target =
+          parts
+              .where((p) => !p.isMap && p.url.startsWith('http'))
+              .map((p) => p.url)
+              .firstOrNull ??
+          urls.first;
+      if (isInside(target) && !isInside(page)) return '';
+      return target;
+    } on ProtectedFilmException {
+      rethrow;
+    } catch (_) {
+      return '';
+    }
+  }
+
   static Future<String> _webViewCookies(String url) async {
     if (!url.startsWith('http')) return '';
     try {
@@ -532,7 +579,8 @@ class YomiWebStreamFinder {
           }
         }
         if (kind == WebStreamKind.no) {
-          final cookie = await _cookies(c.url);
+          final target = _cookieUrl(c.url, c.page);
+          final cookie = target.isEmpty ? '' : await _cookies(target);
           if (cookie.isNotEmpty) {
             headers['Cookie'] = cookie;
             kind = await _probe(c.url, headers);

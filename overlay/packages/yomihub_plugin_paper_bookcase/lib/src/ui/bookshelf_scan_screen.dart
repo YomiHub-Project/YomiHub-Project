@@ -3,13 +3,14 @@ import 'dart:io';
 import 'package:file_picker/file_picker.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
-import 'package:mangayomi/yomihub/bookshelf/bookshelf_logic.dart';
-import 'package:mangayomi/yomihub/bookshelf/bookshelf_models.dart';
-import 'package:mangayomi/yomihub/bookshelf/bookshelf_store.dart';
-import 'package:mangayomi/yomihub/bookshelf/ui/bookshelf_dialogs.dart';
-import 'package:mangayomi/yomihub/bookshelf/ui/bookshelf_series_screen.dart';
-import 'package:mangayomi/yomihub/i18n/yomi_tr.dart';
 import 'package:mobile_scanner/mobile_scanner.dart';
+
+import '../bookshelf_host.dart';
+import '../bookshelf_logic.dart';
+import '../bookshelf_models.dart';
+import '../bookshelf_store.dart';
+import 'bookshelf_dialogs.dart';
+import 'bookshelf_series_screen.dart';
 
 enum _BatchStatus { lookingUp, matched, owned, notFound, saved }
 

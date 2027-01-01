@@ -6,13 +6,12 @@ import 'dart:math' as math;
 import 'package:flutter/foundation.dart';
 import 'package:hive/hive.dart';
 import 'package:http/http.dart' as http;
-import 'package:mangayomi/utils/log/logger.dart';
-import 'package:mangayomi/yomihub/bookshelf/bookshelf_logic.dart';
-import 'package:mangayomi/yomihub/bookshelf/bookshelf_models.dart';
-import 'package:mangayomi/yomihub/i18n/yomi_tr.dart';
-import 'package:mangayomi/yomihub/prefs/yomi_hive.dart';
 import 'package:path/path.dart' as p;
 import 'package:path_provider/path_provider.dart';
+
+import 'bookshelf_host.dart';
+import 'bookshelf_logic.dart';
+import 'bookshelf_models.dart';
 
 /// YomiHub 0.6.3 – "Tủ Sách Cá Nhân" store (YomiHub Update, mục 14).
 ///
@@ -51,10 +50,10 @@ class BookshelfStore extends ChangeNotifier {
   Future<void> init() async {
     if (_box != null) return;
     try {
-      _box = Hive.isBoxOpen(boxName) ? Hive.box(boxName) : await YomiHive.open(boxName);
+      _box = Hive.isBoxOpen(boxName) ? Hive.box(boxName) : await BookshelfHostRegistry.current.openHiveBox(boxName);
       _load();
     } catch (e) {
-      AppLogger.log('[Tủ Sách] Không mở được dữ liệu tủ sách: $e', logLevel: LogLevel.error);
+      BookshelfHostRegistry.current.log('[Tủ Sách] Không mở được dữ liệu tủ sách: $e', level: BookshelfLogLevel.error);
     }
   }
 
@@ -151,7 +150,7 @@ class BookshelfStore extends ChangeNotifier {
       }
       if (await _save(['series', 'folders'])) await box.delete('photoFiles');
     } catch (e) {
-      AppLogger.log('[Tủ Sách] Không khôi phục được ảnh từ bản sao lưu: $e', logLevel: LogLevel.error);
+      BookshelfHostRegistry.current.log('[Tủ Sách] Không khôi phục được ảnh từ bản sao lưu: $e', level: BookshelfLogLevel.error);
     }
   }
 
@@ -184,7 +183,7 @@ class BookshelfStore extends ChangeNotifier {
     final box = _box;
     if (box == null || !box.isOpen) {
       lastSaveError = 'box ${box == null ? 'chưa mở' : 'đã đóng'}';
-      AppLogger.log('[Tủ Sách] Không lưu được dữ liệu ($keys): $lastSaveError', logLevel: LogLevel.error);
+      BookshelfHostRegistry.current.log('[Tủ Sách] Không lưu được dữ liệu ($keys): $lastSaveError', level: BookshelfLogLevel.error);
       notifyListeners();
       return false;
     }
@@ -206,7 +205,7 @@ class BookshelfStore extends ChangeNotifier {
     } catch (e) {
       ok = false;
       lastSaveError = '$e';
-      AppLogger.log('[Tủ Sách] Không lưu được dữ liệu ($keys): $e', logLevel: LogLevel.error);
+      BookshelfHostRegistry.current.log('[Tủ Sách] Không lưu được dữ liệu ($keys): $e', level: BookshelfLogLevel.error);
     }
     notifyListeners();
     return ok;
@@ -223,7 +222,7 @@ class BookshelfStore extends ChangeNotifier {
       await box.put(key, value);
       return true;
     } catch (e) {
-      AppLogger.log('[Tủ Sách] Không lưu được dữ liệu ($key): $e', logLevel: LogLevel.error);
+      BookshelfHostRegistry.current.log('[Tủ Sách] Không lưu được dữ liệu ($key): $e', level: BookshelfLogLevel.error);
       return false;
     }
   }
@@ -631,10 +630,10 @@ class BookshelfStore extends ChangeNotifier {
             }
           }
         } else {
-          AppLogger.log('[Tủ Sách] Google Books trả HTTP ${r.statusCode} khi tra ISBN $isbn', logLevel: LogLevel.warning);
+          BookshelfHostRegistry.current.log('[Tủ Sách] Google Books trả HTTP ${r.statusCode} khi tra ISBN $isbn', level: BookshelfLogLevel.warning);
         }
       } catch (e) {
-        AppLogger.log('[Tủ Sách] Không tra được ISBN $isbn trên Google Books: $e', logLevel: LogLevel.warning);
+        BookshelfHostRegistry.current.log('[Tủ Sách] Không tra được ISBN $isbn trên Google Books: $e', level: BookshelfLogLevel.warning);
       }
       try {
         final r = await c
@@ -658,7 +657,7 @@ class BookshelfStore extends ChangeNotifier {
           }
         }
       } catch (e) {
-        AppLogger.log('[Tủ Sách] Không tra được ISBN $isbn trên Open Library: $e', logLevel: LogLevel.warning);
+        BookshelfHostRegistry.current.log('[Tủ Sách] Không tra được ISBN $isbn trên Open Library: $e', level: BookshelfLogLevel.warning);
       }
       return null;
     } finally {

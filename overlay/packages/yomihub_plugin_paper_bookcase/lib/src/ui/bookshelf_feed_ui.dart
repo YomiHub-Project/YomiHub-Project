@@ -7,15 +7,16 @@ import 'dart:typed_data';
 
 import 'package:file_picker/file_picker.dart';
 import 'package:flutter/material.dart';
-import 'package:mangayomi/yomihub/bookshelf/bookshelf_cover_match.dart';
-import 'package:mangayomi/yomihub/bookshelf/bookshelf_feed.dart';
-import 'package:mangayomi/yomihub/bookshelf/bookshelf_models.dart';
-import 'package:mangayomi/yomihub/bookshelf/bookshelf_store.dart';
-import 'package:mangayomi/yomihub/bookshelf/ui/bookshelf_dialogs.dart';
-import 'package:mangayomi/yomihub/i18n/yomi_tr.dart';
 import 'package:path/path.dart' as p;
 import 'package:path_provider/path_provider.dart';
 import 'package:url_launcher/url_launcher.dart';
+
+import '../bookshelf_cover_match.dart';
+import '../bookshelf_feed.dart';
+import '../bookshelf_host.dart';
+import '../bookshelf_models.dart';
+import '../bookshelf_store.dart';
+import 'bookshelf_dialogs.dart';
 
 String bsFeedKindLabel(BsFeedKind k) => switch (k) {
       BsFeedKind.limited => tr('Bản Limited / đặc biệt'),

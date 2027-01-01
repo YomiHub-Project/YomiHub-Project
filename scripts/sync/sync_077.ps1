@@ -1,6 +1,6 @@
 ﻿# sync_077.ps1 - Dong bo overlay 0.7.7 (0.7.7+10072) sang D:\yh\build\mangayomi va D:\yh\buildwin\mangayomi.
 # Danh sach tep: audit\audit-0.7.7\release\changed_files_077.txt (tao lai bang -Regen: git diff v0.7.6 (tag phat hanh truoc) + tep chua theo doi trong overlay; autosave commit 5 phut/lan nen so voi HEAD se bo sot tep).
-# Sao luu truoc khi ghi de: audit\audit-0.7.7\backup\{baseline,runs}. Khong xoa tep nao.
+# Sao luu truoc khi ghi de: audit\audit-0.7.7\backup\{baseline,runs}. Tep da bo khoi overlay (dung ten trong git) duoc CHUYEN sang backup\runs\<luot>\_da_bo, khong xoa han.
 param([switch]$Regen)
 [Console]::OutputEncoding = [System.Text.Encoding]::UTF8
 [Console]::InputEncoding = [System.Text.Encoding]::UTF8
@@ -116,6 +116,25 @@ foreach ($entry in $syncEntries) {
         Copy-Item $src $dest -Force
         $copied++
         Write-Host "[$tName] Đã đồng bộ: $rel" -ForegroundColor Green
+    }
+}
+
+# 2b. Tệp đã bỏ khỏi overlay từ v0.7.6 (vd mã đã tách sang gói plugin): chuyển bản cũ trong thư mục dựng sang backup,
+# nếu để lại thì analyze/test vẫn đọc phải mã cũ.
+$gitx = if (Get-Command git -ErrorAction SilentlyContinue) { 'git' } else { 'D:\yh\tools\git\cmd\git.exe' }
+$eap = $ErrorActionPreference; $ErrorActionPreference = 'Continue'
+$gone = @(& $gitx -C $root -c core.safecrlf=false diff --name-only --no-renames --diff-filter=D v0.7.6 -- overlay/lib overlay/test 2>$null)
+$ErrorActionPreference = $eap
+foreach ($g in $gone) {
+    $rel = ($g -replace '^overlay/', '') -replace '/', '\'
+    if (Test-Path -LiteralPath (Join-Path (Join-Path $root 'overlay') $rel)) { continue }
+    foreach ($target in $targets) {
+        $old = Join-Path $target.Path $rel
+        if (-not (Test-Path -LiteralPath $old -PathType Leaf)) { continue }
+        $to = Join-Path (Join-Path (Join-Path $runBackupDir '_da_bo') $target.Name) $rel
+        New-Item -ItemType Directory -Force (Split-Path $to -Parent) | Out-Null
+        Move-Item -LiteralPath $old -Destination $to -Force
+        Write-Host "[$($target.Name)] Đã bỏ: $rel" -ForegroundColor Yellow
     }
 }
 

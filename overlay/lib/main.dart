@@ -102,6 +102,7 @@ import 'package:mangayomi/modules/widgets/memory_overlay.dart';
 import 'package:mangayomi/modules/widgets/app_ui_scale.dart';
 import 'package:mangayomi/modules/more/settings/appearance/providers/app_ui_scale_state_provider.dart';
 import 'package:mangayomi/yomihub/notify/notification_center.dart';
+import 'package:mangayomi/yomihub/bookshelf/bookshelf_host_wiring.dart';
 
 late Isar isar;
 DiscordRPC? discordRpc;
@@ -231,6 +232,8 @@ void main(List<String> args) async {
       } catch (e, st) {
         AppLogger.log('Hive init failed: $e\n$st', logLevel: LogLevel.error);
       }
+      // 0.7.7: wire host services for the personal bookshelf plugin before first frame.
+      configureYomiBookshelfHost();
       try {
         isar = await storage.initDB(null, inspector: kDebugMode);
       } catch (e, st) {

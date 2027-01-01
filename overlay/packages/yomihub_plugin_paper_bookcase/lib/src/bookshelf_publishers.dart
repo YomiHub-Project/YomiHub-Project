@@ -2,7 +2,7 @@
 /// từ sheet Danh_Sach_NXB của Kế Hoạch Tủ Sách Cá Nhân.
 library;
 
-import 'package:mangayomi/yomihub/bookshelf/bookshelf_logic.dart';
+import 'bookshelf_logic.dart';
 
 class BsPublisherInfo {
   final String id;
