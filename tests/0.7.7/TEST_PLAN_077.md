@@ -125,3 +125,9 @@ Tiện ích AVSub trong Yomi-Extension Repo. Mỗi bộ: mở chi tiết, phát 
 | Shinja Zero, Nia Liston, Dark Summoner, Seitokai | WebView mở đúng trang phim (a6137, a6122, a6142, a6109) |
 
 Chưa thử 0.7.12 trên Note 9 và Windows.
+
+### Samsung TV với AVSub 0.7.12, 02/01/2027 02:28
+- Gói wgt sha256 `b0637c6fd858df22…`, cài đè, dữ liệu cũ giữ nguyên.
+- Mizu Zokusei (a5685), Shinja Zero (a6137), Nia Liston (a6122), Dark Summoner (a6142), Seitokai (a6109): nguồn trả đúng trang phim, 4–6 giây mỗi bộ.
+- Mizu Zokusei tập 1, máy chủ AnimeVietsub #Hà Nội (Vietsub): chạy và tua tới 700/1434 giây, 1920x1080. Danh sách máy chủ mất hơn 22 giây mới có.
+- Máy chủ web có đúng địa chỉ tập 1, nhưng trang này không phát được trên Tizen 3.0 (đã biết). Không thêm mục nào vào lịch sử.
