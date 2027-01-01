@@ -1324,6 +1324,10 @@ class _NovelWebViewState extends ConsumerState<NovelWebView>
                                           onTap: () {
                                             _isViewFunction();
                                           },
+                                          // chapter titles and the footer have no background
+                                          // of their own: they showed the app's white page
+                                          child: ColoredBox(
+                                          color: parsedBackgroundColor,
                                           child: CustomScrollView(
                                             controller: _scrollController,
                                             physics:
@@ -1395,6 +1399,7 @@ class _NovelWebViewState extends ConsumerState<NovelWebView>
                                                 ),
                                               ),
                                             ],
+                                          ),
                                           ),
                                         ),
                                       );

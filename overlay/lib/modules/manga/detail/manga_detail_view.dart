@@ -628,9 +628,9 @@ class _MangaDetailViewState extends ConsumerState<MangaDetailView>
               final chap = ref.watch(chaptersListStateProvider);
               bool getLength1 = chap.length == 1;
               bool checkFirstBookmarked =
-                  chap.isNotEmpty && chap.first.isBookmarked! && getLength1;
+                  chap.isNotEmpty && chap.every((c) => c.isBookmarked ?? false);
               bool checkReadBookmarked =
-                  chap.isNotEmpty && chap.first.isRead! && getLength1;
+                  chap.isNotEmpty && !bulkChapterTargetReadState(chap);
               final l10n = l10nLocalizations(context)!;
               final color = Theme.of(context).textTheme.bodyLarge!.color!;
               final downloadedIds =
