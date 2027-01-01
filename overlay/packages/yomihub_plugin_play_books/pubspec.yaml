@@ -1,0 +1,12 @@
+name: yomihub_plugin_play_books
+description: YomiHub plugin - Google Play Books (reader hub, search, wishlist and open-source directory).
+version: 0.1.0
+publish_to: none
+
+environment:
+  sdk: ^3.13.4
+
+dependencies:
+  flutter:
+    sdk: flutter
+  url_launcher: ^6.3.1

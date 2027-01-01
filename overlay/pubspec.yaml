@@ -119,6 +119,8 @@ dependencies:
     path: packages/yomihub_plugin_paper_bookcase
   yomihub_plugin_booru:
     path: packages/yomihub_plugin_booru
+  yomihub_plugin_play_books:
+    path: packages/yomihub_plugin_play_books
   flutter_tts: ^4.2.5
   code_assets: ^2.0.0
   hooks: ^2.2.0

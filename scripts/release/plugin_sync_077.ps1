@@ -490,9 +490,9 @@ $PluginSpecs = @(
             'overlay/packages/yomihub_plugin_paper_bookcase/lib/src/ui/bookshelf_home_screen.dart'
             'overlay/packages/yomihub_plugin_paper_bookcase/lib/src/ui/bookshelf_scan_screen.dart'
             'overlay/packages/yomihub_plugin_paper_bookcase/lib/src/ui/bookshelf_series_screen.dart'
-            'overlay/lib/yomihub/playbooks/play_books_screen.dart'
-            'overlay/lib/yomihub/playbooks/playbooks_settings_screen.dart'
-            'overlay/lib/yomihub/playbooks/playbooks_toggle.dart'
+            'overlay/packages/yomihub_plugin_play_books/lib/src/play_books_screen.dart'
+            'overlay/packages/yomihub_plugin_play_books/lib/src/playbooks_settings_screen.dart'
+            'overlay/packages/yomihub_plugin_play_books/lib/src/playbooks_toggle.dart'
         )
     },
     [ordered]@{

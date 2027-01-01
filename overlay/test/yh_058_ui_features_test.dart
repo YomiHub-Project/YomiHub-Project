@@ -416,7 +416,7 @@ void main() {
       final missing = <String>[];
 
       for (final f in [
-        for (final d in ['lib', 'packages/yomihub_plugin_paper_bookcase/lib', 'packages/yomihub_plugin_booru/lib'])
+        for (final d in ['lib', 'packages/yomihub_plugin_paper_bookcase/lib', 'packages/yomihub_plugin_booru/lib', 'packages/yomihub_plugin_play_books/lib'])
           ...Directory(d).listSync(recursive: true),
       ].whereType<File>()
           .where((f) => f.path.endsWith('.dart'))) {

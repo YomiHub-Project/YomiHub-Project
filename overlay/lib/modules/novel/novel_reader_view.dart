@@ -37,6 +37,7 @@ import 'package:mangayomi/utils/extensions/dom_extensions.dart';
 import 'package:mangayomi/utils/headers.dart';
 import 'package:mangayomi/utils/cached_network.dart';
 import 'package:mangayomi/yomihub/prefs/yomi_prefs.dart';
+import 'package:mangayomi/yomihub/reader/vertical_text_view.dart';
 import 'package:mangayomi/yomihub/integrations/yomihon_novel_enhancer.dart';
 import 'package:mangayomi/yomihub/reader/page_flip/page_flip_effect.dart';
 import 'package:mangayomi/yomihub/reader/page_flip/page_flip_view.dart';
@@ -193,6 +194,23 @@ class _NovelWebViewState extends ConsumerState<NovelWebView>
 
   // ───────────── YomiHub: infinite scroll & auto next chapter ─────────────
 
+  bool _yhVertical = YomiPrefs.novelVerticalText;
+
+  /// Vertical writing switched in the settings sheet: rebuild, and stay at the
+  /// same part of the chapter.
+  void _yhPrefsChanged() {
+    if (!mounted || _yhVertical == YomiPrefs.novelVerticalText) return;
+    final (o, m) = _yhSectionOffset();
+    setState(() => _yhVertical = !_yhVertical);
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      if (!mounted || m <= 0 || !_scrollController.hasClients) return;
+      if (_yhAppended.isNotEmpty) return;
+      _scrollController.jumpTo(
+        (o / m).clamp(0.0, 1.0) * _scrollController.position.maxScrollExtent,
+      );
+    });
+  }
+
   /// Chapters appended below the opened one (continuous mode).
   final List<({Chapter chapter, String html})> _yhAppended = [];
   final List<GlobalKey> _yhSectionKeys = [GlobalKey()];
@@ -204,7 +222,10 @@ class _NovelWebViewState extends ConsumerState<NovelWebView>
   bool _yhLeaving = false;
 
   bool get _yhInfinite =>
-      YomiPrefs.novelInfiniteScroll && _readerMode.isContinuous && epubBook == null;
+      YomiPrefs.novelInfiniteScroll &&
+      !YomiPrefs.novelVerticalText &&
+      _readerMode.isContinuous &&
+      epubBook == null;
 
   Chapter get _yhLastChapter =>
       _yhAppended.isEmpty ? widget.chapter : _yhAppended.last.chapter;
@@ -389,7 +410,9 @@ class _NovelWebViewState extends ConsumerState<NovelWebView>
       return Padding(
         padding: const EdgeInsets.symmetric(vertical: 32),
         child: Center(
-          child: Text(tr('Kéo tiếp xuống để sang chương sau'), style: style),
+          child: YomiPrefs.novelVerticalText
+              ? Icon(Icons.keyboard_double_arrow_left, color: style.color)
+              : Text(tr('Kéo tiếp xuống để sang chương sau'), style: style),
         ),
       );
     }
@@ -403,6 +426,7 @@ class _NovelWebViewState extends ConsumerState<NovelWebView>
 
   @override
   void dispose() {
+    YomiPrefs.changes.removeListener(_yhPrefsChanged);
     _yhOpenReaders--;
     _yhSaveTimer?.cancel();
     _readingStopwatch.stop();
@@ -517,6 +541,7 @@ class _NovelWebViewState extends ConsumerState<NovelWebView>
       // only written when the reader closed – lost when the app was killed)
       _readerController.setHistoryUpdate(elapsedSeconds: 0);
       _scrollController.addListener(onScroll);
+      YomiPrefs.changes.addListener(_yhPrefsChanged);
       final initFontSize = ref.read(novelFontSizeStateProvider);
       setState(() {
         fontSize = initFontSize;
@@ -1223,6 +1248,29 @@ class _NovelWebViewState extends ConsumerState<NovelWebView>
                                               ),
                                             );
                                           },
+                                        );
+                                      }
+
+                                      if (YomiPrefs.novelVerticalText) {
+                                        return GestureDetector(
+                                          behavior: HitTestBehavior.translucent,
+                                          onTap: _isViewFunction,
+                                          child: VerticalTextView(
+                                            // the chapter being read when it
+                                            // was switched on
+                                            html: _yhCurrentSection == 0
+                                                ? data.$1
+                                                : _yhAppended[_yhCurrentSection - 1]
+                                                      .html,
+                                            controller: _scrollController,
+                                            textColor: parsedTextColor,
+                                            fontSize: fontSize.toDouble(),
+                                            lineHeight: lineHeight,
+                                            fontFamily: fontFamily,
+                                            padding: padding.toDouble(),
+                                            imageBuilder: _buildCustomWidgets,
+                                            footer: _yhFooter(parsedTextColor),
+                                          ),
                                         );
                                       }
 

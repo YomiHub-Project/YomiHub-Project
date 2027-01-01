@@ -232,8 +232,19 @@ function __vbTranspile(src) {
   // local of the same name elsewhere is left alone.
   const declares = fns.map((f) => {
     const names = new Set();
-    for (let k = f.head; k < f.bodyOpen; k++) {
-      if (isId(k) && k !== f.head && (isP(k - 1, "(") || isP(k - 1, ","))) names.add(T[k].v);
+    let p = f.head;
+    while (p < f.bodyOpen && !isP(p, "(")) p++;
+    if (p < f.bodyOpen && match[p] > 0) {
+      for (let k = p + 1; k < match[p]; ) { // one parameter at a time, default values skipped
+        if (isP(k, "...")) k++;
+        if (isId(k)) names.add(T[k].v);
+        else if ((isP(k, "{") || isP(k, "[")) && match[k] > 0) {
+          for (let j = k + 1; j < match[k]; j++) {
+            if (isId(j) && (isP(j + 1, ",") || isP(j + 1, "=") || j + 1 === match[k])) names.add(T[j].v);
+          }
+        }
+        k = exprEnd(k) + 1;
+      }
     }
     if (f.arrow && isId(f.head) && isP(f.head + 1, "=>")) names.add(T[f.head].v);
     return names;
@@ -260,6 +271,7 @@ function __vbTranspile(src) {
     while (isP(e, "=") && isId(e - 1) && !isP(e - 2, ".")) { // `a = b = Http.get(u)`
       httpVars.add(scopeOf(e - 1) + ":" + T[e - 1].v);
       e -= 2;
+      while (isP(e, "(")) e--;
     }
   }
   function isHttpVar(k) {

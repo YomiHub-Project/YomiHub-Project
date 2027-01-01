@@ -7,7 +7,7 @@ import 'package:flutter_test/flutter_test.dart';
 String _read(String p) => File(p).readAsStringSync();
 
 void main() {
-  final src = _read('lib/yomihub/playbooks/play_books_screen.dart');
+  final src = _read('packages/yomihub_plugin_play_books/lib/src/play_books_screen.dart');
 
   test('thanh điều hướng theo ảnh mẫu: Trang chủ, Thư viện, Danh sách yêu thích, Cửa hàng', () {
     final i1 = src.indexOf("tr('Trang chủ')");

@@ -1,14 +1,8 @@
-import 'dart:io';
-
 import 'package:flutter/material.dart';
-import 'package:flutter_inappwebview/flutter_inappwebview.dart';
-import 'package:go_router/go_router.dart';
-import 'package:mangayomi/main.dart' show webViewEnvironment;
-import 'package:mangayomi/yomihub/browser/webview_safe.dart';
-import 'package:mangayomi/yomihub/i18n/yomi_tr.dart';
-import 'package:mangayomi/yomihub/playbooks/playbooks_toggle.dart';
-import 'package:mangayomi/yomihub/prefs/yomi_prefs.dart';
 import 'package:url_launcher/url_launcher.dart';
+
+import 'play_books_host.dart';
+import 'playbooks_toggle.dart';
 
 /// YomiHub 0.3.3: "Play Books" – Google Play Books next to Comic,
 /// Film & Movie and Novel.
@@ -45,11 +39,13 @@ class _PlayBooksScreenState extends State<PlayBooksScreen>
   static const _ua =
       'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/140.0.0.0 Safari/537.36';
 
-  InAppWebViewController? _c;
+  PlayBooksWebViewController? _c;
   final TextEditingController _searchCtrl = TextEditingController();
   double _progress = 0;
-  bool _desktopMode = YomiPrefs.get<bool>('playBooksDesktop', true);
-  late final String _start = YomiPrefs.get<String>('playBooksLast', _homeUrl);
+  bool _desktopMode =
+      PlayBooksHostRegistry.current.getPref<bool>('playBooksDesktop', true);
+  late final String _start = PlayBooksHostRegistry.current
+      .getPref<String>('playBooksLast', _homeUrl);
   int _navIndex = 0;
   int _homeTab = 0; // 0 = Sách điện tử, 1 = Sách nói (Trang chủ)
   String _activeChip = '';
@@ -77,7 +73,7 @@ class _PlayBooksScreenState extends State<PlayBooksScreen>
   }
 
   Future<void> _go(String url) async {
-    await _c?.loadUrl(urlRequest: URLRequest(url: WebUri(url)));
+    await _c?.loadUrl(url);
   }
 
   void _onSearch(String query) {
@@ -170,7 +166,8 @@ class _PlayBooksScreenState extends State<PlayBooksScreen>
                       IconButton(
                         tooltip: tr('Cài đặt Play Books'),
                         icon: const Icon(Icons.tune, size: 20),
-                        onPressed: () => context.push('/playBooksSettings'),
+                        onPressed: () =>
+                            PlayBooksHostRegistry.current.openSettings(context),
                       ),
                       PopupMenuButton<int>(
                         icon: const Icon(Icons.more_vert, size: 20),
@@ -184,17 +181,13 @@ class _PlayBooksScreenState extends State<PlayBooksScreen>
                               }
                             case 2:
                               setState(() => _desktopMode = !_desktopMode);
-                              await YomiPrefs.set(
+                              await PlayBooksHostRegistry.current.setPref(
                                 'playBooksDesktop',
                                 _desktopMode,
                               );
-                              await _c?.setSettings(
-                                settings: InAppWebViewSettings(
-                                  userAgent: _desktopMode ? _ua : '',
-                                  preferredContentMode: _desktopMode
-                                      ? UserPreferredContentMode.DESKTOP
-                                      : UserPreferredContentMode.RECOMMENDED,
-                                ),
+                              await _c?.setDesktopMode(
+                                desktop: _desktopMode,
+                                userAgent: _ua,
                               );
                               await _c?.reload();
                             case 3:
@@ -206,7 +199,10 @@ class _PlayBooksScreenState extends State<PlayBooksScreen>
                                 );
                               }
                             case 4:
-                              if (mounted) context.push('/playBooksSettings');
+                              if (mounted) {
+                                await PlayBooksHostRegistry.current
+                                    .openSettings(context);
+                              }
                           }
                         },
                         itemBuilder: (_) => [
@@ -240,19 +236,19 @@ class _PlayBooksScreenState extends State<PlayBooksScreen>
                 _homeTabs(cs)
               else if (_navIndex == 3)
                 SizedBox(
-                height: 38,
-                child: ListView(
-                  scrollDirection: Axis.horizontal,
-                  padding: const EdgeInsets.symmetric(horizontal: 12),
-                  children: [
-                    _buildChip('Ebook', Icons.menu_book, _shopUrl),
-                    _buildChip('Sách nói', Icons.headphones, _audiobooksUrl),
-                    _buildChip('Truyện tranh', Icons.auto_stories, _comicsUrl),
-                    _buildChip('Bán chạy nhất', Icons.trending_up, _topUrl),
-                    _buildChip('Miễn phí', Icons.money_off, _freeUrl),
-                  ],
+                  height: 38,
+                  child: ListView(
+                    scrollDirection: Axis.horizontal,
+                    padding: const EdgeInsets.symmetric(horizontal: 12),
+                    children: [
+                      _buildChip('Ebook', Icons.menu_book, _shopUrl),
+                      _buildChip('Sách nói', Icons.headphones, _audiobooksUrl),
+                      _buildChip('Truyện tranh', Icons.auto_stories, _comicsUrl),
+                      _buildChip('Bán chạy nhất', Icons.trending_up, _topUrl),
+                      _buildChip('Miễn phí', Icons.money_off, _freeUrl),
+                    ],
+                  ),
                 ),
-              ),
 
               if (_progress < 1)
                 LinearProgressIndicator(value: _progress, minHeight: 2)
@@ -270,47 +266,29 @@ class _PlayBooksScreenState extends State<PlayBooksScreen>
             await _c?.safeGoBack();
           }
         },
-        child: InAppWebView(
-          webViewEnvironment: Platform.isWindows ? webViewEnvironment : null,
-          initialUrlRequest: URLRequest(url: WebUri(_start)),
-          initialSettings: InAppWebViewSettings(
-            javaScriptEnabled: true,
-            domStorageEnabled: true,
-            databaseEnabled: true,
-            thirdPartyCookiesEnabled: true,
-            useShouldOverrideUrlLoading: true,
-            mediaPlaybackRequiresUserGesture: false,
-            supportZoom: true,
-            builtInZoomControls: true,
-            displayZoomControls: false,
-            userAgent: _desktopMode ? _ua : '',
-            preferredContentMode: _desktopMode
-                ? UserPreferredContentMode.DESKTOP
-                : UserPreferredContentMode.RECOMMENDED,
-            useWideViewPort: true,
-            loadWithOverviewMode: true,
-          ),
-          onWebViewCreated: (c) => _c = c,
-          onProgressChanged: (_, p) {
-            if (mounted) setState(() => _progress = p / 100);
+        child: PlayBooksHostRegistry.current.buildWebView(
+          initialUrl: _start,
+          desktopMode: _desktopMode,
+          desktopUserAgent: _ua,
+          onCreated: (c) => _c = c,
+          onProgressChanged: (progress) {
+            if (mounted) setState(() => _progress = progress);
           },
-          shouldOverrideUrlLoading: (c, a) async {
-            final u = a.request.url;
-            if (u == null) return NavigationActionPolicy.ALLOW;
+          allowNavigation: (u) async {
             if (u.scheme == 'intent' || u.scheme == 'market') {
-              return NavigationActionPolicy.CANCEL;
+              return false;
             }
             if (!_allowed(u)) {
               await launchUrl(u, mode: LaunchMode.externalApplication);
-              return NavigationActionPolicy.CANCEL;
+              return false;
             }
-            return NavigationActionPolicy.ALLOW;
+            return true;
           },
-          onLoadStop: (c, u) async {
+          onLoadStop: (u) async {
             final s = u?.toString() ?? '';
             if (s.contains('play.google.com/books') ||
                 s.contains('play.google.com/store/books')) {
-              await YomiPrefs.set('playBooksLast', s);
+              await PlayBooksHostRegistry.current.setPref('playBooksLast', s);
             }
           },
         ),

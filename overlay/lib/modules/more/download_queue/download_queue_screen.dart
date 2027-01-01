@@ -39,7 +39,7 @@ class _DownloadQueueScreenState extends ConsumerState<DownloadQueueScreen> {
         if (!snapshot.hasData || snapshot.data!.isEmpty) {
           return Scaffold(
             appBar: AppBar(
-              actions: const [_SaviorAction()],
+              actions: const [_PauseAction(onlyPaused: true), _SaviorAction()],
               title: Text(l10n.download_queue),
               leading: isTv
                   ? IconButton(
@@ -69,7 +69,7 @@ class _DownloadQueueScreenState extends ConsumerState<DownloadQueueScreen> {
         if (valid.isEmpty) {
           return Scaffold(
             appBar: AppBar(
-              actions: const [_SaviorAction()],
+              actions: const [_PauseAction(onlyPaused: true), _SaviorAction()],
               title: Text(l10n.download_queue),
               leading: isTv
                   ? IconButton(
@@ -129,6 +129,7 @@ class _DownloadQueueScreenState extends ConsumerState<DownloadQueueScreen> {
             isExtended: false,
             label: l10n.download_queue,
             onPressed: () async {
+              DownloadGate.instance.setPaused(false);
               for (final entry in entries) {
                 final chapter = entry.chapter.value;
                 if (chapter != null) {
@@ -302,12 +303,17 @@ class _DownloadQueueScreenState extends ConsumerState<DownloadQueueScreen> {
 
 /// Pauses the queue after the download in progress, or resumes it.
 class _PauseAction extends StatelessWidget {
-  const _PauseAction();
+  const _PauseAction({this.onlyPaused = false});
+
+  /// An empty queue has nothing to pause, but can still be paused.
+  final bool onlyPaused;
 
   @override
   Widget build(BuildContext context) => ValueListenableBuilder<bool>(
     valueListenable: downloadsPaused,
-    builder: (context, paused, _) => IconButton(
+    builder: (context, paused, _) => onlyPaused && !paused
+        ? const SizedBox.shrink()
+        : IconButton(
       tooltip: paused ? tr('Tiếp tục') : tr('Tạm dừng'),
       icon: Icon(
         paused ? Icons.play_circle_outline : Icons.pause_circle_outline,

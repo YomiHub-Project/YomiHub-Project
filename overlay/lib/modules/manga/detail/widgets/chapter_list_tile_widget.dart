@@ -13,6 +13,7 @@ import 'package:mangayomi/models/manga.dart';
 import 'package:mangayomi/models/settings.dart';
 import 'package:mangayomi/providers/l10n_providers.dart';
 import 'package:mangayomi/utils/date.dart';
+import 'package:mangayomi/utils/log/logger.dart';
 import 'package:mangayomi/utils/extensions/build_context_extensions.dart';
 import 'package:mangayomi/utils/extensions/chapter_extensions.dart';
 import 'package:mangayomi/utils/extensions/string_extensions.dart';
@@ -74,7 +75,14 @@ class ChapterListTileWidget extends ConsumerWidget {
             : swipeEndAction;
         // Read and bookmark change the chapter before it is saved: the row
         // shows it now and snaps back without waiting for the save.
-        unawaited(_performSwipeAction(action, context, ref));
+        unawaited(
+          _performSwipeAction(action, context, ref).catchError((Object e) {
+            AppLogger.log(
+              '[Chương] Không thực hiện được thao tác vuốt: $e',
+              logLevel: LogLevel.error,
+            );
+          }),
+        );
         redraw?.call(() {});
         return false; // Don't dismiss, snap back
       },
@@ -392,7 +400,7 @@ class ChapterListTileWidget extends ConsumerWidget {
       case ChapterSwipeAction.toggleBookmark:
         final chap = chapter;
         chap.isBookmarked = !chap.isBookmarked!;
-        chapterRepository.save(chap);
+        await chapterRepository.save(chap);
         break;
       case ChapterSwipeAction.toggleRead:
         final chap = chapter;
@@ -400,7 +408,7 @@ class ChapterListTileWidget extends ConsumerWidget {
         if (!chap.isRead!) {
           chap.lastPageRead = "1";
         }
-        chapterRepository.save(chap);
+        await chapterRepository.save(chap);
         break;
       case ChapterSwipeAction.download:
         final download = downloadRepository.getByChapterId(chapter.id);

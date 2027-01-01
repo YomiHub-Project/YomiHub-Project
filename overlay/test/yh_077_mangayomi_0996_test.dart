@@ -1,3 +1,5 @@
+import 'package:mangayomi/yomihub/playbooks/playbooks_host_wiring.dart';
+import 'package:yomihub_plugin_play_books/yomihub_plugin_play_books.dart';
 import 'dart:io';
 
 import 'package:flutter_test/flutter_test.dart';
@@ -90,5 +92,12 @@ void main() {
   test('the bookshelf keeps its data box and route', () {
     expect(BookshelfStore.boxName, 'yomihub_bookshelf');
     expect(BookshelfStore.route, '/bookshelf');
+  });
+
+  test('the Play Books plugin knows whether this is a TV', () {
+    // 0.7.7: the first version of the wiring asked itself and never returned.
+    configureYomiPlayBooksHost();
+    expect(PlayBooksHostRegistry.current.isTv, isFalse);
+    expect(YomiPlayBooks.enabled, isTrue);
   });
 }

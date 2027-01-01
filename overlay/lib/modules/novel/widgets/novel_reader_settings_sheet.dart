@@ -686,6 +686,11 @@ class GeneralSettingsTab extends ConsumerWidget {
                   value: YomiPrefs.novelAutoNextChapter,
                   onChanged: (v) => YomiPrefs.novelAutoNextChapter = v,
                 ),
+                _SwitchListTileSetting(
+                  title: tr('Chữ dọc kiểu Nhật (chế độ cuộn)'),
+                  value: YomiPrefs.novelVerticalText,
+                  onChanged: (v) => YomiPrefs.novelVerticalText = v,
+                ),
               ],
             ),
           ),

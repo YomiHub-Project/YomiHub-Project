@@ -130,10 +130,12 @@ void main() {
 
   group('U4 – công tắc ngay trong "Bật/Tắt tính năng & Nguồn mở rộng"', () {
     test('both tiles carry a real Switch wired to the on/off logic', () {
-      final pb = _read('lib/yomihub/playbooks/playbooks_toggle.dart');
+      final pb = _read('packages/yomihub_plugin_play_books/lib/src/playbooks_toggle.dart');
       expect(pb, contains("ValueKey('playBooksSwitch')"));
-      expect(pb, contains('onChanged: (v) => YomiPlayBooks.setEnabled(ref, v)'));
-      expect(pb, contains("YomiPrefs.set('playBooksEnabled', on)"));
+      expect(pb, contains('onChanged: setEnabled'));
+      final pbWiring = _read('lib/yomihub/playbooks/playbooks_host_wiring.dart');
+      expect(pbWiring, contains('setPlayBooksEnabled(ref, v)'));
+      expect(pbWiring, contains("YomiPrefs.set('playBooksEnabled', on)"));
       final bo = _read('packages/yomihub_plugin_booru/lib/src/booru_settings_screen.dart');
       expect(bo, contains("ValueKey('booruSwitch')"));
       expect(bo, contains('onChanged: setEnabled'));

@@ -4,7 +4,7 @@ import 'package:mangayomi/yomihub/net/extra_roots.dart';
 import 'package:mangayomi/yomihub/perf/perf_watchdog.dart';
 import 'package:mangayomi/yomihub/library/source_attribution.dart';
 import 'package:mangayomi/yomihub/browser/webview_safe.dart';
-import 'package:mangayomi/yomihub/playbooks/playbooks_toggle.dart';
+import 'package:yomihub_plugin_play_books/yomihub_plugin_play_books.dart';
 import 'package:mangayomi/yomihub/update/update_cleanup.dart';
 import 'package:mangayomi/yomihub/ireader/ireader_bridge.dart';
 import 'dart:async';
@@ -104,6 +104,7 @@ import 'package:mangayomi/modules/more/settings/appearance/providers/app_ui_scal
 import 'package:mangayomi/yomihub/notify/notification_center.dart';
 import 'package:mangayomi/yomihub/bookshelf/bookshelf_host_wiring.dart';
 import 'package:mangayomi/yomihub/booru/booru_host_wiring.dart';
+import 'package:mangayomi/yomihub/playbooks/playbooks_host_wiring.dart';
 
 late Isar isar;
 DiscordRPC? discordRpc;
@@ -236,6 +237,7 @@ void main(List<String> args) async {
       // 0.7.7: wire host services for the personal bookshelf plugin before first frame.
       configureYomiBookshelfHost();
       configureYomiBooruHost();
+      configureYomiPlayBooksHost();
       try {
         isar = await storage.initDB(null, inspector: kDebugMode);
       } catch (e, st) {
