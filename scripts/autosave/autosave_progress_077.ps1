@@ -11,7 +11,31 @@ Set-Location $root
 $env:Path = 'C:\Program Files\Git\cmd;' + $env:Path
 $log = Join-Path $root 'logs\autosave_077.txt'
 function L($m){ Add-Content $log ("{0:dd/MM HH:mm:ss} [b] {1}" -f (Get-Date), $m) -Encoding UTF8 }
-$paths = @('TECHNICAL_UPDATE_NOTES.md','README.md','AGENTS.md','BUILDING.md','.gitignore','A.I Brain - Second Brain','overlay','docs','scripts','tizen')
+# Goi git qua tien trinh co console an RIENG (CreateNoWindow) va gioi han thoi gian.
+# 01/01/2027: phien Claude dong -> conhost cua autosave mat -> `& git` thoat ngay 0xC0000142, khong in gi; autosave van "song" nhung khong luu duoc.
+$env:GIT_TERMINAL_PROMPT = '0'; $env:GCM_INTERACTIVE = 'never'
+$script:gExit = 0; $script:gErr = ''; $script:gitFail = 0
+function G([string[]]$a, [int]$sec = 60, [string]$dir = $root){
+  $i = New-Object Diagnostics.ProcessStartInfo 'C:\Program Files\Git\cmd\git.exe'
+  $i.Arguments = ($a | ForEach-Object { if($_ -match '[\s"]'){ '"' + ($_ -replace '"','\"') + '"' } else { $_ } }) -join ' '
+  $i.WorkingDirectory = $dir; $i.UseShellExecute = $false; $i.CreateNoWindow = $true
+  $i.RedirectStandardInput = $true; $i.RedirectStandardOutput = $true; $i.RedirectStandardError = $true
+  $i.StandardOutputEncoding = [Text.Encoding]::UTF8; $i.StandardErrorEncoding = [Text.Encoding]::UTF8
+  $q = [Diagnostics.Process]::Start($i); $q.StandardInput.Close()
+  $o = $q.StandardOutput.ReadToEndAsync(); $e = $q.StandardError.ReadToEndAsync()
+  if(-not $q.WaitForExit($sec * 1000)){
+    $script:gExit = 124; $script:gErr = "qua $sec giay"
+    try { $q.Kill() } catch {}
+    GitAlert ("git {0} dung qua {1} giay" -f $a[0], $sec); return
+  }
+  $q.WaitForExit(); $script:gExit = $q.ExitCode; $script:gErr = $e.Result.Trim()
+  $t = $o.Result.TrimEnd("`r","`n"); if($t){ $t -split "`r?`n" }
+}
+function GitAlert($m){
+  $script:gitFail++; L "LOI GIT (lan $($script:gitFail)): $m"; W "STALL GIT: $m"
+  Set-Content (Join-Path $root 'jobs\ALERT_STALL_077.txt') ("{0:dd/MM HH:mm:ss} TU LUU KHONG DAY DUOC: {1}`r`nClaude: kiem gio commit cuoi tren origin/wip/0.7.7, xu ly roi xoa tep nay." -f (Get-Date), $m) -Encoding UTF8
+}
+$paths = @('TECHNICAL_UPDATE_NOTES.md','README.md','AGENTS.md','BUILDING.md','.gitignore','A.I Brain - Second Brain','overlay','docs','scripts','tizen','tests/0.7.7/TEST_PLAN_077.md')
 $agentDirs = @('audit\audit-0.7.7\antigravity','audit\audit-0.7.7\copilot','audit\audit-0.7.7\coordination')
 $snapRoot = Join-Path $root 'audit\audit-0.7.7\backup\autosave'
 New-Item -ItemType Directory -Force $snapRoot | Out-Null
@@ -84,20 +108,25 @@ while((Get-Date) -lt $end){
   $stamp = Get-Date -Format 'yyyyMMdd_HHmm'
   # 1) Claude - commit + push
   try {
-    if((& git branch --show-current) -ne $branch){ L "khong o nhanh $branch - bo qua commit" }
+    $cur = G @('branch','--show-current')
+    if($script:gExit -ne 0){ GitAlert "branch exit $($script:gExit) $($script:gErr)" }
+    elseif($cur -ne $branch){ L "khong o nhanh $branch - bo qua commit" }
     elseif(Test-Path (Join-Path $root '.git\index.lock')){ L 'index.lock dang ton tai - bo qua luot commit' }
     else {
       $ex = $paths | Where-Object { Test-Path (Join-Path $root $_) }
-      & git add -A -- $ex 2>&1 | Out-Null
-      & git reset -q -- 'audit/audit-0.5.6/coordination/BUILD_LOCK.txt' 'secrets' 2>&1 | Out-Null
-      & git reset -q -- 'A.I Brain - Second Brain/11_project_handover_process_quy_trinh_ban_giao_du_an.md' 2>&1 | Out-Null
-      $staged = & git diff --cached --name-only
-      if($staged -and ((& git diff --cached -U0) | Where-Object { $_ -match '^\+' -and $_ -match $secretRx } | Select-Object -First 1)){ & git reset -q 2>&1 | Out-Null; L 'CANH BAO: nghi co bi mat trong thay doi - KHONG commit'; $staged = $null }
+      G (@('add','-A','--') + $ex) 120 | Out-Null
+      if($script:gExit -ne 0){ GitAlert "add exit $($script:gExit) $($script:gErr)" }
+      G @('reset','-q','--','audit/audit-0.5.6/coordination/BUILD_LOCK.txt','secrets') | Out-Null
+      G @('reset','-q','--','A.I Brain - Second Brain/11_project_handover_process_quy_trinh_ban_giao_du_an.md') | Out-Null
+      $staged = G @('diff','--cached','--name-only')
+      if($staged -and ((G @('diff','--cached','-U0')) | Where-Object { $_ -match '^\+' -and $_ -match $secretRx } | Select-Object -First 1)){ G @('reset','-q') | Out-Null; L 'CANH BAO: nghi co bi mat trong thay doi - KHONG commit'; $staged = $null }
       if($staged){
         $n = @($staged).Count
-        & git commit -q -m ("wip(0.7.7): tu luu tien do {0:dd/MM HH:mm} ({1} tep)" -f (Get-Date), $n) -m "Co-Authored-By: Claude Opus 5.6 <noreply@anthropic.com>" 2>&1 | Out-Null
-        if($doPush){ $p = & git push -q origin "HEAD:refs/heads/$branch" 2>&1 } else { $p = '(push tat)' }
-        L ("claude: commit {0} tep, push exit {1} {2}" -f $n, $LASTEXITCODE, "$p")
+        $msg = "wip(0.7.7): tu luu tien do {0:dd/MM HH:mm} ({1} tep)" -f (Get-Date), $n
+        G @('commit','-q','-m',$msg,'-m','Co-Authored-By: Claude Opus 5.6 <noreply@anthropic.com>') | Out-Null
+        if($script:gExit -ne 0){ GitAlert "commit exit $($script:gExit) $($script:gErr)" }
+        if($doPush){ G @('push','-q','origin',"HEAD:refs/heads/$branch") 180 | Out-Null; $p = $script:gErr; if($script:gExit -ne 0){ GitAlert "push exit $($script:gExit) $p" } } else { $p = '(push tat)' }
+        L ("claude: commit {0} tep, push exit {1} {2}" -f $n, $script:gExit, "$p")
       } else { L 'claude: khong co thay doi' }
     }
   } catch { L "LOI commit: $_" }
@@ -127,14 +156,14 @@ while((Get-Date) -lt $end){
   try {
     if(Test-Path (Join-Path $ext '.git')){
       Push-Location $ext
-      $patch = (& git diff HEAD 2>$null) -join "`n"
-      $head = (& git log --oneline -1 2>$null)
+      $patch = (G @('diff','HEAD') 60 $ext) -join "`n"
+      $head = (G @('log','--oneline','-1') 60 $ext)
       $sigp = "$head|$($patch.Length)|$($patch.GetHashCode())"
       if($sigp -ne $lastPatch){
         $dst = Join-Path $snapRoot $stamp
         New-Item -ItemType Directory -Force $dst | Out-Null
         if($patch.Length -gt 0){ [IO.File]::WriteAllText((Join-Path $dst 'extension_repo_uncommitted.patch'), $patch, (New-Object Text.UTF8Encoding $false)) }
-        (& git log --oneline -15 2>$null) | Set-Content (Join-Path $dst 'extension_repo_log.txt') -Encoding UTF8
+        (G @('log','--oneline','-15') 60 $ext) | Set-Content (Join-Path $dst 'extension_repo_log.txt') -Encoding UTF8
         $lastPatch = $sigp
         L ("extrepo: HEAD {0}, patch {1} ky tu" -f $head, $patch.Length)
       } else { L 'extrepo: khong doi' }
