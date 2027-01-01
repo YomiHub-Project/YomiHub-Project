@@ -63,6 +63,7 @@ Chủ dự án yêu cầu tạo và duy trì tài liệu này ngày 25/10/2026. 
   - *PR 13:* `/yh_seg` trong `chunk_proxy.dart` nhận danh sách HLS theo nội dung, cho địa chỉ không có `.m3u8` (pl.vlogphim.net).
   - *PR 14:* giữ đúng tiếng và phụ đề khi chọn luồng (`film_language.dart`). 117 bài về phim, phụ đề, âm thanh, tải đạt lúc 20:52.
   - *PR 16:* phim đã lưu với địa chỉ WebView cũ tự dò lại trang đúng (`manga_web_url.dart`). *PR 17:* mở tập chưa tải khi không có mạng thì báo rõ lý do.
+  - *WebView của phim hợp nhất (02/01/2027):* hợp nhất nhiều nguồn rồi chọn nguồn thứ hai ở "Nguồn đọc", nút WebView vẫn mở trang của nguồn đầu. `mangaWebPage` lấy nguồn và địa chỉ của nguồn đang chọn từ `ChapterOrigins`; chưa chọn hoặc nguồn đó đã bị gỡ thì dùng nguồn chính. Bài thử nằm trong `yh_039_merge_test.dart`.
   - *Phụ đề HLS tải kèm phim (`hls_subtitles.dart`, `m3u8_downloader.dart`):* giải mã AES-128; tải đúng khoảng byte (`EXT-X-BYTERANGE`), kể cả khi máy chủ bỏ qua `Range`; chỉ lấy nhóm phụ đề của chất lượng đang dùng; danh sách gốc lồng nhau vẫn lấy được phụ đề; đồng hồ MPEGTS 33-bit quay về 0 không làm lệch giờ. Kiểm thử: `yh_077_hls_subtitle_parts_test.dart` (đạt, 02/01/2027).
   - *Khác:* "Xem thêm" của Lịch sử xem mở đúng thẻ; màn chi tiết không in "Error: search: …".
   - *Kiểm thử tới 15:13:* 76, 140 và 82 kiểm thử theo nhóm đạt. Chưa chạy trọn bộ, chưa thử trên thiết bị.
