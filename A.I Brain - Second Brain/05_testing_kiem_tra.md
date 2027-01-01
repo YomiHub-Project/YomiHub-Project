@@ -87,3 +87,11 @@
 - **Danh sách tiện ích chờ cập nhật:** mỗi hàng có hai nút, trái là cập nhật, phải là gỡ. Trên Note 9 nút cập nhật ở x≈1048; bấm nhầm bên phải thì hộp "Gỡ tiện ích" hiện ra, chọn Hủy.
 - **Samsung TV, phát thử bằng thẻ `<video>` riêng:** khung hình phải nằm trong màn hình. Đặt ngoài màn hình thì TV báo đã tải đủ nhưng đồng hồ phim đứng yên, dễ kết luận sai là phim hỏng (02/01/2027).
 - **Âm lượng khi thử trên Note 9 (chủ dự án xác nhận 01/01/2027 23:23):** thang âm lượng media là 0–15; nấc 1 thực tế là tắt âm, nấc 2 là mức nhỏ nhất còn nghe được. Khi thử luôn đặt nấc 2: `adb shell media volume --stream 3 --set 2`, kiểm lại bằng `--get`. Chỉ đổi âm lượng media, không đổi chuông và báo thức.
+
+### Kinh nghiệm thử trên điện thoại (02/01/2027)
+- Biểu tượng đổi trạng thái không có nghĩa là đã tải xong: phải xem tệp và dung lượng.
+- Trước khi kết luận lỗi do một nguyên nhân, làm đối chứng đúng cùng máy chủ. "Thử lại" có thể đi máy chủ khác.
+- Xem ứng dụng đang treo ở máy chủ nào: đọc `/proc/net/tcp` và `/proc/net/tcp6` theo uid của ứng dụng, so địa chỉ với kết quả phân giải tên.
+- Kịch bản chạm phải dừng ngay khi không thấy nhãn, không chạm tiếp theo toạ độ đoán.
+- Bàn phím Telex đổi chữ khi gõ qua adb ("doraemon" thành "dỏaemon"): chọn từ không bị đổi.
+- Màn hình khoá không mật khẩu: `wm dismiss-keyguard`. Có mật khẩu thì dừng, nhờ chủ máy mở.

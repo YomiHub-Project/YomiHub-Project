@@ -170,3 +170,15 @@ Chưa thử 0.7.12 trên Note 9 và Windows.
 | Như trên, "Nguồn đọc" là AVSub | Máy ảo Android 14 | ĐẠT: `animevietsub.zone/phim/mizu-zokusei-no-mahoutsukai-a5685/` |
 | AVSub, máy chủ BiliBili, phụ đề đưa thẳng nội dung (Shinja Zero tập 10) | Note 9 | ĐẠT: phim 1.419,96 giây, 360p, phụ đề tiếng Việt 332 câu |
 | Bấm tải rồi ra nền ngay | Note 9 | KHÔNG đạt: quay lại ứng dụng thì trang không tự phát, 75 giây sau báo lỗi. Sửa lần 2: chờ ứng dụng hiện rồi mới mở trang, và tải lại trang khi quay lại; chờ bản thử 11 |
+
+**Bản thử 11 và 12 (02/01/2027, Note 9):**
+
+| Bài thử | Bản | Kết quả |
+|---|---|---|
+| Bấm tải rồi ra nền ngay, tập 09 (AVSub) | 11 | KHÔNG đạt: quay lại, trang mở lại 75 giây vẫn không có phim |
+| Cùng tập, bấm "Thử lại" khi ứng dụng đang mở | 11 | ĐẠT: 121.308.267 byte từ BiliBili |
+| Tải thường tập 08 | 11 | ĐẠT: 283.751.596 byte |
+| Bấm tải rồi ra nền ngay, tập 07 (máy chủ HLS) | 12 | ĐẠT: 254.796.776 byte, xong ngay khi ở nền |
+| Bấm tải rồi ra nền ngay, tập 09 | 12 | ĐẠT: quay lại thì tự tải lại, 121.308.267 byte |
+| RoPhim, Conan 26 (Vietsub + Lồng Tiếng) | 11, 12 | KHÔNG đạt: 3/3 lần chờ 120 giây rồi báo lỗi. Nguyên nhân: giới hạn thời gian của tiện ích không tới lớp mạng; vsmov.com nhận kết nối rồi im lặng. Đã sửa mã, chờ bản thử 13 |
+| Quay lại từ "Đề xuất"/"Thứ tự xem" | 11 | Một lần phải lùi khoảng 15 lần; thử lại có kiểm soát 1 lần thì bình thường. Chưa rõ nguyên nhân |

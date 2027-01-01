@@ -457,3 +457,8 @@ un_058_main.ps1) cần hỗ trợ tham số lọc bước (-RunSteps) kết hợ
 - **Một thông báo lỗi có nhiều cửa ra (02/01/2027):** mất mạng có thể lộ ra ở màn "không có máy chủ" hoặc trong khung của trình phát, tuỳ danh sách máy chủ còn nhớ hay không. Thử cả khi vừa xem tập đó lẫn khi mở lần đầu.
 - **`Track.file` của phụ đề có thể là địa chỉ hoặc chính nội dung phụ đề.** Chỗ nào dùng nó cũng phải xét cả hai (0.7.7: trình tải HLS đã xét, trình tải MP4 thì chưa). Phụ đề hỏng không được làm mất phim đã tải.
 - **Android hoãn mở phim trong WebView khi ứng dụng ở nền, nếu trang đó chưa phát gì.** Hạn chờ phải trừ thời gian ở nền; phim đã phát thì vẫn chạy tiếp ở nền.
+
+### Giới hạn thời gian và máy chủ "nối được nhưng im lặng" (02/01/2027)
+- Nhà mạng có thể cho nối TCP rồi bỏ rơi bước sau. `connectTimeout` không cắt được trường hợp này, phải có giới hạn tổng.
+- Tham số giới hạn phải được kiểm tận lớp cuối (Rust). Bài thử chạy trên Windows dùng lớp mạng khác nên không lộ lỗi.
+- Trang mở lúc ứng dụng ở nền có thể không phát phim cả sau khi quay lại; làm lại từ đầu, gồm cả danh sách máy chủ, mới chắc.

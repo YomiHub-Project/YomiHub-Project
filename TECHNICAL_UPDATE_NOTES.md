@@ -4859,3 +4859,7 @@ Yêu cầu chủ dự án (16:46): log `logs (13).txt` (16–21/11, 3.136 dòng)
   - `more_screen.dart`: thêm `showEbookPdfEntry => !isTv`; màn Thêm chỉ hiện mục khi giá trị này đúng. `isTv` gồm `IS_TV_BUILD` và cả máy TV chạy APK điện thoại.
   - `reader_hub_screen.dart`: nếu ai mở thẳng `/ebookPdf` trên TV thì chỉ hiện "Tính năng này không có trên bản TV". Đây là lối vào duy nhất; Tizen không có tính năng này.
   - Test `overlay/test/yh_0610_tv_ebook_test.dart` (2 ca) cùng `yh_069_fixes_test.dart`: 10/10 đạt. `dart analyze` không có lỗi mới; còn 1 cảnh báo cũ `unnecessary_non_null_assertion` ở `more_screen.dart:47`.
+
+- 0.7.7, tải phim khi rời ứng dụng: `AwayWatch` (`lib/yomihub/player/away_watch.dart`) nhớ việc ứng dụng rời màn hình trong lúc tìm phim. Lần tải hỏng như vậy không bị đánh dấu lỗi mà chờ người dùng quay lại, lấy lại danh sách máy chủ và làm lại đúng một lần (`_downloadOnce`). Chỉ áp dụng cho phim trên Android/iOS; hết chỗ trống, phim DRM và huỷ tải vẫn báo ngay.
+- 0.7.7, giới hạn thời gian yêu cầu: `ClientSettings.timeout` của rhttp trước đây không được chuyển xuống phần Rust, nên `new Client({timeout: n})` của tiện ích vô tác dụng. Nay được gộp vào `timeoutSettings`.
+- 0.7.7, lỗi hết giờ không có lời giải thích ("Future not completed") hiện thành câu dễ hiểu (`readableError`).
