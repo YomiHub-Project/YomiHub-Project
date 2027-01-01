@@ -635,7 +635,7 @@ void main() {
       // 0.5.7: the same rule through YomiResumePolicy.persistBlocker
       expect(playerSrc, contains("if (blocker == 'live' || blocker == 'unresolved')"));
       expect(playerSrc, contains('live: _yhLiveStream,\n      natureResolved: _yhSourceNatureResolved,'));
-      final policySrc = _read('lib/yomihub/player/resume_policy.dart');
+      final policySrc = _read('packages/yomihub_plugin_player/lib/src/resume_policy.dart');
       expect(policySrc, contains("if (live) return 'live';"));
       expect(policySrc, contains("if (!natureResolved) return 'unresolved';"));
 

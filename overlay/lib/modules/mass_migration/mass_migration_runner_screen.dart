@@ -6,6 +6,7 @@ import 'package:mangayomi/eval/model/m_manga.dart';
 import 'package:mangayomi/models/source.dart';
 import 'package:mangayomi/modules/mass_migration/models/mass_migration_models.dart';
 import 'package:mangayomi/modules/mass_migration/services/mass_migration_service.dart';
+import 'package:mangayomi/modules/mass_migration/widgets/mass_migration_resolved_item_card.dart';
 import 'package:mangayomi/modules/mass_migration/widgets/mass_migration_widgets.dart';
 import 'package:mangayomi/providers/l10n_providers.dart';
 import 'package:mangayomi/services/get_detail.dart';
@@ -196,7 +197,15 @@ class _MassMigrationRunnerScreenState
                   horizontal: 16,
                   vertical: 6,
                 ),
-                child: _buildResolvedItemCard(context, item, index),
+                child: MassMigrationResolvedItemCard(
+                  item: item,
+                  index: index,
+                  sourceGroup: widget.sourceGroup,
+                  destinationSource: widget.destinationSource,
+                  isLoadingCandidate: _loadingCandidateIndexes.contains(index),
+                  onShouldMigrateChanged: (v) => _updateShouldMigrate(index, v),
+                  onPickAnotherCandidate: () => _pickAnotherCandidate(index),
+                ),
               );
             },
           ),
@@ -443,129 +452,6 @@ class _MassMigrationRunnerScreenState
             label: Text(l10n.mass_migration_exit),
           ),
         ],
-      ),
-    );
-  }
-
-  Widget _buildResolvedItemCard(
-    BuildContext context,
-    MassMigrationResolvedItem item,
-    int index,
-  ) {
-    final l10n = context.l10n;
-    final destinationChapterNames =
-        item.destinationPreview?.chapters
-            ?.map(
-              (chapter) => chapter.name ?? l10n.mass_migration_unknown_chapter,
-            )
-            .toList() ??
-        const <String>[];
-    final sourceChapterNames = item.sourceItem.chapters
-        .map((chapter) => chapter.name ?? l10n.mass_migration_unknown_chapter)
-        .toList();
-
-    return Card(
-      child: Padding(
-        padding: const EdgeInsets.all(16),
-        child: Column(
-          crossAxisAlignment: CrossAxisAlignment.start,
-          children: [
-            Row(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                MassMigrationCover(
-                  libraryItem: item.sourceItem,
-                  source: widget.sourceGroup.source,
-                ),
-                const SizedBox(width: 12),
-                const Icon(Icons.arrow_forward_rounded),
-                const SizedBox(width: 12),
-                MassMigrationCover(
-                  remoteItem: item.selectedCandidate,
-                  source: widget.destinationSource,
-                ),
-                const SizedBox(width: 12),
-                Expanded(
-                  child: Column(
-                    crossAxisAlignment: CrossAxisAlignment.start,
-                    children: [
-                      Text(
-                        item.sourceItem.name ??
-                            l10n.mass_migration_unknown_title,
-                        style: Theme.of(context).textTheme.titleMedium,
-                      ),
-                      const SizedBox(height: 6),
-                      Text(
-                        item.hasMatch
-                            ? (item.selectedCandidate?.name ??
-                                  l10n.mass_migration_unknown_match)
-                            : l10n.mass_migration_no_destination_match,
-                      ),
-                      const SizedBox(height: 6),
-                      Text(
-                        [
-                          l10n.mass_migration_source_chapter_count(
-                            item.sourceItem.chapters.length,
-                          ),
-                          l10n.mass_migration_destination_chapter_count(
-                            destinationChapterNames.length,
-                          ),
-                          if ((item.searchResult.usedQuery ?? '').isNotEmpty)
-                            l10n.mass_migration_query(
-                              item.searchResult.usedQuery!,
-                            ),
-                        ].join(' • '),
-                      ),
-                    ],
-                  ),
-                ),
-              ],
-            ),
-            if ((item.errorMessage ?? '').isNotEmpty) ...[
-              const SizedBox(height: 8),
-              Text(item.errorMessage!),
-            ],
-            const SizedBox(height: 12),
-            Row(
-              children: [
-                ChoiceChip(
-                  label: Text(l10n.mass_migration_skip),
-                  selected: !item.shouldMigrate,
-                  onSelected: (_) => _updateShouldMigrate(index, false),
-                ),
-                const SizedBox(width: 8),
-                ChoiceChip(
-                  label: Text(l10n.migrate),
-                  selected: item.shouldMigrate,
-                  onSelected: item.canMigrate
-                      ? (_) => _updateShouldMigrate(index, true)
-                      : null,
-                ),
-                const Spacer(),
-                if (item.searchResult.candidates.length > 1)
-                  TextButton(
-                    onPressed: _loadingCandidateIndexes.contains(index)
-                        ? null
-                        : () => _pickAnotherCandidate(index),
-                    child: Text(
-                      _loadingCandidateIndexes.contains(index)
-                          ? l10n.mass_migration_loading
-                          : l10n.mass_migration_choose_another_result,
-                    ),
-                  ),
-              ],
-            ),
-            const SizedBox(height: 8),
-            MassMigrationChapterSection(
-              title: l10n.mass_migration_source_chapters,
-              chapters: sourceChapterNames,
-            ),
-            MassMigrationChapterSection(
-              title: l10n.mass_migration_destination_chapters,
-              chapters: destinationChapterNames,
-            ),
-          ],
-        ),
       ),
     );
   }

@@ -125,6 +125,7 @@ class _YomiShortsScreenState extends ConsumerState<YomiShortsScreen> {
   final List<Player> _players = [];
   final List<VideoController> _controllers = [];
   final List<int> _loaded = [-1, -1];
+  int _preloadRun = 0;
   // 0.5.3: media opened through a proxy (retried directly on error)
   final Map<Player, Media> _proxiedMedia = {};
   final Map<Player, String> _tempMediaFiles = {};
@@ -497,12 +498,15 @@ class _YomiShortsScreenState extends ConsumerState<YomiShortsScreen> {
   /// Loads the clip after [index]. 0.7.7: adverts and photo posts in a TikTok
   /// feed have no film; they leave the feed before the viewer gets to them.
   Future<void> _preloadNext(int index) async {
-    for (var skipped = 0; skipped < 5; skipped++) {
+    final run = ++_preloadRun;
+    for (var skipped = 0; skipped < 8; skipped++) {
+      final next = index + 1 < _clips.length ? _clips[index + 1] : null;
       try {
         await _load(1, index + 1);
       } catch (_) {}
-      if (!mounted || _index != index || index + 1 >= _clips.length) return;
-      if (!_clips[index + 1].noStream) return;
+      if (!mounted || _index != index || run != _preloadRun) return;
+      if (next == null || index + 1 >= _clips.length) return;
+      if (!identical(_clips[index + 1], next) || !next.noStream) return;
       // Already being swiped to: leave it, the clip says what is wrong.
       if (_pages.hasClients && ((_pages.page ?? 0) - index).abs() > 0.01) return;
       setState(() => _clips.removeAt(index + 1));

@@ -208,18 +208,35 @@ class _NovelWebViewState extends ConsumerState<NovelWebView>
       final pos = _scrollController.position;
       if (!_yhVertical && _yhAppended.isNotEmpty) {
         // Back to the joined chapters: go to the one that was being read.
-        final ro = _yhSectionKeys[_yhCurrentSection].currentContext
-            ?.findRenderObject();
-        if (ro is! RenderBox || !ro.attached || !ro.hasSize) return;
-        final h = max(0.0, ro.size.height - pos.viewportDimension);
-        final top = pos.pixels + ro.localToGlobal(Offset.zero).dy;
-        _scrollController.jumpTo(
-          (top + part * h).clamp(0.0, pos.maxScrollExtent),
-        );
+        _yhBackToSection(_yhCurrentSection, part);
         return;
       }
       _scrollController.jumpTo(part * pos.maxScrollExtent);
     });
+  }
+
+  /// Scrolls to [part] of joined chapter [section]. Chapters further down are
+  /// only laid out when they come near the screen, hence the steps.
+  void _yhBackToSection(int section, double part, [int step = 0]) {
+    if (!mounted || _yhVertical || !_scrollController.hasClients) return;
+    if (section >= _yhSectionKeys.length) return;
+    final pos = _scrollController.position;
+    final ro = _yhSectionKeys[section].currentContext?.findRenderObject();
+    if (ro is! RenderBox || !ro.attached || !ro.hasSize) {
+      if (step >= 30) return;
+      _scrollController.jumpTo(pos.maxScrollExtent);
+      WidgetsBinding.instance.addPostFrameCallback(
+        (_) => _yhBackToSection(section, part, step + 1),
+      );
+      return;
+    }
+    final view = pos.context.storageContext.findRenderObject();
+    final viewTop = view is RenderBox && view.hasSize
+        ? view.localToGlobal(Offset.zero).dy
+        : 0.0;
+    final top = pos.pixels + ro.localToGlobal(Offset.zero).dy - viewTop;
+    final h = max(0.0, ro.size.height - pos.viewportDimension);
+    _scrollController.jumpTo((top + part * h).clamp(0.0, pos.maxScrollExtent));
   }
 
   /// Chapters appended below the opened one (continuous mode).
@@ -344,7 +361,9 @@ class _NovelWebViewState extends ConsumerState<NovelWebView>
     if (_yhVertical && _readerMode.isContinuous && _scrollController.hasClients) {
       // Vertical writing shows one chapter only.
       final pos = _scrollController.position;
-      return (pos.pixels, pos.maxScrollExtent);
+      final end = pos.maxScrollExtent;
+      if (end <= 0) return (1, 1);
+      return (pos.pixels.clamp(0.0, end), end);
     }
     if (_yhAppended.isEmpty || !_scrollController.hasClients) {
       return (offset, maxOffset);
