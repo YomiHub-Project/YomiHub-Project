@@ -119,11 +119,15 @@
       var own = proto[name];
       proto[name] = function (n) {
         var self = this, args = arguments, url;
+        /* the page runs while it is written, before webclean.js has had its first look at it */
+        if (n && /^(SCRIPT|IFRAME)$/i.test(n.tagName) && root.YumiClean && root.YumiClean.isAd(n.src)) {
+          win.setTimeout(function () { try { n.dispatchEvent(new win.Event('error')); } catch (e) {} }, 0);
+          return n;
+        }
         if (!n || String(n.tagName).toUpperCase() !== 'SCRIPT' || n.__yhLow || !isScript(n)) return own.apply(self, args);
         url = n.getAttribute('src') ? n.src : '';
         if (!url && parses(n.text)) return own.apply(self, args);
         if (url && !/^https?:/i.test(url)) return own.apply(self, args);
-        if (url && root.YumiClean && root.YumiClean.isAd(url)) return own.apply(self, args);
         n.__yhLow = true;
         function put(code) {
           if (code !== null && (url || code !== n.text)) { n.removeAttribute('src'); n.text = named(code, url); }

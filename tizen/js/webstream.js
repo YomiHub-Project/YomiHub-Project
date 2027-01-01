@@ -18,7 +18,8 @@
   function locked(text) {
     return /#EXT-X-(SESSION-)?KEY:[^\n]*(SAMPLE-AES|com\.(apple|widevine|microsoft)|urn:uuid)/i.test(text);
   }
-  function resolve(ref, base) { try { return new root.URL(ref, base || undefined).href; } catch (e) { return ''; } }
+  /* Chromium 47 takes a given "undefined" for a base address, and refuses it */
+  function resolve(ref, base) { try { return (base ? new root.URL(ref, base) : new root.URL(ref)).href; } catch (e) { return ''; } }
   /* best quality of a master list; null for a list of parts */
   function variant(text, base) {
     var lines = text.split(/\r?\n/), best = null, most = -1, i, j, m;
