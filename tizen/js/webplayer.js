@@ -1,11 +1,17 @@
 /* The watch page of a source as the last server of an episode ("yhweb:" links), shown inside the player.
- * The page runs in a frame that may not open windows or replace the app. Nothing of the page's own protection is
- * removed: a page that refuses frames, asks for a check or needs a newer engine is reported as such. */
+ * The page runs in a frame that may not open windows or replace the app. The film is taken out of it to fill the screen
+ * and adverts are dealt with by js/webclean.js. Nothing of the page's own protection is removed: a page that refuses
+ * frames, asks for a check or needs a newer engine is reported as such. */
 (function (root) {
   'use strict';
 
   var STEP = 40;
   var POLL = 700;
+  var WATCH = 60;          /* looking for new documents while the page loads: an ad script has to be met before it runs */
+  var WATCH_LATER = 500;
+  var LOADING = 20000;
+  var CLIP_WAIT = 8000;
+  var SHORT = 60;          /* seconds; an advert or a trailer is shorter, a film is not */
   var HELP_AFTER = 25000;
   var DEPTH = 4;
   var cur = null;
@@ -35,38 +41,83 @@
     try { return frame.contentDocument || (frame.contentWindow && frame.contentWindow.document) || null; } catch (e) { return null; }
   }
 
-  /* the largest film on the page or in the frames inside it, with the elements that lead to it */
+  /* every document of the page that can be read */
+  function eachDoc(doc, depth, fn) {
+    var list, i;
+    if (!doc || !doc.documentElement || depth > DEPTH) return;
+    fn(doc);
+    list = doc.getElementsByTagName('iframe');
+    for (i = 0; i < list.length; i++) eachDoc(docOf(list[i]), depth + 1, fn);
+  }
+
+  function isLong(v) { return v.duration >= SHORT; }
+
+  /* the film on the page or in the frames inside it, with the elements that lead to it. What runs for a minute or more
+   * comes before a larger advert or trailer */
   function findVideo(doc, depth) {
     var best = null;
-    var size = 0;
     var list, i, r, inner;
+    function better(x) { return !best || (x.lasts !== best.lasts ? x.lasts : x.size > best.size); }
     if (!doc || depth > DEPTH) return null;
     list = doc.getElementsByTagName('video');
     for (i = 0; i < list.length; i++) {
       r = list[i].getBoundingClientRect();
-      if ((list[i].currentSrc || list[i].src || list[i].readyState) && r.width * r.height > size) { size = r.width * r.height; best = { video: list[i], chain: [list[i]] }; }
+      inner = { video: list[i], chain: [list[i]], size: r.width * r.height, lasts: isLong(list[i]) };
+      if ((list[i].currentSrc || list[i].src || list[i].readyState) && inner.size > 0 && better(inner)) best = inner;
     }
-    if (best) return best;
     list = doc.getElementsByTagName('iframe');
     for (i = 0; i < list.length; i++) {
       inner = findVideo(docOf(list[i]), depth + 1);
-      if (inner) { inner.chain.push(list[i]); return inner; }
+      if (!inner || !better(inner)) continue;
+      inner.chain.push(list[i]);
+      best = inner;
     }
-    return null;
+    return best;
   }
 
-  function fill(chain) {
-    var css = { position: 'fixed', left: '0', top: '0', width: '100%', height: '100%', 'max-width': 'none', 'max-height': 'none', margin: '0', 'z-index': '2147483000', background: '#000' };
-    var i, k;
-    for (i = 0; i < chain.length; i++) for (k in css) if (css.hasOwnProperty(k)) chain[i].style.setProperty(k, css[k], 'important');
+  /* only the film is left to see. A parent with a transform or a filter would hold it inside its own box */
+  var UP = 'transform:none!important;-webkit-transform:none!important;filter:none!important;-webkit-filter:none!important;' +
+    'perspective:none!important;contain:none!important;will-change:auto!important;clip:auto!important;-webkit-clip-path:none!important;' +
+    'opacity:1!important;overflow:visible!important;animation:none!important;transition:none!important;';
+  var FILM = 'visibility:visible!important;position:fixed!important;left:0!important;top:0!important;width:100%!important;height:100%!important;' +
+    'min-width:0!important;min-height:0!important;max-width:none!important;max-height:none!important;margin:0!important;padding:0!important;border:0!important;' +
+    'z-index:2147483647!important;background:#000!important;transform:none!important;-webkit-transform:none!important;opacity:1!important;';
+  var FILL = 'body *{visibility:hidden!important}[data-yh-fill="up"]{' + UP + '}[data-yh-fill="film"]{' + FILM + '}video[data-yh-fill="film"]{object-fit:contain!important}' +
+    'html,body{background:#000!important;overflow:hidden!important}';
+
+  function unfill(run) {
+    var i;
+    for (i = 0; i < (run.marked || []).length; i++) run.marked[i].removeAttribute('data-yh-fill');
+    for (i = 0; i < (run.sheets || []).length; i++) if (run.sheets[i].parentNode) run.sheets[i].parentNode.removeChild(run.sheets[i]);
+    run.marked = [];
+    run.sheets = [];
+  }
+  function fill(run) {
+    var i, n, st, doc;
+    unfill(run);
+    /* the last one is a frame of the page itself, not the frame of the app */
+    for (i = 0; i < run.found.chain.length; i++) {
+      n = run.found.chain[i];
+      doc = n.ownerDocument;
+      st = doc.createElement('style');
+      st.textContent = FILL;
+      (doc.head || doc.documentElement).appendChild(st);
+      run.sheets.push(st);
+      n.setAttribute('data-yh-fill', 'film');
+      run.marked.push(n);
+      for (n = n.parentNode; n && n.nodeType === 1; n = n.parentNode) { n.setAttribute('data-yh-fill', 'up'); run.marked.push(n); }
+    }
   }
 
-  function video() { return cur && cur.found ? cur.found.video : null; }
+  /* an advert in the player of the page is not the film: no place to keep, nothing to control */
+  function video() { return cur && cur.found && !cur.ad ? cur.found.video : null; }
 
   function cursor(on) {
     var c = el('player-web-cursor');
     if (!cur || !c) return;
     cur.pointer = !!on;
+    /* the pointer is for the page, so the page is shown with it */
+    if (cur.filled) { if (on) unfill(cur); else if (!cur.marked.length) fill(cur); }
     c.className = 'player-web-cursor' + (on ? '' : ' is-hidden');
     c.style.left = cur.x + 'px';
     c.style.top = cur.y + 'px';
@@ -76,11 +127,18 @@
     var run = cur;
     var v = found.video;
     var last = -1;
+    var since = Date.now();
+    if (run.filled) unfill(run);
+    run.filled = false;
     cur.found = found;
+    run.ad = !!root.YumiClean && root.YumiClean.adPlaying(v);
     /* by object: the page may take the same <video> out and put it back, which adopts it again */
     function mine() { return cur === run && run.found === found; }
     function begin() {
-      if (!mine()) return;
+      if (!mine() || run.ad) return;
+      /* a clip before the film had used up the place, and the film has come in the same or another <video> */
+      if (!run.sec && run.saved > 0 && run.placedOn < SHORT && isLong(v)) run.sec = run.saved;
+      if (run.sec > v.duration && !isLong(v)) return;  /* the place belongs to something longer */
       if (run.sec > 0 && v.duration > 1) {
         if (v.readyState < 1) return;  /* too early to move; loadedmetadata comes next */
         try { v.currentTime = Math.min(run.sec, v.duration - 1); } catch (e) {
@@ -88,6 +146,7 @@
           if (run.tries < 4) return;  /* not ready to move yet: the next tick tries again */
         }
         run.sec = 0;
+        run.placedOn = v.duration;
       } else if (v.duration === Infinity || (v.duration > 0 && v.duration <= 1)) {
         run.sec = 0;  /* live, or too short: no place to go back to. NaN waits for durationchange */
       }
@@ -96,28 +155,68 @@
     v.addEventListener('durationchange', begin);
     if (v.readyState >= 1) begin();
     v.addEventListener('timeupdate', function () {
-      if (!mine()) return;
+      if (!mine() || run.ad) return;
       if (run.sec > 0) begin();
       if (run.sec > 0) return;
-      if (!run.filled && v.currentTime > 0 && !v.paused) {
+      /* a short clip may run beside the film or before it: the page stays in view until it has lasted */
+      if (!run.filled && v.currentTime > 0 && !v.paused && (isLong(v) || Date.now() - since > CLIP_WAIT)) {
         run.filled = true;
-        fill(found.chain);
+        fill(run);
+        if (v.muted && isLong(v)) v.muted = false;  /* the sound button of the page is out of reach now */
         cursor(false);
         if (run.opts.onPlaying) run.opts.onPlaying();
       }
       if (Math.abs(v.currentTime - last) >= 1) { last = v.currentTime; run.opts.onTick(); }
     });
     v.addEventListener('pause', function () { if (mine()) run.opts.onTick(); });
-    v.addEventListener('ended', function () { if (mine()) run.opts.onEnded(); });
+    v.addEventListener('ended', function () {
+      if (!mine() || run.ad) return;
+      if (v.duration > 300) { run.opts.onEnded(); return; }
+      /* an advert ends as well, but then the film takes its place */
+      setTimeout(function () { if (mine() && !run.ad && v.ended) run.opts.onEnded(); }, isLong(v) ? 3000 : 5000);
+    });
   }
 
   /* a plain file or playlist can be played by the player of the TV; a film handed over piece by piece stays on the page */
   function offerStream(run) {
     var v = video();
     var src = v && v.currentSrc;
-    if (run.offered || !v || v.mediaKeys || !/^https?:/i.test(src || '') || v.readyState < 1) return;
+    /* a short clip may be an advert before the film: handing it over would close the page of the film */
+    if (run.offered || !v || !isLong(v) || v.mediaKeys || !/^https?:/i.test(src || '') || v.readyState < 1) return;
     run.offered = true;
     if (run.opts.onStream) run.opts.onStream(src, run.url);
+  }
+
+  function start(run, doc) {
+    var v = run.found && run.found.video;
+    if (run.filled || run.checked || Date.now() - run.at > LOADING || (v && !v.paused && !v.ended && isLong(v))) return;
+    if (v && v.paused && !v.ended && v.readyState > 1) {
+      try { var p = v.play(); if (p && p['catch']) p['catch'](function () {}); } catch (e) {}
+      return;
+    }
+    eachDoc(doc, 0, function (d) { if (!root.YumiClean.isCheck(d)) root.YumiClean.pressPlay(d); });
+  }
+
+  /* often while the page loads, then now and then for what it adds later */
+  function watch(run) {
+    var clean = root.YumiClean;
+    var v;
+    if (cur !== run || !clean) return;
+    try {
+      eachDoc(docOf(run.frame), 0, function (d) {
+        if (d.__yhClean || d.URL === 'about:blank') return;
+        /* the bridge met a browser check here: wait until the page can be told from it */
+        if ((run.checked && d.readyState === 'loading') || clean.isCheck(d)) return;
+        clean.install(d);
+      });
+      eachDoc(docOf(run.frame), 0, function (d) {
+        var list = d.getElementsByTagName('video');
+        for (var i = 0; i < list.length; i++) if (clean.adPlaying(list[i])) clean.skipAd(list[i]); else clean.adOver(list[i]);
+      });
+      v = run.found && run.found.video;
+      run.ad = !!v && clean.adPlaying(v);
+    } catch (e) {}
+    run.watcher = setTimeout(function () { watch(run); }, run.ad || Date.now() - run.at < LOADING ? WATCH : WATCH_LATER);
   }
 
   function poll(run) {
@@ -127,10 +226,20 @@
     run.access = !!(doc && doc.body && doc.URL !== 'about:blank');
     /* keys belong to the app, or Return would no longer work */
     if (document.activeElement === run.frame) { try { run.frame.blur(); root.focus(); } catch (e) {} }
-    if (run.found && !(run.found.video.ownerDocument && run.found.video.ownerDocument.defaultView && run.found.video.ownerDocument.documentElement.contains(run.found.video))) { run.found = null; run.filled = false; }
-    if (run.access && !run.found) {
+    if (run.found && !(run.found.video.ownerDocument && run.found.video.ownerDocument.defaultView && run.found.video.ownerDocument.documentElement.contains(run.found.video))) { unfill(run); run.found = null; run.filled = false; run.ad = false; }
+    /* an advert sent the frame to its own page */
+    if (run.access && root.YumiClean && root.YumiClean.isAd(doc.URL) && (run.back = (run.back || 0) + 1) < 3) { run.frame.src = run.url; return; }
+    if (run.access && (!run.found || !isLong(run.found.video))) {
       found = findVideo(doc, 0);
-      if (found) adopt(found);
+      if (found && (!run.found || (found.lasts && found.video !== run.found.video))) {
+        if (run.found) { try { run.found.video.pause(); } catch (e) {} }
+        adopt(found);
+      }
+    }
+    if (run.access && root.YumiClean) {
+      if (run.filled && !run.pointer && !run.found.video.hasAttribute('data-yh-fill')) fill(run);
+      start(run, doc);
+      if (!run.checked) eachDoc(doc, 0, function (d) { if (d.__yhClean) { root.YumiClean.closeBoxes(d); if (!run.filled || !(run.found.video.currentTime > 30)) root.YumiClean.resume(d); } });
     }
     offerStream(run);
     if (!run.helped && !run.found && Date.now() - run.at > HELP_AFTER) {
@@ -144,7 +253,7 @@
     var box = el('player-web');
     close();
     if (!box) { opts.onFail(t('web_no_frame')); return; }
-    var run = cur = { opts: opts, url: opts.url, sec: opts.sec || 0, at: Date.now(), x: Math.round(root.innerWidth / 2), y: Math.round(root.innerHeight / 2) };
+    var run = cur = { opts: opts, url: opts.url, sec: opts.sec || 0, saved: opts.sec || 0, placedOn: 0, marked: [], sheets: [], at: Date.now(), x: Math.round(root.innerWidth / 2), y: Math.round(root.innerHeight / 2) };
     opts.info(opts.url, function (err, info) {
       if (cur !== run) return;
       var why = err ? err.message : refusal(info);
@@ -162,6 +271,7 @@
       box.className = 'player-web';
       cursor(true);
       run.timer = setInterval(function () { poll(run); }, POLL);
+      watch(run);
     });
   }
 
@@ -171,6 +281,7 @@
     var c = el('player-web-cursor');
     cur = null;
     if (run && run.timer) clearInterval(run.timer);
+    if (run && run.watcher) clearTimeout(run.watcher);
     if (run && run.frame) {
       run.frame.src = 'about:blank';
       if (run.frame.parentNode) run.frame.parentNode.removeChild(run.frame);
@@ -183,7 +294,7 @@
     var doc = cur && docOf(cur.frame);
     var x = cur.x, y = cur.y, node = null, r, i, inner, names, ev;
     for (i = 0; i <= DEPTH && doc; i++) {
-      node = doc.elementFromPoint(x, y);
+      node = root.YumiClean ? root.YumiClean.under(doc, x, y) : doc.elementFromPoint(x, y);
       if (!node || String(node.tagName).toUpperCase() !== 'IFRAME') break;
       inner = docOf(node);
       if (!inner) break;
@@ -229,6 +340,8 @@
     cursor: cursor,
     pointer: function () { return !!(cur && cur.pointer); },
     wanted: function () { return cur ? cur.sec : 0; },
+    /* what runs now may be a clip before the film: its place is not that of the episode */
+    clip: function () { return !!(cur && cur.found && (cur.ad || !isLong(cur.found.video))); },
     _refusal: refusal
   };
 })(window);

@@ -61,6 +61,8 @@ Chủ dự án yêu cầu (01/01/2027 15:35): dùng lại các bài thử của 
 | G4 | AVSub: tua, tạm dừng, bảng máy chủ, xem tiếp | Đạt | |
 | G5 | BLVietsub (HLS fMP4), YouTube, VTV1, HiHiPhim, HHPanda | Đạt; YouTube 403 khi tua tới cuối | |
 | G6 | Tập không có bản tiếng Việt thì báo lỗi, không mở tiếng khác | Đạt | |
+| G7 | Trang web của nguồn (`yhweb:`): chỉ còn phim đầy màn, không còn quảng cáo; mở con trỏ thì thấy lại trang; quảng cáo đầu phim không làm mất chỗ xem hay nhảy tập | Trang giả lập: đạt trên Chromium mới và Chromium 47. Chưa thử trên TV thật | |
+| G8 | Quảng cáo ghép trong danh sách HLS bị cắt, tua qua chỗ cắt không lỗi | Test cầu mạng đạt. Chưa thử trên TV thật | |
 
 ## H. Bài thêm cho phần mới của 0.7.7
 | # | Bài | 0.7.7 |

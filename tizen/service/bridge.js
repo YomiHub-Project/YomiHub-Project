@@ -528,8 +528,56 @@ function streamPath(sid, target, fallbackExt) {
   return '/s/' + state.token + '/' + sid + '/' + b64urlEncode(target) + '/_.' + extensionOf(target, fallbackExt);
 }
 
+/* Film sites splice adverts into the playlist between #EXT-X-DISCONTINUITY lines: the same rules as
+ * YomiHlsAdFilter.filterPlaylist (overlay/lib/yomihub/net/chunk_proxy.dart). A live list and one whose key counts on
+ * the number of the segment stay as they are, taking segments out would shift both. */
+var AD_WORD = /adjump|\/ads?\/|[\/_-]ads?[_-]|quangcao|qc_|advert|\/promo\/|doubleclick/i;
+function segmentPlace(abs) {
+  var u = urlLib.parse(abs);
+  return u.host + '|' + (u.pathname || '').replace(/\/[^\/]*$/, '').replace(/\d+/g, '#');
+}
+function dropAdverts(lines, base) {
+  var header = [], tail = [], blocks = [], places = {};
+  var block = null, pending = [], dur = 0, total = 0, main = '', ended = false;
+  var i, k, l, at;
+  function open() { block = { lines: [], urls: [], places: [], dur: 0 }; blocks.push(block); }
+  for (i = 0; i < lines.length; i++) {
+    l = lines[i].trim();
+    if (!l) continue;
+    if (l.indexOf('#EXT-X-STREAM-INF') === 0) return lines;
+    if (/^#EXT-X-KEY/.test(l) && !/METHOD=NONE/.test(l) && !/[:,]IV=/.test(l)) return lines;
+    if (/^#EXT-X-DISCONTINUITY$/.test(l)) { if (!block || block.urls.length) open(); continue; }
+    if (l.indexOf('#EXT-X-ENDLIST') === 0) { ended = true; tail.push(l); continue; }
+    if (l.charAt(0) === '#') {
+      if (l.indexOf('#EXTINF') === 0) dur = parseFloat(l.slice(8)) || 0;
+      if (!block && !pending.length && !/^#(EXTINF|EXT-X-(KEY|MAP|BYTERANGE|PROGRAM-DATE-TIME))/.test(l)) header.push(l); else pending.push(l);
+      continue;
+    }
+    if (!block) open();
+    at = urlLib.resolve(base, l);
+    block.lines = block.lines.concat(pending, l);
+    block.urls.push(at);
+    block.places.push(segmentPlace(at));
+    block.dur += dur;
+    total += dur;
+    k = block.places[block.places.length - 1];
+    places[k] = (places[k] || 0) + dur;
+    pending = [];
+    dur = 0;
+  }
+  if (!ended || blocks.length < 2) return lines;
+  for (k in places) if (!main || places[k] > places[main]) main = k;
+  var kept = blocks.filter(function (b) {
+    var word = b.urls.every(function (u) { return AD_WORD.test(u); });
+    var foreign = b.places.every(function (p) { return p !== main; });
+    return b.urls.length && !word && !(foreign && b.dur <= 120 && b.dur < total * 0.25);
+  });
+  if (!kept.length || kept.length === blocks.length) return lines;
+  return kept.reduce(function (out, b, n) { return out.concat(n ? ['#EXT-X-DISCONTINUITY'] : [], b.lines); }, header).concat(pending, tail);
+}
+
 function rewritePlaylist(text, base, sid) {
-  var lines = text.split(/\r?\n/);
+  var lines = dropAdverts(text.split(/\r?\n/), base);
   var nextIsVariant = false;
   var i;
   function own(ref, ext) { return streamPath(sid, urlLib.resolve(base, ref), ext); }

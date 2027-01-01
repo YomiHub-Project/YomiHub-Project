@@ -793,7 +793,7 @@
   function persistPosition(force, completed) {
     if (!state.epKey || !state.movie) return;
     if (!isAvplayEngine() && !state.videoEl) return;
-    if (isWebEngine() && (root.YumiWeb.wanted() || !(getDurationSec() > 0))) return;
+    if (isWebEngine() && (root.YumiWeb.wanted() || root.YumiWeb.clip() || !(getDurationSec() > 0))) return;
     /* nothing opened yet: 0:00 must not replace the saved place */
     if (!isAvplayEngine() && !isWebEngine() && !state.videoEl.readyState) return;
     var now = Date.now();

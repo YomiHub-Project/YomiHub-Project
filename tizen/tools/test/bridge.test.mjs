@@ -147,6 +147,18 @@ await test('keeps the headers through a whole HLS film', async () => {
   assert.equal(seg.headers.get('content-type'), 'video/mp2t'); assert.ok(body.equals(ts), 'fake picture removed');
   assert.equal(seen.at(-1).h.referer, 'https://film.example/');
 });
+await test('takes spliced adverts out of a playlist like the other versions', async () => {
+  const { createRequire } = await import('node:module'); const { rewritePlaylist } = createRequire(import.meta.url)('../../service/bridge.js');
+  const names = (t, base = 'https://cdn.film/v/1/index.m3u8') => rewritePlaylist(t, base, 'x').split('\n').map(l => l[0] === '#' ? l : Buffer.from(l.split('/')[4].replace(/-/g, '+').replace(/_/g, '/'), 'base64').toString().split('/').pop());
+  const seg = (n, u) => `#EXTINF:${n},\n${u}`, D = '#EXT-X-DISCONTINUITY', film = [1, 2, 3, 4].map(i => seg(100, `f${i}.ts`));
+  const list = (ad, end = '#EXT-X-ENDLIST', key = '') => ['#EXTM3U', '#EXT-X-TARGETDURATION:100', key, film[0], film[1], D, ad, D, film[2], film[3], end].filter(Boolean).join('\n');
+  const ts = a => a.filter(l => l[0] !== '#').join();
+  const out = names(list(seg(15, 'https://qc.other/a/ad1.ts'))); assert.equal(ts(out), 'f1.ts,f2.ts,f3.ts,f4.ts'); assert.equal(out.filter(l => l === D).length, 1); assert.equal(out.at(-1), '#EXT-X-ENDLIST'); assert.equal(out[0], '#EXTM3U');
+  assert.equal(ts(names(list(seg(200, 'https://cdn2.film/part2/a.ts')))), 'f1.ts,f2.ts,a.ts,f3.ts,f4.ts', 'a long part from another place is the film');
+  assert.equal(ts(names(list(seg(15, 'adjump/x.ts')))), 'f1.ts,f2.ts,f3.ts,f4.ts');
+  assert.match(ts(names(list(seg(15, 'https://qc.other/a/ad1.ts'), ''))), /ad1/, 'live lists stay whole');
+  assert.match(ts(names(list(seg(15, 'https://qc.other/a/ad1.ts'), '#EXT-X-ENDLIST', '#EXT-X-KEY:METHOD=AES-128,URI="k.key"'))), /ad1/, 'keys counted by segment stay right');
+});
 await test('finds a playlist behind an unknown name', async () => { assert.match((await open({ url: SITE + '/hidden.php?id=1', probe: true })).path, /_\.m3u8$/); assert.match((await open({ url: SITE + '/film.mp4?x=1', probe: true })).path, /_\.mp4$/); });
 await test('serves DASH manifests and their relative segments', async () => {
   const o = await open({ url: SITE + '/dash/a.mpd' }); const x = await (await fetch(B + o.path)).text(); assert.match(x, /<BaseURL>\/s\/[^<]+\/<\/BaseURL>/);
