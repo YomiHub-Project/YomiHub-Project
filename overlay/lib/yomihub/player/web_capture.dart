@@ -11,6 +11,8 @@ import 'package:mangayomi/models/video.dart' as vid;
 import 'package:mangayomi/utils/log/logger.dart';
 import 'package:mangayomi/yomihub/i18n/yomi_tr.dart';
 import 'package:mangayomi/yomihub/net/media_sniffer.dart';
+import 'package:mangayomi/yomihub/player/web_player.dart'
+    show yomiAntiDevtoolsScript;
 import 'package:mangayomi/yomihub/player/web_stream.dart';
 import 'package:mangayomi/yomihub/video/capture_arrange.dart';
 import 'package:mangayomi/yomihub/video/fmp4_join.dart';
@@ -96,6 +98,7 @@ class YomiWebCapture {
           for (final source in const [
             script,
             YomiWebStream.script,
+            yomiAntiDevtoolsScript,
             YomiMediaSniffer.frameScript,
           ])
             UserScript(
@@ -501,7 +504,13 @@ Future<bool> joinCapture(
     await File(file).delete();
   }
   final part = '$output.part';
-  if (ready.isEmpty || !await joinFragmentedMp4(ready, part)) return false;
-  await File(part).rename(output);
-  return true;
+  var ok = false;
+  try {
+    if (ready.isEmpty || !await joinFragmentedMp4(ready, part)) return false;
+    await File(part).rename(output);
+    return ok = true;
+  } finally {
+    // It stands beside the episode, not in the folder that is cleared.
+    if (!ok && await File(part).exists()) await File(part).delete();
+  }
 }

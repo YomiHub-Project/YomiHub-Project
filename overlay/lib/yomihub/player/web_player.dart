@@ -523,7 +523,7 @@ class _YomiWebSurfaceState extends State<YomiWebSurface> {
               // mở" in the WebView (outer/inner size heuristics, debugger
               // traps): make the page see a normal browser window.
               UserScript(
-                source: _antiDevtoolsScript,
+                source: yomiAntiDevtoolsScript,
                 injectionTime: UserScriptInjectionTime.AT_DOCUMENT_START,
                 forMainFrameOnly: false,
               ),
@@ -1413,7 +1413,10 @@ class _YomiWebPageBarState extends State<YomiWebPageBar> {
           : GestureDetector(
               behavior: HitTestBehavior.opaque,
               onTap: _show,
-              child: const SizedBox(height: 28, width: double.infinity),
+              child: const SafeArea(
+                bottom: false,
+                child: SizedBox(height: 28, width: double.infinity),
+              ),
             ),
     ),
   );
@@ -1469,7 +1472,7 @@ bool yhKeepWebBar({required bool playing, required Duration waited}) =>
 /// YomiHub 0.2.0: hides the signals sites use to detect "DevTools open"
 /// (window outer size vs inner size, `debugger` loops, devtools-detector /
 /// disable-devtool libraries) inside the web player.
-const String _antiDevtoolsScript = r'''
+const String yomiAntiDevtoolsScript = r'''
 (function () {
   try {
     var dp = Object.defineProperty;

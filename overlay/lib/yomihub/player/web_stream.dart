@@ -12,6 +12,8 @@ import 'package:mangayomi/services/download_manager/m3u8/m3u8_downloader.dart';
 import 'package:mangayomi/utils/log/logger.dart';
 import 'package:mangayomi/yomihub/net/media_sniffer.dart';
 import 'package:mangayomi/yomihub/player/player_net.dart';
+import 'package:mangayomi/yomihub/player/web_player.dart'
+    show yomiAntiDevtoolsScript;
 import 'package:mangayomi/yomihub/player/youtube_link.dart';
 import 'package:mangayomi/yomihub/video/dash_media.dart';
 import 'package:mangayomi/yomihub/video/fmp4_join.dart';
@@ -127,7 +129,11 @@ class YomiWebStream {
           supportMultipleWindows: false,
         ),
         initialUserScripts: UnmodifiableListView([
-          for (final source in const [script, YomiMediaSniffer.frameScript])
+          for (final source in const [
+            script,
+            yomiAntiDevtoolsScript,
+            YomiMediaSniffer.frameScript,
+          ])
             UserScript(
               source: source,
               injectionTime: UserScriptInjectionTime.AT_DOCUMENT_START,
@@ -596,6 +602,9 @@ class YomiWebStreamFinder {
           if (from != null && from.scheme.startsWith('http')) {
             headers['Origin'] = from.origin;
             kind = await _probe(c.url, headers);
+            // Some hosts refuse whatever names an origin: not kept for the
+            // try with cookies.
+            if (kind == WebStreamKind.no) headers.remove('Origin');
           }
         }
         if (kind == WebStreamKind.no) {

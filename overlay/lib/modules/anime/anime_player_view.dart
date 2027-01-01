@@ -4524,12 +4524,6 @@ mp.register_script_message('call_button_${button.id}_long', button${button.id}lo
     return Row(
       mainAxisSize: MainAxisSize.min,
       children: [
-        // 0.7.6: what plays here can be kept.
-        if (!widget.isLocal && !widget.isTorrent)
-          IconTheme(
-            data: const IconThemeData(color: Colors.white),
-            child: ChapterPageDownload(chapter: widget.episode),
-          ),
         ..._yhServerPills(context),
         // Quality shortcut pill
         if (hasMultipleVideos)
@@ -4664,6 +4658,13 @@ mp.register_script_message('call_button_${button.id}_long', button${button.id}lo
           ),
         ),
 
+        // 0.7.6: what plays here can be kept. Near the right end: on a phone
+        // this row scrolls and its left end is out of sight.
+        if (!widget.isLocal && !widget.isTorrent)
+          IconTheme(
+            data: const IconThemeData(color: Colors.white),
+            child: ChapterPageDownload(chapter: widget.episode),
+          ),
         Padding(
           padding: const EdgeInsets.symmetric(horizontal: 2.5),
           child: Builder(
