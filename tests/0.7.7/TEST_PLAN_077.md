@@ -289,3 +289,17 @@ Dừng giữa chừng vì chủ dự án có việc; TV đã tắt. Kết luận
 | AVSub, Seitokai tập 10: đổi sang máy chủ web, bấm Tải xuống trong trình phát | ĐẠT: 230.295.258 byte, 720p, 1.420,06 giây, xong dưới 1 phút; tiếng giải mã hết, hình kiểm 3 đoạn |
 | Chế độ máy bay, mở tập 10 vừa tải, tua 1:40, 12:26, 22:16 | ĐẠT: có hình, phụ đề Việt |
 | Chế độ máy bay, mở Nia Liston tập 12 (12:09) và Shinja Zero tập 12 (11:58), tải từ các bản thử trước | ĐẠT: có hình; Shinja Zero thấy phụ đề Việt, Nia Liston dừng ở cảnh không có thoại |
+
+## Windows, gói cuối (02/01/2027, 11:52 trở đi)
+
+Chạy bằng hồ sơ thử `YomiHub-QA074`, thư viện thật của chủ dự án không mở.
+
+| Bài thử | Kết quả |
+|---|---|
+| Bản portable giải nén từ zip (sha256 `5fd323b37b7ebab8…`) | ĐẠT: mở được. Lần đầu lâu hơn 1 phút vì ổ đĩa đang bận dựng gói khác |
+| Xem Shinja Zero tập 10 (AVSub, máy chủ web) | ĐẠT: 25 giây có hình, 1920x1080 lấp đầy khung, trang không tắt tiếng (không nghe trực tiếp) |
+| Tua tới 13:43 | ĐẠT: trang phát tiếp đúng chỗ |
+| Tải Shinja Zero tập 10 từ trình phát web | @@WIN_TAI@@ |
+| Setup.exe (sha256 `4802f6ffbda6f874…`) nâng cấp một bản chép của 0.7.6 | Cài im lặng 25 giây, mã 0, phiên bản 0.7.7+10072. ĐẠT: đủ 500 tệp, không tệp nào khác nội dung, không còn tệp cũ của 0.7.6; bộ đệm ảnh bìa được giữ. Khoá gỡ cài đặt thật đã trả lại như trước |
+| Nội dung gói AppX (sha256 `32e9ff4b56f5ca44…`) | ĐẠT: đủ 500 tệp của zip, không tệp nào khác nội dung, Version 0.7.7.0. Chưa cài trực tiếp `.appxbundle` |
+| Xem khi ngắt mạng | BỎ QUA theo chủ dự án |
