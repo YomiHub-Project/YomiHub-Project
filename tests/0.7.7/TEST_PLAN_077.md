@@ -323,3 +323,12 @@ Chạy bằng hồ sơ thử `YomiHub-QA074`, thư viện thật của chủ d�
 | Tắt mạng, mở Conan 26 đã tải | ĐẠT: phát từ tệp |
 | Xem Dark Summoner tập 7 (chỉ có trong trang web) | Không phát được với WebView 74 (đã biết). Ứng dụng báo "Trang web tải lâu…" và có nút "Xem trang gốc" |
 | Tải Dark Summoner tập 7 | Không tải được (đã biết). ĐẠT phần thông báo: sau khoảng 2 phút báo "Bản WebView đã cũ… Hãy cập nhật Android System WebView / Chrome" |
+
+**Android 6.0 (x86_64, gói android6, sha256 `5e4b642e4cf4c287…`):**
+
+| Bài thử | Kết quả |
+|---|---|
+| Cài đè 0.7.6 (14071) lên 0.7.7 (14072) | ĐẠT: thư viện và lịch sử giữ nguyên, cơ sở dữ liệu Isar đã vá mở được, không sập |
+| Đọc truyện CBZ trong máy | ĐẠT |
+| Phim trong máy: phát và tua | ĐẠT |
+| YouTube | Không thử lại. 0.7.6 đã biết phải bấm "Xem trang gốc" |
