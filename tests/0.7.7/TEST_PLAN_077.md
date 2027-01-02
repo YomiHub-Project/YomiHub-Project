@@ -303,3 +303,14 @@ Chạy bằng hồ sơ thử `YomiHub-QA074`, thư viện thật của chủ d�
 | Setup.exe (sha256 `4802f6ffbda6f874…`) nâng cấp một bản chép của 0.7.6 | Cài im lặng 25 giây, mã 0, phiên bản 0.7.7+10072. ĐẠT: đủ 500 tệp, không tệp nào khác nội dung, không còn tệp cũ của 0.7.6; bộ đệm ảnh bìa được giữ. Khoá gỡ cài đặt thật đã trả lại như trước |
 | Nội dung gói AppX (sha256 `32e9ff4b56f5ca44…`) | ĐẠT: đủ 500 tệp của zip, không tệp nào khác nội dung, Version 0.7.7.0. Chưa cài trực tiếp `.appxbundle` |
 | Xem khi ngắt mạng | BỎ QUA theo chủ dự án |
+
+## Máy ảo, gói cuối (02/01/2027, 12:14 trở đi)
+
+**Android 14 (x86_64, sha256 `63eb3fd2fabf00a6…`):**
+
+| Bài thử | Kết quả |
+|---|---|
+| Cài đè bản thử trước | ĐẠT: dữ liệu còn, mở nguội 2,1 giây |
+| Shinja Zero tập 11, máy chủ BiliBili rồi đổi sang máy chủ web | ĐẠT: cả hai có phụ đề tiếng Việt; trang web đúng tập 11 |
+| Tải từ trình phát web | ĐẠT: máy chủ video từ chối lần mở trực tiếp đầu, ứng dụng tự chuyển cách tải. 215.036.098 byte trong gần 6 phút, 1420,12 giây, 1920x1080, tiếng giải mã hết không lỗi, hình đạt ở 3 đoạn, đúng bản AnimeVietsub |
+| Bật chế độ máy bay, khởi động lại ứng dụng, xem và tua | ĐẠT: phát từ tệp, tua chạy, có phụ đề tiếng Việt |
