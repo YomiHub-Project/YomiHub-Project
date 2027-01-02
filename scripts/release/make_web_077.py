@@ -83,7 +83,7 @@ def index(r, vi):
     else: s = one(s, 'content="YomiHub 0.7.6 brings', 'content="YomiHub 0.7.7 brings')
     a = '<p class="shelf-note">' + ('Bản' if vi else 'Version') + ' 0.7.6: <a href="https://github.com/YomiHub-Project/YomiHub-Project/releases/tag/v0.7.6">'
     s = one(s, a, a.replace('0.7.6', '0.7.7'))
-    s = one(s, 'Các mục 0.7.4, 0.7.3.1,' if vi else 'Items from 0.7.4, 0.7.3.1,', 'Các mục 0.7.6, 0.7.4, 0.7.3.1,' if vi else 'Items from 0.7.6, 0.7.4, 0.7.3.1,')
+    s = one(s, 'Các mục 0.7.5, 0.7.4,' if vi else 'Items from 0.7.5, 0.7.4,', 'Các mục 0.7.6, 0.7.5, 0.7.4,' if vi else 'Items from 0.7.6, 0.7.5, 0.7.4,')
     h = '        <h2 id="moi">' + ('Có gì mới trong' if vi else 'What’s new in') + ' 0.7.6 <small>'
     s = one(s, h, (VI if vi else EN) + h.replace('id="moi"', 'id="moi-076"'))
     wr(r, s)

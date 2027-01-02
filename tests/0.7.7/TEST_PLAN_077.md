@@ -23,34 +23,34 @@ Chủ dự án yêu cầu (01/01/2027 15:35): dùng lại các bài thử của 
 ## C. Android 14 (máy ảo x86_64)
 | # | Bài | 0.7.6 | 0.7.7 |
 |---|---|---|---|
-| C1 | Nâng cấp từ bản trước giữ thư viện | Đạt | |
-| C2 | Ba bộ AVSub, hình trong hình, tua, tốc độ | Bản 15:49 đạt; gói cuối bị Cloudflare chặn máy ảo | |
-| C3 | Lời nhắc sau 15 giây, nút "Xem trang gốc" | Đạt | |
-| C4 | 320 dp với cỡ chữ 1,5 lần; sao lưu, khôi phục; cập nhật tiện ích; Nguồn cục bộ (0.7.5) | Đạt | |
+| C1 | Nâng cấp từ bản trước giữ thư viện | Đạt | Đạt (cài đè bản thử 0.7.7) |
+| C2 | Ba bộ AVSub, hình trong hình, tua, tốc độ | Bản 15:49 đạt; gói cuối bị Cloudflare chặn máy ảo | Shinja Zero đạt: xem, tua, tải. Hình trong hình: không thử lại với gói cuối |
+| C3 | Lời nhắc sau 15 giây, nút "Xem trang gốc" | Đạt | Android 10: đạt, sau 20 giây có lời nhắc và nút |
+| C4 | 320 dp với cỡ chữ 1,5 lần; sao lưu, khôi phục; cập nhật tiện ích; Nguồn cục bộ (0.7.5) | Đạt | Không thử lại với gói cuối |
 
 ## D. Android 6.0 (máy ảo x86_64)
 | # | Bài | 0.7.6 | 0.7.7 |
 |---|---|---|---|
-| D1 | Nâng cấp giữ dữ liệu (0.7.7: Isar 3.3.2 → 3.4.1 đã vá) | Đạt | |
-| D2 | Thời gian mở app, đọc CBZ, cập nhật tiện ích, phim trên máy | Đạt | |
-| D3 | YouTube | Chưa đạt (403, phải bấm "Xem trang gốc") | |
+| D1 | Nâng cấp giữ dữ liệu (0.7.7: Isar 3.3.2 → 3.4.1 đã vá) | Đạt | Đạt (0.7.6 → 0.7.7) |
+| D2 | Thời gian mở app, đọc CBZ, cập nhật tiện ích, phim trên máy | Đạt | Mở app, CBZ, phim trên máy: đạt. Cập nhật tiện ích: không thử lại |
+| D3 | YouTube | Chưa đạt (403, phải bấm "Xem trang gốc") | Không thử lại |
 
 ## E. Android TV 14 (máy ảo armv7)
 | # | Bài | 0.7.6 | 0.7.7 |
 |---|---|---|---|
-| E1 | Nâng cấp giữ dữ liệu; tên "YomiHub Android TV" | Đạt (tên đổi sau) | |
-| E2 | Không có Comic, Novel, Google Play Books, Booru, Tủ Sách | Đạt | |
-| E3 | Phát, tạm dừng, xem tiếp, tua, bảng cài đặt, tốc độ bằng phím điều khiển | Đạt | |
-| E4 | Đóng ô tìm về kính lúp; cửa sổ nhỏ ẩn khi vào Short; mở lại không đen màn (0.7.5) | Đạt | |
+| E1 | Nâng cấp giữ dữ liệu; tên "YomiHub Android TV" | Đạt (tên đổi sau) | Đạt (cài đè bản thử 15) |
+| E2 | Không có Comic, Novel, Google Play Books, Booru, Tủ Sách | Đạt | Đạt |
+| E3 | Phát, tạm dừng, xem tiếp, tua, bảng cài đặt, tốc độ bằng phím điều khiển | Đạt | Phát, tua, bảng cài đặt: đạt |
+| E4 | Đóng ô tìm về kính lúp; cửa sổ nhỏ ẩn khi vào Short; mở lại không đen màn (0.7.5) | Đạt | Không thử lại với gói cuối |
 
 ## F. Windows 11 x64
 | # | Bài | 0.7.6 | 0.7.7 |
 |---|---|---|---|
-| F1 | Setup.exe cài đè giữ dữ liệu, xoá tệp cũ còn sót | Đạt | |
-| F2 | Bản portable; nội dung và chữ ký gói AppX | Đạt | |
-| F3 | Phim AVSub trong trình phát của ứng dụng; trailer YouTube | Đạt | |
-| F4 | Cửa sổ 800×600 trên 17 màn; thoát không còn tiến trình (0.7.5) | Đạt | |
-| F5 | Cài trực tiếp `.appxbundle` | Chưa thử | |
+| F1 | Setup.exe cài đè giữ dữ liệu, xoá tệp cũ còn sót | Đạt | Đạt (trên bản chép của 0.7.6) |
+| F2 | Bản portable; nội dung và chữ ký gói AppX | Đạt | Đạt (nội dung); chưa cài trực tiếp |
+| F3 | Phim AVSub trong trình phát của ứng dụng; trailer YouTube | Đạt | AVSub đạt; trailer YouTube không thử lại |
+| F4 | Cửa sổ 800×600 trên 17 màn; thoát không còn tiến trình (0.7.5) | Đạt | Thoát không còn tiến trình: đạt; 17 màn không thử lại |
+| F5 | Cài trực tiếp `.appxbundle` | Chưa thử | Chưa thử |
 
 ## G. Samsung TV (UA55MU6500, Tizen 3.0)
 | # | Bài | 0.7.6 | 0.7.7 |
@@ -332,3 +332,13 @@ Chạy bằng hồ sơ thử `YomiHub-QA074`, thư viện thật của chủ d�
 | Đọc truyện CBZ trong máy | ĐẠT |
 | Phim trong máy: phát và tua | ĐẠT |
 | YouTube | Không thử lại. 0.7.6 đã biết phải bấm "Xem trang gốc" |
+
+**Android TV 14 (armeabi-v7a, sha256 `613add856b27f8ec…`):**
+
+| Bài thử | Kết quả |
+|---|---|
+| Cài đè bản thử 15 | ĐẠT: lịch sử còn, mở nguội 5,2 giây |
+| Ngắt mạng, mở Dark Summoner tập 7 đã tải bằng nút OK, tua bằng phím phải | ĐẠT: có phụ đề tiếng Việt |
+| Shinja Zero tập 10: máy chủ BiliBili rồi đổi sang máy chủ web trong bảng cài đặt | ĐẠT: trang web phát đầy khung, có luồng tiếng |
+| Lùi một lần khi đang xem (tệp đã tải và trang web) | ĐẠT: về đúng trang trước, tiếng dừng hẳn |
+| Tải từ trình phát web | Không thử lại với gói cuối; bản thử 15 đã đạt |
