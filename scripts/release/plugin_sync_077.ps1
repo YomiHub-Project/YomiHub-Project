@@ -171,6 +171,14 @@ $PluginSpecs = @(
         DataFiles     = @('data/filter_v2_rules.json')
         Changelog     = "Sync Filter source mirror and rules for YomiHub $Version (New Filter checkbox enforcement, multi-runtime classifier, landscape layout)."
         Files         = @(
+            'overlay/lib/yomihub/filters/filters_host_wiring.dart'
+            'overlay/packages/yomihub_plugin_filters/lib/src/filter_models.dart'
+            'overlay/packages/yomihub_plugin_filters/lib/src/filter_v2_classifier.dart'
+            'overlay/packages/yomihub_plugin_filters/lib/src/filters_core_host.dart'
+            'overlay/packages/yomihub_plugin_filters/lib/src/latest_emulation.dart'
+            'overlay/packages/yomihub_plugin_filters/lib/src/multi_select_core.dart'
+            'overlay/packages/yomihub_plugin_filters/lib/yomihub_plugin_filters.dart'
+            'overlay/packages/yomihub_plugin_filters/pubspec.yaml'
             'overlay/lib/eval/model/filter.dart'
             'overlay/lib/modules/manga/home/widget/filter_widget.dart'
             'overlay/lib/services/get_filter_list.dart'
@@ -196,6 +204,11 @@ $PluginSpecs = @(
         DataFiles     = @('data/comic_presets.json')
         Changelog     = "Sync Comic & Manga source mirror for YomiHub $Version (page flip 4 modes, landscape filter sheet, merge, OCR/image translate)."
         Files         = @(
+            'overlay/lib/modules/manga/detail/manga_web_url.dart'
+            'overlay/lib/modules/manga/detail/merged_sources_stamp.dart'
+            'overlay/lib/modules/manga/detail/widgets/chapter_selection_reset_scope.dart'
+            'overlay/lib/modules/manga/home/genre_filter.dart'
+            'overlay/lib/modules/reader_common/key_bindings.dart'
             'overlay/android/app/src/main/kotlin/com/kodjodevf/mangayomi/YomiOcr.kt'
             'overlay/lib/modules/manga/archive_reader/models/models.dart'
             'overlay/lib/modules/manga/archive_reader/providers/archive_reader_providers.dart'
@@ -315,6 +328,17 @@ $PluginSpecs = @(
         DataFiles     = @('data/film_presets.json')
         Changelog     = "Sync Film & Anime source mirror for YomiHub $Version (11 subtitle sources, player stall fixes, TV quick backup, chunk proxy & sniffer)."
         Files         = @(
+            'overlay/lib/yomihub/player/away_watch.dart'
+            'overlay/lib/yomihub/player/film_language.dart'
+            'overlay/lib/yomihub/player/start_timeline.dart'
+            'overlay/lib/yomihub/player/watched_server.dart'
+            'overlay/lib/yomihub/player/web_capture.dart'
+            'overlay/lib/yomihub/video/capture_arrange.dart'
+            'overlay/lib/yomihub/video/dash_media.dart'
+            'overlay/lib/yomihub/video/fmp4_join.dart'
+            'overlay/lib/yomihub/video/hls_media.dart'
+            'overlay/lib/yomihub/video/hls_subtitles.dart'
+            'overlay/packages/yomihub_plugin_player/pubspec.yaml'
             'overlay/lib/modules/anime/anime_player_view.dart'
             'overlay/lib/modules/anime/providers/anime_player_controller_provider.dart'
             'overlay/lib/modules/anime/providers/anime_player_controller_provider.g.dart'
@@ -413,6 +437,8 @@ $PluginSpecs = @(
         DataFiles     = @('data/novel_runtime_presets.json')
         Changelog     = "Sync Novel & Light Novel source mirror for YomiHub $Version (page flip 4 modes, LNReader/vBook/IReader bridges & JS runtime shims)."
         Files         = @(
+            'overlay/lib/modules/reader_common/key_bindings.dart'
+            'overlay/lib/yomihub/reader/vertical_text_view.dart'
             'overlay/android/app/src/main/kotlin/com/kodjodevf/mangayomi/YomiIReader.kt'
             'overlay/assets/yomihub_extensions/_common.js'
             'overlay/assets/yomihub_extensions/ireader.js'
@@ -459,6 +485,7 @@ $PluginSpecs = @(
         DataFiles     = @('data/booru_sites.json')
         Changelog     = "Sync Booru source mirror for YomiHub $Version (Booru client, viewer, Hive store, and reverse image search)."
         Files         = @(
+            'overlay/packages/yomihub_plugin_booru/pubspec.yaml'
             'overlay/packages/yomihub_plugin_booru/lib/src/booru_api.dart'
             'overlay/packages/yomihub_plugin_booru/lib/src/booru_host.dart'
             'overlay/packages/yomihub_plugin_booru/lib/yomihub_plugin_booru.dart'
@@ -481,6 +508,11 @@ $PluginSpecs = @(
         DataFiles     = @('data/bookcase_catalog.json')
         Changelog     = "Sync Paper & Bookcase source mirror for YomiHub $Version (96 VN publishers, author filter FN-31, multi-image/URL cover match FN-32, Play Books)."
         Files         = @(
+            'overlay/lib/yomihub/playbooks/playbooks_host_wiring.dart'
+            'overlay/packages/yomihub_plugin_paper_bookcase/pubspec.yaml'
+            'overlay/packages/yomihub_plugin_play_books/lib/src/play_books_host.dart'
+            'overlay/packages/yomihub_plugin_play_books/lib/yomihub_plugin_play_books.dart'
+            'overlay/packages/yomihub_plugin_play_books/pubspec.yaml'
             'overlay/packages/yomihub_plugin_paper_bookcase/lib/src/bookshelf_cover_match.dart'
             'overlay/packages/yomihub_plugin_paper_bookcase/lib/src/bookshelf_feed.dart'
             'overlay/packages/yomihub_plugin_paper_bookcase/lib/src/bookshelf_host.dart'
@@ -511,6 +543,7 @@ $PluginSpecs = @(
         DataFiles     = @('data/vpn_presets.json')
         Changelog     = "Sync Yomi VPN & DNS source mirror for YomiHub $Version (Windows VPN/Xray updates, Cloudflare/DoH, GhMirror fallback, Android Kotlin VPN)."
         Files         = @(
+            'overlay/packages/yomihub_plugin_vpn/pubspec.yaml'
             'overlay/android/app/src/main/kotlin/com/kodjodevf/mangayomi/YomiTorVpnService.kt'
             'overlay/android/app/src/main/kotlin/com/kodjodevf/mangayomi/YomiTunnels.kt'
             'overlay/android/app/src/main/kotlin/com/kodjodevf/mangayomi/YomiVpn.kt'
