@@ -242,6 +242,23 @@
     run.opts.onStream(c.url || 'list', run.url, local);
   }
 
+  /* what the source asks to hide on its page (#yhhide=), e.g. a box in front of the film. Hides only, runs nothing */
+  function hideRules(url) {
+    var m = /#(?:.*&)?yhhide=([^&]+)/.exec(url || '');
+    var text = '';
+    try { text = m ? decodeURIComponent(m[1]) : ''; } catch (e) {}
+    return text.split('\n').slice(0, 20).filter(function (x) { return x && x.length < 200 && !/[{}<>;@\\]|\/\*/.test(x); })
+      .map(function (x) { return (x.indexOf(':') === -1 ? x + ':not(video)' : x) + '{display:none!important}'; }).join('\n');
+  }
+  function hideIn(d, css) {
+    var st;
+    if (!css || d.__yhHide || !(d.head || d.documentElement)) return;
+    d.__yhHide = true;
+    st = d.createElement('style');
+    st.textContent = css;
+    (d.head || d.documentElement).appendChild(st);
+  }
+
   /* often while the page loads, then now and then for what it adds later */
   function watch(run) {
     var clean = root.YumiClean;
@@ -254,6 +271,7 @@
         /* the bridge met a browser check here: wait until the page can be told from it */
         if ((run.checked && d.readyState === 'loading') || clean.isCheck(d)) return;
         clean.install(d);
+        hideIn(d, run.hide);
       });
       eachDoc(docOf(run.frame), 0, function (d) {
         var list = d.getElementsByTagName('video');
@@ -320,6 +338,7 @@
     close();
     if (!box) { opts.onFail(t('web_no_frame')); return; }
     var run = cur = { opts: opts, url: opts.url, sec: opts.sec || 0, saved: opts.sec || 0, placedOn: 0, marked: [], sheets: [], at: Date.now(), x: Math.round(root.innerWidth / 2), y: Math.round(root.innerHeight / 2), plain: {} };
+    run.hide = hideRules(opts.url);
     if (root.YumiStream && opts.net) run.finder = root.YumiStream.Finder(opts.net, function (local, c) { found(run, local, c); });
     opts.info(opts.url, function (err, info) {
       if (cur !== run) return;
