@@ -301,6 +301,14 @@
     offerStream(run);
     /* lowering the scripts of a page takes half a minute on a slow TV */
     if (!run.helped && !run.found && !(run.renewing > 0 && Date.now() - run.at < 120000) && Date.now() - run.at > HELP_AFTER) {
+      /* part of the page ran before it was written anew, and its player gave up: once more, its scripts are at hand now */
+      if (run.access && !run.again && root.YumiModern && root.YumiModern.needed() && !root.YumiClean.isCheck(doc)) {
+        run.again = true;
+        run.at = Date.now();
+        run.frame.src = 'about:blank';
+        setTimeout(function () { if (cur === run && !run.offered) { run.at = Date.now(); run.frame.src = run.url; } }, 300);
+        return;
+      }
       run.helped = true;
       run.opts.onHelp(t(help(run.access ? doc : null, run.checked)));
     }

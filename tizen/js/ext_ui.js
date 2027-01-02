@@ -471,7 +471,7 @@
     next();
   }
 
-  var PAGE_AFTER = 20000;
+  var PAGE_AFTER = 8000;
 
   function resolveEpisode(movie, ep, cb) {
     var id = parseId(movie.id);
