@@ -229,3 +229,8 @@ Mỗi phiên thêm một mục MỚI Ở CUỐI: ngày · phiên bản · tác n
 - 19:04 dựng APK thử 5 với mã vòng 12.
 - 19:16–19:28 vòng 13: Antigravity xong P, V (3 bản vá đã áp); Copilot không làm được T, L. L do Claude tự kiểm bằng script (16 khoá mới, 66 ngôn ngữ, không lỗi); T chuyển cho Antigravity ở vòng 14.
 - 19:31 gộp `claude/project-thread-x3dwgv` (ghi phim từ trang web, PR 12) vào `wip/0.7.7`; thêm 2 chuỗi cho 66 ngôn ngữ.
+
+## 02/01/2027 – YomiHub 0.7.7, gói cuối và phát hành (Claude)
+- 09:49 toàn bộ `flutter test`: 1.932 đạt, 2 bỏ qua, 4 bài cũ sửa rồi đạt. 10:00–12:13 dựng gói cuối.
+- 11:33–12:44 thử gói cuối: Note 9, Samsung TV, Windows, máy ảo Android 14, 10, 6, Android TV 14.
+- 12:46 bước `verify` đạt sau khi sửa tên TV cũ trong `build_077.ps1`. PR 19 gộp `wip/0.7.7` vào `main` (`81916260`), rồi tạo Release `v0.7.7`.
