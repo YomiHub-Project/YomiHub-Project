@@ -12,7 +12,7 @@ Các hạng mục còn mở cho các phiên bản tiếp theo:
 - [ ] Tải phim: giữ đúng máy chủ khi rời ứng dụng ngay sau khi bấm tải; thử hết máy chủ dự phòng khi máy chủ đầu hỏng.
 - [x] Samsung TV: thử thêm tiếng, phụ đề, PhimTV và HotPhim trên TV thật (02/01/2027, gói cuối).
 - [ ] Bản sau: nút xoá từng mục trong Lịch sử đọc và Lịch sử xem (hiện chỉ có nút xoá tất cả).
-- [ ] Bản sau: sửa lỗi video không phát tiếp khi vào hình trong hình (PiP).
+- [ ] Bản sau: sửa lỗi video không phát tiếp khi vào hình trong hình (PiP), ở các nguồn Film & Movie, cụ thể là YouTube.
 - [ ] Bản sau: tính năng "Đề Xuất" cho bản Samsung TV (Tizen).
 - [ ] Bản sau: HotPhim trên Samsung TV, tua quanh giây 900 bị nhảy tới khoảng 1595.
 
