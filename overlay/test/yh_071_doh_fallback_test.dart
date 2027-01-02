@@ -105,6 +105,19 @@ void main() {
     expect(dropped, isNot(contains('ads.other')));
   });
 
+  test('thư mục con của phim (convertv9/) là phim, không phải quảng cáo', () {
+    const body = '#EXTM3U\n#EXTINF:600,\n1.ts\n#EXT-X-DISCONTINUITY\n'
+        '#EXTINF:5,\nconvertv9/a.ts\n#EXT-X-DISCONTINUITY\n#EXTINF:600,\n2.ts\n'
+        '#EXT-X-DISCONTINUITY\n#EXTINF:6,\n/v9/d3b5/segment_0001.ts\n'
+        '#EXT-X-DISCONTINUITY\n#EXTINF:600,\n3.ts\n#EXT-X-ENDLIST';
+    final out = YomiHlsAdFilter.filterPlaylist(
+      body,
+      Uri.parse('https://cdn.film/2026/a/hls/index.m3u8'),
+    );
+    expect(out, contains('hls/convertv9/a.ts'));
+    expect(out, isNot(contains('segment_0001')));
+  });
+
   // Ca mạng thật – chỉ chạy khi YH_NET_TEST=1 (máy dựng có DNS nhà mạng chặn
   // a.kvp726.com). Tải playlist qua IP DoH với TLS theo tên miền thật.
   test(

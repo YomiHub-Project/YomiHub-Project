@@ -562,7 +562,12 @@ class YomiHlsAdFilter {
         final segs = blockSegs[i];
         if (segs.isEmpty) continue;
         final adWord = segs.every((s) => _adWord.hasMatch(s.toString()));
-        final foreign = segs.every((s) => _sig(s) != main);
+        // A folder inside the film's own (KKPhim "convertv9/") is the film
+        // itself, encoded again with a line of text over it: cutting it lost
+        // 23-27 seconds of the story.
+        final foreign = segs.every(
+          (s) => _sig(s) != main && !_sig(s).startsWith('$main/'),
+        );
         final short = blockDur[i] <= 120 && blockDur[i] < total * 0.25;
         if (adWord || (foreign && short)) keep[i] = false;
       }
