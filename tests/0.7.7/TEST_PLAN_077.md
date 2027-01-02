@@ -232,7 +232,21 @@ Dừng giữa chừng vì chủ dự án có việc; TV đã tắt. Kết luận
 | Shinja Zero tập 9, gói 08:51 | ĐẠT: 30 giây, 1080p, 1420 giây, tua 707 và 1392 chạy |
 | Tự nạp lại trang một lần khi trang lỗi | CHƯA THỬ: viết sau gói 08:51 |
 | PhimTV, HotPhim | CHƯA CÓ KẾT QUẢ: mất kết nối khi đang mở |
-| Xoá lịch sử thử và mục VTV10 | CHƯA LÀM: TV tắt trước khi dọn |
+| Xoá lịch sử thử và mục VTV10 | ĐẠT lúc 11:30: sao lưu trước, xoá 5 mục thử và VTV10, 8 mục của chủ dự án còn nguyên |
+
+**Samsung TV, GÓI CUỐI (sha256 `d340cb77cded2c3d…`), 02/01/2027 11:33–11:50, AVSub 0.7.12:**
+
+| Bài thử | Kết quả |
+|---|---|
+| Cài đè gói cuối | ĐẠT: dữ liệu còn nguyên (chỉ thêm dòng nhật ký). Hai lần đầu trình cài treo vì ứng dụng đang mở ở chế độ gỡ lỗi; đóng ứng dụng thì cài xong trong 14 giây |
+| Seitokai tập 12 | ĐẠT: chạy ngay lần đầu sau 48 giây, 1080p, tiếng 2 kênh, tua 700 và 1380 |
+| Dark Summoner tập 7 | Lần 1 KHÔNG đạt: trang dừng ở "Đang tải phim", ứng dụng nạp lại trang một lần vẫn không có phim. Lần 2 ĐẠT: 46 giây, 1080p, tua 415 |
+| Shinja Zero tập 9 | ĐẠT: 1080p, tua 707. Chủ dự án nhìn và nghe trực tiếp: có hình, phụ đề Việt, tiếng |
+| PhimTV "Cùng Nhau" tập 1 | ĐẠT: 1080p, 2398 giây, tua 1200 |
+| HotPhim "Kungfu Nữ Túc" | ĐẠT phát, 1080p, 5922 giây; tua 100, 500, 1300, 2000, 3000 đúng; tua 900 KHÔNG đạt (2 lần đều tới khoảng 1595) |
+| RoPhim Conan 26 | ĐẠT phát, 6346 giây; chưa thử tua |
+| RoPhim, 2 phim chỉ có máy chủ web | KHÔNG xem được trong ứng dụng: trang từ chối nhúng; ứng dụng báo và gợi ý trình duyệt TV |
+| Xoá lịch sử đợt thử | ĐẠT: lịch sử và vị trí xem giống hệt trước khi thử; âm lượng vẫn mức 1 |
 
 **Bản thử 15, máy ảo Android TV 14 (arm32, 02/01/2027 09:30–09:42):**
 
