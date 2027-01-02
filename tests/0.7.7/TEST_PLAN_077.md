@@ -272,3 +272,6 @@ Dừng giữa chừng vì chủ dự án có việc; TV đã tắt. Kết luận
 | --- | --- |
 | Cài đè lên bản thử 15 | ĐẠT: thư viện và lịch sử còn nguyên |
 | Chế độ máy bay, mở Seitokai tập 11 đã tải, tua 1:26, 11:58, 22:30 | ĐẠT: có hình, phụ đề Việt, tổng 23:40 |
+| AVSub, Seitokai tập 10: đổi sang máy chủ web, bấm Tải xuống trong trình phát | ĐẠT: 230.295.258 byte, 720p, 1.420,06 giây, xong dưới 1 phút; tiếng giải mã hết, hình kiểm 3 đoạn |
+| Chế độ máy bay, mở tập 10 vừa tải, tua 1:40, 12:26, 22:16 | ĐẠT: có hình, phụ đề Việt |
+| Chế độ máy bay, mở Nia Liston tập 12 (12:09) và Shinja Zero tập 12 (11:58), tải từ các bản thử trước | ĐẠT: có hình; Shinja Zero thấy phụ đề Việt, Nia Liston dừng ở cảnh không có thoại |
