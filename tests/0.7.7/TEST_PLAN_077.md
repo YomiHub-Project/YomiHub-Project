@@ -299,7 +299,7 @@ Chạy bằng hồ sơ thử `YomiHub-QA074`, thư viện thật của chủ d�
 | Bản portable giải nén từ zip (sha256 `5fd323b37b7ebab8…`) | ĐẠT: mở được. Lần đầu lâu hơn 1 phút vì ổ đĩa đang bận dựng gói khác |
 | Xem Shinja Zero tập 10 (AVSub, máy chủ web) | ĐẠT: 25 giây có hình, 1920x1080 lấp đầy khung, trang không tắt tiếng (không nghe trực tiếp) |
 | Tua tới 13:43 | ĐẠT: trang phát tiếp đúng chỗ |
-| Tải Shinja Zero tập 10 từ trình phát web | @@WIN_TAI@@ |
+| Tải Shinja Zero tập 10 từ trình phát web | ĐẠT: 223.674.191 byte trong 9 phút, 1420,01 giây, 1920x1080 h264, tiếng aac giải mã hết không lỗi, hình đạt ở 3 đoạn (30, 700, 1390 giây). Mở lại thì phát từ tệp trong máy, nối đúng 14:12, tua tới 7:50, có phụ đề tiếng Việt |
 | Setup.exe (sha256 `4802f6ffbda6f874…`) nâng cấp một bản chép của 0.7.6 | Cài im lặng 25 giây, mã 0, phiên bản 0.7.7+10072. ĐẠT: đủ 500 tệp, không tệp nào khác nội dung, không còn tệp cũ của 0.7.6; bộ đệm ảnh bìa được giữ. Khoá gỡ cài đặt thật đã trả lại như trước |
 | Nội dung gói AppX (sha256 `32e9ff4b56f5ca44…`) | ĐẠT: đủ 500 tệp của zip, không tệp nào khác nội dung, Version 0.7.7.0. Chưa cài trực tiếp `.appxbundle` |
 | Xem khi ngắt mạng | BỎ QUA theo chủ dự án |
