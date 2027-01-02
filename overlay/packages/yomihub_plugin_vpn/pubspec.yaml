@@ -1,0 +1,7 @@
+name: yomihub_plugin_vpn
+description: YomiHub plugin - pure-Dart VPN core (routing state, kill-switch, auto-Tor policy, Tor bridge fallback, tunnel models, country helpers and Xray share-link parser).
+version: 0.1.0
+publish_to: none
+
+environment:
+  sdk: ^3.13.4

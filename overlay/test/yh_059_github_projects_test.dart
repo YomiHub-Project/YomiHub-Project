@@ -19,7 +19,7 @@ void main() {
       for (final g in yomiGithubProjects)
         if (g.title.endsWith('bổ sung 0.5.9')) for (final p in g.items) ...p.urls
     ];
-    expect(added.length, 258);
+    expect(added.length, 262); // 0.7.7: 4 web video download projects
     expect(added.where((u) => RegExp('hacking|0DAY|amsi_bypass', caseSensitive: false).hasMatch(u)), isEmpty);
   });
 }

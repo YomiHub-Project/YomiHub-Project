@@ -15,6 +15,7 @@ import 'package:mangayomi/modules/library/providers/library_filter_provider.dart
 import 'package:mangayomi/modules/library/providers/local_archive.dart';
 import 'package:mangayomi/modules/manga/detail/chapter_bulk_actions.dart';
 import 'package:mangayomi/modules/manga/detail/detail_overflow_actions.dart';
+import 'package:mangayomi/modules/manga/detail/merged_sources_stamp.dart';
 import 'package:mangayomi/modules/manga/detail/providers/isar_providers.dart';
 import 'package:mangayomi/modules/manga/detail/providers/state_providers.dart';
 import 'package:mangayomi/modules/manga/detail/tv/tv_anime_detail_view.dart';
@@ -24,6 +25,7 @@ import 'package:mangayomi/modules/manga/detail/widgets/detail_banner.dart';
 import 'package:mangayomi/modules/manga/detail/widgets/manga_info_header.dart';
 import 'package:mangayomi/modules/manga/detail/widgets/split_chapters_dialog.dart';
 import 'package:mangayomi/modules/manga/detail/widgets/chapter_list_tile_widget.dart';
+import 'package:mangayomi/modules/manga/detail/widgets/chapter_selection_reset_scope.dart';
 import 'package:mangayomi/modules/manga/detail/widgets/chapter_sort_list_tile_widget.dart';
 import 'package:mangayomi/modules/manga/download/providers/download_provider.dart';
 import 'package:mangayomi/repositories/chapter_repository.dart';
@@ -84,6 +86,15 @@ class _MangaDetailViewState extends ConsumerState<MangaDetailView>
   }
 
   @override
+  void didUpdateWidget(covariant MangaDetailView oldWidget) {
+    super.didUpdateWidget(oldWidget);
+    if (oldWidget.manga?.id != widget.manga?.id) {
+      _sourcesCacheStamp = null;
+      _shownUnrecognizedNotice = false;
+    }
+  }
+
+  @override
   void dispose() {
     _scrollController.dispose();
     super.dispose();
@@ -91,15 +102,13 @@ class _MangaDetailViewState extends ConsumerState<MangaDetailView>
 
   /// One-time notice (per screen open) when some chapters have no
   /// detectable number — sort/dedup can't place them reliably.
-  void _notifyUnrecognizedChapterNumbers() {
+  void _notifyUnrecognizedChapterNumbers(int count) {
     if (_shownUnrecognizedNotice) return;
     // 0.4.5 (kiểm thử Xiaomi 15T, VTVgo › VTV1): a live channel / film with a
     // single "Trực tiếp" episode showed "1 chương không tự đánh số được … trong
     // trình đọc". One entry cannot be out of order, and the notice speaks
     // about chapters and the reader, so it is skipped for Film & Movie.
-    if (widget.itemType == ItemType.anime || widget.manga!.chapters.length <= 1) return;
-    final count = widget.manga!.unrecognizedChapterNumberCount();
-    if (count == 0) return;
+    if (widget.itemType == ItemType.anime || count == 0) return;
     _shownUnrecognizedNotice = true;
     WidgetsBinding.instance.addPostFrameCallback((_) {
       if (!mounted) return;
@@ -112,15 +121,31 @@ class _MangaDetailViewState extends ConsumerState<MangaDetailView>
   bool _shownUnrecognizedNotice = false;
   String? _selectedMergedSource;
 
+  /// The published list is scoped by [mangaId], so compare with what is there
+  /// now to avoid scheduling redundant `set()` calls on pure UI rebuilds.
+  /// By identity, because selection works on the very objects shown in the rows.
+  bool _publishedChaptersChanged(int mangaId, List<Chapter> chapters) {
+    final now = ref.read(chaptersListttStateProvider(mangaId: mangaId));
+    if (now.length != chapters.length) return true;
+    for (var i = 0; i < now.length; i++) {
+      if (!identical(now[i], chapters[i])) return true;
+    }
+    return false;
+  }
+
   /// 0.4.3 (sheet "Merge"): source picker under "Đề xuất / Liên quan".
   /// Built from one pass over the chapters, cached until the list changes.
   Map<String, String> _sourcesCache = const {};
-  int _sourcesCacheStamp = -1;
+  int? _sourcesCacheStamp;
 
-  Map<String, String> _mergedSources() {
+  Map<String, String> _mergedSources([List<Chapter>? sourceChapters]) {
     final manga = widget.manga!;
-    final list = manga.chapters.toList();
-    final stamp = Object.hash(list.length, YomiPrefs.changes.value);
+    final list = sourceChapters ?? manga.chapters.toList();
+    final stamp = mergedSourcesCacheStamp(
+      manga,
+      list,
+      YomiPrefs.changes.value,
+    );
     if (stamp == _sourcesCacheStamp) return _sourcesCache;
     final sources = <String, String>{};
     for (final chapter in list) {
@@ -145,8 +170,7 @@ class _MangaDetailViewState extends ConsumerState<MangaDetailView>
     return out.length > 1 ? out : const [];
   }
 
-  Widget _mergedSourceSelector() {
-    final sources = _mergedSources();
+  Widget _mergedSourceSelector(Map<String, String> sources) {
     final members = _groupMembers();
     if (sources.length < 2 && members.isEmpty) return const SizedBox.shrink();
     if (sources.length < 2) return _groupMemberSelector(members, merged: false);
@@ -258,8 +282,11 @@ class _MangaDetailViewState extends ConsumerState<MangaDetailView>
       return TvAnimeDetailView(manga: widget.manga!);
     }
     // Watch all sort/filter providers so the list rebuilds whenever
-    // the user changes settings in _showDraggableMenu().
-    ref.watch(scanlatorsFilterStateProvider(widget.manga!));
+    // the user changes settings in _showDraggableMenu(). Only the persisted
+    // scanlator filter ($2) affects the list, not draft dialog toggles ($3).
+    ref.watch(
+      scanlatorsFilterStateProvider(widget.manga!).select((s) => s.$2),
+    );
     ref.watch(sortChapterStateProvider(mangaId: widget.manga!.id!));
     ref.watch(chapterFilterUnreadStateProvider(mangaId: widget.manga!.id!));
     ref.watch(chapterFilterBookmarkedStateProvider(mangaId: widget.manga!.id!));
@@ -267,13 +294,7 @@ class _MangaDetailViewState extends ConsumerState<MangaDetailView>
     final chapters = ref.watch(
       getChaptersStreamProvider(mangaId: widget.manga!.id!),
     );
-    return PopScope(
-      onPopInvokedWithResult: (didPop, result) {
-        if (!didPop) return;
-        // Reset chapter selection so the top/bottom bars don't bleed into the library screen
-        ref.read(isLongPressedStateProvider.notifier).update(false);
-        ref.read(chaptersListStateProvider.notifier).clear();
-      },
+    return ChapterSelectionResetScope(
       child: NotificationListener<UserScrollNotification>(
         onNotification: (notification) {
           if (notification.direction == ScrollDirection.forward) {
@@ -285,25 +306,49 @@ class _MangaDetailViewState extends ConsumerState<MangaDetailView>
           return true;
         },
         child: chapters.when(
-          data: (_) {
-            List<Chapter> chapters = widget.manga!.getSortedFilteredChapters();
+          data: (streamChapters) {
+            final shouldCheckUnrecognized = !_shownUnrecognizedNotice &&
+                widget.itemType != ItemType.anime &&
+                streamChapters.length > 1;
+            final result = widget.manga!.getSortedFilteredChaptersWithMetrics(
+              chaptersOverride: streamChapters,
+              computeUnrecognized: shouldCheckUnrecognized,
+            );
+            List<Chapter> chapters = result.chapters;
+            final mergedSources = _mergedSources(streamChapters);
             if (_selectedMergedSource != null &&
-                _mergedSources().containsKey(_selectedMergedSource)) {
+                mergedSources.containsKey(_selectedMergedSource)) {
               chapters = chapters
                   .where(
                     (c) => ChapterOrigins.sourceKey(c, widget.manga) == _selectedMergedSource,
                   )
                   .toList();
             }
-            ref.read(chaptersListttStateProvider.notifier).set(chapters);
-            _notifyUnrecognizedChapterNumbers();
-            return _buildWidget(chapters: chapters);
+            final mangaId = widget.manga!.id!;
+            if (_publishedChaptersChanged(mangaId, chapters)) {
+              ref
+                  .read(chaptersListttStateProvider(mangaId: mangaId).notifier)
+                  .set(chapters);
+            }
+            if (shouldCheckUnrecognized) {
+              _notifyUnrecognizedChapterNumbers(result.unrecognizedChapterCount);
+            }
+            return _buildWidget(
+              chapters: chapters,
+              missingChapterCount: result.missingChapterCount,
+              mergedSources: mergedSources,
+            );
           },
           error: (Object error, StackTrace stackTrace) {
             return ErrorText(error);
           },
           loading: () {
-            return _buildWidget(chapters: widget.manga!.chapters.toList());
+            final initialChapters = widget.manga!.chapters.toList();
+            return _buildWidget(
+              chapters: initialChapters,
+              missingChapterCount: 0,
+              mergedSources: _mergedSources(initialChapters),
+            );
           },
         ),
       ),
@@ -328,9 +373,17 @@ class _MangaDetailViewState extends ConsumerState<MangaDetailView>
     ref.read(processDownloadsProvider());
   }
 
-  Widget _buildWidget({required List<Chapter> chapters}) {
+  Widget _buildWidget({
+    required List<Chapter> chapters,
+    required int missingChapterCount,
+    required Map<String, String> mergedSources,
+  }) {
     final chapterList = ref.watch(chaptersListStateProvider);
     final isLongPressed = ref.watch(isLongPressedStateProvider);
+    final selectedChapters = isLongPressed
+        ? chapterList.toSet()
+        : const <Chapter>{};
+    final l10n = l10nLocalizations(context)!;
     return Stack(
       children: [
         DetailBanner(manga: widget.manga!, offsetProvider: offetProvider),
@@ -354,32 +407,37 @@ class _MangaDetailViewState extends ConsumerState<MangaDetailView>
                   SizedBox(
                     width: context.width(0.5),
                     height: context.height(1),
-                    child: SingleChildScrollView(
-                      child: MangaInfoHeader(
-                        manga: widget.manga!,
-                        isLocalArchive: isLocalArchive,
-                        titleDescription: widget.titleDescription!,
-                        action: widget.action!,
-                        chapterLength: chapters.length,
-                        sourceSelector: _mergedSourceSelector(),
+                    // Keeps the cover side from being painted again with every
+                    // frame of the chapter list next to it.
+                    child: RepaintBoundary(
+                      child: SingleChildScrollView(
+                        child: MangaInfoHeader(
+                          manga: widget.manga!,
+                          isLocalArchive: isLocalArchive,
+                          titleDescription: widget.titleDescription!,
+                          action: widget.action!,
+                          chapterLength: chapters.length,
+                          missingChapterCount: missingChapterCount,
+                          sourceSelector: _mergedSourceSelector(mergedSources),
+                        ),
                       ),
                     ),
                   ),
                 Expanded(
-                  child: Scrollbar(
-                    interactive: true,
-                    thickness: 12,
-                    radius: const Radius.circular(10),
-                    controller: _scrollController,
-                    child: CustomScrollView(
+                  child: RepaintBoundary(
+                    child: Scrollbar(
+                      interactive: true,
+                      thickness: 12,
+                      radius: const Radius.circular(10),
                       controller: _scrollController,
+                      child: CustomScrollView(
+                        controller: _scrollController,
                       slivers: [
                         SliverPadding(
                           padding: const EdgeInsets.only(top: 0, bottom: 96),
                           sliver: SuperSliverList.builder(
                             itemCount: chapters.length + 1,
                             itemBuilder: (context, index) {
-                              final l10n = l10nLocalizations(context)!;
                               int finalIndex = index - 1;
                               if (index == 0) {
                                 return context.isTablet
@@ -433,9 +491,8 @@ class _MangaDetailViewState extends ConsumerState<MangaDetailView>
                                                         ),
                                                         Builder(
                                                           builder: (context) {
-                                                            final missing = widget
-                                                                .manga!
-                                                                .missingChapterCount();
+                                                            final missing =
+                                                                missingChapterCount;
                                                             if (missing <= 0) {
                                                               return const SizedBox.shrink();
                                                             }
@@ -537,21 +594,30 @@ class _MangaDetailViewState extends ConsumerState<MangaDetailView>
                                             widget.titleDescription!,
                                         action: widget.action!,
                                         chapterLength: chapters.length,
-                                        sourceSelector: _mergedSourceSelector(),
+                                        missingChapterCount:
+                                            missingChapterCount,
+                                        sourceSelector: _mergedSourceSelector(
+                                          mergedSources,
+                                        ),
                                       );
                               }
+                              final chapter = chapters[finalIndex];
                               return ChapterListTileWidget(
-                                chapter: chapters[finalIndex],
+                                chapter: chapter,
                                 manga: widget.manga!,
                                 chapterList: chapterList,
                                 allChapters: chapters,
                                 sourceExist: widget.sourceExist,
+                                isSelected:
+                                    isLongPressed &&
+                                    selectedChapters.contains(chapter),
                               );
                             },
                           ),
                         ),
                       ],
                     ),
+                  ),
                   ),
                 ),
               ],
@@ -562,9 +628,9 @@ class _MangaDetailViewState extends ConsumerState<MangaDetailView>
               final chap = ref.watch(chaptersListStateProvider);
               bool getLength1 = chap.length == 1;
               bool checkFirstBookmarked =
-                  chap.isNotEmpty && chap.first.isBookmarked! && getLength1;
+                  chap.isNotEmpty && chap.every((c) => c.isBookmarked ?? false);
               bool checkReadBookmarked =
-                  chap.isNotEmpty && chap.first.isRead! && getLength1;
+                  chap.isNotEmpty && !bulkChapterTargetReadState(chap);
               final l10n = l10nLocalizations(context)!;
               final color = Theme.of(context).textTheme.bodyLarge!.color!;
               final downloadedIds =
@@ -584,7 +650,7 @@ class _MangaDetailViewState extends ConsumerState<MangaDetailView>
                       color: color,
                     ),
                     onPressed: () {
-                      final chapters = ref.watch(chaptersListStateProvider);
+                      final chapters = ref.read(chaptersListStateProvider);
                       final List<Chapter> updatedChapters = [];
                       final now = DateTime.now().millisecondsSinceEpoch;
                       for (var chapter in chapters) {
@@ -608,7 +674,7 @@ class _MangaDetailViewState extends ConsumerState<MangaDetailView>
                       color: color,
                     ),
                     onPressed: () {
-                      final chapters = ref.watch(chaptersListStateProvider);
+                      final chapters = ref.read(chaptersListStateProvider);
                       final markAsRead = bulkChapterTargetReadState(chapters);
                       final List<Chapter> updatedChapters = [];
                       final now = DateTime.now().millisecondsSinceEpoch;
@@ -664,7 +730,10 @@ class _MangaDetailViewState extends ConsumerState<MangaDetailView>
                         int index = chapters.indexOf(chap.first);
                         final List<Chapter> updatedChapters = [];
                         final now = DateTime.now().millisecondsSinceEpoch;
-                        chapters[index + 1].updateTrackChapterRead(ref);
+                        if (index < 0) return;
+                        if (index + 1 < chapters.length) {
+                          chapters[index + 1].updateTrackChapterRead(ref);
+                        }
                         for (var i = index + 1; i < chapters.length; i++) {
                           final chapter = chapters[i];
                           if (!chapter.isRead!) {
@@ -705,7 +774,7 @@ class _MangaDetailViewState extends ConsumerState<MangaDetailView>
                     BottomSelectButton(
                       icon: Icon(Icons.delete_outline_outlined, color: color),
                       onPressed: () {
-                        final selectedChapters = ref.watch(
+                        final selectedChapters = ref.read(
                           chaptersListStateProvider,
                         );
                         final totalChapters = widget.manga!.chapters.length;

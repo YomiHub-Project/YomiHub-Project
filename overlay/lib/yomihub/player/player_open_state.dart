@@ -7,6 +7,8 @@
 //  * khi đã hết cách (hết máy chủ / không tự đổi máy chủ) → ẩn vòng quay, hiện
 //    khung "Không phát được video" với nút Thử lại / Đổi máy chủ.
 import 'package:flutter/material.dart';
+import 'package:mangayomi/modules/widgets/custom_extended_image_provider.dart'
+    show isDeviceOnline;
 import 'package:mangayomi/yomihub/i18n/yomi_tr.dart';
 
 class YhPlayerOpenState {
@@ -18,6 +20,9 @@ class YhPlayerOpenState {
   /// Gắn bởi AnimePlayerView đang mở.
   static VoidCallback? retry;
   static VoidCallback? nextServer;
+
+  /// The film comes from the internet, not from a file on the device.
+  static bool fromNetwork = false;
 
   /// 0.7.4: a late error of the previous server left "Không phát được video"
   /// over a film that was playing. A picture that has moved forward for a second
@@ -39,6 +44,7 @@ class YhPlayerOpenState {
     failed.value = false;
     retry = null;
     nextServer = null;
+    fromNetwork = false;
   }
 
   /// [message] with each URL cut down to its host and the numbers dropped, so
@@ -82,11 +88,16 @@ class YhPlayerOpenState {
 
 /// Khung thay vòng quay khi mở video thất bại.
 class YhPlayerOpenFailedView extends StatelessWidget {
-  const YhPlayerOpenFailedView({super.key});
+  const YhPlayerOpenFailedView({super.key, this.online});
+
+  /// Null: as the system says.
+  final bool? online;
 
   @override
   Widget build(BuildContext context) {
     const white = Color(0xFFFFFFFF);
+    final offline =
+        YhPlayerOpenState.fromNetwork && !(online ?? isDeviceOnline);
     return Container(
       padding: const EdgeInsets.symmetric(horizontal: 18, vertical: 14),
       decoration: BoxDecoration(
@@ -99,7 +110,10 @@ class YhPlayerOpenFailedView extends StatelessWidget {
           const Icon(Icons.error_outline, color: white, size: 36),
           const SizedBox(height: 8),
           Text(
-            tr('Không phát được video'),
+            offline
+                ? tr('Không có mạng, và tập này chưa được tải về máy')
+                : tr('Không phát được video'),
+            textAlign: TextAlign.center,
             style: const TextStyle(color: white, fontWeight: FontWeight.w600),
           ),
           const SizedBox(height: 4),

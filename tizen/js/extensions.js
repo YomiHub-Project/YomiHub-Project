@@ -490,16 +490,20 @@
     call(src, 'getVideoList', [episodeUrl], function (err, list) {
       if (err) { cb(err); return; }
       var usable = [];
-      var webOnly = 0;
+      var web = [];
       var i;
       for (i = 0; i < (list || []).length; i++) {
         var v = list[i] || {};
         var u = String(v.url || v.originalUrl || '');
-        if (/^yhweb:/i.test(u)) { webOnly++; continue; }
+        if (/^yhweb:https?:/i.test(u)) {
+          if (web.length < 4) web.push({ id: 'web' + web.length, label: String(v.quality || 'Trang web'), url: u, web: true });
+          continue;
+        }
         if (/^https?:/i.test(u)) usable.push(v);
       }
       if (!usable.length) {
-        cb(new Error(webOnly ? 'Tập này chỉ xem được trên trang web của nguồn, TV chưa phát được' : 'Nguồn không trả về máy chủ nào cho tập này'));
+        if (web.length) cb(null, { servers: web, subtitles: [], webOnly: true });
+        else cb(new Error('Nguồn không trả về máy chủ nào cho tập này'));
         return;
       }
       /* films whose sound is a separate file: joined by js/mse.js, or last and silent where that is missing */
@@ -535,7 +539,7 @@
         });
       });
       function subs() {
-        servers = servers.filter(function (s) { return !!s; });
+        servers = servers.filter(function (s) { return !!s; }).concat(web);
         if (!servers.length) { cb(new Error('Cầu mạng của TV không mở được máy chủ nào')); return; }
         var raw = [];
         sorted.forEach(function (it) {
@@ -563,7 +567,58 @@
     });
   }
 
+  /* status and headers of a page, to know whether it may be shown inside the player */
+  function pageInfo(url, cb) {
+    bridgePost('/fetch', { method: 'GET', url: url, timeout: 12000, headers: { 'User-Agent': root.navigator.userAgent, Accept: 'text/html' } }, 15000, function (err, r) {
+      if (err || !r || r.error) cb(err || new Error((r && r.error) || 'HTTP'));
+      else cb(null, { statusCode: r.statusCode, headers: r.headers || {} });
+    });
+  }
+
+  /* text of an address through the bridge, for js/webmodern.js and js/webstream.js */
+  function readText(url, headers, cb) {
+    bridgePost('/fetch', { method: 'GET', url: url, timeout: 12000, headers: headers }, 15000, function (err, r) {
+      if (err || !r || r.error || r.statusCode >= 400) cb(err || new Error((r && r.error) || 'HTTP ' + (r && r.statusCode)));
+      else cb(null, String(r.body || ''), r);
+    });
+  }
+
+  /* what js/webstream.js needs to try a film the way the player would open it */
+  var streamNet = {
+    read: readText,
+    open: function (what, cb) {
+      bridgePost('/open', what.list ? { list: what.list, base: what.base, headers: what.headers } : { url: what.url, headers: what.headers, probe: true }, 15000, function (err, r) {
+        if (err) cb(err); else cb(null, bridge.base + r.path);
+      });
+    },
+    /* the first part has to be film: a page or a picture in its place cannot be played */
+    media: function (url, headers, cb, from) {
+      proxied(url, headers, false, function (err, local) {
+        var x, done = false;
+        function end(ok) { if (done) return; done = true; try { x.abort(); } catch (e) {} cb(ok); }
+        if (err) { cb(false); return; }
+        x = new root.XMLHttpRequest();
+        x.open('GET', local, true);
+        x.responseType = 'arraybuffer';
+        x.timeout = 15000;
+        x.setRequestHeader('Range', 'bytes=' + (from || 0) + '-' + ((from || 0) + 2047));
+        x.onload = function () {
+          var b = new Uint8Array(x.response || new ArrayBuffer(0));
+          var type = String(x.getResponseHeader('content-type') || '');
+          var picture = (b[0] === 0x89 && b[1] === 0x50) || (b[0] === 0xff && b[1] === 0xd8 && b[2] === 0xff) || (b[0] === 0x47 && b[1] === 0x49 && b[2] === 0x46);
+          end(x.status < 400 && b.length > 16 && b[0] !== 0x3c && !picture && !/html|json/.test(type));
+        };
+        x.onerror = x.ontimeout = function () { end(false); };
+        x.send();
+      });
+    }
+  };
+
   root.YumiExt = {
+    pageInfo: pageInfo,
+    read: function (url, page, cb) { readText(url, { Referer: page, 'User-Agent': root.navigator.userAgent }, cb); },
+    streamNet: streamNet,
+    proxied: proxied,
     ensureBridge: ensureBridge,
     listSources: listSources,
     findSource: findSource,

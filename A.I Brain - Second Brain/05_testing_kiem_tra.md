@@ -76,3 +76,35 @@
 - **Thử app Samsung TV không cần TV (25/12/2026):** dùng Chromium 47 thật (`chromium-browser-snapshots/Linux_x64/352221`) và Node 4.4.3, chạy `tizen/tools/test/tv_e2e.mjs` và `bridge.test.mjs`. Trình duyệt mới không lộ lỗi bố cục và cú pháp của TV 2017. `sources.mjs` đo nguồn với trang thật, thêm `--original <kho tiện ích>` để biết lỗi do bản ES5 hay do chính nguồn. AVPlay và chứng chỉ chỉ thử được trên TV.
 - **TV Samsung, thử không cần mạng thật (31/12/2026):** `node tizen/tools/test/mse_parse.mjs` (đọc MP4, HLS), `spare_match.mjs` (đúng tên, đúng tập, đúng tiếng Việt), `source_errors.test.mjs`, `detail_cancel.test.mjs`, `bridge.test.mjs`. Khung trang web dùng để thử trên TV phải nằm ngoài màn hình, vì chủ dự án đang nhìn TV.
 - **01/01/2027:** chủ dự án cho đăng lại APK Android TV 0.7.6 (chỉ đổi tên hiển thị) mà không thử máy ảo, **duy nhất lần này**. Các lần sau vẫn phải thử nâng cấp trên máy ảo TV trước khi đăng.
+## Bổ sung 01/01/2027 (0.7.7) – ngôn ngữ và phụ đề của phim
+- Mỗi lần thử phát, đổi máy chủ hoặc tải phim phải ghi: tên máy chủ, tiếng nghe được, ngôn ngữ phụ đề. Chạy được nhưng sai tiếng hoặc sai phụ đề là KHÔNG ĐẠT.
+- Với phim đã tải: ngắt mạng, mở lại, nghe ở giữa phim và xem phụ đề có hiện, có khớp lời không.
+- Thử ít nhất một tập có cả Vietsub và thuyết minh hoặc lồng tiếng, và một danh sách HLS có nhiều tiếng.
+- **Nguồn 18+ (chủ dự án 01/01/2027):** bản Samsung TV không kiểm các nguồn 18+ (chỉ bỏ khỏi bài thử, không gỡ nguồn). Nền tảng khác chỉ kiểm bằng số liệu tệp, không mở, chụp hay trích khung hình.
+- **Thử trên Samsung TV xong phải xoá lịch sử do bài thử tạo ra, giữ nguyên dữ liệu của chủ dự án (02/01/2027).** Sao lưu dữ liệu app của TV về máy trước khi thử và trước khi xoá (không đưa lên GitHub), đối chiếu theo thời gian và tên phim; mục không chắc thì để lại và báo. Xoá xong mở lại app, kiểm lịch sử và thư viện cũ còn đủ.
+- **Thử tải HihiSex (02/01/2027):** đa số phim của trang mất đoạn, nên chọn phim trước khi thử. Trong WebView, phát tắt tiếng ở 0, 30, 60 và 90% độ dài, mỗi chỗ hai lần đọc đồng hồ cách nhau 3,5 giây: nhảy quá 2 giây là phim mất đoạn. Phim dưới 35 phút thì vừa máy ảo (1080p khoảng 0,5 MB mỗi giây; lúc ghép cần thêm chỗ bằng cả tệp).
+- **Đọc đồng hồ trình phát mà không lưu hình phim:** ở màn hình dọc, chụp rồi chỉ giữ dải điều khiển dưới cùng (phim nằm giữa màn hình). Chờ thanh điều khiển ẩn hẳn (khoảng 6 giây) rồi mới chạm để hiện và tua; chạm lúc nó đang hiện là làm nó ẩn, lần tua không có tác dụng.
+- **Danh sách tiện ích chờ cập nhật:** mỗi hàng có hai nút, trái là cập nhật, phải là gỡ. Trên Note 9 nút cập nhật ở x≈1048; bấm nhầm bên phải thì hộp "Gỡ tiện ích" hiện ra, chọn Hủy.
+- **Samsung TV, phát thử bằng thẻ `<video>` riêng:** khung hình phải nằm trong màn hình. Đặt ngoài màn hình thì TV báo đã tải đủ nhưng đồng hồ phim đứng yên, dễ kết luận sai là phim hỏng (02/01/2027).
+- **Âm lượng khi thử trên Note 9 (chủ dự án xác nhận 01/01/2027 23:23):** thang âm lượng media là 0–15; nấc 1 thực tế là tắt âm, nấc 2 là mức nhỏ nhất còn nghe được. Khi thử luôn đặt nấc 2: `adb shell media volume --stream 3 --set 2`, kiểm lại bằng `--get`. Chỉ đổi âm lượng media, không đổi chuông và báo thức.
+
+### Kinh nghiệm thử trên điện thoại (02/01/2027)
+- Biểu tượng đổi trạng thái không có nghĩa là đã tải xong: phải xem tệp và dung lượng.
+- Trước khi kết luận lỗi do một nguyên nhân, làm đối chứng đúng cùng máy chủ. "Thử lại" có thể đi máy chủ khác.
+- Xem ứng dụng đang treo ở máy chủ nào: đọc `/proc/net/tcp` và `/proc/net/tcp6` theo uid của ứng dụng, so địa chỉ với kết quả phân giải tên.
+- Kịch bản chạm phải dừng ngay khi không thấy nhãn, không chạm tiếp theo toạ độ đoán.
+- Bàn phím Telex đổi chữ khi gõ qua adb ("doraemon" thành "dỏaemon"): chọn từ không bị đổi.
+- Màn hình khoá không mật khẩu: `wm dismiss-keyguard`. Có mật khẩu thì dừng, nhờ chủ máy mở.
+- Trước khi tìm lỗi trong ứng dụng, xem **phiên bản tiện ích trên máy** và so với kho: lỗi có thể đã được sửa ở bản mới.
+- Độ dài ghi trong danh sách HLS có thể sai. Đếm khung hình và chia cho tốc độ hình thật rồi mới kết luận phim thừa hay thiếu.
+- Trang chỉ có trình phát web không chạy trên WebView quá cũ (máy ảo Android 10 gốc là bản 74). Xem phiên bản WebView (`dumpsys webviewupdate`) trước khi kết luận tải hỏng.
+
+### Kinh nghiệm thử trên TV (02/01/2027)
+- **Gắn công cụ gỡ lỗi có thể làm sai kết quả trên TV cũ.** Trang AVSub nạp mãi không xong khi có kết nối gỡ lỗi, nhưng xong trong 9 giây khi không có. Cách đo đúng: cho ứng dụng tự ghi trạng thái vào một biến mỗi 2–3 giây, ngắt kết nối, rồi quay lại đọc.
+- Trình duyệt cũ (Tizen 3.0 là Chromium 47, WebView dưới khoảng 106) chặn yêu cầu `Range` sang máy chủ khác, nên trình phát của trang không có hình. Danh sách phim của trang vẫn dùng được: đưa qua cầu nối rồi cho trình phát của TV mở.
+- Máy chủ giấu phim sau một ảnh nhỏ (`#EXT-X-BYTERANGE:…@128`): khi thử đoạn đầu phải đọc từ đúng vị trí đó. Đọc từ byte 0 sẽ gặp ảnh và loại nhầm phim.
+- Mỗi máy chủ trong danh sách phải có mã riêng. Hai máy chủ cùng mã `web0` làm TV tưởng đã thử rồi và bỏ qua.
+- Khung hệ thống như WebView nằm trong giao diện được co giãn có thể bị cắt: phải bỏ co giãn quanh khung đó.
+- Phím lùi trên Android TV phải thử cả lúc phim đang chạy lẫn lúc dừng.
+- **Dọn lịch sử thử ngay sau mỗi bài, đừng để cuối buổi:** TV có thể tắt bất cứ lúc nào.
+- Không chạy đóng gói TV cùng lúc với bản dựng Android: ổ D: quá tải, cả hai chậm hẳn và git của bản tự lưu bị quá giờ.

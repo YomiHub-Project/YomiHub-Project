@@ -1,3 +1,4 @@
+import 'package:mangayomi/services/download_manager/delete_after_reading.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/misc.dart';
 import 'package:mangayomi/models/chapter.dart';
@@ -201,7 +202,8 @@ class ReaderController extends _$ReaderController
           try {
             chapter.updateTrackChapterRead(ref);
             if (ref.read(deleteDownloadAfterReadingStateProvider)) {
-              chapter.deleteDownloadedFiles();
+              // Not now: the reader still shows this chapter.
+              PendingDownloadDeletions.add(chapter);
             }
           } catch (_) {}
         }

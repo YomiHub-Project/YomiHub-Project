@@ -61,6 +61,11 @@ class YomiPrefs {
   static bool get novelInfiniteScroll => get('novelInfiniteScroll', true);
   static set novelInfiniteScroll(bool v) => set('novelInfiniteScroll', v);
 
+  /// Japanese vertical writing: columns from right to left (continuous mode,
+  /// one chapter at a time).
+  static bool get novelVerticalText => get('novelVerticalText', false);
+  static set novelVerticalText(bool v) => set('novelVerticalText', v);
+
   /// Go to the next chapter at the end of a chapter (overscroll, last page,
   /// auto-scroll reaching the end).
   static bool get novelAutoNextChapter => get('novelAutoNextChapter', true);

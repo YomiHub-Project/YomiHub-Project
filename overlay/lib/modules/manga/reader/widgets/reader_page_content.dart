@@ -157,6 +157,14 @@ class ReaderPageContent extends ConsumerWidget {
     final Color resolvedBgColor =
         getBackgroundColor(backgroundColor) ??
         Theme.of(context).scaffoldBackgroundColor;
+    final bool isDoublePagePaged =
+        pageMode == PageMode.doublePage && !isHorizontalContinuous;
+    final List<DoublePageSpread>? doublePageSpreads = isDoublePagePaged
+        ? ReaderPageIndexMath.buildSpreads(
+            pages,
+            singleFirst: ref.watch(doublePageSingleFirstPageStateProvider),
+          )
+        : null;
 
     return TweenAnimationBuilder<Color?>(
       tween: ColorTween(end: resolvedBgColor),
@@ -178,7 +186,8 @@ class ReaderPageContent extends ConsumerWidget {
               ? const NeverScrollableScrollPhysics()
               : const ClampingScrollPhysics();
 
-          if (pageMode == PageMode.doublePage && !isHorizontalContinuous) {
+          if (isDoublePagePaged) {
+            final spreads = doublePageSpreads!;
             return YomiPageFlipView(
               effect: flipEffect,
               controller: extendedController,
@@ -189,13 +198,6 @@ class ReaderPageContent extends ConsumerWidget {
               itemCount: pageViewPageCount,
               onPageChanged: onPageChanged,
               itemBuilder: (context, index) {
-                final singleFirst = ref.watch(
-                  doublePageSingleFirstPageStateProvider,
-                );
-                final spreads = ReaderPageIndexMath.buildSpreads(
-                  pages,
-                  singleFirst: singleFirst,
-                );
                 final spread = index < spreads.length ? spreads[index] : null;
                 final index1 = spread?.firstIndex ?? index * 2;
                 final index2 = spread?.secondIndex;

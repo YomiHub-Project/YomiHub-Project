@@ -453,8 +453,10 @@
               if (!pick) pick = eps.filter(function (x) { return episodeNumber(x.name) === number; })[0];
               if (e3 || !pick) { open(); return; }
               root.YumiExt.videos(src, pick.url, function (e4, result) {
-                if (e4 || !result.servers.length) { open(); return; }
-                result.servers.forEach(function (s) { s.label = src.name + ' · ' + s.label; });
+                /* the page of another site is no better than the page of the chosen source */
+                if (e4 || result.webOnly || !result.servers.length) { open(); return; }
+                /* an id of its own: with that of a server of the chosen source the player took the two for one */
+                result.servers.forEach(function (s) { s.label = src.name + ' · ' + s.label; s.id = 'spare-' + s.id; });
                 result.note = 'Nguồn này chưa đưa được luồng cho tập này, đang phát bản tiếng Việt trên ' + src.name;
                 if (root.YumiLogger) root.YumiLogger.info('Spare episode: "' + hit.name + '" (' + src.name + ')');
                 over = true;
@@ -469,10 +471,13 @@
     next();
   }
 
+  var PAGE_AFTER = 8000;
+
   function resolveEpisode(movie, ep, cb) {
     var id = parseId(movie.id);
     var over = false;
     var own = null;   /* the source's own error */
+    var page = null;  /* the source has only its web page: used when no direct stream of the episode is found */
     var spare = 0;    /* 1 looking, 2 nothing found */
     var timer = null;
     function done(err, result) {
@@ -484,19 +489,26 @@
     function look() {
       if (over || spare) return;
       spare = 1;
-      var none = function () { spare = 2; if (own) done(own); };
+      var none = function () { spare = 2; if (page) done(null, page); else if (own) done(own); };
       root.YumiExt.listSources(function (err, list) {
         var self = (list || []).filter(function (s) { return String(s.id) === String(id.sourceId); })[0];
         /* open video sites hold every language: nothing to compare with */
         if (!self || self.lang !== 'vi' || SPARE_OPEN.indexOf(String(self.id)) >= 0) { none(); return; }
-        findSpare(movie, ep, list, self.id, function (e3, result) { if (e3) none(); else done(null, result); });
+        findSpare(movie, ep, list, self.id, function (e3, result) { if (e3) { none(); return; } if (page) result.servers = result.servers.concat(page.servers); done(null, result); });
       });
     }
     root.YumiExt.findSource(id.sourceId, function (err, src) {
       if (err) { done(err); return; }
       timer = setTimeout(look, SPARE_AFTER);
       root.YumiExt.videos(src, ep.id, function (e2, result) {
-        if (!e2) { done(null, result); return; }
+        if (!e2 && !result.webOnly) { done(null, result); return; }
+        if (!e2) {
+          page = result;
+          if (spare === 2) { done(null, page); return; }
+          setTimeout(function () { done(null, page); }, PAGE_AFTER);
+          look();
+          return;
+        }
         own = displayError(e2);
         if (spare === 2) done(own); else look();
       });

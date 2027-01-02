@@ -34,3 +34,12 @@
 - Lời nhắc `send_later` đã nổ trước khi xoá vẫn có thể giao vào phiên sau đó – đọc ReadNotifications, nếu việc đã xong thì chỉ ghi nhận, không đặt lại.
 - Ô chat Electron (Antigravity, Copilot) không gõ được ở chế độ nền → `app_release` rồi dùng công cụ toàn màn hình (bấm biểu tượng thanh tác vụ, bấm ô nhập, Ctrl+V, kiểm ảnh trước khi gửi).
 - **Gõ qua clipboard có thể dán nhầm (28/12/2026):** chủ dự án sao chép tin nhắn đúng lúc Claude gõ vào Copilot, nên ô nhập nhận tin của chủ dự án. Luôn chụp ô nhập và đọc lại TRƯỚC khi gửi, không gộp gõ và gửi vào một lượt.
+
+## Bổ sung 01/01/2027 (0.7.7): nhận việc khi phiên trước dừng vì hết hạn mức
+1. Phiên cũ còn ghi không: giờ sửa của tệp `.jsonl` mới nhất trong `~/.claude/projects/…`, tiến trình `claude.exe`, tệp mới nhất trong `overlay/`, `jobs/`, `logs/`.
+2. Git: `git fetch`, nhánh `wip/<ver>`, lệch `origin`, tệp chưa commit, stash, worktree. Không hoàn tác thứ chưa commit; đọc `git diff` để hiểu phiên trước đang sửa gì.
+3. Đọc mục "LÀM TIẾP TỪ ĐÂY" cuối `PROGRESS_<ver>.md`, `REQUEST_<ver>.md`, `TEST_PLAN`, SUMMARY mới nhất của từng tác nhân, cuối `logs/autosave_<ver>.txt` và `watchdog_<ver>.txt`.
+4. Phân tích và chạy lại kiểm thử các tệp sửa dở rồi mới sửa tiếp hay dựng.
+- **Quyền điều khiển máy:** xin gộp một lần cả ứng dụng, clipboard, phím hệ thống, rồi xin toàn màn hình. Phiên khởi động lại thì mất hết, phải xin lại; không ai bấm trong thời hạn thì hộp xin quyền tự đóng (không phải bị từ chối).
+- VS Code, Antigravity IDE, Android Studio, cmd, PowerShell, File Explorer chỉ được bấm chuột, không gõ phím: chạy lệnh trực tiếp bằng công cụ dòng lệnh. Chrome chỉ xem được: thao tác web bằng Claude in Chrome.
+- **Mỗi dự án chỉ giữ một lịch nhắc giờ.** Trước khi đặt, hỏi bên điều phối đã có lịch chưa; trùng thì xoá lịch của phiên.

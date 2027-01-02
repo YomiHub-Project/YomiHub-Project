@@ -42,7 +42,7 @@ class YomiMediaSniffer {
     try { if (window.jwplayer) { var p = window.jwplayer(); if (p) { try { var it = p.getPlaylistItem && p.getPlaylistItem(); if (it) { report(it.file); (it.sources||[]).forEach(function(s){ report(s.file); }); } } catch(e){}
       if (p.setMute) p.setMute(true); if (p.getState && p.getState() !== 'playing' && p.play) p.play(); } } } catch(e){}
     try { document.querySelectorAll('video, video source').forEach(function(v){ report(v.currentSrc || v.src); if (v.play) { v.muted = true; var r = v.play(); if (r && r.catch) r.catch(function(){}); } }); } catch(e){}
-    try { var b = document.querySelector('.jw-icon-display, .vjs-big-play-button, .plyr__control--overlaid, .play-button, #play, .btn-play'); if (b && n % 4 === 1) b.click(); } catch(e){}
+    try { var b = document.querySelector('.jw-icon-display, .vjs-big-play-button, .plyr__control--overlaid, .play-button, #play, .btn-play'); if (b && n % 4 === 1 && ![].some.call(document.querySelectorAll('video'), function(v){ return !v.paused && v.currentTime > 0; })) b.click(); } catch(e){}
     if (n > 120) clearInterval(t);
   }, 500);
 })();

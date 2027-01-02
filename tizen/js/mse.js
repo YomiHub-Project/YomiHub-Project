@@ -347,8 +347,11 @@
         var pos = video.currentTime;
         tr.last = -1;
         tr.done = false;
-        if (tr.load && (pos < tr.pieces[tr.at].start || pos > tr.pieces[tr.at].end)) { tr.load.stop(); tr.load = null; }
-        if (tr.wait && (pos < tr.pieces[tr.at].start || pos > tr.pieces[tr.at].end)) tr.wait = null;
+        /* before the first piece there is only the init part, and that one is always needed */
+        var piece = tr.at !== undefined ? tr.pieces[tr.at] : null;
+        if (!piece || (pos >= piece.start && pos <= piece.end)) return;
+        if (tr.load) { tr.load.stop(); tr.load = null; }
+        if (tr.wait !== tr.init) tr.wait = null;
       });
       tick();
     }

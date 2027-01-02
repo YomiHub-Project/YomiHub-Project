@@ -1,5 +1,6 @@
 import 'dart:math';
 
+import 'package:mangayomi/modules/more/settings/appearance/providers/app_font_family.dart';
 import 'package:flutter/material.dart';
 import 'package:mangayomi/yomihub/reader/novel_translate.dart';
 import 'package:mangayomi/yomihub/reader/page_flip/page_flip_settings_tile.dart';
@@ -476,7 +477,10 @@ class _ReaderSettingsTabState extends ConsumerState<ReaderSettingsTab> {
                     labelStyle: const TextStyle(fontSize: 11),
                     label: Text(
                       option.key == null
-                          ? context.l10n.default0
+                          ? ref.watch(
+                                  appFontFamilyProvider.select((t) => t.$1),
+                                ) ??
+                                context.l10n.default0
                           : option.label,
                     ),
                     selected: fontFamilyKey == option.key,
@@ -681,6 +685,11 @@ class GeneralSettingsTab extends ConsumerWidget {
                   title: tr('Tự động chuyển chương'),
                   value: YomiPrefs.novelAutoNextChapter,
                   onChanged: (v) => YomiPrefs.novelAutoNextChapter = v,
+                ),
+                _SwitchListTileSetting(
+                  title: tr('Chữ dọc kiểu Nhật (chế độ cuộn)'),
+                  value: YomiPrefs.novelVerticalText,
+                  onChanged: (v) => YomiPrefs.novelVerticalText = v,
                 ),
               ],
             ),

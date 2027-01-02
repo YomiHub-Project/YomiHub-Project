@@ -1,4 +1,4 @@
-/* Pure ES5 Main App Controller for YomiHub Samsung TV v0.7.6 */
+/* Pure ES5 Main App Controller for YomiHub Samsung TV v0.7.7 */
 (function (root) {
   'use strict';
 
@@ -1761,7 +1761,7 @@
     var settings = root.YumiStorage.getSettings();
     var countEl = el('page-count');
     var langLabel = root.YumiI18n ? root.YumiI18n.getLangLabel(settings.lang) : settings.lang;
-    if (countEl) countEl.textContent = 'v0.7.6 · ' + langLabel;
+    if (countEl) countEl.textContent = 'v0.7.7 · ' + langLabel;
 
     function syncActiveButtons(groupId, attr, curVal) {
       var wrap = el(groupId);
@@ -1818,7 +1818,7 @@
       var deviceStr = root.YumiLogger ? root.YumiLogger.detectDeviceLabel() : 'Samsung TV / Browser';
       var dnsInfo = DNS_PRESETS[settings.dnsPreset] || DNS_PRESETS.system;
       summaryEl.innerHTML =
-        '<div class="setting-summary-row"><span>App Version</span><strong>YomiHub Samsung TV v0.7.6</strong></div>' +
+        '<div class="setting-summary-row"><span>App Version</span><strong>YomiHub Samsung TV v0.7.7</strong></div>' +
         '<div class="setting-summary-row"><span>Device</span><strong>' + escapeHtml(deviceStr) + '</strong></div>' +
         '<div class="setting-summary-row"><span>' + escapeHtml(t('lbl_theme')) + '</span><strong>' + escapeHtml(t('theme_' + settings.theme)) + ' · ' + escapeHtml(t('density_' + settings.tvDensity)) + '</strong></div>' +
         '<div class="setting-summary-row"><span>' + escapeHtml(t('lbl_playback_speed')) + '</span><strong>' + settings.playbackRate + 'x · ' + String(settings.defaultQuality || 'auto').toUpperCase() + '</strong></div>' +
@@ -1899,10 +1899,10 @@
   function renderSystem() {
     var countEl = el('page-count');
     var entries = root.YumiLogger ? root.YumiLogger.getAll('ALL') : [];
-    if (countEl) countEl.textContent = 'v0.7.6 · ' + entries.length + ' logs';
+    if (countEl) countEl.textContent = 'v0.7.7 · ' + entries.length + ' logs';
     var devBadge = el('sys-device-badge');
     if (devBadge && root.YumiLogger) {
-      devBadge.textContent = 'YomiHub-log • YH 0.7.6 • ' + root.YumiLogger.detectDeviceLabel();
+      devBadge.textContent = 'YomiHub-log • YH 0.7.7 • ' + root.YumiLogger.detectDeviceLabel();
     }
     renderUpdateBox();
     renderLogs();
@@ -1954,7 +1954,7 @@
     var countEl = el('page-count');
     var fmt = (state.library && state.library.stats && state.library.stats.formatLabel)
       ? state.library.stats.formatLabel
-      : 'v0.7.6';
+      : 'v0.7.7';
     if (countEl) countEl.textContent = fmt;
     var qbMetaEl = el('quickbackup-meta-line');
     if (qbMetaEl) {
@@ -2712,7 +2712,7 @@
         if (root.YumiLogger) {
           root.YumiLogger.info('Manual diagnostic check OK');
           renderSystem();
-          showToast('Đã ghi 1 dòng YomiHub-log v0.7.6');
+          showToast('Đã ghi 1 dòng YomiHub-log v0.7.7');
         }
       });
     }
@@ -2838,6 +2838,10 @@
     var pSkipIntro = el('btn-player-skip-intro');
     var pNext = el('btn-player-next');
     var pSpeed = el('btn-player-speed');
+    var pWeb = el('btn-player-web-cursor');
+    if (pWeb) pWeb.addEventListener('click', function () { root.YumiPlayer.toggleWebCursor(); });
+    var pBrowser = el('btn-player-web-browser');
+    if (pBrowser) pBrowser.addEventListener('click', function () { root.YumiPlayer.openInBrowser(); });
     var pFit = el('btn-player-fit');
     var pQuality = el('btn-player-quality');
     var pSubToggle = el('btn-player-sub-toggle');
@@ -2946,7 +2950,7 @@
     reloadFromStorage();
     if (root.YumiLogger) {
       root.YumiLogger.logSessionHeader();
-      root.YumiLogger.info('YomiHub Samsung TV v0.7.6 started');
+      root.YumiLogger.info('YomiHub Samsung TV v0.7.7 started');
     }
     bindUiEvents();
     root.YumiExtUi.init({

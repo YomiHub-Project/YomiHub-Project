@@ -116,7 +116,7 @@ const HistorySchema = CollectionSchema(
   getId: _historyGetId,
   getLinks: _historyGetLinks,
   attach: _historyAttach,
-  version: '3.3.2',
+  version: '3.4.1',
 );
 
 int _historyEstimateSize(

@@ -3,9 +3,7 @@ import 'dart:typed_data';
 
 import 'package:flutter_test/flutter_test.dart';
 import 'package:image/image.dart' as img;
-import 'package:mangayomi/yomihub/bookshelf/bookshelf_cover_match.dart';
-import 'package:mangayomi/yomihub/bookshelf/bookshelf_feed.dart';
-import 'package:mangayomi/yomihub/bookshelf/bookshelf_models.dart';
+import 'package:yomihub_plugin_paper_bookcase/yomihub_plugin_paper_bookcase.dart';
 
 void main() {
   final shelf = [

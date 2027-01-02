@@ -62,9 +62,49 @@ class AppUiScale extends StatelessWidget {
                   viewPadding: mq.viewPadding * ratio,
                   viewInsets: mq.viewInsets * ratio,
                 ),
-                child: child,
+                child: _AppUiRatio(ratio: ratio, child: child),
               ),
             ),
+          ),
+        );
+      },
+    );
+  }
+}
+
+class _AppUiRatio extends InheritedWidget {
+  const _AppUiRatio({required this.ratio, required super.child});
+
+  /// Design pixels for one real logical pixel.
+  final double ratio;
+
+  @override
+  bool updateShouldNotify(_AppUiRatio old) => old.ratio != ratio;
+}
+
+/// Undoes [AppUiScale] for a system view such as a web page. Android lays such
+/// a view out in design pixels and clips it to the real window before it is
+/// scaled: on a box with density 320 a page of 2560x1440 lost the lower quarter
+/// of its film on a 1920x1080 panel. In here the view has its real size.
+class AppUiNative extends StatelessWidget {
+  const AppUiNative({super.key, required this.child});
+
+  final Widget child;
+
+  @override
+  Widget build(BuildContext context) {
+    final ratio =
+        context.dependOnInheritedWidgetOfExactType<_AppUiRatio>()?.ratio ?? 1.0;
+    if ((ratio - 1).abs() < 0.001) return child;
+    return LayoutBuilder(
+      builder: (context, constraints) {
+        final size = constraints.biggest;
+        if (!size.isFinite || size.isEmpty) return child;
+        return SizedBox.fromSize(
+          size: size,
+          child: FittedBox(
+            fit: BoxFit.fill,
+            child: SizedBox.fromSize(size: size / ratio, child: child),
           ),
         );
       },

@@ -80,30 +80,17 @@ class DetailAppBar extends ConsumerWidget implements PreferredSizeWidget {
               actions: [
                 IconButton(
                   onPressed: () {
-                    for (var chapter in chapters) {
-                      ref.read(chaptersListStateProvider.notifier).selectAll(chapter);
-                    }
+                    ref
+                        .read(chaptersListStateProvider.notifier)
+                        .selectAllChapters(chapters);
                   },
                   icon: const Icon(Icons.select_all),
                 ),
                 IconButton(
                   onPressed: () {
-                    if (chapters.length == chapterList.length) {
-                      for (var chapter in chapters) {
-                        ref
-                            .read(chaptersListStateProvider.notifier)
-                            .selectSome(chapter);
-                      }
-                      ref
-                          .read(isLongPressedStateProvider.notifier)
-                          .update(false);
-                    } else {
-                      for (var chapter in chapters) {
-                        ref
-                            .read(chaptersListStateProvider.notifier)
-                            .selectSome(chapter);
-                      }
-                    }
+                    ref
+                        .read(chaptersListStateProvider.notifier)
+                        .invertSelection(chapters);
                   },
                   icon: const Icon(Icons.flip_to_back_rounded),
                 ),

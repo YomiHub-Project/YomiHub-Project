@@ -1,12 +1,15 @@
 import 'package:mangayomi/yomihub/ui/yh_on_accent.dart';
 import 'dart:ui' as ui;
 
+import 'package:bot_toast/bot_toast.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:mangayomi/models/chapter.dart';
 import 'package:mangayomi/models/manga.dart';
+import 'package:mangayomi/models/source.dart';
+import 'package:mangayomi/modules/manga/detail/manga_web_url.dart';
 import 'package:mangayomi/modules/manga/detail/widgets/tracking_menu.dart';
 import 'package:mangayomi/modules/library/widgets/library_entry_utils.dart';
 import 'package:mangayomi/modules/manga/detail/providers/isar_providers.dart';
@@ -285,20 +288,28 @@ class _TvAnimeDetailViewState extends ConsumerState<TvAnimeDetailView> {
     openTrackingMenu(context: context, manga: manga, entries: entries);
   }
 
-  void _openInBrowser() {
-    final source = getSource(
-      manga.lang!,
-      manga.source!,
-      manga.sourceId,
-      installedOnly: true,
-    );
-    if (source == null || manga.link == null) return;
+  bool _openingWeb = false;
+
+  Future<void> _openInBrowser() async {
+    if (_openingWeb) return;
+    _openingWeb = true;
+    // The button itself shows nothing while the details are still loading.
+    final closeWait = BotToast.showLoading();
+    final (Source, String)? page;
+    try {
+      page = await mangaWebPage(ref, manga);
+    } finally {
+      closeWait();
+      _openingWeb = false;
+    }
+    if (!mounted || page == null) return;
+    final (source, url) = page;
     context.push(
       '/mangawebview',
       extra: {
-        'url': '${source.baseUrl}${manga.link!.getUrlWithoutDomain}',
+        'url': url,
         'sourceId': source.id.toString(),
-        'title': manga.name!,
+        'title': manga.name ?? '',
       },
     );
   }

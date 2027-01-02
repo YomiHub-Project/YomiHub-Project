@@ -1,0 +1,7 @@
+name: yomihub_plugin_player
+description: YomiHub plugin - pure-Dart player core (resume policy, external subtitle parser/lookup, YouTube URL normalizer, rejected-seek filter, mpv config/shader rules).
+version: 0.1.0
+publish_to: none
+
+environment:
+  sdk: ^3.13.4

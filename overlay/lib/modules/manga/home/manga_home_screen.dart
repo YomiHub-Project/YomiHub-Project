@@ -19,8 +19,10 @@ import 'package:mangayomi/modules/library/providers/library_state_provider.dart'
 import 'package:mangayomi/providers/storage_provider.dart';
 import 'package:mangayomi/services/crash_route_observer.dart';
 import 'package:mangayomi/yomihub/library/local_source_refresh.dart';
+import 'package:mangayomi/modules/manga/home/genre_filter.dart';
 import 'package:mangayomi/modules/manga/home/providers/state_provider.dart';
 import 'package:mangayomi/yomihub/browse/source_overview.dart';
+import 'package:mangayomi/modules/manga/home/widget/filter_widget.dart';
 import 'package:mangayomi/yomihub/filters/filter_sheet.dart';
 import 'package:mangayomi/yomihub/filters/latest_emulation.dart';
 import 'package:mangayomi/yomihub/player/yomi_shorts.dart';
@@ -53,6 +55,7 @@ import 'package:mangayomi/modules/widgets/tv_menu.dart';
 import 'package:mangayomi/modules/widgets/tv_pill.dart';
 import 'package:mangayomi/utils/platform_utils.dart';
 import 'package:mangayomi/yomihub/prefs/yomi_prefs.dart';
+import 'package:mangayomi/yomihub/ui/readable_error.dart';
 
 class MangaHomeScreen extends ConsumerStatefulWidget {
   final Source source;
@@ -60,11 +63,15 @@ class MangaHomeScreen extends ConsumerStatefulWidget {
   final bool isLatest;
   final String query;
 
+  /// Optional genre chip to activate in source filters (falls back to search).
+  final String? genre;
+
   /// 0.7.2: mở bảng Bộ lọc ngay khi vào (nút "Bộ lọc" của trang Mẫu Extension).
   final bool openFilter;
   const MangaHomeScreen({
     required this.source,
     this.query = "",
+    this.genre,
     this.isSearch = false,
     this.isLatest = false,
     this.openFilter = false,
@@ -227,6 +234,11 @@ class _MangaHomeScreenState extends ConsumerState<MangaHomeScreen>
                 child: YomiFilterSheet(
                   source: source,
                   filters: filters,
+                  fallbackBuilder: (list, onChanged, {key}) => FilterWidget(
+                    key: key,
+                    filterList: list,
+                    onChanged: (_) => onChanged(),
+                  ),
                   loading: sheetLoading,
                   loadError: sheetError,
                   resetLabel: l10n.reset,
@@ -287,11 +299,29 @@ class _MangaHomeScreenState extends ConsumerState<MangaHomeScreen>
     }
   }
 
+  void _openOnGenre() {
+    final genre = widget.genre?.trim() ?? '';
+    if (genre.isEmpty) return;
+    _selectedIndex = 2;
+    if (selectGenreFilter(filters, genre)) {
+      _isFiltering = true;
+    } else {
+      _isSearch = true;
+      _query = genre;
+      _textEditingController.text = genre;
+    }
+  }
+
   @override
   void initState() {
     super.initState();
+    _openOnGenre();
     // YomiHub: apply this source's default saved filter (Komikku/Nekoyomi).
-    if (!isLocal && !widget.isLatest && !widget.isSearch && widget.query.isEmpty) {
+    if (!isLocal &&
+        widget.genre == null &&
+        !widget.isLatest &&
+        !widget.isSearch &&
+        widget.query.isEmpty) {
       final dp = YomiFilterStore.defaultPreset(source.id ?? 0);
       final loaded = dp == null ? null : YomiFilterStore.loadPreset(source.id ?? 0, dp);
       if (loaded != null) {
@@ -314,6 +344,34 @@ class _MangaHomeScreenState extends ConsumerState<MangaHomeScreen>
         final fresh = await YomiFilterRefresh.load(source);
         if (fresh != null && mounted && !_isFiltering) {
           setState(() => filters = fresh);
+          // Opened on a genre before the real filters were known: it fell back
+          // to a text search. Use the genre filter now, unless another search
+          // was typed meanwhile.
+          final genre = widget.genre?.trim() ?? '';
+          if (shouldApplyGenreAfterFilterLoad(
+                genre: genre,
+                isSearch: _isSearch,
+                query: _query,
+                typedText: _textEditingController.text,
+              ) &&
+              selectGenreFilter(filters, genre)) {
+            setState(() {
+              _isSearch = false;
+              _isFiltering = true;
+              _query = '';
+              _textEditingController.clear();
+              _mangaList.clear();
+              _page = 1;
+              _getManga = ref.refresh(
+                searchProvider(
+                  source: source,
+                  query: '',
+                  page: 1,
+                  filterList: filters,
+                ),
+              );
+            });
+          }
         }
       });
     }
@@ -1623,7 +1681,7 @@ class _MangaHomeScreenState extends ConsumerState<MangaHomeScreen>
                   Padding(
                     padding: const EdgeInsets.all(8.0),
                     child: Text(
-                      error.toString(),
+                      readableError(error),
                       textAlign: TextAlign.center,
                       maxLines: 4,
                       overflow: TextOverflow.ellipsis,

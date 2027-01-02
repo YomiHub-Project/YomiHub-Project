@@ -97,6 +97,7 @@ Danh sách này lập ngày 28/12/2026 từ mã nguồn 0.7.5 (`overlay/lib`, `t
 ## 10. Tải xuống (TV: ✓)
 - Hàng đợi, tải song song, độ trễ, chỉ khi có Wi-Fi, lưu CBZ, xoá sau khi đọc, thư mục tải tuỳ chọn, lập chỉ mục tải xuống (nhận cả thư mục tải của Mihon/Aniyomi `downloads/<nguồn>/<bộ>/`; báo và cho chọn lại khi ổ đĩa đổi chữ cái).
 - Tải phim HLS/MP4, thử máy chủ kế tiếp khi lỗi. Mã: `services/download_manager`, `modules/more/settings/downloads`.
+- Phim chỉ phát được trong trang web của máy chủ (0.7.7): ứng dụng mở trang ẩn và ghi lại phim khi trang phát, rồi ghép thành `.mp4`. Không tải phim DRM, phim trực tiếp, YouTube; chưa ghép được WebM. Mã: `yomihub/player/web_capture.dart`, `yomihub/video/capture_arrange.dart`. **Chưa thử trên thiết bị thật.**
 
 ## 11. Dịch vụ theo dõi
 MyAnimeList, AniList, Kitsu, Simkl, Trakt.tv, Shikimori, Bangumi, MangaUpdates, Kavita, Suwayomi. Tự cập nhật tiến độ, nhảy tới chương đang đọc, hàng đợi khi mất mạng, xuất danh sách MAL (XML). Mã: `services/trackers`, `yomihub/trackers`.

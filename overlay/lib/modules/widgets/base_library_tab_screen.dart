@@ -52,7 +52,12 @@ abstract class BaseLibraryTabScreenState<T extends ConsumerStatefulWidget>
           .toList();
     }
 
-    tabController = TabController(length: visibleTabTypes.length, vsync: this);
+    final first = visibleTabTypes.indexOf(initialItemType ?? ItemType.manga);
+    tabController = TabController(
+      length: visibleTabTypes.length,
+      initialIndex: first < 0 ? 0 : first,
+      vsync: this,
+    );
 
     tabController.addListener(() {
       onTabChanged(visibleTabTypes[tabController.index]);
@@ -62,6 +67,9 @@ abstract class BaseLibraryTabScreenState<T extends ConsumerStatefulWidget>
       });
     });
   }
+
+  /// The tab to open with; the first one when null or hidden.
+  ItemType? get initialItemType => null;
 
   /// Called whenever the active tab type changes.
   void onTabChanged(ItemType type) {}

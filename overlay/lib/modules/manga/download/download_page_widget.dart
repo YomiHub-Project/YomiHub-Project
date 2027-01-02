@@ -2,6 +2,7 @@ import 'dart:io';
 
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:mangayomi/yomihub/ui/keyed_stream_builder.dart';
 import 'package:mangayomi/models/chapter.dart';
 import 'package:mangayomi/models/download.dart';
 import 'package:mangayomi/providers/l10n_providers.dart';
@@ -13,6 +14,8 @@ import 'package:mangayomi/utils/extensions/chapter_extensions.dart';
 import 'package:mangayomi/utils/extensions/string_extensions.dart';
 import 'package:mangayomi/utils/global_style.dart';
 import 'package:mangayomi/utils/share.dart';
+import 'package:mangayomi/eval/model/m_bridge.dart' show botToast;
+import 'package:mangayomi/yomihub/i18n/yomi_tr.dart';
 import 'package:share_plus/share_plus.dart';
 import 'package:path/path.dart' as p;
 
@@ -20,6 +23,16 @@ class ChapterPageDownload extends ConsumerWidget {
   final Chapter chapter;
 
   const ChapterPageDownload({super.key, required this.chapter});
+
+  /// For a remote, which cannot open the menus of this button.
+  static void start(WidgetRef ref, Chapter chapter) {
+    if (downloadRepository.getByChapterId(chapter.id)?.isDownload ?? false) {
+      botToast(tr('Đã tải xuống'), second: 3);
+      return;
+    }
+    ChapterPageDownload(chapter: chapter)._startDownload(ref);
+    botToast(tr('Đã thêm vào hàng tải xuống'), second: 3);
+  }
 
   void _startDownload(WidgetRef ref, {bool? useWifi}) async {
     if (isDownloadScheduled(chapter.id)) return;
@@ -98,15 +111,19 @@ class ChapterPageDownload extends ConsumerWidget {
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final l10n = l10nLocalizations(context)!;
-    final initialDownload = downloadRepository.getByChapterId(chapter.id);
     return SizedBox(
       height: 41,
       width: 35,
       child: Padding(
         padding: const EdgeInsets.symmetric(vertical: 3),
-        child: StreamBuilder<List<Download>>(
-          initialData: initialDownload != null ? [initialDownload] : const [],
-          stream: downloadRepository.watchByChapterId(chapter.id),
+        // One query and one watcher per chapter, not per rebuild of the row.
+        child: KeyedStreamBuilder<List<Download>>(
+          streamKey: chapter.id,
+          initialData: () {
+            final download = downloadRepository.getByChapterId(chapter.id);
+            return download != null ? [download] : const [];
+          },
+          create: () => downloadRepository.watchByChapterId(chapter.id),
           builder: (context, snapshot) {
             if (snapshot.hasData && snapshot.data!.isNotEmpty) {
               final entries = snapshot.data!;
@@ -279,17 +296,25 @@ class _DownloadProgressIcon extends StatelessWidget {
       children: [
         Align(
           alignment: Alignment.center,
-          child: Icon(size: 18, Icons.arrow_downward_sharp, color: color),
+          child: Icon(
+            size: 18,
+            Icons.arrow_downward_sharp,
+            color: color,
+            semanticLabel: context.l10n.download,
+          ),
         ),
         Align(
           alignment: Alignment.center,
           child: SizedBox(
             height: 20,
             width: 20,
-            child: CircularProgressIndicator(
-              value: isLoading ? null : 1,
-              color: color,
-              strokeWidth: 2,
+            // A full ring is only the button's frame: read aloud it said 100%.
+            child: ExcludeSemantics(
+              child: CircularProgressIndicator(
+                value: isLoading ? null : 1,
+                color: color,
+                strokeWidth: 2,
+              ),
             ),
           ),
         ),

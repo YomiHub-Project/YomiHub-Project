@@ -5,6 +5,7 @@ import 'package:mangayomi/eval/model/m_manga.dart';
 import 'package:mangayomi/models/manga.dart';
 import 'package:mangayomi/models/source.dart';
 import 'package:mangayomi/modules/widgets/bottom_text_widget.dart';
+import 'package:mangayomi/modules/widgets/in_library_badge.dart';
 import 'package:mangayomi/modules/widgets/tv_pill.dart';
 import 'package:mangayomi/repositories/manga_repository.dart';
 import 'package:mangayomi/utils/cached_network.dart';
@@ -166,20 +167,16 @@ class _GlobalSearchResultCardState extends ConsumerState<GlobalSearchResultCard>
                     Container(
                       width: 110,
                       height: 150,
-                      color: isFavorite
-                          ? Colors.black.withValues(alpha: 0.7)
-                          : null,
+                      color: isFavorite ? inLibraryVeil : null,
                     ),
                     if (isFavorite)
-                      Positioned(
-                        top: 0,
-                        left: 0,
-                        child: Padding(
-                          padding: const EdgeInsets.all(4),
-                          child: Icon(
-                            Icons.collections_bookmark,
-                            color: context.primaryColor,
-                          ),
+                      const Positioned(
+                        top: 4,
+                        left: 4,
+                        right: 4,
+                        child: Align(
+                          alignment: Alignment.topLeft,
+                          child: InLibraryBadge(),
                         ),
                       ),
                   ],

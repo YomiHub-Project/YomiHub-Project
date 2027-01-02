@@ -12,14 +12,20 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:mangayomi/eval/model/m_bridge.dart';
 import 'package:mangayomi/models/manga.dart';
+import 'package:mangayomi/modules/manga/detail/manga_web_url.dart';
 import 'package:mangayomi/modules/manga/detail/providers/export_metadata.dart';
 import 'package:mangayomi/modules/widgets/category_selection_dialog.dart';
 import 'package:mangayomi/providers/l10n_providers.dart';
-import 'package:mangayomi/utils/extensions/string_extensions.dart';
 import 'package:mangayomi/utils/headers.dart';
 import 'package:mangayomi/utils/share.dart';
 import 'package:mangayomi/utils/utils.dart';
 import 'package:share_plus/share_plus.dart';
+
+/// Returns true when [manga] has enough info to build and share a web URL.
+bool canShareMangaWebUrl(Manga manga, String? baseUrl) =>
+    manga.id != null &&
+    (manga.link?.trim().isNotEmpty ?? false) &&
+    (baseUrl?.trim().isNotEmpty ?? false);
 
 Future<void> handleDetailOverflowAction({
   required int value,
@@ -49,15 +55,14 @@ Future<void> handleDetailOverflowAction({
         manga.sourceId,
         installedOnly: true,
       );
-      if (source == null) return;
-      final url = "${source.baseUrl}${manga.link!.getUrlWithoutDomain}";
+      if (source == null || !canShareMangaWebUrl(manga, source.baseUrl)) return;
       final box = context.findRenderObject() as RenderBox?;
-      shareOrCopy(
-        ShareParams(
-          text: url,
-          sharePositionOrigin: box!.localToGlobal(Offset.zero) & box.size,
-        ),
-      );
+      final origin = box != null
+          ? box.localToGlobal(Offset.zero) & box.size
+          : null;
+      final url = await mangaWebUrl(ref, manga, source.baseUrl!);
+      if (!context.mounted) return;
+      shareOrCopy(ShareParams(text: url, sharePositionOrigin: origin));
       break;
     case 3:
       context.push("/migrate", extra: manga);

@@ -2,7 +2,7 @@ name: mangayomi
 description: Free and open source manga reader and anime streaming
   cross-plateform app inspired by Tachiyomi and Aniyomi.
 publish_to: "none"
-version: 0.7.6+10071
+version: 0.7.7+10072
 
 environment:
   sdk: ^3.13.4
@@ -36,8 +36,8 @@ dependencies:
       path: flutter_inappwebview
       ref: master
   draggable_menu: ^4.4.1
-  isar_community: ^3.3.2
-  isar_community_flutter_libs: ^3.3.2
+  isar_community: ^3.4.1
+  isar_community_flutter_libs: ^3.4.1
   share_plus: ^13.0.0
   xpath_selector_html_parser: ^3.0.1
   archive: ^4.3.0
@@ -114,6 +114,21 @@ dependencies:
     # extension network stack can be fixed (DNS-over-HTTPS fallback, forced
     # URL change, no BODY logging, protobuf for Mihon extensions)
     path: packages/m_extension_server
+  # 0.7.7: the first feature whose code no longer lives inside the app.
+  yomihub_plugin_paper_bookcase:
+    path: packages/yomihub_plugin_paper_bookcase
+  yomihub_plugin_booru:
+    path: packages/yomihub_plugin_booru
+  yomihub_plugin_play_books:
+    path: packages/yomihub_plugin_play_books
+  yomihub_plugin_vpn:
+    path: packages/yomihub_plugin_vpn
+  yomihub_plugin_player:
+    path: packages/yomihub_plugin_player
+  yomihub_plugin_filters:
+    path: packages/yomihub_plugin_filters
+  yomihub_plugin_apk:
+    path: packages/yomihub_plugin_apk
   flutter_tts: ^4.2.5
   code_assets: ^2.0.0
   hooks: ^2.2.0

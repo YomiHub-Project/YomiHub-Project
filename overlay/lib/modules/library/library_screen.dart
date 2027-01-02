@@ -1,6 +1,8 @@
 // ignore_for_file: use_build_context_synchronously
 
 import 'package:mangayomi/yomihub/library/library_template.dart';
+import 'package:mangayomi/modules/library/widgets/active_filter_chips.dart';
+import 'package:mangayomi/modules/library/widgets/continue_shelf.dart';
 import 'package:mangayomi/modules/library/widgets/library_settings_sheet.dart';
 import 'dart:async';
 
@@ -280,6 +282,7 @@ class _LibraryScreenState extends ConsumerState<LibraryScreen>
     final showNumbersOfItems = watchWithSettings(
       libraryShowNumbersOfItemsStateProvider.call,
     );
+    final showActiveFilterChips = ref.watch(activeFilterChipsProvider);
     final localSource = watchWithSettings(libraryLocalSourceStateProvider.call);
     final downloadedChapter = watchWithSettings(
       libraryDownloadedChaptersStateProvider.call,
@@ -389,9 +392,6 @@ class _LibraryScreenState extends ConsumerState<LibraryScreen>
                 );
               }
 
-              final withoutCategory = man
-                  .where((m) => m.categories == null || m.categories!.isEmpty)
-                  .toList();
               // Get the number of items for the app bar
               final numberOfItemsList = ref.watch(
                 filteredLibraryMangaProvider(
@@ -414,10 +414,10 @@ class _LibraryScreenState extends ConsumerState<LibraryScreen>
               if (data.isNotEmpty && showCategoryTabs) {
                 return _buildWithCategories(
                   data: data,
-                  withoutCategory: withoutCategory,
                   man: man,
                   settings: settings,
                   showNumbersOfItems: showNumbersOfItems,
+                  showActiveFilterChips: showActiveFilterChips,
                   isNotFiltering: isNotFiltering,
                   numberOfItems: numberOfItemsList.length,
                   bodyForCategory: bodyForCategory,
@@ -455,15 +455,38 @@ class _LibraryScreenState extends ConsumerState<LibraryScreen>
                   vsync: this,
                 ),
                 body: !_useTemplate
-                    ? bodyForCategory()
+                    ? Column(
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        children: [
+                          if (showActiveFilterChips)
+                            ActiveFilterChips(
+                              itemType: widget.itemType,
+                              settings: settings,
+                            ),
+                          if (!_isSearch)
+                            ContinueShelf(itemType: widget.itemType),
+                          Expanded(child: bodyForCategory()),
+                        ],
+                      )
                     : _withCollapseOnBack(
                         Builder(
                           builder: (context) {
-                            final row = YhCategoryRow(
-                              itemType: widget.itemType,
-                              expanded: _categoryExpanded,
-                              onToggle: _toggleExpanded,
-                              chips: YhRowHeader(title: tr('Tất cả')),
+                            final row = Column(
+                              mainAxisSize: MainAxisSize.min,
+                              crossAxisAlignment: CrossAxisAlignment.start,
+                              children: [
+                                YhCategoryRow(
+                                  itemType: widget.itemType,
+                                  expanded: _categoryExpanded,
+                                  onToggle: _toggleExpanded,
+                                  chips: YhRowHeader(title: tr('Tất cả')),
+                                ),
+                                if (showActiveFilterChips)
+                                  ActiveFilterChips(
+                                    itemType: widget.itemType,
+                                    settings: settings,
+                                  ),
+                              ],
                             );
                             if (_categoryExpanded) {
                               return Column(
@@ -516,10 +539,10 @@ class _LibraryScreenState extends ConsumerState<LibraryScreen>
 
   Widget _buildWithCategories({
     required List data,
-    required List<Manga> withoutCategory,
     required List<Manga> man,
     required Settings settings,
     required bool showNumbersOfItems,
+    required bool showActiveFilterChips,
     required bool isNotFiltering,
     required int numberOfItems,
     required Widget Function({
@@ -551,7 +574,11 @@ class _LibraryScreenState extends ConsumerState<LibraryScreen>
     }
     if (tabCount > 0 &&
         (tabBarController == null || tabBarController!.length != tabCount)) {
-      int newTabIndex = _tabIndex;
+      // A category was added, hidden or removed: stay on the same one, not on
+      // the one that took its place.
+      final saved = YomiPrefs.isOpen ? YomiPrefs.get<int>(_lastCatKey, -1) : -1;
+      final at = saved < 0 ? -1 : entr.indexWhere((c) => c.id == saved);
+      int newTabIndex = at >= 0 && _tabIndex > 0 ? at + 1 : _tabIndex;
       if (newTabIndex >= tabCount) newTabIndex = tabCount - 1;
       _retireTabController(tabBarController);
       tabBarController = TabController(
@@ -614,6 +641,7 @@ class _LibraryScreenState extends ConsumerState<LibraryScreen>
           settings: settings,
           isNotFiltering: isNotFiltering,
           showNumbersOfItems: showNumbersOfItems,
+          showActiveFilterChips: showActiveFilterChips,
           bodyForCategory: bodyForCategory,
           badgeForCategory: badgeForCategory,
         ),
@@ -626,6 +654,7 @@ class _LibraryScreenState extends ConsumerState<LibraryScreen>
     required Settings settings,
     required bool isNotFiltering,
     required bool showNumbersOfItems,
+    required bool showActiveFilterChips,
     required Widget Function({
       int? categoryId,
       bool withoutCategories,
@@ -640,14 +669,22 @@ class _LibraryScreenState extends ConsumerState<LibraryScreen>
       badgeForCategory: badgeForCategory,
     );
     final template = _useTemplate;
-    final categoryRow = template
-        ? YhCategoryRow(
-            itemType: widget.itemType,
-            expanded: _categoryExpanded,
-            onToggle: _toggleExpanded,
-            chips: tabs,
-          )
-        : tabs;
+    final categoryRow = Column(
+      mainAxisSize: MainAxisSize.min,
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        template
+            ? YhCategoryRow(
+                itemType: widget.itemType,
+                expanded: _categoryExpanded,
+                onToggle: _toggleExpanded,
+                chips: tabs,
+              )
+            : tabs,
+        if (showActiveFilterChips)
+          ActiveFilterChips(itemType: widget.itemType, settings: settings),
+      ],
+    );
 
     // YomiHub 0.7.5 – sheet "Mẫu Thư Viện": Lịch sử · đường kẻ · Danh mục ·
     // một hàng bìa cuộn ngang của danh mục đang chọn.

@@ -1,7 +1,7 @@
 // YomiHub 0.7.5 r2 – Nhóm F: unit tests for pure-Dart review fixes.
 import 'package:flutter_test/flutter_test.dart';
 import 'package:mangayomi/services/fetch_subtitles.dart';
-import 'package:mangayomi/yomihub/bookshelf/bookshelf_store.dart';
+import 'package:yomihub_plugin_paper_bookcase/yomihub_plugin_paper_bookcase.dart';
 
 void main() {
   group('parseTheSubtitleDb null season/episode handling', () {

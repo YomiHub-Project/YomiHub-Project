@@ -8,7 +8,10 @@ Các hạng mục còn mở cho các phiên bản tiếp theo:
 - [ ] Windows ARM64 gốc (Flutter/Isar/`libmpv`/JRE chưa có bản nhị phân ARM64 gốc; gói x64 chạy qua giả lập trên Windows 11 ARM64).
 - [ ] Android 6: một số nguồn vẫn bị giới hạn TLS; với WebView gốc (Chromium 44) phim web chỉ phát trong trang, nút của ứng dụng chưa điều khiển được vì thư viện WebView không nạp được cầu nối.
 - [ ] Giao diện Mangayomi v0.9.96 nguyên khối (cần Flutter 3.50) và nâng Isar 4.
-- [ ] Yomihon đọc dọc (Tate-gaki), Nyora làm kho nguồn.
+- [ ] Nyora làm kho nguồn.
+- [ ] Tải phim: giữ đúng máy chủ khi rời ứng dụng ngay sau khi bấm tải; thử hết máy chủ dự phòng khi máy chủ đầu hỏng.
+- [x] Samsung TV: thử thêm tiếng, phụ đề, PhimTV và HotPhim trên TV thật (02/01/2027, gói cuối).
+- [ ] Bản sau: HotPhim trên Samsung TV, tua quanh giây 900 bị nhảy tới khoảng 1595.
 
 Đề xuất mới: mở [Issue](https://github.com/YomiHub-Project/YomiHub-Project/issues).
 

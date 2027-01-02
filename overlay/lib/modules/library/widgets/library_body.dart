@@ -92,19 +92,13 @@ class LibraryBody extends ConsumerWidget {
     final allMangaStream = ref.watch(
       getAllMangaStreamProvider(categoryId: null, itemType: itemType),
     );
-    final mangaStream = allMangaStream.whenData((allMangas) {
-      if (withoutCategories) {
-        return allMangas
-            .where((m) => m.categories == null || (m.categories?.isEmpty ?? true))
-            .toList();
-      }
-      if (categoryId != null) {
-        return allMangas
-            .where((m) => m.categories?.contains(categoryId) ?? false)
-            .toList();
-      }
-      return allMangas;
-    });
+    final mangaStream = allMangaStream.whenData(
+      (allMangas) => libraryCategorySlice(
+        allMangas,
+        categoryId: categoryId,
+        withoutCategories: withoutCategories,
+      ),
+    );
 
     return mangaStream.when(
       data: (data) {
@@ -148,14 +142,29 @@ class LibraryBody extends ConsumerWidget {
             : null;
         final badgeStatsVal = badgeStats?.stats ?? cachedLibraryChapterStats;
         final badgeStatsLoading = (badgeStats?.loading ?? false) && badgeStatsVal == null;
+        final scanlatorFiltered = (reverse && sortType == 3)
+            ? scanlatorFilteredMangaIds(settings)
+            : const <int>{};
         final entriesManga = reverse
             ? sortType == 3
                   ? sortByUnreadCount(
                       entries,
                       // 0.6.9: thống kê nền thay vì nạp chương của mọi bộ trên luồng UI
-                      unreadCountOf: (manga) => libraryUnreadCount(
-                          manga, settings, badgeStatsVal,
-                          statsLoading: badgeStatsLoading),
+                      unreadCountOf: (manga) {
+                        final id = manga.id;
+                        if (id != null &&
+                            badgeStatsVal != null &&
+                            badgeStatsVal.covers(id) &&
+                            !scanlatorFiltered.contains(id)) {
+                          return badgeStatsVal.unreadOf(id);
+                        }
+                        return libraryUnreadCount(
+                          manga,
+                          settings,
+                          badgeStatsVal,
+                          statsLoading: badgeStatsLoading,
+                        );
+                      },
                       descending: true,
                     )
                   : entries.reversed.toList()
@@ -289,9 +298,7 @@ class CategoryBadge extends ConsumerWidget {
 
     return mangas.when(
       data: (allMangas) {
-        final data = allMangas
-            .where((m) => m.categories?.contains(categoryId) ?? false)
-            .toList();
+        final data = libraryCategorySlice(allMangas, categoryId: categoryId);
         final filtered = ref.watch(
           filteredLibraryMangaProvider(
             data: data,

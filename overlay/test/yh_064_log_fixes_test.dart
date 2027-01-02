@@ -16,6 +16,8 @@ void main() {
         'getLatestManga',
         'getSearchAnime',
         'getFilterList',
+        'getDetailsManga',
+        'getDetailsAnime',
       ]) {
         expect(MihonExtensionService.dalvikTimeoutFor('{"method":"$m","data":"x"}'),
             const Duration(seconds: 90),
@@ -26,8 +28,8 @@ void main() {
           const Duration(seconds: 90));
     });
 
-    test('details, chapter/episode lists and videos keep 3 minutes', () {
-      for (final m in ['getDetailsManga', 'getChapterList', 'getEpisodeList', 'getVideoList', '']) {
+    test('chapter/episode lists and videos keep 3 minutes', () {
+      for (final m in ['getChapterList', 'getEpisodeList', 'getVideoList', '']) {
         expect(MihonExtensionService.dalvikTimeoutFor('{"method":"$m"}'), const Duration(minutes: 3),
             reason: m);
       }

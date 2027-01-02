@@ -16,6 +16,7 @@ import 'package:mangayomi/modules/more/settings/browse/providers/browse_state_pr
 import 'package:mangayomi/modules/widgets/error_state.dart';
 import 'package:mangayomi/providers/l10n_providers.dart';
 import 'package:mangayomi/models/source.dart';
+import 'package:mangayomi/services/fetch_gate.dart';
 import 'package:mangayomi/services/get_detail.dart';
 import 'package:mangayomi/services/search.dart';
 import 'package:mangayomi/utils/date.dart';
@@ -41,6 +42,9 @@ class _MigrationScreenScreenState extends ConsumerState<MigrationScreen> {
       ref.read(onlyIncludePinnedSourceStateProvider)
       ? sourceRepository.getPinnedByItemType(widget.manga.itemType)
       : sourceRepository.getAddedByItemType(widget.manga.itemType);
+  // A few sources search at a time, as in the global search: searching all of
+  // them at once flooded the isolate pool and froze slower devices.
+  final _fetchGate = FetchGate(3);
   // Set once the first source row with results has taken the TV autofocus, so
   // no other row steals it afterwards.
   bool _autofocusClaimed = false;
@@ -109,10 +113,12 @@ class _MigrationScreenScreenState extends ConsumerState<MigrationScreen> {
               itemBuilder: (context, index) {
                 final source = sourceList[index];
                 return MigrationSourceSearchScreen(
-                  key: ValueKey(query),
+                  // Siblings can't share a key.
+                  key: ValueKey('$query#${source.id ?? 'i$index'}'),
                   query: query,
                   manga: widget.manga,
                   source: source,
+                  fetchGate: _fetchGate,
                   trackSearch: widget.trackSearch,
                   isFirst: index == 0,
                   claimAutofocus: isTv ? _claimAutofocus : null,
@@ -136,6 +142,7 @@ class MigrationSourceSearchScreen extends ConsumerStatefulWidget {
   final TrackSearch? trackSearch;
 
   final Source source;
+  final FetchGate fetchGate;
   // Whether this is the first source row (gets first shot at claiming the TV
   // autofocus so the highlight lands at the top when it has results).
   final bool isFirst;
@@ -148,6 +155,7 @@ class MigrationSourceSearchScreen extends ConsumerStatefulWidget {
     required this.query,
     required this.manga,
     required this.source,
+    required this.fetchGate,
     this.trackSearch,
     this.isFirst = false,
     this.claimAutofocus,
@@ -159,7 +167,12 @@ class MigrationSourceSearchScreen extends ConsumerStatefulWidget {
 }
 
 class _MigrationSourceSearchScreenState
-    extends ConsumerState<MigrationSourceSearchScreen> {
+    extends ConsumerState<MigrationSourceSearchScreen>
+    with AutomaticKeepAliveClientMixin<MigrationSourceSearchScreen> {
+  // Kept when scrolled away: scrolling back searched the source again.
+  @override
+  bool get wantKeepAlive => true;
+
   @override
   void initState() {
     super.initState();
@@ -171,6 +184,13 @@ class _MigrationSourceSearchScreenState
   bool _autofocusFirst = false;
   MPages? pages;
   Future<void> _init() async {
+    await widget.fetchGate.acquire();
+    // A new query replaces every row, and the ones still queued for the old
+    // one have nothing left to show.
+    if (!mounted) {
+      widget.fetchGate.release();
+      return;
+    }
     try {
       _errorMessage = "";
       pages = await ref.read(
@@ -206,11 +226,14 @@ class _MigrationSourceSearchScreenState
           _isLoading = false;
         });
       }
+    } finally {
+      widget.fetchGate.release();
     }
   }
 
   @override
   Widget build(BuildContext context) {
+    super.build(context);
     final l10n = l10nLocalizations(context)!;
 
     // IntrinsicHeight instead of a fixed pixel height: sizes to the actual
@@ -316,19 +339,47 @@ class _MigrationMangaGlobalImageCardState
     );
   }
 
+  /// Opens at once and loads the title's chapters inside (Mangayomi 0.9.96).
+  ///
+  /// It used to wait for them before opening, so a slow source looked like a
+  /// tap that did nothing, and a failing one never opened it at all.
   void _showMigrateDialog(BuildContext context, dynamic l10n) {
-    ref
-        .watch(
-          getDetailProvider(
-            url: widget.manga.link!,
-            source: widget.source,
-          ).future,
-        )
-        .then((preview) {
-          if (context.mounted) {
-            showDialog(
-              context: context,
-              builder: (ctx) {
+    final detail = getDetailProvider(
+      url: widget.manga.link!,
+      source: widget.source,
+    );
+    showDialog(
+      context: context,
+      builder: (ctx) => Consumer(
+        builder: (_, dialogRef, _) {
+                final state = dialogRef.watch(detail);
+                final preview = state.asData?.value;
+                if (preview == null) {
+                  return AlertDialog(
+                    title: Text(
+                      widget.trackSearch == null
+                          ? l10n.migrate_confirm
+                          : l10n.track_library_add_confirm,
+                    ),
+                    content: state.hasError && !state.isLoading
+                        ? ErrorState(
+                            compact: true,
+                            detail: '${state.error}',
+                            onRetry: () => dialogRef.invalidate(detail),
+                          )
+                        : const SizedBox(
+                            height: 120,
+                            child: Center(child: CircularProgressIndicator()),
+                          ),
+                    actions: [
+                      TextButton(
+                        autofocus: isTv,
+                        onPressed: () => Navigator.pop(ctx),
+                        child: Text(l10n.cancel),
+                      ),
+                    ],
+                  );
+                }
                 return AlertDialog(
                   title: Text(
                     widget.trackSearch == null
@@ -437,10 +488,9 @@ class _MigrationMangaGlobalImageCardState
                     ),
                   ],
                 );
-              },
-            );
-          }
-        });
+        },
+      ),
+    );
   }
 
   Future<void> _addTrackManga(BuildContext context) async {

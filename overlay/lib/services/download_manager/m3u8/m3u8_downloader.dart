@@ -22,6 +22,7 @@ import 'package:mangayomi/yomihub/player/player_net.dart';
 import 'package:mangayomi/yomihub/video/dash_media.dart';
 import 'package:mangayomi/yomihub/video/fmp4_join.dart';
 import 'package:mangayomi/yomihub/video/hls_media.dart';
+import 'package:mangayomi/yomihub/video/hls_subtitles.dart';
 import 'package:path/path.dart' as path;
 
 class M3u8Downloader {
@@ -33,6 +34,12 @@ class M3u8Downloader {
   final Chapter chapter;
   final List<Track>? subtitles;
   final String? subDownloadDir;
+
+  /// The languages wanted for the sound, best first ("vi,en").
+  final String preferredAudio;
+
+  /// Subtitles that the film's own list names.
+  final _ownSubtitles = <({String label, String url})>[];
 
   static var httpClient = MClient.httpClient(
     settings: const ClientSettings(
@@ -160,6 +167,7 @@ class M3u8Downloader {
     this.concurrentDownloads = 4,
     required this.subtitles,
     this.subDownloadDir,
+    this.preferredAudio = '',
   });
 
   void _log(String message) {
@@ -251,10 +259,7 @@ class M3u8Downloader {
         '${audio.isEmpty ? '' : ' + ${audio.length} (sound)'}'
         '${keys.isEmpty ? '' : ', ${keys.length} key(s)'}',
       );
-      return (
-        parts.sublist(0, video.length),
-        parts.sublist(video.length),
-      );
+      return (parts.sublist(0, video.length), parts.sublist(video.length));
     } on ProtectedFilmException {
       rethrow;
     } catch (e) {
@@ -273,7 +278,11 @@ class M3u8Downloader {
         '(HTTP ${response.statusCode})',
       );
     }
-    return parseDashFilm(YomiPlayerNet.originOf(m3u8Url).toString(), body);
+    return parseDashFilm(
+      YomiPlayerNet.originOf(m3u8Url).toString(),
+      body,
+      preferred: preferredAudio,
+    );
   }
 
   static const _pieceBytes = 8 << 20;
@@ -284,12 +293,15 @@ class M3u8Downloader {
     if (parts.length != 1 || parts.single.rangeStart != null) return parts;
     final url = parts.single.url;
     try {
-      final request = http.Request(
-        'GET',
-        Uri.parse(await YomiPlayerNet.resolveNetworkStreamUrl(url, headers)),
-      )
-        ..headers.addAll(headers ?? {})
-        ..headers['Range'] = 'bytes=0-0';
+      final request =
+          http.Request(
+              'GET',
+              Uri.parse(
+                await YomiPlayerNet.resolveNetworkStreamUrl(url, headers),
+              ),
+            )
+            ..headers.addAll(headers ?? {})
+            ..headers['Range'] = 'bytes=0-0';
       final response = await httpClient
           .send(request)
           .timeout(const Duration(seconds: 15));
@@ -305,7 +317,9 @@ class M3u8Downloader {
           HlsPart(
             url,
             rangeStart: at,
-            rangeEnd: at + _pieceBytes < total ? at + _pieceBytes - 1 : total - 1,
+            rangeEnd: at + _pieceBytes < total
+                ? at + _pieceBytes - 1
+                : total - 1,
           ),
       ];
     } catch (_) {
@@ -405,6 +419,9 @@ class M3u8Downloader {
     }
   }
 
+  /// For a film that was saved in another way (web_capture.dart).
+  Future<void> saveSubtitles() => _downloadSubtitles();
+
   /// The film is there already: subtitles that fail do not take it away.
   Future<void> _downloadSubtitles() async {
     final names = <String>{};
@@ -416,7 +433,7 @@ class M3u8Downloader {
         final subtitleFile = File(
           path.join('${subtitlesBase}_subtitles', '$label.srt'),
         );
-        if (subtitleFile.existsSync()) {
+        if (subtitleFile.existsSync() && subtitleFile.lengthSync() > 0) {
           _log('Subtitle file already exists: ${element.label}');
           continue;
         }
@@ -446,6 +463,38 @@ class M3u8Downloader {
         _log('Warning: Failed to save a subtitle file: $e');
       }
     }
+    for (final sub in _ownSubtitles) {
+      try {
+        final label = subtitleFileName(sub.label, names);
+        final file = File(
+          path.join('${subDownloadDir ?? downloadDir}_subtitles', '$label.srt'),
+        );
+        if (file.existsSync()) continue;
+        final list = await _withRetry(() => _getM3u8Body(sub.url));
+        final parts = <String>[], keys = <String, Uint8List>{};
+        for (final part in parseHlsParts(
+          YomiPlayerNet.originOf(sub.url).toString(),
+          list,
+        )) {
+          var bytes = await _withRetry(() => _subtitlePart(part));
+          final keyUrl = part.keyUrl, iv = part.iv;
+          if (keyUrl != null && iv != null) {
+            bytes = aesDecrypt(
+              bytes,
+              keys[keyUrl] ??= await _getKey(keyUrl),
+              iv,
+            );
+          }
+          parts.add(utf8.decode(bytes, allowMalformed: true));
+        }
+        final text = joinWebVtt(parts);
+        if (!text.contains('-->')) continue;
+        await file.create(recursive: true);
+        await file.writeAsString(text);
+      } catch (e) {
+        _log('Warning: Failed to save the subtitle "${sub.label}": $e');
+      }
+    }
   }
 
   Future<List<TsInfo>> _filterExistingSegments(
@@ -454,7 +503,10 @@ class M3u8Downloader {
   ) async {
     // A film whose parts were joined already only waits for its last step.
     final joined = {
-      for (final (file, prefix) in const [('video.bin', 'TS_'), ('audio.bin', 'AU_')])
+      for (final (file, prefix) in const [
+        ('video.bin', 'TS_'),
+        ('audio.bin', 'AU_'),
+      ])
         if (File(path.join(tempDir, file)).existsSync()) prefix,
     };
     return tsList.where((ts) {
@@ -565,10 +617,17 @@ class M3u8Downloader {
   /// 0.7.4: fetches [url] by the route the player would take. A film that
   /// played could not be downloaded, because only the player knew about hosts
   /// that answer HTTP/2 alone or whose name the ISP blocks.
-  Future<http.Response> _get(String url) async {
+  Future<http.Response> _get(String url, {String? range}) async {
+    final sent = range == null
+        ? headers
+        : {
+            for (final h in (headers ?? <String, String>{}).entries)
+              if (h.key.toLowerCase() != 'range') h.key: h.value,
+            'Range': range,
+          };
     Future<http.Response> send() async => httpClient.get(
       Uri.parse(await YomiPlayerNet.resolveNetworkStreamUrl(url, headers)),
-      headers: headers,
+      headers: sent,
     );
     final response = await send();
     if (response.statusCode == 403 &&
@@ -576,6 +635,33 @@ class M3u8Downloader {
       return send();
     }
     return response;
+  }
+
+  /// The bytes of one part of a subtitle list, still encrypted if it is.
+  Future<Uint8List> _subtitlePart(HlsPart part) async {
+    final start = part.rangeStart, end = part.rangeEnd;
+    final Uint8List bytes;
+    var whole = true;
+    if (isDataUri(part.url)) {
+      bytes = decodeDataUriBytes(part.url) ?? Uint8List(0);
+    } else {
+      final response = await _get(
+        part.url,
+        range: start == null ? null : 'bytes=$start-${end ?? ''}',
+      );
+      whole = response.statusCode == 200;
+      if (!whole && (start == null || response.statusCode != 206)) {
+        throw M3u8DownloaderException('HTTP ${response.statusCode}');
+      }
+      bytes = response.bodyBytes;
+    }
+    // A host that ignores the range sends the whole file.
+    if (start == null || !whole) return bytes;
+    final to = end == null ? bytes.length : end + 1;
+    if (start >= to || to > bytes.length) {
+      throw M3u8DownloaderException('Incomplete subtitle part');
+    }
+    return Uint8List.sublistView(bytes, start, to);
   }
 
   /// Segments often live on another host than the playlist: one probe per host
@@ -662,7 +748,18 @@ class M3u8Downloader {
           : playlistUri;
       final variantUrl = selectM3u8VariantUrl(base.toString(), body);
       if (variantUrl == null) return (base, body, audioUrl);
-      audioUrl ??= selectHlsAudioUrl(base.toString(), body, variantUrl);
+      audioUrl ??= selectHlsAudioUrl(
+        base.toString(),
+        body,
+        variantUrl,
+        preferred: preferredAudio,
+      );
+      if (depth == 0) _ownSubtitles.clear();
+      if (_ownSubtitles.isEmpty) {
+        _ownSubtitles.addAll(
+          hlsSubtitles(base.toString(), body, variantUrl: variantUrl),
+        );
+      }
       playlistUri = Uri.parse(variantUrl);
       body = await _withRetry(() => _getM3u8Body(playlistUri.toString()));
     }
@@ -702,27 +799,66 @@ String resolveM3u8Reference(String playlistUrl, String reference) {
 /// A media playlist returns null so callers can parse its segment entries.
 String? selectM3u8VariantUrl(String playlistUrl, String body) {
   final lines = body.split('\n');
+  final attrRe = RegExp(r'([A-Z0-9-]+)=("[^"]*"|[^",]*)', caseSensitive: false);
+  const audioOnlyPrefixes = <String>[
+    'mp4a',
+    'ac-3',
+    'ec-3',
+    'ac-4',
+    'opus',
+    'vorbis',
+    'flac',
+    'alac',
+    'mp3',
+    'dtsc',
+    'dtse',
+    'dtsh',
+    'dtsl',
+    'dts+',
+  ];
+  bool isVideoVariant(Map<String, String> attrs) {
+    final res = attrs['RESOLUTION'];
+    if (res != null && res.isNotEmpty) return true;
+    final codecs = attrs['CODECS'];
+    if (codecs == null || codecs.trim().isEmpty) return true;
+    for (final raw in codecs.split(',')) {
+      final c = raw.trim().toLowerCase();
+      if (c.isEmpty) continue;
+      if (!audioOnlyPrefixes.any(c.startsWith)) return true;
+    }
+    return false;
+  }
+
   String? bestUrl;
   var bestBandwidth = -1;
+  var bestHasVideo = false;
   int? pendingBandwidth;
+  var pendingHasVideo = true;
 
   for (final rawLine in lines) {
     final line = rawLine.trim();
     if (line.isEmpty) continue;
     if (line.toUpperCase().startsWith('#EXT-X-STREAM-INF:')) {
-      final bandwidth = RegExp(
-        r'[:,]\s*BANDWIDTH=(\d+)',
-        caseSensitive: false,
-      ).firstMatch(line)?.group(1);
-      pendingBandwidth = int.tryParse(bandwidth ?? '') ?? 0;
+      final colon = line.indexOf(':');
+      final attrs = <String, String>{
+        for (final m in attrRe.allMatches(line.substring(colon + 1)))
+          m.group(1)!.toUpperCase(): m.group(2)!.replaceAll('"', ''),
+      };
+      pendingBandwidth = int.tryParse(attrs['BANDWIDTH'] ?? '') ?? 0;
+      pendingHasVideo = isVideoVariant(attrs);
       continue;
     }
     if (pendingBandwidth == null || line.startsWith('#')) continue;
 
     final resolved = resolveM3u8Reference(playlistUrl, line);
-    if (bestUrl == null || pendingBandwidth >= bestBandwidth) {
+    final betterClass = pendingHasVideo && !bestHasVideo;
+    final sameClass = pendingHasVideo == bestHasVideo;
+    if (bestUrl == null ||
+        betterClass ||
+        (sameClass && pendingBandwidth >= bestBandwidth)) {
       bestUrl = resolved;
       bestBandwidth = pendingBandwidth;
+      bestHasVideo = pendingHasVideo;
     }
     pendingBandwidth = null;
   }
@@ -836,6 +972,9 @@ Future<void> joinFilmParts(
   // them without downloading anything again.
   final video = path.join(directory, 'video.bin');
   final audio = path.join(directory, 'audio.bin');
+  // Left by an earlier film of the same name.
+  final sound = File(filmSoundPath(output));
+  if (await sound.exists()) await sound.delete();
   final first = path.join(directory, 'TS_1.ts');
   final joined = await File(video).exists();
   final fragmented =
@@ -852,9 +991,7 @@ Future<void> joinFilmParts(
     await mergeM3u8Segments(audio, directory, audioCount, prefix: 'AU_');
   }
   final partial = File('$output.part');
-  final sound = File(filmSoundPath(output));
   try {
-    if (await sound.exists()) await sound.delete();
     final withSound = audioCount > 0 && await isMp4(audio);
     if (fragmented && (audioCount == 0 || withSound)) {
       if (await joinFragmentedMp4([

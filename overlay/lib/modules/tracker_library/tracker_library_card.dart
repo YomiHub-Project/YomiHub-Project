@@ -4,6 +4,7 @@ import 'package:mangayomi/models/track.dart';
 import 'package:mangayomi/models/track_search.dart';
 import 'package:mangayomi/modules/tracker_library/tracker_item_card.dart';
 import 'package:mangayomi/modules/widgets/bottom_text_widget.dart';
+import 'package:mangayomi/modules/widgets/in_library_badge.dart';
 import 'package:mangayomi/utils/cached_network.dart';
 import 'package:mangayomi/utils/constant.dart';
 import 'package:mangayomi/utils/extensions/build_context_extensions.dart';
@@ -90,18 +91,16 @@ class TrackerLibraryImageCard extends StatelessWidget {
             Container(
               width: 110,
               height: 150,
-              color: hasData ? Colors.black.withValues(alpha: 0.7) : null,
+              color: hasData ? inLibraryVeil : null,
             ),
             if (hasData)
-              Positioned(
-                top: 0,
-                left: 0,
-                child: Padding(
-                  padding: const EdgeInsets.all(4),
-                  child: Icon(
-                    Icons.collections_bookmark,
-                    color: context.primaryColor,
-                  ),
+              const Positioned(
+                top: 4,
+                left: 4,
+                right: 4,
+                child: Align(
+                  alignment: Alignment.topLeft,
+                  child: InLibraryBadge(),
                 ),
               ),
           ],

@@ -1,19 +1,49 @@
 import 'package:mangayomi/utils/log/logger.dart';
 
 class ChapterRecognition {
+  // YomiHub 0.7.7: "\b" only knows a-z, so it saw a word start inside
+  // Vietnamese words ("Đặc biệt 2" gave season 2 and no number). Words now start
+  // where no letter or digit of any language stands before them.
+  static const _start = r"(?<![\p{L}\p{M}\p{N}_])";
+  // "T2" is a season in Spanish only when an episode follows ("T2 E5"); in
+  // Vietnamese "T7" is short for "Tập 7".
+  static const _tSeason =
+      r"t(?=[.:]?\s*[0-9]+[\s.:/]*(?:e|[eé]p|eps|epi|[eé]pis[oó]d\p{L}*|cap|cap[ií]tulo)[\s.:]*[0-9])";
   static final _unwanted = RegExp(
-    r"\b(?:v|ver|vol|version|volume|season|staffel|saison|temporada|s)[^a-z]?[0-9]+",
+    "$_start(?:v|ver|vol|version|volume|season|staffel|saison|temporada|s|$_tSeason)"
+    r"[^\p{L}]?[0-9]+",
+    unicode: true,
   );
   static final _unwantedWhiteSpace = RegExp(r"\s(?=extra|special|omake)");
   static final _seasonKeyword = RegExp(
-    r"\b(?:staffel|season|saison|temporada|s)\s*([0-9]+)",
+    "$_start(?:(?:staffel|season|saison|temporada|s)|$_tSeason[.:]?)"
+    r"\s*([0-9]+)",
+    unicode: true,
   );
   static final _episodeKeyword = RegExp(
-    r"\b(?:folge|episode|ep\.?)\s*([0-9]+(?:\.[0-9]+)?)",
+    "$_start(?:folge|[eé]pis[oó]d(?:e|io)|cap[ií]tulo|cap\\.|[eé]p[is]?"
+    // "e" and a bare "cap" only right after a season ("T2 E5", "T2 Cap 3"):
+    // "The Red Cap 2" is not chapter 2.
+    r"|[ts][.:]?\s*[0-9]+[\s.:/]*(?:e|cap))"
+    // One letter on its own ("E05a") or a known word; "Ep 12v2" and
+    // "S01E05END" stay 12 and 5.
+    r"[\s.:]*([0-9]+)(\.[0-9]+)?(\.?(?:extra|omake|special|[a-z](?![a-z0-9])))?",
+    unicode: true,
   );
-  // lookbehind for "ch." then zero or more spaces.
+  // "ch." or the whole word, so "Tập 2 - Chương: 10" is chapter 10. "Huy
+  // chương" (medal) is not a chapter.
   static final _chNotation = RegExp(
-    r"(?<=ch\.) *([0-9]+)(\.[0-9]+)?(\.?[a-z]+)?",
+    r"(?:(?<![\p{L}\p{M}])ch\.|"
+    "$_start(?<!huy )(?:chapter|chapitre|chap|chương|chuong))"
+    r"[\s.:]*([0-9]+)(\.[0-9]+)?(\.?[a-z]+)?",
+    unicode: true,
+  );
+  // "Tomo 3 Cap 12": tried after "chapter", so "Chapter 10: The Red Cap 2"
+  // stays 10; "Tập 10: Cap 2" stays 10 too.
+  static final _bareCap = RegExp(
+    "$_start(?<!$_start(?:tập|tap)\\s*[0-9]+[^0-9]*)cap"
+    r"[\s.:]*([0-9]+)(\.[0-9]+)?(\.?[a-z]+)?",
+    unicode: true,
   );
   static final _bareNumber = RegExp(r"([0-9]+)(\.[0-9]+)?(\.?[a-z]+)?");
 
@@ -87,7 +117,7 @@ class ChapterRecognition {
 
     final epMatch = _episodeKeyword.firstMatch(name);
     if (epMatch != null) {
-      return (season, double.parse(epMatch.group(1)!));
+      return (season, _fromMatch(epMatch));
     }
 
     final stripped = name.replaceAll(_unwanted, '');
@@ -114,6 +144,9 @@ class ChapterRecognition {
   double? _extractNumber(String name) {
     final chMatch = _chNotation.firstMatch(name);
     if (chMatch != null) return _fromMatch(chMatch);
+
+    final capMatch = _bareCap.firstMatch(name);
+    if (capMatch != null) return _fromMatch(capMatch);
 
     final numMatch = _bareNumber.firstMatch(name);
     if (numMatch != null) return _fromMatch(numMatch);

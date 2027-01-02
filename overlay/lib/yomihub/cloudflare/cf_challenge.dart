@@ -1,3 +1,4 @@
+import 'package:mangayomi/modules/widgets/app_ui_scale.dart';
 import 'package:mangayomi/yomihub/prefs/yomi_hive.dart';
 import 'package:mangayomi/utils/log/logger.dart';
 import 'package:mangayomi/yomihub/i18n/yomi_tr.dart';
@@ -58,6 +59,14 @@ class YomiCf {
 
   static String _key(String host) =>
       host.startsWith('www.') ? host.substring(4) : host;
+
+  /// Normalized host key for [url], or `null` if [url] is malformed or has no host.
+  @visibleForTesting
+  static String? hostKeyForUrl(String url) {
+    final parsed = Uri.tryParse(url.trim());
+    if (parsed == null || parsed.host.trim().isEmpty) return null;
+    return _key(parsed.host.trim().toLowerCase());
+  }
 
   /// User-Agent that solved the challenge for [host] (or a parent domain).
   static String? uaFor(String host) {
@@ -251,7 +260,15 @@ class YomiCf {
     bool manual = false,
     bool background = false,
   }) {
-    final host = _key(Uri.parse(url).host);
+    final host = hostKeyForUrl(url);
+    if (host == null) {
+      AppLogger.logOnce(
+        'cf-bad-url',
+        '[Cloudflare] URL không hợp lệ, bỏ qua xác minh',
+        logLevel: LogLevel.warning,
+      );
+      return Future.value(false);
+    }
     final running = _inflight[host];
     if (running != null) return running;
     if (manual) {
@@ -437,7 +454,7 @@ class _CfChallengePageState extends State<CfChallengePage> {
             ),
           ),
           Expanded(
-            child: InAppWebView(
+            child: AppUiNative(child: InAppWebView(
               key: _webKey,
               webViewEnvironment: webViewEnvironment,
               initialUrlRequest: URLRequest(url: WebUri(widget.url)),
@@ -450,7 +467,7 @@ class _CfChallengePageState extends State<CfChallengePage> {
               onProgressChanged: (_, p) =>
                   mounted ? setState(() => _progress = p / 100) : null,
               onLoadStop: (_, _) => _check(),
-            ),
+            )),
           ),
         ],
       ),

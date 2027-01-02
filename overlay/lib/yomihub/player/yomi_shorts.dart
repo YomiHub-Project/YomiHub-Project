@@ -88,7 +88,19 @@ class YomiShortsScreen extends ConsumerStatefulWidget {
   ConsumerState<YomiShortsScreen> createState() => _YomiShortsScreenState();
 }
 
+/// Whether [error] says the post itself has no film, as opposed to a failure
+/// that may go away.
+bool shortHasNoStream(String error) =>
+    error.contains(tr('Không có luồng phát')) ||
+    RegExp(
+      r'không (có|tìm thấy) (luồng|video)|no (video|stream)s? (found|available)',
+      caseSensitive: false,
+    ).hasMatch(error);
+
 class _Clip {
+  /// The source answered, but the post has no film (advert, photos).
+  bool noStream = false;
+
   final MManga item;
   vid.Video? video;
   String? error;
@@ -113,6 +125,7 @@ class _YomiShortsScreenState extends ConsumerState<YomiShortsScreen> {
   final List<Player> _players = [];
   final List<VideoController> _controllers = [];
   final List<int> _loaded = [-1, -1];
+  int _preloadRun = 0;
   // 0.5.3: media opened through a proxy (retried directly on error)
   final Map<Player, Media> _proxiedMedia = {};
   final Map<Player, String> _tempMediaFiles = {};
@@ -359,8 +372,9 @@ class _YomiShortsScreenState extends ConsumerState<YomiShortsScreen> {
     // 0.4.5 (Feature Check 34): a clip that cannot be played goes to the log
     if (c.error != null) {
       final net = YomiExtErrors.isNetworkError(c.error!);
+      c.noStream = !net && shortHasNoStream(c.error!);
       AppLogger.log('Shorts ${widget.source.name}: không phát được "${c.item.name}": ${YomiExtErrors.short(c.error!)}',
-          logLevel: net ? LogLevel.warning : LogLevel.error);
+          logLevel: net || c.noStream ? LogLevel.warning : LogLevel.error);
     }
     return c.video;
   }
@@ -477,8 +491,28 @@ class _YomiShortsScreenState extends ConsumerState<YomiShortsScreen> {
       }
     });
     if (mounted) setState(() {});
-    unawaited(_load(1, index + 1).catchError((_) {}));
+    unawaited(_preloadNext(index));
     if (index + 4 >= _clips.length) unawaited(_more());
+  }
+
+  /// Loads the clip after [index]. 0.7.7: adverts and photo posts in a TikTok
+  /// feed have no film; they leave the feed before the viewer gets to them.
+  Future<void> _preloadNext(int index) async {
+    final run = ++_preloadRun;
+    for (var skipped = 0; skipped < 8; skipped++) {
+      final next = index + 1 < _clips.length ? _clips[index + 1] : null;
+      try {
+        await _load(1, index + 1);
+      } catch (_) {}
+      if (!mounted || _index != index || run != _preloadRun) return;
+      if (next == null || index + 1 >= _clips.length) return;
+      if (!identical(_clips[index + 1], next) || !next.noStream) return;
+      // Already being swiped to: leave it, the clip says what is wrong.
+      if (_pages.hasClients && ((_pages.page ?? 0) - index).abs() > 0.01) return;
+      setState(() => _clips.removeAt(index + 1));
+      _loaded[1] = -1;
+      if (index + 4 >= _clips.length) unawaited(_more());
+    }
   }
 
   /// YomiHub 0.1.9: a clip with separate audio (YouTube adaptive streams)

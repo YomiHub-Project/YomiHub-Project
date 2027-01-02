@@ -13,6 +13,8 @@ import 'package:mangayomi/modules/manga/home/manga_home_screen.dart';
 import 'package:mangayomi/providers/l10n_providers.dart';
 import 'package:mangayomi/router/router.dart';
 import 'package:mangayomi/models/source.dart';
+export 'package:mangayomi/services/fetch_gate.dart';
+import 'package:mangayomi/services/fetch_gate.dart';
 import 'package:mangayomi/services/get_popular.dart';
 import 'package:mangayomi/services/search.dart';
 import 'package:mangayomi/utils/cached_network.dart';
@@ -24,6 +26,7 @@ import 'package:mangayomi/utils/language.dart';
 import 'package:mangayomi/modules/library/widgets/search_text_form_field.dart';
 import 'package:mangayomi/modules/more/settings/browse/providers/browse_state_provider.dart';
 import 'package:mangayomi/modules/widgets/bottom_text_widget.dart';
+import 'package:mangayomi/modules/widgets/in_library_badge.dart';
 import 'package:mangayomi/modules/widgets/manga_image_card_widget.dart';
 import 'package:super_sliver_list/super_sliver_list.dart';
 import 'package:mangayomi/modules/widgets/tv_pill.dart';
@@ -36,45 +39,6 @@ class GlobalSearchScreen extends ConsumerStatefulWidget {
 
   @override
   ConsumerState<GlobalSearchScreen> createState() => _GlobalSearchScreenState();
-}
-
-/// Caps how many source rows fetch at once.
-///
-/// Every row used to call getPopular/search in initState, so opening the
-/// screen fired one isolate evaluation per installed source simultaneously —
-/// the more extensions installed, the worse the stall. Gating it to a
-/// handful in flight keeps the device's isolate pool from being flooded
-/// while still finishing the full scan in the background.
-class FetchGate {
-  FetchGate(this._maxConcurrent);
-  final int _maxConcurrent;
-  int _active = 0;
-  final _waiting = <Completer<void>>[];
-
-  /// 0.6.7 (Codex LOG_COVERAGE_067, log 17 dòng 644–702: hàng chục tiện ích
-  /// cùng hết 90 s trong một giây): [release] trước đây giảm bộ đếm rồi mới
-  /// đánh thức lượt chờ – trong khe đó một lượt mới vượt giới hạn. Nay slot
-  /// được TRAO thẳng cho lượt chờ (bộ đếm không giảm), nên luôn ≤ max.
-  Future<void> acquire() async {
-    if (_active < _maxConcurrent && _waiting.isEmpty) {
-      _active++;
-      return;
-    }
-    final completer = Completer<void>();
-    _waiting.add(completer);
-    await completer.future; // slot đã được trao, _active giữ nguyên
-  }
-
-  void release() {
-    if (_waiting.isNotEmpty) {
-      _waiting.removeAt(0).complete();
-    } else if (_active > 0) {
-      _active--;
-    }
-  }
-
-  @visibleForTesting
-  int get activeForTest => _active;
 }
 
 /// 0.6.7 (log 17 dòng 577–897: cùng một tên miền Kotatsu chết – vd.
@@ -718,19 +682,17 @@ class _MangaGlobalImageCardState extends ConsumerState<MangaGlobalImageCard>
                       width: _cardWidth,
                       height: _cardHeight,
                       color: hasData && matched.favorite!
-                          ? Colors.black.withValues(alpha: 0.7)
+                          ? inLibraryVeil
                           : null,
                     ),
                     if (hasData && matched.favorite!)
-                      Positioned(
-                        top: 0,
-                        left: 0,
-                        child: Padding(
-                          padding: const EdgeInsets.all(4),
-                          child: Icon(
-                            Icons.collections_bookmark,
-                            color: context.primaryColor,
-                          ),
+                      const Positioned(
+                        top: 4,
+                        left: 4,
+                        right: 4,
+                        child: Align(
+                          alignment: Alignment.topLeft,
+                          child: InLibraryBadge(),
                         ),
                       ),
                   ],

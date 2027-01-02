@@ -47,7 +47,7 @@ void main() {
 
     test('Shorts, Booru video, and Download provider wire data URI resolution', () {
       final shortsSrc = File('lib/yomihub/player/yomi_shorts.dart').readAsStringSync();
-      final booruSrc = File('lib/yomihub/booru/booru_viewer.dart').readAsStringSync();
+      final booruSrc = File('lib/yomihub/booru/booru_host_wiring.dart').readAsStringSync();
       final dlSrc = File('lib/modules/manga/download/providers/download_provider.dart').readAsStringSync();
 
       expect(shortsSrc, contains('YomiPlayerNet.resolvePlayableSource'));

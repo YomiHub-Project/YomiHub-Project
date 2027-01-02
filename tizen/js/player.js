@@ -86,27 +86,37 @@
     return state.engine === 'Samsung AVPlay' && hasAvplay();
   }
 
+  /* the watch page of the source, js/webplayer.js */
+  var WEB = 'Trang web';
+  function isWebEngine() { return state.engine === WEB && !!root.YumiWeb; }
+  function isWebUrl(url) { return /^yhweb:/i.test(url || ''); }
+  function media() { return isWebEngine() ? root.YumiWeb.video() : state.videoEl; }
+
   function getCurrentTimeSec() {
+    if (isWebEngine()) return root.YumiWeb.wanted() || (media() ? Number(media().currentTime) || 0 : Number(state.wantSec) || 0);
     if (isAvplayEngine()) {
       return Number(state.avplayTimeSec) || 0;
     }
-    return state.videoEl ? (Number(state.videoEl.currentTime) || 0) : 0;
+    if (!state.videoEl) return 0;
+    /* still loading another server: the place it will start from, not 0 */
+    if (!state.videoEl.readyState && typeof state.metaSec === 'number') return state.metaSec;
+    return Number(state.videoEl.currentTime) || 0;
   }
 
   function getDurationSec() {
     if (isAvplayEngine()) {
       return (isFinite(state.avplayDurSec) && state.avplayDurSec > 0) ? state.avplayDurSec : 0;
     }
-    return (state.videoEl && isFinite(state.videoEl.duration) && state.videoEl.duration > 0)
-      ? state.videoEl.duration
-      : 0;
+    var v = media();
+    return (v && isFinite(v.duration) && v.duration > 0) ? v.duration : 0;
   }
 
   function isPausedState() {
     if (isAvplayEngine()) {
       return Boolean(state.avplayPaused);
     }
-    return state.videoEl ? Boolean(state.videoEl.paused) : true;
+    var v = media();
+    return v ? Boolean(v.paused) : true;
   }
 
   function getEl(id) {
@@ -520,6 +530,8 @@
     for (i = 0; i < list.length; i++) { if (list[i].id === id) { url = list[i].url; break; } }
     if (!url) return false;
     if (state.currentUrl && state.currentUrl === url) return false;
+    if (isWebUrl(url)) return playWeb(url, curSec || 0);
+    if (isWebEngine()) stopWeb();
     if (root.YumiMse && root.YumiMse.needs(url)) return playMse(url, curSec || 0);
     if (hasAvplay()) {
       if (!isAvplayEngine()) {
@@ -527,20 +539,19 @@
         setEngine('Samsung AVPlay');
         showOverlay('player-overlay is-avplay');
       }
-      return tryAvplayOpen(url, curSec || 0);
+      var before = state.currentUrl;
+      if (tryAvplayOpen(url, curSec || 0)) return true;
+      state.currentUrl = before;
+      setEngine('HTML5 Video');
+      showOverlay('player-overlay');
     }
     if (!state.videoEl || state.engine !== 'HTML5 Video') return false;
     if (root.YumiMse) root.YumiMse.detach();
     if (state.videoEl.src && state.videoEl.src.indexOf(url) >= 0) return false;
     state.currentUrl = url;
+    state.metaSec = curSec || 0;  /* read once by loadedmetadata, so a second quick switch replaces the first */
     state.videoEl.src = url;
     state.videoEl.load();
-    var onMeta = function () {
-      state.videoEl.removeEventListener('loadedmetadata', onMeta);
-      try { state.videoEl.currentTime = curSec; } catch (e) {}
-      try { state.videoEl.play(); } catch (e2) {}
-    };
-    state.videoEl.addEventListener('loadedmetadata', onMeta);
     return true;
   }
 
@@ -551,9 +562,104 @@
   }
 
   function clearVideo() {
+    state.metaSec = null;
     if (root.YumiMse) root.YumiMse.detach();
     if (!state.videoEl) return;
     try { state.videoEl.pause(); state.videoEl.removeAttribute('src'); state.videoEl.load(); } catch (e) {}
+  }
+
+  function stopWeb() {
+    if (root.YumiWeb) root.YumiWeb.close();
+    if (state.engine === WEB) setEngine('HTML5 Video');
+    showWebButtons();
+  }
+
+  /* the last server of an episode: the page of the source, inside the player */
+  function playWeb(url, sec) {
+    if (!root.YumiWeb || !root.YumiExt) return false;
+    var mine = function () { return state.isOpen && state.currentUrl === url && isWebEngine(); };
+    tryAvplayClose();
+    clearVideo();
+    setEngine(WEB);
+    state.currentUrl = url;
+    state.wantSec = sec;
+    showOverlay('player-overlay');
+    showWebButtons();
+    root.YumiWeb.open({
+      url: url.replace(/^yhweb:/i, ''),
+      sec: sec,
+      info: root.YumiExt.pageInfo,
+      net: root.YumiExt.streamNet,
+      onFail: function (why) {
+        if (!mine()) return;
+        if (root.YumiLogger) root.YumiLogger.warn('Web page not opened: ' + why);
+        handlePlaybackError();
+        notify(why);
+      },
+      onHelp: function (text) { if (mine()) notify(text); },
+      onPlaying: function () { if (mine()) { updateHud(); showOsd(); } },
+      onTick: function () { if (mine()) { updateHud(); persistPosition(false, false); } },
+      onEnded: function () { if (mine()) handlePlaybackEnded(); },
+      onStream: function (stream, page, ready) {
+        if (!mine() || state.webStreamTried) return;
+        state.webStreamTried = true;
+        if (ready) { take(null, ready); return; }
+        root.YumiExt.proxied(stream, { Referer: page }, true, take);
+        function take(err, local) {
+          var ep = state.episodes[state.epIndex];
+          if (err || !mine() || !ep || !ep.servers) return;
+          var add = { id: 'web-direct', label: WEB + ' → TV', url: local };
+          var at = 0;
+          while (at < ep.servers.length && ep.servers[at].url !== url) at++;
+          ep.servers.splice(at, 0, add);
+          if (!switchToStream(currentStreams().servers, add.id, getCurrentTimeSec())) return;
+          state.currentServer = add.id;
+          updateSubtitleControlLabels();
+          notify(t('web_to_tv'));
+        }
+      }
+    });
+    hideOsd();
+    return true;
+  }
+
+  /* pages that refuse to be framed: the browser of the TV shows them as a page of their own; Return comes back here */
+  function webPageUrl() {
+    var list = currentStreams().servers;
+    var i;
+    for (i = 0; i < list.length; i++) if (isWebUrl(list[i].url)) return list[i].url.replace(/^yhweb:/i, '');
+    return '';
+  }
+
+  function showWebButtons() {
+    var a = getEl('btn-player-web-cursor');
+    var b = getEl('btn-player-web-browser');
+    if (a) a.className = 'btn-osd focusable' + (isWebEngine() ? '' : ' is-hidden');
+    if (b) b.className = 'btn-osd focusable' + (webPageUrl() ? '' : ' is-hidden');
+  }
+
+  function openInBrowser() {
+    var url = webPageUrl();
+    var fail = function (e) {
+      if (root.YumiLogger) root.YumiLogger.warn('TV browser: ' + (e && e.message || e));
+      notify(t('web_no_browser'));
+    };
+    if (!url) return;
+    persistPosition(true, false);
+    if (!isPausedState()) togglePlay();
+    try {
+      root.tizen.application.launchAppControl(
+        new root.tizen.ApplicationControl('http://tizen.org/appcontrol/operation/view', url, null, null, null),
+        'org.tizen.browser', function () {}, fail, null);
+    } catch (e) { fail(e); }
+  }
+
+  function handleWebKey(code) { return isWebEngine() && root.YumiWeb.key(code); }
+
+  function toggleWebCursor() {
+    if (!isWebEngine()) return;
+    root.YumiWeb.cursor(!root.YumiWeb.pointer());
+    hideOsd();
   }
 
   /* films AVPlay cannot open: picture and sound in two files, or fMP4 pieces (js/mse.js) */
@@ -565,14 +671,7 @@
     state.currentUrl = url;
     state.wantSec = sec;
     showOverlay('player-overlay');
-    var onMeta = function () {
-      v.removeEventListener('loadedmetadata', onMeta);
-      if (state.currentUrl !== url) return;
-      if (sec > 0) { try { v.currentTime = sec; } catch (e) {} }
-      try { v.playbackRate = root.YumiStorage.getSettings().playbackRate || 1.0; } catch (e1) {}
-      startVideo(v);
-    };
-    v.addEventListener('loadedmetadata', onMeta);
+    state.metaSec = sec || 0;
     root.YumiMse.attach(v, url, handlePlaybackError);
     startVideo(v);
     applyVideoFit();
@@ -697,8 +796,9 @@
   function persistPosition(force, completed) {
     if (!state.epKey || !state.movie) return;
     if (!isAvplayEngine() && !state.videoEl) return;
+    if (isWebEngine() && (root.YumiWeb.wanted() || root.YumiWeb.clip() || !(getDurationSec() > 0))) return;
     /* nothing opened yet: 0:00 must not replace the saved place */
-    if (!isAvplayEngine() && root.YumiMse && root.YumiMse.needs(state.currentUrl) && !state.videoEl.readyState) return;
+    if (!isAvplayEngine() && !isWebEngine() && !state.videoEl.readyState) return;
     var now = Date.now();
     if (!force && (now - state.lastSaveTick) < 1000) return;
     state.lastSaveTick = now;
@@ -745,7 +845,7 @@
       if (nextSrv && switchToStream(srvs, nextSrv.id, curSec)) {
         state.currentServer = nextSrv.id;
         updateSubtitleControlLabels();
-        showOsd();
+        if (!isWebEngine()) showOsd();  /* the arrows belong to the page then */
         showSeekHud('\u21C4 ' + nextSrv.label);
         if (root.YumiLogger) {
           root.YumiLogger.warn('Playback error, auto-switched server to: ' + nextSrv.label);
@@ -821,6 +921,7 @@
         try {
           av.setListener({
             oncurrentplaytime: function (curMs) {
+              if (run !== avplayRun) return;
               state.avplayTimeSec = Math.max(0, (Number(curMs) || 0) / 1000);
               try {
                 if (typeof av.getDuration === 'function') {
@@ -832,6 +933,7 @@
               persistPosition(false, false);
             },
             onstreamcompleted: function () {
+              if (run !== avplayRun) return;
               handlePlaybackEnded();
             },
             onerror: function () {
@@ -840,14 +942,16 @@
               handlePlaybackError();
             },
             onbufferingcomplete: function () {
+              if (run !== avplayRun) return;
               updateHud();
             }
           });
         } catch (eLst) {}
       }
       prepareTimer = setTimeout(function () {
+        if (run !== avplayRun) return;
         prepareTimer = null;
-        if (run !== avplayRun || !state.isOpen) return;
+        if (!state.isOpen) return;
         if (root.YumiLogger) root.YumiLogger.warn('Server did not answer within ' + (PREPARE_WAIT / 1000) + ' s (server=' + state.currentServer + ')');
         try { av.stop(); } catch (eStop) {}
         handlePlaybackError();
@@ -890,7 +994,7 @@
       });
       return true;
     } catch (e) {
-      clearPrepareTimer();
+      tryAvplayClose();
       return false;
     }
   }
@@ -899,10 +1003,9 @@
     if (!hasAvplay()) return;
     avplayRun++;
     clearPrepareTimer();
-    try {
-      root.webapis.avplay.stop();
-      root.webapis.avplay.close();
-    } catch (e) {}
+    /* stop() throws while nothing plays yet; close() is needed all the same */
+    try { root.webapis.avplay.stop(); } catch (e) {}
+    try { root.webapis.avplay.close(); } catch (e1) {}
   }
 
   function bindVideoEvents() {
@@ -916,6 +1019,18 @@
         v.playbackRate = settings.playbackRate || 1.0;
       } catch (eRate) {}
 
+      /* another server or quality of the same episode: stay where the film was */
+      var asked = state.metaSec;
+      state.metaSec = null;
+      if (typeof asked === 'number') {
+        /* another server may hold a shorter cut: never land on its end */
+        if (isFinite(v.duration) && v.duration > 1) asked = Math.min(asked, v.duration - 0.5);
+        if (asked > 0) { try { v.currentTime = asked; } catch (eAsk) {} }
+        startVideo(v);
+        updateHud();
+        return;
+      }
+
       var saved = root.YumiStorage.getEpisodeProgress(state.epKey);
       if (settings.autoResume && saved && saved.timeSec > 0 && !saved.completed) {
         var maxSeek = (isFinite(v.duration) && v.duration > 1) ? (v.duration - 0.5) : saved.timeSec;
@@ -927,11 +1042,13 @@
     });
 
     v.addEventListener('timeupdate', function () {
+      if (isWebEngine()) return;
       updateHud();
       persistPosition(false, false);
     });
 
     v.addEventListener('pause', function () {
+      if (!state.isOpen || isWebEngine() || isAvplayEngine()) return;
       updateHud();
       persistPosition(true, false);
       showOsd();
@@ -942,7 +1059,11 @@
       showOsd();
     });
 
-    v.addEventListener('error', handlePlaybackError);
+    /* a late error of the old film must not condemn the server AVPlay has just opened */
+    v.addEventListener('error', function () {
+      if (!state.isOpen || isWebEngine() || isAvplayEngine()) return;
+      handlePlaybackError();
+    });
 
     v.addEventListener('ended', handlePlaybackEnded);
   }
@@ -976,6 +1097,7 @@
     state.isOpen = true;
     state.epKey = '';
     state.subTrack = null;
+    stopWeb();
     tryAvplayClose();
     clearVideo();
     showOverlay('player-overlay');
@@ -1056,6 +1178,10 @@
     state.skipIntroSec = settings.skipIntroSec || 85;
     state.autoServerSwitch = settings.autoServerSwitch !== false;
     state.failedServerIds = {};
+    state.webStreamTried = false;
+    state.metaSec = null;
+    if (state.autoNextTimer) { clearTimeout(state.autoNextTimer); state.autoNextTimer = null; }
+    stopWeb();
     state.subOffsetSec = settings.subOffsetSec || 0;
     state.autoPlayNext = settings.autoPlayNext !== false;
     state.activeDrawer = null;
@@ -1069,7 +1195,9 @@
     if (root.YumiSubtitles) {
       if (ep.subtitleUrl) {
         state.subTrack = isExt ? null : root.YumiSubtitles.getSampleTrack(settings.lang);
+        var subKey = state.epKey;
         root.YumiSubtitles.loadFromUrl(ep.subtitleUrl, function (track) {
+          if (state.epKey !== subKey) return;  /* late answer for the episode before */
           state.subTrack = track;
           renderSubtitleAt(getCurrentTimeSec());
         });
@@ -1081,11 +1209,13 @@
     var streamUrl = resolveInitialStreamUrl(ep, state.currentServer);
     state.currentUrl = streamUrl;
     state.wantSec = resumeSec;
-    if (root.YumiMse) root.YumiMse.detach();
-    var usedMse = !!(root.YumiMse && root.YumiMse.needs(streamUrl) && state.videoEl);
+    clearVideo();  /* the episode before must not go on playing under AVPlay or a web page */
+    var usedWeb = isWebUrl(streamUrl);
+    var usedMse = !usedWeb && !!(root.YumiMse && root.YumiMse.needs(streamUrl) && state.videoEl);
     /* the <object> of AVPlay must be on screen before the film is opened */
-    if (hasAvplay() && !usedMse) showOverlay('player-overlay is-avplay');
-    var usedAvplay = !usedMse && tryAvplayOpen(streamUrl, resumeSec);
+    if (hasAvplay() && !usedMse && !usedWeb) showOverlay('player-overlay is-avplay');
+    var usedAvplay = !usedMse && !usedWeb && tryAvplayOpen(streamUrl, resumeSec);
+    if (!usedAvplay && !usedMse && !usedWeb) tryAvplayClose();
     state.engine = usedAvplay ? 'Samsung AVPlay' : 'HTML5 Video';
 
     showOverlay(usedAvplay ? 'player-overlay is-avplay' : 'player-overlay');
@@ -1108,7 +1238,7 @@
 
     if (usedMse) {
       playMse(streamUrl, resumeSec);
-    } else if (!usedAvplay && state.videoEl) {
+    } else if (!usedAvplay && !usedWeb && state.videoEl) {
       state.videoEl.src = streamUrl;
       state.videoEl.load();
       try {
@@ -1147,6 +1277,8 @@
     startSubtitleTimer();
     updateHud();
     showOsd();
+    showWebButtons();
+    if (usedWeb && !playWeb(streamUrl, resumeSec)) handlePlaybackError();
   }
 
   function toggleSubtitles() {
@@ -1213,13 +1345,13 @@
       updateHud();
       return;
     }
-    if (!state.videoEl) return;
-    if (state.videoEl.paused) {
+    if (!media()) return;
+    if (media().paused) {
       var p = null;
-      try { p = state.videoEl.play(); } catch (e1) {}
+      try { p = media().play(); } catch (e1) {}
       if (p && typeof p.catch === 'function') p.catch(function () {});
     } else {
-      state.videoEl.pause();
+      media().pause();
     }
     updateHud();
   }
@@ -1234,9 +1366,9 @@
         root.webapis.avplay.seekTo(Math.round(next * 1000));
         state.avplayTimeSec = next;
       } catch (eAv) {}
-    } else if (state.videoEl) {
+    } else if (media()) {
       try {
-        state.videoEl.currentTime = next;
+        media().currentTime = next;
       } catch (e) {}
     } else {
       return;
@@ -1255,10 +1387,10 @@
         state.avplayTimeSec = 0;
         state.avplayPaused = false;
       } catch (eAv) {}
-    } else if (state.videoEl) {
+    } else if (media()) {
       try {
-        state.videoEl.currentTime = 0;
-        var p = state.videoEl.play();
+        media().currentTime = 0;
+        var p = media().play();
         if (p && typeof p.catch === 'function') p.catch(function () {});
       } catch (e) {}
     }
@@ -1284,6 +1416,11 @@
       closeDrawer();
       return true;
     }
+    if (isWebEngine() && root.YumiWeb.pointer() && state.osdIdle) {
+      if (media()) root.YumiWeb.cursor(false);
+      showOsd();
+      return true;
+    }
     if (!state.osdIdle && !isPausedState()) {
       hideOsd();
       return true;
@@ -1295,14 +1432,15 @@
   function setTimeAndSave(sec) {
     if (!state.isOpen) return;
     var dur = getDurationSec();
-    var next = Math.max(0, Math.min(dur, Number(sec) || 0));
+    var next = Math.max(0, Number(sec) || 0);
+    if (dur > 0) next = Math.min(dur, next);  /* length not known yet: keep the place asked for */
     if (isAvplayEngine()) {
       try {
         root.webapis.avplay.seekTo(Math.round(next * 1000));
         state.avplayTimeSec = next;
       } catch (eAv) {}
-    } else if (state.videoEl) {
-      try { state.videoEl.currentTime = next; } catch (e) {}
+    } else if (media()) {
+      try { media().currentTime = next; } catch (e) {}
     } else {
       return;
     }
@@ -1332,6 +1470,7 @@
     state.activeDrawer = null;
     var drawer = getEl('player-drawer');
     if (drawer) drawer.className = 'player-drawer is-hidden';
+    stopWeb();
     tryAvplayClose();
     clearVideo();
     var subBox = getEl('player-subtitle-box');
@@ -1369,6 +1508,9 @@
     isOsdIdle: isOsdIdle,
     hideOsd: hideOsd,
     handleBackAction: handleBackAction,
+    handleWebKey: handleWebKey,
+    toggleWebCursor: toggleWebCursor,
+    openInBrowser: openInBrowser,
     selectQuality: selectQuality,
     selectServer: selectServer,
     selectVideoFit: selectVideoFit,

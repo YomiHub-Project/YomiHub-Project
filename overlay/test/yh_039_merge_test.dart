@@ -1,5 +1,8 @@
 import 'dart:io';
 
+import 'package:flutter/widgets.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:mangayomi/modules/manga/detail/manga_web_url.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:isar_community/isar.dart';
@@ -126,6 +129,42 @@ void main() {
       expect(mangaRepository.findById(other.id!), isNull);
     },
   );
+
+  testWidgets('WebView opens the page of the source picked for reading', (
+    tester,
+  ) async {
+    late Manga primary;
+    late WidgetRef ref;
+    await tester.runAsync(() async {
+      primary = await addTitle(1, 'one');
+      final other = await addTitle(2, 'two');
+      await db.writeTxn(() => db.mangas.put(other..link = '/other-title'));
+      await mergeMangaGroup(primary, [other]);
+    });
+    await tester.pumpWidget(
+      ProviderScope(
+        child: Consumer(
+          builder: (_, r, _) {
+            ref = r;
+            return const SizedBox();
+          },
+        ),
+      ),
+    );
+    await tester.runAsync(() async {
+      Future<String?> page(String? picked) async {
+        await ChapterOrigins.setPreferredSource(primary.id, picked);
+        final title = (await mangaRepository.findByIdAsync(primary.id!))!;
+        return (await mangaWebPage(ref, title))?.$2;
+      }
+
+      expect(await page(null), 'https://one.example/title');
+      expect(await page('1|one|vi'), 'https://one.example/title');
+      expect(await page('2|two|vi'), 'https://two.example/other-title');
+      expect(await page('9|gone|vi'), 'https://one.example/title');
+      await ChapterOrigins.setPreferredSource(primary.id, null);
+    });
+  });
 
   test(
     'backup merge remaps source metadata without overwriting existing IDs',

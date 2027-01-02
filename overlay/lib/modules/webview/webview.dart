@@ -1,3 +1,4 @@
+import 'package:mangayomi/modules/widgets/app_ui_scale.dart';
 import 'package:mangayomi/yomihub/browser/webview_safe.dart';
 import 'dart:async';
 import 'dart:io';
@@ -367,7 +368,7 @@ class _MangaWebViewState extends ConsumerState<MangaWebView> {
                         // toolbar.
                         child: Focus(
                           autofocus: isTv,
-                          child: InAppWebView(
+                          child: AppUiNative(child: InAppWebView(
                             webViewEnvironment: webViewEnvironment,
                             // YomiHub 0.1.8: AdBlock in the extensions' WebView
                             initialSettings: InAppWebViewSettings(
@@ -460,7 +461,7 @@ class _MangaWebViewState extends ConsumerState<MangaWebView> {
                             initialUrlRequest: URLRequest(
                               url: WebUri(widget.url),
                             ),
-                          ),
+                          )),
                         ),
                       ),
                   ],

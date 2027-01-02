@@ -7,6 +7,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:mangayomi/eval/model/filter.dart';
 import 'package:mangayomi/models/source.dart';
+import 'package:mangayomi/modules/manga/home/widget/filter_widget.dart';
 import 'package:mangayomi/yomihub/filters/filter_sheet.dart';
 import 'package:mangayomi/yomihub/filters/filter_v2_sheet.dart';
 import 'package:mangayomi/yomihub/prefs/yomi_prefs.dart';
@@ -54,6 +55,12 @@ void main() {
                                 YomiFilterSheet(
                                   source: source,
                                   filters: filters,
+                                  fallbackBuilder: (list, onChanged, {key}) =>
+                                      FilterWidget(
+                                        key: key,
+                                        filterList: list,
+                                        onChanged: (_) => onChanged(),
+                                      ),
                                   resetLabel: 'Reset',
                                   filterLabel: 'Filter',
                                   onLoadFilter: () async {},

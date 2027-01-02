@@ -1,3 +1,4 @@
+import 'package:mangayomi/modules/widgets/app_ui_scale.dart';
 import 'package:mangayomi/yomihub/prefs/yomi_hive.dart';
 import 'package:mangayomi/yomihub/i18n/yomi_tr.dart';
 import 'dart:async';
@@ -354,11 +355,11 @@ class _WinPdfScreen extends StatelessWidget {
           ),
         ],
       ),
-      body: InAppWebView(
+      body: AppUiNative(child: InAppWebView(
         webViewEnvironment: webViewEnvironment,
         initialUrlRequest: URLRequest(url: WebUri.uri(Uri.file(path))),
         initialSettings: InAppWebViewSettings(javaScriptEnabled: true),
-      ),
+      )),
     );
   }
 }

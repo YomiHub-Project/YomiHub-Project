@@ -1,5 +1,6 @@
 // YomiHub 0.7.6: the parts of a DASH film (.mpd). The player opened these, the
 // downloader saved the XML list as the film.
+import 'package:mangayomi/yomihub/player/film_language.dart';
 import 'package:mangayomi/yomihub/video/hls_media.dart';
 import 'package:xml/xml.dart';
 
@@ -26,7 +27,7 @@ Iterable<XmlElement> _children(XmlElement e, String name) =>
 
 /// Reads [body] of [url]. Only finished films, one after the other when the
 /// list has several periods. Throws [ProtectedFilmException] for DRM.
-DashFilm parseDashFilm(String url, String body) {
+DashFilm parseDashFilm(String url, String body, {String preferred = ''}) {
   final mpd = XmlDocument.parse(body).rootElement;
   if (mpd.getAttribute('type') == 'dynamic') {
     throw const FormatException('Phát trực tiếp, chưa có phim để tải');
@@ -47,7 +48,18 @@ DashFilm parseDashFilm(String url, String body) {
     }
     (int, XmlElement, XmlElement)? bestVideo, bestAudio;
     XmlElement? audioSet;
-    for (final set in _children(period, 'AdaptationSet')) {
+    final sets = _children(period, 'AdaptationSet').toList();
+    bool isSound(XmlElement set) =>
+        '${set.getAttribute('mimeType')} ${set.getAttribute('contentType')} '
+                '${_child(set, 'Representation')?.getAttribute('mimeType')}'
+            .contains('audio');
+    final wanted = preferredLanguage(
+      sets.where(isSound),
+      preferred,
+      (set) => [set.getAttribute('lang')],
+    );
+    for (final set in sets) {
+      if (wanted != null && set != wanted && isSound(set)) continue;
       for (final rep in _children(set, 'Representation')) {
         final mime =
             '${rep.getAttribute('mimeType') ?? set.getAttribute('mimeType') ?? ''} '

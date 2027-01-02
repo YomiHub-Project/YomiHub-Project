@@ -11,6 +11,7 @@
  *                                                         -> {statusCode, url, headers, body}
  *   POST /open?k=            {url, headers, probe}        -> {path} of the proxied stream
  *                            {urls, headers}              -> {paths}, for a page of posters
+ *                            {list, base, headers}        -> {path} of a playlist a page put together itself
  *   GET  /s/<token>/<session>/<base64url of the URL>/_.<ext>   the stream itself (HLS playlists rewritten)
  *
  * It listens on 127.0.0.1 only, needs the token everywhere and never connects to loopback or LAN addresses.
@@ -528,8 +529,56 @@ function streamPath(sid, target, fallbackExt) {
   return '/s/' + state.token + '/' + sid + '/' + b64urlEncode(target) + '/_.' + extensionOf(target, fallbackExt);
 }
 
+/* Film sites splice adverts into the playlist between #EXT-X-DISCONTINUITY lines: the same rules as
+ * YomiHlsAdFilter.filterPlaylist (overlay/lib/yomihub/net/chunk_proxy.dart). A live list and one whose key counts on
+ * the number of the segment stay as they are, taking segments out would shift both. */
+var AD_WORD = /adjump|\/ads?\/|[\/_-]ads?[_-]|quangcao|qc_|advert|\/promo\/|doubleclick/i;
+function segmentPlace(abs) {
+  var u = urlLib.parse(abs);
+  return u.host + '|' + (u.pathname || '').replace(/\/[^\/]*$/, '').replace(/\d+/g, '#');
+}
+function dropAdverts(lines, base) {
+  var header = [], tail = [], blocks = [], places = {};
+  var block = null, pending = [], dur = 0, total = 0, main = '', ended = false;
+  var i, k, l, at;
+  function open() { block = { lines: [], urls: [], places: [], dur: 0 }; blocks.push(block); }
+  for (i = 0; i < lines.length; i++) {
+    l = lines[i].trim();
+    if (!l) continue;
+    if (l.indexOf('#EXT-X-STREAM-INF') === 0) return lines;
+    if (/^#EXT-X-KEY/.test(l) && !/METHOD=NONE/.test(l) && !/[:,]IV=/.test(l)) return lines;
+    if (/^#EXT-X-DISCONTINUITY$/.test(l)) { if (!block || block.urls.length) open(); continue; }
+    if (l.indexOf('#EXT-X-ENDLIST') === 0) { ended = true; tail.push(l); continue; }
+    if (l.charAt(0) === '#') {
+      if (l.indexOf('#EXTINF') === 0) dur = parseFloat(l.slice(8)) || 0;
+      if (!block && !pending.length && !/^#(EXTINF|EXT-X-(KEY|MAP|BYTERANGE|PROGRAM-DATE-TIME))/.test(l)) header.push(l); else pending.push(l);
+      continue;
+    }
+    if (!block) open();
+    at = urlLib.resolve(base, l);
+    block.lines = block.lines.concat(pending, l);
+    block.urls.push(at);
+    block.places.push(segmentPlace(at));
+    block.dur += dur;
+    total += dur;
+    k = block.places[block.places.length - 1];
+    places[k] = (places[k] || 0) + dur;
+    pending = [];
+    dur = 0;
+  }
+  if (!ended || blocks.length < 2) return lines;
+  for (k in places) if (!main || places[k] > places[main]) main = k;
+  var kept = blocks.filter(function (b) {
+    var word = b.urls.every(function (u) { return AD_WORD.test(u); });
+    var foreign = b.places.every(function (p) { return p !== main; });
+    return b.urls.length && !word && !(foreign && b.dur <= 120 && b.dur < total * 0.25);
+  });
+  if (!kept.length || kept.length === blocks.length) return lines;
+  return kept.reduce(function (out, b, n) { return out.concat(n ? ['#EXT-X-DISCONTINUITY'] : [], b.lines); }, header).concat(pending, tail);
+}
+
 function rewritePlaylist(text, base, sid) {
-  var lines = text.split(/\r?\n/);
+  var lines = dropAdverts(text.split(/\r?\n/), base);
   var nextIsVariant = false;
   var i;
   function own(ref, ext) { return streamPath(sid, urlLib.resolve(base, ref), ext); }
@@ -587,6 +636,12 @@ function serveStream(req, res, parts) {
   var session = state.sessions[parts[3]];
   if (!session) { sendError(res, 404, 'Phiên phát đã hết'); return; }
   session.used = Date.now();
+  if (session.list && parts[4] === 'list') {
+    var made = toBuffer(rewritePlaylist(session.list, session.base, parts[3]), 'utf8');
+    res.writeHead(200, { 'Content-Type': MIME.m3u8, 'Content-Length': made.length, 'Access-Control-Allow-Origin': '*', 'Cache-Control': 'no-cache' });
+    res.end(req.method === 'HEAD' ? undefined : made);
+    return;
+  }
   var target = b64urlDecode(parts[4]);
   var name = parts.slice(5).join('/');
   if (name && name.indexOf('_.') !== 0) {
@@ -829,6 +884,14 @@ function handle(req, res) {
 function openStream(v, res) {
   var list = Array.isArray(v.urls) ? v.urls : [v.url];
   var i;
+  if (typeof v.list === 'string') {
+    if (!/^\s*#EXTM3U/.test(v.list) || (v.base && !/^https?:\/\//i.test(v.base))) { sendError(res, 400, 'Địa chỉ không hợp lệ'); return; }
+    dropOldSessions();
+    var own = (++state.sessionSeq).toString(36) + crypto.randomBytes(4).toString('hex');
+    state.sessions[own] = { headers: v.headers || {}, used: Date.now(), list: v.list, base: String(v.base || '') };
+    sendJson(res, 200, { path: '/s/' + state.token + '/' + own + '/list/_.m3u8', ext: 'm3u8' });
+    return;
+  }
   for (i = 0; i < list.length; i++) {
     list[i] = String(list[i] || '').trim();
     if (!/^https?:\/\//i.test(list[i])) { sendError(res, 400, 'Địa chỉ không hợp lệ'); return; }

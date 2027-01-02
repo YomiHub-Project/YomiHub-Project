@@ -1577,6 +1577,10 @@ const yomiGithubProjects = <YomiGhGroup>[
       'https://github.com/tiktok/tiktok-opensdk-android',
     ]),
     YomiGhProject('Get Video URL & Download Video Project', [
+      'https://github.com/xifangczy/cat-catch',
+      'https://github.com/puemos/hls-downloader',
+      'https://github.com/helloyanis/media-downloader-unleashed',
+      'https://github.com/alexch33/super-video-downloader',
       'https://github.com/pratikkarbhal/m3u8_StreamSniper',
       'https://github.com/cysong/media-extractor',
       'https://github.com/khaouitiabdelhakim/Get-YouTube-Stream-Urls-JS',
@@ -2003,6 +2007,24 @@ const yomiGithubProjects = <YomiGhGroup>[
     ]),
     YomiGhProject('Mihon (0.7.6)', [
       'https://github.com/mihonapp/mihon',
+    ]),
+  ]),
+  // 0.7.7: 5 repo Webview Video Player bổ sung theo yêu cầu (nhóm riêng để không đổi kiểm thử 0.7.6)
+  YomiGhGroup('Webview Video Player (0.7.7)', [
+    YomiGhProject('webview_video_player (Ritikrai09)', [
+      'https://github.com/Ritikrai09/webview_video_player',
+    ]),
+    YomiGhProject('VideoEnabledWebView (iandroids)', [
+      'https://github.com/iandroids/VideoEnabledWebView',
+    ]),
+    YomiGhProject('ivideo (phobal)', [
+      'https://github.com/phobal/ivideo',
+    ]),
+    YomiGhProject('youtube-ios-player-helper (youtube)', [
+      'https://github.com/youtube/youtube-ios-player-helper',
+    ]),
+    YomiGhProject('webview-video-player (sparkfabrik)', [
+      'https://github.com/sparkfabrik/webview-video-player',
     ]),
   ]),
 ];

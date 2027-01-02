@@ -288,7 +288,16 @@ class DynamicDnsSettings extends DnsSettings {
 extension ClientSettingsExt on ClientSettings {
   rust_client.ClientSettings toRustType() {
     return rust_client.ClientSettings(
-      timeoutSettings: timeoutSettings?._toRustType(),
+      // YomiHub 0.7.7: [timeout] got lost here, so an extension's own limit
+      // did nothing and a server that never answers held the film back for
+      // two minutes (RoPhim on Note 9, 02/01/2027).
+      timeoutSettings:
+          (timeout == null
+                  ? timeoutSettings
+                  : (timeoutSettings ?? const TimeoutSettings()).copyWith(
+                      timeout: timeoutSettings?.timeout ?? timeout,
+                    ))
+              ?._toRustType(),
       throwOnStatusCode: throwOnStatusCode,
       proxySettings: proxySettings?._toRustType(),
       redirectSettings: redirectSettings?._toRustType(),

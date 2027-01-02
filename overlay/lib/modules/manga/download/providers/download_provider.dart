@@ -1,6 +1,8 @@
 import 'package:mangayomi/utils/log/logger.dart';
+
 import 'dart:async';
 import 'dart:io';
+import 'dart:isolate';
 import 'dart:ui';
 
 import 'package:connectivity_plus/connectivity_plus.dart';
@@ -37,9 +39,16 @@ import 'package:mangayomi/utils/localized_message.dart';
 import 'package:mangayomi/utils/reg_exp_matcher.dart';
 import 'package:mangayomi/utils/utils.dart';
 import 'package:mangayomi/yomihub/i18n/yomi_tr.dart';
+import 'package:mangayomi/modules/more/settings/player/providers/player_audio_state_provider.dart';
+import 'package:mangayomi/yomihub/player/away_watch.dart';
+import 'package:mangayomi/yomihub/player/film_language.dart';
+import 'package:mangayomi/yomihub/player/watched_server.dart';
+import 'package:mangayomi/yomihub/player/web_capture.dart';
 import 'package:mangayomi/yomihub/player/web_stream.dart';
+import 'package:mangayomi/yomihub/video/fmp4_join.dart';
 import 'package:mangayomi/yomihub/video/hls_media.dart';
-import 'package:mangayomi/yomihub/notify/notification_center.dart' show YhNoticeKind;
+import 'package:mangayomi/yomihub/notify/notification_center.dart'
+    show YhNoticeKind;
 import 'package:path/path.dart' as p;
 import 'package:riverpod_annotation/riverpod_annotation.dart';
 part 'download_provider.g.dart';
@@ -58,6 +67,37 @@ Future<void> downloadChapter(
 }) async {
   if (!scheduleDownload(chapter.id!)) return;
   final keepAlive = ref.keepAlive();
+  final isFilm = chapter.manga.value?.itemType == ItemType.anime;
+  final away = AwayWatch(enabled: isFilm ? null : false);
+  try {
+    if (await _downloadOnce(ref, chapter, useWifi, callback, away)) return;
+    // Still shown as being downloaded until the user is back.
+    AppLogger.log(
+      '[Tải xuống] Tập "${chapter.name}": ứng dụng rời màn hình khi đang tìm phim, làm lại khi quay về',
+      logLevel: LogLevel.warning,
+    );
+    if (await away.untilBack(() => isDownloadCancelled(chapter))) {
+      await _downloadOnce(ref, chapter, useWifi, callback, away);
+    } else {
+      callback?.call();
+    }
+  } finally {
+    away.dispose();
+    unscheduleDownload(chapter.id);
+    keepAlive.close();
+  }
+}
+
+/// One try. False when it failed while the app was away and is to be done
+/// over; every other end, good or bad, has been dealt with.
+Future<bool> _downloadOnce(
+  Ref ref,
+  Chapter chapter,
+  bool? useWifi,
+  VoidCallback? callback,
+  AwayWatch away,
+) async {
+  final keepAlive = ref.keepAlive();
 
   // Every download path funnels through here, so acquiring the shared gate is
   // what makes the concurrency limit, per-source serialization (#645) and the
@@ -70,7 +110,7 @@ Future<void> downloadChapter(
         : 1;
     final delaySeconds = ref.read(downloadDelaySecondsStateProvider);
     await downloadRepository.enqueue(chapter);
-    if (downloadRepository.getById(chapter.id!)?.isDownload == true) return;
+    if (downloadRepository.getById(chapter.id!)?.isDownload == true) return true;
     await DownloadGate.instance.acquire(
       id: chapter.id!,
       sourceKey: sourceKey,
@@ -82,7 +122,7 @@ Future<void> downloadChapter(
     // so don't resurrect it.
     if (isDownloadCancelled(chapter)) {
       keepAlive.close();
-      return;
+      return true;
     }
     bool onlyOnWifi = useWifi ?? ref.read(onlyOnWifiStateProvider);
     final connectivity = await Connectivity().checkConnectivity();
@@ -90,10 +130,13 @@ Future<void> downloadChapter(
         connectivity.contains(ConnectivityResult.wifi) ||
         connectivity.contains(ConnectivityResult.ethernet);
     if (onlyOnWifi && !isOnWifi) {
-      AppLogger.log('[Tải xuống] Không tải "${chapter.name}": đang bật "chỉ tải qua Wi-Fi" nhưng máy không có Wi-Fi/Ethernet', logLevel: LogLevel.warning);
+      AppLogger.log(
+        '[Tải xuống] Không tải "${chapter.name}": đang bật "chỉ tải qua Wi-Fi" nhưng máy không có Wi-Fi/Ethernet',
+        logLevel: LogLevel.warning,
+      );
       botToast(localizedMessage((l10n) => l10n.downloads_are_limited_to_wifi));
       keepAlive.close();
-      return;
+      return true;
     }
     final http = MClient.init(
       reqcopyWith: {'useDartHttpClient': true, 'followRedirects': false},
@@ -112,7 +155,9 @@ Future<void> downloadChapter(
     await storageProvider.createDirectorySafely(mangaMainDirectory.path);
     if (!await mangaMainDirectory.exists()) {
       throw Exception(
-        tr('Thư mục này không còn tồn tại (thẻ nhớ đã tháo hoặc đổi?) – chọn lại vị trí tải xuống.'),
+        tr(
+          'Thư mục này không còn tồn tại (thẻ nhớ đã tháo hoặc đổi?) – chọn lại vị trí tải xuống.',
+        ),
       );
     }
     final metadataHeaders = (manga.isLocalArchive ?? false)
@@ -160,11 +205,31 @@ Future<void> downloadChapter(
     // A film extension may ask several directories first; the player waits two
     // minutes for it, a download gets the same.
     var startDeadline = DateTime.now().add(
-      Duration(seconds: chapter.manga.value?.itemType == ItemType.anime ? 125 : 45),
+      Duration(
+        seconds: chapter.manga.value?.itemType == ItemType.anime ? 125 : 45,
+      ),
     );
     // 0.7.6: servers that are only a web page. The film is looked for inside
     // the page, when no other server of the episode can be downloaded.
     var webServers = <Video>[];
+    // 0.7.7: pages whose film has no address that works outside of them. When
+    // nothing else is left, what the page plays is written down.
+    final onlyInPage = <Video>[];
+    Video? captured;
+    // The sound, when the server keeps it apart from the picture.
+    Track? soundOf(Video film) {
+      final tracks = film.audios ?? const <Track>[];
+      return preferredLanguage(
+            tracks,
+            ref.read(audioPreferredLangStateProvider),
+            (t) => [t.label],
+          ) ??
+          tracks.firstOrNull;
+    }
+
+    Track? sound;
+    // Other servers, for when the one that was watched cannot be kept.
+    final spare = <Video>[];
     Future<Video?> filmFromWeb() async {
       Object? protected;
       while (webServers.isNotEmpty) {
@@ -176,15 +241,22 @@ Future<void> downloadChapter(
             server,
             cancelled: () => isDownloadCancelled(chapter),
           );
+          if (isDownloadCancelled(chapter)) return null;
+          onlyInPage.add(server);
           if (film != null) return film;
         } on ProtectedFilmException catch (e) {
           protected = e;
         }
       }
+      if (onlyInPage.isNotEmpty) {
+        return YomiWebCapture.videoFor(onlyInPage.removeAt(0));
+      }
+      if (spare.isNotEmpty) return spare.removeAt(0);
       if (protected != null) throw protected;
       return null;
     }
 
+    final preferredAudio = ref.read(audioPreferredLangStateProvider);
     M3u8Downloader listDownloader(Video video) => M3u8Downloader(
       m3u8Url: video.url,
       downloadDir: chapterDirectory.path,
@@ -193,6 +265,7 @@ Future<void> downloadChapter(
       subDownloadDir: subtitleDirectoryBase,
       fileName: p.join(mangaMainDirectory.path, "$chapterName.mp4"),
       chapter: chapter,
+      preferredAudio: preferredAudio,
     );
 
     Future<void> exportCoverFromDownloadedPages() async {
@@ -333,25 +406,91 @@ Future<void> downloadChapter(
             bool isM3u8Url(String url) => M3u8Downloader.isM3u8Source(url);
 
             bool isDirectVideoUrl(String url) {
-              return url.isMediaVideo() || (Uri.tryParse(url)?.path ?? url).isMediaVideo();
+              return url.isMediaVideo() ||
+                  (Uri.tryParse(url)?.path ?? url).isMediaVideo();
             }
 
+            // 0.7.7: nobody is asked during a download, so a server with
+            // another voice or other subtitles never stands in for the one
+            // that the player would open.
+            final offered = value.$1;
+            // What was watched is what is kept, and says which voice is meant.
+            final watched = YhWatchedServer.among(chapter.id, offered);
+            final wanted =
+                filmVoice(watched?.quality) ??
+                filmVoice(chapter.name) ??
+                filmVoice(offered.firstOrNull?.quality);
+            final fitting = serversOfVoice(offered, wanted, (v) => v.quality);
+            final all = fitting.isEmpty ? offered : fitting;
+            if (fitting.isEmpty && offered.isNotEmpty) {
+              AppLogger.log(
+                '[Tải xuống] Tập "${chapter.name}": không có máy chủ nào đúng loại tiếng của tập, lấy máy chủ đang có',
+                logLevel: LogLevel.warning,
+              );
+            }
+            if (all.length < offered.length) {
+              AppLogger.log(
+                '[Tải xuống] Tập "${chapter.name}": bỏ qua máy chủ khác ngôn ngữ: ${offered.where((v) => !all.contains(v)).map((v) => v.quality).join(', ')}',
+              );
+            }
             webServers = [
-              for (final v in value.$1)
+              for (final v in all)
                 if (v.url.startsWith(YomiWebStream.prefix) &&
                     YomiWebStream.canLookInto(YomiWebStream.pageOf(v)))
                   v,
             ];
             var servers = [
-              for (final v in value.$1)
+              for (final v in all)
                 if (!v.url.startsWith(YomiWebStream.prefix)) v,
             ];
-            if (servers.isEmpty && value.$1.isNotEmpty) {
+            // The site's own player included. The others stand in when that
+            // does not work.
+            if (watched != null && webServers.contains(watched)) {
+              spare.addAll(servers);
+              servers = [];
+              webServers
+                ..remove(watched)
+                ..insert(0, watched);
+              final rest = webServers.sublist(1);
+              webServers.removeRange(1, webServers.length);
+              final film = await filmFromWeb();
+              webServers.addAll(rest);
+              if (film != null) {
+                spare.remove(film);
+                servers = [film];
+              }
+            } else if (watched != null) {
+              final list =
+                  isM3u8Url(watched.url) || isM3u8Url(watched.originalUrl);
+              bool sameKind(Video v) =>
+                  list && (isM3u8Url(v.url) || isM3u8Url(v.originalUrl));
+              // Lists and single files are fetched in different ways.
+              spare.addAll(servers.where((v) => v != watched && !sameKind(v)));
+              servers = [
+                watched,
+                for (final v in servers)
+                  if (v != watched && sameKind(v)) v,
+              ];
+            }
+            if (servers.length == 1 &&
+                YomiWebCapture.isCapture(servers.first.url)) {
+              captured = servers.first;
+              subtitles = captured!.subtitles;
+              isOk = true;
+              return;
+            }
+            if (servers.isEmpty && all.isNotEmpty) {
               final onlyYouTube = webServers.isEmpty;
               servers = [?await filmFromWeb()];
               if (servers.isEmpty) {
-                final none = tr('Không tìm thấy phim trong trang web của máy chủ này');
+                final none = await YomiWebCapture.notFound();
                 startFailure = onlyYouTube ? 'YouTube: $none' : none;
+                return;
+              }
+              if (YomiWebCapture.isCapture(servers.first.url)) {
+                captured = servers.first;
+                subtitles = captured!.subtitles;
+                isOk = true;
                 return;
               }
             }
@@ -359,12 +498,15 @@ Future<void> downloadChapter(
             final m3u8Urls = servers
                 .where(
                   (element) =>
-                      isM3u8Url(element.url) ||
-                      isM3u8Url(element.originalUrl),
+                      isM3u8Url(element.url) || isM3u8Url(element.originalUrl),
                 )
                 .toList();
             final nonM3u8Urls = servers
-                .where((element) => isDirectVideoUrl(element.url) || isDirectVideoUrl(element.originalUrl))
+                .where(
+                  (element) =>
+                      isDirectVideoUrl(element.url) ||
+                      isDirectVideoUrl(element.originalUrl),
+                )
                 .toList();
 
             if (nonM3u8Urls.isNotEmpty) {
@@ -374,7 +516,13 @@ Future<void> downloadChapter(
               nonM3U8File = false;
               hasM3U8File = true;
             } else if (servers.isNotEmpty) {
-              final fallbackHasM3u8 = servers.any((e) => isM3u8Url(e.url) || isM3u8Url(e.originalUrl) || e.url.contains(".m3u") || e.originalUrl.contains(".m3u"));
+              final fallbackHasM3u8 = servers.any(
+                (e) =>
+                    isM3u8Url(e.url) ||
+                    isM3u8Url(e.originalUrl) ||
+                    e.url.contains(".m3u") ||
+                    e.originalUrl.contains(".m3u"),
+              );
               if (fallbackHasM3u8 ||
                   (await Future.wait([
                     for (final video in servers.take(4))
@@ -396,6 +544,9 @@ Future<void> downloadChapter(
                 : (m3u8Urls.isNotEmpty ? m3u8Urls : servers);
 
             if (videosUrls.isNotEmpty) {
+              AppLogger.log(
+                '[Tải xuống] Tập "${chapter.name}": tải từ máy chủ "${videosUrls.first.quality}" (${Uri.tryParse(videosUrls.first.url)?.host ?? ''})',
+              );
               subtitles = videosUrls.first.subtitles;
               if (hasM3U8File) {
                 m3u8Downloaders = [
@@ -403,6 +554,11 @@ Future<void> downloadChapter(
                 ];
               } else {
                 pageUrls = [PageUrl(videosUrls.first.url)];
+                sound = soundOf(videosUrls.first);
+                spare.insertAll(0, [
+                  for (final v in servers)
+                    if (v != videosUrls.first && !spare.contains(v)) v,
+                ]);
               }
               videoHeader.addAll(videosUrls.first.headers ?? {});
               isOk = true;
@@ -456,17 +612,21 @@ Future<void> downloadChapter(
     });
 
     if (!isOk) {
+      if (!isDownloadCancelled(chapter) && away.askAgain()) return false;
       botToast(startFailure ?? "Couldn't start the download");
-      await markDownloadFailed(chapter, startFailure ?? "Couldn't start the download");
+      await markDownloadFailed(
+        chapter,
+        startFailure ?? "Couldn't start the download",
+      );
       if (callback != null) callback();
       keepAlive.close();
-      return;
+      return true;
     }
 
     // Cancelled during the (up to 45s) prep wait? Bail before writing files.
     if (isDownloadCancelled(chapter)) {
       keepAlive.close();
-      return;
+      return true;
     }
 
     // Said before anything is written, not after an hour.
@@ -485,8 +645,128 @@ Future<void> downloadChapter(
 
     // A list need not be called .m3u8.
     Future<bool> isList(Video film) async =>
-        M3u8Downloader.isM3u8Source(film.url) ||
-        await M3u8Downloader.answersWithPlaylist(film.url, film.headers);
+        !YomiWebCapture.isCapture(film.url) &&
+        (M3u8Downloader.isM3u8Source(film.url) ||
+            await M3u8Downloader.answersWithPlaylist(film.url, film.headers));
+
+    // Files that go with the film. What an earlier try or another server left
+    // must never end up beside, or inside, a new film.
+    final filmFile = p.join(mangaMainDirectory.path, "$chapterName.mp4");
+    final soundFile = filmSoundPath(filmFile);
+    Future<void> dropSound() async {
+      for (final name in [soundFile, '$soundFile.part']) {
+        final f = File(name);
+        if (await f.exists()) await f.delete();
+      }
+    }
+
+    Future<void> capture(Video first) async {
+      await dropSound();
+      final output = filmFile;
+      for (Video? film = first; film != null;) {
+        try {
+          lastPersistedPercent = -1;
+          // A page does not start its film now: no use in waiting for it.
+          if (away.isAway && away.canAskAgain) {
+            throw CaptureException(
+              tr('Không tìm thấy phim trong trang web của máy chủ này'),
+            );
+          }
+          final found = await YomiWebCapture.save(
+            film,
+            output: output,
+            tempDir: p.join(
+              mangaMainDirectory.path,
+              m3u8TempDirectoryName('cap:${chapter.id}'),
+            ),
+            cancelled: () => isDownloadCancelled(chapter),
+            // The last step, joining, still has to come.
+            onProgress: (done) => setProgress(
+              DownloadProgress((done * 98).toInt(), 100, itemType),
+            ),
+          );
+          if (found.isNotEmpty) {
+            final page = Uri.tryParse(
+              film.url.substring(YomiWebCapture.prefix.length),
+            );
+            await listDownloader(
+              Video(
+                film.url,
+                film.quality,
+                film.url,
+                headers: {
+                  ...?film.headers,
+                  if (page != null) 'Referer': '${page.origin}/',
+                },
+                subtitles: found,
+              ),
+            ).saveSubtitles();
+          }
+          break;
+        } catch (e) {
+          if (onlyInPage.isEmpty ||
+              isStorageFull(e) ||
+              isDownloadCancelled(chapter)) {
+            rethrow;
+          }
+          film = YomiWebCapture.videoFor(onlyInPage.removeAt(0));
+        }
+      }
+      await setProgress(DownloadProgress(1, 1, itemType, isCompleted: true));
+    }
+
+    // A single film is written to one file, kept for the next try unless the
+    // download was called off. The worker may hold it a moment longer.
+    Future<void> dropPartOfCancelled() async {
+      if (itemType != ItemType.anime || !isDownloadCancelled(chapter)) return;
+      for (var i = 0; i < 10; i++) {
+        try {
+          // The picture comes first: alone it would pass for a whole film.
+          for (final name in ['$filmFile.part', filmFile]) {
+            final f = File(name);
+            if (await f.exists()) await f.delete();
+          }
+          await dropSound();
+          return;
+        } catch (_) {
+          await Future<void>.delayed(const Duration(milliseconds: 500));
+        }
+      }
+    }
+
+    PageUrl? soundPage(Track? track, Map<String, String>? headers) {
+      final url = track?.file?.trim() ?? '';
+      return url.startsWith('http')
+          ? PageUrl(url, headers: headers, fileName: soundFile)
+          : null;
+    }
+
+    // One file with both, for other players too. Left side by side when the
+    // two cannot be joined: the app's player opens them together.
+    Future<void> joinSound() async {
+      final film = filmFile, apart = soundFile, part = '$filmFile.part';
+      if (!await File(apart).exists() || !await File(film).exists()) return;
+      try {
+        if (await Isolate.run(() => joinFragmentedMp4([film, apart], part))) {
+          await File(part).rename(film);
+          await File(apart).delete();
+        }
+      } catch (e) {
+        AppLogger.log(
+          '[Tải xuống] Không ghép được tiếng vào phim, để hai tệp cạnh nhau: $e',
+          logLevel: LogLevel.warning,
+        );
+        try {
+          if (await File(part).exists()) await File(part).delete();
+        } catch (_) {}
+      }
+    }
+
+    // "Downloaded" is only said when the sound is in its place too.
+    void whileFilmComes(DownloadProgress p) {
+      if (itemType == ItemType.anime && p.isCompleted) return;
+      setProgress(p);
+    }
 
     // A film found inside a server's web page, after the other servers failed.
     Future<void> downloadFoundFilm(Video film) async {
@@ -495,25 +775,65 @@ Future<void> downloadChapter(
       }
 
       lastPersistedPercent = -1;
+      if (YomiWebCapture.isCapture(film.url)) {
+        await capture(film);
+        return;
+      }
       if (await isList(film)) {
         await listDownloader(film).download(progress);
         return;
       }
-      await MDownloader(
-        chapter: chapter,
-        pageUrls: [
-          PageUrl(
-            film.url,
-            headers: film.headers,
-            fileName: p.join(mangaMainDirectory.path, "$chapterName.mp4"),
-          ),
-        ],
-        subtitles: film.subtitles,
-        subDownloadDir: subtitleDirectoryBase,
-      ).download(progress);
+      await dropSound();
+      try {
+        await MDownloader(
+          chapter: chapter,
+          pageUrls: [
+            PageUrl(
+              film.url,
+              headers: film.headers,
+              fileName: p.join(mangaMainDirectory.path, "$chapterName.mp4"),
+            ),
+            ?soundPage(soundOf(film), film.headers),
+          ],
+          subtitles: film.subtitles,
+          subDownloadDir: subtitleDirectoryBase,
+        ).download(whileFilmComes);
+        await joinSound();
+        await setProgress(DownloadProgress(1, 1, itemType, isCompleted: true));
+      } catch (_) {
+        await dropPartOfCancelled();
+        rethrow;
+      }
     }
 
-    if (pageUrls.isNotEmpty) {
+    // Goes through the servers that are left. The first error is the one that
+    // is reported: it is about the server that was asked for.
+    Future<void> downloadFromTheRest(Object error, StackTrace trace) async {
+      while (true) {
+        if (isStorageFull(error) || isDownloadCancelled(chapter)) break;
+        final film = await filmFromWeb();
+        if (film == null) break;
+        AppLogger.log(
+          '[Tải xuống] Không tải được tập "${chapter.name}", thử máy chủ "${film.quality}": $error',
+          logLevel: LogLevel.warning,
+        );
+        try {
+          await downloadFoundFilm(film);
+          return;
+        } catch (e) {
+          if (isStorageFull(e) || isDownloadCancelled(chapter)) rethrow;
+        }
+      }
+      Error.throwWithStackTrace(error, trace);
+    }
+
+    if (captured != null) {
+      try {
+        await capture(captured!);
+      } catch (e, s) {
+        await downloadFromTheRest(e, s);
+      }
+    } else if (pageUrls.isNotEmpty) {
       // A stalled or failed attempt can leave a partial single-file download
       // (anime .mp4, novel .html) on disk. The existence check below would then
       // treat it as already downloaded and mark it complete — a truncated but
@@ -528,9 +848,14 @@ Future<void> downloadChapter(
           if (leftover.existsSync()) {
             try {
               leftover.deleteSync();
-            } catch (_) {}
+            } catch (_) {
+              // Held open, by the player for one: it must not pass for the
+              // film that is being asked for.
+              if (itemType == ItemType.anime) rethrow;
+            }
           }
         }
+        if (itemType == ItemType.anime) await dropSound();
       }
       bool cbzFileExist =
           (await File(p.join(mangaMainDirectory.path, "${chapter.name}.cbz"))
@@ -616,29 +941,27 @@ Future<void> downloadChapter(
         await setProgress(DownloadProgress(1, 1, itemType, isCompleted: true));
       } else {
         savePageUrls();
+        if (itemType == ItemType.anime) {
+          final apart = soundPage(sound, pages.first.headers);
+          if (apart != null) pages.add(apart);
+        }
         try {
           await MDownloader(
             chapter: chapter,
             pageUrls: pages,
             subtitles: subtitles,
             subDownloadDir: subtitleDirectoryBase,
-          ).download((progress) {
-            setProgress(progress);
-          });
-        } catch (e) {
-          if (itemType != ItemType.anime ||
-              webServers.isEmpty ||
-              isStorageFull(e) ||
-              isDownloadCancelled(chapter)) {
-            rethrow;
+          ).download(whileFilmComes);
+          if (itemType == ItemType.anime) {
+            if (sound != null) await joinSound();
+            await setProgress(
+              DownloadProgress(1, 1, itemType, isCompleted: true),
+            );
           }
-          AppLogger.log(
-            '[Tải xuống] Không tải được tệp phim của tập "${chapter.name}", tìm phim trong trang web của máy chủ: $e',
-            logLevel: LogLevel.warning,
-          );
-          final film = await filmFromWeb();
-          if (film == null) rethrow;
-          await downloadFoundFilm(film);
+        } catch (e, s) {
+          await dropPartOfCancelled();
+          if (itemType != ItemType.anime) rethrow;
+          await downloadFromTheRest(e, s);
         }
         await exportCoverFromDownloadedPages();
       }
@@ -684,7 +1007,14 @@ Future<void> downloadChapter(
           }
           break;
         } catch (e) {
-          if (isStorageFull(e) || isDownloadCancelled(chapter)) rethrow;
+          if (isDownloadCancelled(chapter)) {
+            // Nobody will carry on with these pieces.
+            for (final d in m3u8Downloaders) {
+              await d.discardPartial();
+            }
+            rethrow;
+          }
+          if (isStorageFull(e)) rethrow;
           if (e is ProtectedFilmException) protected = e;
           if (i == m3u8Downloaders.length - 1) {
             final film = await filmFromWeb();
@@ -718,6 +1048,10 @@ Future<void> downloadChapter(
     // exactly how "downloads just don't start" stays invisible.
     if (isDownloadCancelled(chapter)) {
       await markDownloadFailed(chapter);
+    } else if (!isStorageFull(e) &&
+        e is! ProtectedFilmException &&
+        away.askAgain()) {
+      return false;
     } else {
       botToast(
         tr('Không tải được: {p0}', {
@@ -725,15 +1059,20 @@ Future<void> downloadChapter(
         }),
         kind: YhNoticeKind.error,
       );
-      await markDownloadFailed(chapter, e is MDownloaderException && e.originalError != null ? '${e.message}: ${e.originalError}' : e);
+      await markDownloadFailed(
+        chapter,
+        e is MDownloaderException && e.originalError != null
+            ? '${e.message}: ${e.originalError}'
+            : e,
+      );
     }
     if (callback != null) callback();
     keepAlive.close();
   } finally {
     if (acquired) DownloadGate.instance.release(sourceKey);
-    unscheduleDownload(chapter.id);
     keepAlive.close();
   }
+  return true;
 }
 
 @riverpod
@@ -757,7 +1096,10 @@ Future<void> processDownloads(Ref ref, {bool? useWifi}) async {
         try {
           downloadItem.chapter.loadSync();
         } catch (e) {
-          AppLogger.log('[Tải xuống] Không đọc được chương trong hàng chờ: $e', logLevel: LogLevel.warning);
+          AppLogger.log(
+            '[Tải xuống] Không đọc được chương trong hàng chờ: $e',
+            logLevel: LogLevel.warning,
+          );
         }
       }
       final chapter = downloadItem.chapter.value;
@@ -771,7 +1113,10 @@ Future<void> processDownloads(Ref ref, {bool? useWifi}) async {
       ref.read(provider);
     }
   } catch (error) {
-    AppLogger.log('[Tải xuống] Không khởi động được hàng chờ tải xuống: $error', logLevel: LogLevel.error);
+    AppLogger.log(
+      '[Tải xuống] Không khởi động được hàng chờ tải xuống: $error',
+      logLevel: LogLevel.error,
+    );
     botToast('Could not start download queue: $error');
   } finally {
     keepAlive.close();

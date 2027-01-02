@@ -1,3 +1,4 @@
+import 'package:mangayomi/modules/widgets/app_ui_scale.dart';
 import 'package:mangayomi/yomihub/i18n/yomi_tr.dart';
 import 'dart:async';
 import 'dart:collection';
@@ -80,6 +81,25 @@ class YomiWebPip {
 /// The film is taken as the Picture-in-Picture extensions take it (the page's
 /// largest `<video>`) and fills the view; [YomiWebEngine] passes the commands
 /// of the player on to it. Pop-ups and ad redirects are blocked.
+/// Cache key for AdBlock artifacts inside `YomiWebSurface`.
+/// Reuses `contentBlockers()` and `pageScript()` across widget rebuilds until
+/// the server URL, reload counter, or AdBlock state changes.
+String yhWebPlayerAdblockCacheKey({
+  required String url,
+  required int reload,
+  required bool block,
+  required int listUpdated,
+  required bool enabled,
+  required bool tampermonkey,
+  required int userRuleCount,
+  required int userScriptCount,
+  required int genericCount,
+  int listHostCount = 0,
+  int listSiteCount = 0,
+  int rulesHash = 0,
+}) =>
+    '$url|$reload|${block ? 1 : 0}|$listUpdated|${enabled ? 1 : 0}|${tampermonkey ? 1 : 0}|$userRuleCount|$userScriptCount|$genericCount|$listHostCount|$listSiteCount|$rulesHash';
+
 class YomiWebSurface extends StatefulWidget {
   final YomiWebEngine engine;
   final String title;
@@ -113,6 +133,45 @@ class _YomiWebSurfaceState extends State<YomiWebSurface> {
     _cur.url.substring(YomiWebPlayer.prefix.length),
   );
   bool get _block => YomiAdBlock.activeFor(_url);
+
+  String? _cachedAdblockKey;
+  String _cachedAdblockScript = '';
+  List<ContentBlocker> _cachedContentBlockers = const [];
+
+  void _syncAdblockCache(String url, int reload, bool block) {
+    final key = yhWebPlayerAdblockCacheKey(
+      url: url,
+      reload: reload,
+      block: block,
+      listUpdated: YomiAdBlock.listUpdated,
+      enabled: YomiAdBlock.enabled,
+      tampermonkey: YomiAdBlock.tampermonkey,
+      userRuleCount: YomiAdBlock.userRules.length,
+      userScriptCount: YomiAdBlock.userScripts.length,
+      genericCount: YomiAdBlock.listGeneric.length,
+      listHostCount: YomiAdBlock.listHosts.length,
+      listSiteCount: YomiAdBlock.listSite.length,
+      rulesHash: Object.hash(
+        Object.hashAll(YomiAdBlock.userRules),
+        Object.hashAllUnordered(YomiAdBlock.allowed),
+        YomiAdBlock.tmSites.length,
+        Object.hashAllUnordered(YomiAdBlock.tmSites.keys),
+        Object.hashAll([
+          for (final s in YomiAdBlock.userScripts)
+            Object.hash(s['enabled'], s['name'], s['code']),
+        ]),
+      ),
+    );
+    if (key == _cachedAdblockKey) return;
+    _cachedAdblockKey = key;
+    if (!block) {
+      _cachedAdblockScript = '';
+      _cachedContentBlockers = const [];
+      return;
+    }
+    _cachedContentBlockers = YomiAdBlock.contentBlockers();
+    _cachedAdblockScript = YomiAdBlock.pageScript(YomiAdBlock.hostOf(url));
+  }
 
   @override
   void initState() {
@@ -182,6 +241,7 @@ class _YomiWebSurfaceState extends State<YomiWebSurface> {
 
   void _onFilm() {
     _setupPip();
+    if (_engine.film.value && !_engine.ready.value) _watchSlow();
     if (!_engine.film.value || _playLogged) return;
     _playLogged = true;
     AppLogger.log(
@@ -200,7 +260,7 @@ class _YomiWebSurfaceState extends State<YomiWebSurface> {
   void _watchSlow() {
     _slow?.cancel();
     _slow = Timer(const Duration(seconds: 15), () {
-      if (mounted && !_engine.film.value && _engine.server.value != null) {
+      if (mounted && !_engine.ready.value && _engine.server.value != null) {
         _engine.needsPage.value = true;
       }
     });
@@ -420,14 +480,19 @@ class _YomiWebSurfaceState extends State<YomiWebSurface> {
     if (!_listsReady || _engine.server.value == null) {
       return const ColoredBox(color: Colors.black);
     }
-    final block = _block;
+    final url = _url;
+    final reload = _engine.reloads.value;
+    final block = YomiAdBlock.activeFor(url);
+    _syncAdblockCache(url, reload, block);
+    final contentBlockers = _cachedContentBlockers;
+    final adblockScript = _cachedAdblockScript;
     return ColoredBox(
       color: Colors.black,
       // With a remote the keys stay with the bar; the page would keep them.
       child: ExcludeFocus(
         excluding: isTv,
-        child: InAppWebView(
-            key: ValueKey((_cur.url, _engine.reloads.value)),
+        child: AppUiNative(child: InAppWebView(
+            key: ValueKey((_cur.url, reload)),
             // 0.6.5 (log 14, Windows 23/11 09:05 "Cannot create the
             // InAppWebView instance!"): WebView2 refuses a second
             // environment with other options in the same process – use the
@@ -452,14 +517,14 @@ class _YomiWebSurfaceState extends State<YomiWebSurface> {
                   Platform.isAndroid
                   ? block || widget.lookInside
                   : Platform.isWindows && block,
-              contentBlockers: block ? YomiAdBlock.contentBlockers() : [],
+              contentBlockers: block ? contentBlockers : const [],
             ),
             initialUserScripts: UnmodifiableListView([
               // YomiHub 0.2.0: AVSub's player showed "Developer Tools đang
               // mở" in the WebView (outer/inner size heuristics, debugger
               // traps): make the page see a normal browser window.
               UserScript(
-                source: _antiDevtoolsScript,
+                source: yomiAntiDevtoolsScript,
                 injectionTime: UserScriptInjectionTime.AT_DOCUMENT_START,
                 forMainFrameOnly: false,
               ),
@@ -476,7 +541,7 @@ class _YomiWebSurfaceState extends State<YomiWebSurface> {
               ),
               if (block)
                 UserScript(
-                  source: YomiAdBlock.pageScript(YomiAdBlock.hostOf(_url)),
+                  source: adblockScript,
                   injectionTime: UserScriptInjectionTime.AT_DOCUMENT_END,
                   forMainFrameOnly: false,
                 ),
@@ -554,10 +619,10 @@ class _YomiWebSurfaceState extends State<YomiWebSurface> {
             onLoadStop: (c, u) async {
               try {
                 await c.evaluateJavascript(source: _frameScript);
-                if (block) {
-                  await c.evaluateJavascript(
-                    source: YomiAdBlock.pageScript(YomiAdBlock.hostOf(_url)),
-                  );
+                final urlNow = _url;
+                if (YomiAdBlock.activeFor(urlNow)) {
+                  _syncAdblockCache(urlNow, _engine.reloads.value, true);
+                  await c.evaluateJavascript(source: _cachedAdblockScript);
                 }
                 _post('play');
                 final check = await c.evaluateJavascript(source: _checkScript);
@@ -584,7 +649,7 @@ class _YomiWebSurfaceState extends State<YomiWebSurface> {
                 _offerPage(c);
               }
             },
-          ),
+          )),
       ),
     );
   }
@@ -1349,7 +1414,10 @@ class _YomiWebPageBarState extends State<YomiWebPageBar> {
           : GestureDetector(
               behavior: HitTestBehavior.opaque,
               onTap: _show,
-              child: const SizedBox(height: 28, width: double.infinity),
+              child: const SafeArea(
+                bottom: false,
+                child: SizedBox(height: 28, width: double.infinity),
+              ),
             ),
     ),
   );
@@ -1361,9 +1429,9 @@ class YomiWebPageHint extends StatelessWidget {
   const YomiWebPageHint({super.key, required this.engine});
 
   @override
-  Widget build(BuildContext context) => ValueListenableBuilder<bool>(
-    valueListenable: engine.needsPage,
-    builder: (context, needed, _) => !needed
+  Widget build(BuildContext context) => ListenableBuilder(
+    listenable: Listenable.merge([engine.needsPage, engine.ready]),
+    builder: (context, _) => !engine.needsPage.value || engine.ready.value
         ? const SizedBox.shrink()
         : Align(
             alignment: const Alignment(0, 0.45),
@@ -1405,7 +1473,7 @@ bool yhKeepWebBar({required bool playing, required Duration waited}) =>
 /// YomiHub 0.2.0: hides the signals sites use to detect "DevTools open"
 /// (window outer size vs inner size, `debugger` loops, devtools-detector /
 /// disable-devtool libraries) inside the web player.
-const String _antiDevtoolsScript = r'''
+const String yomiAntiDevtoolsScript = r'''
 (function () {
   try {
     var dp = Object.defineProperty;

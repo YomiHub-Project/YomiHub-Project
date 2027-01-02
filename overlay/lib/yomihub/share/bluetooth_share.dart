@@ -146,7 +146,15 @@ class YomiBluetoothShare extends ChangeNotifier {
       rethrow;
     }
   }
-  Future<void> openSettings() => _ch.invokeMethod('settings');
+  Future<bool> openSettings() async {
+    try {
+      await _ch.invokeMethod('settings');
+      return true;
+    } catch (e) {
+      YomiShareLog.warn('Bluetooth', 'Không mở được cài đặt Bluetooth', error: e);
+      return false;
+    }
+  }
   Future<List<String>> systemFolders() async =>
       (await _ch.invokeListMethod<String>('systemFolders')) ?? const [];
 

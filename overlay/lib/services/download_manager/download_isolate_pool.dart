@@ -844,7 +844,7 @@ Future<void> _downloadSegment(
     if (iv == null) {
       throw DownloadPoolException('Missing IV for segment: ${ts.name}');
     }
-    return _aesDecrypt(bytes, ts.key!, iv);
+    return aesDecrypt(bytes, ts.key!, iv);
   }
 
   final partial = File('${file.path}.part');
@@ -952,7 +952,7 @@ Future<void> _downloadSegment(
 }
 
 /// AES decryption
-Uint8List _aesDecrypt(Uint8List encrypted, Uint8List key, Uint8List iv) {
+Uint8List aesDecrypt(Uint8List encrypted, Uint8List key, Uint8List iv) {
   try {
     final encrypter = encrypt.Encrypter(
       encrypt.AES(encrypt.Key(key), mode: encrypt.AESMode.cbc),

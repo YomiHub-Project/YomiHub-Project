@@ -24,6 +24,18 @@ import 'package:mangayomi/modules/more/settings/browse/providers/browse_state_pr
 import 'package:mangayomi/yomihub/browse/yomi_suggestions.dart';
 import 'package:mangayomi/yomihub/i18n/yomi_tr.dart';
 import 'package:mangayomi/yomihub/notify/notification_center.dart';
+import 'package:mangayomi/yomihub/repos/dead_repos.dart';
+
+bool _isDeadRepoFailure(RepoRefreshFailure f) {
+  final msg = f.cause?.toString() ?? '';
+  if (msg.contains('Repository removed (remembered)') ||
+      msg.contains('Invalid repository index (remembered)')) {
+    return true;
+  }
+  if (f.httpStatus != null && yomiRepoGone(f.httpStatus!)) return true;
+  return YomiDeadRepos.isKnownRetiredRepoUrl(f.repoUrl) ||
+      YomiDeadRepos.shouldSkip(f.repoUrl);
+}
 
 class BrowseScreen extends ConsumerStatefulWidget {
   const BrowseScreen({super.key});
@@ -256,13 +268,36 @@ class _BrowseScreenState extends ConsumerState<BrowseScreen>
                             }),
                           );
                         } else {
-                          final allDetails = result.failures
-                              .map((f) => '${f.repoLabel} (${f.shortReason})')
-                              .join('; ');
-                          AppLogger.log(
-                            '[Tiện ích] Kiểm tra cập nhật kho: thành công ${result.ok}, lỗi ${result.failed}: $allDetails',
-                            logLevel: LogLevel.warning,
-                          );
+                          final deadFailures = result.failures
+                              .where(_isDeadRepoFailure)
+                              .toList();
+                          final activeFailures = result.failures
+                              .where((f) => !_isDeadRepoFailure(f))
+                              .toList();
+                          if (activeFailures.isNotEmpty) {
+                            final activeDetails = activeFailures
+                                .map((f) => '${f.repoLabel} (${f.shortReason})')
+                                .join('; ');
+                            final deadSuffix = deadFailures.isEmpty
+                                ? ''
+                                : '; bỏ qua ${deadFailures.length} kho đã ngừng';
+                            AppLogger.log(
+                              '[Tiện ích] Kiểm tra cập nhật kho: thành công ${result.ok}, lỗi ${result.failed}: $activeDetails$deadSuffix',
+                              logLevel: LogLevel.warning,
+                            );
+                          } else if (deadFailures.isNotEmpty &&
+                              YomiDeadRepos.shouldLogDeadCheckSummary(
+                                deadFailures.map((f) => f.repoUrl),
+                              )) {
+                            final deadDetails = deadFailures
+                                .map((f) => '${f.repoLabel} (${f.shortReason})')
+                                .join('; ');
+                            AppLogger.log(
+                              '[Tiện ích] Kiểm tra cập nhật kho: thành công ${result.ok}, bỏ qua ${deadFailures.length} kho đã ngừng: $deadDetails',
+                              logLevel: LogLevel.info,
+                              always: true,
+                            );
+                          }
                           final preview = result.failures
                               .take(3)
                               .map((f) => '${f.repoLabel} (${f.shortReason})')

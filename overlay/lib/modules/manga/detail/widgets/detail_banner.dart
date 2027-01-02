@@ -25,6 +25,11 @@ class DetailBanner extends ConsumerWidget {
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
+    // With two columns the scrim is opaque, so the cover could never be seen;
+    // it was still decoded and laid out each time the list came back to the top.
+    if (context.isTablet) {
+      return const Positioned(top: 0, child: SizedBox.shrink());
+    }
     return Positioned(
       top: 0,
       child: ref.watch(offsetProvider.select((val) => val == 0.0))
@@ -65,20 +70,16 @@ class DetailBanner extends ConsumerWidget {
                         Container(
                           width: context.width(1),
                           height: AppBar().preferredSize.height,
-                          color: context.isTablet
-                              ? Theme.of(context).scaffoldBackgroundColor
-                              : Theme.of(
-                                  context,
-                                ).scaffoldBackgroundColor.withValues(alpha: 0.9),
+                          color: Theme.of(
+                            context,
+                          ).scaffoldBackgroundColor.withValues(alpha: 0.9),
                         ),
                         Container(
                           width: context.width(1),
                           height: 465,
-                          color: context.isTablet
-                              ? Theme.of(context).scaffoldBackgroundColor
-                              : Theme.of(
-                                  context,
-                                ).scaffoldBackgroundColor.withValues(alpha: 0.9),
+                          color: Theme.of(
+                            context,
+                          ).scaffoldBackgroundColor.withValues(alpha: 0.9),
                         ),
                       ],
                     ),

@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:mangayomi/yomihub/ui/readable_error.dart';
 
 class ErrorText extends StatelessWidget {
   final dynamic errorText;
@@ -6,6 +7,6 @@ class ErrorText extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return Center(child: Text(errorText.toString()));
+    return Center(child: Text(readableError(errorText)));
   }
 }

@@ -2,6 +2,7 @@ import 'dart:async';
 import 'dart:io';
 
 import 'package:mangayomi/yomihub/player/mpv_conf_fix.dart';
+import 'package:mangayomi/yomihub/player/start_timeline.dart';
 import 'package:mangayomi/yomihub/merge/chapter_origins.dart';
 import 'package:mangayomi/utils/log/logger.dart';
 
@@ -283,6 +284,8 @@ Future<(List<Video>, bool, List<String>, Directory?)> getVideoList(
     }
 
     final asked = Stopwatch()..start();
+    final startKey = '${episode.id}';
+    YhStartTimeline.begin(startKey);
     final List<Video> list =
         await NextEpisodeServers.take(source, episode) ??
         await getIsolateService.get<List<Video>>(
@@ -291,6 +294,7 @@ Future<(List<Video>, bool, List<String>, Directory?)> getVideoList(
           serviceType: 'getVideoList',
           proxyServer: proxyServer,
         );
+    YhStartTimeline.mark(startKey, YhStartStep.list);
     if (list.isEmpty) {
       AppLogger.log(
         '[Trình phát] Nguồn "${source?.name}" không trả về máy chủ nào sau ${asked.elapsed.inSeconds} giây – tập "${episode.name}"',

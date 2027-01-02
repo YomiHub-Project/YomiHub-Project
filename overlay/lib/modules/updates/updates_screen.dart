@@ -7,6 +7,7 @@ import 'package:mangayomi/repositories/update_repository.dart';
 import 'package:mangayomi/models/chapter.dart';
 import 'package:mangayomi/models/update.dart';
 import 'package:mangayomi/models/manga.dart';
+import 'package:mangayomi/modules/updates/widgets/series_updates.dart';
 import 'package:mangayomi/modules/updates/widgets/update_chapter_list_tile_widget.dart';
 import 'package:mangayomi/modules/updates/update_errors_screen.dart';
 import 'package:mangayomi/services/update_errors_provider.dart';
@@ -14,7 +15,9 @@ import 'package:mangayomi/modules/history/providers/isar_providers.dart';
 import 'package:mangayomi/providers/l10n_providers.dart';
 import 'package:mangayomi/services/library_updater.dart';
 import 'package:mangayomi/utils/date.dart';
+import 'package:mangayomi/utils/platform_utils.dart';
 import 'package:mangayomi/yomihub/perf/updates_preload.dart';
+import 'package:mangayomi/yomihub/ui/keyed_stream_builder.dart';
 import 'package:mangayomi/modules/widgets/error_text.dart';
 import 'package:mangayomi/modules/widgets/progress_center.dart';
 import 'package:mangayomi/utils/extensions/build_context_extensions.dart';
@@ -179,6 +182,59 @@ class _UpdateTabState extends ConsumerState<UpdateTab>
 
   bool _loadingMore = false;
 
+  /// Folded series rows the reader opened (0.7.7).
+  final _openSeries = <String>{};
+
+  // Memoize grouped rows across rebuilds (e.g. toggling a folded row)
+  // so CustomSliverGroupedListView's listEquals check can skip re-sorting.
+  List<Update>? _groupedSource;
+  int _groupedWindow = -1;
+  int _groupedGen = -1;
+  int _groupedMangasLen = -1;
+  int _groupedChaptersLen = -1;
+  int _groupedResolvedLen = -1;
+  bool _groupedFold = false;
+  List<SeriesDayUpdates> _grouped = const [];
+
+  List<SeriesDayUpdates> _groupedUpdates(
+    List<Update> entries,
+    UpdateTabCache cache,
+    List<Update> resolved,
+    Map<int, Chapter> chapterByUpdateId,
+  ) {
+    final fold = !isTv;
+    if (identical(_groupedSource, entries) &&
+        _groupedWindow == cache.window &&
+        _groupedGen == cache.gen &&
+        _groupedMangasLen == cache.mangas.length &&
+        _groupedChaptersLen == chapterByUpdateId.length &&
+        _groupedResolvedLen == resolved.length &&
+        _groupedFold == fold) {
+      return _grouped;
+    }
+    _groupedSource = entries;
+    _groupedWindow = cache.window;
+    _groupedGen = cache.gen;
+    _groupedMangasLen = cache.mangas.length;
+    _groupedChaptersLen = chapterByUpdateId.length;
+    _groupedResolvedLen = resolved.length;
+    _groupedFold = fold;
+    _grouped = groupUpdatesBySeries(
+      resolved,
+      fold: fold,
+      mangaIdOf: (u) => chapterByUpdateId[u.id]?.mangaId,
+      dayOf: (u) => _updateDayKey(u.date),
+    );
+    return _grouped;
+  }
+
+  static String _updateDayKey(String? raw) {
+    final dt = DateTime.fromMillisecondsSinceEpoch(
+      int.tryParse(raw ?? '') ?? 0,
+    );
+    return DateTime(dt.year, dt.month, dt.day).toString();
+  }
+
   /// Resolves the next rows off the UI thread, then shows them.
   Future<void> _loadMore(List<Update> entries) async {
     if (_loadingMore) return;
@@ -282,15 +338,14 @@ class _UpdateTabState extends ConsumerState<UpdateTab>
                         ]),
                       ),
                     ),
-                  CustomSliverGroupedListView<Update, String>(
-                    elements: resolved,
-                    groupBy: (element) => dateFormat(
-                      element.date!,
-                      context: context,
-                      ref: ref,
-                      forHistoryValue: true,
-                      useRelativeTimesTamps: false,
+                  CustomSliverGroupedListView<SeriesDayUpdates, String>(
+                    elements: _groupedUpdates(
+                      entries,
+                      cache,
+                      resolved,
+                      chapterByUpdateId,
                     ),
+                    groupBy: (element) => element.day,
                     groupSeparatorBuilder: (String groupByValue) => Padding(
                       padding: const EdgeInsets.only(bottom: 8, left: 12),
                       child: Row(
@@ -307,8 +362,25 @@ class _UpdateTabState extends ConsumerState<UpdateTab>
                       ),
                     ),
                     itemBuilder: (context, element) {
-                      final chapter = chapterByUpdateId[element.id]!;
-                      final manga = mangaById[chapter.mangaId]!;
+                      final manga = mangaById[element.mangaId]!;
+                      if (element.updates.length > 1) {
+                        return SeriesUpdatesTile(
+                          key: ValueKey(element.key),
+                          manga: manga,
+                          chapters: [
+                            for (final u in element.updates)
+                              chapterByUpdateId[u.id]!,
+                          ],
+                          open: _openSeries.contains(element.key),
+                          onToggle: () => setState(() {
+                            if (!_openSeries.remove(element.key)) {
+                              _openSeries.add(element.key);
+                            }
+                          }),
+                        );
+                      }
+                      final chapter =
+                          chapterByUpdateId[element.updates.first.id]!;
                       return UpdateChapterListTileWidget(
                         chapter: chapter,
                         manga: manga,
@@ -316,7 +388,7 @@ class _UpdateTabState extends ConsumerState<UpdateTab>
                       );
                     },
                     itemComparator: (item1, item2) =>
-                        item1.date!.compareTo(item2.date!),
+                        item1.latest.compareTo(item2.latest),
                     order: GroupedListOrder.DESC,
                   ),
                   if (hasMore)
@@ -355,8 +427,9 @@ class _UpdateTabState extends ConsumerState<UpdateTab>
 }
 
 Widget _updateNumbers(WidgetRef ref, ItemType itemType) {
-  return StreamBuilder(
-    stream: updateRepository.watchCountByItemType(itemType),
+  return KeyedStreamBuilder<int>(
+    streamKey: itemType,
+    create: () => updateRepository.watchCountByItemType(itemType),
     builder: (context, snapshot) {
       final count = snapshot.data ?? 0;
       if (count == 0) return const SizedBox.shrink();

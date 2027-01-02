@@ -213,7 +213,11 @@ class YomiAdBlock {
             .then((r) => r.statusCode == 200 ? utf8.decode(r.bodyBytes, allowMalformed: true) : '')
             .catchError((_) => ''),
     ]);
-    final parsed = await Isolate.run(() => parseLists(bodies));
+    final parsed = await Isolate.run(() {
+      final p = parseLists(bodies);
+      final encoded = encodeListsForStorage(p.$3, p.$5);
+      return (p.$1, p.$2, p.$3, p.$4, p.$5, encoded.$1, encoded.$2);
+    });
     final out = parsed.$1;
     if (out.isEmpty) return listHosts.length;
     listHosts = out;
@@ -226,17 +230,92 @@ class YomiAdBlock {
       final b = await _open();
       await b.put('adblock_list_hosts', out.toList());
       await b.put('adblock_list_generic', listGeneric);
-      await b.put('adblock_list_site', jsonEncode(listSite));
+      await b.put('adblock_list_site', parsed.$6);
       await b.put('adblock_list_allow', listAllow.toList());
-      await b.put('adblock_list_allow_rules', jsonEncode({
-        for (final e in listAllowRules.entries)
-          e.key: [for (final r in e.value) r.toJson()],
-      }));
+      await b.put('adblock_list_allow_rules', parsed.$7);
       await b.put('adblock_list_updated', listUpdated);
       // Every refresh left the old lists behind in the file.
       await b.compact();
     } catch (_) {}
     return out.length;
+  }
+
+  /// Encodes per-site cosmetic rules and conditional allow rules for Hive
+  /// storage. Pure helper so `updateLists()` can run it inside the worker
+  /// isolate instead of blocking the UI isolate with large `jsonEncode` calls.
+  static (String, String) encodeListsForStorage(
+    Map<String, List<String>> site,
+    Map<String, List<YomiAllowRule>> allowRules,
+  ) => (
+    jsonEncode(site),
+    jsonEncode({
+      for (final e in allowRules.entries)
+        e.key: [for (final r in e.value) r.toJson()],
+    }),
+  );
+
+  /// Decodes Hive-persisted AdBlock sets and JSON payloads. Pure helper so
+  /// `load()` can run large payloads inside `Isolate.run` off the UI thread.
+  static ({
+    Set<String> listHosts,
+    Set<String> listAllow,
+    Map<String, List<String>> listSite,
+    Map<String, List<YomiAllowRule>> listAllowRules,
+    Map<String, dynamic>? tmSites,
+    List<Map<String, dynamic>>? userScripts,
+  }) decodePersistedPayload({
+    required List<String> rawHosts,
+    required List<String> rawAllow,
+    required String? rawSiteJson,
+    required String? rawAllowRulesJson,
+    required String? rawTmSitesJson,
+    required String? rawUserScriptsJson,
+  }) {
+    final decodedHosts = Set<String>.from(rawHosts);
+    final decodedAllow = Set<String>.from(rawAllow);
+    final decodedSite = <String, List<String>>{};
+    if (rawSiteJson != null && rawSiteJson.isNotEmpty) {
+      try {
+        for (final e in (jsonDecode(rawSiteJson) as Map).entries) {
+          decodedSite['${e.key}'] = (e.value as List).cast<String>();
+        }
+      } catch (_) {}
+    }
+    final decodedAllowRules = <String, List<YomiAllowRule>>{};
+    if (rawAllowRulesJson != null && rawAllowRulesJson.isNotEmpty) {
+      try {
+        for (final e in (jsonDecode(rawAllowRulesJson) as Map).entries) {
+          decodedAllowRules['${e.key}'] = [
+            for (final item in (e.value as List))
+              YomiAllowRule.fromJson(Map<String, dynamic>.from(item as Map)),
+          ];
+        }
+      } catch (_) {}
+    }
+    Map<String, dynamic>? decodedTmSites;
+    if (rawTmSitesJson != null && rawTmSitesJson.isNotEmpty) {
+      try {
+        decodedTmSites = Map<String, dynamic>.from(
+          jsonDecode(rawTmSitesJson) as Map,
+        );
+      } catch (_) {}
+    }
+    List<Map<String, dynamic>>? decodedUserScripts;
+    if (rawUserScriptsJson != null && rawUserScriptsJson.isNotEmpty) {
+      try {
+        decodedUserScripts = (jsonDecode(rawUserScriptsJson) as List)
+            .map((e) => Map<String, dynamic>.from(e as Map))
+            .toList();
+      } catch (_) {}
+    }
+    return (
+      listHosts: decodedHosts,
+      listAllow: decodedAllow,
+      listSite: decodedSite,
+      listAllowRules: decodedAllowRules,
+      tmSites: decodedTmSites,
+      userScripts: decodedUserScripts,
+    );
   }
 
   static final _simpleSel = RegExp(r'^[#.]?[a-z0-9_\-]+(?:\[[a-z\-]+(?:[*^$]?="[^"]*")?\])?(?:[#.][a-z0-9_\-]+)*$', caseSensitive: false);
@@ -520,46 +599,85 @@ class YomiAdBlock {
   static Future<void> load() async {
     try {
       final b = await _open();
-      listHosts = Set<String>.from((b.get('adblock_list_hosts', defaultValue: <String>[]) as List).cast<String>());
-      listUpdated = (b.get('adblock_list_updated', defaultValue: 0) as int);
-      listGeneric = (b.get('adblock_list_generic', defaultValue: <String>[]) as List).cast<String>();
-      final ls = b.get('adblock_list_site') as String?;
-      if (ls != null && ls.isNotEmpty) {
-        listSite = {
-          for (final e in (jsonDecode(ls) as Map).entries)
-            '${e.key}': (e.value as List).cast<String>(),
-        };
-      }
-      listAllow = Set<String>.from(
-        (b.get('adblock_list_allow', defaultValue: <String>[]) as List).cast<String>(),
-      );
-      final lar = b.get('adblock_list_allow_rules') as String?;
-      if (lar != null && lar.isNotEmpty) {
-        listAllowRules = {
-          for (final e in (jsonDecode(lar) as Map).entries)
-            '${e.key}': [
-              for (final item in (e.value as List))
-                YomiAllowRule.fromJson(Map<String, dynamic>.from(item as Map)),
-            ],
-        };
-      } else {
-        listAllowRules = {};
-      }
-      // lists saved by 0.1.7 have no element-hiding part yet: refresh once
-      if (listHosts.isNotEmpty && listGeneric.isEmpty) listUpdated = 0;
+      // First, before the lists are decoded elsewhere: a page opened meanwhile
+      // must already follow the on/off choices.
       enabled = b.get('adblock', defaultValue: true) as bool;
       allowed = Set<String>.from((b.get('adblock_allow', defaultValue: <String>[]) as List).cast<String>());
       userRules = (b.get('adblock_rules', defaultValue: <String>[]) as List).cast<String>();
       tampermonkey = b.get('adblock_tm', defaultValue: true) as bool;
+      final rawHosts = List<String>.from(
+        (b.get('adblock_list_hosts', defaultValue: <String>[]) as List)
+            .cast<String>(),
+      );
+      final rawUpdated = (b.get('adblock_list_updated', defaultValue: 0) as int);
+      final rawGeneric = (b.get('adblock_list_generic', defaultValue: <String>[]) as List).cast<String>();
+      final ls = b.get('adblock_list_site') as String?;
+      final rawAllow = List<String>.from(
+        (b.get('adblock_list_allow', defaultValue: <String>[]) as List)
+            .cast<String>(),
+      );
+      final lar = b.get('adblock_list_allow_rules') as String?;
       final tm = b.get('adblock_tm_sites') as String?;
-      if (tm != null && tm.isNotEmpty) {
-        tmSites = Map<String, dynamic>.from(jsonDecode(tm) as Map);
-      }
       final us = b.get('userscripts') as String?;
-      if (us != null && us.isNotEmpty) {
-        userScripts = (jsonDecode(us) as List)
-            .map((e) => Map<String, dynamic>.from(e as Map))
-            .toList();
+      final payloadLen = (ls?.length ?? 0) +
+          (lar?.length ?? 0) +
+          (tm?.length ?? 0) +
+          (us?.length ?? 0);
+      ({
+        Set<String> listHosts,
+        Set<String> listAllow,
+        Map<String, List<String>> listSite,
+        Map<String, List<YomiAllowRule>> listAllowRules,
+        Map<String, dynamic>? tmSites,
+        List<Map<String, dynamic>>? userScripts,
+      }) decoded;
+      if (payloadLen >= 4096 || rawHosts.length >= 1000) {
+        try {
+          decoded = await Isolate.run(
+            () => decodePersistedPayload(
+              rawHosts: rawHosts,
+              rawAllow: rawAllow,
+              rawSiteJson: ls,
+              rawAllowRulesJson: lar,
+              rawTmSitesJson: tm,
+              rawUserScriptsJson: us,
+            ),
+          );
+        } catch (_) {
+          decoded = decodePersistedPayload(
+            rawHosts: rawHosts,
+            rawAllow: rawAllow,
+            rawSiteJson: ls,
+            rawAllowRulesJson: lar,
+            rawTmSitesJson: tm,
+            rawUserScriptsJson: us,
+          );
+        }
+      } else {
+        decoded = decodePersistedPayload(
+          rawHosts: rawHosts,
+          rawAllow: rawAllow,
+          rawSiteJson: ls,
+          rawAllowRulesJson: lar,
+          rawTmSitesJson: tm,
+          rawUserScriptsJson: us,
+        );
+      }
+      listHosts = decoded.listHosts;
+      listGeneric = rawGeneric;
+      listUpdated = rawUpdated;
+      if (ls != null && ls.isNotEmpty) {
+        listSite = decoded.listSite;
+      }
+      listAllow = decoded.listAllow;
+      listAllowRules = decoded.listAllowRules;
+      // lists saved by 0.1.7 have no element-hiding part yet: refresh once
+      if (listHosts.isNotEmpty && listGeneric.isEmpty) listUpdated = 0;
+      if (decoded.tmSites != null) {
+        tmSites = decoded.tmSites!;
+      }
+      if (decoded.userScripts != null) {
+        userScripts = decoded.userScripts!;
       }
     } catch (_) {}
   }
@@ -947,17 +1065,62 @@ class YomiAdBlock {
     );
   }
 
+  static final String _popHostsJson = jsonEncode(hosts.take(60).toList());
+  static List<String>? _cachedGenericRef;
+  static int _cachedGenericLen = -1;
+  static String? _cachedGenericFirst;
+  static String? _cachedGenericLast;
+  static String _cachedGenericCssJsonInner = '';
+
+  /// Inner JSON-escaped body for `listGeneric` CSS rules, cached across
+  /// `pageScript` calls so up to 4,000 selectors are not rebuilt and
+  /// re-encoded on every navigation or WebView build.
+  static String _genericCssJsonInner() {
+    final g = listGeneric;
+    final len = g.length;
+    final first = len > 0 ? g.first : null;
+    final last = len > 0 ? g.last : null;
+    if (identical(g, _cachedGenericRef) &&
+        len == _cachedGenericLen &&
+        first == _cachedGenericFirst &&
+        last == _cachedGenericLast) {
+      return _cachedGenericCssJsonInner;
+    }
+    _cachedGenericRef = g;
+    _cachedGenericLen = len;
+    _cachedGenericFirst = first;
+    _cachedGenericLast = last;
+    if (len == 0) {
+      return _cachedGenericCssJsonInner = '';
+    }
+    final encoded = jsonEncode([
+      for (final x in g) '$x{display:none!important}',
+    ].join('\n'));
+    return _cachedGenericCssJsonInner = encoded.substring(1, encoded.length - 1);
+  }
+
   /// Script run in each page: removes ads that show up late (interval), like
   /// the Tampermonkey ad-block script, and kills pop-under helpers.
   static String pageScript(String host) {
     final siteSel = selectorsFor(host);
     // one rule per selector: an invalid one must not cancel the others
-    final css = jsonEncode([
-      for (final x in [...siteSel, ...listGeneric]) '$x{display:none!important}',
-    ].join('\n'));
+    final genericInner = _genericCssJsonInner();
+    final String css;
+    if (siteSel.isEmpty) {
+      css = '"$genericInner"';
+    } else if (genericInner.isEmpty) {
+      css = jsonEncode([
+        for (final x in siteSel) '$x{display:none!important}',
+      ].join('\n'));
+    } else {
+      final siteEncoded = jsonEncode([
+        for (final x in siteSel) '$x{display:none!important}',
+      ].join('\n'));
+      css = '${siteEncoded.substring(0, siteEncoded.length - 1)}\\n$genericInner"';
+    }
     final custom = siteSel.where((x) => !x.contains(':')).take(300).join(', ');
     final sel = jsonEncode(cosmeticCss + (custom.isNotEmpty ? ', $custom' : ''));
-    final popHosts = jsonEncode(hosts.take(60).toList());
+    final popHosts = _popHostsJson;
     return '''
 (function(){
   if (window.__yhAdblock) return; window.__yhAdblock = true;

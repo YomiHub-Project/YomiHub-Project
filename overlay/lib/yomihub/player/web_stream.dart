@@ -12,6 +12,8 @@ import 'package:mangayomi/services/download_manager/m3u8/m3u8_downloader.dart';
 import 'package:mangayomi/utils/log/logger.dart';
 import 'package:mangayomi/yomihub/net/media_sniffer.dart';
 import 'package:mangayomi/yomihub/player/player_net.dart';
+import 'package:mangayomi/yomihub/player/web_player.dart'
+    show yomiAntiDevtoolsScript;
 import 'package:mangayomi/yomihub/player/youtube_link.dart';
 import 'package:mangayomi/yomihub/video/dash_media.dart';
 import 'package:mangayomi/yomihub/video/fmp4_join.dart';
@@ -61,6 +63,14 @@ class YomiWebStream {
     return null;
   }
 
+  /// The page that [url] was found on.
+  static String? pageOfFilm(String url) {
+    for (final e in _found.entries) {
+      if (e.value.$1.url == url) return e.key;
+    }
+    return null;
+  }
+
   /// The app's player could not play what was found on [page]: the site's own
   /// player keeps this page until the app is started again.
   static void markWebOnly(String page) {
@@ -106,7 +116,8 @@ class YomiWebStream {
         if (!done.isCompleted) done.complete(v);
       },
       onProtected: () {
-        if (!done.isCompleted) done.completeError(const ProtectedFilmException());
+        if (!done.isCompleted)
+          done.completeError(const ProtectedFilmException());
       },
     );
     try {
@@ -119,7 +130,11 @@ class YomiWebStream {
           supportMultipleWindows: false,
         ),
         initialUserScripts: UnmodifiableListView([
-          for (final source in const [script, YomiMediaSniffer.frameScript])
+          for (final source in const [
+            script,
+            yomiAntiDevtoolsScript,
+            YomiMediaSniffer.frameScript,
+          ])
             UserScript(
               source: source,
               injectionTime: UserScriptInjectionTime.AT_DOCUMENT_START,
@@ -149,7 +164,16 @@ class YomiWebStream {
       } finally {
         watch.cancel();
       }
-      if (video != null) remember(page, video);
+      if (video != null) {
+        remember(page, video);
+      } else if (!(cancelled?.call() ?? false)) {
+        final hosts = finder.refused.where((h) => h.isNotEmpty).take(5);
+        AppLogger.log(
+          '[Trình phát web] Trang ${Uri.tryParse(page)?.host ?? ''}: '
+          '${hosts.isEmpty ? 'không thấy địa chỉ phim nào' : 'có địa chỉ phim nhưng không mở được, máy chủ: ${hosts.join(', ')}'}',
+          logLevel: LogLevel.warning,
+        );
+      }
       return video;
     } on ProtectedFilmException {
       rethrow;
@@ -315,7 +339,14 @@ class YomiWebStream {
 }
 
 /// What one candidate turned out to be.
-enum WebStreamKind { film, clip, no }
+///
+/// 0.7.7: an [advert] is never taken. HihiSex: the page shows a banner video
+/// of 10 seconds long before the film, and that banner was saved as the film.
+enum WebStreamKind { film, clip, advert, no }
+
+/// Nothing shorter is taken for a film; the capture of a page has the same
+/// limit.
+const shortestFilm = 60.0;
 
 /// Gathers what one page asks for and tries it, one after the other.
 class YomiWebStreamFinder {
@@ -345,6 +376,9 @@ class YomiWebStreamFinder {
   final _requestHeaders = <String, Map<String, String>>{};
   final _subtitles = <String, vid.Track>{};
   bool _busy = false, _over = false;
+
+  /// Hosts whose films the page played and the app could not open.
+  final refused = <String>{};
   Timer? _clipTimer;
   vid.Video? _clip;
 
@@ -502,6 +536,53 @@ class YomiWebStreamFinder {
     };
   }
 
+  static String _cookieUrl(String url, String page) {
+    if (!url.startsWith('data:')) return url;
+    final text = M3u8Downloader.decodeDataM3u8Uri(url);
+    if (text == null) return '';
+    try {
+      final variant = selectM3u8VariantUrl(url, text);
+      if (variant != null && variant.startsWith('http')) {
+        final variantHosts = {
+          for (final m in RegExp(
+            r'https?://[^/\s"?#,]+',
+            caseSensitive: false,
+          ).allMatches(text))
+            (Uri.tryParse(m.group(0)!)?.host ?? '').toLowerCase(),
+        }..remove('');
+        if (variantHosts.length != 1) return '';
+        if (isInside(variant) && !isInside(page)) return '';
+        return variant;
+      }
+      final parts = parseHlsParts(url, text);
+      final urls = <String>[
+        for (final p in parts) ...[
+          if (p.url.startsWith('http')) p.url,
+          if (p.keyUrl != null && p.keyUrl!.startsWith('http')) p.keyUrl!,
+        ],
+      ];
+      if (urls.isEmpty) return '';
+      final hosts = {
+        for (final u in urls) (Uri.tryParse(u)?.host ?? '').toLowerCase(),
+      }..remove('');
+      // Only borrow cookies when every remote address in the manifest shares
+      // one host, so cookies never leak across unrelated CDNs or from page.
+      if (hosts.length != 1) return '';
+      final target =
+          parts
+              .where((p) => !p.isMap && p.url.startsWith('http'))
+              .map((p) => p.url)
+              .firstOrNull ??
+          urls.first;
+      if (isInside(target) && !isInside(page)) return '';
+      return target;
+    } on ProtectedFilmException {
+      rethrow;
+    } catch (_) {
+      return '';
+    }
+  }
+
   static Future<String> _webViewCookies(String url) async {
     if (!url.startsWith('http')) return '';
     try {
@@ -524,21 +605,33 @@ class YomiWebStreamFinder {
         // One set of headers goes to every host of a stream: the cookies of
         // the first one go along only where nothing works without them.
         var kind = await _probe(c.url, headers);
+        var addedOrigin = false;
         if (kind == WebStreamKind.no && !headers.containsKey('Origin')) {
           final from = Uri.tryParse(c.page);
           if (from != null && from.scheme.startsWith('http')) {
             headers['Origin'] = from.origin;
             kind = await _probe(c.url, headers);
+            addedOrigin = true;
           }
         }
         if (kind == WebStreamKind.no) {
-          final cookie = await _cookies(c.url);
+          final target = _cookieUrl(c.url, c.page);
+          final cookie = target.isEmpty ? '' : await _cookies(target);
           if (cookie.isNotEmpty) {
             headers['Cookie'] = cookie;
             kind = await _probe(c.url, headers);
+            // Some hosts refuse whatever names an origin.
+            if (kind == WebStreamKind.no && addedOrigin) {
+              headers.remove('Origin');
+              kind = await _probe(c.url, headers);
+            }
           }
         }
-        if (_over || kind == WebStreamKind.no) continue;
+        if (_over || kind == WebStreamKind.advert) continue;
+        if (kind == WebStreamKind.no) {
+          refused.add(Uri.tryParse(c.url)?.host ?? '');
+          continue;
+        }
         final video = vid.Video(c.url, quality, c.url, headers: headers);
         if (kind == WebStreamKind.film) {
           _finish(video);
@@ -586,6 +679,7 @@ Future<WebStreamKind> probeWebStream(
     String u, {
     int limit = 4 << 20,
     bool range = false,
+    int from = 0,
   }) async {
     // What a list names may not lead into the home network either.
     if (YomiWebStreamFinder.isInside(u) && !YomiWebStreamFinder.isInside(url)) {
@@ -597,7 +691,9 @@ Future<WebStreamKind> probeWebStream(
             Uri.parse(await YomiPlayerNet.resolveNetworkStreamUrl(u, headers)),
           )
           ..headers.addAll(headers)
-          ..headers.addAll({if (range) 'Range': 'bytes=0-4095'});
+          ..headers.addAll({
+            if (range) 'Range': 'bytes=$from-${from + limit - 1}',
+          });
     final response = await M3u8Downloader.httpClient
         .send(request)
         .timeout(timeout);
@@ -641,8 +737,22 @@ Future<WebStreamKind> probeWebStream(
         final webm = r.body[0] == 0x1A && r.body[1] == 0x45;
         if (!webm && !looksLikeMp4(r.body)) return WebStreamKind.no;
         // Without a stated length it is not a small file on a file host.
-        return (r.total ?? 1 << 30) > 20 << 20
-            ? WebStreamKind.film
+        final size = r.total ?? 1 << 30;
+        if (size > 20 << 20) return WebStreamKind.film;
+        var seconds = mp4Seconds(r.body);
+        if (seconds == null && !webm && size > 4096) {
+          // The index may stand behind the film.
+          const tail = 512 << 10;
+          final end = await get(
+            url,
+            range: true,
+            from: size > tail ? size - tail : 0,
+            limit: tail,
+          );
+          if (media(end)) seconds = mp4Seconds(end.body);
+        }
+        return seconds != null && seconds < shortestFilm
+            ? WebStreamKind.advert
             : WebStreamKind.clip;
       }
       final whole = await get(url);
@@ -673,18 +783,26 @@ Future<WebStreamKind> probeWebStream(
     if (parts.isEmpty) return WebStreamKind.no;
     // The header is often open to everyone when the parts are not.
     final film = parts.firstWhere((p) => !p.isMap, orElse: () => parts.first);
-    if (film.url.startsWith('http') &&
-        !media(await get(film.url, range: true, limit: 4096))) {
-      return WebStreamKind.no;
+    if (film.url.startsWith('http')) {
+      final part = await get(film.url, range: true, limit: 4096);
+      if (!media(part)) return WebStreamKind.no;
+      // A picture in front of the film may be longer than the first bytes.
+      if (isOnlyPicture(part.body) &&
+          isOnlyPicture((await get(film.url, limit: 64 << 10)).body)) {
+        return WebStreamKind.no;
+      }
     }
     final key = film.keyUrl;
     if (key != null && key.startsWith('http')) {
       final k = await get(key, limit: 64);
       if (k.status != 200 || k.body.length != 16) return WebStreamKind.no;
     }
-    return hlsSeconds(text) >= 120 || !text.contains('#EXT-X-ENDLIST')
-        ? WebStreamKind.film
-        : WebStreamKind.clip;
+    if (!text.contains('#EXT-X-ENDLIST')) return WebStreamKind.film;
+    return switch (hlsSeconds(text)) {
+      >= 120 => WebStreamKind.film,
+      >= shortestFilm => WebStreamKind.clip,
+      _ => WebStreamKind.advert,
+    };
   } on ProtectedFilmException {
     rethrow;
   } catch (_) {
@@ -692,7 +810,64 @@ Future<WebStreamKind> probeWebStream(
   }
 }
 
+/// A part that is a real picture (HihiSex: the page reads the film out of it by
+/// itself). The app's player would show that picture for a second and call it
+/// the film. Hosts that only put a picture in front of MPEG-TS are fine.
+bool isOnlyPicture(List<int> head) {
+  bool at(int from, List<int> magic) {
+    if (head.length < from + magic.length) return false;
+    for (var i = 0; i < magic.length; i++) {
+      if (head[from + i] != magic[i]) return false;
+    }
+    return true;
+  }
+
+  final picture =
+      at(0, const [0x89, 0x50, 0x4E, 0x47]) || // PNG
+      at(0, const [0xFF, 0xD8, 0xFF]) || // JPEG
+      at(0, const [0x47, 0x49, 0x46, 0x38]) || // GIF8
+      // BMP: two letters are little, so its empty reserved field as well
+      (at(0, const [0x42, 0x4D]) && at(6, const [0, 0, 0, 0])) ||
+      (at(0, const [0x52, 0x49, 0x46, 0x46]) && // RIFF....WEBP
+          at(8, const [0x57, 0x45, 0x42, 0x50]));
+  if (!picture) return false;
+  for (var i = 4; i + 376 < head.length; i++) {
+    if (head[i] == 0x47 && head[i + 188] == 0x47 && head[i + 376] == 0x47) {
+      return false;
+    }
+  }
+  return true;
+}
+
+/// How long an MP4 plays, from the `mvhd` box somewhere in [bytes]. Null when
+/// it is not there or says nothing, as in a fragmented file.
+double? mp4Seconds(List<int> bytes) {
+  int number(int at, int length) {
+    var n = 0;
+    for (var i = 0; i < length; i++) {
+      n = n * 256 + bytes[at + i];
+    }
+    return n;
+  }
+
+  for (var i = 4; i + 36 <= bytes.length; i++) {
+    if (bytes[i] != 0x6D || // mvhd
+        bytes[i + 1] != 0x76 ||
+        bytes[i + 2] != 0x68 ||
+        bytes[i + 3] != 0x64) {
+      continue;
+    }
+    final long = bytes[i + 4] == 1;
+    final scale = number(i + (long ? 24 : 16), 4);
+    final length = number(i + (long ? 28 : 20), long ? 8 : 4);
+    final unknown = length <= 0 || (!long && length == 0xFFFFFFFF);
+    return scale == 0 || unknown ? null : length / scale;
+  }
+  return null;
+}
+
 /// How long the parts of a list play together.
-double hlsSeconds(String body) => RegExp(r'#EXTINF:\s*([\d.]+)')
-    .allMatches(body)
-    .fold(0, (sum, m) => sum + (double.tryParse(m.group(1)!) ?? 0));
+double hlsSeconds(String body) =>
+    RegExp(r'#EXTINF:\s*([\d.]+)')
+        .allMatches(body)
+        .fold(0, (sum, m) => sum + (double.tryParse(m.group(1)!) ?? 0));

@@ -5,6 +5,8 @@ import okhttp3.HttpUrl.Companion.toHttpUrl
 import okhttp3.Interceptor
 import okhttp3.OkHttpClient
 import okhttp3.dnsoverhttps.DnsOverHttps
+import okhttp3.ResponseBody.Companion.asResponseBody
+import okio.ByteString.Companion.decodeHex
 import java.net.InetAddress
 import java.net.UnknownHostException
 import java.security.KeyStore
@@ -146,6 +148,28 @@ object YomiNet {
         chain.proceed(b.build())
     }
 
+    /**
+     * YomiHub 0.7.7 (log 01/01/2027, CBHentai getPageList "Unexpected JSON
+     * token at offset 0 … had '?'"): a site that saves its PHP files with a
+     * UTF-8 BOM puts EF BB BF before every JSON answer. `body.string()` skips
+     * it, but `decodeFromStream` – what extensions use – does not. Only text
+     * answers are looked at, and only their first three bytes.
+     */
+    @JvmStatic
+    val bomInterceptor: Interceptor = Interceptor { chain ->
+        val res = chain.proceed(chain.request())
+        val body = res.body
+        val type = body.contentType()
+        val text = type != null && (type.type == "text" || type.subtype.contains("json") || type.subtype.contains("javascript"))
+        if (!text || type?.subtype == "event-stream" || !body.source().rangeEquals(0, UTF8_BOM)) return@Interceptor res
+        body.source().skip(UTF8_BOM.size.toLong())
+        val length = body.contentLength()
+        val rest = body.source().asResponseBody(type, if (length >= UTF8_BOM.size) length - UTF8_BOM.size else -1L)
+        res.newBuilder().removeHeader("Content-Length").body(rest).build()
+    }
+
+    private val UTF8_BOM = "efbbbf".decodeHex()
+
     @Volatile
     private var guardInstalled = false
 
@@ -232,7 +256,10 @@ object YomiNet {
     /** Applies DNS fallback + forced URL change + modern SSL fallback to a client builder. */
     @JvmStatic
     fun apply(builder: OkHttpClient.Builder): OkHttpClient.Builder {
-        builder.dns(dns).also { it.interceptors().add(0, rewriteInterceptor) }
+        builder.dns(dns).also {
+            it.interceptors().add(0, rewriteInterceptor)
+            it.interceptors().add(0, bomInterceptor)
+        }
         sslSocketFactory?.let { factory ->
             try {
                 builder.sslSocketFactory(factory, permissiveTrustManager)

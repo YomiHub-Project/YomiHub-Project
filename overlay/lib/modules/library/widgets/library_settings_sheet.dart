@@ -7,6 +7,8 @@ import 'package:mangayomi/models/manga.dart';
 import 'package:mangayomi/models/settings.dart';
 import 'package:mangayomi/yomihub/filters/genre_filter.dart';
 import 'package:mangayomi/modules/library/providers/library_state_provider.dart';
+import 'package:mangayomi/modules/library/widgets/active_filter_chips.dart';
+import 'package:mangayomi/modules/library/widgets/continue_shelf.dart';
 import 'package:mangayomi/modules/main_view/providers/tv_mode_provider.dart';
 import 'package:mangayomi/modules/library/providers/library_source_badge_provider.dart';
 import 'package:mangayomi/modules/manga/detail/widgets/chapter_filter_list_tile_widget.dart';
@@ -568,6 +570,13 @@ class _DisplayTab extends ConsumerWidget {
                         .set(!continueReaderBtn);
                   },
                 ),
+                ListTileChapterFilter(
+                  label: tr('Hiện kệ Tiếp tục'),
+                  type: ref.watch(continueShelfProvider) ? 1 : 0,
+                  onTap: () => ref
+                      .read(continueShelfProvider.notifier)
+                      .set(!ref.read(continueShelfProvider)),
+                ),
               ],
             ),
           ),
@@ -608,6 +617,13 @@ class _DisplayTab extends ConsumerWidget {
                         )
                         .set(!showNumbersOfItems);
                   },
+                ),
+                ListTileChapterFilter(
+                  label: tr('Hiện bộ lọc đang bật'),
+                  type: ref.watch(activeFilterChipsProvider) ? 1 : 0,
+                  onTap: () => ref
+                      .read(activeFilterChipsProvider.notifier)
+                      .set(!ref.read(activeFilterChipsProvider)),
                 ),
               ],
             ),

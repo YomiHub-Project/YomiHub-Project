@@ -1,3 +1,5 @@
+import 'package:mangayomi/modules/manga/detail/manga_web_url.dart';
+import 'package:mangayomi/modules/more/settings/appearance/providers/app_font_family.dart';
 import 'package:mangayomi/modules/more/settings/browse/providers/browse_state_provider.dart';
 import 'package:mangayomi/yomihub/i18n/yomi_tr.dart';
 import 'dart:async';
@@ -17,6 +19,7 @@ import 'package:mangayomi/models/settings.dart';
 import 'package:mangayomi/repositories/chapter_repository.dart';
 import 'package:mangayomi/modules/anime/widgets/desktop.dart';
 import 'package:mangayomi/modules/manga/reader/mixins/reader_gestures.dart';
+import 'package:mangayomi/modules/reader_common/key_bindings.dart';
 import 'package:mangayomi/modules/manga/reader/widgets/auto_scroll_button.dart';
 import 'package:mangayomi/modules/manga/reader/widgets/reader_app_bar.dart';
 import 'package:mangayomi/modules/more/settings/reader/providers/reader_state_provider.dart';
@@ -36,6 +39,7 @@ import 'package:mangayomi/utils/extensions/dom_extensions.dart';
 import 'package:mangayomi/utils/headers.dart';
 import 'package:mangayomi/utils/cached_network.dart';
 import 'package:mangayomi/yomihub/prefs/yomi_prefs.dart';
+import 'package:mangayomi/yomihub/reader/vertical_text_view.dart';
 import 'package:mangayomi/yomihub/integrations/yomihon_novel_enhancer.dart';
 import 'package:mangayomi/yomihub/reader/page_flip/page_flip_effect.dart';
 import 'package:mangayomi/yomihub/reader/page_flip/page_flip_view.dart';
@@ -192,6 +196,52 @@ class _NovelWebViewState extends ConsumerState<NovelWebView>
 
   // ───────────── YomiHub: infinite scroll & auto next chapter ─────────────
 
+  bool _yhVertical = YomiPrefs.novelVerticalText;
+
+  /// Vertical writing switched in the settings sheet: rebuild, and stay at the
+  /// same part of the chapter.
+  void _yhPrefsChanged() {
+    if (!mounted || _yhVertical == YomiPrefs.novelVerticalText) return;
+    final (o, m) = _yhSectionOffset();
+    setState(() => _yhVertical = !_yhVertical);
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      if (!mounted || m <= 0 || !_scrollController.hasClients) return;
+      // (1, 1) means everything fitted on one screen: that is the start here.
+      final part = m <= 1 ? 0.0 : (o / m).clamp(0.0, 1.0);
+      final pos = _scrollController.position;
+      if (!_yhVertical && _yhAppended.isNotEmpty) {
+        // Back to the joined chapters: go to the one that was being read.
+        _yhBackToSection(_yhCurrentSection, part);
+        return;
+      }
+      _scrollController.jumpTo(part * pos.maxScrollExtent);
+    });
+  }
+
+  /// Scrolls to [part] of joined chapter [section]. Chapters further down are
+  /// only laid out when they come near the screen, hence the steps.
+  void _yhBackToSection(int section, double part, [int step = 0]) {
+    if (!mounted || _yhVertical || !_scrollController.hasClients) return;
+    if (section >= _yhSectionKeys.length) return;
+    final pos = _scrollController.position;
+    final ro = _yhSectionKeys[section].currentContext?.findRenderObject();
+    if (ro is! RenderBox || !ro.attached || !ro.hasSize) {
+      if (step >= 30) return;
+      _scrollController.jumpTo(pos.maxScrollExtent);
+      WidgetsBinding.instance.addPostFrameCallback(
+        (_) => _yhBackToSection(section, part, step + 1),
+      );
+      return;
+    }
+    final view = pos.context.storageContext.findRenderObject();
+    final viewTop = view is RenderBox && view.hasSize
+        ? view.localToGlobal(Offset.zero).dy
+        : 0.0;
+    final top = pos.pixels + ro.localToGlobal(Offset.zero).dy - viewTop;
+    final h = max(0.0, ro.size.height - pos.viewportDimension);
+    _scrollController.jumpTo((top + part * h).clamp(0.0, pos.maxScrollExtent));
+  }
+
   /// Chapters appended below the opened one (continuous mode).
   final List<({Chapter chapter, String html})> _yhAppended = [];
   final List<GlobalKey> _yhSectionKeys = [GlobalKey()];
@@ -203,7 +253,10 @@ class _NovelWebViewState extends ConsumerState<NovelWebView>
   bool _yhLeaving = false;
 
   bool get _yhInfinite =>
-      YomiPrefs.novelInfiniteScroll && _readerMode.isContinuous && epubBook == null;
+      YomiPrefs.novelInfiniteScroll &&
+      !YomiPrefs.novelVerticalText &&
+      _readerMode.isContinuous &&
+      epubBook == null;
 
   Chapter get _yhLastChapter =>
       _yhAppended.isEmpty ? widget.chapter : _yhAppended.last.chapter;
@@ -308,6 +361,13 @@ class _NovelWebViewState extends ConsumerState<NovelWebView>
 
   /// Progress inside the current section, for saving the reading position.
   (double, double) _yhSectionOffset() {
+    if (_yhVertical && _readerMode.isContinuous && _scrollController.hasClients) {
+      // Vertical writing shows one chapter only.
+      final pos = _scrollController.position;
+      final end = pos.maxScrollExtent;
+      if (end <= 0) return (1, 1);
+      return (pos.pixels.clamp(0.0, end), end);
+    }
     if (_yhAppended.isEmpty || !_scrollController.hasClients) {
       return (offset, maxOffset);
     }
@@ -388,7 +448,9 @@ class _NovelWebViewState extends ConsumerState<NovelWebView>
       return Padding(
         padding: const EdgeInsets.symmetric(vertical: 32),
         child: Center(
-          child: Text(tr('Kéo tiếp xuống để sang chương sau'), style: style),
+          child: YomiPrefs.novelVerticalText
+              ? Icon(Icons.keyboard_double_arrow_left, color: style.color)
+              : Text(tr('Kéo tiếp xuống để sang chương sau'), style: style),
         ),
       );
     }
@@ -402,6 +464,7 @@ class _NovelWebViewState extends ConsumerState<NovelWebView>
 
   @override
   void dispose() {
+    YomiPrefs.changes.removeListener(_yhPrefsChanged);
     _yhOpenReaders--;
     _yhSaveTimer?.cancel();
     _readingStopwatch.stop();
@@ -516,6 +579,7 @@ class _NovelWebViewState extends ConsumerState<NovelWebView>
       // only written when the reader closed – lost when the app was killed)
       _readerController.setHistoryUpdate(elapsedSeconds: 0);
       _scrollController.addListener(onScroll);
+      YomiPrefs.changes.addListener(_yhPrefsChanged);
       final initFontSize = ref.read(novelFontSizeStateProvider);
       setState(() {
         fontSize = initFontSize;
@@ -801,6 +865,7 @@ class _NovelWebViewState extends ConsumerState<NovelWebView>
     }
 
     return ReaderKeyboardHandler(
+      bindings: ReaderKeyBindingsStore.load(),
       onEscape: () => _goBack(context),
       onFullScreen: () => _setFullScreen(),
       onNextChapter: () => _goToChapter(true),
@@ -864,9 +929,14 @@ class _NovelWebViewState extends ConsumerState<NovelWebView>
                               final customTextColor = ref.watch(
                                 novelReaderTextColorStateProvider,
                               );
-                              final fontFamily = resolveNovelFontFamily(
-                                ref.watch(novelFontFamilyStateProvider),
-                              );
+                              // "Default" is the font picked in Appearance.
+                              final fontFamily =
+                                  resolveNovelFontFamily(
+                                    ref.watch(novelFontFamilyStateProvider),
+                                  ) ??
+                                  ref.watch(
+                                    appFontFamilyProvider.select((t) => t.$2),
+                                  );
 
                               if (!_scrollRestoreScheduled &&
                                   _readerMode.isContinuous) {
@@ -1220,6 +1290,32 @@ class _NovelWebViewState extends ConsumerState<NovelWebView>
                                         );
                                       }
 
+                                      if (YomiPrefs.novelVerticalText) {
+                                        return GestureDetector(
+                                          behavior: HitTestBehavior.translucent,
+                                          onTap: _isViewFunction,
+                                          child: ColoredBox(
+                                            color: parsedBackgroundColor,
+                                            child: VerticalTextView(
+                                            // the chapter being read when it
+                                            // was switched on
+                                            html: _yhCurrentSection == 0
+                                                ? data.$1
+                                                : _yhAppended[_yhCurrentSection - 1]
+                                                      .html,
+                                            controller: _scrollController,
+                                            textColor: parsedTextColor,
+                                            fontSize: fontSize.toDouble(),
+                                            lineHeight: lineHeight,
+                                            fontFamily: fontFamily,
+                                            padding: padding.toDouble(),
+                                            imageBuilder: _buildCustomWidgets,
+                                            footer: _yhFooter(parsedTextColor),
+                                            ),
+                                          ),
+                                        );
+                                      }
+
                                       return Scrollbar(
                                         controller: _scrollController,
                                         interactive: true,
@@ -1228,6 +1324,10 @@ class _NovelWebViewState extends ConsumerState<NovelWebView>
                                           onTap: () {
                                             _isViewFunction();
                                           },
+                                          // chapter titles and the footer have no background
+                                          // of their own: they showed the app's white page
+                                          child: ColoredBox(
+                                          color: parsedBackgroundColor,
                                           child: CustomScrollView(
                                             controller: _scrollController,
                                             physics:
@@ -1299,6 +1399,7 @@ class _NovelWebViewState extends ConsumerState<NovelWebView>
                                                 ),
                                               ),
                                             ],
+                                          ),
                                           ),
                                         ),
                                       );
@@ -1520,7 +1621,7 @@ class _NovelWebViewState extends ConsumerState<NovelWebView>
 
       final newOffset = currentOffset + value;
       _scrollController.animateTo(
-        min(newOffset, maxScroll),
+        newOffset.clamp(0.0, maxScroll),
         duration: const Duration(milliseconds: 100),
         curve: Curves.linear,
       );
@@ -1529,6 +1630,8 @@ class _NovelWebViewState extends ConsumerState<NovelWebView>
 
   Widget _gestureRightLeft(bool usePageTapZones) {
     final enableTapPaging = usePageTapZones || !_readerMode.isContinuous;
+    // Vertical writing runs from right to left.
+    final step = _readerMode.isContinuous && _yhVertical ? -100.0 : 100.0;
     return Row(
       children: [
         /// left region
@@ -1537,7 +1640,7 @@ class _NovelWebViewState extends ConsumerState<NovelWebView>
           child: GestureDetector(
             behavior: HitTestBehavior.translucent,
             onTap: () {
-              enableTapPaging ? _onBtnTapped(-100) : _isViewFunction();
+              enableTapPaging ? _onBtnTapped(-step) : _isViewFunction();
             },
           ),
         ),
@@ -1559,7 +1662,7 @@ class _NovelWebViewState extends ConsumerState<NovelWebView>
           child: GestureDetector(
             behavior: HitTestBehavior.translucent,
             onTap: () {
-              enableTapPaging ? _onBtnTapped(100) : _isViewFunction();
+              enableTapPaging ? _onBtnTapped(step) : _isViewFunction();
             },
           ),
         ),
@@ -1628,9 +1731,10 @@ class _NovelWebViewState extends ConsumerState<NovelWebView>
                 manga.sourceId,
                 installedOnly: true,
               )!;
-              final url = chapter.url!.startsWith('/')
-                  ? '${source.baseUrl}/${chapter.url!}'
-                  : chapter.url!;
+              final url =
+                  linkInPage('${source.baseUrl ?? ''}/', chapter.url ?? '') ??
+                  source.baseUrl ??
+                  '';
               if (Platform.isLinux) {
                 final uri = Uri.parse(url);
                 await launchUrl(
@@ -2306,7 +2410,7 @@ class _NovelWebViewState extends ConsumerState<NovelWebView>
   }
 
   void _isViewFunction() {
-    final fullScreenReader = ref.watch(fullScreenReaderStateProvider);
+    final fullScreenReader = ref.read(fullScreenReaderStateProvider);
     if (mounted) {
       setState(() {
         _isView = !_isView;
@@ -2462,9 +2566,18 @@ class _NovelWebViewState extends ConsumerState<NovelWebView>
         ),
       ],
       onLinkTap: (url, attributes, element) {
-        if (url != null) {
-          context.push("/mangawebview", extra: {'url': url, 'title': url});
-        }
+        if (url == null) return;
+        final manga = widget.chapter.manga.value;
+        final baseUrl = manga?.source == null || manga?.lang == null
+            ? null
+            : getSource(manga!.lang!, manga.source!, manga.sourceId)?.baseUrl;
+        final page = linkInPage(
+          '${baseUrl ?? ''}/',
+          widget.chapter.url ?? '',
+        );
+        final link = linkInPage(page ?? '${baseUrl ?? ''}/', url);
+        if (link == null) return;
+        context.push("/mangawebview", extra: {'url': link, 'title': link});
       },
     );
   }

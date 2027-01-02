@@ -423,4 +423,42 @@ un_058_main.ps1) cần hỗ trợ tham số lọc bước (-RunSteps) kết hợ
 - **Chạy `tv_e2e.mjs` trên Windows** cần thêm `--allow-file-access-from-files` cho Chrome, và đổi khoảng trắng trong đường dẫn thành `%20`.
 - **Trước khi đóng gói TV Samsung phải dựng lại `tizen/ext`** từ kho tiện ích mới nhất (`tizen/tools/ext/build.mjs --repo … --ref …`). Bản 0.7.6 quên bước này nên mang nguồn cũ nhiều phiên bản. So `version` trong `tizen/ext/index.json` với `anime_index.json` của kho.
 - **Trang web trong ứng dụng Tizen:** widget đọc và chèn kịch bản được vào `iframe` khác gốc, nên về nguyên tắc ghép được như bản điện thoại. Riêng AnimeVietsub không chạy trên Tizen 3.0: trình phát của trang dùng cú pháp mới (`jwplayer is not defined`), không có WebAssembly, và khung phim có lớp chống can thiệp (nhận dạng thiết bị, chặn công cụ gỡ lỗi, khoá từng đoạn). Không viết lại hay vượt lớp đó. TV đời mới hơn chưa thử.
+- **Chặn quảng cáo của trang trong khung trên Tizen (01/01/2027):** widget không chặn được yêu cầu mạng của `iframe`, phải làm trong từng document. `MutationObserver` gỡ được thẻ `script` do trang viết sẵn trước khi chạy; `script` do mã khác thêm vào vẫn chạy dù đã gỡ, phải chặn ở `appendChild`/`insertBefore`. Kịch bản đã bắt đầu tải trước lần nhìn đầu tiên thì Chromium 47 vẫn chạy. Quảng cáo đầu phim có thể nằm trong cùng thẻ `<video>`: không lưu chỗ xem, không coi "hết clip" là hết tập. Không đụng trang xác minh Cloudflare.
+- **Thử bằng Chromium 47 trên Linux:** bản 352221 của chromium-browser-snapshots, thêm `libgconf-2-4` lấy từ kho Ubuntu cũ, chạy dưới Xvfb; `YH_OLD=1 CHROME=… node tizen/tools/test/web_player.mjs`.
 - **Thử trang web trên TV của chủ dự án phải để khung ngoài màn hình**, vì trang hiện quảng cáo cờ bạc và người xem tưởng là lỗi của ứng dụng.
+
+## Bổ sung 01/01/2027 (0.7.7)
+- **Tự lưu vẫn "sống" nhưng không lưu được gì (18:47–18:57):** phiên Claude mở autosave đóng lại thì `conhost.exe` (console ẩn) của tiến trình đó mất theo. Từ lúc ấy mọi lệnh `& git …` thoát ngay với mã -1073741502 (0xC0000142), không in gì.
+  - Dấu hiệu trong `logs/autosave_<ver>.txt`: `khong o nhanh … - bo qua commit` dù nhánh đúng, và `extrepo: HEAD , patch 0 ky tu` (HEAD rỗng). Watchdog vẫn ghi OK.
+  - Đã chứng minh bằng tiến trình thử: tắt `conhost` của nó thì `& git` hỏng y hệt, còn `Diagnostics.Process` với `CreateNoWindow = $true` vẫn chạy.
+  - Đã sửa trong `autosave_progress_077.ps1`: mọi lệnh git đi qua hàm `G` (console ẩn riêng, giới hạn 60–180 giây, đọc mã thoát); lỗi thì ghi `STALL GIT` và `jobs/ALERT_STALL_077.txt`. Chép sang bản sau thì giữ hàm này.
+- **Kiểm tự lưu bằng giờ commit cuối trên GitHub**, không chỉ xem tiến trình còn sống: `git fetch`, rồi `git log origin/wip/<ver> -1 --format=%ci`. Cách đây quá 10 phút mà vẫn có tệp đang đổi là hỏng.
+- `NavigatorState.maybePop()` trả `true` cả khi trang chặn việc quay lại: bài thử phải xem trang còn đó không, đừng xét giá trị trả về.
+- Đổi giao diện có chủ ý thì tìm bài thử cũ đang tìm biểu tượng hay chữ cũ. Nhãn "Trong thư viện" (`InLibraryBadge`) làm hỏng `yh_073_category_checkmark_test.dart`; chỉ thấy khi chạy cả bài của các bản trước.
+- **Lối tắt và liên kết `yomihub://` mở khi ứng dụng đang chạy thì rơi về Thư viện (có từ 0.4.4):** Flutter chỉ đọc `flutter_deeplinking_enabled` trong `<activity>`; đặt ở `<application>` thì bị bỏ qua, GoRouter nhận địa chỉ lạ và `onException` đưa về trang đầu, đè lên trang do `app_links` mở. Thử lối tắt phải thử cả hai: ứng dụng đang đóng và đang chạy.
+- **Ghi phim từ trang web (0.7.7, `yomihub/player/web_capture.dart`, `yomihub/video/capture_arrange.dart`):** khi phim không có địa chỉ tải được, mở trang ẩn, chép dữ liệu trang đưa vào `SourceBuffer.appendBuffer`, xếp lại theo `tfdt` rồi ghép thành `.mp4`. Thứ tự thử khi tải: máy chủ thường → địa chỉ dò trong trang → ghi từ trang.
+  - Chép dữ liệu ngay lúc `appendBuffer`: trang có thể dùng lại bộ đệm. Đừng bỏ phần trước đoạn khởi tạo (`ftyp`) cuối cùng như cat-catch, sẽ mất đầu phim.
+  - Không tải: phim DRM, phim trực tiếp, YouTube. Chưa ghép được WebM. MediaSource chạy trong Worker thì không bắt được.
+  - Khảo sát 4 dự án và giấy phép: `audit/audit-0.7.7/web_download/SURVEY.md`.
+- **Bản dựng "đứng" chưa chắc là treo:** log Gradle im hơn 10 phút nhưng `jstack <pid java>` cho thấy một luồng đang đọc tệp để tính mã băm, `PhysicalDisk(D:)` bận 100% mà chỉ đọc 4–19 MB/s. Xem hai thứ đó trước khi dừng bản dựng; Antigravity, PC Manager, Windows Search cũng dùng ổ D.
+- **Luồng phát phải đúng ngôn ngữ và phụ đề (chủ dự án yêu cầu 01/01/2027 20:32):** tìm thấy một luồng chạy được chưa phải là xong. Mọi chỗ tự chọn luồng (phát, đổi máy chủ, tải, dò trong trang web, ghi từ trang) phải giữ đúng loại: Vietsub, thuyết minh, lồng tiếng, Engsub, raw.
+  - Nhận ngôn ngữ bằng `yomihub/player/film_language.dart` (`languageInLabel`, `filmVoice`, `serversOfVoice`), không so chuỗi trực tiếp: "Tiếng Việt", "Vietsub", "vi-VN", "vie" là một. Trước 0.7.7 "Tiếng Việt" không khớp với lựa chọn "Vietnamese" nên trình phát lấy phụ đề đầu danh sách.
+  - Loại cần giữ lấy từ tên tập, không có thì từ máy chủ mà trình phát mở đầu tiên. Khi phát, hết máy chủ cùng loại mới sang loại khác và báo tên máy chủ. Khi tải thì bỏ qua loại khác, vì không có ai ở đó để chọn lại.
+  - Tên không nói rõ ("HX 1080p", "Vietsub + Thuyết minh") là chưa biết: không đoán, xếp sau máy chủ nói rõ.
+  - HLS và DASH có nhiều tiếng: theo "Ngôn ngữ âm thanh ưu tiên", không có thì tiếng gốc của phim. Phụ đề khai trong danh sách HLS phải được tải cùng phim (`yomihub/video/hls_subtitles.dart`).
+  - Mỗi chất lượng hình trong danh sách HLS có thể có nhóm phụ đề riêng (`SUBTITLES="…"`): chỉ lấy nhóm của chất lượng đang dùng, nếu không sẽ tải trùng cùng một ngôn ngữ. Đoạn phụ đề có thể mã hoá AES-128 hoặc cắt bằng `EXT-X-BYTERANGE`; đồng hồ MPEGTS chỉ có 33 bit nên có thể quay về 0 giữa phim. Bài kiểm thử: `yh_077_hls_subtitle_parts_test.dart`.
+- **Trang phát được mà ứng dụng báo không thấy phim: dò từng chặng, không đoán (01/01/2027):**
+  - Mở bản Windows với `WEBVIEW2_ADDITIONAL_BROWSER_ARGUMENTS=--remote-debugging-port=9333 --remote-debugging-address=127.0.0.1`, nối vào `/json/version` và đọc thẻ `video` trong từng khung. Gửi tin thử trỏ về một máy chủ nhỏ trên 127.0.0.1 để biết khung nào gọi được ứng dụng. Chỉ dùng trên máy thử, tắt khi xong.
+  - Không bật `Runtime.enable` và không `fetch` lại địa chỉ phim trong trang: phản hồi lỗi nằm lại trong bộ nhớ đệm, làm hỏng lần thử sau.
+  - Máy chủ phim hay chuyển hướng sang máy khác và kiểm Referer ở máy thứ hai. reqwest tự đổi Referer khi chuyển hướng, trình duyệt thì không; phải `referer(false)`.
+  - `flutter test` không có rhttp nên đi đường mạng khác với ứng dụng thật: bài thử đạt chưa chứng minh ứng dụng đạt.
+- **Nút tải trong trình phát phải tải đúng thứ đang xem (bắt buộc, chủ dự án 01/01/2027 20:35):** kể cả máy chủ chỉ có trang web và nguồn AVSub. Dùng `yomihub/player/watched_server.dart`. Kiểm bằng cách so độ dài, tiếng, phụ đề rồi ngắt mạng xem lại.
+- **Tải xong chưa chắc là tải đúng (02/01/2027):** ứng dụng báo "đã tải xong" nhưng tệp là quảng cáo 10 giây trong trang. Khi dò phim trong trang web phải hỏi độ dài thật (`mvhd` của MP4, tổng `#EXTINF` của HLS); dưới 60 giây không phải phim. Khi kiểm thử luôn xem dung lượng và độ dài tệp, không chỉ nhìn dấu đã tải.
+- **Một thông báo lỗi có nhiều cửa ra (02/01/2027):** mất mạng có thể lộ ra ở màn "không có máy chủ" hoặc trong khung của trình phát, tuỳ danh sách máy chủ còn nhớ hay không. Thử cả khi vừa xem tập đó lẫn khi mở lần đầu.
+- **`Track.file` của phụ đề có thể là địa chỉ hoặc chính nội dung phụ đề.** Chỗ nào dùng nó cũng phải xét cả hai (0.7.7: trình tải HLS đã xét, trình tải MP4 thì chưa). Phụ đề hỏng không được làm mất phim đã tải.
+- **Android hoãn mở phim trong WebView khi ứng dụng ở nền, nếu trang đó chưa phát gì.** Hạn chờ phải trừ thời gian ở nền; phim đã phát thì vẫn chạy tiếp ở nền.
+
+### Giới hạn thời gian và máy chủ "nối được nhưng im lặng" (02/01/2027)
+- Nhà mạng có thể cho nối TCP rồi bỏ rơi bước sau. `connectTimeout` không cắt được trường hợp này, phải có giới hạn tổng.
+- Tham số giới hạn phải được kiểm tận lớp cuối (Rust). Bài thử chạy trên Windows dùng lớp mạng khác nên không lộ lỗi.
+- Trang mở lúc ứng dụng ở nền có thể không phát phim cả sau khi quay lại; làm lại từ đầu, gồm cả danh sách máy chủ, mới chắc.

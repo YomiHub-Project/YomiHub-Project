@@ -221,3 +221,11 @@ Mỗi phiên thêm một mục MỚI Ở CUỐI: ngày · phiên bản · tác n
 - 23:00–23:30 31/12/2026: dựng lại 41 nguồn của bản TV Samsung từ kho 0.1.6.2; tập 12 chỉ có trên trang AnimeVietsub không phát được trên Tizen 3.0. Chờ chủ dự án quyết định: thay gói TV trên Release, đổi tên hiển thị YumiHub thành YomiHub.
 - 23:20–23:50 31/12/2026: thêm trình phát MSE (`tizen/js/mse.js`) và tìm tập thay thế bằng tiếng Việt cho TV Samsung; đổi tên hiển thị trên TV thành YomiHub (chủ dự án duyệt, giữ mã nội bộ). Nia Liston tập 12 phát được từ AVSub. Shinja Zero tập 12 và Dark Summoner tập 12 chưa có bản tiếng Việt nào mở được từ mạng này. Chờ: chủ dự án thử `vsmov.com` bằng 4G, quyết định thay gói TV trên Release.
 - **01/01/2027 – đăng lại gói TV 0.7.6:** chủ dự án yêu cầu tên hiển thị là YomiHub và cập nhật Release. Samsung TV: `YomiHub-SamsungTV-0.7.6.wgt` (`b0df9477…`), 41 nguồn từ kho 0.1.6.2, thêm `tizen/js/mse.js`, đã cài và thử trên TV thật. Android TV: ba APK dựng lại, so với thẻ `v0.7.6` chỉ khác chuỗi tên; kiểm nhãn, phiên bản, chữ ký; **không thử máy ảo theo lời chủ dự án, chỉ lần này**. Tệp `YumiHub-*` đã gỡ khỏi Release, bản cũ còn ở `output/0.7.6_ten_cu/` trên máy. Phiên bản giữ 0.7.6 nên TV đã cài không tự báo có bản mới.
+
+## 01/01/2027 tối – YomiHub 0.7.7, nhận việc từ phiên hết hạn mức (Claude)
+- 18:43 phiên trước dừng vì hết hạn mức; 18:49 phiên mới nhận việc trên `wip/0.7.7`, không có phiên khác đang ghi.
+- Mã vòng 12: phân tích 0 lỗi (275 nhắc nhở); 722 bài đạt, 2 bỏ qua, 1 hỏng (`yh_073_category_checkmark_test.dart`, tìm biểu tượng cũ). Sửa bài thử theo nhãn mới, chạy lại đạt. `yh_075_doh_race_test.dart` chạy riêng đạt 6/6.
+- Tự lưu hỏng từ 18:47: tìm nguyên nhân, sửa, chủ dự án đồng ý "Dừng và mở lại", bản mới chạy từ 19:02 (chi tiết ở 04).
+- 19:04 dựng APK thử 5 với mã vòng 12.
+- 19:16–19:28 vòng 13: Antigravity xong P, V (3 bản vá đã áp); Copilot không làm được T, L. L do Claude tự kiểm bằng script (16 khoá mới, 66 ngôn ngữ, không lỗi); T chuyển cho Antigravity ở vòng 14.
+- 19:31 gộp `claude/project-thread-x3dwgv` (ghi phim từ trang web, PR 12) vào `wip/0.7.7`; thêm 2 chuỗi cho 66 ngôn ngữ.

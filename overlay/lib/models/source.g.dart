@@ -190,7 +190,7 @@ const SourceSchema = CollectionSchema(
   getId: _sourceGetId,
   getLinks: _sourceGetLinks,
   attach: _sourceAttach,
-  version: '3.3.2',
+  version: '3.4.1',
 );
 
 int _sourceEstimateSize(

@@ -625,6 +625,18 @@ class YomiHlsAdFilter {
     return out.join('\n');
   }
 
+  static const _playlistTag = '#EXTM3U';
+
+  /// Skips a UTF-8 BOM, as [utf8] does when decoding.
+  static bool _startsWithPlaylistTag(List<int> head) {
+    final at = head.length > 2 && head[0] == 0xEF && head[1] == 0xBB ? 3 : 0;
+    if (head.length < at + _playlistTag.length) return false;
+    for (var i = 0; i < _playlistTag.length; i++) {
+      if (head[at + i] != _playlistTag.codeUnitAt(i)) return false;
+    }
+    return true;
+  }
+
   /// `/yh_seg?u=…&h=…`: tải một đoạn/khoá qua IP DoH, chuyển tiếp Range.
   static Future<void> handleSegment(HttpRequest request) async {
     final response = request.response;
@@ -655,6 +667,51 @@ class YomiHlsAdFilter {
       if (range != null) r.headers.set(HttpHeaders.rangeHeader, range);
       final res = await r.close().timeout(const Duration(seconds: 30));
       headerTimer.cancel();
+      // 0.7.7 (log 25/12 02:12, pl.vlogphim.net/file/…): a playlist whose
+      // address does not end in .m3u8 reached the player untouched, so its
+      // "/m3u8/…" lines had no host ("No protocol handler found to open URL").
+      final body = StreamIterator<List<int>>(res);
+      final head = <int>[];
+      final fromStart = range == null || range.trim() == 'bytes=0-';
+      var more = true;
+      while (fromStart &&
+          res.statusCode < 300 &&
+          head.length < _playlistTag.length + 3 &&
+          (more = await body.moveNext())) {
+        head.addAll(body.current);
+      }
+      if (_startsWithPlaylistTag(head)) {
+        while (head.length <= maxPlaylistBytes &&
+            (more = await body.moveNext())) {
+          head.addAll(body.current);
+        }
+        if (more) {
+          _abortQuietly(r);
+          response.statusCode = HttpStatus.requestEntityTooLarge;
+          await response.close();
+          return;
+        }
+        final enc = request.uri.queryParameters['h'] ?? '';
+        final text = await proxifyBlockedSegments(
+          filterPlaylist(
+            utf8.decode(head, allowMalformed: true),
+            target,
+            dropAds: enabled,
+            proxify: (u) =>
+                'http://127.0.0.1:$cfPort/yh_hls?u=${Uri.encodeComponent(u.toString())}&h=$enc',
+          ),
+          enc,
+        );
+        final bytes = utf8.encode(text);
+        response.headers.set(
+          HttpHeaders.contentTypeHeader,
+          'application/vnd.apple.mpegurl',
+        );
+        response.contentLength = bytes.length;
+        response.add(bytes);
+        await response.close();
+        return;
+      }
       response.statusCode = res.statusCode;
       for (final name in const [
         HttpHeaders.contentTypeHeader,
@@ -665,7 +722,14 @@ class YomiHlsAdFilter {
         if (v != null) response.headers.set(name, v);
       }
       if (res.contentLength >= 0) response.contentLength = res.contentLength;
-      await response.addStream(res);
+      Stream<List<int>> rest() async* {
+        if (head.isNotEmpty) yield head;
+        while (more && await body.moveNext()) {
+          yield body.current;
+        }
+      }
+
+      await response.addStream(rest());
       await response.close();
     } catch (e) {
       _abortQuietly(req);

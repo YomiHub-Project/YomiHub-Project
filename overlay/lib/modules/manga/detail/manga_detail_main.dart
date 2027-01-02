@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:mangayomi/yomihub/ui/keyed_stream_builder.dart';
 import 'package:mangayomi/models/source.dart';
 import 'package:mangayomi/modules/manga/detail/manga_details_view.dart';
 import 'package:mangayomi/modules/manga/detail/providers/update_manga_detail_providers.dart';
@@ -37,6 +38,7 @@ class _MangaReaderDetailState extends ConsumerState<MangaReaderDetail> {
   }
 
   bool _isLoading = true;
+
   @override
   Widget build(BuildContext context) {
     final manga = ref.watch(
@@ -48,17 +50,17 @@ class _MangaReaderDetailState extends ConsumerState<MangaReaderDetail> {
           if (manga == null) {
             return const ProgressCenter();
           }
-          final hasSourceInfo =
-              manga.lang != null && manga.source != null;
-          return StreamBuilder<List<Source>>(
-            initialData: hasSourceInfo
+          final hasSourceInfo = manga.lang != null && manga.source != null;
+          return KeyedStreamBuilder<List<Source>>(
+            streamKey: (manga.itemType, manga.lang, manga.source),
+            initialData: () => hasSourceInfo
                 ? sourceRepository.getActiveByItemTypeLangName(
                     manga.itemType,
                     manga.lang!,
                     manga.source!,
                   )
                 : const [],
-            stream: hasSourceInfo
+            create: () => hasSourceInfo
                 ? sourceRepository.watchActiveByItemTypeLangName(
                     manga.itemType,
                     manga.lang!,

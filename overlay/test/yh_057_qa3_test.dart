@@ -108,7 +108,7 @@ void main() {
           contains('state.errorMessage'));
     });
     test('Play Books uses the short label with the long one as tooltip', () {
-      final pb = _read('lib/yomihub/playbooks/play_books_screen.dart');
+      final pb = _read('packages/yomihub_plugin_play_books/lib/src/play_books_screen.dart');
       expect(pb, contains("label: tr('Yêu thích')"));
       expect(pb, contains("tooltip: tr('Danh sách yêu thích')"));
     });

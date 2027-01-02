@@ -1,7 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:mangayomi/eval/model/filter.dart';
 import 'package:mangayomi/models/source.dart';
-import 'package:mangayomi/modules/manga/home/widget/filter_widget.dart';
 import 'package:mangayomi/yomihub/filters/filter_checkbox.dart';
 import 'package:mangayomi/yomihub/i18n/yomi_tr.dart';
 import 'package:mangayomi/yomihub/kotatsu/kotatsu_bridge.dart';
@@ -31,24 +30,40 @@ String filterProfileLabel(YomiFilterProfile p) => switch (p) {
   YomiFilterProfile.mangayomi => tr('Bộ lọc của tiện ích'),
 };
 
+/// Fallback renderer supplied by the host app (e.g. `FilterWidget`) so
+/// `yomihub/filters/` never imports `modules/manga/home/widget/filter_widget.dart`.
+typedef YomiFallbackFilterBuilder = Widget Function(
+  List<dynamic> filters,
+  VoidCallback onChanged, {
+  Key? key,
+});
+
 /// Body of the filter sheet for [profile].
 Widget filterBodyFor(
   YomiFilterProfile profile,
   List<dynamic> filters,
   void Function() onChanged, {
   Key? key,
+  YomiFallbackFilterBuilder? fallbackBuilder,
 }) {
   switch (profile) {
     case YomiFilterProfile.kotatsu:
-      return KotatsuFilterView(key: key, filters: filters, onChanged: onChanged);
-    case YomiFilterProfile.aniyomi:
-      return AniyomiFilterView(key: key, filters: filters, onChanged: onChanged);
-    case YomiFilterProfile.mangayomi:
-      return FilterWidget(
+      return KotatsuFilterView(
         key: key,
-        filterList: filters,
-        onChanged: (_) => onChanged(),
+        filters: filters,
+        onChanged: onChanged,
+        fallbackBuilder: fallbackBuilder,
       );
+    case YomiFilterProfile.aniyomi:
+      return AniyomiFilterView(
+        key: key,
+        filters: filters,
+        onChanged: onChanged,
+        fallbackBuilder: fallbackBuilder,
+      );
+    case YomiFilterProfile.mangayomi:
+      return fallbackBuilder?.call(filters, onChanged, key: key) ??
+          const SizedBox.shrink();
   }
 }
 
@@ -67,7 +82,13 @@ int _activeCount(dynamic f) {
 class KotatsuFilterView extends StatefulWidget {
   final List<dynamic> filters;
   final VoidCallback onChanged;
-  const KotatsuFilterView({super.key, required this.filters, required this.onChanged});
+  final YomiFallbackFilterBuilder? fallbackBuilder;
+  const KotatsuFilterView({
+    super.key,
+    required this.filters,
+    required this.onChanged,
+    this.fallbackBuilder,
+  });
 
   @override
   State<KotatsuFilterView> createState() => _KotatsuFilterViewState();
@@ -179,7 +200,7 @@ class _KotatsuFilterViewState extends State<KotatsuFilterView> {
         ],
       );
     }
-    return FilterWidget(filterList: [e], onChanged: (_) => _changed());
+    return widget.fallbackBuilder?.call([e], _changed) ?? const SizedBox.shrink();
   }
 
   Widget _title(String t) => Padding(
@@ -225,7 +246,9 @@ class _KotatsuFilterViewState extends State<KotatsuFilterView> {
       } else if (f is TextFilter) {
         children.add(_buildKotatsuItem(f, 't_$i'));
       } else {
-        children.add(FilterWidget(filterList: [f], onChanged: (_) => widget.onChanged()));
+        children.add(
+          widget.fallbackBuilder?.call([f], widget.onChanged) ?? const SizedBox.shrink(),
+        );
       }
     }
     children.add(const SizedBox(height: 16));
@@ -238,7 +261,13 @@ class _KotatsuFilterViewState extends State<KotatsuFilterView> {
 class AniyomiFilterView extends StatefulWidget {
   final List<dynamic> filters;
   final VoidCallback onChanged;
-  const AniyomiFilterView({super.key, required this.filters, required this.onChanged});
+  final YomiFallbackFilterBuilder? fallbackBuilder;
+  const AniyomiFilterView({
+    super.key,
+    required this.filters,
+    required this.onChanged,
+    this.fallbackBuilder,
+  });
 
   @override
   State<AniyomiFilterView> createState() => _AniyomiFilterViewState();
@@ -275,7 +304,7 @@ class _AniyomiFilterViewState extends State<AniyomiFilterView> {
           ),
         );
       } else {
-        out.add(FilterWidget(filterList: [e], onChanged: (_) => _changed()));
+        out.add(widget.fallbackBuilder?.call([e], _changed) ?? const SizedBox.shrink());
       }
     }
     return out;
@@ -328,7 +357,7 @@ class _AniyomiFilterViewState extends State<AniyomiFilterView> {
       } else if (f is TriStateFilter) {
         children.add(_tri(f));
       } else {
-        children.add(FilterWidget(filterList: [f], onChanged: (_) => _changed()));
+        children.add(widget.fallbackBuilder?.call([f], _changed) ?? const SizedBox.shrink());
       }
     }
     return Column(children: children);

@@ -51,7 +51,7 @@ const SyncPreferenceSchema = CollectionSchema(
   getId: _syncPreferenceGetId,
   getLinks: _syncPreferenceGetLinks,
   attach: _syncPreferenceAttach,
-  version: '3.3.2',
+  version: '3.4.1',
 );
 
 int _syncPreferenceEstimateSize(

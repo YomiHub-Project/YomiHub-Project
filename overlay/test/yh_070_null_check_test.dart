@@ -45,7 +45,7 @@ void main() {
         'libisar.dll',
         r'build\windows\x64\runner\Release\libisar.dll',
         r'D:\yh\buildwin\mangayomi\build\windows\x64\runner\Release\libisar.dll',
-        r'C:\Users\nguye\AppData\Local\Pub\Cache\hosted\pub.dev\isar_community_flutter_libs-3.3.2\windows\libisar.dll',
+        r'C:\Users\nguye\AppData\Local\Pub\Cache\hosted\pub.dev\isar_community_flutter_libs-3.4.1\windows\libisar.dll',
       ];
       for (final path in candidates) {
         if (File(path).existsSync()) {

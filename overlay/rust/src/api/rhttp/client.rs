@@ -216,6 +216,12 @@ fn create_client(settings: ClientSettings) -> Result<RequestClient, RhttpError> 
             }
         }
 
+        // YomiHub 0.7.7: reqwest would put the address it was sent away from into
+        // `Referer` on every redirect. A browser keeps the one the page set, and
+        // film hosts check it: abyssplayer.com (AVSub) sends the film to another
+        // host, which answered 403 to the app and 206 to the site's own player.
+        client = client.referer(false);
+
         if let Some(redirect_settings) = settings.redirect_settings {
             client = match redirect_settings {
                 RedirectSettings::NoRedirect => client.redirect(reqwest::redirect::Policy::none()),

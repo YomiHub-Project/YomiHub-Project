@@ -2,7 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:mangayomi/modules/more/settings/reader/providers/reader_state_provider.dart';
-import 'package:mangayomi/yomihub/bookshelf/bookshelf_store.dart';
+import 'package:yomihub_plugin_paper_bookcase/yomihub_plugin_paper_bookcase.dart';
 import 'package:mangayomi/yomihub/i18n/yomi_tr.dart';
 
 /// YomiHub 0.6.3 – "Tủ Sách Cá Nhân" on/off (same mechanism as Booru App:

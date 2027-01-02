@@ -1213,7 +1213,7 @@ const SettingsSchema = CollectionSchema(
   getId: _settingsGetId,
   getLinks: _settingsGetLinks,
   attach: _settingsAttach,
-  version: '3.3.2',
+  version: '3.4.1',
 );
 
 int _settingsEstimateSize(

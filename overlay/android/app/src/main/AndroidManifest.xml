@@ -113,6 +113,12 @@
               android:name="io.flutter.embedding.android.NormalTheme"
               android:resource="@style/NormalTheme"
               />
+            <!-- 0.7.7: Flutter reads this flag from the activity only. Under
+                 <application> it was ignored, so a shortcut opened while the
+                 app was running fell back to the Library. -->
+            <meta-data
+              android:name="flutter_deeplinking_enabled"
+              android:value="false" />
             <!-- YomiHub 0.1.5: launcher shortcuts -->
             <meta-data
               android:name="android.app.shortcuts"
@@ -278,6 +284,5 @@
         <meta-data
             android:name="flutterEmbedding"
             android:value="2" />
-        <meta-data android:name="flutter_deeplinking_enabled" android:value="false" />
     </application>
 </manifest>

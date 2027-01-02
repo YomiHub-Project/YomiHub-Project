@@ -4,7 +4,7 @@ import 'package:mangayomi/yomihub/net/extra_roots.dart';
 import 'package:mangayomi/yomihub/perf/perf_watchdog.dart';
 import 'package:mangayomi/yomihub/library/source_attribution.dart';
 import 'package:mangayomi/yomihub/browser/webview_safe.dart';
-import 'package:mangayomi/yomihub/playbooks/playbooks_toggle.dart';
+import 'package:yomihub_plugin_play_books/yomihub_plugin_play_books.dart';
 import 'package:mangayomi/yomihub/update/update_cleanup.dart';
 import 'package:mangayomi/yomihub/ireader/ireader_bridge.dart';
 import 'dart:async';
@@ -12,6 +12,8 @@ import 'dart:convert';
 import 'dart:io';
 
 import 'package:mangayomi/yomihub/kotatsu/kotatsu_bridge.dart';
+import 'package:mangayomi/yomihub/filters/filters_host_wiring.dart';
+import 'package:mangayomi/yomihub/vpn/vpn_host_wiring.dart';
 import 'package:mangayomi/yomihub/vpn/vpn_service.dart';
 import 'package:mangayomi/yomihub/extensions/builtin_extensions.dart';
 import 'package:mangayomi/yomihub/repos/repo_importer.dart';
@@ -102,6 +104,9 @@ import 'package:mangayomi/modules/widgets/memory_overlay.dart';
 import 'package:mangayomi/modules/widgets/app_ui_scale.dart';
 import 'package:mangayomi/modules/more/settings/appearance/providers/app_ui_scale_state_provider.dart';
 import 'package:mangayomi/yomihub/notify/notification_center.dart';
+import 'package:mangayomi/yomihub/bookshelf/bookshelf_host_wiring.dart';
+import 'package:mangayomi/yomihub/booru/booru_host_wiring.dart';
+import 'package:mangayomi/yomihub/playbooks/playbooks_host_wiring.dart';
 
 late Isar isar;
 DiscordRPC? discordRpc;
@@ -231,6 +236,12 @@ void main(List<String> args) async {
       } catch (e, st) {
         AppLogger.log('Hive init failed: $e\n$st', logLevel: LogLevel.error);
       }
+      // 0.7.7: wire host services for the personal bookshelf plugin before first frame.
+      configureYomiBookshelfHost();
+      configureYomiBooruHost();
+      configureYomiPlayBooksHost();
+      configureYomiVpnCoreHost();
+      configureYomiFiltersCoreHost();
       try {
         isar = await storage.initDB(null, inspector: kDebugMode);
       } catch (e, st) {

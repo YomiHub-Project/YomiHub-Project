@@ -1,9 +1,8 @@
 // YomiHub 0.7.5 – Nhóm C: kiểm tra i18n cho CSV Tủ Sách, HTML chia sẻ LAN,
 // tên Booru, và đồng bộ khoá / biến {p0} của các gói dịch i18n_075_*.json.
 import 'package:flutter_test/flutter_test.dart';
-import 'package:mangayomi/yomihub/booru/booru_models.dart';
-import 'package:mangayomi/yomihub/booru/booru_screen.dart';
-import 'package:mangayomi/yomihub/bookshelf/bookshelf_store.dart';
+import 'package:yomihub_plugin_booru/yomihub_plugin_booru.dart';
+import 'package:yomihub_plugin_paper_bookcase/yomihub_plugin_paper_bookcase.dart';
 import 'package:mangayomi/yomihub/i18n/yomi_tr.dart';
 import 'package:mangayomi/yomihub/share/lan_share.dart';
 

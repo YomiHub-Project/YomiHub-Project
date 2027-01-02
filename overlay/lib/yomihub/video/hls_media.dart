@@ -8,6 +8,7 @@ import 'dart:typed_data';
 
 import 'package:mangayomi/services/download_manager/m3u8/m3u8_downloader.dart'
     show resolveM3u8Reference;
+import 'package:mangayomi/yomihub/player/film_language.dart';
 
 class HlsPart {
   final String url;
@@ -180,7 +181,13 @@ List<HlsPart> parseHlsParts(String playlistUrl, String body) {
 
 /// The playlist with the sound of [variantUrl], when the master playlist keeps
 /// it apart. Null when the sound is inside the picture's own parts.
-String? selectHlsAudioUrl(String masterUrl, String body, String variantUrl) {
+/// [preferred]: the languages of the player's settings, best first.
+String? selectHlsAudioUrl(
+  String masterUrl,
+  String body,
+  String variantUrl, {
+  String preferred = '',
+}) {
   String? group;
   Map<String, String>? pending;
   final audio = <Map<String, String>>[];
@@ -201,10 +208,9 @@ String? selectHlsAudioUrl(String masterUrl, String body, String variantUrl) {
   if (group == null) return null;
   final own = audio.where((a) => a['GROUP-ID'] == group).toList();
   if (own.isEmpty) return null;
-  final pick = own.firstWhere(
-    (a) => a['DEFAULT'] == 'YES',
-    orElse: () => own.first,
-  );
+  final pick =
+      preferredLanguage(own, preferred, (a) => [a['LANGUAGE'], a['NAME']]) ??
+      own.firstWhere((a) => a['DEFAULT'] == 'YES', orElse: () => own.first);
   final uri = pick['URI'];
   return uri == null || uri.isEmpty
       ? null
