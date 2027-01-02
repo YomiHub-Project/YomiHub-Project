@@ -21,6 +21,7 @@ String _src(String rel) {
 }
 
 void main() {
+  TestWidgetsFlutterBinding.ensureInitialized(); // KeyCombo.pressed reads HardwareKeyboard.instance
   group('Yomikiru: phím tắt mở rộng', () {
     test('extraKeyAction ánh xạ đúng', () {
       expect(YomikiruReaderEnhancer.extraKeyAction(LogicalKeyboardKey.keyD), 'next');

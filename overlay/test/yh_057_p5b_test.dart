@@ -85,7 +85,7 @@ void main() {
       final s = _read('lib/modules/manga/download/providers/download_provider.dart');
       expect(s, contains('chỉ tải qua Wi-Fi'));
       expect(s, contains('Không đọc được chương trong hàng chờ'));
-      expect(s, contains('markDownloadFailed(chapter, startFailure'));
+      expect(s, matches(RegExp(r'markDownloadFailed\(\s*chapter,\s*startFailure')));
     });
   });
 }
