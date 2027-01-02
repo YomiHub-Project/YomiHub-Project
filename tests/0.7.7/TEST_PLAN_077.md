@@ -261,3 +261,14 @@ Dừng giữa chừng vì chủ dự án có việc; TV đã tắt. Kết luận
 | Cài đè, mở ứng dụng | ĐẠT |
 | Liên kết mở nhanh: lịch sử, cập nhật, duyệt, ba thư viện, trình duyệt, hàng đợi tải | ĐẠT: đúng màn |
 | AVSub, Seitokai tập 11: đổi từ BiliBili thuyết minh sang máy chủ web | ĐẠT: có hình, phụ đề Việt |
+| Tải Seitokai tập 11 từ máy chủ web (720p) | ĐẠT: 227.779.090 byte, 1.420,06 giây, tiếng và hình giải mã hết, khoảng 14 phút vì máy chủ nguồn chậm |
+| Mở liên kết lịch sử ngay lúc trình phát đang mở | Chưa đúng: về tủ truyện. Bấm lại thì đúng. Lỗi nhỏ, để bản sau |
+
+## Note 9, gói cuối (02/01/2027, 10:27 trở đi)
+
+`YomiHub-0.7.7-arm64-v8a.apk` 185.540.661 byte.
+
+| Bài thử | Kết quả |
+| --- | --- |
+| Cài đè lên bản thử 15 | ĐẠT: thư viện và lịch sử còn nguyên |
+| Chế độ máy bay, mở Seitokai tập 11 đã tải, tua 1:26, 11:58, 22:30 | ĐẠT: có hình, phụ đề Việt, tổng 23:40 |
