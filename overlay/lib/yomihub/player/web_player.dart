@@ -170,7 +170,10 @@ class _YomiWebSurfaceState extends State<YomiWebSurface> {
       return;
     }
     _cachedContentBlockers = YomiAdBlock.contentBlockers();
-    _cachedAdblockScript = YomiAdBlock.pageScript(YomiAdBlock.hostOf(url));
+    _cachedAdblockScript = YomiAdBlock.pageScript(
+      YomiAdBlock.hostOf(url),
+      page: url,
+    );
   }
 
   @override

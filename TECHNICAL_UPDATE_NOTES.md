@@ -6,11 +6,12 @@ Chủ dự án yêu cầu tạo và duy trì tài liệu này ngày 25/10/2026. 
 
 ## 1. Trạng thái hiện tại
 
-- **02/01/2027 – việc cho bản sau 0.7.7 (nhánh `claude/project-thread-92pg0k`, CHƯA biên dịch, CHƯA thử trong ứng dụng)**
+- **02/01/2027 – việc cho bản sau 0.7.7 (nhánh `claude/project-thread-92pg0k`, chưa phát hành, chưa thử trong ứng dụng)**
   - *Yêu cầu:* chủ dự án yêu cầu vô hiệu hoá bộ dò chặn quảng cáo của Film4K (fiml4k.fun).
   - *Nguyên nhân:* trang thử tải `adsbygoogle.js`, tệp quảng cáo của trang và hai khung mồi (`adsbox`, `adsbygoogle`); hỏng một cái là phủ khung `.unit-guard` kín màn hình. Khung này chỉ nằm ở giao diện, máy chủ phim không kiểm tra.
   - *Sửa:* `overlay/lib/yomihub/browser/adblock.dart`: thêm `builtInSite`, `selectorsFor()` luôn kèm quy tắc này nên khung bị ẩn mà quảng cáo vẫn bị chặn. Chỉ ẩn, không xoá: xoá phần tử React đang giữ có thể làm hỏng trang. Không đụng tới đăng nhập, Turnstile, gói Premium.
-  - *Kiểm thử:* thêm ca vào `yh_076_adblock_test.dart`; chưa chạy vì máy đám mây không có Flutter.
+  - *Quy tắc đi kèm nguồn (chủ dự án yêu cầu 17:11):* nguồn gửi bộ chọn cần ẩn trong địa chỉ trang xem, `yhweb:https://…#yhhide=<bộ chọn đã mã hoá>`. `YomiAdBlock.sourceRules()` đọc, `web_player.dart` truyền vào `pageScript()`. Chỉ ẩn được, không chạy mã. YomiHub 0.7.7 trở về trước bỏ qua phần này.
+  - *Kiểm thử:* quy tắc Film4K: analyze sạch, `yh_076_adblock_test.dart` 15/15 (máy Windows, 02/01/2027). Ca mới của `sourceRules` chưa chạy.
 - **02/01/2027 – 0.7.7 (0.7.7+10072)**
   - *Phạm vi đã chốt với chủ dự án (14:36):* ba mục lớn (giao diện Mangayomi 0.9.96, Isar 4, tách 7 tính năng thành plugin) **làm dần từ bản này**, không để sang bản sau. Windows 10/11 x64. Tên bản TV: "YomiHub Android TV". Nhánh `wip/0.7.7`.
   - *Công cụ:* Claude Code (điều phối, sửa mã, dựng, kiểm thử), Google Antigravity `/swarm` (bản vá, dịch, soát chéo); GitHub Copilot hết lượt tháng nên không tham gia. Flutter 3.47.6, Gradle 9.3.1. Hồ sơ: `audit/audit-0.7.7/`.
