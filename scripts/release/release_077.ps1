@@ -2,7 +2,7 @@
 # progress line per file and a final size check against the local files.
 # The GitHub token comes from Git Credential Manager at run time and is never
 # printed or written to disk.
-param([string]$tag = 'v0.7.7', [string]$repo = 'YomiHub-Project/YomiHub-Project')
+param([string]$tag = 'v0.7.7', [string]$repo = 'YomiHub-Project/YomiHub-Project', [Parameter(Mandatory = $true)][ValidatePattern('^[0-9a-f]{40}$')][string]$commit)
 $ErrorActionPreference = 'Stop'
 if ($tag -ne 'v0.7.7') { throw "release_077.ps1 chi phat hanh v0.7.7 (khong sua tag/Release cu: $tag)" }
 $root = Split-Path -Parent (Split-Path -Parent $PSScriptRoot)  # 0.7.7: scripts\release -> goc du an
@@ -52,15 +52,17 @@ if (-not (Test-Path $changelogPath)) { throw "Missing $changelogPath (release bo
 if ($body -match '<<') { throw 'Changelog still contains <<placeholder>>' }
 if ($files.Count -lt 1) { throw "No files in $out" }
 
-try { $rel = Invoke-RestMethod -Headers $h "$api/releases/tags/$tag"; Log "Release $tag exists (id $($rel.id))" }
-catch {
+# Ban nhap khong tim duoc qua /releases/tags nen tim trong danh sach
+$rel = @(Invoke-RestMethod -Headers $h "$api/releases?per_page=30" | ForEach-Object { $_ }) | Where-Object { $_.tag_name -eq $tag } | Select-Object -First 1
+if ($rel) { Log "Release $tag exists (id $($rel.id), draft $($rel.draft))" }
+else {
     Log "Creating release $tag..."
-    $payload = @{ tag_name = $tag; target_commitish = 'main'; name = "YomiHub 0.7.7"; body = $body; draft = $false; prerelease = $false; make_latest = 'true' } | ConvertTo-Json
+    $payload = @{ tag_name = $tag; target_commitish = $commit; name = "YomiHub 0.7.7"; body = $body; draft = $true; prerelease = $false } | ConvertTo-Json
     $rel = Invoke-RestMethod -Method Post -Headers $h -Uri "$api/releases" -Body ([System.Text.Encoding]::UTF8.GetBytes($payload)) -ContentType 'application/json; charset=utf-8'
     Log "Release created (id $($rel.id))"
 }
 
-$req = @{ body = $body; make_latest = 'true'; name = "YomiHub 0.7.7" } | ConvertTo-Json
+$req = @{ tag_name = $tag; target_commitish = $commit; body = $body; name = "YomiHub 0.7.7" } | ConvertTo-Json
 Invoke-RestMethod -Method Patch -Headers $h -ContentType 'application/json; charset=utf-8' -Body ([Text.Encoding]::UTF8.GetBytes($req)) "$api/releases/$($rel.id)" | Out-Null
 
 $existing = @(Invoke-RestMethod -Headers $h "$api/releases/$($rel.id)/assets?per_page=100" | ForEach-Object { $_ })
@@ -136,6 +138,14 @@ foreach ($a in $final | Where-Object { $_.name -match '^YumiHub-(Android-TV|Sams
         Invoke-RestMethod -Method Delete -Headers $h "$api/releases/assets/$($a.id)" | Out-Null
         Log "Da go tep ten cu $($a.name)"
     }
+}
+# Chi cong khai khi du tep va khop SHA-256
+if ($final.Count -ne $files.Count) { throw "So tep tren Release $($final.Count) khac so tep tren may $($files.Count)" }
+if ($rel.draft) {
+    $pub = @{ tag_name = $tag; draft = $false; make_latest = 'true'; target_commitish = $commit } | ConvertTo-Json
+    $rel = Invoke-RestMethod -Method Patch -Headers $h -ContentType 'application/json; charset=utf-8' -Body ([Text.Encoding]::UTF8.GetBytes($pub)) "$api/releases/$($rel.id)"
+    if ($rel.tag_name -ne $tag) { throw "Tag tren Release la $($rel.tag_name), khong phai $tag" }
+    Log "Da cong khai: $($rel.html_url)"
 }
 Log ("Release verification SUCCESS: All {0} assets verified with identical sizes on GitHub!" -f $files.Count)
 

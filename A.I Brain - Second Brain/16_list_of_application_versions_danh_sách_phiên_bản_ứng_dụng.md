@@ -7,9 +7,10 @@ Nguồn: GitHub Releases của `YomiHub-Project/YomiHub-Project`, đọc qua API
 ## Đang làm
 - Chưa có. Việc để sang bản sau: xem Brain tệp 11.
 
-## Bản phát hành chính thức (35 bản)
+## Bản phát hành chính thức (36 bản)
 | Phiên bản | Build | Ngày | Số tệp | Nội dung nổi bật |
 |---|---|---|---:|---|
+| [0.7.7](https://github.com/YomiHub-Project/YomiHub-Project/releases/tag/v0.7.7) | 10072 | 02/01/2027 | 20 | Tải phim chỉ có trong trang web để xem ngoại tuyến (gồm AVSub), giữ đúng máy chủ, tiếng, phụ đề; không lưu nhầm quảng cáo; chữ dọc kiểu Nhật; kệ "Tiếp tục"; Samsung TV phát phim AVSub bằng trình phát của TV; 7 gói plugin; Isar cộng đồng 3.4.1 |
 | [0.7.6](https://github.com/YomiHub-Project/YomiHub-Project/releases/tag/v0.7.6) | 10071 | 31/12/2026 | 20 | Một trình phát chung cho máy chủ web và thường, giấu trang web khi mở phim; chặn quảng cáo AdBlock/uBlock; Hình trong hình; tải đúng mức nét, HLS fMP4 và DASH; sửa thanh điều khiển với S Pen/chuột |
 | [0.7.5](https://github.com/YomiHub-Project/YomiHub-Project/releases/tag/v0.7.5) | 10070 | 28/12/2026 | 20 | Thống kê và Lập chỉ mục nhanh với thư viện lớn; mở được phim trên tên miền bị chặn; chỉnh cỡ lưới; nút không còn bị che; Samsung TV chạy tiện ích phim trên TV |
 | [0.7.4](https://github.com/YomiHub-Project/YomiHub-Project/releases/tag/v0.7.4) | 10069 | 24/12/2026 | 20 | Hết khựng 40 giây đầu; giữ đúng chỗ đang xem; sửa tải phim; hết kẹt logo khi mở lại app trên Android; điều khiển từ xa trong YouTube trên TV |

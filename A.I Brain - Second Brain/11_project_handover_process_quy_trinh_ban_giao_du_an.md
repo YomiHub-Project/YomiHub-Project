@@ -176,3 +176,9 @@ Danh sách kiểm:
 - **Chủ dự án làm:** cài chứng chỉ gốc nếu dùng `.appxbundle`; bật chế độ nhà phát triển trên Samsung TV để cài `.wgt`.
 - Dọn máy: đã xoá bộ cài 0.7.4, 0.7.5 và bản chép 0.7.6 trùng (khớp SHA-256 với GitHub). Giữ `output/0.7.6`, `output/0.7.4_thu`, `output/0.7.5_samsungtv_goc`, `D:\yh\qa074_*`, `D:\yh\qa075win`. Hồ sơ thử `YomiHub-QA074` còn một kho cục bộ 127.0.0.1:8976 đã tắt, gỡ khi dùng lại.
 - Bản sao thư viện Windows (chụp 31/12/2026, ngay sau khi lên 0.7.6): `D:\yh\sao_luu_may_truoc_076_20261231` (không xoá, không đưa lên GitHub).
+
+## Trạng thái bàn giao 02/01/2027 – YomiHub 0.7.7
+- Release `v0.7.7` (0.7.7+10072, id 507291267, 20 tệp, commit `81916260`). Kiểm lại: `python -X utf8 scripts/release/verify_release_077.py`. Kết quả thử: `tests/0.7.7/TEST_PLAN_077.md`.
+- **Chưa làm vì chưa được duyệt:** đồng bộ 7 kho plugin (`plugin_sync_077.ps1`), APKPure (chủ dự án đã bỏ).
+- **Chưa thử:** cài trực tiếp `.appxbundle`, Windows 10 và ARM64, Android TV thật, ngắt mạng trên Windows, YouTube và hình trong hình với gói cuối.
+- **Để sang bản sau:** HotPhim trên Samsung TV tua quanh giây 900; giữ đúng máy chủ khi rời ứng dụng ngay sau khi bấm tải; thử hết máy chủ dự phòng khi tải HLS; phần còn lại của giao diện Mangayomi 0.9.96.

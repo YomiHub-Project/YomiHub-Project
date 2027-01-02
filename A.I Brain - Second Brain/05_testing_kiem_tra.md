@@ -108,3 +108,12 @@
 - Phím lùi trên Android TV phải thử cả lúc phim đang chạy lẫn lúc dừng.
 - **Dọn lịch sử thử ngay sau mỗi bài, đừng để cuối buổi:** TV có thể tắt bất cứ lúc nào.
 - Không chạy đóng gói TV cùng lúc với bản dựng Android: ổ D: quá tải, cả hai chậm hẳn và git của bản tự lưu bị quá giờ.
+
+## Bổ sung 02/01/2027 – thử gói cuối 0.7.7
+- **Chép APK sang ổ C: rồi mới cài lên máy ảo.** Ổ D: chậm, cài thẳng từ đó dễ quá giờ. Chỉ chạy một máy ảo một lúc (RAM 15,8 GB).
+- **Nâng cấp thật đáng tin hơn cài mới:** giữ sẵn máy ảo Android 6 có bản trước và dữ liệu mẫu để thử cài đè, nhất là khi đổi phiên bản Isar.
+- **WebView cũ là một ca thử riêng:** Android 10 gốc có WebView 74, phim web không phát được. Điều cần kiểm là câu báo và nút "Xem trang gốc", không phải phim có chạy.
+- **Thử Setup.exe mà không đụng bản đang cài:** chép thư mục cài ra chỗ khác, chạy `/quiet /nodesktop /nostartmenu /D=<thư mục>`; xuất khoá `Uninstall\YomiHub` trước, nhập lại sau.
+- **Samsung TV treo khi cài:** ứng dụng đang mở ở chế độ gỡ lỗi. Dừng lệnh, tắt bằng `was_kill`, kết nối lại rồi cài: 14 giây.
+- **Tua phim phải thử nhiều mốc.** HotPhim trên Samsung TV chỉ lỗi quanh giây 900, các mốc 100, 500, 1300, 2000, 3000 đều đúng.
+- Thanh điều khiển của trình phát tự ẩn sau vài giây: bấm hiện và chạm nút phải nằm trong cùng một lệnh adb.
