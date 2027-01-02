@@ -1,6 +1,6 @@
 # YomiHub — Ghi chú kỹ thuật cập nhật
 
-**BẮT BUỘC ĐỌC TRƯỚC MỖI LẦN CẬP NHẬT** — sau khi đã đọc toàn bộ thư mục bắt buộc `A.I Brain - Second Brain/` (00–12).
+**BẮT BUỘC ĐỌC TRƯỚC MỖI LẦN CẬP NHẬT** — sau khi đã đọc toàn bộ thư mục bắt buộc `A.I Brain - Second Brain/` (00–19).
 
 Chủ dự án yêu cầu tạo và duy trì tài liệu này ngày 25/10/2026. Quy định được ghi thêm trong `AGENTS.md` ở gốc dự án. Mỗi người hoặc tác nhân tự động cập nhật ứng dụng phải đọc toàn bộ tài liệu, kiểm tra trạng thái và bổ sung kết quả sau khi làm việc.
 
@@ -17,7 +17,7 @@ Chủ dự án yêu cầu tạo và duy trì tài liệu này ngày 25/10/2026. 
     - Tải từ máy chủ WebView lưu nhầm quảng cáo thành phim và báo "đã tải xong" (HihiSex: tệp 178 KB, 300x250, 10 giây, không tiếng). `probeWebStream` nay đọc độ dài trong tệp MP4 (`mp4Seconds`) và danh sách HLS; dưới 60 giây là `WebStreamKind.advert`, không bao giờ lấy. Khi chỉ thấy quảng cáo thì chuyển sang ghi phim từ trang.
     - PR 17 mới sửa màn danh sách máy chủ trống. Khi máy chủ của tập còn nhớ trong máy, trình phát mở rồi báo "Không phát được video". Khung lỗi `YhPlayerOpenFailedView` nay cũng báo mất mạng, chỉ với phim phát từ mạng.
     - Nút tải chưa bấm bị trình đọc màn hình đọc là "100%"; nay đọc "Tải xuống".
-  - *Samsung TV, lấy phim ra khỏi trang web (chủ dự án yêu cầu 01/01/2027 22:47), chưa thử trên TV thật:*
+  - *Samsung TV, lấy phim ra khỏi trang web (chủ dự án yêu cầu 01/01/2027 22:47); kết quả trên TV thật ở mục "Samsung TV" bên dưới:*
     - `tizen/js/webstream.js`: nghe các yêu cầu trong trang và danh sách phát trang tự ghép, kiểm độ dài (dưới 60 giây bị loại) và đoạn đầu, rồi phát bằng trình phát của TV. Cầu mạng nhận thêm `{list, base}` ở `/open` và cắt quảng cáo ghép như với máy chủ thường. Phim có DRM ở lại trang.
     - `tizen/js/webmodern.js`: TV đời cũ (Chromium 47) không đọc được cú pháp mới của trang. Đọc lại trang, đổi cú pháp bằng TypeScript (`tizen/ext/lower.js`, dựng bằng `tizen/tools/ext/build_lower.mjs`), thêm phần trình duyệt thiếu (`page_polyfills.js`) rồi để chính trang ghi lại tài liệu. Chỉ đổi cú pháp; không đụng trang xác minh hay lớp bảo vệ. Kết quả dịch được giữ trong IndexedDB.
     - Thử trên máy tính: `web_player.mjs` 20/20, `bridge.test.mjs` 21/21. Gói tăng khoảng 1,1 MB.
@@ -80,6 +80,8 @@ Chủ dự án yêu cầu tạo và duy trì tài liệu này ngày 25/10/2026. 
     - `webplayer.js`: trang báo lỗi thì nạp lại một lần. Phần này CHƯA thử trên TV thật.
     - Kết quả: Dark Summoner tập 7, Seitokai tập 12, Shinja Zero tập 9 phát 1080p và tua được. Chưa kiểm tiếng và phụ đề bằng mắt và tai trên TV, chưa thử PhimTV và HotPhim. Kiểm thử Node: `tests/0.7.7/tizen_webstream_test.mjs`.
   - *Phạm vi thử theo chủ dự án (02/01/2027):* không thử HihiSex trên Note 9 (máy ảo là đủ); bỏ qua ngắt mạng trên Windows; Samsung TV thử tiếp sau và không chặn phát hành.
+  - *Kiểm thử mã cuối (02/01/2027 09:49):* toàn bộ `flutter test` 1.932 đạt, 2 bỏ qua, 4 không đạt vì bài thử đã cũ; sửa bài thử, chạy lại 3 tệp đó đạt 22/22. Analyze 0 lỗi. Gói cuối trên Note 9: tải Seitokai tập 10 từ trang web AVSub, xem và tua khi ngắt mạng đạt.
+  - *Còn lại cho bản sau (Antigravity vòng 17 tìm, Claude đã đối chiếu với mã, `download_provider.dart`):* (1) bấm tải phim phải ghi từ trang rồi rời ứng dụng ngay thì `downloadFromTheRest` lấy máy chủ khác thay vì chờ quay lại, vì không kiểm `away`; (2) sau khi mọi danh sách HLS hỏng, nếu phim dự phòng đầu tiên cũng hỏng thì dừng, không thử các máy chủ còn lại; (3) máy chủ web đang xem có DRM thì không thử máy chủ web khác. Thêm: liên kết mở nhanh ngay lúc trình phát đang mở về tủ truyện; đường dẫn `%USERPROFILE%` bị dịch ở `sr.json`, `or.json`; một số câu tiếng Anh dịch sai nghĩa (`amenities`, `underground sync`, `tuples`).
   - *Ba mục lớn:* tách plugin đã có 7 gói; Isar lên bản cộng đồng 3.4.1 (Isar 4 chính thức đã ngừng); giao diện Mangayomi 0.9.96 mới xong phần đầu, còn làm tiếp ở bản sau.
 - **01/01/2027 – Samsung TV: trình phát web và nguồn 0.1.7 (gộp vào 0.7.7 lúc 15:25 01/01/2027 theo đồng ý của chủ dự án; chưa phát hành)**
   - `tizen/js/webplayer.js` (mới), `player.js`, `extensions.js`, `ext_ui.js`, `remote.js`, `app.js`, `i18n.js`, `index.html`, `css/style.css`: địa chỉ `yhweb:` thành máy chủ cuối; luồng hỏng thì sang trang web, trang web hỏng thì về luồng của TV. Trang cấm nhúng (`X-Frame-Options`) mở bằng trình duyệt của TV, không gỡ header, không giả Referer hay Origin.

@@ -5,7 +5,7 @@ Chủ dự án yêu cầu (01/01/2027 15:35): dùng lại các bài thử của 
 ## A. Tự động
 | # | Bài | 0.7.6 | 0.7.7 |
 |---|---|---|---|
-| A1 | Toàn bộ kiểm thử đơn vị | 1.730 đạt, 2 bỏ qua, 1 hỏng khi máy bận | |
+| A1 | Toàn bộ kiểm thử đơn vị | 1.730 đạt, 2 bỏ qua, 1 hỏng khi máy bận | Mã cuối 09:49: 1.932 đạt, 2 bỏ qua, 4 bài cũ đã sửa và đạt |
 | A2 | `flutter analyze` | Không lỗi | |
 | A3 | Samsung TV: `bridge`, `detail_cancel`, `source_errors`, `tv_e2e` | Đạt | |
 | A4 | Nguồn phim Samsung TV với trang thật (`sources.mjs`) | 18/31 lấy được phim | |
@@ -18,7 +18,7 @@ Chủ dự án yêu cầu (01/01/2027 15:35): dùng lại các bài thử của 
 | B3 | Anime47 sau khi đăng nhập | Đạt | Đạt (bản thử 4): tập 191 có hình sau khoảng 40 giây, hình chạy liên tục |
 | B4 | Thanh điều khiển hiện 3 giây với bút, chuột | Đạt | Đạt (bản thử 4): hiện khoảng 2,5–3 giây, đo bằng `n9_do_thanh_dk.py` (cú chạm adb có kèm sự kiện rê như bút) |
 | B5 | Đọc truyện tiếp, Thống kê, Lập chỉ mục tải xuống, chi tiết, lối tắt (0.7.5) | Đạt | Bản thử 3: Thống kê, chi tiết, đọc tiếp đạt; bản thử 4: lập chỉ mục tải xuống đạt (thư mục rỗng thì giữ bản ghi cũ). Lối tắt: mở nguội đạt, mở khi ứng dụng đang chạy **KHÔNG đạt** (về Thư viện); đã sửa cờ `flutter_deeplinking_enabled` trong AndroidManifest, chờ bản thử 6 |
-| B6 | Tải và xem ngoại tuyến | Chưa thử | |
+| B6 | Tải và xem ngoại tuyến | Chưa thử | ĐẠT trên gói cuối, xem mục "Note 9, gói cuối" |
 
 ## C. Android 14 (máy ảo x86_64)
 | # | Bài | 0.7.6 | 0.7.7 |
