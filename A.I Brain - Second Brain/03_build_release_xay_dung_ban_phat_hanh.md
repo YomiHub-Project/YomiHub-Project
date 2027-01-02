@@ -102,3 +102,4 @@ Nguồn: learn.microsoft.com/windows/apps/publish (Store Policies 7.20, hiệu l
 
 - **Phát hành qua bản nháp (từ 0.7.7):** `release_077.ps1 -commit <mã 40 ký tự trên main>` tạo Release nháp, tải đủ tệp, so SHA-256 với `digest` của GitHub, rồi mới công khai. Bản nháp không tìm được qua `/releases/tags/<tag>`, phải tìm trong danh sách `/releases`.
 - Sau khi đổi tên tệp phát hành phải tìm tên cũ trong mọi kịch bản `*_<ver>*`, kể cả bước `verify`.
+- **Mọi lệnh PATCH lên Release nháp phải gửi kèm `tag_name`.** Ngày 02/01/2027 thiếu trường này nên GitHub công khai v0.7.7 với tag tạm `untagged-…` trong khoảng hai phút; sửa bằng PATCH `tag_name`, rồi xoá tag tạm. `release_077.ps1` nay dừng nếu tag trên Release khác tag yêu cầu.

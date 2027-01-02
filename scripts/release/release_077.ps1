@@ -62,7 +62,7 @@ else {
     Log "Release created (id $($rel.id))"
 }
 
-$req = @{ body = $body; name = "YomiHub 0.7.7" } | ConvertTo-Json
+$req = @{ tag_name = $tag; target_commitish = $commit; body = $body; name = "YomiHub 0.7.7" } | ConvertTo-Json
 Invoke-RestMethod -Method Patch -Headers $h -ContentType 'application/json; charset=utf-8' -Body ([Text.Encoding]::UTF8.GetBytes($req)) "$api/releases/$($rel.id)" | Out-Null
 
 $existing = @(Invoke-RestMethod -Headers $h "$api/releases/$($rel.id)/assets?per_page=100" | ForEach-Object { $_ })
@@ -142,8 +142,9 @@ foreach ($a in $final | Where-Object { $_.name -match '^YumiHub-(Android-TV|Sams
 # Chi cong khai khi du tep va khop SHA-256
 if ($final.Count -ne $files.Count) { throw "So tep tren Release $($final.Count) khac so tep tren may $($files.Count)" }
 if ($rel.draft) {
-    $pub = @{ draft = $false; make_latest = 'true'; target_commitish = $commit } | ConvertTo-Json
+    $pub = @{ tag_name = $tag; draft = $false; make_latest = 'true'; target_commitish = $commit } | ConvertTo-Json
     $rel = Invoke-RestMethod -Method Patch -Headers $h -ContentType 'application/json; charset=utf-8' -Body ([Text.Encoding]::UTF8.GetBytes($pub)) "$api/releases/$($rel.id)"
+    if ($rel.tag_name -ne $tag) { throw "Tag tren Release la $($rel.tag_name), khong phai $tag" }
     Log "Da cong khai: $($rel.html_url)"
 }
 Log ("Release verification SUCCESS: All {0} assets verified with identical sizes on GitHub!" -f $files.Count)
