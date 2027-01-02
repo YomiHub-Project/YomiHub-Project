@@ -7,7 +7,7 @@ Nguồn: GitHub Releases của `YomiHub-Project/YomiHub-Project`, đọc qua API
 ## Đang làm
 - Chưa có. Việc để sang bản sau: xem Brain tệp 11.
 
-## Bản phát hành chính thức (35 bản)
+## Bản phát hành chính thức (36 bản)
 | Phiên bản | Build | Ngày | Số tệp | Nội dung nổi bật |
 |---|---|---|---:|---|
 | [0.7.7](https://github.com/YomiHub-Project/YomiHub-Project/releases/tag/v0.7.7) | 10072 | 02/01/2027 | 20 | Tải phim chỉ có trong trang web để xem ngoại tuyến (gồm AVSub), giữ đúng máy chủ, tiếng, phụ đề; không lưu nhầm quảng cáo; chữ dọc kiểu Nhật; kệ "Tiếp tục"; Samsung TV phát phim AVSub bằng trình phát của TV; 7 gói plugin; Isar cộng đồng 3.4.1 |
