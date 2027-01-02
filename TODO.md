@@ -11,6 +11,7 @@ Các hạng mục còn mở cho các phiên bản tiếp theo:
 - [ ] Nyora làm kho nguồn.
 - [ ] Tải phim: giữ đúng máy chủ khi rời ứng dụng ngay sau khi bấm tải; thử hết máy chủ dự phòng khi máy chủ đầu hỏng.
 - [x] Samsung TV: thử thêm tiếng, phụ đề, PhimTV và HotPhim trên TV thật (02/01/2027, gói cuối).
+- [ ] Bản sau: nút xoá từng mục trong Lịch sử đọc và Lịch sử xem (hiện chỉ có nút xoá tất cả).
 - [ ] Bản sau: HotPhim trên Samsung TV, tua quanh giây 900 bị nhảy tới khoảng 1595.
 
 Đề xuất mới: mở [Issue](https://github.com/YomiHub-Project/YomiHub-Project/issues).
