@@ -36,6 +36,28 @@ class YomiWebCapture {
 
   static bool isCapture(String url) => url.startsWith(prefix);
 
+  /// What to say when a page gave no film. An old system WebView refuses the
+  /// players that ask for parts of a file on another host (a `Range` header
+  /// needed the host's permission there), so the page cannot play either and
+  /// only an update helps.
+  static String notFoundText(String webViewVersion) {
+    final none = tr('Không tìm thấy phim trong trang web của máy chủ này');
+    final major = int.tryParse(webViewVersion.split('.').first) ?? 0;
+    if (major == 0 || major >= 110) return none;
+    return '$none. ${tr('⚠️ Bản WebView đã cũ, nhiều trang có thể lỗi. Hãy cập nhật Android System WebView / Chrome (Windows: WebView2).')}';
+  }
+
+  static Future<String> notFound() async {
+    var version = '';
+    try {
+      if (Platform.isAndroid) {
+        final pkg = await InAppWebViewController.getCurrentWebViewPackage();
+        version = pkg?.versionName ?? '';
+      }
+    } catch (_) {}
+    return notFoundText(version);
+  }
+
   static vid.Video videoFor(vid.Video server) {
     final url = '$prefix${YomiWebStream.pageOf(server)}';
     return vid.Video(
@@ -97,6 +119,7 @@ class YomiWebCapture {
       if (cancelled()) throw const CaptureException('Đã huỷ');
       await store.open();
       final page = video.url.substring(prefix.length);
+      final none = await notFound();
       final done = Completer<String>();
       // An error may come while nobody waits for it yet.
       unawaited(done.future.then<void>((_) {}, onError: (_) {}));
@@ -202,11 +225,7 @@ class YomiWebCapture {
           return;
         }
         if (quiet > (grown == null ? startPatience : stallPatience)) {
-          fail(
-            CaptureException(
-              tr('Không tìm thấy phim trong trang web của máy chủ này'),
-            ),
-          );
+          fail(CaptureException(none));
         }
       });
       final session = await done.future;

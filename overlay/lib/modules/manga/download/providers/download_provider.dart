@@ -483,9 +483,7 @@ Future<bool> _downloadOnce(
               final onlyYouTube = webServers.isEmpty;
               servers = [?await filmFromWeb()];
               if (servers.isEmpty) {
-                final none = tr(
-                  'Không tìm thấy phim trong trang web của máy chủ này',
-                );
+                final none = await YomiWebCapture.notFound();
                 startFailure = onlyYouTube ? 'YouTube: $none' : none;
                 return;
               }

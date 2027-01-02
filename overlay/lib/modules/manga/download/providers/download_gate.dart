@@ -191,7 +191,7 @@ String shortDownloadError(Object error) {
       ')'.allMatches(why).length > '('.allMatches(why).length) {
     why = why.substring(0, why.length - 1).trimRight();
   }
-  return why.length > 140 ? '${why.substring(0, 140)}…' : why;
+  return why.length > 200 ? '${why.substring(0, 200)}…' : why;
 }
 
 /// YomiHub 0.2.3 – "Trong tính năng Tải Xuống, nếu tải xuống bị lỗi hoặc
