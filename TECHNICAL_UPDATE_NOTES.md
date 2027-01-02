@@ -6,6 +6,11 @@ Chủ dự án yêu cầu tạo và duy trì tài liệu này ngày 25/10/2026. 
 
 ## 1. Trạng thái hiện tại
 
+- **02/01/2027 – việc cho bản sau 0.7.7 (nhánh `claude/project-thread-92pg0k`, CHƯA biên dịch, CHƯA thử trên máy)**
+  - *Yêu cầu:* chủ dự án báo Film4K dừng phim và đòi tắt chặn quảng cáo.
+  - *Nguyên nhân:* trang fiml4k.fun thử tải quảng cáo Google và quảng cáo của trang; bị chặn thì hiện "Phát hiện trình chặn quảng cáo".
+  - *Sửa:* `overlay/lib/yomihub/browser/adblock.dart`: thêm `adSites`; `load()` đưa các trang này vào danh sách "Trang được bỏ qua" đúng một lần (`adblock_allow_seeded`), người dùng vẫn gỡ được trong Cài đặt. Quảng cáo của trang được chạy; không viết mã đánh lừa bộ dò.
+  - *Còn lại:* chạy `flutter analyze`, `flutter test`, thử Film4K trên máy; quyết định có đưa vào bản sau không.
 - **02/01/2027 – 0.7.7 (0.7.7+10072)**
   - *Phạm vi đã chốt với chủ dự án (14:36):* ba mục lớn (giao diện Mangayomi 0.9.96, Isar 4, tách 7 tính năng thành plugin) **làm dần từ bản này**, không để sang bản sau. Windows 10/11 x64. Tên bản TV: "YomiHub Android TV". Nhánh `wip/0.7.7`.
   - *Công cụ:* Claude Code (điều phối, sửa mã, dựng, kiểm thử), Google Antigravity `/swarm` (bản vá, dịch, soát chéo); GitHub Copilot hết lượt tháng nên không tham gia. Flutter 3.47.6, Gradle 9.3.1. Hồ sơ: `audit/audit-0.7.7/`.
