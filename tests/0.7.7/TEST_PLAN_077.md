@@ -244,3 +244,20 @@ Dừng giữa chừng vì chủ dự án có việc; TV đã tắt. Kết luận
 | Nút Tải xuống bằng phím mũi tên | ĐẠT: lần đầu Android mở trang xin quyền tệp, từ chối thì phim vẫn chạy. Quyền trên máy ảo cấp qua adb |
 | Tải tập 7 | ĐẠT: 257.194.121 byte |
 | Chế độ máy bay, mở và tua 8:31, 0:39 | ĐẠT: hình, tiếng, phụ đề còn đủ |
+
+## Bộ kiểm thử tự động trên mã cuối (02/01/2027, 09:49)
+
+| Bài thử | Kết quả |
+| --- | --- |
+| Toàn bộ `flutter test` | 1.932 đạt, 2 bỏ qua, 4 không đạt |
+| 4 bài không đạt (`yh_057_p2` hai bài, `yh_057_p5b`, `yh_059_github_projects`) | Bài thử đã cũ so với mã: phím tắt cần khởi tạo khung thử, lời gọi báo lỗi tải đã xuống hàng, danh sách dự án có thêm 4 liên kết. Sửa bài thử, không sửa ứng dụng |
+| Chạy lại 3 tệp đó | ĐẠT 22/22 |
+| Phân tích tĩnh | 0 lỗi, 35 nhắc nhở |
+
+## Note 9, bản thử 15 (02/01/2027, 09:49 trở đi)
+
+| Bài thử | Kết quả |
+| --- | --- |
+| Cài đè, mở ứng dụng | ĐẠT |
+| Liên kết mở nhanh: lịch sử, cập nhật, duyệt, ba thư viện, trình duyệt, hàng đợi tải | ĐẠT: đúng màn |
+| AVSub, Seitokai tập 11: đổi từ BiliBili thuyết minh sang máy chủ web | ĐẠT: có hình, phụ đề Việt |
