@@ -179,6 +179,8 @@ Danh sách kiểm:
 
 ## Trạng thái bàn giao 02/01/2027 – YomiHub 0.7.7
 - Release `v0.7.7` (0.7.7+10072, id 507291267, 20 tệp, commit `81916260`). Kiểm lại: `python -X utf8 scripts/release/verify_release_077.py`. Kết quả thử: `tests/0.7.7/TEST_PLAN_077.md`.
-- **Chưa làm vì chưa được duyệt:** đồng bộ 7 kho plugin (`plugin_sync_077.ps1`), APKPure (chủ dự án đã bỏ).
+- 7 kho plugin đã đồng bộ mã nguồn 0.7.7 ngày 02/01/2027 (chủ dự án duyệt, gộp qua nhánh `sync/0.7.7`). Chưa dựng hay chạy thử riêng từng kho.
+- **Bài học đồng bộ plugin:** bảng tệp trong `plugin_sync_*.ps1` không tự theo kịp mã mới, bản đầu của 0.7.7 sót 33 tệp (gói bộ lọc, `web_capture.dart`, `vertical_text_view.dart`…). Trước khi chạy, so bảng với các tệp mới từ bản trước (`git diff --diff-filter=A --name-only v0.7.6 v0.7.7 -- overlay`). Khi so SHA-256 giữa Windows và GitHub, bỏ `\r` trước.
+- **Không làm:** APKPure (chủ dự án đã bỏ).
 - **Chưa thử:** cài trực tiếp `.appxbundle`, Windows 10 và ARM64, Android TV thật, ngắt mạng trên Windows, YouTube và hình trong hình với gói cuối.
 - **Để sang bản sau:** HotPhim trên Samsung TV tua quanh giây 900; giữ đúng máy chủ khi rời ứng dụng ngay sau khi bấm tải; thử hết máy chủ dự phòng khi tải HLS; phần còn lại của giao diện Mangayomi 0.9.96.
