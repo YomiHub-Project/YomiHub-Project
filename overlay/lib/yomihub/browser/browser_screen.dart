@@ -1,3 +1,4 @@
+import 'package:mangayomi/modules/widgets/app_ui_scale.dart';
 import 'package:mangayomi/yomihub/ui/yh_bottom_action.dart';
 import 'package:mangayomi/yomihub/savior/video_url_extractor.dart';
 import 'package:mangayomi/utils/log/logger.dart';
@@ -492,7 +493,7 @@ class _BrowserScreenState extends State<BrowserScreen> {
 
   Widget _webView(_Tab t) {
     if (t.gecko) return _geckoView(t);
-    return InAppWebView(
+    return AppUiNative(child: InAppWebView(
       key: ValueKey(t.id),
       // 0.6.5: dùng chung WebView2 environment trên Windows (log 14: tạo WebView thất bại)
       webViewEnvironment: Platform.isWindows ? webViewEnvironment : null,
@@ -680,7 +681,7 @@ class _BrowserScreenState extends State<BrowserScreen> {
         }
         if (mounted) setState(() {});
       },
-    );
+    ));
   }
 
   Future<void> _showTabs() async {

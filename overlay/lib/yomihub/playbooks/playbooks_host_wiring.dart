@@ -1,3 +1,4 @@
+import 'package:mangayomi/modules/widgets/app_ui_scale.dart';
 import 'dart:async';
 import 'dart:io';
 
@@ -117,7 +118,7 @@ class _AppPlayBooksHost extends PlayBooksHost {
     required Future<bool> Function(Uri uri) allowNavigation,
     required Future<void> Function(Uri? uri) onLoadStop,
   }) {
-    return InAppWebView(
+    return AppUiNative(child: InAppWebView(
       webViewEnvironment: Platform.isWindows ? webViewEnvironment : null,
       initialUrlRequest: URLRequest(url: WebUri(initialUrl)),
       initialSettings: InAppWebViewSettings(
@@ -148,7 +149,7 @@ class _AppPlayBooksHost extends PlayBooksHost {
             : NavigationActionPolicy.CANCEL;
       },
       onLoadStop: (c, u) => onLoadStop(u),
-    );
+    ));
   }
 }
 

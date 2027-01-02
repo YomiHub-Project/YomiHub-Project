@@ -1,3 +1,4 @@
+import 'package:mangayomi/modules/widgets/app_ui_scale.dart';
 import 'package:mangayomi/yomihub/prefs/yomi_hive.dart';
 import 'package:mangayomi/utils/log/logger.dart';
 import 'package:mangayomi/yomihub/i18n/yomi_tr.dart';
@@ -453,7 +454,7 @@ class _CfChallengePageState extends State<CfChallengePage> {
             ),
           ),
           Expanded(
-            child: InAppWebView(
+            child: AppUiNative(child: InAppWebView(
               key: _webKey,
               webViewEnvironment: webViewEnvironment,
               initialUrlRequest: URLRequest(url: WebUri(widget.url)),
@@ -466,7 +467,7 @@ class _CfChallengePageState extends State<CfChallengePage> {
               onProgressChanged: (_, p) =>
                   mounted ? setState(() => _progress = p / 100) : null,
               onLoadStop: (_, _) => _check(),
-            ),
+            )),
           ),
         ],
       ),

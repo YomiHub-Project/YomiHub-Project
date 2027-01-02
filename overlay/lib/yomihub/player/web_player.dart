@@ -1,3 +1,4 @@
+import 'package:mangayomi/modules/widgets/app_ui_scale.dart';
 import 'package:mangayomi/yomihub/i18n/yomi_tr.dart';
 import 'dart:async';
 import 'dart:collection';
@@ -490,7 +491,7 @@ class _YomiWebSurfaceState extends State<YomiWebSurface> {
       // With a remote the keys stay with the bar; the page would keep them.
       child: ExcludeFocus(
         excluding: isTv,
-        child: InAppWebView(
+        child: AppUiNative(child: InAppWebView(
             key: ValueKey((_cur.url, reload)),
             // 0.6.5 (log 14, Windows 23/11 09:05 "Cannot create the
             // InAppWebView instance!"): WebView2 refuses a second
@@ -648,7 +649,7 @@ class _YomiWebSurfaceState extends State<YomiWebSurface> {
                 _offerPage(c);
               }
             },
-          ),
+          )),
       ),
     );
   }
