@@ -314,3 +314,12 @@ Chạy bằng hồ sơ thử `YomiHub-QA074`, thư viện thật của chủ d�
 | Shinja Zero tập 11, máy chủ BiliBili rồi đổi sang máy chủ web | ĐẠT: cả hai có phụ đề tiếng Việt; trang web đúng tập 11 |
 | Tải từ trình phát web | ĐẠT: máy chủ video từ chối lần mở trực tiếp đầu, ứng dụng tự chuyển cách tải. 215.036.098 byte trong gần 6 phút, 1420,12 giây, 1920x1080, tiếng giải mã hết không lỗi, hình đạt ở 3 đoạn, đúng bản AnimeVietsub |
 | Bật chế độ máy bay, khởi động lại ứng dụng, xem và tua | ĐẠT: phát từ tệp, tua chạy, có phụ đề tiếng Việt |
+
+**Android 10 (x86_64, WebView 74 đời 2019, cùng gói với Android 14):**
+
+| Bài thử | Kết quả |
+|---|---|
+| Cài đè bản thử trước | ĐẠT: dữ liệu còn, mở nguội 2,9 giây |
+| Tắt mạng, mở Conan 26 đã tải | ĐẠT: phát từ tệp |
+| Xem Dark Summoner tập 7 (chỉ có trong trang web) | Không phát được với WebView 74 (đã biết). Ứng dụng báo "Trang web tải lâu…" và có nút "Xem trang gốc" |
+| Tải Dark Summoner tập 7 | Không tải được (đã biết). ĐẠT phần thông báo: sau khoảng 2 phút báo "Bản WebView đã cũ… Hãy cập nhật Android System WebView / Chrome" |
