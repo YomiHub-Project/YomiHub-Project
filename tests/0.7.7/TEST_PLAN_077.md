@@ -85,6 +85,10 @@ Tiện ích AVSub trong Yomi-Extension Repo. Mỗi bộ: mở chi tiết, phát 
 | I5 | Vài video của nguồn HihiSex (ảnh làm mờ phần phim, chỉ đưa lên kho riêng tư) | Đạt với 2 video trên máy ảo Android 14, bản thử 4, HihiSex 0.7.11: phát bằng trình phát của trang, thời gian chạy đều | Đạt: trang chi tiết mở đúng trang từng video; quả địa cầu trong trình phát hiện đúng trang | HihiSex chưa cài trên máy này; thử trên máy ảo | | | |
 | I6 | Tải xuống từng bộ ở I1–I5, tắt mạng rồi xem lại (gồm phim chỉ phát trong WebView) | BẮT BUỘC để phát hành (chủ dự án 01/01/2027 20:35). Đạt khi: tải đúng máy chủ WebView đang xem, lệch độ dài không quá 2 giây, đúng tiếng và phụ đề, ngắt mạng rồi tua đầu, giữa, cuối đều chạy. Cần cả I1–I4 và ít nhất 1 video HihiSex | – | | Dark Summoner tập 7 (bản 21:04): ĐẠT. Máy chủ trang web abyssplayer, 1080p, 257.242.612 byte, 722,73 giây = phim gốc, tiếng Nhật (theo thẻ trong tệp), phụ đề Việt trong hình, tua 0:21, 6:05, 11:33 chạy, lúc phát không có kết nối ra ngoài (chưa ngắt mạng thật). Shinja Zero tập 11 (bản 21:31): TỆP TẢI ĐẠT. Máy chủ "AnimeVietsub (web)" đang xem, 720p, 242.256.510 byte, 1.420,14 giây = 23:40 của phim gốc, có tiếng ở đầu, giữa, cuối (đo âm lượng, chưa nghe, tệp không ghi ngôn ngữ), phụ đề Việt trong hình; phát lại trong ứng dụng, tua đầu, giữa, cuối chạy; chưa ngắt mạng thật. Nia Liston tập 11 (bản 21:31): ĐẠT như Shinja Zero, 720p, 258.466.417 byte, 1.442,48 giây = 24:02, phụ đề Việt trong hình; lúc mở ứng dụng tự chọn BiliBili, đổi tay sang "AnimeVietsub (web)" rồi tải; chưa ngắt mạng thật. Seitokai tập 12 (bản 21:31): tệp tải đủ, 1080p, 433.129.694 byte, 1.419,97 giây, tiếng Nhật theo thẻ; phát lại trong ứng dụng, tua giữa, cuối, đầu chạy, phụ đề Việt trong hình; chưa ngắt mạng thật. HihiSex: 1 video 1.383.368.108 byte, 1080p, 3.581,89 giây = 59:42 (trình phát ghi 59:41), có luồng hình và tiếng; chỉ kiểm bằng số liệu, không mở hay trích khung hình, phần hình để chủ dự án tự xem; 2 video khác tải hỏng vì máy chủ ảnh fqcdn.top/TikTok nén lại làm mất nhiều đoạn (mẫu 36 video: 31 mất đoạn, 5 nguyên ở các đoạn đã thử) | | |
 
+**Phạm vi thử HihiSex (chủ dự án 02/01/2027 09:07):** không thử trên Note 9, máy ảo là đủ. Không cài HihiSex, không bật nguồn 18+ trên máy đó.
+
+**Ngắt mạng trên Windows:** bỏ qua theo yêu cầu chủ dự án 02/01/2027. Không tính là đạt. Phần tải và phát lại trên Windows ở I6 vẫn giữ kết quả cũ.
+
 **Phạm vi thử Samsung TV (chủ dự án 01/01/2027):** không thử các nguồn 18+ trên bản Samsung TV, chỉ thử nguồn thường như 4 bộ AVSub. Không gỡ nguồn nào khỏi bản TV. Trên các nền tảng khác, phim 18+ chỉ kiểm bằng số liệu tệp (độ dài, kích thước hình, có hình và tiếng, giải mã không lỗi), không mở hay trích khung hình.
 
 ## Kết quả 01/01/2027, 22:40–23:40
@@ -205,3 +209,27 @@ Chưa thử 0.7.12 trên Note 9 và Windows.
 | AVSub, tải tập 7 (chỉ có trong trang web) | KHÔNG tải được: Chromium 74 chặn yêu cầu có phần đầu `Range` sang máy chủ khác, trình phát của trang cũng bị chặn. Cần cập nhật WebView. Đã thêm câu nhắc, chờ bản thử 14 |
 | RoPhim 0.7.12, Conan 26: tải | ĐẠT: 1.132.140.136 byte |
 | Ngắt mạng, mở và tua tới 1:36:31 | ĐẠT |
+
+**Bản thử 14, máy ảo Android TV 14 (arm32, 02/01/2027):**
+
+| Bài thử | Kết quả |
+|---|---|
+| Cài đè 0.7.7 lên 0.7.6 | ĐẠT: dữ liệu còn nguyên |
+| Phát, dừng, tua bằng điều khiển | ĐẠT |
+| AVSub, Dark Summoner tập 7 (chỉ có trong trang web) | ĐẠT: có hình trong 38 giây |
+| Phím lùi khi phim đang chạy | KHÔNG đạt: không thoát trình phát. Đã sửa, chờ bản thử 15 |
+| Khung phim trong trang web | KHÔNG đạt: mất một phần tư phía dưới do co giãn giao diện. Đã sửa, chờ bản thử 15 |
+
+**Samsung TV UA55MU6500 (Tizen 3.0), 02/01/2027 08:40–09:05, AVSub 0.7.12:**
+Dừng giữa chừng vì chủ dự án có việc; TV đã tắt. Kết luận dựa trên số liệu của trình phát; chưa xem và nghe trực tiếp tiếng, phụ đề trên TV.
+
+| Bài thử | Kết quả |
+|---|---|
+| Cài đè gói 05:02, rồi gói 08:51 (sha256 `8c4086c1be13eab1…`) | ĐẠT: cài được. Dữ liệu đã so sau gói 05:02, còn nguyên; chưa so sau gói 08:51 |
+| Dark Summoner tập 7, máy chủ web, gói 05:02 | KHÔNG đạt: không có hình; mở lại thì chọn nhầm máy chủ web của RoPhim rồi dừng |
+| Dark Summoner tập 7, gói 08:51 | ĐẠT: trình phát của TV, 1080p, 723 giây, có hình sau 68 giây, tua 415 và 700 chạy |
+| Seitokai tập 12, gói 08:51 | Lần 1 KHÔNG đạt: trang báo "Không tải được video". Lần 2 ĐẠT: 22 giây, 1420 giây, tua 1387 chạy |
+| Shinja Zero tập 9, gói 08:51 | ĐẠT: 30 giây, 1080p, 1420 giây, tua 707 và 1392 chạy |
+| Tự nạp lại trang một lần khi trang lỗi | CHƯA THỬ: viết sau gói 08:51 |
+| PhimTV, HotPhim | CHƯA CÓ KẾT QUẢ: mất kết nối khi đang mở |
+| Xoá lịch sử thử và mục VTV10 | CHƯA LÀM: TV tắt trước khi dọn |

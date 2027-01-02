@@ -98,3 +98,13 @@
 - Trước khi tìm lỗi trong ứng dụng, xem **phiên bản tiện ích trên máy** và so với kho: lỗi có thể đã được sửa ở bản mới.
 - Độ dài ghi trong danh sách HLS có thể sai. Đếm khung hình và chia cho tốc độ hình thật rồi mới kết luận phim thừa hay thiếu.
 - Trang chỉ có trình phát web không chạy trên WebView quá cũ (máy ảo Android 10 gốc là bản 74). Xem phiên bản WebView (`dumpsys webviewupdate`) trước khi kết luận tải hỏng.
+
+### Kinh nghiệm thử trên TV (02/01/2027)
+- **Gắn công cụ gỡ lỗi có thể làm sai kết quả trên TV cũ.** Trang AVSub nạp mãi không xong khi có kết nối gỡ lỗi, nhưng xong trong 9 giây khi không có. Cách đo đúng: cho ứng dụng tự ghi trạng thái vào một biến mỗi 2–3 giây, ngắt kết nối, rồi quay lại đọc.
+- Trình duyệt cũ (Tizen 3.0 là Chromium 47, WebView dưới khoảng 106) chặn yêu cầu `Range` sang máy chủ khác, nên trình phát của trang không có hình. Danh sách phim của trang vẫn dùng được: đưa qua cầu nối rồi cho trình phát của TV mở.
+- Máy chủ giấu phim sau một ảnh nhỏ (`#EXT-X-BYTERANGE:…@128`): khi thử đoạn đầu phải đọc từ đúng vị trí đó. Đọc từ byte 0 sẽ gặp ảnh và loại nhầm phim.
+- Mỗi máy chủ trong danh sách phải có mã riêng. Hai máy chủ cùng mã `web0` làm TV tưởng đã thử rồi và bỏ qua.
+- Khung hệ thống như WebView nằm trong giao diện được co giãn có thể bị cắt: phải bỏ co giãn quanh khung đó.
+- Phím lùi trên Android TV phải thử cả lúc phim đang chạy lẫn lúc dừng.
+- **Dọn lịch sử thử ngay sau mỗi bài, đừng để cuối buổi:** TV có thể tắt bất cứ lúc nào.
+- Không chạy đóng gói TV cùng lúc với bản dựng Android: ổ D: quá tải, cả hai chậm hẳn và git của bản tự lưu bị quá giờ.
