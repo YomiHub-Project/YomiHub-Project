@@ -95,3 +95,5 @@
 - Kịch bản chạm phải dừng ngay khi không thấy nhãn, không chạm tiếp theo toạ độ đoán.
 - Bàn phím Telex đổi chữ khi gõ qua adb ("doraemon" thành "dỏaemon"): chọn từ không bị đổi.
 - Màn hình khoá không mật khẩu: `wm dismiss-keyguard`. Có mật khẩu thì dừng, nhờ chủ máy mở.
+- Trước khi tìm lỗi trong ứng dụng, xem **phiên bản tiện ích trên máy** và so với kho: lỗi có thể đã được sửa ở bản mới.
+- Độ dài ghi trong danh sách HLS có thể sai. Đếm khung hình và chia cho tốc độ hình thật rồi mới kết luận phim thừa hay thiếu.

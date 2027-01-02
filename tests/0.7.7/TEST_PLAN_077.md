@@ -180,5 +180,17 @@ Chưa thử 0.7.12 trên Note 9 và Windows.
 | Tải thường tập 08 | 11 | ĐẠT: 283.751.596 byte |
 | Bấm tải rồi ra nền ngay, tập 07 (máy chủ HLS) | 12 | ĐẠT: 254.796.776 byte, xong ngay khi ở nền |
 | Bấm tải rồi ra nền ngay, tập 09 | 12 | ĐẠT: quay lại thì tự tải lại, 121.308.267 byte |
-| RoPhim, Conan 26 (Vietsub + Lồng Tiếng) | 11, 12 | KHÔNG đạt: 3/3 lần chờ 120 giây rồi báo lỗi. Nguyên nhân: giới hạn thời gian của tiện ích không tới lớp mạng; vsmov.com nhận kết nối rồi im lặng. Đã sửa mã, chờ bản thử 13 |
+| RoPhim, Conan 26 (Vietsub + Lồng Tiếng) | 11, 12 | KHÔNG đạt: 3/3 lần chờ 120 giây rồi báo lỗi. vsmov.com nhận kết nối rồi im lặng. Hai nguyên nhân: tiện ích trên máy là bản cũ 0.7.1, chưa có giới hạn 9 giây; và ứng dụng không chuyển giới hạn đó xuống lớp mạng |
 | Quay lại từ "Đề xuất"/"Thứ tự xem" | 11 | Một lần phải lùi khoảng 15 lần; thử lại có kiểm soát 1 lần thì bình thường. Chưa rõ nguyên nhân |
+
+**Bản thử 13 (06:40, 02/01/2027, Note 9), phim Conan 26 của RoPhim:**
+
+| Bài thử | Kết quả |
+|---|---|
+| Tiện ích RoPhim 0.7.1 (cũ) | KHÔNG đạt: vẫn chờ 120 giây. Người dùng cần cập nhật tiện ích |
+| Tiện ích RoPhim 0.7.12 | ĐẠT: 12 giây có danh sách máy chủ, vào phim ngay |
+| Máy chủ Vietsub | ĐẠT: tiếng Nhật, phụ đề Việt gắn sẵn trong hình |
+| Đổi sang Lồng Tiếng | ĐẠT: âm thanh [Vietnamese] |
+| Tải khi đang xem Lồng Tiếng | ĐẠT: 1.110.330.068 byte, 1080p, 157.236 khung hình, không dính quảng cáo |
+| Ngắt mạng (chế độ máy bay), mở phim và tua 52:35, 1:42:55, 19:01 | ĐẠT: âm thanh [Vietnamese], đồng hồ chạy |
+| Chạy qua chỗ quảng cáo bị cắt (3:08) | ĐẠT: không đứng hình; đồng hồ nhảy 22,6 giây, nên tổng thời gian hiện 1:49:40 thay vì 1:49:18 |
