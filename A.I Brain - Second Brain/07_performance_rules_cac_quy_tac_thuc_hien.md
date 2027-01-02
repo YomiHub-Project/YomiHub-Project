@@ -95,3 +95,4 @@
   - Kiểm lại âm lượng sau khi khởi động lại máy hoặc đổi thiết bị phát.
   - Cần biết phim có tiếng hay không: xem rãnh âm thanh trong nhật ký trình phát hoặc `ffprobe`, không nghe bằng loa.
   - Ghi lại mức âm lượng ban đầu, thử xong thì trả về như cũ.
+- **(Chủ dự án, 02/01/2027 19:37) Nguồn 18+: bắt buộc tắt hẳn âm lượng khi thử trên điện thoại và máy tính**, không dùng mức nhỏ nhất (kể cả nấc 1 hay 2 của Note 9). Kiểm lại mức 0 sau khi mở phim; không xác nhận được thì không phát. Âm thanh xác định bằng số liệu, không nghe và không ghi lại: `ffprobe` (rãnh tiếng, số kênh, ngôn ngữ), `ffmpeg -af volumedetect` ở 10, 50, 90% độ dài (im lặng khi đỉnh dưới -60 dB), tệp đã tải đo như vậy; trong ứng dụng xem `dumpsys media.audio_flinger` hoặc nhật ký mpv.
