@@ -5450,7 +5450,10 @@ mp.register_script_message('call_button_${button.id}_long', button${button.id}lo
       valueListenable: _isLocked,
       builder: (context, isLocked, _) {
         // YomiHub 0.1.9: system Back while a video plays → Picture-in-Picture
-        final backPip = YomiPip.backToPip && Platform.isAndroid && !_inPip;
+        // (0.7.7: not on a TV – most have no system PiP and a remote cannot use
+        // the floating window, so Back did nothing while the film played).
+        final backPip =
+            YomiPip.backToPip && Platform.isAndroid && !isTv && !_inPip;
         return PopScope(
           canPop: !isLocked && !backPip,
           onPopInvokedWithResult: (didPop, result) {
