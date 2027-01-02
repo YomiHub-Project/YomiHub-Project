@@ -67,9 +67,12 @@ class YomiAdBlock {
   static bool enabled = true;
   static Set<String> allowed = {};
 
-  /// Sites that stop the film and ask to turn the ad blocker off. Their ads are
-  /// let through instead of working around the notice: the site decides.
-  static const Set<String> adSites = {'fiml4k.fun'};
+  /// Notices of sites that look for an ad blocker and cover the film when they
+  /// find one. Hidden, not removed (the `:not()` keeps `clean()` away): the
+  /// page's own code still owns the element and breaks when it is gone.
+  static const Map<String, List<String>> builtInSite = {
+    'fiml4k.fun': ['.unit-guard:not(video)'],
+  };
   static List<String> userRules = [];
 
   // ───────── Tampermonkey AdBlock (gist DerFichtl/af462414…) ─────────
@@ -607,14 +610,6 @@ class YomiAdBlock {
       // must already follow the on/off choices.
       enabled = b.get('adblock', defaultValue: true) as bool;
       allowed = Set<String>.from((b.get('adblock_allow', defaultValue: <String>[]) as List).cast<String>());
-      // Added once: the user can take a site off the list again in Settings.
-      final seeded = Set<String>.from((b.get('adblock_allow_seeded', defaultValue: <String>[]) as List).cast<String>());
-      final fresh = adSites.difference(seeded);
-      if (fresh.isNotEmpty) {
-        allowed.addAll(fresh);
-        await b.put('adblock_allow', allowed.toList());
-        await b.put('adblock_allow_seeded', seeded.union(fresh).toList());
-      }
       userRules = (b.get('adblock_rules', defaultValue: <String>[]) as List).cast<String>();
       tampermonkey = b.get('adblock_tm', defaultValue: true) as bool;
       final rawHosts = List<String>.from(
@@ -1049,6 +1044,7 @@ class YomiAdBlock {
     // 0.1.8: per-site rules of the subscribed lists
     var h = host;
     while (h.contains('.')) {
+      out.addAll(builtInSite[h] ?? const []);
       final r = listSite[h];
       if (r != null) out.addAll(r);
       h = h.substring(h.indexOf('.') + 1);

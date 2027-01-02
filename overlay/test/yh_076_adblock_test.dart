@@ -44,6 +44,16 @@ void main() {
       expect(YomiAdBlock.selectorsFor('othersite.cam'), isEmpty);
     });
 
+    test('the ad blocker notice of Film4K is hidden, never removed', () {
+      const rule = '.unit-guard:not(video)';
+      expect(YomiAdBlock.selectorsFor('fiml4k.fun'), [rule]);
+      expect(YomiAdBlock.selectorsFor('othersite.cam'), isEmpty);
+      final s = YomiAdBlock.pageScript('fiml4k.fun');
+      expect(s, contains('$rule{display:none!important}'));
+      final removed = RegExp(r'var SEL = (.*);').firstMatch(s)!.group(1)!;
+      expect(removed, isNot(contains('unit-guard')));
+    });
+
     test('picture rules for some sites become selectors', () {
       final r = YomiAdBlock.pictureRule(r'||cdn.example.com/*banner$image,domain=site.a.vn|~not.vn')!;
       expect(r.$2, ['site.a.vn']);
