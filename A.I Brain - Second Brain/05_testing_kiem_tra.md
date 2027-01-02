@@ -97,3 +97,4 @@
 - Màn hình khoá không mật khẩu: `wm dismiss-keyguard`. Có mật khẩu thì dừng, nhờ chủ máy mở.
 - Trước khi tìm lỗi trong ứng dụng, xem **phiên bản tiện ích trên máy** và so với kho: lỗi có thể đã được sửa ở bản mới.
 - Độ dài ghi trong danh sách HLS có thể sai. Đếm khung hình và chia cho tốc độ hình thật rồi mới kết luận phim thừa hay thiếu.
+- Trang chỉ có trình phát web không chạy trên WebView quá cũ (máy ảo Android 10 gốc là bản 74). Xem phiên bản WebView (`dumpsys webviewupdate`) trước khi kết luận tải hỏng.

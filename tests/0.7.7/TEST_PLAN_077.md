@@ -194,3 +194,14 @@ Chưa thử 0.7.12 trên Note 9 và Windows.
 | Tải khi đang xem Lồng Tiếng | ĐẠT: 1.110.330.068 byte, 1080p, 157.236 khung hình, không dính quảng cáo |
 | Ngắt mạng (chế độ máy bay), mở phim và tua 52:35, 1:42:55, 19:01 | ĐẠT: âm thanh [Vietnamese], đồng hồ chạy |
 | Chạy qua chỗ quảng cáo bị cắt (3:08) | ĐẠT: không đứng hình; đồng hồ nhảy 22,6 giây, nên tổng thời gian hiện 1:49:40 thay vì 1:49:18 |
+
+**Bản thử 13, máy ảo Android 10 (WebView 74, 02/01/2027):**
+
+| Bài thử | Kết quả |
+|---|---|
+| Cài đè 0.7.7 lên 0.7.4, mở ứng dụng | ĐẠT: không sập, thư viện và lịch sử còn nguyên |
+| Thư mục tải nằm trên thẻ nhớ không còn gắn | ĐẠT: báo đúng lý do; chọn lại bộ nhớ trong được |
+| AVSub 0.7.12, Dark Summoner, nút WebView | ĐẠT: mở đúng trang phim |
+| AVSub, tải tập 7 (chỉ có trong trang web) | KHÔNG tải được: Chromium 74 chặn yêu cầu có phần đầu `Range` sang máy chủ khác, trình phát của trang cũng bị chặn. Cần cập nhật WebView. Đã thêm câu nhắc, chờ bản thử 14 |
+| RoPhim 0.7.12, Conan 26: tải | ĐẠT: 1.132.140.136 byte |
+| Ngắt mạng, mở và tua tới 1:36:31 | ĐẠT |
