@@ -37,7 +37,18 @@
     return '';
   }
 
-  /* net: read(url, headers, cb(err, text)), open({url|list, base, headers}, cb(err, local)), media(local, cb(ok)) */
+  /* where the first part starts in its file: some hosts keep the film behind a small picture */
+  function firstByte(text) {
+    var lines = text.split(/\r?\n/), at = 0, i, m;
+    for (i = 0; i < lines.length; i++) {
+      m = /^#EXT-X-BYTERANGE:\s*\d+@(\d+)/.exec(lines[i]);
+      if (m) at = Number(m[1]);
+      else if (lines[i].trim() && lines[i].charAt(0) !== '#') return at;
+    }
+    return 0;
+  }
+
+  /* net: read(url, headers, cb(err, text)), open({url|list, base, headers}, cb(err, local)), media(url, headers, cb(ok), first byte) */
   function Finder(net, onFilm) {
     var seen = {}, count = 0, queue = [], busy = false, over = false, clip = null, clipTimer = 0;
 
@@ -59,7 +70,7 @@
         net.open(c.text ? { list: c.text, base: c.url, headers: headers } : { url: c.url, headers: headers }, function (e, local) {
           if (over) return;
           if (e) { cb(0); return; }
-          net.media(firstPart(text, base), headers, function (ok) { cb(ok ? (live || sec >= FILM ? 2 : 1) : 0, local); });
+          net.media(firstPart(text, base), headers, function (ok) { cb(ok ? (live || sec >= FILM ? 2 : 1) : 0, local); }, firstByte(text));
         });
       }
       if (c.text) look(c.text, c.url);
@@ -149,6 +160,8 @@
       wrap(win.Response.prototype, 'arrayBuffer', null, function (s, r) { r.then(function (b) { bytes(b, s.url); }, function () {}); });
     }
     wrap(win.TextDecoder && win.TextDecoder.prototype, 'decode', null, function (s, r) { list(r, ''); });
+    /* a list handed to the player as a data: address, known before the film is started */
+    wrap(win, 'btoa', function (s, a) { list(a[0], ''); });
     wrap(win, 'atob', null, function (s, r) { list(r, ''); });
     wrap(win.URL, 'createObjectURL', function (s, a) {
       var b = a[0], f;
@@ -159,5 +172,5 @@
     });
   }
 
-  root.YumiStream = { Finder: Finder, hook: hook, _seconds: seconds, _variant: variant };
+  root.YumiStream = { Finder: Finder, hook: hook, _seconds: seconds, _firstByte: firstByte, _variant: variant };
 })(window);

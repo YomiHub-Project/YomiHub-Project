@@ -592,7 +592,7 @@
       });
     },
     /* the first part has to be film: a page or a picture in its place cannot be played */
-    media: function (url, headers, cb) {
+    media: function (url, headers, cb, from) {
       proxied(url, headers, false, function (err, local) {
         var x, done = false;
         function end(ok) { if (done) return; done = true; try { x.abort(); } catch (e) {} cb(ok); }
@@ -601,7 +601,7 @@
         x.open('GET', local, true);
         x.responseType = 'arraybuffer';
         x.timeout = 15000;
-        x.setRequestHeader('Range', 'bytes=0-2047');
+        x.setRequestHeader('Range', 'bytes=' + (from || 0) + '-' + ((from || 0) + 2047));
         x.onload = function () {
           var b = new Uint8Array(x.response || new ArrayBuffer(0));
           var type = String(x.getResponseHeader('content-type') || '');
