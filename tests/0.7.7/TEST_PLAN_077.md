@@ -233,3 +233,14 @@ Dừng giữa chừng vì chủ dự án có việc; TV đã tắt. Kết luận
 | Tự nạp lại trang một lần khi trang lỗi | CHƯA THỬ: viết sau gói 08:51 |
 | PhimTV, HotPhim | CHƯA CÓ KẾT QUẢ: mất kết nối khi đang mở |
 | Xoá lịch sử thử và mục VTV10 | CHƯA LÀM: TV tắt trước khi dọn |
+
+**Bản thử 15, máy ảo Android TV 14 (arm32, 02/01/2027 09:30–09:42):**
+
+| Bài thử | Kết quả |
+|---|---|
+| Cài đè bản thử 15 | ĐẠT |
+| Bấm lùi một lần khi phim đang chạy (YouTube và phim web của AVSub) | ĐẠT: thoát trình phát, tiếng tắt |
+| Dark Summoner tập 7, phim trong trang web | ĐẠT: có hình sau khoảng 32 giây, đủ khung hình, phụ đề Việt trong hình |
+| Nút Tải xuống bằng phím mũi tên | ĐẠT: lần đầu Android mở trang xin quyền tệp, từ chối thì phim vẫn chạy. Quyền trên máy ảo cấp qua adb |
+| Tải tập 7 | ĐẠT: 257.194.121 byte |
+| Chế độ máy bay, mở và tua 8:31, 0:39 | ĐẠT: hình, tiếng, phụ đề còn đủ |

@@ -6,7 +6,7 @@ Chủ dự án yêu cầu tạo và duy trì tài liệu này ngày 25/10/2026. 
 
 ## 1. Trạng thái hiện tại
 
-- **01/01/2027 – 0.7.7 (0.7.7+10072): ĐANG LÀM, chưa phát hành**
+- **02/01/2027 – 0.7.7 (0.7.7+10072)**
   - *Phạm vi đã chốt với chủ dự án (14:36):* ba mục lớn (giao diện Mangayomi 0.9.96, Isar 4, tách 7 tính năng thành plugin) **làm dần từ bản này**, không để sang bản sau. Windows 10/11 x64. Tên bản TV: "YomiHub Android TV". Nhánh `wip/0.7.7`.
   - *Công cụ:* Claude Code (điều phối, sửa mã, dựng, kiểm thử), Google Antigravity `/swarm` (bản vá, dịch, soát chéo); GitHub Copilot hết lượt tháng nên không tham gia. Flutter 3.47.6, Gradle 9.3.1. Hồ sơ: `audit/audit-0.7.7/`.
   - *Sửa theo nhật ký người dùng và Issues:*
@@ -69,6 +69,18 @@ Chủ dự án yêu cầu tạo và duy trì tài liệu này ngày 25/10/2026. 
   - *Phụ đề HLS tải kèm phim (`hls_subtitles.dart`, `m3u8_downloader.dart`):* giải mã AES-128; tải đúng khoảng byte (`EXT-X-BYTERANGE`), kể cả khi máy chủ bỏ qua `Range`; chỉ lấy nhóm phụ đề của chất lượng đang dùng; danh sách gốc lồng nhau vẫn lấy được phụ đề; đồng hồ MPEGTS 33-bit quay về 0 không làm lệch giờ. Kiểm thử: `yh_077_hls_subtitle_parts_test.dart` (đạt, 02/01/2027).
   - *Khác:* "Xem thêm" của Lịch sử xem mở đúng thẻ; màn chi tiết không in "Error: search: …".
   - *Kiểm thử tới 15:13:* 76, 140 và 82 kiểm thử theo nhóm đạt. Chưa chạy trọn bộ, chưa thử trên thiết bị.
+  - *Android TV (02/01/2027, sửa sau bản thử 14, đạt ở bản thử 15):*
+    - Phím lùi khi phim đang chạy không thoát trình phát: `backPip` (`anime_player_view.dart`) nay không áp dụng cho TV.
+    - Khung phim trong trang web mất một phần tư phía dưới: giao diện TV được co giãn nhưng khung hệ thống thì không. `AppUiNative` (`app_ui_scale.dart`) bỏ co giãn quanh mọi `InAppWebView` và trình xem PDF. Kiểm thử `yh_077_ui_scale_webview_test.dart`.
+    - WebView cũ hơn bản 110: lỗi tải phim web kèm câu nhắc cập nhật (`YomiWebCapture.notFoundText`), vì Chromium cũ hỏi trước yêu cầu có `Range` sang máy chủ khác. Kiểm thử `yh_077_old_webview_text_test.dart`.
+  - *Samsung TV (02/01/2027, TV thật UA55MU6500, AVSub 0.7.12):*
+    - Trang AVSub đưa danh sách phim cho trình phát bằng địa chỉ `data:`; trình phát của trang không lấy được đoạn phim trên Chromium 47 vì cùng lý do `Range`. `webstream.js` nghe thêm `btoa` và đưa danh sách qua cầu mạng cho AVPlay.
+    - Đoạn phim nằm sau một ảnh nhỏ (`#EXT-X-BYTERANGE:…@128`): `firstByte` đọc đúng vị trí đầu đoạn khi thử. Trước đây gặp ảnh nên loại nhầm phim.
+    - `ext_ui.js` `findSpare`: máy chủ của tập dự phòng có mã riêng (`spare-…`), bỏ tập dự phòng chỉ có trang web, chờ máy chủ thường tối đa 8 giây rồi mở trang.
+    - `webplayer.js`: trang báo lỗi thì nạp lại một lần. Phần này CHƯA thử trên TV thật.
+    - Kết quả: Dark Summoner tập 7, Seitokai tập 12, Shinja Zero tập 9 phát 1080p và tua được. Chưa kiểm tiếng và phụ đề bằng mắt và tai trên TV, chưa thử PhimTV và HotPhim. Kiểm thử Node: `tests/0.7.7/tizen_webstream_test.mjs`.
+  - *Phạm vi thử theo chủ dự án (02/01/2027):* không thử HihiSex trên Note 9 (máy ảo là đủ); bỏ qua ngắt mạng trên Windows; Samsung TV thử tiếp sau và không chặn phát hành.
+  - *Ba mục lớn:* tách plugin đã có 7 gói; Isar lên bản cộng đồng 3.4.1 (Isar 4 chính thức đã ngừng); giao diện Mangayomi 0.9.96 mới xong phần đầu, còn làm tiếp ở bản sau.
 - **01/01/2027 – Samsung TV: trình phát web và nguồn 0.1.7 (gộp vào 0.7.7 lúc 15:25 01/01/2027 theo đồng ý của chủ dự án; chưa phát hành)**
   - `tizen/js/webplayer.js` (mới), `player.js`, `extensions.js`, `ext_ui.js`, `remote.js`, `app.js`, `i18n.js`, `index.html`, `css/style.css`: địa chỉ `yhweb:` thành máy chủ cuối; luồng hỏng thì sang trang web, trang web hỏng thì về luồng của TV. Trang cấm nhúng (`X-Frame-Options`) mở bằng trình duyệt của TV, không gỡ header, không giả Referer hay Origin.
   - `tizen/ext`: 41 nguồn dựng từ kho 0.1.7.

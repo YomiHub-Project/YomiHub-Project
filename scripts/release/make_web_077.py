@@ -8,8 +8,7 @@ dst = os.path.join(root, 'audit', 'audit-0.7.7', 'release', 'web_077')
 files = [f for f in os.listdir(out) if os.path.isfile(os.path.join(out, f))]
 sha = {f: hashlib.sha256(open(os.path.join(out, f), 'rb').read()).hexdigest() for f in files}
 size = {f: os.path.getsize(os.path.join(out, f)) for f in files}
-# Ngày phát hành: thay <<CHO_CLAUDE>> trước khi đăng chính thức.
-DAY_VI, DAY_EN = '31/12/2026', 'December 31, 2026'
+DAY_VI, DAY_EN = '02/01/2027', 'January 2, 2027'
 def human(n, vi):
     s = f'{n/1048576:.1f} MB' if n >= 1048576 else f'{n/1024:.1f} KB'
     return s.replace('.', ',') if vi else s
@@ -22,7 +21,7 @@ def one(s, a, b):
 
 def download(r, vi):
     s = rd(r).replace('0.7.6', '0.7.7')
-    s = one(s, 'v0.7.7 (28/12/2026)' if vi else 'v0.7.7 (December 28, 2026)', f'v0.7.7 ({DAY_VI})' if vi else f'v0.7.7 ({DAY_EN})')
+    s = one(s, 'v0.7.7 (31/12/2026)' if vi else 'v0.7.7 (December 31, 2026)', f'v0.7.7 ({DAY_VI})' if vi else f'v0.7.7 ({DAY_EN})')
     items = s.split('<li class="dl-item">'); n = 0
     for i in range(1, len(items)):
         m = re.search(r'/releases/download/v0\.7\.7/([^"]+)"', items[i])
@@ -52,31 +51,31 @@ def block(title, date, h1, h2, a, b):
   </div>
 '''
 VI = block('Có gì mới trong', DAY_VI, 'Cải tiến &amp; tính năng mới', 'Lỗi đã sửa', [
- 'Phim ở trang web phát ngay trong trình phát của ứng dụng, cùng nút và cài đặt với máy chủ thường.',
- 'Trang web được giấu sau vòng xoay cho tới khi phim sẵn sàng.',
- 'Chặn quảng cáo trong trang phim bằng đủ danh sách AdBlock, uBlock và ABPVN.',
- 'Hình trong hình cho phim nhúng trên Windows.',
- 'Tải được thêm phim HLS dạng fMP4 và phim DASH.',
- 'Tiện ích 0.1.6.2: AVSub và Anime47 chạy lại.'], [
- 'Tải xuống lấy đúng mức nét cao nhất.',
- 'Thanh điều khiển hiện đủ 3 giây khi dùng bút S Pen hoặc chuột trên Android.',
- 'Phim xem dở hiện hình ngay khi chạy, không phải chờ thêm.',
- 'Khôi phục kiểu Thay thế giữ lịch sử của bộ ngoài Thư viện.',
- 'Bato.to không còn bị cài lại liên tục.',
- 'Bộ cài Windows xoá tệp cũ còn sót, bớt khoảng 100 MB.'])
+ 'Tải được phim chỉ có trong trang web để xem khi không có mạng, kể cả AVSub (trừ phim có DRM).',
+ 'Tải đúng máy chủ, tiếng và phụ đề đang xem.',
+ 'Chữ dọc kiểu Nhật cho tiểu thuyết, có furigana.',
+ 'Kệ "Tiếp tục" ở đầu Thư viện; màn Cập nhật gộp tập mới của cùng bộ.',
+ 'Cuộn mượt hơn ở Thư viện, Lịch sử, Cập nhật và trang chi tiết.',
+ 'Samsung TV: phim AVSub trong trang web phát bằng trình phát của TV.'], [
+ 'Không còn lưu nhầm quảng cáo thay cho phim.',
+ 'Nút WebView mở đúng trang phim.',
+ 'Nguồn HihiSex (18+) không còn hiện ảnh nhiễu.',
+ 'Android TV: bấm lùi một lần là thoát phim; phim web hiện đủ khung hình.',
+ 'Đọc đúng số chương tiếng Việt như "Tập đặc biệt 2".',
+ 'Lỗi của tiện ích hiện bằng câu dễ hiểu.'])
 EN = block('What’s new in', DAY_EN, 'Improvements &amp; new features', 'Fixes', [
- 'Films from web pages now play in the app player, with the same buttons and settings as direct servers.',
- 'The web page stays hidden behind the spinner until the film is ready.',
- 'Ads on film pages are blocked with the full AdBlock, uBlock and ABPVN lists.',
- 'Picture-in-Picture for embedded films on Windows.',
- 'More films can be downloaded: HLS in fMP4 format and DASH.',
- 'Extensions 0.1.6.2: AVSub and Anime47 work again.'], [
- 'Downloads now pick the highest quality.',
- 'Player controls stay up for 3 seconds with an S Pen or a mouse on Android.',
- 'Films you resume show their picture as soon as they run.',
- 'A Replace restore keeps the history of titles outside the Library.',
- 'Bato.to is no longer reinstalled over and over.',
- 'The Windows installer removes an old leftover file, freeing about 100 MB.'])
+ 'Films that exist only inside a web page can be downloaded and watched offline, including AVSub (except DRM films).',
+ 'Downloads keep the server, voice and subtitles you are watching.',
+ 'Japanese vertical text for novels, with furigana.',
+ 'A "Continue" shelf in the Library; Updates groups new episodes of one title.',
+ 'Smoother scrolling in Library, History, Updates and details.',
+ 'Samsung TV: AVSub films from web pages play in the TV’s own player.'], [
+ 'An advert is no longer saved instead of the film.',
+ 'The WebView button opens the right film page.',
+ 'HihiSex (18+) no longer shows a noisy picture.',
+ 'Android TV: one press of Back leaves the film; web films show the full picture.',
+ 'Vietnamese chapter numbers such as "Tập đặc biệt 2" are read correctly.',
+ 'Extension errors are shown in plain words.'])
 
 def index(r, vi):
     s = rd(r)
