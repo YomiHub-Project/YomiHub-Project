@@ -44,6 +44,28 @@ void main() {
       expect(YomiAdBlock.selectorsFor('othersite.cam'), isEmpty);
     });
 
+    test('the ad blocker notice of Film4K is hidden, never removed', () {
+      const rule = '.unit-guard:not(video)';
+      expect(YomiAdBlock.selectorsFor('fiml4k.fun'), [rule]);
+      expect(YomiAdBlock.selectorsFor('othersite.cam'), isEmpty);
+      final s = YomiAdBlock.pageScript('fiml4k.fun');
+      expect(s, contains('$rule{display:none!important}'));
+      final removed = RegExp(r'var SEL = (.*);').firstMatch(s)!.group(1)!;
+      expect(removed, isNot(contains('unit-guard')));
+    });
+
+    test('a source brings its own rules, which can only hide', () {
+      String at(String rules) => 'https://a.example/watch/x?e=s01e02#yhhide=${Uri.encodeComponent(rules)}';
+      expect(YomiAdBlock.sourceRules(at('.guard\n.ad > a:hover')), ['.guard:not(video)']);
+      expect(YomiAdBlock.sourceRules(at('.guard\ndiv.pop:empty')), ['.guard:not(video)', 'div.pop:empty']);
+      expect(YomiAdBlock.sourceRules(at('.x{} body{background:url(//a)}')), isEmpty);
+      expect(YomiAdBlock.sourceRules('https://a.example/#yhhide=%E0%A4%A'), isEmpty);
+      expect(YomiAdBlock.sourceRules('https://a.example/?yhhide=.x'), isEmpty);
+      final s = YomiAdBlock.pageScript('a.example', page: at('.guard'));
+      expect(s, contains('.guard:not(video){display:none!important}'));
+      expect(RegExp(r'var SEL = (.*);').firstMatch(s)!.group(1)!, isNot(contains('.guard')));
+    });
+
     test('picture rules for some sites become selectors', () {
       final r = YomiAdBlock.pictureRule(r'||cdn.example.com/*banner$image,domain=site.a.vn|~not.vn')!;
       expect(r.$2, ['site.a.vn']);

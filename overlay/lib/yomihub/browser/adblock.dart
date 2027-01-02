@@ -66,6 +66,13 @@ class YomiAdBlock {
 
   static bool enabled = true;
   static Set<String> allowed = {};
+
+  /// Notices of sites that look for an ad blocker and cover the film when they
+  /// find one. Hidden, not removed (the `:not()` keeps `clean()` away): the
+  /// page's own code still owns the element and breaks when it is gone.
+  static const Map<String, List<String>> builtInSite = {
+    'fiml4k.fun': ['.unit-guard:not(video)'],
+  };
   static List<String> userRules = [];
 
   // ───────── Tampermonkey AdBlock (gist DerFichtl/af462414…) ─────────
@@ -1037,6 +1044,7 @@ class YomiAdBlock {
     // 0.1.8: per-site rules of the subscribed lists
     var h = host;
     while (h.contains('.')) {
+      out.addAll(builtInSite[h] ?? const []);
       final r = listSite[h];
       if (r != null) out.addAll(r);
       h = h.substring(h.indexOf('.') + 1);
@@ -1099,10 +1107,30 @@ class YomiAdBlock {
     return _cachedGenericCssJsonInner = encoded.substring(1, encoded.length - 1);
   }
 
+  /// What a source asks to hide on its watch page, sent in the address as
+  /// `#yhhide=<selectors, one per line, encoded>`. Such rules come with the
+  /// source, so a changed page needs no new app. They can only hide.
+  static List<String> sourceRules(String page) {
+    final m = RegExp(r'#(?:.*&)?yhhide=([^&]+)').firstMatch(page);
+    if (m == null) return const [];
+    String text;
+    try {
+      text = Uri.decodeComponent(m.group(1)!);
+    } catch (_) {
+      return const [];
+    }
+    return [
+      for (final x in text.split('\n').map((e) => e.trim()))
+        if (x.isNotEmpty && x.length < 200 && !x.contains(RegExp(r'[{}<>;@\\]|/\*')))
+          // `:not()`: hidden, never removed, see [builtInSite]
+          x.contains(':') ? x : '$x:not(video)',
+    ].take(20).toList();
+  }
+
   /// Script run in each page: removes ads that show up late (interval), like
   /// the Tampermonkey ad-block script, and kills pop-under helpers.
-  static String pageScript(String host) {
-    final siteSel = selectorsFor(host);
+  static String pageScript(String host, {String page = ''}) {
+    final siteSel = [...selectorsFor(host), ...sourceRules(page)];
     // one rule per selector: an invalid one must not cancel the others
     final genericInner = _genericCssJsonInner();
     final String css;

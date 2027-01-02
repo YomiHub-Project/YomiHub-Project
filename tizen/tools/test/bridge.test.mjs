@@ -156,6 +156,7 @@ await test('takes spliced adverts out of a playlist like the other versions', as
   const out = names(list(seg(15, 'https://qc.other/a/ad1.ts'))); assert.equal(ts(out), 'f1.ts,f2.ts,f3.ts,f4.ts'); assert.equal(out.filter(l => l === D).length, 1); assert.equal(out.at(-1), '#EXT-X-ENDLIST'); assert.equal(out[0], '#EXTM3U');
   assert.equal(ts(names(list(seg(200, 'https://cdn2.film/part2/a.ts')))), 'f1.ts,f2.ts,a.ts,f3.ts,f4.ts', 'a long part from another place is the film');
   assert.equal(ts(names(list(seg(15, 'adjump/x.ts')))), 'f1.ts,f2.ts,f3.ts,f4.ts');
+  assert.equal(ts(names(list(seg(25, 'convertv7/c.ts')))), 'f1.ts,f2.ts,c.ts,f3.ts,f4.ts', 'a folder inside the film folder is the film');
   assert.match(ts(names(list(seg(15, 'https://qc.other/a/ad1.ts'), ''))), /ad1/, 'live lists stay whole');
   assert.match(ts(names(list(seg(15, 'https://qc.other/a/ad1.ts'), '#EXT-X-ENDLIST', '#EXT-X-KEY:METHOD=AES-128,URI="k.key"'))), /ad1/, 'keys counted by segment stay right');
 });

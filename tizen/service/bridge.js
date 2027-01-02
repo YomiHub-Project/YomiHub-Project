@@ -570,7 +570,8 @@ function dropAdverts(lines, base) {
   for (k in places) if (!main || places[k] > places[main]) main = k;
   var kept = blocks.filter(function (b) {
     var word = b.urls.every(function (u) { return AD_WORD.test(u); });
-    var foreign = b.places.every(function (p) { return p !== main; });
+    /* a folder inside the film's own holds the film as well (KKPhim "convertvN/": 25 s encoded anew) */
+    var foreign = b.places.every(function (p) { return p !== main && p.indexOf(main + '/') !== 0; });
     return b.urls.length && !word && !(foreign && b.dur <= 120 && b.dur < total * 0.25);
   });
   if (!kept.length || kept.length === blocks.length) return lines;

@@ -459,6 +459,21 @@
     });
   }
 
+  /* a playlist written by the source itself (data: address), e.g. for films whose segments hide in pictures */
+  function listOf(url) {
+    var m = /^data:[^,;]*mpegurl[^,]*;base64,([A-Za-z0-9+\/=]+)$/i.exec(url || '');
+    if (!m) return '';
+    try { return decodeURIComponent(root.escape(root.atob(m[1]))); } catch (e) { return ''; }
+  }
+  function playable(url) { return /^https?:/i.test(url || '') || !!listOf(url); }
+  function handed(url, headers, probe, cb) {
+    var list = listOf(url);
+    if (!list) { proxied(url, headers, probe, cb); return; }
+    bridgePost('/open', { list: list, headers: headers || {} }, 15000, function (err, r) {
+      if (err) cb(err); else cb(null, bridge.base + r.path, r);
+    });
+  }
+
   function images(src, urls, cb) {
     var want = [];
     var i;
@@ -499,7 +514,7 @@
           if (web.length < 4) web.push({ id: 'web' + web.length, label: String(v.quality || 'Trang web'), url: u, web: true });
           continue;
         }
-        if (/^https?:/i.test(u)) usable.push(v);
+        if (playable(u)) usable.push(v);
       }
       if (!usable.length) {
         if (web.length) cb(null, { servers: web, subtitles: [], webOnly: true });
@@ -509,7 +524,7 @@
       /* films whose sound is a separate file: joined by js/mse.js, or last and silent where that is missing */
       var canJoin = !!(root.YumiMse && root.YumiMse.supported());
       var soundOf = function (x) {
-        var a = (x.audios || []).filter(function (o) { return o && /^https?:/i.test(o.file || o.url || ''); });
+        var a = (x.audios || []).filter(function (o) { return o && playable(o.file || o.url); });
         var mp4 = a.filter(function (o) { return !/webm|opus/i.test((o.file || o.url) + ' ' + (o.label || '')); });
         return (mp4[0] || a[0] || null);
       };
@@ -525,14 +540,14 @@
       var servers = [];
       sorted.forEach(function (it, n) {
         var x = it.v;
-        proxied(x.url || x.originalUrl, x.headers, true, function (e2, url) {
+        handed(x.url || x.originalUrl, x.headers, true, function (e2, url) {
           var label = String(x.quality || ('Máy chủ ' + (n + 1)));
           if (silent(x)) label += ' (không có tiếng)';
           servers[n] = e2 ? null : { id: 'sv' + n, label: label, url: url };
           var end = function () { left--; if (left === 0) subs(); };
           var snd = !e2 && canJoin ? soundOf(x) : null;
           if (!snd) { end(); return; }
-          proxied(snd.file || snd.url, snd.headers || x.headers, false, function (e4, soundUrl) {
+          handed(snd.file || snd.url, snd.headers || x.headers, false, function (e4, soundUrl) {
             if (!e4) root.YumiMse.register(url, soundUrl);
             end();
           });

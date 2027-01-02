@@ -235,6 +235,12 @@
     });
   }
 
+  /* picture or sound on its own: one file, or a list of fMP4 pieces */
+  function partTrack(url, cb) {
+    if (!/\.m3u8([?#]|$)/i.test(url)) { fileTrack(url, cb); return; }
+    openList(url, function (err, all) { if (err) cb(err); else listTrack(all[0], cb); });
+  }
+
   function loadTracks(url, cb) {
     var out = [];
     var left = 2;
@@ -248,8 +254,8 @@
       };
     }
     if (sounds[url]) {
-      fileTrack(url, got(0));
-      fileTrack(sounds[url], got(1));
+      partTrack(url, got(0));
+      partTrack(sounds[url], got(1));
       return;
     }
     openList(url, function (err, all) {
